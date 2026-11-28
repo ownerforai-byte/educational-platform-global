@@ -4,6 +4,8 @@ import com.ravikisan.platform.compose.MainDispatcherRule
 import com.ravikisan.platform.compose.core.contract.ProfileImageChangeResponse
 import com.ravikisan.platform.compose.core.contract.ProfileImageKind
 import com.ravikisan.platform.compose.core.contract.ProfileMeResponse
+import com.ravikisan.platform.compose.core.contract.ProfileUpdateRequest
+import com.ravikisan.platform.compose.core.contract.ProfileUpdateResponse
 import com.ravikisan.platform.compose.core.contract.PublicProfileDto
 import com.ravikisan.platform.compose.core.contract.StorageInfoDto
 import com.ravikisan.platform.compose.core.contract.UserDto
@@ -11,6 +13,8 @@ import com.ravikisan.platform.compose.data.FakeClusterEApi
 import com.ravikisan.platform.compose.data.FakeSessionStore
 import com.ravikisan.platform.compose.data.FakeStudyCache
 import com.ravikisan.platform.compose.data.repository.ClusterEProfileEditRepository
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -132,9 +136,68 @@ class ProfileEditViewModelTest {
         viewModel.uploadImage(ProfileImageKind.AVATAR, byteArrayOf(1), "image/png")
 
         assertEquals("/old.webp", viewModel.state.value.avatarUrl)
-        assertEquals("Could not update the image.", viewModel.state.value.message)
+        assertEquals("Could not update the avatar image.", viewModel.state.value.message)
         assertNull(viewModel.state.value.uploadingKind)
         assertFalse(viewModel.state.value.dirty)
+    }
+
+    @Test
+    fun `text save blocks media writes until the save completes`() = runBlocking {
+        val gate = CompletableDeferred<Unit>()
+        val api = object : FakeClusterEApi() {
+            override suspend fun updateProfileMe(
+                body: ProfileUpdateRequest,
+                authorization: String?,
+            ): Response<ProfileUpdateResponse> {
+                gate.await()
+                return Response.success(ProfileUpdateResponse(profile = PublicProfileDto(id = "u1", fullName = "Asha")))
+            }
+        }
+        val viewModel = vm(api)
+        viewModel.onFieldChange("fullName", "Asha Sharma")
+        viewModel.save()
+        assertTrue(viewModel.state.value.saving)
+
+        viewModel.uploadImage(ProfileImageKind.AVATAR, byteArrayOf(1), "image/png")
+        viewModel.removeImage(ProfileImageKind.COVER)
+
+        assertNull(api.lastUploadKind)
+        assertNull(api.lastRemovedKind)
+        gate.complete(Unit)
+        assertFalse(viewModel.state.value.saving)
+    }
+
+    @Test
+    fun `media upload blocks text save until the upload completes`() = runBlocking {
+        val gate = CompletableDeferred<Unit>()
+        var saveCalls = 0
+        val api = object : FakeClusterEApi() {
+            override suspend fun uploadAvatar(
+                body: okhttp3.RequestBody,
+                authorization: String?,
+            ): Response<ProfileImageChangeResponse> {
+                gate.await()
+                return Response.success(ProfileImageChangeResponse(profile = PublicProfileDto(id = "u1", avatarUrl = "/new.webp")))
+            }
+
+            override suspend fun updateProfileMe(
+                body: ProfileUpdateRequest,
+                authorization: String?,
+            ): Response<ProfileUpdateResponse> {
+                saveCalls++
+                return Response.success(ProfileUpdateResponse(profile = PublicProfileDto(id = "u1")))
+            }
+        }
+        val viewModel = vm(api)
+        viewModel.onFieldChange("fullName", "Asha Sharma")
+        viewModel.uploadImage(ProfileImageKind.AVATAR, byteArrayOf(1), "image/png")
+        assertEquals(ProfileImageKind.AVATAR, viewModel.state.value.uploadingKind)
+
+        viewModel.save()
+
+        assertEquals(0, saveCalls)
+        gate.complete(Unit)
+        assertNull(viewModel.state.value.uploadingKind)
     }
 
     @Test

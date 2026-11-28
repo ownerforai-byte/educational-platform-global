@@ -7,6 +7,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.CancellationException
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.serialization.Serializable
@@ -95,23 +96,121 @@ interface PracticeLogStore {
     suspend fun writeRaw(raw: String?): Boolean
 }
 
+@Serializable
+private data class PracticeLogManifest(
+    val version: Int,
+    val digest: String,
+    val bytes: Long,
+    val chunks: Int,
+)
+
 class PersonalPracticeLogStore @Inject constructor(
     private val personal: PersonalStoreRepository,
     private val scope: AccountScope,
 ) : PracticeLogStore {
-    override suspend fun readRaw(): String? =
-        runCatching { personal.read(scopedNamespace(NAMESPACE, scope.current())) }.getOrNull()
-
-    override suspend fun writeRaw(raw: String?): Boolean = try {
-        val ns = scopedNamespace(NAMESPACE, scope.current())
-        if (raw == null) personal.delete(ns) else personal.write(ns, raw)
-        true
-    } catch (_: Exception) {
-        false
+    override suspend fun readRaw(): String? {
+        return try {
+            val namespace = scopedNamespace(NAMESPACE, scope.current())
+            val stored = personal.read(namespace) ?: return null
+            if (stored.trimStart().startsWith("[")) return stored
+            val manifest = runCatching {
+                logJson.decodeFromString(PracticeLogManifest.serializer(), stored)
+            }.getOrNull() ?: return null
+            if (manifest.version != VERSION || manifest.chunks < 1) return null
+            val joined = StringBuilder()
+            repeat(manifest.chunks) { index ->
+                val chunk = personal.read(chunkNamespace(namespace, manifest.digest, index)) ?: return null
+                joined.append(chunk)
+            }
+            val raw = joined.toString()
+            val bytes = raw.toByteArray(Charsets.UTF_8)
+            if (bytes.size.toLong() != manifest.bytes || sha256(bytes) != manifest.digest) return null
+            raw
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            null
+        }
     }
 
-    companion object {
+    override suspend fun writeRaw(raw: String?): Boolean {
+        return try {
+            val namespace = scopedNamespace(NAMESPACE, scope.current())
+            val previous = readManifest(personal.read(namespace))
+            if (raw == null) {
+                personal.delete(namespace)
+                previous?.let { deleteGenerationBestEffort(namespace, it.digest) }
+                return true
+            }
+            val bytes = raw.toByteArray(Charsets.UTF_8)
+            val digest = sha256(bytes)
+            val chunks = splitUtf8(bytes)
+            chunks.forEachIndexed { index, chunk ->
+                personal.write(chunkNamespace(namespace, digest, index), chunk)
+            }
+            personal.write(
+                namespace,
+                logJson.encodeToString(
+                    PracticeLogManifest.serializer(),
+                    PracticeLogManifest(VERSION, digest, bytes.size.toLong(), chunks.size),
+                ),
+            )
+            if (previous != null && previous.digest != digest) {
+                deleteGenerationBestEffort(namespace, previous.digest)
+            }
+            true
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun readManifest(stored: String?): PracticeLogManifest? {
+        if (stored.isNullOrBlank() || stored.trimStart().startsWith("[")) return null
+        return runCatching { logJson.decodeFromString(PracticeLogManifest.serializer(), stored) }.getOrNull()
+    }
+
+    private suspend fun deleteGenerationBestEffort(namespace: String, digest: String) {
+        try {
+            personal.deleteByPrefix(chunkPrefix(namespace, digest))
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            // Orphaned chunks are unreachable after the new manifest commits.
+        }
+    }
+
+    private fun splitUtf8(bytes: ByteArray): List<String> {
+        if (bytes.isEmpty()) return listOf("")
+        val chunks = ArrayList<String>()
+        var start = 0
+        while (start < bytes.size) {
+            var end = minOf(start + CHUNK_BYTES, bytes.size)
+            if (end < bytes.size) {
+                while (end > start && (bytes[end].toInt() and 0xC0) == 0x80) end--
+            }
+            chunks += String(bytes, start, end - start, Charsets.UTF_8)
+            start = end
+        }
+        return chunks
+    }
+
+    private fun chunkPrefix(namespace: String, digest: String): String =
+        "$CHUNK_NAMESPACE-${sha256(namespace.toByteArray(Charsets.UTF_8)).take(20)}-${digest.take(12)}-"
+
+    private fun chunkNamespace(namespace: String, digest: String, index: Int): String =
+        chunkPrefix(namespace, digest) + index
+
+    private fun sha256(bytes: ByteArray): String = java.security.MessageDigest.getInstance("SHA-256")
+        .digest(bytes)
+        .joinToString("") { "%02x".format(it) }
+
+    private companion object {
         const val NAMESPACE = "neb-practice-log-v1"
+        const val VERSION = 2
+        const val CHUNK_BYTES = 240 * 1024
+        const val CHUNK_NAMESPACE = "neb-practice-log-v1-c2"
     }
 }
 

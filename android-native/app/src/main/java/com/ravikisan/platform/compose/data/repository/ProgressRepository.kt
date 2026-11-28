@@ -257,7 +257,7 @@ class ProgressRepository @Inject constructor(
         val response = callOrNull { api.saveBookmark(MobileBookmarkSaveRequest(resourceId, folder, notes), auth) }
             ?: return WriteResult.Failed("Bookmark failed")
         if (!response.isSuccessful) return WriteResult.Failed("Bookmark failed")
-        invalidatePersonalCache("$KEY_BOOKMARKS:all")
+        invalidateBookmarkCaches()
         return WriteResult.Done()
     }
 
@@ -266,7 +266,7 @@ class ProgressRepository @Inject constructor(
         val response = callOrNull { api.deleteBookmark(id, auth) }
             ?: return WriteResult.Failed("Failed to delete bookmark")
         if (!response.isSuccessful) return WriteResult.Failed("Failed to delete bookmark")
-        invalidatePersonalCache("$KEY_BOOKMARKS:all")
+        invalidateBookmarkCaches()
         return WriteResult.Done()
     }
 
@@ -352,6 +352,16 @@ class ProgressRepository @Inject constructor(
             } catch (_: Exception) {
                 // A successful server write remains successful if local cleanup fails.
             }
+        }
+    }
+
+    private suspend fun invalidateBookmarkCaches() {
+        try {
+            personalCache.deletePrefix("$KEY_BOOKMARKS:")
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            // A successful server write remains successful if local cleanup fails.
         }
     }
 

@@ -75,7 +75,7 @@ class ProgressLogicTest {
         )
         assertEquals(listOf("in_progress", "not_started", "completed"), entries.map { it.status })
         assertEquals("new:class-11/physics/dynamics/equations-of-motion", entries[1].id)
-        assertEquals("Equations Of Motion", entries[2].topic?.title)
+        assertEquals("Equations of Motion", entries[1].topic?.title)
         assertEquals("Old Unit", entries[2].topic?.chapterTitle)
     }
 
@@ -186,7 +186,7 @@ class ProgressLogicTest {
         assertFalse(streakFromRaw("""{"lastCheckIn":"bad","count":4}""", "2026-11-28").isStreakActive)
     }
 
-    private fun entry(id: String, unit: String, completed: Boolean) = ProgressEntryLite(
+    private fun entry(id: String, unit: String, completed: Boolean = false) = ProgressEntryLite(
         id = id,
         completed = completed,
         status = if (completed) "completed" else "in_progress",

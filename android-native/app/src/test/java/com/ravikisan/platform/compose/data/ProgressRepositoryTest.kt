@@ -112,6 +112,21 @@ class ProgressRepositoryTest {
         assertTrue(fixture.repository.loadQuizHistory(cursor = "next") is ProgressRepository.Result.Unavailable)
     }
 
+    @Test
+    fun `bookmark mutation invalidates every folder cache without dropping journey`() = runBlocking {
+        val fixture = fixture()
+        fixture.repository.loadJourney()
+        fixture.repository.loadBookmarks()
+        fixture.repository.loadBookmarks("physics")
+
+        assertTrue(fixture.repository.addBookmark("resource-1") is ProgressRepository.WriteResult.Done)
+        fixture.api.bookmarksError = IOException("offline")
+
+        assertTrue(fixture.repository.loadBookmarks() is ProgressRepository.Result.Unavailable)
+        assertTrue(fixture.repository.loadBookmarks("physics") is ProgressRepository.Result.Unavailable)
+        assertTrue(fixture.repository.loadJourney() is ProgressRepository.Result.Fresh)
+    }
+
     private fun <T> error(code: Int): Response<T> = Response.error(
         code,
         "{}".toResponseBody("application/json".toMediaType()),

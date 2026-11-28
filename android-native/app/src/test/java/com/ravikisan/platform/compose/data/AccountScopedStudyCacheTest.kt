@@ -29,4 +29,27 @@ class AccountScopedStudyCacheTest {
         cache.delete("ai-cluster:history:session-1")
         assertTrue(dao.rows.isEmpty())
     }
+
+    @Test
+    fun `prefix invalidation removes every folder only for the current account`() = runBlocking {
+        val dao = FakePersonalStoreDao()
+        val personal = PersonalStoreRepository(dao, FakePersonalFieldCipher())
+        val scope = FakeAccountScope("u:alice")
+        val cache = AccountScopedStudyCache(personal, scope, Json)
+
+        cache.put("mobile-progress:v1:bookmarks:all", "[]", 1L)
+        cache.put("mobile-progress:v1:bookmarks:physics", "[]", 2L)
+        cache.put("mobile-progress:v1:journey", "[]", 3L)
+        scope.scopeValue = "u:bob"
+        cache.put("mobile-progress:v1:bookmarks:all", "[]", 4L)
+        scope.scopeValue = "u:alice"
+
+        cache.deletePrefix("mobile-progress:v1:bookmarks:")
+
+        assertNull(cache.get("mobile-progress:v1:bookmarks:all"))
+        assertNull(cache.get("mobile-progress:v1:bookmarks:physics"))
+        assertEquals(3L, cache.get("mobile-progress:v1:journey")?.updatedAt)
+        scope.scopeValue = "u:bob"
+        assertEquals(4L, cache.get("mobile-progress:v1:bookmarks:all")?.updatedAt)
+    }
 }

@@ -41,12 +41,25 @@ class PersonalAccountScope @Inject constructor(
     }
 
     private suspend fun anonId(): String {
-        val stored = runCatching { personal.read(ANON_ID_NAMESPACE) }.getOrNull()
+        val stored = try {
+            personal.read(ANON_ID_NAMESPACE)
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            null
+        }
         if (!stored.isNullOrBlank()) return stored.trim()
         val fresh = UUID.randomUUID().toString()
         // Best-effort persist: on storage failure fall back to the website's
         // constant `anon` scope (state stays usable, just not stable).
-        val persisted = runCatching { personal.write(ANON_ID_NAMESPACE, fresh) }.isSuccess
+        val persisted = try {
+            personal.write(ANON_ID_NAMESPACE, fresh)
+            true
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            false
+        }
         return if (persisted) fresh else "anon"
     }
 

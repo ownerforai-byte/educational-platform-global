@@ -69,7 +69,7 @@ fun ProfileEditScreen(
     val coverPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         viewModel.uploadImage(ProfileImageKind.COVER, uri, context.contentResolver)
     }
-    val mediaBusy = state.uploadingKind != null
+    val mediaBusy = state.uploadingKind != null || state.saving
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),

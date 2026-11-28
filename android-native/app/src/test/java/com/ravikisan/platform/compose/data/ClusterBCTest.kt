@@ -25,6 +25,7 @@ import java.io.IOException
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
@@ -73,7 +74,7 @@ class ClusterBCTest {
     @Test
     fun `corpus auth and tier failures do not expose a cached private payload`() = runBlocking {
         val cache = FakeStudyCache().apply {
-            rows["mobile-corpus:v1:knowledge-bank"] = com.ravikisan.platform.compose.data.repository.CacheEntry(
+            rows["mobile-corpus:v1:knowledge-bank"] = com.ravikisan.platform.compose.data.db.CacheEntry(
                 key = "mobile-corpus:v1:knowledge-bank",
                 json = """{"title":"Private"}""",
                 updatedAt = 1,
@@ -104,7 +105,7 @@ class ClusterBCTest {
             classSlug = "class-11-notes",
             classTitle = "Class 11",
             unitSlug = "dynamics",
-            markdown = "# Laws\n\n$$F=ma$$",
+            markdown = "# Laws\n\n\$\$F=ma\$\$",
         )
         val api = object : CorpusApi {
             override suspend fun catalog(catalog: String, authorization: String?): Response<CorpusEnvelope> = error("unused")
@@ -140,9 +141,9 @@ class ClusterBCTest {
         )
         val api = object : FakeRnApi() {
             override suspend fun mobilePyqs(
-                classDir: String?, subject: String?, limit: Int?, cursor: String?, authorization: String?,
+                classDir: String?, subject: String?, limit: Int?, cursorParam: String?, authorization: String?,
             ): Response<MobilePyqsResponse> {
-                this@ClusterBCTest.cursor = cursor
+                cursor = cursorParam
                 code?.let { return Response.error(it, "{}".toResponseBody("application/json".toMediaType())) }
                 return Response.success(MobilePyqsResponse(ok = true, data = MobilePyqPageDto(listOf(pyq), "next")))
             }
@@ -190,7 +191,7 @@ class ClusterBCTest {
             title = "Velocity-Time Graph",
             subtitle = "",
             section = "Physics",
-            payload = graphs["graphs"]!![0],
+            payload = (graphs["graphs"] as JsonArray)[0],
         ), corpusItems("graphs", graphs).single())
 
         val detail = buildJsonObject {
@@ -203,7 +204,7 @@ class ClusterBCTest {
         }
         val lines = corpusLines(detail)
         assertTrue(lines.contains(CorpusLine.Heading("Kinematics")))
-        assertTrue(lines.contains(CorpusLine.Math("$$v=u+at$$")))
+        assertTrue(lines.contains(CorpusLine.Math("\$\$v=u+at\$\$")))
         assertTrue(lines.contains(CorpusLine.Link("Url", "https://example.org/notes")))
         assertTrue(lines.contains(CorpusLine.Label("Html", "Force & motion")))
     }

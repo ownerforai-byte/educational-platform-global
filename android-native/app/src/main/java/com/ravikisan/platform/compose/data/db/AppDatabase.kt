@@ -65,6 +65,9 @@ interface PersonalStoreDao {
 
     @Query("DELETE FROM personal_store WHERE namespace = :namespace")
     suspend fun delete(namespace: String)
+
+    @Query("DELETE FROM personal_store WHERE substr(namespace, 1, length(:prefix)) = :prefix")
+    suspend fun deleteByPrefix(prefix: String)
 }
 
 @Database(entities = [CacheEntry::class, PersonalStoreEntry::class], version = 2, exportSchema = false)

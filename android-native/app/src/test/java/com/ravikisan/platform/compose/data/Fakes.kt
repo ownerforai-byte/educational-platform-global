@@ -8,6 +8,7 @@ import com.ravikisan.platform.compose.core.contract.MeResponse
 import com.ravikisan.platform.compose.core.contract.MobileBookmarkSaveRequest
 import com.ravikisan.platform.compose.core.contract.MobileBookmarkSaveResponse
 import com.ravikisan.platform.compose.core.contract.MobileBookmarksPageResponse
+import com.ravikisan.platform.compose.core.contract.MobileBookmarksPage
 import com.ravikisan.platform.compose.core.contract.MobileLeaderboardResponse
 import com.ravikisan.platform.compose.core.contract.MobileOkResponse
 import com.ravikisan.platform.compose.core.contract.MobileQuizDeleteResponse
@@ -17,10 +18,12 @@ import com.ravikisan.platform.compose.core.contract.MobileQuizHistoryPageRespons
 import com.ravikisan.platform.compose.core.contract.MobileQuizSaveRequest
 import com.ravikisan.platform.compose.core.contract.MobileQuizSaveResponse
 import com.ravikisan.platform.compose.core.contract.MobileQuizSaveResult
+import com.ravikisan.platform.compose.core.contract.MobileSyllabusResponse
 import com.ravikisan.platform.compose.core.contract.MobileXpTrendResponse
 import com.ravikisan.platform.compose.core.contract.ProgressCatalogData
 import com.ravikisan.platform.compose.core.contract.ProgressCatalogResponse
 import com.ravikisan.platform.compose.core.contract.SignupRequest
+import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.data.api.ProgressApi
 import com.ravikisan.platform.compose.data.api.RnApi
 import com.ravikisan.platform.compose.data.db.PersonalFieldCipher
@@ -274,6 +277,12 @@ open class FakeProgressApi : ProgressApi {
     var quizHistoryError: Throwable? = null
     var lastQuizHistoryQuery: String? = null
     var lastAuthorization: String? = null
+    var bookmarksResponse: Response<MobileBookmarksPageResponse>? = null
+    var bookmarksError: Throwable? = null
+    var saveBookmarkResponse: Response<MobileBookmarkSaveResponse>? = null
+    var deleteBookmarkResponse: Response<MobileOkResponse>? = null
+    var saveBookmarkError: Throwable? = null
+    var deleteBookmarkError: Throwable? = null
     var saveQuizResponse: Response<MobileQuizSaveResponse>? = null
     var saveQuizError: Throwable? = null
     val saveQuizRequests = mutableListOf<MobileQuizSaveRequest>()
@@ -334,15 +343,26 @@ open class FakeProgressApi : ProgressApi {
         limit: Int?,
         cursor: String?,
         authorization: String?,
-    ): Response<MobileBookmarksPageResponse> = error("unused")
+    ): Response<MobileBookmarksPageResponse> {
+        lastAuthorization = authorization
+        bookmarksError?.let { throw it }
+        return bookmarksResponse ?: Response.success(MobileBookmarksPageResponse(ok = true, data = MobileBookmarksPage()))
+    }
 
     override suspend fun saveBookmark(
         body: MobileBookmarkSaveRequest,
         authorization: String?,
-    ): Response<MobileBookmarkSaveResponse> = error("unused")
+    ): Response<MobileBookmarkSaveResponse> {
+        lastAuthorization = authorization
+        saveBookmarkError?.let { throw it }
+        return saveBookmarkResponse ?: Response.success(MobileBookmarkSaveResponse(ok = true))
+    }
 
-    override suspend fun deleteBookmark(id: String, authorization: String?): Response<MobileOkResponse> =
-        error("unused")
+    override suspend fun deleteBookmark(id: String, authorization: String?): Response<MobileOkResponse> {
+        lastAuthorization = authorization
+        deleteBookmarkError?.let { throw it }
+        return deleteBookmarkResponse ?: Response.success(MobileOkResponse(ok = true))
+    }
 
     override suspend fun leaderboard(range: String?, authorization: String?): Response<MobileLeaderboardResponse> =
         error("unused")
@@ -365,6 +385,11 @@ class FakePersonalStoreDao : PersonalStoreDao {
 
     override suspend fun delete(namespace: String) {
         rows.remove(namespace)
+        changes.value = null
+    }
+
+    override suspend fun deleteByPrefix(prefix: String) {
+        rows.keys.removeAll { it.startsWith(prefix) }
         changes.value = null
     }
 }

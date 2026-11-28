@@ -1,5 +1,14 @@
 package com.ravikisan.platform.compose.data.session
 
+import com.ravikisan.platform.compose.data.FakePersonalFieldCipher
+import com.ravikisan.platform.compose.data.FakeSessionStore
+import com.ravikisan.platform.compose.data.db.PersonalStoreDao
+import com.ravikisan.platform.compose.data.db.PersonalStoreEntry
+import com.ravikisan.platform.compose.data.repository.PersonalStoreRepository
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -41,5 +50,45 @@ class AccountScopeTest {
         val ns = scopedNamespace("neb-offline-packs-v1", "u:bad/id with spaces")
         assertTrue(ns.matches(Regex("[a-z0-9_-]{1,64}")))
         assertEquals("neb-offline-packs-v1-u-bad-id-with-spaces", ns)
+    }
+
+    @Test
+    fun `anonymous id read cancellation propagates`() = runBlocking {
+        val dao = CancellingPersonalStoreDao(cancelRead = true)
+        val scope = PersonalAccountScope(FakeSessionStore(), PersonalStoreRepository(dao, FakePersonalFieldCipher()))
+
+        val result = runCatching { scope.current() }
+
+        assertTrue(result.exceptionOrNull() is CancellationException)
+    }
+
+    @Test
+    fun `anonymous id write cancellation propagates`() = runBlocking {
+        val dao = CancellingPersonalStoreDao(cancelWrite = true)
+        val scope = PersonalAccountScope(FakeSessionStore(), PersonalStoreRepository(dao, FakePersonalFieldCipher()))
+
+        val result = runCatching { scope.current() }
+
+        assertTrue(result.exceptionOrNull() is CancellationException)
+    }
+
+    private class CancellingPersonalStoreDao(
+        private val cancelRead: Boolean = false,
+        private val cancelWrite: Boolean = false,
+    ) : PersonalStoreDao {
+        override suspend fun get(namespace: String): PersonalStoreEntry? {
+            if (cancelRead) throw CancellationException("read cancelled")
+            return null
+        }
+
+        override suspend fun put(entry: PersonalStoreEntry) {
+            if (cancelWrite) throw CancellationException("write cancelled")
+        }
+
+        override fun observe(namespace: String): Flow<PersonalStoreEntry?> = MutableStateFlow(null)
+
+        override suspend fun delete(namespace: String) = Unit
+
+        override suspend fun deleteByPrefix(prefix: String) = Unit
     }
 }

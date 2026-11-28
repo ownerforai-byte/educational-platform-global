@@ -39,6 +39,11 @@ class PersonalStoreRepository(
         dao.delete(namespace)
     }
 
+    suspend fun deleteByPrefix(prefix: String) {
+        require(prefix.isNotEmpty() && NAMESPACE.matches(prefix)) { "Invalid personal-store namespace prefix" }
+        dao.deleteByPrefix(prefix)
+    }
+
     private companion object {
         val NAMESPACE = Regex("[a-z0-9_-]{1,64}")
         const val MAX_PAYLOAD_BYTES = 256 * 1024

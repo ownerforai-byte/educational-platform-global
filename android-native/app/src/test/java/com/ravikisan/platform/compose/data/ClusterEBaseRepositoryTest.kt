@@ -44,9 +44,12 @@ class ClusterEBaseRepositoryTest {
         assertEquals("private", repository.load { throw IOException("offline") }.getOrNull())
     }
 
-    @Test(expected = CancellationException::class.java)
+    @Test
     fun `cancellation is never converted into an offline result`() = runBlocking<Unit> {
-        Repository(FakeStudyCache()).load { throw CancellationException("cancelled") }
+        val result = runCatching {
+            Repository(FakeStudyCache()).load { throw CancellationException("cancelled") }
+        }
+        assertTrue(result.exceptionOrNull() is CancellationException)
     }
 
     private fun <T> error(code: Int): Response<T> = Response.error(

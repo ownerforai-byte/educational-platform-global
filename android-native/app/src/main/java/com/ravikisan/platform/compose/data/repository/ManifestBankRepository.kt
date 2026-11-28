@@ -8,9 +8,16 @@ import com.ravikisan.platform.compose.core.contract.MobilePyqItemDto
 import com.ravikisan.platform.compose.core.contract.MobilePyqPageDto
 import com.ravikisan.platform.compose.data.api.RnApi
 import com.ravikisan.platform.compose.data.session.SessionStore
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
+
+@Serializable
+data class PyqPage(val items: List<MobilePyqItemDto>, val nextCursor: String?)
+
+@Serializable
+data class FormulaPage(val items: List<MobileFormulaItemDto>, val nextCursor: String?)
 
 class ManifestBankRepository @Inject constructor(
     private val api: RnApi,
@@ -18,14 +25,12 @@ class ManifestBankRepository @Inject constructor(
     private val session: SessionStore,
     private val json: Json,
 ) {
+
     sealed class Result<out T> {
         data class Fresh<T>(val value: T) : Result<T>()
         data class Cached<T>(val value: T, val ageMs: Long) : Result<T>()
         data class Unavailable(val message: String) : Result<Nothing>()
     }
-
-    data class PyqPage(val items: List<MobilePyqItemDto>, val nextCursor: String?)
-    data class FormulaPage(val items: List<MobileFormulaItemDto>, val nextCursor: String?)
 
     private fun auth(): String? = session.getAccessToken()?.let { "Bearer $it" }
 

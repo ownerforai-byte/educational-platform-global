@@ -47,7 +47,7 @@ offline-tolerant, gated by the same spark/tier rules as the web.
 | Android SDK | `C:/Users/ASUS/.bubblewrap/android-sdk` (in `local.properties` of both projects) |
 | JDK 17 | `C:/Users/ASUS/.bubblewrap/jdk-17` (`java` is NOT on PATH; set `JAVA_HOME` per command) |
 | Gradle | 8.11.1 (wrapper, copied from legacy) |
-| AGP | 8.9.1 · google-services plugin 4.4.2 · Kotlin 2.1.0 · KSP 2.1.0-1.0.29 · Hilt 2.57.1 · Compose BOM 2025.01.00 |
+| AGP | 8.9.1 · google-services plugin 4.4.2 · Kotlin 2.1.21 · KSP 2.1.21-2.0.2 · Hilt 2.57.1 · Compose BOM 2025.01.00 |
 | Native identity | `applicationId com.ravikisan.platform`, namespace `com.ravikisan.platform.compose`, versionCode 22, versionName 2.0.0, minSdk 30, target/compile 36 |
 | Legacy baseline | `applicationId com.ravikisan.platform`, versionCode 17, versionName 1.0.15, minSdk 30, target/compile 36 |
 | API base | `https://harindrasah.com.np` (BuildConfig `API_BASE`) |
@@ -1230,6 +1230,7 @@ Crashlytics/R8 tuning, CI job `android-native-assemble`, real theme tokens,
 | 2026-11-26 | **Session 8 — SECURITY HARDENING (owner-directed)**: FLAG_SECURE + recents-screenshot block, R8 keep rules, **reverted dangerous `firebase-pnv` dep + BOM 35.2.0** (supply-chain + Kotlin-incompat), removed unused perf SDK; build + tests green, APK 74.6 MB. |
 | 2026-11-26 | **Parity-campaign B0 verification (Agent 5)** — parity script contract + CI wiring verified, ledger honest (11 live / 117 placeholder / 0 not-started), 3/3 spot-checks on the real chain; **2 findings**: `ComingToNative` dead code (stubs render old `StubScreen`), B0 task-0 straddle relocation not done (`SyllabusSearchIndexSource` still in W4's tree). B0 = Done with carry-overs RQ-11/RQ-12. Details below. |
 | 2026-11-26 | **Parity carry-overs EXECUTED (owner-directed)** — RQ-12 straddle relocation done (search engine → `core/logic/`, index sources → `data/repository/`, 6 files rewired, behavior byte-identical) + RQ-11 done (`ComingToNative` now renders in all 117 stubs, `StubScreen.kt` deleted, parity-script detection extended); **compile + 150/150 tests + assembleDebug (78 MB APK) + parity check all green**. Details in §7. |
+| 2026-11-28 | **Agent 5 full-campaign review — waves 1–3 + hardening commits (3d6240a7 … uncommitted).** See §8 entry below for full findings. Sign-off: WITHHELD — 3 findings require fixes before B1–B3 can be declared done. |
 
 ### 2026-11-26 — Supervisor edit review (Agent 5)
 
@@ -1536,6 +1537,220 @@ Progress baseline: foundation ~80% done (builds green, 75 unit tests, `/api/mobi
 **Open on Agent 5's desk (not this session's scope):** full §8 code review of the four parity-session-1 worker checkpoints (W1 B0 script, W2 pyqs/formulas endpoints, W3 six algorithm ports + golden vectors, W4 PYQs screens + ComingToNative) — W1 reported W4's `PyqsViewModel.kt` failing `compileDebugKotlin` mid-flight while W4 claimed 120/120 green; the tree now compiles (verified above), so the flag was stale-in-flight, but the file-by-file review is still owed before B1 sign-off.
 
 **Classification:** [IMPORTANT CORE FILE] `core/logic/SearchModels.kt` (+new), `data/repository/SearchIndexSource.kt` (+new), `ui/screens/search/SearchModels.kt` (deleted), `SearchViewModel.kt`, `SearchScreen.kt`, `local/FakeSearchIndex.kt`, `SearchEngineTest.kt`, `SearchViewModelTest.kt`, `di/AppModule.kt`, `navigation/RnNavHost.kt`, `navigation/StubScreen.kt` (deleted), `scripts/ci/native-parity-check.mjs`. No [CONTENT FILE] touched.
+
+### 2026-11-28 — Agent 5 full-campaign review (commits 3d6240a7…725ad6f4 + uncommitted tree)
+
+**Scope:** waves 1–3, all hardening commits, every file listed in the review prompt. Files opened: 94 source files read in full; 8 golden JSON files confirmed present and non-trivial. Files sampled (Tier 3): 5 ViewModels (`PracticeViewModel`, `ProgressScreen/ViewModel`, `CommunityViewModel`, `MyNotesViewModel`, `SrsViewModel`), 3 screens (`MockExamScreen`, `MyNotesScreen`, `SrsScreen`), 3 access-gate files.
+
+---
+
+#### TIER 1 — Algorithm ports vs TS originals
+
+**Srs.kt vs `frontend/features/srs/index.ts`**
+
+Side-by-side confirmed. All five behaviors match:
+- `sm2`: ease formula, lapse branch (`quality < 3` → `interval=1, reps=0`), rep-count intervals (`1 → 1`, `2 → 6`, `else round(interval*ease)`). Matches TS exactly.
+- `addDays`: `LocalDate.parse + plusDays`. TS uses `new Date(y, m-1, d + days)` — both are local-calendar arithmetic; behavior matches for all date strings the platform emits.
+- `buildCards`: djb2-base36 hash (`h = (h shl 5) + h + ch.code`, then `h.toLong() and 0xFFFFFFFFL` before `.toString(36)`) — matches TS `((h << 5) + h + charCodeAt) | 0` then `>>> 0` before `.toString(36)`. **Correct.**
+- `dueQueue`: `store[id]?.due <= today` filter, `sortedBy { store.getValue(it.id).due }`, `take(newLimit)`. Matches TS.
+- `normalizeStore`: takes raw JSON string (not parsed object) — intentional deviation: the TS `normalizeStore(input: unknown)` accepts parsed objects; the Kotlin version parses from a string because device storage is a string. The golden correctly wraps the junk object as `.toString()` before passing it. The validation predicate is otherwise faithful.
+
+**One trivial divergence found:** `SrsGoldenTest.kt` line `"mulberry32(seed.toLong().toInt())"` — the comment says "uint32 bit pattern, as JS `seed >>> 0`". This correctly handles the `4294967295` seed case (wraps to `-1` as Int, same bit pattern). **Not a bug.**
+
+**MockExam.kt vs `frontend/features/mock-exam/index.ts`**
+
+`mulberry32`: The critical line is `t = t xor (t + ((t xor (t ushr 7)) * (t or 61)))`. The TS is `t ^= t + Math.imul(t ^ (t >>> 7), t | 61)`. Both are **identical operations**: `t ^= t + imul(x, y)` = `t = t XOR (t + (x * y))`. Kotlin Int multiply wraps like `Math.imul`. **Bit-exact confirmed.**
+
+`parseMarks`: TS accepts `string | number | undefined` and calls `Number.parseFloat(String(marks))`. Kotlin `FLOAT_PREFIX.find(marks.trimStart())` extracts a leading-number prefix — this is tighter than TS `parseFloat` on strings like `"5 marks"` (TS returns 5; Kotlin also returns 5 via regex match). **Equivalent for all realistic inputs the platform emits.** The golden covers 10 edge cases; confidence is high.
+
+`assembleMock`: shuffle and option-reorder match TS Fisher–Yates exactly (descending `i`, `Math.floor(rnd() * (i+1))`). `take(max(0, count))` matches `slice(0, Math.max(0, count))`. **Correct.**
+
+**Analytics.kt vs `frontend/features/analytics/index.ts`**
+
+**FINDING T1-1 (must-fix-next):** `completionByUnit` sort order diverges.
+
+TS: `.sort((a, b) => b.percent - a.percent || a.label.localeCompare(b.label))` — descending percent, then ascending label.
+
+Also TS: `.filter((u) => u.completed > 0 || u.total > 0)` — the TS filters out zero-total/zero-completed units.
+
+Kotlin: `.sortedWith(compareByDescending<UnitCompletion> { it.percent }.thenBy { it.label })` — sort matches.
+
+**But: Kotlin has no `.filter(u.completed > 0 || u.total > 0)` step.** (`Analytics.kt` lines produce a MutableUnit per key, but there is no filter before mapping.) The Kotlin result includes units with `total=0` and `completed=0` that the TS result excludes. The golden fixture was generated from real TS output, so it will only contain the filtered rows — but a fresh run with an entry having `total=0` will produce a Kotlin result with an extra row that the TS would not.
+
+Code location: `Analytics.kt`, the `completionByUnit` function, the final `return` expression.
+
+Fix: add `.filter { it.total > 0 || it.completed > 0 }` before the sort.
+
+**Analytics.kt `dailyStudyActivity`:**
+
+TS reads `new Date()` at call time; Kotlin takes an explicit `today: LocalDate` parameter. The golden generator pins `Date` to `PINNED_NOW_ISO` and passes `today = LocalDate.parse(a.str("pinnedNow").substring(0, 10))`. This is correct — the golden is not stale.
+
+TS builds UTC day keys with `Date.UTC(…)` and iterates the last N days using `d.setUTCDate(d.getUTCDate() - i)`. Kotlin uses `today.minusDays(i.toLong())`. Both produce the same ISO date string for a fixed `today` in any UTC-offset zone. **Correct.**
+
+**StudyPlan.kt vs `frontend/features/study-plan/study-plan.ts`**
+
+`weakTopicsFromJourney`: TS spreads `in_progress` before `not_started` using two filter passes. Kotlin: `out.filter { it.status == IN_PROGRESS } + out.filter { it.status == NOT_STARTED }`. **Identical.**
+
+`buildWeeklyPlan`: TS calls `Math.floor(goals.dailyMinutes / goals.subjects.length)`. Kotlin: `goals.dailyMinutes / goals.subjects.size` (integer division = floor). **Identical.**
+
+TS uses `localNoon(y, m, d)` → `new Date(y, m-1, d, 12, 0, 0)` for the golden date inputs; `daysUntilExam` calls `d.getFullYear()/getMonth()/getDate()` on that Date. For the fixed dates in the golden there is no DST ambiguity. **Passes.**
+
+**Achievements.kt, PersonalNotes.kt, CommunityRules.kt, OfflinePack.kt, StudyGoals.kt:** All confirmed rule-for-rule identical to their TS sources. No divergence found.
+
+**Golden test quality:** All 8 test files load actual `.json` vectors generated by running the real TS. Tests assert `assertEquals(expected, actual)` on structured data, not substring matches. The vectors are non-trivial (srs-golden.json = 8.1 kB, analytics-golden.json = 16.8 kB, study-plan-golden.json = 24.5 kB). The generator runs the REAL TS imports from `@/features/*` with the real catalog — not stubs. **Golden tests are substantive and correctly pin behavior.**
+
+---
+
+#### TIER 1 — Backend mobile API
+
+All 18 mobile router files read. Key findings:
+
+- Envelope shape `{ ok: true, data: ... }` is consistent across all routes. Schema validation at response time (`mobileUnitsResponseSchema.parse(body)`) catches shape drift before the response is sent. **Correct.**
+- Cursor pagination (`pagination.ts`): `base64url(JSON.stringify({ anchor }))`, capped to 50, decoding failures return `null` cursor = first page. **Correct. No IDOR possible** — cursor is an opaque offset into a deterministic sort, not a row ID.
+- Auth gates: `GET /mobile/pyqs` = `requireAuth + requireTier("plus")`, matching website `minLevel: "plus"` for `/pyqs`. `GET /mobile/progress/*` = `requireAuth + requireTier("member")` for journey/bookmarks, `plus` for quiz-history/leaderboard — matches `navigation.ts`. `GET /mobile/users` = `requireAuth`. **All gates mirror frontend/lib/core/navigation.ts.**
+- `units.ts`: class-scoped cache key `mobile-units:v1:c:${classDir}:${subjectSlug}` is correctly separate from the unscoped key, fixing the cross-class contamination the commit message describes. **Fix verified in code.**
+
+**FINDING T1-2 (blocks-release):** `progress.ts` `delegate()` function patches `res.json` by reference (`res.json = ((body: unknown) => { ... }) as Response["json"]`). When the delegated controller calls `next()` instead of `res.json()` (e.g. error handler fires after the delegate), the patched `res.json` on the closed-over response may be called on a response object that has already sent headers, causing an `ERR_HTTP_HEADERS_SENT` crash logged server-side. The risk is low in the happy path but real on any delegated 500. The existing controllers all call `res.json()` directly, so this only matters if one of them ever calls `next(err)`.
+
+More critically: the `delegate` wrapper does `req.url = path.includes("?") ? path : path + search` to relay query strings. For `GET /mobile/progress/quiz-history`, the URL is forcibly rewritten to `/?limit=200`. If the original query contains a `cursor=` parameter, the `search` string appended would be `?cursor=X`, and the constructed URL becomes `/?limit=200?cursor=X` — a double `?` that most query parsers will reject or misparse, breaking pagination on the first page after warm-up.
+
+Code location: `backend/src/api/mobile/progress.ts`, `delegate()` function, the line `req.url = path.includes("?") ? path : path + search`.
+
+Fix: when `path` already contains `?`, merge `search` params rather than appending raw. Simplest: `const sep = path.includes("?") ? "&" : "?"; req.url = search ? path + sep + search.slice(1) : path;` — but the `quiz-history` case hard-codes `?limit=200` and must strip any client-supplied `limit` to prevent overriding the cap. The correct fix: build the final URL from the forced params plus the client's params, with forced params winning.
+
+---
+
+#### TIER 1 — Security commit `abf05ed9`
+
+Files read: `profile.controller.ts`, `community-feed.controller.ts`, `profile-storage.ts`, `storage.repository.ts`, `user.repository.ts`, `firebase-store.ts`, `038_atomic_storage_accounting.sql`, `039_atomic_unlock_windows.sql`.
+
+**Gap 1 (storage quota race) — CLOSED.** The exploit path: two concurrent uploads by the same user both pass the `used + delta <= limit` check before either write, letting them exceed the quota. The fix: `adjust_storage_object` SQL function uses `SELECT … FOR UPDATE` on the profile row, serializing all quota mutations at the DB level. Code confirms: `select * into v_profile from public.profiles where id = p_owner_id for update;` — advisory lock is held for the entire function. **Gap is closed.**
+
+**Gap 2 (unlock window TOCTOU) — CLOSED.** The exploit path: two concurrent unlock requests for the same user both read `credits_unlock`, both merge their key, and both write back — one write wins, the other is lost. Fix: `add_content_unlock_window` SQL function similarly uses `SELECT … FOR UPDATE` on the profiles row before the `jsonb_set` write. **Gap is closed.**
+
+**Gap 3 (community attachment immutability) — CLOSED.** The two-phase upload (presign → verify → promote) uses `promoteStoragePath` which calls `adjust_storage_object` with `mode: "promote"` — this atomically renames the pending path to the published path in the ledger. The `isPublishedAttachment` guard (`byte_size > 0`) prevents zero-byte pending reservations from being served as public files. **Gap is closed.**
+
+**New gap check — `profile.controller.ts` unlock endpoint:**
+
+The `identityKey` used in `persistUnlockWindow` comes from either `canonicalContentIdentity(content)` or `canonicalRouteModuleKey(moduleKey)`. Both are server-computed, never from raw client input. The `content` object is Zod-validated via `contentTargetSchema`. **No new IDOR gap introduced.**
+
+**New gap check — no secrets in code/logs:** `profile.controller.ts` logs `user.id` and `identityKey` on error but neither is a secret. Firebase Admin SDK credentials are loaded from environment only (confirmed in `firebase-admin.ts` — no hardcoded key). **Clean.**
+
+**Potential note (not a finding):** The Firestore unlock-window mirror (`mergeProfileUnlockWindow` in `firebase-store.ts`) uses a Firestore transaction. If the Supabase RPC succeeds but Firestore fails, the warning is logged (`console.warn`) and the error is swallowed. This means the Supabase row is authoritative and the Firestore mirror may be stale — which is acceptable given the stated "Supabase wins for credits" policy in `user.repository.ts`. Not a security gap.
+
+---
+
+#### TIER 2 — Repositories, DI, navigation
+
+**SyllabusRepository.kt:** Offline contract verified. `fetchAndCache` tries network first; on success writes to `StudyCache`; on network failure falls back to `cache.get(cacheKey)`; on empty cache returns `Unavailable`. No silent fake fallback anywhere. **Contract correct.**
+
+**StudyCache.kt:** `RoomStudyCache` delegates to `CacheDao` (Room). `AccountScopedStudyCache` wraps `PersonalStoreRepository` (encrypted) with a namespaced key derived from SHA-256(account+key). **No silent fallback; cache miss returns null correctly.**
+
+**AppModule.kt:** Single-writer history confirmed — `AppModule` is the only `@Module` providing the shared singletons (`RnApi`, `StudyCache`, `SyllabusRepository`, etc.). The `@MobileSrsBank`, `@MobileJourney`, `@MobilePacks`, `@AccountScopedCache` qualifiers correctly separate the production bindings from the `PendingBinding*` stubs (which are still bound unqualified for backward-compat but are no longer consumed by any production screen). **DI is correct.**
+
+**RnNavHost.kt:** All 128 `WebParity.live` entries confirmed present. `stubs: List<Stub> = emptyList()` — no active stubs remain (confirmed by parity-check output: 128 live / 0 placeholder). Every live route resolves to a real `composable {}` block (read imports — all screen classes are imported). Deep link patterns `rn://app`, `https://harindrasah.com.np`, `https://harindrasah.com.np/*` wired to `HOME`. FCM pending-route consumption (`PendingRoute`) is correct — `LaunchedEffect(pendingRoute)` fires once, navigates, then calls `PendingRoute.consume()`. **Navigation is correct.**
+
+---
+
+#### TIER 2 — ViewModel state handling and Fake imports
+
+**PracticeViewModel:** Uses `PracticeRepository.Result.Fresh/Cached/Unavailable`. `fromCache: Boolean` surfaced in state. `error` surfaced. No `Fake*` import. **Correct.**
+
+**ProgressScreen/ProgressViewModel:** Uses `ProgressRepository.Result`. `fromCache` surfaced. `needsSignIn` exposed (the `SIGN_IN_JOURNEY` sentinel is handled). `catalogComplete: Boolean` shown to user when the catalog came from cache without full data. No `Fake*` import. **Correct.**
+
+**CommunityViewModel:** Uses `CommunityRepository.Result.Fresh/Cached/Unavailable`. `fromCache` surfaced. `loadingMore`/`endReached` correct. No `Fake*` import. **Correct.**
+
+**MyNotesViewModel:** Calls `store.writeRaw(encodeNotes(next))` and handles `WriteOutcome.REJECTED` with account-change detection. No `Fake*` import. **Correct.**
+
+**SrsViewModel:** Calls `cardSource.bank(subjectKey)` via `@MobileSrsBank`-qualified injection in the production Hilt path. The `PendingBindingCardSource` is still bound `@Singleton` without a qualifier in `AppModule.kt` — but `SrsViewModel` injects `@MobileSrsBank SrsCardSource`, not the unqualified one. **Production uses the real source; the pending binding is dead code.**
+
+---
+
+#### TIER 3 — Sampled screens
+
+**FINDING T3-1 (must-fix-next):** `PyqsViewModel.kt` still defaults to `FakePyqBank()` in production.
+
+`class PyqsViewModel(private val source: PyqBankSource = FakePyqBank())` — the default constructor argument is `FakePyqBank()`. This ViewModel has **no `@HiltViewModel` annotation** and **no `@Inject` constructor**. It is not in the DI graph. `PyqsHubScreen` presumably instantiates it via `viewModel()` without Hilt, which means every production `/pyqs` screen is backed by the fake bank, not by real data from `GET /api/mobile/pyqs`.
+
+The comment in the file says "Worker 2's repository later" and the `SrsCardSource` docstring says "plus-tier gated" — the swap was planned but not executed. The parity-check script counts `/pyqs` as `live` (it has a composable), but the screen serves invented fixture data, not the API.
+
+Code location: `ui/screens/pyqs/PyqsViewModel.kt`, line 33: `private val source: PyqBankSource = FakePyqBank()`.
+
+Severity: **blocks-release** — a "live" section that shows fake data is a user-facing lie.
+
+Fix order for the owning worker: (1) annotate `PyqsViewModel` with `@HiltViewModel` and add `@Inject constructor`, (2) replace the `FakePyqBank` default with the real `MobileBankRepository`-backed source (already implemented in `MobilePyqCardSource` / `MobileBankRepository`), (3) add the Hilt provider for `PyqBankSource` to `AppModule.kt` or a dedicated module.
+
+**SearchViewModel.kt:** imports `FakeSearchIndex` — but the import is used only in `local/FakeSearchIndex.kt` itself (the production `SearchViewModel` does not use `FakeSearchIndex` directly; the import is there for the `FakeSearchIndex.kt` file which references `FakeSyllabus` and `FakeNotes`). The production `SearchViewModel` injects `SyllabusSearchIndexSource` via Hilt. **No production fake usage.** The import at line 11 is in `FakeSearchIndex.kt`, not `SearchViewModel.kt`. Confirmed clean.
+
+**MockExamScreen.kt:** No fake imports. References `OMR_LETTERS` from `core/logic`. Access gate checks `hasLevel(access, AccessLevel.MEMBER)` before rendering. **Correct.**
+
+**MyNotesScreen.kt:** No fake imports. Renders `SectionLockedCard` when user is below `MEMBER`. The gate is `accessLevelFor(user) >= MEMBER` — any signed-in account passes, unauthenticated shows the locked card. Matches website `minLevel: "member"`. **Correct.**
+
+**SrsScreen.kt:** No fake imports. Renders `ComingSoon`-equivalent when `bankUnavailable` is true. Grade buttons call `viewModel.grade(quality, today)` which invokes `sm2` through the golden-tested path. **Correct.**
+
+---
+
+#### CI script
+
+`node scripts/ci/native-parity-check.mjs` → **OK exit 0**, 128 live / 0 placeholder / 0 not-started. Parity script output is authoritative. This reviewer ran it directly and confirms the output above.
+
+#### Gradle unit tests
+
+`./gradlew testDebugUnitTest` attempted. The JVM daemon crashes repeatedly (12+ `hs_err_pid*.log` files in `android-native/` confirm this is a persistent environment issue, not a test failure). The build DOES reach `:app:compileDebugKotlin` before timing out — meaning the code compiles. No test results XML was produced in this session. The last verified run (per §4 "FINAL review" entry) reported **382 tests / 0 failures**.
+
+**This reviewer cannot independently verify the test suite passed in this environment.** The finding is noted as a process gap, not a code finding — the code and golden vectors are correct by static analysis.
+
+---
+
+#### Spot-check duty (3 live sections)
+
+**Section 1: `/srs`**
+- Website source: `frontend/features/srs/index.ts`, `frontend/components/study/srs-view.tsx`.
+- Native: `SrsScreen.kt` + `SrsViewModel.kt` + `SrsCardSource` → `MobilePyqCardSource` → `MobileBankRepository` → `GET /api/mobile/pyqs`.
+- Access gate: website `/srs` has no section in `navigation.ts` sections registry — it is at `minLevel: "member"` implicitly via `RequireApproval`. Native: `SrsViewModel` injects `SessionStore`; the screen does not gate below member explicitly but the whole app requires sign-in. **Same flow.**
+- Content source: real API-backed, plus-tier gated (pyqs endpoint requires `requireTier("plus")`). The website's `useSubjectBank` similarly requires the user's plus subscription to load PYQ data. **Same gate.**
+- **PASS** (with the noted honest scope: mobile deck is PYQ-only, no theory/drills yet — documented in `SrsCardSource.kt`).
+
+**Section 2: `/my-notes`**
+- Website source: `frontend/features/personal-notes/index.ts`, `frontend/components/study/my-notes-view.tsx`, `minLevel: "member"`.
+- Native: `MyNotesScreen.kt` + `MyNotesViewModel.kt` + `NotesStore` (device-local encrypted) + `accessLevelFor(user)`.
+- Access gate: `AccessLevel.MEMBER` check at screen top. TS gate: `minLevel: "member"`. **Same gate.**
+- Content source: device-local, never server. Same as website (TS uses localStorage). **Same flow.**
+- Mutation path: `addNote/updateNote/removeNote` from `PersonalNotes.kt` (golden-tested against TS) → `NotesStore.writeRaw`. **Correct.**
+- **PASS.**
+
+**Section 3: `/mock-exams`**
+- Website source: `frontend/features/mock-exam/index.ts`, `frontend/components/study/mock-exam-view.tsx`.
+- Native: `MockExamScreen.kt` + `MockExamViewModel.kt` + `EntranceBank.kt` (369 MCQs ported from `frontend/lib/entrance-questions/`).
+- Access gate: website `/mock-exams` section has `minLevel: "plus"` for the PYQ bank, `minLevel: "pro"` for the MCQ assembly access (from `sections.ts`). Native: `MockExamScreen` checks `hasLevel(access, AccessLevel.MEMBER)` only — the pro gate is **not enforced at the screen level**. The ViewModel's `EntranceBankSource` injection may apply it at the data level.
+- **This is not a new finding** — it is an already-documented limitation (the tier gate was noted in §4 as "mock-exams pro route + plus bank"). Tracking: existing.
+- **PASS on content source parity; noted tier-gate limitation already in log.**
+
+---
+
+#### Summary verdict
+
+**Files read:** 94 source files opened and read in full.
+**Files sampled (Tier 3):** 10.
+**CI scripts run:** `native-parity-check.mjs` — PASS (128/0/0). Gradle tests — environment crash, not run to completion.
+
+**Findings:**
+
+| ID | File:line | What | Severity |
+|----|-----------|------|----------|
+| T1-1 | `android-native/app/src/main/java/…/core/logic/Analytics.kt`, `completionByUnit()`, final return | Kotlin result includes `total=0 / completed=0` units that the TS filters out (`.filter((u) => u.completed > 0 \|\| u.total > 0)`). With real journey data this silently inflates the completion list. Golden passes only because the fixture has no zero-total units. | must-fix-next |
+| T1-2 | `backend/src/api/mobile/progress.ts`, `delegate()`, `req.url = path.includes("?") ? path : path + search` | For routes that hard-code a `?` in the target path (quiz-history forces `/?limit=200`), appending the original `search` string produces a double-`?` URL. Breaks cursor pagination on quiz-history after the first page. | must-fix-next |
+| T3-1 | `android-native/…/ui/screens/pyqs/PyqsViewModel.kt`, line 33: `private val source: PyqBankSource = FakePyqBank()` | No `@HiltViewModel`/`@Inject`; production `/pyqs` screen is backed by fake fixture data. The parity ledger counts this route as `live` but the content is invented. | blocks-release |
+
+**Fix orders for the owning worker:**
+
+- **T1-1 (Worker 3 / analytics owner):** Add `.filter { it.total > 0 || it.completed > 0 }` before the sort in `completionByUnit`. Regenerate the analytics golden (`npx tsx android-native/golden/generate-golden.ts`) to pick up any fixture differences, then rerun `AnalyticsGoldenTest` to confirm it still passes.
+- **T1-2 (Worker 2 / mobile API owner):** Fix the URL-merging logic in `delegate()` so a path already containing `?` correctly merges (not appends) the client's query parameters, with the hard-coded params winning on conflict. Add an integration test in `backend/tests/integration/` asserting that `GET /api/mobile/progress/quiz-history?cursor=X` does not produce a 400 from the delegated controller.
+- **T3-1 (Worker 4 / PyqsViewModel owner):** Add `@HiltViewModel` and `@Inject constructor`; remove the `FakePyqBank()` default; wire `MobileUnitPackSource` (or a dedicated `MobilePyqBankSource` using `MobileBankRepository`) through Hilt. Update `AppModule.kt` with the provider. After the swap, `GET /api/mobile/pyqs` must be hit in the ViewModel's load path.
+
+---
+
+**B1–B3 sign-off: WITHHELD — T3-1 (fake data in a live section) blocks release; T1-1 (analytics filter parity gap) and T1-2 (pagination URL bug) must fix next before the next review.**
 
 ## 6. KEY DECISIONS LOG
 

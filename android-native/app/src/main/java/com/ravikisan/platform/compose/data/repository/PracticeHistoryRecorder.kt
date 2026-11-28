@@ -9,6 +9,10 @@ import com.ravikisan.platform.compose.ui.screens.practicehistory.local.recordAtt
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -21,13 +25,21 @@ class DefaultPracticeHistoryRecorder @Inject constructor(
     private val progress: ProgressRepository,
     private val session: SessionStore,
 ) : PracticeHistoryRecorder {
+    private val localWriteMutex = Mutex()
+
     override suspend fun record(attempt: PracticeAttempt, questions: List<MobileQuizQuestion>) {
-        runCatching {
-            store.writeRaw(recordAttemptRaw(store.readRaw(), attempt))
+        try {
+            localWriteMutex.withLock {
+                store.writeRaw(recordAttemptRaw(store.readRaw(), attempt))
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            // Local persistence is best-effort; account mirroring may still succeed.
         }
         if (session.getAccessToken().isNullOrBlank()) return
         val label = attempt.subjectLabel.ifBlank { "Practice" }
-        runCatching {
+        try {
             progress.saveQuiz(
                 MobileQuizSaveRequest(
                     title = "$label practice",
@@ -42,6 +54,10 @@ class DefaultPracticeHistoryRecorder @Inject constructor(
                     scorePct = attempt.scorePct,
                 ),
             )
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            // A successful local completion remains visible when the mirror is offline.
         }
     }
 }

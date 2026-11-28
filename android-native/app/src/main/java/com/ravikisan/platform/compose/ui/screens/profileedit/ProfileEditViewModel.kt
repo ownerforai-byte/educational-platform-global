@@ -198,7 +198,7 @@ class ProfileEditViewModel @Inject constructor(
     }
 
     fun uploadImage(kind: ProfileImageKind, uri: Uri?, resolver: ContentResolver) {
-        if (uri == null || _state.value.uploadingKind != null) return
+        if (uri == null || _state.value.uploadingKind != null || _state.value.saving) return
         _state.value = _state.value.copy(uploadingKind = kind, message = null)
         viewModelScope.launch {
             val input = withContext(Dispatchers.IO) {
@@ -231,7 +231,7 @@ class ProfileEditViewModel @Inject constructor(
     }
 
     fun uploadImage(kind: ProfileImageKind, bytes: ByteArray, contentType: String) {
-        if (_state.value.uploadingKind != null) return
+        if (_state.value.uploadingKind != null || _state.value.saving) return
         val message = when {
             bytes.isEmpty() -> "The selected image is empty."
             bytes.size > MAX_IMAGE_BYTES -> "Image size must be under 8 MB."
@@ -254,7 +254,7 @@ class ProfileEditViewModel @Inject constructor(
     }
 
     fun removeImage(kind: ProfileImageKind) {
-        if (_state.value.uploadingKind != null) return
+        if (_state.value.uploadingKind != null || _state.value.saving) return
         _state.value = _state.value.copy(uploadingKind = kind, message = null)
         viewModelScope.launch {
             repository.removeImage(kind).fold(

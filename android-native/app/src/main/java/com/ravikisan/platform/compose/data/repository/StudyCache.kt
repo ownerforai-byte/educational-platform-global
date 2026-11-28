@@ -59,11 +59,15 @@ class AccountScopedStudyCache(
     private val namespacePrefix: String = "mp-",
 ) : StudyCache {
     private suspend fun namespace(key: String): String {
-        val material = "${scope.current()}|$key"
-        val digest = java.security.MessageDigest.getInstance("SHA-256")
-            .digest(material.toByteArray(Charsets.UTF_8))
-        val hex = digest.joinToString("") { "%02x".format(it) }
-        return namespacePrefix + hex.take(48)
+        val account = scope.current()
+        val digest = hash("$account|$key").take(24)
+        return "$namespacePrefix${hash(account).take(16)}-${hash(key.take(PREFIX_TAG_CHARS)).take(12)}-$digest"
+    }
+
+    suspend fun deletePrefix(keyPrefix: String) {
+        val account = scope.current()
+        val prefix = "$namespacePrefix${hash(account).take(16)}-${hash(keyPrefix.take(PREFIX_TAG_CHARS)).take(12)}-"
+        personal.deleteByPrefix(prefix)
     }
 
     override suspend fun get(key: String): CacheEntry? {
@@ -84,5 +88,13 @@ class AccountScopedStudyCache(
 
     override suspend fun delete(key: String) {
         personal.delete(namespace(key))
+    }
+
+    private companion object {
+        const val PREFIX_TAG_CHARS = 24
+
+        fun hash(value: String): String = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(value.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
     }
 }
