@@ -5,10 +5,16 @@ import androidx.lifecycle.viewModelScope
 import com.ravikisan.platform.compose.core.contract.MobileClassDto
 import com.ravikisan.platform.compose.core.contract.MobileNoteItemDto
 import com.ravikisan.platform.compose.core.contract.MobileUnitDto
+import com.ravikisan.platform.compose.core.contract.RavikishanContentFile
+import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.data.repository.SyllabusRepository
+import com.ravikisan.platform.compose.data.session.SessionStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,9 +22,13 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
- * State for the syllabus drill-down (class → subject → units).
- * [fromCache] true = the screen is showing the offline Room cache (airplane
- * mode) — the UI must surface that honestly, not pretend it is fresh.
+ * State for the syllabus drill-down (class → subject → units) and the Theory &
+ * PYQs surface. [fromCache] true = the screen is showing the offline Room cache
+ * (airplane mode) — the UI must surface that honestly, not pretend it is fresh.
+ *
+ * [access] is the viewer's rung (the website gates the class-hub family at plus
+ * and every route behind sign-in); the screen renders the locked/sign-in card
+ * from it exactly like `SparkGate` + `RequireApproval`.
  */
 data class SyllabusUiState(
     val loading: Boolean = false,
@@ -32,42 +42,64 @@ data class SyllabusUiState(
     val notesLoading: Boolean = false,
     val notesError: String? = null,
     val notesFromCache: Boolean = false,
+    val access: StudyAccessLevel = StudyAccessLevel.GUEST,
+    // ── Theory & PYQs surface (website TheorySectionView) ──
+    val theoryBlocks: List<CurriculumTheoryBlock> = emptyList(),
+    val theoryLoading: Boolean = false,
+    val theoryError: String? = null,
+    val theoryFromCache: Boolean = false,
+    val pyqYears: List<CurriculumPyqYear> = emptyList(),
+    val pyqLoading: Boolean = false,
+    val pyqError: String? = null,
+    val pyqFromCache: Boolean = false,
 )
 
 @HiltViewModel
 class SyllabusViewModel @Inject constructor(
     private val repository: SyllabusRepository,
+    private val session: SessionStore,
 ) : ViewModel() {
 
     internal var scope: CoroutineScope = viewModelScope
 
-    constructor(repository: SyllabusRepository, scope: CoroutineScope) : this(repository) {
+    /** JVM-test seam: the 2-arg form keeps existing tests compiling (guest viewer). */
+    constructor(
+        repository: SyllabusRepository,
+        scope: CoroutineScope,
+        session: SessionStore? = null,
+    ) : this(repository, session ?: GuestSessionStore) {
         this.scope = scope
     }
 
     private val _state = MutableStateFlow(SyllabusUiState())
     val state: StateFlow<SyllabusUiState> = _state.asStateFlow()
     private var notesJob: Job? = null
+    private var theoryJob: Job? = null
+
+    init {
+        _state.value = _state.value.copy(access = studyAccessLevelFor(session.getUser()))
+    }
 
     /** Load (or re-load) the class → subject tree. Cold start safe. */
     fun loadTree() {
         if (_state.value.loading) return
+        val access = _state.value.access
         _state.value = _state.value.copy(loading = true, error = null)
         scope.launch {
             when (val result = repository.load()) {
                 is SyllabusRepository.Result.Fresh ->
-                    _state.value = SyllabusUiState(tree = (result.payload as SyllabusRepository.Payload.SyllabusTree).classes)
+                    _state.value = SyllabusUiState(tree = (result.payload as SyllabusRepository.Payload.SyllabusTree).classes, access = access)
                 is SyllabusRepository.Result.Cached -> {
                     val tree = result.payload as SyllabusRepository.Payload.SyllabusTree
-                    _state.value = SyllabusUiState(tree = tree.classes, fromCache = true)
+                    _state.value = SyllabusUiState(tree = tree.classes, fromCache = true, access = access)
                 }
                 is SyllabusRepository.Result.Unavailable ->
-                    _state.value = SyllabusUiState(error = result.message)
+                    _state.value = SyllabusUiState(error = result.message, access = access)
             }
         }
     }
 
-    /** Load the units of one subject (drill-down level 3). */
+    /** Load the units of one subject (drill-down level 3), class-scoped. */
     fun loadUnits(subjectSlug: String, classSlug: String? = null) {
         if (_state.value.unitsLoading) return
         _state.value = _state.value.copy(unitsLoading = true, error = null, units = emptyList())
@@ -108,8 +140,6 @@ class SyllabusViewModel @Inject constructor(
                 when (val result = repository.loadNotes(subject = subjectSlug, cursor = cursor, limit = 100)) {
                     is SyllabusRepository.Result.Unavailable -> {
                         if (collected.isNotEmpty()) {
-                            // The first catalog page is Room-cached. If later cursor pages
-                            // cannot be fetched offline, keep the usable saved prefix honest.
                             _state.value = _state.value.copy(
                                 notes = collected,
                                 notesLoading = false,
@@ -137,8 +167,6 @@ class SyllabusViewModel @Inject constructor(
                             return@launch
                         }
                         collected += page.items
-                        // The repository caches only the first page. Never replay its
-                        // cursor against the same cached page during offline pagination.
                         cursor = null
                     }
                 }
@@ -151,6 +179,127 @@ class SyllabusViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Load the Theory & PYQs surface for one class-track subject — the website's
+     * `getSubjectPyqBank` pipeline:
+     *  - theory blocks: authored banks ([CurriculumContentCatalog.theoryPaths])
+     *    fetched through the content API; when a subject has NONE (every class-12
+     *    subject), the r-export chapter fallback (`/api/mobile/notes?subject=` →
+     *    `/api/r-notes/:id`), exactly the website's class-agnostic fallback.
+     *  - PYQ years: solution-bearing banks ([CurriculumContentCatalog.pyqPaths])
+     *    aggregated newest-first by [buildCurriculumPyqYears].
+     */
+    fun loadTheory(trackSlug: String, subjectSlug: String) {
+        theoryJob?.cancel()
+        _state.value = _state.value.copy(
+            theoryBlocks = emptyList(), theoryLoading = true, theoryError = null, theoryFromCache = false,
+            pyqYears = emptyList(), pyqLoading = true, pyqError = null, pyqFromCache = false,
+        )
+        theoryJob = scope.launch {
+            // ── Theory half ──
+            val theoryPaths = CurriculumContentCatalog.theoryPaths(trackSlug, subjectSlug)
+            if (theoryPaths.isNotEmpty()) {
+                val (banks, fromCache) = fetchContentBanks(theoryPaths)
+                val blocks = banks.mapNotNull { curriculumTheoryBlockOf(it.second) }
+                _state.value = _state.value.copy(
+                    theoryBlocks = blocks,
+                    theoryLoading = false,
+                    theoryFromCache = fromCache,
+                    theoryError = if (blocks.isEmpty() && !fromCache) "Couldn't reach the server" else null,
+                )
+            } else {
+                val (blocks, fromCache) = loadRExportTheoryFallback(subjectSlug)
+                _state.value = _state.value.copy(
+                    theoryBlocks = blocks,
+                    theoryLoading = false,
+                    theoryFromCache = fromCache,
+                )
+            }
+            // ── PYQ half ──
+            val pyqPaths = CurriculumContentCatalog.pyqPaths(trackSlug, subjectSlug)
+            val (banks, fromCache) = fetchContentBanks(pyqPaths)
+            val years = buildCurriculumPyqYears(banks)
+            _state.value = _state.value.copy(
+                pyqYears = years,
+                pyqLoading = false,
+                pyqFromCache = fromCache,
+                pyqError = if (banks.isEmpty() && pyqPaths.isNotEmpty() && !fromCache) "Couldn't reach the server" else null,
+            )
+        }
+    }
+
+    /** Fetch content banks by path with bounded concurrency; offline-tolerant. */
+    private suspend fun fetchContentBanks(paths: List<String>): Pair<List<Pair<String, RavikishanContentFile>>, Boolean> {
+        val out = mutableListOf<Pair<String, RavikishanContentFile>>()
+        var fromCache = false
+        coroutineScope {
+            for (chunk in paths.chunked(CONCURRENCY)) {
+                val results = chunk.map { path -> async { path to repository.loadContentFile(path) } }.awaitAll()
+                for ((path, result) in results) {
+                    val payload = when (result) {
+                        is SyllabusRepository.Result.Fresh -> result.payload as? SyllabusRepository.Payload.ContentFile
+                        is SyllabusRepository.Result.Cached -> {
+                            fromCache = true
+                            result.payload as? SyllabusRepository.Payload.ContentFile
+                        }
+                        is SyllabusRepository.Result.Unavailable -> null
+                    }
+                    if (payload != null) out += path to payload.file
+                }
+            }
+        }
+        return out to fromCache
+    }
+
+    /**
+     * The website's r-export theory fallback (subjects with no authored theory
+     * banks): every chapter-level note for the subject, rendered as a block.
+     * Class-agnostic by design — mirrors `getSubjectPyqBank`'s fallback loop.
+     */
+    private suspend fun loadRExportTheoryFallback(subjectSlug: String): Pair<List<CurriculumTheoryBlock>, Boolean> {
+        val items = mutableListOf<MobileNoteItemDto>()
+        var cursor: String? = null
+        var fromCache = false
+        do {
+            when (val result = repository.loadNotes(subject = subjectSlug, cursor = cursor, limit = 100)) {
+                is SyllabusRepository.Result.Unavailable -> {
+                    if (items.isEmpty()) return emptyList<CurriculumTheoryBlock>() to false
+                    cursor = null
+                }
+                is SyllabusRepository.Result.Fresh -> {
+                    val page = result.payload as? SyllabusRepository.Payload.NoteCatalog
+                    if (page == null) { cursor = null } else { items += page.items; cursor = page.nextCursor }
+                }
+                is SyllabusRepository.Result.Cached -> {
+                    fromCache = true
+                    val page = result.payload as? SyllabusRepository.Payload.NoteCatalog
+                    if (page != null) items += page.items
+                    cursor = null
+                }
+            }
+        } while (cursor != null)
+        val blocks = mutableListOf<CurriculumTheoryBlock>()
+        coroutineScope {
+            for (chunk in items.chunked(CONCURRENCY)) {
+                val results = chunk.map { item -> async { repository.loadNoteContent(item.id) } }.awaitAll()
+                for (result in results) {
+                    val note = when (result) {
+                        is SyllabusRepository.Result.Fresh -> (result.payload as? SyllabusRepository.Payload.NoteContent)?.note
+                        is SyllabusRepository.Result.Cached -> {
+                            fromCache = true
+                            (result.payload as? SyllabusRepository.Payload.NoteContent)?.note
+                        }
+                        is SyllabusRepository.Result.Unavailable -> null
+                    }
+                    if (note != null && note.notes.isNotEmpty()) {
+                        blocks += CurriculumTheoryBlock(title = note.title, notes = note.notes)
+                    }
+                }
+            }
+        }
+        return blocks to fromCache
+    }
+
     /** Leaving a curriculum level clears its transient lists. */
     fun closeUnits() {
         _state.value = _state.value.copy(units = emptyList(), unitsFromCache = false, error = null)
@@ -161,7 +310,30 @@ class SyllabusViewModel @Inject constructor(
         _state.value = _state.value.copy(notes = emptyList(), notesLoading = false, notesError = null, notesFromCache = false)
     }
 
+    fun closeTheory() {
+        theoryJob?.cancel()
+        _state.value = _state.value.copy(
+            theoryBlocks = emptyList(), theoryLoading = false, theoryError = null, theoryFromCache = false,
+            pyqYears = emptyList(), pyqLoading = false, pyqError = null, pyqFromCache = false,
+        )
+    }
+
     fun dismissError() {
         _state.value = _state.value.copy(error = null)
     }
+
+    private companion object {
+        /** Bounded parallel fetch window (small CDN-cached files). */
+        const val CONCURRENCY = 6
+    }
+}
+
+/** No-op session for the JVM-test seam (a signed-out/guest viewer). */
+private object GuestSessionStore : SessionStore {
+    override fun getAccessToken(): String? = null
+    override fun setAccessToken(token: String) {}
+    override fun getUser(): UserDto? = null
+    override fun setUser(user: UserDto) {}
+    override val isSignedIn: Boolean = false
+    override fun clear() {}
 }

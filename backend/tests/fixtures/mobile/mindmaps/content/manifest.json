@@ -1,0 +1,61 @@
+[
+  {
+    "path": "notes/concepts/class-11/physics/heat-and-temperature/01-intro.json",
+    "data": { "title": "Intro note", "notes": ["paragraph"] }
+  },
+  {
+    "path": "visuals/mindmaps/class-11/physics/heat-and-temperature/_unit-heat-and-temperature.json",
+    "data": {
+      "title": "Heat and Temperature",
+      "unitSlug": "heat-and-temperature",
+      "topicSlug": "",
+      "source": "generated",
+      "root": {
+        "id": "unit-heat",
+        "label": "Heat and Temperature",
+        "children": [
+          { "id": "b1", "label": "Temperature", "children": [{ "id": "b1a", "label": "Thermometers" }] },
+          { "id": "b2", "label": "Heat Transfer" }
+        ]
+      }
+    }
+  },
+  {
+    "path": "visuals/mindmaps/class-11/physics/heat-and-temperature/01-temperature-and-heat.json",
+    "data": {
+      "title": "Temperature and Heat",
+      "unitSlug": "heat-and-temperature",
+      "topicSlug": "temperature-and-heat",
+      "source": "generated",
+      "root": {
+        "id": "topic-temp",
+        "label": "Temperature and Heat",
+        "children": [{ "id": "t1", "label": "Zeroth Law" }]
+      }
+    }
+  },
+  {
+    "path": "visuals/mindmaps/class-11/physics/kinematics/_unit-kinematics.json",
+    "data": {
+      "title": "Kinematics",
+      "unitSlug": "kinematics",
+      "topicSlug": "",
+      "source": "generated",
+      "root": { "id": "unit-kin", "label": "Kinematics", "children": [{ "id": "k1", "label": "Motion" }] }
+    }
+  },
+  {
+    "path": "visuals/mindmaps/class-12/chemistry/atomic-structure/_unit-atomic-structure.json",
+    "data": {
+      "title": "Atomic Structure",
+      "unitSlug": "atomic-structure",
+      "topicSlug": "",
+      "source": "imported",
+      "root": { "id": "unit-atom", "label": "Atomic Structure", "children": [{ "id": "a1", "label": "Bohr Model" }] }
+    }
+  },
+  {
+    "path": "visuals/mindmaps/class-11/biology/no-root/_unit-no-root.json",
+    "data": { "title": "No Root Map", "unitSlug": "no-root", "source": "generated", "notes": ["- outline only"] }
+  }
+]

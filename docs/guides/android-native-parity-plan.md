@@ -49,7 +49,7 @@ Same block as migration plan §0.1, with one extra line workers must include:
 | **4** | `android-native/**/ui/screens/**`, `ui/components/**`, per-feature `local/` fakes | Repos/contracts (Worker 3), endpoints (Worker 2) |
 | **5** | `android-native-STATUS.md` (§4/§5/§7), `android-native-integration-queue.md`, plan **wording only** | Any worker's Kotlin/TS feature code |
 
-Shared, unchanged rules: no edits to `android-twa/android/**`, no breaking `/api/*` changes, no secrets in git, dev id stays `com.ravikisan.platform.compose` until promotion.
+Shared, unchanged rules: no edits to `android-twa/android/**`, no breaking `/api/*` changes, no secrets in git. The native source currently uses production applicationId `com.ravikisan.platform`; side-by-side installation and promotion remain owner-gated.
 
 **Single-writer rule for shared files (prevents mix-ups):** a few files sit on every worker's path. Each has **exactly one writer**; everyone else changes them only through an INTEGRATION REQUEST → Agent 5 → queue → the owning worker:
 

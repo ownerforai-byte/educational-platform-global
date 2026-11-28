@@ -53,6 +53,10 @@ Canonical homes after the restructure. Many `@/lib/*` and `@/components/*` paths
 | Workspace deploy | `docs/runbooks/deploy-workspaces.md` | — |
 | Optional Docker | `infra/docker/` | — |
 | Backend tests | `backend/tests/{unit,integration}/` + `fixtures/` | — |
+| Native Android app | `android-native/app/src/main/java/com/ravikisan/platform/compose/` | Standalone Kotlin + Compose app; legacy TWA stays separate |
+| Native navigation + parity ledger | `android-native/app/src/main/java/com/ravikisan/platform/compose/navigation/RnNavHost.kt`, `scripts/ci/native-parity-check.mjs` | `WebParity.live` / `stubs` / `exceptions`; run the parity script after route changes |
+| Native mobile API | `backend/src/api/mobile/index.ts` | Additive `/api/mobile/*` routers; delegate user data to existing website controllers |
+| Native parity guides | `docs/guides/android-native-parity-waves.md`, `docs/guides/android-native-STATUS.md` | Wave membership, verification log, release gates and current native environment |
 
 ## 3. The Isolated Main Files (The Essential Few)
 

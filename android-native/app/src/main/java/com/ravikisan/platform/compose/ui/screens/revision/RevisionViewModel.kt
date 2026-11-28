@@ -87,8 +87,14 @@ class RevisionViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Website rule: `SYLLABUS.find(c => c.slug === classSlug)?.subjects.find(
+     * sub => sub.slug === subjectSlug)` — the unit count is CLASS-SCOPED, so
+     * `class-12-notes/mathematics` never borrows its class-11 sibling's units.
+     * Failure leaves the count null (the website omits the line on no match).
+     */
     private suspend fun unitCount(subject: GoalSubject): Int? =
-        when (val result = syllabus.loadUnits(subject.subjectSlug)) {
+        when (val result = syllabus.loadUnits(subject.subjectSlug, subject.classSlug)) {
             is SyllabusRepository.Result.Fresh ->
                 (result.payload as? SyllabusRepository.Payload.Units)?.units?.size
             is SyllabusRepository.Result.Cached ->

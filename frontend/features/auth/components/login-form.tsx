@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Mail, Lock, Eye, EyeOff, Clock3 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { AuthField } from "./auth-field";
+import { AuthFeedback } from "./auth-feedback";
+import { AuthSubmitButton } from "./auth-submit-button";
 import { loginAction } from "../actions";
 import { FirebaseMfaRequiredError } from "@/lib/firebase/client-auth";
 import { loginWithFirebaseIdToken } from "@/lib/api/auth";
@@ -148,12 +149,13 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} className="space-y-5" aria-busy={loading}>
       <AuthField
         id="email"
+        name="email"
         label="Email Address"
-        placeholder="Verner"
-        activePlaceholder="Verner"
+        placeholder="you@example.com"
+        activePlaceholder="you@example.com"
         type="email"
         value={email}
         onChange={setEmail}
@@ -164,9 +166,10 @@ export function LoginForm() {
 
       <AuthField
         id="password"
+        name="password"
         label="Password"
-        placeholder="Verner"
-        activePlaceholder="Verner"
+        placeholder="Enter your password"
+        activePlaceholder="Enter your password"
         type={showPassword ? "text" : "password"}
         value={password}
         onChange={setPassword}
@@ -175,7 +178,7 @@ export function LoginForm() {
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="shrink-0 text-muted-foreground transition-colors hover:text-foreground"
+            className="-mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2223D]"
             aria-label={showPassword ? "Hide password" : "Show password"}
           >
             {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
@@ -188,41 +191,33 @@ export function LoginForm() {
       <div className="flex justify-end">
         <Link
           href="/forgot-password"
-          className="text-sm font-bold text-[#D2223D] transition-colors hover:underline"
+          transitionTypes={["auth-forward"]}
+          className="rounded text-sm font-bold text-[#D2223D] underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2223D]"
         >
           Forgot Password?
         </Link>
       </div>
 
-      {error && (
-        <div className="rounded-xl border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-xs font-medium text-destructive">
-          <p>{error}</p>
-          {errorDetail ? (
-            <p className="mt-1.5 font-mono text-[10px] font-normal text-destructive/80">{errorDetail}</p>
-          ) : null}
-        </div>
-      )}
+      <AuthFeedback message={error} details={errorDetail} />
 
       {mfaResolver ? (
-        <MfaSmsPanel
-          resolver={mfaResolver}
-          disabled={loading}
-          onCancel={() => setMfaResolver(null)}
-          onIdToken={handleMfaIdToken}
-          onError={(msg, detail) => {
-            setError(msg);
-            setErrorDetail(detail ?? null);
-          }}
-        />
+        <div className="animate-pop-in">
+          <MfaSmsPanel
+            resolver={mfaResolver}
+            disabled={loading}
+            onCancel={() => setMfaResolver(null)}
+            onIdToken={handleMfaIdToken}
+            onError={(msg, detail) => {
+              setError(msg);
+              setErrorDetail(detail ?? null);
+            }}
+          />
+        </div>
       ) : null}
 
-      <Button
-        type="submit"
-        className="h-[52px] w-full rounded-full bg-[#D2223D] text-[15px] font-bold text-white shadow-lg shadow-[#D2223D]/20 hover:bg-[#B81C33]"
-        disabled={loading}
-      >
-        {loading ? "Signing in…" : "Sign In"}
-      </Button>
+      <AuthSubmitButton loading={loading} loadingText="Signing in…">
+        Sign In
+      </AuthSubmitButton>
 
       <div className="flex items-center gap-3 pt-1">
         <div className="h-px flex-1 bg-border/80" />
@@ -243,7 +238,8 @@ export function LoginForm() {
         Don&apos;t have an account?{" "}
         <Link
           href="/signup"
-          className="font-bold text-[#D2223D] transition-colors hover:underline"
+          transitionTypes={["auth-forward"]}
+          className="rounded font-bold text-[#D2223D] underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2223D]"
         >
           Sign Up
         </Link>

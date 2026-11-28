@@ -10,6 +10,7 @@ import com.ravikisan.platform.compose.core.contract.MobileUnitsData
 import com.ravikisan.platform.compose.core.contract.MobileUnitsResponse
 import com.ravikisan.platform.compose.core.contract.MobileUnitDto
 import com.ravikisan.platform.compose.core.contract.RNoteResponse
+import com.ravikisan.platform.compose.core.contract.RavikishanContentFile
 import com.ravikisan.platform.compose.data.api.RnApi
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -56,6 +57,14 @@ class SyllabusRepository(
         ) : Payload()
 
         data class NoteContent(val note: com.ravikisan.platform.compose.core.contract.RNoteItemDto) : Payload()
+
+        /**
+         * One classified content file (theory block bank or PYQ bank) fetched
+         * through the website's own content API `GET /api/ravikishan-notes?path=`.
+         * The body is the RAW file (no `{ ok, data }` wrapper); [path] is the
+         * content-relative key it was fetched by (the cache key discriminator).
+         */
+        data class ContentFile(val file: RavikishanContentFile, val path: String) : Payload()
     }
 
     // ── Syllabus tree ──────────────────────────────────────────────────────
@@ -173,6 +182,28 @@ class SyllabusRepository(
         notFoundMessage = "Note not found",
     )
 
+    // ── Classified content file (theory blocks / PYQ banks with solutions) ───
+    //
+    // ADDITIVE (Wave 1 curriculum family): the website's Theory & PYQs page reads
+    // authored theory banks and solution-bearing PYQ banks from the classified
+    // content index. No /api/mobile endpoint serves those payloads whole, but the
+    // website's OWN per-file content API `GET /api/ravikishan-notes?path=` does
+    // (RnApi.ravikishanContent). This loads one file by its content-relative key
+    // with the same offline-tolerance contract as the rest of the repository.
+
+    suspend fun loadContentFile(path: String): Result = fetchAndCache(
+        cacheKey = "ravikishan-content:v1:$path",
+        fetch = { api.ravikishanContent(path) },
+        extract = { file -> Payload.ContentFile(file, path) },
+        encode = { payload ->
+            json.encodeToString(RavikishanContentFile.serializer(), payload.file)
+        },
+        decodeCache = { raw ->
+            Payload.ContentFile(json.decodeFromString<RavikishanContentFile>(raw), path)
+        },
+        notFoundMessage = "Content not found",
+    )
+
     // ── Generic fetch → cache → fallback engine ───────────────────────────
 
     private suspend fun <T, P : Payload> fetchAndCache(
@@ -238,6 +269,10 @@ class SyllabusRepository(
                 ?.let { Payload.NoteCatalog(it.items, it.nextCursor, cacheKey) }
         cacheKey.startsWith("r-note:v1:") ->
             json.decodeFromString<RNoteResponse>(raw).data?.let { Payload.NoteContent(it) }
+        cacheKey.startsWith("ravikishan-content:v1:") -> {
+            val path = cacheKey.removePrefix("ravikishan-content:v1:")
+            Payload.ContentFile(json.decodeFromString<RavikishanContentFile>(raw), path)
+        }
         else -> null
     }
 

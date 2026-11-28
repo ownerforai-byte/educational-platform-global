@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { apiFetch, setStoredToken } from "@/lib/api-client";
 import { publicUrl } from "@/lib/site-url";
 import { firebaseGoogleSignIn, isFirebaseAuthEnabled } from "@/lib/firebase/client-auth";
@@ -122,7 +123,7 @@ export function SocialAuthButtons({
       }
 
       if (!idToken) {
-        // Fallback to canonical redirect round-trip on the firebaseapp.com handler
+        // Fallback to the canonical redirect round-trip through the app callback.
         window.location.assign(publicUrl("/auth/callback?firebase_start=1"));
         redirected = true;
         return;
@@ -183,21 +184,27 @@ export function SocialAuthButtons({
   const actionText = mode === "signup" ? "Sign up" : "Continue";
 
   return (
-    <div className="flex items-center justify-center gap-4">
-      <button
-        type="button"
-        aria-label={`${actionText} with Google`}
-        title={`${actionText} with Google`}
-        className="flex h-14 w-14 items-center justify-center rounded-full border border-border bg-background shadow-sm transition-all hover:bg-muted/60 active:scale-95 disabled:opacity-60"
-        onClick={handleGoogleSignIn}
-        disabled={disabled || socialLoading}
-      >
-        {socialLoading ? (
-          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
-        ) : (
-          <GoogleIcon className="h-6 w-6" />
-        )}
-      </button>
-    </div>
+    <Button
+      type="button"
+      variant="outline"
+      aria-label={`${actionText} with Google`}
+      title={`${actionText} with Google`}
+      aria-busy={socialLoading}
+      className="auth-social-button group h-[52px] w-full rounded-full border-border bg-background text-sm font-bold shadow-sm hover:bg-muted/50"
+      onClick={handleGoogleSignIn}
+      disabled={disabled || socialLoading}
+    >
+      {socialLoading ? (
+        <>
+          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" aria-hidden="true" />
+          <span className="auth-submit-label">Connecting securely…</span>
+        </>
+      ) : (
+        <>
+          <GoogleIcon className="h-5 w-5" />
+          <span className="auth-submit-label">{actionText} with Google</span>
+        </>
+      )}
+    </Button>
   );
 }

@@ -57,6 +57,17 @@ Response: { "items": [...], "nextCursor": "<opaque>" | null }
 | `GET /api/mobile/practice` | `content/practice/exams/*.json` (same as `/api/tests`) | cursor, anchor = list index |
 | `GET /api/mobile/community?category=` | `community_feed_posts` (public only) | keyset cursor on `created_at` DESC |
 
+### Wave 3 additive families
+
+| Endpoint | Data source | Contract |
+|---|---|---|
+| `GET /api/mobile/progress/*` | Existing progress, quiz-history, bookmark and leaderboard controllers | [`mobile-progress.md`](mobile-progress.md) |
+| `GET /api/mobile/mindmaps` + `/file` | Pre-built `visuals/mindmaps/**` manifest trees | [`mobile-mindmaps.md`](mobile-mindmaps.md) |
+| `GET /api/mobile/credits` | Existing profile + credit-transaction reads | [`mobile-account-examhub.md`](mobile-account-examhub.md) |
+| `GET /api/mobile/users?q=` | Existing profile search | [`mobile-account-examhub.md`](mobile-account-examhub.md) |
+| `GET /api/mobile/corpus/:catalog` | Versioned corpus JSON already mirrored for the website | Tier map pinned by `mobile-corpus.test.ts` |
+| `GET /api/lessons` + `GET /api/lessons/:slug` | Existing website lesson routes | Reused unchanged by the native reader |
+
 ### Bootstrap
 
 | Need | Route | Notes |

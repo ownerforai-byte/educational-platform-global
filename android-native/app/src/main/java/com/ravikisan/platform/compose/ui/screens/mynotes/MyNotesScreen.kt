@@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -42,8 +41,6 @@ import com.ravikisan.platform.compose.core.logic.GoalSubject
 import com.ravikisan.platform.compose.core.logic.MAX_NOTE_BODY
 import com.ravikisan.platform.compose.core.logic.MAX_NOTE_QUOTE
 import com.ravikisan.platform.compose.core.logic.PersonalNote
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 /**
  * /my-notes — the student's own notes and annotations (`MyNotesView`, parity
@@ -54,8 +51,20 @@ import java.util.Locale
 @Composable
 fun MyNotesScreen(
     viewModel: MyNotesViewModel = hiltViewModel(),
+    onGoHome: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsState()
+
+    // Website SparkGate route mode: /my-notes opens at member (navigation.ts).
+    if (!hasLevel(state.access, AccessLevel.MEMBER)) {
+        SectionLockedCard(
+            title = "My Notes",
+            minTierLabel = AccessLevel.MEMBER.label,
+            description = "Your own notes and annotations, kept apart from the curriculum. Opens at Member.",
+            onGoHome = onGoHome,
+        )
+        return
+    }
 
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -208,7 +217,7 @@ private fun SubjectFilter(
         "All subjects"
     } else {
         catalog.firstOrNull { it.key == selected }
-            ?.let { it.subjectName } ?: selected
+            ?.let { "${it.subjectName} (${it.className})" } ?: selected
     }
     Column {
         OutlinedButton(onClick = { expanded = true }) { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
@@ -259,8 +268,6 @@ private fun SubjectPicker(
     }
 }
 
-private val editedOn = DateTimeFormatter.ofPattern("yyyy-MM-dd", Locale.ENGLISH)
-
 @Composable
 private fun NoteCard(
     note: PersonalNote,
@@ -287,10 +294,11 @@ private fun NoteCard(
             if (note.body.isNotEmpty()) {
                 Text(note.body, style = MaterialTheme.typography.bodySmall)
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                IconButton(onClick = onEdit) {
-                    Icon(Icons.Filled.Edit, contentDescription = "Edit ${note.title}")
-                }
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                OutlinedButton(onClick = onEdit) { Text("Edit") }
                 IconButton(onClick = onDelete) {
                     Icon(
                         Icons.Filled.Delete,
@@ -303,8 +311,5 @@ private fun NoteCard(
     }
 }
 
-private fun editedLabel(updatedAt: String): String = try {
-    java.time.Instant.parse(updatedAt).atZone(java.time.ZoneId.systemDefault()).toLocalDate().format(editedOn)
-} catch (_: Exception) {
-    updatedAt.take(10)
-}
+/** Website `n.updatedAt.slice(0, 10)` — the raw ISO date prefix, no TZ shift. */
+private fun editedLabel(updatedAt: String): String = updatedAt.take(10)

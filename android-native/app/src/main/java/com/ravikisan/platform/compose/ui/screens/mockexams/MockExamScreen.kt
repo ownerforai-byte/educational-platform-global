@@ -39,6 +39,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.ravikisan.platform.compose.core.logic.OMR_LETTERS
+import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
+import com.ravikisan.platform.compose.ui.screens.mynotes.SectionLockedCard
+import com.ravikisan.platform.compose.ui.screens.mynotes.hasLevel
 import kotlinx.coroutines.delay
 
 /**
@@ -50,10 +53,22 @@ import kotlinx.coroutines.delay
 @Composable
 fun MockExamScreen(
     onOpenPyqs: () -> Unit = {},
+    onGoHome: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: MockExamViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+
+    // Website SparkGate route mode: /mock-exams opens at pro (sections.ts).
+    if (!hasLevel(state.access, AccessLevel.PRO)) {
+        SectionLockedCard(
+            title = "Mock Exams",
+            minTierLabel = AccessLevel.PRO.label,
+            description = "Timed mock papers with an OMR sheet, auto scoring and answer key. Opens at Pro.",
+            onGoHome = onGoHome,
+        )
+        return
+    }
 
     LaunchedEffect(Unit) { viewModel.init() }
 
@@ -98,7 +113,8 @@ fun MockExamScreen(
                 )
                 Button(
                     onClick = { viewModel.start() },
-                    enabled = !state.loading && !state.empty && state.canStart,
+                    enabled = !state.loading && !state.empty && state.canStart &&
+                        !state.bankGate && state.bankError == null,
                 ) {
                     Text(if (state.paper != null) "New paper" else "Start mock")
                 }
@@ -109,6 +125,43 @@ fun MockExamScreen(
             item {
                 Text(
                     "Access session ended. Upgrade your plan to continue.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+
+        // Server plus-gate (401/403) — the website's SparkGate inline label.
+        if (state.bankGate) {
+            item {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                ) {
+                    Text(
+                        "Available to Plus and above",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(16.dp),
+                    )
+                }
+            }
+        }
+
+        state.bankError?.let { message ->
+            item {
+                Column {
+                    Text(message, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                    TextButton(onClick = viewModel::retryBank) { Text("Retry") }
+                }
+            }
+        }
+
+        if (state.bankFromCache) {
+            item {
+                Text(
+                    "Offline — showing saved question bank",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -128,11 +181,17 @@ fun MockExamScreen(
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
+                            "Notes — Under Progress",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Text(
                             "No entrance MCQs or past questions are indexed for this subject yet.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        TextButton(onClick = onOpenPyqs) { Text("PYQ bank") }
+                        TextButton(onClick = onOpenPyqs) { Text("← PYQ bank") }
                     }
                 }
             }
@@ -380,9 +439,15 @@ private fun WrittenRow(
                         modifier = Modifier.padding(12.dp),
                     )
                 }
+                // Local text keeps intermediate input ("4.") typeable; the VM
+                // marks follow the website's Number(value) rule ("" → 0).
+                var text by remember { mutableStateOf(entered?.let { trimNumber(it) } ?: "") }
                 OutlinedTextField(
-                    value = entered?.let { trimNumber(it) } ?: "",
-                    onValueChange = { raw -> raw.toDoubleOrNull()?.let(onMarks) },
+                    value = text,
+                    onValueChange = { raw ->
+                        text = raw
+                        if (raw.isBlank()) onMarks(0.0) else raw.toDoubleOrNull()?.let(onMarks)
+                    },
                     label = { Text("Your marks (0-${trimNumber(marks)})") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),

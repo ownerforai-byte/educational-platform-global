@@ -69,6 +69,21 @@ Request body:
 | POST | `/api/bookmarks` | Yes | Add bookmark |
 | DELETE | `/api/bookmarks/:id` | Yes | Remove bookmark |
 
+## Native mobile contracts
+
+| Contract | Scope |
+|---|---|
+| [`mobile-syllabus-notes.md`](mobile-syllabus-notes.md) | Syllabus, notes, feeds, pagination and bootstrap reuse map |
+| [`mobile-pyqs-formulas.md`](mobile-pyqs-formulas.md) | Plus-gated PYQ and formula corpus catalogs/files |
+| [`mobile-progress.md`](mobile-progress.md) | Progress, quiz history, bookmarks, leaderboard and XP trend |
+| [`mobile-mindmaps.md`](mobile-mindmaps.md) | Plus-gated pre-built mind-map catalog/files |
+| [`mobile-account-examhub.md`](mobile-account-examhub.md) | Credits, student search, profile text/avatar/cover reuse and exam-hub aggregation |
+| [`mobile-openapi.yaml`](mobile-openapi.yaml) | Additive `/api/mobile/*` HTTP surface |
+
+Wave 3 corpus and lesson reads are mounted at `GET /api/mobile/corpus/:catalog`
+and reuse `GET /api/lessons` / `GET /api/lessons/:slug`; their tier map is pinned
+by `backend/tests/integration/mobile-corpus.test.ts`.
+
 ## Config
 
 | Method | Path | Auth | Description |

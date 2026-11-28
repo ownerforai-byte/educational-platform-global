@@ -1,0 +1,191 @@
+package com.ravikisan.platform.compose.ui.screens.mindmap
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.ravikisan.platform.compose.core.contract.MindmapNodeDto
+import com.ravikisan.platform.compose.core.contract.MobileMindmapItemDto
+import com.ravikisan.platform.compose.data.repository.ClusterEMindmapRepository
+import com.ravikisan.platform.compose.data.session.SessionStore
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+/**
+ * /mindmap — Visual Mindmaps hub + canvas (Wave 3 cluster E). Mirrors
+ * app/(app)/mindmap/page.tsx: subject selector → unit picker → interactive tree.
+ *
+ * The tree is PRE-BUILT (from `GET /api/mobile/mindmaps/file`); this ViewModel
+ * only groups the thin catalog and drives the client-side assembly
+ * ([MindmapLayout]: fold/unfold, pan/zoom, fit, branch isolation). NO tree
+ * builder is ported. Documented adaptation: the hub lists units that carry a
+ * pre-built map (the thin catalog), not every syllabus unit — the website's
+ * on-demand syllabus builder is deliberately out of scope.
+ */
+data class MindmapSubject(val slug: String, val name: String, val emoji: String, val color: Long, val tag: String)
+
+data class MindmapUnit(val id: String, val title: String, val path: String)
+
+data class MindmapUiState(
+    val loading: Boolean = true,
+    val signedIn: Boolean = false,
+    val error: String? = null,
+    val activeSubject: String = "physics",
+    val units: List<MindmapUnit> = emptyList(),
+    val activeUnitId: String? = null,
+    val unitSearch: String = "",
+    val catalogLoading: Boolean = false,
+    val mapLoading: Boolean = false,
+    val tree: MindmapLayout.LayoutNode? = null,
+    val mapTitle: String = "",
+    val mapSource: String = "generated",
+    val expandDepth: Int = 1,
+    val scale: Double = 1.0,
+    val offsetX: Double = 0.0,
+    val offsetY: Double = 0.0,
+    val nodeCount: Int = 0,
+    val isolatedBranch: Int? = null,
+) {
+    val filteredUnits: List<MindmapUnit>
+        get() = if (unitSearch.isBlank()) units
+        else units.filter { it.title.contains(unitSearch.trim(), ignoreCase = true) }
+}
+
+@HiltViewModel
+class MindmapViewModel @Inject constructor(
+    private val repository: ClusterEMindmapRepository,
+    private val session: SessionStore,
+) : ViewModel() {
+
+    private val _state = MutableStateFlow(MindmapUiState())
+    val state: StateFlow<MindmapUiState> = _state.asStateFlow()
+
+    private var rawRoot: MindmapNodeDto? = null
+
+    init {
+        val signedIn = session.isSignedIn
+        _state.value = _state.value.copy(signedIn = signedIn, loading = false)
+        if (signedIn) selectSubject("physics")
+        else _state.value = _state.value.copy(error = "Sign in to explore visual mindmaps.")
+    }
+
+    fun selectSubject(slug: String) {
+        if (!session.isSignedIn) return
+        _state.value = _state.value.copy(
+            activeSubject = slug, units = emptyList(), activeUnitId = null,
+            unitSearch = "", catalogLoading = true, tree = null, error = null,
+        )
+        viewModelScope.launch {
+            repository.loadCatalog(subject = slug).fold(
+                onSuccess = { page ->
+                    val units = groupUnits(page.items)
+                    _state.value = _state.value.copy(catalogLoading = false, units = units)
+                    units.firstOrNull()?.let { selectUnit(it.id) }
+                },
+                onFailure = { e ->
+                    _state.value = _state.value.copy(catalogLoading = false, error = e.message ?: "Could not load mindmaps")
+                },
+            )
+        }
+    }
+
+    fun selectUnit(unitId: String) {
+        val unit = _state.value.units.firstOrNull { it.id == unitId } ?: return
+        _state.value = _state.value.copy(activeUnitId = unitId, mapLoading = true, error = null)
+        viewModelScope.launch {
+            repository.loadMap(unit.path).fold(
+                onSuccess = { map ->
+                    rawRoot = map.root
+                    val tree = MindmapLayout.build(map.root, _state.value.expandDepth)
+                    _state.value = _state.value.copy(
+                        mapLoading = false, tree = tree, mapTitle = map.title.ifBlank { unit.title },
+                        mapSource = map.source, nodeCount = MindmapLayout.countVisible(tree),
+                        isolatedBranch = null, scale = 1.0, offsetX = 0.0, offsetY = 0.0,
+                    )
+                },
+                onFailure = { e ->
+                    _state.value = _state.value.copy(mapLoading = false, error = e.message ?: "Could not load this mindmap")
+                },
+            )
+        }
+    }
+
+    fun onUnitSearch(value: String) {
+        _state.value = _state.value.copy(unitSearch = value)
+    }
+
+    fun toggleNode(id: String) {
+        val tree = _state.value.tree ?: return
+        if (MindmapLayout.toggleCollapsed(tree, id)) {
+            MindmapLayout.relayout(tree)
+            _state.value = _state.value.copy(tree = tree, nodeCount = MindmapLayout.countVisible(tree))
+        }
+    }
+
+    fun setExpandDepth(depth: Int) {
+        val root = rawRoot ?: return
+        val tree = MindmapLayout.build(root, depth)
+        _state.value = _state.value.copy(expandDepth = depth, tree = tree, nodeCount = MindmapLayout.countVisible(tree))
+    }
+
+    fun foldAll() = setExpandDepth(1)
+    fun unfoldAll() = setExpandDepth(Int.MAX_VALUE)
+
+    fun isolateBranch(branch: Int?) {
+        _state.value = _state.value.copy(isolatedBranch = if (_state.value.isolatedBranch == branch) null else branch)
+    }
+
+    fun zoomIn() { _state.value = _state.value.copy(scale = MindmapLayout.zoomIn(_state.value.scale)) }
+    fun zoomOut() { _state.value = _state.value.copy(scale = MindmapLayout.zoomOut(_state.value.scale)) }
+    fun pan(dx: Double, dy: Double) {
+        _state.value = _state.value.copy(offsetX = _state.value.offsetX + dx, offsetY = _state.value.offsetY + dy)
+    }
+    fun fit(width: Double, height: Double) {
+        val tree = _state.value.tree ?: return
+        val t = MindmapLayout.fit(tree, width, height)
+        _state.value = _state.value.copy(scale = t.scale, offsetX = t.offsetX, offsetY = t.offsetY)
+    }
+
+    /** Node hit-test in tree coordinates (for tap-to-fold on the canvas). */
+    fun nodeAt(treeX: Double, treeY: Double): String? {
+        val tree = _state.value.tree ?: return null
+        return MindmapLayout.visibleNodes(tree).lastOrNull { n ->
+            treeX >= n.x && treeX <= n.x + n.w && treeY >= n.y && treeY <= n.y + n.h
+        }?.id
+    }
+
+    private fun groupUnits(items: List<MobileMindmapItemDto>): List<MindmapUnit> {
+        val byUnit = LinkedHashMap<String, MutableList<MobileMindmapItemDto>>()
+        for (row in items) {
+            val key = row.unit ?: row.subject
+            byUnit.getOrPut(key) { mutableListOf() }.add(row)
+        }
+        return byUnit.map { (unit, rows) ->
+            val rep = rows.firstOrNull { it.topicSlug == null } ?: rows.first()
+            MindmapUnit(id = unit, title = rep.title, path = rep.id)
+        }
+    }
+
+    companion object {
+        /** app/(app)/mindmap/page.tsx SUBJECTS config (color as ARGB). */
+        val SUBJECTS: List<MindmapSubject> = listOf(
+            MindmapSubject("physics", "Physics", "⚛️", 0xFF3b82f6, "Mechanics · Waves · Modern"),
+            MindmapSubject("chemistry", "Chemistry", "🧪", 0xFF10b981, "Organic · Inorganic · Physical"),
+            MindmapSubject("biology", "Biology", "🌿", 0xFF22c55e, "Cell · Genetics · Ecology"),
+            MindmapSubject("mathematics", "Mathematics", "∑", 0xFFf59e0b, "Calculus · Algebra · Geometry"),
+            MindmapSubject("english", "English", "📖", 0xFFa78bfa, "Grammar · Writing · Literature"),
+            MindmapSubject("nepali", "Nepali", "🇳🇵", 0xFFf43f5e, "Byakaran · Kavita · Nibandha"),
+        )
+
+        /** mindmap-interface.tsx BRANCH_PALETTES (branch-isolated colors). */
+        val BRANCH_COLORS: List<Long> = listOf(
+            0xFF10b981, 0xFF0ea5e9, 0xFFa855f7, 0xFFf59e0b, 0xFFf43f5e, 0xFF14b8a6, 0xFF6366f1,
+        )
+        const val ROOT_COLOR: Long = 0xFF3b82f6
+
+        fun branchColor(branchIndex: Int): Long =
+            if (branchIndex < 0) ROOT_COLOR else BRANCH_COLORS[branchIndex % BRANCH_COLORS.size]
+    }
+}

@@ -189,4 +189,82 @@ class NotesArchiveViewModelTest {
 
         assertEquals(listOf("chemistry" to 1, "physics" to 2), vm.state.value.subjectChips)
     }
+
+    @Test
+    fun `groups follow the website subject order, not alphabetical`() {
+        val vm = viewModel(
+            apiWith(
+                note("n1", "nepali", "kavita", "Poems"),
+                note("n2", "physics", "kinematics", "Motion"),
+                note("n3", "chemistry", "bonding", "Hybridisation"),
+                note("n4", "biology", "cell", "Cell structure"),
+            ),
+        )
+        vm.load()
+
+        assertEquals(
+            listOf("chemistry", "physics", "biology", "nepali"),
+            vm.state.value.groups.map { it.subject },
+        )
+        assertEquals(
+            listOf("chemistry", "physics", "biology", "nepali"),
+            vm.state.value.subjectChips.map { it.first },
+        )
+    }
+
+    @Test
+    fun `header and result counter use the pre-cap filtered total`() {
+        val api = apiWith(*(1..32).map { note("n$it", "physics", "kinematics", "Note $it") }.toTypedArray())
+        val vm = viewModel(api)
+        vm.load()
+
+        val group = vm.state.value.groups.single()
+        assertEquals(30, group.notes.size)
+        assertEquals(32, group.total)
+        assertEquals(2, group.hidden)
+
+        vm.onQueryChanged("Note")
+        assertEquals(32, vm.state.value.resultCount)
+    }
+
+    @Test
+    fun `query also matches the note id like the website path match`() {
+        val vm = viewModel(
+            apiWith(
+                note("kinematics-01", "physics", "optics", "Lens formula"),
+                note("n2", "chemistry", "bonding", "Hybridisation rules"),
+            ),
+        )
+        vm.load()
+
+        vm.onQueryChanged("kinematics-01")
+
+        assertEquals(listOf("physics"), vm.state.value.groups.map { it.subject })
+        assertEquals(1, vm.state.value.resultCount)
+    }
+
+    @Test
+    fun `reader carries the subject and chapter coordinates`() {
+        val api = apiWith(note("n1", "physics", "kinematics", "Motion basics"))
+        api.rNoteResponse = Response.success(
+            RNoteResponse(
+                ok = true,
+                data = RNoteItemDto(
+                    id = "n1",
+                    subject = "physics",
+                    chapter = "kinematics",
+                    title = "Motion basics",
+                    notes = listOf("<h1>Displacement</h1>", "<p>Vector quantity.</p>"),
+                ),
+            ),
+        )
+        val vm = viewModel(api)
+        vm.load()
+
+        vm.openNote("n1")
+
+        val reader = vm.state.value.reader!!
+        assertEquals("physics", reader.subject)
+        assertEquals("kinematics", reader.chapter)
+    }
 }

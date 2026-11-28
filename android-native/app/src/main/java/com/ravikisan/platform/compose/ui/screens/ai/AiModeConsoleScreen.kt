@@ -1,0 +1,384 @@
+package com.ravikisan.platform.compose.ui.screens.ai
+
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.ravikisan.platform.compose.data.repository.AiChatRepository
+import com.ravikisan.platform.compose.data.repository.AiChatTurn
+import com.ravikisan.platform.compose.data.repository.PersonalStoreRepository
+import com.ravikisan.platform.compose.data.session.SessionStore
+import com.ravikisan.platform.compose.ui.components.chat.ChatBubble
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+/**
+ * The mode console — native port of `TutorConsole`
+ * (`frontend/features/ai/components/tutor-console.tsx`) serving the deep-link
+ * consoles /chat/nepali (नेपाली mode preselected) and /chat/grammar (Grammar
+ * mode preselected). Seven modes, per-mode starters, the live SSE channel
+ * with the server console id (`console: "nepali" | "grammar"`), the guest
+ * trial mirror (3/day, server-attested), Stop semantics and the honest
+ * failure copy — all identical to the website.
+ *
+ * The small mode-focus system block rides the request exactly as the website
+ * sends it; the FULL platform prompt is merged server-side on every /api/ai
+ * reply, so no prompt logic is duplicated here.
+ */
+
+/** Device-local preference seam (production: encrypted personal store). */
+interface AiConsolePrefs {
+    suspend fun read(key: String): String?
+    suspend fun write(key: String, value: String)
+}
+
+/** Production binding over the existing [PersonalStoreRepository]. */
+class PersonalStoreConsolePrefs(
+    private val store: PersonalStoreRepository,
+) : AiConsolePrefs {
+    override suspend fun read(key: String): String? = store.read(key)
+    override suspend fun write(key: String, value: String) = store.write(key, value)
+}
+
+data class AiConsoleMode(val id: String, val subjectSlug: String? = null, val console: String? = null)
+
+val AI_CONSOLE_MODES = listOf(
+    AiConsoleMode("General"),
+    AiConsoleMode("Physics", "physics"),
+    AiConsoleMode("Chemistry", "chemistry"),
+    AiConsoleMode("Biology", "biology"),
+    AiConsoleMode("Mathematics", "mathematics"),
+    AiConsoleMode("नेपाली", "nepali", "nepali"),
+    AiConsoleMode("Grammar", "english", "grammar"),
+)
+
+data class AiConsoleStarter(val category: String, val text: String)
+
+private val GENERAL_STARTERS = listOf(
+    AiConsoleStarter("Physics", "Derive the Lens Maker's formula step by step with sign conventions."),
+    AiConsoleStarter("Chemistry", "Explain the Inert Pair Effect in heavier p-block elements with examples."),
+    AiConsoleStarter("Biology", "Describe the steps of DNA replication and role of DNA Polymerase III."),
+    AiConsoleStarter("Mathematics", "Prove that lim(x->0) [sin(x)/x] = 1 using Sandwich (Squeeze) Theorem."),
+    AiConsoleStarter("Physics", "Explain Carnot engine cycle and maximum theoretical efficiency."),
+    AiConsoleStarter("Chemistry", "Compare SN1 and SN2 reaction mechanisms, kinetics, and stereochemistry."),
+    AiConsoleStarter("Physics", "Explain why the sky is blue using Rayleigh scattering — NEB style."),
+    AiConsoleStarter("Biology", "Compare aerobic and anaerobic respiration with their ATP yields."),
+    AiConsoleStarter("Mathematics", "Complete the square for x² + 6x + 5 and state the vertex form."),
+    AiConsoleStarter("Chemistry", "Balance the redox reaction KMnO₄ + Fe²⁺ in acidic medium, step by step."),
+)
+
+val AI_CONSOLE_STARTERS: Map<String, List<AiConsoleStarter>> = mapOf(
+    "General" to GENERAL_STARTERS,
+    "Physics" to listOf(
+        AiConsoleStarter("Physics", "Derive the Lens Maker's formula step by step with sign conventions."),
+        AiConsoleStarter("Physics", "Explain Carnot engine cycle and maximum theoretical efficiency."),
+        AiConsoleStarter("Physics", "A ball is thrown at 30° — find time of flight, range and max height (g = 10)."),
+        AiConsoleStarter("Physics", "Why is the total mechanical energy conserved in simple harmonic motion?"),
+        AiConsoleStarter("Physics", "State and verify the work–energy theorem for a block pushed on a rough floor."),
+        AiConsoleStarter("Physics", "Derive the time period of a simple pendulum and list its assumptions."),
+    ),
+    "Chemistry" to listOf(
+        AiConsoleStarter("Chemistry", "Explain the Inert Pair Effect in heavier p-block elements with examples."),
+        AiConsoleStarter("Chemistry", "Compare SN1 and SN2 reaction mechanisms, kinetics, and stereochemistry."),
+        AiConsoleStarter("Chemistry", "Use Hess's law to find the enthalpy of formation of methane from combustion data."),
+        AiConsoleStarter("Chemistry", "Explain sp² hybridisation in ethene with bond angles and orbital overlap."),
+        AiConsoleStarter("Chemistry", "Explain the buffer action of CH₃COONa + CH₃COOH with Henderson's equation."),
+        AiConsoleStarter("Chemistry", "Why does MO theory predict O₂ is paramagnetic? Work it out from bond order."),
+    ),
+    "Biology" to listOf(
+        AiConsoleStarter("Biology", "Describe the steps of DNA replication and role of DNA Polymerase III."),
+        AiConsoleStarter("Biology", "Explain Mendelian dihybrid inheritance with the 9:3:3:1 ratio."),
+        AiConsoleStarter("Biology", "Walk through the light reaction of photosynthesis — photosystems I and II."),
+        AiConsoleStarter("Biology", "How does energy flow through a 10% efficient ecosystem food chain?"),
+        AiConsoleStarter("Biology", "Explain the lac operon as a negative inducible system."),
+        AiConsoleStarter("Biology", "Trace blood flow through the human heart, naming every valve."),
+    ),
+    "Mathematics" to listOf(
+        AiConsoleStarter("Mathematics", "Prove that lim(x->0) [sin(x)/x] = 1 using Sandwich (Squeeze) Theorem."),
+        AiConsoleStarter("Mathematics", "Show every determinant property with a worked 3×3 example."),
+        AiConsoleStarter("Mathematics", "Explain integration by parts with the ILATE rule and two examples."),
+        AiConsoleStarter("Mathematics", "When do two vectors have zero cross product? Prove it geometrically."),
+        AiConsoleStarter("Mathematics", "Find the area bounded by y = x² and y = x using integration."),
+        AiConsoleStarter("Mathematics", "Explain Bayes' theorem with a NEB-style probability example."),
+    ),
+    "नेपाली" to listOf(
+        AiConsoleStarter("नेपाली व्याकरण", "विभक्ति र प्रयोग फरक के हो? उदाहरणसहित पूरै व्याख्या गर्नुहोस्।"),
+        AiConsoleStarter("नेपाली व्याकरण", "कर्ता, कर्म र भावकारकका धातुरूप छुट्याउनुहोस् र प्रयोग देखाउनुहोस्।"),
+        AiConsoleStarter("नेपाली व्याकरण", "र्‍यापि र जमर्‍यापि के हो? फरक र उदाहरणसहित बुझाउनुहोस्।"),
+        AiConsoleStarter("नेपाली रचना", "औपचारिक अपठित गद्यांश विश्लेषण गर्ने चरणहरू के हुन्?"),
+        AiConsoleStarter("नेपाली रचना", "निबन्ध लेख्ने क्रम (चरण) कसरी बुझ्ने र लेख्ने? प्रारूपसहित।"),
+    ),
+    "Grammar" to listOf(
+        AiConsoleStarter("Grammar", "Explain clauses with their types — with citations from a grammar book."),
+        AiConsoleStarter("Grammar", "Teach the English tenses from origin — why each tense exists and how it formed."),
+        AiConsoleStarter("Grammar", "Explain subject–verb agreement with wrong examples and why they are wrong."),
+        AiConsoleStarter("Writing", "Generate 10 essay ideas for NEB practice and outline the best one."),
+        AiConsoleStarter("Language dev", "How do I build my English vocabulary from roots, prefixes and suffixes?"),
+    ),
+)
+
+/** The mode-focus block — verbatim from `systemMessageFor` (tutor-console.tsx). */
+fun consoleFocusFor(modeId: String): String = when (modeId) {
+    "General" -> ""
+    "नेपाली" -> "\n\nCONSOLE (नेपाली): this is the pure-Nepali console — NEB Class 11/12 नेपाली only, and EVERY reply is written in नेपाली whatever language the question is asked in (the server console rules below are absolute)."
+    "Grammar" -> "\n\nCONSOLE (GRAMMAR): this console teaches the English language itself — grammar, language development, writing skill and idea generation — origin-first and with citations from attached sources; no other subject."
+    else -> "\n\nSUBJECT FOCUS (${modeId.uppercase()}): frame every reply through $modeId first — $modeId syllabus terms, notation, classic NEB $modeId questions and the usual exam traps in this topic. Touch other subjects only when the question truly demands it."
+}
+
+private const val STYLE_BLOCK =
+    "\n\nSTYLE: beginner-friendly, full of concrete ideas and examples, never vague. Use the FULL chat history as context — summarise, plan, habits, weak points, and key terms from what the learner already asked, subject by subject when relevant. Do not truncate useful reasoning."
+
+@HiltViewModel
+class AiModeConsoleViewModel @Inject constructor(
+    repository: AiChatRepository,
+    sessionStore: SessionStore,
+    private val prefs: AiConsolePrefs,
+) : AiStreamingViewModel(repository, sessionStore) {
+
+    constructor(
+        repository: AiChatRepository,
+        sessionStore: SessionStore,
+        prefs: AiConsolePrefs,
+        scope: CoroutineScope,
+    ) : this(repository, sessionStore, prefs) {
+        this.scope = scope
+    }
+
+    private val _mode = MutableStateFlow("General")
+    val mode: StateFlow<String> = _mode.asStateFlow()
+
+    private val _guestCount = MutableStateFlow(0)
+    val guestCount: StateFlow<Int> = _guestCount.asStateFlow()
+
+    private var sessionId: String = newConsoleSessionId()
+
+    val signedIn: Boolean get() = sessionStore.isSignedIn
+    val guestLimited: Boolean get() = !signedIn && _guestCount.value >= GUEST_TRIAL_LIMIT
+
+    /**
+     * [initialConsole] is the deep-link preselect ("nepali" | "grammar"): it
+     * wins over the stored mode and becomes the new stored one, exactly as if
+     * the chip had been tapped.
+     */
+    fun start(initialConsole: String? = null) {
+        scope.launch {
+            val stored = prefs.read("ai_cluster_console_mode")
+            val initial = when (initialConsole) {
+                "nepali" -> "नेपाली"
+                "grammar" -> "Grammar"
+                else -> null
+            }
+            val mode = initial ?: stored?.takeIf { m -> AI_CONSOLE_MODES.any { it.id == m } } ?: "General"
+            _mode.value = mode
+            if (initial != null) prefs.write("ai_cluster_console_mode", mode)
+            _guestCount.value = prefs.read("ai_cluster_guest_count")?.toIntOrNull()?.coerceIn(0, GUEST_TRIAL_LIMIT) ?: 0
+        }
+    }
+
+    fun selectMode(modeId: String) {
+        if (AI_CONSOLE_MODES.none { it.id == modeId }) return
+        _mode.value = modeId
+        scope.launch { prefs.write("ai_cluster_console_mode", modeId) }
+    }
+
+    fun newConversation() {
+        if (isStreaming.value) return
+        sessionId = newConsoleSessionId()
+        _messages.value = emptyList()
+        _error.value = null
+    }
+
+    fun send(text: String) {
+        val content = text.trim()
+        if (content.isEmpty() || isStreaming.value) return
+        if (guestLimited) {
+            _error.value = "You've used all your free chat messages for today. Sign in to keep asking Veer and save your chat history."
+            return
+        }
+        val modeDef = AI_CONSOLE_MODES.find { it.id == _mode.value } ?: AI_CONSOLE_MODES.first()
+        val focus = consoleFocusFor(modeDef.id)
+        val history = _messages.value
+            .filter { it.text.isNotBlank() }
+            .takeLast(8)
+            .map { AiChatTurn(if (it.role == ChatRole.USER) "user" else "assistant", it.text) }
+        val turns = buildList {
+            if (focus.isNotEmpty()) add(AiChatTurn("system", focus + STYLE_BLOCK))
+            addAll(history)
+            add(AiChatTurn("user", content))
+        }
+        streamReply(
+            turns = turns,
+            userText = content,
+            console = modeDef.console,
+            session = sessionId,
+            persistSession = if (signedIn) sessionId else null,
+            guestMode = !signedIn,
+            onGuestExhausted = { mirrorGuestCount(GUEST_TRIAL_LIMIT) },
+            onComplete = { _, remaining ->
+                if (!signedIn) {
+                    val used = remaining?.let { (GUEST_TRIAL_LIMIT - it).coerceIn(0, GUEST_TRIAL_LIMIT) }
+                        ?: (_guestCount.value + 1).coerceAtMost(GUEST_TRIAL_LIMIT)
+                    mirrorGuestCount(used)
+                }
+            },
+        )
+    }
+
+    private fun mirrorGuestCount(used: Int) {
+        _guestCount.value = used
+        scope.launch { prefs.write("ai_cluster_guest_count", used.toString()) }
+    }
+
+    private fun newConsoleSessionId(): String =
+        "t-${System.currentTimeMillis().toString(36)}${(0..999).random().toString(36)}"
+}
+
+/**
+ * The console surface. [initialConsole] preselects the mode for the deep-link
+ * routes; the composer, starters, Stop button and error banner follow the
+ * website's TutorConsole flow.
+ */
+@Composable
+fun AiModeConsoleScreen(
+    title: String,
+    initialConsole: String? = null,
+    onNavigate: (String) -> Unit = {},
+    viewModel: AiModeConsoleViewModel = hiltViewModel(),
+) {
+    val messages by viewModel.messages.collectAsState()
+    val isStreaming by viewModel.isStreaming.collectAsState()
+    val phase by viewModel.phase.collectAsState()
+    val error by viewModel.error.collectAsState()
+    val mode by viewModel.mode.collectAsState()
+    val guestCount by viewModel.guestCount.collectAsState()
+    var input by remember { mutableStateOf("") }
+    val listState = rememberLazyListState()
+
+    LaunchedEffect(Unit) { viewModel.start(initialConsole) }
+    LaunchedEffect(messages.size, messages.lastOrNull()?.text?.length) {
+        if (messages.isNotEmpty()) listState.animateScrollToItem(messages.lastIndex)
+    }
+
+    Column(Modifier.fillMaxSize()) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.horizontalScroll(rememberScrollState()),
+            ) {
+                AI_CONSOLE_MODES.forEach { m ->
+                    FilterChip(selected = mode == m.id, onClick = { viewModel.selectMode(m.id) }, label = { Text(m.id) })
+                }
+            }
+            if (!viewModel.signedIn) {
+                Text(
+                    if (guestCount < GUEST_TRIAL_LIMIT) "${GUEST_TRIAL_LIMIT - guestCount} of $GUEST_TRIAL_LIMIT free AI sparks left today · sign in for a higher allowance"
+                    else "Today's AI sparks used · sign in for your tier allowance & saved history",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            error?.let { AiErrorState(message = it, onRetry = viewModel::clearError) }
+        }
+
+        LazyColumn(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
+            state = listState,
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            if (messages.isEmpty()) {
+                item {
+                    Text(
+                        "Start with a question, or pick a starter:",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                items(AI_CONSOLE_STARTERS[mode].orEmpty()) { starter ->
+                    TextButton(onClick = { viewModel.send(starter.text) }) {
+                        Text("${starter.category}: ${starter.text}")
+                    }
+                }
+            }
+            items(messages, key = { it.hashCode() }) { message ->
+                ChatBubble(message = message)
+            }
+            if (isStreaming && phase != null) {
+                item {
+                    Text(
+                        phase!!,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            OutlinedTextField(
+                value = input,
+                onValueChange = { input = it },
+                modifier = Modifier.weight(1f),
+                placeholder = { Text(if (mode == "नेपाली") "नेपालीमा प्रश्न सोध्नुहोस्…" else "Ask Veer anything…") },
+                maxLines = 3,
+            )
+            if (isStreaming) {
+                IconButton(onClick = viewModel::stopStreaming) {
+                    Icon(Icons.Filled.Stop, contentDescription = "Stop reply")
+                }
+            } else {
+                IconButton(
+                    onClick = {
+                        viewModel.send(input)
+                        input = ""
+                    },
+                    enabled = input.isNotBlank(),
+                ) {
+                    Icon(Icons.AutoMirrored.Filled.Send, contentDescription = "Send")
+                }
+            }
+        }
+    }
+}

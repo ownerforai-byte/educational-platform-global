@@ -28,6 +28,13 @@ class MyNotesViewModelTest {
                 com.ravikisan.platform.compose.data.FakeRnApi(),
                 com.ravikisan.platform.compose.data.FakeStudyCache(),
             ),
+            com.ravikisan.platform.compose.data.FakeSessionStore().apply {
+                storedUser = com.ravikisan.platform.compose.core.contract.UserDto(
+                    id = "u1",
+                    email = "student@example.com",
+                    role = "member",
+                )
+            },
             CoroutineScope(Dispatchers.Unconfined),
         )
 
@@ -146,5 +153,57 @@ class MyNotesViewModelTest {
         )
         val round = decodeNotes(encodeNotes(notes))
         assertEquals(notes, round)
+    }
+
+    @Test
+    fun `access rung resolves from the session for the member gate`() {
+        fun vmWithSession(session: com.ravikisan.platform.compose.data.FakeSessionStore) =
+            MyNotesViewModel(
+                FakeNotesStore(),
+                com.ravikisan.platform.compose.data.repository.SyllabusRepository(
+                    com.ravikisan.platform.compose.data.FakeRnApi(),
+                    com.ravikisan.platform.compose.data.FakeStudyCache(),
+                ),
+                session,
+                CoroutineScope(Dispatchers.Unconfined),
+            )
+
+        // Signed out → guest (website locks /my-notes below member).
+        assertEquals(AccessLevel.GUEST, vmWithSession(com.ravikisan.platform.compose.data.FakeSessionStore()).state.value.access)
+        // Any signed-in account → member.
+        assertEquals(AccessLevel.MEMBER, vm().state.value.access)
+        // Owner role bypasses every gate.
+        val owner = com.ravikisan.platform.compose.data.FakeSessionStore().apply {
+            storedUser = com.ravikisan.platform.compose.core.contract.UserDto(id = "o1", role = "owner")
+        }
+        assertEquals(AccessLevel.OWNER, vmWithSession(owner).state.value.access)
+    }
+
+    @Test
+    fun `delete rejection reloads the library and reports the unsaved change`() {
+        val store = FakeNotesStore().apply {
+            raw = """[{"id":"n-1","title":"Kept","body":"b","quote":"","subjectKey":"","createdAt":"2026-03-10T10:00:00Z","updatedAt":"2026-03-10T10:00:00Z"}]"""
+        }
+        val vm = vm(store)
+        assertEquals(1, vm.state.value.notes.size)
+        store.rejectNextWith = com.ravikisan.platform.compose.ui.screens.mynotes.local.RejectionReason.ACCOUNT_CHANGED
+        vm.deleteNote("n-1")
+        // Rejected: the note is back (reloaded from storage), error surfaced.
+        assertEquals(1, vm.state.value.notes.size)
+        assertEquals(
+            "Your account changed. Your notes were reloaded and this change was not saved.",
+            vm.state.value.error,
+        )
+    }
+
+    @Test
+    fun `storage refusal reports an honest save error and reloads`() {
+        val store = FakeNotesStore()
+        val vm = vm(store)
+        vm.onDraftChanged(NoteDraft(title = "New", body = "body"))
+        store.rejectNextWith = com.ravikisan.platform.compose.ui.screens.mynotes.local.RejectionReason.STORAGE_REFUSED
+        assertTrue(vm.saveDraft("2026-03-10T10:00:00Z", 1_000))
+        assertEquals("Couldn't save — device storage refused the write.", vm.state.value.error)
+        assertTrue(vm.state.value.notes.isEmpty())
     }
 }

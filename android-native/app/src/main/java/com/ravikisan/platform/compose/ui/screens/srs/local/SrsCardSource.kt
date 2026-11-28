@@ -68,7 +68,9 @@ class PendingBindingCardSource : SrsCardSource {
 }
 
 /** Test fixture bank (shapes mirror `core/logic/Bank.kt` / the TS pyq-bank). */
-class FakeCardSource : SrsCardSource {
+class FakeCardSource(
+    extraBanks: Map<String, SubjectPyqBank> = emptyMap(),
+) : SrsCardSource {
 
     val banks = mapOf(
         "class-11-notes/physics" to SubjectPyqBank(
@@ -102,7 +104,14 @@ class FakeCardSource : SrsCardSource {
                 ),
             ),
         ),
-    )
+    ) + extraBanks
 
     override suspend fun bank(subjectKey: String): SubjectPyqBank? = banks[subjectKey]
+}
+
+/** Test fixture: the gated endpoint throws (offline / 403) — the screen must
+ * fall back to the website's honest ComingSoon empty state, never a crash. */
+class FailingCardSource : SrsCardSource {
+    override suspend fun bank(subjectKey: String): SubjectPyqBank? =
+        throw java.io.IOException("subject-bank unavailable")
 }

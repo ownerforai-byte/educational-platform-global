@@ -63,12 +63,17 @@ class DownloadsViewModelTest {
         )
     }
 
+    private fun ownerSession() = com.ravikisan.platform.compose.data.FakeSessionStore().apply {
+        storedUser = com.ravikisan.platform.compose.core.contract.UserDto(id = "o1", role = "owner")
+    }
+
     private fun vm(packsStore: FakePacksStore = FakePacksStore(), api: FakeRnApi = api()) =
         DownloadsViewModel(
             FakeGoalsStore(),
             packsStore,
             SyllabusRepository(api, FakeStudyCache()),
             FakeUnitPackSource(),
+            ownerSession(),
             CoroutineScope(Dispatchers.Unconfined),
         )
 
@@ -129,6 +134,7 @@ class DownloadsViewModelTest {
             FakePacksStore(),
             SyllabusRepository(api, cache),
             FakeUnitPackSource(),
+            ownerSession(),
             CoroutineScope(Dispatchers.Unconfined),
         )
         assertTrue(warm.state.value.units.isNotEmpty())
@@ -139,10 +145,125 @@ class DownloadsViewModelTest {
             FakePacksStore(),
             SyllabusRepository(api, cache),
             FakeUnitPackSource(),
+            ownerSession(),
             CoroutineScope(Dispatchers.Unconfined),
         )
         val state = cold.state.value
         assertTrue(state.unitsFromCache)
         assertTrue(state.units.isNotEmpty())
+    }
+
+    @Test
+    fun `access rung resolves for the owner gate`() {
+        assertEquals(com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel.OWNER, vm().state.value.access)
+        val member = DownloadsViewModel(
+            FakeGoalsStore(),
+            FakePacksStore(),
+            SyllabusRepository(api(), FakeStudyCache()),
+            FakeUnitPackSource(),
+            com.ravikisan.platform.compose.data.FakeSessionStore().apply {
+                storedUser = com.ravikisan.platform.compose.core.contract.UserDto(id = "u1", role = "member")
+            },
+            CoroutineScope(Dispatchers.Unconfined),
+        )
+        assertEquals(com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel.MEMBER, member.state.value.access)
+    }
+
+    @Test
+    fun `save flags justSaved then clearJustSaved resets it`() {
+        val vm = vm()
+        vm.savePackForOffline("2026-03-10T10:00:00Z")
+        assertTrue(vm.state.value.justSaved)
+        assertFalse(vm.state.value.saving)
+        vm.clearJustSaved()
+        assertFalse(vm.state.value.justSaved)
+    }
+
+    @Test
+    fun `saving again updates the one stored pack`() {
+        val packsStore = FakePacksStore()
+        val vm = vm(packsStore = packsStore)
+        vm.savePackForOffline("2026-03-10T10:00:00Z")
+        vm.clearJustSaved()
+        vm.savePackForOffline("2026-03-10T11:00:00Z")
+        assertEquals(1, vm.state.value.savedPacks.size)
+        assertTrue(vm.state.value.alreadySaved)
+        assertEquals("2026-03-10T11:00:00Z", vm.state.value.savedPacks.first().savedAt)
+        assertEquals(1, decodePacks(packsStore.raw).size)
+    }
+
+    @Test
+    fun `write refusal keeps the honest stored list and never claims a save`() {
+        val packsStore = FakePacksStore()
+        val vm = vm(packsStore = packsStore)
+        packsStore.rejectNextWrite = true
+        vm.savePackForOffline("2026-03-10T10:00:00Z")
+        assertFalse(vm.state.value.justSaved)
+        assertFalse(vm.state.value.alreadySaved)
+        assertFalse(vm.state.value.saving)
+        assertTrue(vm.state.value.savedPacks.isEmpty())
+    }
+
+    @Test
+    fun `subject dropdown lists only goal subjects when goals are chosen`() {
+        val api = FakeRnApi().apply {
+            mobileSyllabusResponse = retrofit2.Response.success(
+                MobileSyllabusResponse(
+                    ok = true,
+                    data = MobileSyllabusData(
+                        listOf(
+                            MobileClassDto(
+                                id = "c1",
+                                slug = "class-11-notes",
+                                name = "Class 11 Notes",
+                                subjects = listOf(
+                                    MobileSubjectDto("s1", "physics", "Physics"),
+                                    MobileSubjectDto("s2", "chemistry", "Chemistry"),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            )
+            mobileUnitsResponse = retrofit2.Response.success(
+                MobileUnitsResponse(
+                    ok = true,
+                    data = MobileUnitsData(
+                        subject = MobileSubjectRefDto(id = "s2", slug = "chemistry", name = "Chemistry"),
+                        units = listOf(MobileUnitDto(id = "u1", slug = "mole-concept", title = "Mole Concept", order = 1, topicCount = 2)),
+                    ),
+                ),
+            )
+        }
+        val goals = FakeGoalsStore("""{"subjects":["class-11-notes/chemistry"]}""")
+        val vm = DownloadsViewModel(
+            goals,
+            FakePacksStore(),
+            SyllabusRepository(api, FakeStudyCache()),
+            FakeUnitPackSource(),
+            ownerSession(),
+            CoroutineScope(Dispatchers.Unconfined),
+        )
+        // Only the chosen goal subject is offered, and it is the default pick.
+        assertEquals(listOf("class-11-notes/chemistry"), vm.state.value.subjects.map { it.key })
+        assertEquals("class-11-notes/chemistry", vm.state.value.subjectKey)
+    }
+
+    @Test
+    fun `empty unit list shows the honest empty state without a stuck spinner`() {
+        val api = api()
+        api.mobileUnitsResponse = retrofit2.Response.success(
+            MobileUnitsResponse(
+                ok = true,
+                data = MobileUnitsData(
+                    subject = MobileSubjectRefDto(id = "s1", slug = "physics", name = "Physics"),
+                    units = emptyList(),
+                ),
+            ),
+        )
+        val vm = vm(api = api)
+        assertFalse(vm.state.value.loadingPack)
+        assertTrue(vm.state.value.packUnavailable)
+        assertTrue(vm.state.value.pack == null)
     }
 }

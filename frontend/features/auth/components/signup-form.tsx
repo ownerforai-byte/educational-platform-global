@@ -4,8 +4,10 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Mail, Lock, Eye, EyeOff, User, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { AuthField } from "./auth-field";
+import { AuthFeedback } from "./auth-feedback";
+import { AuthSubmitButton } from "./auth-submit-button";
+import { PasswordStrength } from "./password-strength";
 import { signupAction } from "../actions";
 import { useAuth } from "@/providers/auth-provider";
 import { SocialAuthButtons } from "./social-auth-buttons";
@@ -49,23 +51,29 @@ export function SignupForm() {
     setMessage("");
     setLoading(true);
 
-    const result = await signupAction({ fullName, email, password });
-    setLoading(false);
+    try {
+      const result = await signupAction({ fullName, email, password });
 
-    if (isAccessApprovalRequired() && result.code === "PENDING_APPROVAL") {
-      router.push(WAITING_ROUTE);
-    } else if (result.ok && result.message && !result.user) {
-      setMessage(result.message);
-    } else if (result.ok) {
-      clearPendingSignup();
-      refresh();
-      router.push(tierHomePathFor(result.user));
-    } else if (result.code === "ACCOUNT_REJECTED") {
-      rememberAccessOutcome("REJECTED");
-      router.replace(DENIED_ROUTE);
-    } else {
-      setError(result.error);
+      if (isAccessApprovalRequired() && result.code === "PENDING_APPROVAL") {
+        router.push(WAITING_ROUTE);
+      } else if (result.ok && result.message && !result.user) {
+        setMessage(result.message);
+      } else if (result.ok) {
+        clearPendingSignup();
+        refresh();
+        router.push(tierHomePathFor(result.user));
+      } else if (result.code === "ACCOUNT_REJECTED") {
+        rememberAccessOutcome("REJECTED");
+        router.replace(DENIED_ROUTE);
+      } else {
+        setError(result.error);
+        setErrorDetail(null);
+      }
+    } catch (err) {
+      setError(AUTH_TRY_AGAIN);
       setErrorDetail(null);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -76,9 +84,10 @@ export function SignupForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-4" aria-busy={loading}>
       <AuthField
         id="fullName"
+        name="fullName"
         label="Full name"
         placeholder="Full Name"
         activePlaceholder="Enter Full Name"
@@ -90,6 +99,7 @@ export function SignupForm() {
 
       <AuthField
         id="email"
+        name="email"
         label="Email Address"
         placeholder="Email Address"
         activePlaceholder="Enter Email Address"
@@ -103,6 +113,7 @@ export function SignupForm() {
 
       <AuthField
         id="password"
+        name="password"
         label="Password"
         placeholder="Password"
         activePlaceholder="Enter Password"
@@ -114,7 +125,7 @@ export function SignupForm() {
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="shrink-0 text-muted-foreground transition-colors hover:text-foreground"
+            className="-mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2223D]"
             aria-label={showPassword ? "Hide password" : "Show password"}
           >
             {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
@@ -125,6 +136,8 @@ export function SignupForm() {
         required
       />
 
+      <PasswordStrength password={password} />
+
       <ul className="flex flex-wrap gap-x-4 gap-y-1 pt-0.5">
         {PERKS.map((perk) => (
           <li key={perk} className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
@@ -134,27 +147,12 @@ export function SignupForm() {
         ))}
       </ul>
 
-      {error && (
-        <div className="rounded-xl border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-xs font-medium text-destructive">
-          <p>{error}</p>
-          {errorDetail ? (
-            <p className="mt-1.5 font-mono text-[10px] font-normal text-destructive/80">{errorDetail}</p>
-          ) : null}
-        </div>
-      )}
-      {message && (
-        <p className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-          {message}
-        </p>
-      )}
+      <AuthFeedback message={error} details={errorDetail} />
+      <AuthFeedback message={message} tone="success" />
 
-      <Button
-        type="submit"
-        className="h-[52px] w-full rounded-full bg-[#D2223D] text-[15px] font-bold text-white shadow-lg shadow-[#D2223D]/20 hover:bg-[#B81C33]"
-        disabled={loading}
-      >
-        {loading ? "Creating account…" : "Create Account"}
-      </Button>
+      <AuthSubmitButton loading={loading} loadingText="Creating account…">
+        Create Account
+      </AuthSubmitButton>
 
       <div className="flex items-center gap-3 py-1">
         <div className="h-px flex-1 bg-border/80" />
@@ -173,7 +171,7 @@ export function SignupForm() {
 
       <p className="pt-4 text-center text-sm text-muted-foreground">
         Already have an account?{" "}
-        <Link href="/login" className="font-bold text-[#D2223D] transition-colors hover:underline">
+        <Link href="/login" transitionTypes={["auth-back"]} className="rounded font-bold text-[#D2223D] underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2223D]">
           Sign In
         </Link>
       </p>

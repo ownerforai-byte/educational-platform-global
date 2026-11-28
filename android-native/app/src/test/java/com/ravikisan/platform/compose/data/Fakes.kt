@@ -1,12 +1,35 @@
 package com.ravikisan.platform.compose.data
 
+import com.ravikisan.platform.compose.core.contract.JourneyRowsResponse
+import com.ravikisan.platform.compose.core.contract.JourneyTrackRequest
+import com.ravikisan.platform.compose.core.contract.JourneyTrackResponse
 import com.ravikisan.platform.compose.core.contract.LoginRequest
 import com.ravikisan.platform.compose.core.contract.MeResponse
-import com.ravikisan.platform.compose.core.contract.MobileSyllabusResponse
+import com.ravikisan.platform.compose.core.contract.MobileBookmarkSaveRequest
+import com.ravikisan.platform.compose.core.contract.MobileBookmarkSaveResponse
+import com.ravikisan.platform.compose.core.contract.MobileBookmarksPageResponse
+import com.ravikisan.platform.compose.core.contract.MobileLeaderboardResponse
+import com.ravikisan.platform.compose.core.contract.MobileOkResponse
+import com.ravikisan.platform.compose.core.contract.MobileQuizDeleteResponse
+import com.ravikisan.platform.compose.core.contract.MobileQuizDetailResponse
+import com.ravikisan.platform.compose.core.contract.MobileQuizHistoryPage
+import com.ravikisan.platform.compose.core.contract.MobileQuizHistoryPageResponse
+import com.ravikisan.platform.compose.core.contract.MobileQuizSaveRequest
+import com.ravikisan.platform.compose.core.contract.MobileQuizSaveResponse
+import com.ravikisan.platform.compose.core.contract.MobileQuizSaveResult
+import com.ravikisan.platform.compose.core.contract.MobileXpTrendResponse
+import com.ravikisan.platform.compose.core.contract.ProgressCatalogData
+import com.ravikisan.platform.compose.core.contract.ProgressCatalogResponse
 import com.ravikisan.platform.compose.core.contract.SignupRequest
-import com.ravikisan.platform.compose.core.contract.UserDto
+import com.ravikisan.platform.compose.data.api.ProgressApi
 import com.ravikisan.platform.compose.data.api.RnApi
+import com.ravikisan.platform.compose.data.db.PersonalFieldCipher
+import com.ravikisan.platform.compose.data.db.PersonalStoreDao
+import com.ravikisan.platform.compose.data.db.PersonalStoreEntry
+import com.ravikisan.platform.compose.data.session.AccountScope
 import com.ravikisan.platform.compose.data.session.SessionStore
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
 import retrofit2.Response
@@ -240,4 +263,117 @@ open class FakeRnApi : RnApi {
             return Response.error<T>(code, body) as Response<T>
         }
     }
+}
+
+open class FakeProgressApi : ProgressApi {
+    var journeyResponse: Response<JourneyRowsResponse>? = null
+    var journeyError: Throwable? = null
+    var catalogResponse: Response<ProgressCatalogResponse>? = null
+    var catalogError: Throwable? = null
+    var quizHistoryResponse: Response<MobileQuizHistoryPageResponse>? = null
+    var quizHistoryError: Throwable? = null
+    var lastQuizHistoryQuery: String? = null
+    var lastAuthorization: String? = null
+    var saveQuizResponse: Response<MobileQuizSaveResponse>? = null
+    var saveQuizError: Throwable? = null
+    val saveQuizRequests = mutableListOf<MobileQuizSaveRequest>()
+
+    override suspend fun journey(authorization: String?): Response<JourneyRowsResponse> {
+        lastAuthorization = authorization
+        journeyError?.let { throw it }
+        return journeyResponse ?: Response.success(JourneyRowsResponse(ok = true, data = emptyList()))
+    }
+
+    override suspend fun catalog(authorization: String?): Response<ProgressCatalogResponse> {
+        lastAuthorization = authorization
+        catalogError?.let { throw it }
+        return catalogResponse ?: Response.success(
+            ProgressCatalogResponse(ok = true, data = ProgressCatalogData()),
+        )
+    }
+
+    override suspend fun quizHistory(
+        limit: Int?,
+        cursor: String?,
+        authorization: String?,
+    ): Response<MobileQuizHistoryPageResponse> {
+        lastAuthorization = authorization
+        lastQuizHistoryQuery = "limit=$limit cursor=$cursor"
+        quizHistoryError?.let { throw it }
+        return quizHistoryResponse ?: Response.success(
+            MobileQuizHistoryPageResponse(ok = true, data = MobileQuizHistoryPage()),
+        )
+    }
+
+    override suspend fun saveQuiz(
+        body: MobileQuizSaveRequest,
+        authorization: String?,
+    ): Response<MobileQuizSaveResponse> {
+        lastAuthorization = authorization
+        saveQuizRequests += body
+        saveQuizError?.let { throw it }
+        return saveQuizResponse ?: Response.success(
+            MobileQuizSaveResponse(ok = true, data = MobileQuizSaveResult(saved = true)),
+        )
+    }
+
+    override suspend fun trackJourney(body: JourneyTrackRequest, authorization: String?): Response<JourneyTrackResponse> =
+        error("unused")
+
+    override suspend fun quizDetail(id: String, authorization: String?): Response<MobileQuizDetailResponse> =
+        error("unused")
+
+    override suspend fun deleteQuiz(id: String, authorization: String?): Response<MobileQuizDeleteResponse> =
+        error("unused")
+
+    override suspend fun clearQuiz(authorization: String?): Response<MobileQuizDeleteResponse> =
+        error("unused")
+
+    override suspend fun bookmarks(
+        folder: String?,
+        limit: Int?,
+        cursor: String?,
+        authorization: String?,
+    ): Response<MobileBookmarksPageResponse> = error("unused")
+
+    override suspend fun saveBookmark(
+        body: MobileBookmarkSaveRequest,
+        authorization: String?,
+    ): Response<MobileBookmarkSaveResponse> = error("unused")
+
+    override suspend fun deleteBookmark(id: String, authorization: String?): Response<MobileOkResponse> =
+        error("unused")
+
+    override suspend fun leaderboard(range: String?, authorization: String?): Response<MobileLeaderboardResponse> =
+        error("unused")
+
+    override suspend fun xpTrend(authorization: String?): Response<MobileXpTrendResponse> = error("unused")
+}
+
+class FakePersonalStoreDao : PersonalStoreDao {
+    val rows = mutableMapOf<String, PersonalStoreEntry>()
+    private val changes = MutableStateFlow<PersonalStoreEntry?>(null)
+
+    override suspend fun put(entry: PersonalStoreEntry) {
+        rows[entry.namespace] = entry
+        changes.value = entry
+    }
+
+    override suspend fun get(namespace: String): PersonalStoreEntry? = rows[namespace]
+
+    override fun observe(namespace: String): Flow<PersonalStoreEntry?> = changes
+
+    override suspend fun delete(namespace: String) {
+        rows.remove(namespace)
+        changes.value = null
+    }
+}
+
+class FakePersonalFieldCipher : PersonalFieldCipher {
+    override fun seal(plaintext: String): String = "sealed:$plaintext"
+    override fun open(sealed: String): String = sealed.removePrefix("sealed:")
+}
+
+class FakeAccountScope(var scopeValue: String = "u:user-1") : AccountScope {
+    override suspend fun current(): String = scopeValue
 }

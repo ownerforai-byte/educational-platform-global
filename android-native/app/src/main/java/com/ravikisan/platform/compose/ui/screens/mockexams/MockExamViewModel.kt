@@ -14,7 +14,11 @@ import com.ravikisan.platform.compose.core.logic.answerKey
 import com.ravikisan.platform.compose.core.logic.assembleMock
 import com.ravikisan.platform.compose.core.logic.scoreMock
 import com.ravikisan.platform.compose.data.repository.SyllabusRepository
+import com.ravikisan.platform.compose.data.session.SessionStore
+import com.ravikisan.platform.compose.ui.screens.mockexams.local.MockBankResult
 import com.ravikisan.platform.compose.ui.screens.mockexams.local.MockExamSource
+import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
+import com.ravikisan.platform.compose.ui.screens.mynotes.accessLevelFor
 import com.ravikisan.platform.compose.ui.screens.studyplan.decodeGoals
 import com.ravikisan.platform.compose.ui.screens.studyplan.goalSubjectsFrom
 import com.ravikisan.platform.compose.ui.screens.studyplan.local.GoalsStore
@@ -34,11 +38,19 @@ import kotlinx.coroutines.launch
  */
 data class MockExamUiState(
     val loading: Boolean = false,
+    /** Viewer's access rung — the website gates /mock-exams at pro. */
+    val access: AccessLevel = AccessLevel.GUEST,
     /** Subject options in the website's `SubjectSelect` order (goals first). */
     val subjects: List<GoalSubject> = emptyList(),
     val subjectKey: String = "",
     /** No entrance MCQs AND no PYQs for the picked subject (ComingSoon card). */
     val empty: Boolean = false,
+    /** Server plus-gate (401/403 or signed out) — surfaced, never invented. */
+    val bankGate: Boolean = false,
+    /** Honest offline error when neither network nor cache could serve. */
+    val bankError: String? = null,
+    /** The written bank came from the Room cache (airplane mode). */
+    val bankFromCache: Boolean = false,
     val paper: MockPaper? = null,
     val answers: Map<String, Int> = emptyMap(),
     val marks: Map<String, Double> = emptyMap(),
@@ -68,6 +80,7 @@ class MockExamViewModel @Inject constructor(
     private val goalsStore: GoalsStore,
     private val syllabus: SyllabusRepository,
     private val source: MockExamSource,
+    private val session: SessionStore,
 ) : ViewModel() {
 
     internal var scope: CoroutineScope = viewModelScope
@@ -76,13 +89,19 @@ class MockExamViewModel @Inject constructor(
         goalsStore: GoalsStore,
         syllabus: SyllabusRepository,
         source: MockExamSource,
+        session: SessionStore,
         scope: CoroutineScope,
-    ) : this(goalsStore, syllabus, source) {
+    ) : this(goalsStore, syllabus, source, session) {
         this.scope = scope
     }
 
     private val _state = MutableStateFlow(MockExamUiState(loading = true))
     val state: StateFlow<MockExamUiState> = _state.asStateFlow()
+
+    init {
+        // Website SparkGate route mode: /mock-exams opens at pro (sections.ts).
+        _state.value = _state.value.copy(access = accessLevelFor(session.getUser()))
+    }
 
     private var pool: List<EntranceQuestion> = emptyList()
     private var bank: SubjectPyqBank? = null
@@ -96,11 +115,13 @@ class MockExamViewModel @Inject constructor(
             val options = if (chosen.isEmpty()) catalog else chosen
             val subjectKey = _state.value.subjectKey.ifEmpty { options.firstOrNull()?.key.orEmpty() }
             _state.value = _state.value.copy(
-                loading = false,
                 subjects = options,
                 subjectKey = subjectKey,
             )
+            // Website: `loading` stays true until the bank settles, so Start
+            // is never enabled against an unresolved pool.
             loadPools(subjectKey)
+            _state.value = _state.value.copy(loading = false)
         }
     }
 
@@ -110,10 +131,43 @@ class MockExamViewModel @Inject constructor(
             return
         }
         pool = runCatching { source.entrancePool(subjectKey) }.getOrDefault(emptyList())
-        bank = runCatching { source.pyqBank(subjectKey) }.getOrNull()
-        _state.value = _state.value.copy(
-            empty = pool.isEmpty() && bank?.pyqs.isNullOrEmpty(),
-        )
+        when (val result = runCatching { source.bankResult(subjectKey) }
+            .getOrElse { MockBankResult.Unavailable("Couldn't reach the server") }) {
+            is MockBankResult.Ready -> {
+                bank = result.bank
+                _state.value = _state.value.copy(
+                    empty = pool.isEmpty() && bank?.pyqs.isNullOrEmpty(),
+                    bankGate = false,
+                    bankError = null,
+                    bankFromCache = result.fromCache,
+                )
+            }
+            is MockBankResult.Gate -> {
+                bank = null
+                _state.value = _state.value.copy(
+                    empty = false,
+                    bankGate = true,
+                    bankError = null,
+                    bankFromCache = false,
+                )
+            }
+            is MockBankResult.Unavailable -> {
+                bank = null
+                _state.value = _state.value.copy(
+                    empty = false,
+                    bankGate = false,
+                    bankError = result.message,
+                    bankFromCache = false,
+                )
+            }
+        }
+    }
+
+    /** Retry the written-section load after an honest offline error. */
+    fun retryBank() {
+        val subjectKey = _state.value.subjectKey
+        if (subjectKey.isEmpty() || _state.value.loading) return
+        scope.launch { loadPools(subjectKey) }
     }
 
     /** Subject change clears the paper (blocked mid-attempt while gated). */
@@ -130,6 +184,9 @@ class MockExamViewModel @Inject constructor(
             submitted = false,
             secondsLeft = 0,
             empty = false,
+            bankGate = false,
+            bankError = null,
+            bankFromCache = false,
             loading = true,
         )
         scope.launch {
@@ -141,6 +198,8 @@ class MockExamViewModel @Inject constructor(
     /** Start a paper with the same seed→paper contract as the website. */
     fun start(seed: Int = (System.currentTimeMillis() % 2_147_483_647L).toInt()) {
         if (!_state.value.canStart) return
+        // Gate/offline: the website disables Start while the bank failed to load.
+        if (_state.value.bankGate || _state.value.bankError != null) return
         val paper = assembleMock(
             AssembleOptions(mcqPool = pool, pyqs = bank?.pyqs.orEmpty(), seed = seed),
         )

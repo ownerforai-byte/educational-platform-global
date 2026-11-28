@@ -89,8 +89,9 @@ private fun NoteReaderPane(reader: ArchiveReader, onBack: () -> Unit) {
                     Text(reader.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                     Text(
                         buildString {
-                            append(reader.sections.size)
-                            append(" sections · imported note")
+                            append(reader.subject)
+                            if (reader.chapter.isNotBlank()) append(" · ${reader.chapter}")
+                            append(" · imported note")
                             if (reader.fromCache) append(" · offline copy")
                         },
                         style = MaterialTheme.typography.bodySmall,
@@ -137,7 +138,7 @@ private fun ArchiveList(
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "One searchable archive for imported notes. Each result opens its note, with no repeated source sections below.",
+                    "One searchable archive for imported notes. Each result opens its canonical class, subject, and unit destination, with no repeated source sections below.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -151,18 +152,33 @@ private fun ArchiveList(
             ) {
                 Column(Modifier.padding(16.dp)) {
                     Text(
-                        "Hands-on science practicals & viva voce",
+                        "Hands-On Science Practicals & Viva Voce",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "Complete NEB Practical Lab Manuals & Videos",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        "Physics, Chemistry or Biology experiment manuals with viva questions.",
+                        "Looking for Physics, Chemistry, or Biology practical experiments? Access virtual apparatus videos, observation calculation sheets, and examiner viva Q&As.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(8.dp))
-                    Button(onClick = onOpenPractical) { Text("Open practical hub") }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FilterChip(label = "Physics Practical", selected = false, onClick = onOpenPractical)
+                        FilterChip(label = "Chemistry Practical", selected = false, onClick = onOpenPractical)
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FilterChip(label = "Biology Practical", selected = false, onClick = onOpenPractical)
+                        Button(onClick = onOpenPractical) { Text("Open Practical Hub") }
+                    }
                 }
             }
         }
@@ -173,7 +189,7 @@ private fun ArchiveList(
                 onValueChange = onQueryChanged,
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
-                label = { Text("Search notes by title, subject, or unit…") },
+                placeholder = { Text("Search notes by title, subject, or unit…") },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { }),
             )
@@ -258,11 +274,7 @@ private fun ArchiveList(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                 ) {
                     Text(
-                        if (state.query.isNotBlank() || state.activeSubject != null) {
-                            "No notes match your search. Try another keyword or subject filter."
-                        } else {
-                            "No imported notes are indexed yet."
-                        },
+                        "No notes match your search. Try another keyword or subject filter.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(24.dp),
@@ -280,7 +292,7 @@ private fun ArchiveList(
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        "  (${group.notes.size} note${if (group.notes.size == 1) "" else "s"})",
+                        "  (${group.total} note${if (group.total == 1) "" else "s"})",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -292,7 +304,7 @@ private fun ArchiveList(
             if (group.hidden > 0) {
                 item {
                     Text(
-                        "+ ${group.hidden} more notes in ${group.subject}. Refine your search to see specific topics.",
+                        "+ ${group.hidden} more notes in ${group.subject}. Refine your search query to see specific topics.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -343,13 +355,25 @@ private fun NoteCard(note: ArchiveNote, onClick: () -> Unit) {
     ) {
         Column(Modifier.padding(14.dp)) {
             Text(note.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-            Text(
-                "Unit: ${note.chapter}",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            if (note.chapter.isNotBlank()) {
+                Text(
+                    "Unit: ${note.chapter}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             Spacer(Modifier.height(6.dp))
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                // The mobile catalog serves the r-export manifest exclusively.
+                Text(
+                    "R-EXPORT",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 Text(
                     "Read →",
                     style = MaterialTheme.typography.labelMedium,

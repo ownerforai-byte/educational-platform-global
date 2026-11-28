@@ -28,7 +28,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +43,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.ravikisan.platform.compose.ui.screens.downloads.local.StoredPack
+import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
+import com.ravikisan.platform.compose.ui.screens.mynotes.SectionLockedCard
+import com.ravikisan.platform.compose.ui.screens.mynotes.hasLevel
+import kotlinx.coroutines.delay
 import java.time.format.DateTimeFormatter
 
 /**
@@ -53,9 +59,30 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun DownloadsScreen(
     viewModel: DownloadsViewModel = hiltViewModel(),
+    onGoHome: () -> Unit = {},
+    onOpenPyqBank: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsState()
     var reading by remember { mutableStateOf<StoredPack?>(null) }
+
+    // Website SparkGate route mode: /downloads is owner-only (navigation.ts).
+    if (!hasLevel(state.access, AccessLevel.OWNER)) {
+        SectionLockedCard(
+            title = "Offline Study",
+            minTierLabel = AccessLevel.OWNER.label,
+            description = "Save units offline inside the app — notes, past questions, drills and formulas stored on your device. Owner only.",
+            onGoHome = onGoHome,
+        )
+        return
+    }
+
+    // Website `setTimeout(() => setJustSaved(false), 2500)`.
+    LaunchedEffect(state.justSaved) {
+        if (state.justSaved) {
+            delay(2500)
+            viewModel.clearJustSaved()
+        }
+    }
 
     reading?.let { pack ->
         PackReader(pack = pack, onClose = { reading = null })
@@ -101,9 +128,7 @@ fun DownloadsScreen(
                 CircularProgressIndicator(Modifier.padding(end = 8.dp))
                 Text("Preparing pack…", style = MaterialTheme.typography.bodySmall)
             }
-            state.packUnavailable || state.packCount == 0 -> EmptyCard(
-                "No notes, past questions, drills or formulas are indexed for this unit yet.",
-            )
+            state.packUnavailable || state.packCount == 0 -> PackComingSoon(onOpenPyqBank)
             state.pack != null -> PackPreviewCard(state, viewModel)
         }
 
@@ -198,6 +223,42 @@ private fun EmptyCard(message: String) {
     }
 }
 
+/**
+ * The website's `ComingSoon` for an unindexed unit (downloads-view.tsx):
+ * title "Pack for this unit", kind chip "Notes — Under Progress", the honest
+ * message, and a "← PYQ bank" link back to /pyqs.
+ */
+@Composable
+private fun PackComingSoon(onOpenPyqBank: () -> Unit) {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                "Pack for this unit",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                "Notes — Under Progress",
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                "No notes, past questions, drills or formulas are indexed for this unit yet.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            TextButton(onClick = onOpenPyqBank) { Text("← PYQ bank") }
+        }
+    }
+}
+
 @Composable
 private fun PackPreviewCard(state: DownloadsUiState, viewModel: DownloadsViewModel) {
     val pack = state.pack ?: return
@@ -226,16 +287,19 @@ private fun PackPreviewCard(state: DownloadsUiState, viewModel: DownloadsViewMod
                     )
                 }
             }
-            Button(onClick = {
-                viewModel.savePackForOffline(java.time.Instant.now().toString())
-            }) {
-                Text(
-                    when {
-                        state.justSaved -> "Saved!"
-                        state.alreadySaved -> "Update saved pack"
-                        else -> "Save for offline"
-                    },
-                )
+            // Website: disabled while saving/justSaved, outline once saved.
+            val saveEnabled = !state.saving && !state.justSaved
+            val saveLabel = when {
+                state.saving -> "Saving…"
+                state.justSaved -> "Saved!"
+                state.alreadySaved -> "Update saved pack"
+                else -> "Save for offline"
+            }
+            val onSave = { viewModel.savePackForOffline(java.time.Instant.now().toString()) }
+            if (state.alreadySaved) {
+                OutlinedButton(onClick = onSave, enabled = saveEnabled) { Text(saveLabel) }
+            } else {
+                Button(onClick = onSave, enabled = saveEnabled) { Text(saveLabel) }
             }
         }
     }
@@ -259,7 +323,7 @@ private fun SavedPackRow(saved: StoredPack, onRead: () -> Unit, onRemove: () -> 
                     maxLines = 1,
                 )
                 Text(
-                    "Saved ${formatSaved(saved.savedAt)} · ${saved.count} items",
+                    "${formatSaved(saved.savedAt)} · ${saved.count} items",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -273,7 +337,7 @@ private fun SavedPackRow(saved: StoredPack, onRead: () -> Unit, onRemove: () -> 
                 IconButton(onClick = onRemove) {
                     Icon(
                         Icons.Filled.Delete,
-                        contentDescription = "Remove ${saved.title}",
+                        contentDescription = "Remove from offline storage",
                         tint = MaterialTheme.colorScheme.error,
                     )
                 }

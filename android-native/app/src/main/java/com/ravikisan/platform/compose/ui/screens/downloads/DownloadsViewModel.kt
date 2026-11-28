@@ -10,10 +10,13 @@ import com.ravikisan.platform.compose.core.logic.buildUnitPack
 import com.ravikisan.platform.compose.core.logic.packItemCount
 import com.ravikisan.platform.compose.core.logic.packToMarkdown
 import com.ravikisan.platform.compose.data.repository.SyllabusRepository
+import com.ravikisan.platform.compose.data.session.SessionStore
 import com.ravikisan.platform.compose.ui.screens.downloads.local.MobilePacks
 import com.ravikisan.platform.compose.ui.screens.downloads.local.PacksStore
 import com.ravikisan.platform.compose.ui.screens.downloads.local.StoredPack
 import com.ravikisan.platform.compose.ui.screens.downloads.local.UnitPackSource
+import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
+import com.ravikisan.platform.compose.ui.screens.mynotes.accessLevelFor
 import com.ravikisan.platform.compose.ui.screens.studyplan.decodeGoals
 import com.ravikisan.platform.compose.ui.screens.studyplan.goalSubjectsFrom
 import com.ravikisan.platform.compose.ui.screens.studyplan.local.GoalsStore
@@ -62,6 +65,10 @@ data class DownloadsUiState(
     val alreadySaved: Boolean = false,
     val savedPacks: List<StoredPack> = emptyList(),
     val justSaved: Boolean = false,
+    /** Save in flight (website `saving` — disables the button, "Saving…"). */
+    val saving: Boolean = false,
+    /** Viewer's access rung — the website gates /downloads at owner. */
+    val access: AccessLevel = AccessLevel.GUEST,
 )
 
 @HiltViewModel
@@ -70,6 +77,7 @@ class DownloadsViewModel @Inject constructor(
     private val packsStore: PacksStore,
     private val syllabus: SyllabusRepository,
     @MobilePacks private val packSource: UnitPackSource,
+    private val session: SessionStore,
 ) : ViewModel() {
 
     internal var scope: CoroutineScope = viewModelScope
@@ -79,8 +87,9 @@ class DownloadsViewModel @Inject constructor(
         packsStore: PacksStore,
         syllabus: SyllabusRepository,
         packSource: UnitPackSource,
+        session: SessionStore,
         scope: CoroutineScope,
-    ) : this(goalsStore, packsStore, syllabus, packSource) {
+    ) : this(goalsStore, packsStore, syllabus, packSource, session) {
         this.scope = scope
     }
 
@@ -92,21 +101,33 @@ class DownloadsViewModel @Inject constructor(
     }
 
     fun refresh() {
+        _state.value = _state.value.copy(access = accessLevelFor(session.getUser()))
         scope.launch {
-            val (subjects, chosen) = loadSubjects()
-            val subjectKey = _state.value.subjectKey.ifEmpty {
-                chosen.firstOrNull() ?: subjects.firstOrNull()?.key ?: ""
-            }
-            _state.value = _state.value.copy(subjects = subjects, subjectKey = subjectKey)
+            val (options, defaultKey) = loadSubjects()
+            val subjectKey = _state.value.subjectKey.ifEmpty { defaultKey }
+            _state.value = _state.value.copy(subjects = options, subjectKey = subjectKey)
             if (subjectKey.isNotEmpty()) {
                 loadUnits(subjectKey)
+            } else {
+                // No subject available (website: empty key → no bank → ComingSoon).
+                _state.value = _state.value.copy(
+                    loadingPack = false,
+                    packUnavailable = true,
+                    pack = null,
+                    packCount = 0,
+                )
             }
             reloadSaved()
         }
     }
 
-    /** Website `SubjectSelect` semantics: goal subjects only, else all. */
-    private suspend fun loadSubjects(): Pair<List<GoalSubject>, List<String>> {
+    /**
+     * Website `SubjectSelect` semantics: the dropdown lists ONLY the goal
+     * subjects when any are chosen, else every catalog subject. The default
+     * pick is `goals.subjects[0] ?? listGoalSubjects()[0]` (downloads-view.tsx).
+     * Returns the filtered options plus that default key.
+     */
+    private suspend fun loadSubjects(): Pair<List<GoalSubject>, String> {
         val catalog = runCatching {
             when (val result = syllabus.load()) {
                 is SyllabusRepository.Result.Fresh ->
@@ -121,7 +142,8 @@ class DownloadsViewModel @Inject constructor(
         val goals = decodeGoals(goalsStore.readRaw(), catalog)
         val chosen = goals.subjects.filter { key -> catalog.any { it.key == key } }
         val options = if (chosen.isEmpty()) catalog else catalog.filter { it.key in chosen }
-        return catalog to options.map { it.key }
+        val defaultKey = chosen.firstOrNull() ?: catalog.firstOrNull()?.key ?: ""
+        return options to defaultKey
     }
 
     private suspend fun loadUnits(subjectKey: String) {
@@ -164,7 +186,16 @@ class DownloadsViewModel @Inject constructor(
         }
         val units = _state.value.units
         val activeUnitId = unitId.ifEmpty { _state.value.activeUnitId.ifEmpty { units.firstOrNull()?.id ?: "" } }
-        if (activeUnitId.isEmpty()) return
+        if (activeUnitId.isEmpty()) {
+            // No unit to build for — honest empty state, never a stuck spinner.
+            _state.value = _state.value.copy(
+                loadingPack = false,
+                packUnavailable = true,
+                pack = null,
+                packCount = 0,
+            )
+            return
+        }
         val selectedUnit = units.firstOrNull { it.id == activeUnitId }
         val unitSlug = selectedUnit?.slug ?: activeUnitId
         val title = selectedUnit?.title ?: activeUnitId
@@ -210,8 +241,12 @@ class DownloadsViewModel @Inject constructor(
 
     /** Save (or update) the pack for the active unit, device-local only. */
     fun savePackForOffline(nowIso: String) {
-        val pack = _state.value.pack ?: return
-        val subjectKey = _state.value.subjectKey
+        val current = _state.value
+        val pack = current.pack ?: return
+        // Website guard: `if (!pack || !activeUnit || !currentId || saving) return`.
+        if (current.saving || current.activeUnitId.isEmpty()) return
+        val subjectKey = current.subjectKey
+        _state.value = current.copy(saving = true)
         scope.launch {
             val (classSlug, subjectSlug) = subjectKey.split("/", limit = 2).let {
                 it.getOrElse(0) { "" } to it.getOrElse(1) { "" }
@@ -225,13 +260,23 @@ class DownloadsViewModel @Inject constructor(
                 count = packItemCount(pack),
             )
             val next = decodePacks(packsStore.readRaw()) + (currentId to stored)
-            _state.value = _state.value.copy(
-                alreadySaved = true,
-                justSaved = true,
-                savedPacks = sortedSaved(next),
-            )
-            if (!packsStore.writeRaw(encodePacks(next))) {
-                _state.value = _state.value.copy(justSaved = false, alreadySaved = false)
+            if (packsStore.writeRaw(encodePacks(next))) {
+                _state.value = _state.value.copy(
+                    saving = false,
+                    alreadySaved = true,
+                    justSaved = true,
+                    savedPacks = sortedSaved(next),
+                )
+            } else {
+                // Storage refused / account changed — report the honest stored
+                // list, never claim a save that did not land.
+                val reloaded = decodePacks(packsStore.readRaw())
+                _state.value = _state.value.copy(
+                    saving = false,
+                    justSaved = false,
+                    alreadySaved = reloaded.containsKey(currentId),
+                    savedPacks = sortedSaved(reloaded),
+                )
             }
         }
     }

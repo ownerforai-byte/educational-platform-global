@@ -4,19 +4,25 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -28,11 +34,13 @@ import java.util.Locale
 /**
  * /planner — Weekly Planner (`PlannerView`, parity plan §2 P3). The week comes
  * from the golden-tested `buildWeeklyPlan`; when goals are missing it shows
- * the website's "Needs your study goals" empty state, and when progress is
- * unavailable it says so instead of inventing topics.
+ * the website's "Needs your study goals" empty state (ComingSoon, back to
+ * /dashboard), and when progress is unavailable it says so instead of
+ * inventing topics. "Edit goals" opens /settings exactly like the web link.
  */
 @Composable
 fun PlannerScreen(
+    onOpenDashboard: () -> Unit = {},
     onOpenSettings: () -> Unit = {},
     onOpenTopic: (topicHref: String) -> Unit = {},
     viewModel: PlannerViewModel = hiltViewModel(),
@@ -50,9 +58,9 @@ fun PlannerScreen(
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Weekly planner", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Text(
-                        "Needs your study goals",
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Medium,
+                        "Notes — Needs your study goals",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
                     )
                     Text(
@@ -60,7 +68,7 @@ fun PlannerScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    OutlinedButton(onClick = onOpenSettings) { Text("Dashboard") }
+                    TextButton(onClick = onOpenDashboard) { Text("← Dashboard") }
                 }
             }
         }
@@ -69,7 +77,15 @@ fun PlannerScreen(
 
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("Weekly planner", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    Icons.Filled.CalendarMonth,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+                Spacer(Modifier.padding(horizontal = 4.dp))
+                Text("Weekly planner", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            }
             Text(
                 listOfNotNull(
                     "${state.goals?.dailyMinutes ?: 60} minutes a day over your subjects, aimed at topics you have not finished.",

@@ -8,18 +8,27 @@ import com.ravikisan.platform.compose.core.network.RedirectGuardInterceptor
 import com.ravikisan.platform.compose.core.network.ResponseCapInterceptor
 import com.ravikisan.platform.compose.core.stream.OkHttpSseClient
 import com.ravikisan.platform.compose.core.stream.SseClient
+import com.ravikisan.platform.compose.data.api.AiApi
 import com.ravikisan.platform.compose.data.api.AuthRepository
+import com.ravikisan.platform.compose.data.api.ClusterEApi
+import com.ravikisan.platform.compose.data.api.CorpusApi
 import com.ravikisan.platform.compose.data.api.RnApi
 import com.ravikisan.platform.compose.data.db.AppDatabase
 import com.ravikisan.platform.compose.data.db.FieldCipher
+import com.ravikisan.platform.compose.data.repository.AccountScopedCache
+import com.ravikisan.platform.compose.data.repository.AccountScopedStudyCache
+import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.repository.CommunityRepository
 import com.ravikisan.platform.compose.data.repository.PracticeRepository
 import com.ravikisan.platform.compose.data.repository.PersonalStoreRepository
 import com.ravikisan.platform.compose.data.repository.RecentUnitsStore
 import com.ravikisan.platform.compose.data.repository.RoomStudyCache
+import com.ravikisan.platform.compose.data.repository.SseAiChatRepository
 import com.ravikisan.platform.compose.data.repository.StudyCache
 import com.ravikisan.platform.compose.data.repository.SyllabusRepository
 import com.ravikisan.platform.compose.data.repository.Wave2Repository
+import com.ravikisan.platform.compose.ui.screens.ai.AiConsolePrefs
+import com.ravikisan.platform.compose.ui.screens.ai.PersonalStoreConsolePrefs
 import com.ravikisan.platform.compose.ui.screens.srs.local.PendingBindingCardSource
 import com.ravikisan.platform.compose.ui.screens.srs.local.SrsCardSource
 import com.ravikisan.platform.compose.ui.screens.studyplan.local.JourneySource
@@ -31,6 +40,7 @@ import com.ravikisan.platform.compose.data.repository.SearchIndexSource
 import com.ravikisan.platform.compose.data.repository.SyllabusSearchIndexSource
 import com.ravikisan.platform.compose.ui.screens.downloads.local.PendingBindingUnitPackSource
 import com.ravikisan.platform.compose.ui.screens.downloads.local.UnitPackSource
+import com.ravikisan.platform.compose.data.session.AccountScope
 import com.ravikisan.platform.compose.data.session.SessionManager
 import com.ravikisan.platform.compose.data.session.SessionStore
 import dagger.Module
@@ -96,6 +106,39 @@ object AppModule {
 
     @Provides
     @Singleton
+    fun provideCorpusApi(retrofit: Retrofit): CorpusApi = retrofit.create(CorpusApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideClusterEApi(retrofit: Retrofit): ClusterEApi = retrofit.create(ClusterEApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideAiApi(retrofit: Retrofit): AiApi = retrofit.create(AiApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideAiChatRepository(
+        api: AiApi,
+        sseClient: SseClient,
+        sessionStore: SessionStore,
+        @AccountScopedCache cache: StudyCache,
+        json: Json,
+    ): AiChatRepository = SseAiChatRepository(
+        api,
+        sseClient,
+        sessionStore,
+        cache,
+        json,
+    )
+
+    @Provides
+    @Singleton
+    fun provideAiConsolePrefs(personal: PersonalStoreRepository): AiConsolePrefs =
+        PersonalStoreConsolePrefs(personal)
+
+    @Provides
+    @Singleton
     fun provideSessionManager(@ApplicationContext context: Context): SessionManager =
         SessionManager(context)
 
@@ -130,6 +173,15 @@ object AppModule {
         database: AppDatabase,
         cipher: FieldCipher,
     ): PersonalStoreRepository = PersonalStoreRepository(database.personalStore(), cipher)
+
+    @Provides
+    @Singleton
+    @AccountScopedCache
+    fun provideAccountScopedCache(
+        personal: PersonalStoreRepository,
+        scope: AccountScope,
+        json: Json,
+    ): StudyCache = AccountScopedStudyCache(personal, scope, json, namespacePrefix = "private-")
 
     @Provides
     @Singleton

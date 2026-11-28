@@ -33,7 +33,8 @@ I am guided by Supervisor Agent 5. I do not wait on other workers.
 
 ### Aim (never forget)
 
-Build **Kotlin + Compose** app in `android-native/` (`com.ravikisan.platform.compose`).  
+Build **Kotlin + Compose** app in `android-native/` (namespace `com.ravikisan.platform.compose`, applicationId `com.ravikisan.platform`).
+
 **Do not break:** website, backend, legacy Play app (`android-twa/android`).
 
 ### Hard boundaries (stop if you violate)
@@ -42,7 +43,7 @@ Build **Kotlin + Compose** app in `android-native/` (`com.ravikisan.platform.com
 2. No breaking changes to existing `/api/*` (Worker 2: **additive** `/api/mobile/*` only).  
 3. No `frontend/**` unless owner asks.  
 4. No secrets in git (`google-services.json`, `key.properties`, keystores).  
-5. Dev id: `com.ravikisan.platform.compose` — not production `com.ravikisan.platform`.
+5. The source uses production applicationId `com.ravikisan.platform`; do not install beside the legacy app or promote without owner approval. The Compose namespace remains `com.ravikisan.platform.compose`.
 
 ### No-wait rule (Workers 1–4 only)
 
@@ -54,7 +55,8 @@ Build **Kotlin + Compose** app in `android-native/` (`com.ravikisan.platform.com
 
 | Fact | Value |
 |------|--------|
-| Native build | `cd android-native && JAVA_HOME="C:/Users/ASUS/.bubblewrap/jdk-17" ./gradlew assembleDebug` |
+| Native build | `cd android-native && JAVA_HOME="C:/Users/ASUS/.bubblewrap/jdk-17" ./gradlew clean testDebugUnitTest assembleDebug --no-daemon --no-build-cache --no-parallel --max-workers=1 -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.console=plain` |
+| Toolchain | Gradle 8.11.1 · AGP 8.9.1 · Kotlin 2.1.0 · KSP 2.1.0-1.0.29 · Hilt 2.57.1 |
 | Legacy sanity | `cd android-twa/android && JAVA_HOME="C:/Users/ASUS/.bubblewrap/jdk-17" ./gradlew.bat assembleDebug` |
 | JDK | `C:/Users/ASUS/.bubblewrap/jdk-17` |
 | API | `https://harindrasah.com.np` |

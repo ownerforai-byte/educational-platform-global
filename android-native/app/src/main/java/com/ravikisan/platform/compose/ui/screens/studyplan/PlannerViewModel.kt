@@ -26,10 +26,11 @@ import javax.inject.Inject
  * the golden-tested `buildWeeklyPlan` from the device goals + the student's
  * weak topics (journey progress) + the injected syllabus catalog.
  *
- * Journey progress comes from [JourneySource]; until Wave 3's progress
- * endpoints land the production binding reports Unavailable and the planner
- * shows the same "no weak topics suggested" line the website shows when the
- * progress API fails — no invented topics.
+ * Journey progress comes from [JourneySource] (production: the landed
+ * `GET /api/progress` route through `JourneyRepository`, auth-gated like the
+ * website). Signed out / offline with no cache reports Unavailable and the
+ * planner shows the same "no weak topics suggested" line the website shows
+ * when the progress API fails — no invented topics.
  */
 data class PlannerUiState(
     /** Device goals record — null before the read (website "ready" gate). */
@@ -81,10 +82,21 @@ class PlannerViewModel @Inject constructor(
             // Catalog for subject names and subject validation. Load it before
             // normalization so previously selected subject keys are preserved.
             val catalog = loadCatalog()
-            val goals = decodeGoals(rawGoals, catalog)
+            // Offline cold start (no live catalog, no cache): validate the
+            // saved subjects against themselves so the device record is never
+            // silently dropped into a false "Needs your study goals" gate
+            // (same fallback as GoalsViewModel.normalize; the website reads a
+            // static SYLLABUS that is always present).
+            val goals = if (catalog.isEmpty()) {
+                decodeGoalsPreservingSubjectKeys(rawGoals)
+            } else {
+                decodeGoals(rawGoals, catalog)
+            }
             _state.value = _state.value.copy(goals = goals)
-            // Journey weak topics (best-effort — unavailable is honest).
-            _state.value = _state.value.copy(journeyLoading = true)
+            // Journey weak topics (best-effort — unavailable is honest). The
+            // failed flag resets on every attempt so a later success clears
+            // the website's "Progress is unavailable" line.
+            _state.value = _state.value.copy(journeyLoading = true, journeyFailed = false)
             val journeyResult = runCatching { journey.load() }.getOrNull()
             val entries = when (journeyResult) {
                 is JourneySource.Result.Fresh -> journeyResult.entries

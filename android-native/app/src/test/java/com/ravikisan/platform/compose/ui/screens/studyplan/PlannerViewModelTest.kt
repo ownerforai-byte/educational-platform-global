@@ -12,6 +12,7 @@ import com.ravikisan.platform.compose.data.FakeStudyCache
 import com.ravikisan.platform.compose.data.repository.SyllabusRepository
 import com.ravikisan.platform.compose.ui.screens.studyplan.local.FakeGoalsStore
 import com.ravikisan.platform.compose.ui.screens.studyplan.local.FakeJourneySource
+import com.ravikisan.platform.compose.ui.screens.studyplan.local.JourneySource
 import com.ravikisan.platform.compose.ui.screens.studyplan.local.PendingBindingJourneySource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -126,5 +127,111 @@ class PlannerViewModelTest {
             CoroutineScope(Dispatchers.Unconfined),
         ).apply { rebuild(today) }
         assertEquals(7, vm.state.value.days.size)
+    }
+
+    @Test
+    fun `journey failure flag clears on a later successful rebuild`() {
+        val store = FakeGoalsStore().also(::goalsWithPhysics)
+        val journey = FakeJourneySource(inProgressEntry).apply {
+            scripted = JourneySource.Result.Unavailable("Progress is unavailable, so no weak topics are suggested.")
+        }
+        val vm = PlannerViewModel(
+            store,
+            SyllabusRepository(api(), FakeStudyCache()),
+            journey,
+            CoroutineScope(Dispatchers.Unconfined),
+        ).apply { rebuild(today) }
+        assertTrue(vm.state.value.journeyFailed)
+        assertNull(vm.state.value.days.first().blocks.first().focus)
+
+        // A later attempt succeeds — the website's failed line must disappear
+        // and the weak topic must come back (no stale failure flag).
+        journey.scripted = null
+        vm.rebuild(today)
+        assertFalse(vm.state.value.journeyFailed)
+        assertFalse(vm.state.value.journeyLoading)
+        assertEquals("Vectors", vm.state.value.days.first().blocks.first().focus?.title)
+    }
+
+    @Test
+    fun `cached journey serves weak topics like fresh`() {
+        val store = FakeGoalsStore().also(::goalsWithPhysics)
+        val journey = FakeJourneySource(inProgressEntry).apply {
+            scripted = JourneySource.Result.Cached(listOf(inProgressEntry))
+        }
+        val vm = PlannerViewModel(
+            store,
+            SyllabusRepository(api(), FakeStudyCache()),
+            journey,
+            CoroutineScope(Dispatchers.Unconfined),
+        ).apply { rebuild(today) }
+        assertFalse(vm.state.value.journeyFailed)
+        assertEquals("Vectors", vm.state.value.days.first().blocks.first().focus?.title)
+    }
+
+    @Test
+    fun `offline cold start keeps saved subjects and builds the plan`() {
+        // No live syllabus and no cache: the device goals record must NOT be
+        // normalized against an empty catalog (that would silently drop the
+        // saved subjects into a false "Needs your study goals" gate).
+        val store = FakeGoalsStore().also(::goalsWithPhysics)
+        val offlineApi = api().apply { mobileSyllabusError = java.io.IOException("airplane mode") }
+        val vm = PlannerViewModel(
+            store,
+            SyllabusRepository(offlineApi, FakeStudyCache()),
+            FakeJourneySource(inProgressEntry),
+            CoroutineScope(Dispatchers.Unconfined),
+        ).apply { rebuild(today) }
+        val state = vm.state.value
+        assertFalse(state.needsGoals)
+        assertEquals(listOf("class-11-notes/physics"), state.goals?.subjects)
+        assertTrue(state.days.isNotEmpty())
+        assertEquals("Vectors", state.days.first().blocks.first().focus?.title)
+    }
+
+    @Test
+    fun `exam date in the past shows the exam-passed state`() {
+        val store = FakeGoalsStore().apply {
+            kotlinx.coroutines.runBlocking {
+                writeRaw(
+                    """{"subjects":["class-11-notes/physics"],"examDate":"2026-03-01","dailyMinutes":60,""" +
+                        """"onboarded":true,"preferences":{"language":"en"}}""",
+                )
+            }
+        }
+        val vm = PlannerViewModel(
+            store,
+            SyllabusRepository(api(), FakeStudyCache()),
+            FakeJourneySource(inProgressEntry),
+            CoroutineScope(Dispatchers.Unconfined),
+        ).apply { rebuild(today) }
+        val state = vm.state.value
+        assertFalse(state.needsGoals)
+        assertTrue(state.examPassed)
+        assertTrue(state.days.isEmpty())
+    }
+
+    @Test
+    fun `rebuild rereads the device goals record`() {
+        val store = FakeGoalsStore().also(::goalsWithPhysics)
+        val vm = PlannerViewModel(
+            store,
+            SyllabusRepository(api(), FakeStudyCache()),
+            FakeJourneySource(inProgressEntry),
+            CoroutineScope(Dispatchers.Unconfined),
+        ).apply { rebuild(today) }
+        assertEquals(60, vm.state.value.days.first().blocks.first().minutes)
+
+        // The goals screen persists a new daily target; the planner picks it
+        // up on the next rebuild (device-local store is the source of truth).
+        kotlinx.coroutines.runBlocking {
+            store.writeRaw(
+                """{"subjects":["class-11-notes/physics"],"dailyMinutes":90,"onboarded":true,""" +
+                    """"preferences":{"language":"en"}}""",
+            )
+        }
+        vm.rebuild(today)
+        assertEquals(90, vm.state.value.days.first().blocks.first().minutes)
+        assertEquals(90, vm.state.value.goals?.dailyMinutes)
     }
 }

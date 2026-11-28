@@ -16,8 +16,8 @@ export function VerifyingStatus({
       aria-live="polite"
       className={
         compact
-          ? "flex flex-col items-center gap-2 py-6"
-          : "flex flex-col items-center gap-3"
+          ? "verify-status flex flex-col items-center gap-2 py-6"
+          : "verify-status flex flex-col items-center gap-3"
       }
     >
       <span className="relative flex h-10 w-10 items-center justify-center" aria-hidden="true">

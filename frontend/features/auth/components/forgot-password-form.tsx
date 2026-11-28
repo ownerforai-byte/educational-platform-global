@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Mail, Send } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { AuthField } from "./auth-field";
+import { AuthFeedback, AuthResultCard } from "./auth-feedback";
+import { AuthSubmitButton } from "./auth-submit-button";
 import { forgotPassword } from "@/lib/api/auth";
 import { authFailureDetail, authFailureMessage } from "../public-messages";
 import { useAuthFormError } from "../use-auth-form-error";
@@ -36,24 +37,17 @@ export function ForgotPasswordForm() {
   if (sent) {
     return (
       <div className="space-y-5">
-        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-center">
-          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500/15">
-            <Send className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
-          </div>
-          <p className="text-sm font-bold text-foreground">
-            Check your inbox
-          </p>
-          <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-            If an account exists for{" "}
-            <span className="font-semibold text-foreground">{email}</span>, a
-            password reset link is on its way. It can take a minute or two —
-            and please check spam as well.
-          </p>
-        </div>
+        <AuthResultCard tone="success" title="Check your inbox" icon={<Send className="h-5 w-5" aria-hidden="true" />}>
+          If an account exists for{" "}
+          <span className="font-semibold text-foreground">{email}</span>, a
+          password reset link is on its way. It can take a minute or two —
+          and please check spam as well.
+        </AuthResultCard>
 
         <Link
           href="/login"
-          className="flex h-[52px] w-full items-center justify-center rounded-full bg-[#D2223D] text-[15px] font-bold text-white shadow-lg shadow-[#D2223D]/20 transition-colors hover:bg-[#B81C33]"
+          transitionTypes={["auth-back"]}
+          className="flex h-[52px] w-full items-center justify-center rounded-full bg-[#D2223D] text-[15px] font-bold text-white shadow-lg shadow-[#D2223D]/20 transition-[background-color,transform,box-shadow] hover:bg-[#B81C33] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2223D] focus-visible:ring-offset-2 motion-safe:hover:-translate-y-0.5"
         >
           Back to sign in
         </Link>
@@ -73,11 +67,12 @@ export function ForgotPasswordForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} className="space-y-5" aria-busy={loading}>
       <AuthField
         id="email"
+        name="email"
         label="Email Address"
-        placeholder="Email Address"
+        placeholder="you@example.com"
         activePlaceholder="Enter Email Address"
         type="email"
         value={email}
@@ -87,25 +82,15 @@ export function ForgotPasswordForm() {
         required
       />
 
-      {error && (
-        <div className="rounded-xl border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-xs font-medium text-destructive">
-          <p>{error}</p>
-          {errorDetail ? (
-            <p className="mt-1.5 font-mono text-[10px] font-normal text-destructive/80">{errorDetail}</p>
-          ) : null}
-        </div>
-      )}
+      <AuthFeedback message={error} details={errorDetail} />
 
-      <Button
-        type="submit"
-        className="h-[52px] w-full rounded-full bg-[#D2223D] text-[15px] font-bold text-white shadow-lg shadow-[#D2223D]/20 hover:bg-[#B81C33]"
-        disabled={loading}
-      >
-        {loading ? "Sending the link…" : "Send Reset Link"}
-      </Button>
+      <AuthSubmitButton loading={loading} loadingText="Sending the link…">
+        Send Reset Link
+      </AuthSubmitButton>
 
       <Link
         href="/login"
+        transitionTypes={["auth-back"]}
         className="block w-full pt-1 text-center text-sm font-bold text-[#D2223D] transition-colors hover:underline"
       >
         Back to sign in

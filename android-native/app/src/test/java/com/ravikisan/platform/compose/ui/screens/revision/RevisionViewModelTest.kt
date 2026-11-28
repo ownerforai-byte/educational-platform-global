@@ -48,7 +48,21 @@ class RevisionViewModelTest {
         ),
     )
 
-    private fun api() = FakeRnApi().apply {
+    /** Wire fake with the class-scoped units route the website lookup uses. */
+    private open class ScopedApi : FakeRnApi() {
+        var lastUnitsClass: String? = null
+        var scopedUnits: Map<String, Response<MobileUnitsResponse>> = emptyMap()
+
+        override suspend fun mobileUnitsScoped(
+            subjectSlug: String,
+            classSlug: String,
+        ): Response<MobileUnitsResponse> {
+            lastUnitsClass = classSlug
+            return scopedUnits[classSlug] ?: mobileUnitsResponse ?: super.mobileUnits(subjectSlug)
+        }
+    }
+
+    private fun api() = ScopedApi().apply {
         mobileSyllabusResponse = Response.success(syllabus)
         mobileUnitsResponse = Response.success(
             MobileUnitsResponse(
@@ -143,5 +157,54 @@ class RevisionViewModelTest {
         // Units fell back to the cached row only if it was written; the count is
         // optional, so a null unit count is acceptable offline.
         assertEquals(2, offline.state.value.subjects.single().unitCount)
+    }
+
+    @Test
+    fun `unit counts are class-scoped like the website syllabus lookup`() {
+        val bothClasses = MobileSyllabusResponse(
+            ok = true,
+            data = MobileSyllabusData(
+                classes = listOf(
+                    MobileClassDto(
+                        id = "c11",
+                        slug = "class-11-notes",
+                        name = "Class 11 Notes",
+                        subjects = listOf(MobileSubjectDto("s1", "mathematics", "Mathematics")),
+                    ),
+                    MobileClassDto(
+                        id = "c12",
+                        slug = "class-12-notes",
+                        name = "Class 12 Notes",
+                        subjects = listOf(MobileSubjectDto("s2", "mathematics", "Mathematics")),
+                    ),
+                ),
+            ),
+        )
+        fun units(vararg slugs: String) = Response.success(
+            MobileUnitsResponse(
+                ok = true,
+                data = MobileUnitsData(
+                    subject = MobileSubjectRefDto("s", "mathematics", "Mathematics"),
+                    units = slugs.mapIndexed { i, slug -> MobileUnitDto("u$i", slug, slug, i + 1, 1) },
+                ),
+            ),
+        )
+        val api = ScopedApi().apply {
+            mobileSyllabusResponse = Response.success(bothClasses)
+            scopedUnits = mapOf(
+                "class-11-notes" to units("algebra", "trigonometry"),
+                "class-12-notes" to units("calculus", "vectors", "probability"),
+            )
+        }
+        val vm = RevisionViewModel(
+            FakeGoalsStore("""{"subjects":["class-12-notes/mathematics"]}"""),
+            SyllabusRepository(api, FakeStudyCache()),
+            CoroutineScope(Dispatchers.Unconfined),
+        )
+
+        vm.load(today)
+
+        assertEquals("class-12-notes", api.lastUnitsClass)
+        assertEquals(3, vm.state.value.subjects.single().unitCount)
     }
 }

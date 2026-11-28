@@ -3,8 +3,15 @@ package com.ravikisan.platform.compose.ui.screens.practice
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ravikisan.platform.compose.core.contract.MobileQuizQuestion
+import com.ravikisan.platform.compose.data.repository.PracticeHistoryRecorder
 import com.ravikisan.platform.compose.data.repository.PracticeRepository
+import com.ravikisan.platform.compose.ui.screens.leaderboard.local.mcqSetXp
+import com.ravikisan.platform.compose.ui.screens.practicehistory.local.PracticeAttempt
+import com.ravikisan.platform.compose.ui.screens.practicehistory.local.PracticeReviewItem
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.time.Instant
+import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -20,19 +27,30 @@ import javax.inject.Inject
 @HiltViewModel
 class QuizRunnerViewModel @Inject constructor(
     private val repository: PracticeRepository,
+    private val historyRecorder: PracticeHistoryRecorder,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
     /** Test constructor: explicit setId + scope (no SavedStateHandle / Main needed on JVM). */
-    constructor(repository: PracticeRepository, setId: String, scope: kotlinx.coroutines.CoroutineScope) :
-        this(repository, SavedStateHandle(mapOf("quizId" to setId))) {
+    constructor(
+        repository: PracticeRepository,
+        historyRecorder: PracticeHistoryRecorder,
+        setId: String,
+        scope: kotlinx.coroutines.CoroutineScope,
+        now: () -> Long = System::currentTimeMillis,
+    ) : this(repository, historyRecorder, SavedStateHandle(mapOf("quizId" to setId))) {
         this.scope = scope
+        this.now = now
     }
 
     val setId: String = savedStateHandle.get<String>("quizId").orEmpty()
 
     /** Injectable coroutine scope — tests pass Dispatchers.Unconfined (no Main on JVM). */
     internal var scope: kotlinx.coroutines.CoroutineScope = viewModelScope
+    private var now: () -> Long = System::currentTimeMillis
+    private var startedAt = now()
+    private val answers = mutableMapOf<String, Int>()
+    private var persisted = false
 
     private val _examTitle = MutableStateFlow(setId)
     val examTitle: String get() = _examTitle.value
@@ -69,6 +87,14 @@ class QuizRunnerViewModel @Inject constructor(
 
     /** Test-visible load so JVM tests can drive the async fetch deterministically. */
     fun load() {
+        _finished.value = false
+        _index.value = 0
+        _selected.value = null
+        _checked.value = false
+        _correctCount.value = 0
+        answers.clear()
+        persisted = false
+        startedAt = now()
         _loading.value = true
         _error.value = null
         scope.launch {
@@ -105,19 +131,69 @@ class QuizRunnerViewModel @Inject constructor(
         val sel = _selected.value ?: return
         if (_checked.value) return
         _checked.value = true
+        answers[q.id] = sel
         if (sel == q.answerIndex) _correctCount.value += 1
     }
 
     fun next() {
         if (!_checked.value) return
         if (_index.value + 1 >= _questions.value.size) {
-            _finished.value = true
+            finish()
         } else {
             _index.value += 1
             _selected.value = null
             _checked.value = false
         }
     }
+
+    private fun finish() {
+        if (persisted) return
+        persisted = true
+        _finished.value = true
+        val completedAt = now()
+        val answered = answers.size
+        val scorePct = if (answered > 0) {
+            Math.round((_correctCount.value.toDouble() / answered) * 100).toInt()
+        } else {
+            0
+        }
+        val attempt = PracticeAttempt(
+            id = UUID.randomUUID().toString(),
+            createdAt = Instant.ofEpochMilli(completedAt).toString(),
+            subjectLabel = _examTitle.value,
+            answered = answered,
+            correct = _correctCount.value,
+            scorePct = scorePct,
+            xp = mcqSetXp(answered, _correctCount.value, scorePct),
+            seconds = ((completedAt - startedAt) / 1000L).toInt().coerceAtLeast(1),
+            review = _questions.value.mapNotNull { question ->
+                val selected = answers[question.id] ?: return@mapNotNull null
+                PracticeReviewItem(
+                    id = question.id,
+                    prompt = question.stem,
+                    chosen = optionLabel(question, selected),
+                    answer = optionLabel(question, question.answerIndex),
+                    correct = selected == question.answerIndex,
+                    explanation = question.explanation.orEmpty(),
+                )
+            },
+        )
+        val quizQuestions = _questions.value.map { question ->
+            MobileQuizQuestion(
+                prompt = question.stem,
+                options = question.options,
+                correctIndex = question.answerIndex,
+                explanation = question.explanation,
+                format = "mcq",
+            )
+        }
+        scope.launch {
+            runCatching { historyRecorder.record(attempt, quizQuestions) }
+        }
+    }
+
+    private fun optionLabel(question: PracticeQuestion, index: Int): String =
+        "${'A' + index}. ${question.options.getOrElse(index) { "" }}"
 
     fun retry() = load()
 }

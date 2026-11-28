@@ -23,7 +23,22 @@ export interface ManifestEntry {
     topicSlug?: unknown;
     source?: unknown;
     notes?: unknown;
+    /**
+     * Pre-built mind-map tree carried by `visuals/mindmaps/**` entries
+     * (`{ id, label, children? }`). ADDITIVE (Wave 3 cluster E): the mobile
+     * mindmap catalog reads this inline tree — no tree builder is ported.
+     * Existing PYQ/formula readers ignore the field, so behavior is unchanged.
+     */
+    root?: unknown;
   };
+}
+
+/**
+ * The raw pre-built mind-map root off a manifest entry (or null). ADDITIVE
+ * (Wave 3 cluster E) — validation of the tree shape lives in the mindmap route.
+ */
+export function mindmapRootOf(entry: ManifestEntry): unknown {
+  return entry.data.root ?? null;
 }
 
 /** Load (and cache) the shared content manifest. Empty array if absent. */

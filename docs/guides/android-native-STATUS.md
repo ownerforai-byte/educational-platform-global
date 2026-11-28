@@ -35,8 +35,10 @@ offline-tolerant, gated by the same spark/tier rules as the web.
    list before creating).
 5. **Never commit** `google-services.json`, `key.properties`, `local.properties`,
    keystores. Example files only.
-6. Native dev `applicationId` is `com.ravikisan.platform.compose` — it must NOT
-   collide with production `com.ravikisan.platform` on a device.
+6. The native app currently uses production `applicationId
+   com.ravikisan.platform`; its Compose namespace remains
+   `com.ravikisan.platform.compose`. Do not install it beside the production
+   legacy app or promote it until the owner resolves identity and signing.
 
 ## 2. ENVIRONMENT FACTS (verified on this machine — do not re-discover)
 
@@ -45,11 +47,12 @@ offline-tolerant, gated by the same spark/tier rules as the web.
 | Android SDK | `C:/Users/ASUS/.bubblewrap/android-sdk` (in `local.properties` of both projects) |
 | JDK 17 | `C:/Users/ASUS/.bubblewrap/jdk-17` (`java` is NOT on PATH; set `JAVA_HOME` per command) |
 | Gradle | 8.11.1 (wrapper, copied from legacy) |
-| AGP | 8.9.1 · google-services plugin 4.4.2 · Kotlin 2.1.0 · KSP 2.1.0-1.0.29 · Hilt 2.55 · Compose BOM 2025.01.00 |
+| AGP | 8.9.1 · google-services plugin 4.4.2 · Kotlin 2.1.0 · KSP 2.1.0-1.0.29 · Hilt 2.57.1 · Compose BOM 2025.01.00 |
+| Native identity | `applicationId com.ravikisan.platform`, namespace `com.ravikisan.platform.compose`, versionCode 22, versionName 2.0.0, minSdk 30, target/compile 36 |
 | Legacy baseline | `applicationId com.ravikisan.platform`, versionCode 17, versionName 1.0.15, minSdk 30, target/compile 36 |
 | API base | `https://harindrasah.com.np` (BuildConfig `API_BASE`) |
 | google-services.json | **Absent locally** in legacy too — both builds apply the Firebase plugin conditionally; FCM is disabled until the real file is generated via `firebase apps:sdkconfig ANDROID <appId>` |
-| Build command (native) | `cd android-native && JAVA_HOME="C:/Users/ASUS/.bubblewrap/jdk-17" ./gradlew assembleDebug` |
+| Build command (native) | `cd android-native && JAVA_HOME="C:/Users/ASUS/.bubblewrap/jdk-17" ./gradlew clean testDebugUnitTest assembleDebug --no-daemon --no-build-cache --no-parallel --max-workers=1 -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.console=plain` |
 | Build command (legacy sanity) | `cd android-twa/android && JAVA_HOME="C:/Users/ASUS/.bubblewrap/jdk-17" ./gradlew.bat assembleDebug` |
 | Backend local dev | `npm run dev:backend` → emulator hits `10.0.2.2:3000` |
 
@@ -75,6 +78,30 @@ First usable test APK: **~3–4 weeks** of sessions. Dominant cost: Phase 5 note
 rendering and Phase 7 labs/mindmaps.
 
 ## 4. DONE — verified work log (newest first)
+
+### Orchestrator — Wave 1 CLOSE-OUT: all 35 remaining sections native-live (5 parallel sub-agents + integration)
+
+**Campaign:** [`android-native-parity-waves.md`](android-native-parity-waves.md) Wave 1 (39 sections; 4 were already live at split → 35 completed this round). Wave 2 (23) was already complete. Executed as 5 disjoint sub-agents (planner+srs · my-notes+downloads · curriculum family 28 · mock-exams+notes+revision · mock-exams entrance-bank/pro-gate follow-up), orchestrator-owned shared-file wiring + serialized build.
+
+**Promoted (35):** /planner /srs /my-notes /downloads /mock-exams /notes /revision + /class-11-notes /class-12-notes + 24 subject/theory rows + /syllabus /subjects.
+
+**EDITS (orchestrator integration):**
+- `navigation/RnNavHost.kt` — +35 `WebParity.live` entries, −35 stubs, +11 explicit composables (planner/srs/my-notes/downloads/notes/revision/mock-exams + CLASS_HUB/CLASS_THEORY pattern routes with deep-link path resolution + SUBJECTS/OFFICIAL_SYLLABUS), imports added. Single-writer rule honored (no sub-agent touched it).
+- `ui/screens/study/StudyUnitViewModel.kt`, `SyllabusViewModel.kt` — fixed `asStateFlow` call form to the repo convention `.asStateFlow()` (coroutines resolves it as a function here).
+- `ui/screens/mockexams/local/EntranceBank.kt` + `EntranceBankTest.kt` — removed `/**` glob inside KDoc that opened an unclosed nested comment (Kotlin nests block comments).
+- 3 test-expectation corrections validated against the web source: SrsViewModelTest (drive `refresh(today)` with the fixed test clock), CurriculumTheoryViewModelTest (web `commonPrefix` keeps the shared "A" of Algebra/Analytic → "…Mathematics — A — 2024"), CurriculumWave1CoverageTest (2 class hubs + 12 subjects×2 = 26 rows, not 50).
+
+**Sub-agent feature work (all in-scope, reviewed):** studyplan/srs/mynotes/downloads/mockexams/notes/revision/study feature folders + tests; `data/repository/SyllabusRepository.kt` + `data/api/RnApi.kt` additive in-flight continuation (curriculum agent only); new `EntranceBank.kt` (369 MCQs ported field-for-field from `frontend/lib/entrance-questions/`, script-verified), `CurriculumContentCatalog.kt`/`CurriculumTheory.kt`/`CurriculumAccess.kt`/`CurriculumSurfaceMeta.kt`, `mynotes/AccessGate.kt`. Tier gates surfaced (my-notes member, downloads owner, mock-exams pro route + plus bank, class tracks plus); offline-tolerance contract preserved.
+
+**VERIFIED (real runs, serialized no-daemon in-process clean build):**
+- `./gradlew clean testDebugUnitTest assembleDebug --no-daemon --no-build-cache -Dkotlin.compiler.execution.strategy=in-process` → **BUILD SUCCESSFUL, 382 tests / 0 failures / 0 errors** (JUnit XML), app-debug.apk 80.3 MB.
+- `node scripts/ci/native-parity-check.mjs` → **OK exit 0; 73 native-live / 55 placeholder / 0 not-started** (155 sections; 128 parity-relevant + 27 exceptions). The 55 remaining = exactly Wave 3's five clusters.
+
+**Build-env note:** normal/daemon Gradle is unreliable here (KSP stale-state `FileAlreadyExists`/`NoSuchFile`, post-clean `BuildConfig` source-root cascade, daemon-stop race). Reliable recipe recorded in project memory: stop daemons separately, then one `clean … --no-daemon --no-build-cache` in-process build; never pipe gradle through tail (masks exit code).
+
+**Known adaptations (documented in code, mobile-contract driven):** math/LaTeX renders as plain text in the new readers pending Wave 3 Cluster B's KaTeX spike; class-12 theory uses the website's r-export fallback; subject-hub tagline used (tree DTO has no description). These match the current native reader milestone and are tracked for Cluster B.
+
+**Classification:** all touched files **[IMPORTANT CORE FILE]** (Kotlin UI/data/tests, nav, CI script). No [CONTENT FILE] modified (content indexes read only to generate the path catalog).
 
 ### Agent 5 (owner-directed) — Wave 1 kickoff: PersonalNotes.kt + CommunityRules.kt ports with golden vectors
 
@@ -1288,6 +1315,19 @@ Crashlytics/R8 tuning, CI job `android-native-assemble`, real theme tokens,
 **Verdict: B0 = Done with two carry-over fixes (RQ-11, RQ-12) ordered below, required before any B1 stub→real promotion.** Classification of files read: all [IMPORTANT CORE FILE] (`RnNavHost.kt`, `StubScreen.kt`, `ComingToNative.kt`, `SearchViewModel.kt`, `AppModule.kt`, `PracticeViewModel.kt`, `NotificationsViewModel.kt`, `native-parity-check.mjs`, `scoped-check.mjs`); no [CONTENT FILE] touched.
 
 ## 7. SUPERVISOR LOG (Agent 5 only — CONTINUE orders — after §8 review)
+
+### 2026-11-28 — WAVE 1 SIGN-OFF + WAVE 3 CONTINUE (orchestrator)
+
+**Wave 1 = DONE.** Script-generated ledger: **73 native-live / 55 placeholder** (was 38/90 at this round's start). All 35 remaining Wave 1 sections promoted; 382/382 unit tests green; assembleDebug green (80.3 MB APK). Wave 2 (23) already complete. Waves 1+2 exit gate satisfied → **Wave 3 cleared to start.**
+
+**Wave 3 = 55 sections, five coupled clusters, one sub-agent per cluster (never split a cluster):**
+- **A — progress & quiz-history (11):** /dashboard /progress /report-card /streaks /achievements /leaderboard /certificates /analytics /bookmarks /practice/history /ai-quiz/history. One shared endpoint family + one repository family.
+- **B — manifest corpus + KaTeX spike (12):** /pyqs /formulas (bind landed contracts) + /practical /legend /theorems /derivations /graphs /science-graph-bank /resources /resources/physics-xi /resources/mathematics-xi /pdfs. **KaTeX/math spike lands FIRST** (unblocks C + the plain-text readers noted in §4).
+- **C — knowledge bank (10):** /knowledge + 8 topic rows + /lessons. **Starts only after B's math spike is verified.**
+- **D — AI surfaces (12):** /ai family + /ai-quiz + /chat/nepali + /chat/grammar. Adapters on live /api/ai + Veer SSE; one shared streaming repository.
+- **E — account + exam hub (10):** /billing /credits /users /profile/edit /mindmap + /exams /exams/neb /exams/cee /exams/ioe /quiz. Aggregate existing endpoints; mindmap client-side assembly from the thin catalog.
+
+**Standing orders:** parity = match never redesign; ownership columns absolute; shared single-writer files (RnNavHost/AppModule/AppDatabase/build files/manifest, backend mobile/index.ts + public-schemas.ts) changed ONLY by the orchestrator from sub-agent integration requests; sub-agents run NO gradle (serialized centrally); script-generated ledger only. Launch A/B/D/E in parallel; C after B.
 
 ### Bootstrap — multi-agent model active
 

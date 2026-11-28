@@ -2,6 +2,14 @@ package com.ravikisan.platform.compose.data.repository
 
 import com.ravikisan.platform.compose.data.db.CacheDao
 import com.ravikisan.platform.compose.data.db.CacheEntry
+import com.ravikisan.platform.compose.data.session.AccountScope
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.longOrNull
+import kotlinx.serialization.json.put
+import javax.inject.Qualifier
 
 /**
  * Offline-cache seam over Room for keyed payload rows in `app_cache`.
@@ -23,6 +31,10 @@ interface StudyCache {
     suspend fun delete(key: String)
 }
 
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class AccountScopedCache
+
 /** Room-backed [StudyCache] — one row per payload kind in `app_cache`. */
 class RoomStudyCache(
     private val dao: CacheDao,
@@ -36,5 +48,41 @@ class RoomStudyCache(
 
     override suspend fun delete(key: String) {
         dao.delete(key)
+    }
+}
+
+/** Encrypted [StudyCache] for private payloads, isolated by the current account. */
+class AccountScopedStudyCache(
+    private val personal: PersonalStoreRepository,
+    private val scope: AccountScope,
+    private val json: Json,
+    private val namespacePrefix: String = "mp-",
+) : StudyCache {
+    private suspend fun namespace(key: String): String {
+        val material = "${scope.current()}|$key"
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(material.toByteArray(Charsets.UTF_8))
+        val hex = digest.joinToString("") { "%02x".format(it) }
+        return namespacePrefix + hex.take(48)
+    }
+
+    override suspend fun get(key: String): CacheEntry? {
+        val raw = personal.read(namespace(key)) ?: return null
+        val obj = runCatching { json.parseToJsonElement(raw).jsonObject }.getOrNull() ?: return null
+        val at = obj["at"]?.jsonPrimitive?.longOrNull ?: 0L
+        val body = obj["body"]?.toString() ?: return null
+        return CacheEntry(key = key, json = body, updatedAt = at)
+    }
+
+    override suspend fun put(key: String, json: String, updatedAt: Long) {
+        val wrapped = buildJsonObject {
+            put("at", updatedAt)
+            put("body", this@AccountScopedStudyCache.json.parseToJsonElement(json))
+        }
+        personal.write(namespace(key), wrapped.toString())
+    }
+
+    override suspend fun delete(key: String) {
+        personal.delete(namespace(key))
     }
 }

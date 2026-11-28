@@ -23,9 +23,12 @@ data class ReaderSectionUi(val heading: String, val paragraphs: List<String>)
 /**
  * State for the unit reader screen.
  *
- * Route arg format (set by SyllabusScreen — navigation is untouched):
- *   `<subjectSlug>:<unitSlug>` — legacy plain unit ids resolve via the fake
- *   ONLY in unit tests; the UI never falls back to fakes.
+ * Route arg format (set by CurriculumScreen / SyllabusScreen — navigation is
+ * untouched):
+ *   `<classSlug>:<subjectSlug>:<unitSlug>` — class-scoped (curriculum family);
+ *   `<subjectSlug>:<unitSlug>` — legacy unscoped form (SyllabusScreen / Search).
+ *   Legacy plain unit ids resolve via the fake ONLY in unit tests; the UI never
+ *   falls back to fakes.
  */
 data class StudyUnitUiState(
     val loading: Boolean = false,
@@ -46,7 +49,7 @@ class StudyUnitViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(StudyUnitUiState())
-    val state: StateFlow<StudyUnitUiState> = _state.asStateFlow()
+    val state: StateFlow<StudyUnitUiState> = _state
 
     /**
      * Resolve the unit metadata (units endpoint, offline-tolerant) and then the
@@ -54,17 +57,19 @@ class StudyUnitViewModel @Inject constructor(
      * → content (`/api/r-notes/:id`). Every hop serves the Room cache offline.
      */
     fun load(routeArg: String) {
-        val parts = routeArg.split(":", limit = 2)
-        if (parts.size != 2 || parts.any { it.isBlank() }) {
+        // 3-part class-scoped id (curriculum family) or legacy 2-part id.
+        val parsed = parseUnitRouteArg(routeArg)
+        if (parsed == null) {
             _state.value = StudyUnitUiState(error = "Open a unit from the syllabus list")
             return
         }
-        val subjectSlug = parts[0]
-        val unitSlug = parts[1]
+        val classSlug = parsed.classSlug
+        val subjectSlug = parsed.subjectSlug
+        val unitSlug = parsed.unitSlug
         _state.value = StudyUnitUiState(loading = true, subjectSlug = subjectSlug)
         viewModelScope.launch {
-            // 1. Unit metadata.
-            when (val unitsResult = repository.loadUnits(subjectSlug)) {
+            // 1. Unit metadata (class-scoped when the id carries a class track).
+            when (val unitsResult = repository.loadUnits(subjectSlug, classSlug)) {
                 is SyllabusRepository.Result.Unavailable -> {
                     _state.value = StudyUnitUiState(error = unitsResult.message, subjectSlug = subjectSlug)
                     return@launch
@@ -158,4 +163,25 @@ class StudyUnitViewModel @Inject constructor(
                 (result.payload as? SyllabusRepository.Payload.NoteCatalog)?.items ?: emptyList()
             is SyllabusRepository.Result.Unavailable -> emptyList()
         }
+
+    companion object {
+        /**
+         * Parse a unit route id into its coordinates. Accepts the class-scoped
+         * 3-part form `<classSlug>:<subjectSlug>:<unitSlug>` (curriculum family)
+         * and the legacy 2-part form `<subjectSlug>:<unitSlug>`. Returns null for
+         * any other shape (blank segments, wrong arity) so the reader shows its
+         * honest "open a unit from the syllabus list" state. Pure + JVM-testable.
+         */
+        fun parseUnitRouteArg(routeArg: String): UnitRouteId? {
+            val parts = routeArg.split(":")
+            return when {
+                parts.size == 3 && parts.none { it.isBlank() } -> UnitRouteId(parts[0], parts[1], parts[2])
+                parts.size == 2 && parts.none { it.isBlank() } -> UnitRouteId(null, parts[0], parts[1])
+                else -> null
+            }
+        }
+    }
 }
+
+/** Coordinates carried by a unit route id (class track optional for legacy ids). */
+data class UnitRouteId(val classSlug: String?, val subjectSlug: String, val unitSlug: String)

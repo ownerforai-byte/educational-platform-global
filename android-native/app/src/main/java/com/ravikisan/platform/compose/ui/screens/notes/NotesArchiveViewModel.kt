@@ -26,6 +26,8 @@ data class ArchiveNote(
 data class ArchiveGroup(
     val subject: String,
     val notes: List<ArchiveNote>,
+    /** Filtered row count BEFORE the cap — the website's header/counter value. */
+    val total: Int,
     /** Rows hidden by the per-subject cap; shown as "N more notes". */
     val hidden: Int,
 )
@@ -34,6 +36,8 @@ data class ArchiveGroup(
 data class ArchiveReader(
     val id: String,
     val title: String,
+    val subject: String,
+    val chapter: String,
     val intro: String,
     val sections: List<ReaderBlock>,
     val fromCache: Boolean,
@@ -63,8 +67,11 @@ data class NotesArchiveUiState(
 
     /**
      * [SubjectSearch.filteredGroups] semantics: subject filter first, then the
-     * case-insensitive query over title/subject/unit(breadcrumb), dropping
-     * groups left empty. Each group is capped at [GROUP_CAP].
+     * case-insensitive query over title/subject/unit(breadcrumb)/path, dropping
+     * groups left empty. Each group is capped at [GROUP_CAP]; `total` keeps the
+     * pre-cap count the website prints in the header and result counter. Group
+     * order follows the website's fixed subject order ([WEBSITE_SUBJECT_ORDER],
+     * `buildImportedNotes`), not alphabetical.
      */
     val groups: List<ArchiveGroup>
         get() {
@@ -76,15 +83,20 @@ data class NotesArchiveUiState(
                 bySubject.filter { note ->
                     note.title.lowercase().contains(q) ||
                         note.subject.lowercase().contains(q) ||
-                        note.chapter.lowercase().contains(q)
+                        note.chapter.lowercase().contains(q) ||
+                        // Website also matches n.path; the r-export manifest path
+                        // is `subject/chapter/id`, so the id completes the match.
+                        note.id.lowercase().contains(q)
                 }
             }
             return filtered.groupBy { it.subject }
-                .toSortedMap()
+                .toList()
+                .sortedBy { (subject, _) -> subjectOrder(subject) }
                 .map { (subject, notes) ->
                     ArchiveGroup(
                         subject = subject,
                         notes = notes.take(GROUP_CAP),
+                        total = notes.size,
                         hidden = (notes.size - GROUP_CAP).coerceAtLeast(0),
                     )
                 }
@@ -92,16 +104,28 @@ data class NotesArchiveUiState(
 
     /** Result counter shown only while a query is active (website behaviour). */
     val resultCount: Int
-        get() = if (query.isBlank()) 0 else groups.sumOf { it.notes.size }
+        get() = if (query.isBlank()) 0 else groups.sumOf { it.total }
 
     /** Subjects with at least one note, for the chip row (count = before cap). */
     val subjectChips: List<Pair<String, Int>>
-        get() = items.groupingBy { it.subject }.eachCount().toSortedMap().toList()
+        get() = items.groupingBy { it.subject }.eachCount().toList()
+            .sortedBy { (subject, _) -> subjectOrder(subject) }
 
     val endReached: Boolean get() = nextCursor == null
 
     companion object {
         const val GROUP_CAP = 30
+
+        /** `buildImportedNotes` insertion order (frontend/lib/imported-notes.ts). */
+        val WEBSITE_SUBJECT_ORDER = listOf(
+            "chemistry", "physics", "mathematics", "biology", "english", "nepali",
+        )
+
+        /** Known subjects keep the website order; extras follow, stably. */
+        private fun subjectOrder(subject: String): Int {
+            val index = WEBSITE_SUBJECT_ORDER.indexOf(subject)
+            return if (index >= 0) index else WEBSITE_SUBJECT_ORDER.size
+        }
     }
 }
 
@@ -209,6 +233,8 @@ class NotesArchiveViewModel @Inject constructor(
             reader = ArchiveReader(
                 id = note.id,
                 title = mapped.title,
+                subject = note.subject,
+                chapter = note.chapter,
                 intro = mapped.intro,
                 sections = mapped.sections.map { ReaderBlock(it.heading, it.paragraphs) },
                 fromCache = fromCache,

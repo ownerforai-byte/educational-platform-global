@@ -3,10 +3,8 @@ import java.util.Properties
 /*
  * android-native :app — Kotlin + Jetpack Compose single-activity host.
  *
- * Dev applicationId is com.ravikisan.platform.compose so it installs side-by-side
- * with the legacy Play app (com.ravikisan.platform). At Phase 8 promotion the
- * production applicationId switches to com.ravikisan.platform with a monotonic
- * versionCode on the existing Play listing.
+ * Uses the production applicationId with a monotonic versionCode; the Compose
+ * namespace remains separate from the legacy TWA source tree.
  */
 
 plugins {
@@ -36,7 +34,7 @@ android {
         applicationId = "com.ravikisan.platform"
         minSdk = 30
         targetSdk = 36
-        versionCode = 21
+        versionCode = 22
         versionName = "2.0.0"
         buildConfigField("String", "API_BASE", "\"https://harindrasah.com.np\"")
         resourceConfigurations += listOf("en", "ne")
@@ -110,10 +108,12 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.navigation:navigation-compose:2.8.5")
+    implementation("io.coil-kt:coil-compose:2.7.0")
+    implementation("ru.noties:jlatexmath-android:0.2.0")
 
     // DI (plan §4 stack default)
-    implementation("com.google.dagger:hilt-android:2.55")
-    ksp("com.google.dagger:hilt-android-compiler:2.55")
+    implementation("com.google.dagger:hilt-android:2.57.1")
+    ksp("com.google.dagger:hilt-android-compiler:2.57.1")
     implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
 
     // Agent 3 data layer (integration batch A — Supervisor §7 / STATUS §8)

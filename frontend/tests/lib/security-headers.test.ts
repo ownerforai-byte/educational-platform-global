@@ -53,14 +53,14 @@ describe("proxy security headers", () => {
   });
 
   it("allows Firebase authentication and its configured auth handler", () => {
-    vi.stubEnv("NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN", "rn01-af00b.firebaseapp.com");
+    vi.stubEnv("NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN", "auth.harindrasah.com.np");
     try {
       const csp = headersFor("/login").get("content-security-policy") ?? "";
 
       expect(csp).toContain("https://identitytoolkit.googleapis.com");
       expect(csp).toContain("https://securetoken.googleapis.com");
       expect(csp).toContain("frame-src 'self'");
-      expect(csp).toContain("https://rn01-af00b.firebaseapp.com");
+      expect(csp).toContain("https://auth.harindrasah.com.np");
     } finally {
       vi.unstubAllEnvs();
     }

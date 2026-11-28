@@ -11,6 +11,7 @@ import com.ravikisan.platform.compose.core.logic.removeNote
 import com.ravikisan.platform.compose.core.logic.updateNote
 import com.ravikisan.platform.compose.core.logic.validateNote
 import com.ravikisan.platform.compose.data.repository.SyllabusRepository
+import com.ravikisan.platform.compose.data.session.SessionStore
 import com.ravikisan.platform.compose.ui.screens.mynotes.local.NotesStore
 import com.ravikisan.platform.compose.ui.screens.mynotes.local.RejectionReason
 import com.ravikisan.platform.compose.ui.screens.mynotes.local.WriteOutcome
@@ -40,6 +41,8 @@ data class MyNotesUiState(
     /** Empty string = all subjects (website filter semantics). */
     val subjectFilter: String = "",
     val catalog: List<GoalSubject> = emptyList(),
+    /** Viewer's access rung — the website gates /my-notes at member. */
+    val access: AccessLevel = AccessLevel.GUEST,
 ) {
     /** [filterNotes] output — what the screen renders. */
     val shown: List<PersonalNote> get() = filterNotes(notes, query, subjectFilter)
@@ -51,11 +54,12 @@ data class MyNotesUiState(
 class MyNotesViewModel @Inject constructor(
     private val store: NotesStore,
     private val syllabus: SyllabusRepository,
+    private val session: SessionStore,
 ) : ViewModel() {
 
     internal var scope: CoroutineScope = viewModelScope
 
-    constructor(store: NotesStore, syllabus: SyllabusRepository, scope: CoroutineScope) : this(store, syllabus) {
+    constructor(store: NotesStore, syllabus: SyllabusRepository, session: SessionStore, scope: CoroutineScope) : this(store, syllabus, session) {
         this.scope = scope
     }
 
@@ -63,6 +67,7 @@ class MyNotesViewModel @Inject constructor(
     val state: StateFlow<MyNotesUiState> = _state.asStateFlow()
 
     init {
+        _state.value = _state.value.copy(access = accessLevelFor(session.getUser()))
         scope.launch {
             val notes = decodeNotes(store.readRaw())
             _state.value = _state.value.copy(notes = notes)

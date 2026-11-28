@@ -35,12 +35,12 @@ paths:
                 type: object
                 required: [ok, data]
                 properties:
-                  ok: { type: boolean, const: true }
+                  ok: { type: boolean, enum: [true] }
                   data:
                     type: object
                     required: [apiVersion, features, links]
                     properties:
-                      apiVersion: { type: string, const: mobile-v1 }
+                      apiVersion: { type: string, enum: [mobile-v1] }
                       features:
                         type: object
                         required: [syllabus, notes, practice, aiChat, community]
@@ -72,7 +72,7 @@ paths:
                 type: object
                 required: [ok, data]
                 properties:
-                  ok: { type: boolean, const: true }
+                  ok: { type: boolean, enum: [true] }
                   data:
                     type: object
                     required: [requirements]
@@ -116,7 +116,7 @@ paths:
                 type: object
                 required: [ok, data]
                 properties:
-                  ok: { type: boolean, const: true }
+                  ok: { type: boolean, enum: [true] }
                   data:
                     type: object
                     required: [classes]
@@ -160,7 +160,7 @@ paths:
                 type: object
                 required: [ok, data]
                 properties:
-                  ok: { type: boolean, const: true }
+                  ok: { type: boolean, enum: [true] }
                   data:
                     type: object
                     required: [subject, units]
@@ -214,7 +214,7 @@ paths:
                 allOf:
                   - type: object
                     properties:
-                      ok: { type: boolean, const: true }
+                      ok: { type: boolean, enum: [true] }
                       data:
                         type: object
                         properties:
@@ -264,7 +264,7 @@ paths:
               schema:
                 type: object
                 properties:
-                  ok: { type: boolean, const: true }
+                  ok: { type: boolean, enum: [true] }
                   data:
                     type: object
                     properties:
@@ -301,7 +301,7 @@ paths:
               schema:
                 type: object
                 properties:
-                  ok: { type: boolean, const: true }
+                  ok: { type: boolean, enum: [true] }
                   data:
                     type: object
                     properties:
@@ -346,7 +346,7 @@ paths:
               schema:
                 type: object
                 properties:
-                  ok: { type: boolean, const: true }
+                  ok: { type: boolean, enum: [true] }
                   data:
                     type: object
                     properties:
@@ -382,7 +382,7 @@ paths:
               schema:
                 type: object
                 properties:
-                  ok: { type: boolean, const: true }
+                  ok: { type: boolean, enum: [true] }
                   data:
                     type: object
                     properties:
@@ -417,7 +417,7 @@ paths:
               schema:
                 type: object
                 properties:
-                  ok: { type: boolean, const: true }
+                  ok: { type: boolean, enum: [true] }
                   data:
                     type: object
                     properties:
@@ -457,7 +457,7 @@ paths:
               schema:
                 type: object
                 properties:
-                  ok: { type: boolean, const: true }
+                  ok: { type: boolean, enum: [true] }
                   data:
                     type: object
                     properties:
@@ -503,7 +503,7 @@ paths:
                 type: object
                 required: [ok, data]
                 properties:
-                  ok: { type: boolean, const: true }
+                  ok: { type: boolean, enum: [true] }
                   data:
                     type: object
                     required: [items, nextCursor]
@@ -516,3 +516,726 @@ paths:
                             id: { type: string }
                       nextCursor:
                         type: [string, "null"]
+
+  /api/mobile/progress/journey:
+    get:
+      summary: Member progress journey rows
+      responses:
+        "200":
+          description: Fresh journey rows
+          headers:
+            Cache-Control:
+              schema: { type: string, example: private, no-store }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProgressJourneyResponse" }
+        "401": { $ref: "#/components/responses/AuthRequired" }
+        "403": { $ref: "#/components/responses/TierRequired" }
+    post:
+      summary: Update one syllabus topic's completion state
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/JourneyTrackRequest" }
+      responses:
+        "200":
+          description: Updated journey row, using the existing progress controller envelope
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProgressJourneyRowResponse" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/AuthRequired" }
+        "403": { $ref: "#/components/responses/TierRequired" }
+
+  /api/mobile/progress/catalog:
+    get:
+      summary: Ordered syllabus catalogue used to merge journey rows
+      description: Class slugs use the website track form, for example class-11-notes.
+      responses:
+        "200":
+          description: Classes, subjects, units and topics in curriculum order
+          headers:
+            Cache-Control:
+              schema: { type: string, example: private, no-store }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProgressCatalogResponse" }
+        "401": { $ref: "#/components/responses/AuthRequired" }
+        "403": { $ref: "#/components/responses/TierRequired" }
+
+  /api/mobile/progress/quiz-history:
+    get:
+      summary: Plus-tier cursor page over the website's 200-row quiz-history window
+      parameters:
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: Quiz-history rows and migration status
+          headers:
+            Cache-Control:
+              schema: { type: string, example: private, no-store }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MobileQuizHistoryResponse" }
+        "401": { $ref: "#/components/responses/AuthRequired" }
+        "403": { $ref: "#/components/responses/TierRequired" }
+    post:
+      summary: Save a quiz attempt through the existing verified-save controller
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MobileQuizSaveRequest" }
+      responses:
+        "200":
+          description: Save result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean, enum: [true] }
+                  data:
+                    type: object
+                    properties:
+                      saved: { type: boolean }
+                      migrated: { type: boolean }
+                      verified: { type: boolean }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/AuthRequired" }
+        "403": { $ref: "#/components/responses/TierRequired" }
+    delete:
+      summary: Clear the signed-in account's quiz history
+      responses:
+        "200":
+          description: Clear result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean, enum: [true] }
+                  data:
+                    type: object
+                    properties:
+                      cleared: { type: boolean }
+                      migrated: { type: boolean }
+        "401": { $ref: "#/components/responses/AuthRequired" }
+        "403": { $ref: "#/components/responses/TierRequired" }
+
+  /api/mobile/progress/quiz-history/{id}:
+    parameters:
+      - $ref: "#/components/parameters/ResourceId"
+    get:
+      summary: Full saved quiz detail
+      responses:
+        "200":
+          description: Saved quiz with questions and answers
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean, enum: [true] }
+                  data: { type: object, additionalProperties: true }
+        "401": { $ref: "#/components/responses/AuthRequired" }
+        "403": { $ref: "#/components/responses/TierRequired" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      summary: Delete one saved quiz
+      responses:
+        "200":
+          description: Delete result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean, enum: [true] }
+                  data:
+                    type: object
+                    properties:
+                      deleted: { type: boolean }
+                      migrated: { type: boolean }
+        "401": { $ref: "#/components/responses/AuthRequired" }
+        "403": { $ref: "#/components/responses/TierRequired" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/mobile/progress/bookmarks:
+    get:
+      summary: Member bookmark cursor page
+      parameters:
+        - in: query
+          name: folder
+          schema: { type: string }
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: Bookmark rows
+          headers:
+            Cache-Control:
+              schema: { type: string, example: private, no-store }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MobileBookmarksResponse" }
+        "401": { $ref: "#/components/responses/AuthRequired" }
+        "403": { $ref: "#/components/responses/TierRequired" }
+    post:
+      summary: Idempotent bookmark upsert
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MobileBookmarkSaveRequest" }
+      responses:
+        "200":
+          description: Bookmark already present; no fields were overwritten
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok: { type: boolean, enum: [true] }
+        "201":
+          description: Newly inserted bookmark
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MobileBookmarkSaveResponse" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/AuthRequired" }
+        "403": { $ref: "#/components/responses/TierRequired" }
+
+  /api/mobile/progress/bookmarks/{id}:
+    parameters:
+      - $ref: "#/components/parameters/ResourceId"
+    delete:
+      summary: Delete one bookmark
+      responses:
+        "200":
+          description: Bookmark deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, data]
+                properties:
+                  ok: { type: boolean, enum: [true] }
+                  data:
+                    type: object
+                    required: [success]
+                    properties:
+                      success: { type: boolean, enum: [true] }
+        "401": { $ref: "#/components/responses/AuthRequired" }
+        "403": { $ref: "#/components/responses/TierRequired" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/mobile/progress/leaderboard:
+    get:
+      summary: Plus-tier leaderboard and cohort summary
+      parameters:
+        - in: query
+          name: range
+          schema: { type: string, enum: [week, month, all], default: all }
+      responses:
+        "200":
+          description: Existing leaderboard controller payload
+          headers:
+            Cache-Control:
+              schema: { type: string, example: private, no-store }
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean, enum: [true] }
+                  data: { type: object, additionalProperties: true }
+        "401": { $ref: "#/components/responses/AuthRequired" }
+        "403": { $ref: "#/components/responses/TierRequired" }
+
+  /api/mobile/progress/leaderboard/history:
+    get:
+      summary: Plus-tier XP trend
+      responses:
+        "200":
+          description: XP points and migration status
+          headers:
+            Cache-Control:
+              schema: { type: string, example: private, no-store }
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean, enum: [true] }
+                  data:
+                    type: object
+                    properties:
+                      points:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            date: { type: string }
+                            xp: { type: number }
+                            sets: { type: integer }
+                            answered: { type: integer }
+                      migrated: { type: boolean }
+        "401": { $ref: "#/components/responses/AuthRequired" }
+        "403": { $ref: "#/components/responses/TierRequired" }
+
+  /api/mobile/mindmaps:
+    get:
+      summary: Plus-tier catalog of pre-built mindmap trees
+      parameters:
+        - in: query
+          name: class
+          schema: { type: string, enum: [class-11, class-12] }
+        - in: query
+          name: subject
+          schema: { type: string }
+        - in: query
+          name: unit
+          schema: { type: string }
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: Compact mindmap rows; tree bodies stay on the file route
+          headers:
+            Cache-Control:
+              schema: { type: string, example: private, no-store }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MobileMindmapsResponse" }
+        "401": { $ref: "#/components/responses/AuthRequired" }
+        "403": { $ref: "#/components/responses/TierRequired" }
+
+  /api/mobile/mindmaps/file:
+    get:
+      summary: One pre-built mindmap tree
+      parameters:
+        - in: query
+          name: path
+          required: true
+          schema: { type: string }
+          description: Must stay under visuals/mindmaps/ and end with .json.
+      responses:
+        "200":
+          description: Full recursive tree
+          headers:
+            Cache-Control:
+              schema: { type: string, example: private, no-store }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MobileMindmapFileResponse" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/AuthRequired" }
+        "403": { $ref: "#/components/responses/TierRequired" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/mobile/credits:
+    get:
+      summary: Signed-in account's spark balance and transaction ledger
+      responses:
+        "200":
+          description: Shared billing and credits read
+          headers:
+            Cache-Control:
+              schema: { type: string, example: private, no-store }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MobileCreditsResponse" }
+        "401": { $ref: "#/components/responses/AuthRequired" }
+
+  /api/mobile/users:
+    get:
+      summary: Find students visible to the signed-in viewer
+      parameters:
+        - in: query
+          name: q
+          required: true
+          schema: { type: string, minLength: 2, maxLength: 80 }
+      responses:
+        "200":
+          description: At most 20 matching public or member-visible profiles
+          headers:
+            Cache-Control:
+              schema: { type: string, example: private, no-store }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MobileUsersResponse" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/AuthRequired" }
+        "503":
+          description: Profile search unavailable until the profile migration is applied
+
+  /api/mobile/corpus/{catalog}:
+    parameters:
+      - in: path
+        name: catalog
+        required: true
+        schema: { type: string }
+        description: >
+          practical-syllabus, syllabus-tree, legend-index and registered
+          legend-* unit catalogs require Plus; derivations-data, graphs,
+          docs-catalog, resources-xi, knowledge-bank and theorem-index require Pro.
+    get:
+      summary: One shared curriculum corpus catalog
+      description: Unknown catalogs return 404; the response is the original catalog JSON in the mobile envelope.
+      responses:
+        "200":
+          description: Catalog JSON
+          headers:
+            Cache-Control:
+              schema: { type: string, example: private, no-store }
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean, enum: [true] }
+                  data: { type: object, additionalProperties: true }
+        "401": { $ref: "#/components/responses/AuthRequired" }
+        "403": { $ref: "#/components/responses/TierRequired" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+components:
+  parameters:
+    Limit:
+      in: query
+      name: limit
+      schema: { type: integer, minimum: 1, default: 20 }
+      description: Clamped to 50 server-side.
+    Cursor:
+      in: query
+      name: cursor
+      schema: { type: string }
+      description: Opaque nextCursor from the preceding page.
+    ResourceId:
+      in: path
+      name: id
+      required: true
+      schema: { type: string }
+  responses:
+    AuthRequired:
+      description: Not signed in
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    TierRequired:
+      description: Signed in but below the section's required tier
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    BadRequest:
+      description: Invalid query, path or request body
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    NotFound:
+      description: Resource or catalog not found
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+  schemas:
+    Error:
+      type: object
+      properties:
+        ok: { type: boolean, enum: [false] }
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+    JourneyTrackRequest:
+      description: Either syllabus-slug tracking or the website's legacy topic-id form.
+      oneOf:
+        - $ref: "#/components/schemas/JourneySlugTrackRequest"
+        - $ref: "#/components/schemas/JourneyLegacyTrackRequest"
+    JourneySlugTrackRequest:
+      type: object
+      additionalProperties: false
+      required: [classSlug, subjectSlug, unitSlug, topicSlug]
+      properties:
+        classSlug: { type: string }
+        subjectSlug: { type: string }
+        unitSlug: { type: string }
+        topicSlug: { type: string }
+        status: { type: string, enum: [started, completed, not_completed] }
+    JourneyLegacyTrackRequest:
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required: [topicId, completed]
+          properties:
+            topicId: { type: string, format: uuid }
+            completed: { type: boolean }
+        - type: object
+          additionalProperties: false
+          required: [topic_id, completed]
+          properties:
+            topic_id: { type: string, format: uuid }
+            completed: { type: boolean }
+    ProgressJourneyResponse:
+      type: object
+      required: [ok, data]
+      properties:
+        ok: { type: boolean, enum: [true] }
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/ProgressJourneyRow" }
+    ProgressJourneyRowResponse:
+      type: object
+      required: [ok, data]
+      properties:
+        ok: { type: boolean, enum: [true] }
+        data:
+          anyOf:
+            - $ref: "#/components/schemas/ProgressJourneyRow"
+            - type: object
+              description: Legacy topic-id progress row; columns vary by deployment.
+              additionalProperties: true
+    ProgressJourneyRow:
+      type: object
+      required: [id, classSlug, subjectSlug, unitSlug, topicSlug, status]
+      properties:
+        id: { type: string }
+        classSlug: { type: string }
+        subjectSlug: { type: string }
+        unitSlug: { type: string }
+        topicSlug: { type: string }
+        status: { type: string, enum: [started, completed] }
+        startedAt: { type: string }
+        lastViewedAt: { type: string }
+        viewCount: { type: integer, minimum: 1 }
+        completedAt: { type: string, nullable: true }
+        updatedAt: { type: string }
+    ProgressCatalogResponse:
+      type: object
+      properties:
+        ok: { type: boolean, enum: [true] }
+        data:
+          type: object
+          required: [classes]
+          properties:
+            classes:
+              type: array
+              items: { $ref: "#/components/schemas/ProgressCatalogClass" }
+    ProgressCatalogClass:
+      type: object
+      required: [slug, name, subjects]
+      properties:
+        slug: { type: string, example: class-11-notes }
+        name: { type: string, example: Class 11 Notes }
+        subjects:
+          type: array
+          items:
+            type: object
+            required: [slug, name, units]
+            properties:
+              slug: { type: string }
+              name: { type: string }
+              units:
+                type: array
+                items:
+                  type: object
+                  required: [slug, title, topics]
+                  properties:
+                    slug: { type: string }
+                    title: { type: string }
+                    topics:
+                      type: array
+                      items:
+                        type: object
+                        required: [slug, title]
+                        properties:
+                          slug: { type: string }
+                          title: { type: string }
+    MobileQuizHistoryResponse:
+      type: object
+      properties:
+        ok: { type: boolean, enum: [true] }
+        data:
+          type: object
+          required: [items, nextCursor, migrated]
+          properties:
+            items:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: { type: string }
+                  title: { type: string }
+                  classSlug: { type: string }
+                  subjectSlug: { type: string }
+                  topic: { type: string }
+                  difficulty: { type: string }
+                  format: { type: string }
+                  answered: { type: integer }
+                  correct: { type: integer }
+                  scorePct: { type: integer }
+                  createdat: { type: string }
+            nextCursor: { type: [string, "null"] }
+            migrated: { type: boolean }
+    MobileQuizSaveRequest:
+      type: object
+      required: [title, questions, answered, correct]
+      properties:
+        title: { type: string }
+        classSlug: { type: string }
+        subjectSlug: { type: string }
+        topic: { type: string }
+        difficulty: { type: string }
+        format: { type: string }
+        questions: { type: array, items: { type: object, additionalProperties: true } }
+        answered: { type: integer }
+        correct: { type: integer }
+        scorePct: { type: integer }
+    MobileBookmarksResponse:
+      type: object
+      properties:
+        ok: { type: boolean, enum: [true] }
+        data:
+          type: object
+          required: [items, nextCursor]
+          properties:
+            items:
+              type: array
+              items: { type: object, additionalProperties: true }
+            nextCursor: { type: [string, "null"] }
+    MobileBookmarkSaveRequest:
+      type: object
+      required: [resource_id]
+      properties:
+        resource_id: { type: string }
+        folder: { type: string, maxLength: 100 }
+        notes: { type: string, maxLength: 2000 }
+    MobileBookmarkSaveResponse:
+      type: object
+      required: [ok, data]
+      properties:
+        ok: { type: boolean, enum: [true] }
+        data:
+          type: object
+          required: [id, resource_id]
+          properties:
+            id: { type: string }
+            resource_id: { type: string }
+            folder: { type: string, nullable: true }
+            notes: { type: string, nullable: true }
+            created_at: { type: string }
+    MobileMindmapsResponse:
+      type: object
+      properties:
+        ok: { type: boolean, enum: [true] }
+        data:
+          type: object
+          required: [items, nextCursor]
+          properties:
+            items:
+              type: array
+              items: { $ref: "#/components/schemas/MobileMindmapItem" }
+            nextCursor: { type: [string, "null"] }
+    MobileMindmapItem:
+      type: object
+      required: [id, class, subject, unit, title, topicSlug, source, nodeCount]
+      properties:
+        id: { type: string }
+        class: { type: string }
+        subject: { type: string }
+        unit: { type: [string, "null"] }
+        title: { type: string }
+        topicSlug: { type: [string, "null"] }
+        source: { type: string }
+        nodeCount: { type: integer, minimum: 0 }
+    MobileMindmapFileResponse:
+      type: object
+      properties:
+        ok: { type: boolean, enum: [true] }
+        data:
+          type: object
+          required: [path, title, source, root]
+          properties:
+            path: { type: string }
+            title: { type: string }
+            source: { type: string }
+            root: { $ref: "#/components/schemas/MobileMindmapNode" }
+    MobileMindmapNode:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        children:
+          type: array
+          items: { $ref: "#/components/schemas/MobileMindmapNode" }
+    MobileCreditsResponse:
+      type: object
+      properties:
+        ok: { type: boolean, enum: [true] }
+        data:
+          type: object
+          required: [info, transactions]
+          properties:
+            info: { $ref: "#/components/schemas/MobileCreditInfo" }
+            transactions:
+              type: array
+              items: { $ref: "#/components/schemas/MobileCreditTransaction" }
+    MobileCreditInfo:
+      type: object
+      required: [id, email, role, plan, credits, creditsLimit, premiumStatus, pendingRequests]
+      properties:
+        id: { type: string }
+        email: { type: string, format: email }
+        fullName: { type: [string, "null"] }
+        role: { type: string }
+        plan: { type: string }
+        credits: { type: number }
+        dailyPool: { type: [integer, "null"] }
+        creditsLimit: { type: integer }
+        premiumStatus: { type: boolean }
+        premiumApprovedAt: { type: [string, "null"] }
+        pendingRequests:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              status: { type: string }
+              created_at: { type: string }
+    MobileCreditTransaction:
+      type: object
+      required: [id, amount, type, created_at]
+      properties:
+        id: { type: string }
+        user_id: { type: string }
+        actor_id: { type: [string, "null"] }
+        amount: { type: number }
+        type: { type: string }
+        reason: { type: [string, "null"] }
+        reference_id: { type: [string, "null"] }
+        created_at: { type: string }
+    MobileUsersResponse:
+      type: object
+      properties:
+        ok: { type: boolean, enum: [true] }
+        data:
+          type: object
+          required: [users]
+          properties:
+            users:
+              type: array
+              items:
+                type: object
+                required: [id, fullName]
+                properties:
+                  id: { type: string }
+                  fullName: { type: string }
+                  username: { type: [string, "null"] }
+                  avatarUrl: { type: [string, "null"] }
+                  plan: { type: [string, "null"] }
+                  role: { type: [string, "null"] }

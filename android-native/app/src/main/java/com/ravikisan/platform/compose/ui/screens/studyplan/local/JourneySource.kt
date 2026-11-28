@@ -73,5 +73,10 @@ class PendingBindingJourneySource : JourneySource {
 class FakeJourneySource(
     private vararg val entries: ProgressEntryLite,
 ) : JourneySource {
-    override suspend fun load(): JourneySource.Result = JourneySource.Result.Fresh(entries.toList())
+    /** When set, [load] returns this instead of `Fresh(entries)` — tests
+     * script the cached / unavailable paths without another fake class. */
+    var scripted: JourneySource.Result? = null
+
+    override suspend fun load(): JourneySource.Result =
+        scripted ?: JourneySource.Result.Fresh(entries.toList())
 }

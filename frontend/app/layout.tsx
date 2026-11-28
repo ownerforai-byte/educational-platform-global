@@ -103,7 +103,18 @@ export default async function RootLayout({
               <RouteScrollReset />
               <OfflineBanner />
               {/* Toast notifications (quiz studio, quiz history, …). */}
-              <Toaster />
+              <Toaster
+                position="bottom-right"
+                richColors
+                closeButton
+                toastOptions={{
+                  classNames: {
+                    toast: "app-toast rounded-2xl border-border/70 shadow-xl",
+                    title: "font-bold",
+                    description: "text-muted-foreground",
+                  },
+                }}
+              />
               {/* Task 2: dev-only WCAG contrast audit — logs theme/pair/ratio warnings. */}
               {process.env.NODE_ENV !== "production" && <DevContrastAudit />}
               {children}

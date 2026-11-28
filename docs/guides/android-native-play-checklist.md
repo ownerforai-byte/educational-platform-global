@@ -5,8 +5,9 @@ Do nothing here before owner approval (migration plan §6, Phase 8).
 
 ## 1. Identity switch
 
-- [ ] `android-native/app/build.gradle.kts`: `applicationId` → `com.ravikisan.platform`
-      (dev id `com.ravikisan.platform.compose` must never ship).
+- [x] `android-native/app/build.gradle.kts` currently declares production
+      `applicationId com.ravikisan.platform`; `com.ravikisan.platform.compose`
+      is only the Compose namespace. Owner must confirm this identity before upload.
 - [ ] `versionCode` set **above** the legacy TWA's highest uploaded code
       (check Play Console → legacy app → App bundle explorer).
 - [ ] `versionName` matches the intended release.

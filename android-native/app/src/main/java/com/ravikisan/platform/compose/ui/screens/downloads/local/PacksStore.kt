@@ -83,10 +83,16 @@ class PersonalPacksStore @Inject constructor(
 class FakePacksStore(initialRaw: String? = null) : PacksStore {
     var raw: String? = initialRaw
     var writes = 0
+    /** When true, the next write is refused (storage/account-changed path). */
+    var rejectNextWrite = false
 
     override suspend fun readRaw(): String? = raw
 
     override suspend fun writeRaw(newRaw: String?): Boolean {
+        if (rejectNextWrite) {
+            rejectNextWrite = false
+            return false
+        }
         raw = newRaw
         writes++
         return true

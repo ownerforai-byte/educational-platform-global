@@ -75,9 +75,14 @@ class FakeSrsReviewStore(initialRaw: String? = null) : SrsReviewStore {
     var raw: String? = initialRaw
     var writes = 0
 
+    /** When true, [writeRaw] refuses (storage full / account changed) — the
+     * website's `writeSrsStore` keeps working in memory on the same failure. */
+    var refuseWrites = false
+
     override suspend fun readRaw(): String? = raw
 
     override suspend fun writeRaw(newRaw: String?): Boolean {
+        if (refuseWrites) return false
         raw = newRaw
         writes++
         return true

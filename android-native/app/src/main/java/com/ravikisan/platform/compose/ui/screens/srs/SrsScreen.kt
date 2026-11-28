@@ -21,6 +21,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -38,11 +39,13 @@ import java.time.LocalDate
  * /srs — Spaced Repetition (`SrsView`, parity plan §2 P3): SM-2 flashcards
  * from concept notes + past questions. Review state stays on this device.
  * Same flow as the website: subject select → card front → reveal → grade
- * (Again/Hard/Good/Easy) with due/new/deck counts, and the same honest empty
- * state when no cards are indexed for the subject yet.
+ * (Again/Hard/Good/Easy) with due/new/deck counts, and the same ComingSoon
+ * empty state ("Cards for this subject", back to the PYQ bank) when no cards
+ * are indexed for the subject yet.
  */
 @Composable
 fun SrsScreen(
+    onOpenPyqs: () -> Unit = {},
     viewModel: SrsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
@@ -76,7 +79,7 @@ fun SrsScreen(
                 CircularProgressIndicator(Modifier.padding(end = 8.dp))
                 Text("Loading cards…", style = MaterialTheme.typography.bodySmall)
             }
-            state.bankUnavailable || state.deckSize == 0 -> EmptyDeckCard()
+            state.bankUnavailable || state.deckSize == 0 -> EmptyDeckCard(onOpenPyqs)
             else -> DeckCard(state, onReveal = viewModel::reveal, onGrade = { q -> viewModel.grade(q, today) })
         }
     }
@@ -106,15 +109,22 @@ private fun SubjectSelectRow(state: SrsUiState, onPick: (String) -> Unit) {
 }
 
 @Composable
-private fun EmptyDeckCard() {
+private fun EmptyDeckCard(onOpenPyqs: () -> Unit) {
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Cards for this subject", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            Text(
+                "Notes — Under Progress",
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+            )
             Text(
                 "No concept notes or past questions are indexed for this subject yet. Cards appear here as the pyq-bank grows.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            TextButton(onClick = onOpenPyqs) { Text("← PYQ bank") }
         }
     }
 }

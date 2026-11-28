@@ -2,7 +2,10 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AuthResultCard } from "@/features/auth/components/auth-feedback";
+import { VerifyingStatus } from "@/features/auth/components/verifying-status";
 import {
   firebaseConsumeRedirectResult,
   firebaseCurrentUserToken,
@@ -137,39 +140,45 @@ function AuthCallbackContent() {
     };
 
     void finishSignIn();
-  }, [refresh, router, searchParams]);
+  }, [refresh, router, searchParams, setError]);
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-4 py-12 text-center">
-      <div className="w-full max-w-md rounded-3xl border border-border/70 bg-card p-8 shadow-xl shadow-primary/5 space-y-6">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-lg font-extrabold text-primary-foreground shadow-lg shadow-primary/25">
-          R
+      <div className="auth-callback-card auth-card w-full max-w-md rounded-3xl border border-border/70 bg-card/90 p-8 shadow-xl shadow-primary/5 backdrop-blur-xl space-y-6">
+        <div className="auth-brand mx-auto flex items-center gap-2 font-extrabold tracking-tight text-foreground">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#D2223D] text-lg text-white shadow-lg shadow-[#D2223D]/25">
+            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+          </span>
+          Verner
         </div>
 
+        <h1 className="sr-only">{error ? "Sign-in did not complete" : "Finishing sign-in"}</h1>
+
         {error ? (
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <h1 className="text-xl font-bold tracking-tight text-foreground">Sign-in did not complete</h1>
-              <p className="rounded-xl border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-xs font-medium text-destructive">
-                {error}
-              </p>
-            </div>
+          <div className="auth-panel-content space-y-5">
+            <AuthResultCard tone="error" title="Sign-in did not complete">
+              {error}
+            </AuthResultCard>
             <Button
-              className="h-11 w-full rounded-xl text-sm font-semibold shadow-md shadow-primary/20"
+              className="group h-[52px] w-full rounded-full bg-[#D2223D] text-sm font-bold text-white shadow-md shadow-[#D2223D]/20 hover:bg-[#B81C33]"
               onClick={() => router.replace("/login")}
             >
               Return to sign in
+              <ArrowRight className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
             </Button>
           </div>
         ) : (
-          <div className="space-y-4 py-4">
-            <div className="mx-auto h-9 w-9 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-            <div className="space-y-1.5">
-              <h1 className="text-xl font-bold tracking-tight text-foreground">Finishing sign-in…</h1>
-              <p className="text-xs text-muted-foreground">Please wait a moment while we verify your account.</p>
-            </div>
+          <div className="auth-panel-content space-y-5 py-4">
+            <VerifyingStatus label="Finishing sign-in" />
+            <p className="text-center text-xs leading-relaxed text-muted-foreground">
+              Please wait while we securely verify your account.
+            </p>
           </div>
         )}
+        <p className="auth-trust flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
+          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+          Your session is encrypted end to end
+        </p>
       </div>
     </main>
   );
@@ -180,16 +189,19 @@ export default function AuthCallbackPage() {
     <Suspense
       fallback={
         <main className="flex min-h-screen items-center justify-center bg-background px-4 py-12 text-center">
-          <div className="w-full max-w-md rounded-3xl border border-border/70 bg-card p-8 shadow-xl shadow-primary/5 space-y-6">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-lg font-extrabold text-primary-foreground shadow-lg shadow-primary/25">
-              R
+          <div className="auth-callback-card auth-card w-full max-w-md rounded-3xl border border-border/70 bg-card/90 p-8 shadow-xl shadow-primary/5 backdrop-blur-xl space-y-6">
+            <div className="auth-brand mx-auto flex items-center gap-2 font-extrabold tracking-tight text-foreground">
+              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#D2223D] text-lg text-white shadow-lg shadow-[#D2223D]/25">
+                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+              </span>
+              Verner
             </div>
-            <div className="space-y-4 py-4">
-              <div className="mx-auto h-9 w-9 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-              <div className="space-y-1.5">
-                <h1 className="text-xl font-bold tracking-tight text-foreground">Finishing sign-in…</h1>
-                <p className="text-xs text-muted-foreground">Please wait a moment while we verify your account.</p>
-              </div>
+            <h1 className="sr-only">Finishing sign-in</h1>
+            <div className="auth-panel-content space-y-5 py-4">
+              <VerifyingStatus label="Finishing sign-in" />
+              <p className="text-center text-xs leading-relaxed text-muted-foreground">
+                Please wait while we securely verify your account.
+              </p>
             </div>
           </div>
         </main>

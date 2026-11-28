@@ -1514,6 +1514,230 @@ code, kbd, samp, pre {
   .animate-welcome-in { animation: none; opacity: 1; transform: none; }
 }
 
+/* ─── PROFESSIONAL MOTION + AUTH SYSTEM ─────────────────────────────────── */
+:root {
+  --motion-fast: 160ms;
+  --motion-base: 240ms;
+  --motion-slow: 420ms;
+  --motion-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+::selection {
+  color: white;
+  background: #d2223d;
+}
+
+.auth-shell-aurora {
+  background:
+    radial-gradient(ellipse 42% 38% at 15% 12%, hsl(350 89% 60% / 0.12), transparent 72%),
+    radial-gradient(ellipse 38% 42% at 88% 22%, hsl(210 90% 60% / 0.1), transparent 72%),
+    radial-gradient(ellipse 48% 38% at 50% 105%, hsl(265 75% 60% / 0.08), transparent 74%);
+  animation: auth-aurora 16s ease-in-out infinite alternate;
+}
+
+.auth-shell-grid {
+  background-image:
+    linear-gradient(hsl(var(--foreground) / 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--foreground) / 0.025) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+
+.auth-back-button { animation: auth-rise 380ms var(--motion-enter) 40ms both; }
+.auth-brand { animation: auth-rise 420ms var(--motion-enter) 80ms both; }
+.auth-card { animation: auth-card-in 520ms var(--motion-enter) 120ms both; }
+.auth-card-heading { animation: auth-rise 420ms var(--motion-enter) 200ms both; }
+.auth-panel-content { animation: auth-rise 460ms var(--motion-enter) 250ms both; }
+.auth-trust { animation: auth-feedback-in 400ms var(--motion-enter) 340ms both; }
+
+.auth-field-message,
+.password-strength,
+.auth-feedback-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    grid-template-rows var(--motion-base) var(--motion-enter),
+    opacity var(--motion-fast) ease,
+    transform var(--motion-base) var(--motion-enter);
+}
+
+.auth-field-message[data-visible="true"],
+.password-strength.is-visible,
+.auth-feedback-wrap.is-visible {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.auth-field-message > p,
+.password-strength > div,
+.auth-feedback-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.auth-feedback-wrap.is-visible .auth-feedback {
+  animation: auth-feedback-in var(--motion-base) var(--motion-enter) both;
+}
+
+.auth-result-card {
+  animation: auth-card-in var(--motion-slow) var(--motion-enter) both;
+}
+
+.auth-submit {
+  isolation: isolate;
+  transition:
+    transform var(--motion-fast) ease,
+    background-color var(--motion-base) ease,
+    box-shadow var(--motion-base) ease,
+    opacity var(--motion-base) ease;
+}
+
+.auth-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px -14px rgba(210, 34, 61, 0.65);
+}
+
+.auth-submit:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.auth-submit-shine {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.2) 48%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 650ms var(--motion-enter);
+}
+
+.auth-submit:hover:not(:disabled) .auth-submit-shine {
+  transform: translateX(120%);
+}
+
+.auth-submit-label {
+  animation: auth-label-in var(--motion-base) var(--motion-enter) both;
+}
+
+.auth-social-button {
+  transition:
+    transform var(--motion-fast) ease,
+    border-color var(--motion-base) ease,
+    background-color var(--motion-base) ease,
+    box-shadow var(--motion-base) ease,
+    opacity var(--motion-base) ease;
+}
+
+.auth-social-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -18px rgba(15, 23, 42, 0.5);
+}
+
+.auth-social-button:hover:not(:disabled) > svg:first-child {
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.auth-social-button > svg:first-child {
+  transition: transform var(--motion-base) var(--motion-enter);
+}
+
+.auth-mfa-panel,
+.verify-status {
+  animation: auth-feedback-in var(--motion-slow) var(--motion-enter) both;
+}
+
+@keyframes auth-aurora {
+  from { transform: translate3d(-1.5%, -1%, 0) scale(1); opacity: 0.75; }
+  to { transform: translate3d(1.5%, 1.5%, 0) scale(1.05); opacity: 1; }
+}
+
+@keyframes auth-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes auth-card-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes auth-feedback-in {
+  from { opacity: 0; transform: translateY(-5px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes auth-label-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Route changes keep the shell anchored while only the page content travels. */
+::view-transition { pointer-events: none; }
+
+::view-transition-old(.page-soft) {
+  animation: route-page-out 180ms var(--motion-exit) both;
+}
+
+::view-transition-new(.page-soft) {
+  animation: route-page-in 320ms var(--motion-enter) 70ms both;
+}
+
+::view-transition-old(.auth-forward) {
+  --route-offset: -36px;
+  animation: route-page-out 170ms var(--motion-exit) both, route-slide-out 260ms var(--motion-exit) both;
+}
+
+::view-transition-new(.auth-forward) {
+  --route-offset: 36px;
+  animation: route-page-in 300ms var(--motion-enter) 90ms both, route-slide-in 360ms var(--motion-enter) 90ms both;
+}
+
+::view-transition-old(.auth-back) {
+  --route-offset: 36px;
+  animation: route-page-out 170ms var(--motion-exit) both, route-slide-out 260ms var(--motion-exit) both;
+}
+
+::view-transition-new(.auth-back) {
+  --route-offset: -36px;
+  animation: route-page-in 300ms var(--motion-enter) 90ms both, route-slide-in 360ms var(--motion-enter) 90ms both;
+}
+
+@keyframes route-page-out {
+  to { opacity: 0; }
+}
+
+@keyframes route-page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes route-slide-out {
+  to { translate: var(--route-offset); }
+}
+
+@keyframes route-slide-in {
+  from { translate: var(--route-offset); }
+  to { translate: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}
+
+html[data-lite="true"] ::view-transition-old(*),
+html[data-lite="true"] ::view-transition-new(*),
+html.lite ::view-transition-old(*),
+html.lite ::view-transition-new(*) {
+  animation: none !important;
+}
+
 /* ─── REDUCED-MOTION CATCH-ALL (plan.md §13) ────────────────────────────────
  * The low-data `lite` mode already zeroes animations; this does the same for
  * OS-level reduced-motion so every surface — including the AI states trio
@@ -1527,6 +1751,17 @@ code, kbd, samp, pre {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .auth-submit:hover:not(:disabled),
+  .auth-submit:active:not(:disabled),
+  .auth-social-button:hover:not(:disabled),
+  .auth-social-button:hover:not(:disabled) > svg:first-child {
+    transform: none !important;
+  }
+
+  .auth-submit-shine {
+    display: none;
   }
 }
 

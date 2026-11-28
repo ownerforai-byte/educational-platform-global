@@ -14,6 +14,7 @@ import com.ravikisan.platform.compose.ui.screens.srs.local.MobileSrsBank
 import com.ravikisan.platform.compose.ui.screens.srs.local.SrsCardSource
 import com.ravikisan.platform.compose.ui.screens.srs.local.SrsReviewStore
 import com.ravikisan.platform.compose.ui.screens.studyplan.decodeGoals
+import com.ravikisan.platform.compose.ui.screens.studyplan.decodeGoalsPreservingSubjectKeys
 import com.ravikisan.platform.compose.ui.screens.studyplan.goalSubjectsFrom
 import com.ravikisan.platform.compose.ui.screens.studyplan.local.GoalsStore
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -76,7 +77,6 @@ class SrsViewModel @Inject constructor(
     private var deck: List<SrsCard> = emptyList()
 
     init {
-        scope.launch { reviewStore = decodeSrsStore(store.readRaw()) }
         refresh(today = LocalDate.now())
     }
 
@@ -145,7 +145,7 @@ class SrsViewModel @Inject constructor(
 
     /** Website `SubjectSelect` semantics: goal subjects only, else all. */
     private suspend fun loadSubjects(): Pair<List<GoalSubject>, List<String>> {
-        val catalog = runCatching {
+        val loaded = runCatching {
             when (val result = syllabus.load()) {
                 is SyllabusRepository.Result.Fresh ->
                     (result.payload as? SyllabusRepository.Payload.SyllabusTree)
@@ -156,7 +156,24 @@ class SrsViewModel @Inject constructor(
                 is SyllabusRepository.Result.Unavailable -> null
             }
         }.getOrNull() ?: emptyList()
-        val goals = decodeGoals(goalsStore.readRaw(), catalog)
+        val rawGoals = goalsStore.readRaw()
+        // Offline cold start (no live catalog, no cache): keep the saved goal
+        // subjects selectable with slug-derived labels instead of silently
+        // dropping them (same fallback as GoalsViewModel.normalize; the
+        // website's static SYLLABUS is always present).
+        val catalog = loaded.ifEmpty {
+            decodeGoalsPreservingSubjectKeys(rawGoals).subjects.map { key ->
+                val parts = key.split("/", limit = 2)
+                GoalSubject(
+                    key = key,
+                    classSlug = parts.getOrElse(0) { "" },
+                    className = parts.getOrElse(0) { "" },
+                    subjectSlug = parts.getOrElse(1) { "" },
+                    subjectName = parts.getOrElse(1) { key },
+                )
+            }
+        }
+        val goals = decodeGoals(rawGoals, catalog)
         val chosen = goals.subjects.filter { key -> catalog.any { subject -> subject.key == key } }
         val options = if (chosen.isEmpty()) catalog else catalog.filter { subject -> subject.key in chosen }
         return catalog to options.map { subject -> subject.key }

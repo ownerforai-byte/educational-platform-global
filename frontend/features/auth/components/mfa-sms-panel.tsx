@@ -55,7 +55,7 @@ export function MfaSmsPanel({ resolver, disabled, onCancel, onIdToken, onError }
   };
 
   return (
-    <div className="space-y-3 rounded-2xl border border-primary/25 bg-primary/5 p-4">
+    <div className="auth-mfa-panel space-y-4 rounded-2xl border border-primary/25 bg-primary/5 p-4">
       <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-primary">
         <ShieldCheck className="h-4 w-4" />
         Two-step verification
@@ -72,40 +72,49 @@ export function MfaSmsPanel({ resolver, disabled, onCancel, onIdToken, onError }
         <Button
           type="button"
           variant="outline"
-          className="h-11 w-full rounded-full font-semibold"
+          className="h-11 w-full rounded-full border-primary/25 bg-background font-semibold"
+          aria-busy={loading}
+          aria-label={loading ? "Sending SMS code" : "Send SMS code"}
           disabled={disabled || loading}
           onClick={() => void sendCode()}
         >
-          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Send SMS code"}
+          {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : "Send SMS code"}
         </Button>
       ) : (
         <>
           <AuthField
             id="mfa-sms-code"
+            name="smsCode"
             label="SMS code"
-            placeholder="6-digit code"
+            placeholder="000000"
             activePlaceholder="6-digit code"
             type="text"
             value={code}
-            onChange={setCode}
+            onChange={(value) => setCode(value.replace(/\D/g, "").slice(0, 6))}
             icon={<ShieldCheck className="h-5 w-5" />}
             autoComplete="one-time-code"
+            inputMode="numeric"
+            pattern="[0-9]{6}"
+            disabled={disabled || loading}
             required
           />
           <Button
             type="button"
-            className="h-11 w-full rounded-full font-semibold"
+            className="h-11 w-full rounded-full bg-[#D2223D] font-semibold text-white shadow-md shadow-[#D2223D]/20 hover:bg-[#B81C33]"
+            aria-busy={loading}
+            aria-label={loading ? "Verifying SMS code" : "Verify and continue"}
             disabled={disabled || loading || !code.trim()}
             onClick={() => void verify()}
           >
-            {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Verify and continue"}
+            {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : "Verify and continue"}
           </Button>
         </>
       )}
       <button
         type="button"
-        className="w-full text-center text-xs font-medium text-muted-foreground hover:text-foreground"
+        className="min-h-8 w-full rounded-lg text-center text-xs font-medium text-muted-foreground transition-colors hover:bg-background/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         onClick={() => {
+          setCode("");
           clearPhoneRecaptcha();
           onCancel();
         }}

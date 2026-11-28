@@ -4,12 +4,17 @@ import com.ravikisan.platform.compose.core.contract.MobileClassDto
 import com.ravikisan.platform.compose.core.contract.MobileSyllabusData
 import com.ravikisan.platform.compose.core.contract.MobileSyllabusResponse
 import com.ravikisan.platform.compose.core.contract.MobileSubjectDto
+import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.data.FakeRnApi
+import com.ravikisan.platform.compose.data.FakeSessionStore
 import com.ravikisan.platform.compose.data.FakeStudyCache
 import com.ravikisan.platform.compose.data.repository.SyllabusRepository
 import com.ravikisan.platform.compose.ui.screens.mockexams.local.FakeMockExamSource
+import com.ravikisan.platform.compose.ui.screens.mockexams.local.MockBankResult
 import com.ravikisan.platform.compose.ui.screens.mockexams.local.MockExamSource
 import com.ravikisan.platform.compose.ui.screens.mockexams.local.PendingBindingMockExamSource
+import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
+import com.ravikisan.platform.compose.ui.screens.mynotes.hasLevel
 import com.ravikisan.platform.compose.ui.screens.studyplan.local.FakeGoalsStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -52,10 +57,12 @@ class MockExamViewModelTest {
         goalsRaw: String? = null,
         source: MockExamSource = FakeMockExamSource(),
         api: FakeRnApi = api(),
+        session: FakeSessionStore = FakeSessionStore().apply { storedUser = UserDto(id = "u1", tier = "pro") },
     ) = MockExamViewModel(
         FakeGoalsStore(goalsRaw),
         SyllabusRepository(api, FakeStudyCache()),
         source,
+        session,
         CoroutineScope(Dispatchers.Unconfined),
     ).apply { init() }
 
@@ -195,5 +202,120 @@ class MockExamViewModelTest {
         assertEquals(0, vm.state.value.secondsLeft)
         // chemistry has no bank in the fake source → website empty card.
         assertTrue(vm.state.value.empty)
+    }
+
+    @Test
+    fun `plus gate surfaces instead of the empty card and blocks start`() {
+        val source = FakeMockExamSource().apply { bankResultOverride = MockBankResult.Gate }
+        val vm = viewModel(source = source)
+
+        assertTrue(vm.state.value.bankGate)
+        assertFalse(vm.state.value.empty)
+        assertNull(vm.state.value.bankError)
+
+        vm.start(seed = 1)
+        assertNull(vm.state.value.paper)
+    }
+
+    @Test
+    fun `offline error surfaces honestly and retry reloads the bank`() {
+        val source = FakeMockExamSource().apply {
+            bankResultOverride = MockBankResult.Unavailable("Couldn't reach the server")
+        }
+        val vm = viewModel(source = source)
+
+        assertEquals("Couldn't reach the server", vm.state.value.bankError)
+        assertFalse(vm.state.value.empty)
+        vm.start(seed = 1)
+        assertNull(vm.state.value.paper)
+
+        source.bankResultOverride = null
+        vm.retryBank()
+
+        assertNull(vm.state.value.bankError)
+        assertFalse(vm.state.value.empty)
+        vm.start(seed = 1)
+        assertNotNull(vm.state.value.paper)
+    }
+
+    @Test
+    fun `cached bank flags the offline copy`() {
+        val bank = com.ravikisan.platform.compose.core.logic.SubjectPyqBank(
+            pyqs = listOf(
+                com.ravikisan.platform.compose.core.logic.BankPyqYear(
+                    year = 2079,
+                    title = "NEB Grade 11 — 2079",
+                    units = listOf("kinematics"),
+                    questions = listOf(
+                        com.ravikisan.platform.compose.core.logic.BankPyqQuestion(
+                            question = "State Newton's second law.",
+                            marks = "4",
+                        ),
+                    ),
+                ),
+            ),
+        )
+        val source = FakeMockExamSource().apply {
+            bankResultOverride = MockBankResult.Ready(bank, fromCache = true)
+        }
+        val vm = viewModel(source = source)
+
+        assertTrue(vm.state.value.bankFromCache)
+        assertFalse(vm.state.value.empty)
+        vm.start(seed = 1)
+        assertEquals(1, vm.state.value.paper!!.written.size)
+    }
+
+    @Test
+    fun `switching subject resets the gate and offline flags`() {
+        val source = FakeMockExamSource().apply { bankResultOverride = MockBankResult.Gate }
+        val vm = viewModel(source = source)
+        assertTrue(vm.state.value.bankGate)
+
+        source.bankResultOverride = null
+        vm.pickSubject("class-11-notes/chemistry")
+
+        assertFalse(vm.state.value.bankGate)
+        assertNull(vm.state.value.bankError)
+        assertFalse(vm.state.value.bankFromCache)
+    }
+
+    @Test
+    fun `pro gate blocks below pro and allows pro and owner`() {
+        fun accessFor(session: FakeSessionStore) = viewModel(session = session).state.value.access
+
+        // Signed out → guest; member and plus stay below the pro rung
+        // (website sections.ts: /mock-exams minTier "pro").
+        assertEquals(AccessLevel.GUEST, accessFor(FakeSessionStore()))
+        assertEquals(AccessLevel.MEMBER, accessFor(FakeSessionStore().apply { storedUser = UserDto(id = "m1") }))
+        val plus = accessFor(FakeSessionStore().apply { storedUser = UserDto(id = "p1", tier = "plus") })
+        assertEquals(AccessLevel.PLUS, plus)
+        assertFalse(hasLevel(AccessLevel.GUEST, AccessLevel.PRO))
+        assertFalse(hasLevel(AccessLevel.MEMBER, AccessLevel.PRO))
+        assertFalse(hasLevel(plus, AccessLevel.PRO))
+
+        // Pro plan opens the section; owner role and the owner allowlist bypass.
+        val pro = accessFor(FakeSessionStore().apply { storedUser = UserDto(id = "r1", tier = "pro") })
+        assertEquals(AccessLevel.PRO, pro)
+        assertTrue(hasLevel(pro, AccessLevel.PRO))
+        val ownerRole = accessFor(FakeSessionStore().apply { storedUser = UserDto(id = "o1", role = "owner") })
+        assertEquals(AccessLevel.OWNER, ownerRole)
+        assertTrue(hasLevel(ownerRole, AccessLevel.PRO))
+        val ownerEmail = accessFor(
+            FakeSessionStore().apply { storedUser = UserDto(id = "o2", email = "sahrocky81@gmail.com") },
+        )
+        assertEquals(AccessLevel.OWNER, ownerEmail)
+        assertTrue(hasLevel(ownerEmail, AccessLevel.PRO))
+    }
+
+    @Test
+    fun `the inner plus bank gate stays separate from the pro route gate`() {
+        // A pro viewer still sees the server-side plus gate for the written
+        // bank — the route gate (access) does not swallow it.
+        val source = FakeMockExamSource().apply { bankResultOverride = MockBankResult.Gate }
+        val vm = viewModel(source = source)
+
+        assertTrue(hasLevel(vm.state.value.access, AccessLevel.PRO))
+        assertTrue(vm.state.value.bankGate)
     }
 }

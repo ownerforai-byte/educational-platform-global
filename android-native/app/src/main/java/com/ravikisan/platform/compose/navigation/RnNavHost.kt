@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -44,12 +45,25 @@ import com.ravikisan.platform.compose.ui.screens.profile.NotificationsScreen
 import com.ravikisan.platform.compose.ui.screens.profile.ProfileScreen
 import com.ravikisan.platform.compose.ui.screens.search.SearchScreen
 import com.ravikisan.platform.compose.ui.screens.social.CommunityScreen
+import android.app.Activity
+import androidx.compose.ui.platform.LocalContext
+import com.ravikisan.platform.compose.ui.screens.study.CurriculumEntry
+import com.ravikisan.platform.compose.ui.screens.study.CurriculumRouteMap
+import com.ravikisan.platform.compose.ui.screens.study.CurriculumScreen
+import com.ravikisan.platform.compose.ui.screens.study.CurriculumSurface
 import com.ravikisan.platform.compose.ui.screens.study.StudyUnitScreen
 import com.ravikisan.platform.compose.ui.screens.study.SyllabusScreen
 import com.ravikisan.platform.compose.ui.screens.journal.JournalScreen
 import com.ravikisan.platform.compose.ui.screens.studyplan.GoalsScreen
 import com.ravikisan.platform.compose.ui.screens.studyplan.OnboardingScreen
+import com.ravikisan.platform.compose.ui.screens.studyplan.PlannerScreen
 import com.ravikisan.platform.compose.ui.screens.studyplan.ScheduleScreen
+import com.ravikisan.platform.compose.ui.screens.srs.SrsScreen
+import com.ravikisan.platform.compose.ui.screens.mynotes.MyNotesScreen
+import com.ravikisan.platform.compose.ui.screens.mockexams.MockExamScreen
+import com.ravikisan.platform.compose.ui.screens.downloads.DownloadsScreen
+import com.ravikisan.platform.compose.ui.screens.notes.NotesArchiveScreen
+import com.ravikisan.platform.compose.ui.screens.revision.RevisionScreen
 import com.ravikisan.platform.compose.ui.screens.wave2.AnnouncementsScreen
 import com.ravikisan.platform.compose.ui.screens.wave2.ChangelogScreen
 import com.ravikisan.platform.compose.ui.screens.wave2.ExamCountdownScreen
@@ -64,6 +78,47 @@ import com.ravikisan.platform.compose.ui.screens.wave2.PeriodicTableScreen
 import com.ravikisan.platform.compose.ui.screens.wave2.ReferralsScreen
 import com.ravikisan.platform.compose.ui.screens.wave2.SiteIndexScreen
 import com.ravikisan.platform.compose.ui.screens.wave2.StatusScreen
+import com.ravikisan.platform.compose.ui.screens.achievements.AchievementsScreen
+import com.ravikisan.platform.compose.ui.screens.aiquiz.AiQuizHistoryScreen
+import com.ravikisan.platform.compose.ui.screens.analytics.AnalyticsScreen
+import com.ravikisan.platform.compose.ui.screens.bookmarks.BookmarksScreen
+import com.ravikisan.platform.compose.ui.screens.certificates.CertificatesScreen
+import com.ravikisan.platform.compose.ui.screens.dashboard.DashboardScreen
+import com.ravikisan.platform.compose.ui.screens.leaderboard.LeaderboardScreen
+import com.ravikisan.platform.compose.ui.screens.practicehistory.PracticeHistoryScreen
+import com.ravikisan.platform.compose.ui.screens.progress.ProgressScreen
+import com.ravikisan.platform.compose.ui.screens.reportcard.ReportCardScreen
+import com.ravikisan.platform.compose.ui.screens.streaks.StreaksScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiToolsHubScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiMathScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiDeepDiveScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiDiagramsScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiTutorConsoleScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiWorkspaceScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiSubjectsScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiSubjectClassroomScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiHistoryScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiSearchRedirectScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiClusterNav
+import com.ravikisan.platform.compose.ui.screens.chatnepali.ChatNepaliScreen
+import com.ravikisan.platform.compose.ui.screens.chatgrammar.ChatGrammarScreen
+import com.ravikisan.platform.compose.ui.screens.aiquiz.AiQuizScreen
+import com.ravikisan.platform.compose.ui.screens.corpus.CorpusScreen
+import com.ravikisan.platform.compose.ui.screens.corpus.CorpusItem
+import com.ravikisan.platform.compose.ui.screens.corpus.LegendScreen
+import com.ravikisan.platform.compose.ui.screens.corpus.ManifestBankScreen
+import com.ravikisan.platform.compose.ui.screens.corpus.BankKind
+import com.ravikisan.platform.compose.ui.screens.knowledge.KnowledgeScreen
+import com.ravikisan.platform.compose.ui.screens.knowledge.LessonsScreen
+import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
+import com.ravikisan.platform.compose.ui.screens.billing.BillingScreen
+import com.ravikisan.platform.compose.ui.screens.credits.CreditsScreen
+import com.ravikisan.platform.compose.ui.screens.users.UsersScreen
+import com.ravikisan.platform.compose.ui.screens.profileedit.ProfileEditScreen
+import com.ravikisan.platform.compose.ui.screens.mindmap.MindmapScreen
+import com.ravikisan.platform.compose.ui.screens.exams.ExamHubScreen
+import com.ravikisan.platform.compose.ui.screens.exams.ExamTrackScreen
+import com.ravikisan.platform.compose.ui.screens.quiz.QuizBankScreen
 
 /**
  * Typed route names for the app shell. Every destination from the migration
@@ -137,10 +192,12 @@ object Routes {
     const val DERIVATIONS = "derivations"
     const val GRAPHS = "graphs"
     const val SCIENCE_GRAPH_BANK = "science-graph-bank"
-    const val MINDMAP = "mindmap/{scope}"
+    const val MINDMAP = "mindmap"
     const val RESOURCES = "resources"
-    const val RESOURCES_TOPIC = "resources/{slug}"
-    const val CHAT_MODE = "chat/{mode}"
+    const val RESOURCES_PHYSICS_XI = "resources/physics-xi"
+    const val RESOURCES_MATHEMATICS_XI = "resources/mathematics-xi"
+    const val CHAT_NEPALI = "chat/nepali"
+    const val CHAT_GRAMMAR = "chat/grammar"
     const val AI_TOOLS = "ai"
     const val AI_MATH = "ai/math"
     const val AI_DEEP_DIVE = "ai/deep-dive"
@@ -149,16 +206,31 @@ object Routes {
     const val AI_SEARCH = "ai/search"
     const val AI_WORKSPACE = "ai/workspace"
     const val AI_SUBJECTS = "ai/subjects"
+    const val AI_SUBJECT_CLASSROOM = "ai/subjects/{subject}"
     const val AI_HISTORY = "ai/history"
     const val AI_QUIZ = "ai-quiz"
     const val AI_QUIZ_HISTORY = "ai-quiz/history"
     const val PRACTICE_HISTORY = "practice/history"
     const val QUIZ_BANK = "quiz-bank"
     const val EXAM_COUNTDOWN = "exam-countdown"
-    const val EXAM_TRACK = "exam/{track}"
+    const val EXAM_NEB = "exams/neb"
+    const val EXAM_CEE = "exams/cee"
+    const val EXAM_IOE = "exams/ioe"
     const val KNOWLEDGE = "knowledge"
+    const val KNOWLEDGE_PRO = "knowledge/pro"
+    const val KNOWLEDGE_NUMERICAL_PHYSICS = "knowledge/numerical-physics"
+    const val KNOWLEDGE_NUMERICAL_CHEMISTRY = "knowledge/numerical-chemistry"
+    const val KNOWLEDGE_BIOLOGY_DIAGRAMS = "knowledge/biology-diagrams"
+    const val KNOWLEDGE_GRAMMAR = "knowledge/grammar"
+    const val KNOWLEDGE_WRITING = "knowledge/writing"
+    const val KNOWLEDGE_BYAKARAN = "knowledge/byakaran"
+    const val KNOWLEDGE_ANALYTICAL_GEOMETRY = "knowledge/analytical-geometry"
     const val KNOWLEDGE_TOPIC = "knowledge/{topic}"
+    const val KNOWLEDGE_CHAPTER = "knowledge/{topic}/{chapter}?kind={kind}"
     const val LESSONS = "lessons"
+    const val LESSON = "lessons/{slug}"
+    const val LEGEND_SUBJECT = "legend/{subject}"
+    const val CORPUS = "corpus/{catalog}?itemId={itemId}&title={title}&level={level}"
     const val LOKSEWA = "loksewa"
     const val LOKSEWA_TOPIC = "loksewa/{topic}"
     const val WORLD_KNOWLEDGE = "world-knowledge"
@@ -170,6 +242,31 @@ object Routes {
 
     /** Helper for navigating to a concrete quiz. */
     fun quiz(quizId: String) = "quiz/$quizId"
+
+    fun lesson(slug: String) = "lessons/${android.net.Uri.encode(slug)}"
+
+    fun knowledgeTopic(topic: String) = "knowledge/${android.net.Uri.encode(topic)}"
+
+    fun knowledgeChapter(topic: String, chapter: String, kind: String = "theory"): String {
+        val query = listOf("kind" to kind).joinToString("&") { (key, value) -> "$key=${android.net.Uri.encode(value)}" }
+        return "knowledge/${android.net.Uri.encode(topic)}/${android.net.Uri.encode(chapter)}?$query"
+    }
+
+    fun legendSubject(subject: String) = "legend/${android.net.Uri.encode(subject)}"
+
+    fun corpus(
+        catalog: String,
+        itemId: String? = null,
+        title: String? = null,
+        level: StudyAccessLevel = StudyAccessLevel.PLUS,
+    ): String {
+        val query = listOfNotNull(
+            itemId?.let { "itemId" to it },
+            title?.let { "title" to it },
+            "level" to level.name.lowercase(),
+        ).joinToString("&") { (key, value) -> "$key=${android.net.Uri.encode(value)}" }
+        return "corpus/${android.net.Uri.encode(catalog)}?$query"
+    }
 }
 
 /**
@@ -206,6 +303,42 @@ object WebParity {
         "/goals" to Routes.GOALS,
         "/schedule" to Routes.SCHEDULE,
         "/journal" to Routes.JOURNAL,
+        // Wave 1 — study tools, personal stores, readers & curriculum family
+        "/planner" to Routes.PLANNER,
+        "/srs" to Routes.SRS,
+        "/my-notes" to Routes.MY_NOTES,
+        "/downloads" to Routes.DOWNLOADS,
+        "/notes" to Routes.NOTES_ARCHIVE,
+        "/revision" to Routes.REVISION,
+        "/mock-exams" to Routes.MOCK_EXAMS,
+        "/class-11-notes" to Routes.CLASS_HUB,
+        "/class-12-notes" to Routes.CLASS_HUB,
+        "/class-11-notes/physics" to Routes.CLASS_HUB,
+        "/class-11-notes/physics/theory" to Routes.CLASS_THEORY,
+        "/class-11-notes/chemistry" to Routes.CLASS_HUB,
+        "/class-11-notes/chemistry/theory" to Routes.CLASS_THEORY,
+        "/class-11-notes/biology" to Routes.CLASS_HUB,
+        "/class-11-notes/biology/theory" to Routes.CLASS_THEORY,
+        "/class-11-notes/mathematics" to Routes.CLASS_HUB,
+        "/class-11-notes/mathematics/theory" to Routes.CLASS_THEORY,
+        "/class-11-notes/english" to Routes.CLASS_HUB,
+        "/class-11-notes/english/theory" to Routes.CLASS_THEORY,
+        "/class-11-notes/nepali" to Routes.CLASS_HUB,
+        "/class-11-notes/nepali/theory" to Routes.CLASS_THEORY,
+        "/class-12-notes/physics" to Routes.CLASS_HUB,
+        "/class-12-notes/physics/theory" to Routes.CLASS_THEORY,
+        "/class-12-notes/chemistry" to Routes.CLASS_HUB,
+        "/class-12-notes/chemistry/theory" to Routes.CLASS_THEORY,
+        "/class-12-notes/biology" to Routes.CLASS_HUB,
+        "/class-12-notes/biology/theory" to Routes.CLASS_THEORY,
+        "/class-12-notes/mathematics" to Routes.CLASS_HUB,
+        "/class-12-notes/mathematics/theory" to Routes.CLASS_THEORY,
+        "/class-12-notes/english" to Routes.CLASS_HUB,
+        "/class-12-notes/english/theory" to Routes.CLASS_THEORY,
+        "/class-12-notes/nepali" to Routes.CLASS_HUB,
+        "/class-12-notes/nepali/theory" to Routes.CLASS_THEORY,
+        "/subjects" to Routes.SUBJECTS,
+        "/syllabus" to Routes.OFFICIAL_SYLLABUS,
         // Wave 2 — Labs & interactives (6)
         "/lab" to Routes.LAB,
         "/lab/3d" to Routes.LAB_TOPIC,
@@ -232,108 +365,69 @@ object WebParity {
         "/levels" to Routes.LEVELS,
         "/feedback" to Routes.FEEDBACK,
         "/status" to Routes.STATUS,
+        // Wave 3 Cluster A — progress and quiz history (11)
+        "/dashboard" to Routes.DASHBOARD,
+        "/progress" to Routes.PROGRESS,
+        "/report-card" to Routes.REPORT_CARD,
+        "/streaks" to Routes.STREAKS,
+        "/achievements" to Routes.ACHIEVEMENTS,
+        "/ai-quiz/history" to Routes.AI_QUIZ_HISTORY,
+        "/leaderboard" to Routes.LEADERBOARD,
+        "/certificates" to Routes.CERTIFICATES,
+        "/analytics" to Routes.ANALYTICS,
+        "/bookmarks" to Routes.BOOKMARKS,
+        "/practice/history" to Routes.PRACTICE_HISTORY,
+        // Wave 3 Cluster B — manifest corpus and native math (12)
+        "/pyqs" to Routes.PYQS,
+        "/formulas" to Routes.FORMULAS,
+        "/practical" to Routes.PRACTICAL,
+        "/legend" to Routes.LEGEND,
+        "/theorems" to Routes.THEOREMS,
+        "/derivations" to Routes.DERIVATIONS,
+        "/graphs" to Routes.GRAPHS,
+        "/science-graph-bank" to Routes.SCIENCE_GRAPH_BANK,
+        "/resources" to Routes.RESOURCES,
+        "/resources/physics-xi" to Routes.RESOURCES_PHYSICS_XI,
+        "/resources/mathematics-xi" to Routes.RESOURCES_MATHEMATICS_XI,
+        "/pdfs" to Routes.PDFS,
+        // Wave 3 Cluster C — knowledge bank and lessons (10)
+        "/knowledge" to Routes.KNOWLEDGE,
+        "/knowledge/pro" to Routes.KNOWLEDGE_PRO,
+        "/knowledge/numerical-physics" to Routes.KNOWLEDGE_NUMERICAL_PHYSICS,
+        "/knowledge/numerical-chemistry" to Routes.KNOWLEDGE_NUMERICAL_CHEMISTRY,
+        "/knowledge/biology-diagrams" to Routes.KNOWLEDGE_BIOLOGY_DIAGRAMS,
+        "/knowledge/grammar" to Routes.KNOWLEDGE_GRAMMAR,
+        "/knowledge/writing" to Routes.KNOWLEDGE_WRITING,
+        "/knowledge/byakaran" to Routes.KNOWLEDGE_BYAKARAN,
+        "/knowledge/analytical-geometry" to Routes.KNOWLEDGE_ANALYTICAL_GEOMETRY,
+        "/lessons" to Routes.LESSONS,
+        // Wave 3 Cluster D — AI surfaces (12)
+        "/chat/nepali" to Routes.CHAT_NEPALI,
+        "/chat/grammar" to Routes.CHAT_GRAMMAR,
+        "/ai" to Routes.AI_TOOLS,
+        "/ai/math" to Routes.AI_MATH,
+        "/ai/deep-dive" to Routes.AI_DEEP_DIVE,
+        "/ai/diagrams" to Routes.AI_DIAGRAMS,
+        "/ai/tutor" to Routes.AI_TUTOR_CONSOLE,
+        "/ai/search" to Routes.AI_SEARCH,
+        "/ai/workspace" to Routes.AI_WORKSPACE,
+        "/ai/subjects" to Routes.AI_SUBJECTS,
+        "/ai/history" to Routes.AI_HISTORY,
+        "/ai-quiz" to Routes.AI_QUIZ,
+        // Wave 3 Cluster E — account and exam aggregation (10)
+        "/billing" to Routes.BILLING,
+        "/credits" to Routes.CREDITS,
+        "/users" to Routes.USERS,
+        "/profile/edit" to Routes.PROFILE_EDIT,
+        "/mindmap" to Routes.MINDMAP,
+        "/exams" to Routes.EXAMS,
+        "/exams/neb" to Routes.EXAM_NEB,
+        "/exams/cee" to Routes.EXAM_CEE,
+        "/exams/ioe" to Routes.EXAM_IOE,
+        "/quiz" to Routes.QUIZ_BANK,
     )
 
-    /** Remaining website sections — honest "Coming to native" placeholders. */
-    val stubs: List<Stub> = listOf(
-        // P2 personal & progress
-        Stub("/dashboard", Routes.DASHBOARD, "Dashboard"),
-        Stub("/my-notes", Routes.MY_NOTES, "My Notes"),
-        Stub("/streaks", Routes.STREAKS, "Streaks and Badges"),
-        Stub("/leaderboard", Routes.LEADERBOARD, "Leaderboard"),
-        Stub("/certificates", Routes.CERTIFICATES, "Certificates"),
-        Stub("/progress", Routes.PROGRESS, "My Progress"),
-        Stub("/bookmarks", Routes.BOOKMARKS, "Saved Bookmarks"),
-        Stub("/report-card", Routes.REPORT_CARD, "Report Card"),
-        Stub("/achievements", Routes.ACHIEVEMENTS, "Achievements"),
-        // P3 study tools
-        Stub("/planner", Routes.PLANNER, "Weekly Planner"),
-        Stub("/srs", Routes.SRS, "Spaced Repetition"),
-        Stub("/mock-exams", Routes.MOCK_EXAMS, "Mock Exams"),
-        Stub("/analytics", Routes.ANALYTICS, "Analytics"),
-        Stub("/mindmap", Routes.MINDMAP, "Visual Mindmaps"),
-        // P1 content surfaces
-        Stub("/class-11-notes", Routes.CLASS_HUB, "Class Hub"),
-        Stub("/class-12-notes", Routes.CLASS_HUB, "Class Hub"),
-        Stub("/class-11-notes/physics", Routes.CLASS_HUB, "Physics (Class 11)"),
-        Stub("/class-11-notes/physics/theory", Routes.CLASS_THEORY, "Physics Theory (11)"),
-        Stub("/class-11-notes/chemistry", Routes.CLASS_HUB, "Chemistry (Class 11)"),
-        Stub("/class-11-notes/chemistry/theory", Routes.CLASS_THEORY, "Chemistry Theory (11)"),
-        Stub("/class-11-notes/biology", Routes.CLASS_HUB, "Biology (Class 11)"),
-        Stub("/class-11-notes/biology/theory", Routes.CLASS_THEORY, "Biology Theory (11)"),
-        Stub("/class-11-notes/mathematics", Routes.CLASS_HUB, "Mathematics (Class 11)"),
-        Stub("/class-11-notes/mathematics/theory", Routes.CLASS_THEORY, "Mathematics Theory (11)"),
-        Stub("/class-11-notes/english", Routes.CLASS_HUB, "English (Class 11)"),
-        Stub("/class-11-notes/english/theory", Routes.CLASS_THEORY, "English Theory (11)"),
-        Stub("/class-11-notes/nepali", Routes.CLASS_HUB, "Nepali (Class 11)"),
-        Stub("/class-11-notes/nepali/theory", Routes.CLASS_THEORY, "Nepali Theory (11)"),
-        Stub("/class-12-notes/physics", Routes.CLASS_HUB, "Physics (Class 12)"),
-        Stub("/class-12-notes/physics/theory", Routes.CLASS_THEORY, "Physics Theory (12)"),
-        Stub("/class-12-notes/chemistry", Routes.CLASS_HUB, "Chemistry (Class 12)"),
-        Stub("/class-12-notes/chemistry/theory", Routes.CLASS_THEORY, "Chemistry Theory (12)"),
-        Stub("/class-12-notes/biology", Routes.CLASS_HUB, "Biology (Class 12)"),
-        Stub("/class-12-notes/biology/theory", Routes.CLASS_THEORY, "Biology Theory (12)"),
-        Stub("/class-12-notes/mathematics", Routes.CLASS_HUB, "Mathematics (Class 12)"),
-        Stub("/class-12-notes/mathematics/theory", Routes.CLASS_THEORY, "Mathematics Theory (12)"),
-        Stub("/class-12-notes/english", Routes.CLASS_HUB, "English (Class 12)"),
-        Stub("/class-12-notes/english/theory", Routes.CLASS_THEORY, "English Theory (12)"),
-        Stub("/class-12-notes/nepali", Routes.CLASS_HUB, "Nepali (Class 12)"),
-        Stub("/class-12-notes/nepali/theory", Routes.CLASS_THEORY, "Nepali Theory (12)"),
-        Stub("/subjects", Routes.SUBJECTS, "Subjects"),
-        Stub("/pyqs", Routes.PYQS, "Past Year Questions"),
-        Stub("/syllabus", Routes.OFFICIAL_SYLLABUS, "Official Syllabus"),
-        Stub("/practical", Routes.PRACTICAL, "Practical Manuals"),
-        Stub("/legend", Routes.LEGEND, "Concept Legends"),
-        Stub("/notes", Routes.NOTES_ARCHIVE, "Notes Archive"),
-        Stub("/exams", Routes.EXAMS, "Exam Hub"),
-        Stub("/revision", Routes.REVISION, "Quick Revision"),
-        // Stem & reference
-        Stub("/formulas", Routes.FORMULAS, "Formula Sheets"),
-        Stub("/theorems", Routes.THEOREMS, "Theorems & Proofs"),
-        Stub("/derivations", Routes.DERIVATIONS, "Formula Derivations"),
-        Stub("/graphs", Routes.GRAPHS, "Science Graph Bank"),
-        Stub("/science-graph-bank", Routes.SCIENCE_GRAPH_BANK, "Graph Bank (Legacy)"),
-        Stub("/resources", Routes.RESOURCES, "Resource Vault"),
-        Stub("/resources/physics-xi", Routes.RESOURCES_TOPIC, "Physics XI Academic"),
-        Stub("/resources/mathematics-xi", Routes.RESOURCES_TOPIC, "Mathematics XI Solutions"),
-        // AI & practice tools
-        Stub("/chat/nepali", Routes.CHAT_MODE, "Nepali Assistant"),
-        Stub("/chat/grammar", Routes.CHAT_MODE, "Grammar Console"),
-        Stub("/ai", Routes.AI_TOOLS, "AI Tools"),
-        Stub("/ai/math", Routes.AI_MATH, "Veer Math Solver"),
-        Stub("/ai/deep-dive", Routes.AI_DEEP_DIVE, "Deep Concept Studio"),
-        Stub("/ai/diagrams", Routes.AI_DIAGRAMS, "Diagram Hub"),
-        Stub("/ai/tutor", Routes.AI_TUTOR_CONSOLE, "Veer Tutor Console"),
-        Stub("/ai/search", Routes.AI_SEARCH, "Veer Curriculum Search"),
-        Stub("/ai/workspace", Routes.AI_WORKSPACE, "AI Workspace"),
-        Stub("/ai/subjects", Routes.AI_SUBJECTS, "Subject Classrooms"),
-        Stub("/ai/history", Routes.AI_HISTORY, "AI History"),
-        Stub("/ai-quiz", Routes.AI_QUIZ, "Adaptive Veer Quiz"),
-        Stub("/ai-quiz/history", Routes.AI_QUIZ_HISTORY, "Quiz History"),
-        Stub("/practice/history", Routes.PRACTICE_HISTORY, "Practice History"),
-        Stub("/quiz", Routes.QUIZ_BANK, "Practice Quiz Bank"),
-        Stub("/exams/neb", Routes.EXAM_TRACK, "NEB Board Exam"),
-        Stub("/exams/cee", Routes.EXAM_TRACK, "CEE Medical Entrance"),
-        Stub("/exams/ioe", Routes.EXAM_TRACK, "IOE Engineering Entrance"),
-        // Extended resources
-        Stub("/knowledge", Routes.KNOWLEDGE, "Knowledge Hub"),
-        Stub("/knowledge/pro", Routes.KNOWLEDGE_TOPIC, "Pro Knowledge Hub"),
-        Stub("/knowledge/numerical-physics", Routes.KNOWLEDGE_TOPIC, "Numerical Physics"),
-        Stub("/knowledge/numerical-chemistry", Routes.KNOWLEDGE_TOPIC, "Numerical Chemistry"),
-        Stub("/knowledge/biology-diagrams", Routes.KNOWLEDGE_TOPIC, "Biology Diagrams"),
-        Stub("/knowledge/grammar", Routes.KNOWLEDGE_TOPIC, "English Grammar Hub"),
-        Stub("/knowledge/writing", Routes.KNOWLEDGE_TOPIC, "English Writing Hub"),
-        Stub("/knowledge/byakaran", Routes.KNOWLEDGE_TOPIC, "Nepali Byakaran"),
-        Stub("/knowledge/analytical-geometry", Routes.KNOWLEDGE_TOPIC, "Analytical Geometry"),
-        Stub("/lessons", Routes.LESSONS, "Lessons Library"),
-        Stub("/pdfs", Routes.PDFS, "PDF Library"),
-        // P5 account & community
-        Stub("/profile/edit", Routes.PROFILE_EDIT, "Edit Profile"),
-        Stub("/users", Routes.USERS, "Find Students"),
-        Stub("/downloads", Routes.DOWNLOADS, "Offline Study"),
-        Stub("/billing", Routes.BILLING, "Billing"),
-        Stub("/credits", Routes.CREDITS, "Credits"),
-    )
+    val stubs: List<Stub> = emptyList()
 
     /**
      * Documented web-only pages beyond the section-level exceptions (the
@@ -385,6 +479,30 @@ private val topDestinations = listOf(
 )
 
 @Composable
+private fun KnowledgeRoute(
+    navController: NavHostController,
+    topic: String?,
+    chapterId: String? = null,
+    kind: String = "theory",
+    onOpenPath: (String) -> Unit,
+    onOpenNativeRoute: (String) -> Unit,
+) {
+    KnowledgeScreen(
+        topic = topic,
+        chapterId = chapterId,
+        kind = kind,
+        onBack = { navController.popBackStack() },
+        onOpenTopic = { onOpenNativeRoute(Routes.knowledgeTopic(it)) },
+        onOpenChapter = { section, chapter, selectedKind ->
+            onOpenNativeRoute(Routes.knowledgeChapter(section, chapter, selectedKind))
+        },
+        onOpenPath = onOpenPath,
+        onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+        onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+    )
+}
+
+@Composable
 fun RnNavHost() {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -402,6 +520,32 @@ fun RnNavHost() {
 
     val onTopLevelTab = topDestinations.any { dest ->
         currentDestination?.hierarchy?.any { it.route == dest.route } == true
+    }
+    val openNativeRoute: (String) -> Unit = { route ->
+        navController.navigate(route) { launchSingleTop = true }
+    }
+    val openCorpusItem: (String, CorpusItem) -> Unit = { catalog, item ->
+        val level = if (catalog in setOf("theorem-index", "derivations-data", "graphs", "resources-xi", "docs-catalog")) {
+            StudyAccessLevel.PRO
+        } else {
+            StudyAccessLevel.PLUS
+        }
+        openNativeRoute(Routes.corpus(catalog, item.id, item.title, level))
+    }
+    val openPath: (String) -> Unit = { href ->
+        val parts = href.trim('/').split('/')
+        val route = when {
+            parts.size >= 5 && parts[2] == "chapters" -> Routes.studyUnit(android.net.Uri.encode("${parts[0]}:${parts[1]}:${parts[3]}"))
+            href.startsWith("/lab/") -> Routes.LAB_TOPIC.replace("{id}", android.net.Uri.encode(href.removePrefix("/lab/")))
+            href.startsWith("/lessons/") -> Routes.lesson(href.removePrefix("/lessons/"))
+            href.startsWith("/legend/") -> Routes.legendSubject(href.removePrefix("/legend/"))
+            href.startsWith("/knowledge/") && parts.size == 2 -> Routes.knowledgeTopic(parts[1])
+            href.startsWith("/knowledge/") && parts.size >= 3 -> Routes.knowledgeChapter(parts[1], parts[2])
+            else -> CurriculumRouteMap.nativeRouteForPath(href)
+                ?: WebParity.live[href]
+                ?: AiClusterNav.routeForWebHref(href)
+        }
+        if (route != null) openNativeRoute(route)
     }
 
     Scaffold(
@@ -650,10 +794,7 @@ fun RnNavHost() {
                 route = Routes.SITE_INDEX,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/site-index" }),
             ) {
-                SiteIndexScreen(onNavigatePath = { href ->
-                    val route = WebParity.live[href]
-                    if (route != null) navController.navigate(route)
-                })
+                SiteIndexScreen(onNavigatePath = openPath)
             }
             composable(
                 route = Routes.LEVELS,
@@ -667,6 +808,694 @@ fun RnNavHost() {
                 route = Routes.STATUS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/status" }),
             ) { StatusScreen() }
+
+            // ── Wave 1 promotions (study tools, personal stores, readers, curriculum) ──
+            composable(
+                route = Routes.PLANNER,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/planner" }),
+            ) {
+                PlannerScreen(
+                    onOpenDashboard = { navController.navigate(Routes.DASHBOARD) },
+                    onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                    onOpenTopic = { href ->
+                        // Web href /<class>/<subject>/chapters/<unit>/topics/<topic>
+                        // → class-scoped unit reader <class>:<subject>:<unit>.
+                        val parts = href.trim('/').split('/')
+                        if (parts.size >= 5 && parts[2] == "chapters") {
+                            navController.navigate(Routes.studyUnit("${parts[0]}:${parts[1]}:${parts[3]}"))
+                        }
+                    },
+                )
+            }
+            composable(
+                route = Routes.SRS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/srs" }),
+            ) {
+                SrsScreen(onOpenPyqs = { navController.navigate(Routes.PYQS) })
+            }
+            composable(
+                route = Routes.MY_NOTES,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/my-notes" }),
+            ) {
+                MyNotesScreen(onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } })
+            }
+            composable(
+                route = Routes.DOWNLOADS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/downloads" }),
+            ) {
+                DownloadsScreen(
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onOpenPyqBank = { navController.navigate(Routes.PYQS) },
+                )
+            }
+            composable(
+                route = Routes.NOTES_ARCHIVE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/notes" }),
+            ) {
+                NotesArchiveScreen(onOpenPractical = { navController.navigate(Routes.PRACTICAL) })
+            }
+            composable(
+                route = Routes.REVISION,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/revision" }),
+            ) {
+                RevisionScreen(
+                    onOpenSrs = { navController.navigate(Routes.SRS) },
+                    onOpenGoals = { navController.navigate(Routes.GOALS) },
+                )
+            }
+            composable(
+                route = Routes.MOCK_EXAMS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/mock-exams" }),
+            ) {
+                MockExamScreen(
+                    onOpenPyqs = { navController.navigate(Routes.PYQS) { launchSingleTop = true } },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.CLASS_HUB,
+                arguments = listOf(navArgument("slug") { type = NavType.StringType; defaultValue = "" }),
+                deepLinks = listOf(
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-11-notes" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-12-notes" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-11-notes/{slug}" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-12-notes/{slug}" },
+                ),
+            ) { entry ->
+                val slug = entry.arguments?.getString("slug").orEmpty()
+                val deepLinkPath = (LocalContext.current as? Activity)?.intent?.data?.path
+                CurriculumScreen(
+                    entry = CurriculumRouteMap.resolveDestination(slug, deepLinkPath)
+                        ?: CurriculumEntry(CurriculumSurface.CLASS_HUB, "class-11-notes"),
+                    onOpenUnit = { unitId -> navController.navigate(Routes.studyUnit(unitId)) },
+                    onNavigatePath = { path ->
+                        val route = CurriculumRouteMap.nativeRouteForPath(path) ?: WebParity.live[path]
+                        if (route != null) navController.navigate(route)
+                    },
+                    onOpenAuth = { navController.navigate(Routes.AUTH) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.CLASS_THEORY,
+                arguments = listOf(navArgument("slug") { type = NavType.StringType; defaultValue = "" }),
+                deepLinks = listOf(
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-11-notes/{slug}/theory" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-12-notes/{slug}/theory" },
+                ),
+            ) { entry ->
+                val slug = entry.arguments?.getString("slug").orEmpty()
+                val deepLinkPath = (LocalContext.current as? Activity)?.intent?.data?.path
+                CurriculumScreen(
+                    entry = CurriculumRouteMap.resolveDestination(slug, deepLinkPath, theory = true)
+                        ?: CurriculumEntry(CurriculumSurface.CLASS_HUB, "class-11-notes"),
+                    onOpenUnit = { unitId -> navController.navigate(Routes.studyUnit(unitId)) },
+                    onNavigatePath = { path ->
+                        val route = CurriculumRouteMap.nativeRouteForPath(path) ?: WebParity.live[path]
+                        if (route != null) navController.navigate(route)
+                    },
+                    onOpenAuth = { navController.navigate(Routes.AUTH) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.SUBJECTS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/subjects" }),
+            ) {
+                CurriculumScreen(
+                    entry = CurriculumEntry(CurriculumSurface.SUBJECTS),
+                    onNavigatePath = { path ->
+                        val route = CurriculumRouteMap.nativeRouteForPath(path) ?: WebParity.live[path]
+                        if (route != null) navController.navigate(route)
+                    },
+                    onOpenAuth = { navController.navigate(Routes.AUTH) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.OFFICIAL_SYLLABUS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/syllabus" }),
+            ) {
+                CurriculumScreen(
+                    entry = CurriculumEntry(CurriculumSurface.SYLLABUS),
+                    onNavigatePath = { path ->
+                        val route = CurriculumRouteMap.nativeRouteForPath(path) ?: WebParity.live[path]
+                        if (route != null) navController.navigate(route)
+                    },
+                    onOpenAuth = { navController.navigate(Routes.AUTH) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+
+            // ── Wave 3 Cluster A: progress and quiz history (11) ─────────────
+            composable(
+                route = Routes.DASHBOARD,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/dashboard" }),
+            ) {
+                DashboardScreen(onNavigate = openPath, onSignIn = { navController.navigate(Routes.AUTH_LOGIN) })
+            }
+            composable(
+                route = Routes.PROGRESS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/progress" }),
+            ) {
+                ProgressScreen(onNavigate = openPath, onSignIn = { navController.navigate(Routes.AUTH_LOGIN) })
+            }
+            composable(
+                route = Routes.REPORT_CARD,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/report-card" }),
+            ) {
+                ReportCardScreen(onNavigate = openPath, onSignIn = { navController.navigate(Routes.AUTH_LOGIN) })
+            }
+            composable(
+                route = Routes.STREAKS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/streaks" }),
+            ) {
+                StreaksScreen(onNavigate = openPath, onSignIn = { navController.navigate(Routes.AUTH_LOGIN) })
+            }
+            composable(
+                route = Routes.ACHIEVEMENTS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/achievements" }),
+            ) {
+                AchievementsScreen(onNavigate = openPath, onSignIn = { navController.navigate(Routes.AUTH_LOGIN) })
+            }
+            composable(
+                route = Routes.AI_QUIZ_HISTORY,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai-quiz/history" }),
+            ) {
+                AiQuizHistoryScreen(
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.LEADERBOARD,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/leaderboard" }),
+            ) {
+                LeaderboardScreen(onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } })
+            }
+            composable(
+                route = Routes.CERTIFICATES,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/certificates" }),
+            ) {
+                CertificatesScreen(
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onOpenSubject = { classSlug, subjectSlug ->
+                        navController.navigate("class-hub/${android.net.Uri.encode("$classSlug.$subjectSlug")}")
+                    },
+                )
+            }
+            composable(
+                route = Routes.ANALYTICS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/analytics" }),
+            ) {
+                AnalyticsScreen(onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } })
+            }
+            composable(
+                route = Routes.BOOKMARKS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/bookmarks" }),
+            ) {
+                BookmarksScreen(
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onBrowseSubjects = { navController.navigate(Routes.SUBJECTS) },
+                )
+            }
+            composable(
+                route = Routes.PRACTICE_HISTORY,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/practice/history" }),
+            ) {
+                PracticeHistoryScreen(
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onPracticeAgain = { navController.navigate(Routes.PRACTICE) },
+                    onStartPractice = { navController.navigate(Routes.PRACTICE) },
+                )
+            }
+
+            // ── Wave 3 Cluster B: manifest corpus and native math (12) ──────
+            composable(
+                route = Routes.PYQS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/pyqs" }),
+            ) {
+                ManifestBankScreen(
+                    kind = BankKind.PYQS,
+                    onBack = { navController.popBackStack() },
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.FORMULAS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/formulas" }),
+            ) {
+                ManifestBankScreen(
+                    kind = BankKind.FORMULAS,
+                    onBack = { navController.popBackStack() },
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.PRACTICAL,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/practical" }),
+            ) {
+                CorpusScreen(
+                    catalog = "practical-syllabus",
+                    title = "Practical Manuals",
+                    subtitle = "Official NEB practical activities, apparatus, observations and safety notes.",
+                    minLevel = StudyAccessLevel.PLUS,
+                    onBack = { navController.popBackStack() },
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onOpenItem = { openCorpusItem("practical-syllabus", it) },
+                )
+            }
+            composable(
+                route = Routes.LEGEND,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legend" }),
+            ) {
+                LegendScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenSubject = { openNativeRoute(Routes.legendSubject(it)) },
+                    onOpenUnit = { openNativeRoute(Routes.corpus(it, title = "Concept Legend")) },
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.LEGEND_SUBJECT,
+                arguments = listOf(navArgument("subject") { type = NavType.StringType }),
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legend/{subject}" }),
+            ) { entry ->
+                LegendScreen(
+                    subjectKey = entry.arguments?.getString("subject"),
+                    onBack = { navController.popBackStack() },
+                    onOpenSubject = { openNativeRoute(Routes.legendSubject(it)) },
+                    onOpenUnit = { openNativeRoute(Routes.corpus(it, title = "Concept Legend")) },
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.THEOREMS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/theorems" }),
+            ) {
+                CorpusScreen(
+                    catalog = "theorem-index",
+                    title = "Theorems & Proofs",
+                    subtitle = "Curated theorem statements, proofs and syllabus concept entries.",
+                    minLevel = StudyAccessLevel.PRO,
+                    onBack = { navController.popBackStack() },
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onOpenItem = { openCorpusItem("theorem-index", it) },
+                )
+            }
+            composable(
+                route = Routes.DERIVATIONS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/derivations" }),
+            ) {
+                CorpusScreen(
+                    catalog = "derivations-data",
+                    title = "Formula Derivations",
+                    subtitle = "Step-by-step derivations with native mathematical typesetting.",
+                    minLevel = StudyAccessLevel.PRO,
+                    onBack = { navController.popBackStack() },
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onOpenItem = { openCorpusItem("derivations-data", it) },
+                )
+            }
+            composable(
+                route = Routes.GRAPHS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/graphs" }),
+            ) {
+                CorpusScreen(
+                    catalog = "graphs",
+                    title = "Science Graph Bank",
+                    subtitle = "Graph meanings, bases, trends and exam interpretation notes.",
+                    minLevel = StudyAccessLevel.PRO,
+                    onBack = { navController.popBackStack() },
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onOpenItem = { openCorpusItem("graphs", it) },
+                )
+            }
+            composable(
+                route = Routes.SCIENCE_GRAPH_BANK,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/science-graph-bank" }),
+            ) {
+                CorpusScreen(
+                    catalog = "graphs",
+                    title = "Science Graph Bank",
+                    subtitle = "The complete science graph reference collection.",
+                    minLevel = StudyAccessLevel.PRO,
+                    onBack = { navController.popBackStack() },
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onOpenItem = { openCorpusItem("graphs", it) },
+                )
+            }
+            composable(
+                route = Routes.RESOURCES,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/resources" }),
+            ) {
+                CorpusScreen(
+                    catalog = "resources-xi",
+                    title = "Resource Vault",
+                    subtitle = "Class 11 Physics and Mathematics academic resource collections.",
+                    minLevel = StudyAccessLevel.PRO,
+                    onBack = { navController.popBackStack() },
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onOpenItem = { openCorpusItem("resources-xi", it) },
+                )
+            }
+            composable(
+                route = Routes.RESOURCES_PHYSICS_XI,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/resources/physics-xi" }),
+            ) {
+                CorpusScreen(
+                    catalog = "resources-xi",
+                    title = "Physics XI Academic",
+                    subtitle = "Physics XI academic documents and workbook resources.",
+                    minLevel = StudyAccessLevel.PRO,
+                    selectedId = "physicsXi",
+                    onBack = { navController.popBackStack() },
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.RESOURCES_MATHEMATICS_XI,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/resources/mathematics-xi" }),
+            ) {
+                CorpusScreen(
+                    catalog = "resources-xi",
+                    title = "Mathematics XI Solutions",
+                    subtitle = "Mathematics XI solution and academic resource collections.",
+                    minLevel = StudyAccessLevel.PRO,
+                    selectedId = "mathematicsXi",
+                    onBack = { navController.popBackStack() },
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.PDFS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/pdfs" }),
+            ) {
+                CorpusScreen(
+                    catalog = "docs-catalog",
+                    title = "PDF Library",
+                    subtitle = "Academic PDFs and web-note documents from the resource catalog.",
+                    minLevel = StudyAccessLevel.PRO,
+                    onBack = { navController.popBackStack() },
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onOpenItem = { openCorpusItem("docs-catalog", it) },
+                )
+            }
+            composable(
+                route = Routes.CORPUS,
+                arguments = listOf(
+                    navArgument("catalog") { type = NavType.StringType },
+                    navArgument("itemId") { type = NavType.StringType; defaultValue = null },
+                    navArgument("title") { type = NavType.StringType; defaultValue = "Library" },
+                    navArgument("level") { type = NavType.StringType; defaultValue = "plus" },
+                ),
+            ) { entry ->
+                val catalog = entry.arguments?.getString("catalog").orEmpty()
+                CorpusScreen(
+                    catalog = catalog,
+                    title = entry.arguments?.getString("title").orEmpty().ifBlank { "Library" },
+                    subtitle = "Open a saved entry from this offline-tolerant library.",
+                    minLevel = if (entry.arguments?.getString("level") == "pro") StudyAccessLevel.PRO else StudyAccessLevel.PLUS,
+                    selectedId = entry.arguments?.getString("itemId"),
+                    onBack = { navController.popBackStack() },
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onOpenItem = { openCorpusItem(catalog, it) },
+                )
+            }
+
+            // ── Wave 3 Cluster C: knowledge bank and lessons (10) ──────────
+            composable(
+                route = Routes.KNOWLEDGE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge" }),
+            ) {
+                KnowledgeRoute(navController, topic = null, onOpenPath = openPath, onOpenNativeRoute = openNativeRoute)
+            }
+            composable(
+                route = Routes.KNOWLEDGE_PRO,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge/pro" }),
+            ) {
+                KnowledgeRoute(navController, topic = "pro", onOpenPath = openPath, onOpenNativeRoute = openNativeRoute)
+            }
+            composable(
+                route = Routes.KNOWLEDGE_NUMERICAL_PHYSICS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge/numerical-physics" }),
+            ) {
+                KnowledgeRoute(navController, topic = "numerical-physics", onOpenPath = openPath, onOpenNativeRoute = openNativeRoute)
+            }
+            composable(
+                route = Routes.KNOWLEDGE_NUMERICAL_CHEMISTRY,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge/numerical-chemistry" }),
+            ) {
+                KnowledgeRoute(navController, topic = "numerical-chemistry", onOpenPath = openPath, onOpenNativeRoute = openNativeRoute)
+            }
+            composable(
+                route = Routes.KNOWLEDGE_BIOLOGY_DIAGRAMS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge/biology-diagrams" }),
+            ) {
+                KnowledgeRoute(navController, topic = "biology-diagrams", onOpenPath = openPath, onOpenNativeRoute = openNativeRoute)
+            }
+            composable(
+                route = Routes.KNOWLEDGE_GRAMMAR,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge/grammar" }),
+            ) {
+                KnowledgeRoute(navController, topic = "grammar", onOpenPath = openPath, onOpenNativeRoute = openNativeRoute)
+            }
+            composable(
+                route = Routes.KNOWLEDGE_WRITING,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge/writing" }),
+            ) {
+                KnowledgeRoute(navController, topic = "writing", onOpenPath = openPath, onOpenNativeRoute = openNativeRoute)
+            }
+            composable(
+                route = Routes.KNOWLEDGE_BYAKARAN,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge/byakaran" }),
+            ) {
+                KnowledgeRoute(navController, topic = "byakaran", onOpenPath = openPath, onOpenNativeRoute = openNativeRoute)
+            }
+            composable(
+                route = Routes.KNOWLEDGE_ANALYTICAL_GEOMETRY,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge/analytical-geometry" }),
+            ) {
+                KnowledgeRoute(navController, topic = "analytical-geometry", onOpenPath = openPath, onOpenNativeRoute = openNativeRoute)
+            }
+            composable(
+                route = Routes.KNOWLEDGE_TOPIC,
+                arguments = listOf(navArgument("topic") { type = NavType.StringType }),
+            ) { entry ->
+                KnowledgeRoute(
+                    navController,
+                    topic = entry.arguments?.getString("topic"),
+                    onOpenPath = openPath,
+                    onOpenNativeRoute = openNativeRoute,
+                )
+            }
+            composable(
+                route = Routes.KNOWLEDGE_CHAPTER,
+                arguments = listOf(
+                    navArgument("topic") { type = NavType.StringType },
+                    navArgument("chapter") { type = NavType.StringType },
+                    navArgument("kind") { type = NavType.StringType; defaultValue = "theory" },
+                ),
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge/{topic}/{chapter}" }),
+            ) { entry ->
+                KnowledgeRoute(
+                    navController,
+                    topic = entry.arguments?.getString("topic"),
+                    chapterId = entry.arguments?.getString("chapter"),
+                    kind = entry.arguments?.getString("kind") ?: "theory",
+                    onOpenPath = openPath,
+                    onOpenNativeRoute = openNativeRoute,
+                )
+            }
+            composable(
+                route = Routes.LESSONS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/lessons" }),
+            ) {
+                LessonsScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenLesson = { openNativeRoute(Routes.lesson(it)) },
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.LESSON,
+                arguments = listOf(navArgument("slug") { type = NavType.StringType }),
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/lessons/{slug}" }),
+            ) { entry ->
+                LessonsScreen(
+                    slug = entry.arguments?.getString("slug"),
+                    onBack = { navController.popBackStack() },
+                    onOpenLesson = { openNativeRoute(Routes.lesson(it)) },
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+
+            // ── Wave 3 Cluster D: AI surfaces (12) ─────────────────────────
+            composable(
+                route = Routes.CHAT_NEPALI,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/chat/nepali" }),
+            ) { ChatNepaliScreen(onNavigate = openNativeRoute) }
+            composable(
+                route = Routes.CHAT_GRAMMAR,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/chat/grammar" }),
+            ) { ChatGrammarScreen(onNavigate = openNativeRoute) }
+            composable(
+                route = Routes.AI_TOOLS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai" }),
+            ) { AiToolsHubScreen(onNavigate = openNativeRoute) }
+            composable(
+                route = Routes.AI_MATH,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/math" }),
+            ) { AiMathScreen(onNavigate = openNativeRoute) }
+            composable(
+                route = Routes.AI_DEEP_DIVE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/deep-dive" }),
+            ) { AiDeepDiveScreen(onNavigate = openNativeRoute) }
+            composable(
+                route = Routes.AI_DIAGRAMS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/diagrams" }),
+            ) { AiDiagramsScreen(onNavigate = openNativeRoute) }
+            composable(
+                route = Routes.AI_TUTOR_CONSOLE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/tutor" }),
+            ) { AiTutorConsoleScreen(onNavigate = openNativeRoute) }
+            composable(
+                route = Routes.AI_SEARCH,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/search" }),
+            ) { AiSearchRedirectScreen(onNavigate = openNativeRoute) }
+            composable(
+                route = Routes.AI_WORKSPACE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/workspace" }),
+            ) { AiWorkspaceScreen(onNavigate = openNativeRoute) }
+            composable(
+                route = Routes.AI_SUBJECTS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/subjects" }),
+            ) { AiSubjectsScreen(onNavigate = openNativeRoute) }
+            composable(
+                route = Routes.AI_SUBJECT_CLASSROOM,
+                arguments = listOf(navArgument("subject") { type = NavType.StringType }),
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/subjects/{subject}" }),
+            ) { AiSubjectClassroomScreen(onNavigate = openNativeRoute) }
+            composable(
+                route = Routes.AI_HISTORY,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/history" }),
+            ) { AiHistoryScreen(onNavigate = openNativeRoute) }
+            composable(
+                route = Routes.AI_QUIZ,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai-quiz" }),
+            ) { AiQuizScreen(onNavigate = openNativeRoute) }
+
+            // ── Wave 3 Cluster E: account and exam aggregation (10) ────────
+            composable(
+                route = Routes.BILLING,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/billing" }),
+            ) { BillingScreen(onOpenCredits = { navController.navigate(Routes.CREDITS) }) }
+            composable(
+                route = Routes.CREDITS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/credits" }),
+            ) { CreditsScreen(onOpenAuth = { navController.navigate(Routes.AUTH_LOGIN) }) }
+            composable(
+                route = Routes.USERS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/users" }),
+            ) {
+                UsersScreen(
+                    onNavigatePath = openPath,
+                    onOpenAuth = { navController.navigate(Routes.AUTH_LOGIN) },
+                )
+            }
+            composable(
+                route = Routes.PROFILE_EDIT,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/profile/edit" }),
+            ) {
+                ProfileEditScreen(
+                    onBack = { navController.popBackStack() },
+                    onNavigatePath = openPath,
+                    onOpenAuth = { navController.navigate(Routes.AUTH_LOGIN) },
+                )
+            }
+            composable(
+                route = Routes.MINDMAP,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/mindmap" }),
+            ) { MindmapScreen(onOpenAuth = { navController.navigate(Routes.AUTH_LOGIN) }) }
+            composable(
+                route = Routes.EXAMS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/exams" }),
+            ) {
+                ExamHubScreen(
+                    onOpenTrack = { track ->
+                        val route = when (track) {
+                            "neb" -> Routes.EXAM_NEB
+                            "cee" -> Routes.EXAM_CEE
+                            "ioe" -> Routes.EXAM_IOE
+                            else -> Routes.EXAMS
+                        }
+                        navController.navigate(route) { launchSingleTop = true }
+                    },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.EXAM_NEB,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/exams/neb" }),
+            ) {
+                ExamTrackScreen(
+                    track = "neb",
+                    onBack = { navController.popBackStack() },
+                    onNavigatePath = openPath,
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.EXAM_CEE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/exams/cee" }),
+            ) {
+                ExamTrackScreen(
+                    track = "cee",
+                    onBack = { navController.popBackStack() },
+                    onNavigatePath = openPath,
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.EXAM_IOE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/exams/ioe" }),
+            ) {
+                ExamTrackScreen(
+                    track = "ioe",
+                    onBack = { navController.popBackStack() },
+                    onNavigatePath = openPath,
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.QUIZ_BANK,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/quiz" }),
+            ) {
+                QuizBankScreen(onOpenPractice = {
+                    navController.navigate(Routes.PRACTICE) {
+                        popUpTo(Routes.QUIZ_BANK) { inclusive = true }
+                        launchSingleTop = true
+                    }
+                })
+            }
 
             // ── Parity stubs (Agent 1, parity plan B0) ──────────────────────
             // One destination per remaining website section, registered from
