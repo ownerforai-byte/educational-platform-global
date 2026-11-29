@@ -20,13 +20,13 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
           ref: main
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -35,9 +35,9 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          api-levels: '36'
-          build-tools: '36.0.0'
-          cache: true
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
 
       - name: Grant execute permission to Gradle wrapper
         run: chmod +x android-native/gradlew
@@ -71,7 +71,7 @@ jobs:
 
       - name: Upload AAB artifact
         if: success() && github.event.inputs.build_type == 'bundleRelease'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: app-release-aab
           path: android-native/app/build/outputs/bundle/release/app-release.aab
@@ -80,7 +80,7 @@ jobs:
 
       - name: Upload Debug APK artifact
         if: success() && github.event.inputs.build_type == 'assembleDebug'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: app-debug-apk
           path: android-native/app/build/outputs/apk/debug/app-debug.apk
@@ -123,7 +123,7 @@ jobs:
 
       - name: Upload build report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: build-report
           path: build-report.md
