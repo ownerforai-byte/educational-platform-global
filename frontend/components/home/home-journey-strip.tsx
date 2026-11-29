@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -8,6 +8,8 @@ import {
   CircleDashed,
   Compass,
   PlayCircle,
+  Zap,
+  Trophy,
 } from "lucide-react";
 
 import { getProgress } from "@/lib/api/progress";
@@ -15,26 +17,12 @@ import { entryStatus, summarizeJourney, topicHref } from "@/lib/progress/catalog
 import type { JourneySummary } from "@/lib/progress/catalog";
 import type { ProgressEntry } from "@/types/api";
 
-/**
- * Home strip for the My Progress journey (owner request 2026-10-06: changes on
- * home, "without losing" anything — this is an addition, every existing
- * section stays where it was).
- *
- * It is the one piece of home that changes with the visitor rather than with
- * the site: a returning student sees how far they have come and can jump
- * straight back into the last topic they opened, a signed-in newcomer is told
- * that opening a topic is all it takes, and a guest gets the sign-in door.
- * Everything degrades to `null` if the API is unreachable — the strip must
- * never push the sections below it around or turn into an error box on the
- * front page.
- */
 type JourneyState =
   | { kind: "loading" }
   | { kind: "guest" }
   | { kind: "unavailable" }
   | { kind: "ready"; summary: JourneySummary; recent: ProgressEntry[] };
 
-/** At most three, most recently studied first. */
 function pickRecent(entries: ProgressEntry[]): ProgressEntry[] {
   return entries
     .filter((entry) => entryStatus(entry) !== "not_started" && entry.lastViewedAt)
@@ -47,10 +35,10 @@ function Skeleton() {
     <section
       aria-label="Your learning journey"
       aria-busy="true"
-      className="border-b border-border/80 py-8"
+      className="border-b-4 border-primary/30 py-12"
     >
       <div className="mx-auto max-w-7xl px-4">
-        <div className="h-28 animate-pulse rounded-2xl border-2 border-border/80 bg-card/60" />
+        <div className="h-40 animate-pulse border-4 border-dashed border-border/50 bg-muted/40" />
       </div>
     </section>
   );
@@ -74,7 +62,6 @@ export function HomeJourneyStrip() {
       } catch (error) {
         if (cancelled) return;
         const failure = error as { status?: number; code?: string } | null;
-        // Guest: the door, not an error. Anything else: leave the page alone.
         const isGuest =
           failure?.status === 401 || failure?.code === "UNAUTHORIZED";
         setState(isGuest ? { kind: "guest" } : { kind: "unavailable" });
@@ -92,131 +79,186 @@ export function HomeJourneyStrip() {
   return (
     <section
       aria-label="Your learning journey"
-      className="border-b border-border/80 py-8"
+      className="border-b-4 border-primary/40 bg-gradient-to-br from-background via-primary/5 to-background py-12"
     >
       <div className="mx-auto max-w-7xl px-4">
-        <div className="rounded-2xl border-2 border-border/80 bg-card/60 p-5 shadow-sm backdrop-blur-md sm:p-6">
-          {state.kind === "guest" ? (
-            /* ── Guest ─────────────────────────────────────────────── */
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <Compass className="h-5 w-5" />
-                </span>
-                <div>
-                  <h2 className="prose-fluid-small font-bold text-foreground">
-                    Your journey starts with one topic
-                  </h2>
-                  <p className="mt-1 max-w-xl text-xs leading-relaxed text-muted-foreground">
-                    Open any topic and it records itself — started the moment
-                    you read it, completed when you say so, and never
-                    un-completed by a later visit. Progress is kept per account.
+        {state.kind === "guest" ? (
+          /* ── GUEST LANDING ─────────────────────────────────────────── */
+          <div className="border-4 border-primary bg-primary/8 p-8 shadow-lg md:p-12">
+            <div className="grid gap-8 md:grid-cols-2 md:gap-12">
+              {/* Left: Bold intro */}
+              <div className="flex flex-col justify-center">
+                <h1 className="mb-4 text-4xl font-black leading-tight text-foreground md:text-5xl">
+                  Learn. <br />
+                  <span className="text-primary">Track.</span> <br />
+                  <span className="text-primary">Master.</span>
+                </h1>
+                <p className="mb-6 max-w-md text-base font-semibold leading-relaxed text-foreground/80">
+                  Pick a topic. Watch yourself progress. Your learning, your pace,
+                  your way. No tracking needed—just open and learn.
+                </p>
+
+                {/* CTA Buttons */}
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href="/login?next=/"
+                    className="inline-flex items-center gap-2 bg-primary px-6 py-3 font-black text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg active:translate-y-0.5"
+                  >
+                    <Zap className="h-5 w-5" />
+                    GET STARTED NOW
+                  </Link>
+                  <Link
+                    href="/progress"
+                    className="inline-flex items-center gap-2 border-4 border-primary bg-background px-6 py-3 font-black text-primary transition-all hover:bg-primary/10 active:translate-y-0.5"
+                  >
+                    <Compass className="h-5 w-5" />
+                    HOW IT WORKS
+                  </Link>
+                </div>
+              </div>
+
+              {/* Right: Big icon + features */}
+              <div className="flex flex-col items-center justify-center gap-6">
+                <div className="flex h-32 w-32 items-center justify-center border-4 border-primary/40 bg-primary/15">
+                  <Compass className="h-16 w-16 text-primary" />
+                </div>
+                <div className="space-y-3 text-sm font-bold text-foreground/70">
+                  <p className="flex items-center gap-2">
+                    <span className="block h-2 w-2 bg-primary" /> Instant tracking
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <span className="block h-2 w-2 bg-primary" /> Progress per account
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <span className="block h-2 w-2 bg-primary" /> Never un-completes
                   </p>
                 </div>
               </div>
-              <div className="flex shrink-0 items-center gap-2">
-                <Link
-                  href="/login?next=/"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
-                >
-                  Sign in to start
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                <Link
-                  href="/progress"
-                  className="inline-flex items-center gap-1.5 rounded-xl border-2 border-border/80 px-4 py-2 text-xs font-semibold text-foreground/80 transition-colors hover:border-primary/40 hover:text-primary"
-                >
-                  How it works
-                </Link>
+            </div>
+          </div>
+        ) : state.summary.completed === 0 &&
+          state.summary.inProgress === 0 ? (
+          /* ── SIGNED IN, NOTHING YET ────────────────────────────── */
+          <div className="border-4 border-dashed border-muted-foreground/30 bg-muted/20 p-8 text-center md:p-12">
+            <div className="mb-4 inline-flex h-16 w-16 items-center justify-center bg-muted text-muted-foreground">
+              <CircleDashed className="h-8 w-8" />
+            </div>
+            <h2 className="mb-2 text-2xl font-black text-foreground">
+              Ready to begin?
+            </h2>
+            <p className="mx-auto mb-6 max-w-md text-base font-semibold text-foreground/70">
+              Open any Class 11 or 12 topic and start learning. Your progress
+              tracker activates instantly.
+            </p>
+            <Link
+              href="/progress"
+              className="inline-flex items-center gap-2 border-4 border-primary bg-primary px-5 py-2.5 font-black text-primary-foreground hover:bg-primary/90 active:translate-y-0.5"
+            >
+              EXPLORE TOPICS
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        ) : (
+          /* ── RETURNING STUDENT ──────────────────────────────────── */
+          <div className="border-4 border-primary bg-primary/8 p-8 md:p-10">
+            {/* Top: Stats Row */}
+            <div className="mb-8 grid grid-cols-3 gap-4 md:gap-6">
+              <div className="border-2 border-primary/40 bg-background p-4 text-center md:p-6">
+                <div className="mb-1 text-3xl font-black text-primary md:text-4xl">
+                  {state.summary.percent}%
+                </div>
+                <div className="text-xs font-bold text-foreground/60 uppercase tracking-wide">
+                  Complete
+                </div>
               </div>
-            </div>
-          ) : state.summary.completed === 0 &&
-            state.summary.inProgress === 0 ? (
-            /* ── Signed in, nothing tracked yet. getProgress() always
-                 returns the whole syllabus catalogue, so "empty" means every
-                 entry is still not_started — never a total of 0. ────────── */
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground">
-                <CircleDashed className="h-5 w-5" />
-              </span>
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                No topics yet — open any Class 11 or 12 topic and it lands here
-                automatically.
-              </p>
-            </div>
-          ) : (
-            /* ── Returning student ────────────────────────────────── */
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-              {/* Summary */}
-              <div className="lg:w-72">
-                <div className="flex items-center justify-between gap-3">
-                  <h2 className="prose-fluid-small font-bold text-foreground">
-                    Your learning journey
-                  </h2>
-                  <span className="text-xs font-extrabold text-primary">
-                    {state.summary.percent}%
+              <div className="border-2 border-emerald-500/40 bg-background p-4 text-center md:p-6">
+                <div className="mb-1 flex items-center justify-center gap-1.5">
+                  <CheckCircle2 className="h-6 w-6 text-emerald-500 md:h-8 md:w-8" />
+                  <span className="text-3xl font-black text-emerald-500 md:text-4xl">
+                    {state.summary.completed}
                   </span>
                 </div>
+                <div className="text-xs font-bold text-foreground/60 uppercase tracking-wide">
+                  Done
+                </div>
+              </div>
+              <div className="border-2 border-sky-500/40 bg-background p-4 text-center md:p-6">
+                <div className="mb-1 flex items-center justify-center gap-1.5">
+                  <PlayCircle className="h-6 w-6 text-sky-500 md:h-8 md:w-8" />
+                  <span className="text-3xl font-black text-sky-500 md:text-4xl">
+                    {state.summary.inProgress}
+                  </span>
+                </div>
+                <div className="text-xs font-bold text-foreground/60 uppercase tracking-wide">
+                  Active
+                </div>
+              </div>
+            </div>
 
+            {/* Progress bar */}
+            <div className="mb-8">
+              <div className="mb-2 flex items-center justify-between">
+                <h2 className="text-lg font-black text-foreground">
+                  Your Journey
+                </h2>
+                <span className="text-xs font-bold uppercase tracking-wider text-primary">
+                  {state.summary.completed} of {state.summary.total} topics
+                </span>
+              </div>
+              <div
+                role="progressbar"
+                aria-label="Topics completed"
+                aria-valuenow={state.summary.percent}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                className="h-3 w-full border-2 border-primary/40 bg-background"
+              >
                 <div
-                  role="progressbar"
-                  aria-label="Topics completed"
-                  aria-valuenow={state.summary.percent}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  className="mt-2 h-2 w-full overflow-hidden rounded-full bg-muted"
-                >
-                  <div
-                    className="h-full rounded-full bg-primary transition-all duration-500"
-                    style={{ width: `${state.summary.percent}%` }}
-                  />
-                </div>
-
-                <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
-                  <span className="inline-flex items-center gap-1">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
-                    {state.summary.completed} completed
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <PlayCircle className="h-3.5 w-3.5 text-sky-500" />
-                    {state.summary.inProgress} in progress
-                  </span>
-                  <span>{state.summary.total} topics in all</span>
-                </div>
-              </div>
-
-              {/* Resume + full view */}
-              <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-                {state.recent.length > 0 && (
-                  <ul className="flex flex-wrap gap-2">
-                    {state.recent.map((entry) => (
-                      <li key={entry.id}>
-                        <Link
-                          href={topicHref(entry)}
-                          title={`Continue ${entry.topic?.title ?? entry.topicSlug}`}
-                          className="inline-flex max-w-[15rem] items-center gap-1.5 rounded-xl border border-border/60 bg-background/60 px-3 py-2 text-xs font-semibold text-foreground/80 transition-colors hover:border-primary/40 hover:text-primary"
-                        >
-                          <span className="truncate">
-                            {entry.topic?.title ?? entry.topicSlug}
-                          </span>
-                          <ArrowRight className="h-3 w-3 shrink-0 text-muted-foreground" />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                <Link
-                  href="/progress"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
-                >
-                  Open My Progress
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+                  className="h-full bg-primary transition-all duration-500"
+                  style={{ width: `${state.summary.percent}%` }}
+                />
               </div>
             </div>
-          )}
-        </div>
+
+            {/* Recent topics */}
+            {state.recent.length > 0 && (
+              <div className="mb-8">
+                <h3 className="mb-3 font-black text-foreground uppercase tracking-wider">
+                  Resume Learning
+                </h3>
+                <div className="space-y-2">
+                  {state.recent.map((entry) => (
+                    <Link
+                      key={entry.id}
+                      href={topicHref(entry)}
+                      title={`Continue ${entry.topic?.title ?? entry.topicSlug}`}
+                      className="block border-2 border-primary/40 bg-background px-4 py-3 font-bold text-foreground transition-all hover:border-primary hover:bg-primary/10 active:translate-x-1"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="truncate">
+                          → {entry.topic?.title ?? entry.topicSlug}
+                        </span>
+                        <ArrowRight className="h-4 w-4 shrink-0 text-primary" />
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* CTA */}
+            <Link
+              href="/progress"
+              className="block border-4 border-primary bg-primary px-6 py-4 text-center font-black text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg active:translate-y-1"
+            >
+              <div className="flex items-center justify-center gap-2">
+                <Trophy className="h-5 w-5" />
+                VIEW ALL PROGRESS
+                <ArrowRight className="h-5 w-5" />
+              </div>
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );
