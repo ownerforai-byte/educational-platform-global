@@ -32,14 +32,16 @@ jobs:
           distribution: 'temurin'
           cache: gradle
 
-      - name: Set up Android SDK
+      - name: Set up Android environment
         shell: bash
         run: |
-          echo "y" | /usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager \
-            --sdk_root=/usr/local/lib/android/sdk \
-            "platform-tools" \
-            "platforms;android-36" \
-            "build-tools;36.0.0"
+          export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          export PATH=$PATH:$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$ANDROID_SDK_ROOT/platform-tools
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+          echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
+          echo "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin" >> $GITHUB_PATH
+          echo "$ANDROID_SDK_ROOT/platform-tools" >> $GITHUB_PATH
 
       - name: Grant execute permission to Gradle wrapper
         run: chmod +x android-native/gradlew
