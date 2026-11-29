@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Page Route Transition Animations
  *
  * Smooth page transitions for Next.js App Router using CSS animations.
@@ -174,12 +174,16 @@ export function AnimatedPageWrapper({
     }
   }, [animationDisabled]);
 
+  const animationClassName = [
+    !animationDisabled && isAnimating ? config.enter : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <div
-      className={`
-        ${!animationDisabled && isAnimating ? config.enter : ""}
-        ${className}
-      `.trim()}
+      className={animationClassName}
       style={
         !animationDisabled && isAnimating
           ? {
@@ -320,3 +324,5 @@ export function useAnimatedPageWithCallbacks(
     animationClass: !shouldReduceMotion && isAnimating ? config.enter : "",
   };
 }
+
+
