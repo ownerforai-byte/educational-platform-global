@@ -4,14 +4,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 disabled:transform-none",
+  "inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-semibold transition-all duration-100 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:brightness-110 shadow-sm",
-        outline: "border border-border bg-background hover:bg-muted/80 shadow-sm",
+        default: "bg-primary text-primary-foreground hover:brightness-110 shadow-sm hover:shadow-lg hover:scale-101",
+        outline: "border border-border bg-background hover:bg-muted/80 shadow-sm hover:shadow-lg hover:scale-101",
         ghost: "hover:bg-muted/80 shadow-none",
-        destructive: "bg-destructive text-destructive-foreground hover:brightness-110 shadow-sm",
+        destructive: "bg-destructive text-destructive-foreground hover:brightness-110 shadow-sm hover:shadow-lg hover:scale-101",
       },
       size: {
         default: "h-12 px-4 py-3",

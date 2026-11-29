@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import Script from "next/script";
 import "./globals.css";
+import "./hover-effects.css";
 // KaTeX styles (and its fonts) must be global so every math surface — Veer
 // chat, notes, lessons, quizzes — renders LaTeX identically everywhere.
 import "katex/dist/katex.min.css";

@@ -182,6 +182,9 @@ const config: Config = {
         'header-h': '3.5rem',
         'header-h-d': '4rem',
       },
+      scale: {
+        '101': '1.01',
+      },
       keyframes: {
         "ornate-in": {
           "0%": { opacity: "0", transform: "translateY(4px) scale(0.995)" },
@@ -195,11 +198,59 @@ const config: Config = {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0.3" },
         },
+        "skeleton-shimmer": {
+          "0%": { backgroundPosition: "-1000px 0" },
+          "100%": { backgroundPosition: "1000px 0" },
+        },
+        // ─── Page Transition Animations (prefers-reduced-motion compatible) ────
+        "fade-scale-in": {
+          "0%": { opacity: "0", transform: "scale(0.95)" },
+          "100%": { opacity: "1", transform: "scale(1)" },
+        },
+        "fade-scale-out": {
+          "0%": { opacity: "1", transform: "scale(1)" },
+          "100%": { opacity: "0", transform: "scale(0.95)" },
+        },
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+        "fade-out": {
+          "0%": { opacity: "1" },
+          "100%": { opacity: "0" },
+        },
+        "slide-in": {
+          "0%": { opacity: "0", transform: "translateX(24px)" },
+          "100%": { opacity: "1", transform: "translateX(0)" },
+        },
+        "slide-out": {
+          "0%": { opacity: "1", transform: "translateX(0)" },
+          "100%": { opacity: "0", transform: "translateX(-24px)" },
+        },
+        "scale-pop-in": {
+          "0%": { opacity: "0", transform: "scale(0.9)" },
+          "100%": { opacity: "1", transform: "scale(1)" },
+        },
+        "blur-reveal-in": {
+          "0%": { opacity: "0", filter: "blur(8px)" },
+          "100%": { opacity: "1", filter: "blur(0)" },
+        },
       },
       animation: {
         "ornate-in": "ornate-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both",
         "grid-pan": "grid-pan 60s linear infinite",
         "blink": "blink 1.4s ease-in-out infinite",
+        "skeleton-shimmer": "skeleton-shimmer 2s ease-in-out infinite",
+        "skeleton-shimmer-staggered": "skeleton-shimmer 2s ease-in-out infinite",
+        // ─── Page Transition Animations ────────────────────────────────────
+        "fade-scale-in": "fade-scale-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both",
+        "fade-scale-out": "fade-scale-out 200ms ease-out both",
+        "fade-in": "fade-in 300ms ease-out both",
+        "fade-out": "fade-out 200ms ease-out both",
+        "slide-in": "slide-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both",
+        "slide-out": "slide-out 200ms ease-out both",
+        "scale-pop-in": "scale-pop-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both",
+        "blur-reveal-in": "blur-reveal-in 300ms ease-out both",
       },
     },
   },
@@ -276,6 +327,43 @@ const config: Config = {
           lineHeight: "clamp(18px, 2.2vw, 24px)",
           fontWeight: "500",
           letterSpacing: "0em",
+        },
+      });
+
+      // Hover effect utility classes
+      addBase({
+        "@media (hover: hover)": {
+          ".hover-shadow-lift": {
+            "@apply transition-shadow duration-100 ease-in-out": {},
+          },
+          ".hover-shadow-lift:hover": {
+            boxShadow: "var(--elev-3)",
+          },
+          ".hover-scale-101": {
+            "@apply transition-transform duration-100 ease-in-out": {},
+          },
+          ".hover-scale-101:hover": {
+            transform: "scale(1.01)",
+          },
+          ".hover-shadow-and-scale": {
+            "@apply transition-all duration-100 ease-in-out": {},
+          },
+          ".hover-shadow-and-scale:hover": {
+            boxShadow: "var(--elev-4)",
+            transform: "scale(1.01)",
+          },
+        },
+        "@media (hover: none)": {
+          ".hover-shadow-lift:hover": {
+            boxShadow: "inherit",
+          },
+          ".hover-scale-101:hover": {
+            transform: "none",
+          },
+          ".hover-shadow-and-scale:hover": {
+            boxShadow: "inherit",
+            transform: "none",
+          },
         },
       });
     },

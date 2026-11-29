@@ -1,0 +1,235 @@
+/**
+ * Hover Effects for Interactive Elements
+ * Implements smooth, desktop-only hover effects with proper motion preferences
+ * 
+ * Features:
+ * - Smooth color transitions (100ms) on hover
+ * - Shadow lift/depth effects on hover  
+ * - Subtle scale effect (1.01) on hover
+ * - Hover effects only on desktop (removed on mobile via @media (hover:none))
+ * - Respects prefers-reduced-motion
+ */
+
+/* ============================================================================
+   Interactive Element Hover Base Classes
+   ========================================================================== */
+
+/**
+ * .hover-lift: Applies shadow lift effect with scale on hover
+ * Used for: cards, containers, elevated elements
+ */
+.hover-lift {
+  transition: box-shadow 100ms ease-in-out, transform 100ms ease-in-out;
+}
+
+@media (hover: hover) {
+  .hover-lift:hover {
+    box-shadow: var(--elev-3);
+    transform: scale(1.01);
+  }
+}
+
+@media (hover: none) {
+  .hover-lift:hover {
+    box-shadow: inherit;
+    transform: none;
+  }
+}
+
+/**
+ * .hover-color-transition: Smooth color transitions on hover
+ * Used for: buttons, links, text elements
+ */
+.hover-color-transition {
+  transition: color 100ms ease-in-out, background-color 100ms ease-in-out,
+    border-color 100ms ease-in-out;
+}
+
+@media (hover: none) {
+  .hover-color-transition:hover {
+    color: inherit;
+    background-color: inherit;
+    border-color: inherit;
+  }
+}
+
+/**
+ * .hover-shadow-lift: Shadow lift on hover without scale
+ * Used for: buttons with their own scale handling
+ */
+.hover-shadow-lift {
+  transition: box-shadow 100ms ease-in-out;
+}
+
+@media (hover: hover) {
+  .hover-shadow-lift:hover {
+    box-shadow: var(--elev-3);
+  }
+}
+
+@media (hover: none) {
+  .hover-shadow-lift:hover {
+    box-shadow: inherit;
+  }
+}
+
+/**
+ * .hover-subtle-scale: Subtle scale effect on hover
+ * Used for: cards, containers, any element needing scale feedback
+ */
+.hover-subtle-scale {
+  transition: transform 100ms ease-in-out;
+}
+
+@media (hover: hover) {
+  .hover-subtle-scale:hover {
+    transform: scale(1.01);
+  }
+}
+
+@media (hover: none) {
+  .hover-subtle-scale:hover {
+    transform: none;
+  }
+}
+
+/**
+ * .hover-underline-slide: Smooth underline animation on hover
+ * Used for: links, link-like elements
+ */
+.hover-underline-slide {
+  position: relative;
+  transition: color 100ms ease-in-out;
+}
+
+.hover-underline-slide::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: currentColor;
+  transition: width 100ms ease-in-out;
+}
+
+@media (hover: hover) {
+  .hover-underline-slide:hover::after {
+    width: 100%;
+  }
+}
+
+/* ============================================================================
+   Component-Specific Hover Effects
+   ========================================================================== */
+
+/**
+ * Card hover effects: shadow + scale
+ */
+.card-interactive {
+  transition: box-shadow 100ms ease-in-out, transform 100ms ease-in-out;
+}
+
+@media (hover: hover) {
+  .card-interactive:hover {
+    box-shadow: var(--elev-4);
+    transform: scale(1.01);
+  }
+}
+
+@media (hover: none) {
+  .card-interactive:hover {
+    box-shadow: inherit;
+    transform: none;
+  }
+}
+
+/**
+ * Link hover effects: color change + underline
+ */
+.link-interactive {
+  transition: color 100ms ease-in-out;
+  position: relative;
+}
+
+.link-interactive::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: currentColor;
+  transition: width 100ms ease-in-out;
+}
+
+@media (hover: hover) {
+  .link-interactive:hover {
+    color: var(--primary);
+  }
+
+  .link-interactive:hover::after {
+    width: 100%;
+  }
+}
+
+@media (hover: none) {
+  .link-interactive:hover {
+    color: inherit;
+  }
+
+  .link-interactive:hover::after {
+    width: 0;
+  }
+}
+
+/**
+ * Icon button hover effects: color change + rotate
+ */
+.icon-btn-interactive {
+  transition: color 100ms ease-in-out, transform 100ms ease-in-out;
+}
+
+@media (hover: hover) {
+  .icon-btn-interactive:hover {
+    color: var(--primary);
+    transform: rotate(5deg) scale(1.05);
+  }
+}
+
+@media (hover: none) {
+  .icon-btn-interactive:hover {
+    color: inherit;
+    transform: none;
+  }
+}
+
+/* ============================================================================
+   Respect Prefers-Reduced-Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift,
+  .hover-color-transition,
+  .hover-shadow-lift,
+  .hover-subtle-scale,
+  .hover-underline-slide,
+  .card-interactive,
+  .link-interactive,
+  .icon-btn-interactive {
+    transition: none;
+  }
+
+  .hover-lift:hover,
+  .hover-subtle-scale:hover,
+  .card-interactive:hover,
+  .icon-btn-interactive:hover {
+    transform: none;
+  }
+
+  .link-interactive::after,
+  .hover-underline-slide::after {
+    display: none;
+  }
+}
+

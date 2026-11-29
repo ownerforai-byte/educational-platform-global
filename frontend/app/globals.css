@@ -628,6 +628,7 @@ code, kbd, samp, pre {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
+    transition: color 100ms ease-in-out;
   }
   .prose a:hover { color: hsl(var(--primary) / 0.78); }
   .prose sub, .prose sup { font-size: 0.72em; }
@@ -1721,6 +1722,56 @@ code, kbd, samp, pre {
 @keyframes route-slide-in {
   from { translate: var(--route-offset); }
   to { translate: 0; }
+}
+
+/* ─── PAGE TRANSITION ANIMATIONS (Task 19 — smooth navigation) ──────────────
+ * Utility animations for page wrapper components. All animations respect
+ * prefers-reduced-motion for accessibility. Use via the page-transitions.ts
+ * module with AnimatedPageWrapper or usePageTransition hook. */
+
+/* Fade + Scale: pages scale from 0.95→1.0 while fading in (300ms) */
+@keyframes fade-scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fade-scale-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.95); }
+}
+
+/* Pure Fade: pages fade in and out (300ms enter, 200ms exit) */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Slide + Fade: pages slide in from right with fade (300ms) */
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-out {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-24px); }
+}
+
+/* Scale Pop: pages scale from 0.9→1.0 while fading in (300ms) */
+@keyframes scale-pop-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Blur Reveal: pages blur→clear while fading in (300ms) */
+@keyframes blur-reveal-in {
+  from { opacity: 0; filter: blur(8px); }
+  to { opacity: 1; filter: blur(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
