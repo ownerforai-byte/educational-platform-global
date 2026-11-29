@@ -54,7 +54,7 @@ export function ParallaxExample() {
 // Example 3: Staggered List Item Fade-In
 // ============================================================================
 export function StaggeredListExample() {
-  const { ref: containerRef, isInView } = useInView();
+  const { ref: containerRef, isInView } = useInView<HTMLUListElement>();
   const getItemAnimation = useStaggerChildren(isInView, 5, 50, 600);
 
   const items = ["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"];

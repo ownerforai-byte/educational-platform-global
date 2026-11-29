@@ -260,7 +260,7 @@ const config: Config = {
       // Add base fluid typography utilities
       matchUtilities(
         {
-          "text-fluid": (value) => ({
+          "text-fluid": (value: string) => ({
             fontSize: value,
           }),
         },

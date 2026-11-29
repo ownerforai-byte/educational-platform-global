@@ -4,7 +4,7 @@ import React, { CSSProperties } from 'react';
 
 type SkeletonShape = 'line' | 'circle' | 'rect';
 
-interface SkeletonScreenProps {
+export interface SkeletonScreenProps {
   /**
    * Shape of the skeleton: 'line', 'circle', or 'rect'
    */
@@ -82,7 +82,7 @@ export const SkeletonScreen: React.FC<SkeletonScreenProps> = ({
   );
 };
 
-interface SkeletonLoaderProps {
+export interface SkeletonLoaderProps {
   /**
    * Number of skeleton items to display
    */
@@ -104,9 +104,9 @@ interface SkeletonLoaderProps {
    */
   gap?: string | number;
   /**
-   * Container layout: 'vertical' or 'grid'
+   * Container layout: 'vertical', 'horizontal', or 'grid'
    */
-  layout?: 'vertical' | 'grid';
+  layout?: 'vertical' | 'horizontal' | 'grid';
   /**
    * Grid columns (only for grid layout)
    */

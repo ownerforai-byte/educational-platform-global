@@ -22,8 +22,8 @@ function prefersReducedMotion(): boolean {
  * const { ref, isInView } = useInView();
  * return <div ref={ref} className={isInView ? "opacity-100" : "opacity-0"}>;
  */
-export function useInView(options: IntersectionObserverInit = {}) {
-  const ref = useRef<HTMLDivElement>(null);
+export function useInView<T extends HTMLElement = HTMLDivElement>(options: IntersectionObserverInit = {}) {
+  const ref = useRef<T>(null);
   const [isInView, setIsInView] = useState(false);
 
   useEffect(() => {

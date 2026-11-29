@@ -251,7 +251,7 @@ export function FeedbackComponentsDemo() {
                     },
                     {
                       value: taskProgress.pending,
-                      color: 'muted',
+                      color: 'secondary',
                       label: 'Pending',
                     },
                   ]}

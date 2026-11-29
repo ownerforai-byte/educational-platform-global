@@ -2,7 +2,7 @@
 
 import React, { CSSProperties } from 'react';
 
-interface ProgressBarProps {
+export interface ProgressBarProps {
   /**
    * Progress value from 0 to 100
    */
@@ -138,7 +138,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   );
 };
 
-interface ProgressBarWithSegmentsProps extends Omit<ProgressBarProps, 'progress'> {
+export interface ProgressBarWithSegmentsProps extends Omit<ProgressBarProps, 'progress'> {
   /**
    * Array of segment values (must sum to or be less than 100)
    */
