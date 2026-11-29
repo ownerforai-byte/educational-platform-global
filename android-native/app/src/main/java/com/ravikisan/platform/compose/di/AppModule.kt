@@ -104,14 +104,6 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideAuthRetrofit(client: OkHttpClient, json: Json): Retrofit = Retrofit.Builder()
-        .baseUrl(SecurityContract.AUTH_ORIGIN + "/")
-        .client(client)
-        .addConverterFactory(json.asConverterFactory("application/json; charset=utf-8".toMediaType()))
-        .build()
-
-    @Provides
-    @Singleton
     fun provideRnApi(retrofit: Retrofit): RnApi = retrofit.create(RnApi::class.java)
 
     @Provides
@@ -158,10 +150,8 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideAuthRepository(authRetrofit: Retrofit, session: SessionManager): AuthRepository {
-        val authApi = authRetrofit.create(RnApi::class.java)
-        return AuthRepository(authApi, session)
-    }
+    fun provideAuthRepository(api: RnApi, session: SessionManager): AuthRepository =
+        AuthRepository(api, session)
 
     @Provides
     @Singleton
