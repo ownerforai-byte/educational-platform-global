@@ -1,0 +1,49 @@
+[
+  {
+    "path": "notes/theory/class-11/physics/01-motion.json",
+    "data": {
+      "title": "Motion",
+      "notes": ["Displacement is a vector.", "Distance is a scalar."],
+      "detail": "Read the velocity-time graph carefully."
+    }
+  },
+  {
+    "path": "notes/theory/class-11/physics/01-motion.json",
+    "data": {
+      "title": "Duplicate motion",
+      "notes": ["This duplicate must not create a second card."]
+    }
+  },
+  {
+    "path": "notes/theory/class-11/physics/02-force.json",
+    "data": {
+      "title": "Force",
+      "notes": "Force changes momentum."
+    }
+  },
+  {
+    "path": "notes/theory/class-11/physics/03-empty.json",
+    "data": { "title": "Empty", "notes": [] }
+  },
+  {
+    "path": "notes/theory/class-11/chemistry/01-atoms.json",
+    "data": { "title": "Atoms", "notes": ["Chemistry only."] }
+  },
+  {
+    "path": "practice/questions/class-11/physics/kinematics/01-neb-2024.json",
+    "data": {
+      "title": "Manifest duplicate",
+      "year": 2024,
+      "questions": [{ "question": "This must not duplicate the indexed paper." }]
+    }
+  },
+  {
+    "path": "practice/questions/class-11/physics/general/03-neb-2022.json",
+    "data": {
+      "title": "NEB 2022 — General",
+      "year": 2022,
+      "unitSlug": "general",
+      "questions": [{ "question": "Manifest fallback question.", "marks": 1, "solution": "Fallback answer." }]
+    }
+  }
+]

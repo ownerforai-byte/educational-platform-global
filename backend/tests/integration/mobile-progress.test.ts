@@ -102,6 +102,12 @@ vi.mock("../../src/services/user.service.js", () => ({
 import progressMobileRouter from "../../src/api/mobile/progress";
 
 const app = express();
+const queryReads: Array<Record<string, string>> = [];
+app.set("query parser", (query: string) => {
+  const parsed = Object.fromEntries(new URLSearchParams(query));
+  queryReads.push(parsed);
+  return parsed;
+});
 app.use(express.json());
 app.use("/api/mobile/progress", progressMobileRouter);
 
@@ -127,6 +133,7 @@ beforeEach(() => {
   recordUserJourney.mockClear();
   recordLegacyTopicProgress.mockClear();
   calls.length = 0;
+  queryReads.length = 0;
   for (const key of Object.keys(tables)) delete tables[key];
 });
 
@@ -295,6 +302,21 @@ describe("GET /api/mobile/progress/quiz-history", () => {
     expect(page3.body.data.nextCursor).toBeNull();
     const ids = [...page1.body.data.items, ...page2.body.data.items, ...page3.body.data.items].map((r: any) => r.id);
     expect(new Set(ids).size).toBe(5);
+  });
+
+  test("preserves the cursor and client filters while forcing the controller's 200-row window", async () => {
+    tables.quiz_history = { data: [1, 2, 3, 4, 5].map((n) => quizRow(`q${n}`)), error: null };
+    const cursor = Buffer.from(JSON.stringify({ anchor: "2" }), "utf8").toString("base64url");
+    const { status, body } = await get(
+      `/quiz-history?limit=2&cursor=${encodeURIComponent(cursor)}&classSlug=class-11-notes`,
+    );
+    expect(status).toBe(200);
+    expect(body.data.items.map((row: any) => row.id)).toEqual(["q3", "q4"]);
+    expect(queryReads).toContainEqual({
+      limit: "200",
+      cursor,
+      classSlug: "class-11-notes",
+    });
   });
 
   test("missing table degrades to an empty unmigrated page, not an error", async () => {

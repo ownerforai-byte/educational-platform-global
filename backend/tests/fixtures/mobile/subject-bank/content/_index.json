@@ -1,0 +1,69 @@
+{
+  "practice/questions/class-11/physics/kinematics/01-neb-2024.json": {
+    "title": "NEB Class 11 Physics — Kinematics — 2024",
+    "year": 2024,
+    "examSource": "NEB",
+    "unitSlug": "kinematics",
+    "questions": [
+      { "question": "Define displacement.", "marks": 2, "solution": "Change in position." },
+      { "question": "State the first equation of motion.", "marks": "1", "solution": "v = u + at." }
+    ]
+  },
+  "practice/questions/class-11/physics/optics/02-neb-2024.json": {
+    "title": "NEB Class 11 Physics — Optics — 2024",
+    "year": 2024,
+    "unitSlug": "optics",
+    "questions": [
+      { "question": "Define magnification.", "marks": 2, "solution": "Image height divided by object height." }
+    ]
+  },
+  "practice/questions/class-11/physics/mechanics/04-neb-2023.json": {
+    "title": "NEB 2023 — Mechanics",
+    "unitSlug": "mechanics",
+    "questions": [
+      { "question": "State Newton's second law.", "solution": "F = ma." }
+    ]
+  },
+  "practice/questions/class-11/chemistry/atoms/01-neb-2024.json": {
+    "title": "Chemistry 2024",
+    "unitSlug": "atoms",
+    "questions": [{ "question": "Wrong subject." }]
+  },
+  "practice/solutions/class-11/physics/kinematics/99-neb-2025.json": {
+    "title": "Textbook solutions",
+    "year": 2025,
+    "unitSlug": "kinematics",
+    "questions": [{ "question": "Not an exam paper." }]
+  },
+  "drills/class-11/physics/kinematics/01-concepts.json": {
+    "unitSlug": "kinematics",
+    "questions": [
+      {
+        "id": "displacement-drill",
+        "question": "Can displacement be zero after motion?",
+        "solution": "Yes, for a round trip.",
+        "concept": "Displacement versus distance",
+        "marks": "1"
+      },
+      {
+        "question": "What changes velocity?",
+        "unit": "mechanics",
+        "kind": "practical",
+        "solution": "A net force."
+      },
+      { "question": "   " }
+    ]
+  },
+  "drills/class-11/physics/optics/practicals/01-applications.json": {
+    "unitSlug": "optics",
+    "questions": [
+      { "question": "Why does a lens magnify?", "solution": "It refracts light." }
+    ]
+  },
+  "practice/practicals/class-11/physics/measurement/01-lab.json": {
+    "unitSlug": "measurement",
+    "questions": [
+      { "question": "How is uncertainty reduced?", "solution": "Repeat and average measurements." }
+    ]
+  }
+}

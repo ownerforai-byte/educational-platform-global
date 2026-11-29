@@ -95,6 +95,7 @@ describe("GET /api/mobile/users", () => {
     };
     expect(body.ok).toBe(true);
     const ids = body.data.users.map((u) => u.id);
+    expect(ids).toHaveLength(2);
     expect(ids).toContain("u1");
     expect(ids).toContain("u2"); // members-visible to a signed-in viewer
     expect(ids).not.toContain("u3"); // private, not owned by viewer

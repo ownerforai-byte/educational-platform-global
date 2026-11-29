@@ -1,5 +1,9 @@
 import { Router, Request, Response } from "express";
-import { supabaseAdmin } from "../../db/supabase";
+import { isMissingTable } from "../../db/repositories/base.repository.js";
+import {
+  searchProfileRows,
+  type ProfileSearchRow,
+} from "../../db/repositories/profile-search.repository.js";
 import { requireAuth, type AuthedRequest } from "../../middleware/auth";
 import { serverError } from "../../middleware/error-handler";
 import { profileMediaPublicUrl } from "../../services/profile-media-url";
@@ -24,28 +28,13 @@ import { mobileUsersResponseSchema } from "./cluster-e-schemas.js";
  */
 const router = Router();
 
-interface SearchRow {
-  id: string;
-  full_name: string | null;
-  username: string | null;
-  avatar_path: string | null;
-  plan: string | null;
-  role: string | null;
-  profile_visibility: string | null;
-}
-
-function isMissingTable(error: { message?: string } | null): boolean {
-  const msg = (error?.message ?? "").toLowerCase();
-  return (
-    msg.includes("could not find the table") ||
-    msg.includes("does not exist") ||
-    msg.includes("schema cache") ||
-    (msg.includes("column") && msg.includes("does not exist"))
-  );
+function isProfileSearchUnavailable(error: { message?: string } | null): boolean {
+  const message = (error?.message ?? "").toLowerCase();
+  return isMissingTable(error) || (message.includes("column") && message.includes("does not exist"));
 }
 
 /** Website canViewProfile, with a signed-in viewer guaranteed by requireAuth. */
-function canView(row: SearchRow, viewerId: string): boolean {
+function canView(row: ProfileSearchRow, viewerId: string): boolean {
   const vis = (row.profile_visibility ?? "public").toLowerCase();
   if (vis === "public") return true;
   if (viewerId === row.id) return true;
@@ -65,26 +54,16 @@ router.get("/", requireAuth, async (req: Request, res: Response) => {
     return;
   }
   try {
-    const columns = "id, full_name, username, avatar_path, plan, role, profile_visibility";
-    const pattern = `%${q}%`;
-    const [byUsername, byFullName] = await Promise.all([
-      supabaseAdmin.from("profiles").select(columns).ilike("username", pattern).limit(40),
-      supabaseAdmin.from("profiles").select(columns).ilike("full_name", pattern).limit(40),
-    ]);
-    const error = byUsername.error ?? byFullName.error;
+    const { rows, error } = await searchProfileRows(q);
     if (error) {
-      if (isMissingTable(error)) {
+      if (isProfileSearchUnavailable(error)) {
         res.status(503).json({ ok: false, error: { code: "UNAVAILABLE", message: "Profile search is unavailable until migration 019 is applied." } });
         return;
       }
       serverError(res, error, "mobile-users");
       return;
     }
-    const matches = new Map<string, SearchRow>();
-    for (const row of [...(byUsername.data ?? []), ...(byFullName.data ?? [])]) {
-      matches.set(row.id as string, row as unknown as SearchRow);
-    }
-    const users = [...matches.values()]
+    const users = rows
       .filter((row) => canView(row, viewer.id))
       .slice(0, 20)
       .map((row) => ({

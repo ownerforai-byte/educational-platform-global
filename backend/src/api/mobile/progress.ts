@@ -1,6 +1,6 @@
 import { Router, Request, Response, NextFunction } from "express";
 import { z } from "zod";
-import { supabaseAdmin } from "../../db/supabase";
+import { listProgressCatalogRows } from "../../db/repositories/progress-catalog.repository.js";
 import { requireAuth, requireTier } from "../../middleware/auth";
 import { serverError } from "../../middleware/error-handler";
 import {
@@ -58,8 +58,9 @@ type JsonBody = Record<string, unknown>;
  * target router was mounted at in the website app (e.g. "/" or "/<id>");
  * Express matches routes against `req.url`, exactly what `app.use(prefix, …)`
  * rewrites it to. Express 5 derives `req.query` from `req.url` on every
- * access, so the original query string is carried over unless `url` already
- * supplies its own (the quiz-history list forces the controller's 200 cap).
+ * access, so the original query string is merged with any query supplied by
+ * `url` (the quiz-history list forces the controller's 200 cap without
+ * discarding the mobile cursor or other client filters).
  *
  * The `res.json` adapter:
  *  - error statuses (>=400) pass through untouched (legacy `{ error }` shapes);
@@ -88,8 +89,17 @@ function delegate(
       return json({ ok: true, data: shaped });
     }) as Response["json"];
     res.setHeader("Cache-Control", "private, no-store");
-    const path = url(req);
-    req.url = path.includes("?") ? path : path + search;
+    const targetUrl = url(req);
+    const targetQueryAt = targetUrl.indexOf("?");
+    const targetPath = targetQueryAt >= 0 ? targetUrl.slice(0, targetQueryAt) : targetUrl;
+    const params = new URLSearchParams(search);
+    if (targetQueryAt >= 0) {
+      new URLSearchParams(targetUrl.slice(targetQueryAt + 1)).forEach((value, key) => {
+        params.set(key, value);
+      });
+    }
+    const query = params.toString();
+    req.url = query ? `${targetPath}?${query}` : targetPath;
     target(req, res, next);
   };
 }
@@ -171,41 +181,16 @@ router.get(
         "mobile-progress-catalog:v1",
         CONTENT_CACHE_TTL_MS,
         async () => {
-          const [classesRes, subjectsRes, chaptersRes, topicsRes] = await Promise.all([
-            supabaseAdmin
-              .from("classes")
-              .select("id, slug, name")
-              .eq("is_active", true)
-              .order("order", { ascending: true }),
-            supabaseAdmin
-              .from("subjects")
-              .select("id, class_id, slug, name")
-              .eq("is_active", true)
-              .order("order", { ascending: true }),
-            supabaseAdmin
-              .from("chapters")
-              .select("id, subject_id, slug, title")
-              .eq("is_active", true)
-              .order("order", { ascending: true }),
-            supabaseAdmin
-              .from("topics")
-              .select("id, chapter_id, slug, title")
-              .eq("is_active", true)
-              .order("order", { ascending: true }),
-          ]);
-          if (classesRes.error) throw classesRes.error;
-          if (subjectsRes.error) throw subjectsRes.error;
-          if (chaptersRes.error) throw chaptersRes.error;
-          if (topicsRes.error) throw topicsRes.error;
-
+          const { classes: classRows, subjects: subjectRows, chapters: chapterRows, topics: topicRows } =
+            await listProgressCatalogRows();
           const topicsByChapter = new Map<string, Array<{ slug: string; title: string }>>();
-          for (const topic of topicsRes.data ?? []) {
+          for (const topic of topicRows) {
             const list = topicsByChapter.get(topic.chapter_id) ?? [];
             list.push({ slug: topic.slug, title: topic.title });
             topicsByChapter.set(topic.chapter_id, list);
           }
           const unitsBySubject = new Map<string, Array<z.infer<typeof catalogUnitSchema>>>();
-          for (const chapter of chaptersRes.data ?? []) {
+          for (const chapter of chapterRows) {
             const list = unitsBySubject.get(chapter.subject_id) ?? [];
             list.push({
               slug: chapter.slug,
@@ -215,7 +200,7 @@ router.get(
             unitsBySubject.set(chapter.subject_id, list);
           }
           const subjectsByClass = new Map<string, Array<z.infer<typeof catalogSubjectSchema>>>();
-          for (const subject of subjectsRes.data ?? []) {
+          for (const subject of subjectRows) {
             const list = subjectsByClass.get(subject.class_id) ?? [];
             list.push({
               slug: subject.slug,
@@ -225,7 +210,7 @@ router.get(
             subjectsByClass.set(subject.class_id, list);
           }
           return {
-            classes: (classesRes.data ?? []).map((cls) => ({
+            classes: classRows.map((cls) => ({
               slug: trackSlug(cls.slug),
               name: cls.name,
               subjects: subjectsByClass.get(cls.id) ?? [],

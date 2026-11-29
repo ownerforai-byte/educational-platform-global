@@ -211,6 +211,46 @@ export const mobileFormulaFileResponseSchema = z.object({
   }),
 });
 
+/** GET /api/mobile/subject-bank — full website-equivalent subject study bank. */
+export const mobileSubjectBankResponseSchema = z.object({
+  ok: z.literal(true),
+  data: z.object({
+    theory: z.array(
+      z.object({
+        title: z.string(),
+        notes: z.array(z.string()),
+        detail: z.string().optional(),
+      }),
+    ),
+    pyqs: z.array(
+      z.object({
+        year: z.number().int(),
+        title: z.string(),
+        examSource: z.string(),
+        units: z.array(z.string()),
+        questions: z.array(
+          z.object({
+            question: z.string(),
+            marks: z.string().optional(),
+            solution: z.string().optional(),
+          }),
+        ),
+      }),
+    ),
+    drills: z.array(
+      z.object({
+        id: z.string().min(1),
+        question: z.string(),
+        solution: z.string().optional(),
+        concept: z.string().optional(),
+        unit: z.string(),
+        marks: z.string().optional(),
+        kind: z.enum(["concept", "practical"]),
+      }),
+    ),
+  }),
+});
+
 /** GET /api/v2/meta */
 export const apiV2MetaSchema = z.object({
   apiVersion: z.literal(2),
