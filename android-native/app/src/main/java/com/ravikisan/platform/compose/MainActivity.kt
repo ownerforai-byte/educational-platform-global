@@ -36,21 +36,26 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (!ALLOW_SCREEN_CAPTURE) {
-            window.setFlags(
-                WindowManager.LayoutParams.FLAG_SECURE,
-                WindowManager.LayoutParams.FLAG_SECURE,
-            )
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            setRecentsScreenshotEnabled(false)
-        }
-        enableEdgeToEdge()
-        handleIntent(intent)
-        setContent {
-            RnTheme {
-                RnNavHost()
+        try {
+            if (!ALLOW_SCREEN_CAPTURE) {
+                window.setFlags(
+                    WindowManager.LayoutParams.FLAG_SECURE,
+                    WindowManager.LayoutParams.FLAG_SECURE,
+                )
             }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                setRecentsScreenshotEnabled(false)
+            }
+            enableEdgeToEdge()
+            handleIntent(intent)
+            setContent {
+                RnTheme {
+                    RnNavHost()
+                }
+            }
+        } catch (e: Exception) {
+            android.util.Log.e("MainActivity", "Failed to initialize app", e)
+            finish()
         }
     }
 
@@ -67,14 +72,18 @@ class MainActivity : ComponentActivity() {
      * a dedicated chat-room route lands — `roomId` is reserved for it.
      */
     private fun handleIntent(intent: Intent?) {
-        val navigateTo = intent?.getStringExtra(EXTRA_NAVIGATE_TO) ?: return
-        val roomId = intent.getStringExtra(EXTRA_ROOM_ID)
-        val target = when (navigateTo) {
-            "chat" -> Routes.COMMUNITY
-            "notifications" -> Routes.NOTIFICATIONS
-            else -> return
+        try {
+            val navigateTo = intent?.getStringExtra(EXTRA_NAVIGATE_TO) ?: return
+            val roomId = intent?.getStringExtra(EXTRA_ROOM_ID)
+            val target = when (navigateTo) {
+                "chat" -> Routes.COMMUNITY
+                "notifications" -> Routes.NOTIFICATIONS
+                else -> return
+            }
+            PendingRoute.post(target)
+        } catch (e: Exception) {
+            android.util.Log.e("MainActivity", "Failed to handle intent", e)
         }
-        PendingRoute.post(target)
     }
 
     companion object {
