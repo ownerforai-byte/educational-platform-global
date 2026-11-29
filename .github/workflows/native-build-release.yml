@@ -51,35 +51,32 @@ jobs:
           cd android-native
           ./gradlew --stop || true
 
+      - name: Decode and copy signing keystore
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "❌ KEYSTORE_BASE64 secret not set. Using fallback: existing upload-keystore.jks"
+          else
+            cd android-native
+            echo "$KEYSTORE_BASE64" | base64 -d > upload-keystore.jks
+            ls -lh upload-keystore.jks
+            echo "✅ Keystore decoded and placed in android-native/"
+          fi
+
       - name: Create signing configuration
         shell: bash
         run: |
-          # Create in android-native directory (where build.gradle.kts looks for it)
+          # Use the ORIGINAL keystore credentials
           cat > android-native/key.properties << 'EOF'
-          storeFile=ravikisan-platform.jks
-          storePassword=RavikiPlatform2026Signed
-          keyAlias=ravikisan-platform
-          keyPassword=RavikiPlatform2026Signed
+          storeFile=upload-keystore.jks
+          storePassword=4A98F854F51D7774E922BBE76F66FE7AB0325CD15C981B44
+          keyAlias=ravikisan-upload
+          keyPassword=4A98F854F51D7774E922BBE76F66FE7AB0325CD15C981B44
           EOF
           cat android-native/key.properties
-          echo "✅ key.properties created in android-native/"
-
-      - name: Generate signing keystore
-        shell: bash
-        run: |
-          # Create keystore in android-native directory
-          cd android-native
-          keytool -genkey -v \
-            -keystore ravikisan-platform.jks \
-            -keyalg RSA \
-            -keysize 4096 \
-            -validity 9125 \
-            -alias ravikisan-platform \
-            -keypass RavikiPlatform2026Signed \
-            -storepass RavikiPlatform2026Signed \
-            -dname "CN=Harindra Sah,O=Ravikisan,C=NP"
-          ls -lh ravikisan-platform.jks
-          echo "✅ Keystore generated in android-native/"
+          echo "✅ key.properties created with ORIGINAL signing credentials"
 
       - name: Build ${{ github.event.inputs.build_type }}
         run: |
