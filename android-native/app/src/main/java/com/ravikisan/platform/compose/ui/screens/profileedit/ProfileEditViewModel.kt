@@ -314,6 +314,11 @@ class ProfileEditViewModel @Inject constructor(
         extras = profile.extras ?: ProfileExtrasDto(),
     )
 
+    override fun onCleared() {
+        usernameJob?.cancel()
+        super.onCleared()
+    }
+
     private companion object {
         const val MAX_IMAGE_BYTES = 8 * 1024 * 1024
     }

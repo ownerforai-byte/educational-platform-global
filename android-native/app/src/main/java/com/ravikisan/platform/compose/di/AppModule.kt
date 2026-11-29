@@ -6,6 +6,7 @@ import com.ravikisan.platform.compose.core.SecurityContract
 import com.ravikisan.platform.compose.core.network.AttestationInterceptor
 import com.ravikisan.platform.compose.core.network.RedirectGuardInterceptor
 import com.ravikisan.platform.compose.core.network.ResponseCapInterceptor
+import com.ravikisan.platform.compose.core.network.RetryInterceptor
 import com.ravikisan.platform.compose.core.stream.OkHttpSseClient
 import com.ravikisan.platform.compose.core.stream.SseClient
 import com.ravikisan.platform.compose.data.api.AiApi
@@ -80,6 +81,7 @@ object AppModule {
             .writeTimeout(20, TimeUnit.SECONDS)
             .followRedirects(false) // RedirectGuardInterceptor decides which redirects are safe
             .followSslRedirects(false)
+            .addInterceptor(RetryInterceptor(maxRetries = 3, initialDelayMs = 1_000, maxDelayMs = 16_000))
             .addInterceptor(AttestationInterceptor(context, BuildConfig.VERSION_NAME))
             .addInterceptor(RedirectGuardInterceptor())
             .addInterceptor(ResponseCapInterceptor())

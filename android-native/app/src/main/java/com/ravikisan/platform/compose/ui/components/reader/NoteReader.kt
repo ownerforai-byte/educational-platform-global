@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -21,10 +20,13 @@ data class NoteSection(
 )
 
 /**
- * Note reader v1 — plain-text sections only. Math/LaTeX rendering and media
- * are later reader milestones (migration plan §5). Pure presentational
- * component: content comes in, no data source of its own, so it can be reused
- * by the study screen, search results and AI answers.
+ * Note reader v2 — now with math rendering. Paragraphs are parsed for LaTeX
+ * delimiters (`$...$`, `$$...$$`, `\(...\)`, `\[...\]`) and rendered via
+ * JLaTeXMath, with parity to the website's KaTeX rendering.
+ * 
+ * Pure presentational component: content comes in, no data source of its own,
+ * so it can be reused by the study screen, search results and AI answers.
+ * Media support and other reader milestones are future work (migration plan §5).
  */
 @Composable
 fun NoteReader(
@@ -34,10 +36,10 @@ fun NoteReader(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
-        Text(title, style = MaterialTheme.typography.headlineSmall)
+        MathText(title, style = MaterialTheme.typography.headlineSmall)
         if (!intro.isNullOrBlank()) {
             Spacer(Modifier.height(8.dp))
-            Text(intro, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            MathText(intro, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.height(16.dp))
         sections.forEach { section ->
@@ -49,15 +51,15 @@ fun NoteReader(
                 elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
             ) {
                 Column(Modifier.padding(16.dp)) {
-                    Text(
+                    MathText(
                         section.heading,
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                     Spacer(Modifier.height(8.dp))
                     section.paragraphs.forEachIndexed { index, paragraph ->
                         if (index > 0) Spacer(Modifier.height(8.dp))
-                        Text(paragraph, style = MaterialTheme.typography.bodyMedium)
+                        MathText(paragraph, style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }

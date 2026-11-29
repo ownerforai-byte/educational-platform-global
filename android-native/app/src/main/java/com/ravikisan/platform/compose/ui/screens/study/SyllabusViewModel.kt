@@ -190,6 +190,7 @@ class SyllabusViewModel @Inject constructor(
      *    aggregated newest-first by [buildCurriculumPyqYears].
      */
     fun loadTheory(trackSlug: String, subjectSlug: String) {
+        notesJob?.cancel()  // Cancel any pending notes load; theory + theory must not race
         theoryJob?.cancel()
         _state.value = _state.value.copy(
             theoryBlocks = emptyList(), theoryLoading = true, theoryError = null, theoryFromCache = false,
@@ -320,6 +321,12 @@ class SyllabusViewModel @Inject constructor(
 
     fun dismissError() {
         _state.value = _state.value.copy(error = null)
+    }
+
+    override fun onCleared() {
+        notesJob?.cancel()
+        theoryJob?.cancel()
+        super.onCleared()
     }
 
     private companion object {

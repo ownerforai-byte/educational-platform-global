@@ -8,8 +8,8 @@ import com.ravikisan.platform.compose.data.repository.SearchIndexSource
 import com.ravikisan.platform.compose.data.repository.StaticSearchIndexSource
 import com.ravikisan.platform.compose.data.repository.SyllabusSearchIndexSource
 import com.ravikisan.platform.compose.data.repository.asSource
-import com.ravikisan.platform.compose.ui.screens.search.local.FakeSearchIndex
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -45,14 +45,17 @@ class SearchViewModel @Inject constructor(
     private var engine: SearchEngine? =
         (source as? StaticSearchIndexSource)?.let { SearchEngine(it.entries) }
 
+    private var indexLoadJob: Job? = null
+
     init {
         if (engine == null) refreshIndex()
     }
 
     /** Rebuild the index (initial load and manual retry after a failure). */
     fun refreshIndex() {
+        indexLoadJob?.cancel()
         _indexLoading.value = true
-        viewModelScope.launch {
+        indexLoadJob = viewModelScope.launch {
             val entries = runCatching { source.index() }.getOrDefault(emptyList())
             engine = SearchEngine(entries)
             _indexLoading.value = false
@@ -73,5 +76,13 @@ class SearchViewModel @Inject constructor(
         _results.value = if (currentEngine == null) emptyList() else currentEngine.search(_query.value)
     }
 
-    fun clear() = onQueryChanged("")
+    fun clear() {
+        indexLoadJob?.cancel()
+        onQueryChanged("")
+    }
+
+    override fun onCleared() {
+        indexLoadJob?.cancel()
+        super.onCleared()
+    }
 }

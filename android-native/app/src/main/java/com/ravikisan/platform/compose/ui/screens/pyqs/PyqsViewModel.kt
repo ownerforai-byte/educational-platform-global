@@ -124,4 +124,10 @@ class PyqsViewModel @Inject constructor(
         subjectJob?.cancel()
         _subject.value = PyqSubjectUiState()
     }
+
+    override fun onCleared() {
+        hubJob?.cancel()
+        subjectJob?.cancel()
+        super.onCleared()
+    }
 }

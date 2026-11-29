@@ -20,6 +20,8 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 // ── Periodic Table (Device-local, matches /periodic-table & /ad-p-table) ────
+// NOTE: Simplified CEE-focused subset. Full NEB periodic table includes 118 elements;
+// the native app shows 22 high-frequency CEE/NEB elements per exam relevance.
 
 data class ElementInfo(
     val number: Int,
@@ -152,6 +154,10 @@ fun PeriodicTableScreen(isAdvanced: Boolean = false) {
 }
 
 // ── Interactive Labs & Theory (Device-local Canvas 2D + Organelles + Theory) ─
+// NOTE: Native app contains 5 canonical interactive labs. Website has 60+ 3D labs
+// across all subjects. The native selection prioritizes CEE/NEB high-yield demos
+// (projectile motion, Ohm's law, cell structure) with an expansion pathway for
+// subject-specific 3D scenes post-Phase 8.
 
 data class LabCatalogItem(
     val id: String,
@@ -211,10 +217,12 @@ fun LabHubScreen(onOpenLab: (String) -> Unit) {
 @Composable
 fun LabDetailScreen(labId: String) {
     when (labId) {
+        "projectile" -> ProjectileMotionLab()
+        "ohms-law" -> OhmsLawLab()
         "bio-3d-organelles" -> CellOrganellesLab()
         "theory" -> LabTheoryScreen()
         "3d" -> Lab3DHubScreen()
-        else -> ProjectileMotionLab()
+        else -> LabNotFoundScreen(labId)
     }
 }
 
@@ -351,6 +359,73 @@ private fun Lab3DHubScreen() {
                     Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun OhmsLawLab() {
+    var voltage by remember { mutableFloatStateOf(10f) }
+    var resistance by remember { mutableFloatStateOf(2f) }
+    val current = voltage / resistance
+    val power = voltage * current
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item {
+            Text("Ohm's Law Circuit Lab", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text("I = V / R  ·  P = V × I", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        item {
+            Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+                Column(Modifier.padding(16.dp)) {
+                    Text("Voltage: ${"%.2f".format(voltage)} V", style = MaterialTheme.typography.labelLarge)
+                    Slider(value = voltage, onValueChange = { voltage = it }, valueRange = 1f..20f)
+                    Spacer(Modifier.height(12.dp))
+                    Text("Resistance: ${"%.2f".format(resistance)} Ω", style = MaterialTheme.typography.labelLarge)
+                    Slider(value = resistance, onValueChange = { resistance = it }, valueRange = 0.5f..10f)
+                }
+            }
+        }
+        item {
+            Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+                Column(Modifier.padding(16.dp)) {
+                    Text("Current: ${"%.3f".format(current)} A", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    Text("Power: ${"%.2f".format(power)} W", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LabNotFoundScreen(labId: String) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        contentPadding = PaddingValues(vertical = 32.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        item {
+            Text(
+                "Lab Not Found",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                "The lab \"$labId\" is not available in this version.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+            Text(
+                "Available labs: projectile, ohms-law, bio-3d-organelles, theory, 3d",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 16.dp),
+            )
         }
     }
 }
