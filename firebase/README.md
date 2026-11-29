@@ -51,7 +51,7 @@ Local dev: `frontend/.env.local` from `frontend/.env.example`.
 
 ```bash
 NEXT_PUBLIC_FIREBASE_API_KEY=…
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=rn01-af00b.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=auth.harindrasah.com.np
 NEXT_PUBLIC_FIREBASE_PROJECT_ID=rn01-af00b
 NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=rn01-af00b.firebasestorage.app
 NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=906118704805
@@ -65,14 +65,11 @@ NEXT_PUBLIC_FIREBASE_VAPID_KEY=…
 ## Firebase Auth with App Hosting (recommended)
 
 - **Site:** Next.js on **Firebase App Hosting** (`harindrasah-web`), custom domain `harindrasah.com.np`.
-- **`authDomain`:** keep **`rn01-af00b.firebaseapp.com`**. Google/email action handlers
-  use Firebase’s hosted `__/auth/*` endpoints on that domain — you do **not** need
-  legacy **Standard Firebase Hosting** (`*.web.app`, `199.36.158.100`, or
-  `auth.harindrasah.com.np` CNAME to `web.app`).
-- **Authorized domains:** apex + `*.hosted.app` rollout URL + `localhost` (see
-  `firebase/firebase.json`; deploy with `deploy --only auth`).
-- **Google OAuth (GCP):** ensure authorized JavaScript origins and redirect URIs include
-  `https://harindrasah.com.np` and `https://rn01-af00b.firebaseapp.com/__/auth/handler`.
+- **`authDomain`:** `auth.harindrasah.com.np` after that subdomain is attached to the Firebase Hosting site `rn01-af00b` and its DNS records are applied in Cloudflare as DNS-only (grey cloud).
+- **Required handler checks:** `https://auth.harindrasah.com.np/__/auth/handler` and `https://auth.harindrasah.com.np/__/auth/action` must return Firebase's native handler. If either returns the Next.js 404 page, keep `rn01-af00b.firebaseapp.com` until DNS and SSL are ready.
+- Keep the native Hosting handler outside the Next.js proxy; its static nonce is incompatible with the app's random-nonce CSP.
+- **Authorized domains:** apex + Auth subdomain + `rn01-af00b.firebaseapp.com` + the exact `harindrasah-web--rn01-af00b.asia-southeast1.hosted.app` rollout host + `localhost` (see `firebase/firebase.json`; deploy with `deploy --only auth`).
+- **Google OAuth (GCP):** ensure authorized JavaScript origins include `https://harindrasah.com.np` and `https://auth.harindrasah.com.np`, and redirect URIs include `https://auth.harindrasah.com.np/__/auth/handler` plus the `https://rn01-af00b.firebaseapp.com/__/auth/handler` fallback.
 
 ### Local env cheat sheet
 

@@ -130,7 +130,7 @@ describe("entry routing and retired routes", () => {
   });
 
   it("redirects a guest visiting /home to the public root", async () => {
-    render(<TierHomeRouter />);
+    render(<TierHomeRouter redirectGuest />);
     await waitFor(() => expect(replace).toHaveBeenCalledWith("/"));
     expect(screen.queryByTestId("public-home")).toBeNull();
   });

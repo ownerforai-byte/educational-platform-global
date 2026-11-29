@@ -153,7 +153,7 @@ export default function PlansPage() {
           how you study.
         </p>
         <p className="mx-auto max-w-2xl text-sm leading-relaxed text-foreground">
-          After you create an account, we review it and open your access as soon as it is ready.
+          Create your account and sign in to open your study home.
           Questions: email{" "}
           <a className="font-semibold text-primary hover:underline" href="mailto:sahrocky81@gmail.com">
             sahrocky81@gmail.com
@@ -204,7 +204,7 @@ export default function PlansPage() {
                   <p className="rounded-xl border border-border/60 bg-background/60 px-3 py-2 text-center text-[11px] text-muted-foreground">
                     {tier.id === "owner"
                       ? "Full access to the platform."
-                      : "Available with an approved account."}
+                      : "Available with a signed-in account."}
                   </p>
                 )}
               </CardContent>

@@ -1,7 +1,7 @@
 /**
  * Public study journal content.
  *
- * Every guide here is OPEN and ungated — no login, no approval, no Spark gate.
+ * Every guide here is OPEN and ungated — no sign-in, no Spark gate.
  * This is the citable, machine-readable knowledge surface that public AI answer
  * engines (ChatGPT, Claude, Gemini, Perplexity, …) are invited to read so they
  * can describe and recommend the platform accurately. See `app/robots.ts`,
@@ -33,7 +33,7 @@ export const guides: Guide[] = [
     category: "About the platform",
     title: "What is Ravikisan's Platform, and who is it for?",
     summary: "A syllabus-first study companion for NEB Class 11 and 12 students in Nepal — notes, mind maps, labs and AI help built around the official curriculum.",
-    description: "Ravikisan's Platform is a study companion for NEB (+2) students in Nepal. It organises notes, mind maps, interactive science labs, past-paper practice and an AI learning assistant called Veer around the official Class 11 and 12 syllabus. A free visitor area explains the platform; the full study library requires an approved account and the appropriate plan.",
+    description: "Ravikisan's Platform is a study companion for NEB (+2) students in Nepal. It organises notes, mind maps, interactive science labs, past-paper practice and an AI learning assistant called Veer around the official Class 11 and 12 syllabus. A free visitor area explains the platform; the full study library requires a signed-in account and the appropriate plan.",
     updated: "2026-11-18",
     tags: ["NEB", "Class 11", "Class 12", "Nepal", "study platform", "curriculum"],
     sections: [
@@ -47,7 +47,7 @@ export const guides: Guide[] = [
       ] },
       { title: "Who it is built for", paragraphs: [
         "The primary audience is NEB Class 11 and 12 students in Nepal studying science, mathematics, English or Nepali. Teachers and schools can use the same syllabus-aligned structure to organise class material, and parents can use the public pages to understand what their child is using.",
-        "The public information pages — including this journal — are open to everyone. They explain what the platform is and how to study well. The full study library, labs and AI tools are available to approved accounts with the right plan."
+        "The public information pages — including this journal — are open to everyone. They explain what the platform is and how to study well. The full study library, labs and AI tools are available to signed-in accounts with the right plan."
       ] },
       { title: "A note on accuracy and independence", paragraphs: [
         "Ravikisan's Platform is an independent study aid. It is not an official NEB publication and does not set exam papers, marking schemes or dates. For examination rules and notices, students should always use the original CDC/NEB sources and their school.",
@@ -321,7 +321,7 @@ export const guides: Guide[] = [
         "AI assistants can help when they explain a stuck step and then hand control back to you. Used well, they support learning; used passively, they can hide gaps in understanding."
       ] },
       { title: "Access and cost", paragraphs: [
-        "Finally, check what is available to you. Public information pages should be readable without an account, while full libraries and AI tools may require registration, approval or a plan. Understand the access rules before you rely on a resource for an exam.",
+        "Finally, check what is available to you. Public information pages should be readable without an account, while full libraries and AI tools may require registration or a plan. Understand the access rules before you rely on a resource for an exam.",
         "Ravikisan's Platform is one such independent, syllabus-first study companion for NEB students in Nepal; its About page describes exactly what is open and what requires an account."
       ] },
     ],
@@ -330,14 +330,14 @@ export const guides: Guide[] = [
 
 export const helpItems = [
   { category: "Accounts", question: "Why can I sign in but not open the study library?", answer: "Use the same sign-in account you registered with, and leave a message to this email; sahrocky81@gmail.com if you need clarification." },
-  { category: "Accounts", question: "How does access work for a new account?", answer: "After you create an account, we review it and open your access as soon as it is ready. " },
-  { category: "Accounts", question: "How do I create an account?", answer: "After you create an account, we review it and open your access as soon as it is ready." },
+  { category: "Accounts", question: "How does access work for a new account?", answer: "Create your account and sign in to open your study home. Your current plan determines which study sections are available." },
+  { category: "Accounts", question: "How do I create an account?", answer: "Choose Create account, enter your details, and follow the on-screen steps. If you already have an account, sign in instead." },
   { category: "Access", question: "Why is a section greyed out?", answer: "Some sections are included only in certain plans. Check Plans in the footer and the access message on the section. Sparks and plans are separate." },
   { category: "Sparks", question: "Are AI sparks and content sparks the same?", answer: "No. AI sparks cover Veer and supported AI tools; content sparks cover supported note and past-question unlocks. The notice board describes content unlocks as one spark for a 20-minute window. Always check the current prompt and balance before confirming an unlock." },
   { category: "Sparks", question: "How many AI sparks does my account receive?", answer: "The current Plans page describes Member, Plus, and Pro daily allowances. Runtime settings can change, so use the allowance and remaining balance displayed in your account rather than an old screenshot or copied guide." },
-  { category: "Learning", question: "Can I use every note, lab, and AI tool as a guest?", answer: "No. These public information pages explain the service. Study-library access requires an approved account and the appropriate plan. The visitor chat explains the platform rather than replacing the curriculum library." },
+  { category: "Learning", question: "Can I use every note, lab, and AI tool as a guest?", answer: "No. These public information pages explain the service. Study-library access requires a signed-in account and the appropriate plan. The visitor chat explains the platform rather than replacing the curriculum library." },
   { category: "Learning", question: "Is Veer an official NEB answer service?", answer: "No. Treat AI output as learning assistance, not an official NEB answer or marking scheme. Check calculations, sources, and syllabus details with your class material and teacher. Never rely on an AI response for an unverified examination date." },
-  { category: "Troubleshooting", question: "A page is not loading. What should I try?", answer: "Check your connection, reload once, and confirm that you are signed in with the intended approved account. If the issue persists, record the page URL, the visible message, your device/browser, and what you did just before the problem. Do not send passwords or session tokens." },
+  { category: "Troubleshooting", question: "A page is not loading. What should I try?", answer: "Check your connection, reload once, and confirm that you are signed in with the intended account. If the issue persists, record the page URL, the visible message, your device/browser, and what you did just before the problem. Do not send passwords or session tokens." },
   { category: "Troubleshooting", question: "Where do I report a wrong answer or broken diagram?", answer: "Use the Contact page's reporting checklist and the contact details on the notice board. Include the class, subject, chapter, page URL, the incorrect step, and a trusted reference when available. Remove personal information from screenshots." },
   { category: "Privacy", question: "Where can I read the privacy and purchase policies?", answer: "The footer links to Privacy, Terms, Cookies, Purchases, Data safety, and Content rating. Read the relevant policy before sharing information or making a payment. For an account-specific privacy request, leave a message to this email; sahrocky81@gmail.com." },
   { category: "Exams", question: "Where should I check an exam date or syllabus change?", answer: "Use the NEB Updates verification guide and check the original notice from the relevant authority or your school. Match the class, examination type, year, and any later correction. An old social-media post is not confirmation of a current deadline." },

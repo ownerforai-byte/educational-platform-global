@@ -217,7 +217,7 @@ describe("Social login", () => {
 
     render(<AuthCallbackPage />);
 
-    expect(await screen.findByText("Temporarily unavailable. Please try again.")).toBeInTheDocument();
+    expect(await screen.findByText("Please try again.")).toBeInTheDocument();
     expect(mocks.replace).not.toHaveBeenCalled();
     expect(localStorage.getItem("neb_signup_status_token")).toBeNull();
     expect(document.cookie).not.toContain("neb_signup_session=");

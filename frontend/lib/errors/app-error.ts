@@ -148,7 +148,7 @@ export function getErrorNumber(error: unknown): number | undefined {
   return typeof errorNo === "number" && Number.isFinite(errorNo) ? errorNo : undefined;
 }
 
-/** Reads the signed `statusToken` some auth flows return (pending approval). */
+/** Reads the signed `statusToken` some legacy auth flows return. */
 export function getStatusToken(error: unknown): string | undefined {
   if (isAppError(error)) return error.statusToken;
   const token = (error as ErrorShape | undefined)?.statusToken;

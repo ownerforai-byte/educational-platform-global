@@ -22,7 +22,7 @@ frontend/app/
   (app)/          Authenticated shell — all study pages
   (app)/layout.tsx
     └─ AppShell
-         └─ RequireApproval   (auth wall)
+         └─ RequireAccount    (account gate)
               └─ RouteCreditGate  (spark gate)
                    └─ SectionTierGate  (tier gate)
                         └─ {page}
@@ -30,8 +30,12 @@ frontend/app/
   auth/           Login, signup, OAuth callback, welcome
   legal/          Privacy, Terms, Cookies …
   api/            Next.js route handlers (thin proxies to backend)
-  page.tsx        Root → TierHomeRouter → /home/{tier}
+  page.tsx        Root → guest HomePublic or /home/{tier}; /home follows same rule
 ```
+
+Successful authentication lands directly on the viewer's tier home. The four
+`/welcome/{approved,rejected,pending,denied}` status routes are retired; legacy
+push links to them fall back to `/home/member`.
 
 ## The 5-tier access ladder
 

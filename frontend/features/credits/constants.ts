@@ -61,10 +61,10 @@ export const TOKEN_MATRIX: Record<ContentCategory, CategoryRule> = {
 export const UNLOCK_WINDOW_SECONDS = 1200;
 
 /**
- * Shared account-approval notice shown on gated surfaces.
+ * Shared account-access notice shown on gated surfaces.
  */
 export const NOTICE_COPY =
-  "After you create an account, we review it and open your access as soon as it is ready.";
+  "Create your account and sign in to open your study home.";
 
 /** Internal portal entry path used by the notice's login button. */
 export const LOGIN_PATH = "/login";

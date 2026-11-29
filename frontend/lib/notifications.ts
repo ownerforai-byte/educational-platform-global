@@ -100,11 +100,11 @@ const MAX_ITEMS = 50;
 export interface NotificationSnapshot {
   /** False until the client store has been read (SSR + first hydration render). */
   hydrated: boolean;
-  /** Ids the user has approved (read) — those cards no longer render. */
+  /** Ids the user has read — those cards no longer render. */
   readIds: ReadonlySet<string>;
   /** The live, still-unread items, newest first. */
   items: readonly NotificationItem[];
-  /** Ids still pending approval. */
+  /** Ids still unread. */
   pendingIds: readonly string[];
   /** items.length — the ONE number every badge shows. */
   unreadCount: number;

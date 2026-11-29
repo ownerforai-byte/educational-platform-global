@@ -2,33 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Search, BookOpen, Mail } from "lucide-react";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ articleSlug: string }>;
-}): Promise<Metadata> {
-  const { articleSlug } = await params;
-  const title = articleSlug
-    .replace(/-/g, " ")
-    .replace(/\b\w/g, (c) => c.toUpperCase());
-  return { title, description: `Help article: ${title}.` };
-}
-
 const HELP_ARTICLES: Record<string, { title: string; sections: { heading: string; body: string }[] }> = {
   "account-approval": {
     title: "Account Access",
     sections: [
       {
         heading: "How account access works",
-        body: "After you create an account, we review it and open your access as soon as it is ready.",
+        body: "Create your account and sign in to open your study home. Your current plan determines which study sections are available.",
       },
       {
-        heading: "Checking your status",
-        body: "After you create an account, we review it and open your access as soon as it is ready.",
+        heading: "Signing in",
+        body: "Use the same account every time. If a page does not open, sign out and sign back in, then check the section's access message.",
       },
       {
-        heading: "What to do while you wait",
-        body: "Guest access is available immediately — you can use the home chat box. After you create an account, we review it and open your access as soon as it is ready.",
+        heading: "Using the site as a guest",
+        body: "Public information pages and the visitor chat are available without signing in. Create an account when you are ready to open your study home.",
       },
     ],
   },
@@ -54,11 +42,11 @@ const HELP_ARTICLES: Record<string, { title: string; sections: { heading: string
     sections: [
       {
         heading: "How content access works",
-        body: "Guest content is free. Each plan opens a different set of sections, including AI Studio, 3D labs, mock exams, and analytics. After you create an account, we review it and open your access as soon as it is ready.",
+        body: "Guest content is free. Each plan opens a different set of sections, including AI Studio, 3D labs, mock exams, and analytics.",
       },
       {
         heading: "Account access",
-        body: "After you create an account, we review it and open your access as soon as it is ready.",
+        body: "Sign in with the account whose plan you want to use. Check Plans to compare the sections included in Member, Plus and Pro.",
       },
       {
         heading: "Upgrading your tier",
@@ -84,6 +72,18 @@ const HELP_ARTICLES: Record<string, { title: string; sections: { heading: string
     ],
   },
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ articleSlug: string }>;
+}): Promise<Metadata> {
+  const { articleSlug } = await params;
+  const title = HELP_ARTICLES[articleSlug]?.title ?? articleSlug
+    .replace(/-/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+  return { title, description: `Help article: ${title}.` };
+}
 
 export default async function HelpArticlePage({
   params,

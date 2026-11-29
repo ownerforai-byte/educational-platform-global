@@ -1,12 +1,8 @@
 "use client";
 
 /**
- * AdminApprovalModal — the intercepted-action notice view.
- *
- * Shown whenever an unauthenticated guest touches a locked feature, a
- * directory element, or any gated button. Carries the mandated notice copy
- * verbatim and a prominent login button directly below it that routes to the
- * platform's internal portal entry path (/login — internal, not external).
+ * Account-access notice shown when a guest opens a locked feature. The login
+ * action routes to the platform's internal portal entry path.
  */
 
 import { useEffect, useRef } from "react";

@@ -116,8 +116,7 @@ export function PlansPageFooter() {
 
       <div className="space-y-2 text-center text-[11px] leading-relaxed text-muted-foreground">
         <p>
-          After you create an account, we review it and open your access as soon as it is
-          ready.
+          Create your account and sign in to open your study home.
         </p>
         <p suppressHydrationWarning>
           &copy; {new Date().getFullYear()} Ravikisan&apos;s Platform · v{DEPLOY_VERSION}

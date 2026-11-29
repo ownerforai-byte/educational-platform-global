@@ -64,8 +64,8 @@ export default function PrivacyPolicy() {
         <h3>Account information</h3>
         <p>
           Full name (optional), email address (required), and a password (stored
-          only as a one-way hash). After you create an account, we review it and open
-          your access as soon as it is ready.
+          only as a one-way hash). Create your account and sign in to open your
+          study home.
         </p>
         <h3>Usage &amp; learning data (with an account)</h3>
         <p>

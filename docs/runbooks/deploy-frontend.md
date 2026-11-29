@@ -37,7 +37,9 @@ Do not commit `.env*`.
 
 ### Auth (Firebase)
 
-- `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=rn01-af00b.firebaseapp.com` in `apphosting.yaml` (recommended with App Hosting — no Standard Hosting auth subdomain).
+- Production `authDomain`: `auth.harindrasah.com.np`. Attach that subdomain to the Firebase Hosting site `rn01-af00b`, then apply Firebase's exact DNS records in Cloudflare as DNS-only (grey cloud).
+- Before setting `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=auth.harindrasah.com.np`, verify both `https://auth.harindrasah.com.np/__/auth/handler` and `https://auth.harindrasah.com.np/__/auth/action` return Firebase's handler. Until then, use `rn01-af00b.firebaseapp.com`.
+- Keep Firebase's native Hosting handler outside the Next.js proxy; its static nonce is incompatible with the app's random-nonce CSP.
 - Deploy auth config after edits: `cd firebase && npx firebase-tools@latest deploy --only auth`
 - Authorized domains and Google redirect URIs: `firebase/firebase.json`
 

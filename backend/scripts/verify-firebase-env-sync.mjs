@@ -77,7 +77,7 @@ function main() {
   const authDomain = local.get("NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN");
   if (authDomain === "auth.harindrasah.com.np") {
     console.warn(
-      "WARN: auth.harindrasah.com.np is not Firebase Hosting yet — use rn01-af00b.firebaseapp.com until custom domain is live",
+      "WARN: verify https://auth.harindrasah.com.np/__/auth/handler and /__/auth/action return Firebase's native handlers before using the custom authDomain; otherwise use rn01-af00b.firebaseapp.com",
     );
   }
 

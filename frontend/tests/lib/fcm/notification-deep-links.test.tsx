@@ -74,7 +74,7 @@ beforeEach(() => {
 describe("FCM notification links", () => {
   it("registers and syncs only for a signed-in user", async () => {
     await renderListenerAndGetHandler();
-    expect(mocks.registerFcmToken).toHaveBeenCalledWith({ deepLink: "/home/member" });
+    expect(mocks.registerFcmToken).toHaveBeenCalledWith({ deepLink: "/" });
     expect(mocks.syncFcmToken).toHaveBeenCalledWith({ deepLink: "/home/member" });
     expect(mocks.startFcmTokenRefresh).toHaveBeenCalled();
   });

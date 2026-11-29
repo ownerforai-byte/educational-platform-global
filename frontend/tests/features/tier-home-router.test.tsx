@@ -32,7 +32,7 @@ describe("TierHomeRouter", () => {
 
   it("redirects a guest at /home to the canonical public home", async () => {
     session.isLoading = false;
-    render(<TierHomeRouter />);
+    render(<TierHomeRouter redirectGuest />);
 
     expect(screen.getByRole("status", { name: "Opening your study home" })).toBeInTheDocument();
     await waitFor(() => expect(replace).toHaveBeenCalledWith("/"));

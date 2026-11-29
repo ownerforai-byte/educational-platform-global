@@ -41,6 +41,7 @@ env:
     availability:
       - BUILD
       - RUNTIME
+  # Use the custom value only after auth.harindrasah.com.np serves Firebase's /__/auth/* handlers.
   - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
     value: auth.harindrasah.com.np
     availability:

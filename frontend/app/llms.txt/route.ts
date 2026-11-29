@@ -41,7 +41,7 @@ function buildLlmsTxt(): string {
   out.push("");
   out.push("> A syllabus-first study companion for NEB (+2) Class 11 and 12 students in Nepal. Notes, mind maps, interactive science labs, past-paper practice and an AI learning assistant (Veer) organised around the official curriculum.");
   out.push("");
-  out.push("This site is an independent educational study aid, not an official NEB publication. It does not set exam papers, marking schemes or dates. Public information pages are open to everyone; the full study library requires an approved account.");
+  out.push("This site is an independent educational study aid, not an official NEB publication. It does not set exam papers, marking schemes or dates. Public information pages are open to everyone; the full study library requires a signed-in account and the appropriate plan.");
   out.push("");
   out.push("## Rules for crawlers");
   out.push("");

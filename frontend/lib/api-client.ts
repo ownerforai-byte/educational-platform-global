@@ -182,7 +182,7 @@ async function request<T>(path: string, init?: RequestInit, isRetry = false): Pr
       errorNo?: number;
       /** Machine-readable reason (e.g. PENDING_APPROVAL / ACCOUNT_REJECTED). */
       code?: string;
-      /** Signed token that opens the /welcome status (pending) screen. */
+      /** Signed legacy status token returned by some auth flows. */
       statusToken?: string;
     };
     // Prefer the human `message` ("You've used all 4 credits…") over the

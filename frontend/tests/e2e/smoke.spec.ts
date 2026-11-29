@@ -1,11 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
 
 /**
- * E2E SMOKE (owner request 2026-10-27) — one thin pass over the three
- * load-bearing paths:
- *   1. the public landing and /home guest redirect,
- *   2. the signed-in owner path (/notes and /pyqs reachable + Veer opens),
- *   3. the Member-tier Plus gate (locked surface visible + /plans link).
+ * E2E SMOKE — the public landing, responsive navigation, public destinations,
+ * retired status routes, and the authenticated owner/member paths.
  *
  * Satisfies PLATFORM_UPGRADE_MASTER_PLAN T1.3 (Login → Content → Veer).
  *
@@ -33,10 +30,10 @@ async function signIn(page: Page, email: string, password: string) {
   await page.fill("#email", email);
   await page.fill("#password", password);
   await page.getByRole("button", { name: /sign in|log in/i }).first().click();
-  // The auth flow lands on the tier welcome or the study home; either way the
-  // session cookie exists once the URL leaves /login. If it does not, surface
-  // the login form's own error instead of a bare 30s timeout (a cold backend
-  // used to look identical to bad credentials).
+  // Successful auth lands directly on the viewer's tier home; the session cookie
+  // exists once the URL leaves /login. If it does not, surface the login form's
+  // own error instead of a bare 30s timeout (a cold backend used to look
+  // identical to bad credentials).
   try {
     await page.waitForURL((url) => !url.pathname.startsWith("/login"), {
       timeout: 30_000,
@@ -59,6 +56,98 @@ test.describe("E2E smoke", () => {
     await expect(page.getByRole("heading", { name: /One calm place to learn/i })).toBeVisible();
     await expect(page.getByRole("link", { name: "Sign in", exact: true }).first()).toBeVisible();
     await expect(page.getByText(/veer/i).first()).toBeVisible();
+  });
+
+  test("guest: public home fits mobile, tablet, laptop, and wide viewports", async ({ page }) => {
+    test.setTimeout(120_000);
+    const pageErrors: string[] = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+
+    for (const viewport of [
+      { width: 320, height: 720 },
+      { width: 390, height: 844 },
+      { width: 768, height: 1024 },
+      { width: 1024, height: 768 },
+      { width: 1440, height: 900 },
+      { width: 1920, height: 1080 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto("/");
+      await expect(page.getByTestId("public-home")).toBeVisible();
+      await expect(page.getByRole("heading", { name: /One calm place to learn/i })).toBeVisible();
+      await expect(page.getByRole("contentinfo")).toBeAttached();
+
+      const width = await page.evaluate(() => ({
+        viewport: window.innerWidth,
+        document: document.documentElement.scrollWidth,
+        body: document.body.scrollWidth,
+      }));
+      expect(width.document, `document overflow at ${viewport.width}px: ${JSON.stringify(width)}`).toBeLessThanOrEqual(
+        width.viewport + 1,
+      );
+      expect(width.body, `body overflow at ${viewport.width}px: ${JSON.stringify(width)}`).toBeLessThanOrEqual(
+        width.viewport + 1,
+      );
+
+      const menu = page.getByLabel("Open public navigation");
+      if (viewport.width < 1024) {
+        await expect(menu).toBeVisible();
+        await menu.click();
+        const mobile = page.getByRole("navigation", { name: "All public navigation" });
+        await expect(mobile).toBeVisible();
+        const mobileHrefs = await mobile.locator("a").evaluateAll((links) =>
+          links.map((link) => link.getAttribute("href")),
+        );
+        const footerHrefs = await page
+          .getByRole("navigation", { name: "Public site directory" })
+          .locator("a")
+          .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+        expect(mobileHrefs).toEqual(expect.arrayContaining(footerHrefs));
+        await expect(page.getByRole("navigation", { name: "Legal" }).getByRole("link").first()).toBeAttached();
+        await menu.click();
+        await expect(mobile).toBeHidden();
+      } else {
+        await expect(page.getByRole("navigation", { name: "Primary public navigation" })).toBeVisible();
+        await expect(menu).toBeHidden();
+      }
+    }
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test("guest: every public directory and legal destination resolves", async ({ page }) => {
+    test.setTimeout(180_000);
+    await page.goto("/");
+    const hrefs = await page
+      .locator('nav[aria-label="Public site directory"] a, nav[aria-label="Legal"] a')
+      .evaluateAll((links) =>
+        Array.from(
+          new Set(
+            links
+              .map((link) => link.getAttribute("href"))
+              .filter((href): href is string => Boolean(href?.startsWith("/") && !href.startsWith("//"))),
+          ),
+        ),
+      );
+
+    expect(hrefs.length).toBeGreaterThan(0);
+    for (const href of hrefs) {
+      const response = await page.request.get(new URL(href, page.url()).toString());
+      expect(response.status(), href).toBe(200);
+    }
+
+    for (const href of ["/plans", "/onboarding", "/ai/community"]) {
+      await page.goto(href);
+      await expect(page.getByTestId("account-lock")).toHaveCount(0);
+    }
+  });
+
+  test("guest: retired approval-status routes return 404", async ({ page }) => {
+    for (const status of ["approved", "rejected", "pending", "denied"]) {
+      const response = await page.goto(`/welcome/${status}`);
+      expect(response?.status(), `/welcome/${status}`).toBe(404);
+      await expect(page.getByTestId("public-home")).toHaveCount(0);
+    }
   });
 
   test("owner: signs in, notes and past papers open, Veer opens, and mobile topic tabs work", async ({ page }) => {
@@ -93,7 +182,7 @@ test.describe("E2E smoke", () => {
     // too), so scope the click to the workspace itself.
     await workspace.getByRole("button", { name: "Close Veer Professor", exact: true }).click();
 
-    // The same approved session now checks the mobile topic learning flow.
+    // The same signed-in session now checks the mobile topic learning flow.
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/class-11-notes/physics/chapters/kinematics/topics/projectile-motion-and-its-applications");
 

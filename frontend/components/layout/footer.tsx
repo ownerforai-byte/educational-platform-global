@@ -15,7 +15,7 @@
  * Each link is tier-aware: if the viewer's plan doesn't reach a link,
  * it shows as muted/disabled text instead of a clickable link. The Account
  * column's Dashboard is the one exception: it is a live link for every
- * viewer (owner request 2026-11-07), and the route's own approval gate still
+ * viewer (owner request 2026-11-07), and the route's own account gate still
  * decides what a signed-out guest sees after the click.
  * Plans are shown only in the footer (not scattered around the app).
  */

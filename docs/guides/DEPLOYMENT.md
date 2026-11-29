@@ -32,9 +32,13 @@ overridden in the App Hosting console). Secrets stay out of git.
 NEXT_PUBLIC_API_URL=https://us-central1-rn01-af00b.cloudfunctions.net/api
 NEXT_PUBLIC_SITE_URL=https://harindrasah.com.np
 NEXT_PUBLIC_USE_FIREBASE_AUTH=true
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=rn01-af00b.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=auth.harindrasah.com.np
 NEXT_PUBLIC_FIREBASE_PROJECT_ID=rn01-af00b
 ```
+
+Use `auth.harindrasah.com.np` only after it is attached to Firebase Hosting and both
+`/__/auth/handler` and `/__/auth/action` return Firebase's native handler. Until
+then, keep `rn01-af00b.firebaseapp.com` as the Auth domain.
 
 Optional:
 
@@ -49,9 +53,10 @@ Production uses **`https://harindrasah.com.np`** only. Do not rely on
 
 1. Set **`NEXT_PUBLIC_SITE_URL`** and Cloud Functions **`FRONTEND_URL`** to `https://harindrasah.com.np`.
 2. **App Hosting → Custom domains** — attach `harindrasah.com.np`; update Cloudflare per Firebase DNS instructions.
-3. **Firebase Auth → Authorized domains** — `harindrasah.com.np`, `rn01-af00b.firebaseapp.com`, and the `*.hosted.app` rollout host during smoke (see `firebase/firebase.json`).
-4. **Google Cloud Console → OAuth client** — redirect URIs include `https://rn01-af00b.firebaseapp.com/__/auth/handler` and your site `/auth/callback` on the apex host.
-5. Verify: login on apex and on the `hosted.app` URL before DNS cutover.
+3. **Firebase Auth → Authorized domains** — `harindrasah.com.np`, `auth.harindrasah.com.np`, `rn01-af00b.firebaseapp.com`, and the exact `harindrasah-web--rn01-af00b.asia-southeast1.hosted.app` rollout host during smoke (see `firebase/firebase.json`).
+4. **Firebase Hosting → Custom domains** — attach `auth.harindrasah.com.np` to site `rn01-af00b`; apply Firebase's records in Cloudflare as DNS-only. Wait for Connected + SSL, then verify `/__/auth/handler` and `/__/auth/action` return Firebase's handler before using the custom `authDomain`.
+5. **Google Cloud Console → OAuth client** — authorized JavaScript origins include `https://harindrasah.com.np` and `https://auth.harindrasah.com.np`; redirect URIs include `https://auth.harindrasah.com.np/__/auth/handler`, the `https://rn01-af00b.firebaseapp.com/__/auth/handler` fallback, and your site `/auth/callback` on the apex host.
+6. Verify: login on apex and on the `hosted.app` URL before DNS cutover.
 
 ### Legacy Vercel
 

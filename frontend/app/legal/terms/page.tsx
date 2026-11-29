@@ -32,7 +32,7 @@ export default function TermsOfService() {
         <h2>2. Eligibility &amp; accounts</h2>
         <ul>
           <li>You must be able to form a binding contract or have parental consent.</li>
-          <li>After you create an account, we review it and open your access as soon as it is ready.</li>
+          <li>Create your account and sign in to open your study home.</li>
           <li>Provide a valid email and keep credentials confidential; you are responsible for account activity.</li>
         </ul>
       </section>
