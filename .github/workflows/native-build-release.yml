@@ -54,24 +54,21 @@ jobs:
       - name: Create signing configuration
         shell: bash
         run: |
-          cat > key.properties << 'EOF'
-          storeFile=../ravikisan-platform.jks
-          storePassword=RavikiPlatform2026Signed
-          keyAlias=ravikisan-platform
-          keyPassword=RavikiPlatform2026Signed
-          EOF
-          cat > ../key.properties << 'EOF'
+          # Create in android-native directory (where build.gradle.kts looks for it)
+          cat > android-native/key.properties << 'EOF'
           storeFile=ravikisan-platform.jks
           storePassword=RavikiPlatform2026Signed
           keyAlias=ravikisan-platform
           keyPassword=RavikiPlatform2026Signed
           EOF
-          echo "✅ key.properties created in root and android-native"
+          cat android-native/key.properties
+          echo "✅ key.properties created in android-native/"
 
       - name: Generate signing keystore
         shell: bash
         run: |
-          # Create keystore in repo root (where build.gradle.kts looks for it)
+          # Create keystore in android-native directory
+          cd android-native
           keytool -genkey -v \
             -keystore ravikisan-platform.jks \
             -keyalg RSA \
@@ -82,7 +79,7 @@ jobs:
             -storepass RavikiPlatform2026Signed \
             -dname "CN=Harindra Sah,O=Ravikisan,C=NP"
           ls -lh ravikisan-platform.jks
-          echo "✅ Keystore generated in repo root"
+          echo "✅ Keystore generated in android-native/"
 
       - name: Build ${{ github.event.inputs.build_type }}
         run: |
