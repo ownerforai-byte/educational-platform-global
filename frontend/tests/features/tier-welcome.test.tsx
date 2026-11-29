@@ -37,8 +37,10 @@ describe("TierWelcomeGate — one welcome page per viewer", () => {
       </TierWelcomeGate>,
     );
     expect(screen.getByRole("heading", { name: /One calm place to learn/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /^create account$/i }).getAttribute("href")).toBe("/signup");
-    expect(screen.getByRole("link", { name: /^sign in$/i }).first().getAttribute("href")).toBe("/login");
+    const signupLinks = screen.getAllByRole("link", { name: /^create account$/i }) as HTMLAnchorElement[];
+    const signinLinks = screen.getAllByRole("link", { name: /^sign in$/i }) as HTMLAnchorElement[];
+    expect(signupLinks[0].getAttribute("href")).toBe("/signup");
+    expect(signinLinks[0].getAttribute("href")).toBe("/login");
     expect(screen.getByRole("banner")).toBeInTheDocument();
     expect(screen.getByRole("main")).toBeInTheDocument();
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
@@ -105,8 +107,10 @@ describe("welcome links", () => {
 
   it("gives guests direct signup and login actions instead of status links", () => {
     render(<UniversalWelcome />);
-    expect(screen.getByRole("link", { name: /^create account$/i }).getAttribute("href")).toBe("/signup");
-    expect(screen.getByRole("link", { name: /^sign in$/i }).first().getAttribute("href")).toBe("/login");
+    const signupLinks = screen.getAllByRole("link", { name: /^create account$/i }) as HTMLAnchorElement[];
+    const signinLinks = screen.getAllByRole("link", { name: /^sign in$/i }) as HTMLAnchorElement[];
+    expect(signupLinks[0].getAttribute("href")).toBe("/signup");
+    expect(signinLinks[0].getAttribute("href")).toBe("/login");
     expect(screen.queryByRole("link", { name: /go to my study desk/i })).toBeNull();
     expect(screen.queryByText(/pending approval|account status/i)).toBeNull();
   });
@@ -126,7 +130,7 @@ describe("entry routing and retired routes", () => {
   });
 
   it("redirects a guest visiting /home to the public root", async () => {
-    render(<TierHomeRouter redirectGuest />);
+    render(<TierHomeRouter />);
     await waitFor(() => expect(replace).toHaveBeenCalledWith("/"));
     expect(screen.queryByTestId("public-home")).toBeNull();
   });

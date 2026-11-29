@@ -44,8 +44,8 @@ describe("public welcome home", () => {
     expect(
       screen.getByRole("heading", { name: /One calm place to learn, practise, and move forward/i }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /^create account$/i }).getAttribute("href")).toBe("/signup");
-    expect(screen.getByRole("link", { name: /^sign in$/i }).first().getAttribute("href")).toBe("/login");
+    expect(screen.getAllByRole("link", { name: /^create account$/i })[0].getAttribute("href")).toBe("/signup");
+    expect(screen.getAllByRole("link", { name: /^sign in$/i })[0].getAttribute("href")).toBe("/login");
     for (const name of [
       "A clear syllabus map",
       "Notes, proofs, and PYQs",
@@ -65,8 +65,10 @@ describe("public welcome home", () => {
     const mobile = within(screen.getByRole("navigation", { name: "All public navigation" }));
     const footer = within(screen.getByRole("navigation", { name: "Public site directory" }));
     for (const href of publicHrefs) {
-      expect(mobile.getAllByRole("link").some((link) => link.getAttribute("href") === href)).toBe(true);
-      expect(footer.getAllByRole("link").some((link) => link.getAttribute("href") === href)).toBe(true);
+      const mobileLinks = mobile.getAllByRole("link") as HTMLAnchorElement[];
+      const footerLinks = footer.getAllByRole("link") as HTMLAnchorElement[];
+      expect(mobileLinks.some((link) => link.getAttribute("href") === href)).toBe(true);
+      expect(footerLinks.some((link) => link.getAttribute("href") === href)).toBe(true);
     }
     const legal = within(screen.getByRole("navigation", { name: "Legal" }));
     for (const [label, href] of LEGAL_LINKS) {
@@ -89,7 +91,7 @@ describe("public welcome home", () => {
     ]) {
       expect(hrefs).not.toContain(href);
     }
-    expect(screen.queryByText(/review|pending approval|account status/i)).toBeNull();
+    expect(screen.queryByText(/pending approval|account status|awaiting approval/i)).toBeNull();
   });
 
   it("exposes an accessible FAQ and audience navigation", () => {

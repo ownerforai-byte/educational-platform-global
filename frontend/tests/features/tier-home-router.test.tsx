@@ -1,14 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
 
-/**
- * Regression for the E2E guest-home failure (2026-11-08): /api/auth/me keeps
- * isLoading true for up to 6s on a cold backend, and TierHomeRouter
- * used to render only its spinner for that whole window — so a first-time
- * visitor saw no "Sign in" and the guest smoke spec's 5s visibility check
- * failed. A visitor with no cached session is a guest with certainty, so the
- * public home must be on the FIRST paint.
- */
 const session = vi.hoisted(() => ({ user: null as unknown, isLoading: true }));
 const replace = vi.hoisted(() => vi.fn());
 
@@ -29,22 +21,30 @@ beforeEach(() => {
   replace.mockReset();
 });
 
-describe("TierHomeRouter — guest first paint", () => {
-  it("renders the guest home even while the session probe is still loading", () => {
+describe("TierHomeRouter", () => {
+  it("renders the guest home on the first paint while the session probe loads", () => {
     render(<TierHomeRouter />);
 
     expect(screen.getByTestId("public-home")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /^sign in$/i })).toHaveAttribute(
-      "href",
-      "/welcome/join",
-    );
+    expect(screen.getAllByRole("link", { name: /^sign in$/i })[0]).toHaveAttribute("href", "/login");
     expect(replace).not.toHaveBeenCalled();
   });
 
-  it("renders the universal welcome at the entry with the same immediate paint", () => {
-    render(<TierHomeRouter landOn="welcome" />);
+  it("redirects a guest at /home to the canonical public home", async () => {
+    session.isLoading = false;
+    render(<TierHomeRouter />);
+
+    expect(screen.getByRole("status", { name: "Opening your study home" })).toBeInTheDocument();
+    await waitFor(() => expect(replace).toHaveBeenCalledWith("/"));
+    expect(screen.queryByTestId("public-home")).toBeNull();
+  });
+
+  it("sends a signed-in viewer directly to the member home", async () => {
+    session.user = { email: "student@example.com" };
+    session.isLoading = false;
+    render(<TierHomeRouter />);
 
     expect(screen.queryByTestId("public-home")).toBeNull();
-    expect(replace).not.toHaveBeenCalled();
+    await waitFor(() => expect(replace).toHaveBeenCalledWith("/home/member"));
   });
 });
