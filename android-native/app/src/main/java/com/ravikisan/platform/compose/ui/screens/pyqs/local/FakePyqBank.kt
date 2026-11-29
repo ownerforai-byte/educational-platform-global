@@ -1,30 +1,23 @@
 package com.ravikisan.platform.compose.ui.screens.pyqs.local
 
 import com.ravikisan.platform.compose.ui.screens.pyqs.ConceptDrill
+import com.ravikisan.platform.compose.ui.screens.pyqs.PyqPaperSummary
 import com.ravikisan.platform.compose.ui.screens.pyqs.PyqQuestion
 import com.ravikisan.platform.compose.ui.screens.pyqs.PyqSubjectSummary
 import com.ravikisan.platform.compose.ui.screens.pyqs.PyqYear
 import com.ravikisan.platform.compose.ui.screens.pyqs.SubjectPyqBank
 import com.ravikisan.platform.compose.ui.screens.pyqs.TheoryBlock
 
-/**
- * Data source seam for the PYQ feature. Today: [FakePyqBank] (local fakes).
- * When Worker 2 lands the PYQ endpoints, a repository implements this and the
- * ViewModel swaps without touching the screens (same pattern as search/practice).
- */
+/** Data source seam shared by the live subject-bank adapter and JVM fakes. */
 interface PyqBankSource {
     /** Hub rows for the /pyqs equivalent (class-11 subjects, web order). */
-    fun subjects(): List<PyqSubjectSummary>
+    suspend fun subjects(): List<PyqSubjectSummary>
 
     /** Full bank for one subject, or null when the subject has no PYQ bank. */
-    fun bank(classSlug: String, subjectSlug: String): SubjectPyqBank?
+    suspend fun bank(classSlug: String, subjectSlug: String): SubjectPyqBank?
 }
 
-/**
- * Local fake mirroring the website's PYQ bank shape so the screens can be
- * built and unit-tested before the backend contract lands (no-wait rule).
- * Content is illustrative — the real corpus stays server-side.
- */
+/** Illustrative bank for JVM tests; production reads the server-side corpus. */
 class FakePyqBank : PyqBankSource {
 
     private val banks = mapOf(
@@ -123,7 +116,7 @@ class FakePyqBank : PyqBankSource {
         ),
     )
 
-    override fun subjects(): List<PyqSubjectSummary> = banks.map { (key, bank) ->
+    override suspend fun subjects(): List<PyqSubjectSummary> = banks.map { (key, bank) ->
         val (classSlug, subjectSlug) = key.split(":")
         val years = bank.pyqs.map { it.year }
         PyqSubjectSummary(
@@ -136,10 +129,11 @@ class FakePyqBank : PyqBankSource {
             unitCount = bank.pyqs.flatMap { it.units }.distinct().size,
             newestYear = years.maxOrNull(),
             oldestYear = years.minOrNull(),
+            papers = bank.pyqs.map { PyqPaperSummary(it.year, it.questions.size) },
         )
     }
 
-    override fun bank(classSlug: String, subjectSlug: String): SubjectPyqBank? =
+    override suspend fun bank(classSlug: String, subjectSlug: String): SubjectPyqBank? =
         banks["$classSlug:$subjectSlug"]
 
     private fun subjectNameOf(slug: String) = when (slug) {

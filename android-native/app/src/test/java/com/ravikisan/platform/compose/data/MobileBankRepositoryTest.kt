@@ -12,6 +12,7 @@ import com.ravikisan.platform.compose.core.contract.MobileSubjectBankResponse
 import com.ravikisan.platform.compose.core.contract.MobileSubjectBankYearDto
 import com.ravikisan.platform.compose.core.contract.MobileTheoryBlockDto
 import com.ravikisan.platform.compose.core.contract.UserDto
+import com.ravikisan.platform.compose.ui.screens.pyqs.local.MobilePyqBankSource
 import kotlinx.coroutines.CancellationException
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
@@ -151,6 +152,18 @@ class MobileBankRepositoryTest {
         }
     }
 
+    private inner class HubBankApi : FakeRnApi() {
+        var responseBank: MobileSubjectBankDto? = bank
+
+        override suspend fun mobileSubjectBank(
+            classSlug: String,
+            subjectSlug: String,
+            authorization: String?,
+        ): Response<MobileSubjectBankResponse> = Response.success(
+            MobileSubjectBankResponse(ok = true, data = responseBank),
+        )
+    }
+
     private fun signedIn(session: FakeSessionStore = FakeSessionStore()): FakeSessionStore = session.apply {
         storedToken = "tok"
         storedUser = UserDto(id = "u-1")
@@ -180,6 +193,45 @@ class MobileBankRepositoryTest {
     }
 
     @Test
+    fun `hub source returns all six class 11 subjects with website metadata`() = kotlinx.coroutines.test.runTest {
+        val source = MobilePyqBankSource(
+            com.ravikisan.platform.compose.data.repository.MobileBankRepository(HubBankApi(), signedIn()),
+        )
+
+        val rows = source.subjects()
+
+        assertEquals(
+            listOf("biology", "chemistry", "english", "mathematics", "nepali", "physics"),
+            rows.map { it.subjectSlug },
+        )
+        assertTrue(rows.all { it.classSlug == "class-11-notes" })
+        assertEquals(2, rows.single { it.subjectSlug == "physics" }.questionCount)
+        assertEquals(
+            listOf(2080 to 1, 2079 to 1),
+            rows.single { it.subjectSlug == "physics" }.papers.map { it.year to it.questionCount },
+        )
+        assertEquals(
+            "Official NEB Physics XI (Phy. 101) — Mechanics, Heat, Waves/Optics, Electricity and Modern Physics in curriculum order.",
+            rows.single { it.subjectSlug == "physics" }.description,
+        )
+    }
+
+    @Test
+    fun `hub source keeps published empty subjects visible`() = kotlinx.coroutines.test.runTest {
+        val source = MobilePyqBankSource(
+            com.ravikisan.platform.compose.data.repository.MobileBankRepository(
+                HubBankApi().apply { responseBank = MobileSubjectBankDto() },
+                signedIn(),
+            ),
+        )
+
+        val rows = source.subjects()
+
+        assertEquals(6, rows.size)
+        assertTrue(rows.all { it.questionCount == 0 && it.yearCount == 0 && it.papers.isEmpty() })
+    }
+
+    @Test
     fun `signed out users get no bank or formula sheet`() = kotlinx.coroutines.test.runTest {
         val api = BankApi()
         val repo = com.ravikisan.platform.compose.data.repository.MobileBankRepository(api, FakeSessionStore())
@@ -190,13 +242,18 @@ class MobileBankRepositoryTest {
     }
 
     @Test
-    fun `catalog failure and empty banks yield no partial bank`() = kotlinx.coroutines.test.runTest {
+    fun `catalog failure yields no bank while a published empty bank stays empty`() = kotlinx.coroutines.test.runTest {
         val failed = BankApi().apply { failCatalog = true }
         val empty = BankApi().apply { responseBank = MobileSubjectBankDto() }
         val session = signedIn()
 
         assertNull(com.ravikisan.platform.compose.data.repository.MobileBankRepository(failed, session).subjectPyqBank("class-11-notes/physics"))
-        assertNull(com.ravikisan.platform.compose.data.repository.MobileBankRepository(empty, session).subjectPyqBank("class-11-notes/physics"))
+        val result = com.ravikisan.platform.compose.data.repository.MobileBankRepository(empty, session)
+            .subjectPyqBank("class-11-notes/physics")
+        assertTrue(result != null)
+        assertTrue(result!!.theory.isEmpty())
+        assertTrue(result.pyqs.isEmpty())
+        assertTrue(result.drills.isEmpty())
     }
 
     @Test

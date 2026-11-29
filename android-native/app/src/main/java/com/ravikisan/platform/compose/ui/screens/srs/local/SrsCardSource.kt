@@ -16,7 +16,8 @@ import javax.inject.Singleton
 
 /**
  * Card-source seam for SRS — the native counterpart of the website's
- * `useSubjectBank()` hook (`GET /api/content/subject-bank`, member-gated).
+ * `useSubjectBank()` hook. That data endpoint is public; the website calling
+ * page enforces the Plus gate.
  *
  * Production binds [MobilePyqCardSource] through `MobileBankRepository`, which
  * reads `GET /api/mobile/subject-bank`: the same authored theory, marked PYQs,
@@ -32,7 +33,7 @@ interface SrsCardSource {
     suspend fun bank(subjectKey: String): SubjectPyqBank?
 }
 
-/** Real card source over the landed mobile PYQ endpoints (plus-tier gated). */
+/** Real card source over the full subject-bank endpoint (Plus-tier gated). */
 class MobilePyqCardSource @Inject constructor(
     private val repository: MobileBankRepository,
 ) : SrsCardSource {

@@ -188,11 +188,14 @@ export async function getSubjectPyqBank(
     titles: string[];
   };
   const byYear = new Map<number, YearBucket>();
+  const absorbedPaths = new Set<string>();
 
   const absorb = (path: string, file: ContentIndex[string] | undefined, manifestData?: ManifestItem["data"]) => {
     // Textbook exercise solutions are practice content, not exam-year papers.
     if (normPath(path).startsWith("practice/solutions/")) return;
-    const questions = Array.isArray(file?.questions) ? file.questions : [];
+    const questions = Array.isArray(file?.questions ?? manifestData?.questions)
+      ? file?.questions ?? manifestData?.questions ?? []
+      : [];
     if (questions.length === 0) return;
     const declaredYear = file?.year ?? manifestData?.year;
     const fromName = Number.parseInt(path.match(/neb-(\d{4})/)?.[1] ?? path.match(/(\d{4})/)?.[1] ?? "", 10);
@@ -207,6 +210,7 @@ export async function getSubjectPyqBank(
     const title = file?.title ?? manifestData?.title;
     if (title && !bucket.titles.includes(title)) bucket.titles.push(title);
     byYear.set(year, bucket);
+    absorbedPaths.add(path);
   };
 
   // Primary: the content index (the only source with real `questions`).
@@ -218,7 +222,7 @@ export async function getSubjectPyqBank(
   // Fallback: manifest entries, for any bank the index has not indexed yet.
   for (const item of manifest) {
     const path = normPath(item.path);
-    if (!belongs(path)) continue;
+    if (!belongs(path) || absorbedPaths.has(path)) continue;
     absorb(path, undefined, item.data);
   }
 

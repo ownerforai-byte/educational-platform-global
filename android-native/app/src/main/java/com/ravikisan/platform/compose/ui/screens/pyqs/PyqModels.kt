@@ -1,11 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.pyqs
 
-/**
- * PYQ domain models — mirrored field-for-field from the website's
- * `frontend/features/pyqs/pyq-bank.ts` (parity = match, not redesign).
- * The backend contract (Worker 2) will serve these shapes; until then the
- * screens run on `local/FakePyqBank.kt`.
- */
+/** PYQ domain models matching `frontend/features/pyqs/pyq-bank.ts`. */
 
 /** One PYQ card = one exam year for one subject (aggregated across units). */
 data class PyqQuestion(
@@ -51,6 +46,11 @@ data class SubjectPyqBank(
     val drills: List<ConceptDrill>,
 )
 
+data class PyqPaperSummary(
+    val year: Int,
+    val questionCount: Int,
+)
+
 /** Hub-row summary — computed exactly like the website's /pyqs subject cards. */
 data class PyqSubjectSummary(
     val classSlug: String,
@@ -62,4 +62,5 @@ data class PyqSubjectSummary(
     val unitCount: Int,
     val newestYear: Int?,
     val oldestYear: Int?,
+    val papers: List<PyqPaperSummary> = emptyList(),
 )

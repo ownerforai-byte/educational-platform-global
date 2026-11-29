@@ -4,6 +4,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,15 +13,20 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -29,76 +35,241 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ravikisan.platform.compose.ui.components.reader.MathText
+import com.ravikisan.platform.compose.ui.screens.progress.ProgressErrorCard
+import com.ravikisan.platform.compose.ui.screens.progress.ProgressLockedCard
+import com.ravikisan.platform.compose.ui.screens.progress.ProgressSignInCard
+import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
+import com.ravikisan.platform.compose.ui.screens.study.hasStudyLevel
 
-/**
- * PYQ subject screen — native counterpart of the website's
- * `class-11-notes/[subject]/theory` page: theory blocks, then PYQ year
- * buckets (newest first), each question expandable with a Show/Hide
- * solution, then the concept drills. Same flow, same order.
- */
+/** Native counterpart of the website's `class-11-notes/[subject]/theory` page. */
 @Composable
 fun PyqSubjectScreen(
     classSlug: String,
     subjectSlug: String,
     onBack: () -> Unit,
+    onSignIn: () -> Unit,
+    onGoHome: () -> Unit,
+    onNavigatePath: (String) -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: PyqsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.subject.collectAsStateWithLifecycle()
-
-    androidx.compose.runtime.LaunchedEffect(classSlug, subjectSlug) {
-        viewModel.openSubject(classSlug, subjectSlug)
-    }
-
     val bank = state.bank
-    if (bank == null) {
-        // Honest empty state — the website 404s here; we say so in place.
-        Column(
-            modifier = modifier.fillMaxSize().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                text = state.subjectName.ifEmpty { "PYQs" },
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold,
-            )
-            Text(
-                text = "No PYQ bank is published for this subject yet.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+    LaunchedEffect(classSlug, subjectSlug) { viewModel.openSubject(classSlug, subjectSlug) }
+
+    Column(
+        modifier = modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        TextButton(onClick = onBack) { Text("Back") }
+        when {
+            !hasStudyLevel(state.access, StudyAccessLevel.PLUS) -> {
+                if (state.access == StudyAccessLevel.GUEST) {
+                    ProgressSignInCard(
+                        "Sign in to continue",
+                        "Available to Plus members and above.",
+                        onSignIn,
+                    )
+                } else {
+                    ProgressLockedCard(
+                        "Theory & PYQs",
+                        "Plus",
+                        "Choose a plan with access to continue.",
+                        onGoHome,
+                    )
+                }
+            }
+            state.loading -> CircularProgressIndicator()
+            state.error != null -> ProgressErrorCard(
+                "Bank unavailable",
+                state.error ?: "Unable to load this subject bank.",
+            ) { viewModel.openSubject(classSlug, subjectSlug) }
+            bank == null -> {
+                Text(
+                    text = "${state.subjectName.ifEmpty { "Subject" }} — Theory & PYQs",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = "No PYQ bank is published for this subject yet.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            else -> SubjectBank(
+                bank = bank,
+                subjectName = state.subjectName,
+                subjectSlug = subjectSlug,
+                basePath = "/$classSlug/$subjectSlug",
+                onNavigatePath = onNavigatePath,
             )
         }
-        return
     }
+}
 
+@Composable
+private fun ColumnScope.SubjectBank(
+    bank: SubjectPyqBank,
+    subjectName: String,
+    subjectSlug: String,
+    basePath: String,
+    onNavigatePath: (String) -> Unit,
+) {
+    var expandedYears by rememberSaveable(subjectName) { mutableStateOf(emptyList<Int>()) }
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
+        modifier = Modifier.weight(1f),
+        contentPadding = PaddingValues(bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = "${subjectName.ifEmpty { "Subject" }} — Theory & PYQs",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+                val years = bank.pyqs.size.takeIf { it > 0 } ?: 10
+                Text(
+                    text = "Unit-by-unit theory summaries followed by the last $years years of board-style previous year questions with worked solutions.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        item { SubjectSectionNav(basePath, subjectSlug, onNavigatePath) }
+        item { SectionHeading("Theory") }
+        if (bank.theory.isEmpty()) {
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Theory coming soon", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        "Hand-written theory notes for this subject will appear here once published.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        } else {
+            items(bank.theory) { block -> TheoryCard(block) }
+        }
+        item { SectionHeading("Previous Year Questions") }
+        item {
             Text(
-                text = "${state.subjectName} — PYQ bank",
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold,
+                "Questions are ordered by year, newest first. Expand a year to read the questions, then each question to reveal its step-by-step solution.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (bank.theory.isNotEmpty()) {
-            item { SectionHeading("Theory") }
-            items(bank.theory, key = { it.title }) { block -> TheoryCard(block) }
+        if (bank.pyqs.isEmpty()) {
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("No PYQs yet", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        "Year-wise previous year questions for this subject will appear here once published.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
         }
-        item { SectionHeading("Past year questions") }
         bank.pyqs.forEach { year ->
-            item(key = "year-${year.year}") { YearHeading(year) }
-            items(year.questions, key = { "${year.year}:${it.question}" }) { q ->
-                ExpandableQuestion(q)
+            val expanded = expandedYears.contains(year.year)
+            item(key = "year-${year.year}") {
+                YearCard(
+                    year = year,
+                    expanded = expanded,
+                    onToggle = {
+                        expandedYears = if (expanded) {
+                            expandedYears - year.year
+                        } else {
+                            expandedYears + year.year
+                        }
+                    },
+                )
+            }
+            if (expanded) {
+                itemsIndexed(
+                    year.questions,
+                    key = { index, _ -> "question-${year.year}-$index" },
+                ) { index, question ->
+                    ExpandableQuestion(index + 1, question)
+                }
             }
         }
         if (bank.drills.isNotEmpty()) {
-            item { SectionHeading("Concept drills") }
+            item {
+                SectionHeading(
+                    if (bank.drills.any { it.kind == "practical" }) "Concept drills & practicals"
+                    else "Concept drills",
+                )
+            }
             items(bank.drills, key = { it.id }) { drill -> DrillCard(drill) }
         }
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                TextButton(onClick = { onNavigatePath("$basePath/chapters") }) {
+                    Text("Browse chapters →")
+                }
+                TextButton(onClick = { onNavigatePath("$basePath/syllabus") }) {
+                    Text("View syllabus →")
+                }
+            }
+        }
         item { Spacer(Modifier.height(8.dp)) }
+    }
+}
+
+@Composable
+private fun SubjectSectionNav(
+    basePath: String,
+    subjectSlug: String,
+    onNavigatePath: (String) -> Unit,
+) {
+    val science = subjectSlug in setOf("physics", "chemistry", "biology")
+    val practicalLabel = if (science) {
+        "${subjectSlug.replaceFirstChar { it.uppercase() }} Practicals"
+    } else {
+        "Practical Labs"
+    }
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        item {
+            FilterChip(
+                selected = false,
+                onClick = { onNavigatePath("$basePath/syllabus") },
+                label = { Text("Syllabus") },
+            )
+        }
+        item {
+            FilterChip(
+                selected = false,
+                onClick = { onNavigatePath("$basePath/chapters") },
+                label = { Text("Chapters") },
+            )
+        }
+        item {
+            FilterChip(
+                selected = true,
+                onClick = {},
+                label = { Text("Theory & PYQs") },
+            )
+        }
+        item {
+            FilterChip(
+                selected = false,
+                onClick = { onNavigatePath("$basePath/mindmap") },
+                label = { Text("Mind Maps") },
+            )
+        }
+        item {
+            FilterChip(
+                selected = false,
+                onClick = {
+                    onNavigatePath(if (science) "/practical/$subjectSlug" else "/practical")
+                },
+                label = { Text(practicalLabel) },
+            )
+        }
     }
 }
 
@@ -121,10 +292,10 @@ private fun TheoryCard(block: TheoryBlock) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(block.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             block.notes.forEach { note ->
-                Text("• $note", style = MaterialTheme.typography.bodySmall)
+                MathText("• $note", style = MaterialTheme.typography.bodySmall)
             }
             block.detail?.let {
-                Text(
+                MathText(
                     it,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -135,28 +306,55 @@ private fun TheoryCard(block: TheoryBlock) {
 }
 
 @Composable
-private fun YearHeading(year: PyqYear) {
-    Column(Modifier.padding(top = 8.dp)) {
-        Text(
-            text = year.title,
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.SemiBold,
-        )
-        Text(
-            text = buildString {
-                append("${year.questions.size} question${if (year.questions.size == 1) "" else "s"}")
-                year.examSource?.let { append(" · $it") }
-                append(" · units: ${year.units.joinToString()}")
-            },
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+private fun YearCard(
+    year: PyqYear,
+    expanded: Boolean,
+    onToggle: () -> Unit,
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onToggle),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                text = year.year.toString(),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = year.title,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                val unitCount = year.units.size
+                Text(
+                    text = buildString {
+                        append("${year.questions.size} question${if (year.questions.size == 1) "" else "s"}")
+                        append(" · $unitCount unit${if (unitCount == 1) "" else "s"}")
+                        append(" · ${year.examSource ?: "NEB"}")
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Text(
+                text = if (expanded) "Collapse" else "Expand",
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
     }
 }
 
-/** Web behaviour mirrored: question row expands to reveal the solution. */
 @Composable
-private fun ExpandableQuestion(q: PyqQuestion) {
+private fun ExpandableQuestion(index: Int, q: PyqQuestion) {
     var open by rememberSaveable(q.question) { mutableStateOf(false) }
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -166,9 +364,16 @@ private fun ExpandableQuestion(q: PyqQuestion) {
         Column(Modifier.clickable { open = !open }) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = index.toString(),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(end = 8.dp),
+                    )
                     q.marks?.let {
                         Text(
-                            text = "$it mark${if (it == "1") "" else "s"}",
+                            text = "$it mark${if (it.toString() == "1") "" else "s"}",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(end = 8.dp),
@@ -181,12 +386,12 @@ private fun ExpandableQuestion(q: PyqQuestion) {
                         color = MaterialTheme.colorScheme.primary,
                     )
                 }
-                Text(q.question, style = MaterialTheme.typography.bodyMedium)
+                MathText(q.question, style = MaterialTheme.typography.bodyMedium)
             }
             AnimatedVisibility(visible = open) {
                 Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
                     q.solution?.let {
-                        Text(it, style = MaterialTheme.typography.bodySmall)
+                        MathText(it, style = MaterialTheme.typography.bodySmall)
                     } ?: Text(
                         "Solution not provided yet.",
                         style = MaterialTheme.typography.bodySmall,
@@ -216,9 +421,9 @@ private fun DrillCard(drill: ConceptDrill) {
                     Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            Text(drill.question, style = MaterialTheme.typography.bodyMedium)
+            MathText(drill.question, style = MaterialTheme.typography.bodyMedium)
             drill.solution?.let {
-                Text(
+                MathText(
                     it,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

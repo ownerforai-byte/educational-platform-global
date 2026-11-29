@@ -72,7 +72,7 @@ export async function getUserTransactions(): Promise<CreditTransaction[]> {
 }
 
 export interface ContentUnlockTarget {
-  kind: "concepts" | "theory" | "guides" | "notes" | "lessons" | "formula" | "pyqs" | "sets" | "examples" | "exams" | "drills" | "mindmap" | "rails" | "graph" | "documents" | "question-bank" | "exports" | "plans";
+  kind: "concepts" | "theory" | "guides" | "notes" | "lessons" | "formula" | "pyqs" | "sets" | "examples" | "exams" | "practice-practicals" | "practicals" | "drills" | "mindmap" | "rails" | "graph" | "documents" | "question-bank" | "exports" | "plans";
   classSlug: string;
   subjectSlug: string;
   unitSlug: string;

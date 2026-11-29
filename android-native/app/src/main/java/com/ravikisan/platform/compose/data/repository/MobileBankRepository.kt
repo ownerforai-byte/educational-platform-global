@@ -44,7 +44,6 @@ class MobileBankRepository @Inject constructor(
         val body = response.body() ?: return null
         if (body.ok != true) return null
         val data = body.data ?: return null
-        if (data.theory.isEmpty() && data.pyqs.isEmpty() && data.drills.isEmpty()) return null
         return SubjectPyqBank(
             theory = data.theory.map { block ->
                 BankTheoryBlock(

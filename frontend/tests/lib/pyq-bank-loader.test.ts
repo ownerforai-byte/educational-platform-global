@@ -2,10 +2,31 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/data-loader", () => ({
   loadData: async (path: string) => {
-    if (path === "content/manifest.json") return [];
+    if (path === "content/manifest.json") return [
+      {
+        path: "practice/questions/class-11/physics/kinematics/01-neb-2079.json",
+        data: {
+          year: 2079,
+          questions: [{ question: "Duplicate manifest question" }],
+        },
+      },
+      {
+        path: "practice/questions/class-11/physics/dynamics/02-neb-2078.json",
+        data: {
+          year: 2078,
+          unitSlug: "dynamics",
+          questions: [{ question: "Manifest fallback question", marks: 3 }],
+        },
+      },
+    ];
     if (path === "r-export/manifest.json") return [];
     if (path !== "content/_index.json") throw new Error(`Unexpected source: ${path}`);
     return {
+      "practice/questions/class-11/physics/kinematics/01-neb-2079.json": {
+        year: 2079,
+        unitSlug: "kinematics",
+        questions: [{ question: "Index question", marks: 2 }],
+      },
       "drills/class-11/physics/kinematics/01-concepts.json": {
         unitSlug: "kinematics",
         questions: [
@@ -54,6 +75,19 @@ describe("subject bank loader", () => {
         unit: "measurement",
         kind: "practical",
       },
+    ]);
+  });
+
+  it("uses manifest question fallbacks without duplicating indexed banks", async () => {
+    const bank = await getSubjectPyqBank("class-11-notes", "physics");
+
+    expect(bank.pyqs.map((year) => year.year)).toEqual([2079, 2078]);
+    expect(bank.pyqs[0].questions).toEqual([
+      { question: "Index question", marks: 2 },
+    ]);
+    expect(bank.pyqs[1].units).toEqual(["dynamics"]);
+    expect(bank.pyqs[1].questions).toEqual([
+      { question: "Manifest fallback question", marks: 3 },
     ]);
   });
 });

@@ -33,7 +33,7 @@ interface UnitPackSource {
     suspend fun formulaUnit(subjectKey: String, unitId: String): FormulaSheetUnit?
 }
 
-/** Real pack source over the landed mobile PYQ + formula endpoints. */
+/** Real pack source over the full subject-bank and formula endpoints. */
 class MobileUnitPackSource @Inject constructor(
     private val repository: MobileBankRepository,
 ) : UnitPackSource {

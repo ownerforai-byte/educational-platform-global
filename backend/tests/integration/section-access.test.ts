@@ -61,6 +61,13 @@ describe("canonical unlock identities", () => {
     expect(canonicalContentIdentity({ ...target, kind: "theory" })?.key).not.toBe(canonical?.key);
   });
 
+  test("maps both practical sections to their physical content paths", () => {
+    expect(canonicalContentIdentity({ ...target, kind: "practice-practicals" })?.relativePath)
+      .toBe("practice/practicals/class-11/physics/kinematics/motion.json");
+    expect(canonicalContentIdentity({ ...target, kind: "practicals" })?.relativePath)
+      .toBe("practicals/class-11/physics/kinematics/motion.json");
+  });
+
   test("rejects traversal and malformed content coordinates", () => {
     expect(canonicalContentIdentity({ ...target, filename: "../motion.json" })).toBeNull();
     expect(canonicalContentIdentity({ ...target, subjectSlug: "../physics" })).toBeNull();

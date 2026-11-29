@@ -108,6 +108,8 @@ import com.ravikisan.platform.compose.ui.screens.corpus.CorpusItem
 import com.ravikisan.platform.compose.ui.screens.corpus.LegendScreen
 import com.ravikisan.platform.compose.ui.screens.corpus.ManifestBankScreen
 import com.ravikisan.platform.compose.ui.screens.corpus.BankKind
+import com.ravikisan.platform.compose.ui.screens.pyqs.PyqSubjectScreen
+import com.ravikisan.platform.compose.ui.screens.pyqs.PyqsHubScreen
 import com.ravikisan.platform.compose.ui.screens.knowledge.KnowledgeScreen
 import com.ravikisan.platform.compose.ui.screens.knowledge.LessonsScreen
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
@@ -239,6 +241,12 @@ object Routes {
 
     /** Helper for navigating to a concrete study unit. */
     fun studyUnit(unitId: String) = "study/$unitId"
+
+    fun classTheory(classSlug: String, subjectSlug: String): String {
+        val track = android.net.Uri.encode(classSlug)
+        val subject = android.net.Uri.encode(subjectSlug)
+        return "class-hub/$subject/theory?classSlug=$track"
+    }
 
     /** Helper for navigating to a concrete quiz. */
     fun quiz(quizId: String) = "quiz/$quizId"
@@ -537,6 +545,8 @@ fun RnNavHost() {
         val route = when {
             parts.size >= 5 && parts[2] == "chapters" -> Routes.studyUnit(android.net.Uri.encode("${parts[0]}:${parts[1]}:${parts[3]}"))
             href.startsWith("/lab/") -> Routes.LAB_TOPIC.replace("{id}", android.net.Uri.encode(href.removePrefix("/lab/")))
+            href == "/mindmap" || href.endsWith("/mindmap") -> Routes.MINDMAP
+            href == "/practical" || href.startsWith("/practical/") -> Routes.PRACTICAL
             href.startsWith("/lessons/") -> Routes.lesson(href.removePrefix("/lessons/"))
             href.startsWith("/legend/") -> Routes.legendSubject(href.removePrefix("/legend/"))
             href.startsWith("/knowledge/") && parts.size == 2 -> Routes.knowledgeTopic(parts[1])
@@ -898,24 +908,43 @@ fun RnNavHost() {
             }
             composable(
                 route = Routes.CLASS_THEORY,
-                arguments = listOf(navArgument("slug") { type = NavType.StringType; defaultValue = "" }),
+                arguments = listOf(
+                    navArgument("slug") { type = NavType.StringType; defaultValue = "" },
+                    navArgument("classSlug") { type = NavType.StringType; defaultValue = "" },
+                ),
                 deepLinks = listOf(
                     navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-11-notes/{slug}/theory" },
                     navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-12-notes/{slug}/theory" },
                 ),
             ) { entry ->
-                val slug = entry.arguments?.getString("slug").orEmpty()
+                val subjectSlug = entry.arguments?.getString("slug").orEmpty()
                 val deepLinkPath = (LocalContext.current as? Activity)?.intent?.data?.path
-                CurriculumScreen(
-                    entry = CurriculumRouteMap.resolveDestination(slug, deepLinkPath, theory = true)
-                        ?: CurriculumEntry(CurriculumSurface.CLASS_HUB, "class-11-notes"),
-                    onOpenUnit = { unitId -> navController.navigate(Routes.studyUnit(unitId)) },
+                val pathSegments = deepLinkPath.orEmpty().trim('/').split('/').filter { it.isNotBlank() }
+                val pathClass = pathSegments.firstOrNull()?.takeIf {
+                    it == "class-11-notes" || it == "class-12-notes"
+                }
+                val classSlug = entry.arguments?.getString("classSlug")?.takeIf {
+                    it == "class-11-notes" || it == "class-12-notes"
+                }
+                    ?: pathClass
+                    ?: "class-11-notes"
+                val subjectRoute = CurriculumRouteMap.nativeRouteForPath("/$classSlug/$subjectSlug")
+                PyqSubjectScreen(
+                    classSlug = classSlug,
+                    subjectSlug = subjectSlug,
+                    onBack = { navController.popBackStack() },
+                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
                     onNavigatePath = { path ->
-                        val route = CurriculumRouteMap.nativeRouteForPath(path) ?: WebParity.live[path]
+                        val route = when {
+                            // The native subject hub combines the website's chapter and syllabus views.
+                            path.endsWith("/chapters") || path.endsWith("/syllabus") -> subjectRoute
+                            path.endsWith("/mindmap") -> Routes.MINDMAP
+                            path == "/practical" || path.startsWith("/practical/") -> Routes.PRACTICAL
+                            else -> CurriculumRouteMap.nativeRouteForPath(path) ?: WebParity.live[path]
+                        }
                         if (route != null) navController.navigate(route)
                     },
-                    onOpenAuth = { navController.navigate(Routes.AUTH) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
                 )
             }
             composable(
@@ -1037,11 +1066,14 @@ fun RnNavHost() {
                 route = Routes.PYQS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/pyqs" }),
             ) {
-                ManifestBankScreen(
-                    kind = BankKind.PYQS,
+                PyqsHubScreen(
+                    onOpenSubject = { classSlug, subjectSlug ->
+                        navController.navigate(Routes.classTheory(classSlug, subjectSlug))
+                    },
                     onBack = { navController.popBackStack() },
                     onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
                     onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onOpenPractice = { navController.navigate(Routes.QUIZ_BANK) },
                 )
             }
             composable(

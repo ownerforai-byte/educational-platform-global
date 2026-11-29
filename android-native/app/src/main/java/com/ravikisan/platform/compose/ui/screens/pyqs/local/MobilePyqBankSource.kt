@@ -2,6 +2,7 @@ package com.ravikisan.platform.compose.ui.screens.pyqs.local
 
 import com.ravikisan.platform.compose.data.repository.MobileBankRepository
 import com.ravikisan.platform.compose.ui.screens.pyqs.ConceptDrill
+import com.ravikisan.platform.compose.ui.screens.pyqs.PyqPaperSummary
 import com.ravikisan.platform.compose.ui.screens.pyqs.PyqQuestion
 import com.ravikisan.platform.compose.ui.screens.pyqs.PyqSubjectSummary
 import com.ravikisan.platform.compose.ui.screens.pyqs.PyqYear
@@ -14,58 +15,42 @@ import dagger.hilt.components.SingletonComponent
 import javax.inject.Inject
 import javax.inject.Qualifier
 import javax.inject.Singleton
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 
-/**
- * Real [PyqBankSource] over `GET /api/mobile/pyqs` (+`/file`) via
- * [MobileBankRepository]. Maps the shared `core.logic.SubjectPyqBank`
- * shape onto the PYQ-screen–local models in `ui.screens.pyqs`.
- *
- * [PyqBankSource] is synchronous (the ViewModel that consumes it was
- * originally written with no coroutine scope). We call [runBlocking] only
- * here, in the data-source adapter, so the ViewModel and the screens remain
- * unchanged. This is the same pattern the website uses: the subject-bank
- * hook blocks the render until data is ready.
- *
- * Access gate: [MobileBankRepository] passes the session bearer token;
- * the backend enforces `requireTier("plus")` on the PYQ endpoints — calls
- * return null when the user is unauthenticated or below plus tier, and the
- * screen shows the honest empty state.
- */
+/** Live subject-bank adapter; the backend enforces authentication and the Plus tier gate. */
 class MobilePyqBankSource @Inject constructor(
     private val repository: MobileBankRepository,
 ) : PyqBankSource {
 
-    /** Hub summary rows — derived by calling the bank for every subject.
-     *  The PYQ catalog endpoint (`/api/mobile/pyqs`) returns individual
-     *  entries grouped by class+subject; the simplest equivalent for the
-     *  hub screen is to load each bank once and build the summary locally,
-     *  matching what the website's `usePyqSubjectList()` does. */
-    override fun subjects(): List<PyqSubjectSummary> = runBlocking {
-        // Load each class-11 and class-12 subject key the syllabus defines.
-        // Keep the list in curriculum order (same as FakePyqBank subject keys).
-        SUBJECT_KEYS.mapNotNull { (classSlug, subjectSlug) ->
-            val core = repository.subjectPyqBank("$classSlug/$subjectSlug")
-                ?: return@mapNotNull null
-            val years = core.pyqs.map { it.year }
-            PyqSubjectSummary(
-                classSlug = "$classSlug-notes",
-                subjectSlug = subjectSlug,
-                subjectName = subjectNameOf(subjectSlug),
-                description = "Every NEB previous year question, grouped by exam year, with worked solutions.",
-                yearCount = core.pyqs.size,
-                questionCount = core.pyqs.sumOf { it.questions.size },
-                unitCount = core.pyqs.flatMap { it.units }.distinct().size,
-                newestYear = years.maxOrNull(),
-                oldestYear = years.minOrNull(),
-            )
-        }
+    /** Hub summary rows derived from the website's Class 11 subject set. */
+    override suspend fun subjects(): List<PyqSubjectSummary> = coroutineScope {
+        SUBJECT_KEYS.map { (classSlug, subjectSlug) ->
+            async {
+                val core = repository.subjectPyqBank("$classSlug/$subjectSlug")
+                    ?: error("Unable to load the ${subjectNameOf(subjectSlug)} PYQ bank.")
+                val years = core.pyqs.map { it.year }
+                PyqSubjectSummary(
+                    classSlug = "$classSlug-notes",
+                    subjectSlug = subjectSlug,
+                    subjectName = subjectNameOf(subjectSlug),
+                    description = subjectDescriptionOf(subjectSlug),
+                    yearCount = core.pyqs.size,
+                    questionCount = core.pyqs.sumOf { it.questions.size },
+                    unitCount = core.pyqs.flatMap { it.units }.distinct().size,
+                    newestYear = years.maxOrNull(),
+                    oldestYear = years.minOrNull(),
+                    papers = core.pyqs.map { PyqPaperSummary(it.year, it.questions.size) },
+                )
+            }
+        }.awaitAll()
     }
 
-    override fun bank(classSlug: String, subjectSlug: String): SubjectPyqBank? = runBlocking {
+    override suspend fun bank(classSlug: String, subjectSlug: String): SubjectPyqBank? {
         val core = repository.subjectPyqBank("$classSlug/$subjectSlug")
-            ?: return@runBlocking null
-        SubjectPyqBank(
+            ?: return null
+        return SubjectPyqBank(
             theory = core.theory.map { block ->
                 TheoryBlock(
                     title = block.title,
@@ -112,23 +97,24 @@ class MobilePyqBankSource @Inject constructor(
         else -> slug.replaceFirstChar { it.uppercase() }
     }
 
+    private fun subjectDescriptionOf(slug: String) = when (slug) {
+        "physics" -> "Official NEB Physics XI (Phy. 101) — Mechanics, Heat, Waves/Optics, Electricity and Modern Physics in curriculum order."
+        "chemistry" -> "Official NEB Chemistry XI (Che. 201) — General/Physical, Inorganic, Organic and Applied chemistry in curriculum order."
+        "biology" -> "Official NEB Biology XI (Bio. 201) — Botany and Zoology in curriculum order."
+        "mathematics" -> "Official NEB Mathematics XI (Mat. 007) in curriculum order."
+        "english" -> "Official NEB English XI (Eng. 003) — Section I: Language Development (17 thematic units); Section II: Literature (7 short stories, 5 poems, 5 essays, 3 one-act plays). CDC textbook first used 2077 BS (2020 AD)."
+        "nepali" -> "Official NEB Nepali XI (Nep. 001) — भाषा र व्याकरण, निर्धारित १२ पाठ (कविता, कथा, निबन्ध, नाटक, जीवनी), लेखन र रचना। CDC पाठ्यपुस्तक पहिलो प्रयोग २०७७ वि.सं. (२०२०)।"
+        else -> ""
+    }
+
     companion object {
-        /** Curriculum subject keys in website order. The class prefix passed to
-         *  [MobileBankRepository.subjectPyqBank] is `classSlug/subjectSlug` where
-         *  classSlug is the dir form (`class-11`, not `class-11-notes`). */
         private val SUBJECT_KEYS = listOf(
-            "class-11" to "physics",
-            "class-11" to "chemistry",
             "class-11" to "biology",
-            "class-11" to "mathematics",
+            "class-11" to "chemistry",
             "class-11" to "english",
+            "class-11" to "mathematics",
             "class-11" to "nepali",
-            "class-12" to "physics",
-            "class-12" to "chemistry",
-            "class-12" to "biology",
-            "class-12" to "mathematics",
-            "class-12" to "english",
-            "class-12" to "nepali",
+            "class-11" to "physics",
         )
     }
 }

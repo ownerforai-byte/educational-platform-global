@@ -1,6 +1,6 @@
 # Parity close-out — three-wave execution plan
 
-**Status:** All three waves implemented; final native test/build and device validation are in progress.
+**Status:** All three waves implemented; native JVM suite and payload-size checks passed, with final artifacts and device validation in progress.
 **Governing plan:** [`android-native-parity-plan.md`](android-native-parity-plan.md) (§0 roles/boundaries, §1 parity contract, §2 route map, §7 risks) — boundaries and rules are unchanged; this file only sequences the remaining work.
 **Ledger:** `node scripts/ci/native-parity-check.mjs` (script-generated numbers only).
 **Baseline at split time:** 11 native-live / 117 placeholder / 0 not-started.
