@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { MdList, MdString, NoteBlockSchema, ShortString, Slug } from "./atoms";
 import { BlockSchema, FormulaSchema } from "./formula";
+import { LanguageStudySchema } from "./language-study";
 
 /**
  * Classified tree class dir (`content/notes/concepts/class-11/…`) → classSlug
@@ -113,6 +114,8 @@ const AuthoredFields = z.object({
   formulaSpecs: z.array(FormulaSchema).optional(),
   /** Inline interactive blocks, ordered after `notes` (Phase 4b). */
   blocks: z.array(BlockSchema).optional(),
+  /** Subject-shaped literature, language and grammar study material. */
+  languageStudy: LanguageStudySchema.optional(),
 });
 
 /**

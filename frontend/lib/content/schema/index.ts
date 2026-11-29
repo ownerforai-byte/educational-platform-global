@@ -1,6 +1,7 @@
 export * from "./atoms";
 export * from "./concept";
 export * from "./formula";
+export * from "./language-study";
 export * from "./mindmap";
 export * from "./manifest";
 export * from "./syllabus-ref";

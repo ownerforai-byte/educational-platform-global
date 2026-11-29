@@ -22,7 +22,6 @@ import {
   ShieldCheck,
   Sparkles,
   Target,
-  Trophy,
   Users,
   X,
   type LucideIcon,
@@ -206,17 +205,11 @@ function PublicHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <Link
-            href="/login"
-            className="hidden min-h-10 items-center rounded-full px-4 text-sm font-bold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
-          >
-            Sign in
-          </Link>
-          <Link
             href="/signup"
-            className="inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-primary-foreground shadow-md shadow-primary/20 transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-5"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground shadow-md shadow-primary/20 transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             Create account
-            <ArrowRight className="hidden h-4 w-4 sm:block" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <details className="group relative lg:hidden">
             <summary
@@ -251,13 +244,6 @@ function PublicHeader() {
                     </ul>
                   </div>
                 ))}
-                <Link
-                  href="/login"
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-background text-sm font-bold text-foreground"
-                >
-                  <LogIn className="h-4 w-4" aria-hidden="true" />
-                  Sign in
-                </Link>
               </div>
             </nav>
           </details>
@@ -335,9 +321,6 @@ function PublicFooter() {
             <div className="mt-6 flex flex-wrap gap-2">
               <Link href="/signup" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground transition hover:bg-primary/90">
                 Create account <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link href="/login" className="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-5 text-sm font-bold text-foreground transition hover:border-primary hover:text-primary">
-                Sign in
               </Link>
             </div>
           </div>
@@ -547,28 +530,7 @@ export function HomePublic() {
           </div>
         </section>
 
-        <section className="px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
-          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-primary/20 bg-gradient-to-br from-emerald-600 via-teal-600 to-sky-700 px-6 py-12 text-center text-white shadow-2xl shadow-emerald-900/15 sm:px-10 lg:py-16">
-            <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-            <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -right-16 h-80 w-80 rounded-full bg-sky-300/15 blur-3xl" />
-            <div className="relative mx-auto max-w-3xl">
-              <Trophy className="mx-auto h-8 w-8 text-amber-200" aria-hidden="true" />
-              <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">Your next chapter starts with one clear step.</h2>
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-emerald-50">
-                Create an account to open your study home, or sign in to continue where you left off.
-              </p>
-              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                <Link href="/signup" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-extrabold text-emerald-800 shadow-lg transition hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-700">
-                  Create account <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link href="/login" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-white/40 bg-white/10 px-6 text-sm font-extrabold text-white transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-                  <LogIn className="h-4 w-4" aria-hidden="true" /> Sign in
-                </Link>
-              </div>
-              <p className="mt-5 text-xs font-medium text-emerald-100">Prefer to compare first? <Link href="/plans" className="font-bold text-white underline underline-offset-4">View plans</Link>.</p>
-            </div>
-          </div>
-        </section>
+
       </main>
       <PublicFooter />
     </div>

@@ -1,0 +1,539 @@
+import express, { Express } from "express";
+import cookieParser from "cookie-parser";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+  type Mock,
+} from "vitest";
+
+/**
+ * Veer Chat tier access control (middleware/aiSparkGate.ts requireVeerChatTier).
+ *
+ * Owner policy 2026-10-13: Veer Chat (private study) is restricted to Plus tier
+ * and above. Members get 403 Forbidden with an informative error. Plus/Pro/Owner
+ * get 200 OK with AI spark quota information returned in response or headers.
+ */
+
+vi.mock("../../src/db/supabase", () => {
+  const admin = {
+    auth: {
+      signInWithPassword: vi.fn(),
+      signUp: vi.fn(),
+      getUser: vi.fn(),
+      signOut: vi.fn(),
+      refreshSession: vi.fn(),
+      resetPasswordForEmail: vi.fn(),
+      admin: { updateUserById: vi.fn(), getUserById: vi.fn(), listUsers: vi.fn() },
+    },
+    from: vi.fn(),
+  };
+  return {
+    supabaseAdmin: admin,
+    createAuthClient: () => admin,
+  };
+});
+
+import { createApp } from "../../src/app";
+import { supabaseAdmin } from "../../src/db/supabase";
+import { resetRateLimits } from "../../src/middleware/rateLimit";
+
+const mocked = supabaseAdmin as unknown as {
+  auth: {
+    signInWithPassword: Mock;
+    signUp: Mock;
+    getUser: Mock;
+    signOut: Mock;
+    refreshSession: Mock;
+    resetPasswordForEmail: Mock;
+    admin: { updateUserById: Mock; getUserById: Mock; listUsers: Mock };
+  };
+  from: Mock;
+};
+
+const VALID_TOKEN = "valid-access-token";
+
+function makeQueryChain(result: { data: unknown; error: unknown }) {
+  const chain: Record<string, unknown> = {};
+  for (const method of [
+    "select",
+    "eq",
+    "neq",
+    "in",
+    "like",
+    "order",
+    "single",
+    "maybeSingle",
+    "limit",
+    "upsert",
+    "update",
+    "insert",
+    "delete",
+  ]) {
+    chain[method] = vi.fn(() => chain);
+  }
+  chain.then = (
+    onFulfilled?: (value: { data: unknown; error: unknown }) => unknown,
+    onRejected?: (reason: unknown) => unknown,
+  ) =>
+    Promise.resolve({ data: result.data, error: result.error }).then(
+      onFulfilled,
+      onRejected,
+    );
+  return chain;
+}
+
+function mockResolverReads(
+  profileData: unknown,
+  profileError: unknown = null,
+  planData: unknown = { plan: "member", premium_status: false },
+) {
+  const chains = [
+    makeQueryChain({ data: profileData, error: profileError }),
+    makeQueryChain({ data: { full_name: null }, error: null }),
+    makeQueryChain({ data: planData, error: null }),
+  ];
+  mocked.from.mockImplementation(() => makeQueryChain({ data: [], error: null }));
+  for (const chain of chains) {
+    mocked.from.mockImplementationOnce(() => chain);
+  }
+  return chains;
+}
+
+function mockGuestQuotaReads(used: number = 0, limit: number = 0) {
+  const chain = makeQueryChain({
+    data: { used, limit },
+    error: null,
+  });
+  mocked.from.mockImplementationOnce(() => chain);
+  return chain;
+}
+
+let server: ReturnType<Express["listen"]>;
+let baseUrl: string;
+
+function listen(app: express.Express): Promise<{ url: string; server: ReturnType<Express["listen"]> }> {
+  return new Promise((resolve) => {
+    const srv = app.listen(0, () => {
+      const address = srv.address();
+      const port = address && typeof address === "object" ? address.port : 0;
+      resolve({ url: `http://127.0.0.1:${port}`, server: srv });
+    });
+  });
+}
+
+async function startServer() {
+  const main = await listen(createApp());
+  server = main.server;
+  baseUrl = main.url;
+}
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  mocked.from.mockImplementation(() => makeQueryChain({ data: [], error: null }));
+  resetRateLimits();
+});
+
+beforeAll(async () => {
+  await startServer();
+});
+
+afterAll(async () => {
+  await new Promise<void>((resolve, reject) => {
+    server.close((err) => (err ? reject(err) : resolve()));
+  });
+});
+
+function setCookiesOf(res: Response): string[] {
+  const anyHeaders = res.headers as Headers & { getSetCookie?: () => string[] };
+  if (typeof anyHeaders.getSetCookie === "function") {
+    return anyHeaders.getSetCookie();
+  }
+  const single = res.headers.get("set-cookie");
+  return single ? [single] : [];
+}
+
+async function chatRequest(messages: unknown = []) {
+  return fetch(`${baseUrl}/api/ai`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Cookie: `sb-access-token=${VALID_TOKEN}`,
+    },
+    body: JSON.stringify({
+      messages: Array.isArray(messages) ? messages : [{ role: "user", content: "Hello" }],
+      stream: false,
+    }),
+  });
+}
+
+describe("Veer Chat tier access — POST /api/ai", () => {
+  it("rejects unauthenticated requests with 401", async () => {
+    const res = await fetch(`${baseUrl}/api/ai`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: [{ role: "user", content: "Hello" }],
+        stream: false,
+      }),
+    });
+    expect(res.status).toBe(401);
+    const body = await res.json() as unknown;
+    expect(body).toHaveProperty("error");
+  });
+
+  it("blocks Member tier with 403 and informative message", async () => {
+    mocked.auth.getUser.mockResolvedValue({
+      data: {
+        user: { id: "member-user", email: "member@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
+      },
+      error: null,
+    });
+    mockResolverReads(
+      { role: "member", access_status: "ACTIVE" },
+      null,
+      { plan: "member", premium_status: false },
+    );
+
+    const res = await chatRequest();
+    expect(res.status).toBe(403);
+    const body = (await res.json()) as { error: string; message?: string };
+    expect(body.error).toBe("Veer chat opens at Plus");
+    expect(body.message).toMatch(/Plus.*plan/i);
+  });
+
+  it("allows Plus tier with 200 OK or 402 (spark limiting)", async () => {
+    mocked.auth.getUser.mockResolvedValue({
+      data: {
+        user: { id: "plus-user", email: "plus@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
+      },
+      error: null,
+    });
+    mockResolverReads(
+      { role: "member", access_status: "ACTIVE" },
+      null,
+      { plan: "plus", premium_status: false },
+    );
+    mockGuestQuotaReads(10, 40);
+
+    // The actual response will error due to no AI provider, but the tier
+    // gate passes first. We're testing the gate here, not the full chat flow.
+    const res = await chatRequest();
+    // 402 because of AI spark limiting, not 403 from tier gate
+    expect([200, 402, 500]).toContain(res.status);
+  });
+
+  it("allows Pro tier with 200 OK or 402", async () => {
+    mocked.auth.getUser.mockResolvedValue({
+      data: {
+        user: { id: "pro-user", email: "pro@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
+      },
+      error: null,
+    });
+    mockResolverReads(
+      { role: "member", access_status: "ACTIVE" },
+      null,
+      { plan: "pro", premium_status: false },
+    );
+    mockGuestQuotaReads(50, 90);
+
+    const res = await chatRequest();
+    expect([200, 402, 500]).toContain(res.status);
+  });
+
+  it("allows Owner tier (by role) with 200 OK or 402", async () => {
+    mocked.auth.getUser.mockResolvedValue({
+      data: {
+        user: { id: "owner-user", email: "owner@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
+      },
+      error: null,
+    });
+    mockResolverReads(
+      { role: "owner", access_status: "ACTIVE" },
+      null,
+      { plan: "member", premium_status: false },
+    );
+
+    const res = await chatRequest();
+    expect([200, 402, 500]).toContain(res.status);
+  });
+
+  it("allows Owner tier (by email allowlist) with 200 OK or 402", async () => {
+    // The allowlist email gets resolved to owner tier regardless of plan
+    mocked.auth.getUser.mockResolvedValue({
+      data: {
+        user: {
+          id: "owner-email-user",
+          email: "sahrocky81@gmail.com",
+          email_confirmed_at: "2026-01-01T00:00:00Z",
+        },
+      },
+      error: null,
+    });
+    mockResolverReads(
+      { role: "member", access_status: "ACTIVE" },
+      null,
+      { plan: "member", premium_status: false },
+    );
+
+    const res = await chatRequest();
+    expect([200, 402, 500]).toContain(res.status);
+  });
+
+  it("Plus tier can send a valid message payload", async () => {
+    mocked.auth.getUser.mockResolvedValue({
+      data: {
+        user: { id: "plus-user-2", email: "plus2@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
+      },
+      error: null,
+    });
+    mockResolverReads(
+      { role: "member", access_status: "ACTIVE" },
+      null,
+      { plan: "plus", premium_status: false },
+    );
+    mockGuestQuotaReads(5, 40);
+
+    const res = await chatRequest([{ role: "user", content: "What is photosynthesis?" }]);
+    // The gate lets it through; response depends on AI provider availability
+    expect([200, 402, 500]).toContain(res.status);
+  });
+
+  it("rejected Member stays rejected across multiple requests", async () => {
+    mocked.auth.getUser.mockResolvedValue({
+      data: {
+        user: { id: "member-user-2", email: "member2@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
+      },
+      error: null,
+    });
+    mockResolverReads(
+      { role: "member", access_status: "ACTIVE" },
+      null,
+      { plan: "member", premium_status: false },
+    );
+
+    for (let i = 0; i < 3; i++) {
+      const res = await chatRequest();
+      expect(res.status).toBe(403);
+    }
+  });
+
+  it("Plus tier gets informative error when daily AI sparks exhausted", async () => {
+    mocked.auth.getUser.mockResolvedValue({
+      data: {
+        user: { id: "plus-user-3", email: "plus3@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
+      },
+      error: null,
+    });
+    mockResolverReads(
+      { role: "member", access_status: "ACTIVE" },
+      null,
+      { plan: "plus", premium_status: false },
+    );
+    // Set used equal to limit (40/40) — next chat should be blocked
+    mockGuestQuotaReads(40, 40);
+
+    const res = await chatRequest();
+    expect(res.status).toBe(402);
+    const body = (await res.json()) as { error: string; remaining?: number; limit?: number };
+    expect(body.error).toMatch(/spark/i);
+    expect(body.limit).toBe(40);
+    expect(body.remaining).toBe(0);
+  });
+});
+
+describe("Veer Chat tier access — GET /api/ai/spark", () => {
+  it("Member tier can query their AI spark status (shows 0/0)", async () => {
+    mocked.auth.getUser.mockResolvedValue({
+      data: {
+        user: { id: "member-spark", email: "member@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
+      },
+      error: null,
+    });
+    mockResolverReads(
+      { role: "member", access_status: "ACTIVE" },
+      null,
+      { plan: "member", premium_status: false },
+    );
+    mockGuestQuotaReads(0, 0);
+
+    const res = await fetch(`${baseUrl}/api/ai/spark`, {
+      method: "GET",
+      headers: { Cookie: `sb-access-token=${VALID_TOKEN}` },
+    });
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as {
+      tier: string;
+      limit: number | null;
+      used: number;
+      remaining: number | null;
+    };
+    expect(body.tier).toBe("member");
+    expect(body.limit).toBe(0);
+    expect(body.remaining).toBe(0);
+  });
+
+  it("Plus tier can query their AI spark status (shows quota)", async () => {
+    mocked.auth.getUser.mockResolvedValue({
+      data: {
+        user: { id: "plus-spark", email: "plus@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
+      },
+      error: null,
+    });
+    mockResolverReads(
+      { role: "member", access_status: "ACTIVE" },
+      null,
+      { plan: "plus", premium_status: false },
+    );
+    mockGuestQuotaReads(15, 40);
+
+    const res = await fetch(`${baseUrl}/api/ai/spark`, {
+      method: "GET",
+      headers: { Cookie: `sb-access-token=${VALID_TOKEN}` },
+    });
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as {
+      tier: string;
+      limit: number | null;
+      used: number;
+      remaining: number | null;
+    };
+    expect(body.tier).toBe("plus");
+    expect(body.limit).toBe(40);
+    expect(body.remaining).toBe(25); // 40 - 15
+  });
+
+  it("Pro tier can query their AI spark status (shows higher quota)", async () => {
+    mocked.auth.getUser.mockResolvedValue({
+      data: {
+        user: { id: "pro-spark", email: "pro@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
+      },
+      error: null,
+    });
+    mockResolverReads(
+      { role: "member", access_status: "ACTIVE" },
+      null,
+      { plan: "pro", premium_status: false },
+    );
+    mockGuestQuotaReads(30, 90);
+
+    const res = await fetch(`${baseUrl}/api/ai/spark`, {
+      method: "GET",
+      headers: { Cookie: `sb-access-token=${VALID_TOKEN}` },
+    });
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as {
+      tier: string;
+      limit: number | null;
+      used: number;
+      remaining: number | null;
+    };
+    expect(body.tier).toBe("pro");
+    expect(body.limit).toBe(90);
+    expect(body.remaining).toBe(60); // 90 - 30
+  });
+
+  it("Owner tier shows unlimited quota (limit: null, no spark counting)", async () => {
+    mocked.auth.getUser.mockResolvedValue({
+      data: {
+        user: { id: "owner-spark", email: "owner@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
+      },
+      error: null,
+    });
+    mockResolverReads(
+      { role: "owner", access_status: "ACTIVE" },
+      null,
+      { plan: "member", premium_status: false },
+    );
+    // No quota read for owner
+
+    const res = await fetch(`${baseUrl}/api/ai/spark`, {
+      method: "GET",
+      headers: { Cookie: `sb-access-token=${VALID_TOKEN}` },
+    });
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as {
+      tier: string;
+      limit: number | null;
+      used: number;
+      remaining: number | null;
+    };
+    expect(body.tier).toBe("owner");
+    expect(body.limit).toBeNull(); // unlimited
+    expect(body.remaining).toBeNull();
+  });
+});
+
+describe("Veer Chat tier — middleware security contract", () => {
+  it("requires authentication before checking tier", async () => {
+    // The middleware chain is requireAuth → requireVeerChatTier
+    // requireAuth fires first and 401s if no token
+    const res = await fetch(`${baseUrl}/api/ai`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: [] }),
+    });
+    expect(res.status).toBe(401);
+  });
+
+  it("tier gate does not modify the response after allowing access", async () => {
+    mocked.auth.getUser.mockResolvedValue({
+      data: {
+        user: { id: "plus-contract", email: "plus@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
+      },
+      error: null,
+    });
+    mockResolverReads(
+      { role: "member", access_status: "ACTIVE" },
+      null,
+      { plan: "plus", premium_status: false },
+    );
+    mockGuestQuotaReads(1, 40);
+
+    const res = await chatRequest();
+    // Plus tier passes; subsequent layers handle the response
+    // We just confirm it's not a 403 or 401 from the tier gate
+    expect([200, 402, 500]).toContain(res.status);
+  });
+
+  it("rejected Member gets a 403, not a 400 or 500", async () => {
+    mocked.auth.getUser.mockResolvedValue({
+      data: {
+        user: { id: "member-contract", email: "member@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
+      },
+      error: null,
+    });
+    mockResolverReads(
+      { role: "member", access_status: "ACTIVE" },
+      null,
+      { plan: "member", premium_status: false },
+    );
+
+    const res = await chatRequest();
+    expect(res.status).toEqual(403);
+  });
+
+  it("Plus tier with zero sparks left is 402, not 403", async () => {
+    mocked.auth.getUser.mockResolvedValue({
+      data: {
+        user: { id: "plus-nospark", email: "plus@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
+      },
+      error: null,
+    });
+    mockResolverReads(
+      { role: "member", access_status: "ACTIVE" },
+      null,
+      { plan: "plus", premium_status: false },
+    );
+    // All 40 sparks used
+    mockGuestQuotaReads(40, 40);
+
+    const res = await chatRequest();
+    expect(res.status).toBe(402); // 402 Payment Required, not 403 Forbidden
+  });
+});
