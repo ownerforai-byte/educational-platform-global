@@ -1,9 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { TopicExercisesView } from "@/features/syllabus/components/topic-exercises-view";
 import { TopicExerciseTypeView } from "@/features/syllabus/components/topic-exercise-type-view";
 import { NEPALI_EXERCISE_TYPES } from "@/features/syllabus/exercise-types";
 import { SYLLABUS, getUnitTopicEntries } from "@/lib/core/syllabus";
+
+vi.mock("@/lib/content/language-study-loader", () => ({
+  loadTopicLanguageStudy: vi.fn().mockResolvedValue(null),
+}));
 
 /**
  * The per-topic exercise-type pages (owner 2026-10-24: "create all types of
@@ -25,18 +29,20 @@ const TOPIC_HREF = `/${CLASS_SLUG}/${SUBJECT_SLUG}/chapters/${UNIT.id}/topics/${
 const EXERCISES_HREF = `${TOPIC_HREF}/exercises`;
 
 describe("Nepali exercise-type pages", () => {
-  it("links every exercise type from the topic exercises overview", () => {
+  it("links every exercise type from the topic exercises overview", async () => {
     render(
-      <TopicExercisesView
-        classSlug={CLASS_SLUG}
-        subjectSlug={SUBJECT_SLUG}
-        unitId={UNIT.id}
-        topicSlug={TOPIC.slug}
-      />,
+      await TopicExercisesView({
+        classSlug: CLASS_SLUG,
+        subjectSlug: SUBJECT_SLUG,
+        unitId: UNIT.id,
+        topicSlug: TOPIC.slug,
+      }),
     );
 
     for (const type of NEPALI_EXERCISE_TYPES) {
-      const link = screen.getByRole("link", { name: new RegExp(type.title) });
+      const link = screen
+        .getAllByRole("link")
+        .find((entry) => entry.getAttribute("href") === `${EXERCISES_HREF}/${type.id}`);
       expect(link, `${type.id} card missing`).toHaveAttribute(
         "href",
         `${EXERCISES_HREF}/${type.id}`,
@@ -44,28 +50,28 @@ describe("Nepali exercise-type pages", () => {
     }
   });
 
-  it("renders one type page with its switcher, empty scaffold and topic links", () => {
+  it("renders one type page with its switcher, empty scaffold and topic links", async () => {
     render(
-      <TopicExerciseTypeView
-        classSlug={CLASS_SLUG}
-        subjectSlug={SUBJECT_SLUG}
-        unitId={UNIT.id}
-        topicSlug={TOPIC.slug}
-        exerciseTypeId="vyakaran"
-      />,
+      await TopicExerciseTypeView({
+        classSlug: CLASS_SLUG,
+        subjectSlug: SUBJECT_SLUG,
+        unitId: UNIT.id,
+        topicSlug: TOPIC.slug,
+        exerciseTypeId: "vyakaran",
+      }),
     );
 
     // Header: type + topic, with the textbook अभ्यास label.
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: `Grammar Practice — ${TOPIC.title}`,
+        name: `व्याकरण — ${TOPIC.title}`,
       }),
     ).toBeInTheDocument();
     expect(screen.getAllByText("व्याकरण").length).toBeGreaterThan(0);
 
     // Switcher: the overview plus every sibling type as its own page.
-    expect(screen.getByRole("link", { name: "All Exercises" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "सबै अभ्यास" })).toHaveAttribute(
       "href",
       EXERCISES_HREF,
     );
@@ -83,10 +89,10 @@ describe("Nepali exercise-type pages", () => {
       screen.getByText("व्याकरण अभ्यास सामग्री चाँडै थपिनेछ"),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Back to Topic Notes" }),
+      screen.getByRole("link", { name: "पाठमा फर्कनुहोस्" }),
     ).toHaveAttribute("href", TOPIC_HREF);
     expect(
-      screen.getByRole("link", { name: /Concepts, Legends & Facts/ }),
+      screen.getByRole("link", { name: /अवधारणा, उत्पत्ति र तथ्य/ }),
     ).toHaveAttribute(
       "href",
       `/legend/${CLASS_SLUG}/${SUBJECT_SLUG}/${UNIT.id}/${TOPIC.slug}`,

@@ -7,53 +7,333 @@
   "source": "generated",
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "notes": [
-    "**What it is:** a COMPLETE narrative arc judged on plot — situation → problem → turning point → resolution → (often) a quiet moral.",
-    "**Structure:** Opening (if the prompt gives a first line, USE it verbatim and continue) → Complication → Rising action → Climax (the decisive moment — slow down here) → Resolution + realisation/moral.",
-    "**Tense machinery:** past simple drives the plot; past continuous paints background ('I was dawdling home'); past perfect marks earlier events ('which she had lost'); direct speech at the climax adds life.",
-    "**Keep ONE tense zone and ONE narrator** — drifting between present and past, or I/he, breaks the story.",
-    "**Full guide:** Full model answers, starting-line banks and exam tips: [/knowledge/writing](/knowledge/writing).",
-    "# Story Writing\n\n## 1. About the text and the author (kind: writing)\nReading frame for **Story Writing** — what the piece is, verified author facts where the topic names one, and the map of what follows (english-plan.md §3a, block I). Author facts are verified at fill, never remembered. Unit: Writing and Composition.",
-    "## 2. Format template and annotated specimen\n\nThe labelled-parts figure is declared below; the full specimen is written at fill (§3c).",
-    "## 3. Figures\n- **G1** — Story Writing — annotated format figure with labelled parts (authored SVG — English labels)\n- **G2** — Story Writing — curated model or layout reference (curated external — license recorded at fill)",
-    "## 4. Models and vocabulary\nTwo complete model pieces per genre at fill, register table (formal vs informal), and the do-and-avoid table (block §3c).",
-    "## 5. Exam Zone\nNEB format-wise past patterns plus marking notes; existing entrance-exam (CEE) material stays where it is — see the seeded exam fields of this file when present.",
-    "## 6. Summary and self-check\nFormat checklist, one-paragraph essence, self-check tasks.",
-    "```svg Conflict is the engine: want vs obstacle\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"200\" cy=\"100\" r=\"26\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"200\" y=\"105\" fill=\"#1d4ed8\" font-size=\"12\">want</text><circle cx=\"440\" cy=\"100\" r=\"26\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"440\" y=\"105\" fill=\"#991b1b\" font-size=\"12\">obstacle</text><path d=\"M232 92 C 290 70, 350 70, 408 92\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"2.5\"/><path d=\"M232 112 C 290 135, 350 135, 408 112\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"2.5\"/><text x=\"320\" y=\"60\" fill=\"#a16207\" font-size=\"12\">plot sparks here</text><text x=\"320\" y=\"185\" fill=\"#6b7280\" font-size=\"12\">no clash, no story</text></g></svg>\n```",
-    "**Story — elements classified**\n\n| Element | Role | Craft note |\n|---|---|---|\n| Plot | Linked events | Conflict drives it |\n| Character | Who acts | Show through action |\n| Setting | Where and when | Atmosphere |\n| Point of view | Who sees | Stay consistent |"
+    "**Purpose.** A story shapes events into a meaningful sequence. A character wants something, encounters complications, reaches a turning point and changes or understands something by the end. Application focus: Improve a flat opening. Vocabulary focus: protagonist.",
+    "**Create a situation with pressure.** A story needs a character with a clear goal and an obstacle that matters. Ordinary detail becomes engaging when it affects the character’s choices. A lost bus fare is minor until the character must reach an examination on time. Conflict creates forward movement.",
+    "**Develop character through action.** Reveal personality through decisions, dialogue and response rather than a list of adjectives. Let the reader see what the character values. A character who gives up a seat shows consideration more clearly than being called kind. Action and speech make motivation credible.",
+    "**Shape rising tension.** Escalate complications so that each event makes the goal harder or more important. Use scene, dialogue and focused description instead of explaining every event in summary. Rain intensifies, the phone loses signal and help is far away. Tension comes from uncertainty and increasing stakes.",
+    "**Close with consequence or insight.** The ending should resolve the central problem or deliberately leave a meaningful uncertainty. A brief reflection can show how the character or reader’s understanding has changed. A character may fail to win but gain courage or trust. Resolution does not always mean a happy event.",
+    "**Application: Improve a flat opening.** A strong opening combines character, goal and pressure. Add goal: he must return a lost puppy before nightfall. Add pressure: the path is unfamiliar and the light is fading. Show bravery through careful action rather than naming it. End with a specific consequence.",
+    "**Contrast and precision: Shape rising tension.** Escalate complications so that each event makes the goal harder or more important. Use scene, dialogue and focused description instead of explaining every event in summary. Use “protagonist” precisely: The protagonist may be a student trying to deliver medicine. Rain intensifies, the phone loses signal and help is far away. Tension comes from uncertainty and increasing stakes.",
+    "**Plan a story around a missing key.** Goal: a student needs the key to the school laboratory. Obstacle: the key was left in a locked cupboard and the caretaker has gone home. Complication: rain begins and the experiment must be finished before class. Climax: the student finds a safe, authorised way to contact the caretaker rather than breaking the cupboard. Resolution: the experiment is delayed safely, and the student learns to plan ahead. The obstacle produces a choice that reveals character and supports the ending.",
+    "**Improve a flat opening.** Weak: “Ravi was a brave boy. One day he went to the forest.” Add goal: he must return a lost puppy before nightfall. Add pressure: the path is unfamiliar and the light is fading. Show bravery through careful action rather than naming it. End with a specific consequence. A strong opening combines character, goal and pressure."
   ],
   "bounds": [
-    "Covers only: story writing (within Writing and Composition).",
-    "Out of scope here: topics of neighbouring units in English — don't mix them.",
-    "State the limit / condition where a formula or rule stops being valid before applying it."
+    "A story needs a meaningful obstacle, not merely a sequence of events.",
+    "Show character through decisions and dialogue rather than labels alone.",
+    "The ending must complete the central conflict or intentionally transform it."
   ],
   "practice": [
-    "one worked example for \"Story Writing\" — check units / edge cases.",
-    "recall card: definition → formula → limit → one error to avoid."
+    "**Question:** Write a one-sentence story situation containing a character, goal and obstacle.\n\n**Answer:** Maya had promised to return a library book before the school closed, but the only bridge to town was blocked by floodwater.\n\n**Why:** The sentence establishes a protagonist, a clear purpose and an immediate obstacle.",
+    "**Question:** Suggest a complication that increases the tension in Maya’s situation.\n\n**Answer:** Her phone battery dies just as she reaches the bridge, so she cannot call the librarian to explain the delay.\n\n**Why:** The complication reduces her available solutions and raises uncertainty.",
+    "**Question:** Improve “He was scared as he walked home” by showing rather than telling.\n\n**Answer:** He quickened his step, checked the dark lane behind him and gripped his bag strap until his fingers hurt.\n\n**Why:** The actions and physical details allow the reader to infer fear.",
+    "**Question:** Why is “The next day everything was fine” a weak resolution?\n\n**Answer:** It skips the consequences of the climax and gives no evidence of character change or a meaningful outcome.\n\n**Why:** A resolution should answer the central problem and complete the story’s significance."
   ],
   "universalFacts": [
-    "answer pattern for \"Story Writing\": define → method → result. Structure earns the marks on 6–10 mark questions."
+    "Create a situation with pressure: A lost bus fare is minor until the character must reach an examination on time. Conflict creates forward movement.",
+    "Develop character through action: A character who gives up a seat shows consideration more clearly than being called kind. Action and speech make motivation credible.",
+    "Shape rising tension: Rain intensifies, the phone loses signal and help is far away. Tension comes from uncertainty and increasing stakes.",
+    "Close with consequence or insight: A character may fail to win but gain courage or trust. Resolution does not always mean a happy event."
   ],
   "examples": [
-    "Worked: identify given → pick sub-concept → apply standard form → check units / edges."
+    "**Plan a story around a missing key.** Goal: a student needs the key to the school laboratory. Obstacle: the key was left in a locked cupboard and the caretaker has gone home. Complication: rain begins and the experiment must be finished before class. Climax: the student finds a safe, authorised way to contact the caretaker rather than breaking the cupboard. Resolution: the experiment is delayed safely, and the student learns to plan ahead. The obstacle produces a choice that reveals character and supports the ending.",
+    "**Improve a flat opening.** Weak: “Ravi was a brave boy. One day he went to the forest.” Add goal: he must return a lost puppy before nightfall. Add pressure: the path is unfamiliar and the light is fading. Show bravery through careful action rather than naming it. End with a specific consequence. A strong opening combines character, goal and pressure."
   ],
   "practiceQuestions": [
-    "state + explain the main idea of \"Story Writing\" with one example.",
-    "compare \"Story Writing\" with the related idea from a neighbouring unit.",
-    "solve / apply for \"Story Writing\" and verify the answer is plausible."
+    "**Question:** Write a one-sentence story situation containing a character, goal and obstacle.\n\n**Answer:** Maya had promised to return a library book before the school closed, but the only bridge to town was blocked by floodwater.\n\n**Why:** The sentence establishes a protagonist, a clear purpose and an immediate obstacle.",
+    "**Question:** Suggest a complication that increases the tension in Maya’s situation.\n\n**Answer:** Her phone battery dies just as she reaches the bridge, so she cannot call the librarian to explain the delay.\n\n**Why:** The complication reduces her available solutions and raises uncertainty.",
+    "**Question:** Improve “He was scared as he walked home” by showing rather than telling.\n\n**Answer:** He quickened his step, checked the dark lane behind him and gripped his bag strap until his fingers hurt.\n\n**Why:** The actions and physical details allow the reader to infer fear.",
+    "**Question:** Why is “The next day everything was fine” a weak resolution?\n\n**Answer:** It skips the consequences of the climax and gives no evidence of character change or a meaningful outcome.\n\n**Why:** A resolution should answer the central problem and complete the story’s significance."
   ],
   "keyPoints": [
-    "• Story Writing"
+    "The obstacle produces a choice that reveals character and supports the ending.",
+    "A strong opening combines character, goal and pressure.",
+    "A story needs a meaningful obstacle, not merely a sequence of events.",
+    "Show character through decisions and dialogue rather than labels alone.",
+    "The ending must complete the central conflict or intentionally transform it."
   ],
-  "summary": "Story Writing (Writing and Composition, English, class-11-notes) covers Story Writing. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "summary": "A story shapes events into a meaningful sequence. A character wants something, encounters complications, reaches a turning point and changes or understands something by the end.",
   "mcqs": [
     {
-      "question": "A common examiner point on \"Story Writing\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "question": "Which event is most likely to be the climax?",
       "options": [
-        "True",
-        "False"
+        "The character wakes up.",
+        "The character must choose whether to enter the dark building alone.",
+        "The character buys breakfast.",
+        "The story describes the village."
       ],
-      "answer": "True",
-      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+      "answer": "B",
+      "explanation": "The decisive risky choice concentrates tension and determines what follows."
+    },
+    {
+      "question": "Which sentence shows character through action?",
+      "options": [
+        "Suman was very kind.",
+        "Suman was a nice person.",
+        "Suman gave her lunch to the new student and stayed to help him find his classroom.",
+        "Everyone liked Suman."
+      ],
+      "answer": "C",
+      "explanation": "Specific actions reveal kindness without simply naming it."
+    }
+  ],
+  "languageStudy": {
+    "kind": "writing",
+    "forms": [
+      "narrative situation",
+      "character goal",
+      "conflict",
+      "climax",
+      "resolution",
+      "point of view"
+    ],
+    "overview": "A story shapes events into a meaningful sequence. A character wants something, encounters complications, reaches a turning point and changes or understands something by the end. Application focus: Improve a flat opening. Vocabulary focus: protagonist.",
+    "dictionary": [
+      {
+        "term": "setting",
+        "meaning": "the time and place of a story",
+        "example": "A mountain village during heavy rain can create isolation."
+      },
+      {
+        "term": "protagonist",
+        "meaning": "the central character whose goal drives the action",
+        "example": "The protagonist may be a student trying to deliver medicine."
+      },
+      {
+        "term": "conflict",
+        "meaning": "the problem or opposition that creates tension",
+        "example": "A closed road prevents the protagonist from reaching the clinic."
+      },
+      {
+        "term": "climax",
+        "meaning": "the moment of greatest tension or decisive action",
+        "example": "The protagonist must choose between two risky routes."
+      },
+      {
+        "term": "resolution",
+        "meaning": "the outcome after the climax",
+        "example": "The medicine arrives, but the journey changes the protagonist."
+      },
+      {
+        "term": "point of view",
+        "meaning": "the perspective from which a story is told",
+        "example": "First person allows the narrator to describe personal thoughts."
+      }
+    ],
+    "analysis": [
+      {
+        "heading": "Create a situation with pressure",
+        "explanation": "A story needs a character with a clear goal and an obstacle that matters. Ordinary detail becomes engaging when it affects the character’s choices.",
+        "evidence": "A lost bus fare is minor until the character must reach an examination on time. Conflict creates forward movement.",
+        "examples": [
+          "Name the goal.",
+          "Choose an obstacle.",
+          "Explain the cost of failure."
+        ]
+      },
+      {
+        "heading": "Develop character through action",
+        "explanation": "Reveal personality through decisions, dialogue and response rather than a list of adjectives. Let the reader see what the character values.",
+        "evidence": "A character who gives up a seat shows consideration more clearly than being called kind. Action and speech make motivation credible.",
+        "examples": [
+          "Give the character a difficult choice.",
+          "Show a consistent habit.",
+          "Allow a change or decision at the climax."
+        ]
+      },
+      {
+        "heading": "Shape rising tension",
+        "explanation": "Escalate complications so that each event makes the goal harder or more important. Use scene, dialogue and focused description instead of explaining every event in summary.",
+        "evidence": "Rain intensifies, the phone loses signal and help is far away. Tension comes from uncertainty and increasing stakes.",
+        "examples": [
+          "Raise the obstacle.",
+          "Delay the outcome.",
+          "Reserve the decisive choice for the climax."
+        ]
+      },
+      {
+        "heading": "Close with consequence or insight",
+        "explanation": "The ending should resolve the central problem or deliberately leave a meaningful uncertainty. A brief reflection can show how the character or reader’s understanding has changed.",
+        "evidence": "A character may fail to win but gain courage or trust. Resolution does not always mean a happy event.",
+        "examples": [
+          "Show the immediate result.",
+          "Reveal a changed attitude.",
+          "Avoid adding a completely unrelated moral."
+        ]
+      },
+      {
+        "heading": "Application: Improve a flat opening",
+        "explanation": "A strong opening combines character, goal and pressure.",
+        "evidence": "Add goal: he must return a lost puppy before nightfall. Add pressure: the path is unfamiliar and the light is fading. Show bravery through careful action rather than naming it. End with a specific consequence.",
+        "examples": [
+          "Weak: “Ravi was a brave boy. One day he went to the forest.”"
+        ]
+      },
+      {
+        "heading": "Contrast and precision: Shape rising tension",
+        "explanation": "Escalate complications so that each event makes the goal harder or more important. Use scene, dialogue and focused description instead of explaining every event in summary. Use “protagonist” precisely: The protagonist may be a student trying to deliver medicine.",
+        "evidence": "Rain intensifies, the phone loses signal and help is far away. Tension comes from uncertainty and increasing stakes.",
+        "examples": [
+          "Raise the obstacle.",
+          "Delay the outcome.",
+          "Reserve the decisive choice for the climax."
+        ]
+      }
+    ],
+    "workedExamples": [
+      {
+        "title": "Plan a story around a missing key",
+        "steps": [
+          "Goal: a student needs the key to the school laboratory.",
+          "Obstacle: the key was left in a locked cupboard and the caretaker has gone home.",
+          "Complication: rain begins and the experiment must be finished before class.",
+          "Climax: the student finds a safe, authorised way to contact the caretaker rather than breaking the cupboard.",
+          "Resolution: the experiment is delayed safely, and the student learns to plan ahead."
+        ],
+        "takeaway": "The obstacle produces a choice that reveals character and supports the ending."
+      },
+      {
+        "title": "Improve a flat opening",
+        "steps": [
+          "Weak: “Ravi was a brave boy. One day he went to the forest.”",
+          "Add goal: he must return a lost puppy before nightfall.",
+          "Add pressure: the path is unfamiliar and the light is fading.",
+          "Show bravery through careful action rather than naming it.",
+          "End with a specific consequence."
+        ],
+        "takeaway": "A strong opening combines character, goal and pressure."
+      }
+    ],
+    "exercises": {
+      "writing-and-composition": {
+        "id": "writing-and-composition",
+        "title": "Narrative Planning",
+        "description": "Plan goal, obstacle, climax and consequence.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Suggest a complication that increases the tension in Maya’s situation.",
+            "answer": "Her phone battery dies just as she reaches the bridge, so she cannot call the librarian to explain the delay.",
+            "explanation": "The complication reduces her available solutions and raises uncertainty.",
+            "marks": 2
+          },
+          {
+            "kind": "written",
+            "question": "Apply the model “Improve a flat opening” to this starting point: Weak: “Ravi was a brave boy. One day he went to the forest.”",
+            "answer": "Add goal: he must return a lost puppy before nightfall. Add pressure: the path is unfamiliar and the light is fading. Show bravery through careful action rather than naming it. End with a specific consequence. A strong opening combines character, goal and pressure.",
+            "explanation": "A strong opening combines character, goal and pressure. Follow each step in the model and check the result against the stated purpose.",
+            "marks": 2
+          }
+        ]
+      },
+      "objective-questions": {
+        "id": "objective-questions",
+        "title": "Story Structure",
+        "description": "Identify narrative elements and effective choices.",
+        "questions": [
+          {
+            "kind": "mcq",
+            "question": "Which event is most likely to be the climax?",
+            "options": [
+              "The character wakes up.",
+              "The character must choose whether to enter the dark building alone.",
+              "The character buys breakfast.",
+              "The story describes the village."
+            ],
+            "answer": "B",
+            "explanation": "The decisive risky choice concentrates tension and determines what follows.",
+            "marks": 1
+          },
+          {
+            "kind": "mcq",
+            "question": "Which sentence shows character through action?",
+            "options": [
+              "Suman was very kind.",
+              "Suman was a nice person.",
+              "Suman gave her lunch to the new student and stayed to help him find his classroom.",
+              "Everyone liked Suman."
+            ],
+            "answer": "C",
+            "explanation": "Specific actions reveal kindness without simply naming it.",
+            "marks": 1
+          }
+        ]
+      },
+      "short-answers": {
+        "id": "short-answers",
+        "title": "Narrative Revision",
+        "description": "Improve tension, character and ending.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "When analysing develop character through action, what should you establish first?",
+            "answer": "Reveal personality through decisions, dialogue and response rather than a list of adjectives. Let the reader see what the character values. A character who gives up a seat shows consideration more clearly than being called kind. Action and speech make motivation credible.",
+            "explanation": "The answer identifies the governing idea and the evidence that makes it defensible.",
+            "marks": 2
+          },
+          {
+            "kind": "written",
+            "question": "Why is “The next day everything was fine” a weak resolution?",
+            "answer": "It skips the consequences of the climax and gives no evidence of character change or a meaningful outcome.",
+            "explanation": "A resolution should answer the central problem and complete the story’s significance.",
+            "marks": 2
+          }
+        ]
+      },
+      "long-answers": {
+        "id": "long-answers",
+        "title": "Write a Story Extract",
+        "description": "Write a short narrative with a clear turn and ending.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Write a 150–180 word story beginning “The power went out just before the examination.”",
+            "answer": "Model: The power went out just before the examination, and the room filled with the sound of chairs moving. Asha looked at the dark clock on the wall, then at the papers the invigilator was holding. Her first thought was that months of preparation might end in confusion. Then a boy near the window suggested using the emergency lamps from the corridor. The invigilator agreed and asked two students to fetch them. Asha helped arrange the lamps while the others remained at their desks. When the papers were finally distributed, the delay had given everyone time to settle. She opened the first page with a steadier hand, realising that the problem had become smaller the moment people began acting together.",
+            "explanation": "The extract gives a goal, obstacle, complication, cooperative climax and a brief reflection on the character’s response.",
+            "marks": 5
+          },
+          {
+            "kind": "written",
+            "question": "Explain how “Plan a story around a missing key” demonstrates the central method.",
+            "answer": "Goal: a student needs the key to the school laboratory. Obstacle: the key was left in a locked cupboard and the caretaker has gone home. Complication: rain begins and the experiment must be finished before class. Climax: the student finds a safe, authorised way to contact the caretaker rather than breaking the cupboard. Resolution: the experiment is delayed safely, and the student learns to plan ahead. The obstacle produces a choice that reveals character and supports the ending.",
+            "explanation": "A developed answer traces the method through the example and states what the example proves.",
+            "marks": 3
+          }
+        ]
+      }
+    }
+  },
+  "confusion": [
+    "**Plan a story around a missing key:** The obstacle produces a choice that reveals character and supports the ending.",
+    "**Improve a flat opening:** A strong opening combines character, goal and pressure."
+  ],
+  "examShortTricks": [
+    "Create a situation with pressure: Name the goal.",
+    "Develop character through action: Give the character a difficult choice.",
+    "Shape rising tension: Raise the obstacle.",
+    "Close with consequence or insight: Show the immediate result."
+  ],
+  "mcs": [
+    {
+      "question": "Which event is most likely to be the climax?",
+      "options": [
+        "The character wakes up.",
+        "The character must choose whether to enter the dark building alone.",
+        "The character buys breakfast.",
+        "The story describes the village."
+      ],
+      "answer": "B",
+      "explanation": "The decisive risky choice concentrates tension and determines what follows."
+    },
+    {
+      "question": "Which sentence shows character through action?",
+      "options": [
+        "Suman was very kind.",
+        "Suman was a nice person.",
+        "Suman gave her lunch to the new student and stayed to help him find his classroom.",
+        "Everyone liked Suman."
+      ],
+      "answer": "C",
+      "explanation": "Specific actions reveal kindness without simply naming it."
     }
   ]
 }

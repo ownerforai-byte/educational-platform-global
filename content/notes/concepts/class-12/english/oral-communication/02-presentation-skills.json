@@ -7,61 +7,331 @@
   "source": "generated",
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "notes": [
-    "**Scope.** Presentation skills — Oral Communication, English (class-12-notes).",
-    "**Tested.** define it · list: presentation skills · one worked example · one misconception each.",
-    "# Presentation skills\n\n## 1. About the text and the author (kind: literary)\nReading frame for **Presentation skills** — what the piece is, verified author facts where the topic names one, and the map of what follows (english-plan.md §3a, block I). Author facts are verified at fill, never remembered. Unit: Oral Communication.",
-    "## 2. Summary\n### Presentation skills\n\nFull prose summary at fill (poems: stanza-wise summary table); it must match the prescribed textbook telling (§3a, block II).",
-    "## 3. Classified tables\n\nGlossary reaches ≥ 20 entries with usage sentences at fill (block V).",
-    "## 4. Figures\n- **G1** — Presentation skills — story-arc, character-web or setting map (authored SVG — English labels)\n- **G2** — Presentation skills — curated reference (author portrait where licensed, map or structure — license recorded at fill)",
-    "## 5. Questions and answers\nShort questions with model answers plus long questions with structured model answers (intro → points → conclusion) at fill; ≥ 10 short + 5 long per text (block VI).",
-    "## 6. Exam Zone and self-check\nExisting entrance-exam (CEE) material stays where it is — see the seeded exam fields of this file when present. One-paragraph essence plus quotations-to-remember table (block VII) — completed in the unit fill pass.",
-    "```svg Presentation triangle: voice, body, slides\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M320 40 L 200 150 L 440 150 Z\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><g font-size=\"12\"><text x=\"320\" y=\"35\" fill=\"#1d4ed8\">voice: pace, pause, pitch</text><text x=\"150\" y=\"170\" fill=\"#a16207\">body: posture, gesture</text><text x=\"490\" y=\"170\" fill=\"#166534\">slides: minimal support</text></g></g></svg>\n```",
-    "**Presentation — stages classified**\n\n| Stage | Task | Time share |\n|---|---|---|\n| Opening | Hook + roadmap | ~10% |\n| Body | Points with evidence | ~80% |\n| Closing | Summary + call | ~10% |"
+    "**Purpose.** A presentation organises a spoken message for an audience. Effective presenters combine a clear structure, understandable visual support, deliberate delivery and a response to listeners’ needs. Application focus: Plan a four-slide waste presentation. Vocabulary focus: objective.",
+    "**Define audience and objective.** Decide what listeners already know, what they should understand or do, and how much time is available. This controls content and language level. A primary-school audience needs simpler examples than a science seminar. The objective should be specific enough to test at the end.",
+    "**Structure the message.** Open with purpose and a hook, preview the main points, develop each point and close with a summary and action. Use signposts so listeners can follow. First, we will look at the problem; next, the causes; finally, one practical response. The audience cannot reread missed information.",
+    "**Use slides as support.** Slides should show a key idea, image or data rather than reproduce the script. Readable type, contrast and one main point per slide support understanding. A slide with a large chart and a short caption keeps attention on the speaker’s explanation. Visuals should clarify, not compete.",
+    "**Deliver and respond.** Speak at a controlled pace, pause after important points and use eye contact and posture to include listeners. Handle questions by listening, clarifying and answering only what is known. If you do not know, say so and explain how you will check. Credible delivery includes honesty about uncertainty.",
+    "**Application: Plan a four-slide waste presentation.** Each slide has one job, and the spoken explanation adds detail. Slide 2: two main causes with a simple diagram. Slide 3: one practical response and expected benefit. Slide 4: summary, audience action and invitation for questions.",
+    "**Contrast and precision: Structure the message.** Open with purpose and a hook, preview the main points, develop each point and close with a summary and action. Use signposts so listeners can follow. Use “objective” precisely: The audience should understand three ways to reduce school waste. First, we will look at the problem; next, the causes; finally, one practical response. The audience cannot reread missed information.",
+    "**Plan a four-slide waste presentation.** Slide 1: title, objective and a photograph of the problem. Slide 2: two main causes with a simple diagram. Slide 3: one practical response and expected benefit. Slide 4: summary, audience action and invitation for questions. Each slide has one job, and the spoken explanation adds detail.",
+    "**Recover from a forgotten point.** Pause briefly and check the cue card. Use a signpost: “Let me return to the second point.” Summarise the missed point in one clear sentence. Continue without apologising repeatedly. Rehearsal and simple cues reduce disruption without hiding the message."
   ],
   "confusion": [
-    "❌ treat \"Presentation skills\" as one blob → ✅ split into: presentation skills.",
-    "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
-    "❌ no diagram → ✅ add one labelled figure / structured list."
+    "**Plan a four-slide waste presentation:** Each slide has one job, and the spoken explanation adds detail.",
+    "**Recover from a forgotten point:** Rehearsal and simple cues reduce disruption without hiding the message."
   ],
   "bounds": [
-    "Covers only: presentation skills (within Oral Communication).",
-    "Out of scope here: topics of neighbouring units in English — don't mix them.",
-    "State the limit / condition where a formula or rule stops being valid before applying it."
+    "A slide supports the speaker; it should not replace the spoken explanation.",
+    "Rehearse for the ear as well as the eye.",
+    "Do not invent an answer when handling a question."
   ],
   "practice": [
-    "define + example each sub-idea: presentation skills.",
-    "one worked example for \"Presentation skills\" — check units / edge cases.",
-    "recall card: definition → formula → limit → one error to avoid."
+    "**Question:** Write a measurable objective for a presentation about handwashing.\n\n**Answer:** By the end, listeners should be able to name three key moments when handwashing is necessary.\n\n**Why:** The objective states what the audience will do and can be checked.",
+    "**Question:** Why is reading a full paragraph from a slide ineffective?\n\n**Answer:** It divides attention, hides the presenter’s face and often reduces understanding because listeners cannot listen and read dense text comfortably at once.\n\n**Why:** Slides should support the spoken message, not duplicate it.",
+    "**Question:** Write a signpost that moves from causes to solutions.\n\n**Answer:** Now that we have examined the causes, let us consider two practical solutions.\n\n**Why:** The phrase names the completed section and previews the next.",
+    "**Question:** Change “The first point is…” into a natural spoken signpost for an opening.\n\n**Answer:** First, I will explain why this issue matters.\n\n**Why:** The first-person future structure previews the talk clearly."
   ],
   "universalFacts": [
-    "answer pattern for \"Presentation skills\": define → method → result. Structure earns the marks on 6–10 mark questions."
+    "Define audience and objective: A primary-school audience needs simpler examples than a science seminar. The objective should be specific enough to test at the end.",
+    "Structure the message: First, we will look at the problem; next, the causes; finally, one practical response. The audience cannot reread missed information.",
+    "Use slides as support: A slide with a large chart and a short caption keeps attention on the speaker’s explanation. Visuals should clarify, not compete.",
+    "Deliver and respond: If you do not know, say so and explain how you will check. Credible delivery includes honesty about uncertainty."
   ],
   "examples": [
-    "Worked: identify given → pick sub-concept → apply standard form → check units / edges."
+    "**Plan a four-slide waste presentation.** Slide 1: title, objective and a photograph of the problem. Slide 2: two main causes with a simple diagram. Slide 3: one practical response and expected benefit. Slide 4: summary, audience action and invitation for questions. Each slide has one job, and the spoken explanation adds detail.",
+    "**Recover from a forgotten point.** Pause briefly and check the cue card. Use a signpost: “Let me return to the second point.” Summarise the missed point in one clear sentence. Continue without apologising repeatedly. Rehearsal and simple cues reduce disruption without hiding the message."
   ],
   "practiceQuestions": [
-    "state + explain the main idea of \"Presentation skills\" with one example.",
-    "compare \"Presentation skills\" with the related idea from a neighbouring unit.",
-    "solve / apply for \"Presentation skills\" and verify the answer is plausible."
+    "**Question:** Write a measurable objective for a presentation about handwashing.\n\n**Answer:** By the end, listeners should be able to name three key moments when handwashing is necessary.\n\n**Why:** The objective states what the audience will do and can be checked.",
+    "**Question:** Why is reading a full paragraph from a slide ineffective?\n\n**Answer:** It divides attention, hides the presenter’s face and often reduces understanding because listeners cannot listen and read dense text comfortably at once.\n\n**Why:** Slides should support the spoken message, not duplicate it.",
+    "**Question:** Write a signpost that moves from causes to solutions.\n\n**Answer:** Now that we have examined the causes, let us consider two practical solutions.\n\n**Why:** The phrase names the completed section and previews the next.",
+    "**Question:** Change “The first point is…” into a natural spoken signpost for an opening.\n\n**Answer:** First, I will explain why this issue matters.\n\n**Why:** The first-person future structure previews the talk clearly."
   ],
   "keyPoints": [
-    "• Presentation skills"
+    "Each slide has one job, and the spoken explanation adds detail.",
+    "Rehearsal and simple cues reduce disruption without hiding the message.",
+    "A slide supports the speaker; it should not replace the spoken explanation.",
+    "Rehearse for the ear as well as the eye.",
+    "Do not invent an answer when handling a question."
   ],
-  "summary": "Presentation skills (Oral Communication, English, class-12-notes) covers Presentation skills. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "summary": "A presentation organises a spoken message for an audience. Effective presenters combine a clear structure, understandable visual support, deliberate delivery and a response to listeners’ needs.",
   "mcqs": [
     {
-      "question": "A common examiner point on \"Presentation skills\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "question": "What is the best content for a single slide supporting a spoken point?",
       "options": [
-        "True",
-        "False"
+        "A complete 500-word script",
+        "One clear heading, a relevant image or chart and a short label",
+        "Unlabelled decoration only",
+        "Several unrelated paragraphs"
       ],
-      "answer": "True",
-      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+      "answer": "B",
+      "explanation": "The slide provides a visual focus while the presenter explains the detail."
+    },
+    {
+      "question": "What should a presenter do when asked a question they cannot answer?",
+      "options": [
+        "Invent a confident answer",
+        "Say they do not know and explain how they will find out",
+        "Ignore the question",
+        "End the presentation immediately"
+      ],
+      "answer": "B",
+      "explanation": "Honesty and a clear follow-up preserve credibility."
     }
   ],
   "examShortTricks": [
-    "Trick 1: Structure rule: tell them what you'll say, say it, tell them what you said — the three-part frame is the structure mark.",
-    "Trick 2: Delivery trio: eye contact, pace (slow down), pauses — examiners grade delivery as much as content.",
-    "Trick 3: Slides/props rule: one idea per slide, keywords not sentences — reading from slides caps the band."
+    "Define audience and objective: Write one objective sentence.",
+    "Structure the message: Plan the opening.",
+    "Use slides as support: Remove full paragraphs.",
+    "Deliver and respond: Rehearse aloud with a timer."
+  ],
+  "languageStudy": {
+    "kind": "language",
+    "forms": [
+      "presentation plan",
+      "opening hook",
+      "visual support",
+      "vocal delivery",
+      "audience contact",
+      "question handling"
+    ],
+    "overview": "A presentation organises a spoken message for an audience. Effective presenters combine a clear structure, understandable visual support, deliberate delivery and a response to listeners’ needs. Application focus: Plan a four-slide waste presentation. Vocabulary focus: objective.",
+    "dictionary": [
+      {
+        "term": "objective",
+        "meaning": "the result the presenter wants the audience to achieve",
+        "example": "The audience should understand three ways to reduce school waste."
+      },
+      {
+        "term": "hook",
+        "meaning": "an opening that gains attention",
+        "example": "A photograph of a full school bin can introduce a waste presentation."
+      },
+      {
+        "term": "visual aid",
+        "meaning": "a slide, chart, object or image that supports the message",
+        "example": "A simple bar chart can show waste collected on two days."
+      },
+      {
+        "term": "eye contact",
+        "meaning": "looking towards listeners to maintain connection",
+        "example": "Eye contact helps the presenter notice confusion."
+      },
+      {
+        "term": "pause",
+        "meaning": "a deliberate break that gives the audience time to process",
+        "example": "Pause after stating the main recommendation."
+      },
+      {
+        "term": "rehearsal",
+        "meaning": "practice used to improve timing and delivery",
+        "example": "Rehearsal helps the presenter move smoothly between points."
+      }
+    ],
+    "analysis": [
+      {
+        "heading": "Define audience and objective",
+        "explanation": "Decide what listeners already know, what they should understand or do, and how much time is available. This controls content and language level.",
+        "evidence": "A primary-school audience needs simpler examples than a science seminar. The objective should be specific enough to test at the end.",
+        "examples": [
+          "Write one objective sentence.",
+          "List audience needs.",
+          "Select two or three main points."
+        ]
+      },
+      {
+        "heading": "Structure the message",
+        "explanation": "Open with purpose and a hook, preview the main points, develop each point and close with a summary and action. Use signposts so listeners can follow.",
+        "evidence": "First, we will look at the problem; next, the causes; finally, one practical response. The audience cannot reread missed information.",
+        "examples": [
+          "Plan the opening.",
+          "Limit the body to clear points.",
+          "Prepare a concise close."
+        ]
+      },
+      {
+        "heading": "Use slides as support",
+        "explanation": "Slides should show a key idea, image or data rather than reproduce the script. Readable type, contrast and one main point per slide support understanding.",
+        "evidence": "A slide with a large chart and a short caption keeps attention on the speaker’s explanation. Visuals should clarify, not compete.",
+        "examples": [
+          "Remove full paragraphs.",
+          "Label charts and units.",
+          "Check readability from the back of the room."
+        ]
+      },
+      {
+        "heading": "Deliver and respond",
+        "explanation": "Speak at a controlled pace, pause after important points and use eye contact and posture to include listeners. Handle questions by listening, clarifying and answering only what is known.",
+        "evidence": "If you do not know, say so and explain how you will check. Credible delivery includes honesty about uncertainty.",
+        "examples": [
+          "Rehearse aloud with a timer.",
+          "Practise two pauses.",
+          "Prepare a method for difficult questions."
+        ]
+      },
+      {
+        "heading": "Application: Plan a four-slide waste presentation",
+        "explanation": "Each slide has one job, and the spoken explanation adds detail.",
+        "evidence": "Slide 2: two main causes with a simple diagram. Slide 3: one practical response and expected benefit. Slide 4: summary, audience action and invitation for questions.",
+        "examples": [
+          "Slide 1: title, objective and a photograph of the problem."
+        ]
+      },
+      {
+        "heading": "Contrast and precision: Structure the message",
+        "explanation": "Open with purpose and a hook, preview the main points, develop each point and close with a summary and action. Use signposts so listeners can follow. Use “objective” precisely: The audience should understand three ways to reduce school waste.",
+        "evidence": "First, we will look at the problem; next, the causes; finally, one practical response. The audience cannot reread missed information.",
+        "examples": [
+          "Plan the opening.",
+          "Limit the body to clear points.",
+          "Prepare a concise close."
+        ]
+      }
+    ],
+    "workedExamples": [
+      {
+        "title": "Plan a four-slide waste presentation",
+        "steps": [
+          "Slide 1: title, objective and a photograph of the problem.",
+          "Slide 2: two main causes with a simple diagram.",
+          "Slide 3: one practical response and expected benefit.",
+          "Slide 4: summary, audience action and invitation for questions."
+        ],
+        "takeaway": "Each slide has one job, and the spoken explanation adds detail."
+      },
+      {
+        "title": "Recover from a forgotten point",
+        "steps": [
+          "Pause briefly and check the cue card.",
+          "Use a signpost: “Let me return to the second point.”",
+          "Summarise the missed point in one clear sentence.",
+          "Continue without apologising repeatedly."
+        ],
+        "takeaway": "Rehearsal and simple cues reduce disruption without hiding the message."
+      }
+    ],
+    "exercises": {
+      "short-answers": {
+        "id": "short-answers",
+        "title": "Presentation Planning",
+        "description": "Improve objective, structure and audience support.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Apply the model “Plan a four-slide waste presentation” to this starting point: Slide 1: title, objective and a photograph of the problem.",
+            "answer": "Slide 2: two main causes with a simple diagram. Slide 3: one practical response and expected benefit. Slide 4: summary, audience action and invitation for questions. Each slide has one job, and the spoken explanation adds detail.",
+            "explanation": "Each slide has one job, and the spoken explanation adds detail. Follow each step in the model and check the result against the stated purpose.",
+            "marks": 2
+          },
+          {
+            "kind": "written",
+            "question": "Why is reading a full paragraph from a slide ineffective?",
+            "answer": "It divides attention, hides the presenter’s face and often reduces understanding because listeners cannot listen and read dense text comfortably at once.",
+            "explanation": "Slides should support the spoken message, not duplicate it.",
+            "marks": 2
+          }
+        ]
+      },
+      "objective-questions": {
+        "id": "objective-questions",
+        "title": "Delivery and Visuals",
+        "description": "Choose effective presentation practice.",
+        "questions": [
+          {
+            "kind": "mcq",
+            "question": "What is the best content for a single slide supporting a spoken point?",
+            "options": [
+              "A complete 500-word script",
+              "One clear heading, a relevant image or chart and a short label",
+              "Unlabelled decoration only",
+              "Several unrelated paragraphs"
+            ],
+            "answer": "B",
+            "explanation": "The slide provides a visual focus while the presenter explains the detail.",
+            "marks": 1
+          },
+          {
+            "kind": "mcq",
+            "question": "What should a presenter do when asked a question they cannot answer?",
+            "options": [
+              "Invent a confident answer",
+              "Say they do not know and explain how they will find out",
+              "Ignore the question",
+              "End the presentation immediately"
+            ],
+            "answer": "B",
+            "explanation": "Honesty and a clear follow-up preserve credibility.",
+            "marks": 1
+          }
+        ]
+      },
+      "grammar-and-usage": {
+        "id": "grammar-and-usage",
+        "title": "Presentation Language",
+        "description": "Use signposts and transitions appropriate for speaking.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "When analysing define audience and objective, what should you establish first?",
+            "answer": "Decide what listeners already know, what they should understand or do, and how much time is available. This controls content and language level. A primary-school audience needs simpler examples than a science seminar. The objective should be specific enough to test at the end.",
+            "explanation": "The answer identifies the governing idea and the evidence that makes it defensible.",
+            "marks": 2
+          },
+          {
+            "kind": "written",
+            "question": "Change “The first point is…” into a natural spoken signpost for an opening.",
+            "answer": "First, I will explain why this issue matters.",
+            "explanation": "The first-person future structure previews the talk clearly.",
+            "marks": 2
+          }
+        ]
+      },
+      "long-answers": {
+        "id": "long-answers",
+        "title": "Plan and Evaluate",
+        "description": "Plan a presentation and explain delivery choices.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Plan a five-minute presentation on keeping the school clean and explain two delivery techniques.",
+            "answer": "Objective: listeners should understand three practical actions and choose one for their class. Opening: greet, show a short local example and preview the points. Body: explain waste separation, responsibility for shared spaces and regular monitoring, using one simple chart. Close: summarise and ask each class to nominate a monitor. Delivery techniques: pause after each main point and use eye contact rather than reading every word. Rehearse with a timer and prepare for questions about time and responsibility.",
+            "explanation": "The plan includes audience, objective, structure, visual support, action and concrete delivery rehearsal.",
+            "marks": 4
+          },
+          {
+            "kind": "written",
+            "question": "Explain how “Recover from a forgotten point” demonstrates the central method.",
+            "answer": "Pause briefly and check the cue card. Use a signpost: “Let me return to the second point.” Summarise the missed point in one clear sentence. Continue without apologising repeatedly. Rehearsal and simple cues reduce disruption without hiding the message.",
+            "explanation": "A developed answer traces the method through the example and states what the example proves.",
+            "marks": 3
+          }
+        ]
+      }
+    }
+  },
+  "mcs": [
+    {
+      "question": "What is the best content for a single slide supporting a spoken point?",
+      "options": [
+        "A complete 500-word script",
+        "One clear heading, a relevant image or chart and a short label",
+        "Unlabelled decoration only",
+        "Several unrelated paragraphs"
+      ],
+      "answer": "B",
+      "explanation": "The slide provides a visual focus while the presenter explains the detail."
+    },
+    {
+      "question": "What should a presenter do when asked a question they cannot answer?",
+      "options": [
+        "Invent a confident answer",
+        "Say they do not know and explain how they will find out",
+        "Ignore the question",
+        "End the presentation immediately"
+      ],
+      "answer": "B",
+      "explanation": "Honesty and a clear follow-up preserve credibility."
+    }
   ]
 }

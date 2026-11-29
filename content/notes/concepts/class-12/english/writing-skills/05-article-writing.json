@@ -7,56 +7,333 @@
   "source": "generated",
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "notes": [
-    "**Scope.** Article writing — Writing Skills, English (class-12-notes).",
-    "**Tested.** define it · list: article writing · one worked example · one misconception each.",
-    "# Article writing\n\n## 1. About the text and the author (kind: writing)\nReading frame for **Article writing** — what the piece is, verified author facts where the topic names one, and the map of what follows (english-plan.md §3a, block I). Author facts are verified at fill, never remembered. Unit: Writing Skills.",
-    "## 2. Format template and annotated specimen\n\nThe labelled-parts figure is declared below; the full specimen is written at fill (§3c).",
-    "## 3. Figures\n- **G1** — Article writing — annotated format figure with labelled parts (authored SVG — English labels)\n- **G2** — Article writing — curated model or layout reference (curated external — license recorded at fill)",
-    "## 4. Models and vocabulary\nTwo complete model pieces per genre at fill, register table (formal vs informal), and the do-and-avoid table (block §3c).",
-    "## 5. Exam Zone\nNEB format-wise past patterns plus marking notes; existing entrance-exam (CEE) material stays where it is — see the seeded exam fields of this file when present.",
-    "## 6. Summary and self-check\nFormat checklist, one-paragraph essence, self-check tasks.",
-    "```svg Article voice: informed but human\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M200 70 L 440 70\" stroke=\"#374151\" stroke-width=\"2.5\"/><path d=\"M200 70 L 200 130 M440 70 L 440 130\" stroke=\"#374151\" stroke-width=\"2.5\"/><rect x=\"140\" y=\"70\" width=\"120\" height=\"60\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"200\" y=\"105\" fill=\"#1d4ed8\" font-size=\"12\">facts</text><rect x=\"380\" y=\"70\" width=\"120\" height=\"60\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"440\" y=\"105\" fill=\"#a16207\" font-size=\"12\">view</text><text x=\"320\" y=\"180\" fill=\"#6b7280\" font-size=\"12\">news informs; the article also argues</text></g></svg>\n```",
-    "**Articles — anatomy classified**\n\n| Part | Job | Craft |\n|---|---|---|\n| Headline | Hook | Punchy verbs |\n| Lead | Core news | 5W1H |\n| Body | Details in pyramid | Most important first |"
+    "**Purpose.** An article presents a focused topic for general readers through a strong headline, clear lead, developed body and purposeful conclusion. It may inform, explain or argue, but it should remain readable and relevant. Application focus: Plan an article on school waste. Vocabulary focus: lead.",
+    "**Focus the headline and lead.** A headline should be specific and engaging without exaggerating. The lead introduces the issue, context and writer’s angle in the first paragraph. A local example can make a broad issue such as waste management immediate. The reader should know why the article matters now.",
+    "**Develop body paragraphs by point.** Each paragraph should make one claim and support it with explanation, an example or reliable information. Subheadings can help readers navigate a longer article. A paragraph on health may explain the mechanism and give a realistic local example. Evidence should serve the article’s focus, not appear as decoration.",
+    "**Balance viewpoint and tone.** An article can argue a position while acknowledging a serious alternative. Fair presentation strengthens credibility and avoids one-sided exaggeration. “Although a uniform can reduce daily choices, it should be affordable and comfortable” recognises a limit. A strong viewpoint does not require denying complexity.",
+    "**Conclude with significance and action.** The conclusion should answer the question raised by the headline and suggest a realistic next step where appropriate. A proposal for a reading corner can end by requesting a space survey and student feedback. The ending completes the article rather than merely repeating “in conclusion”.",
+    "**Application: Plan an article on school waste.** The plan moves from a local hook to causes, responses, limits and action. Lead: describe lunch waste at one bin without inventing figures. Body 1: separation of recyclable and organic waste. Body 2: student responsibility and maintenance. Counter-view: space and cleaning demands. Conclusion: propose a monitored trial with review.",
+    "**Contrast and precision: Conclude with significance and action.** The conclusion should answer the question raised by the headline and suggest a realistic next step where appropriate. Use “lead” precisely: A brief scene or question can lead into the main issue. A proposal for a reading corner can end by requesting a space survey and student feedback. The ending completes the article rather than merely repeating “in conclusion”.",
+    "**Plan an article on school waste.** Headline: “Small Bins, Big Change: Rethinking School Waste”. Lead: describe lunch waste at one bin without inventing figures. Body 1: separation of recyclable and organic waste. Body 2: student responsibility and maintenance. Counter-view: space and cleaning demands. Conclusion: propose a monitored trial with review. The plan moves from a local hook to causes, responses, limits and action.",
+    "**Improve an overclaimed headline.** Weak: “Plastic Will Destroy the World Tomorrow”. Problem: exaggerated certainty and time scale. Focused: “Reducing Single-Use Plastic in Our Neighbourhood”. Lead: connect the title to specific daily choices and local disposal problems. An article headline should be accurate as well as engaging."
   ],
   "confusion": [
-    "❌ treat \"Article writing\" as one blob → ✅ split into: article writing.",
-    "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
-    "❌ no diagram → ✅ add one labelled figure / structured list."
+    "**Plan an article on school waste:** The plan moves from a local hook to causes, responses, limits and action.",
+    "**Improve an overclaimed headline:** An article headline should be accurate as well as engaging."
   ],
   "bounds": [
-    "Covers only: article writing (within Writing Skills).",
-    "Out of scope here: topics of neighbouring units in English — don't mix them.",
-    "State the limit / condition where a formula or rule stops being valid before applying it."
+    "An article headline must match the actual content and avoid exaggerated certainty.",
+    "Each body paragraph should develop one point with relevant support.",
+    "A counter-view makes an argument more credible when it is genuinely answered."
   ],
   "practice": [
-    "define + example each sub-idea: article writing.",
-    "one worked example for \"Article writing\" — check units / edge cases.",
-    "recall card: definition → formula → limit → one error to avoid."
+    "**Question:** Write a headline and one-sentence lead for an article on students walking to school.\n\n**Answer:** Headline: “The Walk to School: Health, Safety and Community”. Lead: For many students, the journey to school is an overlooked part of daily life, yet safe walking routes can support health, independence and cleaner neighbourhood streets.\n\n**Why:** The title names the central issues and the lead explains their relevance.",
+    "**Question:** Give two body points for an article arguing that a school should offer more sport.\n\n**Answer:** Regular sport improves physical health and concentration; team activities also develop cooperation and school belonging.\n\n**Why:** Each point offers a distinct benefit that can be developed with examples.",
+    "**Question:** Why is “Everyone knows phones are bad” a weak article sentence?\n\n**Answer:** It makes an unsupported generalisation and gives no evidence or precise definition of bad.\n\n**Why:** A developed article needs a specific claim and reasons.",
+    "**Question:** Add a counter-view to “A school should ban all private vehicles at its gate.”\n\n**Answer:** Although a ban would reduce congestion, it may create safety or access problems for students with disabilities, so exceptions and a drop-off plan would be necessary.\n\n**Why:** The counter-view identifies a legitimate practical limit and points towards a more workable policy."
   ],
   "universalFacts": [
-    "answer pattern for \"Article writing\": define → method → result. Structure earns the marks on 6–10 mark questions."
+    "Focus the headline and lead: A local example can make a broad issue such as waste management immediate. The reader should know why the article matters now.",
+    "Develop body paragraphs by point: A paragraph on health may explain the mechanism and give a realistic local example. Evidence should serve the article’s focus, not appear as decoration.",
+    "Balance viewpoint and tone: “Although a uniform can reduce daily choices, it should be affordable and comfortable” recognises a limit. A strong viewpoint does not require denying complexity.",
+    "Conclude with significance and action: A proposal for a reading corner can end by requesting a space survey and student feedback. The ending completes the article rather than merely repeating “in conclusion”."
   ],
   "examples": [
-    "Worked: identify given → pick sub-concept → apply standard form → check units / edges."
+    "**Plan an article on school waste.** Headline: “Small Bins, Big Change: Rethinking School Waste”. Lead: describe lunch waste at one bin without inventing figures. Body 1: separation of recyclable and organic waste. Body 2: student responsibility and maintenance. Counter-view: space and cleaning demands. Conclusion: propose a monitored trial with review. The plan moves from a local hook to causes, responses, limits and action.",
+    "**Improve an overclaimed headline.** Weak: “Plastic Will Destroy the World Tomorrow”. Problem: exaggerated certainty and time scale. Focused: “Reducing Single-Use Plastic in Our Neighbourhood”. Lead: connect the title to specific daily choices and local disposal problems. An article headline should be accurate as well as engaging."
   ],
   "practiceQuestions": [
-    "state + explain the main idea of \"Article writing\" with one example.",
-    "compare \"Article writing\" with the related idea from a neighbouring unit.",
-    "solve / apply for \"Article writing\" and verify the answer is plausible."
+    "**Question:** Write a headline and one-sentence lead for an article on students walking to school.\n\n**Answer:** Headline: “The Walk to School: Health, Safety and Community”. Lead: For many students, the journey to school is an overlooked part of daily life, yet safe walking routes can support health, independence and cleaner neighbourhood streets.\n\n**Why:** The title names the central issues and the lead explains their relevance.",
+    "**Question:** Give two body points for an article arguing that a school should offer more sport.\n\n**Answer:** Regular sport improves physical health and concentration; team activities also develop cooperation and school belonging.\n\n**Why:** Each point offers a distinct benefit that can be developed with examples.",
+    "**Question:** Why is “Everyone knows phones are bad” a weak article sentence?\n\n**Answer:** It makes an unsupported generalisation and gives no evidence or precise definition of bad.\n\n**Why:** A developed article needs a specific claim and reasons.",
+    "**Question:** Add a counter-view to “A school should ban all private vehicles at its gate.”\n\n**Answer:** Although a ban would reduce congestion, it may create safety or access problems for students with disabilities, so exceptions and a drop-off plan would be necessary.\n\n**Why:** The counter-view identifies a legitimate practical limit and points towards a more workable policy."
   ],
   "keyPoints": [
-    "• Article writing"
+    "The plan moves from a local hook to causes, responses, limits and action.",
+    "An article headline should be accurate as well as engaging.",
+    "An article headline must match the actual content and avoid exaggerated certainty.",
+    "Each body paragraph should develop one point with relevant support.",
+    "A counter-view makes an argument more credible when it is genuinely answered."
   ],
-  "summary": "Article writing (Writing Skills, English, class-12-notes) covers Article writing. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "summary": "An article presents a focused topic for general readers through a strong headline, clear lead, developed body and purposeful conclusion. It may inform, explain or argue, but it should remain readable and relevant.",
   "mcqs": [
     {
-      "question": "A common examiner point on \"Article writing\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "question": "Which headline is most suitable for a focused local article?",
       "options": [
-        "True",
-        "False"
+        "Everything",
+        "Things",
+        "Turning Our School Courtyard into a Quiet Garden",
+        "A Very Long Article About Many Topics"
       ],
-      "answer": "True",
-      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+      "answer": "C",
+      "explanation": "It names a specific place and proposal without exaggeration."
+    },
+    {
+      "question": "What usually appears immediately below an article’s headline?",
+      "options": [
+        "The editor’s postal address",
+        "The writer’s byline",
+        "A list of examination rules",
+        "A salutation"
+      ],
+      "answer": "B",
+      "explanation": "The byline identifies the writer and commonly follows the headline."
+    }
+  ],
+  "languageStudy": {
+    "kind": "writing",
+    "forms": [
+      "headline and byline",
+      "lead paragraph",
+      "issue focus",
+      "evidence and examples",
+      "balanced viewpoint",
+      "conclusion and call to action"
+    ],
+    "overview": "An article presents a focused topic for general readers through a strong headline, clear lead, developed body and purposeful conclusion. It may inform, explain or argue, but it should remain readable and relevant. Application focus: Plan an article on school waste. Vocabulary focus: lead.",
+    "dictionary": [
+      {
+        "term": "headline",
+        "meaning": "the title that attracts attention and identifies the topic",
+        "example": "“Why Our School Needs a Quiet Reading Corner” is focused."
+      },
+      {
+        "term": "byline",
+        "meaning": "the writer’s name beneath the headline",
+        "example": "By Asha Shrestha identifies the author."
+      },
+      {
+        "term": "lead",
+        "meaning": "the opening paragraph that introduces the issue and angle",
+        "example": "A brief scene or question can lead into the main issue."
+      },
+      {
+        "term": "angle",
+        "meaning": "the particular perspective the article takes",
+        "example": "The angle may be student wellbeing rather than building design."
+      },
+      {
+        "term": "counter-view",
+        "meaning": "an opposing or limiting perspective",
+        "example": "A reading corner may be useful, but space and supervision must be considered."
+      },
+      {
+        "term": "call to action",
+        "meaning": "a closing request for a practical response",
+        "example": "Students can propose a location and a simple use schedule."
+      }
+    ],
+    "analysis": [
+      {
+        "heading": "Focus the headline and lead",
+        "explanation": "A headline should be specific and engaging without exaggerating. The lead introduces the issue, context and writer’s angle in the first paragraph.",
+        "evidence": "A local example can make a broad issue such as waste management immediate. The reader should know why the article matters now.",
+        "examples": [
+          "Name the central issue.",
+          "Choose a hook that relates to it.",
+          "State the angle early."
+        ]
+      },
+      {
+        "heading": "Develop body paragraphs by point",
+        "explanation": "Each paragraph should make one claim and support it with explanation, an example or reliable information. Subheadings can help readers navigate a longer article.",
+        "evidence": "A paragraph on health may explain the mechanism and give a realistic local example. Evidence should serve the article’s focus, not appear as decoration.",
+        "examples": [
+          "Plan two or three main points.",
+          "Give each point specific support.",
+          "Check every paragraph’s relevance."
+        ]
+      },
+      {
+        "heading": "Balance viewpoint and tone",
+        "explanation": "An article can argue a position while acknowledging a serious alternative. Fair presentation strengthens credibility and avoids one-sided exaggeration.",
+        "evidence": "“Although a uniform can reduce daily choices, it should be affordable and comfortable” recognises a limit. A strong viewpoint does not require denying complexity.",
+        "examples": [
+          "State the strongest opposing point.",
+          "Answer it with reasons.",
+          "Qualify unsupported predictions."
+        ]
+      },
+      {
+        "heading": "Conclude with significance and action",
+        "explanation": "The conclusion should answer the question raised by the headline and suggest a realistic next step where appropriate.",
+        "evidence": "A proposal for a reading corner can end by requesting a space survey and student feedback. The ending completes the article rather than merely repeating “in conclusion”.",
+        "examples": [
+          "Return to the central angle.",
+          "State the main implication.",
+          "Offer a feasible action or final insight."
+        ]
+      },
+      {
+        "heading": "Application: Plan an article on school waste",
+        "explanation": "The plan moves from a local hook to causes, responses, limits and action.",
+        "evidence": "Lead: describe lunch waste at one bin without inventing figures. Body 1: separation of recyclable and organic waste. Body 2: student responsibility and maintenance. Counter-view: space and cleaning demands. Conclusion: propose a monitored trial with review.",
+        "examples": [
+          "Headline: “Small Bins, Big Change: Rethinking School Waste”."
+        ]
+      },
+      {
+        "heading": "Contrast and precision: Conclude with significance and action",
+        "explanation": "The conclusion should answer the question raised by the headline and suggest a realistic next step where appropriate. Use “lead” precisely: A brief scene or question can lead into the main issue.",
+        "evidence": "A proposal for a reading corner can end by requesting a space survey and student feedback. The ending completes the article rather than merely repeating “in conclusion”.",
+        "examples": [
+          "Return to the central angle.",
+          "State the main implication.",
+          "Offer a feasible action or final insight."
+        ]
+      }
+    ],
+    "workedExamples": [
+      {
+        "title": "Plan an article on school waste",
+        "steps": [
+          "Headline: “Small Bins, Big Change: Rethinking School Waste”.",
+          "Lead: describe lunch waste at one bin without inventing figures.",
+          "Body 1: separation of recyclable and organic waste.",
+          "Body 2: student responsibility and maintenance.",
+          "Counter-view: space and cleaning demands.",
+          "Conclusion: propose a monitored trial with review."
+        ],
+        "takeaway": "The plan moves from a local hook to causes, responses, limits and action."
+      },
+      {
+        "title": "Improve an overclaimed headline",
+        "steps": [
+          "Weak: “Plastic Will Destroy the World Tomorrow”.",
+          "Problem: exaggerated certainty and time scale.",
+          "Focused: “Reducing Single-Use Plastic in Our Neighbourhood”.",
+          "Lead: connect the title to specific daily choices and local disposal problems."
+        ],
+        "takeaway": "An article headline should be accurate as well as engaging."
+      }
+    ],
+    "exercises": {
+      "writing-and-composition": {
+        "id": "writing-and-composition",
+        "title": "Article Planning",
+        "description": "Plan a focused headline, lead and body.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Apply the model “Plan an article on school waste” to this starting point: Headline: “Small Bins, Big Change: Rethinking School Waste”.",
+            "answer": "Lead: describe lunch waste at one bin without inventing figures. Body 1: separation of recyclable and organic waste. Body 2: student responsibility and maintenance. Counter-view: space and cleaning demands. Conclusion: propose a monitored trial with review. The plan moves from a local hook to causes, responses, limits and action.",
+            "explanation": "The plan moves from a local hook to causes, responses, limits and action. Follow each step in the model and check the result against the stated purpose.",
+            "marks": 3
+          },
+          {
+            "kind": "written",
+            "question": "Give two body points for an article arguing that a school should offer more sport.",
+            "answer": "Regular sport improves physical health and concentration; team activities also develop cooperation and school belonging.",
+            "explanation": "Each point offers a distinct benefit that can be developed with examples.",
+            "marks": 2
+          }
+        ]
+      },
+      "objective-questions": {
+        "id": "objective-questions",
+        "title": "Article Features",
+        "description": "Identify effective article choices.",
+        "questions": [
+          {
+            "kind": "mcq",
+            "question": "What usually appears immediately below an article’s headline?",
+            "options": [
+              "The editor’s postal address",
+              "The writer’s byline",
+              "A list of examination rules",
+              "A salutation"
+            ],
+            "answer": "B",
+            "explanation": "The byline identifies the writer and commonly follows the headline.",
+            "marks": 1
+          },
+          {
+            "kind": "mcq",
+            "question": "Which headline is most suitable for a focused local article?",
+            "options": [
+              "Everything",
+              "Things",
+              "Turning Our School Courtyard into a Quiet Garden",
+              "A Very Long Article About Many Topics"
+            ],
+            "answer": "C",
+            "explanation": "It names a specific place and proposal without exaggeration.",
+            "marks": 1
+          }
+        ]
+      },
+      "short-answers": {
+        "id": "short-answers",
+        "title": "Article Revision",
+        "description": "Improve focus, support and balance.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "When analysing balance viewpoint and tone, what should you establish first?",
+            "answer": "An article can argue a position while acknowledging a serious alternative. Fair presentation strengthens credibility and avoids one-sided exaggeration. “Although a uniform can reduce daily choices, it should be affordable and comfortable” recognises a limit. A strong viewpoint does not require denying complexity.",
+            "explanation": "The answer identifies the governing idea and the evidence that makes it defensible.",
+            "marks": 2
+          },
+          {
+            "kind": "written",
+            "question": "Add a counter-view to “A school should ban all private vehicles at its gate.”",
+            "answer": "Although a ban would reduce congestion, it may create safety or access problems for students with disabilities, so exceptions and a drop-off plan would be necessary.",
+            "explanation": "The counter-view identifies a legitimate practical limit and points towards a more workable policy.",
+            "marks": 2
+          }
+        ]
+      },
+      "long-answers": {
+        "id": "long-answers",
+        "title": "Write an Article Opening",
+        "description": "Draft an opening and explain its purpose.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Write a 120–150 word opening for an article titled “The Value of a School Library in a Digital Age”.",
+            "answer": "Model: A library can seem old-fashioned when so much information is available on a phone. Yet the value of a school library is not simply that it contains printed books. It offers a quiet place to read, compare sources and ask a trained person for guidance. Digital tools can extend these services, but they work best when students learn to judge reliability and avoid distraction. A well-supported library therefore remains a place where information becomes understanding. The question is not whether books or screens should win, but how a school can use both responsibly.",
+            "explanation": "The opening challenges an assumption, states a focused angle and previews a balanced argument with clear general-reader language.",
+            "marks": 4
+          },
+          {
+            "kind": "written",
+            "question": "Explain how “Improve an overclaimed headline” demonstrates the central method.",
+            "answer": "Weak: “Plastic Will Destroy the World Tomorrow”. Problem: exaggerated certainty and time scale. Focused: “Reducing Single-Use Plastic in Our Neighbourhood”. Lead: connect the title to specific daily choices and local disposal problems. An article headline should be accurate as well as engaging.",
+            "explanation": "A developed answer traces the method through the example and states what the example proves.",
+            "marks": 3
+          }
+        ]
+      }
+    }
+  },
+  "examShortTricks": [
+    "Focus the headline and lead: Name the central issue.",
+    "Develop body paragraphs by point: Plan two or three main points.",
+    "Balance viewpoint and tone: State the strongest opposing point.",
+    "Conclude with significance and action: Return to the central angle."
+  ],
+  "mcs": [
+    {
+      "question": "Which headline is most suitable for a focused local article?",
+      "options": [
+        "Everything",
+        "Things",
+        "Turning Our School Courtyard into a Quiet Garden",
+        "A Very Long Article About Many Topics"
+      ],
+      "answer": "C",
+      "explanation": "It names a specific place and proposal without exaggeration."
+    },
+    {
+      "question": "What usually appears immediately below an article’s headline?",
+      "options": [
+        "The editor’s postal address",
+        "The writer’s byline",
+        "A list of examination rules",
+        "A salutation"
+      ],
+      "answer": "B",
+      "explanation": "The byline identifies the writer and commonly follows the headline."
     }
   ]
 }

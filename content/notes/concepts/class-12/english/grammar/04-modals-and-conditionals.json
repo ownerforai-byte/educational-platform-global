@@ -7,63 +7,330 @@
   "source": "generated",
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "notes": [
-    "**Scope.** Modals and conditionals — Grammar, English (class-12-notes).",
-    "**Tested.** define it · list: modals, conditionals · one worked example · one misconception each.",
-    "# Modals and conditionals\n\n## 1. About the text and the author (kind: grammar)\nReading frame for **Modals and conditionals** — what the piece is, verified author facts where the topic names one, and the map of what follows (english-plan.md §3a, block I). Author facts are verified at fill, never remembered. Unit: Grammar.",
-    "## 2. Rule tables",
-    "## 3. Figures\n- **G1** — Modals and conditionals — rule mind-map or transformation chart (authored SVG — English labels)\n\nOne figure slot minimum; text-heavy grammar keeps this single declared slot.",
-    "## 4. Practice set\n≥ 12 practice items with answers (block §3b) — written in the unit fill pass.",
-    "## 5. Exam Zone\nNEB patterns plus topic MCQs; existing entrance-exam (CEE) material stays where it is — see the seeded exam fields of this file when present.",
-    "## 6. Summary and self-check\nOne-paragraph essence, quotations or rules to remember, self-check items (block VII).",
-    "```svg Conditional ladder: real to impossible\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><g fill=\"#f0fdf4\" stroke=\"#166534\"><rect x=\"120\" y=\"140\" width=\"400\" height=\"26\" rx=\"6\"/><rect x=\"160\" y=\"105\" width=\"320\" height=\"26\" rx=\"6\"/><rect x=\"200\" y=\"70\" width=\"240\" height=\"26\" rx=\"6\"/><rect x=\"240\" y=\"35\" width=\"160\" height=\"26\" rx=\"6\"/></g><g font-size=\"12\" fill=\"#166534\"><text x=\"320\" y=\"158\">zero: always true</text><text x=\"320\" y=\"123\">first: likely future</text><text x=\"320\" y=\"88\">second: unlikely now</text><text x=\"320\" y=\"53\">third: impossible past</text></g></g></svg>\n```",
-    "**Conditionals — the three classified**\n\n| Type | Structure | Meaning |\n|---|---|---|\n| First | If + present, will + V | Real possibility |\n| Second | If + past, would + V | Unreal present |\n| Third | If + past perfect, would have | Impossible past |"
+    "**Purpose.** Modal verbs express meanings such as possibility, permission, obligation and advice. Conditional sentences connect a condition with a consequence, and their verb forms show whether the situation is real, imagined or regretted. Application focus: Choose a conditional for a missed opportunity. Vocabulary focus: modal verb.",
+    "**Choose the modal by meaning.** Modals are not interchangeable. Must can express strong obligation; should gives advice; may expresses possibility or formal permission; could suggests a polite possibility. “You should see a doctor” recommends; “You must see a doctor” makes the action necessary in the speaker’s judgement.",
+    "**Form real conditionals.** Use a present form in the if-clause and a future form in the main clause for a possible future condition. Avoid will in the ordinary if-clause. If the weather improves, we will play outside. The condition is open; it may or may not happen.",
+    "**Form unreal conditionals.** Use past forms for imagined present or future situations and would + base verb for the result. Use had + past participle and would have + past participle for an unreal past. If I were taller, I would reach the shelf. If I had left earlier, I would have caught the bus. The forms mark situations that are not true now or did not happen.",
+    "**Avoid common modal errors.** A modal is followed by a base verb without to, except in expressions such as ought to or have to. Must not means prohibition; do not have to means lack of necessity. She can swim is correct; she can to swim is not. The distinction prevents both form errors and meaning changes.",
+    "**Application: Choose a conditional for a missed opportunity.** Had + past participle marks the unreal past condition. Unreal past condition: If I had revised. Result: I would have passed. The forms imagine a different past event.",
+    "**Contrast and precision: Form real conditionals.** Use a present form in the if-clause and a future form in the main clause for a possible future condition. Avoid will in the ordinary if-clause. Use “modal verb” precisely: You must leave your bag outside the laboratory. If the weather improves, we will play outside. The condition is open; it may or may not happen.",
+    "**Choose a conditional for a missed opportunity.** Situation: I did not revise, so I failed. Unreal past condition: If I had revised. Result: I would have passed. The forms imagine a different past event. Had + past participle marks the unreal past condition.",
+    "**Distinguish necessity from prohibition.** “You must not enter the lab without goggles” forbids entry without goggles. “You do not have to wear a coat today” says a coat is unnecessary. The negative constructions carry different meanings despite both containing obligation language. Choose the negative modal according to whether you mean forbidden or unnecessary."
   ],
   "confusion": [
-    "❌ treat \"Modals\" as one blob → ✅ split into: modals, conditionals.",
-    "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
-    "❌ no diagram → ✅ add one labelled figure / structured list."
+    "**Choose a conditional for a missed opportunity:** Had + past participle marks the unreal past condition.",
+    "**Distinguish necessity from prohibition:** Choose the negative modal according to whether you mean forbidden or unnecessary."
   ],
   "bounds": [
-    "Covers only: modals, conditionals (within Grammar).",
-    "Out of scope here: topics of neighbouring units in English — don't mix them.",
-    "State the limit / condition where a formula or rule stops being valid before applying it."
+    "Use will in the main clause, not the ordinary if-clause, for a possible future condition.",
+    "Formal Type 2 style commonly uses were for all persons: If I were you.",
+    "Do not confuse lack of obligation with prohibition."
   ],
   "practice": [
-    "define + example each sub-idea: modals, conditionals.",
-    "one worked example for \"Modals and conditionals\" — check units / edge cases.",
-    "recall card: definition → formula → limit → one error to avoid."
+    "**Question:** Rewrite “It is necessary that every student wear an identity card” using must.\n\n**Answer:** Every student must wear an identity card.\n\n**Why:** Must followed by the base verb expresses strong obligation.",
+    "**Question:** Explain the difference between “You must not park here” and “You do not have to park here.”\n\n**Answer:** The first prohibits parking; the second says parking is not required.\n\n**Why:** Must not expresses prohibition, while do not have to expresses absence of necessity.",
+    "**Question:** Which modal makes this request most polite: “___ I borrow your notes?” Use may or can and explain.\n\n**Answer:** May I borrow your notes? May is the more formal and polite choice for requesting permission here.\n\n**Why:** The context calls for permission, and may commonly marks formal permission.",
+    "**Question:** Correct “She must goes home early.”\n\n**Answer:** She must go home early.\n\n**Why:** After must, use the base form go without -s or to."
   ],
   "universalFacts": [
-    "answer pattern for \"Modals and conditionals\": define → method → result. Structure earns the marks on 6–10 mark questions."
+    "Choose the modal by meaning: “You should see a doctor” recommends; “You must see a doctor” makes the action necessary in the speaker’s judgement.",
+    "Form real conditionals: If the weather improves, we will play outside. The condition is open; it may or may not happen.",
+    "Form unreal conditionals: If I were taller, I would reach the shelf. If I had left earlier, I would have caught the bus. The forms mark situations that are not true now or did not happen.",
+    "Avoid common modal errors: She can swim is correct; she can to swim is not. The distinction prevents both form errors and meaning changes."
   ],
   "examples": [
-    "Worked: identify given → pick sub-concept → apply standard form → check units / edges."
+    "**Choose a conditional for a missed opportunity.** Situation: I did not revise, so I failed. Unreal past condition: If I had revised. Result: I would have passed. The forms imagine a different past event. Had + past participle marks the unreal past condition.",
+    "**Distinguish necessity from prohibition.** “You must not enter the lab without goggles” forbids entry without goggles. “You do not have to wear a coat today” says a coat is unnecessary. The negative constructions carry different meanings despite both containing obligation language. Choose the negative modal according to whether you mean forbidden or unnecessary."
   ],
   "practiceQuestions": [
-    "state + explain the main idea of \"Modals and conditionals\" with one example.",
-    "compare \"Modals\" with the related idea from a neighbouring unit.",
-    "solve / apply for \"Modals and conditionals\" and verify the answer is plausible."
+    "**Question:** Rewrite “It is necessary that every student wear an identity card” using must.\n\n**Answer:** Every student must wear an identity card.\n\n**Why:** Must followed by the base verb expresses strong obligation.",
+    "**Question:** Explain the difference between “You must not park here” and “You do not have to park here.”\n\n**Answer:** The first prohibits parking; the second says parking is not required.\n\n**Why:** Must not expresses prohibition, while do not have to expresses absence of necessity.",
+    "**Question:** Which modal makes this request most polite: “___ I borrow your notes?” Use may or can and explain.\n\n**Answer:** May I borrow your notes? May is the more formal and polite choice for requesting permission here.\n\n**Why:** The context calls for permission, and may commonly marks formal permission.",
+    "**Question:** Correct “She must goes home early.”\n\n**Answer:** She must go home early.\n\n**Why:** After must, use the base form go without -s or to."
   ],
   "keyPoints": [
-    "• Modals",
-    "• Conditionals"
+    "Had + past participle marks the unreal past condition.",
+    "Choose the negative modal according to whether you mean forbidden or unnecessary.",
+    "Use will in the main clause, not the ordinary if-clause, for a possible future condition.",
+    "Formal Type 2 style commonly uses were for all persons: If I were you.",
+    "Do not confuse lack of obligation with prohibition."
   ],
-  "summary": "Modals and conditionals (Grammar, English, class-12-notes) covers Modals, conditionals. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "summary": "Modal verbs express meanings such as possibility, permission, obligation and advice. Conditional sentences connect a condition with a consequence, and their verb forms show whether the situation is real, imagined or regretted.",
   "mcqs": [
     {
-      "question": "A common examiner point on \"Modals and conditionals\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "question": "Choose the correct sentence.",
       "options": [
-        "True",
-        "False"
+        "If it will rain, we will stay.",
+        "If it rains, we will stay.",
+        "If it rained, we will stayed.",
+        "If it had rained, we will stay."
       ],
-      "answer": "True",
-      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+      "answer": "B",
+      "explanation": "A possible future condition uses present simple in the if-clause and will in the result."
+    },
+    {
+      "question": "Complete the unreal past: “If I had known, I ___ helped.”",
+      "options": [
+        "will",
+        "would",
+        "would have",
+        "had"
+      ],
+      "answer": "C",
+      "explanation": "The unreal past result takes would have + past participle."
     }
   ],
   "examShortTricks": [
-    "Trick 1: Modal meanings map: can (ability), may (permission/possibility), must (obligation/strong deduction), should (advice), needn't (absence of obligation) — match meaning to modal.",
-    "Trick 2: Conditional ladder: Type 1 (if + present, will), Type 2 (if + past, would), Type 3 (if + had V3, would have V3) — identify real vs unreal first.",
-    "Trick 3: Type 2 'were' for all persons ('if I were you') — the subjunctive is the classic 1-mark trap.",
-    "Trick 4: Mixed conditionals exist: 'If I had studied, I would be a doctor now' (past condition, present result) — quote for the top band."
+    "Choose the modal by meaning: Identify the speaker’s intended force.",
+    "Form real conditionals: Find the condition and result.",
+    "Form unreal conditionals: Decide which time is imagined.",
+    "Avoid common modal errors: Check the verb after the modal."
+  ],
+  "languageStudy": {
+    "kind": "grammar",
+    "forms": [
+      "modal meanings",
+      "permission and obligation",
+      "advice and prohibition",
+      "real conditionals",
+      "unreal conditionals",
+      "mixed time reference"
+    ],
+    "overview": "Modal verbs express meanings such as possibility, permission, obligation and advice. Conditional sentences connect a condition with a consequence, and their verb forms show whether the situation is real, imagined or regretted. Application focus: Choose a conditional for a missed opportunity. Vocabulary focus: modal verb.",
+    "dictionary": [
+      {
+        "term": "modal verb",
+        "meaning": "an auxiliary such as can, may, must or should that adds meaning to a main verb",
+        "example": "You must leave your bag outside the laboratory."
+      },
+      {
+        "term": "permission",
+        "meaning": "the meaning of allowing someone to act",
+        "example": "May I open the window? asks for permission politely."
+      },
+      {
+        "term": "obligation",
+        "meaning": "the meaning of a necessary action",
+        "example": "All visitors must sign the register."
+      },
+      {
+        "term": "prohibition",
+        "meaning": "the meaning of forbidding an action",
+        "example": "You must not smoke here."
+      },
+      {
+        "term": "conditional clause",
+        "meaning": "a clause that states the condition, often beginning with if",
+        "example": "If it rains, the match will be postponed."
+      },
+      {
+        "term": "consequence",
+        "meaning": "the result linked to the condition",
+        "example": "The match will be postponed is the consequence."
+      }
+    ],
+    "analysis": [
+      {
+        "heading": "Choose the modal by meaning",
+        "explanation": "Modals are not interchangeable. Must can express strong obligation; should gives advice; may expresses possibility or formal permission; could suggests a polite possibility.",
+        "evidence": "“You should see a doctor” recommends; “You must see a doctor” makes the action necessary in the speaker’s judgement.",
+        "examples": [
+          "Identify the speaker’s intended force.",
+          "Check whether the modal expresses permission or possibility.",
+          "Keep the modal’s negative meaning precise."
+        ]
+      },
+      {
+        "heading": "Form real conditionals",
+        "explanation": "Use a present form in the if-clause and a future form in the main clause for a possible future condition. Avoid will in the ordinary if-clause.",
+        "evidence": "If the weather improves, we will play outside. The condition is open; it may or may not happen.",
+        "examples": [
+          "Find the condition and result.",
+          "Use present + future.",
+          "Do not use will as a prediction inside the if-clause."
+        ]
+      },
+      {
+        "heading": "Form unreal conditionals",
+        "explanation": "Use past forms for imagined present or future situations and would + base verb for the result. Use had + past participle and would have + past participle for an unreal past.",
+        "evidence": "If I were taller, I would reach the shelf. If I had left earlier, I would have caught the bus. The forms mark situations that are not true now or did not happen.",
+        "examples": [
+          "Decide which time is imagined.",
+          "Use past or past perfect in the condition.",
+          "Match the result form."
+        ]
+      },
+      {
+        "heading": "Avoid common modal errors",
+        "explanation": "A modal is followed by a base verb without to, except in expressions such as ought to or have to. Must not means prohibition; do not have to means lack of necessity.",
+        "evidence": "She can swim is correct; she can to swim is not. The distinction prevents both form errors and meaning changes.",
+        "examples": [
+          "Check the verb after the modal.",
+          "Distinguish must not from need not.",
+          "Use were for formal unreal conditions with all persons."
+        ]
+      },
+      {
+        "heading": "Application: Choose a conditional for a missed opportunity",
+        "explanation": "Had + past participle marks the unreal past condition.",
+        "evidence": "Unreal past condition: If I had revised. Result: I would have passed. The forms imagine a different past event.",
+        "examples": [
+          "Situation: I did not revise, so I failed."
+        ]
+      },
+      {
+        "heading": "Contrast and precision: Form real conditionals",
+        "explanation": "Use a present form in the if-clause and a future form in the main clause for a possible future condition. Avoid will in the ordinary if-clause. Use “modal verb” precisely: You must leave your bag outside the laboratory.",
+        "evidence": "If the weather improves, we will play outside. The condition is open; it may or may not happen.",
+        "examples": [
+          "Find the condition and result.",
+          "Use present + future.",
+          "Do not use will as a prediction inside the if-clause."
+        ]
+      }
+    ],
+    "workedExamples": [
+      {
+        "title": "Choose a conditional for a missed opportunity",
+        "steps": [
+          "Situation: I did not revise, so I failed.",
+          "Unreal past condition: If I had revised.",
+          "Result: I would have passed.",
+          "The forms imagine a different past event."
+        ],
+        "takeaway": "Had + past participle marks the unreal past condition."
+      },
+      {
+        "title": "Distinguish necessity from prohibition",
+        "steps": [
+          "“You must not enter the lab without goggles” forbids entry without goggles.",
+          "“You do not have to wear a coat today” says a coat is unnecessary.",
+          "The negative constructions carry different meanings despite both containing obligation language."
+        ],
+        "takeaway": "Choose the negative modal according to whether you mean forbidden or unnecessary."
+      }
+    ],
+    "exercises": {
+      "grammar-and-usage": {
+        "id": "grammar-and-usage",
+        "title": "Modal Meaning",
+        "description": "Select modals that express the intended relationship.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Apply the model “Choose a conditional for a missed opportunity” to this starting point: Situation: I did not revise, so I failed.",
+            "answer": "Unreal past condition: If I had revised. Result: I would have passed. The forms imagine a different past event. Had + past participle marks the unreal past condition.",
+            "explanation": "Had + past participle marks the unreal past condition. Follow each step in the model and check the result against the stated purpose.",
+            "marks": 2
+          },
+          {
+            "kind": "written",
+            "question": "Explain the difference between “You must not park here” and “You do not have to park here.”",
+            "answer": "The first prohibits parking; the second says parking is not required.",
+            "explanation": "Must not expresses prohibition, while do not have to expresses absence of necessity.",
+            "marks": 2
+          }
+        ]
+      },
+      "objective-questions": {
+        "id": "objective-questions",
+        "title": "Conditional Forms",
+        "description": "Choose the form that matches reality and time.",
+        "questions": [
+          {
+            "kind": "mcq",
+            "question": "Choose the correct sentence.",
+            "options": [
+              "If it will rain, we will stay.",
+              "If it rains, we will stay.",
+              "If it rained, we will stayed.",
+              "If it had rained, we will stay."
+            ],
+            "answer": "B",
+            "explanation": "A possible future condition uses present simple in the if-clause and will in the result.",
+            "marks": 1
+          },
+          {
+            "kind": "mcq",
+            "question": "Complete the unreal past: “If I had known, I ___ helped.”",
+            "options": [
+              "will",
+              "would",
+              "would have",
+              "had"
+            ],
+            "answer": "C",
+            "explanation": "The unreal past result takes would have + past participle.",
+            "marks": 1
+          }
+        ]
+      },
+      "short-answers": {
+        "id": "short-answers",
+        "title": "Meaning and Form",
+        "description": "Explain subtle differences in modality.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "When analysing choose the modal by meaning, what should you establish first?",
+            "answer": "Modals are not interchangeable. Must can express strong obligation; should gives advice; may expresses possibility or formal permission; could suggests a polite possibility. “You should see a doctor” recommends; “You must see a doctor” makes the action necessary in the speaker’s judgement.",
+            "explanation": "The answer identifies the governing idea and the evidence that makes it defensible.",
+            "marks": 2
+          },
+          {
+            "kind": "written",
+            "question": "Correct “She must goes home early.”",
+            "answer": "She must go home early.",
+            "explanation": "After must, use the base form go without -s or to.",
+            "marks": 2
+          }
+        ]
+      },
+      "long-answers": {
+        "id": "long-answers",
+        "title": "Conditional Logic",
+        "description": "Explain how conditional forms change the claim.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Compare “If she studies regularly, she will improve” with “If she studied regularly, she would improve.”",
+            "answer": "The first presents regular study as a realistic future condition and predicts improvement if it occurs. The second imagines regular study as contrary to the present situation and presents improvement as an imagined result. Changing the verb forms changes both time reference and the speaker’s view of likelihood.",
+            "explanation": "The response distinguishes an open condition from an unreal or less likely one.",
+            "marks": 4
+          },
+          {
+            "kind": "written",
+            "question": "Explain how “Distinguish necessity from prohibition” demonstrates the central method.",
+            "answer": "“You must not enter the lab without goggles” forbids entry without goggles. “You do not have to wear a coat today” says a coat is unnecessary. The negative constructions carry different meanings despite both containing obligation language. Choose the negative modal according to whether you mean forbidden or unnecessary.",
+            "explanation": "A developed answer traces the method through the example and states what the example proves.",
+            "marks": 3
+          }
+        ]
+      }
+    }
+  },
+  "mcs": [
+    {
+      "question": "Choose the correct sentence.",
+      "options": [
+        "If it will rain, we will stay.",
+        "If it rains, we will stay.",
+        "If it rained, we will stayed.",
+        "If it had rained, we will stay."
+      ],
+      "answer": "B",
+      "explanation": "A possible future condition uses present simple in the if-clause and will in the result."
+    },
+    {
+      "question": "Complete the unreal past: “If I had known, I ___ helped.”",
+      "options": [
+        "will",
+        "would",
+        "would have",
+        "had"
+      ],
+      "answer": "C",
+      "explanation": "The unreal past result takes would have + past participle."
+    }
   ]
 }

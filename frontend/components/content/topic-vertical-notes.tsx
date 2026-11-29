@@ -51,6 +51,8 @@ import { noteMatchQuality, noteMatchesTopic, pickCanonicalNoteEntry } from "@/li
 import { resolveUnitSlug } from "@/lib/syllabus-notes-manifest";
 import { revealTopicNote } from "@/lib/content/note-reveal";
 import { ActivityJourney } from "@/components/lab/activity-journey";
+import type { LanguageStudy } from "@/lib/content/schema/language-study";
+import { LanguageStudyView } from "@/features/syllabus/components/language-study-view";
 
 const SchematicDiagramLazy = dynamic(
   () => import("@/components/lab/schematic-diagram").then((m) => m.SchematicDiagram),
@@ -91,6 +93,7 @@ export interface RichTopicConcept {
   motionGraphics?: string;
   formulaSpecs?: unknown[];
   blocks?: unknown[];
+  languageStudy?: LanguageStudy;
   /** Authored concept map (centralConcept + branches) — optional. */
   mindmap?: {
     centralConcept?: string;
@@ -941,6 +944,14 @@ export function TopicVerticalNotes({
           topicTitle={topicTitle}
           data={docData}
         />
+
+        {activeData?.languageStudy && (
+          <LanguageStudyView
+            study={activeData.languageStudy}
+            language={subjectSlug === "nepali" ? "nepali" : "english"}
+            exercisesHref={`/${classSlug}/${subjectSlug}/chapters/${unitId}/topics/${topicSlug}/exercises`}
+          />
+        )}
 
         <VisualWorkspace
           notebook

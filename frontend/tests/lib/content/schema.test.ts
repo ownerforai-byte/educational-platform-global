@@ -4,6 +4,7 @@ import {
   ComputeBlockSchema,
   ConceptNoteSchema,
   FormulaSchema,
+  LanguageStudySchema,
   WidgetBlockSchema,
   computeBlock,
   defineNote,
@@ -50,6 +51,47 @@ describe("ConceptNoteSchema", () => {
     const res = ConceptNoteSchema.safeParse(note);
     if (!res.success) console.error(res.error.issues.slice(0, 3));
     expect(res.success).toBe(true);
+  });
+});
+
+describe("LanguageStudySchema", () => {
+  const study = {
+    kind: "literature",
+    forms: ["poem"],
+    overview: "A poem uses compact language to create meaning.",
+    dictionary: [{ term: "imagery", meaning: "Words that appeal to the senses." }],
+    analysis: [{ heading: "Speaker", explanation: "The voice that speaks in the poem." }],
+    workedExamples: [{ title: "Find the contrast", steps: ["Name the two opposing images."], takeaway: "Contrast can reveal a theme." }],
+    exercises: {
+      comprehension: {
+        id: "comprehension",
+        title: "Comprehension",
+        questions: [
+          { kind: "mcq", question: "What is imagery?", options: ["Sensory language", "A rhyme scheme"], answer: "A", explanation: "Imagery appeals to the senses." },
+        ],
+      },
+    },
+  };
+
+  it("accepts structured literature and answer-keyed exercises", () => {
+    expect(LanguageStudySchema.safeParse(study).success).toBe(true);
+    expect(ConceptNoteSchema.safeParse({ ...base, languageStudy: study }).success).toBe(true);
+  });
+
+  it("rejects an MCQ answer outside its options", () => {
+    const invalid = structuredClone(study);
+    invalid.exercises.comprehension.questions[0].answer = "C";
+    expect(LanguageStudySchema.safeParse(invalid).success).toBe(false);
+  });
+
+  it("limits the number of exercise sets", () => {
+    const exercises = Object.fromEntries(
+      Array.from({ length: 21 }, (_, index) => [
+        `set-${index}`,
+        { id: `set-${index}`, title: "Practice", questions: [{ kind: "written", question: "Explain.", answer: "Answer." }] },
+      ]),
+    );
+    expect(LanguageStudySchema.safeParse({ ...study, exercises }).success).toBe(false);
   });
 });
 

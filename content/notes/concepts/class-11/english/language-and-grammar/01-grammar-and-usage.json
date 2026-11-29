@@ -7,70 +7,328 @@
   "source": "generated",
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "notes": [
-    "### 1. Grammar and usage",
-    "Grammar is the set of patterns a sentence must follow: agreement, tense, and word order. Usage is the choice among grammatically possible forms that fit the audience and the purpose.",
-    "### 2. Agreement and tense",
-    "A verb agrees with its subject in number: \"The list of names is long,\" because the subject is list, not names. Keep one time frame in a narrative unless you signal a shift.",
-    "### 3. Articles and fixed pairs",
-    "Use a or an for a new countable noun and the when both writer and reader can identify it. Many prepositions are fixed pairs: interested in, depend on, consist of. Learn the pair, not the preposition alone.",
-    "### 4. Sentence boundaries",
-    "A fragment lacks a finite verb or a subject. A comma splice joins two independent clauses with only a comma. Repair it with a full stop, a semicolon, or a conjunction such as and, but, or because.",
-    "### 5. Formal and informal choice",
-    "A lot of is normal in speech. In a school essay, many or a large number of is the safer choice. Contractions such as don't and it's fit dialogue and informal letters, and are usually avoided in a formal report.",
-    "# Grammar and Usage\n\n## 1. About the text and the author (kind: grammar)\nReading frame for **Grammar and Usage** — what the piece is, verified author facts where the topic names one, and the map of what follows (english-plan.md §3a, block I). Author facts are verified at fill, never remembered. Unit: Grammar & Vocabulary (integrated across Section I units).",
-    "## 2. Rule tables",
-    "## 3. Figures\n- **G1** — Grammar and Usage — rule mind-map or transformation chart (authored SVG — English labels)\n\nOne figure slot minimum; text-heavy grammar keeps this single declared slot.",
-    "## 4. Practice set\n≥ 12 practice items with answers (block §3b) — written in the unit fill pass.",
-    "## 5. Exam Zone\nNEB patterns plus topic MCQs; existing entrance-exam (CEE) material stays where it is — see the seeded exam fields of this file when present.",
-    "## 6. Summary and self-check\nOne-paragraph essence, quotations or rules to remember, self-check items (block VII).",
-    "```svg Sentence tree: word to clause to sentence\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M320 40 L 200 90 M320 40 L 440 90\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M200 90 L 140 140 M200 90 L 260 140 M440 90 L 380 140 M440 90 L 500 140\" stroke=\"#9ca3af\" stroke-width=\"2\"/><text x=\"320\" y=\"35\" fill=\"#1d4ed8\" font-size=\"12\">sentence</text><text x=\"200\" y=\"85\" fill=\"#a16207\" font-size=\"12\">subject side</text><text x=\"440\" y=\"85\" fill=\"#166534\" font-size=\"12\">predicate side</text><g font-size=\"11\" fill=\"#374151\"><text x=\"140\" y=\"155\">noun</text><text x=\"260\" y=\"155\">verb</text><text x=\"380\" y=\"155\">object</text><text x=\"500\" y=\"155\">modifier</text></g></g></svg>\n```",
-    "**Grammar accuracy — error classes classified**\n\n| Error class | Example | Correction |\n|---|---|---|\n| Agreement | He go daily | He goes daily |\n| Tense | I have seen him yesterday | I saw him yesterday |\n| Preposition | Married with | Married to |\n| Article | He is university student | a university student |"
+    "**Purpose.** Grammar is the system that makes relationships between words clear. Accurate usage depends on identifying the sentence’s structure, time reference and meaning before choosing a form. Application focus: Correct agreement with an intervening phrase. Vocabulary focus: subject.",
+    "**Identify word classes by function.** The same word may change class with its ending or position. A noun names, a verb expresses action or state, an adjective modifies a noun and an adverb often modifies a verb. In “Her quick reply ended the discussion”, quick is an adjective; in “She replied quickly”, quickly is an adverb.",
+    "**Make the subject control the verb.** Ignore phrases such as “of the students” when finding the head noun. Indefinite pronouns such as each and everyone are singular. The list of names is long, not are long, because list is the subject.",
+    "**Choose tense from time and aspect.** Time answers when; aspect answers how the action is viewed, as complete, continuing or connected to the present. Signal words help but meaning decides. “I have lived here since 2020” connects a past beginning with present residence; “I lived there in 2020” describes a finished past period.",
+    "**Use dependent words accurately.** Prepositions, articles and verb patterns carry meaning. Learn them in complete expressions and test whether the phrase sounds natural in a new sentence. “Depend on”, “interested in” and “avoid swimming” are patterns; replacing them word for word often produces errors.",
+    "**Application: Correct agreement with an intervening phrase.** A verb agrees with its subject, not the nearest noun. Find the subject: quality, not mangoes. Change are to is: “The quality of these mangoes is poor.”",
+    "**Contrast and precision: Make the subject control the verb.** Ignore phrases such as “of the students” when finding the head noun. Indefinite pronouns such as each and everyone are singular. Use “subject” precisely: In “The students opened the door”, students is the subject. The list of names is long, not are long, because list is the subject.",
+    "**Correct agreement with an intervening phrase.** Sentence: “The quality of these mangoes are poor.” Find the subject: quality, not mangoes. Change are to is: “The quality of these mangoes is poor.” A verb agrees with its subject, not the nearest noun.",
+    "**Choose the present perfect.** Sentence: “I saw him yesterday.” Ask: is there a present link? No, so simple past is suitable. Sentence: “I have known him since childhood.” The state began in the past and continues now. Use has/have + past participle for the second sentence and a past form for the first. The same real event can need different tense forms when its time relation changes."
   ],
   "confusion": [
-    "❌ treat \"Grammar\" as one blob → ✅ split into: grammar, usage.",
-    "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
-    "❌ no diagram → ✅ add one labelled figure / structured list."
+    "**Correct agreement with an intervening phrase:** A verb agrees with its subject, not the nearest noun.",
+    "**Choose the present perfect:** The same real event can need different tense forms when its time relation changes."
   ],
   "bounds": [
-    "Covers only: grammar, usage (within Language and Grammar).",
-    "Out of scope here: topics of neighbouring units in English — don't mix them.",
-    "State the limit / condition where a formula or rule stops being valid before applying it."
+    "First identify the sentence pattern; then choose agreement, tense or dependent words.",
+    "A signal word is useful evidence, but it does not replace reading the whole sentence.",
+    "Usage changes across contexts; exam answers should follow the stated formal standard."
   ],
   "practice": [
-    "define + example each sub-idea: grammar, usage.",
-    "one worked example for \"Grammar and Usage\" — check units / edge cases.",
-    "recall card: definition → formula → limit → one error to avoid."
+    "**Question:** Identify the word classes in “The careful driver stopped suddenly.”\n\n**Answer:** Careful is an adjective modifying driver; driver is a noun; stopped is a verb; suddenly is an adverb modifying stopped.\n\n**Why:** Each word is classified by its function in the sentence.",
+    "**Question:** Correct: “Each of the players have received a medal.”\n\n**Answer:** Each of the players has received a medal.\n\n**Why:** Each is singular, so the verb must be has; the plural phrase does not control agreement.",
+    "**Question:** Correct “He is interested of learning English” and name the pattern.\n\n**Answer:** He is interested in learning English. Interested takes the preposition in, and in can introduce a gerund.\n\n**Why:** The error concerns a dependent preposition, not the meaning of interested.",
+    "**Question:** Why is “I have seen him last Monday” incorrect?\n\n**Answer:** A finished time expression such as last Monday normally takes the simple past: I saw him last Monday.\n\n**Why:** The present perfect connects with an unfinished period or present result, not a completed past date."
   ],
   "universalFacts": [
-    "answer pattern for \"Grammar and Usage\": define → method → result. Structure earns the marks on 6–10 mark questions."
+    "Identify word classes by function: In “Her quick reply ended the discussion”, quick is an adjective; in “She replied quickly”, quickly is an adverb.",
+    "Make the subject control the verb: The list of names is long, not are long, because list is the subject.",
+    "Choose tense from time and aspect: “I have lived here since 2020” connects a past beginning with present residence; “I lived there in 2020” describes a finished past period.",
+    "Use dependent words accurately: “Depend on”, “interested in” and “avoid swimming” are patterns; replacing them word for word often produces errors."
   ],
   "examples": [
-    "Worked: identify given → pick sub-concept → apply standard form → check units / edges."
+    "**Correct agreement with an intervening phrase.** Sentence: “The quality of these mangoes are poor.” Find the subject: quality, not mangoes. Change are to is: “The quality of these mangoes is poor.” A verb agrees with its subject, not the nearest noun.",
+    "**Choose the present perfect.** Sentence: “I saw him yesterday.” Ask: is there a present link? No, so simple past is suitable. Sentence: “I have known him since childhood.” The state began in the past and continues now. Use has/have + past participle for the second sentence and a past form for the first. The same real event can need different tense forms when its time relation changes."
   ],
   "practiceQuestions": [
-    "state + explain the main idea of \"Grammar and Usage\" with one example.",
-    "compare \"Grammar\" with the related idea from a neighbouring unit.",
-    "solve / apply for \"Grammar and Usage\" and verify the answer is plausible."
+    "**Question:** Identify the word classes in “The careful driver stopped suddenly.”\n\n**Answer:** Careful is an adjective modifying driver; driver is a noun; stopped is a verb; suddenly is an adverb modifying stopped.\n\n**Why:** Each word is classified by its function in the sentence.",
+    "**Question:** Correct: “Each of the players have received a medal.”\n\n**Answer:** Each of the players has received a medal.\n\n**Why:** Each is singular, so the verb must be has; the plural phrase does not control agreement.",
+    "**Question:** Correct “He is interested of learning English” and name the pattern.\n\n**Answer:** He is interested in learning English. Interested takes the preposition in, and in can introduce a gerund.\n\n**Why:** The error concerns a dependent preposition, not the meaning of interested.",
+    "**Question:** Why is “I have seen him last Monday” incorrect?\n\n**Answer:** A finished time expression such as last Monday normally takes the simple past: I saw him last Monday.\n\n**Why:** The present perfect connects with an unfinished period or present result, not a completed past date."
   ],
   "keyPoints": [
-    "• Grammar",
-    "• Usage"
+    "A verb agrees with its subject, not the nearest noun.",
+    "The same real event can need different tense forms when its time relation changes.",
+    "First identify the sentence pattern; then choose agreement, tense or dependent words.",
+    "A signal word is useful evidence, but it does not replace reading the whole sentence.",
+    "Usage changes across contexts; exam answers should follow the stated formal standard."
   ],
-  "summary": "Grammar and Usage (Language and Grammar, English, class-11-notes) covers Grammar, Usage. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "summary": "Grammar is the system that makes relationships between words clear. Accurate usage depends on identifying the sentence’s structure, time reference and meaning before choosing a form.",
   "mcqs": [
     {
-      "question": "A common examiner point on \"Grammar and Usage\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "question": "Choose the correct sentence.",
       "options": [
-        "True",
-        "False"
+        "The box of tools are heavy.",
+        "The box of tools is heavy.",
+        "The box of tools were heavy.",
+        "The box of tools has heavy."
       ],
-      "answer": "True",
-      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+      "answer": "B",
+      "explanation": "The head noun box is singular and needs the linking verb is."
+    },
+    {
+      "question": "Which form completes “She ___ in Kathmandu since 2020”?",
+      "options": [
+        "lives",
+        "lived",
+        "has lived",
+        "is living"
+      ],
+      "answer": "C",
+      "explanation": "Since 2020 begins in the past and the residence continues, so the present perfect is appropriate."
     }
   ],
   "examShortTricks": [
-    "Trick 1: Error-spotting ladder: subject–verb agreement → tense consistency → article use → preposition → word form — check in this fixed order and you stop missing items.",
-    "Trick 2: Agreement traps: collective nouns (singular in AmE), 'each/every/either' take singular; 'a number of' plural, 'the number of' singular — memorise the four traps.",
-    "Trick 3: For transformation questions, identify the STRUCTURE being tested (too...to → so...that; as soon as → no sooner...than) — transformations are pattern swaps, not rewrites."
+    "Identify word classes by function: Find the word’s job in the phrase.",
+    "Make the subject control the verb: Underline the head noun.",
+    "Choose tense from time and aspect: Locate the time expression.",
+    "Use dependent words accurately: Record the whole pattern."
+  ],
+  "languageStudy": {
+    "kind": "grammar",
+    "forms": [
+      "word classes",
+      "subject–verb agreement",
+      "tense selection",
+      "prepositions and articles",
+      "sentence correction"
+    ],
+    "overview": "Grammar is the system that makes relationships between words clear. Accurate usage depends on identifying the sentence’s structure, time reference and meaning before choosing a form. Application focus: Correct agreement with an intervening phrase. Vocabulary focus: subject.",
+    "dictionary": [
+      {
+        "term": "subject",
+        "meaning": "the person or thing a clause is about",
+        "example": "In “The students opened the door”, students is the subject."
+      },
+      {
+        "term": "verb",
+        "meaning": "a word that expresses an action or state",
+        "example": "In “Maya knows the answer”, knows is the verb."
+      },
+      {
+        "term": "object",
+        "meaning": "a noun phrase that receives the action of a transitive verb",
+        "example": "In “The teacher explained the rule”, the rule is the object."
+      },
+      {
+        "term": "agreement",
+        "meaning": "matching a verb with the number and person of its subject",
+        "example": "Each student has a book, but all students have books."
+      },
+      {
+        "term": "tense",
+        "meaning": "the verb form that locates an action or state in time",
+        "example": "She writes every day; she wrote yesterday."
+      },
+      {
+        "term": "collocation",
+        "meaning": "a group of words that naturally occur together",
+        "example": "We say “make a decision”, not usually “do a decision”."
+      }
+    ],
+    "analysis": [
+      {
+        "heading": "Identify word classes by function",
+        "explanation": "The same word may change class with its ending or position. A noun names, a verb expresses action or state, an adjective modifies a noun and an adverb often modifies a verb.",
+        "evidence": "In “Her quick reply ended the discussion”, quick is an adjective; in “She replied quickly”, quickly is an adverb.",
+        "examples": [
+          "Find the word’s job in the phrase.",
+          "Test what it modifies.",
+          "Do not rely only on a dictionary label."
+        ]
+      },
+      {
+        "heading": "Make the subject control the verb",
+        "explanation": "Ignore phrases such as “of the students” when finding the head noun. Indefinite pronouns such as each and everyone are singular.",
+        "evidence": "The list of names is long, not are long, because list is the subject.",
+        "examples": [
+          "Underline the head noun.",
+          "Match the verb to that noun.",
+          "Check intervening singular or plural phrases."
+        ]
+      },
+      {
+        "heading": "Choose tense from time and aspect",
+        "explanation": "Time answers when; aspect answers how the action is viewed, as complete, continuing or connected to the present. Signal words help but meaning decides.",
+        "evidence": "“I have lived here since 2020” connects a past beginning with present residence; “I lived there in 2020” describes a finished past period.",
+        "examples": [
+          "Locate the time expression.",
+          "Decide whether the period is complete.",
+          "Check whether a past event has a present result."
+        ]
+      },
+      {
+        "heading": "Use dependent words accurately",
+        "explanation": "Prepositions, articles and verb patterns carry meaning. Learn them in complete expressions and test whether the phrase sounds natural in a new sentence.",
+        "evidence": "“Depend on”, “interested in” and “avoid swimming” are patterns; replacing them word for word often produces errors.",
+        "examples": [
+          "Record the whole pattern.",
+          "Compare formal and informal use.",
+          "Check whether an article is needed for a specific or general reference."
+        ]
+      },
+      {
+        "heading": "Application: Correct agreement with an intervening phrase",
+        "explanation": "A verb agrees with its subject, not the nearest noun.",
+        "evidence": "Find the subject: quality, not mangoes. Change are to is: “The quality of these mangoes is poor.”",
+        "examples": [
+          "Sentence: “The quality of these mangoes are poor.”"
+        ]
+      },
+      {
+        "heading": "Contrast and precision: Make the subject control the verb",
+        "explanation": "Ignore phrases such as “of the students” when finding the head noun. Indefinite pronouns such as each and everyone are singular. Use “subject” precisely: In “The students opened the door”, students is the subject.",
+        "evidence": "The list of names is long, not are long, because list is the subject.",
+        "examples": [
+          "Underline the head noun.",
+          "Match the verb to that noun.",
+          "Check intervening singular or plural phrases."
+        ]
+      }
+    ],
+    "workedExamples": [
+      {
+        "title": "Correct agreement with an intervening phrase",
+        "steps": [
+          "Sentence: “The quality of these mangoes are poor.”",
+          "Find the subject: quality, not mangoes.",
+          "Change are to is: “The quality of these mangoes is poor.”"
+        ],
+        "takeaway": "A verb agrees with its subject, not the nearest noun."
+      },
+      {
+        "title": "Choose the present perfect",
+        "steps": [
+          "Sentence: “I saw him yesterday.” Ask: is there a present link? No, so simple past is suitable.",
+          "Sentence: “I have known him since childhood.” The state began in the past and continues now.",
+          "Use has/have + past participle for the second sentence and a past form for the first."
+        ],
+        "takeaway": "The same real event can need different tense forms when its time relation changes."
+      }
+    ],
+    "exercises": {
+      "grammar-and-usage": {
+        "id": "grammar-and-usage",
+        "title": "Word Class and Agreement",
+        "description": "Apply structure before choosing a form.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Apply the model “Correct agreement with an intervening phrase” to this starting point: Sentence: “The quality of these mangoes are poor.”",
+            "answer": "Find the subject: quality, not mangoes. Change are to is: “The quality of these mangoes is poor.” A verb agrees with its subject, not the nearest noun.",
+            "explanation": "A verb agrees with its subject, not the nearest noun. Follow each step in the model and check the result against the stated purpose.",
+            "marks": 3
+          },
+          {
+            "kind": "written",
+            "question": "Correct: “Each of the players have received a medal.”",
+            "answer": "Each of the players has received a medal.",
+            "explanation": "Each is singular, so the verb must be has; the plural phrase does not control agreement.",
+            "marks": 2
+          }
+        ]
+      },
+      "objective-questions": {
+        "id": "objective-questions",
+        "title": "Grammar Decisions",
+        "description": "Select the grammatically and contextually correct option.",
+        "questions": [
+          {
+            "kind": "mcq",
+            "question": "Choose the correct sentence.",
+            "options": [
+              "The box of tools are heavy.",
+              "The box of tools is heavy.",
+              "The box of tools were heavy.",
+              "The box of tools has heavy."
+            ],
+            "answer": "B",
+            "explanation": "The head noun box is singular and needs the linking verb is.",
+            "marks": 1
+          },
+          {
+            "kind": "mcq",
+            "question": "Which form completes “She ___ in Kathmandu since 2020”?",
+            "options": [
+              "lives",
+              "lived",
+              "has lived",
+              "is living"
+            ],
+            "answer": "C",
+            "explanation": "Since 2020 begins in the past and the residence continues, so the present perfect is appropriate.",
+            "marks": 1
+          }
+        ]
+      },
+      "short-answers": {
+        "id": "short-answers",
+        "title": "Usage in Context",
+        "description": "Explain the grammatical reason for a correction.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "When analysing identify word classes by function, what should you establish first?",
+            "answer": "The same word may change class with its ending or position. A noun names, a verb expresses action or state, an adjective modifies a noun and an adverb often modifies a verb. In “Her quick reply ended the discussion”, quick is an adjective; in “She replied quickly”, quickly is an adverb.",
+            "explanation": "The answer identifies the governing idea and the evidence that makes it defensible.",
+            "marks": 2
+          },
+          {
+            "kind": "written",
+            "question": "Why is “I have seen him last Monday” incorrect?",
+            "answer": "A finished time expression such as last Monday normally takes the simple past: I saw him last Monday.",
+            "explanation": "The present perfect connects with an unfinished period or present result, not a completed past date.",
+            "marks": 2
+          }
+        ]
+      },
+      "long-answers": {
+        "id": "long-answers",
+        "title": "Grammar and Meaning",
+        "description": "Explain how grammar choices change meaning and effect.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Compare “When I arrived, she left” with “When I arrived, she had left.”",
+            "answer": "In the first sentence, her leaving happened at about the same time as the arrival. In the second, the past perfect places her leaving before the arrival. The past perfect therefore marks the earlier of two past events.",
+            "explanation": "The contrast isolates time order, the main difference created by the tense change.",
+            "marks": 4
+          },
+          {
+            "kind": "written",
+            "question": "Explain how “Choose the present perfect” demonstrates the central method.",
+            "answer": "Sentence: “I saw him yesterday.” Ask: is there a present link? No, so simple past is suitable. Sentence: “I have known him since childhood.” The state began in the past and continues now. Use has/have + past participle for the second sentence and a past form for the first. The same real event can need different tense forms when its time relation changes.",
+            "explanation": "A developed answer traces the method through the example and states what the example proves.",
+            "marks": 3
+          }
+        ]
+      }
+    }
+  },
+  "mcs": [
+    {
+      "question": "Choose the correct sentence.",
+      "options": [
+        "The box of tools are heavy.",
+        "The box of tools is heavy.",
+        "The box of tools were heavy.",
+        "The box of tools has heavy."
+      ],
+      "answer": "B",
+      "explanation": "The head noun box is singular and needs the linking verb is."
+    },
+    {
+      "question": "Which form completes “She ___ in Kathmandu since 2020”?",
+      "options": [
+        "lives",
+        "lived",
+        "has lived",
+        "is living"
+      ],
+      "answer": "C",
+      "explanation": "Since 2020 begins in the past and the residence continues, so the present perfect is appropriate."
+    }
   ]
 }

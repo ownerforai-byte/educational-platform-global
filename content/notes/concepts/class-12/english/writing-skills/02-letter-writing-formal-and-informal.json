@@ -7,159 +7,376 @@
   "source": "generated",
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "notes": [
-    "**What it is:** a letter to someone you do NOT know (editor, manager, office). Half the marks are the fixed BLOCK LAYOUT; the other half is polite business tone.",
-    "**Block order:** Sender's address → Date → Recipient's designation + address → Subject line → Salutation ('Dear Sir/Madam') → Body (3 short paragraphs: who you are + purpose / details / polite request) → Complimentary close → Signature + full name in capitals.",
-    "**The pairing rule that trips everyone:** 'Dear Sir/Madam' → end **Yours faithfully**; 'Dear Mr/Ms Sharma' (real name) → end **Yours sincerely**.",
-    "**Tone grammar:** no contractions (*do not*, *I am*); polite modals (*would*, *could*, *may*); passive voice for formality ('the matter is being investigated').",
-    "**Variants:** *Editor* (public issue + call for action), *Job application* (post + skills + 'Enclosure: CV'), *Complaint* (what, when, defect + remedy + deadline), *Inquiry/Order* (price/availability/terms).",
-    "Class 12 twist: expect combined tasks (application + CV, editor + solutions). Keep the SAME block layout; extend the body with a second developed paragraph rather than a new layout.",
-    "CV essentials (when asked): Name & contact → Career objective → Academic qualifications (table: exam, board, year, marks) → Skills → Experience → References. Noun phrases, no full sentences.",
-    "**Full guide:** Full model answers, starting-line banks and exam tips: [/knowledge/writing](/knowledge/writing).",
-    "# Letter writing — formal and informal\n\n## 1. About the text and the author (kind: writing)\nReading frame for **Letter writing — formal and informal** — what the piece is, verified author facts where the topic names one, and the map of what follows (english-plan.md §3a, block I). Author facts are verified at fill, never remembered. Unit: Writing Skills.",
-    "## 2. Format template and annotated specimen\n\nThe labelled-parts figure is declared below; the full specimen is written at fill (§3c).",
-    "## 3. Figures\n- **G1** — Letter writing — formal and informal — annotated format figure with labelled parts (authored SVG — English labels)\n- **G2** — Letter writing — formal and informal — curated model or layout reference (curated external — license recorded at fill)",
-    "## 4. Models and vocabulary\nTwo complete model pieces per genre at fill, register table (formal vs informal), and the do-and-avoid table (block §3c).",
-    "## 5. Exam Zone\nNEB format-wise past patterns plus marking notes; existing entrance-exam (CEE) material stays where it is — see the seeded exam fields of this file when present.",
-    "## 6. Summary and self-check\nFormat checklist, one-paragraph essence, self-check tasks.",
-    "```svg Letter switchboard: pick the register first\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"240\" y=\"45\" width=\"160\" height=\"30\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"320\" y=\"65\" fill=\"#a16207\" font-size=\"12\">who is the reader?</text><g stroke=\"#9ca3af\" stroke-width=\"2\"><path d=\"M270 75 L 180 115\"/><path d=\"M370 75 L 460 115\"/></g><rect x=\"100\" y=\"115\" width=\"160\" height=\"44\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"180\" y=\"133\" fill=\"#1d4ed8\" font-size=\"12\">formal</text><text x=\"180\" y=\"150\" fill=\"#374151\" font-size=\"10\">office, editor, principal</text><rect x=\"380\" y=\"115\" width=\"160\" height=\"44\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"460\" y=\"133\" fill=\"#166534\" font-size=\"12\">informal</text><text x=\"460\" y=\"150\" fill=\"#374151\" font-size=\"10\">friend, family</text></g></svg>\n```",
-    "**Letters — register classified**\n\n| Aspect | Formal | Informal |\n|---|---|---|\n| Opening | Dear Sir/Madam | Hi / Dear Ram |\n| Language | No contractions | Natural, chatty |\n| Close | Yours faithfully | Love / Best |"
+    "**Purpose.** A letter’s format and language depend on the relationship with its reader. Formal letters address officials or strangers for a practical purpose; informal letters address friends or relatives in a personal voice. Application focus: Convert a casual request into a formal inquiry. Vocabulary focus: subject line.",
+    "**Choose register from the relationship.** Use formal English for an institution, employer, editor or official, unless a specific relationship supports a different tone. Use a warmer personal style for a friend or close relative. “I would be grateful” suits an inquiry; “Could you send it when you get a chance?” suits a friend. Register should remain consistent throughout the letter.",
+    "**Include the complete formal frame.** A formal letter normally includes the sender’s address, date, recipient’s designation and address, subject, salutation, body and appropriate closing with full name. The recipient’s correct designation shows that the letter is addressed to an office. Missing format details can make an otherwise good message incomplete.",
+    "**Organise the formal body by purpose.** Open by stating why you are writing. Develop the necessary details in a logical order and close by requesting a response, interview or action. An application should state the post in the first paragraph and relevant qualifications in the second. The reader should not search for the main request.",
+    "**Create a natural informal arc.** An informal letter acknowledges the relationship, shares the main news in a personal voice, asks about the reader and closes warmly. It normally omits the formal subject and full recipient address. “It was lovely to hear from you” opens a personal exchange rather than an official request. Warmth comes from specific shared interest, not exaggerated sentiment.",
+    "**Application: Convert a casual request into a formal inquiry.** Formal wording keeps the same request while adding a precise purpose and respectful closing. Formal purpose: “I am writing to inquire about the computer course advertised in the local newspaper.” Details: ask about eligibility, duration and fees. Close: “I would be grateful if you could provide a prospectus.”",
+    "**Contrast and precision: Create a natural informal arc.** An informal letter acknowledges the relationship, shares the main news in a personal voice, asks about the reader and closes warmly. It normally omits the formal subject and full recipient address. Use “subject line” precisely: Subject: Request for a duplicate library card. “It was lovely to hear from you” opens a personal exchange rather than an official request. Warmth comes from specific shared interest, not exaggerated sentiment.",
+    "**Convert a casual request into a formal inquiry.** Casual: “Send me details about your computer course.” Formal purpose: “I am writing to inquire about the computer course advertised in the local newspaper.” Details: ask about eligibility, duration and fees. Close: “I would be grateful if you could provide a prospectus.” Formal wording keeps the same request while adding a precise purpose and respectful closing.",
+    "**Plan an informal travel letter.** Opening: express pleasure at receiving the friend’s message. Main news: describe one memorable incident from the journey. Question: ask about the friend’s examination. Closing: promise to send photographs and invite a reply. A personal letter develops an exchange rather than presenting an official file of facts."
   ],
   "bounds": [
-    "Covers only: letter writing — formal, informal (within Writing Skills).",
-    "Out of scope here: topics of neighbouring units in English — don't mix them.",
-    "State the limit / condition where a formula or rule stops being valid before applying it."
+    "Do not mix formal and informal closings or greetings in one letter.",
+    "A formal complaint should be firm, factual and directed towards a remedy.",
+    "Informal letters still need a clear main news item and a natural close."
   ],
   "practice": [
-    "one worked example for \"Letter writing — formal and informal\" — check units / edge cases.",
-    "recall card: definition → formula → limit → one error to avoid."
+    "**Question:** List four features expected in a formal application letter but not in an informal letter to a friend.\n\n**Answer:** A subject line; the recipient’s designation and address; a formal salutation such as Dear Sir or Madam; and a formal closing such as Yours faithfully.\n\n**Why:** These features organise an official communication and establish a professional relationship.",
+    "**Question:** Rewrite “Hi, give me a form” as a formal opening to the college office.\n\n**Answer:** Dear Sir or Madam, I am writing to request an admission form for the coming academic session.\n\n**Why:** The revision supplies a formal greeting, purpose and polite context.",
+    "**Question:** Replace the contraction and casual phrase in “I can’t come, so fix the appointment.” for a formal letter.\n\n**Answer:** I cannot attend on the proposed date. I would be grateful if you could arrange another appointment.\n\n**Why:** The revised wording avoids contraction and states a polite request.",
+    "**Question:** Why is “Dear Principal Sir” usually inappropriate?\n\n**Answer:** It mixes the office title Principal with the generic honorific Sir; use Dear Principal or Dear Sir or Madam according to the letter’s address.\n\n**Why:** A salutation should use one consistent naming convention."
   ],
   "universalFacts": [
-    "answer pattern for \"Letter writing — formal and informal\": define → method → result. Structure earns the marks on 6–10 mark questions."
+    "Choose register from the relationship: “I would be grateful” suits an inquiry; “Could you send it when you get a chance?” suits a friend. Register should remain consistent throughout the letter.",
+    "Include the complete formal frame: The recipient’s correct designation shows that the letter is addressed to an office. Missing format details can make an otherwise good message incomplete.",
+    "Organise the formal body by purpose: An application should state the post in the first paragraph and relevant qualifications in the second. The reader should not search for the main request.",
+    "Create a natural informal arc: “It was lovely to hear from you” opens a personal exchange rather than an official request. Warmth comes from specific shared interest, not exaggerated sentiment."
   ],
   "examples": [
-    "Worked: identify given → pick sub-concept → apply standard form → check units / edges.",
-    "Real-world application of Letter writing — formal and informal",
-    "Practical demonstration of Letter writing — formal and informal concepts",
-    "Diagram-based question on Letter writing — formal and informal",
-    "Application in daily life involving Letter writing — formal and informal"
+    "**Convert a casual request into a formal inquiry.** Casual: “Send me details about your computer course.” Formal purpose: “I am writing to inquire about the computer course advertised in the local newspaper.” Details: ask about eligibility, duration and fees. Close: “I would be grateful if you could provide a prospectus.” Formal wording keeps the same request while adding a precise purpose and respectful closing.",
+    "**Plan an informal travel letter.** Opening: express pleasure at receiving the friend’s message. Main news: describe one memorable incident from the journey. Question: ask about the friend’s examination. Closing: promise to send photographs and invite a reply. A personal letter develops an exchange rather than presenting an official file of facts."
   ],
   "practiceQuestions": [
-    "state + explain the main idea of \"Letter writing — formal and informal\" with one example.",
-    "compare \"Letter writing — formal\" with the related idea from a neighbouring unit.",
-    "solve / apply for \"Letter writing — formal and informal\" and verify the answer is plausible.",
-    "Q2. Solve problems related to Letter writing — formal and informal.",
-    "Q3. Differentiate between various aspects of Letter writing — formal and informal.",
-    "Q4. Derive the key formula related to Letter writing — formal and informal.",
-    "Q5. What are the applications of Letter writing — formal and informal?"
+    "**Question:** List four features expected in a formal application letter but not in an informal letter to a friend.\n\n**Answer:** A subject line; the recipient’s designation and address; a formal salutation such as Dear Sir or Madam; and a formal closing such as Yours faithfully.\n\n**Why:** These features organise an official communication and establish a professional relationship.",
+    "**Question:** Rewrite “Hi, give me a form” as a formal opening to the college office.\n\n**Answer:** Dear Sir or Madam, I am writing to request an admission form for the coming academic session.\n\n**Why:** The revision supplies a formal greeting, purpose and polite context.",
+    "**Question:** Replace the contraction and casual phrase in “I can’t come, so fix the appointment.” for a formal letter.\n\n**Answer:** I cannot attend on the proposed date. I would be grateful if you could arrange another appointment.\n\n**Why:** The revised wording avoids contraction and states a polite request.",
+    "**Question:** Why is “Dear Principal Sir” usually inappropriate?\n\n**Answer:** It mixes the office title Principal with the generic honorific Sir; use Dear Principal or Dear Sir or Madam according to the letter’s address.\n\n**Why:** A salutation should use one consistent naming convention."
   ],
   "keyPoints": [
-    "• Letter writing — formal",
-    "• Informal"
+    "Formal wording keeps the same request while adding a precise purpose and respectful closing.",
+    "A personal letter develops an exchange rather than presenting an official file of facts.",
+    "Do not mix formal and informal closings or greetings in one letter.",
+    "A formal complaint should be firm, factual and directed towards a remedy.",
+    "Informal letters still need a clear main news item and a natural close."
   ],
-  "summary": "Letter writing — formal and informal (Writing Skills, English, class-12-notes) covers Letter writing — formal, informal. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these. Letter writing — formal and informal is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "summary": "A letter’s format and language depend on the relationship with its reader. Formal letters address officials or strangers for a practical purpose; informal letters address friends or relatives in a personal voice.",
   "mcqs": [
     {
-      "question": "A common examiner point on \"Letter writing — formal and informal\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "question": "Which closing best fits a formal letter addressed to “Dear Sir”?",
       "options": [
-        "True",
-        "False"
+        "Yours lovingly",
+        "See you soon",
+        "Yours faithfully",
+        "Your best friend"
       ],
-      "answer": "True",
-      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+      "answer": "C",
+      "explanation": "Yours faithfully conventionally accompanies Dear Sir or Dear Madam when the name is unknown."
+    },
+    {
+      "question": "Which feature belongs in an informal letter?",
+      "options": [
+        "A formal subject line",
+        "The recipient’s office address",
+        "Contractions and a first-name greeting",
+        "The writer’s job designation as salutation"
+      ],
+      "answer": "C",
+      "explanation": "Personal relationships allow a warmer greeting and less formal grammar."
     }
   ],
   "formulas": [
-    "Application formula for Letter writing — formal and informal",
-    "Derivation result for Letter writing — formal and informal"
+    "audience and register: Use formal English for an institution, employer, editor or official, unless a specific relationship supports a different tone. Use a warmer personal style for a friend or close relative.",
+    "formal letter format: A formal letter normally includes the sender’s address, date, recipient’s designation and address, subject, salutation, body and appropriate closing with full name.",
+    "informal letter format: Open by stating why you are writing. Develop the necessary details in a logical order and close by requesting a response, interview or action.",
+    "purpose paragraph: An informal letter acknowledges the relationship, shares the main news in a personal voice, asks about the reader and closes warmly. It normally omits the formal subject and full recipient address.",
+    "polite request: Use formal English for an institution, employer, editor or official, unless a specific relationship supports a different tone. Use a warmer personal style for a friend or close relative.",
+    "closing: A formal letter normally includes the sender’s address, date, recipient’s designation and address, subject, salutation, body and appropriate closing with full name."
   ],
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Letter writing — formal and informal applies",
-    "Note 2: Letter writing — formal and informal connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Letter writing — formal and informal",
-    "Note 4: Remember the units and dimensions involved in Letter writing — formal and informal",
-    "Note 5: Letter writing — formal and informal frequently appears in examination questions"
+    "Do not mix formal and informal closings or greetings in one letter.",
+    "A formal complaint should be firm, factual and directed towards a remedy.",
+    "Informal letters still need a clear main news item and a natural close."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Letter writing — formal and informal",
-    "Statement 2: Theorem related to Letter writing — formal and informal",
-    "Statement 3: Condition for Letter writing — formal and informal to be valid",
-    "Statement 4: Principle governing Letter writing — formal and informal",
-    "Statement 5: Corollary or consequence of Letter writing — formal and informal"
+    "Choose register from the relationship: Use formal English for an institution, employer, editor or official, unless a specific relationship supports a different tone. Use a warmer personal style for a friend or close relative.",
+    "Include the complete formal frame: A formal letter normally includes the sender’s address, date, recipient’s designation and address, subject, salutation, body and appropriate closing with full name.",
+    "Organise the formal body by purpose: Open by stating why you are writing. Develop the necessary details in a logical order and close by requesting a response, interview or action.",
+    "Create a natural informal arc: An informal letter acknowledges the relationship, shares the main news in a personal voice, asks about the reader and closes warmly. It normally omits the formal subject and full recipient address."
   ],
   "importantNotes": [
-    "Note 1: Letter writing — formal and informal is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Letter writing — formal and informal",
-    "Note 3: Letter writing — formal and informal has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Letter writing — formal and informal",
-    "Note 5: Cross-check your answers using alternative methods for Letter writing — formal and informal"
+    "Choose register from the relationship: Identify the reader.",
+    "Include the complete formal frame: Check the address blocks.",
+    "Organise the formal body by purpose: Purpose first.",
+    "Create a natural informal arc: Acknowledge the last letter."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Letter writing — formal and informal formula",
-    "Trick 2: Elimination technique for Letter writing — formal and informal MCQs",
-    "Trick 3: Dimensional analysis shortcut for Letter writing — formal and informal",
-    "Trick 4: Memory aid for Letter writing — formal and informal formulas",
-    "Trick 5: Time-saving approach for Letter writing — formal and informal problems"
+    "Choose register from the relationship: Identify the reader.",
+    "Include the complete formal frame: Check the address blocks.",
+    "Organise the formal body by purpose: Purpose first.",
+    "Create a natural informal arc: Acknowledge the last letter."
   ],
   "examNotes": [
-    "Focus on numerical problems from Letter writing — formal and informal",
-    "Practice previous year questions on Letter writing — formal and informal",
-    "Learn the derivations for Letter writing — formal and informal thoroughly",
-    "Review common mistakes related to Letter writing — formal and informal"
+    "For List four features expected in a formal application letter but not in an informal letter to a friend. begin by checking choose register from the relationship, then support the answer with the relevant rule or evidence.",
+    "For Rewrite “Hi, give me a form” as a formal opening to the college office. begin by checking include the complete formal frame, then support the answer with the relevant rule or evidence.",
+    "For Replace the contraction and casual phrase in “I can’t come, so fix the appointment.” for a formal letter. begin by checking organise the formal body by purpose, then support the answer with the relevant rule or evidence.",
+    "For Why is “Dear Principal Sir” usually inappropriate? begin by checking create a natural informal arc, then support the answer with the relevant rule or evidence."
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Letter writing — formal and informal",
-    "Concept 2: Key theorem or principle in Letter writing — formal and informal",
-    "Concept 3: Important application area of Letter writing — formal and informal",
-    "Concept 4: Fundamental relationship in Letter writing — formal and informal",
-    "Concept 5: Connection between Letter writing — formal and informal and other topics"
+    "register: the formality of language chosen for a reader and situation",
+    "salutation: the greeting that opens a letter",
+    "subject line: a short statement of a formal letter’s purpose",
+    "body: the main message of a letter",
+    "valediction: the closing before the writer’s name",
+    "tone: the attitude conveyed by word choice"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Letter writing — formal and informal",
-    "Task 2: Derive the main formula for Letter writing — formal and informal",
-    "Task 3: Create a concept map for Letter writing — formal and informal",
-    "Task 4: Practice previous year exam questions on Letter writing — formal and informal",
-    "Task 5: Explain Letter writing — formal and informal to a peer or study group"
+    "List four features expected in a formal application letter but not in an informal letter to a friend.",
+    "Rewrite “Hi, give me a form” as a formal opening to the college office.",
+    "Replace the contraction and casual phrase in “I can’t come, so fix the appointment.” for a formal letter.",
+    "Why is “Dear Principal Sir” usually inappropriate?"
   ],
   "mcs": [
     {
-      "question": "The primary application of Letter writing — formal and informal is in:",
+      "question": "Which closing best fits a formal letter addressed to “Dear Sir”?",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Yours lovingly",
+        "See you soon",
+        "Yours faithfully",
+        "Your best friend"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "Yours faithfully conventionally accompanies Dear Sir or Dear Madam when the name is unknown."
     },
     {
-      "question": "For Letter writing — formal and informal, which condition is necessary?",
+      "question": "Which feature belongs in an informal letter?",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "A formal subject line",
+        "The recipient’s office address",
+        "Contractions and a first-name greeting",
+        "The writer’s job designation as salutation"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Letter writing — formal and informal?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
-    },
-    {
-      "question": "Which statement about Letter writing — formal and informal is FALSE?",
-      "options": [
-        "True statement A",
-        "True statement B",
-        "False statement C",
-        "True statement D"
-      ],
-      "answer": "C"
+      "answer": "C",
+      "explanation": "Personal relationships allow a warmer greeting and less formal grammar."
     }
+  ],
+  "languageStudy": {
+    "kind": "writing",
+    "forms": [
+      "audience and register",
+      "formal letter format",
+      "informal letter format",
+      "purpose paragraph",
+      "polite request",
+      "closing"
+    ],
+    "overview": "A letter’s format and language depend on the relationship with its reader. Formal letters address officials or strangers for a practical purpose; informal letters address friends or relatives in a personal voice. Application focus: Convert a casual request into a formal inquiry. Vocabulary focus: subject line.",
+    "dictionary": [
+      {
+        "term": "register",
+        "meaning": "the formality of language chosen for a reader and situation",
+        "example": "A formal complaint avoids slang and contractions."
+      },
+      {
+        "term": "salutation",
+        "meaning": "the greeting that opens a letter",
+        "example": "Dear Sir or Madam is formal; Dear Sita is personal."
+      },
+      {
+        "term": "subject line",
+        "meaning": "a short statement of a formal letter’s purpose",
+        "example": "Subject: Request for a duplicate library card."
+      },
+      {
+        "term": "body",
+        "meaning": "the main message of a letter",
+        "example": "The body explains the request and gives necessary details."
+      },
+      {
+        "term": "valediction",
+        "meaning": "the closing before the writer’s name",
+        "example": "Yours faithfully is common when the recipient’s name is unknown."
+      },
+      {
+        "term": "tone",
+        "meaning": "the attitude conveyed by word choice",
+        "example": "A complaint can be firm without being rude."
+      }
+    ],
+    "analysis": [
+      {
+        "heading": "Choose register from the relationship",
+        "explanation": "Use formal English for an institution, employer, editor or official, unless a specific relationship supports a different tone. Use a warmer personal style for a friend or close relative.",
+        "evidence": "“I would be grateful” suits an inquiry; “Could you send it when you get a chance?” suits a friend. Register should remain consistent throughout the letter.",
+        "examples": [
+          "Identify the reader.",
+          "Choose greeting and closing together.",
+          "Remove contractions from formal wording."
+        ]
+      },
+      {
+        "heading": "Include the complete formal frame",
+        "explanation": "A formal letter normally includes the sender’s address, date, recipient’s designation and address, subject, salutation, body and appropriate closing with full name.",
+        "evidence": "The recipient’s correct designation shows that the letter is addressed to an office. Missing format details can make an otherwise good message incomplete.",
+        "examples": [
+          "Check the address blocks.",
+          "Write one clear subject.",
+          "Use the correct closing convention."
+        ]
+      },
+      {
+        "heading": "Organise the formal body by purpose",
+        "explanation": "Open by stating why you are writing. Develop the necessary details in a logical order and close by requesting a response, interview or action.",
+        "evidence": "An application should state the post in the first paragraph and relevant qualifications in the second. The reader should not search for the main request.",
+        "examples": [
+          "Purpose first.",
+          "Facts and support next.",
+          "Requested action last."
+        ]
+      },
+      {
+        "heading": "Create a natural informal arc",
+        "explanation": "An informal letter acknowledges the relationship, shares the main news in a personal voice, asks about the reader and closes warmly. It normally omits the formal subject and full recipient address.",
+        "evidence": "“It was lovely to hear from you” opens a personal exchange rather than an official request. Warmth comes from specific shared interest, not exaggerated sentiment.",
+        "examples": [
+          "Acknowledge the last letter.",
+          "Develop one or two main items of news.",
+          "Invite a reply or future meeting."
+        ]
+      },
+      {
+        "heading": "Application: Convert a casual request into a formal inquiry",
+        "explanation": "Formal wording keeps the same request while adding a precise purpose and respectful closing.",
+        "evidence": "Formal purpose: “I am writing to inquire about the computer course advertised in the local newspaper.” Details: ask about eligibility, duration and fees. Close: “I would be grateful if you could provide a prospectus.”",
+        "examples": [
+          "Casual: “Send me details about your computer course.”"
+        ]
+      },
+      {
+        "heading": "Contrast and precision: Create a natural informal arc",
+        "explanation": "An informal letter acknowledges the relationship, shares the main news in a personal voice, asks about the reader and closes warmly. It normally omits the formal subject and full recipient address. Use “subject line” precisely: Subject: Request for a duplicate library card.",
+        "evidence": "“It was lovely to hear from you” opens a personal exchange rather than an official request. Warmth comes from specific shared interest, not exaggerated sentiment.",
+        "examples": [
+          "Acknowledge the last letter.",
+          "Develop one or two main items of news.",
+          "Invite a reply or future meeting."
+        ]
+      }
+    ],
+    "workedExamples": [
+      {
+        "title": "Convert a casual request into a formal inquiry",
+        "steps": [
+          "Casual: “Send me details about your computer course.”",
+          "Formal purpose: “I am writing to inquire about the computer course advertised in the local newspaper.”",
+          "Details: ask about eligibility, duration and fees.",
+          "Close: “I would be grateful if you could provide a prospectus.”"
+        ],
+        "takeaway": "Formal wording keeps the same request while adding a precise purpose and respectful closing."
+      },
+      {
+        "title": "Plan an informal travel letter",
+        "steps": [
+          "Opening: express pleasure at receiving the friend’s message.",
+          "Main news: describe one memorable incident from the journey.",
+          "Question: ask about the friend’s examination.",
+          "Closing: promise to send photographs and invite a reply."
+        ],
+        "takeaway": "A personal letter develops an exchange rather than presenting an official file of facts."
+      }
+    ],
+    "exercises": {
+      "writing-and-composition": {
+        "id": "writing-and-composition",
+        "title": "Choose the Letter Frame",
+        "description": "Match format and register to the audience.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Apply the model “Convert a casual request into a formal inquiry” to this starting point: Casual: “Send me details about your computer course.”",
+            "answer": "Formal purpose: “I am writing to inquire about the computer course advertised in the local newspaper.” Details: ask about eligibility, duration and fees. Close: “I would be grateful if you could provide a prospectus.” Formal wording keeps the same request while adding a precise purpose and respectful closing.",
+            "explanation": "Formal wording keeps the same request while adding a precise purpose and respectful closing. Follow each step in the model and check the result against the stated purpose.",
+            "marks": 2
+          },
+          {
+            "kind": "written",
+            "question": "Rewrite “Hi, give me a form” as a formal opening to the college office.",
+            "answer": "Dear Sir or Madam, I am writing to request an admission form for the coming academic session.",
+            "explanation": "The revision supplies a formal greeting, purpose and polite context.",
+            "marks": 2
+          }
+        ]
+      },
+      "objective-questions": {
+        "id": "objective-questions",
+        "title": "Formal and Informal Choices",
+        "description": "Identify the appropriate format or register.",
+        "questions": [
+          {
+            "kind": "mcq",
+            "question": "Which feature belongs in an informal letter?",
+            "options": [
+              "A formal subject line",
+              "The recipient’s office address",
+              "Contractions and a first-name greeting",
+              "The writer’s job designation as salutation"
+            ],
+            "answer": "C",
+            "explanation": "Personal relationships allow a warmer greeting and less formal grammar.",
+            "marks": 1
+          },
+          {
+            "kind": "mcq",
+            "question": "Which closing best fits a formal letter addressed to “Dear Sir”?",
+            "options": [
+              "Yours lovingly",
+              "See you soon",
+              "Yours faithfully",
+              "Your best friend"
+            ],
+            "answer": "C",
+            "explanation": "Yours faithfully conventionally accompanies Dear Sir or Dear Madam when the name is unknown.",
+            "marks": 1
+          }
+        ]
+      },
+      "short-answers": {
+        "id": "short-answers",
+        "title": "Register Repairs",
+        "description": "Replace inappropriate formal or informal wording.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "When analysing organise the formal body by purpose, what should you establish first?",
+            "answer": "Open by stating why you are writing. Develop the necessary details in a logical order and close by requesting a response, interview or action. An application should state the post in the first paragraph and relevant qualifications in the second. The reader should not search for the main request.",
+            "explanation": "The answer identifies the governing idea and the evidence that makes it defensible.",
+            "marks": 2
+          },
+          {
+            "kind": "written",
+            "question": "Why is “Dear Principal Sir” usually inappropriate?",
+            "answer": "It mixes the office title Principal with the generic honorific Sir; use Dear Principal or Dear Sir or Madam according to the letter’s address.",
+            "explanation": "A salutation should use one consistent naming convention.",
+            "marks": 2
+          }
+        ]
+      },
+      "long-answers": {
+        "id": "long-answers",
+        "title": "Write the Letter Body",
+        "description": "Plan and draft a purpose-led message.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Write a three-paragraph body for a formal complaint about waste collection outside your school.",
+            "answer": "Model: I am writing to draw your attention to the irregular waste collection outside our school. Rubbish is often left for several days, producing an unpleasant smell and attracting animals near the main gate. This creates a health concern for students and nearby residents. I request that the collection schedule be reviewed and that covered bins be placed at suitable points. I would be grateful for a response explaining the action your office will take.",
+            "explanation": "The body states the complaint, explains its effects, requests specific action and closes politely without abuse or irrelevant detail.",
+            "marks": 4
+          },
+          {
+            "kind": "written",
+            "question": "Explain how “Plan an informal travel letter” demonstrates the central method.",
+            "answer": "Opening: express pleasure at receiving the friend’s message. Main news: describe one memorable incident from the journey. Question: ask about the friend’s examination. Closing: promise to send photographs and invite a reply. A personal letter develops an exchange rather than presenting an official file of facts.",
+            "explanation": "A developed answer traces the method through the example and states what the example proves.",
+            "marks": 3
+          }
+        ]
+      }
+    }
+  },
+  "confusion": [
+    "**Convert a casual request into a formal inquiry:** Formal wording keeps the same request while adding a precise purpose and respectful closing.",
+    "**Plan an informal travel letter:** A personal letter develops an exchange rather than presenting an official file of facts."
   ]
 }

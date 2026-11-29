@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ChevronRight, Construction, NotebookPen } from "lucide-react";
+import { ChevronRight, NotebookPen } from "lucide-react";
 import { EmptyState } from "@/components/content/empty-state";
 import { getUnitTopic } from "@/lib/queries";
-import { getExerciseTypes } from "@/features/syllabus/exercise-types";
+import { loadTopicLanguageStudy } from "@/lib/content/language-study-loader";
+import { exerciseTypeLabel, getExerciseTypes } from "@/features/syllabus/exercise-types";
 
 /**
  * Exercise scaffold for a single syllabus topic — e.g. the अभ्यास set at the
@@ -10,7 +11,7 @@ import { getExerciseTypes } from "@/features/syllabus/exercise-types";
  * (the Nepali tree is complete from day one); the exercise sets and worked
  * solutions are added here later.
  */
-export function TopicExercisesView({
+export async function TopicExercisesView({
   classSlug,
   subjectSlug,
   unitId,
@@ -34,9 +35,16 @@ export function TopicExercisesView({
   }
 
   const { unit, topic } = data;
+  const nepali = subjectSlug === "nepali";
   const topicHref = `${basePath}/chapters/${unit.id}/topics/${topic.slug}`;
   const exercisesHref = `${topicHref}/exercises`;
   const exerciseTypes = getExerciseTypes(subjectSlug);
+  const study = await loadTopicLanguageStudy(classSlug, subjectSlug, unit.id, topic.slug);
+  const availableSets = exerciseTypes.filter((type) => study?.exercises[type.id]);
+  const questionCount = availableSets.reduce(
+    (total, type) => total + (study?.exercises[type.id]?.questions.length ?? 0),
+    0,
+  );
 
   return (
     <div className="space-y-8">
@@ -44,7 +52,7 @@ export function TopicExercisesView({
       <div className="space-y-2">
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <Link href={basePath} className="hover:text-foreground">
-            Subject
+            {nepali ? "विषय" : "Subject"}
           </Link>
           <ChevronRight className="h-3 w-3" />
           <Link
@@ -58,10 +66,12 @@ export function TopicExercisesView({
             {topic.title}
           </Link>
           <ChevronRight className="h-3 w-3" />
-          <span className="font-semibold text-foreground">Exercises</span>
+          <span className="font-semibold text-foreground">
+            {nepali ? "अभ्यास" : "Exercises"}
+          </span>
         </div>
         <h1 className="text-3xl font-extrabold tracking-tight text-foreground">
-          Exercises — {topic.title}
+          {nepali ? `अभ्यास — ${topic.title}` : `Exercises — ${topic.title}`}
         </h1>
         {subjectSlug === "nepali" && (
           <p className="text-lg font-semibold text-muted-foreground">अभ्यास</p>
@@ -73,11 +83,16 @@ export function TopicExercisesView({
         <section className="space-y-4">
           <div>
             <h2 className="text-xl font-extrabold tracking-tight text-foreground">
-              अभ्यासका भागहरू — Exercise Types
+              {nepali ? "अभ्यासका भागहरू" : "Exercise types"}
             </h2>
             <p className="text-sm text-muted-foreground">
-              Every exercise type of this topic has its own page — choose one
-              below. The practice sets and worked solutions are added there.
+              {questionCount > 0
+                ? nepali
+                  ? `उत्तर र व्याख्यासहित ${questionCount} प्रश्न। सुरु गर्न एउटा सेट छान्नुहोस्।`
+                  : `${questionCount} questions with worked answers. Choose a set to begin.`
+                : nepali
+                  ? "हरेक अभ्यास प्रकारको आफ्नै पृष्ठ छ। तलबाट एउटा छान्नुहोस्।"
+                  : "Every exercise type has its own page. Choose one below."}
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -89,14 +104,25 @@ export function TopicExercisesView({
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="font-bold text-foreground group-hover:text-primary">
-                    {type.title}
+                    {nepali ? exerciseTypeLabel(type) : type.title}
                   </h3>
-                  <span className="text-sm font-semibold text-primary">
-                    {type.devanagari}
-                  </span>
+                  {!nepali && type.devanagari && (
+                    <span className="text-sm font-semibold text-primary">
+                      {exerciseTypeLabel(type)}
+                    </span>
+                  )}
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                   {type.description}
+                </p>
+                <p className="mt-3 text-xs font-bold text-foreground">
+                  {study?.exercises[type.id]
+                    ? nepali
+                      ? `${study.exercises[type.id].questions.length} प्रश्न`
+                      : `${study.exercises[type.id].questions.length} questions`
+                    : nepali
+                      ? "अभ्यास तयार हुँदैछ"
+                      : "Preparing exercises"}
                 </p>
               </Link>
             ))}
@@ -104,44 +130,48 @@ export function TopicExercisesView({
         </section>
       )}
 
-      {/* Empty for now — the exercise sets land here later. */}
-      <EmptyState
-        icon={<NotebookPen className="h-6 w-6" />}
-        title="Exercises will be added in a future update"
-        description={
-          exerciseTypes.length > 0
-            ? "The practice sets and worked solutions are being prepared. Each exercise type above has its own page ready — the exercises will be added there later."
-            : "The practice sets and worked solutions for this topic are being prepared. The page is ready — the notes will be added here later."
-        }
-        action={{
-          label: "Back to Topic Notes",
-          href: topicHref,
-        }}
-      >
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href={`${basePath}/chapters/${unit.id}`}
-            className="text-xs font-semibold text-muted-foreground hover:text-foreground hover:underline"
-          >
-            ← All topics in {unit.title}
-          </Link>
-          <span className="text-muted-foreground/40">&bull;</span>
-          <Link
-            href={`/legend/${classSlug}/${subjectSlug}/${unit.id}/${topic.slug}`}
-            className="text-xs font-semibold text-primary hover:underline"
-          >
-            Concepts, Legends &amp; Facts
-          </Link>
-          <span className="text-muted-foreground/40">&bull;</span>
-          {/* Real practice content exists per unit in the PYQ bank — link there. */}
-          <Link
-            href="/pyqs"
-            className="text-xs font-semibold text-primary hover:underline"
-          >
-            Practice drills in the PYQ Bank →
-          </Link>
-        </div>
-      </EmptyState>
+      {availableSets.length === 0 && (
+        <EmptyState
+          icon={<NotebookPen className="h-6 w-6" />}
+          title={subjectSlug === "nepali" ? "अभ्यास सामग्री तयार हुँदैछ" : "Exercises are being prepared"}
+          description={
+            nepali
+              ? exerciseTypes.length > 0
+                ? "अभ्यास सेट र व्याख्यासहित उत्तर तयार हुँदैछन्। माथिका हरेक अभ्यास प्रकारको पृष्ठ तयार छ।"
+                : "यस विषयका अभ्यास सेट र व्याख्यासहित उत्तर तयार हुँदैछन्।"
+              : exerciseTypes.length > 0
+                ? "The practice sets and worked solutions are being prepared. Each exercise type above has its own page ready."
+                : "The practice sets and worked solutions for this topic are being prepared."
+          }
+          action={{
+            label: nepali ? "पाठमा फर्कनुहोस्" : "Back to Topic Notes",
+            href: topicHref,
+          }}
+        >
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href={`${basePath}/chapters/${unit.id}`}
+              className="text-xs font-semibold text-muted-foreground hover:text-foreground hover:underline"
+            >
+              ← {nepali ? `यस एकाइका सबै विषय: ${unit.title}` : `All topics in ${unit.title}`}
+            </Link>
+            <span className="text-muted-foreground/40">&bull;</span>
+            <Link
+              href={`/legend/${classSlug}/${subjectSlug}/${unit.id}/${topic.slug}`}
+              className="text-xs font-semibold text-primary hover:underline"
+            >
+              {nepali ? "अवधारणा, उत्पत्ति र तथ्य" : "Concepts, Legends & Facts"}
+            </Link>
+            <span className="text-muted-foreground/40">&bull;</span>
+            <Link
+              href="/pyqs"
+              className="text-xs font-semibold text-primary hover:underline"
+            >
+              {nepali ? "PYQ बैंकमा अभ्यास →" : "Practice drills in the PYQ Bank →"}
+            </Link>
+          </div>
+        </EmptyState>
+      )}
     </div>
   );
 }

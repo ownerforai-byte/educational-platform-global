@@ -7,68 +7,330 @@
   "source": "generated",
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "notes": [
-    "**What it is:** a letter to someone you do NOT know (editor, manager, office). Half the marks are the fixed BLOCK LAYOUT; the other half is polite business tone.",
-    "**Block order:** Sender's address → Date → Recipient's designation + address → Subject line → Salutation ('Dear Sir/Madam') → Body (3 short paragraphs: who you are + purpose / details / polite request) → Complimentary close → Signature + full name in capitals.",
-    "**The pairing rule that trips everyone:** 'Dear Sir/Madam' → end **Yours faithfully**; 'Dear Mr/Ms Sharma' (real name) → end **Yours sincerely**.",
-    "**Tone grammar:** no contractions (*do not*, *I am*); polite modals (*would*, *could*, *may*); passive voice for formality ('the matter is being investigated').",
-    "**Variants:** *Editor* (public issue + call for action), *Job application* (post + skills + 'Enclosure: CV'), *Complaint* (what, when, defect + remedy + deadline), *Inquiry/Order* (price/availability/terms).",
-    "**Full guide:** Full model answers, starting-line banks and exam tips: [/knowledge/writing](/knowledge/writing).",
-    "# Formal Letter Writing — editor, application, complaint, inquiry\n\n## 1. About the text and the author (kind: writing)\nReading frame for **Formal Letter Writing — editor** — what the piece is, verified author facts where the topic names one, and the map of what follows (english-plan.md §3a, block I). Author facts are verified at fill, never remembered. Unit: Writing and Composition.",
-    "## 2. Format template and annotated specimen\n\nThe labelled-parts figure is declared below; the full specimen is written at fill (§3c).",
-    "## 3. Figures\n- **G1** — Formal Letter Writing — editor — annotated format figure with labelled parts (authored SVG — English labels)\n- **G2** — Formal Letter Writing — editor — curated model or layout reference (curated external — license recorded at fill)",
-    "## 4. Models and vocabulary\nTwo complete model pieces per genre at fill, register table (formal vs informal), and the do-and-avoid table (block §3c).",
-    "## 5. Exam Zone\nNEB format-wise past patterns plus marking notes; existing entrance-exam (CEE) material stays where it is — see the seeded exam fields of this file when present.",
-    "## 6. Summary and self-check\nFormat checklist, one-paragraph essence, self-check tasks.",
-    "```svg One purpose per letter: three formal routes\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"12\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"240\" y=\"40\" width=\"160\" height=\"28\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"320\" y=\"59\" fill=\"#1d4ed8\" font-size=\"12\">formal letter</text><g stroke=\"#9ca3af\" stroke-width=\"2\"><path d=\"M260 68 L 170 105\"/><path d=\"M320 68 L 320 105\"/><path d=\"M380 68 L 470 105\"/></g><g font-size=\"11\"><text x=\"160\" y=\"130\" fill=\"#166534\">application: apply</text><text x=\"320\" y=\"130\" fill=\"#a16207\">complaint: report + fix</text><text x=\"470\" y=\"130\" fill=\"#991b1b\">inquiry: ask politely</text></g><text x=\"320\" y=\"180\" fill=\"#6b7280\" font-size=\"12\">state purpose in the subject line</text></g></svg>\n```",
-    "**Formal letters — kinds classified**\n\n| Kind | Aim | Tone |\n|---|---|---|\n| Application | Get a job | Confident, factual |\n| Editor | Raise a public issue | Brief, pointed |\n| Complaint | Seek redress | Firm, polite |\n| Inquiry | Ask for information | Clear, specific |"
+    "**Purpose.** Formal letters share a frame but serve different purposes. An editor letter argues for public action, an application presents suitability, a complaint documents a problem, and an inquiry seeks clear information. Application focus: Plan a letter to the editor. Vocabulary focus: application.",
+    "**Write to the editor as public argument.** State the issue, explain its public significance, support the position with examples and propose a realistic action. Avoid attacking individuals. A road-safety letter can cite near misses and request a crossing. The letter should persuade readers while preserving a civil tone.",
+    "**Present an application clearly.** Identify the post, state relevant qualifications and experience, and request an interview. Avoid claiming skills that cannot be supported. A club secretary application can mention record-keeping, communication and a specific example of organising an event. Relevance is more useful than a long personal biography.",
+    "**Make a complaint verifiable.** Describe what happened, when and where, explain the impact and request a clear remedy. Keep receipts, reference numbers or previous correspondence for evidence. A faulty purchase complaint can include the model, date and invoice number.",
+    "**Make an inquiry easy to answer.** Introduce the purpose, ask focused questions in a logical order and provide enough context for the recipient to reply. A numbered list may help when there are several questions. Ask about course duration, eligibility, fees and application deadline separately. Clear questions reduce follow-up correspondence.",
+    "**Application: Plan a letter to the editor.** The public purpose is supported by local, verifiable detail. Opening: describe the daily risk at the gate. Evidence: a near-miss incident and heavy traffic at arrival time. Recommendation: request a crossing and traffic monitoring. Close: urge the concerned office to act.",
+    "**Contrast and precision: Make a complaint verifiable.** Describe what happened, when and where, explain the impact and request a clear remedy. Keep receipts, reference numbers or previous correspondence for evidence. Use “application” precisely: An application summarises relevant qualifications. A faulty purchase complaint can include the model, date and invoice number.",
+    "**Turn a general complaint into an actionable one.** Weak: “Your bus service is terrible.” Specific: route number, date, waiting time and missed stop. Impact: students arrived late and missed a practical lesson. Request: investigate the route and inform the school of corrective action. A remedy needs evidence and a defined recipient, not only dissatisfaction.",
+    "**Plan a letter to the editor.** Subject: Need for a pedestrian crossing near the school. Opening: describe the daily risk at the gate. Evidence: a near-miss incident and heavy traffic at arrival time. Recommendation: request a crossing and traffic monitoring. Close: urge the concerned office to act. The public purpose is supported by local, verifiable detail."
   ],
   "bounds": [
-    "Covers only: formal letter writing — editor, application, complaint, inquiry (within Writing and Composition).",
-    "Out of scope here: topics of neighbouring units in English — don't mix them.",
-    "State the limit / condition where a formula or rule stops being valid before applying it."
+    "A complaint should request a remedy rather than only express anger.",
+    "An application should select evidence connected to the post.",
+    "An editor letter must address a public audience, not only one person’s private grievance."
   ],
   "practice": [
-    "one worked example for \"Formal Letter Writing — editor, application, complaint, i…\" — check units / edge cases.",
-    "recall card: definition → formula → limit → one error to avoid."
+    "**Question:** What information should an inquiry about a summer course request?\n\n**Answer:** Ask about course dates, eligibility, fees, accommodation and the application deadline, with a polite request for a prospectus or reply.\n\n**Why:** These details are directly relevant to deciding whether and how to apply.",
+    "**Question:** Write a one-sentence opening for a complaint about a broken classroom fan.\n\n**Answer:** I am writing to complain about the broken ceiling fan in Room 4, which was reported last week but has not yet been repaired.\n\n**Why:** The sentence identifies the item, location and previous report.",
+    "**Question:** Improve “Your office never helps us” for a formal complaint.\n\n**Answer:** I would appreciate your assistance in resolving this matter and would be grateful for a reply within a week.\n\n**Why:** The revised wording requests a specific response without unsupported accusation.",
+    "**Question:** What should the subject line of an application for a library assistant post include?\n\n**Answer:** It should name the position and identify the communication as an application, for example “Application for the Post of Library Assistant”.\n\n**Why:** The line lets the recipient classify and route the letter immediately."
   ],
   "universalFacts": [
-    "answer pattern for \"Formal Letter Writing — editor, application, complaint, i…\": define → method → result. Structure earns the marks on 6–10 mark questions."
+    "Write to the editor as public argument: A road-safety letter can cite near misses and request a crossing. The letter should persuade readers while preserving a civil tone.",
+    "Present an application clearly: A club secretary application can mention record-keeping, communication and a specific example of organising an event. Relevance is more useful than a long personal biography.",
+    "Make a complaint verifiable: A faulty purchase complaint can include the model, date and invoice number.",
+    "Make an inquiry easy to answer: Ask about course duration, eligibility, fees and application deadline separately. Clear questions reduce follow-up correspondence."
   ],
   "examples": [
-    "Worked: identify given → pick sub-concept → apply standard form → check units / edges."
+    "**Turn a general complaint into an actionable one.** Weak: “Your bus service is terrible.” Specific: route number, date, waiting time and missed stop. Impact: students arrived late and missed a practical lesson. Request: investigate the route and inform the school of corrective action. A remedy needs evidence and a defined recipient, not only dissatisfaction.",
+    "**Plan a letter to the editor.** Subject: Need for a pedestrian crossing near the school. Opening: describe the daily risk at the gate. Evidence: a near-miss incident and heavy traffic at arrival time. Recommendation: request a crossing and traffic monitoring. Close: urge the concerned office to act. The public purpose is supported by local, verifiable detail."
   ],
   "practiceQuestions": [
-    "state + explain the main idea of \"Formal Letter Writing — editor, application, complaint, i…\" with one example.",
-    "compare \"Formal Letter Writing — editor\" with the related idea from a neighbouring unit.",
-    "solve / apply for \"Formal Letter Writing — editor, application, complaint, i…\" and verify the answer is plausible."
+    "**Question:** What information should an inquiry about a summer course request?\n\n**Answer:** Ask about course dates, eligibility, fees, accommodation and the application deadline, with a polite request for a prospectus or reply.\n\n**Why:** These details are directly relevant to deciding whether and how to apply.",
+    "**Question:** Write a one-sentence opening for a complaint about a broken classroom fan.\n\n**Answer:** I am writing to complain about the broken ceiling fan in Room 4, which was reported last week but has not yet been repaired.\n\n**Why:** The sentence identifies the item, location and previous report.",
+    "**Question:** Improve “Your office never helps us” for a formal complaint.\n\n**Answer:** I would appreciate your assistance in resolving this matter and would be grateful for a reply within a week.\n\n**Why:** The revised wording requests a specific response without unsupported accusation.",
+    "**Question:** What should the subject line of an application for a library assistant post include?\n\n**Answer:** It should name the position and identify the communication as an application, for example “Application for the Post of Library Assistant”.\n\n**Why:** The line lets the recipient classify and route the letter immediately."
   ],
   "keyPoints": [
-    "• Formal Letter Writing — editor",
-    "• Application",
-    "• Complaint",
-    "• Inquiry"
+    "A remedy needs evidence and a defined recipient, not only dissatisfaction.",
+    "The public purpose is supported by local, verifiable detail.",
+    "A complaint should request a remedy rather than only express anger.",
+    "An application should select evidence connected to the post.",
+    "An editor letter must address a public audience, not only one person’s private grievance."
   ],
-  "summary": "Formal Letter Writing — editor, application, complaint, i… (Writing and Composition, English, class-11-notes) covers Formal Letter Writing — editor, application, complaint. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "summary": "Formal letters share a frame but serve different purposes. An editor letter argues for public action, an application presents suitability, a complaint documents a problem, and an inquiry seeks clear information.",
   "mcqs": [
     {
-      "question": "Which of the following is a distinct sub-topic under \"Formal Letter Writing — editor, application, complaint, i…\"?",
+      "question": "Which purpose requires a letter to the editor?",
       "options": [
-        "Formal Letter Writing — editor",
-        "Application",
-        "Unrelated topic",
-        "None of the above"
+        "Requesting a duplicate library card",
+        "Arguing publicly for safer roads",
+        "Applying for a scholarship",
+        "Asking about course fees"
       ],
-      "answer": "A",
-      "explanation": "Formal Letter Writing — editor is listed among the official sub-ideas of Formal Letter Writing — editor, application, complaint, i…; the others are not part of this topic."
+      "answer": "B",
+      "explanation": "An editor’s letter addresses readers through a publication to influence public opinion or action."
     },
     {
-      "question": "A common examiner point on \"Formal Letter Writing — editor, application, complaint, i…\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "question": "Which detail is most useful in a complaint about a faulty product?",
       "options": [
-        "True",
-        "False"
+        "A description of the writer’s childhood",
+        "The invoice number and purchase date",
+        "A long unrelated family story",
+        "Several emotional exclamation marks"
       ],
-      "answer": "True",
-      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+      "answer": "B",
+      "explanation": "Purchase details help the recipient identify and investigate the product."
+    }
+  ],
+  "languageStudy": {
+    "kind": "writing",
+    "forms": [
+      "letter to the editor",
+      "job application",
+      "complaint letter",
+      "inquiry letter",
+      "evidence and detail",
+      "requested action"
+    ],
+    "overview": "Formal letters share a frame but serve different purposes. An editor letter argues for public action, an application presents suitability, a complaint documents a problem, and an inquiry seeks clear information. Application focus: Plan a letter to the editor. Vocabulary focus: application.",
+    "dictionary": [
+      {
+        "term": "editor",
+        "meaning": "the person responsible for a publication’s content",
+        "example": "A letter to the editor may influence public discussion."
+      },
+      {
+        "term": "application",
+        "meaning": "a formal request for a position or opportunity",
+        "example": "An application summarises relevant qualifications."
+      },
+      {
+        "term": "complaint",
+        "meaning": "a message reporting a problem and seeking a remedy",
+        "example": "A complaint should include dates and specific effects."
+      },
+      {
+        "term": "inquiry",
+        "meaning": "a request for information",
+        "example": "An inquiry may ask about fees, eligibility or schedules."
+      },
+      {
+        "term": "evidence",
+        "meaning": "specific detail that supports a claim or complaint",
+        "example": "Receipt numbers and dates make a complaint verifiable."
+      },
+      {
+        "term": "remedy",
+        "meaning": "the action requested to solve a problem",
+        "example": "Requesting a repair date is a practical remedy."
+      }
+    ],
+    "analysis": [
+      {
+        "heading": "Write to the editor as public argument",
+        "explanation": "State the issue, explain its public significance, support the position with examples and propose a realistic action. Avoid attacking individuals.",
+        "evidence": "A road-safety letter can cite near misses and request a crossing. The letter should persuade readers while preserving a civil tone.",
+        "examples": [
+          "Name the issue in the subject.",
+          "Give public consequences.",
+          "End with a call to responsible action."
+        ]
+      },
+      {
+        "heading": "Present an application clearly",
+        "explanation": "Identify the post, state relevant qualifications and experience, and request an interview. Avoid claiming skills that cannot be supported.",
+        "evidence": "A club secretary application can mention record-keeping, communication and a specific example of organising an event. Relevance is more useful than a long personal biography.",
+        "examples": [
+          "State the position immediately.",
+          "Select evidence of suitability.",
+          "Refer to an enclosed application or CV if supplied."
+        ]
+      },
+      {
+        "heading": "Make a complaint verifiable",
+        "explanation": "Describe what happened, when and where, explain the impact and request a clear remedy. Keep receipts, reference numbers or previous correspondence for evidence.",
+        "evidence": "A faulty purchase complaint can include the model, date and invoice number.",
+        "examples": [
+          "Specific facts help the recipient investigate.",
+          "Avoid emotional abuse."
+        ]
+      },
+      {
+        "heading": "Make an inquiry easy to answer",
+        "explanation": "Introduce the purpose, ask focused questions in a logical order and provide enough context for the recipient to reply. A numbered list may help when there are several questions.",
+        "evidence": "Ask about course duration, eligibility, fees and application deadline separately. Clear questions reduce follow-up correspondence.",
+        "examples": [
+          "State why the information is needed.",
+          "Group related questions.",
+          "Give a polite closing and contact detail."
+        ]
+      },
+      {
+        "heading": "Application: Plan a letter to the editor",
+        "explanation": "The public purpose is supported by local, verifiable detail.",
+        "evidence": "Opening: describe the daily risk at the gate. Evidence: a near-miss incident and heavy traffic at arrival time. Recommendation: request a crossing and traffic monitoring. Close: urge the concerned office to act.",
+        "examples": [
+          "Subject: Need for a pedestrian crossing near the school."
+        ]
+      },
+      {
+        "heading": "Contrast and precision: Make a complaint verifiable",
+        "explanation": "Describe what happened, when and where, explain the impact and request a clear remedy. Keep receipts, reference numbers or previous correspondence for evidence. Use “application” precisely: An application summarises relevant qualifications.",
+        "evidence": "A faulty purchase complaint can include the model, date and invoice number.",
+        "examples": [
+          "Specific facts help the recipient investigate.",
+          "Avoid emotional abuse."
+        ]
+      }
+    ],
+    "workedExamples": [
+      {
+        "title": "Turn a general complaint into an actionable one",
+        "steps": [
+          "Weak: “Your bus service is terrible.”",
+          "Specific: route number, date, waiting time and missed stop.",
+          "Impact: students arrived late and missed a practical lesson.",
+          "Request: investigate the route and inform the school of corrective action."
+        ],
+        "takeaway": "A remedy needs evidence and a defined recipient, not only dissatisfaction."
+      },
+      {
+        "title": "Plan a letter to the editor",
+        "steps": [
+          "Subject: Need for a pedestrian crossing near the school.",
+          "Opening: describe the daily risk at the gate.",
+          "Evidence: a near-miss incident and heavy traffic at arrival time.",
+          "Recommendation: request a crossing and traffic monitoring.",
+          "Close: urge the concerned office to act."
+        ],
+        "takeaway": "The public purpose is supported by local, verifiable detail."
+      }
+    ],
+    "exercises": {
+      "writing-and-composition": {
+        "id": "writing-and-composition",
+        "title": "Match Purpose to Content",
+        "description": "Select the details each formal letter needs.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Write a one-sentence opening for a complaint about a broken classroom fan.",
+            "answer": "I am writing to complain about the broken ceiling fan in Room 4, which was reported last week but has not yet been repaired.",
+            "explanation": "The sentence identifies the item, location and previous report.",
+            "marks": 2
+          },
+          {
+            "kind": "written",
+            "question": "Apply the model “Plan a letter to the editor” to this starting point: Subject: Need for a pedestrian crossing near the school.",
+            "answer": "Opening: describe the daily risk at the gate. Evidence: a near-miss incident and heavy traffic at arrival time. Recommendation: request a crossing and traffic monitoring. Close: urge the concerned office to act. The public purpose is supported by local, verifiable detail.",
+            "explanation": "The public purpose is supported by local, verifiable detail. Follow each step in the model and check the result against the stated purpose.",
+            "marks": 2
+          }
+        ]
+      },
+      "objective-questions": {
+        "id": "objective-questions",
+        "title": "Purpose Recognition",
+        "description": "Identify the correct letter type and convention.",
+        "questions": [
+          {
+            "kind": "mcq",
+            "question": "Which purpose requires a letter to the editor?",
+            "options": [
+              "Requesting a duplicate library card",
+              "Arguing publicly for safer roads",
+              "Applying for a scholarship",
+              "Asking about course fees"
+            ],
+            "answer": "B",
+            "explanation": "An editor’s letter addresses readers through a publication to influence public opinion or action.",
+            "marks": 1
+          },
+          {
+            "kind": "mcq",
+            "question": "Which detail is most useful in a complaint about a faulty product?",
+            "options": [
+              "A description of the writer’s childhood",
+              "The invoice number and purchase date",
+              "A long unrelated family story",
+              "Several emotional exclamation marks"
+            ],
+            "answer": "B",
+            "explanation": "Purchase details help the recipient identify and investigate the product.",
+            "marks": 1
+          }
+        ]
+      },
+      "short-answers": {
+        "id": "short-answers",
+        "title": "Formal Letter Repair",
+        "description": "Improve openings, evidence and closing requests.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "When analysing present an application clearly, what should you establish first?",
+            "answer": "Identify the post, state relevant qualifications and experience, and request an interview. Avoid claiming skills that cannot be supported. A club secretary application can mention record-keeping, communication and a specific example of organising an event. Relevance is more useful than a long personal biography.",
+            "explanation": "The answer identifies the governing idea and the evidence that makes it defensible.",
+            "marks": 2
+          },
+          {
+            "kind": "written",
+            "question": "What should the subject line of an application for a library assistant post include?",
+            "answer": "It should name the position and identify the communication as an application, for example “Application for the Post of Library Assistant”.",
+            "explanation": "The line lets the recipient classify and route the letter immediately.",
+            "marks": 2
+          }
+        ]
+      },
+      "long-answers": {
+        "id": "long-answers",
+        "title": "Plan a Complete Formal Letter",
+        "description": "Plan a letter with evidence and a realistic request.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Plan a letter to the editor about the need for more public parks in your neighbourhood.",
+            "answer": "Use the sender’s address, date, the editor’s address and a subject such as “The Need for Safe Public Green Space”. Open by describing rapid construction and limited play space. Develop the health and social effects, mentioning specific affected areas without inventing statistics. Acknowledge that land is limited and suggest converting unused public land into small parks. Request action from the concerned local authority and close with full name and Yours faithfully.",
+            "explanation": "The plan combines a public issue, relevant evidence, a feasible recommendation and the complete formal frame.",
+            "marks": 4
+          },
+          {
+            "kind": "written",
+            "question": "Explain how “Turn a general complaint into an actionable one” demonstrates the central method.",
+            "answer": "Weak: “Your bus service is terrible.” Specific: route number, date, waiting time and missed stop. Impact: students arrived late and missed a practical lesson. Request: investigate the route and inform the school of corrective action. A remedy needs evidence and a defined recipient, not only dissatisfaction.",
+            "explanation": "A developed answer traces the method through the example and states what the example proves.",
+            "marks": 3
+          }
+        ]
+      }
+    }
+  },
+  "confusion": [
+    "**Turn a general complaint into an actionable one:** A remedy needs evidence and a defined recipient, not only dissatisfaction.",
+    "**Plan a letter to the editor:** The public purpose is supported by local, verifiable detail."
+  ],
+  "examShortTricks": [
+    "Write to the editor as public argument: Name the issue in the subject.",
+    "Present an application clearly: State the position immediately.",
+    "Make a complaint verifiable: Specific facts help the recipient investigate.",
+    "Make an inquiry easy to answer: State why the information is needed."
+  ],
+  "mcs": [
+    {
+      "question": "Which purpose requires a letter to the editor?",
+      "options": [
+        "Requesting a duplicate library card",
+        "Arguing publicly for safer roads",
+        "Applying for a scholarship",
+        "Asking about course fees"
+      ],
+      "answer": "B",
+      "explanation": "An editor’s letter addresses readers through a publication to influence public opinion or action."
+    },
+    {
+      "question": "Which detail is most useful in a complaint about a faulty product?",
+      "options": [
+        "A description of the writer’s childhood",
+        "The invoice number and purchase date",
+        "A long unrelated family story",
+        "Several emotional exclamation marks"
+      ],
+      "answer": "B",
+      "explanation": "Purchase details help the recipient identify and investigate the product."
     }
   ]
 }

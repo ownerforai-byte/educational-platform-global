@@ -3,6 +3,7 @@ import { collectRoutes, routeExists } from "../helpers/route-tree";
 import { SYLLABUS, getUnitTopicEntries } from "@/lib/core/syllabus";
 import { getUnitTopic } from "@/lib/queries";
 import {
+  ENGLISH_EXERCISE_TYPES,
   NEPALI_EXERCISE_TYPES,
   getExerciseType,
   getExerciseTypes,
@@ -104,8 +105,8 @@ describe("topic scaffold pages (Nepali + Concepts/Legends & Facts)", () => {
     const types = getExerciseTypes("nepali");
     expect(types).toEqual([...NEPALI_EXERCISE_TYPES]);
     expect(types.length).toBeGreaterThanOrEqual(6);
-    // The taxonomy is Nepali-only for now; other subjects keep the single
-    // exercises scaffold and their /exercises/<type> targets stay notFound.
+    // Nepali has its textbook taxonomy; other subjects keep the single
+    // exercises scaffold unless their own taxonomy is configured.
     expect(getExerciseTypes("physics")).toEqual([]);
     expect(getExerciseType("nepali", "vyakaran")?.devanagari).toBe("व्याकरण");
     expect(getExerciseType("nepali", "not-a-type")).toBeNull();
@@ -130,6 +131,35 @@ describe("topic scaffold pages (Nepali + Concepts/Legends & Facts)", () => {
       }
     }
     expect(checked).toBeGreaterThan(300);
+  });
+
+  it("every English topic has a page for every English exercise type", () => {
+    const types = getExerciseTypes("english");
+    expect(types).toEqual([...ENGLISH_EXERCISE_TYPES]);
+    expect(types).toHaveLength(9);
+    expect(getExerciseType("english", "literary-devices")?.title).toBe("Literary Devices");
+    expect(getExerciseType("english", "not-a-type")).toBeNull();
+
+    let checked = 0;
+    for (const cls of SYLLABUS) {
+      const english = cls.subjects.find((s) => s.slug === "english");
+      expect(english).toBeTruthy();
+      for (const unit of english!.units) {
+        for (const entry of getUnitTopicEntries(unit)) {
+          for (const type of types) {
+            expect(
+              routeExists(
+                `/${cls.slug}/english/chapters/${unit.id}/topics/${entry.slug}/exercises/${type.id}`,
+                routes,
+              ),
+              `${cls.slug}/${unit.id}/${entry.slug}/exercises/${type.id} route missing`,
+            ).toBe(true);
+            checked += 1;
+          }
+        }
+      }
+    }
+    expect(checked).toBe(1_044);
   });
 
   it("every topic of all six subjects has its page targets (legend + exercises)", () => {

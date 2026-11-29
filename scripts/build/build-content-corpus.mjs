@@ -65,6 +65,7 @@ const TEACHING_FIELDS = [
   "importantConcepts",
   "universalFacts",
   "blocks",
+  "languageStudy",
 ];
 
 const lineKey = (line) => (typeof line === "string" ? line : JSON.stringify(line));

@@ -28,36 +28,322 @@
     "```svg Three-pass reading method\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"80\" y=\"60\" width=\"150\" height=\"70\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"155\" y=\"90\" fill=\"#1d4ed8\">Pass 1: skim</text><text x=\"155\" y=\"115\" fill=\"#374151\" font-size=\"12\">gist + structure</text><rect x=\"250\" y=\"60\" width=\"150\" height=\"70\" rx=\"10\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"325\" y=\"90\" fill=\"#a16207\">Pass 2: questions</text><text x=\"325\" y=\"115\" fill=\"#374151\" font-size=\"12\">hunt the lines</text><rect x=\"420\" y=\"60\" width=\"150\" height=\"70\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"495\" y=\"90\" fill=\"#166534\">Pass 3: verify</text><text x=\"495\" y=\"115\" fill=\"#374151\" font-size=\"12\">check each answer</text><path d=\"M230 95 L 245 95 M400 95 L 415 95\" stroke=\"#374151\" stroke-width=\"2\"/></g></svg>\n```"
   ],
   "confusion": [
-    "Copying vs. paraphrasing: Copying = writing the exact words from the passage (0 marks). Paraphrasing = expressing the SAME MEANING in YOUR OWN WORDS (full marks). Example: Passage says 'The children played joyfully in the garden.' Copy: 'The children played joyfully in the garden' (wrong). Paraphrase: 'The kids had fun playing outdoors in the garden' (correct). Always paraphrase unless the question says 'quote from the passage.'",
-    "Inference vs. opinion: An inference is a LOGICAL conclusion drawn from evidence in the passage. An opinion is YOUR PERSONAL belief that may or may not be supported by the passage. Inference: 'The character was likely anxious because she kept checking her watch.' Opinion: 'I think the character was anxious because I get nervous too.' Inferences use passage evidence; opinions use personal experience. Examiners want inferences.",
-    "True vs. Not Given: True = the passage CONFIRMS the statement. False = the passage CONTRADICTS the statement. Not Given = the passage NEITHER confirms nor contradicts — the information is simply absent. Example: Passage says 'Rahul went to school.' Statement: 'Rahul walked to school.' This is NOT GIVEN — we know he went, but not HOW. Don't assume; stick to what's in the passage.",
-    "Short answer vs. long answer format: A short answer (1 mark) is one complete sentence that directly answers the question. A long answer (2-3 marks) is answer + evidence/reason. Format for long answers: 'The answer is X because Y [with reference to the passage].' For short answers, skip the 'because' — just state the answer directly. Over-answering short questions wastes time; under-answering long questions loses marks.",
-    "Main idea vs. topic: The TOPIC is what the passage is about (one word or phrase: 'deforestation'). The MAIN IDEA is what the passage says ABOUT the topic (a complete sentence: 'Deforestation in Nepal is accelerating due to population pressure and policy failures'). Don't confuse them — a topic is a label; a main idea is a claim."
+    "**Answer a not-given item:** False requires contradiction; not given requires absence.",
+    "**Paraphrase with a word-class change:** Changing a verb to a noun can support a genuinely new sentence structure."
   ],
   "practice": [
-    "Read this passage (150 words) about 'The Benefits of Meditation' and answer: (a) in one sentence, what is the main idea? (b) paraphrase the sentence 'Regular meditation has been shown to reduce cortisol levels by up to 25%.' (c) infer the author's tone. (d) explain what 'mindfulness' means in the passage's context.",
-    "Read an unseen passage (200 words) on 'Urban Traffic Congestion'. Answer these questions: (1) What does 'it' refer to in the sentence 'This has led to increased pollution, which it exacerbates daily'? (2) True/False/Not Given: 'All vehicles contribute equally to pollution.' (3) What is the author's attitude towards government policy? (4) Summarise the main problem in 20 words.",
-    "Read the passage about 'The Changing Face of Nepali Education' and write answers to: (a) What does the word 'colonial' mean in paragraph 2? (b) Inference: What can you deduce about the author's educational background? (c) Main idea of paragraph 3 in your own words (no more than 15 words). (d) True/False: 'Technology has replaced the need for textbooks entirely.'",
-    "Practice with this 10-mark comprehension test: Read a 250-word passage on 'The Impact of Social Media on Teenagers'. Write answers to: (1) What is the passage mainly about? (2) In your own words, explain one negative effect mentioned. (3) True/False with reason. (4) What does the author imply about future trends? (5) Give a suitable title.",
-    "Read a passage about 'Climate Change in the Himalayas' and answer: (a) Paraphrase: 'Glacial melt has accelerated dramatically over the past decade.' (b) Inference: What impact does this have on downstream communities? (c) What does the passage suggest about human responsibility? (d) Choose the best title from: (i) Glaciers Melting (ii) Climate Change in the Himalayas (iii) Water Crisis."
+    "**Question:** Passage: “When the river flooded, volunteers moved the villagers to higher ground. The school hall became a temporary shelter, but medicine soon ran short.” Why was the school hall used, and what problem followed?\n\n**Answer:** It was used as a temporary shelter for displaced villagers; medicine soon ran short.\n\n**Why:** Both facts are stated directly, and the answer supplies the purpose and the later problem.",
+    "**Question:** What can be inferred about the volunteers’ priorities?\n\n**Answer:** They prioritised immediate safety by moving people to higher ground before arranging shelter.\n\n**Why:** The sequence of actions supports a reasonable inference without adding unsupported motives.",
+    "**Question:** Paraphrase: “The new bus service has greatly reduced traffic near the school.”\n\n**Answer:** Far fewer vehicles now pass the school because of the new bus service.\n\n**Why:** The paraphrase changes structure and vocabulary while preserving the reduction and its cause.",
+    "**Question:** Infer the writer’s attitude: “The plan was announced with great praise, yet no timetable or budget was supplied.”\n\n**Answer:** The writer is doubtful or critical because praise is contrasted with missing practical details.\n\n**Why:** The contrast introduced by yet supplies evidence for the judgement."
   ],
   "universalFacts": [
-    "Comprehension skills are tested in virtually every English examination worldwide — NEB, CBSE, ICSE, Cambridge IGCSE, IELTS, TOEFL. The 'locate-then-restate' method (find the answer in the text, express it in your own words) is the universal standard across all these exams.",
-    "In the NEB English exam, comprehension typically carries 15-20 marks out of 60-80 total. It is the single highest-weighted section. Mastering comprehension technique can add 5-8 marks to your total score — more than any other single skill.",
-    "Research by reading specialists shows that students who practice 'active reading' (predicting, questioning, visualising, summarising) score 25-30% higher on comprehension tests than students who read passively. The four strategies above (skim-scan-locate-restate) are a practical application of active reading.",
-    "The most common comprehension error across all levels is copying from the passage. Studies of examiner reports show that 40-60% of students who lose marks in comprehension do so because they copied sentences instead of paraphrasing. This single habit is the biggest barrier to high comprehension scores.",
-    "Paraphrasing is a transferable skill — it is used not just in comprehension but also in summarisation, note-making, essay writing, and even in professional contexts like research and journalism. Mastering paraphrasing in exam preparation benefits your overall English proficiency."
+    "Skim before scanning: A question about water shortages may match the passage word scarcity rather than shortage. Question words tell you what kind of answer to find.",
+    "Distinguish stated from inferred information: A wet coat supports the inference that someone has been in rain, but it does not prove how long they were outside. An inference should remain close to the textual clues.",
+    "Paraphrase without distortion: The bridge was damaged by the flood can become Floodwater harmed the bridge. A genuine paraphrase changes structure as well as some words.",
+    "Match the answer to the question: If the passage says that a man took a bus, walking there is not given, not false. Absence of information is different from contradiction."
   ],
   "animation3D": "writing-and-composition",
   "motionGraphics": "writing-and-composition",
   "examShortTricks": [
-    "Trick 1: Read the QUESTIONS first, then the passage — you read once with a target instead of twice blindly.",
-    "Trick 2: Answer in your OWN words unless quoting is asked; lift-and-drop answers lose the paraphrase mark.",
-    "Trick 3: Vocabulary-in-context: replace the word with each option and reread the sentence — grammar fit eliminates two options immediately.",
-    "Trick 4: Inference questions: the answer is NOT written; combine two clues and start 'This suggests that...'"
+    "Skim before scanning: Read headings and opening lines.",
+    "Distinguish stated from inferred information: Quote or note the clue mentally.",
+    "Paraphrase without distortion: Identify the core meaning.",
+    "Match the answer to the question: Underline the question command."
   ],
   "practiceQuestions": [
-    "Q. How should you answer an inference question? (1 mark) — combine clues from the text and state what they imply, in your own words.",
-    "Q. Why read the questions before the passage? (1 mark) — to read purposefully and locate answers faster."
+    "**Question:** Passage: “When the river flooded, volunteers moved the villagers to higher ground. The school hall became a temporary shelter, but medicine soon ran short.” Why was the school hall used, and what problem followed?\n\n**Answer:** It was used as a temporary shelter for displaced villagers; medicine soon ran short.\n\n**Why:** Both facts are stated directly, and the answer supplies the purpose and the later problem.",
+    "**Question:** What can be inferred about the volunteers’ priorities?\n\n**Answer:** They prioritised immediate safety by moving people to higher ground before arranging shelter.\n\n**Why:** The sequence of actions supports a reasonable inference without adding unsupported motives.",
+    "**Question:** Paraphrase: “The new bus service has greatly reduced traffic near the school.”\n\n**Answer:** Far fewer vehicles now pass the school because of the new bus service.\n\n**Why:** The paraphrase changes structure and vocabulary while preserving the reduction and its cause.",
+    "**Question:** Infer the writer’s attitude: “The plan was announced with great praise, yet no timetable or budget was supplied.”\n\n**Answer:** The writer is doubtful or critical because praise is contrasted with missing practical details.\n\n**Why:** The contrast introduced by yet supplies evidence for the judgement."
+  ],
+  "languageStudy": {
+    "kind": "writing",
+    "forms": [
+      "skimming",
+      "scanning",
+      "literal comprehension",
+      "inference",
+      "paraphrase",
+      "vocabulary in context"
+    ],
+    "overview": "Reading comprehension requires locating relevant information, understanding explicit and implied meaning, and restating answers accurately. The answer must fit the question, the passage and the requested length. Application focus: Answer a not-given item. Vocabulary focus: gist.",
+    "dictionary": [
+      {
+        "term": "gist",
+        "meaning": "the main sense of a text as a whole",
+        "example": "Skimming gives the gist before close reading."
+      },
+      {
+        "term": "literal meaning",
+        "meaning": "information stated directly in the text",
+        "example": "The stated date of an event is a literal detail."
+      },
+      {
+        "term": "inference",
+        "meaning": "a conclusion supported by clues but not stated word for word",
+        "example": "Repeatedly checking the time suggests anxiety."
+      },
+      {
+        "term": "paraphrase",
+        "meaning": "restating meaning in different words without changing it",
+        "example": "The road was blocked can become Traffic could not pass."
+      },
+      {
+        "term": "reference",
+        "meaning": "the item a pronoun or demonstrative points back to",
+        "example": "In “The gate was open. It let in the wind”, it refers to the gate."
+      },
+      {
+        "term": "evaluation",
+        "meaning": "a judgement supported by reasons and evidence",
+        "example": "The proposal is practical if the cost and time estimates are credible."
+      }
+    ],
+    "analysis": [
+      {
+        "heading": "Skim before scanning",
+        "explanation": "Skim to understand the topic, structure and tone. Then read the questions and scan for keywords or synonyms connected to each one.",
+        "evidence": "A question about water shortages may match the passage word scarcity rather than shortage. Question words tell you what kind of answer to find.",
+        "examples": [
+          "Read headings and opening lines.",
+          "List the question targets.",
+          "Search for more than one possible keyword."
+        ]
+      },
+      {
+        "heading": "Distinguish stated from inferred information",
+        "explanation": "Literal answers use direct evidence. Inferences combine details with reasonable logic and must not add outside knowledge.",
+        "evidence": "A wet coat supports the inference that someone has been in rain, but it does not prove how long they were outside. An inference should remain close to the textual clues.",
+        "examples": [
+          "Quote or note the clue mentally.",
+          "State the smallest reasonable conclusion.",
+          "Reject answers that require guessing."
+        ]
+      },
+      {
+        "heading": "Paraphrase without distortion",
+        "explanation": "Change vocabulary and sentence form while preserving who did what, time, cause and degree. Replacing only one adjective often leaves a copied sentence.",
+        "evidence": "The bridge was damaged by the flood can become Floodwater harmed the bridge. A genuine paraphrase changes structure as well as some words.",
+        "examples": [
+          "Identify the core meaning.",
+          "Change syntax or voice.",
+          "Check that no important qualification was lost."
+        ]
+      },
+      {
+        "heading": "Match the answer to the question",
+        "explanation": "Answer with the requested type and amount: a reason for why, a method for how, and evidence plus explanation for an analytical question. Check true, false and not given separately.",
+        "evidence": "If the passage says that a man took a bus, walking there is not given, not false. Absence of information is different from contradiction.",
+        "examples": [
+          "Underline the question command.",
+          "Decide the marks or word limit.",
+          "Verify every answer against the text."
+        ]
+      },
+      {
+        "heading": "Application: Answer a not-given item",
+        "explanation": "False requires contradiction; not given requires absence.",
+        "evidence": "Statement: “Asha walked to school.” The passage states a different method, so the statement is false. Contrast: “Asha enjoyed the journey” is not given because no feeling is stated.",
+        "examples": [
+          "Passage: “Asha reached school by bus.”"
+        ]
+      },
+      {
+        "heading": "Contrast and precision: Distinguish stated from inferred information",
+        "explanation": "Literal answers use direct evidence. Inferences combine details with reasonable logic and must not add outside knowledge. Use “gist” precisely: Skimming gives the gist before close reading.",
+        "evidence": "A wet coat supports the inference that someone has been in rain, but it does not prove how long they were outside. An inference should remain close to the textual clues.",
+        "examples": [
+          "Quote or note the clue mentally.",
+          "State the smallest reasonable conclusion.",
+          "Reject answers that require guessing."
+        ]
+      }
+    ],
+    "workedExamples": [
+      {
+        "title": "Answer a not-given item",
+        "steps": [
+          "Passage: “Asha reached school by bus.”",
+          "Statement: “Asha walked to school.”",
+          "The passage states a different method, so the statement is false.",
+          "Contrast: “Asha enjoyed the journey” is not given because no feeling is stated."
+        ],
+        "takeaway": "False requires contradiction; not given requires absence."
+      },
+      {
+        "title": "Paraphrase with a word-class change",
+        "steps": [
+          "Source: “The council decided to postpone the festival.”",
+          "Core meaning: the council made a decision about a later festival.",
+          "Paraphrase: “The festival was delayed following the council’s decision.”",
+          "Check: the agent, action and time relationship remain accurate."
+        ],
+        "takeaway": "Changing a verb to a noun can support a genuinely new sentence structure."
+      }
+    ],
+    "exercises": {
+      "comprehension": {
+        "id": "comprehension",
+        "title": "Passage Evidence",
+        "description": "Read a short passage and answer with textual support.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Apply the model “Answer a not-given item” to this starting point: Passage: “Asha reached school by bus.”",
+            "answer": "Statement: “Asha walked to school.” The passage states a different method, so the statement is false. Contrast: “Asha enjoyed the journey” is not given because no feeling is stated. False requires contradiction; not given requires absence.",
+            "explanation": "False requires contradiction; not given requires absence. Follow each step in the model and check the result against the stated purpose.",
+            "marks": 2
+          },
+          {
+            "kind": "written",
+            "question": "What can be inferred about the volunteers’ priorities?",
+            "answer": "They prioritised immediate safety by moving people to higher ground before arranging shelter.",
+            "explanation": "The sequence of actions supports a reasonable inference without adding unsupported motives.",
+            "marks": 2
+          }
+        ]
+      },
+      "objective-questions": {
+        "id": "objective-questions",
+        "title": "Comprehension Decisions",
+        "description": "Select answers that follow the text.",
+        "questions": [
+          {
+            "kind": "mcq",
+            "question": "Passage: “The library opens at eight on weekdays and at ten on Saturdays.” When does it open on Tuesday?",
+            "options": [
+              "Eight",
+              "Ten",
+              "Nine",
+              "It is closed"
+            ],
+            "answer": "A",
+            "explanation": "Tuesday is a weekday, and the stated weekday opening time is eight.",
+            "marks": 1
+          },
+          {
+            "kind": "mcq",
+            "question": "If a passage says “Ravi carried an umbrella,” which statement is not given?",
+            "options": [
+              "Ravi carried an umbrella.",
+              "Ravi had an umbrella.",
+              "Ravi was afraid of rain.",
+              "An umbrella was carried by Ravi."
+            ],
+            "answer": "C",
+            "explanation": "The passage does not state Ravi’s feelings or reason for carrying the umbrella.",
+            "marks": 1
+          }
+        ]
+      },
+      "short-answers": {
+        "id": "short-answers",
+        "title": "Paraphrase and Inference",
+        "description": "Restate meaning and justify an inference.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "When analysing skim before scanning, what should you establish first?",
+            "answer": "Skim to understand the topic, structure and tone. Then read the questions and scan for keywords or synonyms connected to each one. A question about water shortages may match the passage word scarcity rather than shortage. Question words tell you what kind of answer to find.",
+            "explanation": "The answer identifies the governing idea and the evidence that makes it defensible.",
+            "marks": 2
+          },
+          {
+            "kind": "written",
+            "question": "Infer the writer’s attitude: “The plan was announced with great praise, yet no timetable or budget was supplied.”",
+            "answer": "The writer is doubtful or critical because praise is contrasted with missing practical details.",
+            "explanation": "The contrast introduced by yet supplies evidence for the judgement.",
+            "marks": 2
+          }
+        ]
+      },
+      "long-answers": {
+        "id": "long-answers",
+        "title": "Critical Comprehension",
+        "description": "Evaluate an argument using passage evidence.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Passage: “A school uniform policy saves families money because uniforms are cheaper than fashionable clothes. However, uniforms must be comfortable in the local climate, and support is needed for poor families.” Evaluate the claim and identify a condition.",
+            "answer": "The claim has a reasonable economic basis if uniform items last and are affordable, but the passage also shows that the policy depends on climate-appropriate design and financial support. A family unable to afford even a uniform would not automatically save money. The strongest conclusion is therefore conditional: a well-designed, subsidised uniform policy may reduce clothing costs, while an unsupported requirement could increase hardship.",
+            "explanation": "The response tests the claim against the passage’s qualification and proposes a realistic condition.",
+            "marks": 5
+          },
+          {
+            "kind": "written",
+            "question": "Explain how “Paraphrase with a word-class change” demonstrates the central method.",
+            "answer": "Source: “The council decided to postpone the festival.” Core meaning: the council made a decision about a later festival. Paraphrase: “The festival was delayed following the council’s decision.” Check: the agent, action and time relationship remain accurate. Changing a verb to a noun can support a genuinely new sentence structure.",
+            "explanation": "A developed answer traces the method through the example and states what the example proves.",
+            "marks": 3
+          }
+        ]
+      }
+    }
+  },
+  "bounds": [
+    "Do not use outside knowledge to fill a gap unless the question asks you to evaluate with it.",
+    "A paraphrase must preserve negation, quantity and certainty.",
+    "Not given means the passage does not decide the statement."
+  ],
+  "examples": [
+    "**Answer a not-given item.** Passage: “Asha reached school by bus.” Statement: “Asha walked to school.” The passage states a different method, so the statement is false. Contrast: “Asha enjoyed the journey” is not given because no feeling is stated. False requires contradiction; not given requires absence.",
+    "**Paraphrase with a word-class change.** Source: “The council decided to postpone the festival.” Core meaning: the council made a decision about a later festival. Paraphrase: “The festival was delayed following the council’s decision.” Check: the agent, action and time relationship remain accurate. Changing a verb to a noun can support a genuinely new sentence structure."
+  ],
+  "keyPoints": [
+    "False requires contradiction; not given requires absence.",
+    "Changing a verb to a noun can support a genuinely new sentence structure.",
+    "Do not use outside knowledge to fill a gap unless the question asks you to evaluate with it.",
+    "A paraphrase must preserve negation, quantity and certainty.",
+    "Not given means the passage does not decide the statement."
+  ],
+  "summary": "Reading comprehension requires locating relevant information, understanding explicit and implied meaning, and restating answers accurately. The answer must fit the question, the passage and the requested length.",
+  "mcqs": [
+    {
+      "question": "Passage: “The library opens at eight on weekdays and at ten on Saturdays.” When does it open on Tuesday?",
+      "options": [
+        "Eight",
+        "Ten",
+        "Nine",
+        "It is closed"
+      ],
+      "answer": "A",
+      "explanation": "Tuesday is a weekday, and the stated weekday opening time is eight."
+    },
+    {
+      "question": "If a passage says “Ravi carried an umbrella,” which statement is not given?",
+      "options": [
+        "Ravi carried an umbrella.",
+        "Ravi had an umbrella.",
+        "Ravi was afraid of rain.",
+        "An umbrella was carried by Ravi."
+      ],
+      "answer": "C",
+      "explanation": "The passage does not state Ravi’s feelings or reason for carrying the umbrella."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Passage: “The library opens at eight on weekdays and at ten on Saturdays.” When does it open on Tuesday?",
+      "options": [
+        "Eight",
+        "Ten",
+        "Nine",
+        "It is closed"
+      ],
+      "answer": "A",
+      "explanation": "Tuesday is a weekday, and the stated weekday opening time is eight."
+    },
+    {
+      "question": "If a passage says “Ravi carried an umbrella,” which statement is not given?",
+      "options": [
+        "Ravi carried an umbrella.",
+        "Ravi had an umbrella.",
+        "Ravi was afraid of rain.",
+        "An umbrella was carried by Ravi."
+      ],
+      "answer": "C",
+      "explanation": "The passage does not state Ravi’s feelings or reason for carrying the umbrella."
+    }
   ]
 }

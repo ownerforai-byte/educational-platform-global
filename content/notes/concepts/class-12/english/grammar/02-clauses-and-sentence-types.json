@@ -7,62 +7,331 @@
   "source": "generated",
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "notes": [
-    "**Scope.** Clauses and sentence types — Grammar, English (class-12-notes).",
-    "**Tested.** define it · list: clauses, sentence types · one worked example · one misconception each.",
-    "# Clauses and sentence types\n\n## 1. About the text and the author (kind: grammar)\nReading frame for **Clauses and sentence types** — what the piece is, verified author facts where the topic names one, and the map of what follows (english-plan.md §3a, block I). Author facts are verified at fill, never remembered. Unit: Grammar.",
-    "## 2. Rule tables",
-    "## 3. Figures\n- **G1** — Clauses and sentence types — rule mind-map or transformation chart (authored SVG — English labels)\n\nOne figure slot minimum; text-heavy grammar keeps this single declared slot.",
-    "## 4. Practice set\n≥ 12 practice items with answers (block §3b) — written in the unit fill pass.",
-    "## 5. Exam Zone\nNEB patterns plus topic MCQs; existing entrance-exam (CEE) material stays where it is — see the seeded exam fields of this file when present.",
-    "## 6. Summary and self-check\nOne-paragraph essence, quotations or rules to remember, self-check items (block VII).",
-    "```svg Four sentence types by clause count\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"12\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><g fill=\"#eff6ff\" stroke=\"#1d4ed8\"><rect x=\"90\" y=\"60\" width=\"110\" height=\"70\" rx=\"8\"/><rect x=\"220\" y=\"60\" width=\"110\" height=\"70\" rx=\"8\"/><rect x=\"350\" y=\"60\" width=\"110\" height=\"70\" rx=\"8\"/><rect x=\"480\" y=\"60\" width=\"110\" height=\"70\" rx=\"8\"/></g><g font-size=\"11\" fill=\"#1d4ed8\"><text x=\"145\" y=\"90\">simple</text><text x=\"275\" y=\"90\">compound</text><text x=\"405\" y=\"90\">complex</text><text x=\"535\" y=\"90\">compound-&#8203;complex</text></g><g font-size=\"10\" fill=\"#374151\"><text x=\"145\" y=\"112\">1 clause</text><text x=\"275\" y=\"112\">2 + and</text><text x=\"405\" y=\"112\">1 + because</text><text x=\"535\" y=\"112\">both</text></g></g></svg>\n```",
-    "**Clauses — types classified**\n\n| Type | Role | Connector |\n|---|---|---|\n| Noun clause | Subject or object | that, what |\n| Adjective clause | Describes a noun | who, which |\n| Adverb clause | Modifies the verb | when, because |"
+    "**Purpose.** A clause contains a subject and a verb. Sentence type depends on how clauses are linked: one independent clause, two equal independent clauses, or an independent clause with dependent information. Application focus: Correct a sentence fragment. Vocabulary focus: clause.",
+    "**Find the subject–verb core.** A clause may contain objects, phrases and modifiers, but its core is a subject and a finite verb. Test whether that core can carry a complete statement. After the long meeting contains no finite verb; after the meeting ended contains the subject meeting and verb ended.",
+    "**Distinguish clause from phrase.** An -ing or to-infinitive form may be part of a phrase rather than a finite clause. “Walking home” has no stated finite subject; “Because she walked home” does. Walking home, I saw a rainbow is a sentence with an opening participial phrase, not a dependent finite clause.",
+    "**Combine equal and unequal ideas.** Use a compound sentence when two complete ideas have similar importance. Use a complex sentence when one idea explains, contrasts with or conditions another. The road was flooded, so we took another route shows a consequence link between equal clauses.",
+    "**Use relative clauses precisely.** Who refers to people, which to things and that to either in defining clauses. Non-defining relative clauses add extra information and are separated by commas. The teacher who helps us is patient; My teacher, who helps us, is patient. The first identifies which teacher; the second assumes the teacher is already identified.",
+    "**Application: Correct a sentence fragment.** A dependent clause needs an independent clause to form a complete sentence. Find the missing independent clause. Add one: “Because the bus was late, we missed the first lesson.” Check that the main clause states a complete event.",
+    "**Contrast and precision: Distinguish clause from phrase.** An -ing or to-infinitive form may be part of a phrase rather than a finite clause. “Walking home” has no stated finite subject; “Because she walked home” does. Use “clause” precisely: The rain stopped is a clause. Walking home, I saw a rainbow is a sentence with an opening participial phrase, not a dependent finite clause.",
+    "**Correct a sentence fragment.** Fragment: “Because the bus was late.” Find the missing independent clause. Add one: “Because the bus was late, we missed the first lesson.” Check that the main clause states a complete event. A dependent clause needs an independent clause to form a complete sentence.",
+    "**Join ideas without a comma splice.** Faulty: “The hall was crowded, the speakers were delayed.” Equal ideas: use a comma with a coordinating conjunction. Related cause and result: use a semicolon or because. Correct: “The hall was crowded, and the speakers were delayed.” A comma alone cannot join two independent clauses in formal standard English."
   ],
   "confusion": [
-    "❌ treat \"Clauses\" as one blob → ✅ split into: clauses, sentence types.",
-    "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
-    "❌ no diagram → ✅ add one labelled figure / structured list."
+    "**Correct a sentence fragment:** A dependent clause needs an independent clause to form a complete sentence.",
+    "**Join ideas without a comma splice:** A comma alone cannot join two independent clauses in formal standard English."
   ],
   "bounds": [
-    "Covers only: clauses, sentence types (within Grammar).",
-    "Out of scope here: topics of neighbouring units in English — don't mix them.",
-    "State the limit / condition where a formula or rule stops being valid before applying it."
+    "A phrase does not become a clause merely because it contains an -ing form.",
+    "Use a comma before a coordinating conjunction joining independent clauses.",
+    "Defining and non-defining relative clauses differ in both meaning and punctuation."
   ],
   "practice": [
-    "define + example each sub-idea: clauses, sentence types.",
-    "one worked example for \"Clauses and sentence types\" — check units / edge cases.",
-    "recall card: definition → formula → limit → one error to avoid."
+    "**Question:** Underline the clauses in “Although the road was closed, we reached the village by another route.”\n\n**Answer:** Dependent clause: Although the road was closed. Independent clause: we reached the village by another route.\n\n**Why:** The although-clause cannot stand alone; the main clause can.",
+    "**Question:** Is “after the meeting” a phrase or a clause? Explain.\n\n**Answer:** It is a phrase because it has no subject–verb structure; after the meeting ended is a dependent clause.\n\n**Why:** The presence of a finite verb is the key test.",
+    "**Question:** Correct “I opened the window. Because the room was hot.”\n\n**Answer:** I opened the window because the room was hot.\n\n**Why:** The because-clause is attached to the independent clause it explains.",
+    "**Question:** Add commas where needed: “My brother who studies in Dharan is visiting us.”\n\n**Answer:** My brother, who studies in Dharan, is visiting us.\n\n**Why:** If the writer has one brother in mind, the relative clause adds non-defining information and needs commas."
   ],
   "universalFacts": [
-    "answer pattern for \"Clauses and sentence types\": define → method → result. Structure earns the marks on 6–10 mark questions."
+    "Find the subject–verb core: After the long meeting contains no finite verb; after the meeting ended contains the subject meeting and verb ended.",
+    "Distinguish clause from phrase: Walking home, I saw a rainbow is a sentence with an opening participial phrase, not a dependent finite clause.",
+    "Combine equal and unequal ideas: The road was flooded, so we took another route shows a consequence link between equal clauses.",
+    "Use relative clauses precisely: The teacher who helps us is patient; My teacher, who helps us, is patient. The first identifies which teacher; the second assumes the teacher is already identified."
   ],
   "examples": [
-    "Worked: identify given → pick sub-concept → apply standard form → check units / edges."
+    "**Correct a sentence fragment.** Fragment: “Because the bus was late.” Find the missing independent clause. Add one: “Because the bus was late, we missed the first lesson.” Check that the main clause states a complete event. A dependent clause needs an independent clause to form a complete sentence.",
+    "**Join ideas without a comma splice.** Faulty: “The hall was crowded, the speakers were delayed.” Equal ideas: use a comma with a coordinating conjunction. Related cause and result: use a semicolon or because. Correct: “The hall was crowded, and the speakers were delayed.” A comma alone cannot join two independent clauses in formal standard English."
   ],
   "practiceQuestions": [
-    "state + explain the main idea of \"Clauses and sentence types\" with one example.",
-    "compare \"Clauses\" with the related idea from a neighbouring unit.",
-    "solve / apply for \"Clauses and sentence types\" and verify the answer is plausible."
+    "**Question:** Underline the clauses in “Although the road was closed, we reached the village by another route.”\n\n**Answer:** Dependent clause: Although the road was closed. Independent clause: we reached the village by another route.\n\n**Why:** The although-clause cannot stand alone; the main clause can.",
+    "**Question:** Is “after the meeting” a phrase or a clause? Explain.\n\n**Answer:** It is a phrase because it has no subject–verb structure; after the meeting ended is a dependent clause.\n\n**Why:** The presence of a finite verb is the key test.",
+    "**Question:** Correct “I opened the window. Because the room was hot.”\n\n**Answer:** I opened the window because the room was hot.\n\n**Why:** The because-clause is attached to the independent clause it explains.",
+    "**Question:** Add commas where needed: “My brother who studies in Dharan is visiting us.”\n\n**Answer:** My brother, who studies in Dharan, is visiting us.\n\n**Why:** If the writer has one brother in mind, the relative clause adds non-defining information and needs commas."
   ],
   "keyPoints": [
-    "• Clauses",
-    "• Sentence types"
+    "A dependent clause needs an independent clause to form a complete sentence.",
+    "A comma alone cannot join two independent clauses in formal standard English.",
+    "A phrase does not become a clause merely because it contains an -ing form.",
+    "Use a comma before a coordinating conjunction joining independent clauses.",
+    "Defining and non-defining relative clauses differ in both meaning and punctuation."
   ],
-  "summary": "Clauses and sentence types (Grammar, English, class-12-notes) covers Clauses, sentence types. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "summary": "A clause contains a subject and a verb. Sentence type depends on how clauses are linked: one independent clause, two equal independent clauses, or an independent clause with dependent information.",
   "mcqs": [
     {
-      "question": "A common examiner point on \"Clauses and sentence types\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "question": "Which is a compound sentence?",
       "options": [
-        "True",
-        "False"
+        "The bell rang.",
+        "The bell rang and the class began.",
+        "When the bell rang, the class began.",
+        "Ringing loudly, the bell ended the lesson."
       ],
-      "answer": "True",
-      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+      "answer": "B",
+      "explanation": "Two independent clauses are joined by and."
+    },
+    {
+      "question": "Which is a complex sentence?",
+      "options": [
+        "The sun rose.",
+        "The sun rose, and birds sang.",
+        "Although it was cold, the sun rose.",
+        "Cold and bright, the morning began."
+      ],
+      "answer": "C",
+      "explanation": "An independent clause is combined with a dependent although-clause."
     }
   ],
   "examShortTricks": [
-    "Trick 1: Type test: simple (1 clause), compound (2 independent + and/but/or), complex (independent + dependent), compound-complex — count the finite verbs to classify.",
-    "Trick 2: Noun clause = subject/object ('what he said'); adjective clause = modifies noun (who/which/that); adverb clause = answers why/when/how — identify function first.",
-    "Trick 3: Combining sentences: use relative pronouns for nouns, subordinators for reasons/time — 'because' and 'who' do most of the work."
+    "Find the subject–verb core: Underline possible subjects.",
+    "Distinguish clause from phrase: Check for a finite verb.",
+    "Combine equal and unequal ideas: Label each idea.",
+    "Use relative clauses precisely: Decide whether the information identifies or merely adds."
+  ],
+  "languageStudy": {
+    "kind": "grammar",
+    "forms": [
+      "independent clause",
+      "dependent clause",
+      "simple sentence",
+      "compound sentence",
+      "complex sentence",
+      "relative clause"
+    ],
+    "overview": "A clause contains a subject and a verb. Sentence type depends on how clauses are linked: one independent clause, two equal independent clauses, or an independent clause with dependent information. Application focus: Correct a sentence fragment. Vocabulary focus: clause.",
+    "dictionary": [
+      {
+        "term": "clause",
+        "meaning": "a group of words with a subject and a verb",
+        "example": "The rain stopped is a clause."
+      },
+      {
+        "term": "phrase",
+        "meaning": "a group of words without its own subject–verb structure",
+        "example": "After the rain functions as a phrase in a larger sentence."
+      },
+      {
+        "term": "independent clause",
+        "meaning": "a clause that can stand as a complete sentence",
+        "example": "The students entered the room."
+      },
+      {
+        "term": "dependent clause",
+        "meaning": "a clause that needs another clause to complete its meaning",
+        "example": "Because the road was flooded cannot stand alone here."
+      },
+      {
+        "term": "compound sentence",
+        "meaning": "two independent clauses joined as equal parts",
+        "example": "The rain stopped, and the match began."
+      },
+      {
+        "term": "complex sentence",
+        "meaning": "an independent clause combined with one or more dependent clauses",
+        "example": "Although it was raining, the match continued."
+      }
+    ],
+    "analysis": [
+      {
+        "heading": "Find the subject–verb core",
+        "explanation": "A clause may contain objects, phrases and modifiers, but its core is a subject and a finite verb. Test whether that core can carry a complete statement.",
+        "evidence": "After the long meeting contains no finite verb; after the meeting ended contains the subject meeting and verb ended.",
+        "examples": [
+          "Underline possible subjects.",
+          "Find the finite verb.",
+          "Check whether the group makes complete sense."
+        ]
+      },
+      {
+        "heading": "Distinguish clause from phrase",
+        "explanation": "An -ing or to-infinitive form may be part of a phrase rather than a finite clause. “Walking home” has no stated finite subject; “Because she walked home” does.",
+        "evidence": "Walking home, I saw a rainbow is a sentence with an opening participial phrase, not a dependent finite clause.",
+        "examples": [
+          "Check for a finite verb.",
+          "Do not assume every verb-like word makes a clause.",
+          "Attach the phrase logically to the sentence."
+        ]
+      },
+      {
+        "heading": "Combine equal and unequal ideas",
+        "explanation": "Use a compound sentence when two complete ideas have similar importance. Use a complex sentence when one idea explains, contrasts with or conditions another.",
+        "evidence": "The road was flooded, so we took another route shows a consequence link between equal clauses.",
+        "examples": [
+          "Label each idea.",
+          "Choose the relationship.",
+          "Use a suitable conjunction or semicolon."
+        ]
+      },
+      {
+        "heading": "Use relative clauses precisely",
+        "explanation": "Who refers to people, which to things and that to either in defining clauses. Non-defining relative clauses add extra information and are separated by commas.",
+        "evidence": "The teacher who helps us is patient; My teacher, who helps us, is patient. The first identifies which teacher; the second assumes the teacher is already identified.",
+        "examples": [
+          "Decide whether the information identifies or merely adds.",
+          "Choose the relative word.",
+          "Check commas."
+        ]
+      },
+      {
+        "heading": "Application: Correct a sentence fragment",
+        "explanation": "A dependent clause needs an independent clause to form a complete sentence.",
+        "evidence": "Find the missing independent clause. Add one: “Because the bus was late, we missed the first lesson.” Check that the main clause states a complete event.",
+        "examples": [
+          "Fragment: “Because the bus was late.”"
+        ]
+      },
+      {
+        "heading": "Contrast and precision: Distinguish clause from phrase",
+        "explanation": "An -ing or to-infinitive form may be part of a phrase rather than a finite clause. “Walking home” has no stated finite subject; “Because she walked home” does. Use “clause” precisely: The rain stopped is a clause.",
+        "evidence": "Walking home, I saw a rainbow is a sentence with an opening participial phrase, not a dependent finite clause.",
+        "examples": [
+          "Check for a finite verb.",
+          "Do not assume every verb-like word makes a clause.",
+          "Attach the phrase logically to the sentence."
+        ]
+      }
+    ],
+    "workedExamples": [
+      {
+        "title": "Correct a sentence fragment",
+        "steps": [
+          "Fragment: “Because the bus was late.”",
+          "Find the missing independent clause.",
+          "Add one: “Because the bus was late, we missed the first lesson.”",
+          "Check that the main clause states a complete event."
+        ],
+        "takeaway": "A dependent clause needs an independent clause to form a complete sentence."
+      },
+      {
+        "title": "Join ideas without a comma splice",
+        "steps": [
+          "Faulty: “The hall was crowded, the speakers were delayed.”",
+          "Equal ideas: use a comma with a coordinating conjunction.",
+          "Related cause and result: use a semicolon or because.",
+          "Correct: “The hall was crowded, and the speakers were delayed.”"
+        ],
+        "takeaway": "A comma alone cannot join two independent clauses in formal standard English."
+      }
+    ],
+    "exercises": {
+      "grammar-and-usage": {
+        "id": "grammar-and-usage",
+        "title": "Clause Identification",
+        "description": "Identify finite clauses and sentence boundaries.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Apply the model “Correct a sentence fragment” to this starting point: Fragment: “Because the bus was late.”",
+            "answer": "Find the missing independent clause. Add one: “Because the bus was late, we missed the first lesson.” Check that the main clause states a complete event. A dependent clause needs an independent clause to form a complete sentence.",
+            "explanation": "A dependent clause needs an independent clause to form a complete sentence. Follow each step in the model and check the result against the stated purpose.",
+            "marks": 3
+          },
+          {
+            "kind": "written",
+            "question": "Is “after the meeting” a phrase or a clause? Explain.",
+            "answer": "It is a phrase because it has no subject–verb structure; after the meeting ended is a dependent clause.",
+            "explanation": "The presence of a finite verb is the key test.",
+            "marks": 2
+          }
+        ]
+      },
+      "objective-questions": {
+        "id": "objective-questions",
+        "title": "Sentence Types",
+        "description": "Classify sentences by their clause structure.",
+        "questions": [
+          {
+            "kind": "mcq",
+            "question": "Which is a compound sentence?",
+            "options": [
+              "The bell rang.",
+              "The bell rang and the class began.",
+              "When the bell rang, the class began.",
+              "Ringing loudly, the bell ended the lesson."
+            ],
+            "answer": "B",
+            "explanation": "Two independent clauses are joined by and.",
+            "marks": 1
+          },
+          {
+            "kind": "mcq",
+            "question": "Which is a complex sentence?",
+            "options": [
+              "The sun rose.",
+              "The sun rose, and birds sang.",
+              "Although it was cold, the sun rose.",
+              "Cold and bright, the morning began."
+            ],
+            "answer": "C",
+            "explanation": "An independent clause is combined with a dependent although-clause.",
+            "marks": 1
+          }
+        ]
+      },
+      "short-answers": {
+        "id": "short-answers",
+        "title": "Clause Correction",
+        "description": "Repair fragments, splices and relative clauses.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "When analysing find the subject–verb core, what should you establish first?",
+            "answer": "A clause may contain objects, phrases and modifiers, but its core is a subject and a finite verb. Test whether that core can carry a complete statement. After the long meeting contains no finite verb; after the meeting ended contains the subject meeting and verb ended.",
+            "explanation": "The answer identifies the governing idea and the evidence that makes it defensible.",
+            "marks": 2
+          },
+          {
+            "kind": "written",
+            "question": "Add commas where needed: “My brother who studies in Dharan is visiting us.”",
+            "answer": "My brother, who studies in Dharan, is visiting us.",
+            "explanation": "If the writer has one brother in mind, the relative clause adds non-defining information and needs commas.",
+            "marks": 2
+          }
+        ]
+      },
+      "long-answers": {
+        "id": "long-answers",
+        "title": "Syntax and Meaning",
+        "description": "Explain how clause combination affects emphasis.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Compare “The road was closed. We turned back.” with “Because the road was closed, we turned back.”",
+            "answer": "The first presents the events as separate sentences without stating their relationship. The second makes the closure the explicit reason for turning back and gives the reason less independent emphasis.",
+            "explanation": "Clause choice controls both grammar and the logical relationship the reader perceives.",
+            "marks": 4
+          },
+          {
+            "kind": "written",
+            "question": "Explain how “Join ideas without a comma splice” demonstrates the central method.",
+            "answer": "Faulty: “The hall was crowded, the speakers were delayed.” Equal ideas: use a comma with a coordinating conjunction. Related cause and result: use a semicolon or because. Correct: “The hall was crowded, and the speakers were delayed.” A comma alone cannot join two independent clauses in formal standard English.",
+            "explanation": "A developed answer traces the method through the example and states what the example proves.",
+            "marks": 3
+          }
+        ]
+      }
+    }
+  },
+  "mcs": [
+    {
+      "question": "Which is a compound sentence?",
+      "options": [
+        "The bell rang.",
+        "The bell rang and the class began.",
+        "When the bell rang, the class began.",
+        "Ringing loudly, the bell ended the lesson."
+      ],
+      "answer": "B",
+      "explanation": "Two independent clauses are joined by and."
+    },
+    {
+      "question": "Which is a complex sentence?",
+      "options": [
+        "The sun rose.",
+        "The sun rose, and birds sang.",
+        "Although it was cold, the sun rose.",
+        "Cold and bright, the morning began."
+      ],
+      "answer": "C",
+      "explanation": "An independent clause is combined with a dependent although-clause."
+    }
   ]
 }

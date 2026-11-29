@@ -79,7 +79,19 @@ export const LanguageStudySchema = z
           .strict(),
       )
       .max(20),
-    exercises: z.record(Slug, LanguageExerciseSetSchema).max(20),
+    source: z
+      .object({
+        title: ShortString,
+        kind: z.enum(["textbook", "authoring", "reference"]),
+        pages: z.array(ShortString).max(50).optional(),
+      })
+      .strict()
+      .optional(),
+    exercises: z
+      .record(Slug, LanguageExerciseSetSchema)
+      .refine((sets) => Object.keys(sets).length <= 20, {
+        message: "a language study can contain at most 20 exercise sets",
+      }),
   })
   .strict();
 

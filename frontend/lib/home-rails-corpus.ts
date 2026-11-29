@@ -62,6 +62,36 @@ export const HOME_RAIL_ROWS: { label: string; kind: "formula" | "text" }[] = [
   { label: "Board question", kind: "text" },
 ];
 
+export const ENGLISH_RAIL_ROWS: { label: string; kind: "text" }[] = [
+  { label: "Overview", kind: "text" },
+  { label: "Key idea", kind: "text" },
+  { label: "Context and distinctions", kind: "text" },
+  { label: "Forms and features", kind: "text" },
+  { label: "Worked example", kind: "text" },
+  { label: "Interpretation notes", kind: "text" },
+  { label: "Step-by-step analysis", kind: "text" },
+  { label: "Writing guidance", kind: "text" },
+  { label: "Practice question", kind: "text" },
+];
+
+export const NEPALI_RAIL_ROWS: { label: string; kind: "text" }[] = [
+  { label: "पाठको सार", kind: "text" },
+  { label: "मूल विचार", kind: "text" },
+  { label: "प्रसङ्ग र भिन्नता", kind: "text" },
+  { label: "साहित्यिक रूप र विशेषता", kind: "text" },
+  { label: "हल गरिएको उदाहरण", kind: "text" },
+  { label: "व्याख्यात्मक टिप्पणी", kind: "text" },
+  { label: "क्रमबद्ध विश्लेषण", kind: "text" },
+  { label: "लेखन मार्गदर्शन", kind: "text" },
+  { label: "अभ्यास प्रश्न", kind: "text" },
+];
+
+export function railRowsForSubject(subjectSlug: string): { label: string; kind: "formula" | "text" }[] {
+  if (subjectSlug === "english") return ENGLISH_RAIL_ROWS;
+  if (subjectSlug === "nepali") return NEPALI_RAIL_ROWS;
+  return HOME_RAIL_ROWS;
+}
+
 /** Fallback card icon per rail subject (a card overrides it via `card.icon`). */
 export const HOME_RAIL_SUBJECT_ICONS: Record<string, string> = {
   physics: "Atom",
@@ -259,7 +289,7 @@ export function railReadiness(record: HomeRailFile): string[] {
   const reasons: string[] = [];
   if (record.draft === true) reasons.push("draft: true");
   const rows = Array.isArray(record.rows) ? record.rows : [];
-  for (const want of HOME_RAIL_ROWS) {
+  for (const want of railRowsForSubject(record.subjectSlug)) {
     const row = rows.find((r) => r.label === want.label);
     if (!row) {
       reasons.push(`missing row "${want.label}"`);
@@ -298,7 +328,7 @@ export function buildRailSkeleton(
       icon: HOME_RAIL_SUBJECT_ICONS[subjectSlug] ?? "BookOpen",
       statKey: `pyq:${subjectSlug}`,
     },
-    rows: HOME_RAIL_ROWS.map((row) => ({
+    rows: railRowsForSubject(subjectSlug).map((row) => ({
       label: row.label,
       ...(row.kind === "formula" ? { kind: row.kind as "formula" } : {}),
       text: `${RAIL_TODO_MARKER}: write the ${row.label} row for "${unit.title}" (${subjectName} ${isClass12 ? "Class 12" : "Class 11"}).`,

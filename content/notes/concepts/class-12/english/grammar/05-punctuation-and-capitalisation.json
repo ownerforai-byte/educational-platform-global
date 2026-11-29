@@ -7,62 +7,331 @@
   "source": "generated",
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "notes": [
-    "**Scope.** Punctuation and capitalisation — Grammar, English (class-12-notes).",
-    "**Tested.** define it · list: punctuation, capitalisation · one worked example · one misconception each.",
-    "# Punctuation and capitalisation\n\n## 1. About the text and the author (kind: grammar)\nReading frame for **Punctuation and capitalisation** — what the piece is, verified author facts where the topic names one, and the map of what follows (english-plan.md §3a, block I). Author facts are verified at fill, never remembered. Unit: Grammar.",
-    "## 2. Rule tables",
-    "## 3. Figures\n- **G1** — Punctuation and capitalisation — rule mind-map or transformation chart (authored SVG — English labels)\n\nOne figure slot minimum; text-heavy grammar keeps this single declared slot.",
-    "## 4. Practice set\n≥ 12 practice items with answers (block §3b) — written in the unit fill pass.",
-    "## 5. Exam Zone\nNEB patterns plus topic MCQs; existing entrance-exam (CEE) material stays where it is — see the seeded exam fields of this file when present.",
-    "## 6. Summary and self-check\nOne-paragraph essence, quotations or rules to remember, self-check items (block VII).",
-    "```svg Punctuation as road signs\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><g font-size=\"22\" fill=\"#1d4ed8\"><text x=\"140\" y=\"90\">,</text><text x=\"220\" y=\"90\">;</text><text x=\"300\" y=\"90\">:</text><text x=\"380\" y=\"90\">?</text><text x=\"460\" y=\"90\">!</text><text x=\"540\" y=\"90\">&#8220;&#8221;</text></g><g font-size=\"11\" fill=\"#374151\"><text x=\"140\" y=\"125\">pause</text><text x=\"220\" y=\"125\">join</text><text x=\"300\" y=\"125\">introduce</text><text x=\"380\" y=\"125\">ask</text><text x=\"460\" y=\"125\">exclaim</text><text x=\"540\" y=\"125\">quote</text></g><text x=\"320\" y=\"175\" fill=\"#6b7280\" font-size=\"12\">each mark changes how the sentence is driven</text></g></svg>\n```",
-    "**Punctuation — marks classified**\n\n| Mark | Use | Fault |\n|---|---|---|\n| Comma | Separate items, clauses | Comma splice |\n| Semicolon | Join related sentences | With conjunction |\n| Apostrophe | Possession, contraction | Its vs it's |"
+    "**Purpose.** Punctuation shows how ideas relate and where a reader should pause or separate units. Capitalisation signals sentence beginnings, proper names and titles. Each mark should have a grammatical job. Application focus: Repair a comma splice. Vocabulary focus: full stop.",
+    "**Mark complete sentence boundaries.** Use a full stop, question mark or exclamation mark according to the sentence’s function. A dependent clause should not be separated as though it were a complete sentence. Because the road was flooded. is a fragment; Because the road was flooded, we stayed home. is complete.",
+    "**Use commas for structure and clarity.** Commas separate items in a list, mark direct address and separate a non-defining relative clause. A comma alone does not join two independent clauses. My sister, who lives in Butwal, is visiting us; the relative clause needs a pair of commas. The commas mark added information rather than sentence coordination.",
+    "**Distinguish semicolon and colon.** A semicolon joins closely related independent clauses; a colon introduces material that explains or fulfils what came before. Neither mark should be inserted merely to create variety. The evidence was clear: the sample was too small. The colon introduces the explanation. The choice depends on the relationship between the two parts.",
+    "**Use apostrophes and capitals precisely.** Apostrophes mark possession and contractions, not ordinary plurals. Capitalise sentence beginnings, proper names and the main words of titles, but not ordinary common nouns. The school’s gate and the students’ projects show possession; 1990s needs no apostrophe. Form and meaning determine the mark or capital letter.",
+    "**Application: Repair a comma splice.** Several corrections are possible, but the relationship between clauses must be clear. Option 1: The library was closed, so we returned our books online. Option 2: The library was closed. We returned our books online. Option 3: The library was closed; we returned our books online.",
+    "**Contrast and precision: Use commas for structure and clarity.** Commas separate items in a list, mark direct address and separate a non-defining relative clause. A comma alone does not join two independent clauses. Use “full stop” precisely: The class ended at noon. My sister, who lives in Butwal, is visiting us; the relative clause needs a pair of commas. The commas mark added information rather than sentence coordination.",
+    "**Repair a comma splice.** Faulty: “The library was closed, we returned our books online.” Option 1: The library was closed, so we returned our books online. Option 2: The library was closed. We returned our books online. Option 3: The library was closed; we returned our books online. Several corrections are possible, but the relationship between clauses must be clear.",
+    "**Correct possessive apostrophes.** Singular possessor: the principal’s office. Plural possessor ending in s: the workers’ meeting. Pronoun with no apostrophe: The choice is yours. Contraction: It’s raining; possessive determiner: its roof. Apostrophe placement follows the possessor, while its and it’s have different grammatical jobs."
   ],
   "confusion": [
-    "❌ treat \"Punctuation\" as one blob → ✅ split into: punctuation, capitalisation.",
-    "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
-    "❌ no diagram → ✅ add one labelled figure / structured list."
+    "**Repair a comma splice:** Several corrections are possible, but the relationship between clauses must be clear.",
+    "**Correct possessive apostrophes:** Apostrophe placement follows the possessor, while its and it’s have different grammatical jobs."
   ],
   "bounds": [
-    "Covers only: punctuation, capitalisation (within Grammar).",
-    "Out of scope here: topics of neighbouring units in English — don't mix them.",
-    "State the limit / condition where a formula or rule stops being valid before applying it."
+    "Punctuation marks grammar; do not add them only because a sentence sounds long.",
+    "Use an apostrophe for possession or contraction, never for an ordinary plural.",
+    "In formal writing, use direct speech punctuation consistently around the quoted words."
   ],
   "practice": [
-    "define + example each sub-idea: punctuation, capitalisation.",
-    "one worked example for \"Punctuation and capitalisation\" — check units / edge cases.",
-    "recall card: definition → formula → limit → one error to avoid."
+    "**Question:** Punctuate: “the library was closed we returned our books online”\n\n**Answer:** The library was closed, so we returned our books online.\n\n**Why:** A comma plus so correctly joins the related independent clauses.",
+    "**Question:** Add the apostrophe: “The ___ bags were left outside. (students)”\n\n**Answer:** students’\n\n**Why:** Students is a plural noun ending in s; the possessive apostrophe follows the s.",
+    "**Question:** Explain the comma pair in “The headteacher, who joined us last year, welcomed the visitors.”\n\n**Answer:** The commas mark who joined us last year as non-defining extra information about an already identified headteacher.\n\n**Why:** Removing the commas would make the clause define which headteacher is meant.",
+    "**Question:** Correct: “We need three things; paper, pens and a ruler.”\n\n**Answer:** We need three things: paper, pens and a ruler.\n\n**Why:** A colon correctly introduces the list that explains the three things."
   ],
   "universalFacts": [
-    "answer pattern for \"Punctuation and capitalisation\": define → method → result. Structure earns the marks on 6–10 mark questions."
+    "Mark complete sentence boundaries: Because the road was flooded. is a fragment; Because the road was flooded, we stayed home. is complete.",
+    "Use commas for structure and clarity: My sister, who lives in Butwal, is visiting us; the relative clause needs a pair of commas. The commas mark added information rather than sentence coordination.",
+    "Distinguish semicolon and colon: The evidence was clear: the sample was too small. The colon introduces the explanation. The choice depends on the relationship between the two parts.",
+    "Use apostrophes and capitals precisely: The school’s gate and the students’ projects show possession; 1990s needs no apostrophe. Form and meaning determine the mark or capital letter."
   ],
   "examples": [
-    "Worked: identify given → pick sub-concept → apply standard form → check units / edges."
+    "**Repair a comma splice.** Faulty: “The library was closed, we returned our books online.” Option 1: The library was closed, so we returned our books online. Option 2: The library was closed. We returned our books online. Option 3: The library was closed; we returned our books online. Several corrections are possible, but the relationship between clauses must be clear.",
+    "**Correct possessive apostrophes.** Singular possessor: the principal’s office. Plural possessor ending in s: the workers’ meeting. Pronoun with no apostrophe: The choice is yours. Contraction: It’s raining; possessive determiner: its roof. Apostrophe placement follows the possessor, while its and it’s have different grammatical jobs."
   ],
   "practiceQuestions": [
-    "state + explain the main idea of \"Punctuation and capitalisation\" with one example.",
-    "compare \"Punctuation\" with the related idea from a neighbouring unit.",
-    "solve / apply for \"Punctuation and capitalisation\" and verify the answer is plausible."
+    "**Question:** Punctuate: “the library was closed we returned our books online”\n\n**Answer:** The library was closed, so we returned our books online.\n\n**Why:** A comma plus so correctly joins the related independent clauses.",
+    "**Question:** Add the apostrophe: “The ___ bags were left outside. (students)”\n\n**Answer:** students’\n\n**Why:** Students is a plural noun ending in s; the possessive apostrophe follows the s.",
+    "**Question:** Explain the comma pair in “The headteacher, who joined us last year, welcomed the visitors.”\n\n**Answer:** The commas mark who joined us last year as non-defining extra information about an already identified headteacher.\n\n**Why:** Removing the commas would make the clause define which headteacher is meant.",
+    "**Question:** Correct: “We need three things; paper, pens and a ruler.”\n\n**Answer:** We need three things: paper, pens and a ruler.\n\n**Why:** A colon correctly introduces the list that explains the three things."
   ],
   "keyPoints": [
-    "• Punctuation",
-    "• Capitalisation"
+    "Several corrections are possible, but the relationship between clauses must be clear.",
+    "Apostrophe placement follows the possessor, while its and it’s have different grammatical jobs.",
+    "Punctuation marks grammar; do not add them only because a sentence sounds long.",
+    "Use an apostrophe for possession or contraction, never for an ordinary plural.",
+    "In formal writing, use direct speech punctuation consistently around the quoted words."
   ],
-  "summary": "Punctuation and capitalisation (Grammar, English, class-12-notes) covers Punctuation, capitalisation. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "summary": "Punctuation shows how ideas relate and where a reader should pause or separate units. Capitalisation signals sentence beginnings, proper names and titles. Each mark should have a grammatical job.",
   "mcqs": [
     {
-      "question": "A common examiner point on \"Punctuation and capitalisation\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "question": "Which sentence is correct?",
       "options": [
-        "True",
-        "False"
+        "Its’ raining outside.",
+        "It’s raining outside.",
+        "Its raining outside.",
+        "Its’ raining outside."
       ],
-      "answer": "True",
-      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+      "answer": "B",
+      "explanation": "It’s is the contraction of it is; its without an apostrophe is possessive."
+    },
+    {
+      "question": "Choose the correctly capitalised title.",
+      "options": [
+        "A Journey Through nepal",
+        "A journey through Nepal",
+        "A Journey Through Nepal",
+        "a journey through nepal"
+      ],
+      "answer": "C",
+      "explanation": "The first and last words and the major word Nepal are capitalised in title case."
     }
   ],
   "examShortTricks": [
-    "Trick 1: The five that pay: full stop (sentence end, abbreviations), comma (lists, clauses), apostrophe (possession/contraction), quotation marks (speech), capital letters (sentence start, proper nouns, 'I').",
-    "Trick 2: Apostrophe placement: singular 'boy's', plural 'boys''; its = possessive, it's = it is — the its/it's trap is guaranteed.",
-    "Trick 3: Question marks inside or outside quotes: inside when the quote is a question — punctuation of dialogue is the frequent test."
+    "Mark complete sentence boundaries: Check for a finite subject and verb.",
+    "Use commas for structure and clarity: Identify the comma’s job.",
+    "Distinguish semicolon and colon: Check whether both sides are independent.",
+    "Use apostrophes and capitals precisely: Find the possessor."
+  ],
+  "languageStudy": {
+    "kind": "grammar",
+    "forms": [
+      "sentence punctuation",
+      "comma use",
+      "semicolon and colon",
+      "apostrophe",
+      "quotation marks",
+      "capitalisation"
+    ],
+    "overview": "Punctuation shows how ideas relate and where a reader should pause or separate units. Capitalisation signals sentence beginnings, proper names and titles. Each mark should have a grammatical job. Application focus: Repair a comma splice. Vocabulary focus: full stop.",
+    "dictionary": [
+      {
+        "term": "full stop",
+        "meaning": "the mark that normally ends a complete statement",
+        "example": "The class ended at noon."
+      },
+      {
+        "term": "comma",
+        "meaning": "a mark that separates items or clarifies clause and phrase boundaries",
+        "example": "We bought pens, paper and ink."
+      },
+      {
+        "term": "semicolon",
+        "meaning": "a mark that links closely related independent clauses",
+        "example": "The room was quiet; everyone was reading."
+      },
+      {
+        "term": "colon",
+        "meaning": "a mark that introduces a list, explanation or emphatic statement",
+        "example": "Bring three items: a notebook, a pen and an identity card."
+      },
+      {
+        "term": "apostrophe",
+        "meaning": "a mark used for possession or omitted letters",
+        "example": "The students’ work shows their progress."
+      },
+      {
+        "term": "proper noun",
+        "meaning": "a particular name, usually capitalised",
+        "example": "Kathmandu, Nepal and Monday are proper nouns."
+      }
+    ],
+    "analysis": [
+      {
+        "heading": "Mark complete sentence boundaries",
+        "explanation": "Use a full stop, question mark or exclamation mark according to the sentence’s function. A dependent clause should not be separated as though it were a complete sentence.",
+        "evidence": "Because the road was flooded. is a fragment; Because the road was flooded, we stayed home. is complete.",
+        "examples": [
+          "Check for a finite subject and verb.",
+          "Match the end mark to the function.",
+          "Remove accidental fragments."
+        ]
+      },
+      {
+        "heading": "Use commas for structure and clarity",
+        "explanation": "Commas separate items in a list, mark direct address and separate a non-defining relative clause. A comma alone does not join two independent clauses.",
+        "evidence": "My sister, who lives in Butwal, is visiting us; the relative clause needs a pair of commas. The commas mark added information rather than sentence coordination.",
+        "examples": [
+          "Identify the comma’s job.",
+          "Use paired commas around a middle interruption.",
+          "Replace a comma splice with a full stop or a correct join."
+        ]
+      },
+      {
+        "heading": "Distinguish semicolon and colon",
+        "explanation": "A semicolon joins closely related independent clauses; a colon introduces material that explains or fulfils what came before. Neither mark should be inserted merely to create variety.",
+        "evidence": "The evidence was clear: the sample was too small. The colon introduces the explanation. The choice depends on the relationship between the two parts.",
+        "examples": [
+          "Check whether both sides are independent.",
+          "Ask whether the second part explains or lists.",
+          "Do not use a colon after an incomplete lead-in."
+        ]
+      },
+      {
+        "heading": "Use apostrophes and capitals precisely",
+        "explanation": "Apostrophes mark possession and contractions, not ordinary plurals. Capitalise sentence beginnings, proper names and the main words of titles, but not ordinary common nouns.",
+        "evidence": "The school’s gate and the students’ projects show possession; 1990s needs no apostrophe. Form and meaning determine the mark or capital letter.",
+        "examples": [
+          "Find the possessor.",
+          "Separate its from it’s.",
+          "Check whether a name is particular or general."
+        ]
+      },
+      {
+        "heading": "Application: Repair a comma splice",
+        "explanation": "Several corrections are possible, but the relationship between clauses must be clear.",
+        "evidence": "Option 1: The library was closed, so we returned our books online. Option 2: The library was closed. We returned our books online. Option 3: The library was closed; we returned our books online.",
+        "examples": [
+          "Faulty: “The library was closed, we returned our books online.”"
+        ]
+      },
+      {
+        "heading": "Contrast and precision: Use commas for structure and clarity",
+        "explanation": "Commas separate items in a list, mark direct address and separate a non-defining relative clause. A comma alone does not join two independent clauses. Use “full stop” precisely: The class ended at noon.",
+        "evidence": "My sister, who lives in Butwal, is visiting us; the relative clause needs a pair of commas. The commas mark added information rather than sentence coordination.",
+        "examples": [
+          "Identify the comma’s job.",
+          "Use paired commas around a middle interruption.",
+          "Replace a comma splice with a full stop or a correct join."
+        ]
+      }
+    ],
+    "workedExamples": [
+      {
+        "title": "Repair a comma splice",
+        "steps": [
+          "Faulty: “The library was closed, we returned our books online.”",
+          "Option 1: The library was closed, so we returned our books online.",
+          "Option 2: The library was closed. We returned our books online.",
+          "Option 3: The library was closed; we returned our books online."
+        ],
+        "takeaway": "Several corrections are possible, but the relationship between clauses must be clear."
+      },
+      {
+        "title": "Correct possessive apostrophes",
+        "steps": [
+          "Singular possessor: the principal’s office.",
+          "Plural possessor ending in s: the workers’ meeting.",
+          "Pronoun with no apostrophe: The choice is yours.",
+          "Contraction: It’s raining; possessive determiner: its roof."
+        ],
+        "takeaway": "Apostrophe placement follows the possessor, while its and it’s have different grammatical jobs."
+      }
+    ],
+    "exercises": {
+      "grammar-and-usage": {
+        "id": "grammar-and-usage",
+        "title": "Punctuation Repair",
+        "description": "Correct sentence boundaries and clause joins.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Apply the model “Repair a comma splice” to this starting point: Faulty: “The library was closed, we returned our books online.”",
+            "answer": "Option 1: The library was closed, so we returned our books online. Option 2: The library was closed. We returned our books online. Option 3: The library was closed; we returned our books online. Several corrections are possible, but the relationship between clauses must be clear.",
+            "explanation": "Several corrections are possible, but the relationship between clauses must be clear. Follow each step in the model and check the result against the stated purpose.",
+            "marks": 2
+          },
+          {
+            "kind": "written",
+            "question": "Add the apostrophe: “The ___ bags were left outside. (students)”",
+            "answer": "students’",
+            "explanation": "Students is a plural noun ending in s; the possessive apostrophe follows the s.",
+            "marks": 2
+          }
+        ]
+      },
+      "objective-questions": {
+        "id": "objective-questions",
+        "title": "Marks and Capitals",
+        "description": "Choose the correctly punctuated or capitalised form.",
+        "questions": [
+          {
+            "kind": "mcq",
+            "question": "Which sentence is correct?",
+            "options": [
+              "Its’ raining outside.",
+              "It’s raining outside.",
+              "Its raining outside.",
+              "Its’ raining outside."
+            ],
+            "answer": "B",
+            "explanation": "It’s is the contraction of it is; its without an apostrophe is possessive.",
+            "marks": 1
+          },
+          {
+            "kind": "mcq",
+            "question": "Choose the correctly capitalised title.",
+            "options": [
+              "A Journey Through nepal",
+              "A journey through Nepal",
+              "A Journey Through Nepal",
+              "a journey through nepal"
+            ],
+            "answer": "C",
+            "explanation": "The first and last words and the major word Nepal are capitalised in title case.",
+            "marks": 1
+          }
+        ]
+      },
+      "short-answers": {
+        "id": "short-answers",
+        "title": "Punctuation and Meaning",
+        "description": "Explain what a mark contributes.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "When analysing mark complete sentence boundaries, what should you establish first?",
+            "answer": "Use a full stop, question mark or exclamation mark according to the sentence’s function. A dependent clause should not be separated as though it were a complete sentence. Because the road was flooded. is a fragment; Because the road was flooded, we stayed home. is complete.",
+            "explanation": "The answer identifies the governing idea and the evidence that makes it defensible.",
+            "marks": 2
+          },
+          {
+            "kind": "written",
+            "question": "Correct: “We need three things; paper, pens and a ruler.”",
+            "answer": "We need three things: paper, pens and a ruler.",
+            "explanation": "A colon correctly introduces the list that explains the three things.",
+            "marks": 2
+          }
+        ]
+      },
+      "long-answers": {
+        "id": "long-answers",
+        "title": "Editing for Clarity",
+        "description": "Explain a group of punctuation corrections.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Edit and explain: “my friend asha lives in kathmandu she studies science because she wants to become a doctor”",
+            "answer": "My friend Asha lives in Kathmandu. She studies science because she wants to become a doctor. The sentence beginnings My and She need capitals, and the personal and place names Asha and Kathmandu are capitalised. A full stop separates the two complete statements; because introduces the reason for her choice.",
+            "explanation": "The corrections cover sentence boundaries, proper nouns and the logical link created by because.",
+            "marks": 4
+          },
+          {
+            "kind": "written",
+            "question": "Explain how “Correct possessive apostrophes” demonstrates the central method.",
+            "answer": "Singular possessor: the principal’s office. Plural possessor ending in s: the workers’ meeting. Pronoun with no apostrophe: The choice is yours. Contraction: It’s raining; possessive determiner: its roof. Apostrophe placement follows the possessor, while its and it’s have different grammatical jobs.",
+            "explanation": "A developed answer traces the method through the example and states what the example proves.",
+            "marks": 3
+          }
+        ]
+      }
+    }
+  },
+  "mcs": [
+    {
+      "question": "Which sentence is correct?",
+      "options": [
+        "Its’ raining outside.",
+        "It’s raining outside.",
+        "Its raining outside.",
+        "Its’ raining outside."
+      ],
+      "answer": "B",
+      "explanation": "It’s is the contraction of it is; its without an apostrophe is possessive."
+    },
+    {
+      "question": "Choose the correctly capitalised title.",
+      "options": [
+        "A Journey Through nepal",
+        "A journey through Nepal",
+        "A Journey Through Nepal",
+        "a journey through nepal"
+      ],
+      "answer": "C",
+      "explanation": "The first and last words and the major word Nepal are capitalised in title case."
+    }
   ]
 }

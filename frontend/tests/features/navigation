@@ -1,0 +1,74 @@
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { renderHook } from "@testing-library/react";
+import { useActiveNavItem } from "./useActiveNavItem";
+
+// Mock the next/navigation module
+vi.mock("next/navigation", () => ({
+  usePathname: vi.fn(),
+}));
+
+import { usePathname } from "next/navigation";
+
+describe("useActiveNavItem", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("returns isActive: true when the pathname exactly matches the href", () => {
+    (usePathname as ReturnType<typeof vi.fn>).mockReturnValue("/ai");
+
+    const { result } = renderHook(() => useActiveNavItem("/ai"));
+
+    expect(result.current.isActive).toBe(true);
+  });
+
+  it("returns isActive: true when the pathname is a child route of the href", () => {
+    (usePathname as ReturnType<typeof vi.fn>).mockReturnValue("/ai/tutor");
+
+    const { result } = renderHook(() => useActiveNavItem("/ai"));
+
+    expect(result.current.isActive).toBe(true);
+  });
+
+  it("returns isActive: false when the pathname is a sibling with the same prefix", () => {
+    (usePathname as ReturnType<typeof vi.fn>).mockReturnValue("/ai-quiz");
+
+    const { result } = renderHook(() => useActiveNavItem("/ai"));
+
+    expect(result.current.isActive).toBe(false);
+  });
+
+  it("handles home route correctly: / only matches / and /home", () => {
+    (usePathname as ReturnType<typeof vi.fn>).mockReturnValue("/home");
+
+    const { result } = renderHook(() => useActiveNavItem("/"));
+
+    expect(result.current.isActive).toBe(true);
+  });
+
+  it("does not treat /home as the root path", () => {
+    (usePathname as ReturnType<typeof vi.fn>).mockReturnValue("/home");
+
+    const { result } = renderHook(() => useActiveNavItem("/ai"));
+
+    expect(result.current.isActive).toBe(false);
+  });
+
+  it("handles nested routes with deep paths", () => {
+    (usePathname as ReturnType<typeof vi.fn>).mockReturnValue(
+      "/class-11-notes/physics/theory"
+    );
+
+    const { result } = renderHook(() => useActiveNavItem("/class-11-notes"));
+
+    expect(result.current.isActive).toBe(true);
+  });
+
+  it("distinguishes between /class-11-notes and /class-12-notes", () => {
+    (usePathname as ReturnType<typeof vi.fn>).mockReturnValue("/class-12-notes");
+
+    const { result } = renderHook(() => useActiveNavItem("/class-11-notes"));
+
+    expect(result.current.isActive).toBe(false);
+  });
+});

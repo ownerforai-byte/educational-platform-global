@@ -12,8 +12,8 @@ export type TopicExerciseType = {
   id: string;
   /** English label (headers, breadcrumbs). */
   title: string;
-  /** Devanagari label — the name students see in the textbook अभ्यास. */
-  devanagari: string;
+  /** Devanagari label when the subject uses one. */
+  devanagari?: string;
   /** What will live on the page. */
   description: string;
 };
@@ -71,13 +71,71 @@ export const NEPALI_EXERCISE_TYPES: readonly TopicExerciseType[] = [
   },
 ] as const;
 
-/**
- * Exercise types configured for a subject. Nepali carries the full textbook
- * अभ्यास taxonomy (above); other subjects keep their single exercises
- * scaffold until their own taxonomies are requested.
- */
+export const ENGLISH_EXERCISE_TYPES: readonly TopicExerciseType[] = [
+  {
+    id: "vocabulary-and-diction",
+    title: "Vocabulary & Diction",
+    description:
+      "Word meanings, synonyms, antonyms, word choice and diction in context.",
+  },
+  {
+    id: "comprehension",
+    title: "Reading Comprehension",
+    description:
+      "Literal, inferential and evaluative questions about the text and its details.",
+  },
+  {
+    id: "literary-devices",
+    title: "Literary Devices",
+    description:
+      "Identify and explain metaphor, simile, imagery, symbolism and other devices.",
+  },
+  {
+    id: "literary-analysis",
+    title: "Literary Analysis",
+    description:
+      "Analyse plot, character, setting, theme, structure and the writer's craft.",
+  },
+  {
+    id: "grammar-and-usage",
+    title: "Grammar & Usage",
+    description:
+      "Apply grammar rules through correction, transformation and sentence-writing tasks.",
+  },
+  {
+    id: "writing-and-composition",
+    title: "Writing & Composition",
+    description:
+      "Plan and write essays, stories, letters, reports and other guided compositions.",
+  },
+  {
+    id: "objective-questions",
+    title: "Objective Questions",
+    description:
+      "Multiple-choice, true-false and gap-filling questions with explanations.",
+  },
+  {
+    id: "short-answers",
+    title: "Short Answer Questions",
+    description:
+      "Focused questions that require precise answers in a few sentences.",
+  },
+  {
+    id: "long-answers",
+    title: "Long Answer Questions",
+    description:
+      "Developed analytical answers supported by evidence from the text.",
+  },
+] as const;
+
+export function exerciseTypeLabel(type: TopicExerciseType): string {
+  return type.devanagari || type.title;
+}
+
 export function getExerciseTypes(subjectSlug: string): TopicExerciseType[] {
-  return subjectSlug === "nepali" ? [...NEPALI_EXERCISE_TYPES] : [];
+  if (subjectSlug === "nepali") return [...NEPALI_EXERCISE_TYPES];
+  if (subjectSlug === "english") return [...ENGLISH_EXERCISE_TYPES];
+  return [];
 }
 
 /** Resolve one exercise type page target for a subject (null → notFound). */
