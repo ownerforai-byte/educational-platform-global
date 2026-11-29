@@ -46,7 +46,7 @@ function AuthCallbackContent() {
         if (isFirebaseAuthEnabled()) {
           const state = sessionStorage.getItem("neb_oauth_csrf");
           if (!state || !/^[a-f0-9]{64}$/.test(state)) {
-            throw new Error("Sign-in verification expired or failed. Please try again.");
+            throw new Error("Your sign-in session could not be verified. Please try signing in again, or contact support if the problem persists.");
           }
 
           // Consume any pending Google redirect result FIRST. `getRedirectResult`
@@ -80,7 +80,7 @@ function AuthCallbackContent() {
         }
 
         const csrfState = sessionStorage.getItem("neb_oauth_csrf");
-        if (!csrfState) throw new Error("Sign-in verification expired or failed. Please try again.");
+        if (!csrfState) throw new Error("Your sign-in session could not be verified. Please try signing in again, or contact support if the problem persists.");
 
         const response = await apiFetch<OAuthSessionResponse>("/api/auth/oauth/session", {
           method: "POST",

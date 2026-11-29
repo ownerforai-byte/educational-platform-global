@@ -11,8 +11,8 @@ import { isOwnerEmail } from "../middleware/auth";
  *
  *   guest  (signed out)        → no Veer access (home guide widget only)
  *   member (signed-in base)    → no private Veer chat (Community only)
- *   plus   (granted plan/role) → 25 messages / UTC day
- *   pro    (granted plan/role) → 50 messages / UTC day
+ *   plus   (granted plan/role) → 40 messages / UTC day
+ *   pro    (granted plan/role) → 90 messages / UTC day
  *   owner  (allowlist/role)    → unlimited (never counted, never blocked)
  *
  * The counter is the SAME day-keyed CAS machinery as the guest pool
@@ -31,8 +31,8 @@ export type AiSparkTier = "guest" | "member" | "plus" | "pro" | "owner";
 export const AI_SPARK_LIMITS: Record<AiSparkTier, number> = {
   guest: 0,
   member: 0,
-  plus: 25,
-  pro: 50,
+  plus: 40,
+  pro: 90,
   owner: Number.POSITIVE_INFINITY,
 };
 
