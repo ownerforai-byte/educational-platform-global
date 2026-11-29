@@ -35,13 +35,18 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: |
-            platform-tools
-            platforms;android-36
-            build-tools;36.0.0
-            cmdline-tools;latest
+          cmdline-tools-version: latest
           accept-android-sdk-licenses: true
-          log-accepted-android-sdk-licenses: false
+
+      - name: Install Android components
+        run: |
+          $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT \
+            "platform-tools" \
+            "platforms;android-36" \
+            "build-tools;36.0.0" \
+            --channel=0
+        env:
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
 
       - name: Grant execute permission to Gradle wrapper
         run: chmod +x android-native/gradlew
