@@ -1,0 +1,145 @@
+name: Build Native Android App (Release AAB)
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'Build type'
+        required: true
+        default: 'bundleRelease'
+        type: choice
+        options:
+          - 'bundleRelease'
+          - 'assembleDebug'
+
+jobs:
+  build-android:
+    name: Build Android Native App
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          api-levels: '36'
+          build-tools: '36.0.0'
+          cache: true
+
+      - name: Grant execute permission to Gradle wrapper
+        run: chmod +x android-native/gradlew
+
+      - name: Stop existing Gradle daemons
+        run: |
+          cd android-native
+          ./gradlew --stop || true
+
+      - name: Build ${{ github.event.inputs.build_type }}
+        run: |
+          cd android-native
+          ./gradlew clean ${{ github.event.inputs.build_type }} \
+            --no-daemon \
+            --max-workers=2 \
+            -Pkotlin.compiler.execution.strategy=in-process \
+            -Dorg.gradle.console=plain
+        env:
+          JAVA_HOME: ${{ env.JAVA_HOME }}
+
+      - name: List build outputs
+        if: success()
+        run: |
+          echo "=== Build Outputs ==="
+          if [ -f "android-native/app/build/outputs/bundle/release/app-release.aab" ]; then
+            ls -lh android-native/app/build/outputs/bundle/release/app-release.aab
+          fi
+          if [ -f "android-native/app/build/outputs/apk/debug/app-debug.apk" ]; then
+            ls -lh android-native/app/build/outputs/apk/debug/app-debug.apk
+          fi
+
+      - name: Upload AAB artifact
+        if: success() && github.event.inputs.build_type == 'bundleRelease'
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-aab
+          path: android-native/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Debug APK artifact
+        if: success() && github.event.inputs.build_type == 'assembleDebug'
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: android-native/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Create build report
+        if: always()
+        run: |
+          cat > build-report.md << 'EOF'
+          # Native Android Build Report
+          
+          **Build Status:** ${{ job.status }}
+          **Build Type:** ${{ github.event.inputs.build_type }}
+          **Triggered by:** ${{ github.actor }}
+          **Branch:** ${{ github.ref_name }}
+          **Commit:** ${{ github.sha }}
+          
+          ## Project Details
+          - **Project ID:** rn01-af00b
+          - **Package Name:** com.ravikisan.platform
+          - **JDK:** 17
+          - **Gradle:** 8.13
+          - **AGP:** 8.9.1
+          - **Kotlin:** 2.1.0
+          
+          ## Outputs
+          - AAB: `android-native/app/build/outputs/bundle/release/app-release.aab`
+          - Debug APK: `android-native/app/build/outputs/apk/debug/app-debug.apk`
+          
+          ## Next Steps
+          1. Download artifact from GitHub Actions
+          2. Upload to Play Console
+          3. Add release notes
+          4. Publish to internal testing
+          
+          **For more info:** See PLAY_STORE_UPLOAD_GUIDE.md
+          EOF
+          cat build-report.md
+
+      - name: Upload build report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-report
+          path: build-report.md
+          retention-days: 30
+
+      - name: Comment on PR/Issue
+        if: always()
+        run: |
+          if [ "${{ job.status }}" == "success" ]; then
+            echo "✅ **Build Successful!**"
+            echo "Download the artifact from the Actions tab."
+            echo ""
+            echo "**Next:** Upload to Play Console"
+            echo "See: PLAY_STORE_UPLOAD_GUIDE.md"
+          else
+            echo "❌ **Build Failed**"
+            echo "Check the build log above for errors."
+          fi
+

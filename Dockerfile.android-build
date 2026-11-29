@@ -1,0 +1,65 @@
+# Dockerfile for Android Native App Build
+# Builds Ravikisan platform native Android app (Kotlin + Jetpack Compose)
+# 
+# Base: Android build environment with:
+# - Java 17 (required by Kotlin 2.1.0)
+# - Android SDK (API 36)
+# - Gradle 8.13
+# - Git
+
+FROM ubuntu:22.04
+
+# Prevent interactive prompts
+ENV DEBIAN_FRONTEND=noninteractive \
+    ANDROID_HOME=/opt/android-sdk \
+    PATH=${PATH}:/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/opt/gradle-8.13/bin
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    openjdk-17-jdk \
+    wget \
+    curl \
+    git \
+    unzip \
+    zip \
+    libglib2.0-0 \
+    libxrender1 \
+    libxext6 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Android SDK
+RUN mkdir -p ${ANDROID_HOME} && \
+    wget -q https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip && \
+    unzip -q commandlinetools-linux-9477386_latest.zip -d ${ANDROID_HOME} && \
+    mkdir -p ${ANDROID_HOME}/cmdline-tools/latest && \
+    mv ${ANDROID_HOME}/cmdline-tools/* ${ANDROID_HOME}/cmdline-tools/latest/ && \
+    rm commandlinetools-linux-9477386_latest.zip
+
+# Accept Android licenses
+RUN yes | ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager --licenses
+
+# Install Android SDK components
+RUN ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager \
+    "platform-tools" \
+    "platforms;android-36" \
+    "build-tools;36.0.0" \
+    "cmake;3.22.1"
+
+# Install Gradle 8.13
+RUN wget -q https://services.gradle.org/distributions/gradle-8.13-bin.zip && \
+    unzip -q gradle-8.13-bin.zip -d /opt && \
+    rm gradle-8.13-bin.zip
+
+# Verify installations
+RUN java -version && \
+    gradle --version && \
+    sdkmanager --list_installed
+
+# Create working directory
+WORKDIR /workspace
+
+# Set JAVA_HOME
+ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+
+CMD ["bash"]
+

@@ -1,0 +1,111 @@
+# Google Cloud Build configuration for Ravikisan Native Android App
+# Builds release bundle (AAB) for Play Store upload
+# 
+# Project: rn01-af00b (Firebase)
+# App ID: 1:906118704805:android:daad45b523fbedd0b7e74c (Compose)
+# Package: com.ravikisan.platform
+
+steps:
+  # Step 1: Clone repository from GitHub
+  - name: 'gcr.io/cloud-builders/git'
+    id: 'clone-repo'
+    args:
+      - 'clone'
+      - '--branch=main'
+      - 'https://github.com/ownerforai-byte/educational-platform-global.git'
+      - '/workspace/repo'
+
+  # Step 2: Set up Android SDK and Java
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'setup-android'
+    args:
+      - 'build'
+      - '--build-arg=JAVA_VERSION=17'
+      - '--tag=android-build:latest'
+      - '.'
+    env:
+      - 'DOCKER_BUILDKIT=1'
+    dir: '/workspace/repo'
+
+  # Step 3: Build release bundle (AAB)
+  - name: 'android-build:latest'
+    id: 'build-bundle'
+    dir: '/workspace/repo/android-native'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        set -e
+        echo "Starting Gradle build..."
+        
+        # Set JAVA_HOME
+        export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+        export PATH=$JAVA_HOME/bin:$PATH
+        
+        # Verify Java installation
+        java -version
+        
+        # Stop any existing daemons
+        ./gradlew --stop || true
+        
+        # Clean and build
+        echo "Building release bundle..."
+        ./gradlew clean bundleRelease \
+          --no-daemon \
+          --max-workers=2 \
+          -Pkotlin.compiler.execution.strategy=in-process
+        
+        echo "Build complete!"
+        ls -lh app/build/outputs/bundle/release/
+
+  # Step 4: Upload APK/AAB to Cloud Storage
+  - name: 'gcr.io/cloud-builders/gsutil'
+    id: 'upload-artifact'
+    args:
+      - '-m'
+      - 'cp'
+      - '/workspace/repo/android-native/app/build/outputs/bundle/release/app-release.aab'
+      - 'gs://rn01-af00b_cloudbuild/${BUILD_ID}/app-release.aab'
+
+  # Step 5: Create build report
+  - name: 'gcr.io/cloud-builders/gke-deploy'
+    id: 'create-report'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        echo "Build Report" > /workspace/build-report.txt
+        echo "===============" >> /workspace/build-report.txt
+        echo "Project: rn01-af00b" >> /workspace/build-report.txt
+        echo "Build ID: ${BUILD_ID}" >> /workspace/build-report.txt
+        echo "Commit: main" >> /workspace/build-report.txt
+        echo "Status: SUCCESS" >> /workspace/build-report.txt
+        echo "Artifact: app-release.aab" >> /workspace/build-report.txt
+        echo "GCS Path: gs://rn01-af00b_cloudbuild/${BUILD_ID}/app-release.aab" >> /workspace/build-report.txt
+
+images:
+  - 'gcr.io/cloud-builders/docker'
+  - 'android-build:latest'
+
+artifacts:
+  objects:
+    location: 'gs://rn01-af00b_cloudbuild/${BUILD_ID}'
+    paths:
+      - '/workspace/repo/android-native/app/build/outputs/bundle/release/app-release.aab'
+
+onFailure:
+  - 'gcloud'
+  - 'builds'
+  - 'log'
+  - '${BUILD_ID}'
+
+options:
+  machineType: 'N1_HIGHCPU_8'
+  substitution_option: 'ALLOW_LOOSE'
+  logging: CLOUD_LOGGING_ONLY
+
+substitutions:
+  _JAVA_HOME: '/usr/lib/jvm/java-17-openjdk-amd64'
+
+timeout: '3600s'
+
