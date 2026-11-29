@@ -104,6 +104,49 @@ One sheet's formula lines (same shape as the PYQ file endpoint, with
 `formulas: string[]` instead of `questions`). Same path validation against
 `formulas/`.
 
+### `GET /api/mobile/subject-bank?classSlug=&subjectSlug=&maxYears=`
+
+Full study bank for native SRS, offline packs and mock-exam written sections.
+It reads the same `content/_index.json`, generated content manifest and
+r-export fallback as `frontend/features/pyqs/pyq-bank.ts`, then returns the
+website-equivalent `theory`, year-aggregated `pyqs` and `drills` arrays.
+
+| Param | Meaning |
+|---|---|
+| `classSlug` | `class-11`, `class-11-notes`, `class-11e`, `class-12` or `class-12-notes` |
+| `subjectSlug` | subject slug such as `physics` |
+| `maxYears` | optional newest-year limit, integer `1..50` (default `10`) |
+
+```json
+{
+  "ok": true,
+  "data": {
+    "theory": [{ "title": "Motion", "notes": ["Displacement is a vector."], "detail": "…" }],
+    "pyqs": [{
+      "year": 2024,
+      "title": "NEB Class 11 Physics — 2024",
+      "examSource": "NEB",
+      "units": ["kinematics", "optics"],
+      "questions": [{ "question": "Define displacement.", "marks": "2", "solution": "…" }]
+    }],
+    "drills": [{
+      "id": "displacement-drill",
+      "question": "Can displacement be zero?",
+      "solution": "Yes, for a round trip.",
+      "concept": "Displacement versus distance",
+      "unit": "kinematics",
+      "marks": "1",
+      "kind": "concept"
+    }]
+  }
+}
+```
+
+Marks are stringified at this API boundary because the shared native exam
+logic parses them numerically while preserving the website's display string.
+The route is `requireAuth` + `requireTier("plus")` and returns
+`Cache-Control: private, no-store`.
+
 ## Pagination convention
 
 Unchanged from `docs/api/mobile-syllabus-notes.md`: `?limit=&cursor=`,
@@ -115,10 +158,10 @@ Unchanged from `docs/api/mobile-syllabus-notes.md`: `?limit=&cursor=`,
 
 | Artifact | Path |
 |---|---|
-| Zod schemas | `backend/src/api/contracts/public-schemas.ts` (`mobilePyq*`, `mobileFormula*`) |
+| Zod schemas | `backend/src/api/contracts/public-schemas.ts` (`mobilePyq*`, `mobileFormula*`, `mobileSubjectBank*`) |
 | Shared manifest reader | `backend/src/api/mobile/manifest.ts` |
-| Routes | `backend/src/api/mobile/pyqs.ts`, `backend/src/api/mobile/formulas.ts` |
-| Integration tests | `backend/tests/integration/mobile-pyqs.test.ts`, `mobile-formulas.test.ts` (fixture manifest under `tests/fixtures/mobile/manifest/`) |
+| Routes | `backend/src/api/mobile/pyqs.ts`, `backend/src/api/mobile/formulas.ts`, `backend/src/api/mobile/subject-bank.ts` |
+| Integration tests | `backend/tests/integration/mobile-pyqs.test.ts`, `mobile-formulas.test.ts`, `mobile-subject-bank.test.ts` |
 
 ## Bootstrap
 

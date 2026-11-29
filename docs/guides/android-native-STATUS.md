@@ -46,12 +46,13 @@ offline-tolerant, gated by the same spark/tier rules as the web.
 |---|---|
 | Android SDK | `C:/Users/ASUS/.bubblewrap/android-sdk` (in `local.properties` of both projects) |
 | JDK 17 | `C:/Users/ASUS/.bubblewrap/jdk-17` (`java` is NOT on PATH; set `JAVA_HOME` per command) |
-| Gradle | 8.11.1 (wrapper, copied from legacy) |
-| AGP | 8.9.1 · google-services plugin 4.4.2 · Kotlin 2.1.21 · KSP 2.1.21-2.0.2 · Hilt 2.57.1 · Compose BOM 2025.01.00 |
+| Gradle | 8.13 (native wrapper; legacy remains 8.11.1) |
+| AGP | 8.9.1 · google-services plugin 4.4.2 · Kotlin 2.1.0 · KSP 2.1.0-1.0.29 · Hilt 2.57.1 · Compose BOM 2025.01.00 |
 | Native identity | `applicationId com.ravikisan.platform`, namespace `com.ravikisan.platform.compose`, versionCode 22, versionName 2.0.0, minSdk 30, target/compile 36 |
 | Legacy baseline | `applicationId com.ravikisan.platform`, versionCode 17, versionName 1.0.15, minSdk 30, target/compile 36 |
 | API base | `https://harindrasah.com.np` (BuildConfig `API_BASE`) |
-| google-services.json | **Absent locally** in legacy too — both builds apply the Firebase plugin conditionally; FCM is disabled until the real file is generated via `firebase apps:sdkconfig ANDROID <appId>` |
+| google-services.json | **Present locally and gitignored** — Firebase plugins activate for local native builds; never commit the file |
+| Release signing | `android-native/key.properties` is **present locally and gitignored**; upload-key identity and Play App Signing still require owner verification |
 | Build command (native) | `cd android-native && JAVA_HOME="C:/Users/ASUS/.bubblewrap/jdk-17" ./gradlew clean testDebugUnitTest assembleDebug --no-daemon --no-build-cache --no-parallel --max-workers=1 -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.console=plain` |
 | Build command (legacy sanity) | `cd android-twa/android && JAVA_HOME="C:/Users/ASUS/.bubblewrap/jdk-17" ./gradlew.bat assembleDebug` |
 | Backend local dev | `npm run dev:backend` → emulator hits `10.0.2.2:3000` |
@@ -60,14 +61,14 @@ offline-tolerant, gated by the same spark/tier rules as the web.
 
 | Phase | Scope (plan §6) | Status |
 |---|---|---|
-| 0 | Discovery & governance, screen list, WebView allowlist | ⬜ Not started (planning doc exists) |
+| 0 | Discovery & governance, screen list, WebView allowlist | ✅ **DONE** |
 | 1 | Scaffold `android-native/`, builds beside legacy, Settings port | ✅ **DONE (verified builds)** |
-| 2 | API & data layer (Retrofit/OkHttp, interceptors, Room v2) | ⬜ Not started |
-| 3 | Native auth & onboarding | ⬜ Not started |
-| 4 | Navigation shell & WebView sidelined | ⬜ Not started |
-| 5 | Core study experience (syllabus → note reader) | ⬜ Not started |
-| 6 | Practice & AI (Veer SSE) | ⬜ Not started |
-| 7 | Social, profile depth, mindmaps/labs decision | ⬜ Not started |
+| 2 | API & data layer (Retrofit/OkHttp, interceptors, Room v2) | ✅ **DONE** |
+| 3 | Native auth & onboarding | ✅ **DONE** |
+| 4 | Navigation shell & WebView sidelined | ✅ **DONE** |
+| 5 | Core study experience (syllabus → note reader) | ✅ **DONE (native JLaTeXMath)** |
+| 6 | Practice & AI (Veer SSE) | ✅ **DONE** |
+| 7 | Social, profile depth, mindmaps/labs decision | ✅ **DONE** |
 | 8 | Promotion & legacy freeze (needs explicit owner approval) | ⬜ Blocked by design |
 | 9 | Play rollout | ⬜ Blocked by Phase 8 |
 
@@ -78,6 +79,20 @@ First usable test APK: **~3–4 weeks** of sessions. Dominant cost: Phase 5 note
 rendering and Phase 7 labs/mindmaps.
 
 ## 4. DONE — verified work log (newest first)
+
+### Orchestrator — Wave 3 + final integration close-out (2026-11-29; release validation in progress)
+
+**Implemented:** all 55 Wave 3 sections across progress/quiz-history, manifest corpus + native math, knowledge bank, AI surfaces, and account/exam aggregation. The production PYQ ViewModel now uses a Hilt-bound mobile source instead of fixture defaults.
+
+**Behavioral parity fixes:** analytics now applies the website's empty-unit filter; delegated quiz-history requests preserve cursor/client filters while forcing the controller's 200-row window; root-level drills and practicals are recognized by both website and native loaders; `GET /api/mobile/subject-bank` returns the website-equivalent theory, year-aggregated PYQs, drills and practicals behind the Plus gate; native repository I/O adapters rethrow coroutine cancellation.
+
+**Script-generated ledger:** `node scripts/ci/native-parity-check.mjs` → **OK; 128 native-live / 0 placeholder / 0 not-started** (155 website sections = 128 parity-relevant + 27 documented exceptions; 11 native-only destinations).
+
+**Verified so far:** focused backend subject-bank/progress/users tests **33/33 passed**; backend TypeScript and OpenAPI checks passed; frontend subject-bank loader regression passed; `git diff --check` passed.
+
+**Release gates still open:** serialized native focused/full JVM suites, current debug/release artifacts, real subject-bank response-size check against the 2 MB native cap, and on-device/emulator parity checks. No device is currently connected.
+
+**Classification:** all touched files **[IMPORTANT CORE FILE]**. No [CONTENT FILE] modified; content manifests/indexes were read only as the named data sources.
 
 ### Orchestrator — Wave 1 CLOSE-OUT: all 35 remaining sections native-live (5 parallel sub-agents + integration)
 
@@ -1204,14 +1219,14 @@ Crashlytics/R8 tuning, CI job `android-native-assemble`, real theme tokens,
 
 ## 5. NEXT ACTIONS (exact resume point)
 
-**Ledger reconciliation — native-live count:** `node scripts/ci/native-parity-check.mjs` (exit 0) verifies **11** native-live: /home, /community, /ask, /chat, /ai/community, /search, /practice, /profile, /settings, /notifications, /syllabus/additions. The "12" in §4 (Agent 3 line ~89 "migration closeout baseline", Agent 2 ~187, Agent 4 ~237) was a hand count made before the parity script existed; those lines stay as written. The difference is **unknown**, not a regression: `git show 3d6240a7` and `9218e4a2` show every one of the 11 mapped routes still composable with no route constant removed (the extra is most likely a native-only route such as AUTH/AUTH_LOGIN/AUTH_SIGNUP/STUDY_UNIT/QUIZ counted by hand). Going forward, the parity script output is the single source for the native-live baseline.
+**Current ledger:** `node scripts/ci/native-parity-check.mjs` → **128 native-live / 0 placeholder / 0 not-started**. Route promotion is complete; the remaining work is release evidence, not new sections.
 
-1. ~~Finish Phase 1~~ → ✅ DONE, both builds verified (see §4).
-2. Phase 0 items that cost nothing: write the screen inventory sign-off doc
-   (plan §5 P0–P4) and the WebView allowlist (default: empty) into
-   `docs/guides/android-native/`.
-3. Owner assigns **Agent 1–5** → [`android-native-AGENTS.md`](android-native-AGENTS.md) only.
-4. Workers: checkpoint with **EDITS** → **§4**. Supervisor: **read those edits** → **§8** → **§7**.
+1. Let the concurrent owner/agent release build finish, then run the three affected native JVM suites serially with no other Gradle process active.
+2. Parse JUnit XML for real counts; run the complete native `testDebugUnitTest` suite after the focused suites pass.
+3. Build current debug and release artifacts only after all native source edits stop; record APK/AAB paths, sizes and hashes.
+4. Check every real class/subject-bank response against `SecurityContract.MAX_RESPONSE_BYTES` (2 MB).
+5. Run the full backend suite, affected frontend checks, OpenAPI/boundary/parity gates, file classification and `git diff --check`.
+6. Complete the on-device/emulator parity checks when a device is available; owner approval is still required before Play promotion.
 
 ## 8. SUPERVISOR EDIT REVIEW (Agent 5 only — inspect worker **code**, not logs alone)
 
@@ -1316,6 +1331,10 @@ Crashlytics/R8 tuning, CI job `android-native-assemble`, real theme tokens,
 **Verdict: B0 = Done with two carry-over fixes (RQ-11, RQ-12) ordered below, required before any B1 stub→real promotion.** Classification of files read: all [IMPORTANT CORE FILE] (`RnNavHost.kt`, `StubScreen.kt`, `ComingToNative.kt`, `SearchViewModel.kt`, `AppModule.kt`, `PracticeViewModel.kt`, `NotificationsViewModel.kt`, `native-parity-check.mjs`, `scoped-check.mjs`); no [CONTENT FILE] touched.
 
 ## 7. SUPERVISOR LOG (Agent 5 only — CONTINUE orders — after §8 review)
+
+### 2026-11-29 — WAVE 3 IMPLEMENTATION COMPLETE; FINAL RELEASE GATE ACTIVE
+
+Script-generated parity is **128 native-live / 0 placeholder / 0 not-started**. T1-1, T1-2 and T3-1 are fixed in code; backend focused tests, frontend loader regression, TypeScript, OpenAPI and parity checks are green. Final sign-off remains withheld until the serialized native test suite, current release artifact, real subject-bank size check and device runtime matrix are verified. No new route work remains.
 
 ### 2026-11-28 — WAVE 1 SIGN-OFF + WAVE 3 CONTINUE (orchestrator)
 
@@ -1751,6 +1770,18 @@ Fix order for the owning worker: (1) annotate `PyqsViewModel` with `@HiltViewMod
 ---
 
 **B1–B3 sign-off: WITHHELD — T3-1 (fake data in a live section) blocks release; T1-1 (analytics filter parity gap) and T1-2 (pagination URL bug) must fix next before the next review.**
+
+### 2026-11-29 — Wave 3/final integration follow-up review
+
+**T1-1: fixed in code.** `Analytics.completionByUnit()` now applies the website's `.filter { it.completed > 0 || it.total > 0 }` rule before sorting, with a regression test for unidentified/empty rows. Native JVM verification remains pending.
+
+**T1-2: fixed and verified.** `backend/src/api/mobile/progress.ts` now parses and merges query parameters instead of concatenating a second `?`; target parameters win. The integration regression proves the cursor survives and rows resume at `q3`. Focused backend suite: **33/33 passed**.
+
+**T3-1: fixed in code.** `PyqsViewModel` is now `@HiltViewModel` with an injected `@MobilePyqs PyqBankSource`; `PyqsHubScreen` uses `hiltViewModel()`. The real adapter calls `MobileBankRepository.subjectPyqBank()`. The production `/pyqs` route was already `ManifestBankScreen`, so the old finding described a latent/dead ViewModel path rather than the active manifest screen; both paths are now real-data backed.
+
+**Subject-bank parity:** new authenticated Plus endpoint returns theory, marked PYQs, root drills and practicals. Website and backend segment detection plus website coordinate registration are fixed. The native SRS/download/mock-exam sources consume the same endpoint; cancellation is preserved.
+
+**Final sign-off:** still withheld only for the open release evidence in §5: native test reports, current release artifact, real response-size check, and device runtime checks. Structural parity is green at **128/0/0**.
 
 ## 6. KEY DECISIONS LOG
 

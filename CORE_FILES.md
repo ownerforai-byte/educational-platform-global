@@ -95,11 +95,12 @@ Whenever you need to know how the platform works and where things route, refer O
 | `frontend/features/syllabus/components/language-pro-topic-view.tsx` | The language topic surface (Nepali and English) rendered by `/chapters/[unit]/topics/[topicSlug]/pro` — seven companion tabs only. |
 | `frontend/components/content/ravikishan-topic-resources.tsx` | Resources-panel shortcut to the canonical topic notes; never a second note renderer. |
 | `frontend/lib/core/access-level.ts` (shim: `frontend/lib/access-level.ts`) | **Access ladder** (`visitor → member → plus → pro → owner`): rung resolution, rank comparisons, and the hardcoded `TIER_HOME_PATHS` map (`tierHomePathFor`) that every login flow uses to land the viewer on their own tier interface. |
-| `frontend/components/home/tier-home-router.tsx` | **Instant tier router** (root `/`): resolves the session's rung on first paint and replaces the view with the viewer's exact tier page — visitors, and only visitors, see `HomePublic`. |
+| `frontend/components/home/home-public.tsx` | Canonical responsive public landing: public navigation, features, free Veer guide, audiences, FAQ, and footer; all guest destinations and legal links derive from canonical registries. |
+| `frontend/components/home/tier-home-router.tsx` | Root and `/home` entry router: guests see `HomePublic` at `/` and are redirected there from `/home`; signed-in viewers go directly to their exact tier home. |
 | `frontend/components/home/tier-interfaces.tsx` | **Hardcoded tier interfaces** (`MemberHome`, `PlusHome`, `ProHome`, `OwnerHome`) — one shell + per-rung spotlights, gated rails and section rails; rendered by `/home/member|plus|pro|owner`. |
 | `frontend/app/auth/callback/page.tsx` | OAuth callback: exchanges provider code, sets app session cookies, drops supabase-js local records. |
 | `frontend/providers/auth-provider.tsx` | Client session state, silent token renewal, and instant logout provider. |
-| `frontend/features/auth/components/require-approval.tsx` | Global login and owner-approval route wall for `(app)` routes. |
+| `frontend/features/auth/components/require-account.tsx` | Signed-in account gate for `(app)` routes; keeps `/home`, `/plans`, `/onboarding`, and `/ai/community` public, with no account-review state or status routing. |
 | `frontend/features/credits/route-gate.tsx` | Spark/coin route unlock gate for paid content categories. |
 | `frontend/components/navigation/back-button.tsx` | In-app history tracker and fallback back-to-home navigation control. |
 | `frontend/lib/ui/subject-visuals.ts` | Canonical per-subject visual identity (natural glyphs and color tokens). |
@@ -208,12 +209,13 @@ Whenever you need to know how the platform works and where things route, refer O
 | `scripts/format-a4-docs.mjs` | **[IMPORTANT CORE FILE]** Links the sheet and the paginator into every paper document (179 files today). Idempotent and additive: the `<link>` goes after any legacy inline `<style>` so the sheet wins the cascade while document-specific classes survive; the `<script defer>` sits at the end of `<head>`. Subject hubs, mindmaps and the mathematics workbook sheets are skipped by design. Also mirrors both files into the published tree. Run `node scripts/format-a4-docs.mjs`; `--check` exits 1 when a document is missing either. |
 | `frontend/tests/lib/chapter-resources.test.ts` | Regression gate asserting all three sources stay live, the badge stays hidden, and EVERY chapter of class 11 AND class 12 returns at least one working Direct Stream PDF. |
 | `frontend/tests/components/content/note-presentation.test.tsx` | Regression gate for one archive, companion-only tabs, and canonical-source resource links without duplicate note bodies. |
-| `frontend/features/auth/pending-signup-identity.ts` | **[IMPORTANT CORE FILE]** Hardcoded pending-signup identification (owner 2026-11-08): a fixed marker + signed status token mirrored in localStorage, sessionStorage and a 7-day cookie, so a refresh/cleared store cannot lose "this browser created an account". Owns the two approval-status routes and `approvalStatusHref()`. Must be used by every place that creates/detects a PENDING account (signup form, login form, OAuth callback, welcome status). |
-| `frontend/features/auth/use-pending-signup.ts` | **[IMPORTANT CORE FILE]** Hydration-safe `useSyncExternalStore` hook over the hardcoded identity (`null` while hydrating, then boolean). Chosen over an effect + setState so the React Compiler lint ratchet gains no new finding. |
-| `frontend/features/auth/components/account-screen-gate.tsx` | **[IMPORTANT CORE FILE]** The two approval-status screen gates: `/welcome` serves ONLY pending signups ("Your account is on its way"); `/welcome/no-account` serves visitors with no account. Both read the same hardcoded identity and correct a direct URL visit. |
-| `frontend/features/auth/components/no-account-card.tsx` | **[IMPORTANT CORE FILE]** Second status screen copy: "There is no record of your active account -- so create one to get access" + Create account / Sign in actions. |
-| `frontend/tests/features/auth/account-screens.test.tsx` | Regression gate for the two-screen split, the hardcoded identity routing and the exact no-account message. |
-| `frontend/tests/features/auth/pending-signup-identity.test.ts` | Regression gate for three-store persistence, cookie-only recovery and foreign-cookie rejection. |
+| `frontend/lib/fcm/notification-listener.tsx` | Signed-in FCM registration/sync and foreground notifications; legacy `/welcome/{approved,rejected,pending,denied}` payload links normalize to `/home/member`. |
+| `frontend/public/firebase-messaging-sw.js` | Background FCM notifications with same-origin link normalization and the same retired-route fallback for previously delivered payloads. |
+| `frontend/tests/features/home-public.test.tsx` | Regression gate for the public landing, canonical guest navigation/footer, free chat, and root/`/home` routing. |
+| `frontend/tests/features/require-account.test.tsx` | Regression gate for signed-in, signed-out, loading, and explicitly public account-gate states. |
+| `frontend/tests/features/tier-welcome.test.tsx` | Regression gate for tier welcome compatibility pages, direct post-auth tier-home routing, and absence of the four retired status routes. |
+| `frontend/tests/lib/fcm/notification-deep-links.test.tsx` | Foreground FCM deep-link and signed-in registration coverage. |
+| `frontend/tests/lib/fcm/messaging-sw-notification-links.test.ts` | Background FCM link-normalization coverage for legacy and external payload URLs. |
 | `frontend/public/sw.js` | **[IMPORTANT CORE FILE]** Service worker. Owner 2026-11-08: `install` only calls `skipWaiting()`; `activate` deletes EVERY cache from every previous deploy (no allowlist) before rebuilding the current-only shell. Prevents any previous version being served after an update. |
 | `frontend/components/pwa/service-worker-registrar.tsx` | **[IMPORTANT CORE FILE]** Registers the SW and auto-applies new versions (SKIP_WAITING + one `controllerchange` reload + `update()` on visibility/load). No manual update toast — a ready version is never left showing the old one. |
 | `frontend/tests/lib/version-purge.test.ts` | Runs the real `sw.js` in a VM to assert activation deletes all caches, plus source guards on the auto-update registrar. |
@@ -226,7 +228,7 @@ Whenever you need to know how the platform works and where things route, refer O
 | `frontend/tests/lib/oauth-config.test.ts` | Regression gate for canonical callback resolution, env overrides and blocked-error diagnosis. |
 | `frontend/public/{ioe,loksewa,engineering,ad-p-table}.html` | **[IMPORTANT CORE FILE]** Dedicated standalone sub-portal HTML applications (IOE entrance, Loksewa civil service, Engineering/NEC licensure, Ad P Table) with dedicated modular stylesheets in `frontend/public/css/`. |
 
-> Auth surfaces (`/login`, `/signup`, `/welcome`, `/welcome/no-account`, `/auth/callback`) are deliberately **not** listed in `navigation.ts` / `site-index.ts` — they are reached from the access screen, not from the public menu. `route-links.test.ts` still verifies every hardcoded href resolves.
+> Auth surfaces (`/login`, `/signup`, `/auth/callback`) are deliberately **not** listed in `navigation.ts` / `site-index.ts`; they are reached from public account actions. `/welcome` redirects to `/`, and `/welcome/no-account` redirects to `/welcome/join` for old links. `route-links.test.ts` still verifies every hardcoded href resolves.
 
 ---
 

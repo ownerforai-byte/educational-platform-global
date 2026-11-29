@@ -15,14 +15,14 @@ Do nothing here before owner approval (migration plan §6, Phase 8).
 ## 2. Signing (local only — never in git/CI)
 
 - [ ] Upload keystore exists and is backed up (Play App Signing enabled).
-- [ ] `key.properties` present locally, referenced but gitignored.
+- [x] `key.properties` present locally, referenced but gitignored (verified 2026-11-29).
 - [ ] `./gradlew bundleRelease` produces an `.aab` signed with the upload key.
 - [ ] SHA-256 fingerprint of the upload key recorded for assetlinks.json.
 
 ## 3. Firebase / FCM
 
-- [ ] `google-services.json` for `com.ravikisan.platform` (production app id)
-      generated into `app/` before the release build.
+- [x] `google-services.json` for `com.ravikisan.platform` (production app id)
+      is present in `app/` and gitignored (verified 2026-11-29).
 - [ ] `POST /api/access-requests/fcm` reachable with the release client headers
       (Agent 3 owns the client side).
 
