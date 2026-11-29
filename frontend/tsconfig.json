@@ -1,75 +1,78 @@
 {
-  "compilerOptions": {
-    "target": "ES2022",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
-    "allowJs": true,
-    "skipLibCheck": true,
-    "strict": true,
-    "noEmit": true,
-    "esModuleInterop": true,
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "jsx": "react-jsx",
-    "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
-    "paths": {
-      "@/components/lab": [
-        "./features/lab/components/index.ts"
-      ],
-      "@/components/lab/*": [
-        "./features/lab/components/*"
-      ],
-      "@/components/ai/*": [
-        "./features/ai/components/*"
-      ],
-      "@/components/chat/*": [
-        "./features/ai/components/chat/*"
-      ],
-      "@/components/derivations/*": [
-        "./features/derivations/components/*"
-      ],
-      "@/components/practice/*": [
-        "./features/practice/components/*"
-      ],
-      "@/components/progress/*": [
-        "./features/progress/components/*"
-      ],
-      "@/components/theorems/*": [
-        "./features/theorems/components/*"
-      ],
-      "@/*": [
-        "./*"
-      ],
-      "@rn/shared": [
-        "../packages/shared/src/index.ts"
-      ],
-      "@rn/shared/*": [
-        "../packages/shared/src/*"
-      ]
-    }
-  },
-  "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
-  ],
-  "exclude": [
-    "node_modules",
-    "backend",
-    "content-tools",
-    ".next/dev",
-    ".next/dev/**/*"
-  ]
+    "compilerOptions":  {
+                            "target":  "ES2022",
+                            "lib":  [
+                                        "dom",
+                                        "dom.iterable",
+                                        "esnext"
+                                    ],
+                            "allowJs":  true,
+                            "skipLibCheck":  true,
+                            "strict":  true,
+                            "noEmit":  true,
+                            "esModuleInterop":  true,
+                            "module":  "esnext",
+                            "moduleResolution":  "bundler",
+                            "resolveJsonModule":  true,
+                            "isolatedModules":  true,
+                            "jsx":  "react-jsx",
+                            "incremental":  true,
+                            "plugins":  [
+                                            {
+                                                "name":  "next"
+                                            }
+                                        ],
+                            "paths":  {
+                                          "@/components/lab":  [
+                                                                   "./features/lab/components/index.ts"
+                                                               ],
+                                          "@/components/lab/*":  [
+                                                                     "./features/lab/components/*"
+                                                                 ],
+                                          "@/components/ai/*":  [
+                                                                    "./features/ai/components/*"
+                                                                ],
+                                          "@/components/chat/*":  [
+                                                                      "./features/ai/components/chat/*"
+                                                                  ],
+                                          "@/components/derivations/*":  [
+                                                                             "./features/derivations/components/*"
+                                                                         ],
+                                          "@/components/practice/*":  [
+                                                                          "./features/practice/components/*"
+                                                                      ],
+                                          "@/components/progress/*":  [
+                                                                          "./features/progress/components/*"
+                                                                      ],
+                                          "@/components/theorems/*":  [
+                                                                          "./features/theorems/components/*"
+                                                                      ],
+                                          "@/*":  [
+                                                      "./*"
+                                                  ],
+                                          "@rn/shared":  [
+                                                             "../packages/shared/src/index.ts"
+                                                         ],
+                                          "@rn/shared/*":  [
+                                                               "../packages/shared/src/*"
+                                                           ]
+                                      }
+                        },
+    "include":  [
+                    "next-env.d.ts",
+                    "**/*.ts",
+                    "**/*.tsx",
+                    ".next/types/**/*.ts",
+                    ".next/dev/types/**/*.ts"
+                ],
+    "exclude":  [
+                    "node_modules",
+                    "backend",
+                    "content-tools",
+                    ".next/dev",
+                    ".next/dev/**/*",
+                    "**/*.test.ts",
+                    "**/*.test.tsx",
+                    "**/tests/**/*"
+                ]
 }
