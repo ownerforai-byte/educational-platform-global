@@ -10,9 +10,10 @@ package com.ravikisan.platform.compose.core
  */
 object SecurityContract {
     const val API_ORIGIN: String = "https://harindrasah.com.np"
-    const val AUTH_ORIGIN: String = "https://auth.harindrasah.com.np"
     const val API_HOST: String = "harindrasah.com.np"
-    const val AUTH_HOST: String = "auth.harindrasah.com.np"
+    
+    // Auth domain for sign-in endpoints (handled at network layer)
+    const val AUTH_DOMAIN: String = "auth.harindrasah.com.np"
 
     /** Dev applicationId (production `com.ravikisan.platform` arrives at Phase 8 promotion). */
     const val PACKAGE_ID: String = "com.ravikisan.platform.compose"

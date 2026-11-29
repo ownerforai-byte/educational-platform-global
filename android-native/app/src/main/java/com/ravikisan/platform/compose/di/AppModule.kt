@@ -4,6 +4,7 @@ import android.content.Context
 import com.ravikisan.platform.compose.BuildConfig
 import com.ravikisan.platform.compose.core.SecurityContract
 import com.ravikisan.platform.compose.core.network.AttestationInterceptor
+import com.ravikisan.platform.compose.core.network.AuthDomainInterceptor
 import com.ravikisan.platform.compose.core.network.RedirectGuardInterceptor
 import com.ravikisan.platform.compose.core.network.ResponseCapInterceptor
 import com.ravikisan.platform.compose.core.network.RetryInterceptor
@@ -81,6 +82,7 @@ object AppModule {
             .writeTimeout(20, TimeUnit.SECONDS)
             .followRedirects(false) // RedirectGuardInterceptor decides which redirects are safe
             .followSslRedirects(false)
+            .addInterceptor(AuthDomainInterceptor()) // Route auth endpoints to auth domain
             .addInterceptor(RetryInterceptor(maxRetries = 3, initialDelayMs = 1_000, maxDelayMs = 16_000))
             .addInterceptor(AttestationInterceptor(context, BuildConfig.VERSION_NAME))
             .addInterceptor(RedirectGuardInterceptor())
