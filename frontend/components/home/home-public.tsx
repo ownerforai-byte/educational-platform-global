@@ -376,10 +376,10 @@ export function HomePublic() {
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 NEB Class 11 &amp; 12 · Nepal
               </p>
-              <h1 className="mt-6 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+              <h1 className="prose-fluid-h1 mt-6 max-w-3xl">
                 One calm place to learn, practise, and move forward.
               </h1>
-              <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
+              <p className="prose-fluid-body mt-6 max-w-2xl text-muted-foreground">
                 Explore a study system built around the NEB syllabus — notes, practice, interactive science, past questions, and Veer guidance — then open the plan that fits your learning.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -419,8 +419,8 @@ export function HomePublic() {
         <section aria-labelledby="public-features" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="max-w-2xl">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary">Explore the platform</p>
-            <h2 id="public-features" className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Everything has a place in your study path.</h2>
-            <p className="mt-4 text-base leading-7 text-muted-foreground">
+            <h2 id="public-features" className="prose-fluid-h2 mt-3">Everything has a place in your study path.</h2>
+            <p className="prose-fluid-body mt-4 text-muted-foreground">
               Start with the public guides to understand the resources, the learning method, and the plan that opens them.
             </p>
           </div>
@@ -430,8 +430,8 @@ export function HomePublic() {
                 <span className={`flex h-11 w-11 items-center justify-center rounded-2xl ${tone}`} aria-hidden="true">
                   <Icon className="h-5 w-5" />
                 </span>
-                <h3 className="mt-5 text-base font-extrabold tracking-tight">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
+                <h3 className="prose-fluid-h4 mt-5">{title}</h3>
+                <p className="prose-fluid-small mt-2 text-muted-foreground">{description}</p>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-primary">
                   Learn more <ArrowRight className="h-3.5 w-3.5 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
@@ -445,7 +445,7 @@ export function HomePublic() {
             <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
               <div className="max-w-2xl">
                 <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary">Simple by design</p>
-                <h2 id="how-it-works" className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">From first look to focused study.</h2>
+                <h2 id="how-it-works" className="prose-fluid-h2 mt-3">From first look to focused study.</h2>
               </div>
               <Link href="/how-it-works" className="inline-flex min-h-11 items-center gap-2 text-sm font-extrabold text-primary hover:underline">
                 See how it works <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -460,8 +460,8 @@ export function HomePublic() {
                     </span>
                     <span className="text-3xl font-black tracking-tight text-border">{number}</span>
                   </div>
-                  <h3 className="mt-6 text-lg font-extrabold tracking-tight">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
+                  <h3 className="prose-fluid-h4 mt-6">{title}</h3>
+                  <p className="prose-fluid-small mt-2 text-muted-foreground">{description}</p>
                 </li>
               ))}
             </ol>
@@ -474,13 +474,13 @@ export function HomePublic() {
               <MessageCircleQuestion className="h-3.5 w-3.5" aria-hidden="true" />
               Free public guide
             </p>
-            <h2 id="guide-title" className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">Ask a question before you begin.</h2>
-            <p className="mt-4 text-base leading-7 text-muted-foreground">
+            <h2 id="guide-title" className="prose-fluid-h2 mt-5">Ask a question before you begin.</h2>
+            <p className="prose-fluid-body mt-4 text-muted-foreground">
               Veer’s public guide gives short text answers about the platform and general study questions. Create an account when you are ready for the full study space.
             </p>
             <ul className="mt-6 space-y-3">
               {["No account required", "Short, simple text answers", "A friendly first look at the platform"].map((item) => (
-                <li key={item} className="flex items-center gap-3 text-sm font-semibold text-foreground">
+                <li key={item} className="prose-fluid-small flex items-center gap-3 font-semibold text-foreground">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600" aria-hidden="true">
                     <Check className="h-3.5 w-3.5" />
                   </span>
@@ -496,14 +496,14 @@ export function HomePublic() {
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
             <div className="max-w-2xl">
               <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary">Made for real study routines</p>
-              <h2 id="audiences-title" className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">A useful space for every side of learning.</h2>
+              <h2 id="audiences-title" className="prose-fluid-h2 mt-3">A useful space for every side of learning.</h2>
             </div>
             <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {AUDIENCES.map(({ title, description, href, icon: Icon }) => (
                 <Link key={title} href={href} className="group rounded-3xl border border-border/80 bg-card p-5 transition hover:border-primary/40 hover:bg-primary/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   <Icon className="h-6 w-6 text-primary" aria-hidden="true" />
-                  <h3 className="mt-5 text-base font-extrabold">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
+                  <h3 className="prose-fluid-h4 mt-5">{title}</h3>
+                  <p className="prose-fluid-small mt-2 text-muted-foreground">{description}</p>
                   <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-primary">Explore <ArrowRight className="h-3.5 w-3.5 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" /></span>
                 </Link>
               ))}
@@ -514,8 +514,8 @@ export function HomePublic() {
         <section aria-labelledby="faq-title" className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:py-24">
           <div className="text-center">
             <CircleHelp className="mx-auto h-7 w-7 text-primary" aria-hidden="true" />
-            <h2 id="faq-title" className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">A few useful answers.</h2>
-            <p className="mt-3 text-muted-foreground">Need more detail? Visit the <Link href="/help" className="font-bold text-primary hover:underline">Help Center</Link>.</p>
+            <h2 id="faq-title" className="prose-fluid-h2 mt-4">A few useful answers.</h2>
+            <p className="prose-fluid-body mt-3 text-muted-foreground">Need more detail? Visit the <Link href="/help" className="font-bold text-primary hover:underline">Help Center</Link>.</p>
           </div>
           <div className="mt-9 divide-y divide-border border-y border-border">
             {FAQS.map(({ question, answer }) => (

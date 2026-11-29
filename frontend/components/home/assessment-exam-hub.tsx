@@ -39,10 +39,10 @@ export function AssessmentExamHub() {
             <Target className="h-4 w-4" />
             <span>Assessment &amp; Exam Readiness</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mt-1">
+          <h2 className="prose-fluid-h2 mt-1">
             Veer Test Generator, Past Board PYQs &amp; Exam Countdown
           </h2>
-          <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
+          <p className="prose-fluid-small mt-1 max-w-2xl text-muted-foreground">
             Test your knowledge with dynamic Veer question generation, review authentic NEB board questions, and stay ahead of your examination schedule.
           </p>
         </div>
@@ -184,8 +184,8 @@ export function AssessmentExamHub() {
                   <BookOpen className="h-4 w-4" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-foreground">Past Questions (PYQ) Bank</h4>
-                  <p className="text-[11px] text-muted-foreground">Authentic NEB past board examination papers</p>
+                  <h4 className="prose-fluid-small font-bold text-foreground">Past Questions (PYQ) Bank</h4>
+                  <p className="prose-fluid-caption text-muted-foreground">Authentic NEB past board examination papers</p>
                 </div>
               </div>
               <Link
@@ -205,7 +205,7 @@ export function AssessmentExamHub() {
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <Clock className="h-4 w-4 text-rose-500" />
-                <h4 className="text-sm font-bold text-foreground">NEB Exam Countdown (2082)</h4>
+                <h4 className="prose-fluid-small font-bold text-foreground">NEB Exam Countdown (2082)</h4>
               </div>
               <Link
                 href="/exam-countdown"

@@ -104,7 +104,7 @@ export function HomeJourneyStrip() {
                   <Compass className="h-5 w-5" />
                 </span>
                 <div>
-                  <h2 className="text-sm font-bold text-foreground">
+                  <h2 className="prose-fluid-small font-bold text-foreground">
                     Your journey starts with one topic
                   </h2>
                   <p className="mt-1 max-w-xl text-xs leading-relaxed text-muted-foreground">
@@ -150,7 +150,7 @@ export function HomeJourneyStrip() {
               {/* Summary */}
               <div className="lg:w-72">
                 <div className="flex items-center justify-between gap-3">
-                  <h2 className="text-sm font-bold text-foreground">
+                  <h2 className="prose-fluid-small font-bold text-foreground">
                     Your learning journey
                   </h2>
                   <span className="text-xs font-extrabold text-primary">

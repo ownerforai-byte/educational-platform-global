@@ -102,9 +102,11 @@ export function buildSyllabusTopicMindmap(
   },
 ): MindmapNode {
   return buildTopicMindmap({
+    ...extra?.content,
     topicTitle,
     topicSlug,
-    ...extra,
+    unitTitle: extra?.unitTitle,
+    unitTopics: extra?.unitTopics,
   });
 }
 

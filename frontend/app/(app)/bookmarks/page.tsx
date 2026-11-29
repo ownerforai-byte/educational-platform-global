@@ -66,11 +66,11 @@ export default function BookmarksPage() {
   return (
     <div className="container max-w-4xl py-8 space-y-6">
       <div className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
+        <h1 className="prose-fluid-h2 tracking-tight flex items-center gap-2">
           <Bookmark className="h-6 w-6 text-primary" />
           Bookmarks
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="prose-fluid-body text-muted-foreground">
           Your saved resources and study materials.
         </p>
       </div>
@@ -91,8 +91,8 @@ export default function BookmarksPage() {
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-12 text-center">
             <Bookmark className="h-12 w-12 text-muted-foreground/50 mb-4" />
-            <h2 className="text-lg font-semibold">No bookmarks yet</h2>
-            <p className="text-sm text-muted-foreground mt-1">
+            <h2 className="prose-fluid-h4">No bookmarks yet</h2>
+            <p className="prose-fluid-body text-muted-foreground mt-1">
               Start exploring and bookmark your favorite resources.
             </p>
             <Link href="/subjects">

@@ -2,7 +2,7 @@ import {
   buildDocConceptMap,
   type DocConceptMap,
   type MindMapInput,
-} from "@/features/docs/doc-mindmap";
+} from "../docs/doc-mindmap";
 import type { MindmapNode } from "./types";
 
 /**
@@ -215,13 +215,13 @@ function docBranchToDraft(branch: DocConceptMap["branches"][number]): Draft | nu
   return { label: branch.topic, children };
 }
 
-function prune(node: Draft, depth: number): Draft | null {
+function prune(node: Draft, depth: number, fallbackLabel = "Detail"): Draft | null {
   if (depth > TOPIC_MAP_LIMITS.depth) return null;
   const children = node.children
-    .map((child) => prune(child, depth + 1))
+    .map((child) => prune(child, depth + 1, fallbackLabel))
     .filter((child): child is Draft => child !== null)
     .slice(0, TOPIC_MAP_LIMITS.children);
-  if (!node.label.trim()) return children.length > 0 ? { label: "Detail", children } : null;
+  if (!node.label.trim()) return children.length > 0 ? { label: fallbackLabel, children } : null;
   return children.length > 0 ? { label: node.label, children } : { label: node.label, children: [] };
 }
 
@@ -241,6 +241,7 @@ function toNode(draft: Draft, path: string): MindmapNode {
  */
 export function buildTopicMindmap(input: TopicMapInput): MindmapNode {
   const topicTitle = cleanText(input.topicTitle ?? "");
+  const nepali = input.subjectSlug === "nepali";
   const map = buildDocConceptMap(input);
 
   const root: Draft = {
@@ -259,7 +260,7 @@ export function buildTopicMindmap(input: TopicMapInput): MindmapNode {
   const scope = splitTopicTitle(topicTitle);
   if (scope.length > 0) {
     addBranch(
-      "Syllabus scope",
+      nepali ? "पाठ्यक्रमको विस्तार" : "Syllabus scope",
       scope.map((part) => ({
         label: shorten(part, 70),
         children: [],
@@ -274,7 +275,9 @@ export function buildTopicMindmap(input: TopicMapInput): MindmapNode {
       .slice(0, 12);
     if (siblings.length > 0) {
       addBranch(
-        input.unitTitle ? `${input.unitTitle} · other topics` : "Other topics in this unit",
+        input.unitTitle
+          ? `${input.unitTitle} · ${nepali ? "अन्य विषय" : "other topics"}`
+          : nepali ? "यस इकाईका अन्य विषय" : "Other topics in this unit",
         siblings.map((sibling) => ({
           label: shorten(sibling, 70),
           children: splitTopicTitle(sibling)
@@ -291,21 +294,29 @@ export function buildTopicMindmap(input: TopicMapInput): MindmapNode {
   }
 
   const coveredNames = new Set(root.children.map((c) => c.label.toLowerCase()));
-  for (const theme of noteThemeBranches(input.notes)) {
-    if (coveredNames.has(theme.label.toLowerCase())) continue;
-    addBranch(theme.label, groupDetails(theme.details));
+  if (!input.languageStudy) {
+    for (const theme of noteThemeBranches(input.notes)) {
+      if (coveredNames.has(theme.label.toLowerCase())) continue;
+      addBranch(theme.label, groupDetails(theme.details));
+    }
   }
 
   // A map is never a dead end: a content-less topic still opens as a foldable
   // outline instead of one unclickable box.
   if (root.children.length === 0) {
     root.children.push({
-      label: "Overview",
-      children: [{ label: shorten(topicTitle || "Topic overview", 80), children: [] }],
+      label: nepali ? "सारांश" : "Overview",
+      children: [{ label: shorten(topicTitle || (nepali ? "विषयको सार" : "Topic overview"), 80), children: [] }],
     });
   }
 
-  return toNode(prune(root, 0) ?? { label: topicTitle || "Topic overview", children: [] }, "t");
+  return toNode(
+    prune(root, 0, nepali ? "विवरण" : "Detail") ?? {
+      label: topicTitle || (nepali ? "विषयको सार" : "Topic overview"),
+      children: [],
+    },
+    "t",
+  );
 }
 
 /** Unit-level map: unit → topics → their syllabus branches. */

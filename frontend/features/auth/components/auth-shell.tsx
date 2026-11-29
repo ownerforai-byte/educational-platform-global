@@ -26,7 +26,7 @@ export function AuthShell({
           href="/home"
           aria-label="Back to home"
           transitionTypes={["auth-back"]}
-          className="auth-back-button group flex h-11 w-11 items-center justify-center rounded-full border border-border/70 bg-card/70 text-[#D2223D] shadow-sm backdrop-blur-xl transition-all duration-200 motion-safe:hover:-translate-x-0.5 hover:border-[#D2223D]/30 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2223D] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="auth-back-button group flex h-12 w-12 items-center justify-center rounded-full border border-border/70 bg-card/70 text-[#D2223D] shadow-sm backdrop-blur-xl transition-all duration-200 motion-safe:hover:-translate-x-0.5 hover:border-[#D2223D]/30 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2223D] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <ChevronLeft className="h-5 w-5 transition-transform duration-200 motion-safe:group-hover:-translate-x-0.5" aria-hidden="true" />
         </Link>

@@ -35,6 +35,13 @@ const config: Config = {
   darkMode: "class",
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./features/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   theme: {
+    screens: {
+      xs: "0px",
+      sm: "390px",
+      md: "650px",
+      lg: "1024px",
+      xl: "1280px",
+    },
     container: {
       center: true,
       padding: {
@@ -151,6 +158,26 @@ const config: Config = {
         '18': 'repeat(18, minmax(0, 1fr))',
         'layout-viz': 'minmax(0, 1fr) minmax(280px, 24rem)',
       },
+      fontSize: {
+        "fluid-h1": "clamp(24px, 5vw, 48px)",
+        "fluid-h2": "clamp(20px, 4vw, 36px)",
+        "fluid-h3": "clamp(18px, 3vw, 28px)",
+        "fluid-h4": "clamp(16px, 2.5vw, 24px)",
+        "fluid-body": "clamp(14px, 2vw, 18px)",
+        "fluid-small": "clamp(12px, 1.5vw, 16px)",
+        "fluid-caption": "clamp(11px, 1.2vw, 14px)",
+        "fluid-code": "clamp(13px, 1.8vw, 15px)",
+      },
+      lineHeight: {
+        "fluid-h1": "clamp(32px, 5.5vw, 56px)",
+        "fluid-h2": "clamp(28px, 4.5vw, 44px)",
+        "fluid-h3": "clamp(24px, 3.5vw, 36px)",
+        "fluid-h4": "clamp(22px, 3vw, 32px)",
+        "fluid-body": "clamp(20px, 2.5vw, 28px)",
+        "fluid-small": "clamp(16px, 2vw, 24px)",
+        "fluid-caption": "clamp(14px, 1.8vw, 20px)",
+        "fluid-code": "clamp(18px, 2.2vw, 24px)",
+      },
       spacing: {
         'header-h': '3.5rem',
         'header-h-d': '4rem',
@@ -176,7 +203,83 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Fluid typography plugin
+    function ({ addBase, matchUtilities, e }: any) {
+      // Add base fluid typography utilities
+      matchUtilities(
+        {
+          "text-fluid": (value) => ({
+            fontSize: value,
+          }),
+        },
+        {
+          values: {
+            h1: "clamp(24px, 5vw, 48px)",
+            h2: "clamp(20px, 4vw, 36px)",
+            h3: "clamp(18px, 3vw, 28px)",
+            h4: "clamp(16px, 2.5vw, 24px)",
+            body: "clamp(14px, 2vw, 18px)",
+            small: "clamp(12px, 1.5vw, 16px)",
+            caption: "clamp(11px, 1.2vw, 14px)",
+            code: "clamp(13px, 1.8vw, 15px)",
+          },
+        }
+      );
+
+      // Add preset combinations for common typography patterns
+      addBase({
+        ".prose-fluid-h1": {
+          fontSize: "clamp(24px, 5vw, 48px)",
+          lineHeight: "clamp(32px, 5.5vw, 56px)",
+          fontWeight: "700",
+          letterSpacing: "-0.02em",
+        },
+        ".prose-fluid-h2": {
+          fontSize: "clamp(20px, 4vw, 36px)",
+          lineHeight: "clamp(28px, 4.5vw, 44px)",
+          fontWeight: "700",
+          letterSpacing: "-0.01em",
+        },
+        ".prose-fluid-h3": {
+          fontSize: "clamp(18px, 3vw, 28px)",
+          lineHeight: "clamp(24px, 3.5vw, 36px)",
+          fontWeight: "600",
+          letterSpacing: "-0.005em",
+        },
+        ".prose-fluid-h4": {
+          fontSize: "clamp(16px, 2.5vw, 24px)",
+          lineHeight: "clamp(22px, 3vw, 32px)",
+          fontWeight: "600",
+          letterSpacing: "0em",
+        },
+        ".prose-fluid-body": {
+          fontSize: "clamp(14px, 2vw, 18px)",
+          lineHeight: "clamp(20px, 2.5vw, 28px)",
+          fontWeight: "400",
+          letterSpacing: "0em",
+        },
+        ".prose-fluid-small": {
+          fontSize: "clamp(12px, 1.5vw, 16px)",
+          lineHeight: "clamp(16px, 2vw, 24px)",
+          fontWeight: "400",
+          letterSpacing: "0.01em",
+        },
+        ".prose-fluid-caption": {
+          fontSize: "clamp(11px, 1.2vw, 14px)",
+          lineHeight: "clamp(14px, 1.8vw, 20px)",
+          fontWeight: "500",
+          letterSpacing: "0.02em",
+        },
+        ".prose-fluid-code": {
+          fontSize: "clamp(13px, 1.8vw, 15px)",
+          lineHeight: "clamp(18px, 2.2vw, 24px)",
+          fontWeight: "500",
+          letterSpacing: "0em",
+        },
+      });
+    },
+  ],
 };
 
 export default config;

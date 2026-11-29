@@ -37,6 +37,7 @@ import { canDocExportActions } from "./academic-doc-layout";
 import { useSession } from "@/features/auth/hooks/use-session";
 import { ACCESS_LABELS } from "@/lib/core/access-level";
 import { isStandaloneReaderChrome } from "@/lib/standalone-reader";
+import type { LanguageStudy } from "@/lib/content/schema/language-study";
 
 export interface TopicDocData {
   summary?: string;
@@ -53,6 +54,7 @@ export interface TopicDocData {
   practiceQuestions?: string[];
   practice?: string[];
   mindmap?: RawMindmap | null;
+  languageStudy?: LanguageStudy;
 }
 
 export interface TopicDocViewProps {
@@ -133,8 +135,10 @@ export function TopicDocView({
         specialNotes: data?.specialNotes,
         practiceQuestions: data?.practiceQuestions,
         mindmap: data?.mindmap ?? null,
+        subjectSlug,
+        languageStudy: data?.languageStudy,
       }),
-    [topicTitle, data, notes],
+    [topicTitle, subjectSlug, data, notes],
   );
 
   const formulas = data?.formulas ?? [];

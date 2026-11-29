@@ -1,21 +1,61 @@
 {
-  "title": "NEB Class 11 English — Critical Thinking — 2022",
-  "year": 2022,
-  "examSource": "NEB",
+  "title": "NEB-style Practice — Grade 11 English — Data, Surveys and Causal Claims",
+  "year": null,
+  "examSource": "Authoring practice",
   "subject": "english",
   "unitSlug": "critical-thinking",
-  "topicSlug": "critical-thinking-pyq-2022",
-  "topicTitle": "NEB Class 11 English — Critical Thinking — 2022",
-  "relevance": 100,
-  "source": "NEB Grade 11 Model Questions / NEB Past Papers 2020-2024",
+  "topicSlug": "critical-thinking-data-and-surveys",
+  "topicTitle": "NEB-style Practice — Grade 11 English — Data, Surveys and Causal Claims",
+  "relevance": 96,
+  "source": "Authoring practice; authored for learning and revision. Not an official NEB paper; no examination year is claimed. Marks are suggested practice marks.",
   "questions": [
     {
-      "question": "Read the following data collected by a school and answer the questions that follow.\n\nA survey of 400 students compared mobile phone use with exam performance:\n- 240 students (60%) used a phone for more than three hours a day. Of these, 110 scored below 40%.\n- 160 students (40%) used a phone for less than one hour a day. Of these, 15 scored below 40%.\n\n(i) Which group performed better on average? Support your answer with figures.\n(ii) Can we conclude from this data that heavy phone use **causes** poor results? Give two reasons why not.\n(iii) Write one question the school should ask next in order to test the argument fairly.",
+      "question": "A school surveys 400 students about phone use and examination performance:\n- 240 students use a phone for more than three hours a day; 110 of them scored below 40%.\n- 160 students use a phone for less than one hour a day; 15 of them scored below 40%.\n\n(i) Calculate the percentage below 40% in each group. (ii) Which group performed better on this measure? (iii) Explain why this does not prove that heavy phone use causes low marks.",
       "marks": 5,
-      "year": 2022,
-      "source": "NEB Past",
-      "solution": "**(i)** The light-user group performed much better. Only about **9%** of light users failed (15 of 160), while about **46%** of heavy users failed (110 of 240) - roughly five times the failure rate.\n\n**(ii)** No. Two reasons:\n1. **Correlation is not causation.** The survey shows the two facts occur together, but the direction of influence is unknown; poor students may also use phones more because they study less, or the results may simply reflect an already existing difference.\n2. **Other possible causes (third-variable problem).** Sleep hours, home support, previous attainment, tuition, and motivation could explain both phone use and low marks. The data is also self-reported, so the phone-use figures may be inaccurate.\n\n**(iii)** A fair next question would test a possible underlying factor, e.g. 'On an average school night, how many hours do you sleep?' or 'How many hours per week do you study with the phone in another room?'",
-      "knowledgeNote": "Survey data shows association only; to prove cause you must rule out confounding variables and check that the effect is plausible."
+      "year": null,
+      "source": "Authoring practice",
+      "solution": "**(i)** Heavy users: 110 ÷ 240 × 100 = **45.8%** (about 46%). Light users: 15 ÷ 160 × 100 = **9.4%** (about 9%).\n\n**(ii)** The light-user group performed better on this particular measure: its below-40% rate was about 36 percentage points lower, or roughly one-fifth of the heavy-user rate.\n\n**(iii)** This is observational data, not a controlled experiment. Low marks might lead to more phone use rather than the reverse, or sleep, motivation, home support and previous attainment might affect both. The prompt does not say whether phone use was measured accurately or when it was measured.",
+      "knowledgeNote": "Always calculate rates within the relevant group. Correlation shows association, while a causal claim also needs a plausible mechanism and control of alternative explanations."
+    },
+    {
+      "question": "A class reports these results for a reading programme: Group A, 5 pupils, 4 improved; Group B, 45 pupils, 40 improved. A student writes, ‘Group A had a higher improvement rate, so its method was better.’ Evaluate the claim using percentages and one sampling concern.",
+      "marks": 4,
+      "year": null,
+      "source": "Authoring practice",
+      "solution": "Group A improved by **4/5 = 80%**; Group B by **40/45 ≈ 88.9%**. The student’s claim is therefore wrong even on the percentages. Group A’s rate is based on only five pupils, so one pupil changes it by 20 percentage points. The groups may also differ in starting reading levels, teaching time and how improvement was measured. A fair comparison would record those factors and use a larger, reasonably comparable sample.",
+      "knowledgeNote": "A small group can produce a dramatic percentage. Compare both the numerator and denominator before interpreting a percentage as evidence of effectiveness."
+    },
+    {
+      "question": "In a school of 600 pupils, 120 walk to school. A newspaper reports, ‘25% of the town’s children walk to school.’ Identify two errors or unsupported steps in this report.",
+      "marks": 4,
+      "year": null,
+      "source": "Authoring practice",
+      "solution": "First, 120/600 = **20%**, not 25%, so the arithmetic is wrong. Second, the survey covers pupils in one school, not all the town’s children; the school’s location and the ages represented may be unusual. A third problem would arise if the sample were voluntary or collected on one unusual day. The report should say that 20% of pupils at that school walked, unless a representative town-wide sample was actually surveyed.",
+      "knowledgeNote": "Generalising from a sample to a larger population requires the sample to represent that population. Accurate arithmetic does not repair a poor sample."
+    },
+    {
+      "question": "A poll asks visitors to a shopping mall whether they like the mall. The result is ‘92% satisfaction.’ Explain why this is a biased sampling method and suggest a better method.",
+      "marks": 3,
+      "year": null,
+      "source": "Authoring practice",
+      "solution": "Mall visitors are more likely to be satisfied than people who stopped visiting, and volunteers may answer differently from those selected at random. The question is also easy to please people for and offers no neutral option. A better method would select a random sample from a list of former and current visitors, ask the same neutral question, record the number who respond, and include an ‘unsure’ option.",
+      "knowledgeNote": "Sampling bias occurs when some members of the intended group have a greater or smaller chance of being included. The sampling frame matters as much as the question wording."
+    },
+    {
+      "question": "Explain the difference between an observation and an inference using this situation: ‘The library is closed at 4 p.m., earlier than the sign used to announce.’",
+      "marks": 3,
+      "year": null,
+      "source": "Authoring practice",
+      "solution": "**Observation:** the library closes at 4 p.m., and the current closing time is earlier than the time shown on an old sign. **Possible inference:** fewer staff are available or the timetable has changed.\n\nThe first statement reports what can be checked directly; the second proposes an explanation. To test the inference, one could ask the librarian or inspect the new timetable. The observation alone does not prove the explanation.",
+      "knowledgeNote": "Keep what was observed separate from what you think it means. An inference becomes more reliable when independent evidence supports it."
+    },
+    {
+      "question": "A school principal states: ‘Attendance rose after we introduced a breakfast club, so the club caused the rise.’ Design a simple follow-up study that could test this explanation fairly.",
+      "marks": 4,
+      "year": null,
+      "source": "Authoring practice",
+      "solution": "Record attendance for a period before and after the club, noting the same pupils and comparable weeks. If possible, introduce the club in stages or compare similar classes that continue without it. Record other changes, such as examinations, transport, weather and illness. Compare attendance changes between the groups rather than relying on a single before-and-after total. A consistent difference would strengthen the causal claim, although the study’s limits should still be reported.",
+      "knowledgeNote": "A comparison group helps distinguish the effect of an intervention from changes that would have happened anyway. Matching pupils by starting attendance and background reduces alternative explanations."
     }
   ]
 }

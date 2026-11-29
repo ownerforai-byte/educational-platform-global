@@ -17,7 +17,7 @@ export const platformLinks = [
 export function Action({ href, children, secondary = false }: {
   href: string; children: ReactNode; secondary?: boolean;
 }) {
-  return <Link href={href} className={`group inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${secondary ? "border-2 border-border bg-background hover:border-primary hover:text-primary" : "bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:opacity-90"}`}>
+  return <Link href={href} className={`group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${secondary ? "border-2 border-border bg-background hover:border-primary hover:text-primary" : "bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:opacity-90"}`}>
     {children}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
   </Link>;
 }
@@ -89,7 +89,7 @@ export function PublicPage({ current, eyebrow, title, intro, children }: {
           </span>
           <span>Ravikisan&apos;s Platform<span className="block text-xs font-normal text-muted-foreground">NEB Class 11 &amp; 12 · Nepal</span></span>
         </Link>
-        <Link href="/signup" className="inline-flex min-h-11 items-center rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 transition hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring">Create an account</Link>
+        <Link href="/signup" className="inline-flex min-h-12 items-center rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 transition hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring">Create an account</Link>
       </div>
       <nav aria-label="Platform information" className="mx-auto max-w-6xl px-4 pb-3 sm:px-6">
         <ul className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -98,7 +98,7 @@ export function PublicPage({ current, eyebrow, title, intro, children }: {
               <Link
                 href={href}
                 aria-current={current === href ? "page" : undefined}
-                className={`inline-flex min-h-9 items-center whitespace-nowrap rounded-full border px-4 text-[13px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring ${current === href ? "border-primary/30 bg-primary/10 text-primary" : "border-transparent bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground"}`}
+                className={`inline-flex min-h-12 items-center whitespace-nowrap rounded-full border px-4 py-2.5 text-[13px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring ${current === href ? "border-primary/30 bg-primary/10 text-primary" : "border-transparent bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground"}`}
               >
                 {label}
               </Link>

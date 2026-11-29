@@ -70,15 +70,35 @@ const TEACHING_FIELDS = [
 
 const lineKey = (line) => (typeof line === "string" ? line : JSON.stringify(line));
 
+function objectTeachingLines(value, prefix = "") {
+  if (typeof value === "string") return value.trim() ? [[prefix, value]] : [];
+  if (Array.isArray(value)) {
+    return value.flatMap((item, index) => objectTeachingLines(item, `${prefix}[${index}]`));
+  }
+  if (!value || typeof value !== "object") return [];
+  return Object.entries(value).flatMap(([key, item]) =>
+    objectTeachingLines(item, prefix ? `${prefix}.${key}` : key),
+  );
+}
+
 /** Teaching lines the manifest ships that the source file no longer contains. */
 function lostTeachingLines(existingData, sourceData) {
   const lost = [];
   for (const field of TEACHING_FIELDS) {
-    const before = Array.isArray(existingData?.[field]) ? existingData[field] : [];
-    const after = Array.isArray(sourceData?.[field]) ? sourceData[field] : [];
-    const present = new Set(after.map(lineKey));
-    for (const line of before) {
-      if (!present.has(lineKey(line))) lost.push({ field, line });
+    const before = existingData?.[field];
+    const after = sourceData?.[field];
+    if (Array.isArray(before)) {
+      const afterLines = Array.isArray(after) ? after : [];
+      const present = new Set(afterLines.map(lineKey));
+      for (const line of before) {
+        if (!present.has(lineKey(line))) lost.push({ field, line });
+      }
+      continue;
+    }
+    if (!before || typeof before !== "object") continue;
+    const present = new Map(objectTeachingLines(after).map(([path, line]) => [path, line]));
+    for (const [path, line] of objectTeachingLines(before)) {
+      if (present.get(path) !== line) lost.push({ field: `${field}.${path}`, line });
     }
   }
   return lost;

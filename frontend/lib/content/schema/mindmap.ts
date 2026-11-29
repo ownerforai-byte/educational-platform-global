@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ShortString } from "./atoms";
+import { ShortString, Slug } from "./atoms";
 import { ConceptNoteSchema } from "./concept";
 
 /**
@@ -45,12 +45,32 @@ export const MindMapCoreSchema = z
   })
   .strict();
 
+export interface MindmapNodeShape {
+  id: string;
+  label: string;
+  children?: MindmapNodeShape[];
+}
+
+export const MindmapNodeSchema: z.ZodType<MindmapNodeShape> = z.lazy(() =>
+  z
+    .object({
+      id: z.string().trim().min(1).max(1_000),
+      label: ShortString,
+      children: z.array(MindmapNodeSchema).max(120).optional(),
+    })
+    .strict(),
+);
+
 /**
  * A mindmap file = the concept contract with a REQUIRED `mindmap` core.
  * Everything else is inherited, so the two schemas cannot drift apart.
  */
 export const MindMapFileSchema = ConceptNoteSchema.extend({
   mindmap: MindMapCoreSchema,
+  root: MindmapNodeSchema.optional(),
+  type: z.string().trim().min(1).max(80).optional(),
+  classSlug: Slug.optional(),
+  subjectSlug: Slug.optional(),
 });
 
 export type MindMapFile = z.infer<typeof MindMapFileSchema>;

@@ -687,6 +687,7 @@ export function TopicVerticalNotes({
   // Authored concept map for this topic (only ~10 JSONs carry one today; every
   // other topic gets a map derived in features/docs/doc-mindmap.ts).
   const rawMindmap = activeData?.mindmap ?? null;
+  const languageStudy = activeData?.languageStudy;
   const rawNumericals = activeData?.numericals ?? [];
   const rawMcqs = (activeData?.mcs ?? []).filter((item) => item.question?.trim() && item.options?.length > 0);
 
@@ -736,8 +737,9 @@ export function TopicVerticalNotes({
       practiceQuestions: rawPracticeQuestions,
       practice: rawPractice,
       mindmap: rawMindmap,
+      languageStudy,
     }),
-    [summary, rawNotes, rawImportantConcepts, rawUniversalFacts, populatedKeyPoints, populatedFormulas, rawExamShortTricks, rawSpecialNotes, rawConfusion, rawImportantNotes, rawImportantStatements, rawPracticeQuestions, rawPractice, rawMindmap],
+    [summary, rawNotes, rawImportantConcepts, rawUniversalFacts, populatedKeyPoints, populatedFormulas, rawExamShortTricks, rawSpecialNotes, rawConfusion, rawImportantNotes, rawImportantStatements, rawPracticeQuestions, rawPractice, rawMindmap, languageStudy],
   );
 
   if (loading) {
@@ -945,9 +947,9 @@ export function TopicVerticalNotes({
           data={docData}
         />
 
-        {activeData?.languageStudy && (
+        {languageStudy && (
           <LanguageStudyView
-            study={activeData.languageStudy}
+            study={languageStudy}
             language={subjectSlug === "nepali" ? "nepali" : "english"}
             exercisesHref={`/${classSlug}/${subjectSlug}/chapters/${unitId}/topics/${topicSlug}/exercises`}
           />

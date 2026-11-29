@@ -37,10 +37,10 @@ export function AcademicRigorHub({
             <Trophy className="h-4 w-4" />
             <span>Academic Rigor &amp; Proofs</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mt-1">
+          <h2 className="prose-fluid-h2 mt-1">
             Theorems, Mathematical Derivations &amp; Lab Manuals
           </h2>
-          <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
+          <p className="prose-fluid-small mt-1 max-w-2xl text-muted-foreground">
             Complete step-by-step mathematical proofs, verified Physics and Chemistry derivations, and laboratory experiment manuals for board exams.
           </p>
         </div>
@@ -83,7 +83,7 @@ export function AcademicRigorHub({
               </span>
             </div>
 
-            <h3 className="text-lg font-bold text-foreground mt-4">
+            <h3 className="prose-fluid-h4 text-foreground mt-4">
               Mathematical Theorems &amp; Proofs
             </h3>
             <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
@@ -143,7 +143,7 @@ export function AcademicRigorHub({
               </span>
             </div>
 
-            <h3 className="text-lg font-bold text-foreground mt-4">
+            <h3 className="prose-fluid-h4 text-foreground mt-4">
               Physics &amp; Chemistry Derivations
             </h3>
             <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
@@ -203,7 +203,7 @@ export function AcademicRigorHub({
               </span>
             </div>
 
-            <h3 className="text-lg font-bold text-foreground mt-4">
+            <h3 className="prose-fluid-h4 text-foreground mt-4">
               Practical Science Experiments
             </h3>
             <p className="text-xs text-muted-foreground mt-1 leading-relaxed">

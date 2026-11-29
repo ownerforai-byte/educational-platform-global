@@ -46,8 +46,8 @@ export function SupportRequest({ kind, floating = false }: { kind: "account_dele
         <label className="block">{deletion ? "Deletion request details" : "AI content and reason"}
           <textarea required minLength={10} maxLength={4000} value={message} onChange={event => setMessage(event.target.value)} className="mt-1 block min-h-24 w-full rounded border border-border bg-background p-2" />
         </label>
-        {deletion && <label className="flex gap-2"><input type="checkbox" required />I want support to delete my account and associated data after verification.</label>}
-        <button type="submit" disabled={pending || isLoading || !user} className="rounded bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50">{pending ? "Sending…" : "Send request"}</button>
+        {deletion && <label className="flex items-center gap-3 p-3 rounded border border-transparent hover:border-border hover:bg-muted/50 cursor-pointer transition-colors"><input type="checkbox" required className="w-5 h-5 cursor-pointer accent-primary" />I want support to delete my account and associated data after verification.</label>}
+        <button type="submit" disabled={pending || isLoading || !user} className="min-h-12 rounded bg-primary px-4 py-3 font-medium text-primary-foreground disabled:opacity-50">{pending ? "Sending…" : "Send request"}</button>
         {status && <p role="status">{status}</p>}
         {error && <p role="alert">{error}</p>}
       </form>

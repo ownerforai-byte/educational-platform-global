@@ -22,8 +22,8 @@ export default function CertificatesPage() {
           <Award className="h-5 w-5" />
         </div>
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Certificates</h1>
-          <p className="mt-1 text-muted-foreground">
+          <h1 className="prose-fluid-h2 tracking-tight">Certificates</h1>
+          <p className="prose-fluid-body mt-1 text-muted-foreground">
             Earn a certificate for each unit you complete. Finish all units in a
             subject to unlock the subject completion certificate.
           </p>

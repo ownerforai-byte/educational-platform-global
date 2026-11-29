@@ -300,11 +300,11 @@ export function ErrorPage({
         </span>
         <h1
           id={titleId}
-          className="mt-3 text-[1.65rem] font-extrabold leading-tight tracking-tight sm:text-3xl"
+          className="prose-fluid-h1 mt-3"
         >
           {definition.title}
         </h1>
-        <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+        <p className="prose-fluid-body mt-2 text-muted-foreground">
           {definition.hint}
         </p>
 
@@ -336,7 +336,7 @@ export function ErrorPage({
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-muted/70 text-foreground/80 transition-colors group-hover:bg-primary/10 group-hover:text-primary">
                       <RowIcon className="h-4.5 w-4.5" strokeWidth={1.8} aria-hidden="true" />
                     </span>
-                    <span className="flex-1 text-sm font-semibold">{link.label}</span>
+                    <span className="prose-fluid-small">{link.label}</span>
                     <ChevronRight
                       className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5"
                       aria-hidden="true"

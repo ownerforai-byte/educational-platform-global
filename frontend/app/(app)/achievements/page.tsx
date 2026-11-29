@@ -161,10 +161,10 @@ export default function AchievementsPage() {
   return (
     <div className="container max-w-4xl py-8 space-y-6">
       <div className="space-y-1">
-        <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
-          <Trophy className="h-6 w-6 text-amber-500" /> Achievements
+        <h1 className="prose-fluid-h2 tracking-tight">
+          Achievements
         </h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="prose-fluid-body text-muted-foreground">
           Every award the platform tracks, in one place — earned from real study, not clicks.
         </p>
       </div>
@@ -181,7 +181,7 @@ export default function AchievementsPage() {
                 <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                   Scholar Rank
                 </p>
-                <h2 className="text-lg font-bold text-foreground">
+                <h2 className="prose-fluid-h4 text-foreground">
                   Level {level.level} · {level.title}
                 </h2>
               </div>

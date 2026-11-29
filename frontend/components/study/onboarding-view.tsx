@@ -53,15 +53,16 @@ export function OnboardingView() {
           <CardTitle className="text-base">Subjects</CardTitle>
           <CardDescription>Pick what you are studying.</CardDescription>
         </CardHeader>
-        <CardContent className="grid gap-2 sm:grid-cols-2">
+        <CardContent className="grid gap-3 sm:grid-cols-2">
           {subjects.map((s) => (
-            <label key={s.key} className="flex items-center gap-2 text-sm">
+            <label key={s.key} className="flex items-center gap-3 p-3 rounded border border-transparent hover:border-border hover:bg-muted/50 cursor-pointer text-sm transition-colors">
               <input
                 type="checkbox"
                 checked={draft.subjects.includes(s.key)}
                 onChange={() => toggle(s.key)}
+                className="w-5 h-5 cursor-pointer accent-primary"
               />
-              {s.subjectName} <span className="text-muted-foreground">({s.className})</span>
+              <span>{s.subjectName} <span className="text-muted-foreground">({s.className})</span></span>
             </label>
           ))}
         </CardContent>
@@ -95,7 +96,7 @@ export function OnboardingView() {
             <Label htmlFor="minutes">Daily study time</Label>
             <select
               id="minutes"
-              className="h-9 w-full rounded-md border bg-background px-2 text-sm"
+              className="h-12 w-full rounded-md border bg-background px-3 py-2.5 text-sm font-medium"
               value={draft.dailyMinutes}
               onChange={(e) => setDraft((d) => ({ ...d, dailyMinutes: Number(e.target.value) }))}
             >

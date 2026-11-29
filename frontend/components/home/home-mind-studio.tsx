@@ -33,21 +33,21 @@ export function HomeMindStudio() {
           <div>
             <h2
               id="mind-studio-heading"
-              className="mt-4 text-2xl sm:text-4xl font-black tracking-tight text-foreground leading-tight"
+              className="prose-fluid-h2 mt-4"
             >
               <span className="bg-gradient-to-r from-sky-400 via-violet-400 to-emerald-400 bg-clip-text text-transparent">
                 Diagram Hub
               </span>
             </h2>
 
-            <p className="mt-4 text-sm sm:text-base leading-relaxed text-muted-foreground">
+            <p className="prose-fluid-body mt-4 text-muted-foreground">
               Type what you want to see — a labelled diagram, a structure, an
               apparatus, a nature scene — and the hub draws it on the server.
               The picture lands in a gallery with a download button, newest
               first, saved to your account.
             </p>
 
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            <p className="prose-fluid-small mt-3 text-muted-foreground">
               The vector figure writer and the server drawing engine work
               together on every prompt. Every drawing is saved to your account
               history: newest first, ready to download on any device you sign

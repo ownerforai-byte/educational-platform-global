@@ -142,7 +142,7 @@ export function AdminApprovalModal({
           <button
             type="button"
             onClick={onClose}
-            className="mt-3 h-10 w-full rounded-2xl border border-border/70 bg-background text-sm font-semibold text-foreground transition-colors hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring"
+            className="mt-3 h-12 w-full rounded-2xl border border-border/70 bg-background px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring"
           >
             Continue browsing
           </button>

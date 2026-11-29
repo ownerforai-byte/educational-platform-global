@@ -386,7 +386,7 @@ export function PostComposer({
             required
             placeholder="Clear question or study note title"
             aria-label="Title"
-            className={cn(inputClass, "min-h-11")}
+            className={cn(inputClass, "min-h-12 py-3")}
           />
         </label>
 
@@ -396,7 +396,7 @@ export function PostComposer({
             value={category}
             onChange={(event) => setCategory(event.target.value)}
             aria-label="Category"
-            className={cn(inputClass, "min-h-11")}
+            className={cn(inputClass, "min-h-12 py-3")}
           >
             {COMMUNITY_CATEGORIES.map((item) => (
               <option key={item.id} value={item.id}>
@@ -412,7 +412,7 @@ export function PostComposer({
             value={postKind}
             onChange={(event) => setPostKind(event.target.value as CommunityPostKind)}
             aria-label="Post type"
-            className={cn(inputClass, "min-h-11")}
+            className={cn(inputClass, "min-h-12 py-3")}
           >
             {COMMUNITY_POST_KINDS.map((item) => (
               <option key={item.id} value={item.id}>
@@ -428,7 +428,7 @@ export function PostComposer({
         <div
           role="tablist"
           aria-label="Editor mode"
-          className="inline-flex min-h-11 items-center rounded-xl border border-border/80 bg-background p-1"
+          className="inline-flex min-h-12 items-center rounded-xl border border-border/80 bg-background p-2"
         >
           <button
             type="button"
@@ -465,7 +465,7 @@ export function PostComposer({
           <div className="flex flex-wrap gap-1.5" role="toolbar" aria-label="Formatting">
             <button
               type="button"
-              className={cn(toolbarBtn, "min-h-11")}
+              className={cn(toolbarBtn, "min-h-12 py-2.5")}
               aria-label="Bold"
               onClick={() => insertMarkup("**", "**")}
             >
@@ -474,7 +474,7 @@ export function PostComposer({
             </button>
             <button
               type="button"
-              className={cn(toolbarBtn, "min-h-11")}
+              className={cn(toolbarBtn, "min-h-12 py-2.5")}
               aria-label="Italic"
               onClick={() => insertMarkup("*", "*")}
             >
@@ -483,7 +483,7 @@ export function PostComposer({
             </button>
             <button
               type="button"
-              className={cn(toolbarBtn, "min-h-11")}
+              className={cn(toolbarBtn, "min-h-12 py-2.5")}
               aria-label="Heading"
               onClick={() => insertMarkup("## ")}
             >
@@ -492,7 +492,7 @@ export function PostComposer({
             </button>
             <button
               type="button"
-              className={cn(toolbarBtn, "min-h-11")}
+              className={cn(toolbarBtn, "min-h-12 py-2.5")}
               aria-label="Bullet list"
               onClick={() => insertMarkup("- ")}
             >
@@ -501,7 +501,7 @@ export function PostComposer({
             </button>
             <button
               type="button"
-              className={cn(toolbarBtn, "min-h-11", tagged && "bg-primary/12 text-primary")}
+              className={cn(toolbarBtn, "min-h-12 py-2.5", tagged && "bg-primary/12 text-primary")}
               aria-label="Tag bot"
               aria-pressed={tagged}
               onClick={() => (tagged ? tagBot() : openFromAtButton())}
@@ -716,8 +716,8 @@ export function PostComposer({
         </Link>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-2 pt-1">
-        <button type="submit" disabled={busy || sessionLoading} className={cn(primaryCta, "min-h-11")}>
+      <div className="flex flex-wrap items-center gap-2 pt-2">
+        <button type="submit" disabled={busy || sessionLoading} className={cn(primaryCta, "min-h-12 py-3")}>
           {busy ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
@@ -733,7 +733,7 @@ export function PostComposer({
 
         <button
           type="button"
-          className={cn(chipBtn, "min-h-11 text-foreground")}
+          className={cn(chipBtn, "min-h-12 py-2.5 text-foreground")}
           disabled={busy}
           onClick={() => {
             const dirty =

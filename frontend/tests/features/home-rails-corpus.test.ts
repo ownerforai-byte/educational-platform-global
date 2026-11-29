@@ -4,15 +4,18 @@ import path from "node:path";
 
 import { SYLLABUS } from "@/lib/core/syllabus";
 import {
+  ENGLISH_RAIL_ROWS,
   HOME_RAIL_CLASS_12_SLUG,
   HOME_RAIL_CLASS_SLUG,
   HOME_RAIL_MAX_HOME_CARDS_PER_SUBJECT,
   HOME_RAIL_MAX_HOME_CARDS_PER_UNIT,
   HOME_RAIL_ROWS,
+  NEPALI_RAIL_ROWS,
   buildRailSkeleton,
   groupReadyByUnit,
   loadHomeRailCorpus,
   railReadiness,
+  railRowsForSubject,
   resolveUnitSectionDir,
   syllabusUnitOrder,
   toRailSlideData,
@@ -142,6 +145,48 @@ describe("home rail corpus", () => {
     for (const count of readyByUnit.values()) {
       expect(count).toBeLessThanOrEqual(HOME_RAIL_MAX_HOME_CARDS_PER_UNIT);
     }
+  });
+
+  it.each([
+    ["english", ENGLISH_RAIL_ROWS],
+    ["nepali", NEPALI_RAIL_ROWS],
+  ] as const)("uses the %s subject's own rail rows instead of STEM labels", (subjectSlug, rows) => {
+    expect(railRowsForSubject(subjectSlug)).toBe(rows);
+    expect(rows.some((row) => row.label === "Formula" || row.label === "Shortcut")).toBe(false);
+
+    const skeleton = buildRailSkeleton(HOME_RAIL_CLASS_SLUG, subjectSlug, subjectSlug, {
+      id: "language-topic",
+      title: subjectSlug === "nepali" ? "भाषा अध्ययन" : "Language study",
+      topics: [],
+    });
+    expect(skeleton.rows.map((row) => row.label)).toEqual(rows.map((row) => row.label));
+    expect(railReadiness(skeleton).length).toBeGreaterThan(0);
+
+    const filled: HomeRailFile = {
+      ...skeleton,
+      draft: false,
+      card: {
+        tag: skeleton.card.tag,
+        title: subjectSlug === "nepali" ? "साहित्यको अर्थ" : "Understanding literature",
+        href: `/${HOME_RAIL_CLASS_SLUG}/${subjectSlug}`,
+      },
+      rows: rows.map((row) => ({
+        label: row.label,
+        text: subjectSlug === "nepali" ? `यो अवधारणाको स्पष्ट व्याख्या: ${row.label}।` : `A clear explanation of ${row.label}.`,
+      })),
+    };
+    expect(railReadiness(filled)).toEqual([]);
+    const slide = toRailSlideData({
+      classSlug: HOME_RAIL_CLASS_SLUG,
+      subjectSlug,
+      unitId: "language-topic",
+      file: `content/visuals/rails/class-11/${subjectSlug}/language-topic/language-topic.rail.json`,
+      record: filled,
+      ready: true,
+      reasons: [],
+    });
+    expect(slide.rows.map((row) => row.label)).toEqual(rows.map((row) => row.label));
+    expect(slide.rows.every((row) => row.kind !== "formula")).toBe(true);
   });
 
   it("keeps draft skeletons off the rail and accepts a filled card", () => {

@@ -31,6 +31,6 @@ export function PlansGuidance() {
         ],
       ].map(([question, answer]) => <details key={question} className="py-4"><summary className="cursor-pointer rounded font-semibold text-foreground focus-visible:ring-2 focus-visible:ring-ring">{question}</summary><p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">{answer}</p></details>)}
     </div>
-    <Link href="/contact" className="mt-4 inline-flex min-h-11 items-center rounded-lg font-semibold text-primary focus-visible:ring-2 focus-visible:ring-ring">Questions? Get in touch →</Link>
+    <Link href="/contact" className="mt-4 inline-flex min-h-12 items-center rounded-lg px-4 py-3 font-semibold text-primary focus-visible:ring-2 focus-visible:ring-ring">Questions? Get in touch →</Link>
   </section>;
 }

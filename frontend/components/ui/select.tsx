@@ -164,10 +164,10 @@ export function SelectItem({
       aria-selected={isSelected}
       disabled={disabled}
       className={cn(
-        "flex w-full items-center gap-2 px-3 py-2 text-left text-sm transition-colors",
+        "flex w-full items-center gap-2 px-3 py-3 text-left text-sm font-medium transition-colors min-h-12",
         "hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:outline-none",
         "disabled:pointer-events-none disabled:opacity-50",
-        isSelected && "bg-accent/60 font-medium",
+        isSelected && "bg-accent/60 font-semibold",
       )}
       onClick={() => {
         if (disabled) return;

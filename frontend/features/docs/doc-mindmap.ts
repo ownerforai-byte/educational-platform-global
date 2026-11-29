@@ -14,6 +14,8 @@
  * renderer only ever handles one normalised type.
  */
 
+import type { LanguageStudy } from "@/lib/content/schema/language-study";
+
 export interface MindMapLeaf {
   name: string;
   points: string[];
@@ -67,6 +69,8 @@ export interface MindMapInput {
   importantStatements?: string[];
   universalFacts?: string[];
   mindmap?: RawMindmap | null;
+  subjectSlug?: string;
+  languageStudy?: LanguageStudy;
 }
 
 const MAX_DETAILS = 5;
@@ -163,16 +167,68 @@ function notePoint(note: string): string | null {
   return shorten(first);
 }
 
+function deriveLanguageMindmap(input: MindMapInput, central: string): DocConceptMap {
+  const study = input.languageStudy!;
+  const nepali = input.subjectSlug === "nepali";
+  const branches: MindMapBranch[] = [];
+
+  const addDetails = (topic: string, values: string[]) => {
+    const details = values.map((value) => shorten(value)).filter(Boolean).slice(0, MAX_DETAILS);
+    if (details.length > 0) branches.push({ topic, details });
+  };
+  const addLeaves = (topic: string, leaves: MindMapLeaf[]) => {
+    const usable = leaves
+      .map((leaf) => ({
+        name: leaf.name.trim(),
+        points: leaf.points.map((point) => shorten(point)).filter(Boolean).slice(0, MAX_LEAF_POINTS),
+      }))
+      .filter((leaf) => leaf.name && leaf.points.length > 0)
+      .slice(0, MAX_SUBTOPICS);
+    if (usable.length > 0) branches.push({ topic, subtopics: usable });
+  };
+
+  addDetails(nepali ? "पाठको सार" : "Overview", [study.overview]);
+  addLeaves(nepali ? "शब्द र अर्थ" : "Key vocabulary", study.dictionary.map((item) => ({
+    name: item.term,
+    points: [item.meaning, ...(item.example ? [`${nepali ? "उदाहरण" : "Example"}: ${item.example}`] : [])],
+  })));
+  addDetails(nepali ? "साहित्यिक रूप" : "Forms and features", study.forms);
+  addLeaves(nepali ? "विश्लेषण" : "Analysis", study.analysis.map((item) => ({
+    name: item.heading,
+    points: [item.explanation, ...(item.evidence ? [`${nepali ? "प्रमाण" : "Evidence"}: ${item.evidence}`] : [])],
+  })));
+  addLeaves(nepali ? "हल गरिएका उदाहरण" : "Worked examples", study.workedExamples.map((item) => ({
+    name: item.title,
+    points: [...item.steps, `${nepali ? "यसबाट बुझिन्छ" : "Takeaway"}: ${item.takeaway}`],
+  })));
+  addDetails(
+    nepali ? "अभ्यास" : "Practice",
+    Object.values(study.exercises)
+      .flatMap((set) => set.questions)
+      .slice(0, MAX_DETAILS)
+      .map((question) => `${question.question} — ${nepali ? "उत्तर" : "Answer"}: ${question.answer}`),
+  );
+
+  return {
+    centralConcept: central,
+    branches: branches.slice(0, MAX_BRANCHES),
+    source: "derived",
+  };
+}
+
 /**
  * Derive a concept map from the fields every concept JSON carries. Feeding
  * several branches from different fields keeps the map informative even when a
  * topic has no keyPoints or formulas (129 / 491 such topics exist).
  */
 export function deriveMindmap(input: MindMapInput): DocConceptMap {
+  const fallback = input.subjectSlug === "nepali" ? "विषयको सार" : "Topic overview";
   const central =
     (input.topicTitle && input.topicTitle.trim()) ||
     (input.mindmap && typeof input.mindmap.centralConcept === "string" ? input.mindmap.centralConcept.trim() : "") ||
-    "Topic overview";
+    fallback;
+
+  if (input.languageStudy) return deriveLanguageMindmap(input, central);
 
   const branches: MindMapBranch[] = [];
   const seen = new Set<string>();
@@ -269,7 +325,9 @@ function noteBranches(notes: string[]): MindMapBranch[] {
 export function buildDocConceptMap(input: MindMapInput): DocConceptMap {
   const authored = normaliseAuthoredMindmap(input.mindmap);
   if (authored) {
-    if (!authored.centralConcept) authored.centralConcept = input.topicTitle?.trim() || "Topic overview";
+    if (!authored.centralConcept) {
+      authored.centralConcept = input.topicTitle?.trim() || (input.subjectSlug === "nepali" ? "विषयको सार" : "Topic overview");
+    }
     return authored;
   }
   return deriveMindmap(input);

@@ -1,19 +1,43 @@
 {
   "subject": "english",
-  "unit": "grammar",
-  "titlePrefix": "NEB Class 11 English — Grammar",
-  "description": "Past year questions on Tenses, Voice, Narration, Modals, Parts of Speech",
+  "unit": "language-and-grammar",
+  "titlePrefix": "NEB-style Practice — Grade 11 English — Grammar",
+  "description": "Sixteen authored exercises on tense, voice, narration, modality and sentence usage. No official examination year or paper is claimed. Marks are suggested practice marks; all exercises are authored practice.",
   "categories": [
     {
       "category": "tenses",
       "questions": [
         {
-          "question": "Fill in the blanks with correct tense: 'By the time we reached the station, the train ___ (already/leave).'",
+          "question": "Complete: ‘By the end of June, we ___ (complete) the course if we keep to the schedule.’",
           "marks": 2,
-          "year": "2023",
-          "source": "NEB Model",
-          "solution": "'By the time we reached the station, the train **had already left**.'\n\nRule: Past perfect tense for the earlier action when two past actions are mentioned.",
-          "knowledgeNote": "Past perfect (had + V3) is used for the action completed before another past action."
+          "year": null,
+          "source": "NEB-style practice",
+          "solution": "**will have completed.** The future perfect marks completion before a stated future point. The if-clause uses simple present because the condition is possible.",
+          "knowledgeNote": "Use future perfect for an action viewed as completed at a future reference time."
+        },
+        {
+          "question": "Complete: ‘She ___ (live) in this town since 2020.’",
+          "marks": 2,
+          "year": null,
+          "source": "NEB-style practice",
+          "solution": "**has lived.** ‘Since 2020’ gives a starting point, and the situation continues to the present. The present perfect fits the period.",
+          "knowledgeNote": "Use present perfect with since plus a starting point, and for plus a duration."
+        },
+        {
+          "question": "Choose the correct form: ‘I ___ (saw / have seen) that documentary twice, but I saw it again yesterday.’",
+          "marks": 2,
+          "year": null,
+          "source": "NEB-style practice",
+          "solution": "**have seen** in the first clause because it describes experience up to now without a finished past time. **Saw** is correct in the second clause because ‘yesterday’ is a completed past time.",
+          "knowledgeNote": "A specific finished past time normally requires the simple past, not the present perfect."
+        },
+        {
+          "question": "Correct: ‘When the teacher entered, the students already finished their work.’",
+          "marks": 2,
+          "year": null,
+          "source": "NEB-style practice",
+          "solution": "**When the teacher entered, the students had already finished their work.** Finishing happened before the teacher’s past entry, so past perfect expresses the earlier action.",
+          "knowledgeNote": "Past perfect provides the time relationship between two past events; it is not used simply because a sentence is long."
         }
       ]
     },
@@ -21,25 +45,110 @@
       "category": "voice",
       "questions": [
         {
-          "question": "Change into passive voice: 'The teacher gave the students homework.'",
+          "question": "Change into passive: ‘The secretary sends the letters every morning.’",
           "marks": 2,
-          "year": "2024",
-          "source": "NEB Model",
-          "solution": "**Passive:** The students were given homework by the teacher.\n\nRule: Object becomes subject; verb becomes 'be + past participle'; original subject becomes 'by + agent'.",
-          "knowledgeNote": "Double object sentences: either object can become subject in passive voice."
+          "year": null,
+          "source": "NEB-style practice",
+          "solution": "**The letters are sent by the secretary every morning.** The plural object becomes subject and ‘sends’ becomes ‘are sent’.",
+          "knowledgeNote": "Simple present passive uses are/is/am plus the past participle."
+        },
+        {
+          "question": "Change into passive: ‘They are painting the wall now.’",
+          "marks": 2,
+          "year": null,
+          "source": "NEB-style practice",
+          "solution": "**The wall is being painted now.** The present continuous passive combines ‘is being’ with ‘painted’.",
+          "knowledgeNote": "The continuous passive preserves both the ongoing action and the passive focus."
+        },
+        {
+          "question": "Change into passive: ‘The students had submitted the assignment before noon.’",
+          "marks": 2,
+          "year": null,
+          "source": "NEB-style practice",
+          "solution": "**The assignment had been submitted before noon.** Or add ‘by the students’ after the participle.",
+          "knowledgeNote": "Past perfect passive uses had been plus the past participle."
+        },
+        {
+          "question": "Change into passive: ‘Close the windows before leaving.’",
+          "marks": 2,
+          "year": null,
+          "source": "NEB-style practice",
+          "solution": "**The windows must be closed before leaving.** Or: **Let the windows be closed before leaving.** The natural modal passive states the required action impersonally.",
+          "knowledgeNote": "A passive instruction removes the implied ‘you’ and focuses on the object or requirement."
         }
       ]
     },
     {
-      "category": "narration",
+      "category": "narration-and-modals",
       "questions": [
         {
-          "question": "Change into indirect speech: She said, 'I am very happy.'",
+          "question": "Report: ‘I can solve this problem,’ Mira said.",
           "marks": 2,
-          "year": "2022",
-          "source": "NEB Past",
-          "solution": "**Indirect:** She said that she was very happy.\n\nRules applied: 'said' stays; tense shifts (present → past); 'I' → 'she'.",
-          "knowledgeNote": "If reporting verb is in present tense, no tense change is needed in reported speech."
+          "year": null,
+          "source": "NEB-style practice",
+          "solution": "**Mira said that she could solve that problem.** ‘Can’ shifts to ‘could’, ‘I’ to ‘she’ and ‘this’ to ‘that’ when the reference is distant in reported context.",
+          "knowledgeNote": "Report pronouns and demonstratives consistently from the reporter’s viewpoint."
+        },
+        {
+          "question": "Report: The coach said to us, ‘Do not leave the ground early.’",
+          "marks": 2,
+          "year": null,
+          "source": "NEB-style practice",
+          "solution": "**The coach told us not to leave the ground early.** A negative instruction becomes ‘told + object + not to + verb’.",
+          "knowledgeNote": "Commands are normally reported with an infinitive construction."
+        },
+        {
+          "question": "Report: He asked me, ‘Have you finished the chapter?’",
+          "marks": 2,
+          "year": null,
+          "source": "NEB-style practice",
+          "solution": "**He asked me whether I had finished the chapter.** The yes/no question becomes an if/whether clause, and the present perfect shifts to past perfect.",
+          "knowledgeNote": "Reported yes/no questions use whether or if, not the original question word order."
+        },
+        {
+          "question": "Complete: ‘You ___ (should / tell) us about the delay earlier; we could have arranged another bus.’",
+          "marks": 3,
+          "year": null,
+          "source": "NEB-style practice",
+          "solution": "**You should have told us about the delay earlier; we could have arranged another bus.** The first modal criticises an unfulfilled past action; the second expresses a missed possibility.",
+          "knowledgeNote": "Should have plus past participle expresses a past expectation or regret, not a present command."
+        }
+      ]
+    },
+    {
+      "category": "sentence-usage",
+      "questions": [
+        {
+          "question": "Choose: ‘The museum is ___ hour’s walk from here, but the path is ___ easiest after sunrise.’ (a / an / the)",
+          "marks": 2,
+          "year": null,
+          "source": "NEB-style practice",
+          "solution": "**an; the.** ‘Hour’ begins with a vowel sound, while ‘the’ identifies the specific easiest path in the comparison.",
+          "knowledgeNote": "Choose a/an by sound. A superlative normally takes the definite article."
+        },
+        {
+          "question": "Choose: ‘There are ___ chairs than participants in the workshop.’ (fewer / less)",
+          "marks": 2,
+          "year": null,
+          "source": "NEB-style practice",
+          "solution": "**fewer.** Chairs are countable, so the comparative uses fewer.",
+          "knowledgeNote": "Fewer compares countable nouns; less normally compares uncountable quantities."
+        },
+        {
+          "question": "Explain whether this sentence is wrong: ‘The match was cancelled because of rain.’ Rewrite it with ‘due to’.",
+          "marks": 2,
+          "year": null,
+          "source": "NEB-style practice",
+          "solution": "The sentence is not wrong. A possible rewrite is: **The match was cancelled due to rain.** Both expressions introduce a reason. Traditional preferences about following ‘be’ are not absolute errors.",
+          "knowledgeNote": "Distinguish clear usage errors from stylistic preferences."
+        },
+        {
+          "question": "Correct: ‘Each of the participants were given a certificate.’",
+          "marks": 2,
+          "year": null,
+          "source": "NEB-style practice",
+          "solution": "**Each of the participants was given a certificate.** The head subject ‘each’ is singular; ‘participants’ is the object of the preposition ‘of’.",
+          "knowledgeNote": "The verb agrees with each, not with the nearer plural noun."
         }
       ]
     }

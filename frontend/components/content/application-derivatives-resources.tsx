@@ -183,19 +183,17 @@ function MaxMinVisual() {
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-4 text-sm">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-start gap-4 text-sm">
+        <label className="flex items-center gap-3 p-2.5 rounded border border-transparent hover:border-border hover:bg-muted/50 cursor-pointer transition-colors">
           <input
             type="checkbox"
             id="show-critical"
             checked={showCritical}
             onChange={(e) => setShowCritical(e.target.checked)}
-            className="rounded"
+            className="w-5 h-5 cursor-pointer accent-primary rounded"
           />
-          <label htmlFor="show-critical" className="text-muted-foreground cursor-pointer">
-            Show critical points
-          </label>
-        </div>
+          <span className="text-muted-foreground">Show critical points</span>
+        </label>
         <div className="flex items-center gap-2 text-xs">
           <span className="w-3 h-3 rounded-full bg-green-500 inline-block" />
           <span className="text-muted-foreground">Increasing (f' &gt; 0)</span>

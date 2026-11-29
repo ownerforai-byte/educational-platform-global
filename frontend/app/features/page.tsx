@@ -26,8 +26,8 @@ export default function FeaturesPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-8 py-10 px-4">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Features</h1>
-        <p className="mt-2 text-muted-foreground">
+        <h1 className="prose-fluid-h2 tracking-tight">Features</h1>
+        <p className="prose-fluid-body mt-2 text-muted-foreground">
           A full feature grid showing exactly what each tier unlocks — from free
           flashcards to full entrance prep.
         </p>

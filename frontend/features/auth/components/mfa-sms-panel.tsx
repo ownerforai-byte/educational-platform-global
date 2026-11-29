@@ -72,7 +72,7 @@ export function MfaSmsPanel({ resolver, disabled, onCancel, onIdToken, onError }
         <Button
           type="button"
           variant="outline"
-          className="h-11 w-full rounded-full border-primary/25 bg-background font-semibold"
+          className="h-12 w-full rounded-full border-primary/25 bg-background py-3 px-4 font-semibold"
           aria-busy={loading}
           aria-label={loading ? "Sending SMS code" : "Send SMS code"}
           disabled={disabled || loading}
@@ -100,7 +100,7 @@ export function MfaSmsPanel({ resolver, disabled, onCancel, onIdToken, onError }
           />
           <Button
             type="button"
-            className="h-11 w-full rounded-full bg-[#D2223D] font-semibold text-white shadow-md shadow-[#D2223D]/20 hover:bg-[#B81C33]"
+            className="h-12 w-full rounded-full bg-[#D2223D] px-4 py-3 font-semibold text-white shadow-md shadow-[#D2223D]/20 hover:bg-[#B81C33]"
             aria-busy={loading}
             aria-label={loading ? "Verifying SMS code" : "Verify and continue"}
             disabled={disabled || loading || !code.trim()}

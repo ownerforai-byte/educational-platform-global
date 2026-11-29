@@ -46,10 +46,10 @@ export function CurriculumTracksHub({ class11, class12 }: CurriculumTracksHubPro
             <GraduationCap className="h-4 w-4" />
             <span>Academic Curriculum Tracks</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mt-1">
+          <h2 className="prose-fluid-h2 mt-1">
             Complete Notes, Syllabus &amp; Mindmaps
           </h2>
-          <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
+          <p className="prose-fluid-small mt-1 max-w-2xl text-muted-foreground">
             Official curriculum-aligned theory chapters, visual mind maps, and unit-by-unit syllabus breakdowns for National Examination Board (+2) science &amp; general subjects.
           </p>
         </div>
@@ -106,7 +106,7 @@ export function CurriculumTracksHub({ class11, class12 }: CurriculumTracksHubPro
                   <div className="flex items-center gap-3">
                     <span className="text-3xl filter drop-shadow-sm">{theme.icon}</span>
                     <div>
-                      <h3 className="font-bold text-foreground text-lg group-hover:text-primary transition-colors">
+                      <h3 className="prose-fluid-h4 text-foreground group-hover:text-primary transition-colors">
                         {subject.name}
                       </h3>
                       <p className="text-xs text-muted-foreground">

@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { buildTopicMindmap, buildUnitMindmap, splitTopicTitle } from "@/features/mindmap/topic-map-builder";
+import { buildSyllabusTopicMindmap } from "@/features/mindmap/queries";
+import type { LanguageStudy } from "@/lib/content/schema/language-study";
 import type { MindmapNode } from "@/features/mindmap/types";
 
 const RICH_CONTENT = {
@@ -26,6 +28,32 @@ const RICH_CONTENT = {
     "**Conditions**: valid for hydrogen-like species only.",
     "**Limitation**: cannot explain fine structure.",
   ],
+};
+
+const NEPALI_STUDY: LanguageStudy = {
+  kind: "literature",
+  forms: ["कविता", "कब्य"],
+  overview: "कवितामा भावना र शब्दको छनोटले अर्थ निर्माण गर्छ।",
+  dictionary: [
+    { term: "उपमा", meaning: "दुई वस्तुलाई समान अर्थमा जोड्ने साहित्यिक उपकरण।" },
+    { term: "लय", meaning: "पढ्दा उत्पन्न हुने शब्दको लयबद्ध प्रवाह।" },
+  ],
+  analysis: [
+    { heading: "भावना", explanation: "कविको दृष्टिकोण शब्दमार्फत पाठकसँग साझा हुन्छ।" },
+    { heading: "छवि", explanation: "वर्णनले पाठकको मनमा दृश्य बनाउँछ।" },
+  ],
+  workedExamples: [
+    { title: "उपमाको पहिचान", steps: ["तुलना गरिएका वस्तु छान्नुहोस्।", "समानताको आधार लेख्नुहोस्।"], takeaway: "उपमा मात्र शब्द होइन, तुलनाको अर्थ पनि हो।" },
+  ],
+  exercises: {
+    "vastugat-prashna": {
+      id: "vastugat-prashna",
+      title: "वस्तुगत प्रश्न",
+      questions: [
+        { kind: "written", question: "कविताको लयले के गर्छ?", answer: "पढ्ने प्रवाहलाय रचनामत बनाउँछ।", marks: 2 },
+      ],
+    },
+  },
 };
 
 function walk(node: MindmapNode, visit: (n: MindmapNode, depth: number) => void, depth = 0) {
@@ -104,6 +132,36 @@ describe("deep topic mindmap builder", () => {
     ]);
     expect((root.children ?? []).length).toBe(2);
     expect((root.children?.[0]?.children ?? []).length).toBeGreaterThan(0);
+  });
+
+  it("uses loaded lesson fields instead of dropping them at the query boundary", () => {
+    const root = buildSyllabusTopicMindmap("Metaphor", "metaphor", {
+      content: {
+        topicTitle: "Metaphor",
+        importantConcepts: ["A metaphor directly identifies one thing with another."],
+        keyPoints: ["The comparison is implied rather than stated with like or as."],
+      },
+    });
+    const labels = allNodes(root).map((node) => node.label);
+    expect(labels).toContain("Core ideas");
+    expect(labels).toContain("Key points");
+    expect(labels.some((label) => label.includes("directly identifies"))).toBe(true);
+  });
+
+  it("builds Nepali literature maps from vocabulary, forms, analysis and exercises", () => {
+    const root = buildTopicMindmap({
+      topicTitle: "कविता विश्लेषण",
+      topicSlug: "kavita-vishleshan",
+      subjectSlug: "nepali",
+      languageStudy: NEPALI_STUDY,
+      unitTitle: "साहित्य अध्ययन",
+      unitTopics: ["कविता विश्लेषण", "कब्य"],
+    });
+    const labels = allNodes(root).map((node) => node.label);
+    for (const label of ["पाठको सार", "शब्द र अर्थ", "साहित्यिक रूप", "विश्लेषण", "हल गरिएका उदाहरण", "अभ्यास", "उपमा"]) {
+      expect(labels).toContain(label);
+    }
+    expect(labels.some((label) => /Core ideas|Formulas|Memory shortcuts|Worked examples|Syllabus scope/.test(label))).toBe(false);
   });
 
   it("keeps every topic's map distinct (no generic shared tree)", () => {
