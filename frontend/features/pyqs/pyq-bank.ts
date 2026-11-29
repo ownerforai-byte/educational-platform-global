@@ -228,8 +228,9 @@ export async function getSubjectPyqBank(
   const drills: ConceptDrill[] = [];
   for (const [path, file] of Object.entries(index)) {
     const norm = normPath(path);
-    const isDrill = norm.includes("/drills/");
-    const isPractical = norm.includes("/practicals/");
+    const segments = norm.split("/");
+    const isDrill = segments.includes("drills");
+    const isPractical = segments.includes("practicals");
     if (!belongs(norm) || (!isDrill && !isPractical)) continue;
     const questions = Array.isArray(file?.questions) ? file.questions : [];
     for (const [i, q] of questions.entries()) {

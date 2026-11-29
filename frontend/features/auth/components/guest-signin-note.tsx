@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  Clock3,
   GraduationCap,
   Leaf,
   LogIn,
@@ -12,29 +10,15 @@ import {
   TreePine,
 } from "lucide-react";
 import {
-  APPROVAL_DISPATCH_ROUTE,
-  hasPendingSignup,
-} from "@/features/auth/pending-signup-identity";
-import {
   PLATFORM_DISPLAY_NAME,
   PLATFORM_TAGLINE,
 } from "@/lib/core/platform-brand";
 import { ACCESS_NOTICE } from "./access-notice";
 
-/**
- * Guest-facing entry for people who land on the sign-in flow without an
- * account — calm nature atmosphere, neutral branding, create + sign in CTAs.
- */
-
-/** Short motivational line — reused on the no-account card, not the main hero. */
-export const GUEST_SIGNIN_NOTE =
-  "Notes in syllabus order, labs when you are ready, and Veer when a chapter refuses to click. Come in when you are ready. Clear your thoughts. Begin.";
-
-/** Legacy export for tests that assert the old “note” copy is gone from the hero. */
-export const GUEST_SIGNIN_NOTE_TITLE = "A note before you begin";
+/** Guest-facing entry with neutral branding and direct create/sign-in actions. */
 
 type GuestSignInNoteProps = {
-  /** Full standalone page vs. the in-shell approval wall. */
+  /** Full standalone page vs. the in-shell account gate. */
   variant?: "page" | "embedded";
 };
 
@@ -55,11 +39,6 @@ function BrandMark({ size = "md" }: { size?: "md" | "lg" }) {
 
 export function GuestSignInNote({ variant = "page" }: GuestSignInNoteProps) {
   const isPage = variant === "page";
-  const [showApprovalStatus, setShowApprovalStatus] = useState(false);
-
-  useEffect(() => {
-    setShowApprovalStatus(hasPendingSignup());
-  }, []);
 
   return (
     <div
@@ -183,30 +162,7 @@ export function GuestSignInNote({ variant = "page" }: GuestSignInNoteProps) {
             <LogIn className="h-4 w-4" aria-hidden="true" />
             Sign in
           </Link>
-          {showApprovalStatus ? (
-            <Link
-              href={APPROVAL_DISPATCH_ROUTE}
-              data-testid="guest-note-approval"
-              className="inline-flex h-12 items-center gap-2 rounded-2xl border border-border/70 bg-muted/30 px-5 text-sm font-semibold text-foreground transition hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              <Clock3 className="h-4 w-4 text-primary" aria-hidden="true" />
-              Check account status
-            </Link>
-          ) : null}
         </div>
-
-        {showApprovalStatus ? (
-          <Link
-            href={APPROVAL_DISPATCH_ROUTE}
-            data-testid="approval-status-link"
-            className={`mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 transition hover:underline dark:text-emerald-400 ${
-              isPage ? "" : "justify-center"
-            }`}
-          >
-            <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
-            Already created an account? Check your account status
-          </Link>
-        ) : null}
 
         <p
           className={`mt-6 inline-flex items-start gap-1.5 text-[11px] font-medium leading-relaxed text-muted-foreground ${

@@ -3,7 +3,7 @@ import { test, expect, type Page } from "@playwright/test";
 /**
  * E2E SMOKE (owner request 2026-10-27) — one thin pass over the three
  * load-bearing paths:
- *   1. the guest lock on /home,
+ *   1. the public landing and /home guest redirect,
  *   2. the signed-in owner path (/notes and /pyqs reachable + Veer opens),
  *   3. the Member-tier Plus gate (locked surface visible + /plans link).
  *
@@ -53,10 +53,11 @@ async function signIn(page: Page, email: string, password: string) {
 }
 
 test.describe("E2E smoke", () => {
-  test("guest: /home shows the locked state (Veer/study open after sign-in)", async ({ page }) => {
+  test("guest: /home redirects to the public landing", async ({ page }) => {
     await page.goto("/home");
-    // The visitor home is the one open page; its copy states the lock plainly.
-    await expect(page.getByText(/sign in/i).first()).toBeVisible();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole("heading", { name: /One calm place to learn/i })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Sign in", exact: true }).first()).toBeVisible();
     await expect(page.getByText(/veer/i).first()).toBeVisible();
   });
 
@@ -73,9 +74,9 @@ test.describe("E2E smoke", () => {
     await expect(page).toHaveURL(/\/notes/);
     await expect(page.getByRole("heading", { name: "Notes", exact: true })).toBeVisible();
     await expect(page.getByPlaceholder("Search notes by title, subject, or unit…")).toBeVisible();
-    await expect(page.getByTestId("approval-lock")).toHaveCount(0);
+    await expect(page.getByTestId("account-lock")).toHaveCount(0);
 
-    // The past-paper bank is a member+ surface — an approved owner reaches it.
+    // The past-paper bank is a member+ surface — a signed-in owner reaches it.
     await page.goto("/pyqs");
     await expect(page).toHaveURL(/\/pyqs/);
 

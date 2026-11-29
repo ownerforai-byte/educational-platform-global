@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { LoginForm } from "@/features/auth/components/login-form";
 import { AuthShell } from "@/features/auth/components/auth-shell";
-import { CreatedAccountGate } from "@/features/auth/components/created-account-gate";
 import { LoggedInRedirect } from "@/app/login/logged-in-redirect";
 
 export const metadata: Metadata = {
@@ -18,9 +17,7 @@ export default function LoginPage() {
       subtitle="Sign in to track progress, save bookmarks, and manage credits."
     >
       <LoggedInRedirect />
-      <CreatedAccountGate mode="login">
-        <LoginForm />
-      </CreatedAccountGate>
+      <LoginForm />
     </AuthShell>
   );
 }

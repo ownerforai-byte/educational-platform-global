@@ -18,7 +18,9 @@
  *   │   ├── questions/    past-year questions  <class>/<subject>/[<unit>/]…json
  *   │   ├── problem-sets/ problem sets         <class>/<subject>/<unit>/…json
  *   │   ├── examples/     worked examples      <class>/<subject>/<unit>/…json
+ *   │   ├── practicals/   lab questions        <class>/<subject>/<unit>/…json
  *   │   └── exams/        full exam papers     exam-0N.json
+ *   ├── practicals/       year-less practical Q&A <class>/<subject>/<unit>/…json
  *   ├── visuals/          see-it-to-get-it
  *   │   ├── mindmaps/     concept maps         <class>/<subject>/<unit>/…json
  *   │   ├── rails/        home rail cards      <class>/<subject>/<unit>/…rail.json
@@ -56,6 +58,8 @@ export const KIND_SECTIONS = {
   sets: "practice/problem-sets",
   examples: "practice/examples",
   exams: "practice/exams",
+  "practice-practicals": "practice/practicals",
+  practicals: "practicals",
   drills: "drills",
   mindmap: "visuals/mindmaps",
   rails: "visuals/rails",

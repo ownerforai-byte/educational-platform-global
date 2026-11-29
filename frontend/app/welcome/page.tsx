@@ -1,19 +1,11 @@
 import type { Metadata } from "next";
-import { ApprovalDispatch } from "@/features/auth/components/approval-dispatch";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "Account Status — Ravikisan's Platform",
-  description:
-    "Opens the correct account status screen for this device — normal, pending, approved, or denied.",
+  title: "Welcome — NEB Study Platform",
+  robots: { index: false, follow: false },
 };
 
-/**
- * Dispatcher only. The four content screens are:
- *   /welcome/no-account  (normal)
- *   /welcome/pending     (waiting)
- *   /welcome/approved
- *   /welcome/denied
- */
-export default function WelcomeDispatchPage() {
-  return <ApprovalDispatch />;
+export default function WelcomePage() {
+  redirect("/");
 }

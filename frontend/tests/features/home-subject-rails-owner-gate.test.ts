@@ -23,7 +23,7 @@ describe("Home subject rails owner gate", () => {
       'import { SparkGate } from "@/features/credits/spark-gate"',
     );
     expect(home).not.toContain("HomeAudience");
-    expect(read("app/(app)/layout.tsx")).toContain("<RequireApproval>");
+    expect(read("app/(app)/layout.tsx")).toContain("<RequireAccount>");
     expect(tierShell).not.toContain("home-subject-rails");
     expect(read("app/(app)/home/owner/page.tsx")).toContain("<HomeSubjectRails />");
     expect(read("app/(app)/home/member/page.tsx")).not.toContain("<HomeSubjectRails");

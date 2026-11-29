@@ -10,13 +10,6 @@ import { firebaseGoogleSignIn, isFirebaseAuthEnabled } from "@/lib/firebase/clie
 import { writeCachedSession } from "@/lib/auth/session-store";
 import { useAuth } from "@/providers/auth-provider";
 import { tierHomePathFor } from "@/lib/core/access-level";
-import {
-  clearPendingSignup,
-  rememberAccessOutcome,
-  rememberPendingSignup,
-  WAITING_ROUTE,
-  DENIED_ROUTE,
-} from "../pending-signup-identity";
 import { authFailureDetail, authFailureMessage } from "../public-messages";
 import type { OAuthSessionResponse } from "@/types/api";
 
@@ -140,20 +133,9 @@ export function SocialAuthButtons({
       });
       sessionStorage.removeItem("neb_oauth_csrf");
 
-      const oauthBody = response as unknown as { code?: string };
-      if (oauthBody.code === "PENDING_APPROVAL") {
-        // Backend verdict is authoritative — the approval flag belongs to the
-        // waiting screen, not to the routing decision.
-        rememberPendingSignup();
-        router.replace(WAITING_ROUTE);
-        redirected = true;
-        return;
-      }
-
       if (!response.accessToken) {
         throw new Error("The server did not issue an application session.");
       }
-      clearPendingSignup();
       setStoredToken(response.accessToken);
       writeCachedSession(response.user, response.accessToken);
       refresh();
@@ -161,20 +143,6 @@ export function SocialAuthButtons({
       redirected = true;
     } catch (oauthError) {
       sessionStorage.removeItem("neb_oauth_csrf");
-      const authErr = oauthError as { code?: string };
-      if (authErr?.code === "PENDING_APPROVAL") {
-        // Backend verdict is authoritative — see the session branch above.
-        rememberPendingSignup();
-        router.replace(WAITING_ROUTE);
-        redirected = true;
-        return;
-      }
-      if (authErr?.code === "ACCOUNT_REJECTED") {
-        rememberAccessOutcome("REJECTED");
-        router.replace(DENIED_ROUTE);
-        redirected = true;
-        return;
-      }
       onError?.(authFailureMessage(oauthError, "oauth"), authFailureDetail(oauthError));
     } finally {
       if (!redirected) setSocialLoading(false);

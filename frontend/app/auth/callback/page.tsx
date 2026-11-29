@@ -17,13 +17,6 @@ import { apiFetch, setStoredToken } from "@/lib/api-client";
 import { writeCachedSession } from "@/lib/auth/session-store";
 import { useAuth } from "@/providers/auth-provider";
 import { tierHomePathFor } from "@/lib/core/access-level";
-import {
-  DENIED_ROUTE,
-  WAITING_ROUTE,
-  clearPendingSignup,
-  rememberAccessOutcome,
-  rememberPendingSignup,
-} from "@/features/auth/pending-signup-identity";
 import { logAuthFailureDetail } from "@/features/auth/auth-debug";
 import { authFailureMessage } from "@/features/auth/public-messages";
 import { useAuthFormError } from "@/features/auth/use-auth-form-error";
@@ -99,19 +92,7 @@ function AuthCallbackContent() {
         });
         sessionStorage.removeItem("neb_oauth_csrf");
 
-        // The app's backend validates the access token and sets its own
-
-        // A brand-new Google account can be PENDING. The backend sets the
-        // HttpOnly status cookie and returns the waiting-screen code.
-        const oauthBody = response as unknown as { code?: string };
-        if (oauthBody.code === "PENDING_APPROVAL") {
-          rememberPendingSignup();
-          router.replace(WAITING_ROUTE);
-          return;
-        }
-
         if (!response.accessToken) throw new Error("The server did not issue an application session.");
-        clearPendingSignup();
         setStoredToken(response.accessToken);
         writeCachedSession(response.user, response.accessToken);
         refresh();
@@ -122,17 +103,6 @@ function AuthCallbackContent() {
             "Google sign-in needs your SMS verification code. Use email and password on the login page, then enter the code when prompted.";
           logAuthFailureDetail(callbackError, "oauth", mfaMessage);
           setError(mfaMessage);
-          return;
-        }
-        const authError = callbackError as Error & { code?: string };
-        if (authError.code === "PENDING_APPROVAL") {
-          rememberPendingSignup();
-          router.replace(WAITING_ROUTE);
-          return;
-        }
-        if (authError.code === "ACCOUNT_REJECTED") {
-          rememberAccessOutcome("REJECTED");
-          router.replace(DENIED_ROUTE);
           return;
         }
         setError(authFailureMessage(callbackError, "oauth"));

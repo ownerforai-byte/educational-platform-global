@@ -1,34 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
-import { readFileSync } from "node:fs";
+import { render, screen, waitFor } from "@testing-library/react";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-
-/**
- * THE TIER WELCOME FLOW (owner 2026-11-12):
- *   Owner Gmail → Sign in (direct)
- *   Everyone else → Go → signup (or pending /welcome) → after approval →
- *   member welcome → Go → member home
- *
- * Signed-in post-auth landings still go to that rung's welcome first; each
- * signed-in welcome Go opens that rung's tier home.
- */
-
-const session = vi.hoisted(() => ({ user: null as unknown, isLoading: false }));
-const replace = vi.hoisted(() => vi.fn());
-
-vi.mock("@/features/auth/hooks/use-session", () => ({
-  useSession: () => session,
-}));
-
-vi.mock("next/navigation", async () => {
-  const actual =
-    await vi.importActual<typeof import("next/navigation")>("next/navigation");
-  return {
-    ...actual,
-    useRouter: () => ({ replace }),
-  };
-});
-
 import {
   UniversalWelcome,
   MemberWelcome,
@@ -40,6 +13,16 @@ import { TierWelcomeGate } from "@/components/home/tier-home-gate";
 import { TierHomeRouter } from "@/components/home/tier-home-router";
 import { OWNER_EMAILS } from "@/lib/owner";
 
+const session = vi.hoisted(() => ({ user: null as unknown, isLoading: false }));
+const replace = vi.hoisted(() => vi.fn());
+
+vi.mock("@/features/auth/hooks/use-session", () => ({ useSession: () => session }));
+vi.mock("@/lib/api/platform-guide", () => ({ postPlatformGuideMessage: vi.fn() }));
+vi.mock("next/navigation", async () => {
+  const actual = await vi.importActual<typeof import("next/navigation")>("next/navigation");
+  return { ...actual, useRouter: () => ({ replace }) };
+});
+
 beforeEach(() => {
   session.user = null;
   session.isLoading = false;
@@ -47,17 +30,15 @@ beforeEach(() => {
 });
 
 describe("TierWelcomeGate — one welcome page per viewer", () => {
-  it("renders only the header, welcome body and footer for a signed-out guest", () => {
+  it("renders the public landing for a signed-out guest", () => {
     render(
       <TierWelcomeGate tier="guest">
         <UniversalWelcome />
       </TierWelcomeGate>,
     );
-    expect(
-      screen.getByRole("heading", { name: /welcome to neb study platform/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByTestId("welcome-go")).toHaveAttribute("href", "/signup");
-    expect(screen.getByTestId("welcome-owner-signin")).toHaveAttribute("href", "/login");
+    expect(screen.getByRole("heading", { name: /One calm place to learn/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^create account$/i }).getAttribute("href")).toBe("/signup");
+    expect(screen.getByRole("link", { name: /^sign in$/i }).first().getAttribute("href")).toBe("/login");
     expect(screen.getByRole("banner")).toBeInTheDocument();
     expect(screen.getByRole("main")).toBeInTheDocument();
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
@@ -66,20 +47,18 @@ describe("TierWelcomeGate — one welcome page per viewer", () => {
     expect(replace).not.toHaveBeenCalled();
   });
 
-  it("never shows the universal welcome to an accessed user", () => {
-    session.user = { email: "student@example.com" }; // no plan → member
+  it("never shows the public landing to a signed-in viewer", () => {
+    session.user = { email: "student@example.com" };
     render(
       <TierWelcomeGate tier="guest">
         <UniversalWelcome />
       </TierWelcomeGate>,
     );
-    expect(
-      screen.queryByRole("heading", { name: /welcome to neb study platform/i }),
-    ).toBeNull();
+    expect(screen.queryByRole("heading", { name: /One calm place to learn/i })).toBeNull();
     expect(replace).toHaveBeenCalledWith("/welcome/member");
   });
 
-  it("moves a guest off a member welcome to the guest welcome", () => {
+  it("moves a guest off a member welcome to the public guest page", () => {
     render(
       <TierWelcomeGate tier="member">
         <MemberWelcome />
@@ -88,115 +67,105 @@ describe("TierWelcomeGate — one welcome page per viewer", () => {
     expect(replace).toHaveBeenCalledWith("/welcome/guest");
   });
 
-  it("shows each rung its own welcome (plus / pro / owner)", () => {
+  it("shows each signed-in rung its own welcome", () => {
     session.user = { email: "student@example.com", plan: "plus" };
-    const { unmount: u1 } = render(
-      <TierWelcomeGate tier="plus">
-        <PlusWelcome />
-      </TierWelcomeGate>,
+    const { unmount: unmountPlus } = render(
+      <TierWelcomeGate tier="plus"><PlusWelcome /></TierWelcomeGate>,
     );
     expect(screen.getByRole("heading", { name: /exam-ready/i })).toBeInTheDocument();
-    u1();
+    unmountPlus();
 
     session.user = { email: "student@example.com", plan: "pro" };
-    const { unmount: u2 } = render(
-      <TierWelcomeGate tier="pro">
-        <ProWelcome />
-      </TierWelcomeGate>,
+    const { unmount: unmountPro } = render(
+      <TierWelcomeGate tier="pro"><ProWelcome /></TierWelcomeGate>,
     );
     expect(screen.getByRole("heading", { name: /no caps/i })).toBeInTheDocument();
-    u2();
+    unmountPro();
 
-    // Owner resolves by the real allowlist (lib/owner.ts), not by plan.
     session.user = { email: [...OWNER_EMAILS][0] };
     render(
-      <TierWelcomeGate tier="owner">
-        <OwnerWelcome />
-      </TierWelcomeGate>,
+      <TierWelcomeGate tier="owner"><OwnerWelcome /></TierWelcomeGate>,
     );
     expect(screen.getByRole("heading", { name: /plus the controls/i })).toBeInTheDocument();
     expect(replace).not.toHaveBeenCalled();
   });
 });
 
-describe("Go button → the tier home, then all study materials", () => {
-  it("each signed-in welcome Go opens its tier home; guest Go opens signup", () => {
+describe("welcome links", () => {
+  it("keeps direct tier-home links on signed-in welcomes", () => {
     session.user = { email: "student@example.com" };
-    const { unmount: u1 } = render(<MemberWelcome />);
-    expect(screen.getByRole("link", { name: /go to my study desk/i })).toHaveAttribute(
-      "href",
-      "/home/member",
-    );
-    u1();
+    const { unmount: unmountMember } = render(<MemberWelcome />);
+    expect(screen.getByRole("link", { name: /go to my study desk/i })).toHaveAttribute("href", "/home/member");
+    unmountMember();
 
     session.user = { email: "student@example.com", plan: "plus" };
-    const { unmount: u2 } = render(<PlusWelcome />);
-    expect(screen.getByRole("link", { name: /go to my plus home/i })).toHaveAttribute(
-      "href",
-      "/home/plus",
-    );
-    u2();
+    render(<PlusWelcome />);
+    expect(screen.getByRole("link", { name: /go to my plus home/i })).toHaveAttribute("href", "/home/plus");
+  });
 
+  it("gives guests direct signup and login actions instead of status links", () => {
     render(<UniversalWelcome />);
-    expect(screen.getByTestId("welcome-go")).toHaveAttribute("href", "/signup");
-    expect(screen.getByTestId("welcome-owner-signin")).toHaveAttribute("href", "/login");
+    expect(screen.getByRole("link", { name: /^create account$/i }).getAttribute("href")).toBe("/signup");
+    expect(screen.getByRole("link", { name: /^sign in$/i }).first().getAttribute("href")).toBe("/login");
     expect(screen.queryByRole("link", { name: /go to my study desk/i })).toBeNull();
+    expect(screen.queryByText(/pending approval|account status/i)).toBeNull();
   });
 });
 
-describe("the entry feed — access first, then the matching welcome", () => {
-  it("sends guests to the universal welcome and users to their tier welcome", () => {
-    // Guest at the root: the universal welcome is rendered directly.
-    const { unmount } = render(<TierHomeRouter landOn="welcome" />);
-    expect(
-      screen.getByRole("heading", { name: /welcome to neb study platform/i }),
-    ).toBeInTheDocument();
-    unmount();
+describe("entry routing and retired routes", () => {
+  it("renders the public landing for a root guest", () => {
+    render(<TierHomeRouter />);
+    expect(screen.getByRole("heading", { name: /One calm place to learn/i })).toBeInTheDocument();
+    expect(replace).not.toHaveBeenCalled();
+  });
 
-    // A signed-in viewer is replaced onto their own tier welcome.
+  it("sends signed-in viewers directly to their tier home", () => {
     session.user = { email: "student@example.com" };
-    render(<TierHomeRouter landOn="welcome" />);
-    expect(replace).toHaveBeenCalledWith("/welcome/member");
+    render(<TierHomeRouter />);
+    expect(replace).toHaveBeenCalledWith("/home/member");
   });
 
-  it("the root page feeds the welcome flow", () => {
-    const src = readFileSync(path.resolve("app/page.tsx"), "utf8");
-    expect(src).toContain('landOn="welcome"');
+  it("redirects a guest visiting /home to the public root", async () => {
+    render(<TierHomeRouter redirectGuest />);
+    await waitFor(() => expect(replace).toHaveBeenCalledWith("/"));
+    expect(screen.queryByTestId("public-home")).toBeNull();
   });
-});
 
-describe("welcome pages and post-auth landings are wired", () => {
-  const read = (p: string) => readFileSync(path.resolve(p), "utf8");
+  it("uses the canonical router on both entry pages", () => {
+    expect(readFileSync(path.resolve("app/page.tsx"), "utf8")).toContain("<TierHomeRouter />");
+    expect(readFileSync(path.resolve("app/(app)/home/page.tsx"), "utf8")).toContain("<TierHomeRouter redirectGuest />");
+  });
 
-  it("all five tier welcome routes exist, each gated at its own rung", () => {
+  it("keeps the five tier welcome routes available", () => {
     for (const [tier, route] of [
-      ["guest", "guest"],
-      ["member", "member"],
-      ["plus", "plus"],
-      ["pro", "pro"],
-      ["owner", "owner"],
+      ["guest", "guest"], ["member", "member"], ["plus", "plus"], ["pro", "pro"], ["owner", "owner"],
     ] as const) {
-      const src = read(`app/welcome/${route}/page.tsx`);
-      expect(src, `${route} welcome misses its gate`).toContain(
-        `<TierWelcomeGate tier="${tier}">`,
-      );
+      const source = readFileSync(path.resolve(`app/welcome/${route}/page.tsx`), "utf8");
+      expect(source, `${route} welcome misses its gate`).toContain(`<TierWelcomeGate tier="${tier}">`);
     }
-    // The guest route carries the universal welcome (Go → signup / pending).
-    expect(read("app/welcome/guest/page.tsx")).toContain("UniversalWelcome");
+    expect(readFileSync(path.resolve("app/welcome/guest/page.tsx"), "utf8")).toContain("UniversalWelcome");
   });
 
-  it("every post-auth landing goes to the viewer's tier dashboard", () => {
+  it("removes every retired approval-status route", () => {
+    for (const route of ["approved", "rejected", "pending", "denied"]) {
+      expect(existsSync(path.resolve(`app/welcome/${route}/page.tsx`))).toBe(false);
+    }
+    expect(readFileSync(path.resolve("app/welcome/page.tsx"), "utf8")).toContain('redirect("/")');
+    expect(readFileSync(path.resolve("app/welcome/no-account/page.tsx"), "utf8")).toContain('redirect("/welcome/join")');
+  });
+
+  it("routes every successful authentication entry directly to the tier home", () => {
     for (const file of [
       "app/auth/callback/page.tsx",
       "features/auth/components/login-form.tsx",
       "features/auth/components/signup-form.tsx",
+      "features/auth/components/social-auth-buttons.tsx",
       "app/login/logged-in-redirect.tsx",
     ]) {
-      expect(read(file), file).toContain("tierHomePathFor");
-      expect(read(file), file).not.toContain("tierWelcomePathFor");
+      const source = readFileSync(path.resolve(file), "utf8");
+      expect(source, file).toContain("tierHomePathFor");
+      expect(source, file).not.toContain("tierWelcomePathFor");
+      expect(source, file).not.toContain("/welcome/pending");
     }
-    // /welcome is a dispatcher (5cd13702); the waiting screen with WelcomeStatus lives at /welcome/pending.
-    expect(read("app/welcome/page.tsx")).toContain("ApprovalDispatch");
-    expect(read("app/welcome/pending/page.tsx")).toContain("WelcomeStatus");
   });
 });

@@ -8,11 +8,6 @@ import {
   pushNotification,
   type NotificationCategory,
 } from "@/lib/notifications";
-import {
-  APPROVED_ROUTE,
-  hasPendingSignup,
-  rememberAccessOutcome,
-} from "@/features/auth/pending-signup-identity";
 import { useAuth } from "@/providers/auth-provider";
 import { isFcmConfigured } from "./config";
 import { logFcmResult, registerFcmToken, syncFcmToken } from "./register-token";
@@ -27,17 +22,22 @@ function deepLinkFromPayload(data: Record<string, string> | undefined): string |
   if (!raw) return null;
   try {
     if (raw.startsWith("http")) {
-      const u = new URL(raw);
-      return u.pathname + u.search + u.hash;
+      const url = new URL(raw);
+      return url.pathname + url.search + url.hash;
     }
   } catch {
-    /* ignore */
+    return null;
   }
-  return raw.startsWith("/") ? raw : `/${raw}`;
+  return raw.startsWith("/") && !raw.startsWith("//") ? raw : `/${raw.replace(/^\/+/, "")}`;
 }
 
 function normalizeDeepLink(pathname: string | null | undefined): string {
-  return pathname && pathname.startsWith("/") ? pathname : "/home/member";
+  if (!pathname || !pathname.startsWith("/") || pathname.startsWith("//")) {
+    return "/home/member";
+  }
+  return /^\/welcome\/(?:approved|rejected|pending|denied)(?:[/?#]|$)/.test(pathname)
+    ? "/home/member"
+    : pathname;
 }
 
 function socialKindFromPayload(data: Record<string, string>): string | null {
@@ -51,21 +51,8 @@ function socialKindFromPayload(data: Record<string, string>): string | null {
   }
 }
 
-/**
- * Registers the FCM token after login / pending signup, keeps it fresh across
- * FCM token rotation (re-check + re-register on focus / visibility / interval),
- * listens for foreground messages, and deep-links on tap via toast action.
- *
- * Contract constant: the server's approval push carries
- * `data.kind === "account_approved"` with `deepLink: "/welcome/approved"` —
- * `ACCOUNT_APPROVED_KIND` is exported so the handler and its tests share one
- * definition. On that message the listener refreshes the auth session and
- * navigates to the deep link (see the `onMessage` handler below).
- */
-export const ACCOUNT_APPROVED_KIND = "account_approved";
-
 export function FcmNotificationListener() {
-  const { user, isLoading, refresh } = useAuth();
+  const { user, isLoading } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -74,32 +61,19 @@ export function FcmNotificationListener() {
   }, []);
 
   useEffect(() => {
-    if (!isFcmConfigured() || isLoading) return;
-    if (isAndroidNativeShell()) return;
+    if (!isFcmConfigured() || isLoading || isAndroidNativeShell() || !user) return;
 
-    const pendingSignup = hasPendingSignup();
-    const shouldRegister = Boolean(user) || pendingSignup;
-    if (!shouldRegister) return;
-
-    // Prompts for permission (when needed) and stores the token for this
-    // user. `registerFcmToken` never throws — failures surface as results.
     void registerFcmToken({
       deepLink: normalizeDeepLink(window.location.pathname),
     }).then((result) => logFcmResult("register", result));
 
-    // Token-rotation guard: re-checks `getToken` on focus / visibility /
-    // interval and re-registers only when the token (or deep link) changed.
     return startFcmTokenRefresh({
       deepLink: () => normalizeDeepLink(window.location.pathname),
     });
   }, [user, isLoading]);
 
-  // Keep the stored deep link fresh as the user navigates (quiet: never
-  // prompts, and re-registers only when something actually changed).
   useEffect(() => {
-    if (!isFcmConfigured() || isLoading) return;
-    if (isAndroidNativeShell()) return;
-    if (!user && !hasPendingSignup()) return;
+    if (!isFcmConfigured() || isLoading || isAndroidNativeShell() || !user) return;
     void syncFcmToken({ deepLink: normalizeDeepLink(pathname) }).then((result) =>
       logFcmResult("sync", result),
     );
@@ -120,40 +94,19 @@ export function FcmNotificationListener() {
         if (!messaging || cancelled) return;
 
         unsub = onMessage(messaging, (payload) => {
-          // The notification path must NEVER break the app — every step is
-          // individually guarded, so one failing extra (inbox, toast, router)
-          // can never take the others (or the app) down with it.
           const step = (run: () => void) => {
             try {
               run();
             } catch {
-              /* never break the app over a push payload */
+              return;
             }
           };
 
           const title = payload.notification?.title ?? "Verner";
           const body = payload.notification?.body ?? "Open the app to continue.";
           const data = (payload.data ?? {}) as Record<string, string>;
-          const isApproval = data.kind === ACCOUNT_APPROVED_KIND;
-          const deepLink =
-            deepLinkFromPayload(data) ?? (isApproval ? APPROVED_ROUTE : "/home/member");
+          const deepLink = normalizeDeepLink(deepLinkFromPayload(data));
           const id = `fcm:${data.requestId ?? data.kind ?? Date.now()}`;
-
-          // ── Contract: automated account approval ────────────────────
-          // data.kind === "account_approved" → the background bot just
-          // flipped this account to ACTIVE. Refresh the auth session so the
-          // UI reflects the new state and move straight to the deep link
-          // (data.deepLink → /welcome/approved).
-          if (isApproval) {
-            step(() => {
-              // Mirror the verdict locally so cached route hints agree while
-              // the live gates re-validate.
-              rememberAccessOutcome("ACTIVE");
-              refresh();
-              router.replace(deepLink);
-            });
-          }
-
           const category: NotificationCategory =
             data.category &&
             (["curriculum", "ai", "account", "system"] as const).includes(
@@ -162,8 +115,6 @@ export function FcmNotificationListener() {
               ? (data.category as NotificationCategory)
               : inferCategoryFromKind(data.kind);
 
-          const actionLabel = data.actionLabel || (isApproval ? "Sign In" : "Open");
-
           step(() => {
             pushNotification({
               id,
@@ -171,7 +122,7 @@ export function FcmNotificationListener() {
               title,
               body,
               href: deepLink,
-              actionLabel,
+              actionLabel: data.actionLabel || "Open",
             });
           });
 
@@ -192,7 +143,7 @@ export function FcmNotificationListener() {
           });
         });
       } catch {
-        /* foreground messaging is a bonus — never break the app over it */
+        return;
       }
     })();
 
@@ -200,7 +151,7 @@ export function FcmNotificationListener() {
       cancelled = true;
       unsub?.();
     };
-  }, [router, refresh]);
+  }, [router]);
 
   return null;
 }

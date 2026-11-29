@@ -26,6 +26,24 @@ function asString(value, fallback) {
   return typeof value === "string" && value ? value : fallback;
 }
 
+function normalizeNotificationPath(value) {
+  let path = asString(value, "/");
+  try {
+    if (path.indexOf("http") === 0) {
+      const parsed = new URL(path);
+      path = parsed.pathname + parsed.search + parsed.hash;
+    } else if (path.charAt(0) !== "/" || path.charAt(1) === "/") {
+      path = "/" + path.replace(/^\/+/, "");
+    }
+  } catch (_) {
+    path = "/";
+  }
+  if (/^\/welcome\/(?:approved|rejected|pending|denied)(?:[/?#]|$)/.test(path)) {
+    return "/home/member";
+  }
+  return path;
+}
+
 /**
  * Build a system notification from an FCM payload (compat `onBackgroundMessage`
  * shape, or the raw push JSON — they share `notification` / `data`).
@@ -45,9 +63,11 @@ function buildNotification(payload) {
     notification.body,
     asString(data.body, "Open Verner to continue."),
   );
-  const link = asString(
-    data.url,
-    asString(data.click_action, asString(data.deepLink, asString(notification.click_action, "/"))),
+  const link = normalizeNotificationPath(
+    asString(
+      data.url,
+      asString(data.click_action, asString(data.deepLink, asString(notification.click_action, "/"))),
+    ),
   );
   return {
     title,
@@ -119,17 +139,7 @@ self.addEventListener("notificationclick", function (event) {
   event.notification.close();
   const data =
     (event.notification && event.notification.data) || {};
-  let path = asString(data.url, asString(data.deepLink, "/"));
-  try {
-    if (path.indexOf("http") === 0) {
-      const parsed = new URL(path);
-      path = parsed.pathname + parsed.search;
-    } else if (path.charAt(0) !== "/") {
-      path = "/" + path;
-    }
-  } catch (_) {
-    path = "/";
-  }
+  const path = normalizeNotificationPath(asString(data.url, asString(data.deepLink, "/")));
   event.waitUntil(
     clients
       .matchAll({ type: "window", includeUncontrolled: true })

@@ -4,8 +4,6 @@ import { isFcmConfigured } from "./config";
 import { syncFcmToken, type FcmSyncResult } from "./register-token";
 
 export type FcmTokenRefreshOptions = {
-  /** Pending-signup status token; defaults to the stored one. */
-  statusToken?: string | null;
   /**
    * Deep link stored alongside the token. Pass a getter (e.g. reading the
    * current route) so navigation stays fresh without restarting the watcher.
@@ -48,7 +46,6 @@ export function startFcmTokenRefresh(opts: FcmTokenRefreshOptions = {}): () => v
     if (!force && now - lastRunAt < MIN_SYNC_GAP_MS) return;
     lastRunAt = now;
     void syncFcmToken({
-      statusToken: opts.statusToken,
       deepLink: resolveDeepLink(),
     })
       .then((result) => {

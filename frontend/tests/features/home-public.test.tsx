@@ -1,104 +1,132 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import type { ReactNode } from "react";
-
 import { HomePublic } from "@/components/home/home-public";
+import { LEGAL_LINKS } from "@/lib/core/legal-links";
+import { NAV_SECTIONS, navMinLevel } from "@/lib/core/navigation";
+import RootPage from "@/app/page";
+import HomePage from "@/app/(app)/home/page";
 
 const session = vi.hoisted(() => ({ user: null as unknown, isLoading: false }));
 const replace = vi.hoisted(() => vi.fn());
 const postGuide = vi.hoisted(() => vi.fn());
 
-vi.mock("@/lib/api/platform-guide", () => ({
-  postPlatformGuideMessage: postGuide,
-}));
-
-vi.mock("@/features/auth/hooks/use-session", () => ({
-  useSession: () => session,
-}));
-
+vi.mock("@/lib/api/platform-guide", () => ({ postPlatformGuideMessage: postGuide }));
+vi.mock("@/features/auth/hooks/use-session", () => ({ useSession: () => session }));
 vi.mock("next/navigation", async () => {
-  const actual =
-    await vi.importActual<typeof import("next/navigation")>("next/navigation");
-  return {
-    ...actual,
-    useRouter: () => ({ replace }),
-  };
+  const actual = await vi.importActual<typeof import("next/navigation")>("next/navigation");
+  return { ...actual, useRouter: () => ({ replace }) };
 });
 
-vi.mock("@/features/credits/spark-gate", () => ({
-  SparkGate: ({ children }: { children: ReactNode }) => <>{children}</>,
-}));
+const legalHrefs = new Set(LEGAL_LINKS.map(([, href]) => href));
+const publicHrefs = NAV_SECTIONS.flatMap((section) =>
+  section.items
+    .filter(
+      (item) =>
+        !section.ownerOnly &&
+        !item.ownerOnly &&
+        navMinLevel(item, section) === "guest" &&
+        !legalHrefs.has(item.href),
+    )
+    .map((item) => item.href),
+);
 
-vi.mock("@/components/home/home-introduction", () => ({
-  HomeIntroduction: () => <div data-testid="member-home" />,
-}));
+beforeEach(() => {
+  session.user = null;
+  session.isLoading = false;
+  replace.mockReset();
+  postGuide.mockReset();
+});
 
-vi.mock("@/components/home/home-subject-rails", () => ({
-  HomeSubjectRails: () => null,
-}));
-
-import HomePage from "@/app/(app)/home/page";
-
-/**
- * THE GUEST HOME (owner 2026-10-25: the flow is "welcome → guest home → login
- * page → study home", and the guest home is designed "with only one or two
- * buttons with sign in, hide others").
- */
-describe("guest home — sign in is the only action", () => {
-  it("explains the approval requirement without exposing gated study routes", () => {
+describe("public welcome home", () => {
+  it("presents the complete public experience and direct account actions", () => {
     render(<HomePublic />);
-
-    // Owner request: the Account access section is gone from the guest home,
-    // so the approval notice and any /plans link no longer render here — the
-    // notice still appears on the sign-in flow (guest-signin-note).
-    expect(screen.queryByText(/After signing up, your account goes through/)).toBeNull();
-    expect(screen.getByRole("link", { name: /^sign in$/i })).toHaveAttribute(
-      "href",
-      "/welcome/join",
-    );
-    // Owner request: the Account access section (and its /plans link) is
-    // removed from the guest home — plans live only in the footer, sealed.
-    expect(screen.queryByRole("link", { name: /access (notice|works)/i })).toBeNull();
-    expect(screen.queryByRole("heading", { name: "Account access" })).toBeNull();
-    expect(screen.getAllByRole("link").map((link) => link.getAttribute("href"))).not.toContain("/plans");
-    expect(screen.getAllByRole("link").map((link) => link.getAttribute("href"))).not.toContain("/notice");
-  });
-
-  it("routes guests through /welcome/join before the bare login wall", () => {
-    render(<HomePublic />);
-
-    expect(screen.queryByRole("link", { name: /create an account/i })).toBeNull();
-    expect(screen.queryByRole("link", { name: /see all plans/i })).toBeNull();
-
-    const joinLinks = screen
-      .getAllByRole("link")
-      .filter((link) => link.getAttribute("href") === "/welcome/join");
-    expect(joinLinks.length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByTestId("public-home")).toBeInTheDocument();
     expect(
-      screen.getAllByRole("link").map((link) => link.getAttribute("href")),
-    ).not.toContain("/login");
+      screen.getByRole("heading", { name: /One calm place to learn, practise, and move forward/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^create account$/i }).getAttribute("href")).toBe("/signup");
+    expect(screen.getByRole("link", { name: /^sign in$/i }).first().getAttribute("href")).toBe("/login");
+    for (const name of [
+      "A clear syllabus map",
+      "Notes, proofs, and PYQs",
+      "Interactive science",
+      "Veer study guidance",
+      "Exam-focused practice",
+      "Official references",
+    ]) {
+      expect(screen.getByRole("heading", { name })).toBeInTheDocument();
+    }
+    expect(screen.getByRole("navigation", { name: "Primary public navigation" })).toBeInTheDocument();
+    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   });
 
-  it("keeps the public overview clear and factual", () => {
+  it("includes every canonical guest destination in mobile navigation and the footer", () => {
     render(<HomePublic />);
+    const mobile = within(screen.getByRole("navigation", { name: "All public navigation" }));
+    const footer = within(screen.getByRole("navigation", { name: "Public site directory" }));
+    for (const href of publicHrefs) {
+      expect(mobile.getAllByRole("link").some((link) => link.getAttribute("href") === href)).toBe(true);
+      expect(footer.getAllByRole("link").some((link) => link.getAttribute("href") === href)).toBe(true);
+    }
+    const legal = within(screen.getByRole("navigation", { name: "Legal" }));
+    for (const [label, href] of LEGAL_LINKS) {
+      expect(legal.getByRole("link", { name: label })).toHaveAttribute("href", href);
+    }
+  });
 
-    expect(screen.getByRole("heading", { name: "Your NEB syllabus, organized for daily study." })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Syllabus-led study" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Exam preparation" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Interactive science" })).toBeInTheDocument();
-
+  it("keeps locked study routes and retired status pages out of the public page", () => {
+    render(<HomePublic />);
     const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
-    expect(hrefs).not.toContain("/class-11-notes");
-    expect(hrefs).not.toContain("/lab");
-    expect(hrefs).not.toContain("/chat");
+    for (const href of [
+      "/class-11-notes",
+      "/lab",
+      "/chat",
+      "/dashboard",
+      "/welcome/approved",
+      "/welcome/rejected",
+      "/welcome/pending",
+      "/welcome/denied",
+    ]) {
+      expect(hrefs).not.toContain(href);
+    }
+    expect(screen.queryByText(/review|pending approval|account status/i)).toBeNull();
+  });
+
+  it("exposes an accessible FAQ and audience navigation", () => {
+    render(<HomePublic />);
+    expect(screen.getByText("What can I use without signing in?")).toBeInTheDocument();
+    expect(screen.getByText(/view plans, visit Community, set study goals/i)).toBeInTheDocument();
+    const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
+    expect(hrefs).toEqual(expect.arrayContaining(["/parents", "/teachers", "/school"]));
+  });
+});
+
+describe("public entry routing", () => {
+  it("renders the public landing for a guest at the root", () => {
+    render(<RootPage />);
+    expect(screen.getByTestId("public-home")).toBeInTheDocument();
+    expect(replace).not.toHaveBeenCalled();
+  });
+
+  it("redirects guests from /home to the root", async () => {
+    render(<HomePage />);
+    await waitFor(() => expect(replace).toHaveBeenCalledWith("/"));
+    expect(screen.queryByTestId("public-home")).toBeNull();
+  });
+
+  it.each([
+    ["member", "/home/member"],
+    ["plus", "/home/plus"],
+    ["pro", "/home/pro"],
+  ])("sends a signed-in %s directly to their study home", (plan, href) => {
+    session.user = { email: "student@example.com", plan };
+    render(<RootPage />);
+    expect(replace).toHaveBeenCalledWith(href);
+    expect(screen.queryByTestId("public-home")).toBeNull();
   });
 });
 
 describe("visitor platform chat", () => {
-  beforeEach(() => {
-    postGuide.mockReset();
-  });
-
   it("introduces Veer AI without volunteering the creator's name", () => {
     render(<HomePublic />);
     const chat = within(screen.getByRole("region", { name: "Chat with AI" }));
@@ -109,7 +137,7 @@ describe("visitor platform chat", () => {
   });
 
   it("names the creator only when the visitor asks who created the platform", async () => {
-    const reply = "Ravikisan created this platform. He built it in around three months while continuing his studies.";
+    const reply = "Ravikisan created this platform. They built it in around three months while continuing their studies.";
     postGuide.mockResolvedValue({ reply });
     render(<HomePublic />);
     const chat = within(screen.getByRole("region", { name: "Chat with AI" }));
@@ -142,22 +170,5 @@ describe("visitor platform chat", () => {
     fireEvent.click(chat.getByRole("button", { name: "Send" }));
     expect(await chat.findByText("Use the platform's notes section.")).toBeInTheDocument();
     expect(chat.queryByText("Guide unavailable")).toBeNull();
-  });
-});
-
-describe("member home route", () => {
-  beforeEach(() => {
-    session.user = null;
-    session.isLoading = false;
-    replace.mockReset();
-  });
-
-  it("feeds the viewer's rung to the tier interface, never the public overview", () => {
-    // /home resolves the session's rung and lands on the exact tier interface
-    // (the interface itself is pinned in tests/features/tier-home-gate.test.tsx).
-    session.user = { email: "student@example.com" }; // no plan → member
-    render(<HomePage />);
-    expect(replace).toHaveBeenCalledWith("/home/member");
-    expect(screen.queryByTestId("public-home")).toBeNull();
   });
 });

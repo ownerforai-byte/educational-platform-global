@@ -116,7 +116,7 @@ function resolveAuthFailureMessage(err: unknown, kind: AuthFailureKind): string 
     return "This device already has an account. Please sign in to continue.";
   }
   if (apiCode === "ACCOUNT_REJECTED") {
-    return "This account wasn't approved. You're welcome to create a new account, or contact us if this looks wrong.";
+    return "This account can't sign in right now. Contact support if you believe this is a mistake.";
   }
   if (apiCode === "PENDING_APPROVAL") {
     return AUTH_TRY_AGAIN;

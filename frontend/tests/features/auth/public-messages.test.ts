@@ -96,7 +96,7 @@ describe("API machine-code mappings", () => {
     expect(authFailureMessage(err, "signup")).toContain("verification link");
   });
 
-  it("maps device limit and access outcomes", () => {
+  it("maps device limits and legacy access codes without exposing review state", () => {
     expect(
       authFailureMessage(Object.assign(new Error("x"), { code: "DEVICE_SIGNUP_LIMIT" }), "signup"),
     ).toContain("device");
@@ -105,7 +105,7 @@ describe("API machine-code mappings", () => {
     ).toBe(AUTH_TRY_AGAIN);
     expect(
       authFailureMessage(Object.assign(new Error("x"), { code: "ACCOUNT_REJECTED" }), "login"),
-    ).toContain("wasn't approved");
+    ).toBe("This account can't sign in right now. Contact support if you believe this is a mistake.");
   });
 
   it("maps SMS second-factor failures to friendly messages", () => {

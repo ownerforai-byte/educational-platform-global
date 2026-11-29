@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { SignupForm } from "@/features/auth/components/signup-form";
 import { AuthShell } from "@/features/auth/components/auth-shell";
-import { CreatedAccountGate } from "@/features/auth/components/created-account-gate";
 import { LoggedInRedirect } from "@/app/login/logged-in-redirect";
 
 export const metadata: Metadata = {
@@ -18,9 +17,7 @@ export default function SignupPage() {
       subtitle="Join to save progress, bookmark notes, and track credits across all NEB subjects."
     >
       <LoggedInRedirect />
-      <CreatedAccountGate mode="signup">
-        <SignupForm />
-      </CreatedAccountGate>
+      <SignupForm />
     </AuthShell>
   );
 }

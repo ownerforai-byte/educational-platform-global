@@ -14,5 +14,5 @@ export const metadata: Metadata = {
  * No generic home — a signed-in user is only ever fed their own tier page.
  */
 export default function HomePage() {
-  return <TierHomeRouter />;
+  return <TierHomeRouter redirectGuest />;
 }

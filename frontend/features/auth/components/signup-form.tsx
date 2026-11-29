@@ -12,17 +12,7 @@ import { signupAction } from "../actions";
 import { useAuth } from "@/providers/auth-provider";
 import { SocialAuthButtons } from "./social-auth-buttons";
 import { VerifyingStatus } from "./verifying-status";
-import {
-  defaultMemberHomePath,
-  isAccessApprovalRequired,
-} from "@/lib/core/access-approval";
 import { tierHomePathFor } from "@/lib/core/access-level";
-import {
-  clearPendingSignup,
-  DENIED_ROUTE,
-  WAITING_ROUTE,
-  rememberAccessOutcome,
-} from "../pending-signup-identity";
 import { AUTH_TRY_AGAIN } from "../public-messages";
 import { useAuthFormError } from "../use-auth-form-error";
 
@@ -54,19 +44,13 @@ export function SignupForm() {
     try {
       const result = await signupAction({ fullName, email, password });
 
-      if (isAccessApprovalRequired() && result.code === "PENDING_APPROVAL") {
-        router.push(WAITING_ROUTE);
-      } else if (result.ok && result.message && !result.user) {
-        setMessage(result.message);
-      } else if (result.ok) {
-        clearPendingSignup();
-        refresh();
+      if (result.ok && result.user) {
+        await refresh();
         router.push(tierHomePathFor(result.user));
-      } else if (result.code === "ACCOUNT_REJECTED") {
-        rememberAccessOutcome("REJECTED");
-        router.replace(DENIED_ROUTE);
+      } else if (result.ok && result.message) {
+        setMessage(result.message);
       } else {
-        setError(result.error);
+        setError(result.ok ? AUTH_TRY_AGAIN : result.error);
         setErrorDetail(null);
       }
     } catch (err) {
@@ -80,7 +64,7 @@ export function SignupForm() {
   // Same rule as LoginForm: never let a slow session probe hide the signup
   // form (and its Google button). Only a KNOWN signed-in viewer is bounced.
   if (user) {
-    return <VerifyingStatus compact label="Opening your plan welcome" />;
+    return <VerifyingStatus compact label="Opening your study home" />;
   }
 
   return (

@@ -1,53 +1,33 @@
-import { describe, it, expect, beforeEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
+import { render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { GuestSignInNote } from "@/features/auth/components/guest-signin-note";
+import { ACCESS_NOTICE } from "@/features/auth/components/access-notice";
 import { PLATFORM_DISPLAY_NAME } from "@/lib/core/platform-brand";
-import {
-  clearPendingSignup,
-  rememberPendingSignup,
-} from "@/features/auth/pending-signup-identity";
 
 describe("GuestSignInNote", () => {
-  beforeEach(() => {
-    clearPendingSignup();
-  });
-
-  it("shows create and sign-in for visitors without a pending signup", async () => {
+  it("shows neutral create-account and sign-in actions", () => {
     render(<GuestSignInNote variant="page" />);
-
     expect(screen.getByTestId("guest-signin-note")).toBeInTheDocument();
     expect(screen.getByText(PLATFORM_DISPLAY_NAME)).toBeInTheDocument();
     expect(screen.queryByText(/Ravikisan/i)).toBeNull();
-    expect(screen.queryByText(/a note before you begin/i)).toBeNull();
     expect(screen.getByTestId("guest-note-create")).toHaveAttribute("href", "/signup");
     expect(screen.getByTestId("guest-note-signin")).toHaveAttribute("href", "/login");
-    await waitFor(() => {
-      expect(screen.queryByTestId("guest-note-approval")).toBeNull();
-      expect(screen.queryByTestId("approval-status-link")).toBeNull();
-    });
-    expect(
-      screen.getByText(
-        /After you create an account, we review it and open your access as soon as it is ready\./,
-      ),
-    ).toBeInTheDocument();
+    expect(screen.getByText(ACCESS_NOTICE)).toBeInTheDocument();
+    expect(screen.queryByText(/review|pending|approval/i)).toBeNull();
   });
 
-  it("shows approval CTAs after signup stored a status token on this device", async () => {
-    rememberPendingSignup();
-    render(<GuestSignInNote variant="page" />);
-    await waitFor(() => {
-      expect(screen.getByTestId("guest-note-approval")).toHaveAttribute("href", "/welcome");
-      expect(screen.getByTestId("approval-status-link")).toHaveAttribute("href", "/welcome");
-    });
+  it("renders compactly inside the account gate", () => {
+    render(<GuestSignInNote variant="embedded" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Your NEB desk is here.");
+    expect(screen.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(
+      expect.arrayContaining(["/", "/signup", "/login"]),
+    );
   });
 
   it("wires the dedicated public route", () => {
-    const src = readFileSync(
-      path.resolve("app/welcome/join/page.tsx"),
-      "utf8",
-    );
-    expect(src).toContain("GuestSignInNote");
+    const source = readFileSync(path.resolve("app/welcome/join/page.tsx"), "utf8");
+    expect(source).toContain("GuestSignInNote");
   });
 });

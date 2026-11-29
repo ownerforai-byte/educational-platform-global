@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Mail, Lock, Eye, EyeOff, Clock3 } from "lucide-react";
+import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import { AuthField } from "./auth-field";
 import { AuthFeedback } from "./auth-feedback";
 import { AuthSubmitButton } from "./auth-submit-button";
@@ -15,19 +15,7 @@ import type { MultiFactorResolver } from "firebase/auth";
 import { useAuth } from "@/providers/auth-provider";
 import { SocialAuthButtons } from "./social-auth-buttons";
 import { VerifyingStatus } from "./verifying-status";
-import {
-  isAccessApprovalRequired,
-} from "@/lib/core/access-approval";
 import { tierHomePathFor } from "@/lib/core/access-level";
-import {
-  APPROVAL_DISPATCH_ROUTE,
-  DENIED_ROUTE,
-  WAITING_ROUTE,
-  clearPendingSignup,
-  hasPendingSignup,
-  rememberAccessOutcome,
-  rememberPendingSignup,
-} from "../pending-signup-identity";
 import { useAuthFormError } from "../use-auth-form-error";
 import { AUTH_INVALID_CREDENTIALS, authFailureDetail, authFailureMessage } from "../public-messages";
 
@@ -39,7 +27,6 @@ export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const { error, setError, clearError } = useAuthFormError();
   const [loading, setLoading] = useState(false);
-  const [showApprovalStatus, setShowApprovalStatus] = useState(false);
   const [mfaResolver, setMfaResolver] = useState<MultiFactorResolver | null>(null);
   const [errorDetail, setErrorDetail] = useState<string | null>(null);
 
@@ -48,33 +35,16 @@ export function LoginForm() {
     setErrorDetail(authFailureDetail(err));
   };
 
-  useEffect(() => {
-    setShowApprovalStatus(isAccessApprovalRequired() && hasPendingSignup());
-  }, []);
-
   const finishSession = async (
     result: Awaited<ReturnType<typeof loginAction>>,
   ) => {
-    if (result.code === "PENDING_APPROVAL") {
-      // The backend's verdict is authoritative — an approval queue that is
-      // switched off in this deployment's env must not turn a PENDING account
-      // into a member-home landing (or a session refresh). The waiting screen
-      // still applies the flag itself for deployments without the queue.
-      rememberPendingSignup();
-      router.push(WAITING_ROUTE);
-      return;
-    } else if (result.ok) {
-      // Signed-in approved session owns the device — drop signup markers.
-      clearPendingSignup();
-      refresh();
+    if (result.ok && result.user) {
+      await refresh();
       router.push(tierHomePathFor(result.user));
-    } else if (result.code === "ACCOUNT_REJECTED") {
-      rememberAccessOutcome("REJECTED");
-      router.replace(DENIED_ROUTE);
-    } else {
-      setError(result.error);
-      setErrorDetail(null);
+      return;
     }
+    setError(result.ok ? AUTH_INVALID_CREDENTIALS : result.error);
+    setErrorDetail(null);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -102,36 +72,14 @@ export function LoginForm() {
     clearError();
     try {
       const res = await loginWithFirebaseIdToken(idToken);
-      if (res.code === "PENDING_APPROVAL") {
-        // Backend verdict is authoritative — see finishSession above.
-        rememberPendingSignup();
-        router.push(WAITING_ROUTE);
-        return;
-      }
-      if (res.code === "ACCOUNT_REJECTED") {
-        rememberAccessOutcome("REJECTED");
-        router.replace(DENIED_ROUTE);
-        return;
-      }
       if (res.user) {
-        clearPendingSignup();
         await refresh();
         router.push(tierHomePathFor(res.user));
         return;
       }
       setError(AUTH_INVALID_CREDENTIALS);
     } catch (err) {
-      const e = err as Error & { code?: string };
-      if (e.code === "PENDING_APPROVAL") {
-        // Backend verdict is authoritative — see finishSession above.
-        rememberPendingSignup();
-        router.push(WAITING_ROUTE);
-      } else if (e.code === "ACCOUNT_REJECTED") {
-        rememberAccessOutcome("REJECTED");
-        router.replace(DENIED_ROUTE);
-      } else {
-        reportError(err);
-      }
+      reportError(err);
     } finally {
       setLoading(false);
       setMfaResolver(null);
@@ -145,7 +93,7 @@ export function LoginForm() {
   // shows the redirect placeholder. LoggedInRedirect still bounces that user
   // once the session resolves.
   if (user) {
-    return <VerifyingStatus compact label="Opening your plan welcome" />;
+    return <VerifyingStatus compact label="Opening your study home" />;
   }
 
   return (
@@ -245,16 +193,6 @@ export function LoginForm() {
         </Link>
       </p>
 
-      {showApprovalStatus ? (
-        <Link
-          href={APPROVAL_DISPATCH_ROUTE}
-          data-testid="login-approval-status-link"
-          className="flex items-center justify-center gap-1.5 pt-1 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary"
-        >
-          <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
-          Check account status
-        </Link>
-      ) : null}
     </form>
   );
 }

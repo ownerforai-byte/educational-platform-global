@@ -183,11 +183,9 @@ function isSpeculativeRequest(request: NextRequest) {
  * Routes an AI search / indexing crawler is allowed to read.
  *
  * These are the ungated, public, citable surfaces — the marketing/knowledge
- * pages under `app/` (outside the `(app)` shell) plus the two public hub roots
- * the approval wall leaves open (`/home`, `/plans`). Everything else — the whole
- * `(app)` study library, `/api/*`, and any other dynamic route behind the login
- * wall — is denied to crawlers, so "AI can read it" never becomes "AI can read
- * the private app".
+ * pages under `app/` plus the hub roots the account gate leaves open. Everything
+ * else — the `(app)` study library, `/api/*`, and any other route behind the
+ * account gate — is denied to crawlers.
  *
  * Deliberately allowlist-based (not a blocklist): a new app route added later is
  * private-by-default, so a crawler can never reach a page that was not
@@ -216,6 +214,8 @@ const CITABLE_PUBLIC_PATHS = [
   "/rss.xml",
   "/home",
   "/plans",
+  "/onboarding",
+  "/ai/community",
 ] as const;
 
 function isCitablePublicPath(pathname: string): boolean {
@@ -245,8 +245,8 @@ export function proxy(request: NextRequest) {
 
   // AI search / indexing crawlers (GPTBot, ClaudeBot, PerplexityBot, …) are
   // WELCOME on the public, ungated pages so answer engines can read and cite the
-  // platform. Every private surface — the (app) shell, /api/*, /data/* and the
-  // approval-walled library — stays closed to them. Coding-agent user-agents
+  // platform. Every private surface — the (app) library, /api/*, /data/* and
+  // routes behind the account gate — stays closed to them. Coding-agent user-agents
   // were already refused above; this runs before the asset bypass so a crawler
   // cannot slip through to /data/* on the "static asset" path.
   if (isAiSearchCrawler(userAgent)) {

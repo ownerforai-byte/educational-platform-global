@@ -97,7 +97,8 @@ describe("automated client access", () => {
   ];
   const PUBLIC_PATHS = [
     "/", "/about", "/blog", "/blog/newtons-laws-of-motion-class-11",
-    "/features", "/help", "/plans", "/home", "/llms.txt", "/sitemap.xml", "/robots.txt",
+    "/features", "/help", "/plans", "/home", "/onboarding", "/ai/community",
+    "/llms.txt", "/sitemap.xml", "/robots.txt",
   ];
   const PRIVATE_PATHS = [
     "/notes", "/dashboard", "/lab", "/chat", "/profile", "/owner",

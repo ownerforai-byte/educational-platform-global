@@ -1,7 +1,6 @@
 "use client";
 
 import { apiFetch } from "@/lib/api-client";
-import { hasPendingSignup } from "@/features/auth/pending-signup-identity";
 import { getPublicEnv } from "@/lib/env";
 import {
   isFirebaseWebConfigured,
@@ -37,8 +36,7 @@ export type FcmRegisterResult =
 
 /**
  * Quiet change-detection result (`syncFcmToken`). `changed` is true when the
- * device token (or the stored deep link / status token) drifted and the new
- * value was re-registered with the backend.
+ * device token or stored deep link drifted and was re-registered.
  */
 export type FcmSyncResult =
   | { ok: true; token: string; changed: boolean }
@@ -58,7 +56,6 @@ export type FcmPermissionState =
 export type FcmRegistrationCache = {
   token: string;
   deepLink: string | null;
-  pending: boolean;
   requestId?: string;
   status?: string;
   registeredAt: number;
@@ -73,18 +70,9 @@ export function readFcmRegistrationCache(): FcmRegistrationCache | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<FcmRegistrationCache> | null;
     if (!parsed || typeof parsed.token !== "string" || !parsed.token) return null;
-    if ("statusToken" in parsed) {
-      try {
-        window.localStorage.removeItem(CACHE_KEY);
-      } catch {
-        /* ignore */
-      }
-      return null;
-    }
     return {
       token: parsed.token,
       deepLink: typeof parsed.deepLink === "string" ? parsed.deepLink : null,
-      pending: parsed.pending === true,
       requestId: typeof parsed.requestId === "string" ? parsed.requestId : undefined,
       status: typeof parsed.status === "string" ? parsed.status : undefined,
       registeredAt: typeof parsed.registeredAt === "number" ? parsed.registeredAt : 0,
@@ -277,7 +265,6 @@ export async function fetchFcmDeviceToken(opts?: {
 type PersistInput = {
   token: string;
   deepLink?: string;
-  statusToken?: string | null;
 };
 
 type PersistOutcome =
@@ -301,16 +288,13 @@ async function doPersistRegistration(
   input: PersistInput,
   force: boolean,
 ): Promise<PersistOutcome> {
-  const statusToken = input.statusToken ?? null;
-  const pending = Boolean(statusToken) || hasPendingSignup();
   const deepLink = input.deepLink ?? null;
   const cached = readFcmRegistrationCache();
   if (
     !force &&
     cached &&
     cached.token === input.token &&
-    cached.deepLink === deepLink &&
-    cached.pending === pending
+    cached.deepLink === deepLink
   ) {
     return { ok: true, changed: false, requestId: cached.requestId, status: cached.status };
   }
@@ -323,7 +307,6 @@ async function doPersistRegistration(
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fcmToken: input.token,
-          ...(statusToken ? { statusToken } : {}),
           ...(deepLink ? { deepLink } : {}),
         }),
       },
@@ -331,7 +314,6 @@ async function doPersistRegistration(
     writeFcmRegistrationCache({
       token: input.token,
       deepLink,
-      pending,
       requestId: res?.requestId,
       status: res?.status,
       registeredAt: Date.now(),
@@ -348,10 +330,8 @@ async function doPersistRegistration(
  * ------------------------------------------------------------------ */
 
 /**
- * Ask for notification permission, fetch the FCM device token, and POST it to
- * `/api/access-requests/fcm` (session cookie or pending statusToken). Always
- * stores (re-)registers so a fresh sign-in refreshes the server-side record.
- * Never throws — every failure is a `{ ok: false, reason }` result.
+ * Ask for notification permission, fetch the FCM device token, and POST it with
+ * the signed-in session cookie. Always re-registers on a fresh sign-in.
  */
 /**
  * Register an FCM token already issued by the Android native shell (WebView has no
@@ -361,7 +341,6 @@ export async function registerProvidedFcmToken(
   token: string,
   opts?: {
     deepLink?: string;
-    statusToken?: string | null;
   },
 ): Promise<FcmRegisterResult> {
   const trimmed = token?.trim();
@@ -371,7 +350,6 @@ export async function registerProvidedFcmToken(
       {
         token: trimmed,
         deepLink: opts?.deepLink,
-        statusToken: opts?.statusToken,
       },
       true,
     );
@@ -389,7 +367,6 @@ export async function registerProvidedFcmToken(
 
 export async function registerFcmToken(opts?: {
   deepLink?: string;
-  statusToken?: string | null;
 }): Promise<FcmRegisterResult> {
   try {
     const fetched = await fetchFcmDeviceToken({ requestPermission: true });
@@ -398,7 +375,6 @@ export async function registerFcmToken(opts?: {
       {
         token: fetched.token,
         deepLink: opts?.deepLink,
-        statusToken: opts?.statusToken,
       },
       true,
     );
@@ -416,13 +392,11 @@ export async function registerFcmToken(opts?: {
 
 /**
  * Quiet token-refresh sync: re-fetches the current token with `getToken`
- * (which reflects any FCM token rotation) and re-registers it only when it —
- * or the stored deep link / status token — changed since the last successful
- * registration. Never prompts for permission and never throws.
+ * (which reflects any FCM token rotation) and re-registers it only when the
+ * token or stored deep link changed. Never prompts for permission or throws.
  */
 export async function syncFcmToken(opts?: {
   deepLink?: string;
-  statusToken?: string | null;
 }): Promise<FcmSyncResult> {
   try {
     const fetched = await fetchFcmDeviceToken({ requestPermission: false });
@@ -431,7 +405,6 @@ export async function syncFcmToken(opts?: {
       {
         token: fetched.token,
         deepLink: opts?.deepLink,
-        statusToken: opts?.statusToken,
       },
       false,
     );

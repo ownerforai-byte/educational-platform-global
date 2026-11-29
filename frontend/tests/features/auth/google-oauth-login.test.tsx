@@ -138,7 +138,7 @@ describe("Social login", () => {
       expect.objectContaining({ method: "POST" }),
     );
     // Firebase-only: the handoff is a FIXED callback URL with no next/destination
-    // param, so a requested path can never skip the tier welcome.
+    // param, so a requested path cannot bypass direct tier-home routing.
     expect(mocks.signInWithOAuth).not.toHaveBeenCalled();
   });
 
@@ -190,49 +190,41 @@ describe("Social login", () => {
     expect(mocks.refresh).toHaveBeenCalledOnce();
   });
 
-  it("sends pending social accounts to the owner-approval status screen", async () => {
+  it("treats a callback response without an application session as an error", async () => {
     mocks.firebaseMode = true;
     const state = "c".repeat(64);
     sessionStorage.setItem("neb_oauth_csrf", state);
-    const pendingError = Object.assign(new Error("Account pending approval"), {
-      code: "PENDING_APPROVAL",
-    });
-    mocks.apiFetch.mockRejectedValueOnce(pendingError);
+    mocks.firebaseConsumeRedirectResult.mockResolvedValueOnce("firebase-id-token");
+    mocks.apiFetch.mockResolvedValueOnce({ user: { id: "user-1", email: "student@example.com" } });
 
     render(<AuthCallbackPage />);
 
-    await waitFor(() =>
-      expect(mocks.replace).toHaveBeenCalledWith("/welcome/pending"),
-    );
-    expect(localStorage.getItem("neb_signup_status_token")).toBeNull();
-    expect(document.cookie).toContain("neb_signup_session=neb-pending-signup-v1");
-    expect(mocks.signOut).not.toHaveBeenCalled();
+    expect(await screen.findByText("Temporarily unavailable. Please try again.")).toBeInTheDocument();
+    expect(mocks.replace).not.toHaveBeenCalled();
     expect(mocks.setStoredToken).not.toHaveBeenCalled();
+    expect(localStorage.getItem("neb_signup_status_token")).toBeNull();
+    expect(document.cookie).not.toContain("neb_signup_session=");
   });
 
-  it("routes a brand-new Google account (200 + PENDING_APPROVAL body) to the waiting screen", async () => {
-    // The OAuth exchange answers a new PENDING account with HTTP 200 and
-    // { code: "PENDING_APPROVAL" } and NO app session — the callback treats
-    // that as the waiting-screen handoff, not an error.
+  it("never routes a legacy PENDING_APPROVAL callback error to a deleted page", async () => {
     mocks.firebaseMode = true;
     const state = "d".repeat(64);
     sessionStorage.setItem("neb_oauth_csrf", state);
-    mocks.apiFetch.mockResolvedValueOnce({ code: "PENDING_APPROVAL" });
+    mocks.firebaseConsumeRedirectResult.mockResolvedValueOnce("firebase-id-token");
+    mocks.apiFetch.mockRejectedValueOnce(Object.assign(new Error("Account pending approval"), {
+      code: "PENDING_APPROVAL",
+    }));
 
     render(<AuthCallbackPage />);
 
-    await waitFor(() => expect(mocks.replace).toHaveBeenCalledWith("/welcome/pending"));
+    expect(await screen.findByText("Temporarily unavailable. Please try again.")).toBeInTheDocument();
+    expect(mocks.replace).not.toHaveBeenCalled();
     expect(localStorage.getItem("neb_signup_status_token")).toBeNull();
-    expect(document.cookie).toContain("neb_signup_session=neb-pending-signup-v1");
-    expect(localStorage.getItem("neb_signup_access_outcome")).toBe("PENDING");
-    expect(mocks.setStoredToken).not.toHaveBeenCalled();
+    expect(document.cookie).not.toContain("neb_signup_session=");
   });
 
-  it("sends a PENDING password login to the waiting screen instead of signing in", async () => {
-    mocks.loginAction.mockResolvedValue({
-      ok: true,
-      code: "PENDING_APPROVAL",
-    });
+  it("rejects a password login result without a user instead of routing to status", async () => {
+    mocks.loginAction.mockResolvedValue({ ok: true, code: "PENDING_APPROVAL" });
     render(<LoginForm />);
     fireEvent.change(screen.getByLabelText("Email Address"), {
       target: { value: "new.student@example.com" },
@@ -242,28 +234,50 @@ describe("Social login", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: /sign in/i }));
 
-    await waitFor(() => expect(mocks.push).toHaveBeenCalledWith("/welcome/pending"));
-    expect(localStorage.getItem("neb_signup_status_token")).toBeNull();
-    expect(document.cookie).toContain("neb_signup_session=neb-pending-signup-v1");
+    expect(await screen.findByText("Invalid email or password. Please try again.")).toBeInTheDocument();
+    expect(mocks.push).not.toHaveBeenCalled();
     expect(mocks.refresh).not.toHaveBeenCalled();
+    expect(localStorage.getItem("neb_signup_status_token")).toBeNull();
+    expect(document.cookie).not.toContain("neb_signup_session=");
   });
 
-  it("creates account with Google via popup in signup mode and routes to /welcome/pending", async () => {
+  it("creates an account with Google popup and opens the tier home directly", async () => {
+    mocks.firebaseMode = true;
+    mocks.firebaseGoogleSignIn.mockResolvedValueOnce("firebase-id-token");
+    mocks.apiFetch
+      .mockResolvedValueOnce({ csrfToken: "b".repeat(64) })
+      .mockResolvedValueOnce({
+        user: { id: "user-signup", email: "signup@example.com" },
+        accessToken: "signup-access",
+      });
+
+    render(<SocialAuthButtons mode="signup" />);
+    fireEvent.click(screen.getByRole("button", { name: /sign up with google/i }));
+
+    await waitFor(() => expect(mocks.replace).toHaveBeenCalledWith("/home/member"));
+    expect(mocks.setStoredToken).toHaveBeenCalledWith("signup-access");
+    expect(mocks.refresh).toHaveBeenCalledOnce();
+    expect(localStorage.getItem("neb_signup_status_token")).toBeNull();
+    expect(document.cookie).not.toContain("neb_signup_session=");
+  });
+
+  it("shows a normal OAuth error when Google signup returns a legacy status code", async () => {
+    const onError = vi.fn();
     mocks.firebaseMode = true;
     mocks.firebaseGoogleSignIn.mockResolvedValueOnce("firebase-id-token");
     mocks.apiFetch
       .mockResolvedValueOnce({ csrfToken: "b".repeat(64) })
       .mockResolvedValueOnce({ code: "PENDING_APPROVAL" });
 
-    render(<SocialAuthButtons mode="signup" />);
-    const signupBtn = screen.getByRole("button", { name: /sign up with google/i });
-    expect(signupBtn).toBeInTheDocument();
+    render(<SocialAuthButtons mode="signup" onError={onError} />);
+    fireEvent.click(screen.getByRole("button", { name: /sign up with google/i }));
 
-    fireEvent.click(signupBtn);
-
-    await waitFor(() => expect(mocks.replace).toHaveBeenCalledWith("/welcome/pending"));
-    expect(localStorage.getItem("neb_signup_status_token")).toBeNull();
-    expect(document.cookie).toContain("neb_signup_session=neb-pending-signup-v1");
-    expect(localStorage.getItem("neb_signup_access_outcome")).toBe("PENDING");
+    await waitFor(() => expect(onError).toHaveBeenCalledWith(
+      "Temporarily unavailable. Please try again.",
+      expect.any(String),
+    ));
+    expect(mocks.replace).not.toHaveBeenCalled();
+    expect(localStorage.getItem("neb_signup_access_outcome")).toBeNull();
+    expect(document.cookie).not.toContain("neb_signup_session=");
   });
 });
