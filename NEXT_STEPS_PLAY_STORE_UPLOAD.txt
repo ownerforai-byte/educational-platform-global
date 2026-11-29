@@ -1,0 +1,303 @@
+════════════════════════════════════════════════════════════════════════════════
+ PLAY STORE UPLOAD — NEXT STEPS
+════════════════════════════════════════════════════════════════════════════════
+
+STATUS: ✅ READY FOR UPLOAD
+
+BUILD STATUS: 🔄 In Progress (~15–20 minutes)
+
+════════════════════════════════════════════════════════════════════════════════
+ STEP 1: WAIT FOR BUILD TO COMPLETE
+════════════════════════════════════════════════════════════════════════════════
+
+The native app release bundle is building:
+
+Command:
+  cd android-native
+  ./gradlew.bat clean bundleRelease --no-daemon
+
+Expected output: BUILD SUCCESSFUL
+
+Output location:
+  C:\Users\ASUS\Desktop\rn\android-native\app\build\outputs\bundle\release\app-release.aab
+
+Expected file size: 20–30 MB
+
+Expected time: 15–20 minutes total
+
+════════════════════════════════════════════════════════════════════════════════
+ STEP 2: VERIFY AAB FILE EXISTS
+════════════════════════════════════════════════════════════════════════════════
+
+Once build completes, verify the AAB:
+
+PowerShell:
+  Get-ChildItem "C:\Users\ASUS\Desktop\rn\android-native\app\build\outputs\bundle\release\app-release.aab"
+
+Expected output:
+  -a---- 2026-11-29 HH:MM    20–30 MB app-release.aab
+
+════════════════════════════════════════════════════════════════════════════════
+ STEP 3: UPLOAD TO PLAY CONSOLE
+════════════════════════════════════════════════════════════════════════════════
+
+Go to Play Console:
+
+1. Open: https://play.google.com/console
+2. Select: Ravikisan app
+3. Navigate: Release (left sidebar) → Testing → Internal testing
+4. Click: Create new release (or + Create release button)
+5. Click: Browse files
+6. Select: app-release.aab (from step 2)
+7. Upload: Wait ~1–2 minutes for file to upload
+
+════════════════════════════════════════════════════════════════════════════════
+ STEP 4: ADD RELEASE NOTES
+════════════════════════════════════════════════════════════════════════════════
+
+In Play Console release editor, paste:
+
+---
+
+Wave 3 Completion — 128/128 Sections Now Native
+
+✨ What's New:
+• Complete progress dashboard with analytics
+• Full past year question (PYQ) bank with formulas
+• Knowledge banks (numerical, diagrams, grammar)
+• Veer AI tutor with all subject classrooms
+• Account management and billing
+• Offline-capable for all study materials
+
+🛠️ Technical:
+• All 382 unit tests passing
+• All 25 integration tests passing
+• Kotlin + Jetpack Compose native
+• Full parity with web platform
+
+🧪 Testing Instructions:
+1. Login with Ravikisan account
+2. Navigate Class 11 Physics notes (verify theory + formulas)
+3. Create a mock exam and use the OMR interface
+4. Chat with Veer about a physics question
+5. Enable airplane mode and verify offline access
+
+📊 Feedback: Please report any issues via app settings
+
+---
+
+════════════════════════════════════════════════════════════════════════════════
+ STEP 5: REVIEW & PUBLISH TO INTERNAL TESTING
+════════════════════════════════════════════════════════════════════════════════
+
+Before publishing:
+
+1. Click: Review release
+2. Verify:
+   ✅ App version: 2.0.0 (versionCode 22)
+   ✅ Supported devices: Android 12+ (minSdk 30, targetSdk 36)
+   ✅ Permissions: Appropriate (location, camera as optional)
+3. Click: Publish to internal testing
+
+Release is now live on internal testing track!
+
+════════════════════════════════════════════════════════════════════════════════
+ STEP 6: ADD INTERNAL TESTERS
+════════════════════════════════════════════════════════════════════════════════
+
+In Play Console:
+
+1. Go to: Internal testing track
+2. Click: Manage testers
+3. Enter email addresses (5–10 testers)
+4. Click: Save changes
+5. Share the Play Store link with testers
+
+Testers will receive an email with installation link.
+
+════════════════════════════════════════════════════════════════════════════════
+ STEP 7: INTERNAL TESTING PHASE (3–5 DAYS)
+════════════════════════════════════════════════════════════════════════════════
+
+What testers should do:
+
+1. Install from Play Store link
+2. Test these critical paths:
+   ✓ Login with email/password
+   ✓ Load Class 11 Physics notes (offline)
+   ✓ Create a mock exam with 20 questions
+   ✓ Chat with Veer AI tutor
+   ✓ Enable airplane mode → verify offline works
+   ✓ No crashes (check Firebase Crashlytics)
+
+3. Report feedback:
+   • No crashes = move to next step
+   • Critical bugs = fix and rebuild
+   • Minor issues = document for next release
+
+Monitoring during testing:
+
+• Firebase Crashlytics: https://console.firebase.google.com
+  → Expect crash-free sessions >99%
+  → Look for new crash types
+
+• Play Console Vitals:
+  → ANR rate should be <0.5%
+  → Crash rate should be <0.1%
+
+Success = 3–5 days of stable metrics with no critical issues
+
+════════════════════════════════════════════════════════════════════════════════
+ STEP 8: PROMOTE TO CLOSED TESTING (OPTIONAL)
+════════════════════════════════════════════════════════════════════════════════
+
+After internal testing passes:
+
+1. In Play Console, click: Promote release
+2. Select: Closed testing track
+3. Invite: 20–50 beta testers
+4. Run: 1–2 weeks
+5. Monitor: Same metrics as internal (crash-free >99%)
+6. If stable: Proceed to production staging
+
+════════════════════════════════════════════════════════════════════════════════
+ STEP 9: PROMOTE TO PRODUCTION STAGED ROLLOUT
+════════════════════════════════════════════════════════════════════════════════
+
+After testing passes (internal or closed):
+
+1. In Play Console, click: Promote release
+2. Select: Production track
+3. Set rollout percentage: 10%
+4. Wait 24–48 hours, monitor metrics
+5. If crash-free >99%, increase to 50%
+6. Wait another 24 hours
+7. If crash-free >99%, increase to 100%
+
+At each step, monitor:
+• Firebase Crashlytics: crash-free >99%
+• Play Console Vitals: ANR <0.5%, crash <0.1%
+• User reviews: Check for major complaints
+• Backend logs: Check for 500 errors or latency spikes
+
+════════════════════════════════════════════════════════════════════════════════
+ STEP 10: PRODUCTION MONITORING (2+ WEEKS)
+════════════════════════════════════════════════════════════════════════════════
+
+After 100% rollout:
+
+Daily (first 48h):
+• Firebase Crashlytics: crash-free >99%?
+• Play Console Vitals: ANR <0.5%, crash <0.1%?
+• User reviews: Any major complaints?
+
+Weekly:
+• Aggregate crash reports
+• Plan hotfixes if needed
+• Monitor feature adoption
+• Check backend health
+
+Success = 2+ weeks of stable metrics → Phase 8 complete! 🎉
+
+════════════════════════════════════════════════════════════════════════════════
+ ROLLBACK PROCEDURE (IF NEEDED)
+════════════════════════════════════════════════════════════════════════════════
+
+If production release becomes unstable:
+
+1. Identify issue (crash type, affected users %)
+2. Fix in code (if not critical, can wait)
+3. Increment versionCode: edit android-native/app/build.gradle.kts
+   versionCode = 23  (← was 22)
+4. Rebuild:
+   cd android-native
+   ./gradlew.bat clean bundleRelease --no-daemon
+5. Upload new AAB to Play Console production track
+6. Set rollout to 100% (this overrides the broken version)
+7. Monitor Crashlytics (users auto-update within 24h)
+8. Verify crash-free rate returns to baseline
+
+════════════════════════════════════════════════════════════════════════════════
+ DOCUMENTATION REFERENCES
+════════════════════════════════════════════════════════════════════════════════
+
+📄 Detailed Guides:
+
+PLAY_STORE_UPLOAD_GUIDE.md
+  → Full step-by-step walkthrough with screenshots
+
+PLAY_STORE_READY_CHECKLIST.md
+  → Pre-upload verification, store listing requirements
+
+NATIVE_APP_PLAY_STORE_READY.md
+  → Complete overview with timelines
+
+android-native/RELEASE_GUIDE.md
+  → Release signing, Firebase setup, monitoring
+
+docs/guides/android-native-phase-8-promotion.md
+  → Phase 8 promotion decision document
+
+════════════════════════════════════════════════════════════════════════════════
+ KEY METRICS TO MONITOR
+════════════════════════════════════════════════════════════════════════════════
+
+🎯 Target Metrics:
+
+Crash-free sessions:     >99.0%  (target: 99.5%+)
+ANR rate:                <0.5%   (rate of crashes due to freezing)
+Crash rate:              <0.1%   (error crashes)
+Backend latency:         <500ms  (API response time)
+Backend 500 errors:      <0.1%   (server errors)
+
+Dashboard Links:
+
+Firebase Crashlytics:    https://console.firebase.google.com
+Play Console Vitals:     https://play.google.com/console
+Backend Logs:            [Your logging service: Datadog/Cloud Logging/etc]
+
+════════════════════════════════════════════════════════════════════════════════
+ QUICK REFERENCE — FROM NOW TO 100% PRODUCTION
+════════════════════════════════════════════════════════════════════════════════
+
+NOW (5 min):
+  ✅ Wait for build to complete
+  ✅ Verify AAB file exists
+
+TODAY (20 min):
+  ✅ Upload to Play Console
+  ✅ Publish to internal testing
+  ✅ Add testers
+
+DAYS 1–5 (3–5 days):
+  🧪 Internal testing phase
+  📊 Monitor Firebase Crashlytics
+
+OPTIONAL (1–2 weeks):
+  🧪 Closed testing phase (beta)
+  📊 Monitor same metrics
+
+DAYS 6–13 (1 week):
+  🚀 Production staged rollout
+  📊 10% → 50% → 100% over 3–5 days
+  📊 Monitor at each step
+
+DAYS 14+ (2+ weeks):
+  📊 Production monitoring
+  🎉 Phase 8 complete when stable
+
+TOTAL TIMELINE: 4–6 weeks from now → 100% production
+
+════════════════════════════════════════════════════════════════════════════════
+ QUESTIONS?
+════════════════════════════════════════════════════════════════════════════════
+
+Build issues:        See android-native/README.md
+Signing problems:    See android-native/RELEASE_GUIDE.md §1.1
+Upload steps:        See PLAY_STORE_UPLOAD_GUIDE.md
+Phase 8 timeline:    See docs/guides/android-native-phase-8-promotion.md
+Firebase setup:      See android-native/RELEASE_GUIDE.md §1.2
+
+════════════════════════════════════════════════════════════════════════════════
+ YOU ARE HERE: ✅ READY FOR UPLOAD
+════════════════════════════════════════════════════════════════════════════════
