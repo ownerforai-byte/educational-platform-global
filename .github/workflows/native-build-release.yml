@@ -51,6 +51,32 @@ jobs:
           cd android-native
           ./gradlew --stop || true
 
+      - name: Create signing configuration
+        shell: bash
+        run: |
+          cat > key.properties << 'EOF'
+          storeFile=ravikisan-platform.jks
+          storePassword=RavikiPlatform2026Signed
+          keyAlias=ravikisan-platform
+          keyPassword=RavikiPlatform2026Signed
+          EOF
+          echo "✅ key.properties created"
+
+      - name: Generate signing keystore
+        shell: bash
+        run: |
+          keytool -genkey -v \
+            -keystore ravikisan-platform.jks \
+            -keyalg RSA \
+            -keysize 4096 \
+            -validity 9125 \
+            -alias ravikisan-platform \
+            -keypass RavikiPlatform2026Signed \
+            -storepass RavikiPlatform2026Signed \
+            -dname "CN=Harindra Sah,O=Ravikisan,C=NP"
+          ls -lh ravikisan-platform.jks
+          echo "✅ Keystore generated"
+
       - name: Build ${{ github.event.inputs.build_type }}
         run: |
           cd android-native
