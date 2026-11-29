@@ -6,6 +6,7 @@ import com.ravikisan.platform.compose.data.repository.JourneyRepository
 import com.ravikisan.platform.compose.data.repository.titleize
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
+import kotlinx.coroutines.CancellationException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -23,6 +24,7 @@ class JourneyRepositoryTest {
         private val code: Int = 200,
         private val rows: List<JourneyRowDto> = emptyList(),
         private val fail: Boolean = false,
+        private val cancel: Boolean = false,
     ) : FakeRnApi() {
         var lastAuth: String? = null
 
@@ -30,6 +32,7 @@ class JourneyRepositoryTest {
             authorization: String?,
         ): Response<JourneyRowsResponse> {
             lastAuth = authorization
+            if (cancel) throw CancellationException("cancelled")
             if (fail) throw java.io.IOException("offline")
             return if (code == 200) {
                 Response.success(JourneyRowsResponse(ok = true, data = rows))
@@ -80,6 +83,16 @@ class JourneyRepositoryTest {
 
         assertTrue(JourneyRepository(JourneyApi(code = 401), session).load() is JourneyRepository.Result.Unavailable)
         assertTrue(JourneyRepository(JourneyApi(fail = true), session).load() is JourneyRepository.Result.Unavailable)
+    }
+
+    @Test
+    fun `cancellation propagates instead of becoming unavailable`() = kotlinx.coroutines.test.runTest {
+        val session = FakeSessionStore().apply { storedToken = "tok" }
+        val repo = JourneyRepository(JourneyApi(cancel = true), session)
+
+        val failure = runCatching { repo.load() }.exceptionOrNull()
+
+        assertTrue(failure is CancellationException)
     }
 
     @Test

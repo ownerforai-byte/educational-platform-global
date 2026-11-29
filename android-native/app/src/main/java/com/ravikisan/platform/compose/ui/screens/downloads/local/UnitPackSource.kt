@@ -16,17 +16,9 @@ import javax.inject.Singleton
  * `useSubjectBank()` + `/api/formula-unit` fetch pair
  * (`frontend/components/study/downloads-view.tsx`).
  *
- * The web side reads the generated content manifest; on mobile the same data
- * is served by the landed `GET /api/mobile/pyqs` (+ `/file`) and
- * `GET /api/mobile/formulas` (+ `/file`) endpoints (auth-gated plus tier).
  * Production binds [MobileUnitPackSource] through `MobileBankRepository`:
- * real PYQ question lines + real formula lines per unit, so saved packs are
- * genuinely readable offline.
- *
- * Honest scope note: the mobile endpoints expose question/formula LINES only
- * — the website bank additionally carries authored theory blocks and drills
- * (no mobile endpoint yet), so a mobile pack holds past questions + formulas
- * for the unit, never invented theory.
+ * `GET /api/mobile/subject-bank` supplies the website-equivalent theory, PYQs
+ * and drills, while the formula endpoints supply each unit's formula sheet.
  *
  * [PendingBindingUnitPackSource] remains bound UNQUALIFIED in the
  * parent-owned `di/AppModule.kt`; the qualified [provideMobileUnitPackSource]

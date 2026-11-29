@@ -101,6 +101,7 @@ fun completionByUnit(entries: List<ProgressEntryLite>): List<UnitCompletion> {
     }
     return map.values
         .map { UnitCompletion(key = it.key, label = it.label, total = it.total, completed = it.completed, percent = pct(it.completed, it.total)) }
+        .filter { it.completed > 0 || it.total > 0 }
         .sortedWith(compareByDescending<UnitCompletion> { it.percent }.thenBy { it.label })
 }
 

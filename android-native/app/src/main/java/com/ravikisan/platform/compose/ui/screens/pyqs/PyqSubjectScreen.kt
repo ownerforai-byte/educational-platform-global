@@ -1,4 +1,4 @@
-package com.ravikisan.platform.compose.ui.screens.pyqs
+﻿package com.ravikisan.platform.compose.ui.screens.pyqs
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
@@ -27,8 +27,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 
 /**
  * PYQ subject screen — native counterpart of the website's
@@ -42,7 +42,7 @@ fun PyqSubjectScreen(
     subjectSlug: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: PyqsViewModel = viewModel(),
+    viewModel: PyqsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.subject.collectAsStateWithLifecycle()
 

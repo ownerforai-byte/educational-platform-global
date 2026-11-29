@@ -31,6 +31,7 @@ data class BankPyqYear(
     /** Unit slugs whose questions appear in this year, in stable order. */
     val units: List<String> = emptyList(),
     val questions: List<BankPyqQuestion> = emptyList(),
+    val examSource: String? = null,
 )
 
 /** One concept drill: a misconception-busting Q&A that clears the concept. */
@@ -40,6 +41,8 @@ data class BankDrill(
     val solution: String? = null,
     val unit: String,
     val kind: String = "concept",
+    val concept: String? = null,
+    val marks: String? = null,
 )
 
 data class SubjectPyqBank(

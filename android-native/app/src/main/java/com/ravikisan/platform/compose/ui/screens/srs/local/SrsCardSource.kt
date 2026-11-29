@@ -18,16 +18,9 @@ import javax.inject.Singleton
  * Card-source seam for SRS — the native counterpart of the website's
  * `useSubjectBank()` hook (`GET /api/content/subject-bank`, member-gated).
  *
- * The web bank comes from the generated content manifest; on mobile the same
- * data is served by the landed `GET /api/mobile/pyqs` (+ `/file`) endpoints
- * (auth-gated plus tier, like the website's /pyqs). Production binds
- * [MobilePyqCardSource] through `MobileBankRepository`, which builds a real
- * `SubjectPyqBank` from the PYQ catalog + per-file question lines.
- *
- * Honest scope note: the mobile endpoint exposes PYQ question lines only —
- * the website bank additionally carries authored theory blocks and concept
- * drills, which have no mobile endpoint yet. A mobile deck therefore holds
- * `pyq` cards only for the same subject (smaller, never invented).
+ * Production binds [MobilePyqCardSource] through `MobileBankRepository`, which
+ * reads `GET /api/mobile/subject-bank`: the same authored theory, marked PYQs,
+ * drills and practicals as the website, behind the Plus tier gate.
  *
  * [PendingBindingCardSource] remains bound UNQUALIFIED in the parent-owned
  * `di/AppModule.kt`; the qualified [provideMobileSrsCardSource] binding is

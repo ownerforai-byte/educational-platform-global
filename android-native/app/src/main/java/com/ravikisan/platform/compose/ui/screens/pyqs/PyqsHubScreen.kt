@@ -18,8 +18,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 
 /**
  * PYQ hub — native counterpart of the website's `/pyqs` page: one summary
@@ -30,7 +30,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 fun PyqsHubScreen(
     onOpenSubject: (classSlug: String, subjectSlug: String) -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: PyqsViewModel = viewModel(),
+    viewModel: PyqsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.hub.collectAsStateWithLifecycle()
 

@@ -236,6 +236,16 @@ interface RnApi {
         throw UnsupportedOperationException("Fake must override mobileFormulaFile")
     }
 
+    /** `GET /api/mobile/subject-bank` — full theory, PYQ and drill bank. */
+    @GET("api/mobile/subject-bank")
+    suspend fun mobileSubjectBank(
+        @Query("classSlug") classSlug: String,
+        @Query("subjectSlug") subjectSlug: String,
+        @Header("Authorization") authorization: String? = null,
+    ): Response<com.ravikisan.platform.compose.core.contract.MobileSubjectBankResponse> {
+        throw UnsupportedOperationException("Fake must override mobileSubjectBank")
+    }
+
     /** `GET /api/progress` — the signed-in student's journey rows (auth-gated). */
     @GET("api/progress")
     suspend fun progress(

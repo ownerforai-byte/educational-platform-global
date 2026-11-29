@@ -45,6 +45,31 @@ class AnalyticsGoldenTest {
     }
 
     @Test
+    fun `completionByUnit omits unidentified rows and never emits empty units`() {
+        val entries = listOf(
+            ProgressEntryLite(id = "new:class-11-notes/physics/kinematics/speed"),
+            ProgressEntryLite(
+                id = "row-1",
+                classSlug = "class-11-notes",
+                subjectSlug = "physics",
+                unitSlug = "kinematics",
+            ),
+        )
+        assertEquals(
+            listOf(
+                UnitCompletion(
+                    key = "class-11-notes/physics/kinematics",
+                    label = "Kinematics",
+                    total = 1,
+                    completed = 0,
+                    percent = 0,
+                ),
+            ),
+            completionByUnit(entries),
+        )
+    }
+
+    @Test
     fun `weeklyTrend matches the TS Monday-anchored weeks`() {
         val a = golden.obj("weeklyTrend")
         val expected = a.arr("expected").map { w ->

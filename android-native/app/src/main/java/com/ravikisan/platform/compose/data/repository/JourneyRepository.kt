@@ -5,6 +5,7 @@ import com.ravikisan.platform.compose.core.logic.ProgressEntryLite
 import com.ravikisan.platform.compose.core.logic.ProgressTopicLite
 import com.ravikisan.platform.compose.data.api.RnApi
 import com.ravikisan.platform.compose.data.session.SessionStore
+import kotlinx.coroutines.CancellationException
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -40,7 +41,13 @@ class JourneyRepository @Inject constructor(
         if (auth == null) {
             return Result.Unavailable("Sign in to include your progress in the plan.")
         }
-        val response = runCatching { api.progress(authorization = auth) }.getOrNull()
+        val response = try {
+            api.progress(authorization = auth)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            null
+        }
         if (response == null) {
             return Result.Unavailable("Progress is unavailable, so no weak topics are suggested.")
         }

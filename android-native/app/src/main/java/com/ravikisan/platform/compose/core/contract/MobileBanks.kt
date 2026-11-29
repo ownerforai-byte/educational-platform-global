@@ -92,3 +92,50 @@ data class MobileFormulaFileDto(
     val title: String = "",
     val formulas: List<String> = emptyList(),
 )
+
+@Serializable
+data class MobileSubjectBankResponse(
+    val ok: Boolean? = null,
+    val data: MobileSubjectBankDto? = null,
+)
+
+@Serializable
+data class MobileSubjectBankDto(
+    val theory: List<MobileTheoryBlockDto> = emptyList(),
+    val pyqs: List<MobileSubjectBankYearDto> = emptyList(),
+    val drills: List<MobileSubjectBankDrillDto> = emptyList(),
+)
+
+@Serializable
+data class MobileTheoryBlockDto(
+    val title: String,
+    val notes: List<String> = emptyList(),
+    val detail: String? = null,
+)
+
+@Serializable
+data class MobileSubjectBankYearDto(
+    val year: Int,
+    val title: String,
+    val examSource: String = "NEB",
+    val units: List<String> = emptyList(),
+    val questions: List<MobileSubjectBankQuestionDto> = emptyList(),
+)
+
+@Serializable
+data class MobileSubjectBankQuestionDto(
+    val question: String,
+    val marks: String? = null,
+    val solution: String? = null,
+)
+
+@Serializable
+data class MobileSubjectBankDrillDto(
+    val id: String,
+    val question: String,
+    val solution: String? = null,
+    val concept: String? = null,
+    val unit: String,
+    val marks: String? = null,
+    val kind: String = "concept",
+)
