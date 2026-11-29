@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import {
   ArrowRight,
   Atom,
@@ -90,7 +90,7 @@ const FEATURES: Array<{
   },
   {
     title: "Official references",
-    description: "Check the platform’s source policy, curriculum references, and independence statement.",
+    description: "Check the platformâ€™s source policy, curriculum references, and independence statement.",
     href: "/official-sources",
     icon: Landmark,
     tone: "bg-teal-500/10 text-teal-600 dark:text-teal-400",
@@ -137,7 +137,7 @@ const FAQS = [
   },
   {
     question: "Where does sign in take me?",
-    answer: "After sign in, you go directly to the study home included in your account’s current plan.",
+    answer: "After sign in, you go directly to the study home included in your accountâ€™s current plan.",
   },
   {
     question: "Are the notes and virtual labs public?",
@@ -274,8 +274,8 @@ function StudyPreview() {
                 <Atom className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-xs font-bold text-foreground">Physics · Class 11</p>
-                <p className="mt-0.5 text-[11px] text-muted-foreground">Unit 4 · Motion in a plane</p>
+                <p className="text-xs font-bold text-foreground">Physics Â· Class 11</p>
+                <p className="mt-0.5 text-[11px] text-muted-foreground">Unit 4 Â· Motion in a plane</p>
               </div>
             </div>
             <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">In progress</span>
@@ -350,8 +350,8 @@ function PublicFooter() {
             ))}
           </nav>
           <div className="mt-5 flex flex-col gap-2 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-            <p suppressHydrationWarning>© {new Date().getFullYear()} {PLATFORM_DISPLAY_NAME} · {PLATFORM_TAGLINE}</p>
-            <p>Independent platform · Not affiliated with NEB or the Government of Nepal.</p>
+            <p suppressHydrationWarning>Â© {new Date().getFullYear()} {PLATFORM_DISPLAY_NAME} Â· {PLATFORM_TAGLINE}</p>
+            <p>Independent platform Â· Not affiliated with NEB or the Government of Nepal.</p>
           </div>
         </div>
       </div>
@@ -374,13 +374,13 @@ export function HomePublic() {
             <div className="motion-safe:animate-fade-in">
               <p className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-primary">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                NEB Class 11 &amp; 12 · Nepal
+                NEB Class 11 &amp; 12 Â· Nepal
               </p>
               <h1 className="prose-fluid-h1 mt-6 max-w-3xl">
                 One calm place to learn, practise, and move forward.
               </h1>
               <p className="prose-fluid-body mt-6 max-w-2xl text-muted-foreground">
-                Explore a study system built around the NEB syllabus — notes, practice, interactive science, past questions, and Veer guidance — then open the plan that fits your learning.
+                Explore a study system built around the NEB syllabus â€” notes, practice, interactive science, past questions, and Veer guidance â€” then open the plan that fits your learning.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href="/signup" className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
@@ -476,7 +476,7 @@ export function HomePublic() {
             </p>
             <h2 id="guide-title" className="prose-fluid-h2 mt-5">Ask a question before you begin.</h2>
             <p className="prose-fluid-body mt-4 text-muted-foreground">
-              Veer’s public guide gives short text answers about the platform and general study questions. Create an account when you are ready for the full study space.
+              Veerâ€™s public guide gives short text answers about the platform and general study questions. Create an account when you are ready for the full study space.
             </p>
             <ul className="mt-6 space-y-3">
               {["No account required", "Short, simple text answers", "A friendly first look at the platform"].map((item) => (
@@ -499,7 +499,7 @@ export function HomePublic() {
               <h2 id="audiences-title" className="prose-fluid-h2 mt-3">A useful space for every side of learning.</h2>
             </div>
             <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {AUDIENCES.map(({ title, description, href, icon: Icon }) => (
+              {/* IMPORTANT: Teachers and Schools sections hidden from home - kept in code */AUDIENCES.filter(a => a.title !== "Teachers" && a.title !== "Schools").map(({ title, description, href, icon: Icon }) => (
                 <Link key={title} href={href} className="group rounded-3xl border border-border/80 bg-card p-5 transition hover:border-primary/40 hover:bg-primary/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   <Icon className="h-6 w-6 text-primary" aria-hidden="true" />
                   <h3 className="prose-fluid-h4 mt-5">{title}</h3>
@@ -536,3 +536,7 @@ export function HomePublic() {
     </div>
   );
 }
+
+
+
+
