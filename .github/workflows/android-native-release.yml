@@ -1,6 +1,7 @@
 name: android-native-release
 
-# Builds a signed release App Bundle (.aab) for the Play Console.
+# Builds a signed release App Bundle (.aab) for the Play Console,
+# and optionally distributes a debug APK via Firebase App Distribution.
 #
 # Required repository secrets (Settings → Secrets and variables → Actions):
 #   ANDROID_KEYSTORE_BASE64   base64 of the upload keystore (.jks), e.g.
@@ -9,15 +10,23 @@ name: android-native-release
 #   ANDROID_KEY_ALIAS         key alias inside the keystore (keyAlias)
 #   ANDROID_KEY_PASSWORD      key password (keyPassword)
 #
+# Optional (Firebase App Distribution):
+#   FIREBASE_SERVICE_ACCOUNT  base64-encoded Firebase service account JSON
+#                             with Firebase App Distribution Admin role
+#
 # app/build.gradle.kts reads signing values from android-native/key.properties
 # (storeFile, storePassword, keyAlias, keyPassword). That file is generated
-# below from the secrets above and removed at the end of the job. Secrets are
-# passed via env vars and never echoed.
+# below from the secrets above and removed at the end of the job.
 
 on:
   push:
     tags:
       - 'android-v*'
+    branches:
+      - main
+    paths:
+      - 'android-native/**'
+      - '.github/workflows/android-native-release.yml'
   workflow_dispatch:
 
 permissions:
@@ -27,6 +36,7 @@ jobs:
   android-native-release:
     name: Build signed release AAB
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: android-native
@@ -39,7 +49,8 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      # Decode the upload keystore into a temp file outside the workspace.
+
+      # ── Signing setup ──────────────────────────────────────────────
       - name: Decode upload keystore
         shell: bash
         env:
@@ -54,9 +65,7 @@ jobs:
           umask 077
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore"
           echo "ANDROID_KEYSTORE_FILE=$keystore" >> "$GITHUB_ENV"
-      # Write key.properties in the format app/build.gradle.kts expects.
-      # Values are escaped for java.util.Properties so special characters in
-      # passwords survive parsing. The file is deleted in the cleanup step.
+
       - name: Write key.properties
         shell: bash
         env:
@@ -83,19 +92,75 @@ jobs:
           print('keyAlias=' + esc(os.environ['ANDROID_KEY_ALIAS']))
           print('keyPassword=' + esc(os.environ['ANDROID_KEY_PASSWORD']))
           PY
+
+      # ── Build ──────────────────────────────────────────────────────
       - name: Run unit tests
         run: ./gradlew testDebugUnitTest --stacktrace
+
       - name: Build signed release bundle
         run: ./gradlew bundleRelease --stacktrace
+
+      - name: Build debug APK (for Firebase distribution)
+        run: ./gradlew assembleDebug --stacktrace
+
+      # ── Artifacts ──────────────────────────────────────────────────
       - name: Upload release bundle
         uses: actions/upload-artifact@v4
         with:
           name: android-native-release-aab
           path: android-native/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
+
+      - name: Upload mapping.txt
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-native-mapping
+          path: android-native/app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: ignore
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-native-debug-apk
+          path: android-native/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: ignore
+
+      # ── Firebase App Distribution ──────────────────────────────────
+      - name: Distribute debug APK via Firebase
+        if: env.FIREBASE_SERVICE_ACCOUNT != ''
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Install Firebase CLI
+          npm install -g firebase-tools
+
+          # Write service account JSON
+          sa_file="$RUNNER_TEMP/firebase-sa.json"
+          umask 077
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" | base64 --decode > "$sa_file"
+          export GOOGLE_APPLICATION_CREDENTIALS="$sa_file"
+
+          # Find the debug APK
+          apk=$(find app/build/outputs/apk/debug -name '*.apk' | head -1)
+          if [ -z "$apk" ]; then
+            echo "::warning::No debug APK found, skipping distribution"
+            exit 0
+          fi
+
+          # Distribute
+          firebase appdistribution:distribute "$apk" \
+            --app "1:707004736498:android:fd316e7fe3f4a16e01dc74" \
+            --groups "internal-testers" \
+            --release-notes "Build from ${GITHUB_REF_NAME} @ ${GITHUB_SHA::7}" \
+            || echo "::warning::Firebase App Distribution failed (non-fatal)"
+
+      # ── Cleanup ────────────────────────────────────────────────────
       - name: Remove signing material
         if: always()
         shell: bash
         run: |
           rm -f key.properties
           rm -f "${ANDROID_KEYSTORE_FILE:-$RUNNER_TEMP/upload-keystore.jks}"
+          rm -f "$RUNNER_TEMP/firebase-sa.json"

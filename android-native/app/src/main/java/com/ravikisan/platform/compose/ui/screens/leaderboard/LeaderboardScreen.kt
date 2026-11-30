@@ -509,7 +509,6 @@ private fun RuleCard(data: MobileLeaderboardData) {
 
 // ── XP trend chart (Canvas port of XpTrendChart.tsx) ─────────────────────────
 
-@Composable
 private fun trendColor(direction: XpTrendDirection): androidx.compose.ui.graphics.Color = when (direction) {
     XpTrendDirection.ACCELERATED -> RnAccent.emerald
     XpTrendDirection.CONSTANT -> RnAccent.sky

@@ -5,7 +5,7 @@ package com.ravikisan.platform.compose.ui.icons
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Business
@@ -23,7 +23,6 @@ import androidx.compose.material.icons.filled.MonetizationOn
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.People
-import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material.icons.filled.VerifiedUser
@@ -32,32 +31,33 @@ import androidx.compose.ui.graphics.vector.ImageVector
 
 /**
  * Shim layer: maps Lucide icon names (used by the web parity campaign)
- * to their closest Material Icons equivalents.
+ * to their closest Material Icons equivalents as `Icons.Filled.*` extensions.
  *
  * Usage: `import com.ravikisan.platform.compose.ui.icons.Award`
+ * then `Icons.Filled.Award`
  */
 
-val Award: ImageVector get() = Icons.Filled.EmojiEvents
-val Bell: ImageVector get() = Icons.Filled.Notifications
-val BellRing: ImageVector get() = Icons.Filled.NotificationsActive
-val BookOpen: ImageVector get() = Icons.AutoMirrored.Filled.MenuBook
-val BarChart3: ImageVector get() = Icons.Filled.BarChart
-val Building2: ImageVector get() = Icons.Filled.Business
-val Calendar: ImageVector get() = Icons.Filled.DateRange
-val ChevronRight: ImageVector get() = Icons.Filled.KeyboardArrowRight
-val Clock: ImageVector get() = Icons.Filled.Schedule
-val Coins: ImageVector get() = Icons.Filled.MonetizationOn
-val Crown: ImageVector get() = Icons.Filled.WorkspacePremium
-val Gift: ImageVector get() = Icons.Filled.CardGiftcard
-val Languages: ImageVector get() = Icons.Filled.Language
-val Landmark: ImageVector get() = Icons.Filled.AccountBalance
-val MessagesSquare: ImageVector get() = Icons.AutoMirrored.Filled.Chat
-val NotebookPen: ImageVector get() = Icons.Filled.EditNote
-val PenLine: ImageVector get() = Icons.Filled.Edit
-val ShieldCheck: ImageVector get() = Icons.Filled.VerifiedUser
-val Sparkles: ImageVector get() = Icons.Filled.AutoAwesome
-val Sun: ImageVector get() = Icons.Filled.LightMode
-val Target: ImageVector get() = Icons.Filled.GpsFixed
-val Trash2: ImageVector get() = Icons.Filled.Delete
-val Type: ImageVector get() = Icons.Filled.TextFields
-val Users: ImageVector get() = Icons.Filled.People
+val Icons.Filled.Award: ImageVector get() = EmojiEvents
+val Icons.Filled.Bell: ImageVector get() = Notifications
+val Icons.Filled.BellRing: ImageVector get() = NotificationsActive
+val Icons.Filled.BookOpen: ImageVector get() = Icons.AutoMirrored.Filled.MenuBook
+val Icons.Filled.BarChart3: ImageVector get() = BarChart
+val Icons.Filled.Building2: ImageVector get() = Business
+val Icons.Filled.Calendar: ImageVector get() = DateRange
+val Icons.Filled.ChevronRight: ImageVector get() = KeyboardArrowRight
+val Icons.Filled.Clock: ImageVector get() = Schedule
+val Icons.Filled.Coins: ImageVector get() = MonetizationOn
+val Icons.Filled.Crown: ImageVector get() = WorkspacePremium
+val Icons.Filled.Gift: ImageVector get() = CardGiftcard
+val Icons.Filled.Languages: ImageVector get() = Language
+val Icons.Filled.Landmark: ImageVector get() = AccountBalance
+val Icons.Filled.MessagesSquare: ImageVector get() = Icons.AutoMirrored.Filled.Chat
+val Icons.Filled.NotebookPen: ImageVector get() = EditNote
+val Icons.Filled.PenLine: ImageVector get() = Edit
+val Icons.Filled.ShieldCheck: ImageVector get() = VerifiedUser
+val Icons.Filled.Sparkles: ImageVector get() = AutoAwesome
+val Icons.Filled.Sun: ImageVector get() = LightMode
+val Icons.Filled.Target: ImageVector get() = GpsFixed
+val Icons.Filled.Trash2: ImageVector get() = Delete
+val Icons.Filled.Type: ImageVector get() = TextFields
+val Icons.Filled.Users: ImageVector get() = People

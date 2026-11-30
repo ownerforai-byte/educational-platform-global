@@ -496,7 +496,7 @@ private fun SettingsLink(
             }
         }
         Icon(
-            Icons.AutoMirrored.Filled.ChevronRight,
+            Icons.Filled.ChevronRight,
             contentDescription = null,
             modifier = Modifier.size(14.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
