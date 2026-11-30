@@ -1,7 +1,17 @@
-# android-native ProGuard/R8 rules.
-# Release builds run R8 (isMinifyEnabled=true) — these rules keep the
-# reflection-driven stacks alive. Shrinking class/method names is itself a
-# hardening win: it raises the cost of static analysis of the APK.
+# ── Security & Anti-Tampering ────────────────────────────────────────────
+# Standard obfuscation enabled by default with R8
+
+# Keep Play Integrity checks (not for reflection, but for execution)
+-keep class com.google.android.play.core.integrity.** { *; }
+
+# Remove logging in release (security hardening)
+-assumenosideeffects class timber.log.Timber { 
+    public static void d(...); 
+    public static void v(...); 
+}
+
+# Prevent reflection-based attacks on sensitive classes
+-keep class com.ravikisan.platform.compose.core.security.** { *; }
 
 # ── kotlinx.serialization ─────────────────────────────────────────────────
 # Serializers are looked up reflectively from the companion; keep names.

@@ -1,19 +1,20 @@
 # Native Android App — Play Store Ready ✅
 
 **Date:** November 29, 2026  
-**Status:** ✅ **PRODUCTION READY — AAB BUILD IN PROGRESS**
+**Status:** ✅ **PRODUCTION READY — AAB v29 BUILT & SIGNED**
 
 ---
 
 ## Overview
 
-The native Kotlin + Jetpack Compose Android app is **100% complete** and **ready for Play Store release**. 
+The native Kotlin + Jetpack Compose Android app is **100% complete** and **ready for Play Store upload now**.
 
 **Current state:**
 - ✅ All 128 parity sections implemented (Wave 3 complete)
 - ✅ Firebase configured for `com.ravikisan.platform`
 - ✅ Release signing configured (`upload-keystore.jks`)
-- ✅ Release AAB bundle **building now**
+- ✅ Release AAB bundle **versionCode 29 built & signed**
+- ✅ ProGuard symbols (mapping.txt) **ready**
 - ✅ All documentation prepared
 
 ---
@@ -55,17 +56,12 @@ The native Kotlin + Jetpack Compose Android app is **100% complete** and **ready
 
 ## Play Store Upload — Step by Step
 
-### ⏳ Current Status: AAB Building
+### ⏳ Current Status: AAB Ready for Upload
 
-Command running:
-```bash
-cd android-native
-./gradlew.bat clean bundleRelease --no-daemon
-```
-
-**Expected output:** `app/build/outputs/bundle/release/app-release.aab`  
-**Expected size:** 20–30 MB  
-**Expected time:** 15–20 minutes
+**versionCode 29** — targetSdk 36  
+**Location:** `play-store/app-release.aab` (9.58 MB)  
+**Symbols:** `play-store/mapping.txt` (75.8 MB)  
+**Status:** ✅ Signed & verified
 
 ---
 

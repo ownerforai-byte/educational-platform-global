@@ -34,8 +34,8 @@ android {
         applicationId = "com.ravikisan.platform"
         minSdk = 30
         targetSdk = 36
-        versionCode = 29
-        versionName = "2.0.1"
+        versionCode = 32
+        versionName = "2.0.2"
         buildConfigField("String", "API_BASE", "\"https://harindrasah.com.np\"")
         resourceConfigurations += listOf("en", "ne")
     }
@@ -70,7 +70,7 @@ android {
             buildConfigField("String", "FPNV_TEST_TOKEN", "\"\"")
             signingConfigs.findByName("release")?.let { signingConfig = it }
             isMinifyEnabled = true
-            isShrinkResources = true
+            isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }

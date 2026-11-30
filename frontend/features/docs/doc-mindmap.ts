@@ -321,8 +321,10 @@ function noteBranches(notes: string[]): MindMapBranch[] {
     .map(([topic, details]) => ({ topic, details }));
 }
 
-/** Authored map when present and usable, otherwise the derived one. */
+/** Structured language lessons take precedence over legacy generic maps. */
 export function buildDocConceptMap(input: MindMapInput): DocConceptMap {
+  if (input.languageStudy) return deriveMindmap(input);
+
   const authored = normaliseAuthoredMindmap(input.mindmap);
   if (authored) {
     if (!authored.centralConcept) {

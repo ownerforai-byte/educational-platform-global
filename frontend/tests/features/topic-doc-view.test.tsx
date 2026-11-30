@@ -124,6 +124,40 @@ describe("doc concept map", () => {
     expect(map.branches[0].details?.[1]).toMatch(/normal-force/);
   });
 
+  it("lets a structured language lesson override a stale generic authored map", () => {
+    const map = buildDocConceptMap({
+      topicTitle: "Metaphor",
+      subjectSlug: "english",
+      mindmap: {
+        centralConcept: "Metaphor",
+        branches: [
+          { topic: "Formulas", details: ["Formula one", "Formula two"] },
+          { topic: "Shortcut", details: ["Shortcut one", "Shortcut two"] },
+        ],
+      },
+      languageStudy: {
+        kind: "literature",
+        forms: ["Metaphor", "Imagery"],
+        overview: "A metaphor makes an implied comparison without like or as.",
+        dictionary: [
+          { term: "Metaphor", meaning: "An implied comparison between unlike things." },
+          { term: "Tenor", meaning: "The idea or thing being described." },
+        ],
+        analysis: [
+          { heading: "Comparison", explanation: "The reader identifies a shared quality." },
+          { heading: "Effect", explanation: "The description becomes concrete and memorable." },
+        ],
+        workedExamples: [
+          { title: "Identify a metaphor", steps: ["Find the comparison.", "Name the shared quality."], takeaway: "Explain both objects and the link between them." },
+        ],
+        exercises: {},
+      },
+    });
+    expect(map.source).toBe("derived");
+    expect(map.branches.map((branch) => branch.topic)).toContain("Forms and features");
+    expect(map.branches.some((branch) => /Formula|Shortcut/.test(branch.topic))).toBe(false);
+  });
+
   it("falls back to a derived map when the authored one is unusable", () => {
     expect(normaliseAuthoredMindmap({ centralConcept: "X", branches: [{ topic: "only one" }] })).toBeNull();
     const derived = deriveMindmap({
