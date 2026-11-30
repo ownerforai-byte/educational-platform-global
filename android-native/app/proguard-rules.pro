@@ -25,7 +25,7 @@
 
 # ── Retrofit ──────────────────────────────────────────────────────────────
 -keepattributes Signature, Exceptions
--keepclassmembers,allowshrinking,allowobfuscation interface com.ravikisan.platform.compose.data.api.RnApi {
+-keepclassmembers,allowshrinking,allowobfuscation interface com.ravikisan.platform.compose.data.api.** {
     <methods>;
 }
 -dontwarn okhttp3.internal.platform.**

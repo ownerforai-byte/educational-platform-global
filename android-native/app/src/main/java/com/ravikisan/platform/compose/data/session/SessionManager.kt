@@ -14,17 +14,29 @@ import com.ravikisan.platform.compose.core.contract.UserDto
  */
 class SessionManager(context: Context) : SessionStore {
 
-    private val prefs: SharedPreferences = run {
-        val masterKey = MasterKey.Builder(context)
-            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-            .build()
-        EncryptedSharedPreferences.create(
-            context,
-            "rn_secure_session",
-            masterKey,
-            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
-        )
+    private val prefs: SharedPreferences = createEncryptedPrefs(context)
+
+    private fun createEncryptedPrefs(context: Context): SharedPreferences {
+        fun build(): SharedPreferences {
+            val masterKey = MasterKey.Builder(context)
+                .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
+                .build()
+            return EncryptedSharedPreferences.create(
+                context,
+                PREFS_NAME,
+                masterKey,
+                EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
+            )
+        }
+        return try {
+            build()
+        } catch (_: Exception) {
+            // Android Keystore keys can become unreadable after backup/restore or OEM updates (e.g. MIUI).
+            // Wipe the unreadable encrypted file and re-create a fresh EncryptedSharedPreferences (no plaintext fallback).
+            context.deleteSharedPreferences(PREFS_NAME)
+            build()
+        }
     }
 
     override fun getAccessToken(): String? =
@@ -49,6 +61,7 @@ class SessionManager(context: Context) : SessionStore {
     }
 
     private companion object {
+        const val PREFS_NAME = "rn_secure_session"
         const val KEY_ACCESS_TOKEN = "access_token"
         const val KEY_USER = "user_json"
     }

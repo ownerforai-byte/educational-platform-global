@@ -1252,7 +1252,7 @@ fun RnNavHost() {
                 route = Routes.CORPUS,
                 arguments = listOf(
                     navArgument("catalog") { type = NavType.StringType },
-                    navArgument("itemId") { type = NavType.StringType; defaultValue = null },
+                    navArgument("itemId") { type = NavType.StringType; nullable = true; defaultValue = null },
                     navArgument("title") { type = NavType.StringType; defaultValue = "Library" },
                     navArgument("level") { type = NavType.StringType; defaultValue = "plus" },
                 ),
