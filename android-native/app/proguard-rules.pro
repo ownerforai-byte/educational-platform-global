@@ -40,7 +40,9 @@
 -keepclassmembers class * extends androidx.room.RoomDatabase { <init>(); }
 
 # ── Hilt / Dagger ─────────────────────────────────────────────────────────
-# Worker/entry points kept by their own consumer rules; nothing extra needed.
+# Keep @HiltViewModel classes and their generated *_Factory / *_HiltModules.
+-keep @dagger.hilt.android.lifecycle.HiltViewModel class * { <init>(...); }
+-keep class **_HiltModules* { *; }
 
 # ── Firebase (consumer rules ship with the SDKs; silence harmless warnings)
 -dontwarn com.google.firebase.**

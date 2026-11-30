@@ -28,7 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.ravikisan.platform.compose.ui.components.chat.ChatBubble
 
 /**
@@ -38,7 +38,7 @@ import com.ravikisan.platform.compose.ui.components.chat.ChatBubble
  */
 @Composable
 fun VeerChatScreen(
-    viewModel: VeerChatViewModel = viewModel(),
+    viewModel: VeerChatViewModel = hiltViewModel(),
 ) {
     val messages by viewModel.messages.collectAsState()
     val isStreaming by viewModel.isStreaming.collectAsState()
