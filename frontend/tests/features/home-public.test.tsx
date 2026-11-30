@@ -18,6 +18,7 @@ vi.mock("next/navigation", async () => {
 });
 
 const legalHrefs = new Set(LEGAL_LINKS.map(([, href]) => href));
+const hiddenNavHrefs = new Set(["/school", "/teachers"]);
 const publicHrefs = NAV_SECTIONS.flatMap((section) =>
   section.items
     .filter(
@@ -25,10 +26,12 @@ const publicHrefs = NAV_SECTIONS.flatMap((section) =>
         !section.ownerOnly &&
         !item.ownerOnly &&
         navMinLevel(item, section) === "guest" &&
-        !legalHrefs.has(item.href),
+        !legalHrefs.has(item.href) &&
+        !hiddenNavHrefs.has(item.href),
     )
     .map((item) => item.href),
 );
+const footerHrefs = publicHrefs.filter((href) => href !== "/plans");
 
 beforeEach(() => {
   session.user = null;
@@ -60,16 +63,29 @@ describe("public welcome home", () => {
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   });
 
-  it("includes every canonical guest destination in mobile navigation and the footer", () => {
+  it("includes every canonical guest destination except excluded links in mobile nav and footer", () => {
     render(<HomePublic />);
+    const header = within(screen.getByRole("banner"));
+    expect(header.queryByRole("link", { name: /^create account$/i })).toBeNull();
+    expect(header.queryByRole("link", { name: /^sign in$/i })).toBeNull();
+
     const mobile = within(screen.getByRole("navigation", { name: "All public navigation" }));
     const footer = within(screen.getByRole("navigation", { name: "Public site directory" }));
+    const mobileLinks = mobile.getAllByRole("link") as HTMLAnchorElement[];
+    const footerLinks = footer.getAllByRole("link") as HTMLAnchorElement[];
+
     for (const href of publicHrefs) {
-      const mobileLinks = mobile.getAllByRole("link") as HTMLAnchorElement[];
-      const footerLinks = footer.getAllByRole("link") as HTMLAnchorElement[];
       expect(mobileLinks.some((link) => link.getAttribute("href") === href)).toBe(true);
+    }
+    for (const href of footerHrefs) {
       expect(footerLinks.some((link) => link.getAttribute("href") === href)).toBe(true);
     }
+    for (const excluded of ["/school", "/teachers"]) {
+      expect(mobileLinks.some((link) => link.getAttribute("href") === excluded)).toBe(false);
+      expect(footerLinks.some((link) => link.getAttribute("href") === excluded)).toBe(false);
+    }
+    expect(footerLinks.some((link) => link.getAttribute("href") === "/plans")).toBe(false);
+
     const legal = within(screen.getByRole("navigation", { name: "Legal" }));
     for (const [label, href] of LEGAL_LINKS) {
       expect(legal.getByRole("link", { name: label })).toHaveAttribute("href", href);
@@ -94,12 +110,15 @@ describe("public welcome home", () => {
     expect(screen.queryByText(/pending approval|account status|awaiting approval/i)).toBeNull();
   });
 
-  it("exposes an accessible FAQ and audience navigation", () => {
+  it("exposes an accessible FAQ and audience navigation without teachers or schools", () => {
     render(<HomePublic />);
     expect(screen.getByText("What can I use without signing in?")).toBeInTheDocument();
     expect(screen.getByText(/view plans, visit Community, set study goals/i)).toBeInTheDocument();
     const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
-    expect(hrefs).toEqual(expect.arrayContaining(["/parents", "/teachers", "/school"]));
+    expect(hrefs).toContain("/parents");
+    expect(hrefs).not.toContain("/teachers");
+    expect(hrefs).not.toContain("/school");
+    expect(screen.queryByRole("img", { name: /diagram/i })).toBeNull();
   });
 });
 

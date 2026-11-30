@@ -1,5 +1,8 @@
 package com.ravikisan.platform.compose.navigation
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -9,9 +12,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -27,6 +34,7 @@ import com.ravikisan.platform.compose.ui.components.placeholder.ComingToNative
 import com.ravikisan.platform.compose.ui.components.shell.APP_TABS
 import com.ravikisan.platform.compose.ui.components.shell.AppBottomBar
 import com.ravikisan.platform.compose.ui.components.shell.AppHeader
+import com.ravikisan.platform.compose.ui.components.shell.AppOpeningSplash
 import com.ravikisan.platform.compose.ui.components.shell.AppShellViewModel
 import com.ravikisan.platform.compose.ui.components.shell.AppTab
 import com.ravikisan.platform.compose.ui.screens.HomeScreen
@@ -569,6 +577,16 @@ fun RnNavHost() {
     // FCM deep links (RnFirebaseMessagingService puts `navigateTo`/`roomId`
     // extras on the launch intent): navigate once, exactly.
     val pendingRoute by PendingRoute.route.collectAsState()
+    var showOpeningSplash by rememberSaveable { mutableStateOf(true) }
+    LaunchedEffect(showOpeningSplash, pendingRoute) {
+        if (!showOpeningSplash) return@LaunchedEffect
+        if (pendingRoute != null) {
+            showOpeningSplash = false
+            return@LaunchedEffect
+        }
+        delay(1350L)
+        showOpeningSplash = false
+    }
     LaunchedEffect(pendingRoute) {
         pendingRoute?.let { target ->
             navController.navigate(target) { launchSingleTop = true }
@@ -625,7 +643,8 @@ fun RnNavHost() {
         }
     }
 
-    Scaffold(
+    Box(modifier = Modifier.fillMaxSize()) {
+        Scaffold(
         topBar = {
             // Website `app-shell.tsx` header: brand, search entry, bell, credit
             // badge and the user menu. Shell chrome only — screens keep their
@@ -1743,6 +1762,13 @@ fun RnNavHost() {
                     }
                 }
             }
+        }
+        }
+        AnimatedVisibility(
+            visible = showOpeningSplash,
+            exit = fadeOut(animationSpec = tween(durationMillis = 350)),
+        ) {
+            AppOpeningSplash()
         }
     }
 }

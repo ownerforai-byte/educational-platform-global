@@ -1,0 +1,140 @@
+package com.ravikisan.platform.compose.ui.components.shell
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.ravikisan.platform.compose.ui.theme.RnShapes
+
+/**
+ * Cold-start opening logo screen displaying the brand mark and
+ * "Made by\nRavikishan" attribution before revealing the main shell.
+ */
+@Composable
+fun AppOpeningSplash(
+    modifier: Modifier = Modifier,
+) {
+    val scale = remember { Animatable(0.88f) }
+    val alpha = remember { Animatable(0f) }
+
+    LaunchedEffect(Unit) {
+        alpha.animateTo(
+            targetValue = 1f,
+            animationSpec = tween(durationMillis = 360, easing = FastOutSlowInEasing),
+        )
+        scale.animateTo(
+            targetValue = 1f,
+            animationSpec = tween(durationMillis = 420, easing = FastOutSlowInEasing),
+        )
+    }
+
+    val primary = MaterialTheme.colorScheme.primary
+    val tertiary = MaterialTheme.colorScheme.tertiary
+    val background = MaterialTheme.colorScheme.background
+    val onPrimary = MaterialTheme.colorScheme.onPrimary
+
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(background)
+            .padding(32.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            modifier = Modifier
+                .scale(scale.value)
+                .alpha(alpha.value),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            // Opening logo emblem
+            Box(
+                modifier = Modifier
+                    .size(92.dp)
+                    .background(
+                        brush = Brush.linearGradient(
+                            colors = listOf(primary, tertiary),
+                        ),
+                        shape = RnShapes.xxl,
+                    )
+                    .border(
+                        width = 1.5.dp,
+                        color = primary.copy(alpha = 0.25f),
+                        shape = RnShapes.xxl,
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Canvas(modifier = Modifier.size(64.dp)) {
+                    val stroke = Stroke(width = 3.2f, cap = StrokeCap.Round)
+                    drawCircle(
+                        color = onPrimary.copy(alpha = 0.28f),
+                        radius = size.minDimension * 0.44f,
+                        style = stroke,
+                    )
+                    drawLine(
+                        color = onPrimary.copy(alpha = 0.45f),
+                        start = Offset(size.width * 0.16f, size.height * 0.84f),
+                        end = Offset(size.width * 0.84f, size.height * 0.16f),
+                        strokeWidth = 2.5f,
+                        cap = StrokeCap.Round,
+                    )
+                }
+                Text(
+                    text = "R",
+                    style = MaterialTheme.typography.displaySmall,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = onPrimary,
+                )
+            }
+
+            Spacer(modifier = Modifier.height(28.dp))
+
+            Text(
+                text = "Made by",
+                style = MaterialTheme.typography.labelLarge.copy(
+                    letterSpacing = 2.sp,
+                ),
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            Text(
+                text = "Ravikishan",
+                style = MaterialTheme.typography.headlineLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground,
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
+}
