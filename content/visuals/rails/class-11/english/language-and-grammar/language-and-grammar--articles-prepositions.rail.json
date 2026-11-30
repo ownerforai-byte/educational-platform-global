@@ -11,50 +11,51 @@
     "Communication Skills"
   ],
   "source": "platform",
-  "agentNotes": "Authored grammar practice in the English rail format. No official paper, year or mark allocation is claimed.",
+  "agentNotes": "Authoring contract: frontend/AGENTS.md §9 (extra unit card). Filled 2026-10-05; board row cites the subject's grammar and vocabulary PYQ banks (alias dirs, same-subject content).",
   "card": {
     "tag": "Grammar · Articles",
-    "title": "Articles and prepositions — small words, precise meaning",
-    "href": "/class-11-notes/english/language-and-grammar",
+    "title": "Articles and prepositions — the small words that decide marks",
+    "href": "/class-11-notes/english",
     "icon": "Ruler",
     "statKey": "pyq:english"
   },
   "rows": [
     {
-      "label": "Overview",
-      "text": "Articles help us say whether a noun is general or already known. Prepositions show relations such as time, place, direction and connection. These small words often decide whether a sentence sounds natural."
+      "label": "Concept",
+      "text": "Articles signal known-vs-new (a/an = first mention, the = identified) and prepositions anchor time, place and relation (in/on/at, for/since, by/with). They are daily-life glue — every shop sign, notice and message depends on them — and NEB's favourite 2-mark hunting ground because the rules are small, sharp and breakable."
     },
     {
-      "label": "Key idea",
-      "text": "Choose a or an for one example of a group. Choose the when the listener can identify the noun. Choose a preposition by its meaning and by the word it commonly follows."
+      "label": "Formula",
+      "kind": "formula",
+      "text": "a/an = one-of-many (sound decides: an honest, a university) · the = identified/unique/superlative (the sun, the first, the promises she made) · zero article: plural/general truths, meals, languages, games · time: at (point) / on (day) / in (period) · since (point) / for (duration)"
     },
     {
-      "label": "Context and distinctions",
-      "text": "Sound, not spelling, chooses a or an: an hour, an honest girl, a university, a European. Use the for a unique noun, a superlative or a noun already identified: the sun, the best, the promises she made. General plurals and uncountable nouns usually take no article: books, advice, information."
+      "label": "Conditions",
+      "text": "Sound, not spelling, picks a/an (vowel SOUND: an hour, an honest girl; 'w/u' consonants: a university, a European). 'The' needs identifiability — previously mentioned, unique, or post-modified ('the promises she made'). Prepositions pair by collocation (good AT, married TO, different FROM), not logic."
     },
     {
-      "label": "Forms and features",
-      "text": "Time often uses at for a point, on for a day and in for a period: at noon, on Monday, in July. Since marks a starting point; for marks a length of time: since Monday, for two hours. Learn common combinations such as good at, afraid of, married to and different from."
+      "label": "Special cases",
+      "text": "'She is AN honest girl' (silent h → vowel sound) and 'keeps THE promises she made' (post-modified → identified) — both NEB 2021 traps in one sentence. Superlatives and ordinals force 'the' (the best, the first). Uncountables take no a/an (advice, furniture, information — never 'an advice')."
     },
     {
-      "label": "Worked example",
-      "text": "Sentence: 'She is ___ honest girl and always keeps ___ promises she makes.'\nAnswer: an, the.\nWhy: honest begins with a vowel sound, so an is correct. The promises are identified by the clause she makes, so the is correct."
+      "label": "Solved",
+      "text": "'She is ___ honest girl and always keeps ___ promises she ___ made': (1) AN honest (vowel sound); (2) THE promises (identified by the clause); (3) zero article before 'made' (verb, not noun) — full answer 'an / the / –' (NEB 2021, 2 marks). Three blanks, three different rules, one method: sound → identifiability → part of speech."
     },
     {
-      "label": "Interpretation notes",
-      "text": "Some combinations must be learned as complete expressions: in the morning but at night, on foot but by bus. Uncountable nouns do not take a or an: 'an advice' is incorrect; use 'a piece of advice'. A clause after a noun can make that noun specific and require the."
+      "label": "Limitation",
+      "text": "Collocations defeat rules ('in the morning' but 'at night'; 'on foot' but 'by bus') — memorise the pairs. Article systems differ across languages (Nepali has none), so transfer errors persist; only reading volume rewires the instinct."
     },
     {
-      "label": "Step-by-step analysis",
-      "text": "1. Decide whether the noun is countable, uncountable, plural or proper.\n2. Decide whether the exact noun is already known.\n3. If it is singular and not yet identified, choose a or an by sound.\n4. For a preposition, first identify the relation: time, place, direction or connection.\n5. Check common verb–preposition and adjective–preposition combinations."
+      "label": "Derivation",
+      "text": "Derive article choice as a decision tree: (1) uncountable/plural-general → zero; (2) singular countable → identified? the : a/an; (3) a/an → vowel sound? an : a. Prepositions derive from collocation sets, not geometry: time-scale (at<on<in), transport (by vehicle, on foot), attachment (good at, afraid of, married to)."
     },
     {
-      "label": "Writing guidance",
-      "text": "Read the whole phrase before filling a blank. Do not choose a preposition only from its basic meaning; check the verb or adjective before it. When proofreading, search for unnecessary articles before plural-general and uncountable nouns."
+      "label": "Shortcut",
+      "text": "Read the blank's noun: proper/uncountable-general → likely zero; clause after it → the; vowel sound → an. Preposition blanks: check the adjective/verb before it (good AT, different FROM, arrive AT/IN). Superlative/ordinal nearby → the."
     },
     {
-      "label": "Practice question",
-      "text": "Fill the blanks: 'We arrived ___ the station ___ Monday ___ seven.' Choose the correct forms: 'She is good ___ mathematics.'\nAnswers: at, on, at; at.\nExplanation: at is used for a place and a precise time, on is used with a day, and good at is the standard combination."
+      "label": "Board question",
+      "text": "NEB 2021 (2): article trio — 'an honest girl … the promises'. NEB 2024 (2): economic/economical + verb-choice MCQ (vocabulary bank). Preposition collocations and article error-correction rotate yearly."
     }
   ]
 }

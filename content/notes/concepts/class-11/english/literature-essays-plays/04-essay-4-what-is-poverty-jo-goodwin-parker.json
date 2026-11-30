@@ -128,84 +128,68 @@
       }
     ],
     "exercises": {
-      "literary-devices": {
-        "id": "literary-devices",
-        "title": "literary devices",
-        "questions": [
-          {
-            "kind": "mcq",
-            "question": "Which device is created by repeatedly beginning sentences with 'Poverty is ...'?",
-            "options": [
-              "Metaphor",
-              "Anaphora",
-              "Onomatopoeia",
-              "Pun"
-            ],
-            "answer": "B",
-            "explanation": "Anaphora is the repetition of the same word or phrase at the beginnings of successive sentences."
-          },
-          {
-            "kind": "written",
-            "question": "Explain how the images of poverty chiselling into a person affect the reader's understanding of poverty.",
-            "answer": "The images personify poverty as a force that cuts and damages. They make poverty seem persistent and destructive, while directing blame away from the person who suffers it.",
-            "explanation": "The answer identifies both the image and its argumentative effect, which is stronger than merely saying it is personification."
-          }
-        ]
-      },
-      "comprehension": {
-        "id": "comprehension",
-        "title": "comprehension",
-        "questions": [
-          {
-            "kind": "written",
-            "question": "Give two details that show the speaker's poverty involves exhaustion as well as a shortage of money.",
-            "answer": "She describes the tiring effort of searching for somewhere to live and the physical strain of managing household needs without reliable facilities. These details show how poverty consumes time and energy as well as cash.",
-            "explanation": "The answer uses material from the text to support a precise point about the nature of poverty."
-          },
-          {
-            "kind": "written",
-            "question": "Why does the essay challenge the belief that poverty can be ended simply by working harder?",
-            "answer": "Because the speaker shows that effort is already constant, while poor housing, expensive necessities and limited support keep her trapped. Hard work cannot by itself remove the external barriers described in the essay.",
-            "explanation": "The challenge rests on the contrast between continued effort and unchanged conditions, not on a claim that work never matters."
-          }
-        ]
-      },
-      "short-answers": {
-        "id": "short-answers",
-        "title": "short answers",
-        "questions": [
-          {
-            "kind": "written",
-            "question": "What does the speaker mean when she imagines a black future?",
-            "answer": "She means a future without realistic hope of improvement. Children are born into the same deprivation, so she cannot see circumstances changing simply through time.",
-            "explanation": "The phrase must be explained in the context of generational poverty, not taken as a literal prediction."
-          },
-          {
-            "kind": "written",
-            "question": "Why does the speaker discuss free medical clinics before proposing another solution?",
-            "answer": "The clinics treat illness but cannot remove the unhealthy housing and poverty that produce illness. She therefore argues that treating symptoms is insufficient without practical support and better living conditions.",
-            "explanation": "This shows the move from a limited remedy to the deeper problem behind it."
-          }
-        ]
-      },
-      "writing-and-composition": {
-        "id": "writing-and-composition",
-        "title": "writing and composition",
-        "questions": [
-          {
-            "kind": "written",
-            "question": "Write a paragraph of about 100 words defining 'loneliness'. Begin with one general statement and support it with two sensory details.",
-            "answer": "Example answer: Loneliness is the painful gap between the contact a person needs and the contact available to them. A room may be quiet enough to hear a clock, yet offer no voice to answer it. Meals become routines performed without conversation, and an empty chair can feel more noticeable than a crowded street. Loneliness is therefore not simply being alone; it is the feeling that no one would notice if the silence continued. The definition works by connecting a general claim to everyday sights and sounds.",
-            "explanation": "A strong definition includes a clear controlling idea and concrete details that let the reader recognise the experience."
-          },
-          {
-            "kind": "written",
-            "question": "A reader says, 'Poor people can improve their lives if they only try harder.' Write two or three sentences responding fairly to this claim.",
-            "answer": "Example response: Effort matters, but it cannot remove every obstacle by itself. The essay shows a speaker who already works and struggles while insecure housing and daily expenses continue to limit her choices. A fair response should therefore combine respect for effort with attention to the practical support that makes effort effective.",
-            "explanation": "An effective response acknowledges what is reasonable in the opposing view before using evidence to state a qualified conclusion."
-          }
-        ]
-      }
+      "literary-devices": [
+        {
+          "id": "literary-devices",
+          "prompt": "Which device is created by repeatedly beginning sentences with 'Poverty is ...'?",
+          "options": [
+            "Metaphor",
+            "Anaphora",
+            "Onomatopoeia",
+            "Pun"
+          ],
+          "answer": "B",
+          "explanation": "Anaphora is the repetition of the same word or phrase at the beginnings of successive sentences."
+        },
+        {
+          "id": "literary-devices",
+          "prompt": "Explain how the images of poverty chiselling into a person affect the reader's understanding of poverty.",
+          "answer": "The images personify poverty as a force that cuts and damages. They make poverty seem persistent and destructive, while directing blame away from the person who suffers it.",
+          "explanation": "The answer identifies both the image and its argumentative effect, which is stronger than merely saying it is personification."
+        }
+      ],
+      "comprehension": [
+        {
+          "id": "comprehension",
+          "prompt": "Give two details that show the speaker's poverty involves exhaustion as well as a shortage of money.",
+          "answer": "She describes the tiring effort of searching for somewhere to live and the physical strain of managing household needs without reliable facilities. These details show how poverty consumes time and energy as well as cash.",
+          "explanation": "The answer uses material from the text to support a precise point about the nature of poverty."
+        },
+        {
+          "id": "comprehension",
+          "prompt": "Why does the essay challenge the belief that poverty can be ended simply by working harder?",
+          "answer": "Because the speaker shows that effort is already constant, while poor housing, expensive necessities and limited support keep her trapped. Hard work cannot by itself remove the external barriers described in the essay.",
+          "explanation": "The challenge rests on the contrast between continued effort and unchanged conditions, not on a claim that work never matters."
+        }
+      ],
+      "short-answers": [
+        {
+          "id": "short-answers",
+          "prompt": "What does the speaker mean when she imagines a black future?",
+          "answer": "She means a future without realistic hope of improvement. Children are born into the same deprivation, so she cannot see circumstances changing simply through time.",
+          "explanation": "The phrase must be explained in the context of generational poverty, not taken as a literal prediction."
+        },
+        {
+          "id": "short-answers",
+          "prompt": "Why does the speaker discuss free medical clinics before proposing another solution?",
+          "answer": "The clinics treat illness but cannot remove the unhealthy housing and poverty that produce illness. She therefore argues that treating symptoms is insufficient without practical support and better living conditions.",
+          "explanation": "This shows the move from a limited remedy to the deeper problem behind it."
+        }
+      ],
+      "writing-and-composition": [
+        {
+          "id": "writing-and-composition",
+          "prompt": "Write a paragraph of about 100 words defining 'loneliness'. Begin with one general statement and support it with two sensory details.",
+          "answer": "Example answer: Loneliness is the painful gap between the contact a person needs and the contact available to them. A room may be quiet enough to hear a clock, yet offer no voice to answer it. Meals become routines performed without conversation, and an empty chair can feel more noticeable than a crowded street. Loneliness is therefore not simply being alone; it is the feeling that no one would notice if the silence continued. The definition works by connecting a general claim to everyday sights and sounds.",
+          "explanation": "A strong definition includes a clear controlling idea and concrete details that let the reader recognise the experience."
+        },
+        {
+          "id": "writing-and-composition",
+          "prompt": "A reader says, 'Poor people can improve their lives if they only try harder.' Write two or three sentences responding fairly to this claim.",
+          "answer": "Example response: Effort matters, but it cannot remove every obstacle by itself. The essay shows a speaker who already works and struggles while insecure housing and daily expenses continue to limit her choices. A fair response should therefore combine respect for effort with attention to the practical support that makes effort effective.",
+          "explanation": "An effective response acknowledges what is reasonable in the opposing view before using evidence to state a qualified conclusion."
+        }
+      ]
     },
     "source": {
       "title": "English Grade 11, What is Poverty? (CDC, 2020)",
