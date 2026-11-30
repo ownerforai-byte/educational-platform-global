@@ -41,6 +41,7 @@ import com.ravikisan.platform.compose.ui.screens.progress.ProgressSignInCard
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
 import com.ravikisan.platform.compose.ui.screens.study.hasStudyLevel
 import com.ravikisan.platform.compose.ui.screens.study.studyAccessLevelFor
+import com.ravikisan.platform.compose.ui.theme.RnShapes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -135,6 +136,10 @@ fun CorpusScreen(
                             singleLine = true,
                             placeholder = { Text("Search this library") },
                         )
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text("${filtered.size} ${if (filtered.size == 1) "entry" else "entries"}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            if (query.isNotBlank()) TextButton(onClick = { query = "" }) { Text("Clear search") }
+                        }
                     }
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
@@ -142,7 +147,7 @@ fun CorpusScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         items(filtered, key = { it.id }) { item ->
-                            Card(onClick = { onOpenItem(item) }, modifier = Modifier.fillMaxWidth()) {
+                            Card(onClick = { onOpenItem(item) }, modifier = Modifier.fillMaxWidth(), shape = RnShapes.xl) {
                                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                                     if (item.section.isNotBlank()) Text(item.section, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                                     Text(item.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
@@ -150,7 +155,9 @@ fun CorpusScreen(
                                 }
                             }
                         }
-                        if (filtered.isEmpty()) item { Text("No entries match your search.", modifier = Modifier.padding(24.dp)) }
+                        if (filtered.isEmpty()) item {
+                            Text("No entries match your search. Try another title, topic or section.", modifier = Modifier.padding(24.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
                 }
             }

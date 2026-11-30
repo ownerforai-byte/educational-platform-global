@@ -3,6 +3,7 @@ package com.ravikisan.platform.compose.ui.screens.corpus
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -25,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.ravikisan.platform.compose.ui.theme.RnShapes
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -222,10 +224,21 @@ fun ManifestBankScreen(
             else -> {
                 if (state.fromCache) ProgressOfflineBanner()
                 val rows = state.rows.filter { query.isBlank() || it.title.contains(query, true) || it.meta.contains(query, true) }
-                OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text("Search banks") })
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    placeholder = { Text("Search banks") },
+                    trailingIcon = { if (query.isNotBlank()) TextButton(onClick = { query = "" }) { Text("Clear") } },
+                )
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("${rows.size} shown${if (state.nextCursor != null) " · more available" else ""}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (query.isNotBlank()) Text("Loaded entries only", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     items(rows, key = { it.id }) { row ->
-                        Card(onClick = { viewModel.openRow(row) }, modifier = Modifier.fillMaxWidth()) {
+                        Card(onClick = { viewModel.openRow(row) }, modifier = Modifier.fillMaxWidth(), shape = RnShapes.xl) {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                                 Text(row.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                                 Text(row.meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -237,7 +250,14 @@ fun ManifestBankScreen(
                             Text(if (state.loadingMore) "Loading…" else "Load more")
                         }
                     }
-                    if (rows.isEmpty()) item { Text("No banks match your search.", modifier = Modifier.padding(24.dp)) }
+                    if (rows.isEmpty()) item {
+                        Text(
+                            if (state.rows.isEmpty()) "No bank entries are available in this selection yet." else "No loaded entries match your search. Load more entries or try a different phrase.",
+                            modifier = Modifier.padding(24.dp),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
         }

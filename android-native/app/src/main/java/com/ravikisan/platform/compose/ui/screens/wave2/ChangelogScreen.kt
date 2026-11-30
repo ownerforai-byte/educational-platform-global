@@ -3,6 +3,8 @@ package com.ravikisan.platform.compose.ui.screens.wave2
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -57,8 +59,11 @@ fun ChangelogScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("What's New", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-            Text("Feature updates in reverse chronological order.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+            Wave2PageHeader(
+                Icons.Filled.History,
+                "What's New",
+                "Feature updates in reverse chronological order.",
+            )
             Spacer(Modifier.height(8.dp))
         }
 

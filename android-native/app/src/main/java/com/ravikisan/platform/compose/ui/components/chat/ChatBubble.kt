@@ -3,6 +3,7 @@ package com.ravikisan.platform.compose.ui.components.chat
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -321,10 +322,12 @@ private fun StepCard(step: AiStepCard, index: Int) {
 /** Streaming cursor — the pulsing primary block at the reply's end. */
 @Composable
 fun StreamingCursor() {
-    val alpha by animateFloat(
+    val transition = rememberInfiniteTransition(label = "streamingCursor")
+    val alpha by transition.animateFloat(
         initialValue = 1f,
         targetValue = 0.25f,
         animationSpec = infiniteRepeatable(tween(600), RepeatMode.Reverse),
+        label = "alpha",
     )
     Box(
         Modifier

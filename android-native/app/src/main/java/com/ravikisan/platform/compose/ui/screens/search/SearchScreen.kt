@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
@@ -63,7 +64,7 @@ fun SearchScreen(
     var activeKind by remember { mutableStateOf<ResultKind?>(null) }
     val filtered = results.filter { activeKind == null || it.kind == activeKind }
     val groups = listOf(ResultKind.UNIT, ResultKind.TOPIC, ResultKind.NOTE)
-        .mapNotNull { kind -> kind to filtered.filter { it.kind == kind }.takeIf { it.isNotEmpty() } }
+        .mapNotNull { kind -> filtered.filter { it.kind == kind }.takeIf { it.isNotEmpty() }?.let { kind to it } }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),

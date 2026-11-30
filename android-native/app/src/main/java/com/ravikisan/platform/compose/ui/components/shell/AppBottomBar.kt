@@ -68,7 +68,7 @@ fun AppBottomBar(
                             .weight(1f)
                             .heightIn(min = 56.dp)
                             .clickable { onNavigate(tab) }
-                            .padding(horizontal = 1.dp, top = 6.dp, bottom = 4.dp),
+                            .padding(start = 1.dp, end = 1.dp, top = 6.dp, bottom = 4.dp),
                     ) {
                         Box(
                             modifier = Modifier

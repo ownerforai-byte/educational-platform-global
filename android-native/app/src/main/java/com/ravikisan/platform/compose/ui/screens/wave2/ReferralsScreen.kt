@@ -2,6 +2,8 @@ package com.ravikisan.platform.compose.ui.screens.wave2
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import com.ravikisan.platform.compose.ui.icons.Gift
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -46,8 +48,11 @@ fun ReferralsScreen(viewModel: ReferralsViewModel = androidx.hilt.navigation.com
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("Referrals", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-            Text("Invite friends and earn credits.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+            Wave2PageHeader(
+                Icons.Filled.Gift,
+                "Referrals",
+                "Invite friends and earn credits.",
+            )
             Spacer(Modifier.height(8.dp))
         }
         if (state.loading) {

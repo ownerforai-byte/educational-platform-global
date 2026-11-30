@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -24,6 +25,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.ravikisan.platform.compose.ui.theme.RnShapes
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressErrorCard
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressLockedCard
@@ -46,6 +48,7 @@ fun LegendScreen(
 ) {
     val state by viewModel.state.collectAsState()
     var refreshKey by remember { mutableStateOf(0) }
+    var query by remember { mutableStateOf("") }
     LaunchedEffect(refreshKey) { viewModel.open("legend-index", StudyAccessLevel.PLUS) }
     val subjects = state.data as? JsonArray ?: JsonArray(emptyList())
     val subject = subjectKey?.let { key -> subjects.firstOrNull { "${it.string("classSlug")}-${it.string("subjectSlug")}" == key } }
@@ -68,9 +71,23 @@ fun LegendScreen(
             subjectKey != null && subject == null -> ProgressErrorCard("Subject not found", "This legend subject is not in the catalog.") { refreshKey++ }
             else -> {
                 if (state.fromCache) ProgressOfflineBanner()
-                val entries: List<JsonElement> = if (subject == null) subjects else subject.array("units").toList()
+                val entries: List<JsonElement> = if (subject == null) subjects.toList() else subject.array("units").toList()
+                val filtered = entries.filter { element ->
+                    val title = element.string(if (subject == null) "subjectName" else "unitTitle").orEmpty()
+                    val detail = element.string(if (subject == null) "description" else "hours").orEmpty()
+                    title.contains(query, ignoreCase = true) || detail.contains(query, ignoreCase = true)
+                }
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    placeholder = { Text(if (subject == null) "Search subjects" else "Search units") },
+                    trailingIcon = { if (query.isNotBlank()) TextButton(onClick = { query = "" }) { Text("Clear") } },
+                )
+                Text("${filtered.size} ${if (subject == null) "subjects" else "units"}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    items(entries, key = { if (subject == null) "${it.string("classSlug")}-${it.string("subjectSlug")}" else it.string("unitId").orEmpty() }) { element ->
+                    items(filtered, key = { if (subject == null) "${it.string("classSlug")}-${it.string("subjectSlug")}" else it.string("unitId").orEmpty() }) { element ->
                         val isSubject = subject == null
                         val title = element.string(if (isSubject) "subjectName" else "unitTitle").orEmpty()
                         val detail = if (isSubject) element.string("description").orEmpty()
@@ -80,6 +97,7 @@ fun LegendScreen(
                                 if (isSubject) onOpenSubject("${element.string("classSlug")}-${element.string("subjectSlug")}")
                                 else element.string("catalog")?.let(onOpenUnit)
                             },
+                            shape = RnShapes.xl,
                         ) {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                                 if (isSubject) Text(element.string("classSlug").orEmpty(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
@@ -88,6 +106,7 @@ fun LegendScreen(
                             }
                         }
                     }
+                    if (filtered.isEmpty()) item { Text("No entries match your search.", modifier = Modifier.padding(24.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
             }
         }

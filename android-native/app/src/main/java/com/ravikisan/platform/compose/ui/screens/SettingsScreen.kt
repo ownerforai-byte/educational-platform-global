@@ -20,27 +20,27 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ChevronRight
 import androidx.compose.material.icons.automirrored.filled.Logout
-import androidx.compose.material.icons.filled.Award
-import androidx.compose.material.icons.filled.Bell
-import androidx.compose.material.icons.filled.Building2
-import androidx.compose.material.icons.filled.Calendar
-import androidx.compose.material.icons.filled.Clock
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Languages
-import androidx.compose.material.icons.filled.Landmark
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Sun
-import androidx.compose.material.icons.filled.Target
-import androidx.compose.material.icons.filled.Trash2
-import androidx.compose.material.icons.filled.Type
-import androidx.compose.material.icons.filled.Users
+import com.ravikisan.platform.compose.ui.icons.Award
+import com.ravikisan.platform.compose.ui.icons.Bell
+import com.ravikisan.platform.compose.ui.icons.Building2
+import com.ravikisan.platform.compose.ui.icons.Calendar
+import com.ravikisan.platform.compose.ui.icons.ChevronRight
+import com.ravikisan.platform.compose.ui.icons.Clock
+import com.ravikisan.platform.compose.ui.icons.Landmark
+import com.ravikisan.platform.compose.ui.icons.Languages
+import com.ravikisan.platform.compose.ui.icons.Sun
+import com.ravikisan.platform.compose.ui.icons.Target
+import com.ravikisan.platform.compose.ui.icons.Trash2
+import com.ravikisan.platform.compose.ui.icons.Type
+import com.ravikisan.platform.compose.ui.icons.Users
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -394,7 +394,7 @@ private fun GroupCard(
                 color = MaterialTheme.colorScheme.onSurface,
             )
         }
-        Column(Modifier.padding(horizontal = 6.dp, bottom = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.padding(start = 6.dp, end = 6.dp, bottom = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             content()
         }
     }

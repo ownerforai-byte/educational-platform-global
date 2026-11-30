@@ -3,6 +3,7 @@ package com.ravikisan.platform.compose.ui.components.chat
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -18,7 +19,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowUpward
+import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Square
 import androidx.compose.material3.Icon
@@ -175,7 +176,7 @@ fun ChatComposer(
                         colors = IconButtonDefaults.iconButtonColors(contentColor = MaterialTheme.colorScheme.onPrimary),
                     ) {
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowUpward,
+                            Icons.Filled.ArrowUpward,
                             contentDescription = "Send message",
                             modifier = Modifier.size(16.dp),
                         )
@@ -274,13 +275,15 @@ fun ChatThinkingBubble(
 /** One bouncing dot (delayMs staggers the bounce like the web's CSS delays). */
 @Composable
 private fun BouncingDot(delayMs: Int, color: androidx.compose.ui.graphics.Color) {
-    val offset by animateFloat(
+    val transition = rememberInfiniteTransition(label = "bouncingDot")
+    val offset by transition.animateFloat(
         initialValue = 0f,
         targetValue = -4f,
         animationSpec = infiniteRepeatable(
             animation = tween(400, delayMillis = delayMs),
             repeatMode = RepeatMode.Reverse,
         ),
+        label = "offset",
     )
     Box(
         Modifier

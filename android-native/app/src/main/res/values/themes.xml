@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Base theme only; all real theming is Compose Material3 (ui/theme).
-         The window background mirrors the website --background so cold start
+         The window background mirrors the website background token so cold start
          never flashes the platform default before Compose draws. -->
     <style name="Theme.RnNative" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:statusBarColor">@android:color/transparent</item>

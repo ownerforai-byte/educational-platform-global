@@ -3,6 +3,8 @@ package com.ravikisan.platform.compose.ui.screens.wave2
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import com.ravikisan.platform.compose.ui.icons.MessagesSquare
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -52,12 +54,10 @@ fun FeedbackScreen(viewModel: FeedbackViewModel = androidx.hilt.navigation.compo
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("Feedback", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-            Text(
+            Wave2PageHeader(
+                Icons.Filled.MessagesSquare,
+                "Feedback",
                 "Report wrong content, suggest new topics or rate your experience — your feedback shapes the platform.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 4.dp),
             )
             Spacer(Modifier.height(8.dp))
         }

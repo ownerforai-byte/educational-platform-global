@@ -212,10 +212,9 @@ fun BillingScreen(
                     val spend = r.kind == "SPEND"
                     Text(
                         (if (spend) "-" else "+") + abs(r.amount),
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodySmall.tabular(),
                         fontWeight = FontWeight.Bold,
                         color = if (spend) MaterialTheme.colorScheme.error else RnAccent.emeraldDeep,
-                        modifier = Modifier.tabular(),
                     )
                 }
             }
@@ -254,10 +253,9 @@ private fun SummaryCard(label: String, value: String, caption: String? = null, b
         )
         Text(
             value,
-            style = if (big) MaterialTheme.typography.headlineLarge else MaterialTheme.typography.headlineSmall,
+            style = (if (big) MaterialTheme.typography.headlineLarge else MaterialTheme.typography.headlineSmall).tabular(),
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.tabular(),
         )
         caption?.let {
             Text(

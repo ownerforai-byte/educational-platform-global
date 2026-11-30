@@ -51,6 +51,10 @@ class SearchViewModel @Inject constructor(
     private var engine: SearchEngine? =
         (source as? StaticSearchIndexSource)?.let { SearchEngine(it.entries) }
 
+    init {
+        _indexedEntryCount.value = (source as? StaticSearchIndexSource)?.entries?.size ?: 0
+    }
+
     private var indexLoadJob: Job? = null
 
     init {
@@ -93,7 +97,6 @@ class SearchViewModel @Inject constructor(
     }
 
     fun clear() {
-        indexLoadJob?.cancel()
         onQueryChanged("")
     }
 

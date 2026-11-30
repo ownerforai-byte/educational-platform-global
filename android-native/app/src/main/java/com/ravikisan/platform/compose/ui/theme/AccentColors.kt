@@ -13,7 +13,7 @@ import androidx.compose.ui.graphics.Color
  *  • tier accents — `frontend/components/home/tier-interfaces.tsx` TIER_ACCENT
  *    + `home-sections.tsx` TIER_CHIP (slate / emerald / sky / violet / amber).
  *
- * These are theme tokens (this file is part of `ui/theme/**`), so screens tint
+ * These are theme tokens (this file is part of the ui theme package), so screens tint
  * with `subjectAccent(slug)` / `tierAccent(level)` instead of hard-coded hex.
  */
 
@@ -161,4 +161,6 @@ object RnAccent {
     val blueDark = Blue400
     val teal = Teal500
     val tealDark = Teal400
+    val indigo = Indigo500
+    val indigoDark = Indigo400
 }

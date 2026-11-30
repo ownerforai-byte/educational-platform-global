@@ -842,7 +842,12 @@ fun RnNavHost() {
             composable(
                 route = Routes.STATUS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/status" }),
-            ) { StatusScreen() }
+            ) {
+                StatusScreen(
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onNavigatePath = openPath,
+                )
+            }
 
             // ── Wave 1 promotions (study tools, personal stores, readers, curriculum) ──
             composable(

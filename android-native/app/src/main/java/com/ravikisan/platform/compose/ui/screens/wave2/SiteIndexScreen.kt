@@ -3,6 +3,8 @@ package com.ravikisan.platform.compose.ui.screens.wave2
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -50,8 +52,11 @@ fun SiteIndexScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("Everything Index", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-            Text("Complete index of the platform — every hub, tool, and bank in one place.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+            Wave2PageHeader(
+                Icons.Filled.Layers,
+                "Everything Index",
+                "Complete index of the platform — every hub, tool, and bank in one place.",
+            )
             Spacer(Modifier.height(8.dp))
         }
         if (state.loading) {

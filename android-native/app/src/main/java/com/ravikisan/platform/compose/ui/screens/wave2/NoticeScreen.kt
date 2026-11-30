@@ -3,6 +3,8 @@ package com.ravikisan.platform.compose.ui.screens.wave2
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -43,8 +45,11 @@ fun NoticeScreen(viewModel: NoticeViewModel = androidx.hilt.navigation.compose.h
     val state by viewModel.state.collectAsState()
     LazyColumn(modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp), contentPadding = PaddingValues(vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
-            Text("Notice Board", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-            Text("Official exam notices and schedule updates.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+            Wave2PageHeader(
+                Icons.Filled.Campaign,
+                "Notice Board",
+                "Official exam notices and schedule updates.",
+            )
             Spacer(Modifier.height(8.dp))
         }
         if (state.loading) { item { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() } } }

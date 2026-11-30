@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Window background = website --background (light "Modern Neb"). Kept in
+    <!-- Window background = website background token (light "Modern Neb"). Kept in
          sync with ui/theme/Color.kt RnBackground; Compose paints over it, this
          only stops the white flash before the first frame. -->
     <color name="rn_window_background">#FFF8FAFC</color>

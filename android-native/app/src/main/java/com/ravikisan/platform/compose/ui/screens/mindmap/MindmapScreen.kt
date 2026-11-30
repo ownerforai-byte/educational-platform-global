@@ -46,6 +46,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -70,6 +71,9 @@ fun MindmapScreen(
     val canvasBackground = colors.surfaceVariant
     val nodeBackground = colors.surface
     val matchAccent = RnAccent.amber
+    val rootNodeStyle = MaterialTheme.typography.labelLarge
+    val childNodeStyle = MaterialTheme.typography.labelMedium
+    val badgeStyle = MaterialTheme.typography.labelSmall
 
     LaunchedEffect(state.mapTitle, canvasSize) {
         if (state.tree != null && canvasSize.width > 0 && canvasSize.height > 0) {
@@ -304,9 +308,9 @@ fun MindmapScreen(
                         )
                         var textY = top + (if (node.depth == 0) 13f else 9f) * scale
                         for (line in node.lines) {
-                            val baseStyle = if (node.depth == 0) MaterialTheme.typography.labelLarge else MaterialTheme.typography.labelMedium
+                            val baseStyle = if (node.depth == 0) rootNodeStyle else childNodeStyle
                             val textStyle = baseStyle.copy(fontSize = (baseStyle.fontSize.value * scale).sp, color = if (matches) matchAccent else if (isolated) secondaryText else base)
-                            val measured = textMeasurer.measure(AnnotatedString(line), textStyle)
+                            val measured = textMeasurer.measure(AnnotatedString(line), textStyle, constraints = Constraints(maxWidth = (width - 16f * scale).toInt().coerceAtLeast(1)))
                             canvasTextPaint.textSize = baseStyle.fontSize.toPx() * scale
                             canvasTextPaint.color = if (matches) android.graphics.Color.rgb((matchAccent.red * 255).toInt(), (matchAccent.green * 255).toInt(), (matchAccent.blue * 255).toInt()) else if (isolated) android.graphics.Color.GRAY else android.graphics.Color.rgb((primaryText.red * 255).toInt(), (primaryText.green * 255).toInt(), (primaryText.blue * 255).toInt())
                             canvasTextPaint.isFakeBoldText = true
@@ -315,8 +319,7 @@ fun MindmapScreen(
                         }
                         if (node.children.isNotEmpty()) {
                             val mark = if (node.collapsed) "+${node.children.size}" else "−"
-                            val badgeStyle = MaterialTheme.typography.labelSmall
-                            val measured = textMeasurer.measure(AnnotatedString(mark), badgeStyle)
+                            val measured = textMeasurer.measure(AnnotatedString(mark), badgeStyle, constraints = Constraints(maxWidth = (width - 12f * scale).toInt().coerceAtLeast(1)))
                             canvasTextPaint.textSize = badgeStyle.fontSize.toPx() * scale
                             canvasTextPaint.color = android.graphics.Color.rgb((base.red * 255).toInt(), (base.green * 255).toInt(), (base.blue * 255).toInt())
                             canvasTextPaint.isFakeBoldText = true

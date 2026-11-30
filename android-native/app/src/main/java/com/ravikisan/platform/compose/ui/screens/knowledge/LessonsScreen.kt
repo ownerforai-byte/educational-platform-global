@@ -43,6 +43,7 @@ import com.ravikisan.platform.compose.ui.screens.progress.ProgressSignInCard
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
 import com.ravikisan.platform.compose.ui.screens.study.hasStudyLevel
 import com.ravikisan.platform.compose.ui.screens.study.studyAccessLevelFor
+import com.ravikisan.platform.compose.ui.theme.RnShapes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -172,13 +173,24 @@ fun LessonsScreen(
                         FilterChip(selected = subject == value, onClick = { subject = value }, label = { Text(if (value == "all") "All" else value.replaceFirstChar { it.uppercase() }) })
                     }
                 }
-                OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text("Search lessons") })
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    placeholder = { Text("Search lessons") },
+                    trailingIcon = { if (query.isNotBlank()) TextButton(onClick = { query = "" }) { Text("Clear") } },
+                )
                 val filtered = state.lessons.filter { lesson ->
                     (subject == "all" || lesson.subject == subject) && listOf(lesson.title, lesson.description, lesson.subjectTitle, lesson.slug).any { it.contains(query, ignoreCase = true) }
                 }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("${filtered.size} ${if (filtered.size == 1) "lesson" else "lessons"}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (query.isNotBlank()) Text("Searches title, subject and description", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     items(filtered, key = { it.slug }) { lesson ->
-                        Card(Modifier.fillMaxWidth().clickable { onOpenLesson(lesson.slug) }) {
+                        Card(Modifier.fillMaxWidth().clickable { onOpenLesson(lesson.slug) }, shape = RnShapes.xl) {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                                 Text("${lesson.icon} ${lesson.title}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                                 Text("${lesson.subjectTitle} · ${lesson.classTitle} · ${lesson.wordCount} words", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
@@ -186,7 +198,9 @@ fun LessonsScreen(
                             }
                         }
                     }
-                    if (filtered.isEmpty()) item { Text("No lessons match your filter.", modifier = Modifier.padding(24.dp)) }
+                    if (filtered.isEmpty()) item {
+                        Text("No lessons match these filters. Try a different subject or search phrase.", modifier = Modifier.padding(24.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
             }
         }

@@ -17,10 +17,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BellRing
-import androidx.compose.material.icons.filled.Coins
-import androidx.compose.material.icons.filled.Crown
-import androidx.compose.material.icons.filled.ShieldCheck
+import com.ravikisan.platform.compose.ui.icons.BellRing
+import com.ravikisan.platform.compose.ui.icons.Coins
+import com.ravikisan.platform.compose.ui.icons.Crown
+import com.ravikisan.platform.compose.ui.icons.ShieldCheck
 import androidx.compose.material.icons.filled.TrendingDown
 import androidx.compose.material.icons.filled.TrendingUp
 import androidx.compose.material3.Icon
@@ -394,10 +394,9 @@ private fun MetricCard(
             )
             Text(
                 value,
-                style = valueStyle,
+                style = valueStyle.tabular(),
                 fontWeight = FontWeight.Bold,
                 color = valueColor,
-                modifier = Modifier.tabular(),
             )
             caption?.let {
                 Text(
@@ -617,10 +616,9 @@ private fun TransactionRow(tx: CreditTransactionDto) {
         }
         Text(
             (if (positive) "+" else "") + "${tx.amount}",
-            style = MaterialTheme.typography.bodySmall,
+            style = MaterialTheme.typography.bodySmall.tabular(),
             fontWeight = FontWeight.Bold,
             color = if (positive) RnAccent.emeraldDeep else RnAccent.rose,
-            modifier = Modifier.tabular(),
         )
     }
 }
