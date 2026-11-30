@@ -117,6 +117,7 @@ import com.ravikisan.platform.compose.ui.screens.mindmap.MindmapScreen
 import com.ravikisan.platform.compose.ui.screens.exams.ExamHubScreen
 import com.ravikisan.platform.compose.ui.screens.exams.ExamTrackScreen
 import com.ravikisan.platform.compose.ui.screens.quiz.QuizBankScreen
+import com.ravikisan.platform.compose.ui.components.web.WebContentScreen
 
 /**
  * Typed route names for the app shell. Every destination from the migration
@@ -234,6 +235,35 @@ object Routes {
     const val WORLD_KNOWLEDGE = "world-knowledge"
     const val WORLD_KNOWLEDGE_TOPIC = "world-knowledge/{topic}"
     const val PDFS = "pdfs"
+
+    // ── Web-content structure routes (native shell + WebView content) ──────
+    const val MIND_STUDIO = "mind-studio"
+    const val ABOUT = "about"
+    const val WHAT_IT_HAS = "what-it-has"
+    const val FEATURES = "features"
+    const val HOW_IT_WORKS = "how-it-works"
+    const val BLOG = "blog"
+    const val NEB_UPDATES = "neb-updates"
+    const val OFFICIAL_SOURCES = "official-sources"
+    const val CONTACT = "contact"
+    const val HELP = "help"
+    const val SITEMAP_PAGE = "sitemap-page"
+    const val LEGAL_PRIVACY = "legal/privacy"
+    const val LEGAL_TERMS = "legal/terms"
+    const val LEGAL_COOKIES = "legal/cookies"
+    const val LEGAL_PURCHASES = "legal/purchases"
+    const val LEGAL_DATA_SAFETY = "legal/data-safety"
+    const val LEGAL_CONTENT_RATING = "legal/content-rating"
+    const val LEGAL_ATTRIBUTION = "legal/attribution"
+    const val LEGAL_TAKEDOWN = "legal/takedown"
+    const val SCHOOL = "school"
+    const val TEACHERS = "teachers"
+    const val PARENTS = "parents"
+    const val PLANS = "plans"
+    const val AI_QUAD = "ai/quad"
+    const val OWNER = "owner"
+    const val OWNER_USERS = "owner/users"
+    const val CONTROLLER = "controller"
 
     /** Helper for navigating to a concrete study unit. */
     fun studyUnit(unitId: String) = "study/$unitId"
@@ -429,19 +459,47 @@ object WebParity {
         "/exams/cee" to Routes.EXAM_CEE,
         "/exams/ioe" to Routes.EXAM_IOE,
         "/quiz" to Routes.QUIZ_BANK,
+        // Native structure + WebView content pages
+        "/mind-studio" to Routes.MIND_STUDIO,
+        "/about" to Routes.ABOUT,
+        "/what-it-has" to Routes.WHAT_IT_HAS,
+        "/features" to Routes.FEATURES,
+        "/how-it-works" to Routes.HOW_IT_WORKS,
+        "/blog" to Routes.BLOG,
+        "/neb-updates" to Routes.NEB_UPDATES,
+        "/official-sources" to Routes.OFFICIAL_SOURCES,
+        "/contact" to Routes.CONTACT,
+        "/help" to Routes.HELP,
+        "/sitemap-page" to Routes.SITEMAP_PAGE,
+        "/legal/privacy" to Routes.LEGAL_PRIVACY,
+        "/legal/terms" to Routes.LEGAL_TERMS,
+        "/legal/cookies" to Routes.LEGAL_COOKIES,
+        "/legal/purchases" to Routes.LEGAL_PURCHASES,
+        "/legal/data-safety" to Routes.LEGAL_DATA_SAFETY,
+        "/legal/content-rating" to Routes.LEGAL_CONTENT_RATING,
+        "/legal/attribution" to Routes.LEGAL_ATTRIBUTION,
+        "/legal/takedown" to Routes.LEGAL_TAKEDOWN,
+        "/school" to Routes.SCHOOL,
+        "/teachers" to Routes.TEACHERS,
+        "/parents" to Routes.PARENTS,
+        "/plans" to Routes.PLANS,
+    )
+
+    /** Owner-only routes also wired natively via WebView structure. */
+    val webViewRoutes: Map<String, String> = mapOf(
+        "/ai/quad" to Routes.AI_QUAD,
+        "/owner" to Routes.OWNER,
+        "/owner/users" to Routes.OWNER_USERS,
+        "/controller" to Routes.CONTROLLER,
     )
 
     val stubs: List<Stub> = emptyList()
 
     /**
      * Documented web-only pages beyond the section-level exceptions (the
-     * whole "public" and "owner" nav sections, and ownerOnly items, are
-     * exceptions by plan §1). Each entry needs a one-line justification.
+     * whole "owner" nav section and ownerOnly items are exceptions by plan §1).
      */
-    val exceptions: Set<String> = setOf(
-        // Owner-tier tool (minLevel "owner") — Diagram Studio stays web-only.
-        exception("/mind-studio"),
-    )
+    val exceptions: Set<String> = emptySet()
 
     private fun exception(href: String) = href
 }
@@ -547,6 +605,7 @@ fun RnNavHost() {
             else -> CurriculumRouteMap.nativeRouteForPath(href)
                 ?: WebParity.live[href]
                 ?: AiClusterNav.routeForWebHref(href)
+                ?: WebParity.webViewRoutes[href]
         }
         if (route != null) openNativeRoute(route)
     }
@@ -1560,6 +1619,101 @@ fun RnNavHost() {
                         launchSingleTop = true
                     }
                 })
+            }
+
+            // ── Web-content structure routes (native shell + WebView) ───────
+            val openWebOrNative: (String) -> Boolean = { targetPath ->
+                val resolved = CurriculumRouteMap.nativeRouteForPath(targetPath)
+                    ?: WebParity.live[targetPath]
+                    ?: AiClusterNav.routeForWebHref(targetPath)
+                    ?: WebParity.webViewRoutes[targetPath]
+                if (resolved != null) {
+                    openNativeRoute(resolved)
+                    true
+                } else {
+                    false
+                }
+            }
+            composable(route = Routes.MIND_STUDIO, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/mind-studio" })) {
+                WebContentScreen("/mind-studio", "Diagram Studio", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.ABOUT, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/about" })) {
+                WebContentScreen("/about", "About", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.WHAT_IT_HAS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/what-it-has" })) {
+                WebContentScreen("/what-it-has", "What It Has", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.FEATURES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/features" })) {
+                WebContentScreen("/features", "Features", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.HOW_IT_WORKS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/how-it-works" })) {
+                WebContentScreen("/how-it-works", "How It Works", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.BLOG, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/blog" })) {
+                WebContentScreen("/blog", "Blog", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.NEB_UPDATES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/neb-updates" })) {
+                WebContentScreen("/neb-updates", "NEB Updates", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.OFFICIAL_SOURCES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/official-sources" })) {
+                WebContentScreen("/official-sources", "Official Sources", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.CONTACT, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/contact" })) {
+                WebContentScreen("/contact", "Contact", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.HELP, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/help" })) {
+                WebContentScreen("/help", "Help Center", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.SITEMAP_PAGE, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/sitemap-page" })) {
+                WebContentScreen("/sitemap-page", "Site Directory", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.LEGAL_PRIVACY, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/privacy" })) {
+                WebContentScreen("/legal/privacy", "Privacy Policy", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.LEGAL_TERMS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/terms" })) {
+                WebContentScreen("/legal/terms", "Terms of Service", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.LEGAL_COOKIES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/cookies" })) {
+                WebContentScreen("/legal/cookies", "Cookie Policy", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.LEGAL_PURCHASES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/purchases" })) {
+                WebContentScreen("/legal/purchases", "Purchases Policy", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.LEGAL_DATA_SAFETY, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/data-safety" })) {
+                WebContentScreen("/legal/data-safety", "Data Safety", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.LEGAL_CONTENT_RATING, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/content-rating" })) {
+                WebContentScreen("/legal/content-rating", "Content Rating", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.LEGAL_ATTRIBUTION, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/attribution" })) {
+                WebContentScreen("/legal/attribution", "Content Attribution", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.LEGAL_TAKEDOWN, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/takedown" })) {
+                WebContentScreen("/legal/takedown", "Takedown Policy", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.SCHOOL, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/school" })) {
+                WebContentScreen("/school", "For Schools", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.TEACHERS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/teachers" })) {
+                WebContentScreen("/teachers", "For Teachers", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.PARENTS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/parents" })) {
+                WebContentScreen("/parents", "For Parents", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.PLANS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/plans" })) {
+                WebContentScreen("/plans", "Plans & Pricing", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.AI_QUAD, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/quad" })) {
+                WebContentScreen("/ai/quad", "Model Quad", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.OWNER, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/owner" })) {
+                WebContentScreen("/owner", "Owner Console", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.OWNER_USERS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/owner/users" })) {
+                WebContentScreen("/owner/users", "Owner Users", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.CONTROLLER, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/controller" })) {
+                WebContentScreen("/controller", "Controller", { navController.popBackStack() }, openWebOrNative)
             }
 
             // ── Parity stubs (Agent 1, parity plan B0) ──────────────────────

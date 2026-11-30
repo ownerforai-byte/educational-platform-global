@@ -155,33 +155,10 @@ The table below is authoritative: `native-parity-check` treats only these paths 
 <!-- parity-exceptions:start -->
 | Web path | Category | Reason |
 |---|---|---|
-| `/mind-studio` | diagram-tool | Owner-tier Diagram Studio stays web-only; reason needed: owner decision |
-| `/ai/quad` | owner-only | Owner-only four-model comparison desk (navigation.ts, 2026-11-18) |
-| `/about` | about-info | Company/product information page |
-| `/what-it-has` | marketing | Feature overview page |
-| `/features` | marketing | Feature marketing page |
-| `/how-it-works` | marketing | How-it-works marketing page |
-| `/blog` | blog | Blog posts |
-| `/neb-updates` | about-info | Guide to verifying NEB/CDC exam notices |
-| `/official-sources` | about-info | Government source list and independence disclaimer |
-| `/contact` | support | Contact page |
-| `/help` | support | Help center |
-| `/sitemap-page` | support | Public directory of indexed pages |
-| `/legal/privacy` | legal | Privacy policy |
-| `/legal/terms` | legal | Terms of service |
-| `/legal/cookies` | legal | Cookie policy |
-| `/legal/purchases` | legal | policy decision pending (see review item 8) |
-| `/legal/data-safety` | legal | Data safety disclosure |
-| `/legal/content-rating` | legal | Content rating disclosure |
-| `/legal/attribution` | legal | Content attribution |
-| `/legal/takedown` | legal | Takedown requests |
-| `/school` | marketing | Landing page for schools |
-| `/teachers` | marketing | Landing page for teachers |
-| `/parents` | marketing | Landing page for parents |
-| `/plans` | pricing | policy decision pending (see review item 8) |
-| `/owner` | owner-only | Owner console |
-| `/owner/users` | owner-only | Owner user management |
-| `/controller` | owner-only | Owner controller |
+| `/ai/quad` | owner-only | Owner-only four-model comparison desk (navigation.ts, 2026-11-18); wired via native WebView route |
+| `/owner` | owner-only | Owner console (navigation.ts ownerOnly); wired via native WebView route |
+| `/owner/users` | owner-only | Owner user management (navigation.ts ownerOnly); wired via native WebView route |
+| `/controller` | owner-only | Owner controller (navigation.ts ownerOnly); wired via native WebView route |
 <!-- parity-exceptions:end -->
 
 ---
