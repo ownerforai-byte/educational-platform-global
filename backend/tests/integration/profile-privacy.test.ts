@@ -289,7 +289,10 @@ describe("credits never leak to visitors", () => {
       const res = await fetch(`${base}${path}`, { headers: auth });
       expect(res.status).toBe(200);
       expect(await res.text()).not.toMatch(/credit/i);
-    }, 15_000);
+      // Under the full serialized suite the first profile render pays the
+      // cold curriculum-corpus read; Windows disk contention can exceed the
+      // 15s default. Keep the hook generous, not the assertion looser.
+    }, 60_000);
   }
 
   it("keeps the owner's balance out of the public profile object", async () => {

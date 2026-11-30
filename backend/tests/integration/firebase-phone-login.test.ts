@@ -206,7 +206,10 @@ describe("firebase phone login", () => {
 
     const sessionCookie = setCookiesOf(res).find((c) => c.startsWith("sb-access-token="));
     expect(sessionCookie).toContain(`sb-access-token=${PHONE_TOKEN}`);
-  });
+    // Under the full serialized suite this first login pays the cold
+    // curriculum-corpus read; Windows disk contention can exceed the 5s
+    // default. Keep the hook generous, not the assertion looser.
+  }, 60_000);
 
   test("POST /login rejects missing idToken when Firebase auth mode is on", async () => {
     const res = await fetch(`${baseUrl}/api/auth/login`, {
