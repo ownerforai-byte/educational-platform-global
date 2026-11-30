@@ -11,6 +11,8 @@ import { isProductionEnv } from "../config/env";
  * FRONTEND_URL (comma-separated) and/or the apex default below.
  */
 export const PRODUCTION_APEX_ORIGIN = "https://harindrasah.com.np";
+export const PRODUCTION_WWW_ORIGIN = "https://www.harindrasah.com.np";
+export const PRODUCTION_AUTH_ORIGIN = "https://auth.harindrasah.com.np";
 
 /** Default App Hosting URL — allow API credentialed calls during cutover smoke. */
 export const APP_HOSTING_DEFAULT_ORIGIN =
@@ -35,11 +37,15 @@ export function getAllowedOrigins(): string[] {
       "http://0.0.0.0:3000"
     );
   }
-  if (!origins.includes(PRODUCTION_APEX_ORIGIN)) {
-    origins.push(PRODUCTION_APEX_ORIGIN);
-  }
-  if (!origins.includes(APP_HOSTING_DEFAULT_ORIGIN)) {
-    origins.push(APP_HOSTING_DEFAULT_ORIGIN);
+  for (const firstParty of [
+    PRODUCTION_APEX_ORIGIN,
+    PRODUCTION_WWW_ORIGIN,
+    PRODUCTION_AUTH_ORIGIN,
+    APP_HOSTING_DEFAULT_ORIGIN,
+  ]) {
+    if (!origins.includes(firstParty)) {
+      origins.push(firstParty);
+    }
   }
   return Array.from(new Set(origins));
 }

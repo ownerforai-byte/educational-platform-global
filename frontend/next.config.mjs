@@ -163,10 +163,23 @@ const nextConfig = {
     // us-central1) is the live deployment. Override with NEXT_PUBLIC_API_URL
     // for local/other targets.
     const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || "https://us-central1-rn01-af00b.cloudfunctions.net/api";
+    const firebaseProjectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "rn01-af00b";
+    const firebaseHostingOrigin = `https://${firebaseProjectId}.firebaseapp.com`;
     return [
       {
         source: "/api/:path*",
         destination: `${apiBaseUrl}/api/:path*`,
+      },
+      // Proxy Firebase Auth's reserved /__/auth/* and /__/firebase/* handlers
+      // so custom authDomain (auth.harindrasah.com.np) serves Firebase's
+      // native OAuth handler, action, and iframe even when routed to App Hosting.
+      {
+        source: "/__/auth/:path*",
+        destination: `${firebaseHostingOrigin}/__/auth/:path*`,
+      },
+      {
+        source: "/__/firebase/:path*",
+        destination: `${firebaseHostingOrigin}/__/firebase/:path*`,
       },
     ];
   },

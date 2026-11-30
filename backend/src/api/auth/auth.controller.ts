@@ -289,13 +289,14 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
   // If the browser sent the CSRF cookie, it must strictly match via timingSafeEqual.
   // In cross-origin redirect flows where modern browser privacy partition/strip cookies,
   // the sessionStorage-backed x-csrf-token header matching state is accepted.
+  const hasValidCsrfFormat = Boolean(csrfToken) && /^[a-f0-9]{64}$/.test(csrfToken ?? "");
   const cookieMatches =
     !cookieToken ||
-    (/^[a-f0-9]{64}$/.test(cookieToken) &&
+    (hasValidCsrfFormat &&
+      /^[a-f0-9]{64}$/.test(cookieToken) &&
       timingSafeEqual(Buffer.from(csrfToken ?? "", "hex"), Buffer.from(cookieToken, "hex")));
   const csrfMatches =
-    Boolean(csrfToken) &&
-    /^[a-f0-9]{64}$/.test(csrfToken ?? "") &&
+    hasValidCsrfFormat &&
     parsed.data.state === csrfToken &&
     cookieMatches;
   if (!csrfMatches) {

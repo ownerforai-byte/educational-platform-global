@@ -293,4 +293,17 @@ describe("proxy apex host for App Links", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("location")).toBeNull();
   });
+
+  it("bypasses CSP and X-Frame-Options on Firebase /__/auth/* and /__/firebase/* handlers", () => {
+    for (const path of ["/__/auth/handler", "/__/auth/iframe", "/__/firebase/init.json"]) {
+      const response = proxy(
+        new NextRequest(`https://auth.harindrasah.com.np${path}`, {
+          headers: { host: "auth.harindrasah.com.np" },
+        }),
+      );
+      expect(response.status).toBe(200);
+      expect(response.headers.get("content-security-policy")).toBeNull();
+      expect(response.headers.get("x-frame-options")).toBeNull();
+    }
+  });
 });

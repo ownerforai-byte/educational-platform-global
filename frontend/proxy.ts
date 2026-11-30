@@ -228,7 +228,11 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const userAgent = request.headers.get("user-agent");
 
-  if (pathname.startsWith("/.well-known/")) {
+  if (
+    pathname.startsWith("/.well-known/") ||
+    pathname.startsWith("/__/auth/") ||
+    pathname.startsWith("/__/firebase/")
+  ) {
     return NextResponse.next();
   }
 
