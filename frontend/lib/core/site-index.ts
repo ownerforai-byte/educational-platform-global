@@ -353,7 +353,7 @@ export function buildSiteIndex(): SiteIndexGroup[] {
     groups.push({
       id: `track-${cls.slug}`,
       name: `${label} — every subject head`,
-      opening: `Each ${label} subject has its own head page, and under it four routed views: theory, chapters, mindmap and the official syllabus.`,
+      opening: `Each ${label} subject has its own head page, and under it five routed views: theory, chapters, mindmap, the official syllabus and the full curriculum.`,
       href: `/${cls.slug}`,
       entries: cls.subjects.map((subject) => {
         const hours = subject.units.reduce((sum, u) => sum + (u.hours ?? 0), 0);
@@ -362,6 +362,7 @@ export function buildSiteIndex(): SiteIndexGroup[] {
           { label: "Chapters", href: `/${cls.slug}/${subject.slug}/chapters` },
           { label: "Mindmap", href: `/${cls.slug}/${subject.slug}/mindmap` },
           { label: "Syllabus", href: `/${cls.slug}/${subject.slug}/syllabus` },
+          { label: "Curriculum", href: `/${cls.slug}/${subject.slug}/curriculum` },
         ];
         return {
           name: `${subject.name} — ${label}`,

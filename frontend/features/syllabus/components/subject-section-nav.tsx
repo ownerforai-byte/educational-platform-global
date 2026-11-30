@@ -3,6 +3,7 @@ import { FlaskConical } from "lucide-react";
 
 const SECTIONS = [
   { key: "syllabus", label: "Syllabus", href: (base: string) => `${base}/syllabus` },
+  { key: "curriculum", label: "Curriculum", href: (base: string) => `${base}/curriculum` },
   { key: "chapters", label: "Chapters", href: (base: string) => `${base}/chapters` },
   { key: "theory", label: "Theory & PYQs", href: (base: string) => `${base}/theory` },
   { key: "mindmap", label: "Mind Maps", href: (base: string) => `${base}/mindmap` },

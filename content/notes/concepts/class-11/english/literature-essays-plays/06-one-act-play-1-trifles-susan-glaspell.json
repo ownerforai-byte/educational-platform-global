@@ -129,80 +129,96 @@
       }
     ],
     "exercises": {
-      "literary-devices": [
-        {
-          "id": "literary-devices",
-          "prompt": "Explain what the dead canary symbolises in the play.",
-          "answer": "It symbolises Minnie's lost joy and voice. The bird's silence echoes her isolation, while its damaged cage suggests confinement. The women read the bird's death as part of a possible motive for John Wright's murder.",
-          "explanation": "A full response links the concrete object to the character's experience and the play's central conflict."
-        },
-        {
-          "id": "literary-devices",
-          "prompt": "The audience knows that the quilt contains an important clue while the county attorney jokes about it. What device does this create?",
-          "options": [
-            "Pun",
-            "Dramatic irony",
-            "Onomatopoeia",
-            "Simile"
-          ],
-          "answer": "B",
-          "explanation": "Dramatic irony occurs because the audience understands the significance that the character fails to recognise."
-        }
-      ],
-      "literary-analysis": [
-        {
-          "id": "literary-analysis",
-          "prompt": "How does the farmhouse kitchen reveal more about Minnie than the official investigation does?",
-          "answer": "The kitchen contains the traces of Minnie's daily work and emotional disturbance: spoiled preserves, irregular stitching, a damaged cage and a dead bird. The men dismiss this space, but the women read its details through sympathy and shared experience. The contrast shows that legal investigation can miss a life's meaning when it does not attend to domestic context.",
-          "explanation": "The answer combines setting, specific evidence and interpretation, then connects them to the play's larger argument."
-        },
-        {
-          "id": "literary-analysis",
-          "prompt": "Identify the decisive turning point in Mrs Peters's attitude and explain its importance.",
-          "answer": "The decisive moment comes when the women find the dead canary wrapped in silk. Mrs Peters connects Minnie's loss with her own painful memories and stops treating the case only as an abstract legal duty. This prepares her decision to help hide the box.",
-          "explanation": "Naming the canary alone is insufficient; the response must explain how the discovery changes her understanding and action."
-        }
-      ],
-      "objective-questions": [
-        {
-          "id": "objective-questions",
-          "prompt": "Who actually hides the box containing the dead bird?",
-          "options": [
-            "Mrs Hale",
-            "The sheriff",
-            "The county attorney",
-            "Mr Hale"
-          ],
-          "answer": "A",
-          "explanation": "Mrs Hale slips the box into the pocket of her coat after Mrs Peters initially attempts to hide it."
-        },
-        {
-          "id": "objective-questions",
-          "prompt": "Which question about Minnie's quilt becomes a final ironic joke?",
-          "options": [
-            "Whether it is washed",
-            "Whether she was going to quilt it or just knot it",
-            "Whether it is red or blue",
-            "Whether it was finished"
-          ],
-          "answer": "B",
-          "explanation": "The county attorney asks about quilting or knotting the quilt, unaware that the stitching has already helped the women understand Minnie's distress."
-        }
-      ],
-      "long-answers": [
-        {
-          "id": "long-answers",
-          "prompt": "Discuss how the title 'Trifles' expresses the play's criticism of gender attitudes.",
-          "answer": "Model answer: The title records the men's judgement of women's concerns, but the play reverses that judgement. While the sheriff and county attorney look for public evidence, Mrs Hale and Mrs Peters discover meaning in preserves, quilt pieces, a cage and a bird. These objects belong to the domestic world the men dismiss, yet they allow the women to reconstruct Minnie's suffering. The irony is therefore both dramatic and social: the people called unimportant possess the crucial understanding. The title asks readers to notice how power can prevent someone from seeing, and how a label such as 'trifles' can conceal an entire person's life.",
-          "explanation": "A strong long answer includes the literal meaning, the contrast between investigations, specific evidence and a conclusion about the play's values."
-        },
-        {
-          "id": "long-answers",
-          "prompt": "Do the women's actions at the end fulfil justice or violate it? Give reasons for your answer.",
-          "answer": "Model answer: Their decision can be read as both. Concealing the bird breaks the sheriff's legal duty and prevents the accused woman's case from being tested formally. Yet the women believe that the official investigation has ignored the cruelty and isolation which explain Minnie's possible motive. Their action is justified within the play by this failure of understanding. Glaspell does not provide a simple verdict: the ending makes the audience weigh the claims of law against compassion and ask whether justice means only applying a rule or also seeing the person affected by it.",
-          "explanation": "A balanced response recognises the legal objection and the moral argument, then states a reasoned judgement without pretending the play stages a formal verdict."
-        }
-      ]
+      "literary-devices": {
+        "id": "literary-devices",
+        "title": "literary devices",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Explain what the dead canary symbolises in the play.",
+            "answer": "It symbolises Minnie's lost joy and voice. The bird's silence echoes her isolation, while its damaged cage suggests confinement. The women read the bird's death as part of a possible motive for John Wright's murder.",
+            "explanation": "A full response links the concrete object to the character's experience and the play's central conflict."
+          },
+          {
+            "kind": "mcq",
+            "question": "The audience knows that the quilt contains an important clue while the county attorney jokes about it. What device does this create?",
+            "options": [
+              "Pun",
+              "Dramatic irony",
+              "Onomatopoeia",
+              "Simile"
+            ],
+            "answer": "B",
+            "explanation": "Dramatic irony occurs because the audience understands the significance that the character fails to recognise."
+          }
+        ]
+      },
+      "literary-analysis": {
+        "id": "literary-analysis",
+        "title": "literary analysis",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "How does the farmhouse kitchen reveal more about Minnie than the official investigation does?",
+            "answer": "The kitchen contains the traces of Minnie's daily work and emotional disturbance: spoiled preserves, irregular stitching, a damaged cage and a dead bird. The men dismiss this space, but the women read its details through sympathy and shared experience. The contrast shows that legal investigation can miss a life's meaning when it does not attend to domestic context.",
+            "explanation": "The answer combines setting, specific evidence and interpretation, then connects them to the play's larger argument."
+          },
+          {
+            "kind": "written",
+            "question": "Identify the decisive turning point in Mrs Peters's attitude and explain its importance.",
+            "answer": "The decisive moment comes when the women find the dead canary wrapped in silk. Mrs Peters connects Minnie's loss with her own painful memories and stops treating the case only as an abstract legal duty. This prepares her decision to help hide the box.",
+            "explanation": "Naming the canary alone is insufficient; the response must explain how the discovery changes her understanding and action."
+          }
+        ]
+      },
+      "objective-questions": {
+        "id": "objective-questions",
+        "title": "objective questions",
+        "questions": [
+          {
+            "kind": "mcq",
+            "question": "Who actually hides the box containing the dead bird?",
+            "options": [
+              "Mrs Hale",
+              "The sheriff",
+              "The county attorney",
+              "Mr Hale"
+            ],
+            "answer": "A",
+            "explanation": "Mrs Hale slips the box into the pocket of her coat after Mrs Peters initially attempts to hide it."
+          },
+          {
+            "kind": "mcq",
+            "question": "Which question about Minnie's quilt becomes a final ironic joke?",
+            "options": [
+              "Whether it is washed",
+              "Whether she was going to quilt it or just knot it",
+              "Whether it is red or blue",
+              "Whether it was finished"
+            ],
+            "answer": "B",
+            "explanation": "The county attorney asks about quilting or knotting the quilt, unaware that the stitching has already helped the women understand Minnie's distress."
+          }
+        ]
+      },
+      "long-answers": {
+        "id": "long-answers",
+        "title": "long answers",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Discuss how the title 'Trifles' expresses the play's criticism of gender attitudes.",
+            "answer": "Model answer: The title records the men's judgement of women's concerns, but the play reverses that judgement. While the sheriff and county attorney look for public evidence, Mrs Hale and Mrs Peters discover meaning in preserves, quilt pieces, a cage and a bird. These objects belong to the domestic world the men dismiss, yet they allow the women to reconstruct Minnie's suffering. The irony is therefore both dramatic and social: the people called unimportant possess the crucial understanding. The title asks readers to notice how power can prevent someone from seeing, and how a label such as 'trifles' can conceal an entire person's life.",
+            "explanation": "A strong long answer includes the literal meaning, the contrast between investigations, specific evidence and a conclusion about the play's values."
+          },
+          {
+            "kind": "written",
+            "question": "Do the women's actions at the end fulfil justice or violate it? Give reasons for your answer.",
+            "answer": "Model answer: Their decision can be read as both. Concealing the bird breaks the sheriff's legal duty and prevents the accused woman's case from being tested formally. Yet the women believe that the official investigation has ignored the cruelty and isolation which explain Minnie's possible motive. Their action is justified within the play by this failure of understanding. Glaspell does not provide a simple verdict: the ending makes the audience weigh the claims of law against compassion and ask whether justice means only applying a rule or also seeing the person affected by it.",
+            "explanation": "A balanced response recognises the legal objection and the moral argument, then states a reasoned judgement without pretending the play stages a formal verdict."
+          }
+        ]
+      }
     },
     "source": {
       "title": "English Grade 11, Trifles by Susan Glaspell (CDC, 2020)",

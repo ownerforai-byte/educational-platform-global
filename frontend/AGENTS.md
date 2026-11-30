@@ -97,14 +97,25 @@ node node_modules/tsx/dist/cli.mjs frontend/scripts/content/validate.ts --strict
 ### 9. Home Rail Cards (`rails/`) — How Any Agent Adds Slides to the Home Page
 The six home-page subject rails stream one card per syllabus unit. Those cards
 are DATA, not code — any agent adds them without touching the frontend:
-1. Find the unit's file: `content/visuals/rails/<class-11|class-12>/<subject>/<unit>/<unit>--NN-slug-hash.rail.json`
-   (missing? run `npx tsx frontend/scripts/content/home-rails.ts` from the repo
-   root to scaffold it — never overwrites filled cards). Class 12 cards carry
-   a `· Class 12` tag chip and stream after the Class 11 cards; a rail's
-   Class 12 teaser retires once that rail has any ready Class 12 card.
-2. Fill the 9 rows in order — Concept, Formula (`kind: "formula"`), Conditions,
-   Special cases, Solved, Limitation, Derivation, Shortcut, Board question.
-   Markdown + LaTeX in `$...$` allowed, same as concept `notes`.
+1. Find the unit's canonical file:
+   `content/visuals/rails/<class-11|class-12>/<subject>/<unit>/<unit>.rail.json`.
+   Generated topic extras use `<unit>--NN-slug.rail.json`. English and Nepali
+   canonical cards are regenerated from validated concept records with
+   `npx tsx frontend/scripts/content/topic-rails.ts --subject=english|nepali --write`;
+   do not replace their language rows with STEM labels. Class 12 cards carry a
+   `· Class 12` tag chip and stream after the Class 11 cards; a rail's Class 12
+   teaser retires once that rail has any ready Class 12 card.
+2. Fill the 9 canonical rows in order. STEM uses Concept, Formula
+   (`kind: "formula"`), Conditions, Special cases, Solved, Limitation,
+   Derivation, Shortcut, Board question. English uses Overview, Key idea,
+   Context and distinctions, Forms and features, Worked example,
+   Interpretation notes, Step-by-step analysis, Writing guidance, Practice
+   question. Nepali uses पाठको सार, मूल विचार, प्रसङ्ग र भिन्नता, साहित्यिक रूप
+   र विशेषता, हल गरिएको उदाहरण, व्याख्यात्मक टिप्पणी, क्रमबद्ध विश्लेषण,
+   लेखन मार्गदर्शन, अभ्यास प्रश्न. Language cards must not fall back to
+   formulas, exam shortcuts or “points to remember”; use the subject's real
+   literature, grammar, writing, speaking and cultural forms. Markdown +
+   LaTeX in `$...$` is allowed where the content genuinely needs it.
 3. Keep `card.tag` short (unit chip), `card.title` the anchor concept,
    `card.href` a route that already ships, `card.icon` one name from
    `HOME_RAIL_ICONS` (`frontend/lib/home-subject-slides.ts`), `card.statKey`

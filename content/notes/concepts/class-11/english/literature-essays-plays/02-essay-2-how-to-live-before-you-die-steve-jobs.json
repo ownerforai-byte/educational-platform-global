@@ -128,86 +128,102 @@
       }
     ],
     "exercises": {
-      "literary-devices": [
-        {
-          "id": "literary-devices",
-          "prompt": "In 'connecting the dots', Jobs treats the experiences of a life as points joined into a pattern. Which device is chiefly used here?",
-          "options": [
-            "A simile",
-            "A metaphor",
-            "A pun",
-            "An apostrophe"
-          ],
-          "answer": "B",
-          "explanation": "The abstract experiences of life are described as dots without using 'like' or 'as', so the comparison is metaphorical."
-        },
-        {
-          "id": "literary-devices",
-          "prompt": "Explain the effect of repeating the closing farewell 'Stay hungry. Stay foolish.'",
-          "answer": "The repetition, or refrain, makes the advice memorable and gives the speech a compact conclusion. The parallel imperatives encourage graduates to remain curious and willing to take risks.",
-          "explanation": "The question asks for an effect, so the answer links the device to the speaker's purpose and the audience's response."
-        }
-      ],
-      "vocabulary-and-diction": [
-        {
-          "id": "vocabulary-and-diction",
-          "prompt": "Which word best describes a useful discovery made without deliberately searching for it?",
-          "options": [
-            "adoption",
-            "detour",
-            "serendipity",
-            "memento mori"
-          ],
-          "answer": "C",
-          "explanation": "Serendipity means the fortunate discovery of something valuable by chance."
-        },
-        {
-          "id": "vocabulary-and-diction",
-          "prompt": "Use 'calligraphy' and 'karma' in two clear sentences of your own.",
-          "answer": "Example: Jobs studied calligraphy, the art of beautiful handwriting. He later described the unexpected return of that skill as karma, meaning that an earlier action had helped produce a later benefit.",
-          "explanation": "The response defines each word through context rather than merely repeating its dictionary meaning."
-        }
-      ],
-      "grammar-and-usage": [
-        {
-          "id": "grammar-and-usage",
-          "prompt": "Rewrite 'You have to trust that the dots will connect' beginning with 'It is necessary ...'.",
-          "answer": "It is necessary to trust that the dots will connect.",
-          "explanation": "The pattern 'have to' can be replaced with 'it is necessary to', followed by the base form of the verb."
-        },
-        {
-          "id": "grammar-and-usage",
-          "prompt": "Correct the sentence: 'If I had never dropped out, I would never have studied calligraphy and the Mac would never had those fonts.'",
-          "answer": "If I had never dropped out, I would never have studied calligraphy, and the Mac would never have had those fonts.",
-          "explanation": "The third conditional uses 'would have' plus a past participle. The final verb must therefore be 'have had', not 'had'."
-        }
-      ],
-      "objective-questions": [
-        {
-          "id": "objective-questions",
-          "prompt": "At what age does Jobs say he was fired from Apple?",
-          "options": [
-            "Twenty",
-            "Thirty",
-            "Forty",
-            "Fifty"
-          ],
-          "answer": "B",
-          "explanation": "Jobs says that he was thirty when he was fired from the company he had founded."
-        },
-        {
-          "id": "objective-questions",
-          "prompt": "Which serious illness does Jobs describe in the speech?",
-          "options": [
-            "Diabetes",
-            "Tuberculosis",
-            "Pancreatic cancer",
-            "Pneumonia"
-          ],
-          "answer": "C",
-          "explanation": "Jobs discusses a cancer scare involving his pancreas and the surgery that followed."
-        }
-      ]
+      "literary-devices": {
+        "id": "literary-devices",
+        "title": "literary devices",
+        "questions": [
+          {
+            "kind": "mcq",
+            "question": "In 'connecting the dots', Jobs treats the experiences of a life as points joined into a pattern. Which device is chiefly used here?",
+            "options": [
+              "A simile",
+              "A metaphor",
+              "A pun",
+              "An apostrophe"
+            ],
+            "answer": "B",
+            "explanation": "The abstract experiences of life are described as dots without using 'like' or 'as', so the comparison is metaphorical."
+          },
+          {
+            "kind": "written",
+            "question": "Explain the effect of repeating the closing farewell 'Stay hungry. Stay foolish.'",
+            "answer": "The repetition, or refrain, makes the advice memorable and gives the speech a compact conclusion. The parallel imperatives encourage graduates to remain curious and willing to take risks.",
+            "explanation": "The question asks for an effect, so the answer links the device to the speaker's purpose and the audience's response."
+          }
+        ]
+      },
+      "vocabulary-and-diction": {
+        "id": "vocabulary-and-diction",
+        "title": "vocabulary and diction",
+        "questions": [
+          {
+            "kind": "mcq",
+            "question": "Which word best describes a useful discovery made without deliberately searching for it?",
+            "options": [
+              "adoption",
+              "detour",
+              "serendipity",
+              "memento mori"
+            ],
+            "answer": "C",
+            "explanation": "Serendipity means the fortunate discovery of something valuable by chance."
+          },
+          {
+            "kind": "written",
+            "question": "Use 'calligraphy' and 'karma' in two clear sentences of your own.",
+            "answer": "Example: Jobs studied calligraphy, the art of beautiful handwriting. He later described the unexpected return of that skill as karma, meaning that an earlier action had helped produce a later benefit.",
+            "explanation": "The response defines each word through context rather than merely repeating its dictionary meaning."
+          }
+        ]
+      },
+      "grammar-and-usage": {
+        "id": "grammar-and-usage",
+        "title": "grammar and usage",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Rewrite 'You have to trust that the dots will connect' beginning with 'It is necessary ...'.",
+            "answer": "It is necessary to trust that the dots will connect.",
+            "explanation": "The pattern 'have to' can be replaced with 'it is necessary to', followed by the base form of the verb."
+          },
+          {
+            "kind": "written",
+            "question": "Correct the sentence: 'If I had never dropped out, I would never have studied calligraphy and the Mac would never had those fonts.'",
+            "answer": "If I had never dropped out, I would never have studied calligraphy, and the Mac would never have had those fonts.",
+            "explanation": "The third conditional uses 'would have' plus a past participle. The final verb must therefore be 'have had', not 'had'."
+          }
+        ]
+      },
+      "objective-questions": {
+        "id": "objective-questions",
+        "title": "objective questions",
+        "questions": [
+          {
+            "kind": "mcq",
+            "question": "At what age does Jobs say he was fired from Apple?",
+            "options": [
+              "Twenty",
+              "Thirty",
+              "Forty",
+              "Fifty"
+            ],
+            "answer": "B",
+            "explanation": "Jobs says that he was thirty when he was fired from the company he had founded."
+          },
+          {
+            "kind": "mcq",
+            "question": "Which serious illness does Jobs describe in the speech?",
+            "options": [
+              "Diabetes",
+              "Tuberculosis",
+              "Pancreatic cancer",
+              "Pneumonia"
+            ],
+            "answer": "C",
+            "explanation": "Jobs discusses a cancer scare involving his pancreas and the surgery that followed."
+          }
+        ]
+      }
     },
     "source": {
       "title": "English Grade 11, How to Live Before You Die (CDC, 2020)",

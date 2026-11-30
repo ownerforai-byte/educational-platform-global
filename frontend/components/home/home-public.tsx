@@ -17,7 +17,6 @@ import {
   Menu,
   MessageCircleQuestion,
   School,
-  Sparkles,
   Target,
   Users,
   X,
@@ -64,16 +63,16 @@ const STUDY_FEATURES: Array<{
     title: "Notes, proofs, and PYQs",
     badge: "Deep Mastery",
     description:
-      "Structured concept notes, step-by-step mathematical & physics derivations, theorem proofs, and solved NEB/IOE/CEE past questions.",
+      "Structured concept notes, step-by-step mathematical and physics derivations, theorem proofs, and solved NEB/IOE/CEE past questions.",
     href: "/how-it-works",
     icon: BookOpen,
     tone: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
   },
   {
     title: "Interactive science",
-    badge: "SVG & 3D Labs",
+    badge: "Visual & 3D Labs",
     description:
-      "Visual schematic diagrams, interactive 3D apparatus simulations, mind-maps, and formula sheets for intuition-first understanding.",
+      "Interactive apparatus simulations, structured concept sheets, mind-maps, and formula references built for intuition-first understanding.",
     href: "/how-it-works",
     icon: FlaskConical,
     tone: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
@@ -107,170 +106,38 @@ const STUDY_FEATURES: Array<{
   },
 ];
 
-const CONCEPT_DIAGRAMS = [
+const CORE_CONCEPTS = [
   {
     subject: "Physics",
-    title: "Projectile & Vector Decomposition",
-    formula: "R = (u² sin 2θ) / g   ·   vₓ = u cos θ",
+    title: "Projectile & Rotational Dynamics",
+    equation: "R = (u² sin 2θ) / g   ·   τ = I α   ·   L = I ω",
+    summary:
+      "Resolve 2D motion into independent horizontal and vertical components, then connect torque, moment of inertia, and angular momentum conservation.",
     accent: "text-sky-600 dark:text-sky-400 border-sky-500/25 bg-sky-500/5",
-    svg: (
-      <svg viewBox="0 0 320 170" className="h-44 w-full" role="img" aria-label="Projectile motion parabolic trajectory and velocity vector diagram">
-        <defs>
-          <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" className="text-sky-500" />
-          </marker>
-        </defs>
-        {/* Grid & Axes */}
-        <line x1="28" y1="142" x2="296" y2="142" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" />
-        <line x1="28" y1="20" x2="28" y2="142" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" />
-        <line x1="160" y1="42" x2="160" y2="142" stroke="currentColor" strokeOpacity="0.2" strokeDasharray="4 4" />
-        {/* Parabolic Trajectory */}
-        <path
-          d="M 28 142 Q 160 -20 286 142"
-          fill="none"
-          stroke="currentColor"
-          className="text-sky-500"
-          strokeWidth="2.5"
-        />
-        {/* Velocity Vector at Launch */}
-        <line x1="28" y1="142" x2="96" y2="66" stroke="currentColor" className="text-sky-500" strokeWidth="2" markerEnd="url(#arrow-sky)" />
-        <line x1="28" y1="142" x2="96" y2="142" stroke="currentColor" className="text-emerald-500" strokeWidth="1.5" strokeDasharray="3 3" />
-        {/* Peak Point */}
-        <circle cx="160" cy="61" r="4.5" fill="currentColor" className="text-amber-500" />
-        <line x1="160" y1="61" x2="210" y2="61" stroke="currentColor" className="text-amber-500" strokeWidth="1.8" markerEnd="url(#arrow-sky)" />
-        {/* Angle Arc */}
-        <path d="M 52 142 A 24 24 0 0 0 44 124" fill="none" stroke="currentColor" className="text-sky-400" strokeWidth="1.5" />
-        {/* Labels */}
-        <text x="58" y="132" fontSize="11" fontWeight="700" fill="currentColor" className="text-foreground">θ</text>
-        <text x="72" y="60" fontSize="11" fontWeight="700" fill="currentColor" className="text-sky-500">u</text>
-        <text x="166" y="53" fontSize="10" fontWeight="700" fill="currentColor" className="text-amber-500">Hₘₐₓ (vᵧ = 0)</text>
-        <text x="240" y="158" fontSize="10" fontWeight="600" fill="currentColor" className="text-muted-foreground">Range R</text>
-        <text x="8" y="30" fontSize="10" fontWeight="600" fill="currentColor" className="text-muted-foreground">y</text>
-      </svg>
-    ),
   },
   {
     subject: "Chemistry",
-    title: "Benzene π-Delocalization & sp² Orbitals",
-    formula: "C₆H₆ · 6 π e⁻ · Bond order = 1.5 (120°)",
+    title: "Aromaticity & Chemical Equilibrium",
+    equation: "4n + 2 π e⁻ (Hückel)   ·   Kₚ = Kc (RT)^Δn",
+    summary:
+      "Understand sp² hybridization and π-delocalization in benzene alongside Le Chatelier shifts, Kp/Kc relations, and ionic equilibria.",
     accent: "text-emerald-600 dark:text-emerald-400 border-emerald-500/25 bg-emerald-500/5",
-    svg: (
-      <svg viewBox="0 0 320 170" className="h-44 w-full" role="img" aria-label="Benzene aromatic ring and delocalized pi electron cloud SVG diagram">
-        {/* Outer Hexagon */}
-        <polygon
-          points="110,32 162,62 162,118 110,148 58,118 58,62"
-          fill="none"
-          stroke="currentColor"
-          className="text-emerald-500"
-          strokeWidth="2.5"
-        />
-        {/* Delocalized Pi Ring */}
-        <circle
-          cx="110"
-          cy="90"
-          r="30"
-          fill="none"
-          stroke="currentColor"
-          className="text-emerald-400"
-          strokeWidth="2"
-          strokeDasharray="5 4"
-        />
-        {/* C-H Bonds */}
-        <line x1="110" y1="32" x2="110" y2="14" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.5" />
-        <line x1="162" y1="62" x2="178" y2="52" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.5" />
-        <line x1="162" y1="118" x2="178" y2="128" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.5" />
-        <line x1="110" y1="148" x2="110" y2="164" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.5" />
-        <line x1="58" y1="118" x2="42" y2="128" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.5" />
-        <line x1="58" y1="62" x2="42" y2="52" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.5" />
-        {/* Orbital Lobe Diagram on Right */}
-        <ellipse cx="246" cy="64" rx="14" ry="26" fill="currentColor" fillOpacity="0.16" stroke="currentColor" className="text-emerald-500" strokeWidth="1.8" />
-        <ellipse cx="246" cy="116" rx="14" ry="26" fill="currentColor" fillOpacity="0.06" stroke="currentColor" className="text-teal-400" strokeWidth="1.8" />
-        <line x1="214" y1="90" x2="278" y2="90" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.5" />
-        <circle cx="246" cy="90" r="3.5" fill="currentColor" className="text-foreground" />
-        <text x="196" y="34" fontSize="10" fontWeight="700" fill="currentColor" className="text-emerald-500">Un-hybridized 2p_z</text>
-        <text x="206" y="156" fontSize="10" fontWeight="600" fill="currentColor" className="text-muted-foreground">sp² planar · 120°</text>
-      </svg>
-    ),
   },
   {
     subject: "Mathematics",
-    title: "Derivative Tangent & Definite Integral",
-    formula: "f'(x₀) = lim_{h→0} [f(x₀+h) − f(x₀)] / h",
+    title: "Differential & Integral Calculus",
+    equation: "f′(x) = lim_{h→0} [f(x+h) − f(x)] / h   ·   ∫ₐᵇ f(x) dx = F(b) − F(a)",
+    summary:
+      "Link tangent slopes, maxima/minima optimization, and antiderivatives to area under curves and first-order differential equations.",
     accent: "text-violet-600 dark:text-violet-400 border-violet-500/25 bg-violet-500/5",
-    svg: (
-      <svg viewBox="0 0 320 170" className="h-44 w-full" role="img" aria-label="Calculus curve with tangent slope and shaded definite integral area">
-        {/* Axes */}
-        <line x1="26" y1="142" x2="296" y2="142" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1.5" />
-        <line x1="42" y1="16" x2="42" y2="154" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1.5" />
-        {/* Shaded Integral Area */}
-        <path
-          d="M 100 142 L 100 105 C 140 82, 180 56, 224 44 L 224 142 Z"
-          fill="currentColor"
-          fillOpacity="0.14"
-          className="text-violet-500"
-        />
-        {/* Smooth Function Curve */}
-        <path
-          d="M 48 134 C 95 112, 155 72, 278 32"
-          fill="none"
-          stroke="currentColor"
-          className="text-violet-500"
-          strokeWidth="2.5"
-        />
-        {/* Tangent Line at x0 */}
-        <line x1="94" y1="126" x2="242" y2="30" stroke="currentColor" className="text-amber-500" strokeWidth="2" />
-        <circle cx="164" cy="80" r="4.5" fill="currentColor" className="text-amber-500" />
-        {/* Labels */}
-        <text x="96" y="156" fontSize="10" fontWeight="700" fill="currentColor" className="text-muted-foreground">a</text>
-        <text x="160" y="156" fontSize="10" fontWeight="700" fill="currentColor" className="text-amber-500">x₀</text>
-        <text x="220" y="156" fontSize="10" fontWeight="700" fill="currentColor" className="text-muted-foreground">b</text>
-        <text x="148" y="34" fontSize="10" fontWeight="700" fill="currentColor" className="text-amber-500">slope = dy/dx</text>
-        <text x="134" y="122" fontSize="11" fontWeight="700" fill="currentColor" className="text-violet-500">∫ₐᵇ f(x) dx</text>
-      </svg>
-    ),
   },
   {
     subject: "Biology",
-    title: "DNA Double Helix & Base Pairing",
-    formula: "A = T (2 H-bonds)   ·   G ≡ C (3 H-bonds)",
+    title: "Molecular Genetics & Bioenergetics",
+    equation: "DNA → mRNA → Polypeptide   ·   C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP",
+    summary:
+      "Trace semi-conservative replication, transcription, translation, and cellular respiration pathways from glycolysis through oxidative phosphorylation.",
     accent: "text-rose-600 dark:text-rose-400 border-rose-500/25 bg-rose-500/5",
-    svg: (
-      <svg viewBox="0 0 320 170" className="h-44 w-full" role="img" aria-label="DNA double helix base pairing schematic SVG diagram">
-        {/* Two sugar-phosphate strands */}
-        <path
-          d="M 30 48 Q 85 116 140 48 T 250 48 T 300 84"
-          fill="none"
-          stroke="currentColor"
-          className="text-rose-500"
-          strokeWidth="2.8"
-        />
-        <path
-          d="M 30 116 Q 85 48 140 116 T 250 116 T 300 80"
-          fill="none"
-          stroke="currentColor"
-          className="text-teal-500"
-          strokeWidth="2.8"
-        />
-        {/* Base Pair Rungs */}
-        {[58, 85, 112, 168, 195, 222].map((x, idx) => (
-          <line
-            key={x}
-            x1={x}
-            y1={idx % 2 === 0 ? 64 : 74}
-            x2={x}
-            y2={idx % 2 === 0 ? 100 : 90}
-            stroke="currentColor"
-            strokeOpacity="0.45"
-            strokeWidth="2"
-            strokeDasharray={idx % 2 === 0 ? undefined : "3 2"}
-          />
-        ))}
-        {/* Annotations */}
-        <text x="26" y="34" fontSize="10" fontWeight="700" fill="currentColor" className="text-rose-500">5&apos; → 3&apos; strand</text>
-        <text x="26" y="138" fontSize="10" fontWeight="700" fill="currentColor" className="text-teal-500">3&apos; ← 5&apos; strand</text>
-        <text x="72" y="156" fontSize="10" fontWeight="600" fill="currentColor" className="text-muted-foreground">A=T (2 H) · G≡C (3 H) · 3.4 nm/turn</text>
-      </svg>
-    ),
   },
 ];
 
@@ -278,7 +145,7 @@ const STEPS = [
   {
     number: "01",
     title: "Explore concepts publicly",
-    description: "Review the NEB Class 11 & 12 curriculum structure, inspect concept diagrams, and ask Veer’s free guide.",
+    description: "Review the NEB Class 11 & 12 curriculum structure, inspect core formulas, and ask Veer’s free guide.",
     icon: Compass,
   },
   {
@@ -364,153 +231,114 @@ function Brand({ compact = false }: { compact?: boolean }) {
   );
 }
 
-/** Pure, solid top navigation bar — no floating pill or translucent overlay. */
+/** Static, full-width website header (no floating bar, no Sign in / Create account buttons). */
 function PublicHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background">
+    <header className="border-b border-border bg-background">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         <Brand />
-        <nav aria-label="Primary public navigation" className="hidden items-center gap-6 lg:flex">
+        <nav aria-label="Primary public navigation" className="hidden items-center gap-7 lg:flex">
           {PRIMARY_LINKS.map((href) => {
             const label = href === "/plans" ? "View Plan" : (navItemForHref(href)?.label ?? href);
             return (
               <Link
                 key={href}
                 href={href}
-                className="inline-flex h-16 items-center border-b-2 border-transparent px-1 text-sm font-semibold text-muted-foreground transition-colors hover:border-primary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex h-16 items-center border-b-2 border-transparent text-sm font-semibold text-muted-foreground transition-colors hover:border-primary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {label}
               </Link>
             );
           })}
         </nav>
-        <div className="flex items-center gap-3">
-          <Link
-            href="/login"
-            className="hidden items-center gap-1.5 px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:text-primary sm:inline-flex"
+        <details className="group relative lg:hidden">
+          <summary
+            aria-label="Open public navigation"
+            className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden"
           >
-            Sign in
-          </Link>
-          <Link
-            href="/signup"
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            <Menu className="h-5 w-5 group-open:hidden" aria-hidden="true" />
+            <X className="hidden h-5 w-5 group-open:block" aria-hidden="true" />
+          </summary>
+          <nav
+            aria-label="All public navigation"
+            className="absolute right-0 top-12 z-50 max-h-[calc(100dvh-5rem)] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border border-border bg-card p-4 shadow-xl"
           >
-            Create account
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-          <details className="group relative lg:hidden">
-            <summary
-              aria-label="Open public navigation"
-              className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden"
-            >
-              <Menu className="h-5 w-5 group-open:hidden" aria-hidden="true" />
-              <X className="hidden h-5 w-5 group-open:block" aria-hidden="true" />
-            </summary>
-            <nav
-              aria-label="All public navigation"
-              className="absolute right-0 top-12 max-h-[calc(100dvh-5rem)] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border border-border bg-card p-4 shadow-xl"
-            >
-              <div className="grid gap-4">
-                {publicGroups.map((group) => (
-                  <div key={group.label}>
-                    <p className="px-3 text-[10px] font-extrabold uppercase tracking-[0.16em] text-muted-foreground">
-                      {group.label}
-                    </p>
-                    <ul className="mt-1 grid gap-0.5">
-                      {group.items.map((item) => (
-                        <li key={item.href}>
-                          <Link
-                            href={item.href}
-                            className="flex min-h-10 items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                          >
-                            {item.href === "/plans" ? "View Plan" : item.label}
-                            <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </nav>
-          </details>
-        </div>
+            <div className="grid gap-4">
+              {publicGroups.map((group) => (
+                <div key={group.label}>
+                  <p className="px-3 text-[10px] font-extrabold uppercase tracking-[0.16em] text-muted-foreground">
+                    {group.label}
+                  </p>
+                  <ul className="mt-1 grid gap-0.5">
+                    {group.items.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          className="flex min-h-10 items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                          {item.href === "/plans" ? "View Plan" : item.label}
+                          <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </nav>
+        </details>
       </div>
     </header>
   );
 }
 
-/** Hero Knowledge Architecture SVG Blueprint */
+/** Pure HTML/CSS Curriculum Matrix (no custom SVG). */
 function StudyPreview() {
+  const subjects = [
+    { name: "Physics", topics: "Mechanics · Heat · Optics · Modern", tag: "Class 11 & 12" },
+    { name: "Chemistry", topics: "Physical · Inorganic · Organic", tag: "Class 11 & 12" },
+    { name: "Mathematics", topics: "Algebra · Vectors · Calculus", tag: "Class 11 & 12" },
+    { name: "Biology", topics: "Botany · Zoology · Genetics", tag: "Class 11 & 12" },
+  ];
+
   return (
-    <div className="relative mx-auto w-full max-w-xl lg:mx-0">
-      <div className="overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+    <div className="mx-auto w-full max-w-xl lg:mx-0">
+      <div className="rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
         <div className="flex items-center justify-between border-b border-border pb-4">
           <div>
             <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-primary">
-              NEB Knowledge Graph
+              NEB Curriculum Index
             </p>
             <p className="mt-1 text-sm font-extrabold text-foreground">
-              Concepts → Proofs → Visual Labs → PYQs
+              Concepts → Derivations → Labs → PYQs
             </p>
           </div>
           <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
-            Class 11 &amp; 12
+            6 Subjects
           </span>
         </div>
 
-        {/* SVG Knowledge Architecture Diagram */}
-        <div className="mt-4 rounded-xl border border-border/80 bg-muted/20 p-3">
-          <svg
-            viewBox="0 0 420 210"
-            className="w-full"
-            role="img"
-            aria-label="NEB Class 11 and 12 connected study architecture diagram"
-          >
-            {/* Connecting edges */}
-            <line x1="210" y1="54" x2="72" y2="118" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" />
-            <line x1="210" y1="54" x2="164" y2="118" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" />
-            <line x1="210" y1="54" x2="256" y2="118" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" />
-            <line x1="210" y1="54" x2="348" y2="118" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" />
-            <line x1="72" y1="150" x2="210" y2="180" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" strokeDasharray="4 3" />
-            <line x1="164" y1="150" x2="210" y2="180" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" strokeDasharray="4 3" />
-            <line x1="256" y1="150" x2="210" y2="180" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" strokeDasharray="4 3" />
-            <line x1="348" y1="150" x2="210" y2="180" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" strokeDasharray="4 3" />
-
-            {/* Root Node */}
-            <rect x="130" y="14" width="160" height="40" rx="8" fill="currentColor" fillOpacity="0.1" stroke="currentColor" className="text-primary" strokeWidth="1.8" />
-            <text x="210" y="32" textAnchor="middle" fontSize="11" fontWeight="800" fill="currentColor" className="text-foreground">NEB Core Syllabus</text>
-            <text x="210" y="46" textAnchor="middle" fontSize="9" fontWeight="600" fill="currentColor" className="text-muted-foreground">6 Subjects · Unit-Ordered</text>
-
-            {/* 4 Subject Pillars */}
-            {[
-              { x: 32, label: "Physics", sub: "Waves · Optics", cls: "text-sky-500" },
-              { x: 124, label: "Chemistry", sub: "Organic · Mole", cls: "text-emerald-500" },
-              { x: 216, label: "Math", sub: "Calculus · Vec", cls: "text-violet-500" },
-              { x: 308, label: "Biology", sub: "Cell · Genetics", cls: "text-rose-500" },
-            ].map((node) => (
-              <g key={node.label}>
-                <rect x={node.x} y="114" width="80" height="38" rx="7" fill="currentColor" fillOpacity="0.08" stroke="currentColor" className={node.cls} strokeWidth="1.5" />
-                <text x={node.x + 40} y="131" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="currentColor" className="text-foreground">{node.label}</text>
-                <text x={node.x + 40} y="144" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="currentColor" className="text-muted-foreground">{node.sub}</text>
-              </g>
-            ))}
-
-            {/* Bottom Outcome Node */}
-            <rect x="95" y="172" width="230" height="30" rx="7" fill="currentColor" fillOpacity="0.1" stroke="currentColor" className="text-emerald-500" strokeWidth="1.5" />
-            <text x="210" y="191" textAnchor="middle" fontSize="10" fontWeight="800" fill="currentColor" className="text-foreground">
-              Derivations · SVG Labs · PYQs · Mock Exams
-            </text>
-          </svg>
+        <div className="mt-4 divide-y divide-border rounded-lg border border-border bg-background">
+          {subjects.map((subj) => (
+            <div key={subj.name} className="flex items-center justify-between gap-3 px-4 py-3">
+              <div>
+                <p className="text-sm font-bold text-foreground">{subj.name}</p>
+                <p className="text-xs text-muted-foreground">{subj.topics}</p>
+              </div>
+              <span className="shrink-0 rounded border border-border bg-muted/40 px-2 py-0.5 text-[10px] font-bold text-muted-foreground">
+                {subj.tag}
+              </span>
+            </div>
+          ))}
         </div>
 
         <div className="mt-4 grid grid-cols-3 gap-2 text-center">
           {[
-            { k: "6", v: "Subjects" },
-            { k: "SVG + 3D", v: "Concept Labs" },
-            { k: "NEB · IOE · CEE", v: "PYQ Bank" },
+            { k: "11 + 12", v: "NEB Syllabus" },
+            { k: "Proofs & Labs", v: "Deep Study" },
+            { k: "NEB · IOE · CEE", v: "PYQ Practice" },
           ].map((item) => (
-            <div key={item.v} className="rounded-lg border border-border/70 bg-background px-2 py-2.5">
+            <div key={item.v} className="rounded-lg border border-border bg-muted/20 px-2 py-2.5">
               <p className="text-xs font-extrabold text-foreground">{item.k}</p>
               <p className="mt-0.5 text-[10px] font-semibold text-muted-foreground">{item.v}</p>
             </div>
@@ -585,14 +413,13 @@ export function HomePublic() {
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-18 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8 lg:py-20">
             <div className="motion-safe:animate-fade-in">
               <p className="inline-flex items-center gap-2 rounded-md border border-primary/25 bg-primary/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-primary">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 NEB Class 11 &amp; 12 · Academic Study System
               </p>
               <h1 className="prose-fluid-h1 mt-5 max-w-3xl">
                 One calm place to learn, practise, and move forward.
               </h1>
               <p className="prose-fluid-body mt-5 max-w-2xl text-muted-foreground">
-                Master Physics, Chemistry, Biology, Mathematics, English, and Nepali with structured concepts, step-by-step derivations, interactive SVG &amp; 3D science diagrams, past exam questions, and Veer study guidance.
+                Master Physics, Chemistry, Biology, Mathematics, English, and Nepali with structured concepts, step-by-step derivations, interactive labs, past exam questions, and Veer study guidance.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <Link href="/signup" className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
@@ -606,7 +433,7 @@ export function HomePublic() {
               </div>
               <p className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
                 <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-                Public concept previews and the Veer guide need no account.
+                Public concept notes and the Veer guide need no account.
               </p>
             </div>
             <div className="motion-safe:animate-fade-in" style={{ animationDelay: "100ms" }}>
@@ -615,37 +442,35 @@ export function HomePublic() {
           </div>
         </section>
 
-        {/* Visual Concept Diagrams Showcase (SVG) */}
-        <section aria-labelledby="concept-diagrams" className="border-b border-border/70 bg-muted/20">
+        {/* Core Concepts & Formula Reference (pure typography, no SVG) */}
+        <section aria-labelledby="concept-library" className="border-b border-border/70 bg-muted/20">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
             <div className="max-w-2xl">
               <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary">
-                Visual Concept Library
+                Core Knowledge Reference
               </p>
-              <h2 id="concept-diagrams" className="prose-fluid-h2 mt-2">
-                Core concepts illustrated with crisp SVG diagrams.
+              <h2 id="concept-library" className="prose-fluid-h2 mt-2">
+                Foundational concepts, laws, and key equations.
               </h2>
               <p className="prose-fluid-body mt-3 text-muted-foreground">
-                Every complex topic pairs rigorous equations with clean, scalable scientific schematics for rapid recall.
+                Every unit pairs clear conceptual explanations with exact mathematical relationships for board and entrance exams.
               </p>
             </div>
             <div className="mt-10 grid gap-5 md:grid-cols-2">
-              {CONCEPT_DIAGRAMS.map((item) => (
+              {CORE_CONCEPTS.map((item) => (
                 <article
                   key={item.title}
-                  className="flex flex-col justify-between rounded-2xl border border-border bg-card p-5 shadow-sm"
+                  className="flex flex-col justify-between rounded-xl border border-border bg-card p-6 shadow-sm"
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className={`rounded-md border px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider ${item.accent}`}>
+                  <div>
+                    <span className={`inline-block rounded-md border px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider ${item.accent}`}>
                       {item.subject}
                     </span>
-                    <code className="text-[11px] font-semibold text-muted-foreground">
-                      {item.formula}
-                    </code>
+                    <h3 className="prose-fluid-h4 mt-3">{item.title}</h3>
+                    <p className="prose-fluid-small mt-2 text-muted-foreground">{item.summary}</p>
                   </div>
-                  <h3 className="prose-fluid-h4 mt-3">{item.title}</h3>
-                  <div className="mt-4 rounded-xl border border-border/70 bg-background p-3">
-                    {item.svg}
+                  <div className="mt-4 rounded-lg border border-border bg-background px-3.5 py-2.5">
+                    <code className="text-xs font-semibold text-foreground">{item.equation}</code>
                   </div>
                 </article>
               ))}
@@ -659,14 +484,14 @@ export function HomePublic() {
             <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary">Study Architecture</p>
             <h2 id="public-features" className="prose-fluid-h2 mt-2">Everything built for deep conceptual mastery.</h2>
             <p className="prose-fluid-body mt-3 text-muted-foreground">
-              Explore the syllabus structure, worked derivations, interactive science visuals, and exam preparation tools.
+              Explore the syllabus structure, worked derivations, interactive science tools, and exam preparation modules.
             </p>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {STUDY_FEATURES.map(({ title, badge, description, href, icon: Icon, tone }) => (
-              <Link key={title} href={href} className="group rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <Link key={title} href={href} className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <div className="flex items-center justify-between">
-                  <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${tone}`} aria-hidden="true">
+                  <span className={`flex h-10 w-10 items-center justify-center rounded-lg ${tone}`} aria-hidden="true">
                     <Icon className="h-5 w-5" />
                   </span>
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground">
@@ -697,9 +522,9 @@ export function HomePublic() {
             </div>
             <ol className="mt-10 grid gap-5 md:grid-cols-3">
               {STEPS.map(({ number, title, description, icon: Icon }) => (
-                <li key={number} className="relative rounded-2xl border border-border bg-card p-6">
+                <li key={number} className="relative rounded-xl border border-border bg-card p-6">
                   <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary" aria-hidden="true">
                       <Icon className="h-5 w-5" />
                     </span>
                     <span className="text-3xl font-black tracking-tight text-border">{number}</span>
@@ -721,7 +546,7 @@ export function HomePublic() {
             </p>
             <h2 id="guide-title" className="prose-fluid-h2 mt-5">Ask a concept question before you begin.</h2>
             <p className="prose-fluid-body mt-4 text-muted-foreground">
-              Veer’s public guide gives concise answers on science, math, and curriculum topics. Create an account when you are ready for the full study library.
+              Type any science, math, or curriculum question to get a concise answer. Replies appear only after you ask.
             </p>
             <ul className="mt-6 space-y-3">
               {["No account required", "Instant concept explanations", "Curriculum-aligned guidance"].map((item) => (
@@ -746,7 +571,7 @@ export function HomePublic() {
             </div>
             <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {AUDIENCES.map(({ title, description, href, icon: Icon }) => (
-                <Link key={title} href={href} className="group rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <Link key={title} href={href} className="group rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   <Icon className="h-6 w-6 text-primary" aria-hidden="true" />
                   <h3 className="prose-fluid-h4 mt-5">{title}</h3>
                   <p className="prose-fluid-small mt-2 text-muted-foreground">{description}</p>
@@ -793,11 +618,11 @@ export function HomePublic() {
           </div>
         </section>
 
-        {/* FAQ */}
-        <section aria-labelledby="faq-title" className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:py-20">
+        {/* Questions & Answers (without writing "FAQ") */}
+        <section aria-labelledby="answers-title" className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:py-20">
           <div className="text-center">
             <CircleHelp className="mx-auto h-7 w-7 text-primary" aria-hidden="true" />
-            <h2 id="faq-title" className="prose-fluid-h2 mt-4">A few useful answers.</h2>
+            <h2 id="answers-title" className="prose-fluid-h2 mt-4">A few useful answers.</h2>
             <p className="prose-fluid-body mt-3 text-muted-foreground">Need more detail? Visit the <Link href="/help" className="font-bold text-primary hover:underline">Help Center</Link>.</p>
           </div>
           <div className="mt-9 divide-y divide-border border-y border-border">

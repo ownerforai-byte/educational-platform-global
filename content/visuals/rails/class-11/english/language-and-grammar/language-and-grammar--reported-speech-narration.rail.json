@@ -11,51 +11,50 @@
     "Communication Skills"
   ],
   "source": "platform",
-  "agentNotes": "Authoring contract: frontend/AGENTS.md §9 (extra unit card). Filled 2026-10-05 for daily-use narration; board row is NEB-style with no fabricated citation.",
+  "agentNotes": "Authored grammar practice in the English rail format. No official paper, year or mark allocation is claimed.",
   "card": {
     "tag": "Grammar · Narration",
-    "title": "Reported speech — backshifting without breaking meaning",
-    "href": "/class-11-notes/english",
+    "title": "Reported speech — retelling words from a new point of view",
+    "href": "/class-11-notes/english/language-and-grammar",
     "icon": "Network",
     "statKey": "pyq:english"
   },
   "rows": [
     {
-      "label": "Concept",
-      "text": "Reporting moves speech one step into the past: present→past, past→past perfect, will→would, can→could — because the reporting verb ('said') already sits in the past. Pronouns, places and times slide with the perspective (I→he, here→there, today→that day). Daily life reports constantly ('She said she was tired', 'They told me to wait'); mastering backshift is mastering everyday retelling."
+      "label": "Overview",
+      "text": "Reported speech retells what someone said without keeping the exact words. The reporter changes pronouns, time words and often verb tenses so that the sentence makes sense from the reporter's point of view."
     },
     {
-      "label": "Formula",
-      "kind": "formula",
-      "text": "say + statement → said (that) + backshifted clause  ·  am/is→was · are→were · V1→V2 · V2→had+V3 · will→would · can→could · today→that day · tomorrow→the next day · here→there  ·  'I am tired' → He said (that) he was tired"
+      "label": "Key idea",
+      "text": "Move every time reference back to the reporter's viewpoint. The reporting verb and the reported clause must show a clear and logical timeline."
     },
     {
-      "label": "Conditions",
-      "text": "Backshift fires only under a PAST reporting verb; 'She says she IS tired' stays present. Universal truths and still-true facts resist shifting ('He said the earth moves round the sun'). Orders become infinitives ('told me to wait'), yes/no questions become if/whether clauses with statement word-order."
+      "label": "Context and distinctions",
+      "text": "Backshift normally happens after a past reporting verb such as said or told. After a present reporting verb such as says, the tense usually stays present: 'She says she is tired.' Universal truths and facts that are still true may remain unchanged: 'He said the earth moves around the sun.'"
     },
     {
-      "label": "Special cases",
-      "text": "Questions lose their question order on reporting ('Where are you?' → 'asked where I was' — never 'where was I'). 'Said to me' becomes 'told me'; bare 'said' takes no object. Requests soften to 'asked/requested + infinitive'. Exclamations reframe as 'exclaimed with joy/sorrow that…'."
+      "label": "Forms and features",
+      "text": "Common changes: am/is → was; are → were; present simple → past simple; past simple → past perfect; will → would; can → could. Time and place words also change: today → that day, tomorrow → the next day, here → there. Statements usually keep that, although it may be omitted."
     },
     {
-      "label": "Solved",
-      "text": "'I am tired,' he said → He said (that) he was tired: pronoun I→he, present am→past was, 'that' optional. Two moves, both mandatory — miss the pronoun and the reporter claims the tiredness; miss the tense and the timeline breaks. Test both directions: direct↔indirect."
+      "label": "Worked example",
+      "text": "Direct: 'I am tired,' he said.\nReported: He said that he was tired.\nWhy it works: I becomes he because the reporter is talking about him, and am becomes was after the past reporting verb said. That is optional but makes the reported clause clear."
     },
     {
-      "label": "Limitation",
-      "text": "Mechanical backshifting mangles still-true statements and habitual truths — meaning overrides the rule. Tone, sarcasm and emphasis evaporate in reported form ('Yeah, right' cannot backshift). Some languages report without shifting at all; English insists."
+      "label": "Interpretation notes",
+      "text": "Reported questions use statement word order: 'Where are you?' → He asked where I was. Yes/no questions use if or whether. Orders and requests use an infinitive: 'Wait here' → He told me to wait there. Said to becomes told when a person is mentioned."
     },
     {
-      "label": "Derivation",
-      "text": "Derive the shift from timeline logic: the report happens AFTER the speech, so every time-reference steps back one notch along the tense ladder (present→past→past perfect), then stops — past perfect cannot shift further. Pronoun/place/time slides follow the same single principle: re-anchor every deictic word to the reporter's standpoint."
+      "label": "Step-by-step analysis",
+      "text": "1. Choose a reporting verb that fits the meaning.\n2. Change the pronoun to match the new viewpoint.\n3. Shift the tense if the reporting verb is past.\n4. Change time, place and demonstrative words.\n5. For questions, remove question order and use if/whether when needed.\n6. For orders, use told/asked + person + to-infinitive."
     },
     {
-      "label": "Shortcut",
-      "text": "Ladder drill: will→would, can→could, V1→V2, V2→had+V3 — chant it. Questions: if/whether + statement order. Orders: told/asked + to-infinitive. Check pronouns LAST (most forgotten mark) — re-read with 'who is who?'."
+      "label": "Writing guidance",
+      "text": "Keep the original meaning, not just the original words. Do not backshift a fact that is still unchanged. Check who each pronoun refers to, and read the reported sentence beside the direct sentence to catch missing time or viewpoint changes."
     },
     {
-      "label": "Board question",
-      "text": "NEB-style: direct↔indirect pairs ('I am tired' → reported; 'Where are you going?' → asked-form); orders as infinitives; said-to→told conversion. Narration + tense backshift is the highest-frequency grammar pair."
+      "label": "Practice question",
+      "text": "Report: 'Where are you going?' she asked me.\nAnswer: She asked me where I was going.\nExplanation: the question becomes a statement clause with where + subject + verb, you changes to I, and are going becomes was going after the past reporting verb asked."
     }
   ]
 }

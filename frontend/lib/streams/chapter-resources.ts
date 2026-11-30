@@ -117,6 +117,22 @@ const DOC_LOCATIONS: Record<string, readonly string[]> = {
   "neb-essays-grade11-12": ["writing-and-composition"],
   "writing-hub": ["writing-and-composition"],
   "nepali-hub": [],
+  // Nepali XI CDC अभ्यास समाधान — one answer document per पाठ (१–१२) plus the
+  // classification overview, all filed under the साहित्य-अध्ययन unit so each
+  // renders as its own Direct Stream block on that unit's Resources tab.
+  "nepali-xi-ch01-veer-purkha": ["sahitya-adhyayan"],
+  "nepali-xi-ch02-gauko-maya": ["sahitya-adhyayan"],
+  "nepali-xi-ch03-sanskriti": ["sahitya-adhyayan"],
+  "nepali-xi-ch04-yogmaya": ["sahitya-adhyayan"],
+  "nepali-xi-ch05-chithi": ["sahitya-adhyayan"],
+  "nepali-xi-ch06-tyo-feri": ["sahitya-adhyayan"],
+  "nepali-xi-ch07-paryatan": ["sahitya-adhyayan"],
+  "nepali-xi-ch08-taja-khabar": ["sahitya-adhyayan"],
+  "nepali-xi-ch09-safalta": ["sahitya-adhyayan"],
+  "nepali-xi-ch10-krishishala": ["sahitya-adhyayan"],
+  "nepali-xi-ch11-rara": ["sahitya-adhyayan"],
+  "nepali-xi-ch12-jalsrot": ["sahitya-adhyayan"],
+  "nepali-xi-overview": ["sahitya-adhyayan"],
   // English XII authored unit deep-dives — one per theme unit, filed under the
   // class-12 language-development unit (all 20 theme units share that unit id,
   // so each chapter's Resources tab lists every unit deep-dive with its own

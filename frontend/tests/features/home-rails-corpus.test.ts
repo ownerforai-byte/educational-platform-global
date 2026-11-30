@@ -189,6 +189,22 @@ describe("home rail corpus", () => {
     expect(slide.rows.every((row) => row.kind !== "formula")).toBe(true);
   });
 
+  it("keeps every English and Nepali rail ready and free of STEM framing", () => {
+    const entries = loadHomeRailCorpus(corpusRoot()).filter(
+      (entry) => entry.subjectSlug === "english" || entry.subjectSlug === "nepali",
+    );
+    const stemLabels = new Set(HOME_RAIL_ROWS.map((row) => row.label));
+    expect(entries.length).toBeGreaterThan(0);
+    for (const entry of entries) {
+      expect(entry.ready, `${entry.file}: ${entry.reasons.join("; ")}`).toBe(true);
+      for (const row of entry.record.rows) {
+        expect(stemLabels.has(row.label), `${entry.file}: ${row.label}`).toBe(false);
+        expect(row.kind).not.toBe("formula");
+        expect(row.text).not.toMatch(/भर्ने चरणमा|to be filled|coming soon|placeholder/iu);
+      }
+    }
+  }, 60_000);
+
   it("keeps draft skeletons off the rail and accepts a filled card", () => {
     const skeleton = buildRailSkeleton(HOME_RAIL_CLASS_SLUG, "physics", "Physics", {
       id: "vectors",
