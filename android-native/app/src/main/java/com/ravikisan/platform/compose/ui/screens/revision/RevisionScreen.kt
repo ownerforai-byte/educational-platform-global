@@ -80,7 +80,7 @@ fun RevisionScreen(
             }
         }
 
-        state.daysLeft?.let { days ->
+        state.daysLeft?.takeIf { it > 0 }?.let { days ->
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),

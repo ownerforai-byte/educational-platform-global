@@ -5,21 +5,27 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Award
+import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -42,6 +48,7 @@ import com.ravikisan.platform.compose.ui.screens.streaks.local.streakLabel
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
 import com.ravikisan.platform.compose.ui.screens.study.hasStudyLevel
 import com.ravikisan.platform.compose.ui.screens.study.studyAccessLevelFor
+import com.ravikisan.platform.compose.ui.theme.RnAccent
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -152,11 +159,19 @@ fun StreaksScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            ProgressHeader(
-                "Streaks and badges",
-                "${streakLabel(state.streak)}. ${state.earned} of ${state.badges.size} badges earned." +
-                    if (state.loading) " Loading progress…" else "",
-            )
+            // Web header: flame icon beside the title.
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Icon(Icons.Filled.LocalFireDepartment, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(24.dp))
+                    Text("Streaks and badges", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                }
+                Text(
+                    "${streakLabel(state.streak)}. ${state.earned} of ${state.badges.size} badges earned." +
+                        if (state.loading) " Loading progress…" else "",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
         if (state.fromCache) item { ProgressOfflineBanner() }
 
@@ -180,30 +195,36 @@ fun StreaksScreen(
             item {
                 Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("Next milestone: ${next.title}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        Text("Next milestone: ${next.title}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                         Text("${next.description} (${next.progress}% there)", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
         }
 
-        items(state.badges, key = { it.id }) { badge ->
-            Card(
-                Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = if (badge.earned) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                ),
-            ) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(badge.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                    Text(badge.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(
-                        if (badge.earned) "Earned" else "${badge.progress}%",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = if (badge.earned) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+        // Badge grid — web `grid sm:grid-cols-2 lg:grid-cols-3`, 2-up on phone.
+        val badgeRows = state.badges.chunked(2)
+        items(badgeRows.size, key = { badgeRows[it].first().id }) { rowIndex ->
+            val row = badgeRows[rowIndex]
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                row.forEach { badge ->
+                    Card(
+                        Modifier.weight(1f).then(if (badge.earned) Modifier else Modifier.alpha(0.6f)),
+                    ) {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Icon(Icons.Filled.Award, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Text(badge.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                            }
+                            Text(badge.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(
+                                if (badge.earned) "Earned" else "${badge.progress}%",
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
+                    }
                 }
+                if (row.size == 1) Spacer(Modifier.weight(1f))
             }
         }
     }

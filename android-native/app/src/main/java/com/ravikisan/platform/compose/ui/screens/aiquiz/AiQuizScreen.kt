@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.aiquiz
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,6 +14,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -84,6 +86,9 @@ val QUIZ_SUBJECTS = listOf(
 )
 
 fun isChoiceFormat(format: String): Boolean = format == "mcq" || format == "true-false"
+
+private fun isCorrectOption(question: AiQuizQuestionDto, optionIndex: Int): Boolean =
+    optionIndex == question.correctIndex
 
 data class AiQuizState(
     val phase: String = "config",
@@ -420,27 +425,60 @@ fun AiQuizScreen(
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        LinearProgressIndicator(
+            progress = { if (total == 0) 0f else state.answered.toFloat() / total },
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Text(
+            "${state.answered}/$total answered",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         Text(question.prompt, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
 
         if (isChoiceFormat(state.format)) {
+            val chosen = state.selectedIndices[index]
             question.options.forEachIndexed { optionIndex, option ->
-                val selected = state.selectedIndices[index] == optionIndex
-                val revealed = state.showResults
+                val selected = chosen == optionIndex
+                val revealed = state.showResults || chosen != null
                 Card(
-                    onClick = { if (!revealed) viewModel.selectOption(index, optionIndex) },
+                    onClick = { if (chosen == null && !state.showResults) viewModel.selectOption(index, optionIndex) },
                     enabled = !revealed,
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(
                         containerColor = when {
                             revealed && optionIndex == question.correctIndex -> MaterialTheme.colorScheme.primaryContainer
-                            revealed && selected -> MaterialTheme.colorScheme.errorContainer
+                            revealed && selected && !isCorrectOption(question, optionIndex) -> MaterialTheme.colorScheme.errorContainer
                             selected -> MaterialTheme.colorScheme.secondaryContainer
                             else -> MaterialTheme.colorScheme.surface
                         },
                     ),
                 ) {
-                    Column(Modifier.padding(12.dp)) {
-                        Text("${('A' + optionIndex)}) $option", style = MaterialTheme.typography.bodyMedium)
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(
+                                "${('A' + optionIndex)}",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = when {
+                                    revealed && optionIndex == question.correctIndex -> MaterialTheme.colorScheme.onPrimary
+                                    revealed && selected && !isCorrectOption(question, optionIndex) -> MaterialTheme.colorScheme.onError
+                                    else -> MaterialTheme.colorScheme.onSurfaceVariant
+                                },
+                                modifier = Modifier
+                                    .background(
+                                        when {
+                                            revealed && optionIndex == question.correctIndex -> MaterialTheme.colorScheme.primary
+                                            revealed && selected && !isCorrectOption(question, optionIndex) -> MaterialTheme.colorScheme.error
+                                            selected -> MaterialTheme.colorScheme.primaryContainer
+                                            else -> MaterialTheme.colorScheme.surfaceVariant
+                                        },
+                                        MaterialTheme.shapes.small,
+                                    )
+                                    .padding(horizontal = 8.dp, vertical = 5.dp),
+                            )
+                            Text(option, style = MaterialTheme.typography.bodyMedium)
+                        }
                         if (revealed) {
                             val analysis = when ('A' + optionIndex) {
                                 'A' -> question.optionAnalysis?.A
@@ -455,6 +493,21 @@ fun AiQuizScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
+                    }
+                }
+            }
+            if (chosen != null) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)),
+                ) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            if (chosen == question.correctIndex) "Correct — you chose the right option" else "Not quite — review the correct option",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        Text(question.explanation, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
@@ -477,6 +530,22 @@ fun AiQuizScreen(
             )
         }
 
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            state.questions.indices.forEach { questionIndex ->
+                TextButton(onClick = { viewModel.goTo(questionIndex) }) {
+                    Text(
+                        if (questionIndex == index) "●" else if (
+                            state.selectedIndices.containsKey(questionIndex) ||
+                            !state.textAnswers[questionIndex].isNullOrBlank()
+                        ) "•" else "○",
+                        color = if (questionIndex == index) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (index > 0) {
                 OutlinedButton(onClick = { viewModel.goTo(index - 1) }) { Text("Back") }

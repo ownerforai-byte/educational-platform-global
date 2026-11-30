@@ -1,20 +1,33 @@
 package com.ravikisan.platform.compose.ui.screens.certificates
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Award
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -44,6 +57,8 @@ import com.ravikisan.platform.compose.ui.screens.progress.ProgressSignInCard
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
 import com.ravikisan.platform.compose.ui.screens.study.hasStudyLevel
 import com.ravikisan.platform.compose.ui.screens.study.studyAccessLevelFor
+import com.ravikisan.platform.compose.ui.theme.RnAccent
+import com.ravikisan.platform.compose.ui.theme.RnShapes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -122,39 +137,81 @@ class CertificatesViewModel @Inject constructor(
     }
 }
 
+/**
+ * Web summary-strip tile: `rounded-2xl border p-4` — amber-bordered for the
+ * earned tile, plain border for the other two, uppercase label + icon.
+ */
 @Composable
-private fun SummaryCard(label: String, value: String, detail: String) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+private fun SummaryCard(label: String, value: String, detail: String, amber: Boolean = false) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RnShapes.xl,
+        colors = if (amber) CardDefaults.cardColors(containerColor = RnAccent.amber.copy(alpha = 0.06f)) else CardDefaults.cardColors(),
+        border = if (amber) BorderStroke(1.dp, RnAccent.amber.copy(alpha = 0.3f)) else null,
+    ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black)
             Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
 
+/**
+ * Web UnitRow: bordered rounded-xl row — state icon (award / book / lock),
+ * unit title + "N/M topics", and a status pill on the right (Certified amber,
+ * N% sky, Locked muted). The web row carries no progress bar.
+ */
 @Composable
 private fun UnitCertificateRow(unit: UnitCert, onClick: () -> Unit) {
-    val earned = unit.state == UnitCertState.EARNED
+    val stateColor = when (unit.state) {
+        UnitCertState.EARNED -> RnAccent.amber
+        UnitCertState.IN_PROGRESS -> RnAccent.sky
+        UnitCertState.LOCKED -> MaterialTheme.colorScheme.onSurfaceVariant
+    }
     Row(
         Modifier.fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RnShapes.lg)
             .clickable(onClick = onClick)
-            .padding(12.dp),
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f), RnShapes.lg)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(unit.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+        Icon(
+            imageVector = when (unit.state) {
+                UnitCertState.EARNED -> Icons.Filled.Award
+                UnitCertState.IN_PROGRESS -> Icons.Filled.MenuBook
+                UnitCertState.LOCKED -> Icons.Filled.Lock
+            },
+            contentDescription = null,
+            tint = stateColor,
+            modifier = Modifier.size(16.dp),
+        )
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(unit.title, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, maxLines = 1)
             Text(
-                "${unit.completed}/${unit.total} topics · ${when (unit.state) {
-                    UnitCertState.EARNED -> "Certified"
-                    UnitCertState.IN_PROGRESS -> "${unit.percent}% complete"
-                    UnitCertState.LOCKED -> "Not started"
-                }}",
-                style = MaterialTheme.typography.bodySmall,
+                "${unit.completed}/${unit.total} topics",
+                style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            ProgressMiniBar(unit.percent, Modifier.fillMaxWidth())
+        }
+        Box(
+            Modifier
+                .clip(RoundedCornerShape(percent = 50))
+                .background(stateColor.copy(alpha = 0.15f))
+                .padding(horizontal = 8.dp, vertical = 2.dp),
+        ) {
+            Text(
+                when (unit.state) {
+                    UnitCertState.EARNED -> "CERTIFIED"
+                    UnitCertState.IN_PROGRESS -> "${unit.percent}%"
+                    UnitCertState.LOCKED -> "LOCKED"
+                },
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Bold,
+                color = stateColor,
+            )
         }
     }
 }
@@ -168,21 +225,42 @@ private fun SubjectCertificateSection(
         Math.round(subject.completedTopics * 100.0 / subject.totalTopics).toInt()
     } else 0
     Card(modifier = Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Column {
+            // Web section header: divider below, bar (w-24) + percent on the right.
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text(subject.subjectName, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(subject.subjectName, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        if (subject.mastered) {
+                            Box(
+                                Modifier
+                                    .clip(RoundedCornerShape(percent = 50))
+                                    .background(RnAccent.amber.copy(alpha = 0.15f))
+                                    .padding(horizontal = 8.dp, vertical = 2.dp),
+                            ) {
+                                Text("SUBJECT CERTIFIED", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = RnAccent.amber)
+                            }
+                        }
+                    }
                     Text(
-                        "${subject.className} · ${subject.certifiedUnits}/${subject.units.size} units certified" +
-                            if (subject.mastered) " · Subject certified" else "",
-                        style = MaterialTheme.typography.bodySmall,
+                        "${subject.className} · ${subject.certifiedUnits}/${subject.units.size} units certified",
+                        style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Text("$percent%", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                Box(Modifier.width(96.dp)) {
+                    ProgressMiniBar(percent, Modifier.fillMaxWidth())
+                }
+                Text("$percent%", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
             }
-            ProgressMiniBar(percent, Modifier.fillMaxWidth())
-            for (unit in subject.units) UnitCertificateRow(unit, onOpenSubject)
+            HorizontalDivider()
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                for (unit in subject.units) UnitCertificateRow(unit, onOpenSubject)
+            }
         }
     }
 }
@@ -201,7 +279,28 @@ fun CertificatesScreen(
         contentPadding = PaddingValues(vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item { ProgressHeader("Certificates", "Finish every topic in a unit to certify it; certify every unit to master a subject.") }
+        item {
+            // Web header: icon tile + title + description (certificates page.tsx).
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier
+                        .size(44.dp)
+                        .clip(RnShapes.lg)
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Icons.Filled.Award, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("Certificates", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    Text(
+                        "Earn a certificate for each unit you complete. Finish all units in a subject to unlock the subject completion certificate.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
         when {
             state.needsSignIn -> item {
                 ProgressSignInCard(
@@ -220,9 +319,9 @@ fun CertificatesScreen(
                 if (!state.loading && state.error == null) {
                     item {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            SummaryCard("Earned", stats.earned.toString(), "${stats.unitCerts} unit · ${stats.subjectCerts} subject")
-                            SummaryCard("Units", "${stats.unitCerts}/${stats.totalUnits}", "Finish every topic")
-                            SummaryCard("Syllabus", "${stats.percent}%", "${stats.completedTopics}/${stats.totalTopics} topics")
+                            SummaryCard("Certificates earned", "${stats.earned}", "${stats.unitCerts} unit · ${stats.subjectCerts} subject", amber = true)
+                            SummaryCard("Units certified", "${stats.unitCerts} / ${stats.totalUnits}", "Finish every topic")
+                            SummaryCard("Syllabus complete", "${stats.percent}%", "${stats.completedTopics} of ${stats.totalTopics} topics")
                         }
                     }
                     item {
@@ -256,12 +355,16 @@ fun CertificatesScreen(
                     if (visible.isEmpty()) {
                         item {
                             Card(modifier = Modifier.fillMaxWidth()) {
-                                Text(
-                                    if (stats.totalTopics == 0) "Complete units in your subjects to earn your first certificate."
-                                    else "No certificates match these filters yet — try All, or keep studying.",
-                                    Modifier.padding(24.dp),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                )
+                                Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Icon(Icons.Filled.Award, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(32.dp))
+                                    Text("Nothing here yet", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                                    Text(
+                                        if (stats.totalTopics == 0) "Complete units in your subjects to earn your first certificate."
+                                        else "No certificates match these filters yet — try All, or keep studying.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
                             }
                         }
                     }

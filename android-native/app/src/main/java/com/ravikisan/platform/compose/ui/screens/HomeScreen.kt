@@ -1,57 +1,98 @@
 package com.ravikisan.platform.compose.ui.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CloudOff
-import androidx.compose.material.icons.filled.Forum
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.MenuBook
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Quiz
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.EventAvailable
+import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.TrendingUp
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.core.contract.MobileClassDto
-import com.ravikisan.platform.compose.data.repository.RecentUnit
+import com.ravikisan.platform.compose.core.contract.MobileSubjectDto
+import com.ravikisan.platform.compose.data.repository.ProgressSummaryLite
+import com.ravikisan.platform.compose.ui.components.shell.QuickLink
+import com.ravikisan.platform.compose.ui.components.shell.QUICK_LINKS
+import com.ravikisan.platform.compose.ui.components.shell.Spotlight
+import com.ravikisan.platform.compose.ui.components.shell.accessLabel
+import com.ravikisan.platform.compose.ui.components.shell.nextRung
+import com.ravikisan.platform.compose.ui.components.shell.openSectionsFor
+import com.ravikisan.platform.compose.ui.components.shell.sectionsFor
+import com.ravikisan.platform.compose.ui.components.shell.spotlightsFor
+import com.ravikisan.platform.compose.ui.components.shell.tierBlurb
+import com.ravikisan.platform.compose.ui.components.shell.tierHeadline
+import com.ravikisan.platform.compose.ui.components.shell.tierSparks
+import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
+import com.ravikisan.platform.compose.ui.theme.RnAccent
+import com.ravikisan.platform.compose.ui.theme.RnShapes
+import com.ravikisan.platform.compose.ui.theme.tabular
+import com.ravikisan.platform.compose.ui.theme.subjectVisual
+import com.ravikisan.platform.compose.ui.theme.tierAccent
+import java.time.LocalDate
+import java.time.LocalTime
 
 /**
- * Home dashboard — the app's cold-start surface, fully wired to the real API:
- * - auth state banner (validated against `/api/auth/me`, sign-in → `auth`);
- * - search bar → `search`;
- * - continue-studying row from device-local recents → `study/{unitId}`;
- * - subject/class quick-launch cards (live syllabus tree) → `learn`;
- * - quick links to Practice, Veer AI and Community.
+ * Home desk — the native port of the website's tier interface
+ * (`frontend/components/home/tier-interfaces.tsx` → `TierPage`), in the same
+ * order and with the same gating:
+ *
+ *   1. syllabus coverage bar (`home-syllabus-progress.tsx`);
+ *   2. tier hero — greeting, rung chip, streak, sparks (`TierHero`);
+ *   3. desk pulse — continue / streak / topics done / exam countdown
+ *      (`DeskPulse`);
+ *   4. quick links, muted below the rung (`QuickLinksRail`);
+ *   5. per-rung spotlights (`SpotlightRow`);
+ *   6. "Open for you" rail — only sections at or below the rung;
+ *   7. the subject rail (`home-sections.tsx` card design,
+ *      `subject-visuals.ts` accents) from the offline-tolerant syllabus tree;
+ *   8. next-rung teaser (`NextRungTeaser`).
+ *
+ * Every colour/size comes from the theme; nothing here hard-codes a hex value.
  */
 @Composable
 fun HomeScreen(
@@ -62,71 +103,664 @@ fun HomeScreen(
     onOpenAiTutor: () -> Unit = {},
     onOpenCommunity: () -> Unit = {},
     onOpenAuth: () -> Unit = {},
+    onOpenRoute: (webHref: String) -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val access = state.access
+
+    // Dedicated callbacks stay wired for the destinations they own; every other
+    // registry href falls through to the shell's href resolver.
+    val open: (String) -> Unit = { href ->
+        when (href) {
+            "/search" -> onOpenSearch()
+            "/quiz" -> onOpenPractice()
+            "/chat", "/ask" -> onOpenAiTutor()
+            "/ai/community", "/community" -> onOpenCommunity()
+            else -> onOpenRoute(href)
+        }
+    }
 
     LaunchedEffect(Unit) { viewModel.refresh() }
 
+    // Continue target: the journey's in-progress topic first (website rule),
+    // then the device-local recent for a signed-out viewer.
+    val continueUnitId = state.nextUnitId ?: state.recents.firstOrNull()?.id
+    val onContinue: () -> Unit = {
+        if (continueUnitId != null) onOpenUnit(continueUnitId) else onOpenLearn()
+    }
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(28.dp),
     ) {
-        item { Header(state.user?.fullName) }
+        state.summary?.let { summary ->
+            item {
+                SyllabusCoverageBar(
+                    summary = summary,
+                    onContinue = onContinue,
+                )
+            }
+        }
 
         item {
-            AuthBanner(
-                user = state.user,
-                sessionChecked = state.sessionChecked,
+            TierHero(
+                state = state,
                 onOpenAuth = onOpenAuth,
             )
         }
 
         item {
-            SearchBarCard(onClick = onOpenSearch)
+            DeskPulse(
+                state = state,
+                onContinue = onContinue,
+                onOpenRoute = open,
+            )
         }
 
-        if (state.recents.isNotEmpty()) {
-            item { SectionTitle("Continue studying", Icons.Filled.History) }
-            items(state.recents, key = { "recent-${it.id}" }) { recent ->
-                RecentUnitCard(recent = recent, onClick = { onOpenUnit(recent.id) })
-            }
-        }
+        item { QuickLinksRail(access = access, onOpenRoute = open) }
 
-        item { SectionTitle("Quick links", Icons.Filled.AutoAwesome) }
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                QuickLinkTile("Practice", Icons.Filled.Quiz, Modifier.weight(1f), onOpenPractice)
-                QuickLinkTile("Veer AI", Icons.Filled.AutoAwesome, Modifier.weight(1f), onOpenAiTutor)
-                QuickLinkTile("Community", Icons.Filled.Forum, Modifier.weight(1f), onOpenCommunity)
-            }
-        }
+        item { SpotlightRow(spotlights = spotlightsFor(access), onOpenRoute = open) }
+
+        item { OpenSectionsRail(access = access, onOpenRoute = open) }
 
         item {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                SectionTitle("Study by class", Icons.Filled.MenuBook)
-                Spacer(Modifier.weight(1f))
+            SubjectsRail(
+                classes = state.classes,
+                loading = state.loading && state.classes.isEmpty(),
+                error = state.error,
+                fromCache = state.fromCache,
+                onRetry = viewModel::refresh,
+                onOpenLearn = onOpenLearn,
+                onOpenRoute = open,
+            )
+        }
+
+        nextRung(access)?.let { next ->
+            item { NextRungTeaser(next = next, current = access) }
+        }
+    }
+}
+
+// ── 1. Coverage bar ─────────────────────────────────────────────────────────
+
+@Composable
+private fun SyllabusCoverageBar(summary: ProgressSummaryLite, onContinue: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(
+            text = "Syllabus",
+            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
+            color = colors.onSurface,
+        )
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .height(6.dp)
+                .clip(CircleShape)
+                .background(colors.surfaceVariant),
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(summary.percent.coerceIn(0, 100) / 100f)
+                    .height(6.dp)
+                    .clip(CircleShape)
+                    .background(colors.primary),
+            )
+        }
+        Text(
+            text = "${summary.percent}%",
+            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.ExtraBold).tabular(),
+            color = colors.primary,
+        )
+        Text(
+            text = "Continue",
+            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
+            color = colors.primary,
+            modifier = Modifier
+                .clip(RnShapes.sm)
+                .clickable(onClick = onContinue)
+                .padding(horizontal = 2.dp, vertical = 2.dp),
+        )
+    }
+}
+
+// ── 2. Tier hero ────────────────────────────────────────────────────────────
+
+/** Web `greetingFor`: the desk knows what time of day the student sits down. */
+private fun greetingFor(hour: Int): String = when {
+    hour < 5 -> "Burning the midnight oil"
+    hour < 12 -> "Good morning"
+    hour < 17 -> "Good afternoon"
+    else -> "Good evening"
+}
+
+private fun dateLabel(today: LocalDate): String =
+    "${today.dayOfWeek.name.lowercase().replaceFirstChar { it.uppercase() }}, " +
+        "${today.month.name.lowercase().replaceFirstChar { it.uppercase() }} ${today.dayOfMonth}"
+
+@Composable
+private fun TierHero(state: HomeUiState, onOpenAuth: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val accent = tierAccent(state.access)
+    val name = state.user?.fullName?.takeIf { it.isNotBlank() }
+        ?: state.user?.email?.substringBefore('@')
+        ?: "there"
+    val now = if (state.sessionChecked) LocalTime.now() else null
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RnShapes.xxl)
+            .background(
+                Brush.linearGradient(listOf(accent.copy(alpha = 0.10f), colors.surface, colors.surface)),
+            )
+            .border(2.dp, colors.outline.copy(alpha = 0.8f), RnShapes.xxl),
+    ) {
+        // Cover accents — the web's two translucent primary discs.
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .offset(x = 40.dp, y = (-40).dp)
+                .size(160.dp)
+                .clip(CircleShape)
+                .background(colors.primary.copy(alpha = 0.05f)),
+        )
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .offset(x = (-96).dp, y = 56.dp)
+                .size(144.dp)
+                .clip(CircleShape)
+                .background(colors.primary.copy(alpha = 0.05f)),
+        )
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(24.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Column(Modifier.weight(1f)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .clip(RnShapes.xl)
+                            .background(colors.primary.copy(alpha = 0.1f))
+                            .padding(8.dp),
+                    ) {
+                        Icon(
+                            imageVector = tierIcon(state.access),
+                            contentDescription = null,
+                            tint = colors.primary,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                    Text(
+                        text = "${accessLabel(state.access)} interface".uppercase(),
+                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.5.sp),
+                        color = colors.primary,
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(colors.primary.copy(alpha = 0.1f))
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                    )
+                    if (state.streak > 0) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            modifier = Modifier
+                                .clip(CircleShape)
+                                .background(RnAccent.orange.copy(alpha = 0.1f))
+                                .border(1.dp, RnAccent.orange.copy(alpha = 0.3f), CircleShape)
+                                .padding(horizontal = 10.dp, vertical = 4.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.LocalFireDepartment,
+                                contentDescription = null,
+                                tint = RnAccent.orange,
+                                modifier = Modifier.size(12.dp),
+                            )
+                            Text(
+                                text = "${state.streak}-day streak",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = RnAccent.orange,
+                            )
+                        }
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
                 Text(
-                    "Open syllabus",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.clickable(onClick = onOpenLearn),
+                    text = now?.let { dateLabel(LocalDate.now()) }.orEmpty(),
+                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.6.sp),
+                    color = colors.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = if (now != null) {
+                        "${greetingFor(now.hour)}, $name."
+                    } else {
+                        tierHeadline(state.access)
+                    },
+                    style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold),
+                    color = colors.onSurface,
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = tierHeadline(state.access),
+                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                    color = colors.onSurface,
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = tierBlurb(state.access),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                )
+            }
+
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .clip(RnShapes.xl)
+                    .background(colors.background.copy(alpha = 0.7f))
+                    .border(2.dp, colors.outline.copy(alpha = 0.8f), RnShapes.xl)
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+            ) {
+                if (state.user == null && state.sessionChecked) {
+                    Text(
+                        text = "Sign in",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = colors.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Button(onClick = onOpenAuth) { Text("Sign in") }
+                } else {
+                    Text(
+                        text = "Veer sparks".uppercase(),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = colors.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = tierSparks(state.access),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold).tabular(),
+                        color = colors.primary,
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = "notes 1 spark · labs ${accessLabel(StudyAccessLevel.PLUS)}",
+                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
+                        color = colors.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun tierIcon(level: StudyAccessLevel): ImageVector = when (level) {
+    StudyAccessLevel.GUEST -> Icons.Filled.AutoAwesome
+    StudyAccessLevel.MEMBER -> Icons.Filled.School
+    StudyAccessLevel.PLUS -> Icons.Filled.AutoAwesome
+    StudyAccessLevel.PRO -> Icons.Filled.TrendingUp
+    StudyAccessLevel.OWNER -> Icons.Filled.EmojiEvents
+}
+
+// ── 3. Desk pulse ───────────────────────────────────────────────────────────
+
+private data class PulseTile(
+    val icon: ImageVector,
+    val label: String,
+    val value: String,
+    val hint: String,
+    val href: String?,
+    val accent: Color,
+)
+
+@Composable
+private fun DeskPulse(
+    state: HomeUiState,
+    onContinue: () -> Unit,
+    onOpenRoute: (String) -> Unit,
+) {
+    val summary = state.summary
+    val days = state.examDays
+    val tiles = listOf(
+        PulseTile(
+            icon = Icons.Filled.PlayCircle,
+            label = "Continue",
+            value = state.nextTopicTitle ?: state.recents.firstOrNull()?.title ?: "Pick a topic",
+            hint = if (state.nextTopicTitle != null || state.recents.isNotEmpty()) {
+                "where you left off"
+            } else {
+                "open any chapter to begin"
+            },
+            href = null,
+            accent = RnAccent.sky,
+        ),
+        PulseTile(
+            icon = Icons.Filled.LocalFireDepartment,
+            label = "Study streak",
+            value = if (state.streak > 0) "${state.streak} day${if (state.streak == 1) "" else "s"}" else "Start today",
+            hint = if (state.streak > 0) "keep it alive" else "one topic starts it",
+            href = "/streaks",
+            accent = RnAccent.orange,
+        ),
+        PulseTile(
+            icon = Icons.Filled.EmojiEvents,
+            label = "Topics done",
+            value = summary?.let { "${it.completed} / ${it.total}" } ?: "…",
+            hint = summary?.let { "${it.percent}% of the syllabus" } ?: "from your journey",
+            href = "/progress",
+            accent = RnAccent.emerald,
+        ),
+        PulseTile(
+            icon = Icons.Filled.EventAvailable,
+            label = if (days != null && days >= 0) "Exam countdown" else "Study target",
+            value = if (days != null && days >= 0) "$days days" else "Set a goal",
+            hint = if (days != null && days >= 0) "to your exam date" else "plan your weeks",
+            href = "/goals",
+            accent = RnAccent.violet,
+        ),
+    )
+
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        tiles.forEach { tile ->
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RnShapes.xl)
+                    .background(MaterialTheme.colorScheme.surface)
+                    .border(2.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.8f), RnShapes.xl)
+                    .clickable {
+                        if (tile.href == null) onContinue() else onOpenRoute(tile.href)
+                    }
+                    .padding(16.dp),
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Icon(
+                            imageVector = tile.icon,
+                            contentDescription = null,
+                            tint = tile.accent,
+                            modifier = Modifier.size(16.dp),
+                        )
+                        Text(
+                            text = tile.label.uppercase(),
+                            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.6.sp),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = tile.value,
+                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.ExtraBold).tabular(),
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = tile.hint,
+                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+    }
+}
+
+// ── 4. Quick links ──────────────────────────────────────────────────────────
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun QuickLinksRail(access: StudyAccessLevel, onOpenRoute: (String) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Column {
+        RailHeading(
+            title = "Quick links",
+            subtitle = "The fast path for your plan; unavailable destinations are muted.",
+        )
+        Spacer(Modifier.height(12.dp))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            QUICK_LINKS.forEach { link: QuickLink ->
+                val unlocked = access.rank >= link.minTier.rank
+                Text(
+                    text = link.label,
+                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                    color = if (unlocked) colors.onSurface else colors.onSurfaceVariant.copy(alpha = 0.5f),
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(if (unlocked) colors.surface else colors.surfaceVariant.copy(alpha = 0.4f))
+                        .border(
+                            1.dp,
+                            if (unlocked) colors.outline.copy(alpha = 0.7f) else colors.outline.copy(alpha = 0.6f),
+                            CircleShape,
+                        )
+                        .clickable(enabled = unlocked) { onOpenRoute(link.href) }
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
                 )
             }
         }
+    }
+}
+
+// ── 5. Spotlights ───────────────────────────────────────────────────────────
+
+@Composable
+private fun SpotlightRow(spotlights: List<Spotlight>, onOpenRoute: (String) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        spotlights.forEach { spotlight ->
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 88.dp)
+                    .clip(RnShapes.xl)
+                    .background(colors.surface)
+                    .border(2.dp, colors.outline.copy(alpha = 0.8f), RnShapes.xl)
+                    .clickable { onOpenRoute(spotlight.href) }
+                    .padding(16.dp),
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .clip(RnShapes.lg)
+                            .background(colors.primary.copy(alpha = 0.1f))
+                            .padding(8.dp),
+                    ) {
+                        Icon(
+                            imageVector = spotlight.icon,
+                            contentDescription = null,
+                            tint = colors.primary,
+                            modifier = Modifier.size(16.dp),
+                        )
+                    }
+                    Text(
+                        text = spotlight.title,
+                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
+                        color = colors.onSurface,
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = spotlight.desc,
+                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
+                    color = colors.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = "Open →",
+                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
+                    color = colors.primary,
+                )
+            }
+        }
+    }
+}
+
+// ── 6. Open for you ─────────────────────────────────────────────────────────
+
+@Composable
+private fun OpenSectionsRail(access: StudyAccessLevel, onOpenRoute: (String) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val open = openSectionsFor(access)
+    Column {
+        RailHeading(
+            title = "Open for you",
+            subtitle = "Every section in your plan — ${open.size} open.",
+        )
+        Spacer(Modifier.height(12.dp))
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            items(open, key = { it.id }) { section ->
+                Column(
+                    modifier = Modifier
+                        .width(190.dp)
+                        .clip(RnShapes.xl)
+                        .background(colors.surface)
+                        .border(2.dp, colors.outline.copy(alpha = 0.8f), RnShapes.xl)
+                        .clickable { onOpenRoute(section.href) }
+                        .padding(14.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RnShapes.lg)
+                                .background(colors.primary.copy(alpha = 0.1f))
+                                .padding(6.dp),
+                        ) {
+                            Icon(
+                                imageVector = section.icon,
+                                contentDescription = null,
+                                tint = colors.primary,
+                                modifier = Modifier.size(14.dp),
+                            )
+                        }
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = null,
+                            tint = colors.primary,
+                            modifier = Modifier.size(12.dp),
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        text = section.title,
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        color = colors.onSurface,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = section.description,
+                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
+                        color = colors.onSurfaceVariant,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+    }
+}
+
+// ── 7. Subject rail (home-sections.tsx card design) ─────────────────────────
+
+@Composable
+private fun SubjectsRail(
+    classes: List<MobileClassDto>,
+    loading: Boolean,
+    error: String?,
+    fromCache: Boolean,
+    onRetry: () -> Unit,
+    onOpenLearn: () -> Unit,
+    onOpenRoute: (String) -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Column {
+        Row(verticalAlignment = Alignment.Bottom) {
+            Column(Modifier.weight(1f)) {
+                RailHeading(
+                    title = "Study sections",
+                    subtitle = "Everything the platform holds, in sections — each opens at its own rung.",
+                )
+            }
+            Text(
+                text = "Open syllabus",
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = colors.primary,
+                modifier = Modifier
+                    .clip(RnShapes.sm)
+                    .clickable(onClick = onOpenLearn)
+                    .padding(horizontal = 4.dp, vertical = 4.dp),
+            )
+        }
+        Spacer(Modifier.height(12.dp))
 
         when {
-            state.loading && state.classes.isEmpty() -> item { LoadingRow() }
-            state.error != null && state.classes.isEmpty() -> item {
-                ErrorCard(message = state.error!!, onRetry = viewModel::refresh)
+            loading -> Row(
+                modifier = Modifier.fillMaxWidth().padding(24.dp),
+                horizontalArrangement = Arrangement.Center,
+            ) {
+                CircularProgressIndicator()
             }
+            error != null && classes.isEmpty() -> ErrorCard(message = error, onRetry = onRetry)
             else -> {
-                if (state.fromCache) {
-                    item { OfflineBanner() }
+                if (fromCache) {
+                    Spacer(Modifier.height(4.dp))
+                    OfflineLine()
+                    Spacer(Modifier.height(8.dp))
                 }
-                items(state.classes, key = { it.slug }) { klass ->
-                    ClassCard(klass = klass, onClick = onOpenLearn)
+                val rows = classes.flatMap { klass ->
+                    klass.subjects.map { subject -> klass to subject }
+                }
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    items(rows, key = { (klass, subject) -> "${klass.id}-${subject.id}" }) { (klass, subject) ->
+                        SubjectCard(
+                            klass = klass,
+                            subject = subject,
+                            onOpenLearn = onOpenLearn,
+                            onOpenRoute = onOpenRoute,
+                        )
+                    }
+                    if (rows.isEmpty()) {
+                        item {
+                            Text(
+                                text = "No subjects are cached yet — open the syllabus to sync them.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.onSurfaceVariant,
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -134,195 +768,123 @@ fun HomeScreen(
 }
 
 @Composable
-private fun Header(name: String?) {
-    Column {
-        Text("Ravikisan", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+private fun SubjectCard(
+    klass: MobileClassDto,
+    subject: MobileSubjectDto,
+    onOpenLearn: () -> Unit,
+    onOpenRoute: (String) -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    val visual = subjectVisual(subject.slug)
+    val classDir = klass.slug.removeSuffix("-notes")
+    val href = "/$classDir-notes/${subject.slug}"
+
+    Column(
+        modifier = Modifier
+            .width(210.dp)
+            .clip(RnShapes.xl)
+            .background(colors.surface)
+            .border(2.dp, visual.accent.copy(alpha = 0.3f), RnShapes.xl)
+            .clickable { onOpenRoute(href) }
+            .padding(16.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier
+                    .clip(RnShapes.lg)
+                    .background(visual.accent.copy(alpha = 0.15f))
+                    .padding(8.dp),
+            ) {
+                Text(text = visual.glyph, style = MaterialTheme.typography.bodyMedium)
+            }
+            Text(
+                text = klass.name,
+                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
+                color = visual.accent,
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(visual.accent.copy(alpha = 0.12f))
+                    .padding(horizontal = 6.dp, vertical = 2.dp),
+            )
+        }
+        Spacer(Modifier.height(8.dp))
         Text(
-            if (name != null) "Namaste, $name — ready to study?"
-            else "Notes, practice and Veer — for Nepali students.",
-            style = MaterialTheme.typography.bodyMedium,
+            text = subject.name,
+            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
+            color = colors.onSurface,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(
+            text = "Open →",
+            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
+            color = colors.primary,
+            modifier = Modifier.clickable(onClick = onOpenLearn),
+        )
+    }
+}
+
+// ── 8. Next rung teaser ─────────────────────────────────────────────────────
+
+@Composable
+private fun NextRungTeaser(next: StudyAccessLevel, current: StudyAccessLevel) {
+    val colors = MaterialTheme.colorScheme
+    val count = sectionsFor(current).count { (section, _) -> section.minTier == next }
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RnShapes.xl)
+            .background(colors.primary.copy(alpha = 0.05f))
+            .border(1.dp, colors.primary.copy(alpha = 0.3f), RnShapes.xl)
+            .padding(16.dp),
+    ) {
+        Text(
+            text = "Want more? The ${accessLabel(next)} plan opens $count more section${if (count == 1) "" else "s"}.",
+            style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }
 
+// ── Shared bits ─────────────────────────────────────────────────────────────
+
 @Composable
-private fun AuthBanner(
-    user: com.ravikisan.platform.compose.core.contract.UserDto?,
-    sessionChecked: Boolean,
-    onOpenAuth: () -> Unit,
-) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = if (user != null) MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)
-            else MaterialTheme.colorScheme.surfaceVariant,
-        ),
-    ) {
-        Row(
-            modifier = Modifier.padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                Icons.Filled.Person,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(22.dp),
-            )
-            Spacer(Modifier.width(10.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    when {
-                        user != null -> "Signed in as ${user.fullName ?: user.email ?: "student"}"
-                        sessionChecked -> "Sign in to sync progress and chat with Veer"
-                        else -> "Checking your session…"
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                if (user == null && sessionChecked) {
-                    Text(
-                        "Your notes, quizzes and community feed work offline too.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-            if (user == null && sessionChecked) {
-                Button(onClick = onOpenAuth) { Text("Sign in") }
-            }
-        }
+private fun RailHeading(title: String, subtitle: String) {
+    val colors = MaterialTheme.colorScheme
+    Column {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
+            color = colors.onSurface,
+        )
+        Spacer(Modifier.height(2.dp))
+        Text(
+            text = subtitle,
+            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
+            color = colors.onSurfaceVariant,
+        )
     }
 }
 
 @Composable
-private fun SearchBarCard(onClick: () -> Unit) {
-    OutlinedTextField(
-        value = "",
-        onValueChange = {},
-        readOnly = true,
-        enabled = false,
-        placeholder = { Text("Search units, topics, notes…") },
-        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-        colors = OutlinedTextFieldDefaults.colors(
-            disabledTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            disabledBorderColor = MaterialTheme.colorScheme.outline,
-            disabledPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            disabledLeadingIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        ),
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick),
-    )
-}
-
-@Composable
-private fun SectionTitle(title: String, icon: ImageVector) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(6.dp))
-        Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-    }
-}
-
-@Composable
-private fun RecentUnitCard(recent: RecentUnit, onClick: () -> Unit) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-    ) {
-        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                Icons.Filled.MenuBook,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(20.dp),
-            )
-            Spacer(Modifier.width(10.dp))
-            Column {
-                Text(recent.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                Text(
-                    "Pick up where you left off",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun QuickLinkTile(
-    label: String,
-    icon: ImageVector,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit,
-) {
-    Card(
-        modifier = modifier.clickable(onClick = onClick),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 14.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-            Spacer(Modifier.height(6.dp))
-            Text(label, style = MaterialTheme.typography.labelMedium)
-        }
-    }
-}
-
-@Composable
-private fun ClassCard(klass: MobileClassDto, onClick: () -> Unit) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-    ) {
-        Column(Modifier.padding(16.dp)) {
-            Text(klass.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.height(4.dp))
-            Text(
-                klass.subjects.joinToString(" · ") { it.name },
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
-}
-
-@Composable
-private fun LoadingRow() {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(24.dp),
-        horizontalArrangement = Arrangement.Center,
-    ) {
-        CircularProgressIndicator()
-    }
-}
-
-@Composable
-private fun OfflineBanner() {
+private fun OfflineLine() {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(
-            Icons.Filled.CloudOff,
+            imageVector = Icons.Filled.CloudOff,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(16.dp),
+            modifier = Modifier.size(14.dp),
         )
         Spacer(Modifier.width(6.dp))
         Text(
-            "Offline — showing saved copy",
-            style = MaterialTheme.typography.bodySmall,
+            text = "Offline — showing the saved copy",
+            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
@@ -330,14 +892,15 @@ private fun OfflineBanner() {
 
 @Composable
 private fun ErrorCard(message: String, onRetry: () -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RnShapes.xl)
+            .background(MaterialTheme.colorScheme.errorContainer)
+            .padding(16.dp),
     ) {
-        Column(Modifier.padding(16.dp)) {
-            Text(message, color = MaterialTheme.colorScheme.onErrorContainer)
-            Spacer(Modifier.height(8.dp))
-            Button(onClick = onRetry) { Text("Retry") }
-        }
+        Text(message, color = MaterialTheme.colorScheme.onErrorContainer)
+        Spacer(Modifier.height(8.dp))
+        Button(onClick = onRetry) { Text("Retry") }
     }
 }

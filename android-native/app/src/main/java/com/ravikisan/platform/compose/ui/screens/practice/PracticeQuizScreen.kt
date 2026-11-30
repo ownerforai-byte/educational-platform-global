@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.practice
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -20,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -56,6 +58,7 @@ fun PracticeQuizScreen(
             set = PracticeSet(id = setId, title = viewModel.examTitle, durationMin = 0, questionCount = questions.size),
             correct = correctCount,
             total = questions.size,
+            onRetry = viewModel::retry,
             onExit = onExit,
         )
         else -> QuestionCard(
@@ -68,6 +71,7 @@ fun PracticeQuizScreen(
             onSelect = viewModel::selectOption,
             onCheck = viewModel::check,
             onNext = viewModel::next,
+            onExit = onExit,
         )
     }
 }
@@ -96,6 +100,7 @@ private fun QuestionCard(
     onSelect: (Int) -> Unit,
     onCheck: () -> Unit,
     onNext: () -> Unit,
+    onExit: () -> Unit,
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -103,7 +108,8 @@ private fun QuestionCard(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Column {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = onExit) { Text("End session") }
                 Text(
                     "Question $position of $total",
                     style = MaterialTheme.typography.labelMedium,
@@ -136,36 +142,63 @@ private fun QuestionCard(
                 onClick = { onSelect(optionIndex) },
                 enabled = !checked,
             ) {
-                Text(
-                    "${'A' + optionIndex}. ${question.options[optionIndex]}",
-                    modifier = Modifier.padding(16.dp),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                Row(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.Top,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(
+                        "${'A' + optionIndex}",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isWrongPick) MaterialTheme.colorScheme.onError else MaterialTheme.colorScheme.primary,
+                        modifier = Modifier
+                            .background(
+                                when {
+                                    isCorrectOption -> MaterialTheme.colorScheme.primary
+                                    isWrongPick -> MaterialTheme.colorScheme.error
+                                    optionIndex == selected -> MaterialTheme.colorScheme.primaryContainer
+                                    else -> MaterialTheme.colorScheme.surfaceVariant
+                                },
+                                MaterialTheme.shapes.small,
+                            )
+                            .padding(horizontal = 8.dp, vertical = 5.dp),
+                    )
+                    Text(question.options[optionIndex], style = MaterialTheme.typography.bodyMedium)
+                }
             }
         }
         if (checked) {
             item {
-                val verdict = if (lastAnswerCorrect) "Correct!" else "Not quite."
-                Text(
-                    verdict,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = if (lastAnswerCorrect) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                )
-                question.explanation?.let {
-                    Spacer(Modifier.height(4.dp))
-                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)),
+                ) {
+                    Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("Every option, explained", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                        Text(
+                            if (lastAnswerCorrect) "You chose the correct option" else "Review the correct answer below",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Text(
+                            "Answer: ${'A' + question.answerIndex}. ${question.options.getOrNull(question.answerIndex).orEmpty()}",
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        question.explanation?.let {
+                            Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
                 }
             }
         }
         item {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 if (!checked) {
-                    Button(onClick = onCheck, enabled = selected != null) { Text("Check") }
-                } else {
-                    Button(onClick = onNext) {
-                        Text(if (position == total) "See results" else "Next")
-                    }
+                    OutlinedButton(onClick = onCheck, enabled = selected != null) { Text("Check answer") }
+                }
+                Button(onClick = onNext, enabled = checked) {
+                    Text(if (position == total) "Finish session" else "Next")
                 }
             }
         }
@@ -177,24 +210,32 @@ private fun ScoreSummary(
     set: PracticeSet,
     correct: Int,
     total: Int,
+    onRetry: () -> Unit,
     onExit: () -> Unit,
 ) {
     Column(
         modifier = Modifier.fillMaxSize().padding(32.dp),
         verticalArrangement = Arrangement.Center,
     ) {
-        Text("Set complete", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text("Session complete", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(8.dp))
+        Text(set.title, style = MaterialTheme.typography.titleMedium)
         Text(
-            "$correct of $total correct — ${set.title}",
-            style = MaterialTheme.typography.titleMedium,
+            "${if (total == 0) 0 else (correct * 100 / total)}% accuracy",
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary,
         )
+        Text("$correct/$total correct", style = MaterialTheme.typography.bodyMedium)
         Text(
             "${set.questionCount} questions · scored just now",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(16.dp))
-        Button(onClick = onExit) { Text("Back to practice") }
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = onRetry, modifier = Modifier.fillMaxWidth()) { Text("Retry this set") }
+            OutlinedButton(onClick = onExit, modifier = Modifier.fillMaxWidth()) { Text("Pick another mode") }
+        }
     }
 }

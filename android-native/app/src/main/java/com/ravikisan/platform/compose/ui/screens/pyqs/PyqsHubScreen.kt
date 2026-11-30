@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -31,6 +32,7 @@ import com.ravikisan.platform.compose.ui.screens.progress.ProgressLockedCard
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressSignInCard
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
 import com.ravikisan.platform.compose.ui.screens.study.hasStudyLevel
+import com.ravikisan.platform.compose.ui.theme.subjectVisual
 
 /** Native counterpart of the website's Class 11 `/pyqs` subject hub. */
 @Composable
@@ -88,11 +90,14 @@ fun PyqsHubScreen(
             else -> {
                 val totalQuestions = state.subjects.sumOf { it.questionCount }
                 val subjectsWithPapers = state.subjects.count { it.questionCount > 0 }
-                Text(
-                    text = "$totalQuestions questions · ${state.subjects.size} subjects · $subjectsWithPapers with papers · 10 yrs",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    PyqTotal("Questions", totalQuestions.toString(), Modifier.weight(1f))
+                    PyqTotal("Subjects covered", "$subjectsWithPapers / ${state.subjects.size}", Modifier.weight(1f))
+                    PyqTotal("Window shown", "10 yrs", Modifier.weight(1f))
+                }
                 LazyColumn(
                     modifier = Modifier.weight(1f),
                     contentPadding = PaddingValues(bottom = 24.dp),
@@ -142,7 +147,21 @@ fun PyqsHubScreen(
 }
 
 @Composable
+private fun PyqTotal(label: String, value: String, modifier: Modifier = Modifier) {
+    Card(
+        modifier = modifier,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+    ) {
+        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(value, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@Composable
 private fun PyqSubjectCard(subject: PyqSubjectSummary, onClick: () -> Unit) {
+    val visual = subjectVisual(subject.subjectSlug)
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -153,11 +172,31 @@ private fun PyqSubjectCard(subject: PyqSubjectSummary, onClick: () -> Unit) {
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(
-                text = subject.subjectName,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(visual.glyph, style = MaterialTheme.typography.headlineSmall)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        text = subject.subjectName,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    if (subject.questionCount > 0 && subject.newestYear != null && subject.oldestYear != null) {
+                        Surface(shape = MaterialTheme.shapes.small, color = visual.accent.copy(alpha = 0.14f)) {
+                            Text(
+                                text = if (subject.oldestYear == subject.newestYear) "${subject.newestYear}"
+                                else "${subject.oldestYear}–${subject.newestYear}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = visual.accent,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                            )
+                        }
+                    }
+                }
+            }
             val years = if (subject.newestYear != null && subject.oldestYear != null) {
                 if (subject.newestYear == subject.oldestYear) "${subject.newestYear}"
                 else "${subject.oldestYear}–${subject.newestYear}"

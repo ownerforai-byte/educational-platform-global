@@ -42,6 +42,14 @@ class VeerChatViewModel @Inject constructor(
     private val _isStreaming = MutableStateFlow(false)
     val isStreaming: StateFlow<Boolean> = _isStreaming.asStateFlow()
 
+    /** Failure banner state (web `ai-chat-interface.tsx` shows the error banner). */
+    private val _error = MutableStateFlow<String?>(null)
+    val error: StateFlow<String?> = _error.asStateFlow()
+
+    fun clearError() {
+        _error.value = null
+    }
+
     private var streamJob: Job? = null
 
     init {
@@ -56,6 +64,7 @@ class VeerChatViewModel @Inject constructor(
     fun send(prompt: String) {
         val trimmed = prompt.trim()
         if (trimmed.isEmpty() || _isStreaming.value) return
+        _error.value = null
 
         _messages.value = _messages.value + ChatMessage(role = ChatRole.USER, text = trimmed)
         _messages.value = _messages.value + ChatMessage(role = ChatRole.ASSISTANT, text = "", isStreaming = true)
@@ -78,13 +87,15 @@ class VeerChatViewModel @Inject constructor(
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (t: Throwable) {
+                val msg = t.message?.takeIf { it.isNotBlank() }
+                    ?: "Veer is unreachable right now — try again in a moment."
+                _error.value = msg
                 val current = _messages.value
                 val last = current.lastOrNull()
                 if (last != null && last.isStreaming && last.text.isEmpty()) {
-                    _messages.value = current.dropLast(1) + last.copy(
-                        text = t.message?.takeIf { it.isNotBlank() }
-                            ?: "Veer is unreachable right now — try again in a moment.",
-                    )
+                    // No answer arrived: roll the empty placeholder back so the
+                    // banner alone reports the failure (web behaviour).
+                    _messages.value = current.dropLast(1)
                 }
             } finally {
                 finishStreaming()

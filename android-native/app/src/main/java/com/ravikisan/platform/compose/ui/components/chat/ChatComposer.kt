@@ -1,0 +1,292 @@
+package com.ravikisan.platform.compose.ui.components.chat
+
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowUpward
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Square
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.ravikisan.platform.compose.ui.theme.RnAccent
+
+/**
+ * Chat composer + thinking bubble — the native port of the website's
+ * composer block (`ai-chat-interface.tsx` / `tutor-console.tsx` bottom bar):
+ * the rounded-2xl bordered input shell, the violet "enhance" button, the
+ * round gradient send button (destructive square while streaming) and the
+ * tiny centered footer hint. The thinking bubble is the bouncing-dots row
+ * with the rotating thinking lines, shown while Veer is still working.
+ */
+
+/** `THINKING_LINES` (ai-chat-interface.tsx) — verbatim. */
+val THINKING_LINES = listOf(
+    "Thinking it through…",
+    "Extracting the ideas…",
+    "Contemplating the concept…",
+    "Musing it over…",
+    "Pondering the question…",
+    "Reflecting on what matters…",
+    "Reasoning from first principles…",
+    "Pulling in the NEB syllabus…",
+    "Gathering the ideas in conceptual order…",
+    "Building the answer from past to present…",
+    "Connecting the dots…",
+)
+
+@Composable
+fun ChatComposer(
+    value: String,
+    onValueChange: (String) -> Unit,
+    onSend: () -> Unit,
+    onStop: () -> Unit,
+    isStreaming: Boolean,
+    modifier: Modifier = Modifier,
+    placeholder: String = "Ask me anything…",
+    onEnhance: (() -> Unit)? = null,
+    enhancing: Boolean = false,
+    enabled: Boolean = true,
+    footerHint: String? = null,
+) {
+    Column(modifier.fillMaxWidth()) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp),
+        ) {
+            Row(
+                Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(16.dp))
+                    .border(2.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.8f), RoundedCornerShape(16.dp))
+                    .background(MaterialTheme.colorScheme.surface)
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.Bottom,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .defaultMinSize(minHeight = 36.dp)
+                        .padding(vertical = 8.dp, horizontal = 8.dp),
+                ) {
+                    if (value.isEmpty()) {
+                        Text(
+                            placeholder,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                        )
+                    }
+                    BasicTextField(
+                        value = value,
+                        onValueChange = onValueChange,
+                        enabled = enabled,
+                        textStyle = MaterialTheme.typography.bodySmall.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                        ),
+                        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                if (onEnhance != null) {
+                    // "Enhance my prompt" — violet square button (web composer).
+                    IconButton(
+                        onClick = onEnhance,
+                        enabled = enabled && !enhancing && value.isNotBlank(),
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .border(
+                                1.dp,
+                                RnAccent.violet.copy(alpha = 0.4f),
+                                RoundedCornerShape(12.dp),
+                            )
+                            .background(RnAccent.violet.copy(alpha = 0.1f)),
+                    ) {
+                        Icon(
+                            Icons.Filled.AutoAwesome,
+                            contentDescription = "Enhance prompt",
+                            modifier = Modifier.size(16.dp),
+                            tint = RnAccent.violet,
+                        )
+                    }
+                }
+                if (isStreaming) {
+                    IconButton(
+                        onClick = onStop,
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.error),
+                        colors = IconButtonDefaults.iconButtonColors(contentColor = MaterialTheme.colorScheme.onError),
+                    ) {
+                        Icon(
+                            Icons.Filled.Square,
+                            contentDescription = "Stop reply",
+                            modifier = Modifier.size(14.dp),
+                        )
+                    }
+                } else {
+                    IconButton(
+                        onClick = onSend,
+                        enabled = enabled && value.isNotBlank(),
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .background(
+                                Brush.horizontalGradient(
+                                    listOf(MaterialTheme.colorScheme.primary, RnAccent.violet),
+                                ),
+                            )
+                            .alpha(if (enabled && value.isNotBlank()) 1f else 0.4f),
+                        colors = IconButtonDefaults.iconButtonColors(contentColor = MaterialTheme.colorScheme.onPrimary),
+                    ) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowUpward,
+                            contentDescription = "Send message",
+                            modifier = Modifier.size(16.dp),
+                        )
+                    }
+                }
+            }
+        }
+        if (footerHint != null) {
+            Text(
+                footerHint,
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 4.dp),
+            )
+        }
+    }
+}
+
+/**
+ * The thinking indicator — three bouncing dots + the rotating thinking line
+ * (or a live server phase while the answer continues).
+ */
+@Composable
+fun ChatThinkingBubble(
+    phase: String?,
+    modifier: Modifier = Modifier,
+) {
+    var thinkIdx by remember { mutableIntStateOf(0) }
+    LaunchedEffect(phase) {
+        if (phase == null) {
+            while (true) {
+                kotlinx.coroutines.delay(2600)
+                thinkIdx = (thinkIdx + 1) % THINKING_LINES.size
+            }
+        }
+    }
+    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Box(
+            Modifier
+                .padding(top = 4.dp)
+                .size(28.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(
+                    Brush.linearGradient(
+                        listOf(
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
+                            RnAccent.violet.copy(alpha = 0.2f),
+                        ),
+                    ),
+                )
+                .border(
+                    1.dp,
+                    MaterialTheme.colorScheme.primary.copy(alpha = 0.25f),
+                    RoundedCornerShape(10.dp),
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                Icons.Filled.AutoAwesome,
+                contentDescription = "Veer",
+                modifier = Modifier.size(14.dp),
+                tint = MaterialTheme.colorScheme.primary,
+            )
+        }
+        Row(
+            Modifier
+                .clip(RoundedCornerShape(16.dp, 16.dp, 16.dp, 6.dp))
+                .border(
+                    1.dp,
+                    MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
+                    RoundedCornerShape(16.dp, 16.dp, 16.dp, 6.dp),
+                )
+                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f))
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                BouncingDot(0, MaterialTheme.colorScheme.primary)
+                BouncingDot(150, RnAccent.violet)
+                BouncingDot(300, RnAccent.amber)
+            }
+            Text(
+                phase ?: THINKING_LINES[thinkIdx],
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+/** One bouncing dot (delayMs staggers the bounce like the web's CSS delays). */
+@Composable
+private fun BouncingDot(delayMs: Int, color: androidx.compose.ui.graphics.Color) {
+    val offset by animateFloat(
+        initialValue = 0f,
+        targetValue = -4f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(400, delayMillis = delayMs),
+            repeatMode = RepeatMode.Reverse,
+        ),
+    )
+    Box(
+        Modifier
+            .padding(top = (-offset).dp)
+            .size(6.dp)
+            .clip(RoundedCornerShape(percent = 50))
+            .background(color),
+    )
+}

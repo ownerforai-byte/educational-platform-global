@@ -21,6 +21,8 @@ val RnOnSurfaceVariant = Color(0xFF566376) // --muted-foreground: 215 16% 40%
 val RnOutline = Color(0xFFD9DFE8)          // --border: 214 24% 88%
 val RnSecondary = Color(0xFF047895)        // --accent-cyan: 192 95% 30%
 val RnError = Color(0xFFD90D2F)            // --accent-rose: 350 89% 45%
+val RnAccentViolet = Color(0xFF7C3AED)      // --accent-violet: 262 83% 58% (tertiary slot source)
+val RnAccentVioletDark = Color(0xFFA78BFA)  // .dark --accent-violet: 262 83% 72%
 
 // Subject accents (light) — for chips/badges once feature UI lands.
 val RnSubjectPhysics = Color(0xFF986206)    // --subject-physics: 38 92% 31%

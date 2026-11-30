@@ -2,6 +2,8 @@ package com.ravikisan.platform.compose.ui.screens.srs
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -85,6 +87,16 @@ fun SrsScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun GradeChoices(onGrade: (Int) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        listOf(1 to "Again", 3 to "Hard", 4 to "Good", 5 to "Easy").forEach { (quality, label) ->
+            OutlinedButton(onClick = { onGrade(quality) }) { Text(label) }
+        }
+    }
+}
+
 @Composable
 private fun SubjectSelectRow(state: SrsUiState, onPick: (String) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
@@ -162,11 +174,7 @@ private fun DeckCard(state: SrsUiState, onReveal: () -> Unit, onGrade: (Int) -> 
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf(1 to "Again", 3 to "Hard", 4 to "Good", 5 to "Easy").forEach { (q, label) ->
-                            OutlinedButton(onClick = { onGrade(q) }) { Text(label) }
-                        }
-                    }
+                    GradeChoices(onGrade = onGrade)
                 } else {
                     Button(onClick = onReveal) { Text("Show answer") }
                 }

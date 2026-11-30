@@ -232,7 +232,7 @@ export function TopicPageHeroExample() {
  */
 export function LinkedImageExample() {
   return (
-    <a href="/learn/chemistry" className="block rounded-lg overflow-hidden">
+    <a href="/class-11-notes/chemistry" className="block rounded-lg overflow-hidden">
       <ResponsiveImage
         src="/images/chemistry-link.jpg"
         alt="Chemistry course"

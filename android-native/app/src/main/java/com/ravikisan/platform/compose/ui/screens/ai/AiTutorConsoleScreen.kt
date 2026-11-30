@@ -44,6 +44,8 @@ import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.repository.AiChatTurn
 import com.ravikisan.platform.compose.data.session.SessionStore
 import com.ravikisan.platform.compose.ui.components.chat.ChatBubble
+import com.ravikisan.platform.compose.ui.components.chat.ChatComposer
+import com.ravikisan.platform.compose.ui.components.chat.ChatThinkingBubble
 import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
 import com.ravikisan.platform.compose.ui.screens.mynotes.accessLevelFor
 import com.ravikisan.platform.compose.ui.screens.mynotes.hasLevel
@@ -303,12 +305,25 @@ fun AiTutorConsoleScreen(
                 }
             }
             items(messages, key = { it.hashCode() }) { message ->
-                ChatBubble(message = message)
+                val isLatestAssistant = message == messages.lastOrNull { it.role == ChatRole.ASSISTANT }
+                ChatBubble(
+                    message = message,
+                    title = "Veer tutor",
+                    meta = "AI Tutor",
+                    onDeeper = if (!isStreaming && isLatestAssistant) {
+                        { viewModel.send(GO_DEEPER_INSTRUCTION) }
+                    } else null,
+                    onShorter = if (!isStreaming && isLatestAssistant) {
+                        { viewModel.send(KEEP_IT_SHORT_INSTRUCTION) }
+                    } else null,
+                )
             }
-            if (isStreaming && phase != null) {
-                item {
-                    Text(phase!!, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+            if (isStreaming && (
+                    messages.lastOrNull()?.let { it.role == ChatRole.ASSISTANT && it.text.isEmpty() } == true ||
+                        phase != null
+                    )
+            ) {
+                item { ChatThinkingBubble(phase = phase) }
             }
             if (state.recentPrompts.isNotEmpty() && messages.isEmpty()) {
                 item {
@@ -324,38 +339,19 @@ fun AiTutorConsoleScreen(
             }
         }
 
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            OutlinedTextField(
-                value = input,
-                onValueChange = { input = it },
-                modifier = Modifier.weight(1f),
-                placeholder = { Text("Ask about your syllabus…") },
-                maxLines = 3,
-            )
-            IconButton(onClick = { viewModel.enhance(input) }, enabled = !state.enhancing && input.isNotBlank()) {
-                Icon(Icons.Filled.AutoAwesome, contentDescription = "Enhance prompt")
-            }
-            if (isStreaming) {
-                IconButton(onClick = viewModel::stopStreaming) {
-                    Icon(Icons.Filled.Stop, contentDescription = "Stop reply")
-                }
-            } else {
-                IconButton(
-                    onClick = {
-                        viewModel.send(input)
-                        input = ""
-                    },
-                    enabled = input.isNotBlank(),
-                ) {
-                    Icon(Icons.AutoMirrored.Filled.Send, contentDescription = "Send")
-                }
-            }
-        }
+        ChatComposer(
+            value = input,
+            onValueChange = { input = it },
+            onSend = {
+                viewModel.send(input)
+                input = ""
+            },
+            onStop = viewModel::stopStreaming,
+            isStreaming = isStreaming,
+            placeholder = "Ask about your syllabus…",
+            onEnhance = { viewModel.enhance(input) },
+            enhancing = state.enhancing,
+        )
 
         // The console ANSWERS; the history console SEARCHES what was already
         // discussed. Linking them is the point of having both.

@@ -79,12 +79,12 @@ fun StudyUnitScreen(
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
-                        "${state.subjectSlug} · unit ${unit.order}",
+                        "${state.subjectSlug} · Unit ${unit.order} · ${unit.topicCount} Topic${if (unit.topicCount == 1) "" else "s"}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Spacer(Modifier.height(4.dp))
-                    UnitHoursChip(hours = null)
+                    // No hours chip: the units payload carries no teaching hours,
+                    // and the web only shows the chip when hours are known.
                     if (state.fromCache || state.noteFromCache) {
                         Spacer(Modifier.height(4.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -109,21 +109,21 @@ fun StudyUnitScreen(
             val unit = state.unit!!
             item {
                 Text(
-                    "${unit.topicCount} curriculum topics",
+                    "Unit Chapters & Topics (${unit.topicCount})",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             item {
                 Text(
-                    "Topic names load with the per-topic content contract (see RQ-6).",
+                    "Topic cards open with the per-topic content contract (RQ-6).",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             item {
                 Text(
-                    "Notes",
+                    "Unit Notes",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(top = 8.dp),

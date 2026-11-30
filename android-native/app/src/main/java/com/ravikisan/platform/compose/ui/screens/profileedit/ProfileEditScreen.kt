@@ -112,34 +112,6 @@ fun ProfileEditScreen(
         item {
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("Profile images", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    ProfileImageSlot(
-                        label = "Profile picture",
-                        url = state.avatarUrl,
-                        modifier = Modifier.size(72.dp),
-                        shape = CircleShape,
-                        uploading = state.uploadingKind == ProfileImageKind.AVATAR,
-                        busy = mediaBusy,
-                        onPick = { avatarPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                        onRemove = { viewModel.removeImage(ProfileImageKind.AVATAR) },
-                    )
-                    ProfileImageSlot(
-                        label = "Cover image",
-                        url = state.coverUrl,
-                        modifier = Modifier.fillMaxWidth().height(96.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        uploading = state.uploadingKind == ProfileImageKind.COVER,
-                        busy = mediaBusy,
-                        onPick = { coverPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                        onRemove = { viewModel.removeImage(ProfileImageKind.COVER) },
-                    )
-                }
-            }
-        }
-
-        item {
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("Public profile", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Field("Display name", state.form.fullName) { viewModel.onFieldChange("fullName", it) }
                     Field("Username", state.form.username, hint = state.usernameStatus) { viewModel.onFieldChange("username", it) }
@@ -156,6 +128,28 @@ fun ProfileEditScreen(
                             )
                         }
                     }
+                    // Web order: the image fields sit inside the Public profile
+                    // card after Visibility (profile-edit-form.tsx).
+                    ProfileImageSlot(
+                        label = "Avatar (max 256² WebP, all common formats)",
+                        url = state.avatarUrl,
+                        modifier = Modifier.size(72.dp),
+                        shape = CircleShape,
+                        uploading = state.uploadingKind == ProfileImageKind.AVATAR,
+                        busy = mediaBusy,
+                        onPick = { avatarPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                        onRemove = { viewModel.removeImage(ProfileImageKind.AVATAR) },
+                    )
+                    ProfileImageSlot(
+                        label = "Cover (max 1200×400 WebP, all common formats)",
+                        url = state.coverUrl,
+                        modifier = Modifier.fillMaxWidth().height(96.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        uploading = state.uploadingKind == ProfileImageKind.COVER,
+                        busy = mediaBusy,
+                        onPick = { coverPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                        onRemove = { viewModel.removeImage(ProfileImageKind.COVER) },
+                    )
                 }
             }
         }

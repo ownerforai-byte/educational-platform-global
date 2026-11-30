@@ -1,10 +1,9 @@
 package com.ravikisan.platform.compose.ui.screens.mindmap
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,10 +14,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -28,7 +25,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -42,27 +38,23 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.ravikisan.platform.compose.ui.theme.RnAccent
+import com.ravikisan.platform.compose.ui.theme.RnShapes
+import com.ravikisan.platform.compose.ui.theme.subjectVisual
 
-/**
- * /mindmap canvas screen (Wave 3 cluster E). Subject selector → unit picker →
- * interactive pre-built tree with fold/unfold (tap a node), pan (drag), zoom
- * (buttons), fit, depth disclosure (L1–L3 / fold / unfold) and branch isolation
- * — matching frontend/features/mindmap/components/mindmap-interface.tsx.
- */
+/** Native counterpart of the website's subject → unit → interactive mindmap workspace. */
 @Composable
 fun MindmapScreen(
     viewModel: MindmapViewModel = hiltViewModel(),
@@ -72,6 +64,12 @@ fun MindmapScreen(
     val textMeasurer = rememberTextMeasurer()
     val canvasTextPaint = remember { android.graphics.Paint().apply { isAntiAlias = true } }
     var canvasSize by remember { mutableStateOf(IntSize.Zero) }
+    val colors = MaterialTheme.colorScheme
+    val primaryText = colors.onSurface
+    val secondaryText = colors.onSurfaceVariant
+    val canvasBackground = colors.surfaceVariant
+    val nodeBackground = colors.surface
+    val matchAccent = RnAccent.amber
 
     LaunchedEffect(state.mapTitle, canvasSize) {
         if (state.tree != null && canvasSize.width > 0 && canvasSize.height > 0) {
@@ -80,23 +78,26 @@ fun MindmapScreen(
     }
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize().background(Color(0xFF060a13)).padding(horizontal = 12.dp),
-        contentPadding = PaddingValues(vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
+        contentPadding = PaddingValues(top = 20.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item {
-            Text("Visual Mind Maps", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black, color = Color.White)
-            Text(
-                "Every NEB syllabus unit has its own branch tree — laws, formulas, derivations and CEE traps. Pick a subject, pick a unit, explore the tree.",
-                style = MaterialTheme.typography.bodySmall, color = Color(0xFF94a3b8),
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Visual Mind Maps", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+                Text(
+                    "Every NEB syllabus unit has its own branch tree — laws, formulas, derivations and CEE traps. Pick a subject, pick a unit, explore the tree.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.onSurfaceVariant,
+                )
+            }
         }
 
         if (!state.signedIn) {
             item {
-                Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color(0xFF0f172a))) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(state.error ?: "Sign in to explore visual mindmaps.", color = Color.White)
+                Card(Modifier.fillMaxWidth(), shape = RnShapes.xl) {
+                    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text(state.error ?: "Sign in to explore visual mindmaps.", style = MaterialTheme.typography.bodyMedium)
                         Button(onClick = onOpenAuth) { Text("Sign In") }
                     }
                 }
@@ -105,18 +106,26 @@ fun MindmapScreen(
         }
 
         item {
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                MindmapViewModel.SUBJECTS.forEach { s ->
-                    val active = s.slug == state.activeSubject
+            SectionKicker("Choose a subject")
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                MindmapViewModel.SUBJECTS.forEach { subject ->
+                    val active = subject.slug == state.activeSubject
+                    val accent = subjectVisual(subject.slug).accent
                     Card(
-                        Modifier.clickable { viewModel.selectSubject(s.slug) },
-                        colors = CardDefaults.cardColors(containerColor = if (active) Color(s.color).copy(alpha = 0.22f) else Color(0xFF0f172a)),
-                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.clickable { viewModel.selectSubject(subject.slug) },
+                        shape = RnShapes.xl,
+                        colors = CardDefaults.cardColors(
+                            containerColor = if (active) accent.copy(alpha = 0.14f) else colors.surface,
+                        ),
+                        border = androidx.compose.foundation.BorderStroke(
+                            width = if (active) 1.5.dp else 1.dp,
+                            color = if (active) accent.copy(alpha = 0.65f) else colors.outlineVariant,
+                        ),
                     ) {
-                        Column(Modifier.padding(10.dp)) {
-                            Text(s.emoji, fontSize = 16.sp)
-                            Text(s.name, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = Color.White)
-                            Text(s.tag, style = MaterialTheme.typography.labelSmall, color = Color(s.color))
+                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(subject.emoji, style = MaterialTheme.typography.titleLarge)
+                            Text(subject.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                            Text(subject.tag, style = MaterialTheme.typography.labelSmall, color = accent)
                         }
                     }
                 }
@@ -124,67 +133,111 @@ fun MindmapScreen(
         }
 
         item {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+                SectionKicker("${MindmapViewModel.SUBJECTS.firstOrNull { it.slug == state.activeSubject }?.name.orEmpty()} · ${state.units.size} units")
+                if (state.catalogLoading) CircularProgressIndicator()
+            }
             OutlinedTextField(
                 value = state.unitSearch,
-                onValueChange = { viewModel.onUnitSearch(it) },
+                onValueChange = viewModel::onUnitSearch,
                 placeholder = { Text("Filter units…") },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             )
-        }
-
-        item {
-            if (state.catalogLoading) {
-                CircularProgressIndicator(color = Color.White)
+            if (!state.catalogLoading && state.units.isEmpty()) {
+                Text("No mindmaps are available for this subject yet.", color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 12.dp))
+            } else if (!state.catalogLoading && state.filteredUnits.isEmpty()) {
+                Text("No units match ‘${state.unitSearch}’.", color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 12.dp))
             } else {
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    state.filteredUnits.forEachIndexed { i, u ->
-                        val active = u.id == state.activeUnitId
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    state.filteredUnits.forEachIndexed { i, unit ->
                         FilterChip(
-                            selected = active,
-                            onClick = { viewModel.selectUnit(u.id) },
-                            label = { Text("${i + 1}. ${u.title}", maxLines = 1) },
+                            selected = unit.id == state.activeUnitId,
+                            onClick = { viewModel.selectUnit(unit.id) },
+                            label = { Text("${i + 1}. ${unit.title}", maxLines = 1) },
                         )
                     }
                 }
             }
         }
 
-        state.error?.let { err -> item { Text(err, color = Color(0xFFfda4af), style = MaterialTheme.typography.bodySmall) } }
+        state.error?.let { message ->
+            item {
+                Card(colors = CardDefaults.cardColors(containerColor = colors.errorContainer), shape = RnShapes.lg) {
+                    Text(message, modifier = Modifier.padding(14.dp), color = colors.onErrorContainer, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
 
         if (state.mapLoading) {
-            item { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Color.White) } }
+            item { Box(Modifier.fillMaxWidth().padding(28.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
         }
 
         if (state.tree != null) {
             item {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text(state.mapTitle, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = Color.White, modifier = Modifier.weight(1f))
-                    Text("${state.nodeCount} nodes", style = MaterialTheme.typography.labelSmall, color = Color(0xFF94a3b8))
-                }
-            }
-            item {
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    OutlinedButton(onClick = { viewModel.zoomIn() }) { Text("+") }
-                    OutlinedButton(onClick = { viewModel.zoomOut() }) { Text("−") }
-                    OutlinedButton(onClick = { viewModel.fit(canvasSize.width.toDouble(), canvasSize.height.toDouble()) }) { Text("Fit") }
-                    OutlinedButton(onClick = { viewModel.foldAll() }) { Text("Fold") }
-                    OutlinedButton(onClick = { viewModel.unfoldAll() }) { Text("Unfold") }
-                    listOf(1, 2, 3).forEach { d ->
-                        FilterChip(selected = state.expandDepth == d, onClick = { viewModel.setExpandDepth(d) }, label = { Text("L$d") })
+                val activeSubject = MindmapViewModel.SUBJECTS.firstOrNull { it.slug == state.activeSubject }
+                val accent = subjectVisual(state.activeSubject).accent
+                Card(
+                    Modifier.fillMaxWidth(),
+                    shape = RnShapes.xl,
+                    colors = CardDefaults.cardColors(containerColor = accent.copy(alpha = 0.08f)),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, accent.copy(alpha = 0.2f)),
+                ) {
+                    Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text(activeSubject?.emoji.orEmpty(), style = MaterialTheme.typography.titleLarge)
+                        Column(Modifier.weight(1f)) {
+                            Text("${activeSubject?.name.orEmpty()} · ${state.units.indexOfFirst { it.id == state.activeUnitId }.let { if (it < 0) 0 else it + 1 }} of ${state.units.size}", style = MaterialTheme.typography.labelSmall, color = accent, fontWeight = FontWeight.Bold)
+                            Text(state.mapTitle, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        }
+                        Text("Interactive tree", style = MaterialTheme.typography.labelSmall, color = accent, fontWeight = FontWeight.Bold)
                     }
                 }
             }
             item {
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    val branches = state.tree!!.children.size
-                    for (b in 0 until branches) {
-                        val iso = state.isolatedBranch == b
-                        FilterChip(
-                            selected = iso,
-                            onClick = { viewModel.isolateBranch(b) },
-                            label = { Text("Branch ${b + 1}") },
-                        )
+                OutlinedTextField(
+                    value = state.nodeSearch,
+                    onValueChange = viewModel::onNodeSearch,
+                    placeholder = { Text("Search concepts, formulas, keywords…") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            item {
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedButton(onClick = viewModel::zoomOut) { Text("−") }
+                    OutlinedButton(onClick = viewModel::zoomIn) { Text("+") }
+                    OutlinedButton(onClick = { viewModel.fit(canvasSize.width.toDouble(), canvasSize.height.toDouble()) }) { Text("Fit") }
+                    OutlinedButton(onClick = viewModel::foldAll) { Text("Collapse all") }
+                    OutlinedButton(onClick = viewModel::unfoldAll) { Text("Expand all") }
+                    listOf(1, 2, 3).forEach { depth ->
+                        FilterChip(selected = state.expandDepth == depth, onClick = { viewModel.setExpandDepth(depth) }, label = { Text("L$depth") })
+                    }
+                    FilterChip(selected = state.expandDepth == Int.MAX_VALUE, onClick = { viewModel.setExpandDepth(Int.MAX_VALUE) }, label = { Text("All") })
+                }
+            }
+            item {
+                val branches = state.tree?.children.orEmpty()
+                if (branches.isNotEmpty()) {
+                    SectionKicker("Branch isolation")
+                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        branches.forEachIndexed { index, branch ->
+                            val accent = MindmapViewModel.branchColor(index)
+                            FilterChip(
+                                selected = state.isolatedBranch == index,
+                                onClick = { viewModel.isolateBranch(index) },
+                                label = { Text(branch.label) },
+                                leadingIcon = { Text("●", color = accent) },
+                            )
+                        }
+                    }
+                }
+            }
+            item {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("${state.nodeCount} visible nodes", style = MaterialTheme.typography.labelSmall, color = secondaryText)
+                    if (state.nodeSearch.isNotBlank()) {
+                        val matches = MindmapLayout.visibleNodes(state.tree!!).count { it.label.contains(state.nodeSearch.trim(), ignoreCase = true) }
+                        Text("$matches matches", style = MaterialTheme.typography.labelSmall, color = matchAccent)
                     }
                 }
             }
@@ -193,81 +246,97 @@ fun MindmapScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(460.dp)
-                        .background(Color(0xFF0a0f1e), RoundedCornerShape(12.dp))
+                        .then(Modifier)
                         .onSizeChanged { canvasSize = it }
-                        .pointerInput(Unit) {
-                            detectDragGestures { change, drag ->
-                                change.consume()
-                                viewModel.pan(drag.x.toDouble(), drag.y.toDouble())
+                        .pointerInput(state.tree) {
+                            detectTransformGestures { centroid, pan, zoom, _ ->
+                                viewModel.transform(zoom, centroid.x.toDouble(), centroid.y.toDouble(), pan.x.toDouble(), pan.y.toDouble())
                             }
                         }
-                        .pointerInput(state.tree) {
-                            detectTapGestures { offset ->
-                                val treeX = (offset.x - state.offsetX) / state.scale
-                                val treeY = (offset.y - state.offsetY) / state.scale
-                                viewModel.nodeAt(treeX, treeY)?.let { viewModel.toggleNode(it) }
+                        .pointerInput(state.tree, state.scale, state.offsetX, state.offsetY) {
+                            detectTapGestures(onDoubleTap = { point ->
+                                val factor = if (state.scale < 1.08) 2f else 0.5f
+                                viewModel.transform(factor, point.x.toDouble(), point.y.toDouble(), 0.0, 0.0)
+                            }) { point ->
+                                val treeX = (point.x - state.offsetX) / state.scale
+                                val treeY = (point.y - state.offsetY) / state.scale
+                                viewModel.nodeAt(treeX, treeY)?.let(viewModel::toggleNode)
                             }
                         },
                 ) {
+                    drawRect(canvasBackground)
                     val tree = state.tree ?: return@Canvas
                     val scale = state.scale.toFloat()
                     val ox = state.offsetX.toFloat()
                     val oy = state.offsetY.toFloat()
                     val visible = MindmapLayout.visibleNodes(tree)
-                    for (n in visible) {
-                        if (n.collapsed) continue
-                        for (c in n.children) {
-                            val edge = Color(MindmapViewModel.branchColor(c.branchIndex))
+                    val query = state.nodeSearch.trim()
+                    for (node in visible) {
+                        if (node.collapsed) continue
+                        for (child in node.children) {
+                            val edge = MindmapViewModel.branchColor(child.branchIndex)
+                            val matched = query.isNotEmpty() && (node.label.contains(query, true) || child.label.contains(query, true))
                             drawLine(
-                                color = edge.copy(alpha = 0.7f),
-                                start = Offset(n.x.toFloat() * scale + ox + n.w.toFloat() * scale, n.y.toFloat() * scale + oy + n.h.toFloat() * scale / 2),
-                                end = Offset(c.x.toFloat() * scale + ox, c.y.toFloat() * scale + oy + c.h.toFloat() * scale / 2),
-                                strokeWidth = 2f * scale,
+                                color = if (matched) matchAccent else edge.copy(alpha = 0.75f),
+                                start = Offset(node.x.toFloat() * scale + ox + node.w.toFloat() * scale, node.y.toFloat() * scale + oy + node.h.toFloat() * scale / 2),
+                                end = Offset(child.x.toFloat() * scale + ox, child.y.toFloat() * scale + oy + child.h.toFloat() * scale / 2),
+                                strokeWidth = (if (matched) 3f else 2f) * scale,
                             )
                         }
                     }
-                    for (n in visible) {
-                        val dim = state.isolatedBranch != null && n.branchIndex >= 0 && n.branchIndex != state.isolatedBranch
-                        val base = Color(MindmapViewModel.branchColor(n.branchIndex))
-                        val left = n.x.toFloat() * scale + ox
-                        val top = n.y.toFloat() * scale + oy
-                        val w = n.w.toFloat() * scale
-                        val h = n.h.toFloat() * scale
-                        drawRoundRect(base.copy(alpha = if (dim) 0.05f else 0.18f), Offset(left, top), Size(w, h), CornerRadius(8f * scale))
-                        drawRoundRect(base.copy(alpha = if (dim) 0.25f else 1f), Offset(left, top), Size(w, h), CornerRadius(8f * scale), style = Stroke(1.5f * scale))
-                        var ty = top + (if (n.depth == 0) 13f else 9f) * scale
-                        for (line in n.lines) {
-                            val measured = textMeasurer.measure(
-                                AnnotatedString(line),
-                                TextStyle(fontSize = (if (n.depth == 0) 13 else 11).sp * scale, color = if (dim) Color(0xFF64748b) else Color.White),
-                            )
-                            canvasTextPaint.textSize = (if (n.depth == 0) 13 else 11).sp.toPx() * scale
-                            canvasTextPaint.color = if (dim) android.graphics.Color.rgb(100, 116, 139) else android.graphics.Color.WHITE
-                            canvasTextPaint.isFakeBoldText = n.depth == 0
-                            drawIntoCanvas { canvas ->
-                                canvas.nativeCanvas.drawText(line, left + 8f * scale, ty + measured.size.height, canvasTextPaint)
-                            }
-                            ty += (if (n.depth == 0) 19f else 15f) * scale
+                    for (node in visible) {
+                        val isolated = state.isolatedBranch != null && node.branchIndex >= 0 && node.branchIndex != state.isolatedBranch
+                        val matches = query.isNotEmpty() && node.label.contains(query, ignoreCase = true)
+                        val base = MindmapViewModel.branchColor(node.branchIndex)
+                        val left = node.x.toFloat() * scale + ox
+                        val top = node.y.toFloat() * scale + oy
+                        val width = node.w.toFloat() * scale
+                        val height = node.h.toFloat() * scale
+                        val alpha = if (isolated) 0.16f else 1f
+                        drawRoundRect(
+                            color = if (node.depth == 0) base.copy(alpha = 0.2f * alpha) else nodeBackground.copy(alpha = alpha),
+                            topLeft = Offset(left, top), size = Size(width, height), cornerRadius = CornerRadius(12f * scale),
+                        )
+                        drawRoundRect(
+                            color = (if (matches) matchAccent else base).copy(alpha = alpha),
+                            topLeft = Offset(left, top), size = Size(width, height), cornerRadius = CornerRadius(12f * scale),
+                            style = Stroke((if (matches) 2.5f else 1.5f) * scale),
+                        )
+                        var textY = top + (if (node.depth == 0) 13f else 9f) * scale
+                        for (line in node.lines) {
+                            val baseStyle = if (node.depth == 0) MaterialTheme.typography.labelLarge else MaterialTheme.typography.labelMedium
+                            val textStyle = baseStyle.copy(fontSize = (baseStyle.fontSize.value * scale).sp, color = if (matches) matchAccent else if (isolated) secondaryText else base)
+                            val measured = textMeasurer.measure(AnnotatedString(line), textStyle)
+                            canvasTextPaint.textSize = baseStyle.fontSize.toPx() * scale
+                            canvasTextPaint.color = if (matches) android.graphics.Color.rgb((matchAccent.red * 255).toInt(), (matchAccent.green * 255).toInt(), (matchAccent.blue * 255).toInt()) else if (isolated) android.graphics.Color.GRAY else android.graphics.Color.rgb((primaryText.red * 255).toInt(), (primaryText.green * 255).toInt(), (primaryText.blue * 255).toInt())
+                            canvasTextPaint.isFakeBoldText = true
+                            drawIntoCanvas { canvas -> canvas.nativeCanvas.drawText(line, left + 8f * scale, textY + measured.size.height, canvasTextPaint) }
+                            textY += baseStyle.lineHeight.toPx() * scale
                         }
-                        if (n.children.isNotEmpty()) {
-                            val mark = if (n.collapsed) "+" else "−"
-                            val m = textMeasurer.measure(AnnotatedString(mark), TextStyle(fontSize = 12.sp * scale, color = base, fontWeight = FontWeight.Bold))
-                            canvasTextPaint.textSize = 12.sp.toPx() * scale
+                        if (node.children.isNotEmpty()) {
+                            val mark = if (node.collapsed) "+${node.children.size}" else "−"
+                            val badgeStyle = MaterialTheme.typography.labelSmall
+                            val measured = textMeasurer.measure(AnnotatedString(mark), badgeStyle)
+                            canvasTextPaint.textSize = badgeStyle.fontSize.toPx() * scale
                             canvasTextPaint.color = android.graphics.Color.rgb((base.red * 255).toInt(), (base.green * 255).toInt(), (base.blue * 255).toInt())
                             canvasTextPaint.isFakeBoldText = true
-                            drawIntoCanvas { canvas ->
-                                canvas.nativeCanvas.drawText(mark, left + w - 14f * scale, top + 2f * scale + m.size.height, canvasTextPaint)
-                            }
+                            drawIntoCanvas { canvas -> canvas.nativeCanvas.drawText(mark, left + width - measured.size.width - 8f * scale, top + height - 6f * scale, canvasTextPaint) }
                         }
                     }
                 }
             }
             item {
                 Text(
-                    "Scroll to zoom, drag to pan, tap a node to fold or unfold it (L1–L3 sets the depth).",
-                    style = MaterialTheme.typography.labelSmall, color = Color(0xFF64748b),
+                    "Drag to pan · pinch or double-tap to zoom · tap a node to fold or unfold · L1–L3 and All set depth.",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = colors.onSurfaceVariant,
                 )
             }
         }
     }
+}
+
+@Composable
+private fun SectionKicker(text: String) {
+    Text(text.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold)
 }

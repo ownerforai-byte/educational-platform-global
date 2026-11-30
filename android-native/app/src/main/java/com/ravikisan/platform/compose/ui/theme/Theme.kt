@@ -15,6 +15,8 @@ import android.app.Application
 /*
  * Color schemes mirror the website's "Modern Neb" (light) and
  * "Deep Slate" (dark) themes — see Color.kt for the token source map.
+ * Type + shapes come from the same design system: Typography.kt ports the
+ * `globals.css` modular scale, Shape.kt ports the `--radius`/tailwind radii.
  */
 
 private val LightColors = lightColorScheme(
@@ -24,6 +26,10 @@ private val LightColors = lightColorScheme(
     onPrimaryContainer = RnPrimary,
     secondary = RnSecondary,
     onSecondary = RnOnPrimary,
+    tertiary = RnAccentViolet,
+    onTertiary = RnOnPrimary,
+    tertiaryContainer = RnAccentViolet.copy(alpha = 0.14f),
+    onTertiaryContainer = RnAccentViolet,
     background = RnBackground,
     onBackground = RnOnBackground,
     surface = RnSurface,
@@ -33,6 +39,8 @@ private val LightColors = lightColorScheme(
     outline = RnOutline,
     outlineVariant = RnOutline,
     error = RnError,
+    errorContainer = RnError.copy(alpha = 0.14f),
+    onErrorContainer = RnError,
 )
 
 private val DarkColors = darkColorScheme(
@@ -42,6 +50,10 @@ private val DarkColors = darkColorScheme(
     onPrimaryContainer = RnOnBackgroundDark,
     secondary = RnSecondaryDark,
     onSecondary = RnOnBackgroundDark,
+    tertiary = RnAccentVioletDark,
+    onTertiary = RnOnPrimaryDark,
+    tertiaryContainer = RnAccentVioletDark.copy(alpha = 0.20f),
+    onTertiaryContainer = RnOnBackgroundDark,
     background = RnBackgroundDark,
     onBackground = RnOnBackgroundDark,
     surface = RnSurfaceDark,
@@ -51,6 +63,8 @@ private val DarkColors = darkColorScheme(
     outline = RnOutlineDark,
     outlineVariant = RnOutlineDark,
     error = RnErrorDark,
+    errorContainer = RnErrorDark.copy(alpha = 0.20f),
+    onErrorContainer = RnOnBackgroundDark,
 )
 
 @Composable
@@ -68,6 +82,8 @@ fun RnTheme(
 
     MaterialTheme(
         colorScheme = if (effectiveDarkMode) DarkColors else LightColors,
+        typography = RnTypography,
+        shapes = RnMaterialShapes,
         content = content,
     )
 }

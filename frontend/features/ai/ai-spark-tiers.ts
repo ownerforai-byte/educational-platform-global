@@ -10,8 +10,8 @@ import { isOwnerEmail } from "@/lib/owner";
  *
  *   guest  (signed out)        → no Veer access (home guide widget only)
  *   member (signed-in base)    → no private Veer chat (Community only)
- *   plus   (granted plan/role) → 40 messages / UTC day
- *   pro    (granted plan/role) → 90 messages / UTC day
+ *   plus   (granted plan/role) → 25 messages / UTC day
+ *   pro    (granted plan/role) → 50 messages / UTC day
  *   owner  (allowlist/role)    → unlimited (never counted, never blocked)
  *
  * The retired visitor name is now guest, and the phantom plus_20 pass is
@@ -28,8 +28,8 @@ export type AiSparkTier = "guest" | "member" | "plus" | "pro" | "owner";
 export const AI_SPARK_LIMITS: Record<AiSparkTier, number> = {
   guest: 0,
   member: 0,
-  plus: 40,
-  pro: 90,
+  plus: 25,
+  pro: 50,
   owner: Number.POSITIVE_INFINITY,
 };
 

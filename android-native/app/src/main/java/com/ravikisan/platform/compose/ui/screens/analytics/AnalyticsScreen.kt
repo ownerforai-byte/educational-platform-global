@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -17,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,6 +32,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ravikisan.platform.compose.core.contract.MobileCohortSummary
 import com.ravikisan.platform.compose.core.contract.MobileLeaderboardData
+import com.ravikisan.platform.compose.core.contract.MobileLeaderboardYou
 import com.ravikisan.platform.compose.core.contract.MobileQuizHistoryRow
 import com.ravikisan.platform.compose.core.logic.AccuracyBucket
 import com.ravikisan.platform.compose.core.logic.ProgressEntryLite
@@ -50,11 +51,11 @@ import com.ravikisan.platform.compose.data.session.SessionStore
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressErrorCard
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressHeader
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressLockedCard
-import com.ravikisan.platform.compose.ui.screens.progress.ProgressMiniBar
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressOfflineBanner
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
 import com.ravikisan.platform.compose.ui.screens.study.hasStudyLevel
 import com.ravikisan.platform.compose.ui.screens.study.studyAccessLevelFor
+import com.ravikisan.platform.compose.ui.theme.tabular
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -72,6 +73,9 @@ data class AnalyticsUiState(
     val entries: List<ProgressEntryLite> = emptyList(),
     val rows: List<QuizRowLite> = emptyList(),
     val cohort: MobileCohortSummary? = null,
+    val you: MobileLeaderboardYou? = null,
+    val migrated: Boolean = true,
+    val quizFailed: Boolean = false,
 )
 
 @HiltViewModel
@@ -105,7 +109,10 @@ class AnalyticsViewModel @Inject constructor(
         progress: ProgressRepository.Payload.Progress,
         fromCache: Boolean,
     ) {
-        val rows = repository.walkQuizRows()
+        // Web getQuizHistory(): only a hard failure is "could not be loaded";
+        // an empty list is the honest "no scored quizzes yet" state.
+        val walked = repository.walkQuizRows()
+        val rows = walked
             ?: when (val cached = repository.loadQuizHistory(limit = 50)) {
                 is ProgressRepository.Result.Fresh ->
                     (cached.payload as ProgressRepository.Payload.QuizHistoryPage).page.items
@@ -114,11 +121,11 @@ class AnalyticsViewModel @Inject constructor(
                 is ProgressRepository.Result.Unavailable -> emptyList()
             }
         val quizRows = rows.map { it.toQuizRowLite() }
-        val cohort = when (val board = repository.loadLeaderboard("all")) {
+        val board = when (val result = repository.loadLeaderboard("all")) {
             is ProgressRepository.Result.Fresh ->
-                (board.payload as ProgressRepository.Payload.Leaderboard).data.cohort
+                (result.payload as ProgressRepository.Payload.Leaderboard).data
             is ProgressRepository.Result.Cached ->
-                (board.payload as ProgressRepository.Payload.Leaderboard).data.cohort
+                (result.payload as ProgressRepository.Payload.Leaderboard).data
             is ProgressRepository.Result.Unavailable -> null
         }
         _state.value = _state.value.copy(
@@ -126,16 +133,26 @@ class AnalyticsViewModel @Inject constructor(
             fromCache = fromCache,
             entries = progress.entries,
             rows = quizRows,
-            cohort = cohort,
+            cohort = board?.cohort,
+            you = board?.you,
+            migrated = board?.migrated ?: true,
+            quizFailed = walked == null,
         )
     }
 }
 
 @Composable
-private fun SectionCard(title: String, content: @Composable ColumnScope.() -> Unit) {
+private fun SectionCard(
+    title: String,
+    description: String? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            if (description != null) {
+                Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             content()
         }
     }
@@ -149,62 +166,154 @@ private fun MetricRow(label: String, value: String) {
     }
 }
 
+/**
+ * The web `Bar`: `h-2 w-full rounded bg-muted` with a primary fill — the
+ * taller analytics bar (the 6dp mini bar lives in ProgressMiniBar).
+ */
+@Composable
+private fun Bar(percent: Int) {
+    val clamped = percent.coerceIn(0, 100)
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(8.dp)
+            .clip(RoundedCornerShape(percent = 50))
+            .background(MaterialTheme.colorScheme.surfaceVariant),
+    ) {
+        Box(
+            Modifier
+                .fillMaxWidth(clamped / 100f)
+                .height(8.dp)
+                .clip(RoundedCornerShape(percent = 50))
+                .background(MaterialTheme.colorScheme.primary),
+        )
+    }
+}
+
+/** Web accuracy/unit row: "label …… N%" over a bar. */
+@Composable
+private fun BucketRow(label: String, right: String, percent: Int) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(label, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+            Text(right, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
+        }
+        Bar(percent)
+    }
+}
+
 @Composable
 private fun AccuracyRows(items: List<AccuracyBucket>) {
     if (items.isEmpty()) {
         Text("No scored sets yet.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     for (item in items) {
-        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(item.label, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
-                Text("${item.accuracy}% · ${item.quizzes} sets", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            ProgressMiniBar(item.accuracy)
-        }
+        BucketRow(item.label, "${item.accuracy}%", item.accuracy)
     }
 }
 
 @Composable
 private fun UnitRows(items: List<UnitCompletion>) {
     if (items.isEmpty()) {
-        Text("No topic progress yet.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Complete a topic to see unit progress.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     for (item in items) {
-        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(item.label, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
-                Text("${item.completed}/${item.total}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        BucketRow(item.label, "${item.completed}/${item.total}", item.percent)
+    }
+}
+
+/**
+ * Study activity — the web's per-day ROWS (day · bar · "N topics · N quizzes
+ * · N pts"), not a column chart. Bar width = points × 4, capped at 100.
+ */
+@Composable
+private fun ActivityRows(daily: List<DayStudyPoint>) {
+    if (daily.all { it.points == 0 }) {
+        Text("Complete a topic or take a quiz to start the chart.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        return
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (day in daily) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(
+                    day.day,
+                    style = MaterialTheme.typography.labelMedium.tabular(),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.width(88.dp),
+                )
+                Box(Modifier.weight(1f).height(8.dp).clip(RoundedCornerShape(percent = 50)).background(MaterialTheme.colorScheme.surfaceVariant)) {
+                    val pct = (day.points * 4).coerceAtMost(100)
+                    Box(
+                        Modifier
+                            .fillMaxWidth(pct / 100f)
+                            .height(8.dp)
+                            .clip(RoundedCornerShape(percent = 50))
+                            .background(MaterialTheme.colorScheme.primary),
+                    )
+                }
+                Text(
+                    "${day.topicsCompleted} topics · ${day.quizzes} quizzes · ${day.points} pts",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.width(132.dp),
+                    maxLines = 1,
+                )
             }
-            ProgressMiniBar(item.percent)
         }
     }
 }
 
+/** Web weekly trend table: Week of / Quizzes / Accuracy / Topics done. */
 @Composable
-private fun WeekRows(items: List<WeekPoint>) {
+private fun WeekTable(items: List<WeekPoint>) {
     if (items.isEmpty()) {
-        Text("No active weeks yet.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Nothing recorded yet.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        return
     }
-    for (item in items.takeLast(8)) {
-        MetricRow(item.week, "${item.quizzes} sets · ${item.accuracy}% · ${item.topicsCompleted} topics")
+    Column {
+        Row(Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
+            Text("Week of", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(2f))
+            Text("Quizzes", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+            Text("Accuracy", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+            Text("Topics done", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+        }
+        for (p in items.takeLast(8)) {
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                Text(p.week, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(2f))
+                Text("${p.quizzes}", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                Text(if (p.answered > 0) "${p.accuracy}%" else "-", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                Text("${p.topicsCompleted}", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+            }
+        }
     }
 }
 
+/** Web CohortComparison card — medians + your own percentile only. */
 @Composable
-private fun CohortCard(cohort: MobileCohortSummary?) {
-    SectionCard("Cohort comparison") {
-        Text(
-            "Anonymous by design — medians and your percentile only, never another student's data.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        if (cohort == null || cohort.students == 0) {
-            Text("No scored sets across the platform yet.", style = MaterialTheme.typography.bodySmall)
-        } else {
-            MetricRow("Students with scored sets", cohort.students.toString())
-            MetricRow("Cohort median", "${cohort.medianXp} XP · ${cohort.medianAccuracy}% accuracy")
-            cohort.yourXpPercentile?.let { MetricRow("Your percentile", "Outscored $it%") }
+private fun CohortCard(cohort: MobileCohortSummary?, you: MobileLeaderboardYou?, migrated: Boolean) {
+    SectionCard(
+        "Cohort comparison",
+        "Anonymous by design — medians and percentiles only, never another student's data.",
+    ) {
+        val comparable = migrated && cohort != null && cohort.students > 0
+        when {
+            cohort == null -> Text("The cohort could not be loaded right now — try again later.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            !comparable -> Text(
+                "No scored sets across the platform yet. The comparison appears as soon as students finish practice sets.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            else -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                MetricRow("Students with scored sets", cohort.students.toString())
+                if (you != null) {
+                    MetricRow("Your rank", "#${you.rank} of ${cohort.students}" + (cohort.yourXpPercentile?.let { "  (outscored $it%)" } ?: ""))
+                    MetricRow("Your XP vs cohort median", "${you.xp} vs ${cohort.medianXp}")
+                    MetricRow("Your accuracy vs cohort median", "${you.accuracy}% vs ${cohort.medianAccuracy}%")
+                } else {
+                    MetricRow("Cohort medians", "${cohort.medianXp} XP · ${cohort.medianAccuracy}% accuracy")
+                }
+            }
         }
     }
 }
@@ -220,7 +329,14 @@ fun AnalyticsScreen(
         contentPadding = PaddingValues(vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item { ProgressHeader("Analytics", "Understand your accuracy, study activity and topic completion.") }
+        item {
+            val overall = overallAccuracy(state.rows)
+            val overallNote = if (overall.quizzes > 0) " Overall ${overall.accuracy}% across ${overall.quizzes} quizzes." else ""
+            ProgressHeader(
+                "Analytics",
+                "Built from your AI quiz history and your topic progress.$overallNote",
+            )
+        }
         if (!hasStudyLevel(state.access, StudyAccessLevel.PRO)) {
             item {
                 ProgressLockedCard(
@@ -235,47 +351,38 @@ fun AnalyticsScreen(
         state.error?.let { item { ProgressErrorCard("Analytics could not load", it, viewModel::refresh) } }
         if (state.loading) item { CircularProgressIndicator(Modifier.padding(16.dp)) }
         if (!state.loading && state.error == null) {
-            val overall = overallAccuracy(state.rows)
             val daily = dailyStudyActivity(state.rows, state.entries, today = LocalDate.now(ZoneOffset.UTC))
             item {
-                SectionCard("Overall accuracy") {
-                    Text("${overall.accuracy}%", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
-                    MetricRow("Scored sets", overall.quizzes.toString())
-                    MetricRow("Questions answered", overall.answered.toString())
+                SectionCard(
+                    "Study activity (14 days)",
+                    "Topics finished and quizzes per day · ${daily.sumOf { it.points }} live points in this window",
+                ) {
+                    ActivityRows(daily)
+                }
+            }
+            if (state.quizFailed) {
+                item {
+                    Text("Quiz history could not be loaded.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            } else if (state.rows.isEmpty()) {
+                item {
+                    Text("No scored quizzes yet. Take an AI quiz and your accuracy shows up here.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            } else {
+                item { SectionCard("Accuracy by subject", "Weakest first") { AccuracyRows(accuracyBySubject(state.rows)) } }
+                item { SectionCard("Accuracy by topic", "Weakest eight quiz topics") { AccuracyRows(accuracyByTopic(state.rows).take(8)) } }
+            }
+            item {
+                SectionCard("Units you are working through", "Completed topics per unit") {
+                    UnitRows(completionByUnit(state.entries).filter { it.completed > 0 }.take(8))
                 }
             }
             item {
-                SectionCard("14-day study activity") {
-                    Row(
-                        Modifier.fillMaxWidth().height(92.dp),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalAlignment = Alignment.Bottom,
-                    ) {
-                        val maxPoints = daily.maxOfOrNull { it.points }?.coerceAtLeast(1) ?: 1
-                        for (day in daily) {
-                            Box(
-                                Modifier.weight(1f).fillMaxHeight()
-                                    .clip(RoundedCornerShape(3.dp)),
-                                contentAlignment = Alignment.BottomCenter,
-                            ) {
-                                Box(
-                                    Modifier.fillMaxWidth()
-                                        .height((day.points * 84 / maxPoints).coerceAtLeast(2).dp)
-                                        .clip(RoundedCornerShape(3.dp))
-                                        .background(MaterialTheme.colorScheme.primary),
-                                )
-                            }
-                        }
-                    }
-                    MetricRow("Active days", daily.count { it.points > 0 }.toString())
-                    MetricRow("Topics completed", daily.sumOf { it.topicsCompleted }.toString())
+                SectionCard("Weekly trend", "Last eight active weeks") {
+                    WeekTable(weeklyTrend(state.rows, state.entries))
                 }
             }
-            item { SectionCard("Accuracy by subject — weakest first") { AccuracyRows(accuracyBySubject(state.rows)) } }
-            item { SectionCard("Weakest quiz topics") { AccuracyRows(accuracyByTopic(state.rows).take(8)) } }
-            item { SectionCard("Completed-topic progress by unit") { UnitRows(completionByUnit(state.entries)) } }
-            item { SectionCard("Weekly trend") { WeekRows(weeklyTrend(state.rows, state.entries)) } }
-            item { CohortCard(state.cohort) }
+            item { CohortCard(state.cohort, state.you, state.migrated) }
         }
     }
 }

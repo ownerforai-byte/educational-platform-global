@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardActions
@@ -17,6 +18,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.Science
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
@@ -40,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.ravikisan.platform.compose.ui.components.reader.NoteReader
 import com.ravikisan.platform.compose.ui.components.reader.NoteSection
+import com.ravikisan.platform.compose.ui.theme.RnAccent
 
 /**
  * `/notes` — the searchable notes archive, native counterpart of the website
@@ -130,33 +133,58 @@ private fun ArchiveList(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Column {
-                Text(
-                    "📚 Notes",
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold,
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    "One searchable archive for imported notes. Each result opens its canonical class, subject, and unit destination, with no repeated source sections below.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            // Web banner: primary-tinted gradient card with the 📚 title.
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.08f),
+                ),
+            ) {
+                Column(Modifier.padding(16.dp)) {
+                    Text(
+                        "📚 Notes",
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "One searchable archive for imported notes. Each result opens its canonical class, subject, and unit destination, with no repeated source sections below.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
 
         item {
+            // Web practical cross-link banner: emerald identity, subject chips
+            // with the subject glyphs, filled "Open Practical Hub" action.
+            // Emerald comes from the theme accent tokens (ui/theme/AccentColors.kt).
+            val practicalAccent = RnAccent.emerald
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                colors = CardDefaults.cardColors(
+                    containerColor = practicalAccent.copy(alpha = 0.08f),
+                ),
+                border = androidx.compose.foundation.BorderStroke(1.dp, practicalAccent.copy(alpha = 0.4f)),
             ) {
                 Column(Modifier.padding(16.dp)) {
-                    Text(
-                        "Hands-On Science Practicals & Viva Voce",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            Icons.Filled.Science,
+                            contentDescription = null,
+                            tint = practicalAccent,
+                            modifier = Modifier.height(14.dp),
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            "Hands-On Science Practicals & Viva Voce",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = practicalAccent,
+                        )
+                    }
                     Spacer(Modifier.height(4.dp))
                     Text(
                         "Complete NEB Practical Lab Manuals & Videos",
@@ -171,12 +199,15 @@ private fun ArchiveList(
                     )
                     Spacer(Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(label = "Physics Practical", selected = false, onClick = onOpenPractical)
-                        FilterChip(label = "Chemistry Practical", selected = false, onClick = onOpenPractical)
+                        FilterChip(label = "🌌 Physics Practical", selected = false, onClick = onOpenPractical)
+                        FilterChip(label = "🧪 Chemistry Practical", selected = false, onClick = onOpenPractical)
                     }
                     Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(label = "Biology Practical", selected = false, onClick = onOpenPractical)
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        FilterChip(label = "🌿 Biology Practical", selected = false, onClick = onOpenPractical)
                         Button(onClick = onOpenPractical) { Text("Open Practical Hub") }
                     }
                 }
@@ -184,6 +215,7 @@ private fun ArchiveList(
         }
 
         item {
+            // Web wraps search + filters in one "Quick search & filter notes" card.
             OutlinedTextField(
                 value = state.query,
                 onValueChange = onQueryChanged,
@@ -199,18 +231,19 @@ private fun ArchiveList(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 FilterChip(
                     label = "All Subjects",
                     selected = state.activeSubject == null,
                     onClick = { onSubjectSelected(null) },
                 )
+                Spacer(Modifier.weight(1f))
                 if (state.query.isNotBlank()) {
                     Text(
                         "${state.resultCount} result${if (state.resultCount == 1) "" else "s"}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 10.dp),
                     )
                 }
             }

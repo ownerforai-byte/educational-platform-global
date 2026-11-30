@@ -2,44 +2,82 @@ package com.ravikisan.platform.compose.ui.screens
 
 import android.app.Activity
 import android.content.Intent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ChevronRight
 import androidx.compose.material.icons.automirrored.filled.Logout
-import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Award
+import androidx.compose.material.icons.filled.Bell
+import androidx.compose.material.icons.filled.Building2
+import androidx.compose.material.icons.filled.Calendar
+import androidx.compose.material.icons.filled.Clock
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Languages
+import androidx.compose.material.icons.filled.Landmark
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Smartphone
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Sun
+import androidx.compose.material.icons.filled.Target
+import androidx.compose.material.icons.filled.Trash2
+import androidx.compose.material.icons.filled.Type
+import androidx.compose.material.icons.filled.Users
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.BuildConfig
+import com.ravikisan.platform.compose.core.theme.ThemeMode
+import com.ravikisan.platform.compose.ui.theme.RnAccent
 
 /**
- * Settings — fully wired (Phase 1 placeholders removed):
- * - Account: signed-in status from the real session store; Sign in → `auth`
- *   (Firebase-backed email/password flows); Sign out deregisters FCM first.
- * - Notifications: POST_NOTIFICATIONS permission + FCM registration via
- *   [com.ravikisan.platform.compose.data.fcm.FcmRegistrar], plus the feed at
- *   `notifications`.
- * - About: legal URLs and the real [BuildConfig.VERSION_NAME].
+ * /settings — the native port of `components/study/settings-view.tsx`:
+ * grouped cards with tinted icon-chip headers and icon rows (label + subtitle
+ * + control): Appearance, Study goals, Account, Notifications & accessibility,
+ * For institutions, Sources & disclaimers and App. Copy verbatim. Theme rows
+ * are wired to the real [SettingsViewModel]; the device-only study-preference
+ * rows keep session-local state until a preferences store lands (reported).
  */
 @Composable
 fun SettingsScreen(
@@ -47,6 +85,7 @@ fun SettingsScreen(
     onOpenLogin: () -> Unit = {},
     onOpenNotifications: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
+    onNavigatePath: (String) -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -61,76 +100,249 @@ fun SettingsScreen(
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
-
     LaunchedEffect(Unit) { viewModel.refresh() }
+
+    // Web study preferences ("Saved on this device only") — session-local
+    // until the device preferences store lands (see report).
+    var largeText by rememberSaveable { mutableStateOf(false) }
+    var language by rememberSaveable { mutableStateOf("en") }
+    var examDate by rememberSaveable { mutableStateOf("") }
+    var targetPercent by rememberSaveable { mutableStateOf("") }
+    var dailyMinutes by rememberSaveable { mutableStateOf("60") }
+    var notifyDailyReminder by rememberSaveable { mutableStateOf(false) }
+    var notifyStreakAlerts by rememberSaveable { mutableStateOf(false) }
+    var reduceMotion by rememberSaveable { mutableStateOf(false) }
+    var rated by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState()),
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
-        Text(
-            "Settings",
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.padding(16.dp),
-        )
-
-        val user = state.user
-        SettingsSection("Account")
-        if (user != null) {
-            SettingsRow(
-                title = user.fullName ?: "Signed in",
-                subtitle = listOfNotNull(user.email, user.tier?.let { "Tier: $it" }).joinToString(" · "),
-                leading = { Icon(Icons.Filled.Person, contentDescription = null) },
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                "Settings",
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
             )
-            SettingsRow(
-                title = "Sign out",
-                subtitle = if (state.signingOut) "Signing out…" else (state.message ?: "Deregisters notifications on this device"),
-                leading = { Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null) },
-                onClick = viewModel::signOut,
-            )
-        } else {
-            SettingsRow(
-                title = "Sign in",
-                subtitle = "Email/Password, Google or phone",
-                leading = { Icon(Icons.Filled.Person, contentDescription = null) },
-                onClick = onOpenLogin,
-            )
-            SettingsRow(
-                title = "Create an account",
-                subtitle = "Sync progress across devices",
-                onClick = onOpenAuth,
+            Text(
+                "Saved on this device only.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        HorizontalDivider()
 
-        SettingsSection("Notifications")
-        SettingsRow(
-            title = "Enable push notifications",
-            subtitle = "Ask permission and register this device",
-            leading = { Icon(Icons.Filled.Notifications, contentDescription = null) },
-            onClick = { (context as? Activity)?.let(viewModel::enableNotifications) },
-        )
-        SettingsRow(
-            title = "Notification feed",
-            subtitle = "Your likes, replies and mentions",
-            onClick = onOpenNotifications,
-            showChevron = true,
-        )
-        HorizontalDivider()
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            // ── Appearance ─────────────────────────────────────────────
+            GroupCard(Icons.Filled.Palette, RnAccent.violet, "Appearance") {
+                SettingsRow(Icons.Filled.Sun, RnAccent.amber, "Theme") {
+                    ThemeSegmented(state.themeMode, viewModel::setThemeMode)
+                }
+                SettingsRow(Icons.Filled.Type, RnAccent.blue, "Text size", "Larger text across the app") {
+                    Switch(checked = largeText, onCheckedChange = { largeText = it })
+                }
+                SettingsRow(Icons.Filled.Languages, RnAccent.emerald, "Language", "UI, tutor and Ask AI answers") {
+                    LanguageSegmented(language) { language = it }
+                }
+            }
 
-        SettingsSection("About")
-        SettingsRow(
-            title = "Privacy policy",
-            subtitle = "harindrasah.com.np/privacy",
-            onClick = { openUrl(context, "https://harindrasah.com.np/privacy") },
-        )
-        SettingsRow(
-            title = "Terms",
-            subtitle = "harindrasah.com.np/terms",
-            onClick = { openUrl(context, "https://harindrasah.com.np/terms") },
-        )
-        SettingsRow("Version", "${BuildConfig.VERSION_NAME} (native compose)")
+            // ── Study goals ────────────────────────────────────────────
+            GroupCard(Icons.Filled.Target, RnAccent.emerald, "Study goals") {
+                SettingsRow(Icons.Filled.Calendar, RnAccent.sky, "Exam date") {
+                    OutlinedTextField(
+                        value = examDate,
+                        onValueChange = { examDate = it },
+                        placeholder = { Text("YYYY-MM-DD") },
+                        singleLine = true,
+                        textStyle = MaterialTheme.typography.labelMedium,
+                        modifier = Modifier.width(140.dp),
+                    )
+                }
+                SettingsRow(Icons.Filled.Target, RnAccent.rose, "Target %") {
+                    OutlinedTextField(
+                        value = targetPercent,
+                        onValueChange = { targetPercent = it.filter(Char::isDigit).take(3) },
+                        placeholder = { Text("0–100") },
+                        singleLine = true,
+                        textStyle = MaterialTheme.typography.labelMedium,
+                        modifier = Modifier.width(96.dp),
+                    )
+                }
+                SettingsRow(Icons.Filled.Clock, RnAccent.teal, "Daily study time") {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier.horizontalScroll(rememberScrollState()),
+                    ) {
+                        listOf("30", "60", "90", "120", "180").forEach { m ->
+                            val active = dailyMinutes == m
+                            Box(
+                                Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(
+                                        if (active) MaterialTheme.colorScheme.onSurface
+                                        else MaterialTheme.colorScheme.surface,
+                                    )
+                                    .border(
+                                        1.dp,
+                                        if (active) MaterialTheme.colorScheme.onSurface
+                                        else MaterialTheme.colorScheme.outlineVariant,
+                                        RoundedCornerShape(8.dp),
+                                    )
+                                    .clickable { dailyMinutes = m }
+                                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                            ) {
+                                Text(
+                                    "$m min",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Medium,
+                                    color = if (active) MaterialTheme.colorScheme.surface
+                                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // ── Account ────────────────────────────────────────────────
+            GroupCard(Icons.Filled.Person, RnAccent.sky, "Account") {
+                SettingsLink(Icons.Filled.Person, RnAccent.violet, "My profile", "Identity, progress and saved work") {
+                    onNavigatePath("/profile")
+                }
+                SettingsLink(Icons.Filled.Trash2, RnAccent.rose, "Request account deletion", "Verified by support before deletion") {
+                    openUrl(context, "https://harindrasah.com.np/legal/delete-account")
+                }
+                // Native-only session rows (the web keeps these in the footer).
+                val user = state.user
+                if (user != null) {
+                    SettingsRow(
+                        Icons.AutoMirrored.Filled.Logout,
+                        RnAccent.rose,
+                        if (state.signingOut) "Signing out…" else "Sign out",
+                        state.message ?: user.email ?: "Deregisters notifications on this device",
+                    ) {
+                        Text(
+                            "Sign out",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.clickable(onClick = viewModel::signOut),
+                        )
+                    }
+                } else {
+                    SettingsRow(Icons.Filled.Person, RnAccent.violet, "Sign in", "Email/Password, Google or phone") {
+                        Text(
+                            "Sign in",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.clickable(onClick = onOpenLogin),
+                        )
+                    }
+                }
+            }
+
+            // ── Notifications & accessibility ──────────────────────────
+            GroupCard(Icons.Filled.Bell, RnAccent.rose, "Notifications & accessibility") {
+                SettingsRow(Icons.Filled.Bell, RnAccent.amber, "Daily study reminder") {
+                    Switch(checked = notifyDailyReminder, onCheckedChange = { notifyDailyReminder = it })
+                }
+                SettingsRow(Icons.Filled.Award, RnAccent.violet, "Streak & achievement alerts") {
+                    Switch(checked = notifyStreakAlerts, onCheckedChange = { notifyStreakAlerts = it })
+                }
+                SettingsRow(Icons.Filled.Sun, RnAccent.blue, "Reduce motion", "Calmer transitions and animations") {
+                    Switch(checked = reduceMotion, onCheckedChange = { reduceMotion = it })
+                }
+                // Native-only: push permission + the notification feed.
+                SettingsRow(
+                    Icons.Filled.Notifications,
+                    RnAccent.amber,
+                    "Enable push notifications",
+                    "Ask permission and register this device",
+                ) {
+                    Text(
+                        "Enable",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.clickable {
+                            (context as? Activity)?.let(viewModel::enableNotifications)
+                        },
+                    )
+                }
+                SettingsLink(Icons.Filled.Notifications, RnAccent.rose, "Notification feed", "Your likes, replies and mentions") {
+                    onOpenNotifications()
+                }
+            }
+
+            // ── For institutions ───────────────────────────────────────
+            GroupCard(Icons.Filled.Building2, RnAccent.indigo, "For institutions") {
+                SettingsRow(Icons.Filled.School, RnAccent.sky, "For Schools", "Enterprise · Email: sahrocky81@gmail.com") {
+                    ConfidentialBadge()
+                }
+                SettingsRow(Icons.Filled.Users, RnAccent.emerald, "For Teachers", "Enterprise · Email: sahrocky81@gmail.com") {
+                    ConfidentialBadge()
+                }
+            }
+
+            // ── Sources & disclaimers ──────────────────────────────────
+            GroupCard(Icons.Filled.Landmark, RnAccent.amber, "Sources & disclaimers") {
+                SettingsLink(
+                    Icons.Filled.Landmark,
+                    RnAccent.rose,
+                    "Official sources",
+                    "NEB, CDC, MoEST · not affiliated",
+                ) {
+                    openUrl(context, "https://harindrasah.com.np/official-sources")
+                }
+            }
+
+            // ── App ────────────────────────────────────────────────────
+            GroupCard(Icons.Filled.Smartphone, RnAccent.violet, "App") {
+                SettingsRow(Icons.Filled.Info, RnAccent.sky, "App version", "Current build") {
+                    Box(
+                        Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(MaterialTheme.colorScheme.surfaceVariant)
+                            .padding(horizontal = 6.dp, vertical = 2.dp),
+                    ) {
+                        Text(
+                            "v${BuildConfig.VERSION_NAME}",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                SettingsRow(Icons.Filled.Star, RnAccent.amber, "Rate this app", "Enjoying it? Leave a rating") {
+                    Box(
+                        Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(MaterialTheme.colorScheme.primary)
+                            .clickable { rated = true }
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                    ) {
+                        Text(
+                            "Rate",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onPrimary,
+                        )
+                    }
+                }
+                if (rated) {
+                    Text(
+                        "Thanks for rating Ravikisan's Platform!",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 12.dp, bottom = 4.dp),
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -140,33 +352,238 @@ private fun openUrl(context: android.content.Context, url: String) {
     }
 }
 
+/** Group card — rounded-2xl border, tinted 32dp icon-chip header. */
 @Composable
-private fun SettingsSection(title: String) {
-    Text(
-        title,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 4.dp),
-    )
+private fun GroupCard(
+    icon: ImageVector,
+    tint: Color,
+    label: String,
+    content: @Composable () -> Unit,
+) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .border(
+                1.dp,
+                MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
+                RoundedCornerShape(16.dp),
+            )
+            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.6f)),
+    ) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 10.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                Modifier
+                    .size(32.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(tint.copy(alpha = 0.1f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(icon, contentDescription = null, modifier = Modifier.size(16.dp), tint = tint)
+            }
+            Text(
+                label,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        }
+        Column(Modifier.padding(horizontal = 6.dp, bottom = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            content()
+        }
+    }
 }
 
+/** Row — tinted icon chip + label/subtitle + trailing control. */
 @Composable
 private fun SettingsRow(
-    title: String,
-    subtitle: String,
-    leading: (@Composable () -> Unit)? = null,
-    onClick: (() -> Unit)? = null,
-    showChevron: Boolean = false,
+    icon: ImageVector,
+    tint: Color,
+    label: String,
+    subtitle: String? = null,
+    control: @Composable () -> Unit,
 ) {
-    ListItem(
-        headlineContent = { Text(title) },
-        supportingContent = { Text(subtitle) },
-        leadingContent = leading,
-        trailingContent = if (showChevron) {
-            { Icon(Icons.Filled.ChevronRight, contentDescription = null) }
-        } else {
-            null
-        },
-        modifier = if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier,
-    )
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .padding(horizontal = 8.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier
+                .size(32.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(tint.copy(alpha = 0.1f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(icon, contentDescription = null, modifier = Modifier.size(16.dp), tint = tint)
+        }
+        Column(Modifier.weight(1f)) {
+            Text(
+                label,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Medium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            subtitle?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        Box(Modifier.widthIn(max = 200.dp)) { control() }
+    }
+}
+
+/** RowLink — same row with a chevron and a navigation action. */
+@Composable
+private fun SettingsLink(
+    icon: ImageVector,
+    tint: Color,
+    label: String,
+    subtitle: String?,
+    onClick: () -> Unit,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier
+                .size(32.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(tint.copy(alpha = 0.1f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(icon, contentDescription = null, modifier = Modifier.size(16.dp), tint = tint)
+        }
+        Column(Modifier.weight(1f)) {
+            Text(
+                label,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Medium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            subtitle?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        Icon(
+            Icons.AutoMirrored.Filled.ChevronRight,
+            contentDescription = null,
+            modifier = Modifier.size(14.dp),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+        )
+    }
+}
+
+/** Web `ThemeToggle variant="inline"` — System / Light / Dark segmented. */
+@Composable
+private fun ThemeSegmented(current: ThemeMode, onSelect: (ThemeMode) -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        ThemeMode.values().forEach { mode ->
+            val active = current == mode
+            Box(
+                Modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(
+                        if (active) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.surface,
+                    )
+                    .border(
+                        1.dp,
+                        if (active) MaterialTheme.colorScheme.onSurface
+                        else MaterialTheme.colorScheme.outlineVariant,
+                        RoundedCornerShape(8.dp),
+                    )
+                    .clickable { onSelect(mode) }
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+            ) {
+                Text(
+                    mode.name.lowercase().replaceFirstChar { it.uppercase() },
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Medium,
+                    color = if (active) MaterialTheme.colorScheme.surface
+                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+/** Web language `<select>` — English / नेपाली. */
+@Composable
+private fun LanguageSegmented(current: String, onSelect: (String) -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        listOf("en" to "English", "ne" to "नेपाली").forEach { (value, label) ->
+            val active = current == value
+            Box(
+                Modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(
+                        if (active) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.surface,
+                    )
+                    .border(
+                        1.dp,
+                        if (active) MaterialTheme.colorScheme.onSurface
+                        else MaterialTheme.colorScheme.outlineVariant,
+                        RoundedCornerShape(8.dp),
+                    )
+                    .clickable { onSelect(value) }
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+            ) {
+                Text(
+                    label,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Medium,
+                    color = if (active) MaterialTheme.colorScheme.surface
+                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+/** Web "Confidential" badge (For institutions rows). */
+@Composable
+private fun ConfidentialBadge() {
+    Box(
+        Modifier
+            .clip(RoundedCornerShape(6.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .padding(horizontal = 6.dp, vertical = 2.dp),
+    ) {
+        Text(
+            "Confidential",
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
 }

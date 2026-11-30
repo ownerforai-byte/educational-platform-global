@@ -1,27 +1,24 @@
 package com.ravikisan.platform.compose.ui.screens.ai
 
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material3.FilterChip
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -31,13 +28,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.repository.AiChatTurn
 import com.ravikisan.platform.compose.data.repository.PersonalStoreRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
 import com.ravikisan.platform.compose.ui.components.chat.ChatBubble
+import com.ravikisan.platform.compose.ui.components.chat.ChatComposer
+import com.ravikisan.platform.compose.ui.components.chat.ChatThinkingBubble
+import com.ravikisan.platform.compose.ui.components.chat.VeerChip
+import com.ravikisan.platform.compose.ui.components.chat.VeerScroll
+import com.ravikisan.platform.compose.ui.components.chat.VeerSection
+import com.ravikisan.platform.compose.ui.theme.RnAccent
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -222,6 +228,29 @@ class AiModeConsoleViewModel @Inject constructor(
         _error.value = null
     }
 
+    /** Enhance a rough draft; on any failure keep the original (website rule). */
+    fun enhance(draft: String) {
+        val text = draft.trim()
+        if (text.isEmpty() || _enhancing.value) return
+        _enhancing.value = true
+        scope.launch {
+            repository.enhancePrompt(text).onSuccess { enhanced ->
+                if (enhanced.isNotBlank()) _enhancedDraft.value = enhanced
+            }
+            _enhancing.value = false
+        }
+    }
+
+    private val _enhancing = MutableStateFlow(false)
+    val enhancing: StateFlow<Boolean> = _enhancing.asStateFlow()
+
+    private val _enhancedDraft = MutableStateFlow<String?>(null)
+    val enhancedDraft: StateFlow<String?> = _enhancedDraft.asStateFlow()
+
+    fun consumeEnhancedDraft() {
+        _enhancedDraft.value = null
+    }
+
     fun send(text: String) {
         val content = text.trim()
         if (content.isEmpty() || isStreaming.value) return
@@ -285,23 +314,77 @@ fun AiModeConsoleScreen(
     val error by viewModel.error.collectAsState()
     val mode by viewModel.mode.collectAsState()
     val guestCount by viewModel.guestCount.collectAsState()
+    val enhancing by viewModel.enhancing.collectAsState()
+    val enhancedDraft by viewModel.enhancedDraft.collectAsState()
     var input by remember { mutableStateOf("") }
     val listState = rememberLazyListState()
 
+    LaunchedEffect(enhancedDraft) {
+        enhancedDraft?.let {
+            input = it
+            viewModel.consumeEnhancedDraft()
+        }
+    }
     LaunchedEffect(Unit) { viewModel.start(initialConsole) }
     LaunchedEffect(messages.size, messages.lastOrNull()?.text?.length) {
         if (messages.isNotEmpty()) listState.animateScrollToItem(messages.lastIndex)
     }
 
+    val thinking = isStreaming && (
+        messages.lastOrNull()?.let { it.role == ChatRole.ASSISTANT && it.text.isEmpty() } == true || phase != null
+        )
+
     Column(Modifier.fillMaxSize()) {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.horizontalScroll(rememberScrollState()),
+        // Web TutorConsole header: gradient logo + "VEER AI" + console title.
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                Modifier
+                    .size(32.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(
+                        Brush.linearGradient(
+                            listOf(RnAccent.emerald, MaterialTheme.colorScheme.primary),
+                        ),
+                    ),
+                contentAlignment = Alignment.Center,
             ) {
+                Icon(
+                    Icons.Filled.AutoAwesome,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                    tint = MaterialTheme.colorScheme.onPrimary,
+                )
+            }
+            Text(
+                "VEER AI",
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.ExtraBold,
+                letterSpacing = 0.08.em,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                title,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                modifier = Modifier.weight(1f),
+            )
+        }
+        Column(Modifier.padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            // Subjects — the mode picker (web VeerSection + VeerChip rail).
+            VeerSection(title = "Subjects", scroll = VeerScroll.X) {
                 AI_CONSOLE_MODES.forEach { m ->
-                    FilterChip(selected = mode == m.id, onClick = { viewModel.selectMode(m.id) }, label = { Text(m.id) })
+                    VeerChip(
+                        label = m.id,
+                        active = mode == m.id,
+                        onClick = { viewModel.selectMode(m.id) },
+                    )
                 }
             }
             if (!viewModel.signedIn) {
@@ -320,65 +403,50 @@ fun AiModeConsoleScreen(
                 .weight(1f)
                 .fillMaxWidth(),
             state = listState,
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             if (messages.isEmpty()) {
                 item {
-                    Text(
-                        "Start with a question, or pick a starter:",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                items(AI_CONSOLE_STARTERS[mode].orEmpty()) { starter ->
-                    TextButton(onClick = { viewModel.send(starter.text) }) {
-                        Text("${starter.category}: ${starter.text}")
+                    // Web home starters: VeerChip(label = category).
+                    VeerSection(title = "Suggestions", scroll = VeerScroll.WRAP) {
+                        AI_CONSOLE_STARTERS[mode].orEmpty().forEach { starter ->
+                            VeerChip(
+                                label = starter.category,
+                                onClick = { viewModel.send(starter.text) },
+                            )
+                        }
                     }
                 }
             }
             items(messages, key = { it.hashCode() }) { message ->
-                ChatBubble(message = message)
+                ChatBubble(
+                    message = message,
+                    onDeeper = if (!isStreaming && message == messages.lastOrNull { it.role == ChatRole.ASSISTANT }) {
+                        { viewModel.send(GO_DEEPER_INSTRUCTION) }
+                    } else null,
+                    onShorter = if (!isStreaming && message == messages.lastOrNull { it.role == ChatRole.ASSISTANT }) {
+                        { viewModel.send(KEEP_IT_SHORT_INSTRUCTION) }
+                    } else null,
+                )
             }
-            if (isStreaming && phase != null) {
-                item {
-                    Text(
-                        phase!!,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+            if (thinking) {
+                item { ChatThinkingBubble(phase = phase) }
             }
         }
 
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            OutlinedTextField(
-                value = input,
-                onValueChange = { input = it },
-                modifier = Modifier.weight(1f),
-                placeholder = { Text(if (mode == "नेपाली") "नेपालीमा प्रश्न सोध्नुहोस्…" else "Ask Veer anything…") },
-                maxLines = 3,
-            )
-            if (isStreaming) {
-                IconButton(onClick = viewModel::stopStreaming) {
-                    Icon(Icons.Filled.Stop, contentDescription = "Stop reply")
-                }
-            } else {
-                IconButton(
-                    onClick = {
-                        viewModel.send(input)
-                        input = ""
-                    },
-                    enabled = input.isNotBlank(),
-                ) {
-                    Icon(Icons.AutoMirrored.Filled.Send, contentDescription = "Send")
-                }
-            }
-        }
+        ChatComposer(
+            value = input,
+            onValueChange = { input = it },
+            onSend = {
+                viewModel.send(input)
+                input = ""
+            },
+            onStop = viewModel::stopStreaming,
+            isStreaming = isStreaming,
+            placeholder = if (mode == "नेपाली") "नेपालीमा प्रश्न सोध्नुहोस्…" else "Ask Veer anything…",
+            onEnhance = { viewModel.enhance(input) },
+            enhancing = enhancing,
+        )
     }
 }

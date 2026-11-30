@@ -1,6 +1,10 @@
 package com.ravikisan.platform.compose.ui.screens.study
 
 /**
+ * Per-subject ACCENT colors are theme tokens now — see
+ * `ui/theme/AccentColors.kt` (`subjectVisual`); this object keeps only the
+ * authored COPY tokens (glyphs/taglines/filters) below.
+ *
  * Authored surface metadata ported from the website so the curriculum screens
  * carry the SAME copy and identity tokens (no ad-hoc invention):
  *  - subject glyphs: `frontend/lib/ui/subject-visuals.ts` (`getSubjectVisual`).

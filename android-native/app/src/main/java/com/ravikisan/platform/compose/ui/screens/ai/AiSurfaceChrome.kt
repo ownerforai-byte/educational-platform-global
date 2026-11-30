@@ -3,16 +3,25 @@ package com.ravikisan.platform.compose.ui.screens.ai
 import android.annotation.SuppressLint
 import android.webkit.WebView
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Coins
+import androidx.compose.material.icons.filled.Sparkles
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -25,8 +34,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
+import com.ravikisan.platform.compose.ui.components.chat.dashedBorder
 import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
 import com.ravikisan.platform.compose.ui.screens.mynotes.accessLevelFor
+import com.ravikisan.platform.compose.ui.theme.RnAccent
 
 /**
  * Shared chrome for the AI surfaces family — the native port of the website's
@@ -99,22 +110,39 @@ fun AiPlanStrip(
     onOpenProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+    Column(
+        modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .border(2.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.8f), RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f))
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            when {
-                state.loading -> Text(
-                    "Checking your plan...",
-                    style = MaterialTheme.typography.labelMedium,
-                )
-                !state.signedIn -> {
-                    val left = state.guestLeft
+        when {
+            state.loading -> Text(
+                "Checking your plan…",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            !state.signedIn -> {
+                val left = state.guestLeft
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        Icons.Filled.Sparkles,
+                        contentDescription = null,
+                        modifier = Modifier.size(14.dp),
+                        tint = RnAccent.violet,
+                    )
                     Text(
                         "AI spark trial",
-                        style = MaterialTheme.typography.labelLarge,
+                        style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
                         if (left > 0) "$left AI spark${if (left == 1) "" else "s"} left today · resets at midnight UTC"
@@ -122,34 +150,69 @@ fun AiPlanStrip(
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Text(
-                        DUAL_SPARK_SUMMARY,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Button(onClick = onSignIn) { Text("Sign in to keep chatting") }
                 }
-                else -> {
-                    Text(
-                        "AI spark (${state.tierLabel})",
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    Text(
-                        if (state.metered) "${state.remaining} of ${state.limit} Veer messages left today · resets at midnight UTC"
-                        else "Unlimited AI sparks on the owner plan",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    OutlinedButton(onClick = onOpenProfile) {
-                        Text("${state.contentSparks} content sparks")
+                Text(
+                    DUAL_SPARK_SUMMARY,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Button(
+                    onClick = onSignIn,
+                    shape = RoundedCornerShape(12.dp),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                    modifier = Modifier.height(32.dp),
+                ) { Text("Sign in to keep chatting", style = MaterialTheme.typography.labelMedium) }
+            }
+            else -> {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Icon(
+                            Icons.Filled.Sparkles,
+                            contentDescription = null,
+                            modifier = Modifier.size(14.dp),
+                            tint = RnAccent.violet,
+                        )
+                        Text(
+                            "AI spark (${state.tierLabel})",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Text(
+                            if (state.metered) "${state.remaining} of ${state.limit} Veer messages left today · resets at midnight UTC"
+                            else "Unlimited AI sparks on the owner plan",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
-                    Text(
-                        DUAL_SPARK_SUMMARY,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    OutlinedButton(
+                        onClick = onOpenProfile,
+                        shape = RoundedCornerShape(12.dp),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                        modifier = Modifier.height(32.dp),
+                    ) {
+                        Icon(
+                            Icons.Filled.Coins,
+                            contentDescription = null,
+                            modifier = Modifier.size(14.dp),
+                            tint = RnAccent.amber,
+                        )
+                        Text("${state.contentSparks} content sparks", style = MaterialTheme.typography.labelMedium)
+                    }
                 }
+                Text(
+                    DUAL_SPARK_SUMMARY,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }
@@ -176,52 +239,69 @@ fun AiToolShellHeader(
     }
 }
 
-/** `AiLoadingState` — shared spinner copy. */
+/** `AiLoadingState` — shared spinner copy (ai-surface-states.tsx). */
 @Composable
 fun AiLoadingState(label: String = "Asking Veer…", modifier: Modifier = Modifier) {
     Row(
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant)
-            .padding(24.dp),
+            .border(2.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.8f), RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f))
+            .padding(horizontal = 16.dp, vertical = 32.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        CircularProgressIndicator(modifier = Modifier.padding(2.dp), strokeWidth = 2.dp)
-        Text(label, style = MaterialTheme.typography.bodyMedium)
+        CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.primary)
+        Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
-/** `AiErrorState` — "Something went wrong" + the server's human message + retry. */
+/** `AiErrorState` — rose banner + "Something went wrong" + retry (verbatim). */
 @Composable
 fun AiErrorState(message: String, onRetry: (() -> Unit)? = null, modifier: Modifier = Modifier) {
-    Column(
+    Row(
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.errorContainer)
+            .background(RnAccent.rose.copy(alpha = 0.05f))
+            .border(1.dp, RnAccent.rose.copy(alpha = 0.35f), RoundedCornerShape(16.dp))
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.Top,
     ) {
-        Text(
-            "Something went wrong",
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onErrorContainer,
+        Icon(
+            Icons.Outlined.Warning,
+            contentDescription = null,
+            modifier = Modifier
+                .padding(top = 2.dp)
+                .size(16.dp),
+            tint = RnAccent.rose,
         )
-        Text(
-            message,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onErrorContainer,
-        )
-        if (onRetry != null) {
-            OutlinedButton(onClick = onRetry) { Text("Try again") }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                "Something went wrong",
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.SemiBold,
+                color = RnAccent.rose,
+            )
+            Text(
+                message,
+                style = MaterialTheme.typography.bodySmall,
+                color = RnAccent.rose,
+            )
+            if (onRetry != null) {
+                OutlinedButton(
+                    onClick = onRetry,
+                    modifier = Modifier.padding(top = 4.dp),
+                    shape = RoundedCornerShape(12.dp),
+                ) { Text("Try again") }
+            }
         }
     }
 }
 
-/** `AiEmptyState` — dashed empty card. */
+/** `AiEmptyState` — dashed empty card (ai-surface-states.tsx). */
 @Composable
 fun AiEmptyState(
     description: String,
@@ -234,19 +314,29 @@ fun AiEmptyState(
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
-            .padding(24.dp),
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f))
+            .dashedBorder(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), 16.dp)
+            .padding(horizontal = 24.dp, vertical = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+        Icon(
+            Icons.Filled.Sparkles,
+            contentDescription = null,
+            modifier = Modifier.size(20.dp),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+        )
+        Text(title, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
         Text(
             description,
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 3,
         )
         if (actionLabel != null && onAction != null) {
-            OutlinedButton(onClick = onAction) { Text(actionLabel) }
+            OutlinedButton(onClick = onAction, shape = RoundedCornerShape(12.dp), modifier = Modifier.padding(top = 4.dp)) {
+                Text(actionLabel)
+            }
         }
     }
 }

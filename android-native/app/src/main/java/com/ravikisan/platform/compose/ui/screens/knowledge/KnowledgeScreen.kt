@@ -47,6 +47,8 @@ import com.ravikisan.platform.compose.ui.screens.progress.ProgressSignInCard
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
 import com.ravikisan.platform.compose.ui.screens.study.hasStudyLevel
 import com.ravikisan.platform.compose.ui.screens.study.studyAccessLevelFor
+import com.ravikisan.platform.compose.ui.theme.RnShapes
+import com.ravikisan.platform.compose.ui.theme.subjectVisual
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -161,7 +163,169 @@ fun KnowledgeScreen(
             }
             state.loading -> CircularProgressIndicator()
             state.error != null -> ProgressErrorCard("Knowledge unavailable", state.error.orEmpty()) { refreshKey++ }
-            topic.isNullOrBlank() -> KnowledgeHome(root, onOpenTopic)
+            else -> {
+                if (state.fromCache) ProgressOfflineBanner()
+                when {
+                    topic.isNullOrBlank() -> KnowledgeHome(root, onOpenTopic, onOpenPath)
+                    topic == "pro" -> KnowledgeSectionList(sections(root), onOpenTopic)
+                    topic == "analytical-geometry" && chapterId == null -> AnalyticalGeometryContent(root, onOpenPath)
+                    chapterId != null -> {
+                        val payload: JsonElement? = currentWriting ?: currentChapter?.array(activeKind)
+                            ?: legacyTopic(root, topic, chapterId) ?: diagramUnit(root, topic, chapterId)
+                        if (currentChapter != null) {
+                            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                knowledgeKinds.forEach { (key, label) ->
+                                    FilterChip(selected = activeKind == key, onClick = { activeKind = key }, label = { Text(label) })
+                                }
+                            }
+                        }
+                        if (payload == null) ProgressErrorCard("Entry not found", "This chapter is not in the Knowledge Hub.") { refreshKey++ }
+                        else {
+                            val examples = if (topic == "grammar" && legacyTopic(root, topic, chapterId) != null) {
+                                ((root?.get("legacy") as? JsonObject)?.get("grammar") as? JsonObject)?.get("examples") as? JsonArray
+                            } else null
+                            CorpusContent(payload, examples)
+                        }
+                    }
+                    currentSection != null -> KnowledgeSectionContent(root, topic, onOpenChapter)
+                    else -> ProgressErrorCard("Section not found", "This Knowledge Hub section does not exist.") { refreshKey++ }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KnowledgeHome(root: JsonObject?, onOpenTopic: (String) -> Unit, onOpenPath: (String) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            "Practice numerical problems, study labeled diagrams, and master grammar & writing — all in one place. Deep Thoughts: every calculation is a clue to how the universe keeps its balance, and every diagram is a window into the machinery behind a living thing.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        val ids = listOf("numerical-chemistry", "numerical-physics", "biology-diagrams", "grammar", "writing", "byakaran")
+        val analytical = JsonObject(mapOf(
+            "id" to JsonPrimitive("analytical-geometry"),
+            "title" to JsonPrimitive("Analytical Geometry"),
+            "subtitle" to JsonPrimitive("Straight lines, slopes & concurrencies — exercise book with 3D visualizations"),
+        ))
+        val cards: List<JsonElement> = ids.mapNotNull { id -> section(root, id) } + analytical
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            item { KnowledgeCard("Pro Knowledge Pages", "Every chapter has full theory, formula vaults, special cases, tricks and traps.") { onOpenTopic("pro") } }
+            items(cards, key = { it.string("id").orEmpty() }) { item ->
+                KnowledgeCard(item.string("title").orEmpty(), item.string("subtitle").orEmpty()) { onOpenTopic(item.string("id").orEmpty()) }
+            }
+            item { KnowledgeCard("Loksewa Knowledge", "Geography, history, and environment openings to curated GK sections.") { onOpenPath("/loksewa") } }
+            item { KnowledgeCard("World Knowledge", "General knowledge, current affairs, and global topics.") { onOpenPath("/world-knowledge") } }
+        }
+    }
+}
+
+@Composable
+private fun KnowledgeSectionList(entries: JsonArray, onOpenTopic: (String) -> Unit) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        items(entries.toList(), key = { it.string("id").orEmpty() }) { item ->
+            KnowledgeCard(item.string("title").orEmpty(), item.string("subtitle").orEmpty()) { onOpenTopic(item.string("id").orEmpty()) }
+        }
+    }
+}
+
+@Composable
+private fun KnowledgeSectionContent(root: JsonObject?, topic: String, onOpenChapter: (String, String, String) -> Unit) {
+    val sectionElement = section(root, topic)
+    val entries = if (topic == "writing") (root?.get("writing") as? JsonArray) ?: JsonArray(emptyList()) else sectionElement?.array("chapters") ?: JsonArray(emptyList())
+    val quickTopics = legacyTopics(root, topic)
+    val diagramUnits = legacyObject(root, topic)?.array("units") ?: JsonArray(emptyList())
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        item {
+            Text(sectionElement?.string("subtitle").orEmpty(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        items(entries.toList(), key = { it.string("id").orEmpty() }) { item ->
+            val name = item.string("name") ?: item.string("title").orEmpty()
+            val detail = item.string("marks") ?: item.string("blurb").orEmpty()
+            KnowledgeCard(name, detail) { onOpenChapter(topic, item.string("id").orEmpty(), "theory") }
+        }
+        if (quickTopics.size > 0) {
+            item { Text("Quick practice", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
+            items(quickTopics.toList(), key = { slug(it.string("title").orEmpty()) }) { item ->
+                val id = slug(item.string("title").orEmpty())
+                KnowledgeCard(item.string("title").orEmpty(), if (topic == "grammar") "${item.array("items").size} essentials" else "${item.array("problems").size} worked problems") {
+                    onOpenChapter(topic, id, "theory")
+                }
+            }
+        }
+        if (diagramUnits.size > 0) {
+            item { Text("Diagram index", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
+            items(diagramUnits.toList(), key = { slug(it.string("unit").orEmpty()) }) { item ->
+                KnowledgeCard(item.string("unit").orEmpty(), "${item.array("diagrams").size} diagrams") {
+                    onOpenChapter(topic, slug(item.string("unit").orEmpty()), "theory")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AnalyticalGeometryContent(root: JsonObject?, onOpenPath: (String) -> Unit) {
+    val uriHandler = LocalUriHandler.current
+    val pdf = (((root?.get("legacy") as? JsonObject)?.get("analyticalGeometry") as? JsonObject)?.get("pdfUrl") as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("Straight lines, slopes, intercepts and concurrencies — with the full exercise book, worked solutions, and interactive 3D visualizations.")
+        Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Analytical Geometry Exercises", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text("Comprehensive exercise set with solutions and 3D visualizations · 30 pages")
+                OutlinedButton(onClick = { pdf?.let { uriHandler.openUri(it) } }, enabled = pdf != null) { Text("Open PDF") }
+                OutlinedButton(onClick = { onOpenPath("/lab/math-3d-geometry") }) { Text("3D Geometry Lab") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KnowledgeCard(title: String, subtitle: String, onClick: () -> Unit) {
+    val accent = subjectVisual(title).accent
+    Card(
+        Modifier.fillMaxWidth().clickable(onClick = onClick),
+        shape = RnShapes.xl,
+        colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+    ) {
+        Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Card(
+                shape = RnShapes.lg,
+                colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = accent.copy(alpha = 0.12f)),
+            ) {
+                Text("📘", modifier = Modifier.padding(12.dp), style = MaterialTheme.typography.titleMedium)
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                if (subtitle.isNotBlank()) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Text("›", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun CorpusContent(payload: JsonElement, extra: JsonArray? = null) {
+    val uriHandler = LocalUriHandler.current
+    val lines = remember(payload, extra) { corpusLines(payload) + extra?.let { corpusLines(it) }.orEmpty() }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        items(lines.size) { index ->
+            when (val line = lines[index]) {
+                is CorpusLine.Heading -> Text(line.text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                is CorpusLine.Math -> MathText(line.text, modifier = Modifier.fillMaxWidth())
+                is CorpusLine.Body -> MathText(line.text, style = MaterialTheme.typography.bodyMedium)
+                is CorpusLine.Label -> Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(line.label, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+                    MathText(line.text, style = MaterialTheme.typography.bodyMedium)
+                }
+                is CorpusLine.Link -> TextButton(onClick = { uriHandler.openUri(line.url) }) { Text("${line.label}: Open") }
+            }
+        }
+    }
+}
+/* END_REPLACEMENT */
             topic == "pro" -> KnowledgeSectionList(sections(root), onOpenTopic)
             topic == "analytical-geometry" && chapterId == null -> AnalyticalGeometryContent(root, onOpenPath)
             chapterId != null -> {

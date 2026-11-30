@@ -20,6 +20,22 @@ import {
  * get 200 OK with AI spark quota information returned in response or headers.
  */
 
+/**
+ * Tests must never touch real Firebase — the local .env configures a real
+ * service account, and readProfileDoc would do live Firestore reads inside
+ * every auth resolution (multi-second latency, nondeterministic results).
+ * Profile reads fall back to the mocked Supabase rows when the doc is null.
+ */
+vi.mock("../../src/storage/firebase-store", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../../src/storage/firebase-store")>();
+  return {
+    ...actual,
+    readProfileDoc: vi.fn().mockResolvedValue(null),
+    upsertProfileDoc: vi.fn().mockResolvedValue({ error: null }),
+    updateProfileDoc: vi.fn().mockResolvedValue({ error: null }),
+  };
+});
+
 vi.mock("../../src/db/supabase", () => {
   const admin = {
     auth: {
@@ -39,9 +55,60 @@ vi.mock("../../src/db/supabase", () => {
   };
 });
 
+vi.mock("../../src/utils/guestQuota", () => ({
+  consumeUserSlot: vi.fn(),
+  readUserSlot: vi.fn(),
+  rollbackUserSlot: vi.fn(),
+}));
+
+/**
+ * The local .env configures real AI providers — without this mock the gate
+ * tests would fire live provider calls (Groq/etc.) and their results would
+ * depend on network state and provider rate limits. The gate tests only
+ * assert tier decisions, so the service is stubbed to "no providers".
+ */
+vi.mock("../../src/ai/service", async (importOriginal) => {
+  const actual = await importOriginal<Record<string, unknown>>();
+  const providerError = new Error("AI providers are stubbed out in gate tests");
+  return {
+    ...actual,
+    createAIService: vi.fn(() => ({
+      getProviders: vi.fn(() => []),
+      chat: vi.fn().mockRejectedValue(providerError),
+      ensembleChat: vi.fn().mockRejectedValue(providerError),
+      getLastFinishReason: vi.fn(() => ""),
+    })),
+  };
+});
+
+/**
+ * The chat pipeline's grounding step runs real multi-engine web search
+ * (~15-20s). The gate tests must not touch the network, so the research
+ * helpers are stubbed; the pipeline then fails fast into the 500 path the
+ * assertions already accept.
+ */
+vi.mock("../../src/ai/complete-answer", async (importOriginal) => {
+  const actual = await importOriginal<Record<string, unknown>>();
+  return {
+    ...actual,
+    deepConceptResearchWithSources: vi.fn().mockResolvedValue({}),
+    relatedHistory: vi.fn().mockResolvedValue([]),
+    completeAnswer: vi.fn().mockRejectedValue(new Error("research stubbed in gate tests")),
+    shouldUpgradeAcademic: vi.fn(() => false),
+    upgradeMessages: vi.fn(() => []),
+    originalResearchPaperLink: vi.fn(() => null),
+    formatResearchPaperReferences: vi.fn(() => ""),
+  };
+});
+
 import { createApp } from "../../src/app";
 import { supabaseAdmin } from "../../src/db/supabase";
 import { resetRateLimits } from "../../src/middleware/rateLimit";
+import {
+  consumeUserSlot,
+  readUserSlot,
+  rollbackUserSlot,
+} from "../../src/utils/guestQuota";
 
 const mocked = supabaseAdmin as unknown as {
   auth: {
@@ -106,12 +173,19 @@ function mockResolverReads(
 }
 
 function mockGuestQuotaReads(used: number = 0, limit: number = 0) {
-  const chain = makeQueryChain({
-    data: { used, limit },
-    error: null,
-  });
-  mocked.from.mockImplementationOnce(() => chain);
-  return chain;
+  // The gate/peek contract is mocked at the module boundary — the CAS row
+  // shape inside guestQuota (client_key/count) is an implementation detail
+  // these gate tests must not depend on.
+  vi.mocked(readUserSlot).mockResolvedValue(used);
+  vi.mocked(consumeUserSlot).mockImplementation(async (
+    _userId: string,
+    cap: number,
+  ) =>
+    used >= cap
+      ? { status: "limited", remaining: 0 }
+      : { status: "ok", remaining: Math.max(cap - used - 1, 0) },
+  );
+  vi.mocked(rollbackUserSlot).mockResolvedValue(undefined);
 }
 
 let server: ReturnType<Express["listen"]>;
@@ -158,7 +232,9 @@ function setCookiesOf(res: Response): string[] {
   return single ? [single] : [];
 }
 
-async function chatRequest(messages: unknown = []) {
+async function chatRequest(
+  messages: unknown = [{ role: "user", content: "Hello" }],
+) {
   return fetch(`${baseUrl}/api/ai`, {
     method: "POST",
     headers: {
@@ -219,14 +295,17 @@ describe("Veer Chat tier access — POST /api/ai", () => {
       null,
       { plan: "plus", premium_status: false },
     );
-    mockGuestQuotaReads(10, 40);
+    mockGuestQuotaReads(10, 25);
 
     // The actual response will error due to no AI provider, but the tier
     // gate passes first. We're testing the gate here, not the full chat flow.
     const res = await chatRequest();
     // 402 because of AI spark limiting, not 403 from tier gate
     expect([200, 402, 500]).toContain(res.status);
-  });
+    // This is the FIRST test in the file to reach the full chat pipeline,
+    // which pays the one-time cold curriculum-corpus read (~12s on Windows);
+    // every later test hits the module cache. Keep the hook generous.
+  }, 60_000);
 
   it("allows Pro tier with 200 OK or 402", async () => {
     mocked.auth.getUser.mockResolvedValue({
@@ -240,7 +319,7 @@ describe("Veer Chat tier access — POST /api/ai", () => {
       null,
       { plan: "pro", premium_status: false },
     );
-    mockGuestQuotaReads(50, 90);
+    mockGuestQuotaReads(20, 50);
 
     const res = await chatRequest();
     expect([200, 402, 500]).toContain(res.status);
@@ -297,7 +376,7 @@ describe("Veer Chat tier access — POST /api/ai", () => {
       null,
       { plan: "plus", premium_status: false },
     );
-    mockGuestQuotaReads(5, 40);
+    mockGuestQuotaReads(5, 25);
 
     const res = await chatRequest([{ role: "user", content: "What is photosynthesis?" }]);
     // The gate lets it through; response depends on AI provider availability
@@ -335,14 +414,14 @@ describe("Veer Chat tier access — POST /api/ai", () => {
       null,
       { plan: "plus", premium_status: false },
     );
-    // Set used equal to limit (40/40) — next chat should be blocked
-    mockGuestQuotaReads(40, 40);
+    // Set used equal to limit (25/25) — next chat should be blocked
+    mockGuestQuotaReads(25, 25);
 
     const res = await chatRequest();
     expect(res.status).toBe(402);
     const body = (await res.json()) as { error: string; remaining?: number; limit?: number };
     expect(body.error).toMatch(/spark/i);
-    expect(body.limit).toBe(40);
+    expect(body.limit).toBe(25);
     expect(body.remaining).toBe(0);
   });
 });
@@ -390,7 +469,7 @@ describe("Veer Chat tier access — GET /api/ai/spark", () => {
       null,
       { plan: "plus", premium_status: false },
     );
-    mockGuestQuotaReads(15, 40);
+    mockGuestQuotaReads(15, 25);
 
     const res = await fetch(`${baseUrl}/api/ai/spark`, {
       method: "GET",
@@ -404,8 +483,8 @@ describe("Veer Chat tier access — GET /api/ai/spark", () => {
       remaining: number | null;
     };
     expect(body.tier).toBe("plus");
-    expect(body.limit).toBe(40);
-    expect(body.remaining).toBe(25); // 40 - 15
+    expect(body.limit).toBe(25);
+    expect(body.remaining).toBe(10); // 25 - 15
   });
 
   it("Pro tier can query their AI spark status (shows higher quota)", async () => {
@@ -420,7 +499,7 @@ describe("Veer Chat tier access — GET /api/ai/spark", () => {
       null,
       { plan: "pro", premium_status: false },
     );
-    mockGuestQuotaReads(30, 90);
+    mockGuestQuotaReads(30, 50);
 
     const res = await fetch(`${baseUrl}/api/ai/spark`, {
       method: "GET",
@@ -434,8 +513,8 @@ describe("Veer Chat tier access — GET /api/ai/spark", () => {
       remaining: number | null;
     };
     expect(body.tier).toBe("pro");
-    expect(body.limit).toBe(90);
-    expect(body.remaining).toBe(60); // 90 - 30
+    expect(body.limit).toBe(50);
+    expect(body.remaining).toBe(20); // 50 - 30
   });
 
   it("Owner tier shows unlimited quota (limit: null, no spark counting)", async () => {
@@ -493,7 +572,7 @@ describe("Veer Chat tier — middleware security contract", () => {
       null,
       { plan: "plus", premium_status: false },
     );
-    mockGuestQuotaReads(1, 40);
+    mockGuestQuotaReads(1, 25);
 
     const res = await chatRequest();
     // Plus tier passes; subsequent layers handle the response
@@ -531,7 +610,7 @@ describe("Veer Chat tier — middleware security contract", () => {
       { plan: "plus", premium_status: false },
     );
     // All 40 sparks used
-    mockGuestQuotaReads(40, 40);
+    mockGuestQuotaReads(25, 25);
 
     const res = await chatRequest();
     expect(res.status).toBe(402); // 402 Payment Required, not 403 Forbidden

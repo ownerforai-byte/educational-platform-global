@@ -3,19 +3,8 @@ package com.ravikisan.platform.compose.navigation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Forum
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.MenuBook
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Quiz
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -23,6 +12,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -33,6 +24,11 @@ import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
 import com.ravikisan.platform.compose.ui.components.placeholder.ComingToNative
+import com.ravikisan.platform.compose.ui.components.shell.APP_TABS
+import com.ravikisan.platform.compose.ui.components.shell.AppBottomBar
+import com.ravikisan.platform.compose.ui.components.shell.AppHeader
+import com.ravikisan.platform.compose.ui.components.shell.AppShellViewModel
+import com.ravikisan.platform.compose.ui.components.shell.AppTab
 import com.ravikisan.platform.compose.ui.screens.HomeScreen
 import com.ravikisan.platform.compose.ui.screens.SettingsScreen
 import com.ravikisan.platform.compose.ui.screens.ai.VeerChatScreen
@@ -474,17 +470,13 @@ object PendingRoute {
     }
 }
 
-private data class TopDestination(val route: String, val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
-
-/** Core tabs: Home, Learn (Syllabus), Practice, Veer AI, Community, Profile. */
-private val topDestinations = listOf(
-    TopDestination(Routes.HOME, "Home", Icons.Filled.Home),
-    TopDestination(Routes.LEARN, "Learn", Icons.Filled.MenuBook),
-    TopDestination(Routes.PRACTICE, "Practice", Icons.Filled.Quiz),
-    TopDestination(Routes.AI_TUTOR, "Veer", Icons.Filled.AutoAwesome),
-    TopDestination(Routes.COMMUNITY, "Community", Icons.Filled.Forum),
-    TopDestination(Routes.PROFILE, "Profile", Icons.Filled.Person),
-)
+/**
+ * App frame tabs — the website's `APP_TABS` (Home / Learn / AI Tools /
+ * Community / Info; see `frontend/lib/core/navigation.ts`), resolved to the
+ * native routes the website hrefs map to. Order, labels and icons are the
+ * web's, not an invented set.
+ */
+private val topDestinations: List<AppTab> = APP_TABS
 
 @Composable
 private fun KnowledgeRoute(
@@ -543,6 +535,7 @@ fun RnNavHost() {
     val openPath: (String) -> Unit = { href ->
         val parts = href.trim('/').split('/')
         val route = when {
+            href == "/" -> Routes.HOME
             parts.size >= 5 && parts[2] == "chapters" -> Routes.studyUnit(android.net.Uri.encode("${parts[0]}:${parts[1]}:${parts[3]}"))
             href.startsWith("/lab/") -> Routes.LAB_TOPIC.replace("{id}", android.net.Uri.encode(href.removePrefix("/lab/")))
             href == "/mindmap" || href.endsWith("/mindmap") -> Routes.MINDMAP
@@ -558,26 +551,53 @@ fun RnNavHost() {
         if (route != null) openNativeRoute(route)
     }
 
+    val shellViewModel: AppShellViewModel = hiltViewModel()
+    val shellState by shellViewModel.state.collectAsStateWithLifecycle()
+    // Re-read the session/badges whenever the user parks on a top-level tab
+    // (sign-in, sign-out and credit spends all land back here).
+    LaunchedEffect(onTopLevelTab, shellState.user?.id) {
+        if (onTopLevelTab) shellViewModel.refresh()
+    }
+    val goTopLevel: (String) -> Unit = { route ->
+        navController.navigate(route) {
+            popUpTo(navController.graph.startDestinationId) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
     Scaffold(
+        topBar = {
+            // Website `app-shell.tsx` header: brand, search entry, bell, credit
+            // badge and the user menu. Shell chrome only — screens keep their
+            // own bars underneath.
+            if (onTopLevelTab) {
+                AppHeader(
+                    state = shellState,
+                    onOpenHome = { goTopLevel(Routes.HOME) },
+                    onOpenSearch = { openNativeRoute(Routes.SEARCH) },
+                    onOpenNotifications = { openNativeRoute(Routes.NOTIFICATIONS) },
+                    onOpenCredits = { openNativeRoute(Routes.CREDITS) },
+                    onOpenProfile = { openNativeRoute(Routes.PROFILE) },
+                    onOpenProgress = { openNativeRoute(Routes.PROGRESS) },
+                    onOpenBookmarks = { openNativeRoute(Routes.BOOKMARKS) },
+                    onOpenSettings = { openNativeRoute(Routes.SETTINGS) },
+                    onSignIn = { openNativeRoute(Routes.AUTH_LOGIN) },
+                    onSignOut = {
+                        shellViewModel.signOut()
+                        goTopLevel(Routes.HOME)
+                    },
+                )
+            }
+        },
         bottomBar = {
             if (onTopLevelTab) {
-                NavigationBar {
-                    topDestinations.forEach { dest ->
-                        val selected = currentDestination?.hierarchy?.any { it.route == dest.route } == true
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = {
-                                navController.navigate(dest.route) {
-                                    popUpTo(navController.graph.startDestinationId) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
-                            icon = { Icon(dest.icon, contentDescription = dest.label) },
-                            label = { Text(dest.label) },
-                        )
-                    }
-                }
+                AppBottomBar(
+                    tabs = topDestinations,
+                    currentRoute = currentDestination?.route,
+                    access = shellState.access,
+                    onNavigate = { tab -> goTopLevel(tab.route) },
+                )
             }
         },
     ) { innerPadding ->
@@ -602,6 +622,9 @@ fun RnNavHost() {
                     onOpenAiTutor = { navController.navigate(Routes.AI_TUTOR) },
                     onOpenCommunity = { navController.navigate(Routes.COMMUNITY) },
                     onOpenAuth = { navController.navigate(Routes.AUTH) },
+                    // Registry-driven rail targets (quick links, spotlights and
+                    // the section rails carry website hrefs, not native routes).
+                    onOpenRoute = openPath,
                 )
             }
             composable(Routes.SETTINGS) {
@@ -609,6 +632,7 @@ fun RnNavHost() {
                     onOpenAuth = { navController.navigate(Routes.AUTH) },
                     onOpenLogin = { navController.navigate(Routes.AUTH_LOGIN) },
                     onOpenNotifications = { navController.navigate(Routes.NOTIFICATIONS) },
+                    onNavigatePath = openPath,
                 )
             }
 
@@ -678,6 +702,7 @@ fun RnNavHost() {
                 ProfileScreen(
                     onOpenNotifications = { navController.navigate(Routes.NOTIFICATIONS) },
                     onOpenAuth = { navController.navigate(Routes.AUTH) },
+                    onNavigatePath = openPath,
                 )
             }
             composable(Routes.NOTIFICATIONS) {
@@ -1020,7 +1045,10 @@ fun RnNavHost() {
                 route = Routes.LEADERBOARD,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/leaderboard" }),
             ) {
-                LeaderboardScreen(onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } })
+                LeaderboardScreen(
+                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onPractice = { navController.navigate(Routes.PRACTICE) },
+                )
             }
             composable(
                 route = Routes.CERTIFICATES,
@@ -1443,7 +1471,7 @@ fun RnNavHost() {
             composable(
                 route = Routes.CREDITS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/credits" }),
-            ) { CreditsScreen(onOpenAuth = { navController.navigate(Routes.AUTH_LOGIN) }) }
+            ) { CreditsScreen(onOpenAuth = { navController.navigate(Routes.AUTH_LOGIN) }, onNavigate = openPath) }
             composable(
                 route = Routes.USERS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/users" }),

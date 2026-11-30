@@ -25,6 +25,28 @@ describe("SubjectCurriculumView", () => {
     expect(tab).toHaveAttribute("href", "/class-11-notes/physics/curriculum");
   });
 
+  it("renders every subject of BOTH class tracks (all 12 combinations)", () => {
+    for (const classSlug of ["class-11-notes", "class-12-notes"]) {
+      for (const subjectSlug of [
+        "physics",
+        "chemistry",
+        "biology",
+        "mathematics",
+        "english",
+        "nepali",
+      ]) {
+        const { unmount } = render(
+          <SubjectCurriculumView classSlug={classSlug} subjectSlug={subjectSlug} />,
+        );
+        const label = classSlug === "class-11-notes" ? "Class 11" : "Class 12";
+        const name = subjectSlug.charAt(0).toUpperCase() + subjectSlug.slice(1);
+        expect(screen.getByText(`${name} — Curriculum (${label})`)).toBeInTheDocument();
+        expect(screen.getByText("Curriculum by chapter")).toBeInTheDocument();
+        unmount();
+      }
+    }
+  });
+
   it("links language-subject topics to the companion-only /pro surface", () => {
     render(<SubjectCurriculumView classSlug="class-12-notes" subjectSlug="nepali" />);
 

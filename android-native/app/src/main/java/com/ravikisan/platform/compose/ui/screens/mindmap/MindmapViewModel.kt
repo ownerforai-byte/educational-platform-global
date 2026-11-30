@@ -6,6 +6,7 @@ import com.ravikisan.platform.compose.core.contract.MindmapNodeDto
 import com.ravikisan.platform.compose.core.contract.MobileMindmapItemDto
 import com.ravikisan.platform.compose.data.repository.ClusterEMindmapRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
+import com.ravikisan.platform.compose.ui.theme.RnAccent
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -24,7 +25,7 @@ import javax.inject.Inject
  * pre-built map (the thin catalog), not every syllabus unit — the website's
  * on-demand syllabus builder is deliberately out of scope.
  */
-data class MindmapSubject(val slug: String, val name: String, val emoji: String, val color: Long, val tag: String)
+data class MindmapSubject(val slug: String, val name: String, val emoji: String, val tag: String)
 
 data class MindmapUnit(val id: String, val title: String, val path: String)
 
@@ -36,6 +37,7 @@ data class MindmapUiState(
     val units: List<MindmapUnit> = emptyList(),
     val activeUnitId: String? = null,
     val unitSearch: String = "",
+    val nodeSearch: String = "",
     val catalogLoading: Boolean = false,
     val mapLoading: Boolean = false,
     val tree: MindmapLayout.LayoutNode? = null,
@@ -75,7 +77,7 @@ class MindmapViewModel @Inject constructor(
         if (!session.isSignedIn) return
         _state.value = _state.value.copy(
             activeSubject = slug, units = emptyList(), activeUnitId = null,
-            unitSearch = "", catalogLoading = true, tree = null, error = null,
+            unitSearch = "", nodeSearch = "", catalogLoading = true, tree = null, error = null,
         )
         viewModelScope.launch {
             repository.loadCatalog(subject = slug).fold(
@@ -116,6 +118,10 @@ class MindmapViewModel @Inject constructor(
         _state.value = _state.value.copy(unitSearch = value)
     }
 
+    fun onNodeSearch(value: String) {
+        _state.value = _state.value.copy(nodeSearch = value)
+    }
+
     fun toggleNode(id: String) {
         val tree = _state.value.tree ?: return
         if (MindmapLayout.toggleCollapsed(tree, id)) {
@@ -139,6 +145,16 @@ class MindmapViewModel @Inject constructor(
 
     fun zoomIn() { _state.value = _state.value.copy(scale = MindmapLayout.zoomIn(_state.value.scale)) }
     fun zoomOut() { _state.value = _state.value.copy(scale = MindmapLayout.zoomOut(_state.value.scale)) }
+    fun transform(zoom: Float, centroidX: Double, centroidY: Double, dx: Double, dy: Double) {
+        val current = _state.value
+        val nextScale = (current.scale * zoom).coerceIn(MindmapLayout.MIN_SCALE, MindmapLayout.MAX_SCALE)
+        val appliedZoom = nextScale / current.scale
+        _state.value = current.copy(
+            scale = nextScale,
+            offsetX = centroidX - (centroidX - current.offsetX) * appliedZoom + dx,
+            offsetY = centroidY - (centroidY - current.offsetY) * appliedZoom + dy,
+        )
+    }
     fun pan(dx: Double, dy: Double) {
         _state.value = _state.value.copy(offsetX = _state.value.offsetX + dx, offsetY = _state.value.offsetY + dy)
     }
@@ -171,21 +187,22 @@ class MindmapViewModel @Inject constructor(
     companion object {
         /** app/(app)/mindmap/page.tsx SUBJECTS config (color as ARGB). */
         val SUBJECTS: List<MindmapSubject> = listOf(
-            MindmapSubject("physics", "Physics", "⚛️", 0xFF3b82f6, "Mechanics · Waves · Modern"),
-            MindmapSubject("chemistry", "Chemistry", "🧪", 0xFF10b981, "Organic · Inorganic · Physical"),
-            MindmapSubject("biology", "Biology", "🌿", 0xFF22c55e, "Cell · Genetics · Ecology"),
-            MindmapSubject("mathematics", "Mathematics", "∑", 0xFFf59e0b, "Calculus · Algebra · Geometry"),
-            MindmapSubject("english", "English", "📖", 0xFFa78bfa, "Grammar · Writing · Literature"),
-            MindmapSubject("nepali", "Nepali", "🇳🇵", 0xFFf43f5e, "Byakaran · Kavita · Nibandha"),
+            MindmapSubject("physics", "Physics", "⚛️", "Mechanics · Waves · Modern"),
+            MindmapSubject("chemistry", "Chemistry", "🧪", "Organic · Inorganic · Physical"),
+            MindmapSubject("biology", "Biology", "🌿", "Cell · Genetics · Ecology"),
+            MindmapSubject("mathematics", "Mathematics", "∑", "Calculus · Algebra · Geometry"),
+            MindmapSubject("english", "English", "📖", "Grammar · Writing · Literature"),
+            MindmapSubject("nepali", "Nepali", "🇳🇵", "Byakaran · Kavita · Nibandha"),
         )
 
-        /** mindmap-interface.tsx BRANCH_PALETTES (branch-isolated colors). */
-        val BRANCH_COLORS: List<Long> = listOf(
-            0xFF10b981, 0xFF0ea5e9, 0xFFa855f7, 0xFFf59e0b, 0xFFf43f5e, 0xFF14b8a6, 0xFF6366f1,
+        /** Branch colors use the platform's web-matched accent tokens. */
+        val BRANCH_COLORS = listOf(
+            RnAccent.emerald, RnAccent.sky, RnAccent.violet, RnAccent.amber,
+            RnAccent.rose, RnAccent.teal, RnAccent.blue,
         )
-        const val ROOT_COLOR: Long = 0xFF3b82f6
+        val ROOT_COLOR = RnAccent.blue
 
-        fun branchColor(branchIndex: Int): Long =
+        fun branchColor(branchIndex: Int) =
             if (branchIndex < 0) ROOT_COLOR else BRANCH_COLORS[branchIndex % BRANCH_COLORS.size]
     }
 }

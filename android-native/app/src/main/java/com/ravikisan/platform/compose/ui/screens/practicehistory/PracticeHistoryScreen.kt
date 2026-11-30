@@ -99,7 +99,7 @@ private fun AttemptRow(attempt: PracticeAttempt, onClick: () -> Unit) {
             )
             Text(
                 listOfNotNull(
-                    attempt.mode,
+                    if (attempt.mode == "mcq") "Multiple choice" else "Writing",
                     if (attempt.timed) "Timed" else "Untimed",
                     quizHistoryDate(attempt.createdAt),
                     attempt.topic,
@@ -136,17 +136,27 @@ private fun AttemptDetail(
                 }
             }
         }
-        Text("Missed questions", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
         val missed = attempt.review.filterNot { it.correct }
-        if (missed.isEmpty()) {
-            Text("No missed questions in this saved result.", style = MaterialTheme.typography.bodySmall)
-        }
-        for (item in missed) {
+        Text(
+            if (missed.isEmpty()) "Nothing to revisit" else "${missed.size} to revisit",
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+        )
+        for (item in if (missed.isEmpty()) attempt.review else missed) {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        item.topic,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                     Text(item.prompt, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                    if (item.chosen.isNotBlank()) Text("Your answer: ${item.chosen}", style = MaterialTheme.typography.bodySmall)
-                    Text("Correct answer: ${item.answer}", style = MaterialTheme.typography.bodySmall)
+                    Text(
+                        if (item.chosen.isBlank()) "You did not answer this question" else "You chose: ${item.chosen}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (item.correct) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
+                    )
+                    Text("Answer: ${item.answer}", style = MaterialTheme.typography.bodySmall)
                     item.explanation.takeIf { it.isNotBlank() }?.let {
                         Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -169,7 +179,12 @@ fun PracticeHistoryScreen(
         contentPadding = PaddingValues(vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item { ProgressHeader("Practice history", "Scored sets saved on this device, newest first.") }
+        item {
+            ProgressHeader(
+                "Practice history",
+                "Every completed set is saved on this device, newest first. Open one to review the questions you missed.",
+            )
+        }
         if (!hasStudyLevel(state.access, StudyAccessLevel.PLUS)) {
             item { ProgressLockedCard("Practice history", "Plus", "Upgrade to review your saved practice results.", onGoHome) }
             return@LazyColumn

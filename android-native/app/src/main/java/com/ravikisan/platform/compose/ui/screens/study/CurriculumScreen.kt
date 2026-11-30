@@ -1,9 +1,14 @@
 package com.ravikisan.platform.compose.ui.screens.study
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,18 +16,26 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.Calculate
+import androidx.compose.material.icons.filled.Functions
+import androidx.compose.material.icons.filled.Science
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -35,9 +48,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ravikisan.platform.compose.ui.components.reader.MathText
+import com.ravikisan.platform.compose.ui.theme.subjectVisual
 
 /** One configuration for the 28 web curriculum routes; the navigation owner maps paths to this value. */
 data class CurriculumEntry(
@@ -245,14 +261,41 @@ private fun ClassHubSurface(
             }
             else -> {
                 if (state.fromCache) item { OfflineMessage() }
-                item { StatRow("${klass.subjects.size} subjects") }
+                // Web banner quick-stats: Subjects / Hours / Units. Only the
+                // subject count is in the mobile syllabus contract — Units and
+                // Hours totals need the syllabus payload to carry them (REPORTED).
+                item { StatPillRow(stats = listOf("Subjects" to klass.subjects.size.toString())) }
                 items(klass.subjects, key = { it.slug }) { row ->
-                    val tagline = CurriculumSurfaceMeta.subjectTagline(row.name)
-                    CurriculumCard(
-                        title = "${CurriculumSurfaceMeta.subjectGlyph(row.slug)} ${row.name}",
-                        subtitle = tagline ?: "Official NEB subject",
+                    SubjectIdentityCard(
+                        glyph = CurriculumSurfaceMeta.subjectGlyph(row.slug),
+                        name = row.name,
+                        accentKey = row.slug,
+                        tagline = CurriculumSurfaceMeta.subjectTagline(row.name)
+                            ?: (row.name + " — official NEB subject"),
+                        // Web card header line "N Units · X Teaching Hours" needs
+                        // unit counts/hours in the syllabus payload (REPORTED).
+                        meta = null,
+                        dock = buildList {
+                            add(
+                                DockLink("Notes", Icons.AutoMirrored.Filled.MenuBook) {
+                                    onNavigatePath("/${entry.classSlug}/${row.slug}")
+                                },
+                            )
+                            // Web dock links the subject subpages; native resolves
+                            // the family hubs today (subject subpages REPORTED).
+                            add(DockLink("Derivations", Icons.Filled.Functions) { onNavigatePath("/derivations") })
+                            add(DockLink("Proofs", Icons.Filled.Functions) { onNavigatePath("/theorems") })
+                            if (row.slug in SCIENCE_SUBJECTS) {
+                                add(
+                                    DockLink("Practicals", Icons.Filled.Science) {
+                                        onNavigatePath("/practical/${row.slug}")
+                                    },
+                                )
+                            }
+                        },
                         action = "Open Complete Subject Hub",
-                    ) { onNavigatePath("/${entry.classSlug}/${row.slug}") }
+                        onClick = { onNavigatePath("/${entry.classSlug}/${row.slug}") },
+                    )
                 }
             }
         }
@@ -275,11 +318,15 @@ private fun SubjectHubSurface(
     SurfaceScaffold(
         title = subject?.let { "${CurriculumSurfaceMeta.subjectGlyph(it.slug)} ${it.name}" } ?: "Subject",
         eyebrow = "NEB Curriculum Subject Hub",
-        subtitle = CurriculumSurfaceMeta.subjectTagline(subject?.name ?: "") ?: "${klass?.name.orEmpty()} · official curriculum order",
+        subtitle = CurriculumSurfaceMeta.subjectTagline(subject?.name ?: "")
+            ?: "${klass?.name.orEmpty()} · official curriculum order",
     ) {
         item {
-            SectionNav(
+            // Web `SubjectSectionNav`: Syllabus / Curriculum / Chapters /
+            // Theory & PYQs / Mind Maps + the Practicals direct link.
+            SubjectSectionNav(
                 basePath = basePath,
+                subjectSlug = entry.subjectSlug.orEmpty(),
                 active = "hub",
                 onNavigatePath = onNavigatePath,
             )
@@ -290,21 +337,42 @@ private fun SubjectHubSurface(
             state.error != null -> item { ErrorMessage(state.error!!, { viewModel.loadUnits(entry.subjectSlug!!, entry.classSlug) }) }
             else -> {
                 if (state.unitsFromCache) item { OfflineMessage() }
-                item { SectionHeading("Syllabus Units (${state.units.size})") }
+                // Web renders the OfficialSyllabusPanel above the unit cards.
+                // Topic NAMES are not in the units payload (topicCount only),
+                // so the panel lists unit rows without the topic list (REPORTED).
+                item {
+                    OfficialSyllabusPanelCard(
+                        heading = "Complete Official Subject Syllabus",
+                        description = "Official Curriculum Development Centre (CDC) syllabus guidelines. All notes, 3D labs, and formulas are mapped strictly according to these units and topics.",
+                        units = state.units,
+                    )
+                }
+                item {
+                    Column {
+                        SectionHeading("Syllabus Units (${state.units.size})")
+                        Text(
+                            "Select any unit to open its chapters, topics, and complete study notes.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
                 if (state.units.isEmpty()) item {
                     EmptyMessage("No units published", "No units are available for this subject in the current syllabus feed.")
                 }
                 items(state.units, key = { it.id }) { unit ->
-                    CurriculumCard(
-                        title = "Unit ${unit.order} · ${unit.title}",
-                        subtitle = "${unit.topicCount} curriculum topics",
-                        action = "Open Unit Chapters & Topics",
-                    ) { onOpenUnit("${entry.classSlug}:${entry.subjectSlug}:${unit.slug}") }
+                    UnitCard(
+                        order = unit.order,
+                        title = unit.title,
+                        topics = unit.topicCount,
+                        onClick = { onOpenUnit("${entry.classSlug}:${entry.subjectSlug}:${unit.slug}") },
+                    )
                 }
             }
         }
     }
 }
+
 
 // ── Theory & PYQs (/class-{11,12}-notes/{subject}/theory) ─────────────────────
 
@@ -322,7 +390,14 @@ private fun TheorySurface(
         title = "${subject?.name ?: "Subject"} — Theory & PYQs",
         subtitle = "Unit-by-unit theory summaries followed by the last $yearCount years of board-style previous year questions with worked solutions.",
     ) {
-        item { SectionNav(basePath = basePath, active = "theory", onNavigatePath = onNavigatePath) }
+        item {
+            SubjectSectionNav(
+                basePath = basePath,
+                subjectSlug = entry.subjectSlug.orEmpty(),
+                active = "theory",
+                onNavigatePath = onNavigatePath,
+            )
+        }
         if (state.theoryFromCache || state.pyqFromCache) item { OfflineMessage() }
 
         // Theory half
@@ -394,15 +469,30 @@ private fun SyllabusSurface(
                 items(aggregated.keys.toList(), key = { it }) { slug ->
                     val offerings = aggregated[slug].orEmpty()
                     val label = offerings.firstOrNull()?.second?.name ?: slug
-                    CurriculumCard(
-                        title = "${CurriculumSurfaceMeta.subjectGlyph(slug)} $label",
-                        subtitle = "Class 11 & 12 Unified · ${offerings.size} tracks",
+                    SubjectIdentityCard(
+                        glyph = CurriculumSurfaceMeta.subjectGlyph(slug),
+                        name = label,
+                        accentKey = slug,
+                        tagline = "Class 11 & 12 Unified · ${offerings.size} tracks",
+                        // Web card shows "N Units Total · CDC 2076/2078" — unit
+                        // totals are not in the syllabus payload (REPORTED).
+                        meta = "CDC 2076/2078",
+                        dock = buildList {
+                            // Web links /syllabus/{slug}#by-year and /practical/{slug}
+                            // subpages; native resolves the family surfaces today
+                            // (per-subject subpages REPORTED to Worker 1/2).
+                            add(DockLink("Year-wise", Icons.Filled.Calculate) { onNavigatePath("/syllabus/additions") })
+                            if (slug in SCIENCE_SUBJECTS) {
+                                add(DockLink("Practicals", Icons.Filled.Science) { onNavigatePath("/practical") })
+                            }
+                        },
                         action = "Theory Syllabus",
-                    ) {
-                        offerings.firstOrNull()?.let { (offeredClass, offeredSubject) ->
-                            onNavigatePath("/${offeredClass.slug}/${offeredSubject.slug}")
-                        }
-                    }
+                        onClick = {
+                            offerings.firstOrNull()?.let { (offeredClass, offeredSubject) ->
+                                onNavigatePath("/${offeredClass.slug}/${offeredSubject.slug}")
+                            }
+                        },
+                    )
                 }
             }
         }
@@ -429,6 +519,18 @@ private fun SubjectsSurface(
         subtitle = "$classFilter · Pick a subject to study",
     ) {
         item {
+            // Web header carries a search affordance next to the title; it opens
+            // the live native search surface.
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+            ) {
+                IconButton(onClick = { onNavigatePath("/search") }) {
+                    Icon(Icons.Filled.Search, contentDescription = "Search subjects")
+                }
+            }
+        }
+        item {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 CurriculumSurfaceMeta.classFilters.forEach { filter ->
                     FilterChip(
@@ -445,11 +547,17 @@ private fun SubjectsSurface(
             state.error != null && notesSlug != null -> item { ErrorMessage(state.error!!, viewModel::loadTree) }
             notesSlug == null -> {
                 items(lowerGrade, key = { it }) { name ->
-                    CurriculumCard(
-                        title = "${CurriculumSurfaceMeta.subjectGlyph(name)} $name",
-                        subtitle = "$classFilter · Notes are being written — on the way.",
+                    // Web `LowerGradeSubjectCard`: accent-tinted glyph circle,
+                    // name + class badge, honest "being written" line — no links.
+                    SubjectPickerCard(
+                        glyph = CurriculumSurfaceMeta.subjectGlyph(name),
+                        name = name,
+                        accentKey = name,
+                        classLabel = classFilter,
+                        detail = "Notes are being written — on the way.",
                         enabled = false,
-                    ) {}
+                        onClick = {},
+                    )
                 }
             }
             else -> {
@@ -461,11 +569,18 @@ private fun SubjectsSurface(
                     )
                 }
                 items(liveSubjects, key = { it.slug }) { row ->
-                    CurriculumCard(
-                        title = "${CurriculumSurfaceMeta.subjectGlyph(row.slug)} ${row.name}",
-                        subtitle = classFilter,
-                        action = "Open subject",
-                    ) { onNavigatePath("/$notesSlug/${row.slug}") }
+                    // Web `SubjectCard` shows a progress ring + percent bar; both
+                    // need the live-progress journey store (REPORTED). Until then
+                    // the card carries the same identity without fabricated numbers.
+                    SubjectPickerCard(
+                        glyph = CurriculumSurfaceMeta.subjectGlyph(row.slug),
+                        name = row.name,
+                        accentKey = row.slug,
+                        classLabel = classFilter,
+                        detail = null,
+                        enabled = true,
+                        onClick = { onNavigatePath("/$notesSlug/${row.slug}") },
+                    )
                 }
             }
         }
@@ -505,17 +620,298 @@ private fun SurfaceScaffold(
     }
 }
 
+/** Science subjects carrying the Practicals dock link (web `SubjectSectionNav`). */
+private val SCIENCE_SUBJECTS = setOf("physics", "chemistry", "biology")
+
+/**
+ * Web `SubjectSectionNav` — the five subject sections plus the Practicals
+ * direct link, in website order. `syllabus`/`chapters` resolve to the subject
+ * hub (it embeds the official-syllabus panel and the unit list); `curriculum`
+ * and `mindmap`/practical subpages are emitted as web paths verbatim and need
+ * parent wiring (REPORTED).
+ */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SectionNav(basePath: String, active: String, onNavigatePath: (String) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        FilterChip(selected = active == "hub", onClick = { onNavigatePath(basePath) }, label = { Text("Hub") })
-        FilterChip(selected = active == "theory", onClick = { onNavigatePath("$basePath/theory") }, label = { Text("Theory & PYQs") })
+private fun SubjectSectionNav(
+    basePath: String,
+    subjectSlug: String,
+    active: String,
+    onNavigatePath: (String) -> Unit,
+) {
+    val science = subjectSlug in SCIENCE_SUBJECTS
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        SectionChip("Syllabus", active == "syllabus") { onNavigatePath(basePath) }
+        SectionChip("Curriculum", active == "curriculum") { onNavigatePath(basePath) }
+        SectionChip("Chapters", active == "chapters") { onNavigatePath(basePath) }
+        SectionChip("Theory & PYQs", active == "theory") { onNavigatePath("$basePath/theory") }
+        SectionChip("Mind Maps", active == "mindmap") { onNavigatePath("$basePath/mindmap") }
+        FilterChip(
+            selected = active == "practical",
+            onClick = { onNavigatePath(if (science) "/practical/$subjectSlug" else "/practical") },
+            label = { Text(if (science) "${subjectSlug.replaceFirstChar { it.uppercase() }} Practicals" else "Practical Labs") },
+        )
     }
 }
 
 @Composable
-private fun StatRow(text: String) {
-    Text(text, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+private fun SectionChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    FilterChip(selected = selected, onClick = onClick, label = { Text(label) })
+}
+
+/** Web banner quick-stats: a row of rounded stat pills (Subjects / Hours / Units). */
+@Composable
+private fun StatPillRow(stats: List<Pair<String, String>>) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        stats.forEach { (label, value) ->
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                ),
+            ) {
+                Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
+                    Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold)
+                }
+            }
+        }
+    }
+}
+
+/** One dock chip of the web class-hub card (`Direct Cross-Links Dock`). */
+private data class DockLink(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val onClick: () -> Unit)
+
+/**
+ * Web subject card (`class-subjects-grid`): accent-tinted glyph badge, name,
+ * units/hours meta line, tagline, cross-link dock and the primary footer action.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SubjectIdentityCard(
+    glyph: String,
+    name: String,
+    accentKey: String,
+    tagline: String,
+    meta: String?,
+    dock: List<DockLink>,
+    action: String,
+    onClick: () -> Unit,
+) {
+    // Accent = theme token (ui/theme/AccentColors.kt, light/dark aware);
+    // glyph comes from CurriculumSurfaceMeta, whose port covers every subject
+    // the class tracks list (the theme map is still growing — peer-owned).
+    val accent = subjectVisual(accentKey).accent
+    Card(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick)) {
+        Column(Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .background(
+                            accent.copy(alpha = 0.15f), // web `bg-<c>-500/15`
+                            RoundedCornerShape(12.dp),
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(glyph, style = MaterialTheme.typography.titleLarge)
+                }
+                Spacer(Modifier.width(12.dp))
+                Column {
+                    Text(name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold)
+                    meta?.let {
+                        Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(tagline, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(10.dp))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                dock.forEach { link ->
+                    Card(
+                        onClick = link.onClick,
+                        shape = RoundedCornerShape(10.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                        ),
+                    ) {
+                        Row(
+                            Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(link.icon, contentDescription = null, modifier = Modifier.size(12.dp), tint = MaterialTheme.colorScheme.primary)
+                            Spacer(Modifier.width(4.dp))
+                            Text(link.label, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(action, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.width(4.dp))
+                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary)
+            }
+        }
+    }
+}
+
+/**
+ * Web `/subjects` card (`SubjectCard` / `LowerGradeSubjectCard`): accent-tinted
+ * glyph circle header, name + class badge, optional detail line. The web card's
+ * progress ring/percent bar needs the live-progress store (REPORTED).
+ */
+@Composable
+private fun SubjectPickerCard(
+    glyph: String,
+    name: String,
+    accentKey: String,
+    classLabel: String,
+    detail: String?,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
+    // Accent = theme token (ui/theme/AccentColors.kt, light/dark aware);
+    // glyph from CurriculumSurfaceMeta (full subject coverage).
+    val accent = subjectVisual(accentKey).accent
+    Card(
+        modifier = Modifier.fillMaxWidth().clickable(enabled = enabled, onClick = onClick),
+    ) {
+        Column {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(accent.copy(alpha = 0.10f)) // web `from-<c>-500/10`
+                    .padding(vertical = 20.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(52.dp)
+                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.5f), RoundedCornerShape(100)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(glyph, style = MaterialTheme.typography.headlineSmall)
+                }
+            }
+            Column(Modifier.padding(12.dp)) {
+                Text(name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.ExtraBold)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    classLabel,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f), RoundedCornerShape(100))
+                        .padding(horizontal = 8.dp, vertical = 2.dp),
+                )
+                detail?.let {
+                    Spacer(Modifier.height(6.dp))
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Web `OfficialSyllabusPanel` — the syllabus card above the unit grid. Topic
+ * names are not in the mobile units payload, so unit rows carry the count only
+ * (topic lists REPORTED to Worker 2's units endpoint).
+ */
+@Composable
+private fun OfficialSyllabusPanelCard(
+    heading: String,
+    description: String,
+    units: List<com.ravikisan.platform.compose.core.contract.MobileUnitDto>,
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.05f),
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)),
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Text(heading, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(2.dp))
+            Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(12.dp))
+            if (units.isEmpty()) {
+                Text(
+                    "Official syllabus has not been added for this section yet.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                units.forEach { unit ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            "Unit ${unit.order}: ${unit.title}",
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.weight(1f),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            "${unit.topicCount} topics",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Web unit card: "Unit N" eyebrow badge, title, topic count, footer action. */
+@Composable
+private fun UnitCard(
+    order: Int,
+    title: String,
+    topics: Int,
+    onClick: () -> Unit,
+) {
+    Card(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick)) {
+        Column(Modifier.padding(16.dp)) {
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    "Unit $order",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f), RoundedCornerShape(100))
+                        .padding(horizontal = 10.dp, vertical = 2.dp),
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(2.dp))
+            Text(
+                "$topics Topic${if (topics == 1) "" else "s"}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(12.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    "Open Unit Chapters & Topics",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Spacer(Modifier.width(4.dp))
+                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary)
+            }
+        }
+    }
 }
 
 @Composable
@@ -538,15 +934,22 @@ private fun CrossLinkBanner(title: String, detail: String, action: String, onCli
 
 @Composable
 private fun TheoryCard(block: CurriculumTheoryBlock) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-    ) {
+    Card(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(block.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-            block.notes.forEach { note -> Text("• $note", style = MaterialTheme.typography.bodySmall) }
+            // Web theory blocks render each note line as a bordered row through
+            // MathMarkdown — native keeps the same structure with MathText.
+            block.notes.forEach { note ->
+                Card(
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                    ),
+                ) {
+                    MathText(note, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp), style = MaterialTheme.typography.bodySmall)
+                }
+            }
             block.detail?.let {
-                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                MathText(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

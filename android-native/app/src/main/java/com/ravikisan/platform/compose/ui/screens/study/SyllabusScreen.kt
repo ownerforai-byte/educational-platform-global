@@ -141,9 +141,10 @@ private fun SubjectList(
         onBack = onBack,
     ) {
         items(klass.subjects, key = { it.slug }) { subject ->
+            // Web class-hub subject cards carry the glyph + tagline identity.
             ListCard(
-                title = subject.name,
-                subtitle = "Open units",
+                title = "${CurriculumSurfaceMeta.subjectGlyph(subject.slug)} ${subject.name}",
+                subtitle = CurriculumSurfaceMeta.subjectTagline(subject.name) ?: "Open units",
                 onClick = { onPickSubject(subject.slug) },
             )
         }
@@ -169,12 +170,11 @@ private fun UnitList(
             else -> {
                 if (state.unitsFromCache) item { OfflineBanner() }
                 items(state.units, key = { it.id }) { unit ->
+                    // Web unit cards: "Unit N" eyebrow, topic count, footer action.
                     ListCard(
-                        title = unit.title,
-                        subtitle = buildString {
-                            append("${unit.topicCount} topics")
-                            append(" · unit ${unit.order}")
-                        },
+                        title = "Unit ${unit.order} · ${unit.title}",
+                        subtitle = "${unit.topicCount} Topic${if (unit.topicCount == 1) "" else "s"}",
+                        action = "Open Unit Chapters & Topics",
                         onClick = { onOpenUnit("${subject.slug}:${unit.slug}") },
                     )
                 }
@@ -281,6 +281,7 @@ private fun ScreenScaffold(
 private fun ListCard(
     title: String,
     subtitle: String,
+    action: String? = null,
     onClick: () -> Unit,
 ) {
     Card(
@@ -302,6 +303,15 @@ private fun ListCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                if (action != null) {
+                    Spacer(Modifier.height(3.dp))
+                    Text(
+                        action,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
             }
             Icon(
                 Icons.AutoMirrored.Filled.ArrowForward,
@@ -312,9 +322,10 @@ private fun ListCard(
     }
 }
 
-/** Small helper chip used by previews and (later) the unit header. */
+/** Hours chip — the web shows it only when the unit carries teaching hours. */
 @Composable
 fun UnitHoursChip(hours: Int?) {
+    if (hours == null) return // web never renders an "hours n/a" chip
     AssistChip(
         onClick = {},
         label = { Text(hours?.let { "$it hours" } ?: "hours n/a") },

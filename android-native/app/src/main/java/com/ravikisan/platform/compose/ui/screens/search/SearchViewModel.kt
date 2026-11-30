@@ -42,6 +42,12 @@ class SearchViewModel @Inject constructor(
     private val _indexLoading = MutableStateFlow(source !is StaticSearchIndexSource)
     val indexLoading: StateFlow<Boolean> = _indexLoading.asStateFlow()
 
+    private val _indexError = MutableStateFlow<String?>(null)
+    val indexError: StateFlow<String?> = _indexError.asStateFlow()
+
+    private val _indexedEntryCount = MutableStateFlow(0)
+    val indexedEntryCount: StateFlow<Int> = _indexedEntryCount.asStateFlow()
+
     private var engine: SearchEngine? =
         (source as? StaticSearchIndexSource)?.let { SearchEngine(it.entries) }
 
@@ -55,11 +61,21 @@ class SearchViewModel @Inject constructor(
     fun refreshIndex() {
         indexLoadJob?.cancel()
         _indexLoading.value = true
+        _indexError.value = null
         indexLoadJob = viewModelScope.launch {
-            val entries = runCatching { source.index() }.getOrDefault(emptyList())
-            engine = SearchEngine(entries)
+            runCatching { source.index() }
+                .onSuccess { entries ->
+                    engine = SearchEngine(entries)
+                    _indexedEntryCount.value = entries.size
+                    recompute()
+                }
+                .onFailure { error ->
+                    _indexError.value = error.message ?: "Search index could not be loaded."
+                    engine = null
+                    _indexedEntryCount.value = 0
+                    _results.value = emptyList()
+                }
             _indexLoading.value = false
-            recompute()
         }
     }
 

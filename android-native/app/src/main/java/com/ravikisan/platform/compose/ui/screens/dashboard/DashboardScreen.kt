@@ -1,5 +1,9 @@
 package com.ravikisan.platform.compose.ui.screens.dashboard
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -7,21 +11,38 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowForward
+import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Flag
+import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.ravikisan.platform.compose.ui.theme.RnAccent
+import com.ravikisan.platform.compose.ui.theme.RnShapes
+import com.ravikisan.platform.compose.ui.theme.tabular
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -48,6 +69,7 @@ import com.ravikisan.platform.compose.ui.screens.dashboard.local.WEAK_ACCURACY_B
 import com.ravikisan.platform.compose.ui.screens.dashboard.local.WEAK_MIN_ANSWERED
 import com.ravikisan.platform.compose.ui.screens.dashboard.local.weakTopics
 import kotlinx.serialization.json.jsonObject
+import com.ravikisan.platform.compose.ui.screens.progress.ProgressBorderedRow
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressHeader
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressLockedCard
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressMiniBar
@@ -303,13 +325,22 @@ fun DashboardScreen(
                 Column(Modifier.weight(1f)) {
                     ProgressHeader("Dashboard", "Your study day in one place.")
                 }
-                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-                    Text(
-                        "${state.access.label} dashboard",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                    )
+                // Web tier pill: rounded-full border-primary/30 bg-primary/10, uppercase.
+                Box(
+                    Modifier
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f), RnShapes.full)
+                        .border(BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)), RnShapes.full)
+                        .padding(horizontal = 12.dp, vertical = 5.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Icon(Icons.Filled.School, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(14.dp))
+                        Text(
+                            "${state.access.label} dashboard",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
                 }
             }
         }
@@ -331,16 +362,16 @@ fun DashboardScreen(
             return@LazyColumn
         }
 
-        // Four stat cards
+        // Four stat cards (web bg-card with icon + title, muted description)
         item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    StatCard("Streak", streakLabel(state.streak), Modifier.weight(1f))
-                    StatCard("Exam", viewModel.examText(), Modifier.weight(1f))
+                    StatCard("Streak", streakLabel(state.streak), Modifier.weight(1f), withIcon = Icons.Filled.LocalFireDepartment)
+                    StatCard("Exam", viewModel.examText(), Modifier.weight(1f), withIcon = Icons.Filled.Flag)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     StatCard("Journey", viewModel.journeyText(), Modifier.weight(1f))
-                    StatCard("Reviews due", viewModel.dueText(), Modifier.weight(1f)) {
+                    StatCard("Reviews due", viewModel.dueText(), Modifier.weight(1f), withIcon = Icons.Filled.Layers) {
                         when {
                             state.goalSubjects.isEmpty() -> onNavigate("/onboarding")
                             (state.dueTotal ?: 0) > 0 -> onNavigate("/srs")
@@ -357,14 +388,28 @@ fun DashboardScreen(
                     Text("Today's plan", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                     Text("${state.dailyMinutes} minutes a day, split over your subjects.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (state.plan.isEmpty()) {
-                        TextButton(onClick = { onNavigate("/onboarding") }) { Text("No subjects chosen yet. Set your goals") }
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("No subjects chosen yet. ", style = MaterialTheme.typography.bodySmall)
+                            Text(
+                                "Set your goals",
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.clickable { onNavigate("/onboarding") },
+                            )
+                        }
                     } else {
                         state.plan.forEach { item ->
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                TextButton(onClick = {
-                                    val parts = item.subjectKey.split("/")
-                                    if (parts.size == 2) onNavigate("/${parts[0]}/${parts[1]}") else onNavigate("/subjects")
-                                }) { Text(item.subjectName) }
+                                Text(
+                                    item.subjectName,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    fontWeight = FontWeight.Medium,
+                                    modifier = Modifier.clickable {
+                                        val parts = item.subjectKey.split("/")
+                                        if (parts.size == 2) onNavigate("/${parts[0]}/${parts[1]}") else onNavigate("/subjects")
+                                    },
+                                )
                                 Text("${item.minutes} min", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
@@ -380,14 +425,13 @@ fun DashboardScreen(
                     Text("Next up", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                     val next = state.nextUp
                     if (next != null) {
-                        TextButton(onClick = {
-                            val c = next.classSlug; val s = next.subjectSlug; val u = next.unitSlug; val t = next.topicSlug
-                            if (c != null && s != null && u != null && t != null && (c == "class-11-notes" || c == "class-12-notes")) {
-                                onNavigate("/$c/$s/chapters/$u/topics/$t")
-                            } else {
-                                onNavigate("/progress")
-                            }
-                        }) { Text("Continue ${next.topic?.title ?: next.topicSlug ?: "your last topic"}") }
+                        Text(
+                            "Continue ${next.topic?.title ?: next.topicSlug ?: "your last topic"}",
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.clickable { openNextUp(next, onNavigate) },
+                        )
                     } else {
                         Text("Open a topic and it will appear here.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -397,48 +441,93 @@ fun DashboardScreen(
         item {
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Practice accuracy", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    Text("Practice accuracy", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Text(viewModel.accuracyText(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     val overall = state.overall
                     if (overall == null || overall.answered == 0) {
                         TextButton(onClick = { onNavigate("/quiz") }) { Text("Start a practice quiz") }
                     } else {
-                        Text("${overall.accuracy}%", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
-                        TextButton(onClick = { onNavigate("/analytics") }) { Text("correct so far — see the breakdown") }
+                        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(
+                                "${overall.accuracy}%",
+                                style = MaterialTheme.typography.headlineMedium.tabular(),
+                                fontWeight = FontWeight.ExtraBold,
+                            )
+                            Row {
+                                Text("correct so far — ", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(
+                                    "see the breakdown",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.clickable { onNavigate("/analytics") },
+                                )
+                            }
+                        }
                     }
                 }
             }
         }
 
-        // Weak-topic call-out
+        // Weak-topic call-out — web amber card with bordered rows and a practise link.
         item {
-            Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
+            Card(
+                Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = RnAccent.amber.copy(alpha = 0.05f)),
+                border = BorderStroke(1.dp, RnAccent.amber.copy(alpha = 0.3f)),
+            ) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Weak-topic call-out", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Icon(Icons.Filled.WarningAmber, contentDescription = null, tint = RnAccent.amber, modifier = Modifier.size(16.dp))
+                        Text("Weak-topic call-out", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    }
                     when {
-                        state.weakFailed -> Text("Quiz history could not be loaded — the call-out will appear here once it is available.", style = MaterialTheme.typography.bodySmall)
+                        state.weakFailed -> Text("Quiz history could not be loaded — the call-out will appear here once it is available.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         state.weak.isNotEmpty() -> {
-                            Text("Below $WEAK_ACCURACY_BELOW% accuracy on at least $WEAK_MIN_ANSWERED answered questions. Practise these first:", style = MaterialTheme.typography.labelSmall)
-                            state.weak.forEach { topic ->
-                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Column(Modifier.weight(1f)) {
-                                        Text(topic.label, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                                        Text("${topic.correct}/${topic.answered} correct · ${topic.quizzes} ${if (topic.quizzes == 1) "set" else "sets"}", style = MaterialTheme.typography.labelSmall)
+                            Text("Below $WEAK_ACCURACY_BELOW% accuracy on at least $WEAK_MIN_ANSWERED answered questions. Practise these first:", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                state.weak.forEach { topic ->
+                                    ProgressBorderedRow {
+                                        Column(Modifier.weight(1f)) {
+                                            Text(topic.label, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                                            Text("${topic.correct}/${topic.answered} correct · ${topic.quizzes} ${if (topic.quizzes == 1) "set" else "sets"}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        }
+                                        Box(Modifier.width(64.dp)) {
+                                            ProgressMiniBar(maxOf(4, topic.accuracy), Modifier.fillMaxWidth(), color = RnAccent.rose)
+                                        }
+                                        Text(
+                                            "${topic.accuracy}%",
+                                            style = MaterialTheme.typography.labelMedium.tabular(),
+                                            fontWeight = FontWeight.Bold,
+                                            color = RnAccent.rose,
+                                        )
+                                        Icon(
+                                            Icons.Filled.ArrowForward,
+                                            contentDescription = "Practise ${topic.label}",
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(14.dp).clickable { onNavigate("/practice") },
+                                        )
                                     }
-                                    ProgressMiniBar(maxOf(4, topic.accuracy), Modifier.fillMaxWidth(0.25f), color = MaterialTheme.colorScheme.error)
-                                    Text("${topic.accuracy}%", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.error)
                                 }
                             }
                         }
-                        state.weakHasAttempts -> Text("No weak topics right now — every topic you have practised is above $WEAK_ACCURACY_BELOW%. Keep the streak going.", style = MaterialTheme.typography.bodySmall)
-                        else -> Text("No quiz attempts yet. Finish a scored practice set and weak topics show up here.", style = MaterialTheme.typography.bodySmall)
+                        state.weakHasAttempts -> Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Filled.EmojiEvents, contentDescription = null, tint = RnAccent.emerald, modifier = Modifier.size(16.dp))
+                            Text("No weak topics right now — every topic you have practised is above $WEAK_ACCURACY_BELOW%. Keep the streak going.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        else -> Text("No quiz attempts yet. Finish a scored practice set and weak topics show up here.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
         }
 
-        // Quick start
-        item { Text("Quick start", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold) }
+        // Quick start — web rounded-lg bordered tiles, muted/dimmed when locked
+        item {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Icon(Icons.Filled.Explore, contentDescription = null, modifier = Modifier.size(16.dp))
+                Text("Quick start", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            }
+        }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 DASHBOARD_QUICK_LINKS.chunked(4).forEach { row ->
@@ -447,16 +536,18 @@ fun DashboardScreen(
                             val unlocked = hasStudyLevel(state.access, link.minTier)
                             Card(
                                 onClick = { if (unlocked) onNavigate(link.href) },
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.weight(1f).then(if (unlocked) Modifier else Modifier.alpha(0.6f)),
+                                shape = RnShapes.sm,
                                 colors = CardDefaults.cardColors(
-                                    containerColor = if (unlocked) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
+                                    containerColor = if (unlocked) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                                 ),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (unlocked) 1f else 0.6f)),
                             ) {
                                 Box(Modifier.fillMaxWidth().padding(12.dp), contentAlignment = Alignment.Center) {
                                     Text(
                                         link.label,
                                         style = MaterialTheme.typography.labelMedium,
-                                        color = if (unlocked) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
+                                        color = if (unlocked) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                 }
                             }
@@ -468,18 +559,39 @@ fun DashboardScreen(
     }
 }
 
+/** Deep-link to the topic the journey says is in progress (web topicHref). */
+private fun openNextUp(next: ProgressEntryLite, onNavigate: (String) -> Unit) {
+    val c = next.classSlug
+    val s = next.subjectSlug
+    val u = next.unitSlug
+    val t = next.topicSlug
+    if (c != null && s != null && u != null && t != null && (c == "class-11-notes" || c == "class-12-notes")) {
+        onNavigate("/$c/$s/chapters/$u/topics/$t")
+    } else {
+        onNavigate("/progress")
+    }
+}
+
 @Composable
-private fun StatCard(title: String, value: String, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
-    val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+private fun StatCard(
+    title: String,
+    value: String,
+    modifier: Modifier = Modifier,
+    withIcon: androidx.compose.ui.graphics.vector.ImageVector? = null,
+    onClick: (() -> Unit)? = null,
+) {
     val content: @Composable () -> Unit = {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                withIcon?.let { Icon(it, contentDescription = null, modifier = Modifier.size(14.dp)) }
+                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            }
             Text(value, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
     if (onClick != null) {
-        Card(onClick = onClick, modifier = modifier, colors = colors) { content() }
+        Card(onClick = onClick, modifier = modifier) { content() }
     } else {
-        Card(modifier = modifier, colors = colors) { content() }
+        Card(modifier = modifier) { content() }
     }
 }

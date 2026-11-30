@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.progress
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,6 +48,7 @@ import com.ravikisan.platform.compose.data.session.SessionStore
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
 import com.ravikisan.platform.compose.ui.screens.study.hasStudyLevel
 import com.ravikisan.platform.compose.ui.screens.study.studyAccessLevelFor
+import com.ravikisan.platform.compose.ui.theme.RnAccent
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -272,20 +274,36 @@ fun ProgressScreen(
             Card(Modifier.fillMaxWidth()) {
                 Row(Modifier.padding(20.dp), horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(contentAlignment = Alignment.Center) {
+                        // Web journey ring: 3px stroke, muted track (muted-foreground/20).
                         CircularProgressIndicator(
                             progress = { state.summary.percent / 100f },
                             modifier = Modifier.size(72.dp),
+                            trackColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.2f),
+                            strokeCap = androidx.compose.ui.graphics.StrokeCap.Round,
                         )
                         Text("${state.summary.percent}%", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                     }
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("Syllabus journey", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-                        Text("${state.summary.completed} / ${state.summary.total} completed", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                        Text(
-                            "${state.summary.completed} completed · ${state.summary.inProgress} in progress · ${state.summary.notStarted} not started",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("Syllabus journey", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
+                        Text("${state.summary.completed} / ${state.summary.total} completed", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                        // Web status pills: completed primary/10 · in progress amber · not started muted.
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            ProgressStatusPill(
+                                "${state.summary.completed} completed",
+                                MaterialTheme.colorScheme.primary.copy(alpha = 0.1f),
+                                MaterialTheme.colorScheme.primary,
+                            )
+                            ProgressStatusPill(
+                                "${state.summary.inProgress} in progress",
+                                RnAccent.amber.copy(alpha = 0.15f),
+                                RnAccent.amber,
+                            )
+                            ProgressStatusPill(
+                                "${state.summary.notStarted} not started",
+                                MaterialTheme.colorScheme.surfaceVariant,
+                                MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                         if (!state.catalogComplete) {
                             Text("Catalogue offline — showing your tracked topics only.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
@@ -405,29 +423,49 @@ private fun EmptyCard(title: String, body: String) {
     }
 }
 
+/** Web STATUS_BADGE colors — completed primary/10, in progress amber, not started muted. */
+@Composable
+private fun statusBadgeColors(status: ProgressStatusLite): Triple<String, androidx.compose.ui.graphics.Color, androidx.compose.ui.graphics.Color> = when (status) {
+    ProgressStatusLite.COMPLETED -> Triple("Completed", MaterialTheme.colorScheme.primary.copy(alpha = 0.1f), MaterialTheme.colorScheme.primary)
+    ProgressStatusLite.IN_PROGRESS -> Triple("In progress", RnAccent.amber.copy(alpha = 0.15f), RnAccent.amber)
+    ProgressStatusLite.NOT_STARTED -> Triple("Not started", MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
 @Composable
 private fun ProgressTopicRow(entry: ProgressEntryLite, subtitle: String, onToggle: () -> Unit) {
     val status = entryStatus(entry)
+    val (label, container, content) = statusBadgeColors(status)
     Card(Modifier.fillMaxWidth()) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            // Web toggle: bordered circle — primary when done, amber in progress, muted outline otherwise.
             IconButton(onClick = onToggle, modifier = Modifier.size(28.dp)) {
-                when (status) {
-                    ProgressStatusLite.COMPLETED -> Icon(Icons.Filled.CheckCircle, contentDescription = "Mark topic incomplete", tint = MaterialTheme.colorScheme.primary)
-                    ProgressStatusLite.IN_PROGRESS -> Icon(Icons.Filled.Schedule, contentDescription = "Mark topic complete", tint = MaterialTheme.colorScheme.tertiary)
-                    ProgressStatusLite.NOT_STARTED -> Icon(Icons.Filled.CheckCircle, contentDescription = "Mark topic complete", tint = MaterialTheme.colorScheme.outlineVariant)
+                Box(
+                    Modifier
+                        .size(24.dp)
+                        .border(
+                            2.dp,
+                            when (status) {
+                                ProgressStatusLite.COMPLETED -> MaterialTheme.colorScheme.primary
+                                ProgressStatusLite.IN_PROGRESS -> RnAccent.amber
+                                ProgressStatusLite.NOT_STARTED -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f)
+                            },
+                            CircleShape,
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    when (status) {
+                        ProgressStatusLite.COMPLETED -> Icon(Icons.Filled.CheckCircle, contentDescription = "Mark topic incomplete", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
+                        ProgressStatusLite.IN_PROGRESS -> Icon(Icons.Filled.Schedule, contentDescription = "Mark topic complete", tint = RnAccent.amber, modifier = Modifier.size(14.dp))
+                        ProgressStatusLite.NOT_STARTED -> Unit
+                    }
                 }
             }
             Column(Modifier.weight(1f)) {
                 Text(entry.topic?.title ?: entry.topicSlug ?: entry.id, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, maxLines = 1)
-                Text(subtitle, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
             }
-            Column(horizontalAlignment = Alignment.End) {
-                val (label, color) = when (status) {
-                    ProgressStatusLite.COMPLETED -> "Completed" to MaterialTheme.colorScheme.primary
-                    ProgressStatusLite.IN_PROGRESS -> "In progress" to MaterialTheme.colorScheme.tertiary
-                    ProgressStatusLite.NOT_STARTED -> "Not started" to MaterialTheme.colorScheme.onSurfaceVariant
-                }
-                Text(label, style = MaterialTheme.typography.labelSmall, color = color, fontWeight = FontWeight.Medium)
+            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                ProgressStatusPill(label, container, content)
                 // The lite journey model carries completedAt only; the website's
                 // "Opened …" fallback needs lastViewedAt (not in the mobile DTO).
                 val doneOn = progressShortDate(entry.completedAt)

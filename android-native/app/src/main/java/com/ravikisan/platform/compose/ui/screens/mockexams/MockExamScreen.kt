@@ -3,6 +3,8 @@ package com.ravikisan.platform.compose.ui.screens.mockexams
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -25,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -347,6 +350,7 @@ private fun SubjectPicker(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun OmrRow(
     number: Int,
@@ -366,37 +370,59 @@ private fun OmrRow(
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("$number. $question", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-            options.forEachIndexed { index, option ->
-                val isChosen = chosen == index
-                val isRight = submitted && index == answerIndex
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(enabled = !submitted) { onChoose(index) }
-                        .padding(vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        OMR_LETTERS.getOrNull(index) ?: "?",
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = if (isChosen) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
-                        modifier = Modifier.width(20.dp),
-                    )
-                    Text(
-                        option,
-                        style = MaterialTheme.typography.bodySmall,
-                        fontWeight = if (isRight) FontWeight.Bold else FontWeight.Normal,
-                        color = when {
-                            isRight -> MaterialTheme.colorScheme.primary
-                            isChosen -> MaterialTheme.colorScheme.onSurface
-                            else -> MaterialTheme.colorScheme.onSurfaceVariant
-                        },
-                    )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                options.forEachIndexed { index, option ->
+                    val isChosen = chosen == index
+                    val isRight = submitted && index == answerIndex
+                    val isWrongPick = submitted && isChosen && !isRight
+                    val container = when {
+                        isWrongPick -> MaterialTheme.colorScheme.errorContainer
+                        isChosen && submitted -> MaterialTheme.colorScheme.primaryContainer
+                        isChosen -> MaterialTheme.colorScheme.primary
+                        else -> MaterialTheme.colorScheme.surface
+                    }
+                    val content = when {
+                        isWrongPick -> MaterialTheme.colorScheme.onErrorContainer
+                        isChosen && submitted -> MaterialTheme.colorScheme.onPrimaryContainer
+                        isChosen -> MaterialTheme.colorScheme.onPrimary
+                        else -> MaterialTheme.colorScheme.onSurface
+                    }
+                    Surface(
+                        modifier = Modifier
+                            .clickable(enabled = !submitted) { onChoose(index) },
+                        shape = MaterialTheme.shapes.small,
+                        color = container,
+                        contentColor = content,
+                        border = androidx.compose.foundation.BorderStroke(
+                            1.dp,
+                            when {
+                                isRight -> com.ravikisan.platform.compose.ui.theme.RnAccent.emerald
+                                isWrongPick -> MaterialTheme.colorScheme.error
+                                isChosen -> MaterialTheme.colorScheme.primary
+                                else -> MaterialTheme.colorScheme.outlineVariant
+                            },
+                        ),
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Text(
+                                OMR_LETTERS.getOrNull(index) ?: "?",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Text(
+                                option,
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = if (isRight) FontWeight.Bold else FontWeight.Normal,
+                            )
+                        }
+                    }
                 }
             }
             if (submitted) {
