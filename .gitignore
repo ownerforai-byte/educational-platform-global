@@ -59,6 +59,7 @@ service-account*.json
 *.pfx
 *.jks
 *.keystore
+key.properties
 *.aab
 *.apk
 *.class
@@ -170,6 +171,7 @@ android-twa/android-keystore.jks
 android-twa/keystore.jks
 android-twa/*.jks
 android-twa/*.keystore
+key.properties
 android-twa/release/
 
 # TWA source is tracked; build artifacts and signing keys stay local (see android-twa/.gitignore).

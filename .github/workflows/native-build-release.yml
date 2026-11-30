@@ -67,16 +67,22 @@ jobs:
 
       - name: Create signing configuration
         shell: bash
+        env:
+          UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
         run: |
-          # Use the ORIGINAL keystore credentials
-          cat > android-native/key.properties << 'EOF'
+          if [ -z "$UPLOAD_KEYSTORE_PASSWORD" ]; then
+            echo "❌ UPLOAD_KEYSTORE_PASSWORD secret not set."
+            exit 1
+          fi
+          cat > android-native/key.properties << EOF
           storeFile=upload-keystore.jks
-          storePassword=4A98F854F51D7774E922BBE76F66FE7AB0325CD15C981B44
-          keyAlias=ravikisan-upload
-          keyPassword=4A98F854F51D7774E922BBE76F66FE7AB0325CD15C981B44
+          storePassword=${UPLOAD_KEYSTORE_PASSWORD}
+          keyAlias=${UPLOAD_KEY_ALIAS:-ravikisan-upload}
+          keyPassword=${UPLOAD_KEY_PASSWORD:-$UPLOAD_KEYSTORE_PASSWORD}
           EOF
-          cat android-native/key.properties
-          echo "✅ key.properties created with ORIGINAL signing credentials"
+          echo "✅ key.properties created from GitHub Actions secrets"
 
       - name: Build ${{ github.event.inputs.build_type }}
         run: |
