@@ -91,6 +91,18 @@ repository.
 - Environment variables must use appropriate `.env` files (see `.gitignore`).
 - Never expose API keys in frontend code.
 - Never hard-code credentials.
+- **Central secrets backup (`All gitignore secrets/`):** Every secret and
+  credential file in the project (`.env.*`, `key.properties`, `*.jks`,
+  `google-services.json`, `firebase-service-account.json`, etc.) has a copy in
+  the gitignored `All gitignore secrets/` folder at the repo root, organized by
+  area (`root/`, `frontend/`, `backend/`, `firebase/`, `android-native/`).
+  - When you **create or rotate** a secret, save a copy into the matching
+    subfolder so the owner can recover it without re-generating.
+  - When you **need** a secret, read from its original location first; use this
+    folder only as a fallback if the original is missing.
+  - **Never commit this folder or reference its contents in logs, diffs, or
+    agent output.**
+  - See `All gitignore secrets/README.md` for the full layout.
 
 ## Documentation
 - Agents must update relevant documentation (`CORE_FILES.md` for new core files, `PROJECT_STATUS.md` or `SYSTEM_WORK_TRACKER.md` for major system changes) after significant work.
