@@ -73,6 +73,16 @@ const cookieOptions = () => ({
   path: "/",
 });
 
+// CSRF tokens must use SameSite=None; Secure to survive cross-origin OAuth
+// redirects from Google back to the app. This allows the cookie to be sent
+// even when the redirect crosses origins.
+const csrfCookieOptions = () => ({
+  httpOnly: true,
+  sameSite: "none" as const,
+  secure: true, // Always required with SameSite=None
+  path: "/",
+});
+
 function setSessionCookie(res: Response, token: string, expiresInSec?: number): void {
   const maxAge =
     typeof expiresInSec === "number" && Number.isFinite(expiresInSec) && expiresInSec > 0
@@ -264,7 +274,7 @@ router.post("/oauth/csrf", (req: Request, res: Response) => {
 
   const csrfToken = randomBytes(32).toString("hex");
   res.cookie(OAUTH_CSRF_COOKIE, csrfToken, {
-    ...cookieOptions(),
+    ...csrfCookieOptions(),
     maxAge: 10 * 60 * 1000,
   });
   res.setHeader("Cache-Control", "no-store");
@@ -313,7 +323,7 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
     }
     const identity = await verifyAccessToken(parsed.data.accessToken);
     if (!identity?.email) {
-      res.clearCookie(OAUTH_CSRF_COOKIE, cookieOptions());
+      res.clearCookie(OAUTH_CSRF_COOKIE, csrfCookieOptions());
       res.status(401).json({ error: "OAuth authentication could not be verified" });
       return;
     }
@@ -321,7 +331,7 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
       identity.providerIds.some((p) => p === "google" || p === "google.com") ||
       (!useFirebaseAuth() && identity.providerIds.some((p) => ALLOWED_OAUTH_PROVIDERS.has(p)));
     if (parsed.data.state !== csrfToken || !hasAllowedProvider) {
-      res.clearCookie(OAUTH_CSRF_COOKIE, cookieOptions());
+      res.clearCookie(OAUTH_CSRF_COOKIE, csrfCookieOptions());
       res.status(401).json({ error: "OAuth authentication could not be verified" });
       return;
     }
@@ -334,7 +344,7 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
 
     const accessStatus = await readAccessStatus(identity.id);
     if (accessStatus === "REJECTED") {
-      res.clearCookie(OAUTH_CSRF_COOKIE, cookieOptions());
+      res.clearCookie(OAUTH_CSRF_COOKIE, csrfCookieOptions());
       accessDenied(res, accessStatus, identity.id);
       return;
     }
@@ -351,7 +361,7 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
     if (!useFirebaseAuth() && parsed.data.refreshToken) {
       setRefreshCookie(res, parsed.data.refreshToken);
     }
-    res.clearCookie(OAUTH_CSRF_COOKIE, cookieOptions());
+    res.clearCookie(OAUTH_CSRF_COOKIE, csrfCookieOptions());
     res.json({ user, accessToken: parsed.data.accessToken });
   } catch (err) {
     console.error("[auth] OAuth session validation failed:", err);
@@ -1023,3 +1033,6 @@ router.post("/reset-password", async (req: Request, res: Response) => {
 });
 
 export default router;
+
+
+
