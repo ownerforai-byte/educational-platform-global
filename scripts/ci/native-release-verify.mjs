@@ -46,22 +46,24 @@ try {
     encoding: 'utf-8',
   });
 
+  const parityRelevantMatch = parityOutput.match(/parity-relevant\s+(\d+)/);
   const nativeLiveMatch = parityOutput.match(/Native-live:\s*(\d+)/);
   const placeholderMatch = parityOutput.match(/Placeholder:\s*(\d+)/);
   const notStartedMatch = parityOutput.match(/Not started:\s*(\d+)/);
 
+  const parityRelevant = parseInt(parityRelevantMatch?.[1] || '0', 10);
   const nativeLive = parseInt(nativeLiveMatch?.[1] || '0', 10);
   const placeholder = parseInt(placeholderMatch?.[1] || '0', 10);
   const notStarted = parseInt(notStartedMatch?.[1] || '0', 10);
 
-  console.log(`   ✓ Native-live: ${nativeLive}/128`);
+  console.log(`   ✓ Native-live: ${nativeLive}/${parityRelevant}`);
   console.log(`   ✓ Placeholder: ${placeholder}`);
   console.log(`   ✓ Not started: ${notStarted}`);
 
-  if (nativeLive === 128 && placeholder === 0 && notStarted === 0) {
+  if (parityRelevant > 0 && nativeLive === parityRelevant && placeholder === 0 && notStarted === 0) {
     console.log('   ✓ Parity: OK\n');
   } else {
-    console.error(`   ✗ PARITY LEDGER FAILED: expected 128/0/0, got ${nativeLive}/${placeholder}/${notStarted}\n`);
+    console.error(`   ✗ PARITY LEDGER FAILED: expected ${parityRelevant}/0/0, got ${nativeLive}/${placeholder}/${notStarted}\n`);
     process.exit(1);
   }
 } catch (err) {

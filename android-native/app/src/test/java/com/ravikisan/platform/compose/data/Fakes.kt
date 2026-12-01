@@ -105,7 +105,10 @@ open class FakeRnApi : RnApi {
         )
     }
 
-    override suspend fun me(): Response<MeResponse> {
+    var lastMeAuthorization: String? = null
+
+    override suspend fun me(authorization: String?): Response<MeResponse> {
+        lastMeAuthorization = authorization
         meCalls++
         return meResponse ?: Response.success(MeResponse())
     }
@@ -143,11 +146,11 @@ open class FakeRnApi : RnApi {
         )
     }
 
-    override suspend fun registerFcmToken(body: com.ravikisan.platform.compose.core.contract.FcmRegistrationRequest): Response<Unit> {
+    override suspend fun registerFcmToken(body: com.ravikisan.platform.compose.core.contract.FcmRegistrationRequest, authorization: String): Response<Unit> {
         return fcmResponses.removeFirstOrNull() ?: Response.success(Unit)
     }
 
-    override suspend fun unregisterFcmToken(): Response<Unit> = Response.success(Unit)
+    override suspend fun unregisterFcmToken(authorization: String): Response<Unit> = Response.success(Unit)
 
     // ── Session-3 swap surface (practice + community) ──
 

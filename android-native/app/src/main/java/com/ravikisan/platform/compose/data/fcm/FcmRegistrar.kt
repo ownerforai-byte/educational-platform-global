@@ -44,20 +44,26 @@ class FcmRegistrar(
 
     /** Register the current FCM token for the signed-in user (fire-and-forget). */
     fun registerForSignedInUser(scope: CoroutineScope = CoroutineScope(Dispatchers.IO)) {
-        if (!session.isSignedIn) return
-        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
-            val token = task.result
-            if (!FcmTokenPolicy.isValid(token)) return@addOnCompleteListener
-            scope.launch {
-                runCatching { api.registerFcmToken(FcmRegistrationRequest(token)) }
-                    .onFailure { /* retry on next app open (legacy rule) */ }
+        val accessToken = session.getAccessToken() ?: return
+        runCatching {
+            FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+                if (!task.isSuccessful) return@addOnCompleteListener
+                val token = task.result
+                if (!FcmTokenPolicy.isValid(token)) return@addOnCompleteListener
+                scope.launch {
+                    if (session.getAccessToken() != accessToken) return@launch
+                    runCatching { api.registerFcmToken(FcmRegistrationRequest(token), "Bearer $accessToken") }
+                        .onFailure { /* retry on next app open (legacy rule) */ }
+                }
             }
         }
     }
 
     /** Sign-out: best-effort server-side deregistration, then local session wipe. */
     suspend fun unregisterAndSignOut(authRepository: AuthRepository) {
-        runCatching { api.unregisterFcmToken() }
+        session.getAccessToken()?.let { token ->
+            runCatching { api.unregisterFcmToken("Bearer $token") }
+        }
         authRepository.signOut()
     }
 

@@ -62,11 +62,12 @@ class FcmApiContractTest {
     @Test
     fun `register posts to the documented path with the documented body`() = kotlinx.coroutines.runBlocking {
         val api = apiWithRecorder()
-        api.registerFcmToken(FcmRegistrationRequest(fcmToken = "fcm-token-123456"))
+        api.registerFcmToken(FcmRegistrationRequest(fcmToken = "fcm-token-123456"), "Bearer session-token")
 
         val request = recorded.get()
         assertEquals("POST", request!!.method)
         assertEquals("https://harindrasah.com.np/api/access-requests/fcm", request.url.toString())
+        assertEquals("Bearer session-token", request.header("Authorization"))
         val body = request.body!!.asRequestBodyText()
         assertEquals("""{"fcmToken":"fcm-token-123456"}""", body)
     }
@@ -74,17 +75,18 @@ class FcmApiContractTest {
     @Test
     fun `unregister deletes the documented path`() = kotlinx.coroutines.runBlocking {
         val api = apiWithRecorder()
-        api.unregisterFcmToken()
+        api.unregisterFcmToken("Bearer session-token")
 
         val request = recorded.get()
         assertEquals("DELETE", request!!.method)
         assertEquals("https://harindrasah.com.np/api/access-requests/fcm", request.url.toString())
+        assertEquals("Bearer session-token", request.header("Authorization"))
     }
 
     @Test
     fun `request body is json with the exact fcmToken field name`() = kotlinx.coroutines.runBlocking {
         val api = apiWithRecorder()
-        api.registerFcmToken(FcmRegistrationRequest(fcmToken = "abcdefgh"))
+        api.registerFcmToken(FcmRegistrationRequest(fcmToken = "abcdefgh"), "Bearer session-token")
         val body = recorded.get()!!.body!!.asRequestBodyText()
         assertTrue(body.contains("\"fcmToken\""))
         assertFalse(body.contains("fcm_token"))

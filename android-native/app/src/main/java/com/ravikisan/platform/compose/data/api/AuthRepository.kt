@@ -44,7 +44,7 @@ class AuthRepository(
 
     /** Validate the stored token against /api/auth/me; wipe on auth errors. */
     suspend fun refreshMe(): Result = runCatching {
-        val response = api.me()
+        val response = api.me(session.getAccessToken()?.let { "Bearer $it" })
         if (response.isSuccessful) {
             val user = response.body()?.user
             if (user != null) session.setUser(user)

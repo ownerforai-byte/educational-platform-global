@@ -1,8 +1,6 @@
 package com.ravikisan.platform.compose.navigation
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -37,6 +35,7 @@ import com.ravikisan.platform.compose.ui.components.shell.AppHeader
 import com.ravikisan.platform.compose.ui.components.shell.AppOpeningSplash
 import com.ravikisan.platform.compose.ui.components.shell.AppShellViewModel
 import com.ravikisan.platform.compose.ui.components.shell.AppTab
+import com.ravikisan.platform.compose.ui.theme.RnNavTransitions
 import com.ravikisan.platform.compose.ui.screens.HomeScreen
 import com.ravikisan.platform.compose.ui.screens.SettingsScreen
 import com.ravikisan.platform.compose.ui.screens.ai.VeerChatScreen
@@ -264,6 +263,9 @@ object Routes {
     const val LEGAL_CONTENT_RATING = "legal/content-rating"
     const val LEGAL_ATTRIBUTION = "legal/attribution"
     const val LEGAL_TAKEDOWN = "legal/takedown"
+    const val LEGAL_DELETE_ACCOUNT = "legal/delete-account"
+    const val FORGOT_PASSWORD = "forgot-password"
+    const val RESET_PASSWORD = "reset-password"
     const val SCHOOL = "school"
     const val TEACHERS = "teachers"
     const val PARENTS = "parents"
@@ -493,12 +495,15 @@ object WebParity {
         "/plans" to Routes.PLANS,
     )
 
-    /** Owner-only routes also wired natively via WebView structure. */
+    /** Owner-only and auxiliary web routes also wired natively via WebView structure. */
     val webViewRoutes: Map<String, String> = mapOf(
         "/ai/quad" to Routes.AI_QUAD,
         "/owner" to Routes.OWNER,
         "/owner/users" to Routes.OWNER_USERS,
         "/controller" to Routes.CONTROLLER,
+        "/legal/delete-account" to Routes.LEGAL_DELETE_ACCOUNT,
+        "/forgot-password" to Routes.FORGOT_PASSWORD,
+        "/reset-password" to Routes.RESET_PASSWORD,
     )
 
     val stubs: List<Stub> = emptyList()
@@ -643,6 +648,20 @@ fun RnNavHost() {
         }
     }
 
+    val topLevelRouteSet = androidx.compose.runtime.remember { topDestinations.map { it.route }.toSet() }
+    val modalRouteSet = androidx.compose.runtime.remember {
+        setOf(
+            Routes.AUTH,
+            Routes.AUTH_LOGIN,
+            Routes.AUTH_SIGNUP,
+            Routes.SEARCH,
+            Routes.NOTIFICATIONS,
+            Routes.SETTINGS,
+            Routes.FORGOT_PASSWORD,
+            Routes.RESET_PASSWORD,
+        )
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
         topBar = {
@@ -683,6 +702,10 @@ fun RnNavHost() {
             navController = navController,
             startDestination = Routes.HOME,
             modifier = Modifier.padding(innerPadding),
+            enterTransition = { RnNavTransitions.resolveEnter(this, topLevelRouteSet, modalRouteSet) },
+            exitTransition = { RnNavTransitions.resolveExit(this, topLevelRouteSet, modalRouteSet) },
+            popEnterTransition = { RnNavTransitions.resolvePopEnter(this, topLevelRouteSet, modalRouteSet) },
+            popExitTransition = { RnNavTransitions.resolvePopExit(this, topLevelRouteSet, modalRouteSet) },
         ) {
             composable(
                 route = Routes.HOME,
@@ -1710,6 +1733,15 @@ fun RnNavHost() {
             composable(route = Routes.LEGAL_TAKEDOWN, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/takedown" })) {
                 WebContentScreen("/legal/takedown", "Takedown Policy", { navController.popBackStack() }, openWebOrNative)
             }
+            composable(route = Routes.LEGAL_DELETE_ACCOUNT, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/delete-account" })) {
+                WebContentScreen("/legal/delete-account", "Delete Account", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.FORGOT_PASSWORD, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/forgot-password" })) {
+                WebContentScreen("/forgot-password", "Reset Password", { navController.popBackStack() }, openWebOrNative)
+            }
+            composable(route = Routes.RESET_PASSWORD, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/reset-password" })) {
+                WebContentScreen("/reset-password", "Set New Password", { navController.popBackStack() }, openWebOrNative)
+            }
             composable(route = Routes.SCHOOL, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/school" })) {
                 WebContentScreen("/school", "For Schools", { navController.popBackStack() }, openWebOrNative)
             }
@@ -1766,7 +1798,7 @@ fun RnNavHost() {
         }
         AnimatedVisibility(
             visible = showOpeningSplash,
-            exit = fadeOut(animationSpec = tween(durationMillis = 350)),
+            exit = RnNavTransitions.splashExit(),
         ) {
             AppOpeningSplash()
         }

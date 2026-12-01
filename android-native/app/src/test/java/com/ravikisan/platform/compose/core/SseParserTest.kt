@@ -1,14 +1,70 @@
 package com.ravikisan.platform.compose.core
 
+import com.ravikisan.platform.compose.core.stream.OkHttpSseClient
 import com.ravikisan.platform.compose.core.stream.SseParser
+import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.asResponseBody
+import okio.Buffer
+import okio.Source
+import okio.Timeout
+import okio.buffer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.IOException
 
 /**
- * JVM unit tests for the pure SSE parser (no OkHttp, no coroutines).
+ * JVM tests for SSE parsing and transport failure handling.
  */
 class SseParserTest {
+
+    @Test
+    fun `transport failure closes the stream with an error`() = runBlocking {
+        val client = OkHttpClient.Builder()
+            .addInterceptor { throw IOException("connection lost") }
+            .build()
+        val failure = runCatching {
+            withTimeout(5_000) {
+                OkHttpSseClient(client, "https://example.test")
+                    .stream("api/ai", null, null).toList()
+            }
+        }.exceptionOrNull()
+        assertTrue(failure is IOException)
+        assertEquals("connection lost", failure?.message)
+    }
+
+    @Test
+    fun `failure while reading a response closes the stream with an error`() = runBlocking {
+        val source = object : Source {
+            override fun read(sink: Buffer, byteCount: Long): Long = throw IOException("stream interrupted")
+            override fun timeout(): Timeout = Timeout.NONE
+            override fun close() = Unit
+        }
+        val client = OkHttpClient.Builder().addInterceptor { chain ->
+            Response.Builder()
+                .request(chain.request())
+                .protocol(Protocol.HTTP_1_1)
+                .code(200)
+                .message("OK")
+                .body(source.buffer().asResponseBody("text/event-stream".toMediaType()))
+                .build()
+        }.build()
+        val failure = runCatching {
+            withTimeout(5_000) {
+                OkHttpSseClient(client, "https://example.test")
+                    .stream("api/ai", null, null).toList()
+            }
+        }.exceptionOrNull()
+        assertTrue(failure is IOException)
+        assertEquals("stream interrupted", failure?.message)
+    }
 
     @Test
     fun `single data line becomes one event on blank line`() {

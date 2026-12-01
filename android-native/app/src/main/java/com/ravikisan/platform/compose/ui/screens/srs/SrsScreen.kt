@@ -1,5 +1,12 @@
 package com.ravikisan.platform.compose.ui.screens.srs
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -35,6 +42,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.ravikisan.platform.compose.ui.theme.RnDirectionalContent
+import com.ravikisan.platform.compose.ui.theme.RnElevation
+import com.ravikisan.platform.compose.ui.theme.RnFlipCard
+import com.ravikisan.platform.compose.ui.theme.RnMotion
+import com.ravikisan.platform.compose.ui.theme.RnShapes
 import java.time.LocalDate
 
 /**
@@ -143,47 +155,114 @@ private fun EmptyDeckCard(onOpenPyqs: () -> Unit) {
 
 @Composable
 private fun DeckCard(state: SrsUiState, onReveal: () -> Unit, onGrade: (Int) -> Unit) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(
-                state.current?.let { c ->
-                    when (c.kind) {
-                        "concept" -> "Concept"
-                        "pyq" -> "Past question"
-                        else -> "Drill"
-                    }
-                } ?: "All done",
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Text(
-                "${state.dueCount} due, ${state.freshCount} new today, ${state.deckSize} cards in deck",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            val current = state.current
-            if (current != null) {
-                Text(current.front, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-                if (state.revealed) {
-                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-                        Text(
-                            current.back,
-                            Modifier
-                                .fillMaxWidth()
-                                .padding(12.dp),
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                    }
-                    GradeChoices(onGrade = onGrade)
-                } else {
-                    Button(onClick = onReveal) { Text("Show answer") }
-                }
-            } else {
+    val current = state.current
+    RnDirectionalContent(
+        targetState = current?.id,
+        isForward = { _, _ -> true },
+        label = "srsCardProgression",
+    ) { _ ->
+        Card(
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            shape = RnShapes.lg,
+            elevation = CardDefaults.cardElevation(defaultElevation = RnElevation.Level2),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)),
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
-                    "Nothing due. Come back tomorrow.",
+                    current?.let { c ->
+                        when (c.kind) {
+                            "concept" -> "Concept"
+                            "pyq" -> "Past question"
+                            else -> "Drill"
+                        }
+                    } ?: "All done",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Text(
+                    "${state.dueCount} due, ${state.freshCount} new today, ${state.deckSize} cards in deck",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                if (current != null) {
+                    RnFlipCard(
+                        flipped = state.revealed,
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = if (!state.revealed) onReveal else null,
+                        front = {
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RnShapes.md,
+                                colors = CardDefaults.cardColors(
+                                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                                ),
+                            ) {
+                                Column(
+                                    Modifier.fillMaxWidth().padding(14.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    Text(
+                                        current.front,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        fontWeight = FontWeight.Medium,
+                                    )
+                                    Text(
+                                        "Tap card to flip",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
+                                }
+                            }
+                        },
+                        back = {
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RnShapes.md,
+                                colors = CardDefaults.cardColors(
+                                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
+                                ),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)),
+                            ) {
+                                Column(
+                                    Modifier.fillMaxWidth().padding(14.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    Text(
+                                        current.front,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                    Text(
+                                        current.back,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                    )
+                                }
+                            }
+                        },
+                    )
+                    AnimatedVisibility(
+                        visible = !state.revealed,
+                        enter = fadeIn(tween(RnMotion.FAST_MS, easing = RnMotion.EnterEasing)),
+                        exit = fadeOut(tween(RnMotion.FAST_MS, easing = RnMotion.ExitEasing)),
+                    ) {
+                        Button(onClick = onReveal) { Text("Show answer") }
+                    }
+                    AnimatedVisibility(
+                        visible = state.revealed,
+                        enter = fadeIn(tween(RnMotion.BASE_MS, easing = RnMotion.EnterEasing)) +
+                            expandVertically(tween(RnMotion.BASE_MS, easing = RnMotion.EnterEasing)),
+                        exit = fadeOut(tween(RnMotion.FAST_MS, easing = RnMotion.ExitEasing)) +
+                            shrinkVertically(tween(RnMotion.FAST_MS, easing = RnMotion.ExitEasing)),
+                    ) {
+                        GradeChoices(onGrade = onGrade)
+                    }
+                } else {
+                    Text(
+                        "Nothing due. Come back tomorrow.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
     }

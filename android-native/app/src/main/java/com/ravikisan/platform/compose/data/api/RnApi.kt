@@ -36,7 +36,7 @@ interface RnApi {
     suspend fun signup(@Body body: SignupRequest): Response<AuthResponse>
 
     @GET("api/auth/me")
-    suspend fun me(): Response<MeResponse>
+    suspend fun me(@Header("Authorization") authorization: String?): Response<MeResponse>
 
     /** `GET /api/mobile/syllabus` — class → subject tree (mobile-v1, CDN-cached). */
     @GET("api/mobile/syllabus")
@@ -133,10 +133,13 @@ interface RnApi {
     suspend fun markNotificationsRead(@Body body: MarkNotificationsReadRequest): Response<Unit>
 
     @POST("api/access-requests/fcm")
-    suspend fun registerFcmToken(@Body body: FcmRegistrationRequest): Response<Unit>
+    suspend fun registerFcmToken(
+        @Body body: FcmRegistrationRequest,
+        @Header("Authorization") authorization: String,
+    ): Response<Unit>
 
     @DELETE("api/access-requests/fcm")
-    suspend fun unregisterFcmToken(): Response<Unit>
+    suspend fun unregisterFcmToken(@Header("Authorization") authorization: String): Response<Unit>
 
     // ── Wave 2: thin surfaces ───────────────────────────────────────────────
 

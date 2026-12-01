@@ -50,30 +50,33 @@ class OkHttpSseClient(
             val call = client.newCall(request)
             call.enqueue(object : okhttp3.Callback {
                 override fun onFailure(call: okhttp3.Call, e: java.io.IOException) {
-                    trySend(SseParser.Event(event = "error", data = e.message))
-                    close()
+                    close(e)
                 }
 
                 override fun onResponse(call: okhttp3.Call, response: Response) {
-                    response.use { resp ->
-                        if (!resp.isSuccessful) {
-                            trySend(
-                                SseParser.Event(
-                                    event = "error",
-                                    data = "HTTP ${resp.code}",
-                                ),
-                            )
-                            close(HttpException(resp.code, "SSE request failed: HTTP ${resp.code}"))
-                            return
-                        }
-                        val source = resp.body?.byteStream() ?: run { close(); return }
-                        BufferedReader(InputStreamReader(source, Charsets.UTF_8)).useLines { lines ->
-                            val state = SseParser.MutableState()
-                            for (line in lines) {
-                                SseParser.feed(state, line)?.let { trySend(it) }
+                    try {
+                        response.use { resp ->
+                            if (!resp.isSuccessful) {
+                                trySend(
+                                    SseParser.Event(
+                                        event = "error",
+                                        data = "HTTP ${resp.code}",
+                                    ),
+                                )
+                                close(HttpException(resp.code, "SSE request failed: HTTP ${resp.code}"))
+                                return
                             }
+                            val source = resp.body?.byteStream() ?: run { close(); return }
+                            BufferedReader(InputStreamReader(source, Charsets.UTF_8)).useLines { lines ->
+                                val state = SseParser.MutableState()
+                                for (line in lines) {
+                                    SseParser.feed(state, line)?.let { trySend(it) }
+                                }
+                            }
+                            close()
                         }
-                        close()
+                    } catch (e: java.io.IOException) {
+                        close(e)
                     }
                 }
             })

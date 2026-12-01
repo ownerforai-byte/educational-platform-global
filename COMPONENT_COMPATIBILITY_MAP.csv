@@ -1,0 +1,137 @@
+Component ID,Component Name,File Path,Type,Classification,Risk Level,Android Integration Strategy,Dependencies,Status,Notes
+CORE_NAV_001,Global Navigation Registry,frontend/lib/core/navigation.ts,TS,SHARED_DATA,CRITICAL,API-driven navigation object,none,✅ ACTIVE,DO NOT MODIFY - affects all routes
+CORE_SYL_001,Curriculum Syllabus,frontend/lib/core/syllabus.ts,TS,SHARED_DATA,CRITICAL,Sync to Android via API endpoint,none,✅ ACTIVE,Single source of truth for class/subject/unit/topic
+CORE_ACC_001,Access Level Ladder,frontend/lib/core/access-level.ts,TS,SHARED_SERVICE,HIGH,Tier gates via API (auth middleware),auth.ts,✅ ACTIVE,Visitor → Member → Plus → Pro → Owner
+CORE_IDX_001,Site Index Registry,frontend/lib/core/site-index.ts,TS,SHARED_DATA,MEDIUM,Meta API endpoint for all routes,navigation.ts syllabus.ts,✅ ACTIVE,Aggregates all routable sections
+CORE_SEC_001,Section Registry,frontend/lib/core/sections.ts,TS,SHARED_DATA,HIGH,Section access gating via API,access-level.ts,✅ ACTIVE,Maps sections to tier levels
+AUTH_001,Auth Provider,frontend/providers/auth-provider.tsx,TSX,SHARED_SERVICE,CRITICAL,Reuse via API calls; Kotlin Firebase integration,Firebase Supabase,✅ ACTIVE,Session state + token renewal
+AUTH_002,Require Account Gate,frontend/features/auth/components/require-account.tsx,TSX,KEEP_WEB,MEDIUM,WEBVIEW: embed in native container,auth-provider,✅ ACTIVE,Signed-in account gate for (app) routes
+AUTH_003,Auth API Client,frontend/lib/api/auth.ts,TS,SHARED_SERVICE,HIGH,Kotlin retrofit client mirrors this,Supabase Firebase,✅ ACTIVE,OAuth callback exchange + session refresh
+HOME_001,Public Landing,frontend/components/home/home-public.tsx,TSX,KEEP_WEB,LOW,WEBVIEW: responsive mobile design,none,✅ ACTIVE,Guest landing page
+HOME_002,Tier Home Router,frontend/components/home/tier-home-router.tsx,TSX,KEEP_WEB,MEDIUM,WEBVIEW: embed in native container,tier-interfaces,✅ ACTIVE,Routes users to tier-specific home
+HOME_003,Tier Interfaces,frontend/components/home/tier-interfaces.tsx,TSX,KEEP_WEB,MEDIUM,NATIVE_KOTLIN: implement 4 Compose screens,home-sections,✅ ACTIVE,MemberHome PlusHome ProHome OwnerHome
+HOME_004,Home Sections Rail,frontend/components/home/home-sections.tsx,TSX,KEEP_WEB,MEDIUM,WEBVIEW: responsive carousel,section registry,✅ ACTIVE,Section-rail renderer with responsive scroll
+HOME_005,Rail Corpus Reader,frontend/lib/home-rails-corpus.ts,TS,SHARED_SERVICE,MEDIUM,Android fetches same JSON + renders with native UI,content files,✅ ACTIVE,Server-only rail card reader
+HOME_006,Rail Diagrams,frontend/lib/rail-diagrams.ts,TS,KEEP_WEB,LOW,SVG assets distributed to both apps,visuals assets,✅ ACTIVE,Curated rail card diagrams
+AI_001,AI Chat Interface,frontend/features/ai/components/chat-interface.tsx,TSX,SHARED_SERVICE,HIGH,NATIVE_KOTLIN: implement Compose chat screen,ai api,✅ ACTIVE,AI tutor (Veer) chat surface
+AI_002,AI API Client,frontend/lib/api/ai.ts,TS,SHARED_SERVICE,HIGH,Kotlin retrofit client mirrors this,POST /api/ai/chat,✅ ACTIVE,Chat + streaming endpoints
+AI_003,AI Streaming,frontend/features/ai/components/ai-stream.tsx,TSX,SHARED_SERVICE,HIGH,NATIVE_KOTLIN: SSE via kotlin http client,POST /api/ai/chat-stream,✅ ACTIVE,Real-time streaming responses
+AI_004,AI Answer Formatter,frontend/features/ai/lib/format-answer.ts,TS,SHARED_SERVICE,MEDIUM,Same logic in Kotlin data layer,figures citations,✅ ACTIVE,Post-process AI responses with figures
+LAB_001,3D Lab Container,frontend/features/lab/components/lab-viewer.tsx,TSX,REVIEW_REQUIRED,HIGH,WEBVIEW: test Three.js in mobile browser,Three.js React Three Fiber,✅ ACTIVE,3D experiments (may need native port)
+LAB_002,Lab Manifest,frontend/features/lab/lib/lab-manifest.ts,TS,SHARED_DATA,MEDIUM,Android reads same JSON manifest,lab registry,✅ ACTIVE,Lab experiment registry + metadata
+PRACTICE_001,AI Quiz Builder,frontend/features/practice/components/quiz-builder.tsx,TSX,SHARED_SERVICE,MEDIUM,NATIVE_KOTLIN: implement Compose quiz screen,ai api,✅ ACTIVE,Generate quizzes from topics
+PRACTICE_002,Quiz Scoring,frontend/features/practice/lib/scoring.ts,TS,SHARED_SERVICE,MEDIUM,Same business logic in Kotlin,practice api,✅ ACTIVE,Score calculation + feedback
+MINDMAP_001,Mindmap Generator,frontend/features/mindmap/topic-map-builder.ts,TS,KEEP_WEB,MEDIUM,WEBVIEW: responsive SVG rendering,syllabus content,✅ ACTIVE,Deep topic mind-map builder
+MINDMAP_002,Mindmap Queries,frontend/features/mindmap/queries.ts,TS,SHARED_DATA,MEDIUM,Android queries same JSON + renders SVG,manifest visuals,✅ ACTIVE,Mind-map resolution from JSON
+MINDMAP_003,Mindmap Canvas,frontend/features/mindmap/components/mindmap-interface.tsx,TSX,KEEP_WEB,MEDIUM,WEBVIEW: embed SVG canvas,SVG D3 interactions,✅ ACTIVE,Interactive branch tree with controls
+SYLLABUS_001,Syllabus Display,frontend/features/syllabus/components/syllabus-view.tsx,TSX,KEEP_WEB,MEDIUM,WEBVIEW: responsive list/accordion,syllabus.ts,✅ ACTIVE,Hierarchical syllabus viewer
+DOCS_001,Academic Doc Viewer,frontend/features/docs/academic-doc-layout.tsx,TSX,KEEP_WEB,MEDIUM,WEBVIEW: responsive paper layout,KaTeX Markdown,✅ ACTIVE,Standardized doc viewer with KaTeX
+DOCS_002,Doc View,frontend/features/docs/doc-view.tsx,TSX,KEEP_WEB,MEDIUM,WEBVIEW: embed in native container,markdown parsing,✅ ACTIVE,696 syllabus topics viewer
+CONTENT_001,Topic Notes Display,frontend/components/content/topic-vertical-notes.tsx,TSX,KEEP_WEB,MEDIUM,WEBVIEW: responsive layout,note routes,✅ ACTIVE,Theory presentation surface
+CONTENT_002,Content Tabs,frontend/components/content/content-tabs.tsx,TSX,KEEP_WEB,MEDIUM,WEBVIEW: responsive tabs,supplemental materials,✅ ACTIVE,Companion topic tabs
+CONTENT_003,Supplemental Materials,frontend/components/content/topic-supplemental-materials.tsx,TSX,KEEP_WEB,MEDIUM,WEBVIEW: responsive list,supplemental selector,✅ ACTIVE,Guides + formula sheets + practice
+CONTENT_004,Supplemental Selector,frontend/lib/content/topic-supplemental.ts,TS,SHARED_DATA,MEDIUM,Android uses same mapping logic,manifest,✅ ACTIVE,Classifies supplemental content
+CONTENT_005,Note Routes,frontend/lib/note-routes.ts,TS,SHARED_DATA,HIGH,Android uses same routing logic,syllabus note-selector,✅ ACTIVE,Canonical note routing + source selection
+CONTENT_006,Ravikishan Resources,frontend/components/content/ravikishan-topic-resources.tsx,TSX,KEEP_WEB,LOW,WEBVIEW: embed shortcut button,note routes,✅ ACTIVE,Resources panel shortcut
+CREDITS_001,Credits Route Gate,frontend/features/credits/route-gate.tsx,TSX,KEEP_WEB,MEDIUM,NATIVE_KOTLIN: implement tier check at screen boundary,access-level.ts,✅ ACTIVE,Spark/coin route unlock gate
+CREDITS_002,Credit API,frontend/lib/api/credits.ts,TS,SHARED_SERVICE,HIGH,Kotlin retrofit client mirrors this,POST /api/credits,✅ ACTIVE,Credit transaction queries
+COMMUNITY_001,Community Spaces,frontend/features/community/components/community-view.tsx,TSX,KEEP_WEB,MEDIUM,WEBVIEW: embed with responsive design,community.ts,✅ ACTIVE,Community Q&A space list
+COMMUNITY_002,Ask Prompt Helper,frontend/lib/community.ts,TS,SHARED_SERVICE,MEDIUM,Android uses same validation + prompt generation,ai api,✅ ACTIVE,Question validation + prompt builder
+STATE_001,User State Sync,frontend/lib/state/user-state.ts,TS,SHARED_SERVICE,HIGH,Android uses same sync protocol via API,user-state-core.ts,✅ ACTIVE,Pull/push/queue sync adapter
+STATE_002,User State Core,frontend/lib/state/user-state-core.ts,TS,SHARED_DATA,HIGH,Android uses same conflict resolution,user state api,✅ ACTIVE,Conflict policy (mergeById)
+STATE_003,Notes Sync Driver,frontend/components/study/notes-sync.tsx,TSX,KEEP_WEB,MEDIUM,NATIVE_KOTLIN: implement similar sync service,user-state,✅ ACTIVE,Invisible sync for /my-notes
+NOTES_001,Personal Notes Store,frontend/lib/personal-notes.ts,TS,SHARED_SERVICE,MEDIUM,Android mirrors local storage + syncs to API,user-state,✅ ACTIVE,Device-local + account-backed notes
+ANALYSIS_001,Analytics Aggregator,frontend/lib/analytics.ts,TS,SHARED_SERVICE,MEDIUM,Android queries same endpoints for stats,ai quiz history,✅ ACTIVE,Performance by subject/topic
+STREAKS_001,Streaks & Badges,frontend/lib/achievements.ts,TS,SHARED_SERVICE,MEDIUM,Android queries same state,journey state,✅ ACTIVE,Badge + milestone rules
+PLAN_001,Study Plan Generator,frontend/lib/study-plan.ts,TS,SHARED_SERVICE,MEDIUM,Android fetches same plan via API,goals date weak-topics,✅ ACTIVE,Weekly planner from exam date
+MOCK_001,Mock Exam Assembler,frontend/lib/mock-exam.ts,TS,SHARED_SERVICE,MEDIUM,Android fetches exam data from API,pyq-bank,✅ ACTIVE,OMR + written section mock
+OFFLINE_001,Offline Pack Builder,frontend/lib/offline-pack.ts,TS,SHARED_SERVICE,MEDIUM,Android implements native offline sync,pyq formula notes,✅ ACTIVE,Unit pack for offline reading
+BILLING_001,Billing Ledger,frontend/lib/billing.ts,TS,SHARED_SERVICE,LOW,Android displays same transaction data,credits api,✅ ACTIVE,Receipt + totals viewer
+STUDY_GOALS_001,Study Goals Reader,frontend/lib/study-goals.ts,TS,SHARED_SERVICE,MEDIUM,Android mirrors local + syncs to API,device-local,✅ ACTIVE,Device-local preferences + sync
+UI_001,Shared UI Components,frontend/components/ui/,TSX,KEEP_WEB,LOW,NATIVE_KOTLIN: implement Compose equivalents,shadcn/ui,✅ ACTIVE,50+ UI components (buttons inputs cards etc)
+UI_002,Layout Components,frontend/components/layout/,TSX,KEEP_WEB,LOW,WEBVIEW: responsive layout wrappers,app-shell,✅ ACTIVE,8 layout utility components
+UI_003,Study Components,frontend/components/study/,TSX,KEEP_WEB,MEDIUM,WEBVIEW: embed study screens,content features,✅ ACTIVE,15 study-specific UI components
+UI_004,Navigation Components,frontend/components/navigation/,TSX,KEEP_WEB,MEDIUM,NATIVE_KOTLIN: implement Compose navigation,back-button history,✅ ACTIVE,10 navigation UI components
+TYPES_001,API Types,frontend/types/api.ts,TS,SHARED_DATA,HIGH,Kotlin data classes mirror this schema,zod,✅ ACTIVE,Zod API contracts
+TYPES_002,Lab Types,frontend/types/lab.ts,TS,SHARED_DATA,MEDIUM,Kotlin data classes mirror this,lab manifest,✅ ACTIVE,Lab type definitions
+TYPES_003,Content Types,frontend/types/content.ts,TS,SHARED_DATA,MEDIUM,Kotlin data classes mirror this,content manifest,✅ ACTIVE,Content schemas
+CONFIG_001,Next Config,frontend/next.config.mjs,MJS,KEEP_WEB,CRITICAL,NOT APPLICABLE (frontend-only),KaTeX Turbopack,✅ ACTIVE,🛑 FRIEDZONE - DO NOT MODIFY
+CONFIG_002,TypeScript Config,frontend/tsconfig.json,JSON,KEEP_WEB,CRITICAL,NOT APPLICABLE (frontend-only),typescript,✅ ACTIVE,🛑 FRIEDZONE - type safety enforced
+CONFIG_003,Tailwind Config,frontend/tailwind.config.ts,TS,KEEP_WEB,MEDIUM,NATIVE_KOTLIN: port design tokens,tailwindcss,✅ ACTIVE,Tailwind CSS customization
+CONFIG_004,ESLint Config,frontend/.eslintrc.json,JSON,KEEP_WEB,LOW,NOT APPLICABLE,eslint,✅ ACTIVE,Code linting rules
+BACKEND_CORE_001,Express App,backend/src/app.ts,TS,SHARED_SERVICE,CRITICAL,API server for both web + mobile,middleware,✅ ACTIVE,🛑 FRIEDZONE - middleware order critical
+BACKEND_CORE_002,Server Index,backend/src/index.ts,TS,SHARED_SERVICE,CRITICAL,Entry point deployed to Cloud Functions,app.ts,✅ ACTIVE,Server startup
+BACKEND_ENV_001,Environment Config,backend/src/config/env.ts,TS,SHARED_SERVICE,HIGH,Zod validated env vars for all endpoints,zod,✅ ACTIVE,Env validation for Firebase Cloud Functions
+BACKEND_ENV_002,Server Config,backend/src/config/server.ts,TS,SHARED_SERVICE,HIGH,🛑 FRIEDZONE - security policies defined,app.ts,✅ ACTIVE,JSON body limit trust proxy settings
+AUTH_MW_001,Auth Middleware,backend/src/middleware/auth.ts,TS,SHARED_SERVICE,CRITICAL,🛑 FRIEDZONE - tier ladder logic,Firebase Supabase,✅ ACTIVE,Session verification + tier injection
+AUTH_MW_002,Credit Check MW,backend/src/middleware/creditCheck.ts,TS,SHARED_SERVICE,HIGH,Gate for paid endpoints,credits service,✅ ACTIVE,AI Spark + premium credit gating
+AUTH_MW_003,AI Spark Gate MW,backend/src/middleware/aiSparkGate.ts,TS,SHARED_SERVICE,HIGH,Daily AI limits (member 3 plus 25 pro 50),tier data,✅ ACTIVE,AI request quota per tier
+AUTH_MW_004,Rate Limit MW,backend/src/middleware/rateLimit.ts,TS,SHARED_SERVICE,HIGH,Per-IP throttling for all requests,express-rate-limit,✅ ACTIVE,DoS protection
+AUTH_MW_005,Native Client Enforcement,backend/src/middleware/native-android-client.ts,TS,NATIVE_KOTLIN,MEDIUM,Verify X-Rn-Client header + signature,X-Rn-Signing-Cert,✅ ACTIVE,Android client authentication
+AUTH_MW_006,Security Headers MW,backend/src/middleware/securityHeaders.ts,TS,SHARED_SERVICE,HIGH,CORS CSP headers,app.ts,✅ ACTIVE,Security policy enforcement
+AUTH_MW_007,Error Handler MW,backend/src/middleware/error-handler.ts,TS,SHARED_SERVICE,MEDIUM,Error response formatting,app.ts,✅ ACTIVE,Consistent error responses
+AUTH_MW_008,Request Logger MW,backend/src/middleware/request-logger.ts,TS,SHARED_SERVICE,LOW,Request logging + monitoring,winston,✅ ACTIVE,Access logs
+AUTH_MW_009,Request ID MW,backend/src/middleware/request-id.ts,TS,SHARED_SERVICE,MEDIUM,X-Request-Id header passthrough,app.ts,✅ ACTIVE,Request tracing
+API_001,API Router Index,backend/src/api/index.ts,TS,SHARED_SERVICE,CRITICAL,Composed router (all endpoints mounted),all api modules,✅ ACTIVE,Single entry point for /api
+API_002,Auth Router,backend/src/api/auth.ts,TS,SHARED_SERVICE,CRITICAL,OAuth session refresh logout,Supabase Firebase,✅ ACTIVE,Authentication endpoints
+API_003,AI Chat Router,backend/src/api/ai.ts,TS,SHARED_SERVICE,HIGH,POST /api/ai/chat (single query),ai service,✅ ACTIVE,Chat endpoint (non-streaming)
+API_004,AI Stream Router,backend/src/api/ai-stream.ts,TS,SHARED_SERVICE,HIGH,POST /api/ai/chat-stream (SSE),ai service,✅ ACTIVE,Streaming endpoint
+API_005,Mobile Router,backend/src/api/mobile/,TS,NATIVE_KOTLIN,HIGH,Mobile-optimized endpoints (/api/mobile/*),curriculum api,✅ ACTIVE,Android-specific API surface
+API_006,User State Controller,backend/src/api/user/state.controller.ts,TS,SHARED_SERVICE,HIGH,GET/PUT/DELETE /api/user/state/{namespace},db user-state,✅ ACTIVE,Account-backed storage API
+API_007,Credits Router,backend/src/api/credits/,TS,SHARED_SERVICE,HIGH,Credit transactions queries balance,credit service,✅ ACTIVE,Credit endpoint suite
+API_008,Config Router,backend/src/api/config.ts,TS,SHARED_SERVICE,LOW,GET /api/config (platform config),env,✅ ACTIVE,Public platform configuration
+API_009,Storage Router,backend/src/api/storage.ts,TS,SHARED_SERVICE,MEDIUM,File uploads to R2 or Supabase,object store,✅ ACTIVE,Upload endpoint
+AI_SVC_001,AI Service,backend/src/ai/service.ts,TS,SHARED_SERVICE,CRITICAL,🛑 FRIEDZONE - provider fallback orchestration,agnes llm7,✅ ACTIVE,Agnes primary + 10 fallbacks
+AI_SVC_002,AI Prompts,backend/src/ai/prompts.ts,TS,SHARED_SERVICE,CRITICAL,🛑 FRIEDZONE - master academic prompt,none,✅ ACTIVE,AI answer quality depends on this
+AI_SVC_003,Curriculum Corpus,backend/src/ai/curriculum-corpus.ts,TS,SHARED_SERVICE,HIGH,Corpus retrieval for context,content kb,✅ ACTIVE,Context fetcher (read-only)
+AI_SVC_004,Curriculum Retrieval,backend/src/ai/curriculum-retrieval.ts,TS,SHARED_SERVICE,HIGH,Retrieval logic for topics,manifest,✅ ACTIVE,Content matching algorithm
+AI_SVC_005,Figure Draw,backend/src/ai/figure-draw.ts,TS,SHARED_SERVICE,MEDIUM,Figure generation service,ai image-gen,✅ ACTIVE,Generate academic figures
+AI_SVC_006,Image Generation,backend/src/ai/image-gen.ts,TS,SHARED_SERVICE,MEDIUM,Image gen via AI + CDN,image service,✅ ACTIVE,Image generation pipeline
+AI_SVC_007,Truncation,backend/src/ai/truncation.ts,TS,SHARED_SERVICE,MEDIUM,Answer length limiting,none,✅ ACTIVE,Response size control
+AI_SVC_008,Depth Regulation,backend/src/ai/depth-regulation.ts,TS,SHARED_SERVICE,MEDIUM,Source depth control,prompt config,✅ ACTIVE,Context depth control
+DB_001,Database Migrations,backend/src/db/migrations/,SQL,SHARED_SERVICE,CRITICAL,PostgreSQL schema (must apply in order),none,✅ ACTIVE,Schema versioning + RLS
+DB_002,Database Client,backend/src/db/client.ts,TS,SHARED_SERVICE,HIGH,Supabase PostgreSQL client,supabase,✅ ACTIVE,DB connection pool
+DB_003,Migration Runner,backend/scripts/migrate.mjs,MJS,SHARED_SERVICE,HIGH,Ordered SQL migration executor,sql files,✅ ACTIVE,Schema migration script
+STORAGE_001,Storage Layer,backend/src/storage/,TS,SHARED_SERVICE,MEDIUM,R2 + Supabase storage abstraction,object store,✅ ACTIVE,Multi-cloud storage support
+TESTS_001,Unit Tests,backend/tests/unit/,TS,SHARED_SERVICE,MEDIUM,Unit test suite,vitest,✅ ACTIVE,20+ unit tests
+TESTS_002,Integration Tests,backend/tests/integration/,TS,SHARED_SERVICE,MEDIUM,Integration test suite,vitest,✅ ACTIVE,10+ integration tests
+TESTS_003,Test Fixtures,backend/tests/fixtures/,TS,SHARED_SERVICE,LOW,Test data + mocks,none,✅ ACTIVE,5+ fixture files
+ANDROID_APP_001,RnApp Entry,android-native/app/src/main/java/.../RnApp.kt,Kotlin,NATIVE_KOTLIN,MEDIUM,@HiltAndroidApp entry point,hilt,✅ ACTIVE,Application class
+ANDROID_APP_002,MainActivity,android-native/app/src/main/java/.../MainActivity.kt,Kotlin,NATIVE_KOTLIN,MEDIUM,Single-activity Compose host,compose navigation,✅ ACTIVE,Main activity
+ANDROID_APP_003,AndroidManifest,android-native/app/AndroidManifest.xml,XML,NATIVE_KOTLIN,HIGH,App manifest + deep links,none,✅ ACTIVE,Deep link registration
+ANDROID_APP_004,Build Config,android-native/app/build.gradle.kts,Gradle,NATIVE_KOTLIN,CRITICAL,🛑 FRIEDZONE - versionCode increment required,gradle,✅ ACTIVE,Must increment versionCode per release
+ANDROID_NAV_001,NavHost,android-native/app/src/main/java/.../navigation/RnNavHost.kt,Kotlin,NATIVE_KOTLIN,HIGH,Jetpack Navigation typed routes,compose navigation,✅ ACTIVE,Navigation graph
+ANDROID_NAV_002,DeepLinks,android-native/app/src/main/java/.../navigation/DeepLinks.kt,Kotlin,NATIVE_KOTLIN,MEDIUM,Deep link handlers,manifest,✅ ACTIVE,rn://app + https:// handling
+ANDROID_CORE_001,Network Layer,android-native/app/src/main/java/.../core/network/,Kotlin,NATIVE_KOTLIN,HIGH,Retrofit + OkHttp interceptors,retrofit okhttp,✅ ACTIVE,15 network files
+ANDROID_CORE_002,Auth Layer,android-native/app/src/main/java/.../core/auth/,Kotlin,NATIVE_KOTLIN,HIGH,Firebase Auth + session sync,firebase,✅ ACTIVE,Authentication layer
+ANDROID_CORE_003,Theme,android-native/app/src/main/java/.../core/theme/,Kotlin,NATIVE_KOTLIN,MEDIUM,Material Design tokens,compose material,✅ ACTIVE,Design tokens (placeholder for UX pass)
+ANDROID_CORE_004,Telemetry,android-native/app/src/main/java/.../core/telemetry/,Kotlin,NATIVE_KOTLIN,LOW,Firebase analytics events,firebase analytics,✅ ACTIVE,Event tracking
+ANDROID_DI_001,Hilt Modules,android-native/app/src/main/java/.../di/,Kotlin,NATIVE_KOTLIN,MEDIUM,Hilt DI configuration,hilt,✅ ACTIVE,5 DI modules
+ANDROID_DATA_001,API Layer,android-native/app/src/main/java/.../data/api/,Kotlin,NATIVE_KOTLIN,HIGH,Retrofit API services,backend api,✅ ACTIVE,API client
+ANDROID_DATA_002,Auth Repository,android-native/app/src/main/java/.../data/auth/,Kotlin,NATIVE_KOTLIN,HIGH,Firebase + backend auth integration,firebase,✅ ACTIVE,Auth repo
+ANDROID_DATA_003,Database,android-native/app/src/main/java/.../data/db/,Kotlin,NATIVE_KOTLIN,MEDIUM,Room local database,room,✅ ACTIVE,Local data persistence
+ANDROID_DATA_004,Repositories,android-native/app/src/main/java/.../data/repository/,Kotlin,NATIVE_KOTLIN,HIGH,Data abstraction layer,api db,✅ ACTIVE,15 repository files
+ANDROID_DATA_005,Session,android-native/app/src/main/java/.../data/session/,Kotlin,NATIVE_KOTLIN,HIGH,Session state management,auth,✅ ACTIVE,Session handling
+ANDROID_DATA_006,Sync Manager,android-native/app/src/main/java/.../data/sync/,Kotlin,NATIVE_KOTLIN,HIGH,Offline sync + conflict resolution,room api,✅ ACTIVE,Offline-first sync
+ANDROID_UI_001,Home Screen,android-native/app/src/main/java/.../ui/screens/HomeScreen.kt,Kotlin,NATIVE_KOTLIN,HIGH,Home page (currently placeholder),compose,🔧 DEV,Replace placeholder with real screen
+ANDROID_UI_002,Settings Screen,android-native/app/src/main/java/.../ui/screens/SettingsScreen.kt,Kotlin,NATIVE_KOTLIN,MEDIUM,Settings page (currently placeholder),compose,🔧 DEV,Port web settings to Compose
+ANDROID_TEST_001,Android Tests,android-native/app/src/androidTest/,Kotlin,NATIVE_KOTLIN,LOW,Instrumented tests,androidx test,🔧 DEV,5+ test files
+CONTENT_SYS_001,Class 11 Notes,content/notes/concepts/class-11/,JSON,SHARED_DATA,MEDIUM,Synced to frontend/public/data/,manifest,✅ ACTIVE,~3000 JSON files
+CONTENT_SYS_002,Class 12 Notes,content/notes/concepts/class-12/,JSON,SHARED_DATA,MEDIUM,Synced to frontend/public/data/,manifest,✅ ACTIVE,~3200 JSON files
+CONTENT_SYS_003,PYQ Bank,content/pyqs/,JSON,SHARED_DATA,MEDIUM,Previous year questions,manifest,✅ ACTIVE,~1000+ question files
+CONTENT_SYS_004,Formulas,content/formulas/,JSON,SHARED_DATA,MEDIUM,Formula sheets by subject,manifest,✅ ACTIVE,~200 formula files
+CONTENT_SYS_005,Practicals,content/practicals/,JSON,SHARED_DATA,MEDIUM,Lab descriptions,manifest,✅ ACTIVE,~100 practical files
+CONTENT_SYS_006,Mindmaps,content/visuals/mindmaps/,JSON,SHARED_DATA,MEDIUM,Topic mind-maps (JSON tree),topic-map-builder,✅ ACTIVE,~300 mindmap files
+CONTENT_SYS_007,Rail Cards,content/visuals/rails/,JSON,SHARED_DATA,MEDIUM,Home rail card data (not code),home-rails-corpus,✅ ACTIVE,~100 rail files
+CONTENT_SYS_008,Diagrams,content/visuals/diagrams/,SVG/JSON,ASSET,LOW,SVG assets distributed to both apps,visuals,✅ ACTIVE,~200 diagram files
+CONTENT_SYS_009,Images,content/resources/images/,PNG/JPG,ASSET,LOW,Images distributed to CDN + mobile,manifest,✅ ACTIVE,~1000 image files
+CONTENT_SYS_010,PDFs,content/resources/pdfs/,PDF,ASSET,LOW,Reference PDFs,manifest,✅ ACTIVE,~200 PDF files
+SHARED_PKG_001,Shared Package,packages/shared/,TS,SHARED_DATA,MEDIUM,Zod schemas types constants,typescript zod,✅ ACTIVE,30+ shared files
+FIREBASE_FN_001,Cloud Functions,firebase/functions/src/,TS,SHARED_SERVICE,MEDIUM,Firestore approval bot (legacy jobs archived),firebase,✅ ACTIVE,15+ function files
+BUILD_SCRIPT_001,Build Pipeline,scripts/build/,JS/MJS,KEEP_WEB,MEDIUM,Content build + classification,node,✅ ACTIVE,15+ build scripts
+CI_SCRIPT_001,CI Pipeline,scripts/ci/,JS/MJS,KEEP_WEB,HIGH,GitHub Actions gates + scoped checks,node,✅ ACTIVE,20+ CI scripts
+DEPLOY_SCRIPT_001,Deploy Scripts,scripts/deploy/,JS/MJS,KEEP_WEB,MEDIUM,Deployment automation,node,✅ ACTIVE,10+ deploy scripts
+AUDIT_SCRIPT_001,Audit Scripts,scripts/audit/,JS/MJS,KEEP_WEB,LOW,Content + code audits,node,✅ ACTIVE,10+ audit scripts
+CONTENT_TOOLS_001,Content Tooling,content-tools/,JS/TS/MJS,SHARED_DATA,MEDIUM,Generators enhancers validators,node,✅ ACTIVE,40+ tool files
+DOC_ARCH_001,Architecture Docs,docs/architecture/,Markdown,KEEP_WEB,LOW,Architecture documentation,none,✅ ACTIVE,Reference only
+DOC_GUIDE_001,Implementation Guides,docs/guides/,Markdown,KEEP_WEB,LOW,Implementation guides + checklists,none,✅ ACTIVE,Reference only

@@ -126,6 +126,7 @@ class AuthRepositoryTest {
         assertTrue(result is AuthRepository.Result.Success)
         assertEquals(42, session.storedUser?.sparkBalance)
         assertEquals(1, api.meCalls)
+        assertEquals("Bearer tok", api.lastMeAuthorization)
     }
 
     @Test

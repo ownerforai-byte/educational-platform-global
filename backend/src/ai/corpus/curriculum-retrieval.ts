@@ -77,6 +77,22 @@ export function tokenize(text: string): string[] {
     .filter((t) => t.length > 1 && !STOP.has(t));
 }
 
+/** Normalize phrase words without dropping stop words or stemming them. */
+function phraseTokens(text: string): string[] {
+  return text.normalize("NFC").toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+}
+
+/** True when the complete multiword title occurs contiguously in the question. */
+function questionContainsTitlePhrase(question: string, title: string): boolean {
+  const phrase = phraseTokens(title);
+  if (phrase.length < 2) return false;
+
+  const questionWords = phraseTokens(question);
+  return questionWords.some((_, index) =>
+    phrase.every((word, offset) => questionWords[index + offset] === word),
+  );
+}
+
 /**
  * Light stemmer: strips the suffixes that hide matches (cells/cell,
  * forces/force, laws/law, reactions/reaction).
@@ -275,7 +291,7 @@ function pyqQuestionOverlap(entry: CorpusEntry, terms: string[]): number {
  * Score every validated record against the question's tokens. Pure ranking — no
  * threshold, no bonuses; `retrieve()` applies the coverage rules on top.
  */
-function scoreRecords(tokens: QueryToken[], questionTerms: string[]): CurriculumHit[] {
+function scoreRecords(tokens: QueryToken[], questionTerms: string[], question: string): CurriculumHit[] {
   const { entries } = getCorpus();
   const table = idfTable(entries);
   const hits: CurriculumHit[] = [];
@@ -284,7 +300,6 @@ function scoreRecords(tokens: QueryToken[], questionTerms: string[]): Curriculum
     // A filler record (too little validated content) can never ground an answer.
     if (entry.filler) continue;
 
-    const title = entry.title.toLowerCase();
     const titleTokens = new Set(tokenize(entry.title).map(stem));
     const unitTokens = new Set(tokenize(entry.unit.replace(/-/g, " ")).map(stem));
     const slugTokens = new Set(tokenize(entry.topicSlug.replace(/-/g, " ")).map(stem));
@@ -320,9 +335,9 @@ function scoreRecords(tokens: QueryToken[], questionTerms: string[]): Curriculum
     const tf = matched.reduce((n, token) => n + Math.min(6, body.split(token).length - 1), 0);
     score += Math.min(6, tf * 0.35);
 
-    // Phrase bonus — reward an exact multi-word phrase from the question.
-    const lower = entry.title.toLowerCase();
-    if (title.length > 6 && lower.includes(title)) score += 8;
+    // Phrase bonus — reward a complete multi-word title phrase from the current
+    // question, not a title matching itself or a phrase from prior turns.
+    if (questionContainsTitlePhrase(question, entry.title)) score += 8;
 
     // Author-declared relevance and owner drop-ins break TIES only: they can
     // lift an equally-matched record, never qualify an unmatched one.
@@ -610,7 +625,7 @@ export function retrieve(question: string, limit = DEFAULT_RECORD_LIMIT, convers
   // no content term at all, the fallback target stands in.
   const messageTerms = tokens.filter((t) => t.weight >= 1 && t.content).map((t) => t.token);
 
-  const scored = scoreRecords(tokens, messageTerms.length ? messageTerms : target);
+  const scored = scoreRecords(tokens, messageTerms.length ? messageTerms : target, q);
   const candidates: CurriculumHit[] = [];
   for (const hit of scored) {
     // The record must match at least one CONTENT term of the question — this is

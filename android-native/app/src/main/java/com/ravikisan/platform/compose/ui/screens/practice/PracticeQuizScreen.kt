@@ -1,5 +1,11 @@
 package com.ravikisan.platform.compose.ui.screens.practice
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,6 +33,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.ravikisan.platform.compose.ui.theme.RnDirectionalContent
+import com.ravikisan.platform.compose.ui.theme.RnMotion
 
 /**
  * Scored quiz runner (Agent 4 task 5). Hosted at the shell's `quiz/{quizId}`
@@ -61,18 +69,25 @@ fun PracticeQuizScreen(
             onRetry = viewModel::retry,
             onExit = onExit,
         )
-        else -> QuestionCard(
-            question = viewModel.current!!,
-            position = index + 1,
-            total = questions.size,
-            selected = selected,
-            checked = checked,
-            lastAnswerCorrect = viewModel.lastAnswerCorrect,
-            onSelect = viewModel::selectOption,
-            onCheck = viewModel::check,
-            onNext = viewModel::next,
-            onExit = onExit,
-        )
+        else -> RnDirectionalContent(
+            targetState = index,
+            isForward = { prev, next -> next >= prev },
+            label = "quizQuestionSlide",
+        ) { qIndex ->
+            val currentQuestion = questions.getOrNull(qIndex) ?: viewModel.current ?: return@RnDirectionalContent
+            QuestionCard(
+                question = currentQuestion,
+                position = qIndex + 1,
+                total = questions.size,
+                selected = selected,
+                checked = checked,
+                lastAnswerCorrect = viewModel.lastAnswerCorrect,
+                onSelect = viewModel::selectOption,
+                onCheck = viewModel::check,
+                onNext = viewModel::next,
+                onExit = onExit,
+            )
+        }
     }
 }
 
@@ -168,8 +183,14 @@ private fun QuestionCard(
                 }
             }
         }
-        if (checked) {
-            item {
+        item {
+            AnimatedVisibility(
+                visible = checked,
+                enter = fadeIn(tween(RnMotion.BASE_MS, easing = RnMotion.EnterEasing)) +
+                    expandVertically(tween(RnMotion.BASE_MS, easing = RnMotion.EnterEasing)),
+                exit = fadeOut(tween(RnMotion.FAST_MS, easing = RnMotion.ExitEasing)) +
+                    shrinkVertically(tween(RnMotion.FAST_MS, easing = RnMotion.ExitEasing)),
+            ) {
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)),
                 ) {

@@ -1,8 +1,15 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { CorpusEntry } from "../../src/ai/curriculum-corpus";
+const mockCorpus = vi.hoisted(() => ({ entries: [] as unknown[] }));
+
+vi.mock("../../src/ai/curriculum-corpus", () => ({
+  getCorpus: () => ({ entries: mockCorpus.entries as CorpusEntry[] }),
+}));
+
 import {
   OWNER_SLOT_QUOTA,
   gradeStrength,
+  retrieve,
   selectHits,
   type CurriculumHit,
 } from "../../src/ai/curriculum-retrieval";
@@ -134,5 +141,81 @@ describe("selectHits — owner material is attached, and attached first", () => 
     expect(atFour.filter((h) => !h.entry.dropIn)).toHaveLength(1);
     // The quota is a ceiling, not a floor: it can be turned off entirely.
     expect(selectHits(ranked, 4, 0)).toHaveLength(4);
+  });
+});
+
+describe("retrieve — title phrase scoring", () => {
+  const phraseEntry = (title: string, id = title): CorpusEntry =>
+    entry({
+      id,
+      title,
+      unit: "miscellaneous",
+      topicSlug: id,
+      haystack: "cell membrane details",
+      source: `content/notes/${id}.json`,
+      dropIn: false,
+    });
+
+  function scoreByTitle(question: string, entries: CorpusEntry[], conversation = "") {
+    mockCorpus.entries = entries;
+    return retrieve(question, 6, conversation).hits.map((hit) => [hit.entry.title, hit.score] as const);
+  }
+
+  it("rewards the exact title phrase over the same words in reverse order", () => {
+    const scores = scoreByTitle("explain cell membrane", [
+      phraseEntry("Cell Membrane"),
+      phraseEntry("Membrane Cell"),
+    ]);
+
+    expect(scores[0][0]).toBe("Cell Membrane");
+    expect(scores[0][1] - scores[1][1]).toBe(8);
+  });
+
+  it("normalizes punctuation, case, and repeated whitespace for phrase matching", () => {
+    const scores = scoreByTitle("EXPLAIN   CELL---MEMBRANE", [
+      phraseEntry("Cell Membrane"),
+      phraseEntry("Membrane Cell"),
+    ]);
+
+    expect(scores[0][0]).toBe("Cell Membrane");
+    expect(scores[0][1] - scores[1][1]).toBe(8);
+  });
+
+  it("does not reward a title phrase that is only a partial match", () => {
+    const scores = scoreByTitle("explain cell membrane", [
+      phraseEntry("Cell Membrane"),
+      phraseEntry("Cell MembraneX"),
+    ]);
+
+    expect(scores[0][0]).toBe("Cell Membrane");
+    const weight = Math.max(0.25, Math.min(3, Math.log(1 + 2 / 3) / 2));
+    expect(scores[0][1] - scores[1][1]).toBeCloseTo(8 + 4 * weight);
+  });
+
+  it("does not award a phrase bonus to a one-word title", () => {
+    const scores = scoreByTitle("explain membrane", [
+      phraseEntry("Membrane"),
+      phraseEntry("Membrane Transport"),
+    ]);
+    const weight = Math.max(0.25, Math.min(3, Math.log(1 + 2 / 3) / 2));
+
+    expect(scores.map(([, score]) => score)).toEqual([
+      expect.closeTo(6 * weight + 0.35),
+      expect.closeTo(6 * weight + 0.35),
+    ]);
+  });
+
+  it("does not use a phrase found only in the conversation", () => {
+    const scores = scoreByTitle(
+      "explain more",
+      [phraseEntry("Cell Membrane"), phraseEntry("Membrane Cell")],
+      "cell membrane",
+    );
+    const weight = Math.max(0.25, Math.min(3, Math.log(1 + 2 / 3) / 2));
+
+    expect(scores.map(([, score]) => score)).toEqual([
+      expect.closeTo(6 * weight + 0.7),
+      expect.closeTo(6 * weight + 0.7),
+    ]);
   });
 });

@@ -17,6 +17,7 @@ import creditsRouter from "./credits.js";
 import usersRouter from "./users.js";
 import mindmapsRouter from "./mindmaps.js";
 import corpusRouter from "./corpus.js";
+import syncRouter from "./sync.js";
 
 /**
  * Mobile-only, ADDITIVE API surface for the native Android client
@@ -49,6 +50,7 @@ mobileRouter.use("/credits", creditsRouter);
 mobileRouter.use("/users", usersRouter);
 mobileRouter.use("/mindmaps", mindmapsRouter);
 mobileRouter.use("/corpus", corpusRouter);
+mobileRouter.use("/sync", syncRouter);
 
 /**
  * GET /api/mobile/home — one cheap bootstrap call the native app makes on

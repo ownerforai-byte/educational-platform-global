@@ -41,14 +41,17 @@ class ContentSyncWorker(
     override fun doWork(): Result = runBlocking {
         val api = deps.api()
         val db = deps.database()
+        val token = deps.sessionStore().getAccessToken() ?: return@runBlocking Result.failure()
         try {
             // 1. Validate the session; a 401/403 here must not loop sync forever.
-            val me = api.me()
+            val me = api.me("Bearer $token")
+            if (deps.sessionStore().getAccessToken() != token) return@runBlocking Result.failure()
             if (me.code() == 401 || me.code() == 403) {
                 deps.sessionStore().clear()
                 db.cache().clearAll()
                 return@runBlocking Result.failure()
             }
+            if (!me.isSuccessful) return@runBlocking retryOrFail()
             // 2. Refresh the offline snapshot. Phase 5 extends this with the real
             //    syllabus/note payload list; today it stores the session snapshot.
             val snapshot = me.body()?.let { user -> user.toString() } ?: "{}"

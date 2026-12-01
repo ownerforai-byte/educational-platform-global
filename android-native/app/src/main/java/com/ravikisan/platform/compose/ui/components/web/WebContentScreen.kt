@@ -12,6 +12,10 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -40,10 +44,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import com.ravikisan.platform.compose.ui.theme.RnMotion
 
 private const val WEB_ORIGIN = "https://harindrasah.com.np"
 
@@ -168,39 +174,50 @@ fun WebContentScreen(
                 onNavigatePath = onNavigatePath,
             )
 
-            if (isLoading) {
+            AnimatedVisibility(
+                visible = isLoading,
+                enter = fadeIn(tween(RnMotion.FAST_MS, easing = RnMotion.EnterEasing)),
+                exit = fadeOut(tween(RnMotion.FAST_MS, easing = RnMotion.ExitEasing)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .align(Alignment.TopCenter),
+            ) {
                 LinearProgressIndicator(
                     progress = { (progress.coerceIn(5, 100)) / 100f },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .align(Alignment.TopCenter),
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
 
-            errorMessage?.let { msg ->
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(24.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(
-                        text = "Couldn't load $title",
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Text(
-                        text = msg,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Button(
-                        onClick = {
-                            errorMessage = null
-                            webViewRef?.loadUrl(fullUrl)
-                        },
+            AnimatedVisibility(
+                visible = errorMessage != null,
+                enter = fadeIn(tween(RnMotion.BASE_MS, easing = RnMotion.EnterEasing)),
+                exit = fadeOut(tween(RnMotion.FAST_MS, easing = RnMotion.ExitEasing)),
+            ) {
+                errorMessage?.let { msg ->
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(24.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+                        horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        Text("Retry")
+                        Text(
+                            text = "Couldn't load $title",
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        Text(
+                            text = msg,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Button(
+                            onClick = {
+                                errorMessage = null
+                                webViewRef?.loadUrl(fullUrl)
+                            },
+                        ) {
+                            Text("Retry")
+                        }
                     }
                 }
             }
@@ -221,10 +238,12 @@ private fun WebsiteWebView(
     onNavigatePath: ((String) -> Boolean)?,
 ) {
     val context = LocalContext.current
+    val surfaceBgColor = MaterialTheme.colorScheme.background.toArgb()
     AndroidView(
         modifier = Modifier.fillMaxSize(),
         factory = { ctx ->
             WebView(ctx).apply {
+                setBackgroundColor(surfaceBgColor)
                 CookieManager.getInstance().setAcceptCookie(true)
                 CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                 settings.apply {

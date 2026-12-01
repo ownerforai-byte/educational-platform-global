@@ -1,0 +1,326 @@
+{
+  "metadata": {
+    "title": "Educational Platform — Dependency Map",
+    "created": "2025-01-23",
+    "phase": "PHASE 1 — Project Audit",
+    "description": "Complete dependency relationships across frontend, backend, Android, and content systems."
+  },
+  "critical_dependencies": {
+    "frontend": {
+      "runtime": {
+        "next": "^16.4.5",
+        "react": "^19.2.8",
+        "react-dom": "^19.2.8",
+        "typescript": "^5.9.3",
+        "tailwindcss": "^4.3.4",
+        "supabase": "^2.45.4",
+        "firebase": "^11.10.0",
+        "katex": "^0.19.1",
+        "three": "^0.187.0",
+        "@react-three/fiber": "^9.7.0",
+        "@react-three/drei": "^10.7.8",
+        "zod": "^4.6.7",
+        "unified": "^11.0.5",
+        "remark-parse": "^11.0.0",
+        "rehype-stringify": "^10.0.1",
+        "rehype-katex": "^7.0.1",
+        "rehype-sanitize": "^6.0.0",
+        "highlight.js": "^11.10.0"
+      },
+      "devDependencies": {
+        "@testing-library/react": "^16.3.3",
+        "vitest": "^latest",
+        "@playwright/test": "^1.64.1",
+        "eslint": "^10.0.0"
+      },
+      "notes": "Frontend depends on Supabase for auth and PostgreSQL; Firebase for OAuth; KaTeX for formulas; Three.js for 3D labs"
+    },
+    "backend": {
+      "runtime": {
+        "express": "^5.0.0",
+        "supabase": "PostgreSQL client",
+        "zod": "^4.6.7",
+        "typescript": "^5.9.3",
+        "cors": "dependency of Express",
+        "compression": "gzip middleware"
+      },
+      "services": {
+        "agnes": "Primary AI provider (API key required)",
+        "llm_fallbacks": "10 free-tier providers (LLM7, OVHcloud, OpenRouter, etc.)",
+        "firebase": "OAuth, Cloud Functions hosting, FCM",
+        "supabase_pg": "User state, migrations, auth tokens"
+      },
+      "notes": "Backend is Express + Supabase; deployed to Firebase Cloud Functions"
+    },
+    "android": {
+      "kotlin_stdlib": "kotlin-stdlib",
+      "jetpack_compose": "androidx.compose.ui:ui",
+      "jetpack_navigation": "androidx.navigation:navigation-compose",
+      "hilt": "com.google.dagger:hilt-android",
+      "retrofit": "HTTP client",
+      "okhttp": "HTTP interceptors",
+      "room": "Local database",
+      "firebase": "Firebase Auth, Firestore, FCM",
+      "coroutines": "kotlinx-coroutines",
+      "notes": "Android is Kotlin + Compose; connects to same backend via /api/mobile endpoints"
+    },
+    "shared_packages": {
+      "@rn/shared": {
+        "exports": "api/, types/, utils/",
+        "consumers": ["frontend", "backend"],
+        "contains": "Zod schemas, TypeScript types, shared constants"
+      }
+    }
+  },
+  "data_flow_dependencies": {
+    "authentication_flow": [
+      "OAuth Provider (Google/GitHub/etc.)",
+      " ↓ Firebase Authentication",
+      " ↓ Firebase generates JWT",
+      " ↓ Backend verifies JWT (middleware/auth.ts)",
+      " ↓ User role injected into request",
+      " ↓ Access control applied"
+    ],
+    "ai_chat_flow": [
+      "Frontend/Android user query",
+      " ↓ POST /api/ai/chat (requires auth + AI Spark)",
+      " ↓ backend/src/ai/service.ts (orchestration)",
+      " ↓ Try Agnes (primary)",
+      " ↓ Fallback to free-tier LLM if Agnes fails",
+      " ↓ backend/src/ai/curriculum-corpus.ts (fetch context)",
+      " ↓ backend/src/ai/prompts.ts (master prompt)",
+      " ↓ Generate answer with citations",
+      " ↓ backend/src/ai/truncation.ts (depth regulation)",
+      " ↓ Return JSON or SSE stream",
+      " ↓ Frontend/Android renders response"
+    ],
+    "content_distribution": [
+      "content/notes/concepts/{class}/{subject}/{unit}/*.json",
+      " ↓ npm run content:build (triggers build script)",
+      " ↓ frontend/public/data/ (built JSON files)",
+      " ↓ Vercel CDN caches with Cache-Control headers",
+      " ↓ Frontend loads JSON on demand",
+      " ↓ Android can download incremental packs"
+    ],
+    "user_state_sync": [
+      "Frontend/Android user action (note save, goal set, etc.)",
+      " ↓ frontend/lib/state/user-state.ts (queue locally)",
+      " ↓ POST /api/user/state/{namespace} (when online)",
+      " ↓ backend/src/api/user/state.controller.ts",
+      " ↓ Supabase PostgreSQL (account-backed storage)",
+      " ↓ Other device pulls latest state",
+      " ↓ Conflict policy: mergeById (newest edit wins)"
+    ]
+  },
+  "import_chains": {
+    "critical_frontend_chains": [
+      {
+        "name": "Syllabus-driven navigation",
+        "chain": [
+          "frontend/app/(app)/layout.tsx",
+          " → frontend/lib/navigation.ts (NAV_SECTIONS)",
+          " → frontend/lib/syllabus.ts (class/subject/unit/topic)",
+          " → frontend/lib/core/access-level.ts (tier gates)"
+        ],
+        "risk": "HIGH — breaking syllabus breaks all navigation"
+      },
+      {
+        "name": "Home rail rendering",
+        "chain": [
+          "frontend/app/(app)/home/page.tsx",
+          " → frontend/lib/home-rails-corpus.ts",
+          " → content/visuals/rails/*.rail.json",
+          " → frontend/lib/rail-motion.ts (animation)"
+        ],
+        "risk": "MEDIUM — rail data must be valid JSON"
+      },
+      {
+        "name": "Topic display pipeline",
+        "chain": [
+          "frontend/app/(app)/chapters/[unit]/topics/[topicSlug]/page.tsx",
+          " → frontend/lib/note-routes.ts (routing logic)",
+          " → frontend/components/content/topic-vertical-notes.tsx",
+          " → frontend/features/docs/doc-view.tsx (viewer)",
+          " → frontend/features/docs/academic-doc-layout.tsx (KaTeX)"
+        ],
+        "risk": "HIGH — affects all 696 topic pages"
+      },
+      {
+        "name": "AI chat integration",
+        "chain": [
+          "frontend/features/ai/components/chat-interface.tsx",
+          " → frontend/lib/api/ai.ts (/api/ai/chat)",
+          " → backend/src/api/ai.ts (endpoint)",
+          " → backend/src/ai/service.ts (orchestration)",
+          " → backend/src/ai/curriculum-corpus.ts (context)"
+        ],
+        "risk": "HIGH — changes affect all AI responses"
+      }
+    ],
+    "critical_backend_chains": [
+      {
+        "name": "Authentication middleware",
+        "chain": [
+          "backend/src/app.ts (mounts middleware)",
+          " → backend/src/middleware/auth.ts (session verify)",
+          " → backend/src/middleware/creditCheck.ts (gating)",
+          " → backend/src/middleware/aiSparkGate.ts (AI limits)"
+        ],
+        "risk": "CRITICAL — breaking auth breaks all endpoints"
+      },
+      {
+        "name": "AI provider fallback chain",
+        "chain": [
+          "backend/src/api/ai.ts (POST /api/ai/chat)",
+          " → backend/src/ai/service.ts (orchestration)",
+          " → Agnes (primary)",
+          " → LLM7 (fallback 1)",
+          " → OVHcloud (fallback 2)",
+          " → ... 8 more fallbacks"
+        ],
+        "risk": "MEDIUM — if all providers fail, chat breaks; monitored via /api/ai/status"
+      }
+    ]
+  },
+  "android_specific_chains": [
+    {
+      "name": "Authentication (Kotlin)",
+      "components": [
+        "MainActivity.kt → Firebase Auth",
+        "data/auth/AuthRepository.kt → backend /api/auth/session",
+        "Session stored locally + synced to backend"
+      ],
+      "risk": "HIGH — session loss = app unusable"
+    },
+    {
+      "name": "WebView integration (future)",
+      "components": [
+        "MainActivity Compose → WebView wrapper",
+        "JavaScript bridge (Kotlin ↔ JS)",
+        "Allowlist trusted origins",
+        "API calls proxied through native client"
+      ],
+      "risk": "MEDIUM — untested; needs security audit"
+    },
+    {
+      "name": "Offline sync",
+      "components": [
+        "data/sync/SyncManager.kt",
+        "data/db/LocalDatabase (Room)",
+        "When online, flush queue to /api/user/state"
+      ],
+      "risk": "MEDIUM — conflict resolution needed"
+    }
+  ],
+  "external_service_dependencies": {
+    "authentication": {
+      "firebase": {
+        "purpose": "OAuth, session tokens",
+        "impact": "If down: users cannot login",
+        "fallback": "None — critical"
+      },
+      "supabase": {
+        "purpose": "PostgreSQL, RLS policies",
+        "impact": "If down: user data inaccessible",
+        "fallback": "None — critical"
+      }
+    },
+    "ai_services": {
+      "agnes": {
+        "purpose": "Primary AI tutor",
+        "impact": "If down: fallback to free-tier LLMs",
+        "fallback": "Yes (10 providers)"
+      },
+      "llm7": {
+        "purpose": "Free-tier fallback 1",
+        "impact": "Incremental degradation",
+        "fallback": "Yes (9 more fallbacks)"
+      }
+    },
+    "cdn_and_storage": {
+      "vercel": {
+        "purpose": "Frontend deployment, CDN",
+        "impact": "If down: website unreachable",
+        "fallback": "None — critical"
+      },
+      "firebase_cloud_functions": {
+        "purpose": "Backend deployment",
+        "impact": "If down: API unreachable",
+        "fallback": "None — critical"
+      },
+      "cloudflare_r2": {
+        "purpose": "File upload overflow storage",
+        "impact": "If down: large uploads fail (graceful fallback to Supabase)",
+        "fallback": "Yes (Supabase storage)"
+      }
+    }
+  },
+  "migration_impact_analysis": {
+    "low_risk_migrations": [
+      "Adding new Kotlin screens to Android (pure additive)",
+      "Adding new backend endpoints for mobile-specific features",
+      "Duplicating web components into Android WebView (copy, not modify)",
+      "Adding new content files to content/notes/concepts/"
+    ],
+    "medium_risk_migrations": [
+      "Extending /api/mobile endpoints (must maintain backward compatibility)",
+      "Adding new tier access levels (requires careful testing of gates)",
+      "Changing content distribution strategy (must handle existing clients)",
+      "Adding new Compose screens (must not break existing navigation)"
+    ],
+    "high_risk_migrations": [
+      "Modifying backend/src/middleware/auth.ts (affects all requests)",
+      "Changing frontend/lib/syllabus.ts structure (breaks all routing)",
+      "Modifying backend/src/ai/prompts.ts (affects AI quality)",
+      "Changing Supabase schema (requires migrations, can cause data loss)",
+      "Breaking /api/ai/chat contract (old clients will fail)"
+    ],
+    "critical_risk_migrations": [
+      "Deleting existing routes from frontend/app/",
+      "Removing middleware from backend/src/app.ts",
+      "Modifying Firebase Cloud Functions entry point",
+      "Changing content file format (all 65,000 resources break)"
+    ]
+  },
+  "dependency_break_points": {
+    "if_frontend_changes": {
+      "impact_on_android": "High — both apps share backend; frontend URL changes break Android deep links",
+      "mitigation": "Maintain URL stability; test deep links before deploy"
+    },
+    "if_backend_changes": {
+      "impact_on_frontend": "High — API contracts must stay stable; version if breaking",
+      "impact_on_android": "High — mobile app connects to same API; new endpoints must be additive",
+      "mitigation": "Extend APIs, never break them; feature-flag new endpoints"
+    },
+    "if_android_changes": {
+      "impact_on_frontend": "Low — isolated Kotlin app; no cross-platform code",
+      "impact_on_backend": "Low if additive; high if requiring API changes",
+      "mitigation": "WebView integration testing required"
+    },
+    "if_content_changes": {
+      "impact_on_frontend": "Medium — built JSON in frontend/public/data/ must be regenerated",
+      "impact_on_android": "Medium — mobile app must handle missing/new topics gracefully",
+      "mitigation": "Run npm run content:build after content edits; version API responses"
+    }
+  },
+  "circular_dependency_check": {
+    "frontend_circular_dependencies": "None detected",
+    "backend_circular_dependencies": "None detected",
+    "android_circular_dependencies": "None detected",
+    "frontend_to_backend": "Frontend depends on backend; backend does NOT depend on frontend (correct)",
+    "shared_package_usage": "@rn/shared consumed by both frontend and backend (correct)",
+    "content_to_code": "Code depends on content (data payload); content does NOT depend on code (correct)"
+  },
+  "recommendations": [
+    "✅ All critical dependencies are justified and necessary",
+    "✅ No circular dependencies detected",
+    "✅ Frontend and backend are properly separated",
+    "✅ Android is isolated (can be developed in parallel)",
+    "⚠️ WARNING: If any critical external service goes down (Firebase, Supabase, Vercel), entire platform is affected",
+    "⚠️ WARNING: Changes to backend/src/middleware/auth.ts must be peer-reviewed (affects all requests)",
+    "⚠️ WARNING: Changes to frontend/lib/syllabus.ts must be peer-reviewed (affects all navigation)",
+    "✅ Recommendation: Implement feature flags for new backend features (smooth rollout to mobile)",
+    "✅ Recommendation: Version API responses for forward/backward compatibility",
+    "✅ Recommendation: Use @rn/shared for all cross-platform types (single source of truth)"
+  ]
+}

@@ -1,5 +1,8 @@
 package com.ravikisan.platform.compose.ui.components.shell
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -18,13 +21,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
+import com.ravikisan.platform.compose.ui.theme.RnMotion
 
 /**
  * Website `bottom-tab-bar.tsx`: five thumb destinations, 56dp tall, icon in a
@@ -56,11 +63,26 @@ fun AppBottomBar(
                 tabs.forEach { tab ->
                     val active = currentRoute == tab.route
                     val unlocked = access.rank >= tab.minTier.rank
-                    val tint = when {
+                    val targetTint = when {
                         active -> colors.primary
                         unlocked -> colors.onSurfaceVariant
                         else -> colors.onSurfaceVariant.copy(alpha = 0.4f)
                     }
+                    val tint by animateColorAsState(
+                        targetValue = targetTint,
+                        animationSpec = tween(RnMotion.FAST_MS, easing = RnMotion.EnterEasing),
+                        label = "tabTint",
+                    )
+                    val pillColor by animateColorAsState(
+                        targetValue = if (active) colors.primary.copy(alpha = 0.12f) else Color.Transparent,
+                        animationSpec = tween(RnMotion.FAST_MS, easing = RnMotion.EnterEasing),
+                        label = "tabPillColor",
+                    )
+                    val iconScale by animateFloatAsState(
+                        targetValue = if (active) 1.08f else 1f,
+                        animationSpec = tween(RnMotion.FAST_MS, easing = RnMotion.EnterEasing),
+                        label = "tabIconScale",
+                    )
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
@@ -74,16 +96,19 @@ fun AppBottomBar(
                             modifier = Modifier
                                 .size(width = 48.dp, height = 28.dp)
                                 .clip(CircleShape)
-                                .background(
-                                    if (active) colors.primary.copy(alpha = 0.1f) else androidx.compose.ui.graphics.Color.Transparent,
-                                ),
+                                .background(pillColor),
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
                                 imageVector = tab.icon,
                                 contentDescription = tab.label,
                                 tint = tint,
-                                modifier = Modifier.size(18.dp),
+                                modifier = Modifier
+                                    .size(18.dp)
+                                    .graphicsLayer {
+                                        scaleX = iconScale
+                                        scaleY = iconScale
+                                    },
                             )
                         }
                         Text(

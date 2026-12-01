@@ -28,10 +28,10 @@ fun SearchEngine.asSource(): SearchIndexSource = StaticSearchIndexSource(entries
 
 /**
  * REAL source (session 3): builds search entries from the REAL curriculum —
- * the syllabus tree served by `GET /api/mobile/syllabus` plus each subject's
- * units from `GET /api/mobile/units?subject=<slug>` — offline-tolerant
- * through the Room cache. Unit ids use the same `<subjectSlug>:<unitSlug>`
- * route string the study screens navigate with.
+ * the syllabus tree served by `GET /api/mobile/syllabus` plus each class-scoped
+ * subject's units from `GET /api/mobile/units?subject=<slug>&class=<classSlug>` —
+ * offline-tolerant through the Room cache. Unit ids use the same
+ * `<classSlug>:<subjectSlug>:<unitSlug>` route string the study screens navigate with.
  */
 class SyllabusSearchIndexSource(
     private val repository: SyllabusRepository,
@@ -47,7 +47,7 @@ class SyllabusSearchIndexSource(
         return buildList {
             for (klass in classes) {
                 for (subject in klass.subjects) {
-                    val units = when (val unitsResult = repository.loadUnits(subject.slug)) {
+                    val units = when (val unitsResult = repository.loadUnits(subject.slug, klass.slug)) {
                         is SyllabusRepository.Result.Fresh ->
                             (unitsResult.payload as? SyllabusRepository.Payload.Units)?.units
                         is SyllabusRepository.Result.Cached ->
@@ -58,7 +58,7 @@ class SyllabusSearchIndexSource(
                         add(
                             SearchEntry(
                                 kind = ResultKind.UNIT,
-                                unitId = "${subject.slug}:${unit.slug}",
+                                unitId = "${klass.slug}:${subject.slug}:${unit.slug}",
                                 className = klass.name,
                                 subjectName = subject.name,
                                 unitTitle = unit.title,
