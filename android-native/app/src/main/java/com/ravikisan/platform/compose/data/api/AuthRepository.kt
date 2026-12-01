@@ -24,7 +24,16 @@ class AuthRepository(
     }
 
     suspend fun login(email: String, password: String): Result = runCatching {
-        val response = api.login(LoginRequest(email.trim(), password))
+        val response = api.login(LoginRequest(email = email.trim(), password = password))
+        handleAuthResponse(response)
+    }.getOrElse { Result.Failure(HttpException.truncate(it.message ?: "Network error")) }
+
+    /**
+     * Google Sign-In: POSTs the Firebase idToken to /api/auth/login.
+     * The backend validates the token and returns the same AuthResponse.
+     */
+    suspend fun googleLogin(idToken: String): Result = runCatching {
+        val response = api.login(LoginRequest(idToken = idToken))
         handleAuthResponse(response)
     }.getOrElse { Result.Failure(HttpException.truncate(it.message ?: "Network error")) }
 

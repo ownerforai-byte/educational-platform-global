@@ -24,7 +24,11 @@ data class UserDto(
 )
 
 @Serializable
-data class LoginRequest(val email: String, val password: String)
+data class LoginRequest(
+    val email: String? = null,
+    val password: String? = null,
+    val idToken: String? = null,
+)
 
 @Serializable
 data class SignupRequest(

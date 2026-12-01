@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    
+    <!-- White background circle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M22.56,12.25c0,-0.78 -0.07,-1.53 -0.2,-2.25H12v4.26h5.92c-0.26,1.38 -1.08,2.56 -2.28,3.35v2.78h3.68c2.15,-1.98 3.38,-4.9 3.38,-8.14z"/>
+    
+    <!-- Google Blue (right portion of G) -->
+    <path
+        android:fillColor="#4285F4"
+        android:pathData="M12,23c2.97,0 5.46,-0.98 7.28,-2.66l-3.68,-2.78c-1.02,0.68 -2.32,1.08 -3.6,1.08 -2.77,0 -5.12,-1.87 -5.96,-4.39H2.26v2.87C4.08,20.86 7.78,23 12,23z"/>
+    
+    <!-- Google Green (bottom portion of G) -->
+    <path
+        android:fillColor="#34A853"
+        android:pathData="M6.04,14.25c-0.22,-0.68 -0.35,-1.39 -0.35,-2.13s0.13,-1.45 0.35,-2.13V7.12H2.26C1.47,8.68 1,10.3 1,12.12s0.47,3.44 1.26,5l2.22,-1.72 1.56,-1.15z"/>
+    
+    <!-- Google Yellow (left portion of G) -->
+    <path
+        android:fillColor="#FBBC05"
+        android:pathData="M12,5.38c1.57,0 2.98,0.54 4.08,1.6l3.06,-3.06C17.45,2.09 14.97,1 12,1 7.78,1 4.08,3.14 2.26,6.62l3.78,2.93c0.84,-2.52 3.19,-4.39 5.96,-4.39z"/>
+    
+    <!-- Google Red (top portion of G) - same as yellow for simplicity -->
+    <path
+        android:fillColor="#EA4335"
+        android:pathData="M12,5.38c1.57,0 2.98,0.54 4.08,1.6l3.06,-3.06C17.45,2.09 14.97,1 12,1 7.78,1 4.08,3.14 2.26,6.62l3.78,2.93c0.84,-2.52 3.19,-4.39 5.96,-4.39z"/>
+</vector>

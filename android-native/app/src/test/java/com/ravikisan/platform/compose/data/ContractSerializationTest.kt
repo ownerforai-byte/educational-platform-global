@@ -27,6 +27,12 @@ class ContractSerializationTest {
     }
 
     @Test
+    fun `login request with idToken serializes for Google Sign-In`() {
+        val body = json.encodeToString(LoginRequest(idToken = "firebase-id-token-123"))
+        assertEquals("""{"idToken":"firebase-id-token-123"}""", body)
+    }
+
+    @Test
     fun `signup request serializes to backend shape`() {
         val body = json.encodeToString(SignupRequest(fullName = "Ravi Kisan", email = "a@b.c", password = "secret12"))
         assertEquals("""{"fullName":"Ravi Kisan","email":"a@b.c","password":"secret12"}""", body)

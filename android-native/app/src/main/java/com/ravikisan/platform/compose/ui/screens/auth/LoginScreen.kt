@@ -1,5 +1,7 @@
 package com.ravikisan.platform.compose.ui.screens.auth
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -20,6 +22,7 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -28,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,7 +45,18 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ravikisan.platform.compose.data.auth.GoogleSignInManager
+import com.ravikisan.platform.compose.data.auth.GoogleSignInResult
+import com.ravikisan.platform.compose.ui.components.auth.GoogleSignInButton
 import com.ravikisan.platform.compose.ui.theme.RnAccent
+
+/**
+ * CompositionLocal for providing [GoogleSignInManager] through the compose tree.
+ * Must be provided at the activity level via [LocalGoogleSignInManagerProvider].
+ */
+val LocalGoogleSignInManager = compositionLocalOf<GoogleSignInManager> {
+    error("GoogleSignInManager not provided. Wrap your auth screens with LocalGoogleSignInManagerProvider.")
+}
 
 /**
  * Login screen (email + password). Backed by [AuthViewModel] → `POST /api/auth/login`.
@@ -58,11 +73,32 @@ fun LoginScreen(
     onSignup: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: AuthViewModel = hiltViewModel(),
+    googleSignInManager: GoogleSignInManager = LocalGoogleSignInManager.current,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }
+    var googleSignInError by remember { mutableStateOf<String?>(null) }
+
+    // Check if Google Play Services are available for Google Sign-In
+    val isGoogleSignInAvailable = remember { googleSignInManager.isGooglePlayServicesAvailable() }
+
+    // Launcher for Google Sign-In result
+    val googleSignInLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val signInResult = googleSignInManager.handleSignInResult(result.data)
+        when (signInResult) {
+            is GoogleSignInResult.Success -> {
+                googleSignInError = null
+                viewModel.googleSignIn(signInResult.idToken)
+            }
+            is GoogleSignInResult.Error -> {
+                googleSignInError = signInResult.message
+            }
+        }
+    }
 
     LaunchedEffect(state.signedInUser) {
         if (state.signedInUser != null) {
@@ -139,6 +175,33 @@ fun LoginScreen(
         Spacer(Modifier.height(8.dp))
         TextButton(onClick = onSignup, modifier = Modifier.fillMaxWidth()) {
             Text("No account? Create one")
+        }
+
+        // Google Sign-In section (only if Play Services available)
+        if (isGoogleSignInAvailable) {
+            Spacer(Modifier.height(16.dp))
+            HorizontalDivider(
+                modifier = Modifier.fillMaxWidth(),
+                color = MaterialTheme.colorScheme.outlineVariant,
+            )
+            Spacer(Modifier.height(16.dp))
+
+            GoogleSignInButton(
+                onClick = { googleSignInLauncher.launch(googleSignInManager.getSignInIntent()) },
+                enabled = !state.loading,
+                loading = state.loading,
+                modifier = Modifier.fillMaxWidth(),
+            )
+
+            // Show Google Sign-In error if any
+            googleSignInError?.let { error ->
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = error,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
         }
 
         Spacer(Modifier.height(16.dp))

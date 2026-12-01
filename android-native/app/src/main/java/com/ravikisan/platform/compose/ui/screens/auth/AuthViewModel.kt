@@ -31,6 +31,10 @@ class AuthViewModel @Inject constructor(
         repository.login(email, password)
     }
 
+    fun googleSignIn(idToken: String) = submit {
+        repository.googleLogin(idToken)
+    }
+
     fun signup(fullName: String, email: String, password: String) = submit {
         repository.signup(fullName, email, password)
     }

@@ -93,8 +93,8 @@ fun AppHeader(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .padding(horizontal = 16.dp, vertical = 6.dp),
+                    .heightIn(min = 52.dp)
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 BrandMark(onClick = onOpenHome)
@@ -268,7 +268,7 @@ private fun SearchEntry(onClick: () -> Unit) {
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .padding(bottom = 6.dp)
-            .heightIn(min = 40.dp)
+            .heightIn(min = 44.dp)
             .clip(RnShapes.lg)
             .background(colors.surfaceVariant.copy(alpha = 0.5f))
             .border(1.dp, colors.outline.copy(alpha = 0.7f), RnShapes.lg)

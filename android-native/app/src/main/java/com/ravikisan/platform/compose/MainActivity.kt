@@ -7,11 +7,15 @@ import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.CompositionLocalProvider
+import com.ravikisan.platform.compose.data.auth.GoogleSignInManager
 import com.ravikisan.platform.compose.navigation.PendingRoute
 import com.ravikisan.platform.compose.navigation.RnNavHost
 import com.ravikisan.platform.compose.navigation.Routes
+import com.ravikisan.platform.compose.ui.screens.auth.LocalGoogleSignInManager
 import com.ravikisan.platform.compose.ui.theme.RnTheme
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 /**
  * Single-activity Compose host (plan §2.1). Owns the back stack, deep links and
@@ -34,6 +38,9 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
+    @Inject
+    lateinit var googleSignInManager: GoogleSignInManager
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         try {
@@ -49,8 +56,10 @@ class MainActivity : ComponentActivity() {
             enableEdgeToEdge()
             handleIntent(intent)
             setContent {
-                RnTheme {
-                    RnNavHost()
+                CompositionLocalProvider(LocalGoogleSignInManager provides googleSignInManager) {
+                    RnTheme {
+                        RnNavHost()
+                    }
                 }
             }
         } catch (e: Exception) {
