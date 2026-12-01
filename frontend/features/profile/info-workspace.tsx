@@ -116,12 +116,10 @@ export function InfoLinkGrid({
   title,
   lede,
   links,
-  columns = 2,
 }: {
   title: string;
   lede: string;
   links: InfoLink[];
-  columns?: 2 | 3;
 }) {
   return (
     <section>
@@ -130,10 +128,10 @@ export function InfoLinkGrid({
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{lede}</p>
       </header>
       <ul
-        className={cn(
-          "grid gap-px overflow-hidden rounded-lg border border-border bg-border",
-          columns === 3 ? "md:grid-cols-2 xl:grid-cols-3" : "md:grid-cols-2",
-        )}
+        // Single column: rows stack one over another, and the hairline
+        // boundary never shows an empty corner cell (the old 2/3-column
+        // grid left a border-coloured block whenever the link count was odd).
+        className="grid gap-px overflow-hidden rounded-lg border border-border bg-border"
       >
         {links.map((item) => {
           const Icon = item.icon;

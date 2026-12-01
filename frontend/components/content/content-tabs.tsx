@@ -408,7 +408,7 @@ function DocumentsAndPdfs({
             No chapter-specific documents yet. General and full-syllabus references are in the PDF Library.
           </p>
         ) : (
-          <ul className="grid gap-2 sm:grid-cols-2">
+          <ul className="grid gap-2">
             {docs.map((doc) => (
               <li
                 key={doc.id}

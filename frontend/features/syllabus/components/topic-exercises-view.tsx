@@ -95,7 +95,7 @@ export async function TopicExercisesView({
                   : "Every exercise type has its own page. Choose one below."}
             </p>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3">
             {exerciseTypes.map((type) => (
               <Link
                 key={type.id}

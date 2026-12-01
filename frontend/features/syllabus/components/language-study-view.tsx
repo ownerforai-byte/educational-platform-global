@@ -60,7 +60,7 @@ export function LanguageStudyView({
             <BookOpenText className="h-5 w-5 text-primary" />
             {nepali ? "सरल भाषामा शब्द र अर्थ" : "Words and terms in simple language"}
           </h2>
-          <dl className="mt-5 grid gap-3 md:grid-cols-2">
+          <dl className="mt-5 grid gap-3">
             {study.dictionary.map((item) => (
               <div key={item.term} className="rounded-2xl border border-border/60 bg-muted/20 p-4">
                 <dt className="font-bold text-foreground">{item.term}</dt>

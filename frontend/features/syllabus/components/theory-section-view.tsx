@@ -66,7 +66,7 @@ export async function TheorySectionView({
             description="Hand-written theory notes for this subject will appear here once published."
           />
         ) : (
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid gap-5">
             {bank.theory.map((block, idx) => (
               <Card
                 key={block.title}

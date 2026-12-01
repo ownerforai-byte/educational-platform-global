@@ -115,7 +115,7 @@ export function ChaptersIndexView({
       {/* Unit Cards Grid */}
       <div>
         <h2 className="text-lg font-semibold tracking-tight mb-4">Browse Units</h2>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4">
           {units.map((unit, idx) => (
             <Link
               key={unit.id}

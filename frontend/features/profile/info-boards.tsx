@@ -31,7 +31,6 @@ export function InfoOverviewBoard() {
           ...PEOPLE_LINKS.slice(0, 2),
           ...ACCOUNT_LINKS.slice(0, 2),
         ]}
-        columns={2}
       />
     </div>
   );
@@ -99,7 +98,6 @@ export function InfoPeopleBoard() {
       title="People"
       lede="Community, study spaces and other students."
       links={PEOPLE_LINKS}
-      columns={3}
     />
   );
 }
