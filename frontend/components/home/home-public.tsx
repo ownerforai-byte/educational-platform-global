@@ -23,6 +23,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { VisitorHomeChat } from "@/components/home/visitor-home-chat";
+import { TierCards } from "@/components/plans/tier-cards";
 import { LEGAL_LINKS } from "@/lib/core/legal-links";
 import {
   NAV_SECTIONS,
@@ -343,6 +344,10 @@ function PublicFooter() {
               <Link href="/signup" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground transition hover:bg-primary/90">
                 Create account <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
+              <Link href="/login" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-bold text-foreground transition hover:border-primary hover:text-primary">
+                <LogIn className="h-4 w-4" aria-hidden="true" />
+                Sign in
+              </Link>
             </div>
           </div>
           <nav aria-label="Public site directory" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
@@ -549,13 +554,27 @@ export function HomePublic() {
 
         {/* View Plan Section (below Create Account) */}
         <section aria-labelledby="view-plan-cta" className="border-b border-border/70 bg-muted/20">
-          <div className="mx-auto max-w-4xl px-4 py-12 text-center sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 lg:px-8">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary">Step 2 · Study Access</p>
-            <h2 id="view-plan-cta" className="prose-fluid-h3 mt-2">Compare study access options</h2>
-            <p className="prose-fluid-small mx-auto mt-2 max-w-lg text-muted-foreground">
-              See what is included across Member, Plus, and Pro study plans for NEB Class 11 &amp; 12.
-            </p>
-            <div className="mt-5">
+            <h2 id="view-plan-cta" className="prose-fluid-h2 mt-2">Compare study access options</h2>
+            <div className="mx-auto mt-4 max-w-2xl space-y-4 text-left">
+              <p className="prose-fluid-body text-muted-foreground">
+                Each plan opens a different set of study sections. Guest is free to explore, Member opens the
+                community, and Plus and Pro unlock the full study library — notes, labs, past questions, and Veer AI
+                guidance. Choose the one that fits how you study.
+              </p>
+              <p className="prose-fluid-body text-muted-foreground">
+                Create your account and sign in to open your study home. Questions about plans? Email{" "}
+                <a className="font-semibold text-primary hover:underline" href="mailto:sahrocky81@gmail.com">
+                  sahrocky81@gmail.com
+                </a>{" "}
+                and we will answer personally.
+              </p>
+            </div>
+            <div className="mt-10">
+              <TierCards stacked />
+            </div>
+            <div className="mt-8">
               <Link href="/plans" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary bg-background px-6 text-sm font-bold text-primary transition hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 View Plan <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
