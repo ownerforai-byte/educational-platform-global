@@ -73,7 +73,7 @@ export function NotesViewer({ title, content }: { title: string; content: string
               </nav>
             )}
 
-            <div className="prose prose-sm dark:prose-invert max-w-none">
+            <div className="prose prose-sm dark:prose-invert max-w-none prose-blockquote:max-w-full prose-table:max-w-full prose-pre:max-w-full prose-ul:max-w-full prose-ol:max-w-full prose-img:max-w-full overflow-x-hidden">
               <MathMarkdown content={content} />
             </div>
 

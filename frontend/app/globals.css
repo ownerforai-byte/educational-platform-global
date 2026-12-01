@@ -2882,3 +2882,64 @@ pre {
     }
   }
 }
+
+/* --- A4 PAPER CONTAINMENT (Notes Viewer) ------------------------ */
+[data-a4-paper] {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+[data-a4-paper] .prose {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Ensure all content elements stay within A4 boundary */
+[data-a4-paper] .prose blockquote,
+[data-a4-paper] .prose table,
+[data-a4-paper] .prose pre,
+[data-a4-paper] .prose ul,
+[data-a4-paper] .prose ol,
+[data-a4-paper] .prose img,
+[data-a4-paper] .prose code,
+[data-a4-paper] .prose figure {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* SVG diagrams stay within boundary */
+[data-a4-paper] svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Tables responsive in A4 */
+[data-a4-paper] table {
+  width: 100%;
+  table-layout: auto;
+}
+
+/* Code blocks with proper wrapping */
+[data-a4-paper] pre {
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Print optimization */
+@media print {
+  [data-a4-paper] {
+    overflow: visible;
+    page-break-inside: avoid;
+  }
+  [data-a4-paper] .prose {
+    overflow: visible;
+  }
+  [data-a4-paper] .prose > * {
+    page-break-inside: avoid;
+  }
+}
