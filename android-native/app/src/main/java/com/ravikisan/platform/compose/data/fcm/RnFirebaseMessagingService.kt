@@ -1,4 +1,4 @@
-package com.ravikisan.platform.compose.data.fcm
+﻿package com.ravikisan.platform.compose.data.fcm
 
 import android.app.PendingIntent
 import android.content.Intent
@@ -13,10 +13,16 @@ import com.ravikisan.platform.compose.RnApp
 
 /**
  * Native FCM entry point. Handles incoming push notifications from Cloud Functions
- * (`sendChatPushNotification`, etc.) and shows system-tray notifications.
+ * and shows system-tray notifications with deep links to relevant screens.
  *
- * Channel IDs must match the values in the Cloud Function payloads and the channels
- * created in [RnApp.createNotificationChannels].
+ * Supported notification kinds:
+ * - chat_message: Opens specific chat room
+ * - quiz_result: Opens quiz results
+ * - new_note: Opens subject notes
+ * - streak_reminder: Opens home/streak section
+ * - achievement: Opens achievements screen
+ * - social: Opens community/social
+ * - announcement: General announcements
  */
 class RnFirebaseMessagingService : FirebaseMessagingService() {
 
@@ -31,6 +37,12 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
 
         when (kind) {
             "chat_message" -> showChatNotification(message, data)
+            "quiz_result" -> showQuizResultNotification(message, data)
+            "new_note" -> showNewNoteNotification(message, data)
+            "streak_reminder" -> showStreakReminderNotification(message, data)
+            "achievement" -> showAchievementNotification(message, data)
+            "social" -> showSocialNotification(message, data)
+            "announcement" -> showAnnouncementNotification(message, data)
             else -> showGenericNotification(message)
         }
     }
@@ -48,28 +60,160 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
             putExtra("roomId", roomId)
         }
 
-        val pendingFlags = PendingIntent.FLAG_UPDATE_CURRENT or
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0
-
-        val pendingIntent = PendingIntent.getActivity(
-            this, roomId.hashCode(), intent, pendingFlags,
+        showNotification(
+            id = roomId.hashCode(),
+            title = title,
+            body = body,
+            channelId = RnApp.CHANNEL_CHAT,
+            intent = intent,
+            category = NotificationCompat.CATEGORY_MESSAGE,
+            priority = NotificationCompat.PRIORITY_HIGH,
+            groupKey = "chat_messages",
         )
+    }
 
-        val notification = NotificationCompat.Builder(this, RnApp.CHANNEL_CHAT)
-            .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(title)
-            .setContentText(body)
-            .setAutoCancel(true)
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .setContentIntent(pendingIntent)
-            .setCategory(NotificationCompat.CATEGORY_MESSAGE)
-            .build()
+    // ── Quiz result notifications ──────────────────────────────────────
 
-        try {
-            NotificationManagerCompat.from(this).notify(roomId.hashCode(), notification)
-        } catch (_: SecurityException) {
-            // POST_NOTIFICATIONS not granted; silently drop.
+    private fun showQuizResultNotification(message: RemoteMessage, data: Map<String, String>) {
+        val title = message.notification?.title ?: data["title"] ?: "Quiz Result"
+        val body = message.notification?.body ?: data["message"] ?: "Your quiz has been graded!"
+        val quizId = data["quizId"]
+        val subject = data["subject"]
+
+        val intent = Intent(this, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            putExtra("navigateTo", "quiz_result")
+            putExtra("quizId", quizId)
+            putExtra("subject", subject)
         }
+
+        showNotification(
+            id = quizId?.hashCode() ?: message.messageId.hashCode(),
+            title = title,
+            body = body,
+            channelId = RnApp.CHANNEL_GENERAL,
+            intent = intent,
+            category = NotificationCompat.CATEGORY_STATUS,
+        )
+    }
+
+    // ── New note notifications ──────────────────────────────────────
+
+    private fun showNewNoteNotification(message: RemoteMessage, data: Map<String, String>) {
+        val title = message.notification?.title ?: "New Notes Available"
+        val body = message.notification?.body ?: data["message"] ?: "New study material has been added."
+        val subject = data["subject"]
+        val unit = data["unit"]
+
+        val intent = Intent(this, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            putExtra("navigateTo", "notes")
+            putExtra("subject", subject)
+            putExtra("unit", unit)
+        }
+
+        showNotification(
+            id = "_".hashCode(),
+            title = title,
+            body = body,
+            channelId = RnApp.CHANNEL_UPDATES,
+            intent = intent,
+            category = NotificationCompat.CATEGORY_RECOMMENDATION,
+        )
+    }
+
+    // ── Streak reminder notifications ──────────────────────────────────────
+
+    private fun showStreakReminderNotification(message: RemoteMessage, data: Map<String, String>) {
+        val title = message.notification?.title ?: "Keep Your Streak!"
+        val body = message.notification?.body ?: data["message"] ?: "Don't break your learning streak today!"
+
+        val intent = Intent(this, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            putExtra("navigateTo", "streaks")
+        }
+
+        showNotification(
+            id = "streak_reminder".hashCode(),
+            title = title,
+            body = body,
+            channelId = RnApp.CHANNEL_GENERAL,
+            intent = intent,
+            category = NotificationCompat.CATEGORY_REMINDER,
+            priority = NotificationCompat.PRIORITY_HIGH,
+        )
+    }
+
+    // ── Achievement notifications ──────────────────────────────────────
+
+    private fun showAchievementNotification(message: RemoteMessage, data: Map<String, String>) {
+        val title = message.notification?.title ?: "Achievement Unlocked!"
+        val body = message.notification?.body ?: data["message"] ?: "You've earned a new achievement!"
+        val achievementId = data["achievementId"]
+
+        val intent = Intent(this, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            putExtra("navigateTo", "achievements")
+            putExtra("achievementId", achievementId)
+        }
+
+        showNotification(
+            id = achievementId?.hashCode() ?: message.messageId.hashCode(),
+            title = title,
+            body = body,
+            channelId = RnApp.CHANNEL_GENERAL,
+            intent = intent,
+            category = NotificationCompat.CATEGORY_STATUS,
+            priority = NotificationCompat.PRIORITY_HIGH,
+        )
+    }
+
+    // ── Social notifications ──────────────────────────────────────
+
+    private fun showSocialNotification(message: RemoteMessage, data: Map<String, String>) {
+        val title = message.notification?.title ?: data["title"] ?: "Community Update"
+        val body = message.notification?.body ?: data["message"] ?: "New activity in your community."
+        val postId = data["postId"]
+        val notificationId = data["notificationId"]
+
+        val intent = Intent(this, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            putExtra("navigateTo", "community")
+            putExtra("postId", postId)
+        }
+
+        showNotification(
+            id = notificationId?.hashCode() ?: message.messageId.hashCode(),
+            title = title,
+            body = body,
+            channelId = RnApp.CHANNEL_CHAT,
+            intent = intent,
+            category = NotificationCompat.CATEGORY_SOCIAL,
+            groupKey = "social",
+        )
+    }
+
+    // ── Announcement notifications ──────────────────────────────────────
+
+    private fun showAnnouncementNotification(message: RemoteMessage, data: Map<String, String>) {
+        val title = message.notification?.title ?: data["title"] ?: "Announcement"
+        val body = message.notification?.body ?: data["message"] ?: "New announcement from Ravikisan."
+        val announcementId = data["announcementId"]
+
+        val intent = Intent(this, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            putExtra("navigateTo", "announcement")
+            putExtra("announcementId", announcementId)
+        }
+
+        showNotification(
+            id = announcementId?.hashCode() ?: message.messageId.hashCode(),
+            title = title,
+            body = body,
+            channelId = RnApp.CHANNEL_UPDATES,
+            intent = intent,
+            category = NotificationCompat.CATEGORY_EVENT,
+        )
     }
 
     // ── Fallback for unknown / generic notifications ────────────────────
@@ -82,23 +226,48 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         }
 
+        showNotification(
+            id = message.messageId.hashCode(),
+            title = title,
+            body = body,
+            channelId = RnApp.CHANNEL_GENERAL,
+            intent = intent,
+        )
+    }
+
+    // ── Helper to show notification ──────────────────────────────────────
+
+    private fun showNotification(
+        id: Int,
+        title: String,
+        body: String,
+        channelId: String,
+        intent: Intent,
+        category: String? = null,
+        priority: Int = NotificationCompat.PRIORITY_DEFAULT,
+        groupKey: String? = null,
+    ) {
         val pendingFlags = PendingIntent.FLAG_UPDATE_CURRENT or
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0
 
-        val pendingIntent = PendingIntent.getActivity(
-            this, 0, intent, pendingFlags,
-        )
+        val pendingIntent = PendingIntent.getActivity(this, id, intent, pendingFlags)
 
-        val notification = NotificationCompat.Builder(this, RnApp.CHANNEL_GENERAL)
+        val notification = NotificationCompat.Builder(this, channelId)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setAutoCancel(true)
+            .setPriority(priority)
             .setContentIntent(pendingIntent)
+            .apply {
+                category?.let { setCategory(it) }
+                groupKey?.let { setGroup(it) }
+            }
             .build()
 
         try {
-            NotificationManagerCompat.from(this).notify(message.messageId.hashCode(), notification)
+            NotificationManagerCompat.from(this).notify(id, notification)
         } catch (_: SecurityException) {
             // POST_NOTIFICATIONS not granted; silently drop.
         }
