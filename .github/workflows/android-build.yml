@@ -37,7 +37,7 @@ jobs:
         env:
           ENCODED_KEYSTORE: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          echo $ENCODED_KEYSTORE | base64 -d > android-native/app-release.keystore
+          echo $ENCODED_KEYSTORE | base64 -d > android-native/upload-keystore.jks
 
       - name: Create key.properties
         env:
@@ -56,7 +56,7 @@ jobs:
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
-          echo "$GOOGLE_SERVICES_JSON" > android-native/app/google-services.json
+          echo "$GOOGLE_SERVICES_JSON" | base64 -d > android-native/app/google-services.json
 
       - name: Build Release Bundle
         working-directory: android-native
