@@ -684,6 +684,7 @@ fun RnNavHost() {
                         shellViewModel.signOut()
                         goTopLevel(Routes.HOME)
                     },
+                    onOpenPeriodicTable = { openNativeRoute(Routes.PERIODIC_TABLE) },
                 )
             }
         },

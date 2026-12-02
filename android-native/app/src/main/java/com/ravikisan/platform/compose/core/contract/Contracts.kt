@@ -34,7 +34,8 @@ data class LoginRequest(
 data class SignupRequest(
     val fullName: String,
     val email: String,
-    val password: String,
+    val password: String? = null,
+    val idToken: String? = null,
 )
 
 @Serializable

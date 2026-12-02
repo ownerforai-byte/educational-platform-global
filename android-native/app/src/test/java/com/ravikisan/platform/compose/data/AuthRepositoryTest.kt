@@ -4,6 +4,7 @@ import com.ravikisan.platform.compose.core.contract.AuthResponse
 import com.ravikisan.platform.compose.core.contract.MeResponse
 import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.data.api.AuthRepository
+import com.ravikisan.platform.compose.data.auth.FirebaseAuthBridge
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -159,5 +160,33 @@ class AuthRepositoryTest {
         assertNull(session.storedToken)
         assertNull(session.storedUser)
         assertEquals(1, session.clearedCount)
+    }
+
+    @Test
+    fun `firebase bridge sends idToken for email login, signup, and google sign-in`() = runBlocking {
+        var signedOut = false
+        val bridge = object : FirebaseAuthBridge {
+            override suspend fun signInWithEmail(email: String, password: String) = "fb-email-tok"
+            override suspend fun signUpWithEmail(fullName: String, email: String, password: String) = "fb-signup-tok"
+            override suspend fun signInWithGoogleIdToken(googleIdToken: String) = "fb-google-tok"
+            override fun signOut() { signedOut = true }
+        }
+        val fbRepo = AuthRepository(api, session, bridge)
+        api.loginResponse = retrofit2.Response.success(AuthResponse(user = user, accessToken = "fb-email-tok"))
+        api.signupResponse = retrofit2.Response.success(AuthResponse(user = user, accessToken = "fb-signup-tok"))
+
+        assertTrue(fbRepo.login("a@b.c", "secret123") is AuthRepository.Result.Success)
+        assertEquals("fb-email-tok", api.loginBodies.last().idToken)
+        assertNull(api.loginBodies.last().password)
+
+        assertTrue(fbRepo.signup("Ravi", "a@b.c", "secret123") is AuthRepository.Result.Success)
+        assertEquals("fb-signup-tok", api.signupBodies.last().idToken)
+        assertNull(api.signupBodies.last().password)
+
+        assertTrue(fbRepo.googleLogin("raw-google-tok") is AuthRepository.Result.Success)
+        assertEquals("fb-google-tok", api.loginBodies.last().idToken)
+
+        fbRepo.signOut()
+        assertTrue(signedOut)
     }
 }

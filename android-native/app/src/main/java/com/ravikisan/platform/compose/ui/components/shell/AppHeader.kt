@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -22,6 +23,7 @@ import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Toll
@@ -46,6 +48,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
 import com.ravikisan.platform.compose.ui.theme.RnAccent
 import com.ravikisan.platform.compose.ui.theme.RnShapes
@@ -81,11 +84,13 @@ fun AppHeader(
     onOpenSettings: () -> Unit,
     onSignIn: () -> Unit,
     onSignOut: () -> Unit,
+    onOpenPeriodicTable: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
+    val showSearchRow = state.user != null || state.access.rank >= StudyAccessLevel.PLUS.rank
     Surface(
-        color = colors.background,
+        color = colors.background.copy(alpha = 0.94f),
         contentColor = colors.onBackground,
         modifier = modifier.fillMaxWidth(),
     ) {
@@ -93,27 +98,24 @@ fun AppHeader(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 52.dp)
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                    .heightIn(min = 48.dp)
+                    .padding(horizontal = 16.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                BrandMark(onClick = onOpenHome)
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    text = "Ravikisan's Platform",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = colors.onBackground,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                BrandMark(
+                    onClick = onOpenHome,
+                    modifier = Modifier.weight(1f, fill = false),
                 )
 
                 Spacer(Modifier.weight(1f))
 
-                IconActionButton(Icons.Filled.Search, "Search the platform", onOpenSearch)
-                Spacer(Modifier.width(4.dp))
+                if (!showSearchRow) {
+                    IconActionButton(Icons.Filled.Search, "Search the platform", onOpenSearch)
+                    Spacer(Modifier.width(6.dp))
+                }
                 NotificationBell(unread = state.unreadCount, onClick = onOpenNotifications)
                 if (!state.creditsHidden && state.credits != null) {
-                    Spacer(Modifier.width(4.dp))
+                    Spacer(Modifier.width(6.dp))
                     CreditBadge(credits = state.credits, onClick = onOpenCredits)
                 }
                 Spacer(Modifier.width(6.dp))
@@ -136,10 +138,25 @@ fun AppHeader(
                 )
             }
 
-            // Header row 2 — the web's full-width global search entry
-            // (visible when the viewer has search on their rung or is signed in).
-            if (state.user != null || state.access.rank >= StudyAccessLevel.PLUS.rank) {
-                SearchEntry(onClick = onOpenSearch)
+            // Header row 2 — the web's centered global search + CEE Periodic Table
+            // pill (visible when the viewer has search on their rung or is signed in).
+            if (showSearchRow) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                        .padding(bottom = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    SearchEntry(
+                        onClick = onOpenSearch,
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (state.user != null) {
+                        PeriodicTableCeePill(onClick = onOpenPeriodicTable)
+                    }
+                }
             }
 
             HorizontalDivider(color = colors.outline.copy(alpha = 0.6f))
@@ -147,13 +164,16 @@ fun AppHeader(
     }
 }
 
-/** Web brand: 28dp gradient tile with "R" + the platform name (opens home). */
+/** Web brand: 28dp gradient tile with "R" + platform name (opens home). */
 @Composable
-private fun BrandMark(onClick: () -> Unit) {
+private fun BrandMark(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val colors = MaterialTheme.colorScheme
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
+        modifier = modifier
             .clip(RnShapes.lg)
             .clickable(onClick = onClick)
             .padding(horizontal = 4.dp, vertical = 4.dp),
@@ -161,20 +181,35 @@ private fun BrandMark(onClick: () -> Unit) {
         Box(
             modifier = Modifier
                 .size(28.dp)
-                .clip(RnShapes.sm)
+                .clip(RnShapes.md)
                 .background(
                     Brush.linearGradient(
-                        listOf(colors.primary, colors.primary.copy(alpha = 0.7f)),
+                        listOf(colors.primary, colors.primary.copy(alpha = 0.72f)),
                     ),
                 ),
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = "R",
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                style = MaterialTheme.typography.titleSmall.copy(
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 14.sp,
+                ),
                 color = colors.onPrimary,
             )
         }
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = "Ravikisan's Platform",
+            style = MaterialTheme.typography.titleSmall.copy(
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 14.sp,
+                letterSpacing = (-0.25).sp,
+            ),
+            color = colors.onBackground,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
@@ -213,7 +248,7 @@ private fun NotificationBell(unread: Int, onClick: () -> Unit) {
         if (unread > 0) {
             Box(
                 modifier = Modifier
-                    .padding(top = 1.dp, end = 1.dp)
+                    .offset(x = 4.dp, y = (-4).dp)
                     .heightIn(min = 16.dp)
                     .clip(CircleShape)
                     .background(colors.primary)
@@ -260,15 +295,15 @@ private fun CreditBadge(credits: Int, onClick: () -> Unit) {
 
 /** Web `global-search.tsx` entry — read-only field that opens `/search`. */
 @Composable
-private fun SearchEntry(onClick: () -> Unit) {
+private fun SearchEntry(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val colors = MaterialTheme.colorScheme
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .padding(bottom = 6.dp)
-            .heightIn(min = 44.dp)
+        modifier = modifier
+            .heightIn(min = 40.dp)
             .clip(RnShapes.lg)
             .background(colors.surfaceVariant.copy(alpha = 0.5f))
             .border(1.dp, colors.outline.copy(alpha = 0.7f), RnShapes.lg)
@@ -287,7 +322,49 @@ private fun SearchEntry(onClick: () -> Unit) {
             style = MaterialTheme.typography.bodySmall,
             color = colors.onSurfaceVariant.copy(alpha = 0.8f),
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
+    }
+}
+
+/** Web header `Periodic Table CEE` pill (`app-shell.tsx` lines 146-155). */
+@Composable
+private fun PeriodicTableCeePill(onClick: () -> Unit) {
+    val teal = RnAccent.teal
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier
+            .heightIn(min = 40.dp)
+            .clip(RnShapes.lg)
+            .background(teal.copy(alpha = 0.10f))
+            .border(1.dp, teal.copy(alpha = 0.30f), RnShapes.lg)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp),
+    ) {
+        Icon(
+            imageVector = Icons.Filled.Science,
+            contentDescription = "Periodic table and CEE chemistry question bank",
+            tint = teal,
+            modifier = Modifier.size(15.dp),
+        )
+        Box(
+            modifier = Modifier
+                .clip(RnShapes.xs)
+                .background(teal.copy(alpha = 0.20f))
+                .padding(horizontal = 6.dp, vertical = 3.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = "CEE",
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontSize = 9.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    letterSpacing = 0.4.sp,
+                ),
+                color = teal,
+            )
+        }
     }
 }
 

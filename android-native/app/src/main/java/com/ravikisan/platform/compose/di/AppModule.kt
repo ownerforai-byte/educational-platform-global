@@ -10,6 +10,7 @@ import com.ravikisan.platform.compose.core.network.RetryInterceptor
 import com.ravikisan.platform.compose.core.stream.OkHttpSseClient
 import com.ravikisan.platform.compose.core.stream.SseClient
 import com.ravikisan.platform.compose.data.api.AiApi
+import com.ravikisan.platform.compose.data.auth.AndroidFirebaseAuthBridge
 import com.ravikisan.platform.compose.data.api.AuthRepository
 import com.ravikisan.platform.compose.data.api.ClusterEApi
 import com.ravikisan.platform.compose.data.api.CorpusApi
@@ -151,7 +152,7 @@ object AppModule {
     @Provides
     @Singleton
     fun provideAuthRepository(api: RnApi, session: SessionManager): AuthRepository =
-        AuthRepository(api, session)
+        AuthRepository(api, session, AndroidFirebaseAuthBridge())
 
     @Provides
     @Singleton

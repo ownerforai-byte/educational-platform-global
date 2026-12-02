@@ -5,16 +5,21 @@ import com.ravikisan.platform.compose.core.contract.LoginRequest
 import com.ravikisan.platform.compose.core.contract.SignupRequest
 import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.core.network.HttpException
+import com.ravikisan.platform.compose.data.auth.FirebaseAuthBridge
 import com.ravikisan.platform.compose.data.session.SessionStore
+import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.Json
 
 /**
- * Auth orchestration: calls the API, stores the session on success, wipes it on
- * 401/403 (SECURITY.md: dead-token sync loops must return the user to login).
+ * Auth orchestration: signs in via Firebase Client SDK to obtain an ID token,
+ * exchanges it with the backend `/api/auth/` endpoints, stores the session
+ * on success, and wipes it on 401/403 (SECURITY.md: dead-token sync loops
+ * must return the user to login).
  */
 class AuthRepository(
     private val api: RnApi,
     private val session: SessionStore,
+    private val firebaseAuth: FirebaseAuthBridge? = null,
     private val json: Json = Json { ignoreUnknownKeys = true },
 ) {
 
@@ -23,24 +28,50 @@ class AuthRepository(
         data class Failure(val message: String, val status: Int? = null) : Result()
     }
 
-    suspend fun login(email: String, password: String): Result = runCatching {
-        val response = api.login(LoginRequest(email = email.trim(), password = password))
-        handleAuthResponse(response)
-    }.getOrElse { Result.Failure(HttpException.truncate(it.message ?: "Network error")) }
+    suspend fun login(email: String, password: String): Result = try {
+        val trimmedEmail = email.trim()
+        val request = if (firebaseAuth != null) {
+            val idToken = firebaseAuth.signInWithEmail(trimmedEmail, password)
+            LoginRequest(idToken = idToken)
+        } else {
+            LoginRequest(email = trimmedEmail, password = password)
+        }
+        handleAuthResponse(api.login(request))
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Result.Failure(HttpException.truncate(e.message ?: "Network error"))
+    }
 
     /**
-     * Google Sign-In: POSTs the Firebase idToken to /api/auth/login.
-     * The backend validates the token and returns the same AuthResponse.
+     * Google Sign-In: exchanges the Google ID token for a Firebase ID token
+     * via [FirebaseAuthBridge], then POSTs it to /api/auth/login.
      */
-    suspend fun googleLogin(idToken: String): Result = runCatching {
-        val response = api.login(LoginRequest(idToken = idToken))
+    suspend fun googleLogin(idToken: String): Result = try {
+        val firebaseIdToken = firebaseAuth?.signInWithGoogleIdToken(idToken) ?: idToken
+        val response = api.login(LoginRequest(idToken = firebaseIdToken))
         handleAuthResponse(response)
-    }.getOrElse { Result.Failure(HttpException.truncate(it.message ?: "Network error")) }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Result.Failure(HttpException.truncate(e.message ?: "Network error"))
+    }
 
-    suspend fun signup(fullName: String, email: String, password: String): Result = runCatching {
-        val response = api.signup(SignupRequest(fullName.trim(), email.trim(), password))
-        handleAuthResponse(response)
-    }.getOrElse { Result.Failure(HttpException.truncate(it.message ?: "Network error")) }
+    suspend fun signup(fullName: String, email: String, password: String): Result = try {
+        val trimmedName = fullName.trim()
+        val trimmedEmail = email.trim()
+        val request = if (firebaseAuth != null) {
+            val idToken = firebaseAuth.signUpWithEmail(trimmedName, trimmedEmail, password)
+            SignupRequest(fullName = trimmedName, email = trimmedEmail, idToken = idToken)
+        } else {
+            SignupRequest(fullName = trimmedName, email = trimmedEmail, password = password)
+        }
+        handleAuthResponse(api.signup(request))
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Result.Failure(HttpException.truncate(e.message ?: "Network error"))
+    }
 
     /** Validate the stored token against /api/auth/me; wipe on auth errors. */
     suspend fun refreshMe(): Result = runCatching {
@@ -57,6 +88,7 @@ class AuthRepository(
     }.getOrElse { Result.Failure(HttpException.truncate(it.message ?: "Network error")) }
 
     fun signOut() {
+        firebaseAuth?.signOut()
         session.clear()
     }
 
