@@ -39,7 +39,7 @@ export default function PlansPage() {
       </div>
 
       {/* ── Tier cards ── */}
-      <TierCards />
+      <TierCards stacked={true} />
 
       {/* ── Availability matrix ── */}
       <div className="space-y-3">
@@ -58,4 +58,5 @@ export default function PlansPage() {
     </div>
   );
 }
+
 
