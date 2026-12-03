@@ -1,0 +1,2878 @@
+{
+  "metadata": {
+    "source": "Nepal Education Board (NEB) & Curriculum Development Center (CDC)",
+    "framework": "2076 BS Curriculum Framework",
+    "implementation": "2075–2077 BS (2018–2020 AD)",
+    "lastUpdated": "2024",
+    "description": "Official NEB curriculum structure for classes 6–10 (Secondary School Certificate levels)",
+    "note": "This is based on the official NEB curriculum framework. Actual implementation may vary slightly by school district and edition year."
+  },
+  "classes": [
+    {
+      "classSlug": "class-6",
+      "className": "Class 6",
+      "classNumeral": 6,
+      "introducedIn": 2075,
+      "totalHours": 1200,
+      "description": "Class 6 — Early Secondary (Lower Secondary Level 1)",
+      "subjects": [
+        {
+          "subjectSlug": "nepali-6",
+          "subjectName": "Nepali",
+          "hours": 240,
+          "description": "Nepali language, literature, writing, and communication",
+          "units": [
+            {
+              "unitSlug": "bhasha-ra-sanskriti",
+              "unitTitle": "भाषा र संस्कृति — Language and Culture",
+              "hours": 48,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Oral traditions and folk literature",
+                "Language variations and dialects",
+                "Cultural narratives and storytelling"
+              ]
+            },
+            {
+              "unitSlug": "kavita-ra-kahani",
+              "unitTitle": "कविता र कहानी — Poetry and Stories",
+              "hours": 48,
+              "topicCount": 6,
+              "sampleTopics": [
+                "Simple poetry forms and rhyme",
+                "Folk tales and traditional stories",
+                "Character and plot in narratives"
+              ]
+            },
+            {
+              "unitSlug": "vyakarana-ra-shabd",
+              "unitTitle": "व्याकरण र शब्द — Grammar and Vocabulary",
+              "hours": 72,
+              "topicCount": 8,
+              "sampleTopics": [
+                "Parts of speech (nouns, verbs, adjectives)",
+                "Sentence structure basics",
+                "Vocabulary building strategies",
+                "Common expressions and idioms"
+              ]
+            },
+            {
+              "unitSlug": "samvad-ra-lekhan",
+              "unitTitle": "संवाद र लेखन — Dialogue and Writing",
+              "hours": 48,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Conversational Nepali",
+                "Paragraph writing",
+                "Letter and note-writing basics"
+              ]
+            },
+            {
+              "unitSlug": "sahitya-parichaya",
+              "unitTitle": "साहित्य परिचय — Literature Introduction",
+              "hours": 24,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Types of literary texts",
+                "Introduction to Nepali literature history"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "english-6",
+          "subjectName": "English",
+          "hours": 180,
+          "description": "English language development, communication, and basic literature",
+          "units": [
+            {
+              "unitSlug": "greetings-introduction",
+              "unitTitle": "Unit 1: Greetings and Introduction",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Formal and informal greetings",
+                "Introducing self and others",
+                "Basic courtesy phrases"
+              ]
+            },
+            {
+              "unitSlug": "family-daily-life",
+              "unitTitle": "Unit 2: Family and Daily Life",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Family members and relationships",
+                "Daily routines and activities",
+                "Time and schedule vocabulary"
+              ]
+            },
+            {
+              "unitSlug": "school-learning",
+              "unitTitle": "Unit 3: School and Learning",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "School subjects and objects",
+                "Educational activities",
+                "Numbers and counting"
+              ]
+            },
+            {
+              "unitSlug": "food-health",
+              "unitTitle": "Unit 4: Food and Health",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Food types and meals",
+                "Health and body parts",
+                "Healthy habits"
+              ]
+            },
+            {
+              "unitSlug": "travel-places",
+              "unitTitle": "Unit 5: Travel and Places",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Directions and locations",
+                "Transportation modes",
+                "Places in the community"
+              ]
+            },
+            {
+              "unitSlug": "hobbies-entertainment",
+              "unitTitle": "Unit 6: Hobbies and Entertainment",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Sports and games",
+                "Leisure activities",
+                "Preferences and interests"
+              ]
+            },
+            {
+              "unitSlug": "stories-narratives",
+              "unitTitle": "Unit 7: Stories and Narratives",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Simple story comprehension",
+                "Story elements (characters, plot)",
+                "Vocabulary from stories"
+              ]
+            },
+            {
+              "unitSlug": "grammar-communication",
+              "unitTitle": "Unit 8: Grammar and Communication",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Basic sentence patterns",
+                "Present and past tenses (simple)",
+                "Questions and answers"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "mathematics-6",
+          "subjectName": "Mathematics",
+          "hours": 240,
+          "description": "Basic mathematical operations, geometry, number systems, and problem-solving",
+          "units": [
+            {
+              "unitSlug": "number-system",
+              "unitTitle": "Unit 1: Number System",
+              "hours": 30,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Natural numbers, whole numbers, integers",
+                "Even and odd numbers",
+                "Prime and composite numbers",
+                "Factors and multiples"
+              ]
+            },
+            {
+              "unitSlug": "arithmetic-operations",
+              "unitTitle": "Unit 2: Arithmetic Operations",
+              "hours": 30,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Addition, subtraction with regrouping",
+                "Multiplication and division",
+                "BODMAS/PEMDAS order of operations",
+                "Word problems with operations"
+              ]
+            },
+            {
+              "unitSlug": "fractions-decimals",
+              "unitTitle": "Unit 3: Fractions and Decimals",
+              "hours": 30,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Proper, improper, and mixed fractions",
+                "Adding and subtracting fractions",
+                "Decimal representation",
+                "Conversion between fractions and decimals"
+              ]
+            },
+            {
+              "unitSlug": "ratio-proportion",
+              "unitTitle": "Unit 4: Ratio and Proportion",
+              "hours": 30,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Ratio and simplification",
+                "Proportion and cross-multiplication",
+                "Percentage basics",
+                "Direct and inverse proportion"
+              ]
+            },
+            {
+              "unitSlug": "basic-geometry",
+              "unitTitle": "Unit 5: Basic Geometry",
+              "hours": 40,
+              "topicCount": 6,
+              "sampleTopics": [
+                "Points, lines, line segments, rays",
+                "Angles: acute, obtuse, right",
+                "Triangle types and properties",
+                "Quadrilaterals: square, rectangle, rhombus",
+                "Parallel and perpendicular lines"
+              ]
+            },
+            {
+              "unitSlug": "area-perimeter",
+              "unitTitle": "Unit 6: Area and Perimeter",
+              "hours": 30,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Perimeter of triangles and quadrilaterals",
+                "Area of rectangles and triangles",
+                "Area of circles (introduction)",
+                "Real-world applications"
+              ]
+            },
+            {
+              "unitSlug": "statistics-basics",
+              "unitTitle": "Unit 7: Statistics Basics",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Data collection and organization",
+                "Tables and tally marks",
+                "Bar graphs and pictographs",
+                "Mean, median, mode (simple)"
+              ]
+            },
+            {
+              "unitSlug": "intro-algebra",
+              "unitTitle": "Unit 8: Introduction to Algebra",
+              "hours": 30,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Variables and expressions",
+                "Simple equations (one-step, two-step)",
+                "Solving word problems with equations"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "science-6",
+          "subjectName": "Science",
+          "hours": 240,
+          "description": "General science covering physics, chemistry, and biology fundamentals",
+          "units": [
+            {
+              "unitSlug": "matter-properties",
+              "unitTitle": "Unit 1: Matter and Its Properties",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "States of matter: solid, liquid, gas",
+                "Properties of matter: mass, weight, volume, density",
+                "Physical and chemical changes",
+                "Mixtures and pure substances"
+              ]
+            },
+            {
+              "unitSlug": "heat-temperature",
+              "unitTitle": "Unit 2: Heat and Temperature",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Difference between heat and temperature",
+                "Thermometers and temperature scales",
+                "Heat transfer: conduction, convection, radiation",
+                "Effects of heat on matter"
+              ]
+            },
+            {
+              "unitSlug": "light-shadows",
+              "unitTitle": "Unit 3: Light and Shadows",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Light as energy",
+                "Transparent, translucent, opaque materials",
+                "Formation of shadows",
+                "Reflection of light (plane mirrors)"
+              ]
+            },
+            {
+              "unitSlug": "sound-basics",
+              "unitTitle": "Unit 4: Sound Basics",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Sound production and propagation",
+                "Pitch and loudness",
+                "Musical instruments and sound"
+              ]
+            },
+            {
+              "unitSlug": "simple-machines",
+              "unitTitle": "Unit 5: Simple Machines",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Levers, pulleys, and inclined planes",
+                "Mechanical advantage",
+                "Work and energy basics",
+                "Real-world applications of machines"
+              ]
+            },
+            {
+              "unitSlug": "living-organisms",
+              "unitTitle": "Unit 6: Living Organisms",
+              "hours": 32,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Cell structure and types",
+                "Plant and animal cells",
+                "Characteristics of living things",
+                "Classification of plants and animals (kingdoms)"
+              ]
+            },
+            {
+              "unitSlug": "ecosystems-food-chains",
+              "unitTitle": "Unit 7: Ecosystems and Food Chains",
+              "hours": 28,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Habitat and biodiversity",
+                "Food chains and food webs",
+                "Producers, consumers, decomposers",
+                "Energy flow in ecosystems"
+              ]
+            },
+            {
+              "unitSlug": "water-air-weather",
+              "unitTitle": "Unit 8: Water, Air, and Weather",
+              "hours": 32,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Water cycle: evaporation, condensation, precipitation",
+                "Properties of air and atmospheric pressure",
+                "Weather patterns and seasons",
+                "Climate vs. weather",
+                "Water conservation and air pollution"
+              ]
+            },
+            {
+              "unitSlug": "natural-resources",
+              "unitTitle": "Unit 9: Natural Resources",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Renewable and non-renewable resources",
+                "Soil and agriculture",
+                "Conservation and sustainability"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "social-studies-6",
+          "subjectName": "Social Studies",
+          "hours": 180,
+          "description": "History, geography, civics, and global perspectives",
+          "units": [
+            {
+              "unitSlug": "geographical-basics",
+              "unitTitle": "Unit 1: Geographical Basics",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Maps and map reading",
+                "Cardinal directions (N, S, E, W)",
+                "Latitude, longitude, and coordinates",
+                "Map symbols and legends"
+              ]
+            },
+            {
+              "unitSlug": "world-geography",
+              "unitTitle": "Unit 2: World Geography",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Continents and oceans",
+                "Countries and capitals",
+                "Climate zones (tropical, temperate, polar)",
+                "Major landforms: mountains, valleys, plains"
+              ]
+            },
+            {
+              "unitSlug": "nepal-geography",
+              "unitTitle": "Unit 3: Nepal Geography",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Location and borders of Nepal",
+                "Himalayan, Hills, and Terai regions",
+                "Major rivers and water resources",
+                "Peaks and geographical features"
+              ]
+            },
+            {
+              "unitSlug": "ancient-civilizations",
+              "unitTitle": "Unit 4: Ancient Civilizations",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Indus Valley Civilization",
+                "Ancient Egypt and Mesopotamia",
+                "Classical Greek and Roman civilizations",
+                "Early Asian civilizations (China, India)"
+              ]
+            },
+            {
+              "unitSlug": "medieval-history",
+              "unitTitle": "Unit 5: Medieval History",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Islamic empires and expansion",
+                "European Middle Ages",
+                "Feudalism and monarchy",
+                "Medieval Asian kingdoms"
+              ]
+            },
+            {
+              "unitSlug": "modern-history",
+              "unitTitle": "Unit 6: Modern History",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Renaissance and Reformation",
+                "Age of Exploration",
+                "Early modern state systems"
+              ]
+            },
+            {
+              "unitSlug": "citizenship-rights",
+              "unitTitle": "Unit 7: Citizenship and Rights",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "What is citizenship?",
+                "Rights and responsibilities",
+                "Individual freedoms and community roles"
+              ]
+            },
+            {
+              "unitSlug": "economic-activities",
+              "unitTitle": "Unit 8: Economic Activities",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Primary activities: agriculture, fishing, mining",
+                "Secondary activities: manufacturing",
+                "Tertiary activities: services and commerce"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "classSlug": "class-7",
+      "className": "Class 7",
+      "classNumeral": 7,
+      "introducedIn": 2075,
+      "totalHours": 1200,
+      "description": "Class 7 — Early Secondary (Lower Secondary Level 2)",
+      "subjects": [
+        {
+          "subjectSlug": "nepali-7",
+          "subjectName": "Nepali",
+          "hours": 240,
+          "description": "Intermediate Nepali language, literature, and writing skills",
+          "units": [
+            {
+              "unitSlug": "bhasha-vikash",
+              "unitTitle": "भाषा विकास — Language Development",
+              "hours": 48,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Language register (formal vs. informal)",
+                "Vocabulary enrichment and word families",
+                "Parts of speech and their functions",
+                "Sentence variety and complexity"
+              ]
+            },
+            {
+              "unitSlug": "kavita-adhyayan",
+              "unitTitle": "कविता अध्ययन — Poetry Study",
+              "hours": 48,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Poetic devices: metaphor, simile, alliteration",
+                "Stanza and verse forms",
+                "Rhyme schemes and rhythm",
+                "Modern and traditional Nepali poetry"
+              ]
+            },
+            {
+              "unitSlug": "katha-sahitya",
+              "unitTitle": "कथा साहित्य — Story Literature",
+              "hours": 48,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Plot structure and narrative techniques",
+                "Character development",
+                "Setting and atmosphere",
+                "Theme identification and analysis"
+              ]
+            },
+            {
+              "unitSlug": "nibandh-lekhan",
+              "unitTitle": "निबन्ध लेखन — Essay Writing",
+              "hours": 48,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Essay types: descriptive, narrative, expository",
+                "Introduction, body, conclusion structure",
+                "Supporting ideas with examples",
+                "Essay organization and coherence"
+              ]
+            },
+            {
+              "unitSlug": "natak-parichaya",
+              "unitTitle": "नाटक परिचय — Drama Introduction",
+              "hours": 24,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Drama vs. prose fiction",
+                "Acts, scenes, and dialogue",
+                "Stage directions and performance"
+              ]
+            },
+            {
+              "unitSlug": "vyakarana-gahirоkaran",
+              "unitTitle": "व्याकरण गहीरोकरण — Grammar Deepening",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Complex sentence structures",
+                "Verb conjugation and tenses",
+                "Agreement rules (noun-verb, etc.)",
+                "Advanced punctuation"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "english-7",
+          "subjectName": "English",
+          "hours": 180,
+          "description": "Intermediate English language and literature",
+          "units": [
+            {
+              "unitSlug": "narrative-texts",
+              "unitTitle": "Unit 1: Narrative Texts",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Story structure and plot",
+                "Point of view (first, third person)",
+                "Narrative techniques and flashback",
+                "Understanding conflict and resolution"
+              ]
+            },
+            {
+              "unitSlug": "descriptive-texts",
+              "unitTitle": "Unit 2: Descriptive Texts",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Descriptive language and imagery",
+                "Sensory details",
+                "Creating mood and atmosphere"
+              ]
+            },
+            {
+              "unitSlug": "expository-texts",
+              "unitTitle": "Unit 3: Expository Texts",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Informative writing",
+                "Facts vs. opinions",
+                "Main idea and supporting details"
+              ]
+            },
+            {
+              "unitSlug": "poetry-verse",
+              "unitTitle": "Unit 4: Poetry and Verse",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Poetic devices: simile, metaphor, personification",
+                "Rhyme and rhythm",
+                "Line breaks and stanzas",
+                "Different poem forms"
+              ]
+            },
+            {
+              "unitSlug": "drama-scripts",
+              "unitTitle": "Unit 5: Drama and Scripts",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Dialogue and stage directions",
+                "Acts and scenes",
+                "Character portrayal through dialogue"
+              ]
+            },
+            {
+              "unitSlug": "grammar-punctuation",
+              "unitTitle": "Unit 6: Grammar and Punctuation",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Sentence types and structures",
+                "Commas, semicolons, colons",
+                "Subject-verb agreement",
+                "Common spelling challenges"
+              ]
+            },
+            {
+              "unitSlug": "letter-email-writing",
+              "unitTitle": "Unit 7: Letter and Email Writing",
+              "hours": 24,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Formal letter structure",
+                "Email conventions",
+                "Tone and register in correspondence"
+              ]
+            },
+            {
+              "unitSlug": "reading-comprehension",
+              "unitTitle": "Unit 8: Reading Comprehension",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Active reading strategies",
+                "Inference and analysis",
+                "Vocabulary in context"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "mathematics-7",
+          "subjectName": "Mathematics",
+          "hours": 240,
+          "description": "Intermediate mathematics with focus on algebra and geometry",
+          "units": [
+            {
+              "unitSlug": "rational-numbers",
+              "unitTitle": "Unit 1: Rational Numbers",
+              "hours": 30,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Rational numbers and representation on number line",
+                "Operations on rational numbers",
+                "Properties of rational numbers",
+                "Comparison of rational numbers"
+              ]
+            },
+            {
+              "unitSlug": "linear-equations",
+              "unitTitle": "Unit 2: Linear Equations",
+              "hours": 30,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Linear equations in one variable",
+                "Solving linear equations",
+                "Verification of solutions",
+                "Real-world applications"
+              ]
+            },
+            {
+              "unitSlug": "lines-angles",
+              "unitTitle": "Unit 3: Lines and Angles",
+              "hours": 30,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Pairs of angles: adjacent, vertically opposite, linear pair",
+                "Transversal and angles",
+                "Parallel lines and angles",
+                "Angle bisectors"
+              ]
+            },
+            {
+              "unitSlug": "triangles-congruence",
+              "unitTitle": "Unit 4: Triangles and Congruence",
+              "hours": 30,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Triangle properties and types",
+                "Congruent triangles: SSS, SAS, ASA criteria",
+                "Medians, altitudes, angle bisectors",
+                "Inequalities in triangles"
+              ]
+            },
+            {
+              "unitSlug": "polygons-quadrilaterals",
+              "unitTitle": "Unit 5: Polygons and Quadrilaterals",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Polygons and their properties",
+                "Types of quadrilaterals: parallelogram, trapezoid, kite",
+                "Properties and theorems for quadrilaterals",
+                "Special quadrilaterals: square, rectangle, rhombus"
+              ]
+            },
+            {
+              "unitSlug": "perimeter-area",
+              "unitTitle": "Unit 6: Perimeter and Area",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Perimeter of polygons",
+                "Area formulas for triangles, rectangles, parallelograms",
+                "Area of trapezoids and rhombus",
+                "Applications in real problems"
+              ]
+            },
+            {
+              "unitSlug": "volume-surface-area",
+              "unitTitle": "Unit 7: Volume and Surface Area",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "3D shapes: cubes, rectangles prisms, cylinders",
+                "Volume calculations",
+                "Surface area and lateral area"
+              ]
+            },
+            {
+              "unitSlug": "algebraic-expressions",
+              "unitTitle": "Unit 8: Algebraic Expressions",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Variables and algebraic expressions",
+                "Simplifying expressions",
+                "Expanding and factoring",
+                "Polynomials basics"
+              ]
+            },
+            {
+              "unitSlug": "statistics-data",
+              "unitTitle": "Unit 9: Statistics and Data",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Data collection and organization",
+                "Mean, median, mode, range",
+                "Graphs: bar, line, pie charts",
+                "Data interpretation and analysis"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "science-7",
+          "subjectName": "Science",
+          "hours": 240,
+          "description": "Intermediate science with emphasis on physical and life sciences",
+          "units": [
+            {
+              "unitSlug": "states-of-matter",
+              "unitTitle": "Unit 1: States of Matter",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Characteristics of solid, liquid, gas states",
+                "Kinetic theory of matter",
+                "Phase changes: melting, boiling, sublimation",
+                "Real gases vs. ideal gases"
+              ]
+            },
+            {
+              "unitSlug": "motion-force",
+              "unitTitle": "Unit 2: Motion and Force",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Motion: distance, displacement, speed, velocity",
+                "Acceleration and Newton's laws of motion",
+                "Friction and types of friction",
+                "Applications of forces"
+              ]
+            },
+            {
+              "unitSlug": "energy",
+              "unitTitle": "Unit 3: Energy",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Forms of energy: kinetic, potential, thermal",
+                "Energy conservation and transformation",
+                "Work and power concepts",
+                "Energy in daily life"
+              ]
+            },
+            {
+              "unitSlug": "waves-sound",
+              "unitTitle": "Unit 4: Waves and Sound",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Wave properties: frequency, wavelength, amplitude",
+                "Sound production and propagation",
+                "Echo and reverberation",
+                "Applications of sound (ultrasound, etc.)"
+              ]
+            },
+            {
+              "unitSlug": "light-optics",
+              "unitTitle": "Unit 5: Light and Optics",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Nature of light: waves and particles",
+                "Reflection and refraction",
+                "Lenses and magnification",
+                "Human eye and vision"
+              ]
+            },
+            {
+              "unitSlug": "electricity-magnetism-basics",
+              "unitTitle": "Unit 6: Electricity and Magnetism Basics",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Electric charge and electric field",
+                "Current electricity basics",
+                "Simple circuits and components",
+                "Introduction to magnetism"
+              ]
+            },
+            {
+              "unitSlug": "cell-structure-function",
+              "unitTitle": "Unit 7: Cell Structure and Function",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Cell theory and cell types",
+                "Prokaryotic vs. eukaryotic cells",
+                "Cell organelles and their functions",
+                "Cell division: mitosis and meiosis"
+              ]
+            },
+            {
+              "unitSlug": "plant-animal-diversity",
+              "unitTitle": "Unit 8: Plant and Animal Diversity",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Plant classification and structures",
+                "Animal classification and characteristics",
+                "Adaptation and evolution basics"
+              ]
+            },
+            {
+              "unitSlug": "nutrition-digestion",
+              "unitTitle": "Unit 9: Nutrition and Digestion",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Nutrients and balanced diet",
+                "Digestive system organs and function",
+                "Digestion process and enzyme role",
+                "Nutritional deficiencies and health"
+              ]
+            },
+            {
+              "unitSlug": "respiration-circulation",
+              "unitTitle": "Unit 10: Respiration and Circulation",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Respiratory system and gas exchange",
+                "Cellular respiration (aerobic/anaerobic)",
+                "Circulatory system and blood flow",
+                "Heart structure and cardiac function"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "social-studies-7",
+          "subjectName": "Social Studies",
+          "hours": 180,
+          "description": "Intermediate social studies and world perspectives",
+          "units": [
+            {
+              "unitSlug": "population-settlement",
+              "unitTitle": "Unit 1: Population and Settlement",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Population distribution worldwide",
+                "Birth rate, death rate, migration",
+                "Urban and rural settlements",
+                "Population growth and density"
+              ]
+            },
+            {
+              "unitSlug": "climate-vegetation",
+              "unitTitle": "Unit 2: Climate and Vegetation",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Climate classifications",
+                "Monsoon and cyclones",
+                "Biomes and vegetation zones",
+                "Climate change impacts"
+              ]
+            },
+            {
+              "unitSlug": "economic-activities-7",
+              "unitTitle": "Unit 3: Economic Activities",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Primary industries: agriculture, forestry, fishing",
+                "Secondary industries: manufacturing",
+                "Tertiary industries: services"
+              ]
+            },
+            {
+              "unitSlug": "nepal-geography-7",
+              "unitTitle": "Unit 4: Nepal's Geography and Regions",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Himalayan, Hills, and Terai regions",
+                "Rivers and water resources",
+                "Mineral resources",
+                "Districts and local geography"
+              ]
+            },
+            {
+              "unitSlug": "world-history-medieval",
+              "unitTitle": "Unit 5: World History: Medieval Period",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Islamic empires and culture",
+                "European feudalism",
+                "Medieval Asian kingdoms (China, Japan, India)"
+              ]
+            },
+            {
+              "unitSlug": "modern-world-renaissance",
+              "unitTitle": "Unit 6: Modern World: Renaissance to Enlightenment",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Italian Renaissance",
+                "Scientific Revolution",
+                "Age of Enlightenment"
+              ]
+            },
+            {
+              "unitSlug": "democratic-systems",
+              "unitTitle": "Unit 7: Democratic Systems",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "What is democracy?",
+                "Democratic institutions and processes",
+                "Rights and responsibilities in democracies"
+              ]
+            },
+            {
+              "unitSlug": "society-culture-7",
+              "unitTitle": "Unit 8: Society and Culture",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Culture and cultural diversity",
+                "Social change and tradition",
+                "Global perspectives and understanding"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "classSlug": "class-8",
+      "className": "Class 8",
+      "classNumeral": 8,
+      "introducedIn": 2075,
+      "totalHours": 1200,
+      "description": "Class 8 — Upper Secondary (Lower Secondary Level 3)",
+      "subjects": [
+        {
+          "subjectSlug": "nepali-8",
+          "subjectName": "Nepali",
+          "hours": 240,
+          "description": "Advanced Nepali literature and language skills",
+          "units": [
+            {
+              "unitSlug": "sahitya-rup",
+              "unitTitle": "साहित्य रूपहरु — Literary Forms",
+              "hours": 48,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Prose, poetry, drama distinctions",
+                "Major literary genres in Nepali",
+                "Literary traditions and movements",
+                "Analysis of literary texts"
+              ]
+            },
+            {
+              "unitSlug": "aadhunik-kavita",
+              "unitTitle": "आधुनिक कविता — Modern Poetry",
+              "hours": 48,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Modern poetry movements",
+                "Symbolism and metaphorical language",
+                "Contemporary Nepali poets",
+                "Poetic techniques and analysis"
+              ]
+            },
+            {
+              "unitSlug": "katha-upanyas",
+              "unitTitle": "कथा र उपन्यास — Story and Novel",
+              "hours": 48,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Novel structure and development",
+                "Character analysis",
+                "Theme and symbolism in novels",
+                "Short story techniques"
+              ]
+            },
+            {
+              "unitSlug": "nibandh-lekh",
+              "unitTitle": "निबन्ध र लेख — Essay and Article",
+              "hours": 48,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Essay types and structures",
+                "Journalistic writing",
+                "Opinion pieces and editorials",
+                "Research and academic writing"
+              ]
+            },
+            {
+              "unitSlug": "natak-sahitya",
+              "unitTitle": "नाटक साहित्य — Dramatic Literature",
+              "hours": 24,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Dramatic works analysis",
+                "Dialogue and character development in plays",
+                "Stage performance and adaptation"
+              ]
+            },
+            {
+              "unitSlug": "bhasha-vishleshan",
+              "unitTitle": "भाषा विश्लेषण — Language Analysis",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Linguistic structures and patterns",
+                "Rhetoric and persuasive language",
+                "Register and discourse analysis"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "english-8",
+          "subjectName": "English",
+          "hours": 180,
+          "description": "Advanced English language and literature comprehension",
+          "units": [
+            {
+              "unitSlug": "short-stories-8",
+              "unitTitle": "Unit 1: Short Stories",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Story analysis and critique",
+                "Literary techniques in short fiction",
+                "Theme and moral significance",
+                "Author's style and voice"
+              ]
+            },
+            {
+              "unitSlug": "novels-narratives",
+              "unitTitle": "Unit 2: Novels and Long Narratives",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Novel structure and plot development",
+                "Character complexity and development",
+                "Symbolism and allegory",
+                "Major works and their themes"
+              ]
+            },
+            {
+              "unitSlug": "poetry-verse-drama",
+              "unitTitle": "Unit 3: Poetry and Verse Drama",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Advanced poetic analysis",
+                "Verse forms: sonnet, villanelle, free verse",
+                "Dramatic verse and blank verse",
+                "Poetry interpretation"
+              ]
+            },
+            {
+              "unitSlug": "drama-theater-8",
+              "unitTitle": "Unit 4: Drama and Theater",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Dramatic structure: exposition, rising action, climax",
+                "Dialogue and stage directions",
+                "Theater production and staging",
+                "Major playwrights and plays"
+              ]
+            },
+            {
+              "unitSlug": "essay-nonfiction",
+              "unitTitle": "Unit 5: Essay and Non-fiction",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Essay types and purposes",
+                "Biographical and autobiographical writing",
+                "Argumentative and persuasive essays"
+              ]
+            },
+            {
+              "unitSlug": "formal-writing",
+              "unitTitle": "Unit 6: Formal Writing",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Report writing and structure",
+                "Academic writing conventions",
+                "Citations and references",
+                "Formal correspondence"
+              ]
+            },
+            {
+              "unitSlug": "presentation-skills",
+              "unitTitle": "Unit 7: Presentation Skills",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Oral presentations and public speaking",
+                "Visual aids and multimedia",
+                "Audience engagement and delivery"
+              ]
+            },
+            {
+              "unitSlug": "critical-reading-analysis",
+              "unitTitle": "Unit 8: Critical Reading and Analysis",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Critical thinking and analysis",
+                "Textual analysis techniques",
+                "Bias recognition and evaluation",
+                "Literary criticism approaches"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "mathematics-8",
+          "subjectName": "Mathematics",
+          "hours": 240,
+          "description": "Upper secondary mathematics with algebra and geometry focus",
+          "units": [
+            {
+              "unitSlug": "rational-irrational",
+              "unitTitle": "Unit 1: Rational and Irrational Numbers",
+              "hours": 30,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Rational and irrational number properties",
+                "Surds and their simplification",
+                "Operations with surds",
+                "Representation on number line"
+              ]
+            },
+            {
+              "unitSlug": "powers-roots",
+              "unitTitle": "Unit 2: Powers and Roots",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Exponent rules and laws",
+                "Radical expressions and simplification",
+                "Fractional exponents",
+                "Real number exponents"
+              ]
+            },
+            {
+              "unitSlug": "polynomials-factorization",
+              "unitTitle": "Unit 3: Polynomials and Factorization",
+              "hours": 30,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Polynomial operations",
+                "Factoring techniques: GCF, grouping, special forms",
+                "Remainder and factor theorems",
+                "Polynomial division"
+              ]
+            },
+            {
+              "unitSlug": "linear-equations-2vars",
+              "unitTitle": "Unit 4: Linear Equations in Two Variables",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Linear equations and graphs",
+                "Slope and y-intercept",
+                "Systems of linear equations",
+                "Graphical and algebraic solutions"
+              ]
+            },
+            {
+              "unitSlug": "quadratic-equations",
+              "unitTitle": "Unit 5: Quadratic Equations",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Solving quadratic equations: factoring, formula, completing square",
+                "Nature of roots (discriminant)",
+                "Applications of quadratic equations",
+                "Quadratic functions and graphs"
+              ]
+            },
+            {
+              "unitSlug": "coordinate-geometry",
+              "unitTitle": "Unit 6: Coordinate Geometry",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Distance and midpoint formulas",
+                "Section formula",
+                "Area using coordinates",
+                "Locus and equations of lines"
+              ]
+            },
+            {
+              "unitSlug": "trigonometry-basics",
+              "unitTitle": "Unit 7: Trigonometry Basics",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Trigonometric ratios in right triangles",
+                "Special angles and their ratios",
+                "Trigonometric identities",
+                "Applications in real problems"
+              ]
+            },
+            {
+              "unitSlug": "circles-8",
+              "unitTitle": "Unit 8: Circles",
+              "hours": 24,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Circle properties and theorems",
+                "Tangents and secants",
+                "Arc length and sector area",
+                "Circle equations",
+                "Inscribed and circumscribed angles"
+              ]
+            },
+            {
+              "unitSlug": "statistics-probability",
+              "unitTitle": "Unit 9: Statistics and Probability",
+              "hours": 24,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Data distribution and analysis",
+                "Standard deviation and variance",
+                "Probability basics and rules",
+                "Combinatorics and permutations",
+                "Statistical inference basics"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "science-8",
+          "subjectName": "Science",
+          "hours": 240,
+          "description": "Advanced science with integration of physics, chemistry, and biology",
+          "units": [
+            {
+              "unitSlug": "atomic-structure",
+              "unitTitle": "Unit 1: Atomic Structure",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Atomic models: Bohr, quantum mechanical",
+                "Electron configurations",
+                "Isotopes and atomic mass",
+                "Radioactivity and nuclear reactions"
+              ]
+            },
+            {
+              "unitSlug": "chemical-reactions-equations",
+              "unitTitle": "Unit 2: Chemical Reactions and Equations",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Chemical equations and balancing",
+                "Types of reactions: synthesis, decomposition, etc.",
+                "Stoichiometry and mole calculations",
+                "Reaction rates and catalysts"
+              ]
+            },
+            {
+              "unitSlug": "acids-bases-salts",
+              "unitTitle": "Unit 3: Acids, Bases, and Salts",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Properties and indicators of acids and bases",
+                "pH scale and calculations",
+                "Neutralization reactions",
+                "Salt formation and properties"
+              ]
+            },
+            {
+              "unitSlug": "metals-nonmetals",
+              "unitTitle": "Unit 4: Metals and Non-metals",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Properties of metals and non-metals",
+                "Reactivity series",
+                "Corrosion and rusting",
+                "Alloys and uses"
+              ]
+            },
+            {
+              "unitSlug": "force-work",
+              "unitTitle": "Unit 5: Force and Work",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Newton's laws of motion",
+                "Work, energy, and power",
+                "Momentum and collisions",
+                "Simple machines and mechanical advantage"
+              ]
+            },
+            {
+              "unitSlug": "heat-thermodynamics",
+              "unitTitle": "Unit 6: Heat and Thermodynamics",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Temperature and heat transfer",
+                "Specific heat and latent heat",
+                "Thermal expansion",
+                "Laws of thermodynamics"
+              ]
+            },
+            {
+              "unitSlug": "light-lenses",
+              "unitTitle": "Unit 7: Light and Lenses",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Light properties: reflection, refraction",
+                "Lenses and magnification",
+                "Optical instruments: microscope, telescope",
+                "Color and spectrum"
+              ]
+            },
+            {
+              "unitSlug": "electricity-circuits",
+              "unitTitle": "Unit 8: Electricity and Circuits",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Electric current and voltage",
+                "Resistivity and Ohm's law",
+                "Series and parallel circuits",
+                "Power and energy in circuits"
+              ]
+            },
+            {
+              "unitSlug": "magnetism-8",
+              "unitTitle": "Unit 9: Magnetism",
+              "hours": 16,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Magnetic fields and forces",
+                "Electromagnetism",
+                "Magnetic materials"
+              ]
+            },
+            {
+              "unitSlug": "life-processes",
+              "unitTitle": "Unit 10: Life Processes",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Nutrition and energy flow",
+                "Respiration and gas exchange",
+                "Circulation and transport",
+                "Photosynthesis and chemosynthesis"
+              ]
+            },
+            {
+              "unitSlug": "reproduction-8",
+              "unitTitle": "Unit 11: Reproduction",
+              "hours": 16,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Sexual and asexual reproduction",
+                "Meiosis and gamete formation",
+                "Reproductive systems"
+              ]
+            },
+            {
+              "unitSlug": "evolution-heredity",
+              "unitTitle": "Unit 12: Evolution and Heredity",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Genes and inheritance",
+                "Punnett squares and probability",
+                "Evolution and natural selection",
+                "Evidence for evolution"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "social-studies-8",
+          "subjectName": "Social Studies",
+          "hours": 180,
+          "description": "Advanced social studies with global and historical perspectives",
+          "units": [
+            {
+              "unitSlug": "globalization-development",
+              "unitTitle": "Unit 1: Globalization and Development",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Global trade and interdependence",
+                "Development indicators",
+                "Impact of globalization"
+              ]
+            },
+            {
+              "unitSlug": "political-systems",
+              "unitTitle": "Unit 2: Political Systems",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Types of governments",
+                "Separation of powers",
+                "International relations"
+              ]
+            },
+            {
+              "unitSlug": "economic-systems-8",
+              "unitTitle": "Unit 3: Economic Systems",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Market economies",
+                "Command economies",
+                "Mixed economies"
+              ]
+            },
+            {
+              "unitSlug": "nepal-history-ancient",
+              "unitTitle": "Unit 4: Nepal's History: Ancient to Medieval",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Early kingdoms and republics",
+                "Licchavis and Palas period",
+                "Malla kingdoms",
+                "Cultural development in ancient Nepal"
+              ]
+            },
+            {
+              "unitSlug": "nepal-history-modern",
+              "unitTitle": "Unit 5: Nepal's Modern History",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Unification under Prithvi Narayan Shah",
+                "Rana period and administration",
+                "Democracy movement",
+                "Modern Nepal's political evolution"
+              ]
+            },
+            {
+              "unitSlug": "world-history-1800s",
+              "unitTitle": "Unit 6: World History: 1800s",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Industrial Revolution",
+                "Nationalism and imperialism",
+                "Colonial expansion"
+              ]
+            },
+            {
+              "unitSlug": "world-history-20century",
+              "unitTitle": "Unit 7: World History: 20th Century",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "World War I and II",
+                "Cold War era",
+                "Decolonization and independence movements"
+              ]
+            },
+            {
+              "unitSlug": "culture-society-8",
+              "unitTitle": "Unit 8: Culture and Society",
+              "hours": 16,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Cultural values and traditions",
+                "Social institutions and change",
+                "Diversity and social harmony"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "classSlug": "class-9",
+      "className": "Class 9",
+      "classNumeral": 9,
+      "introducedIn": 2076,
+      "totalHours": 1440,
+      "isSSC": true,
+      "sscLevel": 1,
+      "description": "Class 9 — Secondary School Certificate (SSC I) — Class 9 Curriculum",
+      "subjects": [
+        {
+          "subjectSlug": "nepali-9",
+          "subjectName": "Nepali",
+          "hours": 240,
+          "isCompulsory": true,
+          "description": "SSC I Nepali: Literature and advanced language skills",
+          "units": [
+            {
+              "unitSlug": "nirdharit-patha",
+              "unitTitle": "निर्धारित पाठहरु — Prescribed Literary Texts",
+              "hours": 120,
+              "topicCount": 12,
+              "sampleTopics": [
+                "पाठ १ — [Prescribed poem/story]",
+                "पाठ २ — [Prescribed poem/story]",
+                "पाठ ३ — [Prescribed poem/story]",
+                "... (12 total prescribed texts from CDC textbook)"
+              ]
+            },
+            {
+              "unitSlug": "kavita-adhyayan-9",
+              "unitTitle": "कविता पाठ — Poetry",
+              "hours": 40,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Selected poems from curriculum",
+                "Poetic devices and analysis",
+                "Thematic interpretation"
+              ]
+            },
+            {
+              "unitSlug": "katha-9",
+              "unitTitle": "कथा — Short Stories",
+              "hours": 40,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Selected short stories from curriculum",
+                "Character and narrative analysis",
+                "Theme and symbolism"
+              ]
+            },
+            {
+              "unitSlug": "nibandh-9",
+              "unitTitle": "निबन्ध — Essays",
+              "hours": 20,
+              "topicCount": 2,
+              "sampleTopics": [
+                "Selected essays from curriculum",
+                "Essay analysis and writing"
+              ]
+            },
+            {
+              "unitSlug": "natak-9",
+              "unitTitle": "नाटक — Drama",
+              "hours": 20,
+              "topicCount": 2,
+              "sampleTopics": [
+                "Selected one-act plays from curriculum",
+                "Dramatic structure and dialogue"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "english-9",
+          "subjectName": "English",
+          "hours": 240,
+          "isCompulsory": true,
+          "description": "SSC I English: Literature and language proficiency",
+          "units": [
+            {
+              "unitSlug": "prescribed-texts-9",
+              "unitTitle": "Unit 1: Prescribed Literary Texts",
+              "hours": 100,
+              "topicCount": 8,
+              "sampleTopics": [
+                "Text 1 from prescribed curriculum",
+                "Text 2 from prescribed curriculum",
+                "... (8 total prescribed texts)"
+              ]
+            },
+            {
+              "unitSlug": "short-stories-9",
+              "unitTitle": "Unit 2: Short Stories",
+              "hours": 40,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Selected short stories",
+                "Literary techniques",
+                "Theme analysis"
+              ]
+            },
+            {
+              "unitSlug": "poetry-9",
+              "unitTitle": "Unit 3: Poetry",
+              "hours": 40,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Selected poems",
+                "Poetic devices and language",
+                "Interpretation"
+              ]
+            },
+            {
+              "unitSlug": "drama-9",
+              "unitTitle": "Unit 4: Drama",
+              "hours": 20,
+              "topicCount": 1,
+              "sampleTopics": [
+                "Selected play from curriculum",
+                "Dramatic analysis"
+              ]
+            },
+            {
+              "unitSlug": "grammar-vocabulary-9",
+              "unitTitle": "Unit 5: Grammar and Vocabulary",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Advanced grammar concepts",
+                "Vocabulary building",
+                "Usage and mechanics"
+              ]
+            },
+            {
+              "unitSlug": "writing-skills-9",
+              "unitTitle": "Unit 6: Writing Skills",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Essay writing (various types)",
+                "Report and formal writing"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "mathematics-9",
+          "subjectName": "Mathematics",
+          "hours": 240,
+          "isCompulsory": true,
+          "description": "SSC I Mathematics: Algebra, geometry, and trigonometry",
+          "units": [
+            {
+              "unitSlug": "indices-surds",
+              "unitTitle": "Unit 1: Indices and Surds",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Exponent rules and laws",
+                "Surds and rationalization",
+                "Surds in equations"
+              ]
+            },
+            {
+              "unitSlug": "polynomials-9",
+              "unitTitle": "Unit 2: Polynomials",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Polynomial operations",
+                "Remainder and factor theorems",
+                "Polynomial division"
+              ]
+            },
+            {
+              "unitSlug": "factorization-9",
+              "unitTitle": "Unit 3: Factorization",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Factoring techniques",
+                "Special forms",
+                "Applications"
+              ]
+            },
+            {
+              "unitSlug": "simultaneous-equations",
+              "unitTitle": "Unit 4: Simultaneous Linear Equations",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Systems of two linear equations",
+                "Graphical solutions",
+                "Algebraic methods (substitution, elimination)"
+              ]
+            },
+            {
+              "unitSlug": "quadratic-equations-9",
+              "unitTitle": "Unit 5: Quadratic Equations",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Solving quadratic equations",
+                "Nature of roots",
+                "Sum and product of roots"
+              ]
+            },
+            {
+              "unitSlug": "trigonometry-9",
+              "unitTitle": "Unit 6: Trigonometry",
+              "hours": 32,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Trigonometric ratios",
+                "Special angles",
+                "Trigonometric identities and equations",
+                "Applications in real problems"
+              ]
+            },
+            {
+              "unitSlug": "coordinate-geometry-9",
+              "unitTitle": "Unit 7: Coordinate Geometry",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Distance and section formulas",
+                "Area of triangles",
+                "Straight line equations"
+              ]
+            },
+            {
+              "unitSlug": "vectors-9",
+              "unitTitle": "Unit 8: Vectors",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Vector operations",
+                "Dot and cross products",
+                "Applications"
+              ]
+            },
+            {
+              "unitSlug": "geometry-9",
+              "unitTitle": "Unit 9: Geometry",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Triangle theorems",
+                "Circle properties",
+                "Transformations and congruence"
+              ]
+            },
+            {
+              "unitSlug": "statistics-9",
+              "unitTitle": "Unit 10: Statistics",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Data analysis and representation",
+                "Statistical measures",
+                "Probability basics"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "science-9",
+          "subjectName": "Science",
+          "hours": 240,
+          "isCompulsory": true,
+          "description": "SSC I Science: Integrated physics, chemistry, and biology",
+          "units": [
+            {
+              "unitSlug": "matter-9",
+              "unitTitle": "Unit 1: Matter",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Atomic structure and models",
+                "Chemical bonding",
+                "Classification of matter"
+              ]
+            },
+            {
+              "unitSlug": "acids-bases-salts-9",
+              "unitTitle": "Unit 2: Acids, Bases, and Salts",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Properties and indicators",
+                "pH and titration",
+                "Neutralization reactions"
+              ]
+            },
+            {
+              "unitSlug": "metals-nonmetals-9",
+              "unitTitle": "Unit 3: Metals and Non-metals",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Properties of metals and non-metals",
+                "Reactivity and displacement",
+                "Corrosion and prevention"
+              ]
+            },
+            {
+              "unitSlug": "carbon-compounds",
+              "unitTitle": "Unit 4: Carbon and Its Compounds",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Carbon allotropes",
+                "Hydrocarbons basics",
+                "Alkanes, alkenes, alkynes",
+                "Organic compounds"
+              ]
+            },
+            {
+              "unitSlug": "classification-elements",
+              "unitTitle": "Unit 5: Classification of Elements",
+              "hours": 16,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Periodic table",
+                "Periodic trends",
+                "Electronic configuration"
+              ]
+            },
+            {
+              "unitSlug": "motion-9",
+              "unitTitle": "Unit 6: Motion",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Kinematics and dynamics",
+                "Newton's laws of motion",
+                "Work, energy, power"
+              ]
+            },
+            {
+              "unitSlug": "heat-9",
+              "unitTitle": "Unit 7: Heat",
+              "hours": 16,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Temperature and heat transfer",
+                "Thermal properties",
+                "Heat calculations"
+              ]
+            },
+            {
+              "unitSlug": "light-9",
+              "unitTitle": "Unit 8: Light",
+              "hours": 16,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Reflection and refraction",
+                "Lenses and magnification",
+                "Optical instruments"
+              ]
+            },
+            {
+              "unitSlug": "sound-9",
+              "unitTitle": "Unit 9: Sound",
+              "hours": 12,
+              "topicCount": 2,
+              "sampleTopics": [
+                "Wave properties and propagation",
+                "Applications of sound"
+              ]
+            },
+            {
+              "unitSlug": "electricity-9",
+              "unitTitle": "Unit 10: Electricity",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Current and circuits",
+                "Resistance and Ohm's law",
+                "Power and energy"
+              ]
+            },
+            {
+              "unitSlug": "magnetism-9",
+              "unitTitle": "Unit 11: Magnetism",
+              "hours": 12,
+              "topicCount": 2,
+              "sampleTopics": [
+                "Magnetic fields",
+                "Electromagnetism"
+              ]
+            },
+            {
+              "unitSlug": "current-electricity",
+              "unitTitle": "Unit 12: Current Electricity",
+              "hours": 12,
+              "topicCount": 2,
+              "sampleTopics": [
+                "Circuit analysis",
+                "Electromagnetic induction"
+              ]
+            },
+            {
+              "unitSlug": "cell-9",
+              "unitTitle": "Unit 13: Cell: Structure and Functions",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Cell structure and organelles",
+                "Cell division",
+                "Cell function"
+              ]
+            },
+            {
+              "unitSlug": "reproduction-9",
+              "unitTitle": "Unit 14: Reproduction",
+              "hours": 16,
+              "topicCount": 2,
+              "sampleTopics": [
+                "Asexual and sexual reproduction",
+                "Meiosis and gametogenesis"
+              ]
+            },
+            {
+              "unitSlug": "respiration-circulation-9",
+              "unitTitle": "Unit 15: Respiration and Circulation",
+              "hours": 16,
+              "topicCount": 2,
+              "sampleTopics": [
+                "Respiratory system and function",
+                "Circulatory system and blood"
+              ]
+            },
+            {
+              "unitSlug": "nervous-system",
+              "unitTitle": "Unit 16: Nervous System",
+              "hours": 12,
+              "topicCount": 2,
+              "sampleTopics": [
+                "Nervous system organization",
+                "Nerve impulse and synapse"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "social-studies-9",
+          "subjectName": "Social Studies",
+          "hours": 240,
+          "isCompulsory": true,
+          "description": "SSC I Social Studies: History, geography, civics, and economics",
+          "units": [
+            {
+              "unitSlug": "geography-spatial-analysis",
+              "unitTitle": "Unit 1: Geography: Maps and Spatial Analysis",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Map projections and types",
+                "GIS and spatial analysis",
+                "Scale and measurement"
+              ]
+            },
+            {
+              "unitSlug": "geography-climate-biodiversity",
+              "unitTitle": "Unit 2: Geography: Climate and Biodiversity",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Climate systems and patterns",
+                "Ecosystems and biomes",
+                "Conservation"
+              ]
+            },
+            {
+              "unitSlug": "geography-population",
+              "unitTitle": "Unit 3: Geography: Population and Urbanization",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Population distribution and dynamics",
+                "Urban development",
+                "Migration patterns"
+              ]
+            },
+            {
+              "unitSlug": "geography-resources",
+              "unitTitle": "Unit 4: Geography: Economic Resources",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Resource distribution",
+                "Economic activities by region",
+                "Sustainable development"
+              ]
+            },
+            {
+              "unitSlug": "nepal-physical",
+              "unitTitle": "Unit 5: Geography: Nepal's Physical Features",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Himalayan, Hills, Terai regions",
+                "Rivers and water systems",
+                "Natural resources of Nepal"
+              ]
+            },
+            {
+              "unitSlug": "nepal-economy",
+              "unitTitle": "Unit 6: Geography: Nepal's Economy and Resources",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Agricultural economy",
+                "Tourism and development",
+                "Economic sectors"
+              ]
+            },
+            {
+              "unitSlug": "history-ancient",
+              "unitTitle": "Unit 7: History: Ancient Civilizations",
+              "hours": 24,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Early human societies",
+                "Ancient empires (Egypt, Mesopotamia, Indus, China)",
+                "Classical Greek and Roman periods"
+              ]
+            },
+            {
+              "unitSlug": "history-medieval",
+              "unitTitle": "Unit 8: History: Medieval Empires",
+              "hours": 24,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Islamic empires and expansion",
+                "European medieval period",
+                "Asian medieval kingdoms"
+              ]
+            },
+            {
+              "unitSlug": "history-renaissance",
+              "unitTitle": "Unit 9: History: Renaissance and Exploration",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Italian Renaissance and humanism",
+                "Scientific Revolution",
+                "Age of Exploration"
+              ]
+            },
+            {
+              "unitSlug": "history-industrial",
+              "unitTitle": "Unit 10: History: Industrial Revolution",
+              "hours": 24,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Technological innovations",
+                "Industrial society development",
+                "Social and economic changes"
+              ]
+            },
+            {
+              "unitSlug": "history-20century",
+              "unitTitle": "Unit 11: History: 20th Century Wars and Revolutions",
+              "hours": 24,
+              "topicCount": 3,
+              "sampleTopics": [
+                "World Wars I and II",
+                "Russian Revolution",
+                "Cold War emergence"
+              ]
+            },
+            {
+              "unitSlug": "nepal-history-9",
+              "unitTitle": "Unit 12: History: Nepal's Ancient Period",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Early kingdoms and republics",
+                "Licchavis and Palas period",
+                "Buddhist and Hindu cultural development"
+              ]
+            },
+            {
+              "unitSlug": "nepal-history-medieval-9",
+              "unitTitle": "Unit 13: History: Nepal's Medieval Period",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Malla kingdoms period",
+                "Political fragmentation",
+                "Cultural flourishing"
+              ]
+            },
+            {
+              "unitSlug": "nepal-modern-nation",
+              "unitTitle": "Unit 14: History: Nepal's Modern Nation-Building",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Unification under Prithvi Narayan Shah",
+                "Modern state formation",
+                "International relations"
+              ]
+            },
+            {
+              "unitSlug": "civics-constitution",
+              "unitTitle": "Unit 15: Civics: Constitution and Rights",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Constitutional framework",
+                "Fundamental rights",
+                "Duties and responsibilities"
+              ]
+            },
+            {
+              "unitSlug": "civics-politics",
+              "unitTitle": "Unit 16: Civics: Political Systems",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Government structure and functions",
+                "Political processes and participation",
+                "International governance"
+              ]
+            },
+            {
+              "unitSlug": "economics-micro",
+              "unitTitle": "Unit 17: Economics: Microeconomics Basics",
+              "hours": 16,
+              "topicCount": 2,
+              "sampleTopics": [
+                "Supply and demand",
+                "Consumer and producer behavior"
+              ]
+            },
+            {
+              "unitSlug": "economics-macro",
+              "unitTitle": "Unit 18: Economics: Macroeconomics Basics",
+              "hours": 16,
+              "topicCount": 2,
+              "sampleTopics": [
+                "National income and GDP",
+                "Inflation and employment"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "classSlug": "class-10",
+      "className": "Class 10",
+      "classNumeral": 10,
+      "introducedIn": 2077,
+      "totalHours": 1440,
+      "isSSC": true,
+      "sscLevel": 2,
+      "description": "Class 10 — Secondary School Certificate (SSC II) — Class 10 Curriculum",
+      "subjects": [
+        {
+          "subjectSlug": "nepali-10",
+          "subjectName": "Nepali",
+          "hours": 240,
+          "isCompulsory": true,
+          "description": "SSC II Nepali: Advanced literature and language proficiency",
+          "units": [
+            {
+              "unitSlug": "nirdharit-patha-10",
+              "unitTitle": "निर्धारित पाठहरु — Prescribed Literary Texts",
+              "hours": 120,
+              "topicCount": 12,
+              "sampleTopics": [
+                "12 prescribed literary pieces from Class 10 CDC textbook",
+                "Comprehensive literary analysis",
+                "Thematic and stylistic study"
+              ]
+            },
+            {
+              "unitSlug": "kavita-10",
+              "unitTitle": "कविता पाठ — Poetry",
+              "hours": 40,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Selected poems from curriculum",
+                "Advanced poetic analysis",
+                "Comparative poetry study"
+              ]
+            },
+            {
+              "unitSlug": "katha-10",
+              "unitTitle": "कथा — Short Stories",
+              "hours": 40,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Selected short stories",
+                "Literary critique",
+                "Character and narrative techniques"
+              ]
+            },
+            {
+              "unitSlug": "nibandh-10",
+              "unitTitle": "निबन्ध — Essays",
+              "hours": 20,
+              "topicCount": 2,
+              "sampleTopics": [
+                "Selected essays from curriculum",
+                "Essay analysis and composition"
+              ]
+            },
+            {
+              "unitSlug": "natak-10",
+              "unitTitle": "नाटक — Drama",
+              "hours": 20,
+              "topicCount": 2,
+              "sampleTopics": [
+                "Selected plays from curriculum",
+                "Dramatic interpretation"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "english-10",
+          "subjectName": "English",
+          "hours": 240,
+          "isCompulsory": true,
+          "description": "SSC II English: Advanced literature and language skills",
+          "units": [
+            {
+              "unitSlug": "prescribed-10",
+              "unitTitle": "Unit 1: Prescribed Literature",
+              "hours": 100,
+              "topicCount": 8,
+              "sampleTopics": [
+                "8 prescribed texts from Class 10 curriculum",
+                "Advanced literary analysis"
+              ]
+            },
+            {
+              "unitSlug": "short-stories-10",
+              "unitTitle": "Unit 2: Short Stories",
+              "hours": 40,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Selected stories",
+                "Literary criticism and interpretation"
+              ]
+            },
+            {
+              "unitSlug": "poetry-10",
+              "unitTitle": "Unit 3: Poetry and Verse",
+              "hours": 40,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Selected poems",
+                "Advanced poetic devices"
+              ]
+            },
+            {
+              "unitSlug": "drama-10",
+              "unitTitle": "Unit 4: Drama",
+              "hours": 20,
+              "topicCount": 1,
+              "sampleTopics": [
+                "Full-length play from curriculum",
+                "Dramatic analysis and critique"
+              ]
+            },
+            {
+              "unitSlug": "grammar-mechanics-10",
+              "unitTitle": "Unit 5: Grammar and Mechanics",
+              "hours": 20,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Complex grammar structures",
+                "Style and register",
+                "Advanced punctuation"
+              ]
+            },
+            {
+              "unitSlug": "writing-10",
+              "unitTitle": "Unit 6: Writing Skills",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Essay writing (all types)",
+                "Research and academic writing"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "mathematics-10",
+          "subjectName": "Mathematics",
+          "hours": 240,
+          "isCompulsory": true,
+          "description": "SSC II Mathematics: Advanced algebra, geometry, and trigonometry",
+          "units": [
+            {
+              "unitSlug": "sets-functions",
+              "unitTitle": "Unit 1: Sets and Functions",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Set operations and properties",
+                "Functions and relations",
+                "Function composition and inverse"
+              ]
+            },
+            {
+              "unitSlug": "arithmetic-geometric-sequences",
+              "unitTitle": "Unit 2: Arithmetic and Geometric Sequences",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Arithmetic progressions",
+                "Geometric progressions",
+                "Series and summation"
+              ]
+            },
+            {
+              "unitSlug": "trigonometric-ratios-identities",
+              "unitTitle": "Unit 3: Trigonometric Ratios and Identities",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Ratios in various quadrants",
+                "Trigonometric identities",
+                "Proof of identities"
+              ]
+            },
+            {
+              "unitSlug": "trigonometric-functions-equations",
+              "unitTitle": "Unit 4: Trigonometric Functions and Equations",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Trigonometric functions",
+                "Trigonometric equations",
+                "General solutions"
+              ]
+            },
+            {
+              "unitSlug": "coordinate-geometry-10",
+              "unitTitle": "Unit 5: Coordinate Geometry",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Distance and section formulas",
+                "Locus",
+                "Equation of lines and circles"
+              ]
+            },
+            {
+              "unitSlug": "lines-angles-2d",
+              "unitTitle": "Unit 6: Lines and Angles in 2D",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Angle theorems",
+                "Parallel and perpendicular lines",
+                "Geometric proofs"
+              ]
+            },
+            {
+              "unitSlug": "circles-10",
+              "unitTitle": "Unit 7: Circles",
+              "hours": 24,
+              "topicCount": 5,
+              "sampleTopics": [
+                "Circle properties and theorems",
+                "Tangents and secants",
+                "Circle equations",
+                "Cyclic quadrilaterals"
+              ]
+            },
+            {
+              "unitSlug": "statistics-10",
+              "unitTitle": "Unit 8: Statistics",
+              "hours": 24,
+              "topicCount": 4,
+              "sampleTopics": [
+                "Data analysis methods",
+                "Measures of central tendency and dispersion",
+                "Correlation and regression"
+              ]
+            },
+            {
+              "unitSlug": "probability-10",
+              "unitTitle": "Unit 9: Probability",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Probability principles",
+                "Conditional probability",
+                "Probability distributions"
+              ]
+            },
+            {
+              "unitSlug": "vectors-10",
+              "unitTitle": "Unit 10: Vectors",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Vector operations",
+                "Scalar and vector products",
+                "Applications in geometry"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "science-10",
+          "subjectName": "Science",
+          "hours": 240,
+          "isCompulsory": true,
+          "description": "SSC II Science: Advanced physics, chemistry, and biology",
+          "units": [
+            {
+              "unitSlug": "heat-temperature-10",
+              "unitTitle": "Unit 1: Heat and Temperature",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Heat transfer mechanisms",
+                "Thermal properties",
+                "Calorimetry and heat calculations"
+              ]
+            },
+            {
+              "unitSlug": "light-10",
+              "unitTitle": "Unit 2: Light",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Reflection and refraction laws",
+                "Lens and mirror formula",
+                "Optical instruments"
+              ]
+            },
+            {
+              "unitSlug": "sound-10",
+              "unitTitle": "Unit 3: Sound",
+              "hours": 12,
+              "topicCount": 2,
+              "sampleTopics": [
+                "Wave nature of sound",
+                "Sound intensity and applications"
+              ]
+            },
+            {
+              "unitSlug": "electricity-10",
+              "unitTitle": "Unit 4: Electricity",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Current and circuits",
+                "Electrical networks and analysis",
+                "Power and energy in circuits"
+              ]
+            },
+            {
+              "unitSlug": "magnetism-10",
+              "unitTitle": "Unit 5: Magnetism",
+              "hours": 12,
+              "topicCount": 2,
+              "sampleTopics": [
+                "Magnetic fields and forces",
+                "Magnetic materials"
+              ]
+            },
+            {
+              "unitSlug": "modern-physics",
+              "unitTitle": "Unit 6: Modern Physics",
+              "hours": 16,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Atomic models and structure",
+                "Radioactivity and decay",
+                "Nuclear reactions"
+              ]
+            },
+            {
+              "unitSlug": "atomic-bonding",
+              "unitTitle": "Unit 7: Atomic Structure and Chemical Bonding",
+              "hours": 16,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Electronic configuration",
+                "Ionic and covalent bonding",
+                "Bond properties"
+              ]
+            },
+            {
+              "unitSlug": "redox-reactions",
+              "unitTitle": "Unit 8: Redox Reactions",
+              "hours": 12,
+              "topicCount": 2,
+              "sampleTopics": [
+                "Oxidation numbers",
+                "Redox balancing and calculations"
+              ]
+            },
+            {
+              "unitSlug": "acids-bases-10",
+              "unitTitle": "Unit 9: Acids and Bases",
+              "hours": 12,
+              "topicCount": 2,
+              "sampleTopics": [
+                "pH and buffer solutions",
+                "Titration"
+              ]
+            },
+            {
+              "unitSlug": "organic-chemistry",
+              "unitTitle": "Unit 10: Organic Chemistry",
+              "hours": 16,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Organic compound classification",
+                "Functional groups",
+                "Reactions of organic compounds"
+              ]
+            },
+            {
+              "unitSlug": "metals-nonmetals-10",
+              "unitTitle": "Unit 11: Metals and Non-metals",
+              "hours": 12,
+              "topicCount": 2,
+              "sampleTopics": [
+                "Extraction principles",
+                "Reactivity and applications"
+              ]
+            },
+            {
+              "unitSlug": "heredity-evolution",
+              "unitTitle": "Unit 12: Heredity and Evolution",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Mendelian inheritance",
+                "DNA and genetic material",
+                "Evolutionary mechanisms"
+              ]
+            },
+            {
+              "unitSlug": "nervous-system-10",
+              "unitTitle": "Unit 13: Nervous System and Sense Organs",
+              "hours": 16,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Neural organization",
+                "Neurotransmission",
+                "Sensory mechanisms"
+              ]
+            },
+            {
+              "unitSlug": "endocrine-system",
+              "unitTitle": "Unit 14: Endocrine System",
+              "hours": 12,
+              "topicCount": 2,
+              "sampleTopics": [
+                "Hormone function",
+                "Endocrine glands"
+              ]
+            },
+            {
+              "unitSlug": "ecosystem-biodiversity",
+              "unitTitle": "Unit 15: Ecosystem and Biodiversity",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Ecosystem structure and function",
+                "Biodiversity and conservation",
+                "Environmental management"
+              ]
+            }
+          ]
+        },
+        {
+          "subjectSlug": "social-studies-10",
+          "subjectName": "Social Studies",
+          "hours": 240,
+          "isCompulsory": true,
+          "description": "SSC II Social Studies: Advanced history, geography, civics, and economics",
+          "units": [
+            {
+              "unitSlug": "geography-maps-10",
+              "unitTitle": "Unit 1: Geography: Maps and Spatial Analysis",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Advanced map interpretation",
+                "Cartography and GIS",
+                "Spatial patterns"
+              ]
+            },
+            {
+              "unitSlug": "geography-climate-biodiversity-10",
+              "unitTitle": "Unit 2: Geography: Climate and Biodiversity",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Climate change mechanisms",
+                "Biodiversity hotspots",
+                "Conservation strategies"
+              ]
+            },
+            {
+              "unitSlug": "geography-population-10",
+              "unitTitle": "Unit 3: Geography: Population and Urbanization",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Demographic transitions",
+                "Urban planning",
+                "Sustainable cities"
+              ]
+            },
+            {
+              "unitSlug": "geography-resources-10",
+              "unitTitle": "Unit 4: Geography: Economic Resources",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Resource management",
+                "Global trade and development",
+                "Economic sectors"
+              ]
+            },
+            {
+              "unitSlug": "nepal-physical-10",
+              "unitTitle": "Unit 5: Geography: Nepal's Physical Features",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Topography and geology",
+                "Climate zones of Nepal",
+                "Natural hazards"
+              ]
+            },
+            {
+              "unitSlug": "nepal-economy-10",
+              "unitTitle": "Unit 6: Geography: Nepal's Economy and Resources",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Agricultural systems",
+                "Tourism industry",
+                "Economic development challenges"
+              ]
+            },
+            {
+              "unitSlug": "history-ancient-10",
+              "unitTitle": "Unit 7: History: Ancient Civilizations",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Characteristics of ancient civilizations",
+                "Comparative analysis",
+                "Legacy and influence"
+              ]
+            },
+            {
+              "unitSlug": "history-medieval-10",
+              "unitTitle": "Unit 8: History: Medieval Empires",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Feudalism and monarchy",
+                "Religious influences",
+                "Trade and cultural exchange"
+              ]
+            },
+            {
+              "unitSlug": "history-renaissance-10",
+              "unitTitle": "Unit 9: History: Renaissance and Exploration",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Intellectual and artistic movements",
+                "Global exploration consequences",
+                "Colonial patterns"
+              ]
+            },
+            {
+              "unitSlug": "history-industrial-10",
+              "unitTitle": "Unit 10: History: Industrial Revolution",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Industrial transformation",
+                "Social and labor movements",
+                "Global impact"
+              ]
+            },
+            {
+              "unitSlug": "history-20century-10",
+              "unitTitle": "Unit 11: History: 20th Century Wars and Revolutions",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "World Wars and their consequences",
+                "Political revolutions",
+                "Decolonization and independence"
+              ]
+            },
+            {
+              "unitSlug": "nepal-ancient-10",
+              "unitTitle": "Unit 12: History: Nepal's Ancient Period",
+              "hours": 16,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Early settlements and kingdoms",
+                "Religious and cultural development",
+                "Trade routes and connections"
+              ]
+            },
+            {
+              "unitSlug": "nepal-medieval-10",
+              "unitTitle": "Unit 13: History: Nepal's Medieval Period",
+              "hours": 16,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Malla kingdoms governance",
+                "Religious patronage",
+                "Cultural achievements"
+              ]
+            },
+            {
+              "unitSlug": "nepal-modern-10",
+              "unitTitle": "Unit 14: History: Nepal's Modern Nation-Building",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Unification challenges",
+                "State modernization",
+                "Political transitions"
+              ]
+            },
+            {
+              "unitSlug": "civics-constitution-10",
+              "unitTitle": "Unit 15: Civics: Constitution and Rights",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Constitutional framework and amendments",
+                "Bill of rights",
+                "Justice system"
+              ]
+            },
+            {
+              "unitSlug": "civics-politics-10",
+              "unitTitle": "Unit 16: Civics: Political Systems",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Government branches and functions",
+                "Electoral systems",
+                "Political parties and participation"
+              ]
+            },
+            {
+              "unitSlug": "economics-micro-10",
+              "unitTitle": "Unit 17: Economics: Microeconomics Basics",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "Market structures",
+                "Utility and consumer choice",
+                "Production and cost"
+              ]
+            },
+            {
+              "unitSlug": "economics-macro-10",
+              "unitTitle": "Unit 18: Economics: Macroeconomics Basics",
+              "hours": 20,
+              "topicCount": 3,
+              "sampleTopics": [
+                "National accounts and GDP",
+                "Money and banking",
+                "International economics"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
