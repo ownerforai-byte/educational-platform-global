@@ -83,7 +83,7 @@ describe("/subjects (rebuilt)", () => {
     // Owner 2026-11-09: "add class 8,9,10 with their all respective subject" —
     // the picker now carries the lower grades alongside 11 and 12.
     expect(buttons.map((b) => b.textContent)).toEqual([
-      "Class 8", "Class 9", "Class 10", "Class 11", "Class 12",
+      "Class 6", "Class 7", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12",
     ]);
     expect(screen.getByRole("link", { name: /search subjects/i })).toHaveAttribute("href", "/search");
   });

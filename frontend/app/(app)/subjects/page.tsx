@@ -11,7 +11,7 @@
  * - No fabricated "New" badges on every card: every number comes from a real
  *   source (finding CC-2). Owner 2026-11-09: "add class 8,9,10 with their all
  *   respective subject like class 11 and make them load like one by one
- *   smoothly" — grades 8–10 now list their real subject sets as canonical
+ *   smoothly" — grades 6–10 now list their real subject sets as canonical
  *   cards (an honest "notes being written" line, no invented progress or
  *   links), and every card animates in one by one (CSS entrance, not a timer).
  * - Progress is real: `useLiveStats` derives completion from the student's
@@ -84,7 +84,7 @@ function SubjectCard({ subject, classLabel, notesSlug, percent, completedChapter
 
 // ─── Page ──────────────────────────────────────────────────────────────────
 /**
- * The grade 8–10 subjects, listed like class 11's cards but NOT linked —
+ * The grade 6–10 subjects, listed like class 11's cards but NOT linked —
  * their notes are still being written, so the card says so honestly instead
  * of inventing progress or a dead route.
  */
@@ -129,7 +129,15 @@ function LowerGradeSubjectCard({ name, classLabel }: {
   );
 }
 
-const CLASS_FILTERS = ["Class 8", "Class 9", "Class 10", "Class 11", "Class 12"] as const;
+const CLASS_FILTERS = [
+  "Class 6",
+  "Class 7",
+  "Class 8",
+  "Class 9",
+  "Class 10",
+  "Class 11",
+  "Class 12",
+] as const;
 type ClassFilter = (typeof CLASS_FILTERS)[number];
 
 /** Only grades 11–12 have published syllabus notes today. */
@@ -138,8 +146,24 @@ const NOTES_SLUG: Partial<Record<ClassFilter, string>> = {
   "Class 12": "class-12-notes",
 };
 
-/** Grade 8–10 subjects (owner registry 2026-11-09: "their all respective subject"). */
+/** Grade 6–10 subjects (owner registry: "create from 6, like class 6, class 7"). */
 const LOWER_GRADE_SUBJECTS: Record<string, Array<{ name: string }>> = {
+  "Class 6": [
+    { name: "Science" },
+    { name: "Mathematics" },
+    { name: "English" },
+    { name: "Nepali" },
+    { name: "Social Studies" },
+    { name: "Health & PE" },
+  ],
+  "Class 7": [
+    { name: "Science" },
+    { name: "Mathematics" },
+    { name: "English" },
+    { name: "Nepali" },
+    { name: "Social Studies" },
+    { name: "Health & PE" },
+  ],
   "Class 8": [
     { name: "Science" },
     { name: "Mathematics" },

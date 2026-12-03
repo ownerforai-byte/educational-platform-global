@@ -50,7 +50,7 @@ object CurriculumSurfaceMeta {
     }
 
     /** `/subjects` class filter pills, in website order. */
-    val classFilters: List<String> = listOf("Class 8", "Class 9", "Class 10", "Class 11", "Class 12")
+    val classFilters: List<String> = listOf("Class 6", "Class 7", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12")
 
     /** Only grades 11-12 have published syllabus notes today (`NOTES_SLUG`). */
     fun notesSlugForFilter(filter: String): String? = when (filter) {
@@ -59,8 +59,10 @@ object CurriculumSurfaceMeta {
         else -> null
     }
 
-    /** Grade 8-10 subjects (`LOWER_GRADE_SUBJECTS`) — honest "being written" cards. */
+    /** Grade 6-10 subjects (`LOWER_GRADE_SUBJECTS`) — honest "being written" cards. */
     val lowerGradeSubjects: Map<String, List<String>> = mapOf(
+        "Class 6" to listOf("Science", "Mathematics", "English", "Nepali", "Social Studies", "Health & PE"),
+        "Class 7" to listOf("Science", "Mathematics", "English", "Nepali", "Social Studies", "Health & PE"),
         "Class 8" to listOf("Science", "Mathematics", "English", "Nepali", "Social Studies", "Health"),
         "Class 9" to listOf("Science", "Mathematics", "English", "Nepali", "Social Studies", "Health & PE"),
         "Class 10" to listOf("Science", "Mathematics", "English", "Nepali", "Social Studies", "Optional Maths"),
