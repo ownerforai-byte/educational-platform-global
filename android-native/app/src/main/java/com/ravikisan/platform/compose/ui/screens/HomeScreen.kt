@@ -824,7 +824,7 @@ private fun SubjectCard(
             text = "Open →",
             style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
             color = colors.primary,
-            modifier = Modifier.clickable(onClick = onOpenLearn),
+            modifier = Modifier.clickable { onOpenRoute(href) },
         )
     }
 }

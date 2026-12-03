@@ -1,4 +1,4 @@
-﻿package com.ravikisan.platform.compose.data.fcm
+package com.ravikisan.platform.compose.data.fcm
 
 import android.app.PendingIntent
 import android.content.Intent
@@ -10,6 +10,8 @@ import com.google.firebase.messaging.RemoteMessage
 import com.ravikisan.platform.compose.MainActivity
 import com.ravikisan.platform.compose.R
 import com.ravikisan.platform.compose.RnApp
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 /**
  * Native FCM entry point. Handles incoming push notifications from Cloud Functions
@@ -24,11 +26,17 @@ import com.ravikisan.platform.compose.RnApp
  * - social: Opens community/social
  * - announcement: General announcements
  */
+@AndroidEntryPoint
 class RnFirebaseMessagingService : FirebaseMessagingService() {
+
+    @Inject
+    lateinit var fcmRegistrar: FcmRegistrar
 
     override fun onNewToken(token: String) {
         super.onNewToken(token)
-        // Re-register on the next open; avoids coupling token refresh to the API here.
+        if (::fcmRegistrar.isInitialized) {
+            fcmRegistrar.onNewDeviceToken(token)
+        }
     }
 
     override fun onMessageReceived(message: RemoteMessage) {
@@ -43,6 +51,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
             "achievement" -> showAchievementNotification(message, data)
             "social" -> showSocialNotification(message, data)
             "announcement" -> showAnnouncementNotification(message, data)
+            "account_approved" -> showAccountApprovedNotification(message, data)
             else -> showGenericNotification(message)
         }
     }
@@ -216,18 +225,50 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
         )
     }
 
-    // ── Fallback for unknown / generic notifications ────────────────────
+    // ── Account approved notifications ──────────────────────────────────
 
-    private fun showGenericNotification(message: RemoteMessage) {
-        val title = message.notification?.title ?: return
-        val body = message.notification?.body ?: ""
+    private fun showAccountApprovedNotification(message: RemoteMessage, data: Map<String, String>) {
+        val title = message.notification?.title ?: data["title"] ?: "Your account is approved"
+        val body = message.notification?.body ?: data["body"] ?: "Sign in to start learning."
+        val deepLink = data["deepLink"]
 
         val intent = Intent(this, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            putExtra("navigateTo", "account_approved")
+            if (!deepLink.isNullOrBlank()) putExtra("deepLink", deepLink)
         }
 
         showNotification(
-            id = message.messageId.hashCode(),
+            id = "account_approved".hashCode(),
+            title = title,
+            body = body,
+            channelId = RnApp.CHANNEL_GENERAL,
+            intent = intent,
+            category = NotificationCompat.CATEGORY_STATUS,
+            priority = NotificationCompat.PRIORITY_HIGH,
+        )
+    }
+
+    // ── Fallback for unknown / generic notifications ────────────────────
+
+    private fun showGenericNotification(message: RemoteMessage) {
+        val data = message.data
+        val title = message.notification?.title ?: data["title"] ?: return
+        val body = message.notification?.body ?: data["body"] ?: data["message"] ?: ""
+        val deepLink = data["deepLink"] ?: data["navigateTo"]
+
+        val intent = Intent(this, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            if (!deepLink.isNullOrBlank()) {
+                putExtra("deepLink", deepLink)
+                putExtra("navigateTo", deepLink)
+            } else {
+                putExtra("navigateTo", "notifications")
+            }
+        }
+
+        showNotification(
+            id = message.messageId?.hashCode() ?: System.currentTimeMillis().toInt(),
             title = title,
             body = body,
             channelId = RnApp.CHANNEL_GENERAL,

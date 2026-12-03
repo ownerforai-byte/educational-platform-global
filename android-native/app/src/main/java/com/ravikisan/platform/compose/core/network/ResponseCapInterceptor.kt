@@ -21,7 +21,15 @@ import okio.buffer
 class ResponseCapInterceptor : Interceptor {
 
     override fun intercept(chain: Interceptor.Chain): Response {
-        val response = chain.proceed(chain.request())
+        val request = chain.request()
+        val response = chain.proceed(request)
+        val contentType = response.header("Content-Type").orEmpty()
+        if (
+            contentType.contains("text/event-stream", ignoreCase = true) ||
+            request.header("Accept")?.contains("text/event-stream", ignoreCase = true) == true
+        ) {
+            return response
+        }
         val length = response.body?.contentLength() ?: -1L
         if (length > SecurityContract.MAX_RESPONSE_BYTES) {
             response.close()

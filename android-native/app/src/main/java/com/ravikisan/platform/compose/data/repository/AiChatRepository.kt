@@ -139,7 +139,7 @@ class SseAiChatRepository @Inject constructor(
         subject: String?,
         session: String?,
     ): Flow<AiStreamChunk> = flow {
-        val token = sessionStore.getAccessToken()
+        val token = com.ravikisan.platform.compose.core.network.FreshTokenResolver.resolveAsync(sessionStore)
         if (token.isNullOrBlank()) {
             // The website routes signed-out sends to POST /api/ai/guest, which
             // is closed by policy and answers this exact 403 deterministically.
@@ -244,7 +244,7 @@ class SseAiChatRepository @Inject constructor(
     // ── Spark meter + status probe ──────────────────────────────────────────
 
     override suspend fun sparkUsage(): Result<AiSparkUsageDto> {
-        val token = sessionStore.getAccessToken()
+        val token = com.ravikisan.platform.compose.core.network.FreshTokenResolver.resolveAsync(sessionStore)
             ?: return Result.failure(HttpException(401, "Sign in to see your AI spark allowance"))
         return gateCall { api.sparkUsage(bearer(token)) }
     }
@@ -337,7 +337,8 @@ class SseAiChatRepository @Inject constructor(
         return this
     }
 
-    private fun bearerOrNull(): String? = sessionStore.getAccessToken()?.let { bearer(it) }
+    private suspend fun bearerOrNull(): String? =
+        com.ravikisan.platform.compose.core.network.FreshTokenResolver.resolveAsync(sessionStore)?.let { bearer(it) }
 
     private fun bearer(token: String): String = "Bearer $token"
 

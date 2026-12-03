@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.data.api.AuthRepository
 import com.ravikisan.platform.compose.data.api.RnApi
+import com.ravikisan.platform.compose.data.fcm.FcmRegistrar
 import com.ravikisan.platform.compose.data.repository.ClusterECreditsRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
@@ -44,6 +45,7 @@ class AppShellViewModel @Inject constructor(
     private val session: SessionStore,
     private val creditsRepository: ClusterECreditsRepository,
     private val auth: AuthRepository,
+    private val fcmRegistrar: FcmRegistrar,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(initialState())
@@ -66,6 +68,7 @@ class AppShellViewModel @Inject constructor(
             _state.value = _state.value.copy(unreadCount = 0, credits = null)
             return
         }
+        fcmRegistrar.registerForSignedInUser(viewModelScope)
         viewModelScope.launch {
             val unread = runCatching { api.notifications() }.getOrNull()
                 ?.takeIf { it.isSuccessful }

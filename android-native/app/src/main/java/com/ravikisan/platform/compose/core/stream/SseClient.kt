@@ -45,6 +45,9 @@ class OkHttpSseClient(
 
             val client = baseHttpClient.newBuilder()
                 .readTimeout(0, java.util.concurrent.TimeUnit.MILLISECONDS) // stream stays open
+                .apply {
+                    interceptors().removeAll { it is com.ravikisan.platform.compose.core.network.RetryInterceptor }
+                }
                 .build()
 
             val call = client.newCall(request)

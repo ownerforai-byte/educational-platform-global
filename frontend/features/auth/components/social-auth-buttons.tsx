@@ -51,7 +51,7 @@ const CSRF_TIMEOUT_MS = 35_000;
  * feedback, which reads as "OAuth is blocked". Bound each attempt and retry
  * once so a cold start recovers on its own.
  */
-async function requestOAuthCsrf(): Promise<string> {
+export async function requestOAuthCsrf(): Promise<string> {
   let lastError: unknown;
   for (let attempt = 0; attempt < 2; attempt += 1) {
     const controller = new AbortController();
@@ -89,8 +89,11 @@ export function SocialAuthButtons({
     let redirected = false;
 
     try {
-      const csrfToken = await requestOAuthCsrf();
-      sessionStorage.setItem("neb_oauth_csrf", csrfToken);
+      // Start CSRF handshake immediately, WITHOUT awaiting before signInWithPopup:
+      // awaiting a network fetch (especially a 4-5s backend cold start) consumes the
+      // browser's transient user-activation gesture, causing Chrome/Safari to block
+      // the Google popup and force a cross-origin redirect.
+      const csrfPromise = requestOAuthCsrf();
 
       // In browser with active user gesture: try signInWithPopup first.
       // Popups avoid cross-origin redirect storage partitioning (Chrome/Safari third-party cookie restrictions).
@@ -101,19 +104,26 @@ export function SocialAuthButtons({
         } catch (popupErr: unknown) {
           const err = popupErr as { code?: string };
           if (err?.code === "auth/popup-closed-by-user" || err?.code === "auth/cancelled-popup-request") {
+            void csrfPromise.catch(() => {});
             sessionStorage.removeItem("neb_oauth_csrf");
             setSocialLoading(false);
             return;
           }
           // If popup is blocked by browser or environment doesn't support it, fall back to redirect
           if (err?.code === "auth/popup-blocked" || err?.code === "auth/operation-not-supported-in-this-environment") {
+            const csrfToken = await csrfPromise;
+            sessionStorage.setItem("neb_oauth_csrf", csrfToken);
             window.location.assign(publicUrl("/auth/callback?firebase_start=1"));
             redirected = true;
             return;
           }
+          void csrfPromise.catch(() => {});
           throw popupErr;
         }
       }
+
+      const csrfToken = await csrfPromise.catch(() => requestOAuthCsrf());
+      sessionStorage.setItem("neb_oauth_csrf", csrfToken);
 
       if (!idToken) {
         // Fallback to the canonical redirect round-trip through the app callback.

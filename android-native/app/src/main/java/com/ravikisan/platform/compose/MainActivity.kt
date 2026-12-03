@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose
 
+import android.Manifest
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
@@ -7,8 +8,13 @@ import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import com.ravikisan.platform.compose.data.auth.GoogleSignInManager
+import com.ravikisan.platform.compose.data.fcm.FcmRegistrar
 import com.ravikisan.platform.compose.navigation.PendingRoute
 import com.ravikisan.platform.compose.navigation.RnNavHost
 import com.ravikisan.platform.compose.navigation.Routes
@@ -19,27 +25,25 @@ import javax.inject.Inject
 
 /**
  * Single-activity Compose host (plan §2.1). Owns the back stack, deep links and
- * configuration changes — no WebView on the default user path.
- *
- * Security hardening (owner directive: "no one after installation can steal
- * any data from it"):
- * - [FLAG_SECURE] blocks screenshots, screen recording, and non-secure
- *   displays for the WHOLE app — nothing on screen can be captured by other
- *   apps, and the Recents switcher shows a blank card instead of a content
- *   thumbnail. Trade-off (owner-approved default): the student also cannot
- *   screenshot their own notes; flip [ALLOW_SCREEN_CAPTURE] to lift it.
- * - [setRecentsScreenshotEnabled] = false (API 31+) stops the system from
- *   caching a task screenshot for the Recents UI at all.
- * - Data at rest is already protected: `allowBackup=false`, data-extraction
- *   rules exclude cloud backup AND device transfer, the session lives in
- *   EncryptedSharedPreferences, and the Room cache holds only public
- *   curriculum payloads (no tokens, no PII).
+ * configuration changes.
  */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var googleSignInManager: GoogleSignInManager
+
+    @Inject
+    lateinit var fcmRegistrar: FcmRegistrar
+
+    private val notificationPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted && ::fcmRegistrar.isInitialized) {
+            fcmRegistrar.subscribeToDefaultTopics()
+            fcmRegistrar.registerForSignedInUser()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,10 +58,15 @@ class MainActivity : ComponentActivity() {
                 setRecentsScreenshotEnabled(false)
             }
             enableEdgeToEdge()
+            initFcmNotifications()
             handleIntent(intent)
             setContent {
+                val themePref = remember {
+                    com.ravikisan.platform.compose.core.theme.ThemePreference(applicationContext)
+                }
+                val themeMode by themePref.observeThemeMode().collectAsState()
                 CompositionLocalProvider(LocalGoogleSignInManager provides googleSignInManager) {
-                    RnTheme {
+                    RnTheme(themeMode = themeMode) {
                         RnNavHost()
                     }
                 }
@@ -73,21 +82,51 @@ class MainActivity : ComponentActivity() {
         handleIntent(intent)
     }
 
+    private fun initFcmNotifications() {
+        if (!::fcmRegistrar.isInitialized) return
+        fcmRegistrar.subscribeToDefaultTopics()
+        fcmRegistrar.registerForSignedInUser()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            !fcmRegistrar.areNotificationsPermitted()
+        ) {
+            runCatching {
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+    }
+
     /**
-     * FCM tap-through deep links: [RnFirebaseMessagingService] puts
-     * `navigateTo` (+ `roomId` for chat messages) on the launch intent. The
-     * target route is posted to [PendingRoute]; the shell navigates once the
-     * NavHost is up. Realtime chat rooms live in the Community surface until
-     * a dedicated chat-room route lands — `roomId` is reserved for it.
+     * FCM tap-through deep links: handles both foreground notification intents
+     * from [com.ravikisan.platform.compose.data.fcm.RnFirebaseMessagingService]
+     * (`navigateTo`) and background system-tray FCM payloads (`kind` / `deepLink`).
      */
     private fun handleIntent(intent: Intent?) {
         try {
-            val navigateTo = intent?.getStringExtra(EXTRA_NAVIGATE_TO) ?: return
-            val roomId = intent?.getStringExtra(EXTRA_ROOM_ID)
+            if (intent == null) return
+            val navigateTo = intent.getStringExtra(EXTRA_NAVIGATE_TO)
+                ?: intent.getStringExtra(EXTRA_DEEP_LINK)
+                ?: intent.getStringExtra(EXTRA_KIND)
+                ?: return
+            val quizId = intent.getStringExtra("quizId")
+            val subject = intent.getStringExtra("subject")
+            val unit = intent.getStringExtra("unit")
+
             val target = when (navigateTo) {
-                "chat" -> Routes.COMMUNITY
+                "chat", "chat_message", "community", "social" -> Routes.COMMUNITY
                 "notifications" -> Routes.NOTIFICATIONS
-                else -> return
+                "quiz_result" -> if (!quizId.isNullOrBlank()) Routes.quiz(quizId) else Routes.PRACTICE_HISTORY
+                "notes", "new_note" -> {
+                    if (!subject.isNullOrBlank() && !unit.isNullOrBlank()) {
+                        Routes.studyUnit(android.net.Uri.encode("$subject:$unit"))
+                    } else {
+                        Routes.NOTES_ARCHIVE
+                    }
+                }
+                "streaks", "streak_reminder" -> Routes.STREAKS
+                "achievements", "achievement" -> Routes.ACHIEVEMENTS
+                "announcement", "announcements" -> Routes.ANNOUNCEMENTS
+                "account_approved", "/welcome/approved" -> Routes.HOME
+                else -> if (navigateTo.startsWith("/")) Routes.webPage(navigateTo, "Notification") else return
             }
             PendingRoute.post(target)
         } catch (e: Exception) {
@@ -99,8 +138,10 @@ class MainActivity : ComponentActivity() {
         /** Owner-controlled kill switch for the screenshot block. */
         const val ALLOW_SCREEN_CAPTURE: Boolean = false
 
-        /** Extra keys written by [RnFirebaseMessagingService] (keep in sync). */
+        /** Extra keys written by [RnFirebaseMessagingService] or FCM background data. */
         const val EXTRA_NAVIGATE_TO: String = "navigateTo"
         const val EXTRA_ROOM_ID: String = "roomId"
+        const val EXTRA_DEEP_LINK: String = "deepLink"
+        const val EXTRA_KIND: String = "kind"
     }
 }

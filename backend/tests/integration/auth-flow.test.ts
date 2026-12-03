@@ -275,6 +275,33 @@ describe("auth flow", () => {
     expect(mocked.auth.getUser).toHaveBeenCalledWith(VALID_TOKEN);
   }, 15_000);
 
+  test("OAuth session accepts matching CSRF token when an older duplicate oauth-csrf-token cookie is also sent", async () => {
+    mocked.auth.getUser.mockResolvedValue({
+      data: { user: { id: "oauth-user", email: "google@example.com", email_confirmed_at: "2026-01-01T00:00:00Z", user_metadata: { full_name: "Google Student" }, app_metadata: { provider: "google" } } },
+      error: null,
+    });
+    mockProfiles({ role: "member", access_status: "ACTIVE", credits: 7, credits_limit: 100, premium_status: false });
+    const stale = "0".repeat(64);
+    const fresh = "1".repeat(64);
+
+    const res = await fetch(`${baseUrl}/api/auth/oauth/session`, {
+      method: "POST",
+      headers: {
+        Referer: "http://localhost:5173/login",
+        Cookie: `oauth-csrf-token=${stale}; oauth-csrf-token=${fresh}`,
+        "X-CSRF-Token": fresh,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ accessToken: VALID_TOKEN, refreshToken: "valid-refresh", state: fresh }),
+    });
+
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({
+      user: { id: "oauth-user", email: "google@example.com" },
+      accessToken: VALID_TOKEN,
+    });
+  }, 15_000);
+
   test("OAuth session rejects an unconfirmed email identity before issuing cookies", async () => {
     mocked.auth.getUser.mockResolvedValue({
       data: {

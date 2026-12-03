@@ -98,6 +98,15 @@ if (CLEAN_ONLY) {
   process.exit(0);
 }
 
+if (
+  process.env.FUNCTIONS_API_ALREADY_STAGED === "1" &&
+  fs.existsSync(path.join(bundleDir, "lib", "index.js")) &&
+  fs.existsSync(path.join(bundleDir, "lib", "dist", "app.js"))
+) {
+  console.log("[functions-api] FUNCTIONS_API_ALREADY_STAGED=1 — reusing freshly staged bundle.");
+  process.exit(0);
+}
+
 // 1. Build the backend so lib/dist is a current backend/dist copy.
 if (process.env.FUNCTIONS_API_SKIP_BACKEND_BUILD === "1") {
   console.log("[functions-api] skipping backend build (FUNCTIONS_API_SKIP_BACKEND_BUILD=1)");

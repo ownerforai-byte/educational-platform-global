@@ -69,6 +69,7 @@ fun AiWorkspaceScreen(
     viewModel: AiWorkspaceViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+    androidx.compose.runtime.LaunchedEffect(Unit) { viewModel.refresh() }
     val isOwner = hasLevel(accessLevelFor(state.user), AccessLevel.OWNER)
 
     Column(

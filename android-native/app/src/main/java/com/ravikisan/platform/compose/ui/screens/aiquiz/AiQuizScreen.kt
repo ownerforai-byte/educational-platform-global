@@ -337,6 +337,7 @@ fun AiQuizScreen(
     viewModel: AiQuizViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+    androidx.compose.runtime.LaunchedEffect(Unit) { viewModel.refresh() }
 
     Column(
         Modifier

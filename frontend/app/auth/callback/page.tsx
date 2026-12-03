@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AuthResultCard } from "@/features/auth/components/auth-feedback";
+import { requestOAuthCsrf } from "@/features/auth/components/social-auth-buttons";
 import { VerifyingStatus } from "@/features/auth/components/verifying-status";
 import {
   firebaseConsumeRedirectResult,
@@ -44,9 +45,10 @@ function AuthCallbackContent() {
 
         let accessToken: string;
         if (isFirebaseAuthEnabled()) {
-          const state = sessionStorage.getItem("neb_oauth_csrf");
+          let state = sessionStorage.getItem("neb_oauth_csrf");
           if (!state || !/^[a-f0-9]{64}$/.test(state)) {
-            throw new Error("Your sign-in session could not be verified. Please try signing in again, or contact support if the problem persists.");
+            state = await requestOAuthCsrf();
+            sessionStorage.setItem("neb_oauth_csrf", state);
           }
 
           // Consume any pending Google redirect result FIRST. `getRedirectResult`

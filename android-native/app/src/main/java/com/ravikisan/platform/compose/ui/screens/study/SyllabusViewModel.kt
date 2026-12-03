@@ -77,24 +77,33 @@ class SyllabusViewModel @Inject constructor(
     private var theoryJob: Job? = null
 
     init {
+        refreshAccess()
+    }
+
+    /** Re-read session user & tier rung so sign-in / plan changes apply immediately. */
+    fun refreshAccess() {
         _state.value = _state.value.copy(access = studyAccessLevelFor(session.getUser()))
     }
 
     /** Load (or re-load) the class → subject tree. Cold start safe. */
     fun loadTree() {
-        if (_state.value.loading) return
-        val access = _state.value.access
-        _state.value = _state.value.copy(loading = true, error = null)
+        val access = studyAccessLevelFor(session.getUser())
+        if (_state.value.loading) {
+            _state.value = _state.value.copy(access = access)
+            return
+        }
+        _state.value = _state.value.copy(loading = true, error = null, access = access)
         scope.launch {
+            val latestAccess = studyAccessLevelFor(session.getUser())
             when (val result = repository.load()) {
                 is SyllabusRepository.Result.Fresh ->
-                    _state.value = SyllabusUiState(tree = (result.payload as SyllabusRepository.Payload.SyllabusTree).classes, access = access)
+                    _state.value = SyllabusUiState(tree = (result.payload as SyllabusRepository.Payload.SyllabusTree).classes, access = latestAccess)
                 is SyllabusRepository.Result.Cached -> {
                     val tree = result.payload as SyllabusRepository.Payload.SyllabusTree
-                    _state.value = SyllabusUiState(tree = tree.classes, fromCache = true, access = access)
+                    _state.value = SyllabusUiState(tree = tree.classes, fromCache = true, access = latestAccess)
                 }
                 is SyllabusRepository.Result.Unavailable ->
-                    _state.value = SyllabusUiState(error = result.message, access = access)
+                    _state.value = SyllabusUiState(error = result.message, access = latestAccess)
             }
         }
     }

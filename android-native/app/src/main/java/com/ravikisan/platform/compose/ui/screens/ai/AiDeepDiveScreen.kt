@@ -227,6 +227,7 @@ fun AiDeepDiveScreen(
     viewModel: AiDeepDiveViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+    androidx.compose.runtime.LaunchedEffect(Unit) { viewModel.refresh() }
     val clipboard = LocalClipboardManager.current
     val context = LocalContext.current
     val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->

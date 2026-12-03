@@ -76,6 +76,15 @@ export function isOriginAllowed(origin: string): boolean {
       return isLocalhost || isPreviewHost;
     }
 
+    // Allow Firebase App Hosting rollout URLs strictly for this backend
+    // (harindrasah-web--<rollout>.asia-southeast1.hosted.app).
+    if (
+      url.protocol === "https:" &&
+      /^harindrasah-web(?:--[a-z0-9-]+)?\.asia-southeast1\.hosted\.app$/i.test(url.hostname)
+    ) {
+      return true;
+    }
+
     // Production: exact allowlist only (isOriginAllowed callers reflect the
     // origin, so no wildcard match can smuggle credentials through).
     return false;

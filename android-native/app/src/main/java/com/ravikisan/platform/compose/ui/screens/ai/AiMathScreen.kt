@@ -212,6 +212,7 @@ fun AiMathScreen(
 ) {
     val state by viewModel.state.collectAsState()
     val clipboard = LocalClipboardManager.current
+    androidx.compose.runtime.LaunchedEffect(Unit) { viewModel.refresh() }
 
     Column(
         Modifier

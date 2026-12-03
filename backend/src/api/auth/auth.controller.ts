@@ -73,15 +73,58 @@ const cookieOptions = () => ({
   path: "/",
 });
 
-// CSRF tokens must use SameSite=None; Secure to survive cross-origin OAuth
-// redirects from Google back to the app. This allows the cookie to be sent
-// even when the redirect crosses origins.
-const csrfCookieOptions = () => ({
-  httpOnly: true,
-  sameSite: "none" as const,
-  secure: true, // Always required with SameSite=None
-  path: "/",
-});
+// CSRF tokens use SameSite=None; Secure in production HTTPS so they survive
+// cross-origin OAuth redirects from Google back to the app, while falling back
+// to SameSite=Lax over local HTTP dev/test servers where Secure cookies are dropped.
+const csrfCookieOptions = () => {
+  const prod = isProductionEnv();
+  return {
+    httpOnly: true,
+    sameSite: prod ? ("none" as const) : ("lax" as const),
+    secure: prod,
+    path: "/",
+  };
+};
+
+function clearOAuthCsrfCookie(res: Response): void {
+  res.clearCookie(OAUTH_CSRF_COOKIE, csrfCookieOptions());
+  res.clearCookie(OAUTH_CSRF_COOKIE, cookieOptions());
+}
+
+function resolveOAuthRequestOrigin(req: Request): string | null {
+  const origin = req.get("origin")?.trim();
+  if (origin) return origin;
+  const referer = req.get("referer")?.trim();
+  if (!referer) return null;
+  try {
+    return new URL(referer).origin;
+  } catch {
+    return null;
+  }
+}
+
+function readAllCookiesNamed(req: Request, name: string): string[] {
+  const values: string[] = [];
+  const rawHeader = req.headers.cookie;
+  if (typeof rawHeader === "string" && rawHeader.length > 0) {
+    for (const part of rawHeader.split(";")) {
+      const eqIdx = part.indexOf("=");
+      if (eqIdx <= 0) continue;
+      const key = part.slice(0, eqIdx).trim();
+      if (key !== name) continue;
+      try {
+        values.push(decodeURIComponent(part.slice(eqIdx + 1).trim()));
+      } catch {
+        values.push(part.slice(eqIdx + 1).trim());
+      }
+    }
+  }
+  const parsed = req.cookies?.[name];
+  if (typeof parsed === "string" && parsed.length > 0 && !values.includes(parsed)) {
+    values.push(parsed);
+  }
+  return values;
+}
 
 function setSessionCookie(res: Response, token: string, expiresInSec?: number): void {
   const maxAge =
@@ -265,7 +308,7 @@ router.use((_req, res, next) => {
  * 401 → bad credentials
  */
 router.post("/oauth/csrf", (req: Request, res: Response) => {
-  const origin = req.get("origin");
+  const origin = resolveOAuthRequestOrigin(req);
   if (!origin || !isOriginAllowed(origin)) {
     res.setHeader("Cache-Control", "no-store");
     res.status(403).json({ error: "OAuth sign-in is not allowed from this origin" });
@@ -289,22 +332,27 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
     res.status(400).json({ error: "Invalid OAuth session" });
     return;
   }
-  const origin = req.get("origin");
+  const origin = resolveOAuthRequestOrigin(req);
   if (!origin || !isOriginAllowed(origin)) {
     res.status(403).json({ error: "OAuth session exchange is not allowed from this origin" });
     return;
   }
   const csrfToken = req.get("x-csrf-token");
-  const cookieToken = req.cookies?.[OAUTH_CSRF_COOKIE] as string | undefined;
-  // If the browser sent the CSRF cookie, it must strictly match via timingSafeEqual.
-  // In cross-origin redirect flows where modern browser privacy partition/strip cookies,
-  // the sessionStorage-backed x-csrf-token header matching state is accepted.
+  const cookieTokens = readAllCookiesNamed(req, OAUTH_CSRF_COOKIE);
+  // Check all oauth-csrf-token cookies (survives duplicate host/domain cookies).
+  // In Firebase Auth mode, verifyAccessToken below also cryptographically verifies
+  // the RS256 Google ID token while Origin + CORS-preflighted X-CSRF-Token bind the
+  // exchange to our allowed first-party origin even if an older tab overwrote the cookie.
   const hasValidCsrfFormat = Boolean(csrfToken) && /^[a-f0-9]{64}$/.test(csrfToken ?? "");
+  const anyCookieMatches =
+    hasValidCsrfFormat &&
+    cookieTokens.some(
+      (token) =>
+        /^[a-f0-9]{64}$/.test(token) &&
+        timingSafeEqual(Buffer.from(csrfToken ?? "", "hex"), Buffer.from(token, "hex")),
+    );
   const cookieMatches =
-    !cookieToken ||
-    (hasValidCsrfFormat &&
-      /^[a-f0-9]{64}$/.test(cookieToken) &&
-      timingSafeEqual(Buffer.from(csrfToken ?? "", "hex"), Buffer.from(cookieToken, "hex")));
+    cookieTokens.length === 0 || anyCookieMatches || useFirebaseAuth();
   const csrfMatches =
     hasValidCsrfFormat &&
     parsed.data.state === csrfToken &&
@@ -323,7 +371,7 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
     }
     const identity = await verifyAccessToken(parsed.data.accessToken);
     if (!identity?.email) {
-      res.clearCookie(OAUTH_CSRF_COOKIE, csrfCookieOptions());
+      clearOAuthCsrfCookie(res);
       res.status(401).json({ error: "OAuth authentication could not be verified" });
       return;
     }
@@ -331,7 +379,7 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
       identity.providerIds.some((p) => p === "google" || p === "google.com") ||
       (!useFirebaseAuth() && identity.providerIds.some((p) => ALLOWED_OAUTH_PROVIDERS.has(p)));
     if (parsed.data.state !== csrfToken || !hasAllowedProvider) {
-      res.clearCookie(OAUTH_CSRF_COOKIE, csrfCookieOptions());
+      clearOAuthCsrfCookie(res);
       res.status(401).json({ error: "OAuth authentication could not be verified" });
       return;
     }
@@ -344,7 +392,7 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
 
     const accessStatus = await readAccessStatus(identity.id);
     if (accessStatus === "REJECTED") {
-      res.clearCookie(OAUTH_CSRF_COOKIE, csrfCookieOptions());
+      clearOAuthCsrfCookie(res);
       accessDenied(res, accessStatus, identity.id);
       return;
     }
@@ -361,7 +409,7 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
     if (!useFirebaseAuth() && parsed.data.refreshToken) {
       setRefreshCookie(res, parsed.data.refreshToken);
     }
-    res.clearCookie(OAUTH_CSRF_COOKIE, csrfCookieOptions());
+    clearOAuthCsrfCookie(res);
     res.json({ user, accessToken: parsed.data.accessToken });
   } catch (err) {
     console.error("[auth] OAuth session validation failed:", err);

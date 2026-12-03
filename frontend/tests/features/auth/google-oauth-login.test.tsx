@@ -163,6 +163,45 @@ describe("Social login", () => {
     expect(mocks.refresh).toHaveBeenCalledOnce();
   });
 
+  it("invokes firebaseGoogleSignIn('popup') synchronously before CSRF fetch resolves so popups are not blocked", async () => {
+    mocks.firebaseMode = true;
+    let resolveCsrf!: (v: { csrfToken: string }) => void;
+    const slowCsrf = new Promise<{ csrfToken: string }>((resolve) => {
+      resolveCsrf = resolve;
+    });
+    mocks.apiFetch
+      .mockReturnValueOnce(slowCsrf)
+      .mockResolvedValueOnce({ user: { id: "user-popup", email: "popup@example.com" }, accessToken: "popup-access" });
+    mocks.firebaseGoogleSignIn.mockResolvedValueOnce("firebase-popup-id-token");
+
+    render(<LoginForm />);
+    fireEvent.click(screen.getByRole("button", { name: /continue with google/i }));
+
+    // Popup MUST be triggered before the slow CSRF network request resolves
+    expect(mocks.firebaseGoogleSignIn).toHaveBeenCalledWith("popup");
+
+    resolveCsrf({ csrfToken: "d".repeat(64) });
+    await waitFor(() => expect(mocks.replace).toHaveBeenCalledWith("/home/member"));
+  });
+
+  it("recovers a fresh CSRF token on callback when sessionStorage was cleared across domains", async () => {
+    mocks.firebaseMode = true;
+    sessionStorage.removeItem("neb_oauth_csrf");
+    mocks.firebaseConsumeRedirectResult.mockResolvedValueOnce("firebase-id-token");
+    mocks.apiFetch
+      .mockResolvedValueOnce({ csrfToken: "e".repeat(64) })
+      .mockResolvedValueOnce({ user: { id: "user-1", email: "student@example.com" }, accessToken: "app-access" });
+
+    render(<AuthCallbackPage />);
+
+    await waitFor(() => expect(mocks.replace).toHaveBeenCalledWith("/home/member"));
+    expect(mocks.apiFetch).toHaveBeenCalledWith("/api/auth/oauth/session", {
+      method: "POST",
+      headers: { "X-CSRF-Token": "e".repeat(64) },
+      body: JSON.stringify({ accessToken: "firebase-id-token", state: "e".repeat(64) }),
+    });
+  });
+
   it("exchanges the Firebase token and routes to the resolved tier dashboard", async () => {
     // Firebase-only callback (Supabase auth removed 2026-01): the page consumes
     // the Firebase redirect credential and hands the ID token to the app backend.

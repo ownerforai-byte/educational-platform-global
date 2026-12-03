@@ -17,6 +17,7 @@ interface FirebaseAuthBridge {
     suspend fun signInWithEmail(email: String, password: String): String
     suspend fun signUpWithEmail(fullName: String, email: String, password: String): String
     suspend fun signInWithGoogleIdToken(googleIdToken: String): String
+    suspend fun currentFreshIdToken(): String? = null
     fun signOut()
 }
 
@@ -53,6 +54,11 @@ class AndroidFirebaseAuthBridge(
         val user = result.user ?: error("Firebase Google sign-in returned no user")
         return user.getIdToken(false).awaitTask().token
             ?: error("Firebase returned an empty ID token")
+    }
+
+    override suspend fun currentFreshIdToken(): String? {
+        val user = auth.currentUser ?: return null
+        return runCatching { user.getIdToken(false).awaitTask().token }.getOrNull()
     }
 
     override fun signOut() {

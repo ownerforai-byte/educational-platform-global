@@ -57,6 +57,19 @@ class AuthRepository(
         Result.Failure(HttpException.truncate(e.message ?: "Network error"))
     }
 
+    /**
+     * Direct Firebase ID token login (used when FirebaseAuth OAuthProvider already
+     * issued the Firebase ID token for Google Sign-In).
+     */
+    suspend fun loginWithFirebaseIdToken(firebaseIdToken: String): Result = try {
+        val response = api.login(LoginRequest(idToken = firebaseIdToken))
+        handleAuthResponse(response)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Result.Failure(HttpException.truncate(e.message ?: "Network error"))
+    }
+
     suspend fun signup(fullName: String, email: String, password: String): Result = try {
         val trimmedName = fullName.trim()
         val trimmedEmail = email.trim()
@@ -73,9 +86,14 @@ class AuthRepository(
         Result.Failure(HttpException.truncate(e.message ?: "Network error"))
     }
 
-    /** Validate the stored token against /api/auth/me; wipe on auth errors. */
-    suspend fun refreshMe(): Result = runCatching {
-        val response = api.me(session.getAccessToken()?.let { "Bearer $it" })
+    /** Validate (and refresh via Firebase SDK when active) the stored token against /api/auth/me; wipe on auth errors. */
+    suspend fun refreshMe(): Result = try {
+        val freshFirebaseToken = firebaseAuth?.currentFreshIdToken()
+        if (!freshFirebaseToken.isNullOrBlank()) {
+            session.setAccessToken(freshFirebaseToken)
+        }
+        val activeToken = freshFirebaseToken ?: session.getAccessToken()
+        val response = api.me(activeToken?.let { "Bearer $it" })
         if (response.isSuccessful) {
             val user = response.body()?.user
             if (user != null) session.setUser(user)
@@ -85,7 +103,11 @@ class AuthRepository(
             if (status == 401 || status == 403) session.clear()
             Result.Failure(errorBodyMessage(response), status)
         }
-    }.getOrElse { Result.Failure(HttpException.truncate(it.message ?: "Network error")) }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Result.Failure(HttpException.truncate(e.message ?: "Network error"))
+    }
 
     fun signOut() {
         firebaseAuth?.signOut()

@@ -4,19 +4,28 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -271,12 +280,19 @@ object Routes {
     const val PARENTS = "parents"
     const val PLANS = "plans"
     const val AI_QUAD = "ai/quad"
+    const val ADMIN = "admin"
     const val OWNER = "owner"
     const val OWNER_USERS = "owner/users"
     const val CONTROLLER = "controller"
 
     /** Helper for navigating to a concrete study unit. */
     fun studyUnit(unitId: String) = "study/$unitId"
+
+    /** Helper for opening any shared website path in native WebView chrome. */
+    fun webPage(path: String, title: String = "Study View"): String {
+        val cleanPath = if (path.startsWith("/")) path else "/$path"
+        return "web-page?path=${android.net.Uri.encode(cleanPath)}&title=${android.net.Uri.encode(title)}"
+    }
 
     fun classTheory(classSlug: String, subjectSlug: String): String {
         val track = android.net.Uri.encode(classSlug)
@@ -498,6 +514,7 @@ object WebParity {
     /** Owner-only and auxiliary web routes also wired natively via WebView structure. */
     val webViewRoutes: Map<String, String> = mapOf(
         "/ai/quad" to Routes.AI_QUAD,
+        "/admin" to Routes.ADMIN,
         "/owner" to Routes.OWNER,
         "/owner/users" to Routes.OWNER_USERS,
         "/controller" to Routes.CONTROLLER,
@@ -613,11 +630,11 @@ fun RnNavHost() {
         }
         openNativeRoute(Routes.corpus(catalog, item.id, item.title, level))
     }
-    val openPath: (String) -> Unit = { href ->
+    val resolveKnownNativeRoute: (String) -> String? = { href ->
         val parts = href.trim('/').split('/')
-        val route = when {
+        when {
             href == "/" -> Routes.HOME
-            parts.size >= 5 && parts[2] == "chapters" -> Routes.studyUnit(android.net.Uri.encode("${parts[0]}:${parts[1]}:${parts[3]}"))
+            parts.size == 4 && parts[2] == "chapters" -> Routes.studyUnit(android.net.Uri.encode("${parts[0]}:${parts[1]}:${parts[3]}"))
             href.startsWith("/lab/") -> Routes.LAB_TOPIC.replace("{id}", android.net.Uri.encode(href.removePrefix("/lab/")))
             href == "/mindmap" || href.endsWith("/mindmap") -> Routes.MINDMAP
             href == "/practical" || href.startsWith("/practical/") -> Routes.PRACTICAL
@@ -630,26 +647,90 @@ fun RnNavHost() {
                 ?: AiClusterNav.routeForWebHref(href)
                 ?: WebParity.webViewRoutes[href]
         }
-        if (route != null) openNativeRoute(route)
+    }
+    val openPath: (String) -> Unit = { href ->
+        val cleanHref = href.trim()
+        if (cleanHref.isNotEmpty()) {
+            val route = resolveKnownNativeRoute(cleanHref)
+                ?: if (cleanHref.startsWith("/")) {
+                    val slugTitle = cleanHref.trim('/').substringAfterLast('/')
+                        .replace('-', ' ')
+                        .replaceFirstChar { it.uppercase() }
+                        .ifBlank { "Study View" }
+                    Routes.webPage(cleanHref, slugTitle)
+                } else {
+                    null
+                }
+            if (route != null) openNativeRoute(route)
+        }
     }
 
     val shellViewModel: AppShellViewModel = hiltViewModel()
     val shellState by shellViewModel.state.collectAsStateWithLifecycle()
-    // Re-read the session/badges whenever the user parks on a top-level tab
-    // (sign-in, sign-out and credit spends all land back here).
-    LaunchedEffect(onTopLevelTab, shellState.user?.id) {
-        if (onTopLevelTab) shellViewModel.refresh()
+    val appContext = LocalContext.current.applicationContext
+    val themePref = remember(appContext) {
+        com.ravikisan.platform.compose.core.theme.ThemePreference(appContext)
+    }
+    val themeMode by themePref.observeThemeMode().collectAsStateWithLifecycle()
+    val isDarkSurface = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val drawerState = rememberDrawerState(DrawerValue.Closed)
+    val coroutineScope = rememberCoroutineScope()
+
+    LaunchedEffect(currentDestination?.route, shellState.user?.id) {
+        shellViewModel.refresh()
     }
     val goTopLevel: (String) -> Unit = { route ->
-        navController.navigate(route) {
-            popUpTo(navController.graph.startDestinationId) { saveState = true }
-            launchSingleTop = true
-            restoreState = true
+        if (currentDestination?.route != route) {
+            navController.navigate(route) {
+                popUpTo(navController.graph.startDestinationId) { saveState = false }
+                launchSingleTop = true
+                restoreState = false
+            }
         }
     }
 
-    val topLevelRouteSet = androidx.compose.runtime.remember { topDestinations.map { it.route }.toSet() }
-    val modalRouteSet = androidx.compose.runtime.remember {
+    val topLevelRouteSet = remember { topDestinations.map { it.route }.toSet() }
+    val ownTopBarRoutes = remember {
+        setOf(
+            Routes.AUTH,
+            Routes.AUTH_LOGIN,
+            Routes.AUTH_SIGNUP,
+            Routes.STUDY_UNIT,
+            "web-page?path={path}&title={title}",
+            Routes.MIND_STUDIO,
+            Routes.ABOUT,
+            Routes.WHAT_IT_HAS,
+            Routes.FEATURES,
+            Routes.HOW_IT_WORKS,
+            Routes.BLOG,
+            Routes.NEB_UPDATES,
+            Routes.OFFICIAL_SOURCES,
+            Routes.CONTACT,
+            Routes.HELP,
+            Routes.SITEMAP_PAGE,
+            Routes.LEGAL_PRIVACY,
+            Routes.LEGAL_TERMS,
+            Routes.LEGAL_COOKIES,
+            Routes.LEGAL_PURCHASES,
+            Routes.LEGAL_DATA_SAFETY,
+            Routes.LEGAL_CONTENT_RATING,
+            Routes.LEGAL_ATTRIBUTION,
+            Routes.LEGAL_TAKEDOWN,
+            Routes.LEGAL_DELETE_ACCOUNT,
+            Routes.FORGOT_PASSWORD,
+            Routes.RESET_PASSWORD,
+            Routes.SCHOOL,
+            Routes.TEACHERS,
+            Routes.PARENTS,
+            Routes.PLANS,
+            Routes.AI_QUAD,
+            Routes.ADMIN,
+            Routes.OWNER,
+            Routes.OWNER_USERS,
+            Routes.CONTROLLER,
+        )
+    }
+    val modalRouteSet = remember {
         setOf(
             Routes.AUTH,
             Routes.AUTH_LOGIN,
@@ -662,20 +743,82 @@ fun RnNavHost() {
         )
     }
 
+    val currentRoute = currentDestination?.route
+    val showShellChrome = currentRoute == null || currentRoute !in ownTopBarRoutes
+    val canNavigateBack = !onTopLevelTab && navController.previousBackStackEntry != null
+    val activeBottomTabRoute = remember(currentRoute) {
+        when {
+            currentRoute == null -> Routes.HOME
+            currentRoute in topLevelRouteSet -> currentRoute
+            currentRoute == Routes.AI_TUTOR ||
+                currentRoute.startsWith("ai") ||
+                currentRoute.startsWith("chat/") -> Routes.AI_TOOLS
+            currentRoute == Routes.COMMUNITY -> Routes.COMMUNITY
+            currentRoute == Routes.LEARN ||
+                currentRoute == Routes.OFFICIAL_SYLLABUS ||
+                currentRoute == Routes.NOTES_ARCHIVE ||
+                currentRoute == Routes.PYQS ||
+                currentRoute == Routes.FORMULAS ||
+                currentRoute == Routes.DERIVATIONS ||
+                currentRoute == Routes.THEOREMS ||
+                currentRoute == Routes.PRACTICAL ||
+                currentRoute == Routes.GRAPHS ||
+                currentRoute == Routes.SCIENCE_GRAPH_BANK ||
+                currentRoute == Routes.MINDMAP ||
+                currentRoute == Routes.PDFS ||
+                currentRoute == Routes.PERIODIC_TABLE ||
+                currentRoute == Routes.AD_P_TABLE ||
+                currentRoute.startsWith("class-hub") ||
+                currentRoute.startsWith("legend") ||
+                currentRoute.startsWith("resources") ||
+                currentRoute.startsWith("corpus") ||
+                currentRoute.startsWith("lab") ||
+                currentRoute.startsWith("knowledge") ||
+                currentRoute.startsWith("lessons") ||
+                currentRoute.startsWith("loksewa") ||
+                currentRoute.startsWith("world-knowledge") -> Routes.SUBJECTS
+            else -> Routes.PROFILE
+        }
+    }
+
+    val navigateAiOrPath: (String) -> Unit = { target ->
+        if (target.startsWith("/")) openPath(target) else openNativeRoute(target)
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
+        ModalNavigationDrawer(
+            drawerState = drawerState,
+            gesturesEnabled = showShellChrome,
+            drawerContent = {
+                com.ravikisan.platform.compose.ui.components.shell.AppDrawerSheet(
+                    state = shellState,
+                    themeMode = themeMode,
+                    onSelectTheme = { mode -> themePref.setThemeMode(mode) },
+                    onNavigateHref = { href ->
+                        when (href) {
+                            "/home" -> goTopLevel(Routes.HOME)
+                            "/subjects" -> goTopLevel(Routes.SUBJECTS)
+                            "/ai" -> goTopLevel(Routes.AI_TOOLS)
+                            "/ai/community" -> goTopLevel(Routes.COMMUNITY)
+                            "/profile" -> goTopLevel(Routes.PROFILE)
+                            else -> openPath(href)
+                        }
+                    },
+                    onSignIn = { openNativeRoute(Routes.AUTH_LOGIN) },
+                    onClose = { coroutineScope.launch { drawerState.close() } },
+                )
+            },
+        ) {
         Scaffold(
         topBar = {
-            // Website `app-shell.tsx` header: brand, search entry, bell, credit
-            // badge and the user menu. Shell chrome only — screens keep their
-            // own bars underneath.
-            if (onTopLevelTab) {
+            if (showShellChrome) {
                 AppHeader(
                     state = shellState,
                     onOpenHome = { goTopLevel(Routes.HOME) },
                     onOpenSearch = { openNativeRoute(Routes.SEARCH) },
                     onOpenNotifications = { openNativeRoute(Routes.NOTIFICATIONS) },
                     onOpenCredits = { openNativeRoute(Routes.CREDITS) },
-                    onOpenProfile = { openNativeRoute(Routes.PROFILE) },
+                    onOpenProfile = { goTopLevel(Routes.PROFILE) },
                     onOpenProgress = { openNativeRoute(Routes.PROGRESS) },
                     onOpenBookmarks = { openNativeRoute(Routes.BOOKMARKS) },
                     onOpenSettings = { openNativeRoute(Routes.SETTINGS) },
@@ -685,14 +828,19 @@ fun RnNavHost() {
                         goTopLevel(Routes.HOME)
                     },
                     onOpenPeriodicTable = { openNativeRoute(Routes.PERIODIC_TABLE) },
+                    onOpenDrawer = { coroutineScope.launch { drawerState.open() } },
+                    canNavigateBack = canNavigateBack,
+                    onNavigateBack = { navController.popBackStack() },
+                    onToggleTheme = { themePref.cycleThemeMode(isDarkSurface) },
+                    showExpandedSearchRow = onTopLevelTab,
                 )
             }
         },
         bottomBar = {
-            if (onTopLevelTab) {
+            if (showShellChrome) {
                 AppBottomBar(
                     tabs = topDestinations,
-                    currentRoute = currentDestination?.route,
+                    currentRoute = activeBottomTabRoute,
                     access = shellState.access,
                     onNavigate = { tab -> goTopLevel(tab.route) },
                 )
@@ -719,7 +867,7 @@ fun RnNavHost() {
                 HomeScreen(
                     onOpenSearch = { navController.navigate(Routes.SEARCH) },
                     onOpenUnit = { unitId -> navController.navigate(Routes.studyUnit(unitId)) },
-                    onOpenLearn = { navController.navigate(Routes.LEARN) },
+                    onOpenLearn = { goTopLevel(Routes.SUBJECTS) },
                     onOpenPractice = { navController.navigate(Routes.PRACTICE) },
                     onOpenAiTutor = { navController.navigate(Routes.AI_TUTOR) },
                     onOpenCommunity = { navController.navigate(Routes.COMMUNITY) },
@@ -776,7 +924,20 @@ fun RnNavHost() {
                 arguments = listOf(navArgument("unitId") { type = NavType.StringType }),
             ) { entry ->
                 val unitId = entry.arguments?.getString("unitId").orEmpty()
-                StudyUnitScreen(unitId = unitId)
+                StudyUnitScreen(
+                    unitId = unitId,
+                    onBack = { navController.popBackStack() },
+                    onNavigatePath = { targetPath ->
+                        val resolved = resolveKnownNativeRoute(targetPath)
+                        if (resolved != null) {
+                            openNativeRoute(resolved)
+                            true
+                        } else {
+                            // Let in-chapter topic / subpage links load directly inside the embedded WebView!
+                            false
+                        }
+                    },
+                )
             }
             composable(Routes.SEARCH) {
                 SearchScreen(onOpenUnit = { unitId ->
@@ -1030,12 +1191,9 @@ fun RnNavHost() {
                     entry = CurriculumRouteMap.resolveDestination(slug, deepLinkPath)
                         ?: CurriculumEntry(CurriculumSurface.CLASS_HUB, "class-11-notes"),
                     onOpenUnit = { unitId -> navController.navigate(Routes.studyUnit(unitId)) },
-                    onNavigatePath = { path ->
-                        val route = CurriculumRouteMap.nativeRouteForPath(path) ?: WebParity.live[path]
-                        if (route != null) navController.navigate(route)
-                    },
+                    onNavigatePath = openPath,
                     onOpenAuth = { navController.navigate(Routes.AUTH) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onGoHome = { goTopLevel(Routes.HOME) },
                 )
             }
             composable(
@@ -1085,12 +1243,10 @@ fun RnNavHost() {
             ) {
                 CurriculumScreen(
                     entry = CurriculumEntry(CurriculumSurface.SUBJECTS),
-                    onNavigatePath = { path ->
-                        val route = CurriculumRouteMap.nativeRouteForPath(path) ?: WebParity.live[path]
-                        if (route != null) navController.navigate(route)
-                    },
+                    onOpenUnit = { unitId -> navController.navigate(Routes.studyUnit(unitId)) },
+                    onNavigatePath = openPath,
                     onOpenAuth = { navController.navigate(Routes.AUTH) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onGoHome = { goTopLevel(Routes.HOME) },
                 )
             }
             composable(
@@ -1099,12 +1255,10 @@ fun RnNavHost() {
             ) {
                 CurriculumScreen(
                     entry = CurriculumEntry(CurriculumSurface.SYLLABUS),
-                    onNavigatePath = { path ->
-                        val route = CurriculumRouteMap.nativeRouteForPath(path) ?: WebParity.live[path]
-                        if (route != null) navController.navigate(route)
-                    },
+                    onOpenUnit = { unitId -> navController.navigate(Routes.studyUnit(unitId)) },
+                    onNavigatePath = openPath,
                     onOpenAuth = { navController.navigate(Routes.AUTH) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onGoHome = { goTopLevel(Routes.HOME) },
                 )
             }
 
@@ -1519,56 +1673,56 @@ fun RnNavHost() {
             composable(
                 route = Routes.CHAT_NEPALI,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/chat/nepali" }),
-            ) { ChatNepaliScreen(onNavigate = openNativeRoute) }
+            ) { ChatNepaliScreen(onNavigate = navigateAiOrPath) }
             composable(
                 route = Routes.CHAT_GRAMMAR,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/chat/grammar" }),
-            ) { ChatGrammarScreen(onNavigate = openNativeRoute) }
+            ) { ChatGrammarScreen(onNavigate = navigateAiOrPath) }
             composable(
                 route = Routes.AI_TOOLS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai" }),
-            ) { AiToolsHubScreen(onNavigate = openNativeRoute) }
+            ) { AiToolsHubScreen(onNavigate = navigateAiOrPath) }
             composable(
                 route = Routes.AI_MATH,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/math" }),
-            ) { AiMathScreen(onNavigate = openNativeRoute) }
+            ) { AiMathScreen(onNavigate = navigateAiOrPath) }
             composable(
                 route = Routes.AI_DEEP_DIVE,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/deep-dive" }),
-            ) { AiDeepDiveScreen(onNavigate = openNativeRoute) }
+            ) { AiDeepDiveScreen(onNavigate = navigateAiOrPath) }
             composable(
                 route = Routes.AI_DIAGRAMS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/diagrams" }),
-            ) { AiDiagramsScreen(onNavigate = openNativeRoute) }
+            ) { AiDiagramsScreen(onNavigate = navigateAiOrPath) }
             composable(
                 route = Routes.AI_TUTOR_CONSOLE,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/tutor" }),
-            ) { AiTutorConsoleScreen(onNavigate = openNativeRoute) }
+            ) { AiTutorConsoleScreen(onNavigate = navigateAiOrPath) }
             composable(
                 route = Routes.AI_SEARCH,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/search" }),
-            ) { AiSearchRedirectScreen(onNavigate = openNativeRoute) }
+            ) { AiSearchRedirectScreen(onNavigate = navigateAiOrPath) }
             composable(
                 route = Routes.AI_WORKSPACE,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/workspace" }),
-            ) { AiWorkspaceScreen(onNavigate = openNativeRoute) }
+            ) { AiWorkspaceScreen(onNavigate = navigateAiOrPath) }
             composable(
                 route = Routes.AI_SUBJECTS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/subjects" }),
-            ) { AiSubjectsScreen(onNavigate = openNativeRoute) }
+            ) { AiSubjectsScreen(onNavigate = navigateAiOrPath) }
             composable(
                 route = Routes.AI_SUBJECT_CLASSROOM,
                 arguments = listOf(navArgument("subject") { type = NavType.StringType }),
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/subjects/{subject}" }),
-            ) { AiSubjectClassroomScreen(onNavigate = openNativeRoute) }
+            ) { AiSubjectClassroomScreen(onNavigate = navigateAiOrPath) }
             composable(
                 route = Routes.AI_HISTORY,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/history" }),
-            ) { AiHistoryScreen(onNavigate = openNativeRoute) }
+            ) { AiHistoryScreen(onNavigate = navigateAiOrPath) }
             composable(
                 route = Routes.AI_QUIZ,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai-quiz" }),
-            ) { AiQuizScreen(onNavigate = openNativeRoute) }
+            ) { AiQuizScreen(onNavigate = navigateAiOrPath) }
 
             // ── Wave 3 Cluster E: account and exam aggregation (10) ────────
             composable(
@@ -1666,16 +1820,24 @@ fun RnNavHost() {
 
             // ── Web-content structure routes (native shell + WebView) ───────
             val openWebOrNative: (String) -> Boolean = { targetPath ->
-                val resolved = CurriculumRouteMap.nativeRouteForPath(targetPath)
-                    ?: WebParity.live[targetPath]
-                    ?: AiClusterNav.routeForWebHref(targetPath)
-                    ?: WebParity.webViewRoutes[targetPath]
+                val resolved = resolveKnownNativeRoute(targetPath)
                 if (resolved != null) {
                     openNativeRoute(resolved)
                     true
                 } else {
                     false
                 }
+            }
+            composable(
+                route = "web-page?path={path}&title={title}",
+                arguments = listOf(
+                    navArgument("path") { type = NavType.StringType; defaultValue = "/" },
+                    navArgument("title") { type = NavType.StringType; defaultValue = "Study View" },
+                ),
+            ) { entry ->
+                val webPath = entry.arguments?.getString("path").orEmpty().ifBlank { "/" }
+                val webTitle = entry.arguments?.getString("title").orEmpty().ifBlank { "Study View" }
+                WebContentScreen(webPath, webTitle, { navController.popBackStack() }, openWebOrNative)
             }
             composable(route = Routes.MIND_STUDIO, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/mind-studio" })) {
                 WebContentScreen("/mind-studio", "Diagram Studio", { navController.popBackStack() }, openWebOrNative)
@@ -1758,6 +1920,9 @@ fun RnNavHost() {
             composable(route = Routes.AI_QUAD, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/quad" })) {
                 WebContentScreen("/ai/quad", "Model Quad", { navController.popBackStack() }, openWebOrNative)
             }
+            composable(route = Routes.ADMIN, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/admin" })) {
+                WebContentScreen("/admin", "Admin Console", { navController.popBackStack() }, openWebOrNative)
+            }
             composable(route = Routes.OWNER, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/owner" })) {
                 WebContentScreen("/owner", "Owner Console", { navController.popBackStack() }, openWebOrNative)
             }
@@ -1795,6 +1960,7 @@ fun RnNavHost() {
                     }
                 }
             }
+        }
         }
         }
         AnimatedVisibility(

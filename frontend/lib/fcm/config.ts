@@ -55,7 +55,8 @@ export function isFcmConfigured(): boolean {
 
 /**
  * Custom auth subdomains require a Firebase auth handler on that host.
- * Production uses `rn01-af00b.firebaseapp.com` (App Hosting + apex site).
+ * On harindrasah.com.np, next.config.mjs proxies /__/auth/* and /__/firebase/*
+ * same-origin so popup and redirect OAuth avoid cross-origin storage partitioning.
  * On localhost, fall back to *.firebaseapp.com so Google / phone auth work in dev.
  */
 export function resolveAuthDomain(authDomain: string, projectId: string): string {
@@ -63,6 +64,9 @@ export function resolveAuthDomain(authDomain: string, projectId: string): string
   const host = window.location.hostname;
   if ((host === "localhost" || host === "127.0.0.1") && !authDomain.endsWith(".firebaseapp.com")) {
     return `${projectId}.firebaseapp.com`;
+  }
+  if (host === "harindrasah.com.np") {
+    return "harindrasah.com.np";
   }
   return authDomain;
 }

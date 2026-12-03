@@ -1,11 +1,15 @@
 package com.ravikisan.platform.compose.ui.screens.auth
 
+import android.app.Activity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -17,6 +21,7 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -28,8 +33,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -37,26 +44,88 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ravikisan.platform.compose.data.auth.GoogleSignInManager
+import com.ravikisan.platform.compose.data.auth.GoogleSignInResult
+import com.ravikisan.platform.compose.ui.components.auth.GoogleSignInButton
+import kotlinx.coroutines.launch
 
-/**
- * Signup screen (name + email + password). Backed by [AuthViewModel] → `POST /api/auth/signup`.
- * A 202 "needs email confirmation" surfaces as [AuthUiState.info], not a session.
- *
- * LOOK matches the website `AuthShell` + signup form: kicker, title/subtitle,
- * iconed fields, show/hide password toggle, and the trust footer.
- */
 @Composable
 fun SignupScreen(
     onSignedUp: () -> Unit,
     onLogin: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: AuthViewModel = hiltViewModel(),
+    googleSignInManager: GoogleSignInManager = LocalGoogleSignInManager.current,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val activity = context as? Activity
+    val scope = rememberCoroutineScope()
+
     var fullName by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }
+    var googleError by remember { mutableStateOf<String?>(null) }
+    var googleBusy by remember { mutableStateOf(false) }
+
+    val isGooglePlayAvailable = remember { googleSignInManager.isGooglePlayServicesAvailable() }
+
+    val runFirebaseGoogleFallback: () -> Unit = {
+        if (activity == null) {
+            googleError = "Unable to open Google Sign-In from this context."
+        } else {
+            googleBusy = true
+            googleError = null
+            scope.launch {
+                when (val fallback = googleSignInManager.signInWithFirebaseWebOAuth(activity)) {
+                    is GoogleSignInResult.Success -> {
+                        googleBusy = false
+                        if (fallback.isFirebaseIdToken) {
+                            viewModel.googleFirebaseTokenSignIn(fallback.idToken)
+                        } else {
+                            viewModel.googleSignIn(fallback.idToken)
+                        }
+                    }
+                    is GoogleSignInResult.Cancelled -> {
+                        googleBusy = false
+                    }
+                    is GoogleSignInResult.FallbackNeeded -> {
+                        googleBusy = false
+                        googleError = fallback.reason
+                    }
+                    is GoogleSignInResult.Error -> {
+                        googleBusy = false
+                        googleError = fallback.message
+                    }
+                }
+            }
+        }
+    }
+
+    val googleSignInLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult(),
+    ) { result ->
+        when (val signInResult = googleSignInManager.handleSignInResult(result.data)) {
+            is GoogleSignInResult.Success -> {
+                googleError = null
+                if (signInResult.isFirebaseIdToken) {
+                    viewModel.googleFirebaseTokenSignIn(signInResult.idToken)
+                } else {
+                    viewModel.googleSignIn(signInResult.idToken)
+                }
+            }
+            is GoogleSignInResult.Cancelled -> {
+                googleError = null
+            }
+            is GoogleSignInResult.FallbackNeeded -> {
+                runFirebaseGoogleFallback()
+            }
+            is GoogleSignInResult.Error -> {
+                googleError = signInResult.message
+            }
+        }
+    }
 
     LaunchedEffect(state.signedInUser) {
         if (state.signedInUser != null) {
@@ -65,9 +134,12 @@ fun SignupScreen(
         }
     }
 
+    val busy = state.loading || googleBusy
+
     Column(
         modifier = modifier
             .fillMaxSize()
+            .statusBarsPadding()
             .verticalScroll(rememberScrollState())
             .padding(24.dp),
     ) {
@@ -81,6 +153,36 @@ fun SignupScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(20.dp))
+
+        GoogleSignInButton(
+            onClick = {
+                googleError = null
+                if (isGooglePlayAvailable) {
+                    googleSignInLauncher.launch(googleSignInManager.getSignInIntent())
+                } else {
+                    runFirebaseGoogleFallback()
+                }
+            },
+            enabled = !busy,
+            loading = googleBusy,
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        googleError?.let { err ->
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = err,
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+
+        Spacer(Modifier.height(16.dp))
+        HorizontalDivider(
+            modifier = Modifier.fillMaxWidth(),
+            color = MaterialTheme.colorScheme.outlineVariant,
+        )
+        Spacer(Modifier.height(16.dp))
 
         OutlinedTextField(
             value = fullName,
@@ -134,7 +236,7 @@ fun SignupScreen(
 
         Button(
             onClick = { viewModel.signup(fullName, email, password) },
-            enabled = !state.loading &&
+            enabled = !busy &&
                 fullName.trim().length >= 2 &&
                 email.isNotBlank() &&
                 password.length >= 8,

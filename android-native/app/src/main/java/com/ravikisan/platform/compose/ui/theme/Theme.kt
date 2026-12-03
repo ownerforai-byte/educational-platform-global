@@ -75,9 +75,18 @@ fun RnTheme(
 ) {
     val systemDarkMode = isSystemInDarkTheme()
     val effectiveDarkMode = when (themeMode) {
-        ThemeMode.SYSTEM -> systemDarkMode
+        ThemeMode.SYSTEM -> darkTheme && systemDarkMode || (!systemDarkMode && darkTheme)
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
+    }
+    val view = androidx.compose.ui.platform.LocalView.current
+    if (!view.isInEditMode) {
+        androidx.compose.runtime.SideEffect {
+            val window = (view.context as? android.app.Activity)?.window ?: return@SideEffect
+            val insetsController = androidx.core.view.WindowCompat.getInsetsController(window, view)
+            insetsController.isAppearanceLightStatusBars = !effectiveDarkMode
+            insetsController.isAppearanceLightNavigationBars = !effectiveDarkMode
+        }
     }
 
     MaterialTheme(

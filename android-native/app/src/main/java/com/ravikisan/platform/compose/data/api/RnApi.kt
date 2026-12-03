@@ -121,15 +121,15 @@ interface RnApi {
     @GET("api/mobile/home")
     suspend fun mobileHome(): Response<MobileHomeResponse>
 
-    /** `GET /api/notifications` — social notification feed (auth required). */
-    @GET("api/notifications")
+    /** `GET /api/community/notifications` — social notification feed (auth required). */
+    @GET("api/community/notifications")
     suspend fun notifications(
         @Query("cursor") cursor: Long? = null,
         @Query("unread") unread: String? = null,
     ): Response<SocialNotificationsResponse>
 
-    /** `PATCH /api/notifications/read` — mark all (or a list) as read. */
-    @PATCH("api/notifications/read")
+    /** `PATCH /api/community/notifications/read` — mark all (or a list) as read. */
+    @PATCH("api/community/notifications/read")
     suspend fun markNotificationsRead(@Body body: MarkNotificationsReadRequest): Response<Unit>
 
     @POST("api/access-requests/fcm")

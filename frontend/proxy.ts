@@ -236,6 +236,19 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Canonical apex redirect (matches lib/site-url.ts): www.harindrasah.com.np
+  // permanently 308-redirects to harindrasah.com.np so cookies, sessionStorage,
+  // and OAuth callbacks never split across www vs apex origins.
+  const hostHeader = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "")
+    .split(",")[0]
+    ?.trim()
+    .toLowerCase()
+    .replace(/:\d+$/, "");
+  if (hostHeader === "www.harindrasah.com.np") {
+    const apexUrl = new URL(request.nextUrl.pathname + request.nextUrl.search, "https://harindrasah.com.np");
+    return NextResponse.redirect(apexUrl, 308);
+  }
+
   if (isBlockedAutomatedClient(userAgent)) {
     const denied = NextResponse.json(
       { error: "Automated client access denied" },

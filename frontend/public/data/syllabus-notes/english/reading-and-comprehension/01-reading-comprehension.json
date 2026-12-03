@@ -4,46 +4,268 @@
   "topicSlug": "reading-comprehension",
   "topicTitle": "Reading Comprehension",
   "relevance": 100,
-  "source": "generated",
-  "generatedAt": "2026-09-10T13:48:26.104Z",
+  "source": "authored-reading-skills",
   "notes": [
     "**Skimming and scanning.** Skimming reads quickly for the main idea; scanning searches the passage for a specific fact such as a date, name or number.",
     "**Main idea and support.** The main idea is the point of the whole passage; supporting details explain, prove or illustrate it and usually answer factual questions.",
     "**Inference.** An inferred answer is not stated outright — it combines stated details with the reader's reasoning to reveal what the writer implies.",
     "**Vocabulary in context.** Unknown words are decoded from surrounding clues: synonyms, contrast words (but, however), examples and word roots.",
     "**Answering strategy.** Read the questions first, locate the relevant paragraph, answer in your own words unless quoting is required, and check that every part of the question is answered.",
-    "**Comprehension question types — classified**\n\n| Type | What it demands | Winning move |\n|---|---|---|\n| Literal | Locate a stated fact | Point back to the exact line |\n| Inferential | Read beyond the words | Combine two clues; say how they force the answer |\n| Vocabulary in context | Meaning as used here | Test your word back in the sentence |\n| Reference | What does 'it/they' stand for | Walk back to the nearest solid noun |\n| Tone/attitude | Writer's stance | Collect the writer's value words first |"
+    "**Comprehension question types — classified**\n\n| Type | What it demands | Winning move |\n|---|---|---|\n| Literal | Locate a stated fact | Point back to the exact line |\n| Inferential | Read beyond the words | Combine two clues; say how they force the answer |\n| Vocabulary in context | Meaning as used here | Test your word back in the sentence |\n| Reference | What does 'it/they' stand for | Walk back to the nearest solid noun |\n| Tone/attitude | Writer's stance | Collect the writer's value words first |",
+    "## Read with a purpose\n\n**Skimming** gives a rapid overview of the topic and organisation; **scanning** locates a particular name, date, fact or word without reading every sentence. Use skimming before scanning, and underline the sentence that actually answers the question.",
+    "## Main idea and supporting details\n\nThe **main idea** is the central point a paragraph or passage develops. A **topic sentence** often states it, but it may be implied. Supporting details explain, compare, illustrate or prove it; an example is evidence, not automatically the main idea.",
+    "## Literal, inferential and evaluative reading\n\nA **literal** answer is stated directly. An **inference** combines textual clues with reasonable knowledge; it must be supported, not guessed. An **evaluative** answer judges a claim or method using criteria and evidence from the text.",
+    "## Vocabulary in context\n\nUse definition clues, examples, contrast words such as *but* and *however*, and the grammar of the sentence. Substitute a possible meaning and reread the whole sentence. A word can have a context-specific sense that a dictionary's first meaning does not fit.",
+    "## Reference, tone and attitude\n\nFor *it, they, this* or *which*, trace back to the nearest sensible noun. For tone, inspect verbs, adjectives, imagery and punctuation. Distinguish the **writer's** attitude from a character's or speaker's attitude.",
+    "## Answer craft\n\nAnswer every part of the command, use the passage's own terms accurately, and support inferences with a detail or short quotation. Keep facts separate from opinions, and check that an answer about one paragraph has not drifted into another.",
+    "## Question-to-method map\n\n| Question focus | Method | Check |\n|---|---|---|\n| Main idea | Read topic and concluding sentences | Does it cover the whole passage? |\n| Specific detail | Scan for a matching key word | Is the detail exact? |\n| Inference | Link at least two clues | Is another reading equally plausible? |\n| Word meaning | Test substitutes in context | Does grammar and sense both work? |\n| Tone | Collect evaluative language | Whose attitude is it? |"
   ],
-  "confusion": [],
-  "bounds": [],
+  "confusion": [
+    "Skimming is not careless reading: it builds a map before detailed reading.",
+    "An inference is not a personal guess: it needs evidence in the passage.",
+    "The first dictionary meaning of a word may not be its meaning in context."
+  ],
   "practice": [
-    "one worked example for \"Reading Comprehension\" — check units / edge cases.",
-    "recall card: definition → formula → limit → one error to avoid."
+    "Write one literal, one inferential and one evaluative question about a short passage.",
+    "Explain the meaning of an unfamiliar word using two context clues.",
+    "Answer a two-part question and check that both parts are addressed."
   ],
-  "universalFacts": [
-    "answer pattern for \"Reading Comprehension\": define → method → result. Structure earns the marks on 6–10 mark questions."
+  "summary": "Effective comprehension combines purposeful reading, precise vocabulary work and evidence-based answers. Literal questions require accurate location; inferential questions require a justified link between clues; evaluative questions require criteria and textual support.",
+  "mcs": [
+    {
+      "question": "Which method is best for finding one date quickly in a long passage?",
+      "options": [
+        "Scanning",
+        "Paraphrasing every paragraph",
+        "Reading only the title",
+        "Memorising the whole passage"
+      ],
+      "answer": "A",
+      "explanation": "Scanning moves quickly to a specific detail such as a date, name or number."
+    },
+    {
+      "question": "What makes an inference stronger than a guess?",
+      "options": [
+        "It is always stated word for word",
+        "It uses at least one clue from the text and sound reasoning",
+        "It agrees with the reader's experience",
+        "It is longer than a literal answer"
+      ],
+      "answer": "B",
+      "explanation": "An inference goes beyond explicit wording, but its conclusion must be supported by textual evidence."
+    }
   ],
-  "examples": [
-    "Worked: identify given → pick sub-concept → apply standard form → check units / edges."
-  ],
-  "practiceQuestions": [
-    "state + explain the main idea of \"Reading Comprehension\" with one example.",
-    "compare \"Reading Comprehension\" with the related idea from a neighbouring unit.",
-    "solve / apply for \"Reading Comprehension\" and verify the answer is plausible."
-  ],
+  "languageStudy": {
+    "kind": "language",
+    "forms": [
+      "skimming",
+      "scanning",
+      "main idea",
+      "supporting detail",
+      "literal comprehension",
+      "inference",
+      "evaluation",
+      "vocabulary in context",
+      "reference tracking",
+      "tone and attitude"
+    ],
+    "overview": "Reading comprehension is an evidence-based process, not a search for isolated facts. Readers first map a passage, then locate details, interpret implied meanings and judge claims. Strong answers identify the demand of the question, select relevant wording and explain the link between evidence and conclusion. The model passages in this study are original author-created practice texts, not textbook extracts.",
+    "dictionary": [
+      {
+        "term": "skim",
+        "meaning": "to read quickly for a general picture rather than every detail",
+        "example": "Skim the opening and closing sentences to predict the passage's subject."
+      },
+      {
+        "term": "scan",
+        "meaning": "to search a text quickly for a particular item",
+        "example": "Scan the timetable for the train that reaches Pokhara first."
+      },
+      {
+        "term": "infer",
+        "meaning": "to reach a conclusion from clues and reasoning",
+        "example": "Mira's decision to wipe the floor suggests that she accepts responsibility."
+      },
+      {
+        "term": "literal",
+        "meaning": "stated directly in the text, without interpretation",
+        "example": "The reason Mira returned is a literal detail."
+      },
+      {
+        "term": "evaluate",
+        "meaning": "to judge something using clear reasons or standards",
+        "example": "Evaluate whether the writer's examples support the main claim."
+      },
+      {
+        "term": "context",
+        "meaning": "the surrounding words or situation that clarify meaning",
+        "example": "The context shows that *bank* means the side of a river."
+      },
+      {
+        "term": "reference",
+        "meaning": "a word that points back to something already mentioned",
+        "example": "In the model passage, *She* refers to Mira."
+      },
+      {
+        "term": "tone",
+        "meaning": "the writer's manner or attitude expressed through style",
+        "example": "Short sentences and sharp verbs can create an urgent tone."
+      }
+    ],
+    "analysis": [
+      {
+        "heading": "Purpose determines speed",
+        "explanation": "Skimming answers what the passage is broadly about; scanning answers where a required fact appears. Detailed reading follows once the relevant section is located.",
+        "examples": [
+          "Read headings and topic sentences when skimming.",
+          "Move the eye down names, numbers and capitalised words when scanning."
+        ]
+      },
+      {
+        "heading": "Evidence levels",
+        "explanation": "Literal answers reproduce stated information accurately. Inferences require clues plus a logical bridge. Evaluations add a judgement and criteria, but still depend on evidence.",
+        "evidence": "Mira remembers the open bottle, sees a wet patch and wipes it: the clues support, but do not literally state, her acceptance of responsibility."
+      },
+      {
+        "heading": "Vocabulary is tested in use",
+        "explanation": "A synonym may help, but it must preserve the sentence's grammar and intended sense. Contrast clues and examples often narrow the meaning more reliably than an isolated dictionary definition.",
+        "evidence": "A *wet patch* is an area made damp; it is not necessarily a large puddle."
+      },
+      {
+        "heading": "References must be resolved",
+        "explanation": "Pronouns and demonstratives create cohesion. Trace them to the nearest noun that makes sense in number, meaning and sentence position.",
+        "evidence": "After naming Mira, the next sentence uses *She* without changing the subject."
+      },
+      {
+        "heading": "Tone belongs to a voice",
+        "explanation": "Word choice, syntax and imagery reveal attitude. Before naming a tone, decide whether it belongs to the writer, a narrator or a quoted speaker.",
+        "examples": [
+          "Comic exaggeration suggests humour.",
+          "Repeated urgent commands may create anxiety."
+        ]
+      }
+    ],
+    "workedExamples": [
+      {
+        "title": "Separate a literal answer from an inference",
+        "steps": [
+          "Model passage: 'Mira returned to the classroom for her notebook. She remembered leaving her water bottle open.'",
+          "For a literal question, quote or paraphrase the stated object: her notebook.",
+          "For an inference, connect the open bottle with her responsible action afterwards.",
+          "Write the conclusion and identify the clue that supports it."
+        ],
+        "takeaway": "A literal answer reports what is said; an inference explains what the stated clues reasonably imply."
+      },
+      {
+        "title": "Check a vocabulary substitute",
+        "steps": [
+          "Read: 'A wet patch shone beside her chair.'",
+          "Propose 'area' and then the more precise 'damp area'.",
+          "Test the phrase 'damp area shone beside her chair' against the context.",
+          "Retain 'damp area' because it preserves both meaning and grammar."
+        ],
+        "takeaway": "The best contextual meaning fits the whole sentence, not just one neighbouring word."
+      }
+    ],
+    "source": {
+      "title": "Author-created reading-skills models",
+      "kind": "authoring"
+    },
+    "exercises": {
+      "comprehension": {
+        "id": "comprehension",
+        "title": "Comprehension and inference",
+        "description": "Model passage: After the school bell, Mira returned to the classroom for her notebook. The room was quiet, but a wet patch shone beside her chair. She remembered leaving her water bottle open. Rather than blame the cleaner, she wiped the floor and placed the bottle upright.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Why did Mira return to the classroom?",
+            "answer": "She returned to get her notebook.",
+            "explanation": "This is stated directly in the first sentence, so it is a literal answer."
+          },
+          {
+            "kind": "written",
+            "question": "What can be inferred about Mira's attitude towards responsibility? Support the inference.",
+            "answer": "She accepts responsibility rather than shifting blame. She connects the open bottle with the wet patch and cleans the floor herself.",
+            "explanation": "The conclusion is implied by her decision not to blame the cleaner and her practical action."
+          }
+        ]
+      },
+      "vocabulary-and-diction": {
+        "id": "vocabulary-and-diction",
+        "title": "Words in context",
+        "description": "Use the Mira model passage in the comprehension set.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "What does *wet patch* mean here, and which context clues establish the meaning?",
+            "answer": "It means a small damp area of the floor. The earlier open water bottle and the later action of wiping the floor explain why the patch is wet.",
+            "explanation": "The surrounding events, not the word *patch* alone, establish the intended meaning."
+          },
+          {
+            "kind": "written",
+            "question": "Why is *placed the bottle upright* more precise than *put the bottle there*?",
+            "answer": "It states both the action and the bottle's correct position, showing that Mira has corrected the cause of the spill.",
+            "explanation": "Precise diction makes the result visible and links the action to her responsible response."
+          }
+        ]
+      },
+      "objective-questions": {
+        "id": "objective-questions",
+        "title": "Objective reading check",
+        "description": "Use the Mira model passage in the comprehension set.",
+        "questions": [
+          {
+            "kind": "mcq",
+            "question": "What is the best main idea of the model passage?",
+            "options": [
+              "Classrooms should be cleaned more often",
+              "Mira chooses to correct a small mistake responsibly",
+              "Water bottles are dangerous school objects",
+              "The cleaner caused the spill"
+            ],
+            "answer": "B",
+            "explanation": "The passage centres on Mira's recognition of her mistake and her response, not on general cleaning rules."
+          },
+          {
+            "kind": "mcq",
+            "question": "In the second sentence, what does *She* refer to?",
+            "options": [
+              "The cleaner",
+              "The notebook",
+              "Mira",
+              "The water bottle"
+            ],
+            "answer": "C",
+            "explanation": "Mira is the nearest sensible singular human noun, and the following memory belongs to her."
+          }
+        ]
+      },
+      "short-answers": {
+        "id": "short-answers",
+        "title": "Precise short answers",
+        "description": "Answer in one or two sentences and include evidence where required.",
+        "questions": [
+          {
+            "kind": "written",
+            "question": "Which two details show that the spill was probably accidental?",
+            "answer": "Mira had left the bottle open, and she did not deliberately pour out the water. Her surprise and immediate cleaning support an accidental spill.",
+            "explanation": "The open bottle provides the cause, while her response shows no intention to make a mess."
+          },
+          {
+            "kind": "written",
+            "question": "Why should a comprehension answer avoid saying only 'because she is good'?",
+            "answer": "The phrase is a vague judgement. A stronger answer identifies a specific action, such as refusing to blame the cleaner and wiping the floor.",
+            "explanation": "Textual evidence turns a general opinion into a supported reading."
+          }
+        ]
+      }
+    }
+  },
   "keyPoints": [
     "• Reading Comprehension"
   ],
-  "summary": "Reading Comprehension (Reading and Comprehension, English, class-11-notes) covers Reading Comprehension. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
-  "mcqs": [
-    {
-      "question": "A common examiner point on \"Reading Comprehension\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
-      "options": [
-        "True",
-        "False"
-      ],
-      "answer": "True",
-      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
-    }
+  "universalFacts": [
+    "answer pattern for \"Reading Comprehension\": define → method → result. Structure earns the marks on 6–10 mark questions."
   ]
 }

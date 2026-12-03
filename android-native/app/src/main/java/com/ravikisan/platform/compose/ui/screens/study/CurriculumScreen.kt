@@ -4,6 +4,8 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -189,9 +191,23 @@ fun CurriculumScreen(
     viewModel: SyllabusViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val lifecycleOwner = androidx.compose.ui.platform.LocalLifecycleOwner.current
+    androidx.compose.runtime.DisposableEffect(lifecycleOwner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
+                viewModel.refreshAccess()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
-    LaunchedEffect(Unit) { viewModel.loadTree() }
+    LaunchedEffect(Unit) {
+        viewModel.refreshAccess()
+        viewModel.loadTree()
+    }
     LaunchedEffect(entry) {
+        viewModel.refreshAccess()
         when (entry.surface) {
             CurriculumSurface.SUBJECT_HUB -> {
                 viewModel.loadUnits(entry.subjectSlug!!, entry.classSlug)
@@ -218,6 +234,12 @@ fun CurriculumScreen(
     }
 }
 
+private fun matchesClassTrack(apiSlug: String, targetSlug: String?): Boolean {
+    if (targetSlug.isNullOrBlank()) return false
+    return apiSlug.equals(targetSlug, ignoreCase = true) ||
+        apiSlug.removeSuffix("-notes").equals(targetSlug.removeSuffix("-notes"), ignoreCase = true)
+}
+
 @Composable
 private fun SurfaceContent(
     entry: CurriculumEntry,
@@ -226,7 +248,7 @@ private fun SurfaceContent(
     onOpenUnit: (String) -> Unit,
     onNavigatePath: (String) -> Unit,
 ) {
-    val klass = state.tree.firstOrNull { it.slug == entry.classSlug }
+    val klass = state.tree.firstOrNull { matchesClassTrack(it.slug, entry.classSlug) }
     val subject = klass?.subjects?.firstOrNull { it.slug == entry.subjectSlug }
     when (entry.surface) {
         CurriculumSurface.SYLLABUS -> SyllabusSurface(state, viewModel, onNavigatePath)
@@ -489,7 +511,8 @@ private fun SyllabusSurface(
                         action = "Theory Syllabus",
                         onClick = {
                             offerings.firstOrNull()?.let { (offeredClass, offeredSubject) ->
-                                onNavigatePath("/${offeredClass.slug}/${offeredSubject.slug}")
+                                val trackSlug = "${offeredClass.slug.removeSuffix("-notes")}-notes"
+                                onNavigatePath("/$trackSlug/${offeredSubject.slug}")
                             }
                         },
                     )
@@ -509,7 +532,7 @@ private fun SubjectsSurface(
 ) {
     var classFilter by rememberSaveable { mutableStateOf("Class 11") }
     val notesSlug = CurriculumSurfaceMeta.notesSlugForFilter(classFilter)
-    val klass = state.tree.firstOrNull { it.slug == notesSlug }
+    val klass = state.tree.firstOrNull { matchesClassTrack(it.slug, notesSlug) }
     val liveSubjects = klass?.subjects.orEmpty()
     val lowerGrade = CurriculumSurfaceMeta.lowerGradeSubjects[classFilter].orEmpty()
     val totalSubjects = if (notesSlug == null) lowerGrade.size else liveSubjects.size
@@ -519,19 +542,12 @@ private fun SubjectsSurface(
         subtitle = "$classFilter · Pick a subject to study",
     ) {
         item {
-            // Web header carries a search affordance next to the title; it opens
-            // the live native search surface.
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                IconButton(onClick = { onNavigatePath("/search") }) {
-                    Icon(Icons.Filled.Search, contentDescription = "Search subjects")
-                }
-            }
-        }
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 CurriculumSurfaceMeta.classFilters.forEach { filter ->
                     FilterChip(
                         selected = classFilter == filter,

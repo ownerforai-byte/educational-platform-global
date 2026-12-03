@@ -7,6 +7,7 @@ import com.ravikisan.platform.compose.core.network.AttestationInterceptor
 import com.ravikisan.platform.compose.core.network.RedirectGuardInterceptor
 import com.ravikisan.platform.compose.core.network.ResponseCapInterceptor
 import com.ravikisan.platform.compose.core.network.RetryInterceptor
+import com.ravikisan.platform.compose.core.network.SessionAuthInterceptor
 import com.ravikisan.platform.compose.core.stream.OkHttpSseClient
 import com.ravikisan.platform.compose.core.stream.SseClient
 import com.ravikisan.platform.compose.data.api.AiApi
@@ -75,14 +76,18 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(@ApplicationContext context: Context): OkHttpClient {
+    fun provideOkHttpClient(
+        @ApplicationContext context: Context,
+        sessionStore: SessionStore,
+    ): OkHttpClient {
         val builder = OkHttpClient.Builder()
-            .connectTimeout(20, TimeUnit.SECONDS)
-            .readTimeout(20, TimeUnit.SECONDS)
-            .writeTimeout(20, TimeUnit.SECONDS)
+            .connectTimeout(25, TimeUnit.SECONDS)
+            .readTimeout(90, TimeUnit.SECONDS)
+            .writeTimeout(30, TimeUnit.SECONDS)
             .followRedirects(false)
             .followSslRedirects(false)
             .addInterceptor(RetryInterceptor(maxRetries = 3, initialDelayMs = 1_000, maxDelayMs = 16_000))
+            .addInterceptor(SessionAuthInterceptor(sessionStore))
             .addInterceptor(AttestationInterceptor(context, BuildConfig.VERSION_NAME))
             .addInterceptor(RedirectGuardInterceptor())
             .addInterceptor(ResponseCapInterceptor())

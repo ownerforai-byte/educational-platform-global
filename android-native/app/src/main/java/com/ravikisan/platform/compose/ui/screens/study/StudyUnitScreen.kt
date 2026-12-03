@@ -10,142 +10,209 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.ui.components.reader.NoteReader
 import com.ravikisan.platform.compose.ui.components.reader.NoteSection
+import com.ravikisan.platform.compose.ui.components.web.EmbeddedWebsiteContent
 
 /**
- * Study unit screen — note reader host. Route: `study/{unitId}` (Agent 1 wires
- * it; this file never touches RnNavHost).
- *
- * REAL DATA (fake→real swap, study phase 1): [SyllabusScreen] passes
- * `<subjectSlug>:<unitSlug>`; this screen resolves unit metadata from
- * `GET /api/mobile/units?subject=<slug>` and the note body from the real
- * chain `/api/mobile/notes?chapter=<unit title>` → `/api/r-notes/:id`, all
- * offline-tolerant through the Room cache (offline banner when served from
- * cache). Fakes (`local/FakeNotes`) are for unit tests only — never rendered.
+ * Study unit screen — renders the shared website chapter/topic study experience
+ * (`/{track}/{subject}/chapters/{unit}`) inside native chrome with shared
+ * Firebase session authentication, plus offline Room-cached [NoteReader] fallback.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StudyUnitScreen(
     unitId: String,
+    onBack: (() -> Unit)? = null,
+    onNavigatePath: ((String) -> Boolean)? = null,
     viewModel: StudyUnitViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    var preferInteractiveWeb by rememberSaveable(unitId) { mutableStateOf(false) }
 
     LaunchedEffect(unitId) { viewModel.load(unitId) }
 
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        item {
-            when {
-                state.loading -> Text(
-                    "Loading unit…",
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                state.error != null -> Column {
-                    Text(
-                        state.error!!,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    Button(onClick = { viewModel.load(unitId) }) {
-                        Text("Retry")
-                    }
-                }
-                state.unit != null -> {
-                    val unit = state.unit!!
-                    Text(
-                        unit.title,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Text(
-                        "${state.subjectSlug} · Unit ${unit.order} · ${unit.topicCount} Topic${if (unit.topicCount == 1) "" else "s"}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    // No hours chip: the units payload carries no teaching hours,
-                    // and the web only shows the chip when hours are known.
-                    if (state.fromCache || state.noteFromCache) {
-                        Spacer(Modifier.height(4.dp))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                Icons.Filled.CloudOff,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.height(16.dp),
-                            )
-                            Spacer(Modifier.height(0.dp))
+    // Default to native Kotlin NoteReader + JLaTeXMath whenever native sections are loaded
+    // (or still loading); fall back to full interactive web chapter if no r-notes row exists.
+    val showNativeReader = !preferInteractiveWeb &&
+        (state.loading || state.sections.isNotEmpty() || state.webPath.isBlank())
+    val displayTitle = state.unit?.title
+        ?: state.unitSlug.replace('-', ' ').replaceFirstChar { it.uppercase() }.ifBlank { "Study Unit" }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Column {
+                        Text(
+                            text = displayTitle,
+                            style = MaterialTheme.typography.titleMedium,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        val subtitle = state.unit?.let { u ->
+                            "${state.subjectSlug} · Unit ${u.order} · ${u.topicCount} Topic${if (u.topicCount == 1) "" else "s"}"
+                        } ?: state.subjectSlug
+                        if (subtitle.isNotBlank()) {
                             Text(
-                                "  Offline — showing saved copy",
-                                style = MaterialTheme.typography.bodySmall,
+                                text = subtitle,
+                                style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
                             )
                         }
                     }
-                }
-            }
-        }
-        if (state.error == null && state.unit != null) {
-            val unit = state.unit!!
-            item {
-                Text(
-                    "Unit Chapters & Topics (${unit.topicCount})",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
-            item {
-                Text(
-                    "Topic cards open with the per-topic content contract (RQ-6).",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            item {
-                Text(
-                    "Unit Notes",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.padding(top = 8.dp),
-                )
-            }
-            if (state.sections.isEmpty() && !state.loading) {
+                },
+                navigationIcon = {
+                    if (onBack != null) {
+                        IconButton(onClick = onBack) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = "Back",
+                            )
+                        }
+                    }
+                },
+                actions = {
+                    if (state.webPath.isNotBlank() && state.sections.isNotEmpty()) {
+                        FilterChip(
+                            selected = !showNativeReader,
+                            onClick = { preferInteractiveWeb = showNativeReader },
+                            label = { Text(if (showNativeReader) "Interactive" else "Native Notes") },
+                            modifier = Modifier.padding(end = 8.dp),
+                        )
+                    }
+                },
+            )
+        },
+    ) { innerPadding ->
+        if (!showNativeReader && state.webPath.isNotBlank()) {
+            EmbeddedWebsiteContent(
+                path = state.webPath,
+                title = displayTitle,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+                onNavigatePath = onNavigatePath,
+                onFallbackRequested = if (state.sections.isNotEmpty()) {
+                    { preferInteractiveWeb = false }
+                } else {
+                    null
+                },
+            )
+        } else {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
                 item {
-                    Text(
-                        "No published notes for this unit yet.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    when {
+                        state.loading -> Text(
+                            "Loading unit…",
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        state.error != null -> Column {
+                            Text(
+                                state.error!!,
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Button(onClick = { viewModel.load(unitId) }) {
+                                    Text("Retry")
+                                }
+                                if (state.webPath.isNotBlank()) {
+                                    Button(onClick = { preferInteractiveWeb = true }) {
+                                        Text("Open Interactive View")
+                                    }
+                                }
+                            }
+                        }
+                        state.unit != null -> {
+                            val unit = state.unit!!
+                            Text(
+                                unit.title,
+                                style = MaterialTheme.typography.headlineSmall,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            if (state.fromCache || state.noteFromCache) {
+                                Spacer(Modifier.height(4.dp))
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(
+                                        Icons.Filled.CloudOff,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.height(16.dp),
+                                    )
+                                    Text(
+                                        "  Offline — showing saved copy",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
-            } else {
-                item {
-                    NoteReader(
-                        title = state.noteTitle.ifBlank { unit.title },
-                        intro = state.noteIntro,
-                        sections = state.sections.map { section ->
-                            NoteSection(heading = section.heading, paragraphs = section.paragraphs)
-                        },
-                    )
+                if (state.error == null && state.unit != null) {
+                    val unit = state.unit!!
+                    if (state.sections.isEmpty() && !state.loading) {
+                        item {
+                            Column(modifier = Modifier.fillMaxWidth()) {
+                                Text(
+                                    "No offline summary saved for this unit yet.",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                if (state.webPath.isNotBlank()) {
+                                    Spacer(Modifier.height(8.dp))
+                                    Button(onClick = { preferInteractiveWeb = true }) {
+                                        Text("Open Full Study View")
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        item {
+                            NoteReader(
+                                title = state.noteTitle.ifBlank { unit.title },
+                                intro = state.noteIntro,
+                                sections = state.sections.map { section ->
+                                    NoteSection(heading = section.heading, paragraphs = section.paragraphs)
+                                },
+                            )
+                        }
+                    }
                 }
             }
         }

@@ -294,6 +294,16 @@ describe("proxy apex host for App Links", () => {
     expect(response.headers.get("location")).toBeNull();
   });
 
+  it("permanently 308-redirects www.harindrasah.com.np to canonical apex", () => {
+    const response = proxy(
+      new NextRequest("https://www.harindrasah.com.np/login?from=nav", {
+        headers: { host: "www.harindrasah.com.np" },
+      }),
+    );
+    expect(response.status).toBe(308);
+    expect(response.headers.get("location")).toBe("https://harindrasah.com.np/login?from=nav");
+  });
+
   it("bypasses CSP and X-Frame-Options on Firebase /__/auth/* and /__/firebase/* handlers", () => {
     for (const path of ["/__/auth/handler", "/__/auth/iframe", "/__/firebase/init.json"]) {
       const response = proxy(

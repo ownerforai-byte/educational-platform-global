@@ -1,6 +1,7 @@
 package com.ravikisan.platform.compose.data
 
 import com.ravikisan.platform.compose.core.contract.FcmRegistrationRequest
+import com.ravikisan.platform.compose.core.network.SessionAuthInterceptor
 import com.ravikisan.platform.compose.data.api.RnApi
 import com.ravikisan.platform.compose.data.fcm.FcmTokenPolicy
 import kotlinx.serialization.json.Json
@@ -104,6 +105,40 @@ class FcmApiContractTest {
         // null / blank
         assertFalse(FcmTokenPolicy.isValid(null))
         assertFalse(FcmTokenPolicy.isValid("   "))
+    }
+
+    @Test
+    fun `SessionAuthInterceptor attaches bearer token to community notifications`() = kotlinx.coroutines.runBlocking {
+        val session = FakeSessionStore().apply { setAccessToken("live-firebase-jwt") }
+        val client = OkHttpClient.Builder()
+            .addInterceptor(SessionAuthInterceptor(session))
+            .addInterceptor(
+                Interceptor { chain ->
+                    recorded.set(chain.request())
+                    Response.Builder()
+                        .code(200)
+                        .message("OK")
+                        .protocol(okhttp3.Protocol.HTTP_1_1)
+                        .request(chain.request())
+                        .body("""{"items":[],"unreadCount":3}""".toResponseBody("application/json".toMediaType()))
+                        .build()
+                },
+            )
+            .build()
+        val api = Retrofit.Builder()
+            .baseUrl("https://harindrasah.com.np/")
+            .client(client)
+            .addConverterFactory(
+                Json { ignoreUnknownKeys = true }
+                    .asConverterFactory("application/json; charset=utf-8".toMediaType()),
+            )
+            .build()
+            .create(RnApi::class.java)
+
+        api.notifications()
+        val request = recorded.get()!!
+        assertEquals("https://harindrasah.com.np/api/community/notifications", request.url.toString())
+        assertEquals("Bearer live-firebase-jwt", request.header("Authorization"))
     }
 
     private fun okhttp3.RequestBody.asRequestBodyText(): String =

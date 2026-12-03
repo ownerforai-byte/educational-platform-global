@@ -34,7 +34,10 @@ data class StudyUnitUiState(
     val loading: Boolean = false,
     val error: String? = null,
     val fromCache: Boolean = false,
+    val classSlug: String? = null,
     val subjectSlug: String = "",
+    val unitSlug: String = "",
+    val webPath: String = "",
     val unit: MobileUnitDto? = null,
     val noteTitle: String = "",
     val noteIntro: String = "",
@@ -66,21 +69,29 @@ class StudyUnitViewModel @Inject constructor(
         val classSlug = parsed.classSlug
         val subjectSlug = parsed.subjectSlug
         val unitSlug = parsed.unitSlug
-        _state.value = StudyUnitUiState(loading = true, subjectSlug = subjectSlug)
+        val track = if (classSlug?.startsWith("class-12") == true) "class-12-notes" else "class-11-notes"
+        val webPath = "/$track/$subjectSlug/chapters/$unitSlug"
+        _state.value = StudyUnitUiState(
+            loading = true,
+            classSlug = classSlug,
+            subjectSlug = subjectSlug,
+            unitSlug = unitSlug,
+            webPath = webPath,
+        )
         viewModelScope.launch {
             // 1. Unit metadata (class-scoped when the id carries a class track).
             when (val unitsResult = repository.loadUnits(subjectSlug, classSlug)) {
                 is SyllabusRepository.Result.Unavailable -> {
-                    _state.value = StudyUnitUiState(error = unitsResult.message, subjectSlug = subjectSlug)
+                    _state.value = _state.value.copy(loading = false, error = unitsResult.message)
                     return@launch
                 }
                 else -> {
                     val units = payloadUnits(unitsResult)
                     val unit = units.firstOrNull { it.slug == unitSlug }
                     if (unit == null) {
-                        _state.value = StudyUnitUiState(
+                        _state.value = _state.value.copy(
+                            loading = false,
                             error = "Unit not found in $subjectSlug",
-                            subjectSlug = subjectSlug,
                         )
                         return@launch
                     }

@@ -48,7 +48,7 @@ class SseChatStream(
 ) : ChatEventStream {
 
     override fun stream(history: List<ChatTurn>): Flow<String> = flow {
-        val token = session.getAccessToken()
+        val token = com.ravikisan.platform.compose.core.network.FreshTokenResolver.resolveAsync(session)
         if (token.isNullOrBlank()) {
             throw HttpException(401, "Sign in to chat with Veer")
         }

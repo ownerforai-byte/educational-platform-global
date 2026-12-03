@@ -18,9 +18,12 @@ class AttestationInterceptor(
 ) : Interceptor {
 
     override fun intercept(chain: Interceptor.Chain): Response {
-        val builder = chain.request().newBuilder()
+        val request = chain.request()
+        val builder = request.newBuilder()
             .header("User-Agent", userAgent(versionName))
-            .header("Accept", "application/json")
+        if (request.header("Accept") == null) {
+            builder.header("Accept", "application/json")
+        }
 
         if (!com.ravikisan.platform.compose.BuildConfig.DEBUG) {
             val cert = SignatureGuard.getPrimarySigningCertSha256Hex(appContext)

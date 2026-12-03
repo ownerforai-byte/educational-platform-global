@@ -14,12 +14,17 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.School
@@ -85,23 +90,36 @@ fun AppHeader(
     onSignIn: () -> Unit,
     onSignOut: () -> Unit,
     onOpenPeriodicTable: () -> Unit = {},
+    onOpenDrawer: () -> Unit = {},
+    canNavigateBack: Boolean = false,
+    onNavigateBack: () -> Unit = {},
+    onToggleTheme: () -> Unit = {},
+    showExpandedSearchRow: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
-    val showSearchRow = state.user != null || state.access.rank >= StudyAccessLevel.PLUS.rank
+    val isDark = colors.background.luminance() < 0.5f
+    val showSearchRow = showExpandedSearchRow &&
+        (state.user != null || state.access.rank >= StudyAccessLevel.PLUS.rank)
     Surface(
-        color = colors.background.copy(alpha = 0.94f),
+        color = colors.background.copy(alpha = 0.96f),
         contentColor = colors.onBackground,
         modifier = modifier.fillMaxWidth(),
     ) {
-        Column {
+        Column(Modifier.statusBarsPadding()) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .padding(horizontal = 16.dp, vertical = 6.dp),
+                    .heightIn(min = 50.dp)
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                if (canNavigateBack) {
+                    IconActionButton(Icons.AutoMirrored.Filled.ArrowBack, "Back", onNavigateBack)
+                    Spacer(Modifier.width(6.dp))
+                }
+                IconActionButton(Icons.Filled.Menu, "Open navigation menu", onOpenDrawer)
+                Spacer(Modifier.width(8.dp))
                 BrandMark(
                     onClick = onOpenHome,
                     modifier = Modifier.weight(1f, fill = false),
@@ -113,6 +131,12 @@ fun AppHeader(
                     IconActionButton(Icons.Filled.Search, "Search the platform", onOpenSearch)
                     Spacer(Modifier.width(6.dp))
                 }
+                IconActionButton(
+                    icon = if (isDark) Icons.Filled.LightMode else Icons.Filled.DarkMode,
+                    label = if (isDark) "Switch to light theme" else "Switch to dark theme",
+                    onClick = onToggleTheme,
+                )
+                Spacer(Modifier.width(6.dp))
                 NotificationBell(unread = state.unreadCount, onClick = onOpenNotifications)
                 if (!state.creditsHidden && state.credits != null) {
                     Spacer(Modifier.width(6.dp))
@@ -139,12 +163,12 @@ fun AppHeader(
             }
 
             // Header row 2 — the web's centered global search + CEE Periodic Table
-            // pill (visible when the viewer has search on their rung or is signed in).
+            // pill (visible on top-level tabs when viewer has search on their rung or is signed in).
             if (showSearchRow) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
+                        .padding(horizontal = 12.dp)
                         .padding(bottom = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),

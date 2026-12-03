@@ -1,7 +1,9 @@
 package com.ravikisan.platform.compose.ui.screens.auth
 
+import android.app.Activity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -35,9 +38,11 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -49,24 +54,12 @@ import com.ravikisan.platform.compose.data.auth.GoogleSignInManager
 import com.ravikisan.platform.compose.data.auth.GoogleSignInResult
 import com.ravikisan.platform.compose.ui.components.auth.GoogleSignInButton
 import com.ravikisan.platform.compose.ui.theme.RnAccent
+import kotlinx.coroutines.launch
 
-/**
- * CompositionLocal for providing [GoogleSignInManager] through the compose tree.
- * Must be provided at the activity level via [LocalGoogleSignInManagerProvider].
- */
 val LocalGoogleSignInManager = compositionLocalOf<GoogleSignInManager> {
-    error("GoogleSignInManager not provided. Wrap your auth screens with LocalGoogleSignInManagerProvider.")
+    error("GoogleSignInManager not provided.")
 }
 
-/**
- * Login screen (email + password). Backed by [AuthViewModel] → `POST /api/auth/login`.
- * Password lives only in local state and is cleared on dispose (SECURITY.md UI rule).
- *
- * LOOK matches the website `AuthShell` + `LoginForm`: kicker ("Your NEB study
- * space"), title/subtitle, iconed fields, show/hide password toggle, and the
- * trust footer. Google/MFA/forgot-password need shared wiring and are REPORTED
- * rather than faked here.
- */
 @Composable
 fun LoginScreen(
     onSignedIn: () -> Unit,
@@ -76,23 +69,68 @@ fun LoginScreen(
     googleSignInManager: GoogleSignInManager = LocalGoogleSignInManager.current,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val activity = context as? Activity
+    val scope = rememberCoroutineScope()
+
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }
     var googleSignInError by remember { mutableStateOf<String?>(null) }
+    var googleBusy by remember { mutableStateOf(false) }
 
-    // Check if Google Play Services are available for Google Sign-In
-    val isGoogleSignInAvailable = remember { googleSignInManager.isGooglePlayServicesAvailable() }
+    val isGooglePlayAvailable = remember { googleSignInManager.isGooglePlayServicesAvailable() }
 
-    // Launcher for Google Sign-In result
+    val runFirebaseGoogleFallback: () -> Unit = {
+        if (activity == null) {
+            googleSignInError = "Unable to open Google Sign-In from this context."
+        } else {
+            googleBusy = true
+            googleSignInError = null
+            scope.launch {
+                when (val fallback = googleSignInManager.signInWithFirebaseWebOAuth(activity)) {
+                    is GoogleSignInResult.Success -> {
+                        googleBusy = false
+                        if (fallback.isFirebaseIdToken) {
+                            viewModel.googleFirebaseTokenSignIn(fallback.idToken)
+                        } else {
+                            viewModel.googleSignIn(fallback.idToken)
+                        }
+                    }
+                    is GoogleSignInResult.Cancelled -> {
+                        googleBusy = false
+                    }
+                    is GoogleSignInResult.FallbackNeeded -> {
+                        googleBusy = false
+                        googleSignInError = fallback.reason
+                    }
+                    is GoogleSignInResult.Error -> {
+                        googleBusy = false
+                        googleSignInError = fallback.message
+                    }
+                }
+            }
+        }
+    }
+
     val googleSignInLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.StartActivityForResult()
+        contract = ActivityResultContracts.StartActivityForResult(),
     ) { result ->
-        val signInResult = googleSignInManager.handleSignInResult(result.data)
-        when (signInResult) {
+        when (val signInResult = googleSignInManager.handleSignInResult(result.data)) {
             is GoogleSignInResult.Success -> {
                 googleSignInError = null
-                viewModel.googleSignIn(signInResult.idToken)
+                if (signInResult.isFirebaseIdToken) {
+                    viewModel.googleFirebaseTokenSignIn(signInResult.idToken)
+                } else {
+                    viewModel.googleSignIn(signInResult.idToken)
+                }
+            }
+            is GoogleSignInResult.Cancelled -> {
+                googleSignInError = null
+            }
+            is GoogleSignInResult.FallbackNeeded -> {
+                // Play App Signing SHA-1 mismatch or missing GMS token -> seamless Firebase OAuth
+                runFirebaseGoogleFallback()
             }
             is GoogleSignInResult.Error -> {
                 googleSignInError = signInResult.message
@@ -102,14 +140,17 @@ fun LoginScreen(
 
     LaunchedEffect(state.signedInUser) {
         if (state.signedInUser != null) {
-            password = "" // clear before leaving the screen
+            password = ""
             onSignedIn()
         }
     }
 
+    val busy = state.loading || googleBusy
+
     Column(
         modifier = modifier
             .fillMaxSize()
+            .statusBarsPadding()
             .verticalScroll(rememberScrollState())
             .padding(24.dp),
     ) {
@@ -123,6 +164,36 @@ fun LoginScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(20.dp))
+
+        GoogleSignInButton(
+            onClick = {
+                googleSignInError = null
+                if (isGooglePlayAvailable) {
+                    googleSignInLauncher.launch(googleSignInManager.getSignInIntent())
+                } else {
+                    runFirebaseGoogleFallback()
+                }
+            },
+            enabled = !busy,
+            loading = googleBusy,
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        googleSignInError?.let { error ->
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = error,
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+
+        Spacer(Modifier.height(16.dp))
+        HorizontalDivider(
+            modifier = Modifier.fillMaxWidth(),
+            color = MaterialTheme.colorScheme.outlineVariant,
+        )
+        Spacer(Modifier.height(16.dp))
 
         OutlinedTextField(
             value = email,
@@ -163,7 +234,7 @@ fun LoginScreen(
 
         Button(
             onClick = { viewModel.login(email, password) },
-            enabled = !state.loading && email.isNotBlank() && password.isNotBlank(),
+            enabled = !busy && email.isNotBlank() && password.isNotBlank(),
             modifier = Modifier.fillMaxWidth(),
         ) {
             if (state.loading) {
@@ -177,39 +248,11 @@ fun LoginScreen(
             Text("No account? Create one")
         }
 
-        // Google Sign-In section (only if Play Services available)
-        if (isGoogleSignInAvailable) {
-            Spacer(Modifier.height(16.dp))
-            HorizontalDivider(
-                modifier = Modifier.fillMaxWidth(),
-                color = MaterialTheme.colorScheme.outlineVariant,
-            )
-            Spacer(Modifier.height(16.dp))
-
-            GoogleSignInButton(
-                onClick = { googleSignInLauncher.launch(googleSignInManager.getSignInIntent()) },
-                enabled = !state.loading,
-                loading = state.loading,
-                modifier = Modifier.fillMaxWidth(),
-            )
-
-            // Show Google Sign-In error if any
-            googleSignInError?.let { error ->
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    text = error,
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-        }
-
         Spacer(Modifier.height(16.dp))
         AuthTrustFooter()
     }
 }
 
-/** The website `AuthShell` kicker — "Your NEB study space". */
 @Composable
 internal fun AuthKicker() {
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -222,12 +265,11 @@ internal fun AuthKicker() {
     }
 }
 
-/** The website `AuthShell` trust line — "Secure access. Your progress stays with you." */
 @Composable
 internal fun AuthTrustFooter() {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
+        horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
