@@ -23,7 +23,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { VisitorHomeChat } from "@/components/home/visitor-home-chat";
-import { TierCards } from "@/components/plans/tier-cards";
 import { LEGAL_LINKS } from "@/lib/core/legal-links";
 import {
   NAV_SECTIONS,
@@ -570,9 +569,6 @@ export function HomePublic() {
                 </a>{" "}
                 and we will answer personally.
               </p>
-            </div>
-            <div className="mt-10">
-              <TierCards stacked />
             </div>
             <div className="mt-8">
               <Link href="/plans" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary bg-background px-6 text-sm font-bold text-primary transition hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
