@@ -58,10 +58,10 @@ function buildNotification(payload) {
       data = { body: data };
     }
   }
-  const title = asString(notification.title, asString(data.title, "Verner"));
+  const title = asString(notification.title, asString(data.title, "Ravikisan's Platform"));
   const body = asString(
     notification.body,
-    asString(data.body, "Open Verner to continue."),
+    asString(data.body, "Open Ravikisan's Platform to continue."),
   );
   const link = normalizeNotificationPath(
     asString(
@@ -73,8 +73,8 @@ function buildNotification(payload) {
     title,
     options: {
       body,
-      icon: "/profile-picture.jpg",
-      badge: "/profile-picture.jpg",
+      icon: "/icon-192.png",
+      badge: "/icon-192.png",
       data: Object.assign({}, data, { url: link }),
     },
   };

@@ -37,6 +37,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.ViewModel
 import com.ravikisan.platform.compose.core.contract.UserDto
+import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
 import com.ravikisan.platform.compose.ui.screens.mynotes.accessLevelFor
@@ -66,7 +67,7 @@ class AiToolsHubViewModel @Inject constructor(
         this.scope = scope
     }
 
-    internal var scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    internal var scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + safeCoroutineExceptionHandler)
 
     private val _state = MutableStateFlow(AiToolsHubState())
     val state: StateFlow<AiToolsHubState> = _state.asStateFlow()

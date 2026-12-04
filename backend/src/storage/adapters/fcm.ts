@@ -330,8 +330,27 @@ async function sendPush(input: FcmSendInput): Promise<FcmSendResult> {
   // Fail fast on setup problems before touching the batch.
   getAdminSendHandles();
 
+function resolveAndroidChannelId(kind: string | undefined): string {
+  switch (kind) {
+    case "welcome":
+    case "login_success":
+    case "account_approved":
+    case "account_created":
+    case "new_device_login":
+      return "account_alerts";
+    case "chat_message":
+      return "chat_messages";
+    case "community_activity":
+    case "social":
+      return "community_activity";
+    default:
+      return "general";
+  }
+}
+
   const data = toDataPayload(input.payload);
   const link = resolveLink(input.payload);
+  const channelId = resolveAndroidChannelId(data.kind);
 
   const results = await Promise.all(
     tokens.map((token) => {
@@ -340,25 +359,24 @@ async function sendPush(input: FcmSendInput): Promise<FcmSendResult> {
         token,
         notification: { title: input.title, body: input.body },
         data: mergedData,
-        ...(link
-          ? {
-              webpush: {
-                fcmOptions: { link },
-                notification: {
-                  title: input.title,
-                  body: input.body,
-                  icon: "/profile-picture.jpg",
-                  data: Object.assign({ url: link }, data),
-                },
-              },
-              android: {
-                priority: "high",
-                notification: {
-                  channelId: "community_activity",
-                },
-              },
-            }
-          : {}),
+        webpush: {
+          ...(link ? { fcmOptions: { link } } : {}),
+          notification: {
+            title: input.title,
+            body: input.body,
+            icon: "/icon-192.png",
+            badge: "/icon-192.png",
+            data: Object.assign(link ? { url: link } : {}, data),
+          },
+        },
+        android: {
+          priority: "high",
+          notification: {
+            channelId,
+            icon: "ic_notification",
+            color: "#0D9488",
+          },
+        },
       };
       return sendToToken(token, message);
     }),

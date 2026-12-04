@@ -60,7 +60,7 @@ fun PracticeQuizScreen(
     androidx.compose.runtime.LaunchedEffect(setId) { viewModel.load() }
 
     when {
-        error != null -> EmptyQuiz(message = error!!, onExit = onExit, onRetry = viewModel::retry)
+        error != null -> EmptyQuiz(message = error.orEmpty(), onExit = onExit, onRetry = viewModel::retry)
         loading || questions.isEmpty() -> EmptyQuiz(message = "Loading exam…", onExit = onExit)
         finished -> ScoreSummary(
             set = PracticeSet(id = setId, title = viewModel.examTitle, durationMin = 0, questionCount = questions.size),

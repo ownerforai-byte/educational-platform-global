@@ -1,6 +1,7 @@
 package com.ravikisan.platform.compose.ui.screens.ai
 
 import androidx.lifecycle.ViewModel
+import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -34,7 +35,7 @@ class VeerChatViewModel @Inject constructor(
         this.scope = scope
     }
 
-    internal var scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    internal var scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + safeCoroutineExceptionHandler)
 
     private val _messages = MutableStateFlow<List<ChatMessage>>(emptyList())
     val messages: StateFlow<List<ChatMessage>> = _messages.asStateFlow()

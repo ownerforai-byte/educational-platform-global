@@ -23,6 +23,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import com.ravikisan.platform.compose.core.contract.QuizHistoryDetailDto
 import com.ravikisan.platform.compose.core.contract.QuizHistoryRowDto
+import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
 import com.ravikisan.platform.compose.ui.screens.ai.AiEmptyState
@@ -73,7 +74,7 @@ class AiQuizHistoryViewModel @Inject constructor(
         this.scope = scope
     }
 
-    internal var scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    internal var scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + safeCoroutineExceptionHandler)
 
     private val _state = MutableStateFlow(
         AiQuizHistoryState(accessLevel = accessLevelFor(sessionStore.getUser())),
@@ -161,9 +162,10 @@ fun AiQuizHistoryScreen(
             title = "Quiz History",
             description = "Review your quiz attempts, answers and AI feedback.",
         )
+        val errMsg = state.error
         when {
             state.loading -> AiLoadingState(label = "Loading your quizzes…")
-            state.error != null -> AiErrorState(message = state.error!!, onRetry = viewModel::refresh)
+            errMsg != null -> AiErrorState(message = errMsg, onRetry = viewModel::refresh)
             !state.migrated -> AiEmptyState(
                 description = "Quiz history storage is not available in this deployment yet.",
             )

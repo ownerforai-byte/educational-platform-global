@@ -58,7 +58,7 @@ fun CommunityScreen(viewModel: CommunityViewModel = hiltViewModel()) {
         }
         when {
             state.error != null -> Column(Modifier.padding(32.dp)) {
-                Text(state.error!!, style = MaterialTheme.typography.titleMedium)
+                Text(state.error.orEmpty(), style = MaterialTheme.typography.titleMedium)
             }
             state.posts.isEmpty() && !state.loading -> Column(Modifier.padding(32.dp)) {
                 Text("No posts yet", style = MaterialTheme.typography.titleMedium)

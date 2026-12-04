@@ -240,7 +240,8 @@ fun MindmapScreen(
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                     Text("${state.nodeCount} visible nodes", style = MaterialTheme.typography.labelSmall, color = secondaryText)
                     if (state.nodeSearch.isNotBlank()) {
-                        val matches = MindmapLayout.visibleNodes(state.tree!!).count { it.label.contains(state.nodeSearch.trim(), ignoreCase = true) }
+                        val treeNodes = state.tree?.let { MindmapLayout.visibleNodes(it) }.orEmpty()
+                        val matches = treeNodes.count { it.label.contains(state.nodeSearch.trim(), ignoreCase = true) }
                         Text("$matches matches", style = MaterialTheme.typography.labelSmall, color = matchAccent)
                     }
                 }

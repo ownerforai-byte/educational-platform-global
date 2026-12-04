@@ -2,6 +2,7 @@ package com.ravikisan.platform.compose.data.fcm
 
 import android.app.PendingIntent
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -15,16 +16,8 @@ import javax.inject.Inject
 
 /**
  * Native FCM entry point. Handles incoming push notifications from Cloud Functions
- * and shows system-tray notifications with deep links to relevant screens.
- *
- * Supported notification kinds:
- * - chat_message: Opens specific chat room
- * - quiz_result: Opens quiz results
- * - new_note: Opens subject notes
- * - streak_reminder: Opens home/streak section
- * - achievement: Opens achievements screen
- * - social: Opens community/social
- * - announcement: General announcements
+ * and shows system-tray notifications with official Ravikisan's Platform branding
+ * and deep links to relevant screens.
  */
 @AndroidEntryPoint
 class RnFirebaseMessagingService : FirebaseMessagingService() {
@@ -44,16 +37,58 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
         val kind = data["kind"]
 
         when (kind) {
+            "welcome", "account_created" -> showWelcomeNotification(message, data)
+            "login_success", "new_device_login" -> showLoginSuccessNotification(message, data)
             "chat_message" -> showChatNotification(message, data)
             "quiz_result" -> showQuizResultNotification(message, data)
             "new_note" -> showNewNoteNotification(message, data)
             "streak_reminder" -> showStreakReminderNotification(message, data)
             "achievement" -> showAchievementNotification(message, data)
-            "social" -> showSocialNotification(message, data)
+            "social", "community_activity" -> showSocialNotification(message, data)
             "announcement" -> showAnnouncementNotification(message, data)
             "account_approved" -> showAccountApprovedNotification(message, data)
             else -> showGenericNotification(message)
         }
+    }
+
+    // ── Account welcome & login confirmations ───────────────────────────
+
+    private fun showWelcomeNotification(message: RemoteMessage, data: Map<String, String>) {
+        val title = message.notification?.title ?: data["title"] ?: "Welcome to Ravikisan's Platform!"
+        val body = message.notification?.body ?: data["body"]
+            ?: "Your account is ready. Explore NEB notes, PYQs, labs, and Veer AI."
+        val intent = Intent(this, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            putExtra(MainActivity.EXTRA_NAVIGATE_TO, "welcome")
+        }
+        showNotification(
+            id = "welcome".hashCode(),
+            title = title,
+            body = body,
+            channelId = RnApp.CHANNEL_ACCOUNT,
+            intent = intent,
+            category = NotificationCompat.CATEGORY_STATUS,
+            priority = NotificationCompat.PRIORITY_HIGH,
+        )
+    }
+
+    private fun showLoginSuccessNotification(message: RemoteMessage, data: Map<String, String>) {
+        val title = message.notification?.title ?: data["title"] ?: "Successfully logged in"
+        val body = message.notification?.body ?: data["body"]
+            ?: "Welcome back to Ravikisan's Platform. Your study space is ready."
+        val intent = Intent(this, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            putExtra(MainActivity.EXTRA_NAVIGATE_TO, "login_success")
+        }
+        showNotification(
+            id = message.messageId?.hashCode() ?: "login_success".hashCode(),
+            title = title,
+            body = body,
+            channelId = RnApp.CHANNEL_ACCOUNT,
+            intent = intent,
+            category = NotificationCompat.CATEGORY_STATUS,
+            priority = NotificationCompat.PRIORITY_HIGH,
+        )
     }
 
     // ── Chat message notifications ──────────────────────────────────────
@@ -97,7 +132,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
         }
 
         showNotification(
-            id = quizId?.hashCode() ?: message.messageId.hashCode(),
+            id = quizId?.hashCode() ?: message.messageId?.hashCode() ?: System.currentTimeMillis().toInt(),
             title = title,
             body = body,
             channelId = RnApp.CHANNEL_GENERAL,
@@ -122,7 +157,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
         }
 
         showNotification(
-            id = "_".hashCode(),
+            id = "${subject.orEmpty()}:${unit.orEmpty()}:${message.messageId ?: System.currentTimeMillis()}".hashCode(),
             title = title,
             body = body,
             channelId = RnApp.CHANNEL_UPDATES,
@@ -167,7 +202,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
         }
 
         showNotification(
-            id = achievementId?.hashCode() ?: message.messageId.hashCode(),
+            id = achievementId?.hashCode() ?: message.messageId?.hashCode() ?: System.currentTimeMillis().toInt(),
             title = title,
             body = body,
             channelId = RnApp.CHANNEL_GENERAL,
@@ -177,11 +212,11 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
         )
     }
 
-    // ── Social notifications ──────────────────────────────────────
+    // ── Social & Community notifications ────────────────────────────────
 
     private fun showSocialNotification(message: RemoteMessage, data: Map<String, String>) {
         val title = message.notification?.title ?: data["title"] ?: "Community Update"
-        val body = message.notification?.body ?: data["message"] ?: "New activity in your community."
+        val body = message.notification?.body ?: data["message"] ?: data["body"] ?: "New activity in your community."
         val postId = data["postId"]
         val notificationId = data["notificationId"]
 
@@ -192,12 +227,13 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
         }
 
         showNotification(
-            id = notificationId?.hashCode() ?: message.messageId.hashCode(),
+            id = notificationId?.hashCode() ?: message.messageId?.hashCode() ?: System.currentTimeMillis().toInt(),
             title = title,
             body = body,
-            channelId = RnApp.CHANNEL_CHAT,
+            channelId = RnApp.CHANNEL_COMMUNITY,
             intent = intent,
             category = NotificationCompat.CATEGORY_SOCIAL,
+            priority = NotificationCompat.PRIORITY_HIGH,
             groupKey = "social",
         )
     }
@@ -206,7 +242,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
 
     private fun showAnnouncementNotification(message: RemoteMessage, data: Map<String, String>) {
         val title = message.notification?.title ?: data["title"] ?: "Announcement"
-        val body = message.notification?.body ?: data["message"] ?: "New announcement from Ravikisan."
+        val body = message.notification?.body ?: data["message"] ?: "New announcement from Ravikisan's Platform."
         val announcementId = data["announcementId"]
 
         val intent = Intent(this, MainActivity::class.java).apply {
@@ -216,7 +252,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
         }
 
         showNotification(
-            id = announcementId?.hashCode() ?: message.messageId.hashCode(),
+            id = announcementId?.hashCode() ?: message.messageId?.hashCode() ?: System.currentTimeMillis().toInt(),
             title = title,
             body = body,
             channelId = RnApp.CHANNEL_UPDATES,
@@ -228,8 +264,8 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
     // ── Account approved notifications ──────────────────────────────────
 
     private fun showAccountApprovedNotification(message: RemoteMessage, data: Map<String, String>) {
-        val title = message.notification?.title ?: data["title"] ?: "Your account is approved"
-        val body = message.notification?.body ?: data["body"] ?: "Sign in to start learning."
+        val title = message.notification?.title ?: data["title"] ?: "Your account is active"
+        val body = message.notification?.body ?: data["body"] ?: "Sign in to start learning on Ravikisan's Platform."
         val deepLink = data["deepLink"]
 
         val intent = Intent(this, MainActivity::class.java).apply {
@@ -242,7 +278,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
             id = "account_approved".hashCode(),
             title = title,
             body = body,
-            channelId = RnApp.CHANNEL_GENERAL,
+            channelId = RnApp.CHANNEL_ACCOUNT,
             intent = intent,
             category = NotificationCompat.CATEGORY_STATUS,
             priority = NotificationCompat.PRIORITY_HIGH,
@@ -292,9 +328,14 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0
 
         val pendingIntent = PendingIntent.getActivity(this, id, intent, pendingFlags)
+        val largeIcon = runCatching {
+            BitmapFactory.decodeResource(resources, R.mipmap.ic_launcher)
+        }.getOrNull()
 
         val notification = NotificationCompat.Builder(this, channelId)
             .setSmallIcon(R.drawable.ic_notification)
+            .setColor(AppNotificationHelper.BRAND_TEAL)
+            .setSubText(AppNotificationHelper.OFFICIAL_NAME)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
@@ -302,6 +343,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
             .setPriority(priority)
             .setContentIntent(pendingIntent)
             .apply {
+                if (largeIcon != null) setLargeIcon(largeIcon)
                 category?.let { setCategory(it) }
                 groupKey?.let { setGroup(it) }
             }

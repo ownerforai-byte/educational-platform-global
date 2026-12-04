@@ -10,6 +10,8 @@ export type NotificationKind =
   | "account_approved"
   | "account_created"
   | "account_rejected"
+  | "welcome"
+  | "login_success"
   | "sparks_refilled"
   | "sparks_low"
   | "device_limit_warning"

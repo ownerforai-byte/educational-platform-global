@@ -230,10 +230,12 @@ private class NativeAuthBridge(
             val token = prepareWebSession(appContext, forceRefresh = true)
             val ok = !token.isNullOrBlank()
             withContext(Dispatchers.Main) {
-                webViewProvider()?.evaluateJavascript(
-                    "window.dispatchEvent(new CustomEvent('rn-native-token',{detail:{ok:$ok}}))",
-                    null,
-                )
+                runCatching {
+                    webViewProvider()?.evaluateJavascript(
+                        "window.dispatchEvent(new CustomEvent('rn-native-token',{detail:{ok:$ok}}))",
+                        null,
+                    )
+                }
             }
         }
     }
@@ -269,15 +271,20 @@ fun WebContentScreen(
     var showOffline by remember { mutableStateOf(false) }
     var canGoBack by remember { mutableStateOf(false) }
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
+    val destroyed = remember { booleanArrayOf(false) }
+    val isDarkTheme = MaterialTheme.colorScheme.background.luminance() < 0.5f
 
     BackHandler(enabled = canGoBack && !showOffline) {
-        webViewRef?.goBack()
+        if (!destroyed[0]) webViewRef?.goBack()
     }
 
     DisposableEffect(Unit) {
         onDispose {
-            webViewRef?.stopLoading()
-            webViewRef?.destroy()
+            destroyed[0] = true
+            runCatching {
+                webViewRef?.stopLoading()
+                webViewRef?.destroy()
+            }
             webViewRef = null
         }
     }
@@ -288,7 +295,7 @@ fun WebContentScreen(
             subtitle = "harindrasah.com.np$normalizedPath",
             showBackButton = showBackButton,
             onBack = {
-                if (canGoBack && !showOffline) {
+                if (!destroyed[0] && canGoBack && !showOffline) {
                     webViewRef?.goBack()
                 } else {
                     onBack()
@@ -297,7 +304,9 @@ fun WebContentScreen(
             onReload = {
                 errorMessage = null
                 showOffline = false
-                webViewRef?.reload() ?: webViewRef?.loadUrl(fullUrl)
+                if (!destroyed[0]) {
+                    webViewRef?.reload() ?: webViewRef?.loadUrl(withNativeThemeHint(fullUrl, isDarkTheme))
+                }
             },
             onOpenExternal = {
                 runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(fullUrl))) }
@@ -337,7 +346,7 @@ fun WebContentScreen(
                     message = errorMessage,
                     onRetry = {
                         errorMessage = null
-                        webViewRef?.loadUrl(fullUrl)
+                        if (!destroyed[0]) webViewRef?.loadUrl(withNativeThemeHint(fullUrl, isDarkTheme))
                     },
                     secondaryLabel = if (offlineFallback != null) "Open offline version" else null,
                     onSecondary = { showOffline = true },
@@ -481,6 +490,13 @@ private fun WebsiteWebView(
     val appliedTheme = remember { arrayOfNulls<Boolean>(1) }
     val loadedUrl = remember { arrayOfNulls<String>(1) }
     val webViewHolder = remember { arrayOfNulls<WebView>(1) }
+    val destroyed = remember { booleanArrayOf(false) }
+
+    fun safeEvalJs(view: WebView?, js: String) {
+        if (!destroyed[0] && view != null) {
+            runCatching { view.evaluateJavascript(js, null) }
+        }
+    }
 
     // 1) Hand the native Firebase session to the website BEFORE the first load,
     // 2) keep it fresh while the page stays open (ID tokens expire after 60 min),
@@ -503,6 +519,7 @@ private fun WebsiteWebView(
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
+            destroyed[0] = true
             lifecycleOwner.lifecycle.removeObserver(observer)
             webViewHolder[0] = null
         }
@@ -563,7 +580,7 @@ private fun WebsiteWebView(
                 webChromeClient = object : WebChromeClient() {
                     override fun onProgressChanged(view: WebView?, newProgress: Int) {
                         if (newProgress >= 10) {
-                            view?.evaluateJavascript(buildNativeBridgeJs(currentIsDark, currentUid), null)
+                            safeEvalJs(view, buildNativeBridgeJs(currentIsDark, currentUid))
                         }
                         onProgressChanged(newProgress)
                     }
@@ -574,18 +591,18 @@ private fun WebsiteWebView(
                     }
 
                     override fun onPageCommitVisible(view: WebView?, url: String?) {
-                        view?.evaluateJavascript(buildNativeBridgeJs(currentIsDark, currentUid), null)
+                        safeEvalJs(view, buildNativeBridgeJs(currentIsDark, currentUid))
                     }
 
                     override fun onPageFinished(view: WebView?, url: String?) {
-                        view?.evaluateJavascript(buildNativeBridgeJs(currentIsDark, currentUid), null)
-                        if (view != null) onPageFinished(view)
+                        safeEvalJs(view, buildNativeBridgeJs(currentIsDark, currentUid))
+                        if (view != null && !destroyed[0]) onPageFinished(view)
                     }
 
                     override fun doUpdateVisitedHistory(view: WebView?, url: String?, isReload: Boolean) {
                         // Client-side (Next.js) navigations keep the same document;
                         // re-assert the bridge so newly mounted chrome stays hidden.
-                        view?.evaluateJavascript(buildNativeBridgeJs(currentIsDark, currentUid), null)
+                        safeEvalJs(view, buildNativeBridgeJs(currentIsDark, currentUid))
                     }
 
                     override fun onReceivedError(
@@ -634,15 +651,16 @@ private fun WebsiteWebView(
             }
         },
         update = { webView ->
+            if (destroyed[0]) return@AndroidView
             webView.setBackgroundColor(surfaceBgColor)
             if (appliedTheme[0] != isDark) {
                 appliedTheme[0] = isDark
-                webView.evaluateJavascript(bridgeJs, null)
+                safeEvalJs(webView, bridgeJs)
             }
             if (sessionReady && loadedUrl[0] != url) {
                 loadedUrl[0] = url
-                webView.evaluateJavascript(bridgeJs, null)
-                webView.loadUrl(withNativeThemeHint(url, isDark))
+                safeEvalJs(webView, bridgeJs)
+                runCatching { webView.loadUrl(withNativeThemeHint(url, isDark)) }
             }
         },
     )
@@ -671,15 +689,20 @@ fun EmbeddedWebsiteContent(
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var canGoBack by remember { mutableStateOf(false) }
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
+    val destroyed = remember { booleanArrayOf(false) }
+    val isDarkTheme = MaterialTheme.colorScheme.background.luminance() < 0.5f
 
     BackHandler(enabled = canGoBack) {
-        webViewRef?.goBack()
+        if (!destroyed[0]) webViewRef?.goBack()
     }
 
     DisposableEffect(normalizedPath) {
         onDispose {
-            webViewRef?.stopLoading()
-            webViewRef?.destroy()
+            destroyed[0] = true
+            runCatching {
+                webViewRef?.stopLoading()
+                webViewRef?.destroy()
+            }
             webViewRef = null
         }
     }
@@ -715,7 +738,7 @@ fun EmbeddedWebsiteContent(
             message = errorMessage,
             onRetry = {
                 errorMessage = null
-                webViewRef?.loadUrl(fullUrl)
+                if (!destroyed[0]) webViewRef?.loadUrl(withNativeThemeHint(fullUrl, isDarkTheme))
             },
             secondaryLabel = if (onFallbackRequested != null) "View saved notes" else null,
             onSecondary = { onFallbackRequested?.invoke() },

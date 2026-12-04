@@ -52,7 +52,7 @@ fun PracticeHubScreen(
     val selectedSet = state.sets.firstOrNull { it.id == selectedSetId }
 
     when {
-        state.error != null -> ErrorPane(message = state.error!!, onRetry = viewModel::loadCatalog)
+        state.error != null -> ErrorPane(message = state.error.orEmpty(), onRetry = viewModel::loadCatalog)
         selectedSet != null -> SetPreview(
             set = selectedSet,
             questions = state.previewQuestions,

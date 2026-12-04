@@ -102,14 +102,15 @@ private fun isNote(v: JsonElement?): Boolean {
 
 private fun JsonElement.toNote(): PersonalNote {
     val o = this as JsonObject
+    fun str(key: String) = (o[key] as? JsonPrimitive)?.content.orEmpty()
     return PersonalNote(
-        id = o["id"]!!.jsonPrimitive.content,
-        title = o["title"]!!.jsonPrimitive.content,
-        body = o["body"]!!.jsonPrimitive.content,
-        quote = o["quote"]!!.jsonPrimitive.content,
-        subjectKey = o["subjectKey"]!!.jsonPrimitive.content,
-        createdAt = o["createdAt"]!!.jsonPrimitive.content,
-        updatedAt = o["updatedAt"]!!.jsonPrimitive.content,
+        id = str("id"),
+        title = str("title"),
+        body = str("body"),
+        quote = str("quote"),
+        subjectKey = str("subjectKey"),
+        createdAt = str("createdAt"),
+        updatedAt = str("updatedAt"),
     )
 }
 

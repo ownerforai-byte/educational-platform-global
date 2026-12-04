@@ -102,7 +102,7 @@ export function FcmNotificationListener() {
             }
           };
 
-          const title = payload.notification?.title ?? "Verner";
+          const title = payload.notification?.title ?? "Ravikisan's Platform";
           const body = payload.notification?.body ?? "Open the app to continue.";
           const data = (payload.data ?? {}) as Record<string, string>;
           const deepLink = normalizeDeepLink(deepLinkFromPayload(data));

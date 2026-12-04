@@ -129,11 +129,11 @@ fun BillingScreen(
                         .background(MaterialTheme.colorScheme.surfaceVariant),
                 )
             }
-        } else if (state.info != null) {
-            val info = state.info!!
-            item {
-                SummaryCard(label = "Content sparks", value = "${info.credits}", big = true)
-            }
+        } else {
+            state.info?.let { info ->
+                item {
+                    SummaryCard(label = "Content sparks", value = "${info.credits}", big = true)
+                }
             item {
                 val caption = when {
                     info.pendingRequests.isNotEmpty() -> "${info.pendingRequests.size} premium request pending"
@@ -149,6 +149,7 @@ fun BillingScreen(
                     value = "+${sum?.granted ?: 0} / -${sum?.spent ?: 0}",
                     caption = "${sum?.count ?: 0} entries",
                 )
+            }
             }
         }
 

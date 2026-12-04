@@ -25,6 +25,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import com.ravikisan.platform.compose.core.contract.ChatSessionSummaryDto
 import com.ravikisan.platform.compose.core.contract.HistorySearchResponseDto
+import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
 import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
@@ -76,7 +77,7 @@ class AiHistoryViewModel @Inject constructor(
         this.scope = scope
     }
 
-    internal var scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    internal var scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + safeCoroutineExceptionHandler)
 
     private val _state = MutableStateFlow(AiHistoryState())
     val state: StateFlow<AiHistoryState> = _state.asStateFlow()

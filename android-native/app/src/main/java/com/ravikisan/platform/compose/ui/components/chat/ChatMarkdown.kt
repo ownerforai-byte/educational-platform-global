@@ -118,7 +118,8 @@ private fun parseBlocks(content: String): List<MdBlock> {
             HEADING.matches(trimmed) -> {
                 flushAll()
                 val level = trimmed.takeWhile { it == '#' }.length
-                blocks.add(MdBlock.Heading(level, HEADING.find(trimmed)!!.groupValues[1].trim()))
+                val text = HEADING.find(trimmed)?.groupValues?.getOrNull(1)?.trim() ?: trimmed.trimStart('#').trim()
+                blocks.add(MdBlock.Heading(level, text))
             }
             trimmed.startsWith(">") -> {
                 flushPara()
@@ -128,12 +129,14 @@ private fun parseBlocks(content: String): List<MdBlock> {
             BULLET.matches(line) -> {
                 flushPara()
                 flushQuote()
-                bullets.add(BULLET.find(line)!!.groupValues[1].trim())
+                val item = BULLET.find(line)?.groupValues?.getOrNull(1)?.trim() ?: trimmed
+                bullets.add(item)
             }
             ORDERED.matches(line) -> {
                 flushPara()
                 flushQuote()
-                numbers.add(ORDERED.find(line)!!.groupValues[1].trim())
+                val item = ORDERED.find(line)?.groupValues?.getOrNull(1)?.trim() ?: trimmed
+                numbers.add(item)
             }
             trimmed.isEmpty() -> flushAll()
             IMAGE.containsMatchIn(trimmed) -> {

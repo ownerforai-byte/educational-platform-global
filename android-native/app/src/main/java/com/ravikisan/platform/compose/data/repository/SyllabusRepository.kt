@@ -98,8 +98,9 @@ class SyllabusRepository(
                 else api.mobileUnitsScoped(subjectSlug, normalizedClass)
             },
             extract = { response ->
-                response.data?.units?.takeIf { response.data.subject != null }?.let {
-                    Payload.Units(response.data.subject!!.slug, it, normalizedClass)
+                val subjectRef = response.data?.subject
+                response.data?.units?.takeIf { subjectRef != null }?.let {
+                    Payload.Units(subjectRef?.slug.orEmpty(), it, normalizedClass)
                 }
             },
             encode = { payload ->

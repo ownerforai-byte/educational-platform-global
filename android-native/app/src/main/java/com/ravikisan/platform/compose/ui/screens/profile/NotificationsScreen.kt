@@ -92,7 +92,7 @@ fun NotificationsScreen(
                 horizontalArrangement = Arrangement.Center,
             ) { androidx.compose.material3.CircularProgressIndicator() }
             state.error != null -> Column(Modifier.padding(24.dp)) {
-                Text(state.error!!, color = MaterialTheme.colorScheme.error)
+                Text(state.error.orEmpty(), color = MaterialTheme.colorScheme.error)
                 Spacer(Modifier.height(8.dp))
                 Button(onClick = viewModel::load) { Text("Retry") }
             }

@@ -164,9 +164,9 @@ object CurriculumRouteMap {
         return when (entry.surface) {
             CurriculumSurface.SYLLABUS -> "syllabus"
             CurriculumSurface.SUBJECTS -> "subjects"
-            CurriculumSurface.CLASS_HUB -> "class-hub/${slugFor(entry.classSlug!!)}"
-            CurriculumSurface.SUBJECT_HUB -> "class-hub/${slugFor(entry.classSlug!!, entry.subjectSlug)}"
-            CurriculumSurface.THEORY -> "class-hub/${slugFor(entry.classSlug!!, entry.subjectSlug)}/theory"
+            CurriculumSurface.CLASS_HUB -> "class-hub/${slugFor(entry.classSlug.orEmpty())}"
+            CurriculumSurface.SUBJECT_HUB -> "class-hub/${slugFor(entry.classSlug.orEmpty(), entry.subjectSlug)}"
+            CurriculumSurface.THEORY -> "class-hub/${slugFor(entry.classSlug.orEmpty(), entry.subjectSlug)}/theory"
         }
     }
 }
@@ -210,11 +210,14 @@ fun CurriculumScreen(
         viewModel.refreshAccess()
         when (entry.surface) {
             CurriculumSurface.SUBJECT_HUB -> {
-                viewModel.loadUnits(entry.subjectSlug!!, entry.classSlug)
+                entry.subjectSlug?.let { viewModel.loadUnits(it, entry.classSlug) }
             }
             CurriculumSurface.THEORY -> {
-                viewModel.loadUnits(entry.subjectSlug!!, entry.classSlug)
-                viewModel.loadTheory(entry.classSlug!!, entry.subjectSlug)
+                val subj = entry.subjectSlug
+                if (subj != null) {
+                    viewModel.loadUnits(subj, entry.classSlug)
+                    entry.classSlug?.let { cls -> viewModel.loadTheory(cls, subj) }
+                }
             }
             else -> {}
         }
@@ -228,7 +231,7 @@ fun CurriculumScreen(
     Column(Modifier.fillMaxSize()) {
         when {
             needsSignIn -> SignInCard(onOpenAuth)
-            locked -> LockedSectionCard(section!!, onGoHome)
+            locked && section != null -> LockedSectionCard(section, onGoHome)
             else -> SurfaceContent(entry, state, viewModel, onOpenUnit, onNavigatePath)
         }
     }
@@ -276,7 +279,7 @@ private fun ClassHubSurface(
     ) {
         when {
             state.loading -> item { LoadingMessage() }
-            state.error != null -> item { ErrorMessage(state.error!!, viewModel::loadTree) }
+            state.error != null -> item { ErrorMessage(state.error.orEmpty(), viewModel::loadTree) }
             klass == null -> item {
                 if (state.tree.isEmpty()) LoadingMessage()
                 else ErrorMessage("This class is not in the published syllabus.", viewModel::loadTree)
@@ -356,7 +359,7 @@ private fun SubjectHubSurface(
         when {
             subject == null -> item { ErrorMessage("This subject is not in the official syllabus for this class track.", null) }
             state.unitsLoading -> item { LoadingMessage("Loading syllabus units…") }
-            state.error != null -> item { ErrorMessage(state.error!!, { viewModel.loadUnits(entry.subjectSlug!!, entry.classSlug) }) }
+            state.error != null -> item { ErrorMessage(state.error.orEmpty(), { entry.subjectSlug?.let { viewModel.loadUnits(it, entry.classSlug) } }) }
             else -> {
                 if (state.unitsFromCache) item { OfflineMessage() }
                 // Web renders the OfficialSyllabusPanel above the unit cards.
@@ -426,7 +429,7 @@ private fun TheorySurface(
         item { SectionHeading("\uD83D\uDCD8 Theory") }
         when {
             state.theoryLoading -> item { LoadingMessage("Loading theory…") }
-            state.theoryError != null -> item { ErrorMessage(state.theoryError!!, { viewModel.loadTheory(entry.classSlug!!, entry.subjectSlug!!) }) }
+            state.theoryError != null -> item { ErrorMessage(state.theoryError.orEmpty(), { val cls = entry.classSlug; val subj = entry.subjectSlug; if (cls != null && subj != null) viewModel.loadTheory(cls, subj) }) }
             state.theoryBlocks.isEmpty() -> item {
                 EmptyMessage("Theory coming soon", "Hand-written theory notes for this subject will appear here once published.")
             }
@@ -444,7 +447,7 @@ private fun TheorySurface(
         }
         when {
             state.pyqLoading -> item { LoadingMessage("Loading previous year questions…") }
-            state.pyqError != null -> item { ErrorMessage(state.pyqError!!, { viewModel.loadTheory(entry.classSlug!!, entry.subjectSlug!!) }) }
+            state.pyqError != null -> item { ErrorMessage(state.pyqError.orEmpty(), { val cls = entry.classSlug; val subj = entry.subjectSlug; if (cls != null && subj != null) viewModel.loadTheory(cls, subj) }) }
             state.pyqYears.isEmpty() -> item {
                 EmptyMessage("No PYQs yet", "Year-wise previous year questions for this subject will appear here once published.")
             }
@@ -468,7 +471,7 @@ private fun SyllabusSurface(
     ) {
         when {
             state.loading -> item { LoadingMessage() }
-            state.error != null -> item { ErrorMessage(state.error!!, viewModel::loadTree) }
+            state.error != null -> item { ErrorMessage(state.error.orEmpty(), viewModel::loadTree) }
             else -> {
                 if (state.fromCache) item { OfflineMessage() }
                 item {
@@ -560,7 +563,7 @@ private fun SubjectsSurface(
         item { Text("$totalSubjects subjects", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         when {
             state.loading && notesSlug != null -> item { LoadingMessage() }
-            state.error != null && notesSlug != null -> item { ErrorMessage(state.error!!, viewModel::loadTree) }
+            state.error != null && notesSlug != null -> item { ErrorMessage(state.error.orEmpty(), viewModel::loadTree) }
             notesSlug == null -> {
                 items(lowerGrade, key = { it }) { name ->
                     // Web `LowerGradeSubjectCard`: accent-tinted glyph circle,

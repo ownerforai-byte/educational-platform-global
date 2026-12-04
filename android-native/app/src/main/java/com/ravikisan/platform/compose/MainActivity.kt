@@ -11,6 +11,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import com.ravikisan.platform.compose.data.auth.GoogleSignInManager
@@ -22,6 +23,8 @@ import com.ravikisan.platform.compose.ui.screens.auth.LocalGoogleSignInManager
 import com.ravikisan.platform.compose.ui.theme.RnTheme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+
+val LocalFcmRegistrar = compositionLocalOf<FcmRegistrar?> { null }
 
 /**
  * Single-activity Compose host (plan §2.1). Owns the back stack, deep links and
@@ -58,14 +61,17 @@ class MainActivity : ComponentActivity() {
                 setRecentsScreenshotEnabled(false)
             }
             enableEdgeToEdge()
-            initFcmNotifications()
-            handleIntent(intent)
+            runCatching { initFcmNotifications() }
+            runCatching { handleIntent(intent) }
             setContent {
                 val themePref = remember {
                     com.ravikisan.platform.compose.core.theme.ThemePreference(applicationContext)
                 }
                 val themeMode by themePref.observeThemeMode().collectAsState()
-                CompositionLocalProvider(LocalGoogleSignInManager provides googleSignInManager) {
+                CompositionLocalProvider(
+                    LocalGoogleSignInManager provides googleSignInManager,
+                    LocalFcmRegistrar provides if (::fcmRegistrar.isInitialized) fcmRegistrar else null,
+                ) {
                     RnTheme(themeMode = themeMode) {
                         RnNavHost()
                     }
@@ -112,12 +118,12 @@ class MainActivity : ComponentActivity() {
             val unit = intent.getStringExtra("unit")
 
             val target = when (navigateTo) {
-                "chat", "chat_message", "community", "social" -> Routes.COMMUNITY
+                "chat", "chat_message", "community", "social", "community_activity" -> Routes.COMMUNITY
                 "notifications" -> Routes.NOTIFICATIONS
                 "quiz_result" -> if (!quizId.isNullOrBlank()) Routes.quiz(quizId) else Routes.PRACTICE_HISTORY
                 "notes", "new_note" -> {
                     if (!subject.isNullOrBlank() && !unit.isNullOrBlank()) {
-                        Routes.studyUnit(android.net.Uri.encode("$subject:$unit"))
+                        Routes.studyUnit("$subject:$unit")
                     } else {
                         Routes.NOTES_ARCHIVE
                     }
@@ -125,7 +131,8 @@ class MainActivity : ComponentActivity() {
                 "streaks", "streak_reminder" -> Routes.STREAKS
                 "achievements", "achievement" -> Routes.ACHIEVEMENTS
                 "announcement", "announcements" -> Routes.ANNOUNCEMENTS
-                "account_approved", "/welcome/approved" -> Routes.HOME
+                "welcome", "account_created", "login_success", "new_device_login",
+                "account_approved", "/welcome/approved", "/home" -> Routes.HOME
                 else -> if (navigateTo.startsWith("/")) Routes.webPage(navigateTo, "Notification") else return
             }
             PendingRoute.post(target)

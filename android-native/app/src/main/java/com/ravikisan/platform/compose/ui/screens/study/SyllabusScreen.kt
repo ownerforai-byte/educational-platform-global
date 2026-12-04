@@ -72,7 +72,7 @@ fun SyllabusScreen(
 
     // Load units when entering level 3; clear them on the way back.
     LaunchedEffect(selectedSubjectSlug) {
-        if (selectedSubjectSlug != null) viewModel.loadUnits(selectedSubjectSlug!!)
+        selectedSubjectSlug?.let { viewModel.loadUnits(it) }
     }
 
     when {
@@ -113,7 +113,7 @@ private fun ClassList(
                 LoadingRow()
             }
             state.error != null -> item {
-                ErrorCard(message = state.error!!, onRetry = onRetry)
+                ErrorCard(message = state.error.orEmpty(), onRetry = onRetry)
             }
             else -> {
                 if (state.fromCache) item { OfflineBanner() }
@@ -166,7 +166,7 @@ private fun UnitList(
     ) {
         when {
             state.unitsLoading -> item { LoadingRow() }
-            state.error != null -> item { ErrorCard(message = state.error!!, onRetry = null) }
+            state.error != null -> item { ErrorCard(message = state.error.orEmpty(), onRetry = null) }
             else -> {
                 if (state.unitsFromCache) item { OfflineBanner() }
                 items(state.units, key = { it.id }) { unit ->

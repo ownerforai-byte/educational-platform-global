@@ -1,6 +1,7 @@
 package com.ravikisan.platform.compose.core.theme
 
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -8,9 +9,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * Dark mode preference manager. Stores the user's theme choice in
- * EncryptedSharedPreferences and broadcasts live updates via [observeThemeMode]
- * so switching Light / Dark / System updates the entire app immediately.
+ * Dark mode preference manager. Stores the non-sensitive theme choice in
+ * standard [SharedPreferences] (migrating once from legacy encrypted storage
+ * on a best-effort basis) so reading/toggling theme never triggers Android
+ * KeyStore main-thread exceptions that could close the activity.
  */
 enum class ThemeMode {
     SYSTEM, LIGHT, DARK;
@@ -25,24 +27,38 @@ enum class ThemeMode {
 }
 
 class ThemePreference(context: Context) {
-    private val prefs = EncryptedSharedPreferences.create(
-        context.applicationContext,
-        PREFS_NAME,
-        MasterKey.Builder(context.applicationContext).setKeyScheme(MasterKey.KeyScheme.AES256_GCM).build(),
-        EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-        EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
-    )
+    private val appContext = context.applicationContext
+    private val prefs: SharedPreferences =
+        appContext.getSharedPreferences(PLAIN_PREFS_NAME, Context.MODE_PRIVATE)
 
     init {
         if (!initialized) {
             synchronized(LOCK) {
                 if (!initialized) {
-                    _themeModeFlow.value = ThemeMode.from(prefs.getString(THEME_MODE_KEY, null))
+                    val saved = prefs.getString(THEME_MODE_KEY, null)
+                        ?: migrateFromLegacyEncryptedPrefs(appContext)?.also { migrated ->
+                            prefs.edit().putString(THEME_MODE_KEY, migrated).apply()
+                        }
+                    _themeModeFlow.value = ThemeMode.from(saved)
                     initialized = true
                 }
             }
         }
     }
+
+    private fun migrateFromLegacyEncryptedPrefs(ctx: Context): String? = runCatching {
+        val masterKey = MasterKey.Builder(ctx)
+            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
+            .build()
+        val legacy = EncryptedSharedPreferences.create(
+            ctx,
+            LEGACY_PREFS_NAME,
+            masterKey,
+            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
+        )
+        legacy.getString(THEME_MODE_KEY, null)
+    }.getOrNull()
 
     fun getThemeMode(): ThemeMode =
         ThemeMode.from(prefs.getString(THEME_MODE_KEY, null))
@@ -67,7 +83,8 @@ class ThemePreference(context: Context) {
     }
 
     companion object {
-        private const val PREFS_NAME = "rn_theme_prefs"
+        private const val PLAIN_PREFS_NAME = "rn_theme_mode_prefs"
+        private const val LEGACY_PREFS_NAME = "rn_theme_prefs"
         private const val THEME_MODE_KEY = "dark_mode_preference"
         private val LOCK = Any()
         @Volatile

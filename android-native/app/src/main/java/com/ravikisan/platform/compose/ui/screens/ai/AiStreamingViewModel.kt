@@ -3,6 +3,7 @@ package com.ravikisan.platform.compose.ui.screens.ai
 import androidx.lifecycle.ViewModel
 import com.ravikisan.platform.compose.core.contract.AiChatHistoryMessageDto
 import com.ravikisan.platform.compose.core.network.HttpException
+import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.repository.AiChatTurn
 import com.ravikisan.platform.compose.data.repository.AiStreamChunk
@@ -42,7 +43,7 @@ abstract class AiStreamingViewModel(
     protected val sessionStore: SessionStore,
 ) : ViewModel() {
 
-    internal var scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    internal var scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + safeCoroutineExceptionHandler)
 
     protected val _messages = MutableStateFlow<List<ChatMessage>>(emptyList())
     val messages: StateFlow<List<ChatMessage>> = _messages.asStateFlow()

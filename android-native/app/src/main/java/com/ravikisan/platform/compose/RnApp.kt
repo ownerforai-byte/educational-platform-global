@@ -14,9 +14,8 @@ class RnApp : Application() {
     }
 
     /**
-     * Create the notification channels required by FCM push payloads.
-     * Must match the `channelId` values sent from Cloud Functions
-     * (e.g. `chat_messages` in `chat-notifications.ts`).
+     * Create all notification channels required by local and FCM push payloads.
+     * Channel IDs match the `android.notification.channelId` values sent from backend/FCM.
      */
     private fun createNotificationChannels() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
@@ -24,6 +23,14 @@ class RnApp : Application() {
         val manager = getSystemService(NotificationManager::class.java) ?: return
 
         val channels = listOf(
+            NotificationChannel(
+                CHANNEL_ACCOUNT,
+                "Account & Security",
+                NotificationManager.IMPORTANCE_HIGH,
+            ).apply {
+                description = "Sign-in confirmations, welcome messages, and account alerts"
+                enableVibration(true)
+            },
             NotificationChannel(
                 CHANNEL_CHAT,
                 "Chat Messages",
@@ -33,16 +40,24 @@ class RnApp : Application() {
                 enableVibration(true)
             },
             NotificationChannel(
+                CHANNEL_COMMUNITY,
+                "Community Activity",
+                NotificationManager.IMPORTANCE_HIGH,
+            ).apply {
+                description = "Replies, reactions, and community updates"
+                enableVibration(true)
+            },
+            NotificationChannel(
                 CHANNEL_GENERAL,
                 "General",
-                NotificationManager.IMPORTANCE_DEFAULT,
+                NotificationManager.IMPORTANCE_HIGH,
             ).apply {
                 description = "General app notifications"
             },
             NotificationChannel(
                 CHANNEL_UPDATES,
                 "App Updates",
-                NotificationManager.IMPORTANCE_LOW,
+                NotificationManager.IMPORTANCE_DEFAULT,
             ).apply {
                 description = "New content and feature updates"
             },
@@ -52,8 +67,10 @@ class RnApp : Application() {
     }
 
     companion object {
+        const val CHANNEL_ACCOUNT = "account_alerts"
         /** Must match `channelId: "chat_messages"` in Cloud Function payload. */
         const val CHANNEL_CHAT = "chat_messages"
+        const val CHANNEL_COMMUNITY = "community_activity"
         const val CHANNEL_GENERAL = "general"
         const val CHANNEL_UPDATES = "app_updates"
     }

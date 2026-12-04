@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import com.ravikisan.platform.compose.core.contract.AiQuizQuestionDto
+import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
 import com.ravikisan.platform.compose.core.contract.EvaluateAnswersRequestDto
 import com.ravikisan.platform.compose.core.contract.EvaluateAnswersResponseDto
 import com.ravikisan.platform.compose.core.contract.EvaluateItemDto
@@ -132,7 +133,7 @@ class AiQuizViewModel @Inject constructor(
         this.scope = scope
     }
 
-    internal var scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    internal var scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + safeCoroutineExceptionHandler)
 
     private val _state = MutableStateFlow(AiQuizState())
     val state: StateFlow<AiQuizState> = _state.asStateFlow()

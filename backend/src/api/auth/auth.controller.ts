@@ -39,6 +39,7 @@ import {
   AuthProviderError,
 } from "../../auth/supabase";
 import { alignNonOwnerToMemberBaseline, ensureAuthProfile } from "../../services/auth-profile.js";
+import { sendNotification } from "../../notifications/notification.service.js";
 import {
   SESSION_COOKIE,
   extractToken,
@@ -410,6 +411,16 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
       setRefreshCookie(res, parsed.data.refreshToken);
     }
     clearOAuthCsrfCookie(res);
+    if (process.env.NODE_ENV !== "test") {
+      void sendNotification(identity.id, {
+        kind: "login_success",
+        category: "account",
+        title: "Successfully logged in",
+        body: "Welcome back to Ravikisan's Platform. Your study space is ready.",
+        deepLink: "/home",
+        actionLabel: "Open Home",
+      }).catch(() => {});
+    }
     res.json({ user, accessToken: parsed.data.accessToken });
   } catch (err) {
     console.error("[auth] OAuth session validation failed:", err);
@@ -473,6 +484,16 @@ router.post("/login", async (req: Request, res: Response) => {
     const user = await resolveSessionUser(verified.uid, accountEmail);
     const extended = await buildExtendedUser(user.id, user.email, user.role, verified.displayName);
     setSessionCookie(res, idToken);
+    if (process.env.NODE_ENV !== "test") {
+      void sendNotification(verified.uid, {
+        kind: "login_success",
+        category: "account",
+        title: "Successfully logged in",
+        body: "Welcome back to Ravikisan's Platform. Your study space is ready.",
+        deepLink: "/home",
+        actionLabel: "Open Home",
+      }).catch(() => {});
+    }
     const body: LoginResponse = { user: extended, accessToken: idToken };
     res.json(body);
     return;
@@ -632,6 +653,16 @@ router.post("/signup", async (req: Request, res: Response) => {
       return;
     }
     setSessionCookie(res, accessToken);
+    if (process.env.NODE_ENV !== "test") {
+      void sendNotification(uid, {
+        kind: "welcome",
+        category: "account",
+        title: "Welcome to Ravikisan's Platform!",
+        body: "Your account is ready. Explore NEB notes, PYQs, labs, and Veer AI.",
+        deepLink: "/home",
+        actionLabel: "Start Learning",
+      }).catch(() => {});
+    }
     res.json({ user: extended, accessToken } satisfies SignupResponse);
     return;
   }

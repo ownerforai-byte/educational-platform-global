@@ -209,9 +209,10 @@ fun AiSubjectClassroomScreen(
             items(messages, key = { it.hashCode() }) { message ->
                 ChatBubble(message = message)
             }
-            if (isStreaming && phase != null) {
+            val currentPhase = phase
+            if (isStreaming && currentPhase != null) {
                 item {
-                    Text(phase!!, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(currentPhase, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }

@@ -19,14 +19,14 @@ class RedirectGuardInterceptor : Interceptor {
         while (response.isRedirect) {
             val location = response.header("Location")
             response.close()
-            if (RedirectPolicy.decide(location) != RedirectPolicy.Decision.FOLLOW) {
+            if (location == null || RedirectPolicy.decide(location) != RedirectPolicy.Decision.FOLLOW) {
                 throw HttpException(302, "Untrusted redirect")
             }
             if (++hops > SecurityContract.MAX_REDIRECTS) {
                 throw HttpException(302, "Too many redirects")
             }
             request = request.newBuilder()
-                .url(RedirectPolicy.resolve(location!!))
+                .url(RedirectPolicy.resolve(location))
                 .build()
             response = chain.proceed(request)
         }

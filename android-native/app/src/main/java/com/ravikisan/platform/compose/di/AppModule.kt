@@ -164,6 +164,7 @@ object AppModule {
     fun provideDatabase(@ApplicationContext context: Context): AppDatabase =
         androidx.room.Room.databaseBuilder(context, AppDatabase::class.java, AppDatabase.NAME)
             .addMigrations(AppDatabase.MIGRATION_1_2)
+            .fallbackToDestructiveMigration()
             .build()
 
     @Provides

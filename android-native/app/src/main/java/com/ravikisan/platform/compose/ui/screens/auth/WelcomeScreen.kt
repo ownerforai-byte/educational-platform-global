@@ -51,7 +51,7 @@ fun WelcomeScreen(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    "V",
+                    "R",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onPrimary,
@@ -59,7 +59,7 @@ fun WelcomeScreen(
             }
             Spacer(Modifier.width(10.dp))
             Text(
-                "Verner",
+                "Ravikisan's Platform",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,

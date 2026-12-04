@@ -286,7 +286,10 @@ object Routes {
     const val CONTROLLER = "controller"
 
     /** Helper for navigating to a concrete study unit. */
-    fun studyUnit(unitId: String) = "study/$unitId"
+    fun studyUnit(unitId: String): String {
+        val raw = runCatching { android.net.Uri.decode(unitId) }.getOrDefault(unitId)
+        return "study/${android.net.Uri.encode(raw)}"
+    }
 
     /** Helper for opening any shared website path in native WebView chrome. */
     fun webPage(path: String, title: String = "Study View"): String {
@@ -301,7 +304,10 @@ object Routes {
     }
 
     /** Helper for navigating to a concrete quiz. */
-    fun quiz(quizId: String) = "quiz/$quizId"
+    fun quiz(quizId: String): String {
+        val raw = runCatching { android.net.Uri.decode(quizId) }.getOrDefault(quizId)
+        return "quiz/${android.net.Uri.encode(raw)}"
+    }
 
     fun lesson(slug: String) = "lessons/${android.net.Uri.encode(slug)}"
 
@@ -566,6 +572,20 @@ object PendingRoute {
  */
 private val topDestinations: List<AppTab> = APP_TABS
 
+private fun NavHostController.navigateSafely(
+    route: String,
+    builder: androidx.navigation.NavOptionsBuilder.() -> Unit = {},
+) {
+    runCatching { navigate(route, builder) }
+        .onFailure { android.util.Log.e("RnNavHost", "Navigation failed for $route", it) }
+}
+
+private fun NavHostController.popBackSafely() {
+    if (previousBackStackEntry != null) {
+        runCatching { popBackStack() }
+    }
+}
+
 @Composable
 private fun KnowledgeRoute(
     navController: NavHostController,
@@ -579,14 +599,14 @@ private fun KnowledgeRoute(
         topic = topic,
         chapterId = chapterId,
         kind = kind,
-        onBack = { navController.popBackStack() },
+        onBack = { navController.popBackSafely() },
         onOpenTopic = { onOpenNativeRoute(Routes.knowledgeTopic(it)) },
         onOpenChapter = { section, chapter, selectedKind ->
             onOpenNativeRoute(Routes.knowledgeChapter(section, chapter, selectedKind))
         },
         onOpenPath = onOpenPath,
-        onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-        onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+        onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+        onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
     )
 }
 
@@ -611,7 +631,7 @@ fun RnNavHost() {
     }
     LaunchedEffect(pendingRoute) {
         pendingRoute?.let { target ->
-            navController.navigate(target) { launchSingleTop = true }
+            navController.navigateSafely(target) { launchSingleTop = true }
             PendingRoute.consume()
         }
     }
@@ -620,7 +640,7 @@ fun RnNavHost() {
         currentDestination?.hierarchy?.any { it.route == dest.route } == true
     }
     val openNativeRoute: (String) -> Unit = { route ->
-        navController.navigate(route) { launchSingleTop = true }
+        navController.navigateSafely(route) { launchSingleTop = true }
     }
     val openCorpusItem: (String, CorpusItem) -> Unit = { catalog, item ->
         val level = if (catalog in setOf("theorem-index", "derivations-data", "graphs", "resources-xi", "docs-catalog")) {
@@ -677,6 +697,7 @@ fun RnNavHost() {
     val shellViewModel: AppShellViewModel = hiltViewModel()
     val shellState by shellViewModel.state.collectAsStateWithLifecycle()
     val appContext = LocalContext.current.applicationContext
+    val fcmRegistrar = com.ravikisan.platform.compose.LocalFcmRegistrar.current
     val themePref = remember(appContext) {
         com.ravikisan.platform.compose.core.theme.ThemePreference(appContext)
     }
@@ -690,7 +711,7 @@ fun RnNavHost() {
     }
     val goTopLevel: (String) -> Unit = { route ->
         if (currentDestination?.route != route) {
-            navController.navigate(route) {
+            navController.navigateSafely(route) {
                 popUpTo(navController.graph.startDestinationId) { saveState = false }
                 launchSingleTop = true
                 restoreState = false
@@ -839,7 +860,7 @@ fun RnNavHost() {
                     onOpenPeriodicTable = { openNativeRoute(Routes.PERIODIC_TABLE) },
                     onOpenDrawer = { coroutineScope.launch { drawerState.open() } },
                     canNavigateBack = canNavigateBack,
-                    onNavigateBack = { navController.popBackStack() },
+                    onNavigateBack = { navController.popBackSafely() },
                     onToggleTheme = { themePref.cycleThemeMode(isDarkSurface) },
                     showExpandedSearchRow = onTopLevelTab,
                 )
@@ -874,13 +895,13 @@ fun RnNavHost() {
                 ),
             ) {
                 HomeScreen(
-                    onOpenSearch = { navController.navigate(Routes.SEARCH) },
-                    onOpenUnit = { unitId -> navController.navigate(Routes.studyUnit(unitId)) },
+                    onOpenSearch = { navController.navigateSafely(Routes.SEARCH) },
+                    onOpenUnit = { unitId -> navController.navigateSafely(Routes.studyUnit(unitId)) },
                     onOpenLearn = { goTopLevel(Routes.SUBJECTS) },
-                    onOpenPractice = { navController.navigate(Routes.PRACTICE) },
-                    onOpenAiTutor = { navController.navigate(Routes.AI_TUTOR) },
-                    onOpenCommunity = { navController.navigate(Routes.COMMUNITY) },
-                    onOpenAuth = { navController.navigate(Routes.AUTH) },
+                    onOpenPractice = { navController.navigateSafely(Routes.PRACTICE) },
+                    onOpenAiTutor = { navController.navigateSafely(Routes.AI_TUTOR) },
+                    onOpenCommunity = { navController.navigateSafely(Routes.COMMUNITY) },
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
                     // Registry-driven rail targets (quick links, spotlights and
                     // the section rails carry website hrefs, not native routes).
                     onOpenRoute = openPath,
@@ -888,46 +909,58 @@ fun RnNavHost() {
             }
             composable(Routes.SETTINGS) {
                 SettingsScreen(
-                    onOpenAuth = { navController.navigate(Routes.AUTH) },
-                    onOpenLogin = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onOpenNotifications = { navController.navigate(Routes.NOTIFICATIONS) },
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
+                    onOpenLogin = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onOpenNotifications = { navController.navigateSafely(Routes.NOTIFICATIONS) },
                     onNavigatePath = openPath,
                 )
             }
 
             composable(Routes.AUTH) {
                 WelcomeScreen(
-                    onLogin = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onSignup = { navController.navigate(Routes.AUTH_SIGNUP) },
+                    onLogin = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onSignup = { navController.navigateSafely(Routes.AUTH_SIGNUP) },
                 )
             }
             composable(Routes.AUTH_LOGIN) {
                 LoginScreen(
                     onSignedIn = {
                         shellViewModel.refresh()
-                        navController.navigate(Routes.HOME) {
+                        fcmRegistrar?.registerForSignedInUser()
+                        val displayName = com.ravikisan.platform.compose.data.session.SessionManager(appContext).getUser()?.fullName
+                        com.ravikisan.platform.compose.data.fcm.AppNotificationHelper.showLoginSuccessNotification(
+                            appContext,
+                            displayName,
+                        )
+                        navController.navigateSafely(Routes.HOME) {
                             popUpTo(Routes.AUTH) { inclusive = true }
                             launchSingleTop = true
                         }
                     },
-                    onSignup = { navController.navigate(Routes.AUTH_SIGNUP) },
+                    onSignup = { navController.navigateSafely(Routes.AUTH_SIGNUP) },
                 )
             }
             composable(Routes.AUTH_SIGNUP) {
                 SignupScreen(
                     onSignedUp = {
                         shellViewModel.refresh()
-                        navController.navigate(Routes.HOME) {
+                        fcmRegistrar?.registerForSignedInUser()
+                        val displayName = com.ravikisan.platform.compose.data.session.SessionManager(appContext).getUser()?.fullName
+                        com.ravikisan.platform.compose.data.fcm.AppNotificationHelper.showWelcomeNotification(
+                            appContext,
+                            displayName,
+                        )
+                        navController.navigateSafely(Routes.HOME) {
                             popUpTo(Routes.AUTH) { inclusive = true }
                             launchSingleTop = true
                         }
                     },
-                    onLogin = { navController.popBackStack() },
+                    onLogin = { navController.popBackSafely() },
                 )
             }
             composable(Routes.LEARN) {
                 SyllabusScreen(onOpenUnit = { unitId ->
-                    navController.navigate(Routes.studyUnit(unitId))
+                    navController.navigateSafely(Routes.studyUnit(unitId))
                 })
             }
             composable(
@@ -937,7 +970,7 @@ fun RnNavHost() {
                 val unitId = entry.arguments?.getString("unitId").orEmpty()
                 StudyUnitScreen(
                     unitId = unitId,
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popBackSafely() },
                     onNavigatePath = { targetPath ->
                         val resolved = resolveKnownNativeRoute(targetPath)
                         if (resolved != null) {
@@ -952,12 +985,12 @@ fun RnNavHost() {
             }
             composable(Routes.SEARCH) {
                 SearchScreen(onOpenUnit = { unitId ->
-                    navController.navigate(Routes.studyUnit(unitId))
+                    navController.navigateSafely(Routes.studyUnit(unitId))
                 })
             }
             composable(Routes.PRACTICE) {
                 PracticeHubScreen(
-                    onStartQuiz = { quizId -> navController.navigate(Routes.quiz(quizId)) },
+                    onStartQuiz = { quizId -> navController.navigateSafely(Routes.quiz(quizId)) },
                 )
             }
             composable(
@@ -967,50 +1000,50 @@ fun RnNavHost() {
                 val quizId = entry.arguments?.getString("quizId").orEmpty()
                 PracticeQuizScreen(
                     setId = quizId,
-                    onExit = { navController.popBackStack() },
+                    onExit = { navController.popBackSafely() },
                 )
             }
             composable(Routes.AI_TUTOR) { VeerChatScreen() }
             composable(Routes.COMMUNITY) { CommunityScreen() }
             composable(Routes.PROFILE) {
                 ProfileScreen(
-                    onOpenNotifications = { navController.navigate(Routes.NOTIFICATIONS) },
-                    onOpenAuth = { navController.navigate(Routes.AUTH) },
+                    onOpenNotifications = { navController.navigateSafely(Routes.NOTIFICATIONS) },
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
                     onNavigatePath = openPath,
                 )
             }
             composable(Routes.NOTIFICATIONS) {
                 NotificationsScreen(
-                    onBack = { navController.popBackStack() },
-                    onOpenAuth = { navController.navigate(Routes.AUTH) },
+                    onBack = { navController.popBackSafely() },
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
                 )
             }
             composable(
                 route = Routes.ONBOARDING,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/onboarding" }),
             ) {
-                OnboardingScreen(onSaved = { navController.navigate(Routes.HOME) { launchSingleTop = true } })
+                OnboardingScreen(onSaved = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } })
             }
             composable(
                 route = Routes.GOALS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/goals" }),
             ) {
-                GoalsScreen(onOpenOnboarding = { navController.navigate(Routes.ONBOARDING) })
+                GoalsScreen(onOpenOnboarding = { navController.navigateSafely(Routes.ONBOARDING) })
             }
             composable(
                 route = Routes.SCHEDULE,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/schedule" }),
             ) {
                 ScheduleScreen(
-                    onOpenGoals = { navController.navigate(Routes.GOALS) },
-                    onOpenPlanner = { navController.navigate(Routes.PLANNER) },
+                    onOpenGoals = { navController.navigateSafely(Routes.GOALS) },
+                    onOpenPlanner = { navController.navigateSafely(Routes.PLANNER) },
                 )
             }
             composable(
                 route = Routes.JOURNAL,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/journal" }),
             ) {
-                JournalScreen(onBackToStudyDesk = { navController.navigate(Routes.HOME) { launchSingleTop = true } })
+                JournalScreen(onBackToStudyDesk = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } })
             }
 
             // ── Wave 2: Labs, GK banks & thin surfaces ──────────────────────
@@ -1018,7 +1051,7 @@ fun RnNavHost() {
                 route = Routes.LAB,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/lab" }),
             ) {
-                LabHubScreen(onOpenLab = { id -> navController.navigate("lab/$id") })
+                LabHubScreen(onOpenLab = { id -> navController.navigateSafely("lab/${android.net.Uri.encode(id)}") })
             }
             composable(
                 route = Routes.LAB_TOPIC,
@@ -1034,7 +1067,7 @@ fun RnNavHost() {
                 WebContentScreen(
                     path = "/ad-p-table",
                     title = "Ad P Table & CEE",
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popBackSafely() },
                     onNavigatePath = openWebOrNative,
                     offlineFallback = { PeriodicTableScreen(isAdvanced = true) },
                     showBackButton = false,
@@ -1047,7 +1080,7 @@ fun RnNavHost() {
                 WebContentScreen(
                     path = "/periodic-table",
                     title = "Periodic Table & CEE",
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popBackSafely() },
                     onNavigatePath = openWebOrNative,
                     offlineFallback = { PeriodicTableScreen(isAdvanced = false) },
                     showBackButton = false,
@@ -1062,7 +1095,7 @@ fun RnNavHost() {
                     kind = "loksewa",
                     title = "Loksewa GK",
                     subtitle = "Prepare for Loksewa with curated materials and practice sets.",
-                    onOpenTopic = { slug -> navController.navigate("loksewa/$slug") },
+                    onOpenTopic = { slug -> navController.navigateSafely("loksewa/${android.net.Uri.encode(slug)}") },
                 )
             }
             composable(
@@ -1083,7 +1116,7 @@ fun RnNavHost() {
                     kind = "world-knowledge",
                     title = "World Knowledge",
                     subtitle = "Explore general knowledge, current affairs, and global topics.",
-                    onOpenTopic = { slug -> navController.navigate("world-knowledge/$slug") },
+                    onOpenTopic = { slug -> navController.navigateSafely("world-knowledge/${android.net.Uri.encode(slug)}") },
                 )
             }
             composable(
@@ -1136,7 +1169,7 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/status" }),
             ) {
                 StatusScreen(
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                     onNavigatePath = openPath,
                 )
             }
@@ -1147,14 +1180,14 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/planner" }),
             ) {
                 PlannerScreen(
-                    onOpenDashboard = { navController.navigate(Routes.DASHBOARD) },
-                    onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                    onOpenDashboard = { navController.navigateSafely(Routes.DASHBOARD) },
+                    onOpenSettings = { navController.navigateSafely(Routes.SETTINGS) },
                     onOpenTopic = { href ->
                         // Web href /<class>/<subject>/chapters/<unit>/topics/<topic>
                         // → class-scoped unit reader <class>:<subject>:<unit>.
                         val parts = href.trim('/').split('/')
                         if (parts.size >= 5 && parts[2] == "chapters") {
-                            navController.navigate(Routes.studyUnit("${parts[0]}:${parts[1]}:${parts[3]}"))
+                            navController.navigateSafely(Routes.studyUnit("${parts[0]}:${parts[1]}:${parts[3]}"))
                         }
                     },
                 )
@@ -1163,36 +1196,36 @@ fun RnNavHost() {
                 route = Routes.SRS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/srs" }),
             ) {
-                SrsScreen(onOpenPyqs = { navController.navigate(Routes.PYQS) })
+                SrsScreen(onOpenPyqs = { navController.navigateSafely(Routes.PYQS) })
             }
             composable(
                 route = Routes.MY_NOTES,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/my-notes" }),
             ) {
-                MyNotesScreen(onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } })
+                MyNotesScreen(onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } })
             }
             composable(
                 route = Routes.DOWNLOADS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/downloads" }),
             ) {
                 DownloadsScreen(
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
-                    onOpenPyqBank = { navController.navigate(Routes.PYQS) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    onOpenPyqBank = { navController.navigateSafely(Routes.PYQS) },
                 )
             }
             composable(
                 route = Routes.NOTES_ARCHIVE,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/notes" }),
             ) {
-                NotesArchiveScreen(onOpenPractical = { navController.navigate(Routes.PRACTICAL) })
+                NotesArchiveScreen(onOpenPractical = { navController.navigateSafely(Routes.PRACTICAL) })
             }
             composable(
                 route = Routes.REVISION,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/revision" }),
             ) {
                 RevisionScreen(
-                    onOpenSrs = { navController.navigate(Routes.SRS) },
-                    onOpenGoals = { navController.navigate(Routes.GOALS) },
+                    onOpenSrs = { navController.navigateSafely(Routes.SRS) },
+                    onOpenGoals = { navController.navigateSafely(Routes.GOALS) },
                 )
             }
             composable(
@@ -1200,8 +1233,8 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/mock-exams" }),
             ) {
                 MockExamScreen(
-                    onOpenPyqs = { navController.navigate(Routes.PYQS) { launchSingleTop = true } },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onOpenPyqs = { navController.navigateSafely(Routes.PYQS) { launchSingleTop = true } },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                 )
             }
             composable(
@@ -1219,9 +1252,9 @@ fun RnNavHost() {
                 CurriculumScreen(
                     entry = CurriculumRouteMap.resolveDestination(slug, deepLinkPath)
                         ?: CurriculumEntry(CurriculumSurface.CLASS_HUB, "class-11-notes"),
-                    onOpenUnit = { unitId -> navController.navigate(Routes.studyUnit(unitId)) },
+                    onOpenUnit = { unitId -> navController.navigateSafely(Routes.studyUnit(unitId)) },
                     onNavigatePath = openPath,
-                    onOpenAuth = { navController.navigate(Routes.AUTH) },
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
                     onGoHome = { goTopLevel(Routes.HOME) },
                 )
             }
@@ -1251,9 +1284,9 @@ fun RnNavHost() {
                 PyqSubjectScreen(
                     classSlug = classSlug,
                     subjectSlug = subjectSlug,
-                    onBack = { navController.popBackStack() },
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                     onNavigatePath = { path ->
                         val route = when {
                             // The native subject hub combines the website's chapter and syllabus views.
@@ -1262,7 +1295,7 @@ fun RnNavHost() {
                             path == "/practical" || path.startsWith("/practical/") -> Routes.PRACTICAL
                             else -> CurriculumRouteMap.nativeRouteForPath(path) ?: WebParity.live[path]
                         }
-                        if (route != null) navController.navigate(route)
+                        if (route != null) navController.navigateSafely(route)
                     },
                 )
             }
@@ -1272,9 +1305,9 @@ fun RnNavHost() {
             ) {
                 CurriculumScreen(
                     entry = CurriculumEntry(CurriculumSurface.SUBJECTS),
-                    onOpenUnit = { unitId -> navController.navigate(Routes.studyUnit(unitId)) },
+                    onOpenUnit = { unitId -> navController.navigateSafely(Routes.studyUnit(unitId)) },
                     onNavigatePath = openPath,
-                    onOpenAuth = { navController.navigate(Routes.AUTH) },
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
                     onGoHome = { goTopLevel(Routes.HOME) },
                 )
             }
@@ -1284,9 +1317,9 @@ fun RnNavHost() {
             ) {
                 CurriculumScreen(
                     entry = CurriculumEntry(CurriculumSurface.SYLLABUS),
-                    onOpenUnit = { unitId -> navController.navigate(Routes.studyUnit(unitId)) },
+                    onOpenUnit = { unitId -> navController.navigateSafely(Routes.studyUnit(unitId)) },
                     onNavigatePath = openPath,
-                    onOpenAuth = { navController.navigate(Routes.AUTH) },
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
                     onGoHome = { goTopLevel(Routes.HOME) },
                 )
             }
@@ -1296,39 +1329,39 @@ fun RnNavHost() {
                 route = Routes.DASHBOARD,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/dashboard" }),
             ) {
-                DashboardScreen(onNavigate = openPath, onSignIn = { navController.navigate(Routes.AUTH_LOGIN) })
+                DashboardScreen(onNavigate = openPath, onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) })
             }
             composable(
                 route = Routes.PROGRESS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/progress" }),
             ) {
-                ProgressScreen(onNavigate = openPath, onSignIn = { navController.navigate(Routes.AUTH_LOGIN) })
+                ProgressScreen(onNavigate = openPath, onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) })
             }
             composable(
                 route = Routes.REPORT_CARD,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/report-card" }),
             ) {
-                ReportCardScreen(onNavigate = openPath, onSignIn = { navController.navigate(Routes.AUTH_LOGIN) })
+                ReportCardScreen(onNavigate = openPath, onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) })
             }
             composable(
                 route = Routes.STREAKS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/streaks" }),
             ) {
-                StreaksScreen(onNavigate = openPath, onSignIn = { navController.navigate(Routes.AUTH_LOGIN) })
+                StreaksScreen(onNavigate = openPath, onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) })
             }
             composable(
                 route = Routes.ACHIEVEMENTS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/achievements" }),
             ) {
-                AchievementsScreen(onNavigate = openPath, onSignIn = { navController.navigate(Routes.AUTH_LOGIN) })
+                AchievementsScreen(onNavigate = openPath, onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) })
             }
             composable(
                 route = Routes.AI_QUIZ_HISTORY,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai-quiz/history" }),
             ) {
                 AiQuizHistoryScreen(
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                 )
             }
             composable(
@@ -1336,8 +1369,8 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/leaderboard" }),
             ) {
                 LeaderboardScreen(
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
-                    onPractice = { navController.navigate(Routes.PRACTICE) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    onPractice = { navController.navigateSafely(Routes.PRACTICE) },
                 )
             }
             composable(
@@ -1345,10 +1378,10 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/certificates" }),
             ) {
                 CertificatesScreen(
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                     onOpenSubject = { classSlug, subjectSlug ->
-                        navController.navigate("class-hub/${android.net.Uri.encode("$classSlug.$subjectSlug")}")
+                        navController.navigateSafely("class-hub/${android.net.Uri.encode("$classSlug.$subjectSlug")}")
                     },
                 )
             }
@@ -1356,16 +1389,16 @@ fun RnNavHost() {
                 route = Routes.ANALYTICS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/analytics" }),
             ) {
-                AnalyticsScreen(onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } })
+                AnalyticsScreen(onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } })
             }
             composable(
                 route = Routes.BOOKMARKS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/bookmarks" }),
             ) {
                 BookmarksScreen(
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
-                    onBrowseSubjects = { navController.navigate(Routes.SUBJECTS) },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    onBrowseSubjects = { navController.navigateSafely(Routes.SUBJECTS) },
                 )
             }
             composable(
@@ -1373,9 +1406,9 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/practice/history" }),
             ) {
                 PracticeHistoryScreen(
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
-                    onPracticeAgain = { navController.navigate(Routes.PRACTICE) },
-                    onStartPractice = { navController.navigate(Routes.PRACTICE) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    onPracticeAgain = { navController.navigateSafely(Routes.PRACTICE) },
+                    onStartPractice = { navController.navigateSafely(Routes.PRACTICE) },
                 )
             }
 
@@ -1386,12 +1419,12 @@ fun RnNavHost() {
             ) {
                 PyqsHubScreen(
                     onOpenSubject = { classSlug, subjectSlug ->
-                        navController.navigate(Routes.classTheory(classSlug, subjectSlug))
+                        navController.navigateSafely(Routes.classTheory(classSlug, subjectSlug))
                     },
-                    onBack = { navController.popBackStack() },
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
-                    onOpenPractice = { navController.navigate(Routes.QUIZ_BANK) },
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    onOpenPractice = { navController.navigateSafely(Routes.QUIZ_BANK) },
                 )
             }
             composable(
@@ -1400,9 +1433,9 @@ fun RnNavHost() {
             ) {
                 ManifestBankScreen(
                     kind = BankKind.FORMULAS,
-                    onBack = { navController.popBackStack() },
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                 )
             }
             composable(
@@ -1414,9 +1447,9 @@ fun RnNavHost() {
                     title = "Practical Manuals",
                     subtitle = "Official NEB practical activities, apparatus, observations and safety notes.",
                     minLevel = StudyAccessLevel.PLUS,
-                    onBack = { navController.popBackStack() },
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                     onOpenItem = { openCorpusItem("practical-syllabus", it) },
                 )
             }
@@ -1425,11 +1458,11 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legend" }),
             ) {
                 LegendScreen(
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popBackSafely() },
                     onOpenSubject = { openNativeRoute(Routes.legendSubject(it)) },
                     onOpenUnit = { openNativeRoute(Routes.corpus(it, title = "Concept Legend")) },
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                 )
             }
             composable(
@@ -1439,11 +1472,11 @@ fun RnNavHost() {
             ) { entry ->
                 LegendScreen(
                     subjectKey = entry.arguments?.getString("subject"),
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popBackSafely() },
                     onOpenSubject = { openNativeRoute(Routes.legendSubject(it)) },
                     onOpenUnit = { openNativeRoute(Routes.corpus(it, title = "Concept Legend")) },
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                 )
             }
             composable(
@@ -1455,9 +1488,9 @@ fun RnNavHost() {
                     title = "Theorems & Proofs",
                     subtitle = "Curated theorem statements, proofs and syllabus concept entries.",
                     minLevel = StudyAccessLevel.PRO,
-                    onBack = { navController.popBackStack() },
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                     onOpenItem = { openCorpusItem("theorem-index", it) },
                 )
             }
@@ -1470,9 +1503,9 @@ fun RnNavHost() {
                     title = "Formula Derivations",
                     subtitle = "Step-by-step derivations with native mathematical typesetting.",
                     minLevel = StudyAccessLevel.PRO,
-                    onBack = { navController.popBackStack() },
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                     onOpenItem = { openCorpusItem("derivations-data", it) },
                 )
             }
@@ -1485,9 +1518,9 @@ fun RnNavHost() {
                     title = "Science Graph Bank",
                     subtitle = "Graph meanings, bases, trends and exam interpretation notes.",
                     minLevel = StudyAccessLevel.PRO,
-                    onBack = { navController.popBackStack() },
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                     onOpenItem = { openCorpusItem("graphs", it) },
                 )
             }
@@ -1500,9 +1533,9 @@ fun RnNavHost() {
                     title = "Science Graph Bank",
                     subtitle = "The complete science graph reference collection.",
                     minLevel = StudyAccessLevel.PRO,
-                    onBack = { navController.popBackStack() },
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                     onOpenItem = { openCorpusItem("graphs", it) },
                 )
             }
@@ -1515,9 +1548,9 @@ fun RnNavHost() {
                     title = "Resource Vault",
                     subtitle = "Class 11 Physics and Mathematics academic resource collections.",
                     minLevel = StudyAccessLevel.PRO,
-                    onBack = { navController.popBackStack() },
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                     onOpenItem = { openCorpusItem("resources-xi", it) },
                 )
             }
@@ -1531,9 +1564,9 @@ fun RnNavHost() {
                     subtitle = "Physics XI academic documents and workbook resources.",
                     minLevel = StudyAccessLevel.PRO,
                     selectedId = "physicsXi",
-                    onBack = { navController.popBackStack() },
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                 )
             }
             composable(
@@ -1546,9 +1579,9 @@ fun RnNavHost() {
                     subtitle = "Mathematics XI solution and academic resource collections.",
                     minLevel = StudyAccessLevel.PRO,
                     selectedId = "mathematicsXi",
-                    onBack = { navController.popBackStack() },
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                 )
             }
             composable(
@@ -1560,9 +1593,9 @@ fun RnNavHost() {
                     title = "PDF Library",
                     subtitle = "Academic PDFs and web-note documents from the resource catalog.",
                     minLevel = StudyAccessLevel.PRO,
-                    onBack = { navController.popBackStack() },
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                     onOpenItem = { openCorpusItem("docs-catalog", it) },
                 )
             }
@@ -1582,9 +1615,9 @@ fun RnNavHost() {
                     subtitle = "Open a saved entry from this offline-tolerant library.",
                     minLevel = if (entry.arguments?.getString("level") == "pro") StudyAccessLevel.PRO else StudyAccessLevel.PLUS,
                     selectedId = entry.arguments?.getString("itemId"),
-                    onBack = { navController.popBackStack() },
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                     onOpenItem = { openCorpusItem(catalog, it) },
                 )
             }
@@ -1678,10 +1711,10 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/lessons" }),
             ) {
                 LessonsScreen(
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popBackSafely() },
                     onOpenLesson = { openNativeRoute(Routes.lesson(it)) },
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                 )
             }
             composable(
@@ -1691,10 +1724,10 @@ fun RnNavHost() {
             ) { entry ->
                 LessonsScreen(
                     slug = entry.arguments?.getString("slug"),
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popBackSafely() },
                     onOpenLesson = { openNativeRoute(Routes.lesson(it)) },
-                    onSignIn = { navController.navigate(Routes.AUTH_LOGIN) },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                 )
             }
 
@@ -1757,18 +1790,18 @@ fun RnNavHost() {
             composable(
                 route = Routes.BILLING,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/billing" }),
-            ) { BillingScreen(onOpenCredits = { navController.navigate(Routes.CREDITS) }) }
+            ) { BillingScreen(onOpenCredits = { navController.navigateSafely(Routes.CREDITS) }) }
             composable(
                 route = Routes.CREDITS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/credits" }),
-            ) { CreditsScreen(onOpenAuth = { navController.navigate(Routes.AUTH_LOGIN) }, onNavigate = openPath) }
+            ) { CreditsScreen(onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) }, onNavigate = openPath) }
             composable(
                 route = Routes.USERS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/users" }),
             ) {
                 UsersScreen(
                     onNavigatePath = openPath,
-                    onOpenAuth = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) },
                 )
             }
             composable(
@@ -1776,15 +1809,15 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/profile/edit" }),
             ) {
                 ProfileEditScreen(
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popBackSafely() },
                     onNavigatePath = openPath,
-                    onOpenAuth = { navController.navigate(Routes.AUTH_LOGIN) },
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) },
                 )
             }
             composable(
                 route = Routes.MINDMAP,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/mindmap" }),
-            ) { MindmapScreen(onOpenAuth = { navController.navigate(Routes.AUTH_LOGIN) }) }
+            ) { MindmapScreen(onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) }) }
             composable(
                 route = Routes.EXAMS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/exams" }),
@@ -1797,9 +1830,9 @@ fun RnNavHost() {
                             "ioe" -> Routes.EXAM_IOE
                             else -> Routes.EXAMS
                         }
-                        navController.navigate(route) { launchSingleTop = true }
+                        navController.navigateSafely(route) { launchSingleTop = true }
                     },
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                 )
             }
             composable(
@@ -1808,9 +1841,9 @@ fun RnNavHost() {
             ) {
                 ExamTrackScreen(
                     track = "neb",
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popBackSafely() },
                     onNavigatePath = openPath,
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                 )
             }
             composable(
@@ -1819,9 +1852,9 @@ fun RnNavHost() {
             ) {
                 ExamTrackScreen(
                     track = "cee",
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popBackSafely() },
                     onNavigatePath = openPath,
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                 )
             }
             composable(
@@ -1830,9 +1863,9 @@ fun RnNavHost() {
             ) {
                 ExamTrackScreen(
                     track = "ioe",
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popBackSafely() },
                     onNavigatePath = openPath,
-                    onGoHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                 )
             }
             composable(
@@ -1840,7 +1873,7 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/quiz" }),
             ) {
                 QuizBankScreen(onOpenPractice = {
-                    navController.navigate(Routes.PRACTICE) {
+                    navController.navigateSafely(Routes.PRACTICE) {
                         popUpTo(Routes.QUIZ_BANK) { inclusive = true }
                         launchSingleTop = true
                     }
@@ -1857,100 +1890,100 @@ fun RnNavHost() {
             ) { entry ->
                 val webPath = entry.arguments?.getString("path").orEmpty().ifBlank { "/" }
                 val webTitle = entry.arguments?.getString("title").orEmpty().ifBlank { "Study View" }
-                WebContentScreen(webPath, webTitle, { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen(webPath, webTitle, { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.MIND_STUDIO, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/mind-studio" })) {
-                WebContentScreen("/mind-studio", "Diagram Studio", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/mind-studio", "Diagram Studio", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.ABOUT, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/about" })) {
-                WebContentScreen("/about", "About", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/about", "About", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.WHAT_IT_HAS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/what-it-has" })) {
-                WebContentScreen("/what-it-has", "What It Has", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/what-it-has", "What It Has", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.FEATURES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/features" })) {
-                WebContentScreen("/features", "Features", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/features", "Features", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.HOW_IT_WORKS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/how-it-works" })) {
-                WebContentScreen("/how-it-works", "How It Works", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/how-it-works", "How It Works", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.BLOG, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/blog" })) {
-                WebContentScreen("/blog", "Blog", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/blog", "Blog", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.NEB_UPDATES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/neb-updates" })) {
-                WebContentScreen("/neb-updates", "NEB Updates", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/neb-updates", "NEB Updates", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.OFFICIAL_SOURCES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/official-sources" })) {
-                WebContentScreen("/official-sources", "Official Sources", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/official-sources", "Official Sources", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.CONTACT, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/contact" })) {
-                WebContentScreen("/contact", "Contact", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/contact", "Contact", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.HELP, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/help" })) {
-                WebContentScreen("/help", "Help Center", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/help", "Help Center", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.SITEMAP_PAGE, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/sitemap-page" })) {
-                WebContentScreen("/sitemap-page", "Site Directory", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/sitemap-page", "Site Directory", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.LEGAL_PRIVACY, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/privacy" })) {
-                WebContentScreen("/legal/privacy", "Privacy Policy", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/legal/privacy", "Privacy Policy", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.LEGAL_TERMS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/terms" })) {
-                WebContentScreen("/legal/terms", "Terms of Service", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/legal/terms", "Terms of Service", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.LEGAL_COOKIES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/cookies" })) {
-                WebContentScreen("/legal/cookies", "Cookie Policy", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/legal/cookies", "Cookie Policy", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.LEGAL_PURCHASES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/purchases" })) {
-                WebContentScreen("/legal/purchases", "Purchases Policy", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/legal/purchases", "Purchases Policy", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.LEGAL_DATA_SAFETY, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/data-safety" })) {
-                WebContentScreen("/legal/data-safety", "Data Safety", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/legal/data-safety", "Data Safety", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.LEGAL_CONTENT_RATING, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/content-rating" })) {
-                WebContentScreen("/legal/content-rating", "Content Rating", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/legal/content-rating", "Content Rating", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.LEGAL_ATTRIBUTION, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/attribution" })) {
-                WebContentScreen("/legal/attribution", "Content Attribution", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/legal/attribution", "Content Attribution", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.LEGAL_TAKEDOWN, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/takedown" })) {
-                WebContentScreen("/legal/takedown", "Takedown Policy", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/legal/takedown", "Takedown Policy", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.LEGAL_DELETE_ACCOUNT, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/delete-account" })) {
-                WebContentScreen("/legal/delete-account", "Delete Account", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/legal/delete-account", "Delete Account", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.FORGOT_PASSWORD, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/forgot-password" })) {
-                WebContentScreen("/forgot-password", "Reset Password", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/forgot-password", "Reset Password", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.RESET_PASSWORD, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/reset-password" })) {
-                WebContentScreen("/reset-password", "Set New Password", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/reset-password", "Set New Password", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.SCHOOL, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/school" })) {
-                WebContentScreen("/school", "For Schools", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/school", "For Schools", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.TEACHERS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/teachers" })) {
-                WebContentScreen("/teachers", "For Teachers", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/teachers", "For Teachers", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.PARENTS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/parents" })) {
-                WebContentScreen("/parents", "For Parents", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/parents", "For Parents", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.PLANS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/plans" })) {
-                WebContentScreen("/plans", "Plans & Pricing", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/plans", "Plans & Pricing", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.AI_QUAD, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/quad" })) {
-                WebContentScreen("/ai/quad", "Model Quad", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/ai/quad", "Model Quad", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.ADMIN, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/admin" })) {
-                WebContentScreen("/admin", "Admin Console", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/admin", "Admin Console", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.OWNER, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/owner" })) {
-                WebContentScreen("/owner", "Owner Console", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/owner", "Owner Console", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.OWNER_USERS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/owner/users" })) {
-                WebContentScreen("/owner/users", "Owner Users", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/owner/users", "Owner Users", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.CONTROLLER, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/controller" })) {
-                WebContentScreen("/controller", "Controller", { navController.popBackStack() }, openWebOrNative)
+                WebContentScreen("/controller", "Controller", { navController.popBackSafely() }, openWebOrNative)
             }
 
             // ── Parity stubs (Agent 1, parity plan B0) ──────────────────────

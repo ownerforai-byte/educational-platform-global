@@ -187,7 +187,7 @@ const nextConfig = {
     return [
       {
         source: "/favicon.ico",
-        destination: "/profile-picture.jpg",
+        destination: "/icon-192.png",
         permanent: false,
       },
       {

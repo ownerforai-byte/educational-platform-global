@@ -33,6 +33,7 @@ import com.ravikisan.platform.compose.core.contract.AiChatHistoryMessageDto
 import com.ravikisan.platform.compose.core.contract.DeepDiveRequestDto
 import com.ravikisan.platform.compose.core.contract.DeepDiveResponseDto
 import com.ravikisan.platform.compose.core.contract.UserDto
+import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
 import android.util.Base64
@@ -95,7 +96,7 @@ class AiDeepDiveViewModel @Inject constructor(
         this.scope = scope
     }
 
-    internal var scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    internal var scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + safeCoroutineExceptionHandler)
 
     private val _state = MutableStateFlow(AiDeepDiveState())
     val state: StateFlow<AiDeepDiveState> = _state.asStateFlow()

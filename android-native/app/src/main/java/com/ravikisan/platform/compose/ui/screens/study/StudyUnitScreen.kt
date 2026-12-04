@@ -142,7 +142,7 @@ fun StudyUnitScreen(
                         )
                         state.error != null -> Column {
                             Text(
-                                state.error!!,
+                                state.error.orEmpty(),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.error,
                             )
@@ -158,8 +158,7 @@ fun StudyUnitScreen(
                                 }
                             }
                         }
-                        state.unit != null -> {
-                            val unit = state.unit!!
+                        else -> state.unit?.let { unit ->
                             Text(
                                 unit.title,
                                 style = MaterialTheme.typography.headlineSmall,
@@ -184,8 +183,9 @@ fun StudyUnitScreen(
                         }
                     }
                 }
-                if (state.error == null && state.unit != null) {
-                    val unit = state.unit!!
+                val activeUnit = state.unit
+                if (state.error == null && activeUnit != null) {
+                    val unit = activeUnit
                     if (state.sections.isEmpty() && !state.loading) {
                         item {
                             Column(modifier = Modifier.fillMaxWidth()) {

@@ -8,11 +8,13 @@ import androidx.core.content.ContextCompat
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.messaging.FirebaseMessaging
 import com.ravikisan.platform.compose.core.contract.FcmRegistrationRequest
+import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
 import com.ravikisan.platform.compose.data.api.AuthRepository
 import com.ravikisan.platform.compose.data.api.RnApi
 import com.ravikisan.platform.compose.data.session.SessionStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
 /**
@@ -60,14 +62,19 @@ class FcmRegistrar(
     }
 
     /** Called from [RnFirebaseMessagingService.onNewToken] when FCM issues or rotates a token. */
-    fun onNewDeviceToken(token: String, scope: CoroutineScope = CoroutineScope(Dispatchers.IO)) {
+    fun onNewDeviceToken(
+        token: String,
+        scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO + safeCoroutineExceptionHandler),
+    ) {
         if (!FcmTokenPolicy.isValid(token)) return
         saveCachedFcmToken(token)
         pushTokenToBackendIfSignedIn(token, scope)
     }
 
     /** Register the current FCM token for the signed-in user (fire-and-forget). */
-    fun registerForSignedInUser(scope: CoroutineScope = CoroutineScope(Dispatchers.IO)) {
+    fun registerForSignedInUser(
+        scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO + safeCoroutineExceptionHandler),
+    ) {
         subscribeToDefaultTopics()
         if (!session.isSignedIn && runCatching { FirebaseAuth.getInstance().currentUser }.getOrNull() == null) {
             return

@@ -15,9 +15,34 @@ export const NOTIFICATION_RULES: Record<NotificationKind, NotificationRule> = {
     condition: (ctx) => ctx.accessStatus === "ACTIVE",
     buildPayload: () => ({
       title: "Your account is approved 🎉",
-      body: "Sign in to start learning on Verner.",
+      body: "Sign in to start learning on Ravikisan's Platform.",
       deepLink: "/welcome/approved",
       actionLabel: "Sign In",
+    }),
+  },
+
+  welcome: {
+    kind: "welcome",
+    category: "account",
+    condition: (ctx) => ctx.accessStatus === "ACTIVE",
+    buildPayload: () => ({
+      title: "Welcome to Ravikisan's Platform!",
+      body: "Your account is ready. Explore NEB notes, PYQs, labs, and Veer AI.",
+      deepLink: "/home",
+      actionLabel: "Start Learning",
+    }),
+  },
+
+  login_success: {
+    kind: "login_success",
+    category: "account",
+    cooldownMs: 5 * 60 * 1000,
+    condition: () => true,
+    buildPayload: () => ({
+      title: "Successfully logged in",
+      body: "Welcome back to Ravikisan's Platform. Your study space is ready.",
+      deepLink: "/home",
+      actionLabel: "Open Home",
     }),
   },
 
