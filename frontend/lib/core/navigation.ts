@@ -219,6 +219,11 @@ const primaryItems: NavItem[] = [
  */
 const curriculumItems: NavItem[] = [
   // Top-level hubs
+  { href: "/class-6-notes",   label: "Class 6 Hub",     icon: BookOpen,    minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-7-notes",   label: "Class 7 Hub",     icon: BookOpen,    minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-8-notes",   label: "Class 8 Hub",     icon: BookOpen,    minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-9-notes",   label: "Class 9 Hub",     icon: BookOpen,    minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-10-notes",  label: "Class 10 Hub",    icon: BookOpen,    minLevel: "plus", hideFromSidebar: true },
   { href: "/class-11-notes",  label: "Class 11 Hub",    icon: BookOpen,    minLevel: "plus", hideFromSidebar: true },
   { href: "/class-12-notes",  label: "Class 12 Hub",    icon: BookOpen,    minLevel: "plus", hideFromSidebar: true },
   { href: "/subjects",        label: "Subjects",        icon: Layers,      minLevel: "plus", hideFromSidebar: true },
@@ -230,6 +235,41 @@ const curriculumItems: NavItem[] = [
   { href: "/notes",           label: "Notes Archive",      icon: FileText,  minLevel: "plus" },
   { href: "/journal",         label: "Study Journal",      icon: NotebookPen, minLevel: "pro" },
   { href: "/search",          label: "Search",             icon: Search,    minLevel: "plus" },
+
+  // Class 6 subjects
+  { href: "/class-6-notes/nepali",             label: "Nepali (Class 6)",            icon: Languages,   minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-6-notes/english",            label: "English (Class 6)",           icon: Languages,   minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-6-notes/mathematics",        label: "Mathematics (Class 6)",       icon: Sigma,       minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-6-notes/science",            label: "Science (Class 6)",           icon: FlaskConical, minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-6-notes/social-studies",     label: "Social Studies (Class 6)",    icon: Globe,       minLevel: "plus", hideFromSidebar: true },
+
+  // Class 7 subjects
+  { href: "/class-7-notes/nepali",             label: "Nepali (Class 7)",            icon: Languages,   minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-7-notes/english",            label: "English (Class 7)",           icon: Languages,   minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-7-notes/mathematics",        label: "Mathematics (Class 7)",       icon: Sigma,       minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-7-notes/science",            label: "Science (Class 7)",           icon: FlaskConical, minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-7-notes/social-studies",     label: "Social Studies (Class 7)",    icon: Globe,       minLevel: "plus", hideFromSidebar: true },
+
+  // Class 8 subjects
+  { href: "/class-8-notes/nepali",             label: "Nepali (Class 8)",            icon: Languages,   minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-8-notes/english",            label: "English (Class 8)",           icon: Languages,   minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-8-notes/mathematics",        label: "Mathematics (Class 8)",       icon: Sigma,       minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-8-notes/science",            label: "Science (Class 8)",           icon: FlaskConical, minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-8-notes/social-studies",     label: "Social Studies (Class 8)",    icon: Globe,       minLevel: "plus", hideFromSidebar: true },
+
+  // Class 9 subjects
+  { href: "/class-9-notes/nepali",             label: "Nepali (Class 9)",            icon: Languages,   minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-9-notes/english",            label: "English (Class 9)",           icon: Languages,   minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-9-notes/mathematics",        label: "Mathematics (Class 9)",       icon: Sigma,       minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-9-notes/science",            label: "Science (Class 9)",           icon: FlaskConical, minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-9-notes/social-studies",     label: "Social Studies (Class 9)",    icon: Globe,       minLevel: "plus", hideFromSidebar: true },
+
+  // Class 10 subjects
+  { href: "/class-10-notes/nepali",            label: "Nepali (Class 10)",           icon: Languages,   minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-10-notes/english",           label: "English (Class 10)",          icon: Languages,   minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-10-notes/mathematics",       label: "Mathematics (Class 10)",      icon: Sigma,       minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-10-notes/science",           label: "Science (Class 10)",          icon: FlaskConical, minLevel: "plus", hideFromSidebar: true },
+  { href: "/class-10-notes/social-studies",    label: "Social Studies (Class 10)",   icon: Globe,       minLevel: "plus", hideFromSidebar: true },
 
   // Class 11 subjects — each has its own hub page and a theory sub-page
   { href: "/class-11-notes/physics",           label: "Physics (Class 11)",          icon: Atom,        minLevel: "plus", hideFromSidebar: true },
