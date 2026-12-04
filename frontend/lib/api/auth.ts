@@ -8,7 +8,8 @@ import {
   isFirebaseAuthEnabled,
   FirebaseMfaRequiredError,
 } from "@/lib/firebase/client-auth";
-import { apiFetch, refreshSessionShared, setStoredToken, clearStoredToken, getStoredToken } from "../api-client";
+import { clearStoredToken, getStoredToken, apiFetch, refreshSessionShared, setStoredToken } from "../api-client";
+import { isNativeAccountSignedIn, requestNativeFreshToken } from "@/lib/native-android";
 import {
   clearCachedSession,
   writeCachedSession,
@@ -206,8 +207,13 @@ export async function ensureSession(): Promise<SessionUser | null> {
 
   try {
     const me = await getSession();
-    // 200 with `user: null` is a definitive "not signed in".
+    // 200 with `user: null` is a definitive "not signed in", unless the native
+    // Android host still holds an active account whose cookie needs renewal.
     if (!me?.user) {
+      if (isNativeAccountSignedIn() && (await requestNativeFreshToken())) {
+        const retry = await getSession().catch(() => null);
+        if (retry?.user) return adopt(retry.user);
+      }
       clearStoredToken();
       clearCachedSession();
       return null;
@@ -218,6 +224,16 @@ export async function ensureSession(): Promise<SessionUser | null> {
     // Anything that is not an auth refusal is the network's problem, not ours:
     // let the provider fall back to the cached session.
     if (status !== 401 && status !== 403) throw err;
+    if (isNativeAccountSignedIn()) {
+      try {
+        if (await requestNativeFreshToken()) {
+          const retry = await getSession();
+          if (retry?.user) return adopt(retry.user);
+        }
+      } catch {
+        // Fall through to standard refreshSession / sign-out.
+      }
+    }
     try {
       const renewed = await refreshSession();
       const user = adopt(renewed?.user, renewed?.accessToken ?? getStoredToken());

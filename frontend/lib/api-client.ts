@@ -9,6 +9,7 @@ import {
   type SafeResult,
 } from "./errors/app-error";
 import { getSharedResourceCache, clearSharedResourceCachesWhere, type ResourceCache, type ResourceCacheStats } from "./perf/resource-cache";
+import { isNativeAccountSignedIn, requestNativeFreshToken } from "@/lib/native-android";
 
 
 // In browser, route requests through Next.js proxy rewrite ("") to guarantee
@@ -164,6 +165,9 @@ async function request<T>(path: string, init?: RequestInit, isRetry = false): Pr
 
   // Refresh-and-retry only for resource endpoints, and only once.
   if (response.status === 401 && !isRetry && !isAuthPath(path)) {
+    if (isNativeAccountSignedIn() && (await requestNativeFreshToken())) {
+      return request<T>(path, init, true);
+    }
     const refreshed = await refreshSessionShared();
     if (refreshed.ok) {
       return request<T>(path, init, true);

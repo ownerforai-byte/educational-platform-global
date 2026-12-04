@@ -1,6 +1,8 @@
 package com.ravikisan.platform.compose.ui.screens.auth
 
 import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -70,7 +72,7 @@ fun LoginScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val activity = context as? Activity
+    val activity = remember(context) { context.findActivity() }
     val scope = rememberCoroutineScope()
 
     var email by remember { mutableStateOf("") }
@@ -78,8 +80,19 @@ fun LoginScreen(
     var showPassword by remember { mutableStateOf(false) }
     var googleSignInError by remember { mutableStateOf<String?>(null) }
     var googleBusy by remember { mutableStateOf(false) }
+    var lastAuthViaGoogle by remember { mutableStateOf(false) }
 
     val isGooglePlayAvailable = remember { googleSignInManager.isGooglePlayServicesAvailable() }
+
+    val completeGoogleSuccess: (GoogleSignInResult.Success) -> Unit = { success ->
+        lastAuthViaGoogle = true
+        googleSignInError = null
+        if (success.isFirebaseIdToken) {
+            viewModel.googleFirebaseTokenSignIn(success.idToken)
+        } else {
+            viewModel.googleSignIn(success.idToken)
+        }
+    }
 
     val runFirebaseGoogleFallback: () -> Unit = {
         if (activity == null) {
@@ -91,11 +104,7 @@ fun LoginScreen(
                 when (val fallback = googleSignInManager.signInWithFirebaseWebOAuth(activity)) {
                     is GoogleSignInResult.Success -> {
                         googleBusy = false
-                        if (fallback.isFirebaseIdToken) {
-                            viewModel.googleFirebaseTokenSignIn(fallback.idToken)
-                        } else {
-                            viewModel.googleSignIn(fallback.idToken)
-                        }
+                        completeGoogleSuccess(fallback)
                     }
                     is GoogleSignInResult.Cancelled -> {
                         googleBusy = false
@@ -117,14 +126,7 @@ fun LoginScreen(
         contract = ActivityResultContracts.StartActivityForResult(),
     ) { result ->
         when (val signInResult = googleSignInManager.handleSignInResult(result.data)) {
-            is GoogleSignInResult.Success -> {
-                googleSignInError = null
-                if (signInResult.isFirebaseIdToken) {
-                    viewModel.googleFirebaseTokenSignIn(signInResult.idToken)
-                } else {
-                    viewModel.googleSignIn(signInResult.idToken)
-                }
-            }
+            is GoogleSignInResult.Success -> completeGoogleSuccess(signInResult)
             is GoogleSignInResult.Cancelled -> {
                 googleSignInError = null
             }
@@ -134,6 +136,40 @@ fun LoginScreen(
             }
             is GoogleSignInResult.Error -> {
                 googleSignInError = signInResult.message
+            }
+        }
+    }
+
+    val startGoogleSignIn: () -> Unit = {
+        viewModel.clearError()
+        lastAuthViaGoogle = true
+        googleSignInError = null
+        if (activity == null) {
+            googleSignInError = "Unable to open Google Sign-In from this context."
+        } else {
+            googleBusy = true
+            scope.launch {
+                when (val credResult = googleSignInManager.signInWithCredentialManager(activity)) {
+                    is GoogleSignInResult.Success -> {
+                        googleBusy = false
+                        completeGoogleSuccess(credResult)
+                    }
+                    is GoogleSignInResult.Cancelled -> {
+                        googleBusy = false
+                    }
+                    is GoogleSignInResult.FallbackNeeded -> {
+                        googleBusy = false
+                        if (isGooglePlayAvailable) {
+                            googleSignInLauncher.launch(googleSignInManager.prepareLegacySignInIntent())
+                        } else {
+                            runFirebaseGoogleFallback()
+                        }
+                    }
+                    is GoogleSignInResult.Error -> {
+                        googleBusy = false
+                        googleSignInError = credResult.message
+                    }
+                }
             }
         }
     }
@@ -166,20 +202,13 @@ fun LoginScreen(
         Spacer(Modifier.height(20.dp))
 
         GoogleSignInButton(
-            onClick = {
-                googleSignInError = null
-                if (isGooglePlayAvailable) {
-                    googleSignInLauncher.launch(googleSignInManager.getSignInIntent())
-                } else {
-                    runFirebaseGoogleFallback()
-                }
-            },
+            onClick = startGoogleSignIn,
             enabled = !busy,
             loading = googleBusy,
             modifier = Modifier.fillMaxWidth(),
         )
 
-        googleSignInError?.let { error ->
+        (googleSignInError ?: if (lastAuthViaGoogle) state.error else null)?.let { error ->
             Spacer(Modifier.height(8.dp))
             Text(
                 text = error,
@@ -233,7 +262,10 @@ fun LoginScreen(
         }
 
         Button(
-            onClick = { viewModel.login(email, password) },
+            onClick = {
+                lastAuthViaGoogle = false
+                viewModel.login(email, password)
+            },
             enabled = !busy && email.isNotBlank() && password.isNotBlank(),
             modifier = Modifier.fillMaxWidth(),
         ) {
@@ -263,6 +295,12 @@ internal fun AuthKicker() {
             fontWeight = FontWeight.Bold,
         )
     }
+}
+
+internal tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }
 
 @Composable

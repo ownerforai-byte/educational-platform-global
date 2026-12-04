@@ -4595,21 +4595,6 @@ export function getUnitSyllabus(subject: SubjectSyllabus, unitId: string): Sylla
 }
 
 /**
- * Class track slugs for all classes (6-11).
- * Used for navigation, routing, and content organization.
- */
-export const CLASS_TRACK_SLUGS = [
-  "class-6-notes",
-  "class-7-notes",
-  "class-8-notes",
-  "class-9-notes",
-  "class-10-notes",
-  "class-11-notes",
-] as const;
-
-export type ClassTrackSlug = (typeof CLASS_TRACK_SLUGS)[number];
-
-/**
  * Flatten all units of a subject into a single list of topics (curriculum order).
  */
 export function getSubjectTopics(subject: SubjectSyllabus): string[] {

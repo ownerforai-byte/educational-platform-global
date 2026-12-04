@@ -2683,6 +2683,23 @@ pre {
   html.rn-native-android .doc-view > header.print\:hidden {
     display: none !important;
   }
+  /* Embedded Android native shell owns header, drawer, and bottom tabs */
+  html.rn-native-chrome [data-rn-web-chrome] {
+    display: none !important;
+  }
+  html.rn-native-chrome .pb-tabbar {
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 16px) !important;
+  }
+  html.rn-native-chrome,
+  html.rn-native-chrome body {
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+  html.rn-native-chrome #main-content {
+    padding-top: 12px;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 20px);
+  }
+
   :root.dark .a4-desk,
   .dark .a4-desk {
     background:

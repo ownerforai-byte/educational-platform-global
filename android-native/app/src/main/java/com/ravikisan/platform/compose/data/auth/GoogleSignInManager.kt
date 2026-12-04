@@ -3,18 +3,33 @@ package com.ravikisan.platform.compose.data.auth
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import androidx.credentials.ClearCredentialStateRequest
+import androidx.credentials.CredentialManager
+import androidx.credentials.CustomCredential
+import androidx.credentials.GetCredentialRequest
+import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.credentials.exceptions.GetCredentialException
+import androidx.credentials.exceptions.NoCredentialException
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailability
+import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.common.api.CommonStatusCodes
 import com.google.android.gms.tasks.Task
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthUserCollisionException
 import com.google.firebase.auth.OAuthProvider
 import com.ravikisan.platform.compose.R
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -22,22 +37,29 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
 /**
- * Manages native Google Sign-In with automatic Firebase OAuth fallback.
+ * Manages native Google Sign-In across a 3-tier resilient pipeline:
  *
- * 1. Primary path: Google Play Services [GoogleSignInClient] using `default_web_client_id`
- *    (`906118704805-4ijmeigp0p55b54p324vu65heq434k0c.apps.googleusercontent.com`).
- * 2. Automatic fallback: [signInWithFirebaseWebOAuth] via Firebase Auth's native
- *    [OAuthProvider] (`google.com`), which uses the same Firebase project (`rn01-af00b`)
- *    and Web OAuth client without requiring Play App Signing SHA-1 registration first.
+ * 1. Primary: Android Jetpack [CredentialManager] with [GetSignInWithGoogleOption]
+ *    using `default_web_client_id`.
+ * 2. Fallback A: Legacy Google Play Services [GoogleSignInClient] intent.
+ * 3. Fallback B: Firebase Auth native [OAuthProvider] (`google.com`) over Custom Tabs,
+ *    which succeeds using the shared Firebase project (`rn01-af00b`) even when an
+ *    unregistered Play App Signing SHA-1 or outdated Play Services causes Tier 1/2
+ *    to return `DEVELOPER_ERROR` / `SIGN_IN_FAILED`.
  */
 @Singleton
+@Suppress("DEPRECATION")
 class GoogleSignInManager @Inject constructor(
     @ApplicationContext private val context: Context,
 ) {
 
+    private val webClientId: String by lazy {
+        context.getString(R.string.default_web_client_id)
+    }
+
     private val googleSignInClient: GoogleSignInClient by lazy {
         val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-            .requestIdToken(context.getString(R.string.default_web_client_id))
+            .requestIdToken(webClientId)
             .requestEmail()
             .build()
         GoogleSignIn.getClient(context, gso)
@@ -49,32 +71,87 @@ class GoogleSignInManager @Inject constructor(
         return resultCode == ConnectionResult.SUCCESS
     }
 
+    /**
+     * Tier 1: Jetpack Credential Manager explicit Google Sign-In sheet.
+     */
+    suspend fun signInWithCredentialManager(activity: Activity): GoogleSignInResult {
+        return try {
+            val googleOption = GetSignInWithGoogleOption.Builder(webClientId).build()
+            val request = GetCredentialRequest.Builder()
+                .addCredentialOption(googleOption)
+                .build()
+            val credentialManager = CredentialManager.create(activity)
+            val result = credentialManager.getCredential(
+                context = activity,
+                request = request,
+            )
+            val credential = result.credential
+            if (credential is CustomCredential &&
+                credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+            ) {
+                val googleIdToken = GoogleIdTokenCredential.createFrom(credential.data)
+                if (googleIdToken.idToken.isNotBlank()) {
+                    GoogleSignInResult.Success(
+                        idToken = googleIdToken.idToken,
+                        email = googleIdToken.id,
+                        isFirebaseIdToken = false,
+                    )
+                } else {
+                    GoogleSignInResult.FallbackNeeded("Empty Google ID token")
+                }
+            } else {
+                GoogleSignInResult.FallbackNeeded("Unexpected credential type: ${credential.type}")
+            }
+        } catch (_: GetCredentialCancellationException) {
+            GoogleSignInResult.Cancelled
+        } catch (e: NoCredentialException) {
+            GoogleSignInResult.FallbackNeeded(e.message ?: "No Credential Manager Google credential")
+        } catch (e: GetCredentialException) {
+            GoogleSignInResult.FallbackNeeded(e.message ?: "Credential Manager unavailable")
+        } catch (e: GoogleIdTokenParsingException) {
+            GoogleSignInResult.FallbackNeeded(e.message ?: "Could not parse Google ID token")
+        } catch (e: Exception) {
+            GoogleSignInResult.FallbackNeeded(e.message ?: "Credential Manager failed")
+        }
+    }
+
     fun getSignInIntent(): Intent = googleSignInClient.signInIntent
+
+    /**
+     * Tier 2 helper: clears any stale failed GMS Sign-In state so the chooser
+     * starts cleanly before returning the sign-in intent.
+     */
+    suspend fun prepareLegacySignInIntent(): Intent {
+        runCatching { googleSignInClient.signOut().awaitOAuthTask() }
+        return googleSignInClient.signInIntent
+    }
 
     fun handleSignInResult(data: Intent?): GoogleSignInResult {
         val task = GoogleSignIn.getSignedInAccountFromIntent(data)
         return try {
-            val account: GoogleSignInAccount = task.getResult(com.google.android.gms.common.api.ApiException::class.java)
+            val account: GoogleSignInAccount = task.getResult(ApiException::class.java)
             val idToken = account.idToken
             if (!idToken.isNullOrBlank()) {
-                GoogleSignInResult.Success(idToken = idToken, email = account.email, isFirebaseIdToken = false)
+                GoogleSignInResult.Success(
+                    idToken = idToken,
+                    email = account.email,
+                    isFirebaseIdToken = false,
+                )
             } else {
                 GoogleSignInResult.FallbackNeeded("No ID token received from Google Play Services")
             }
-        } catch (e: com.google.android.gms.common.api.ApiException) {
+        } catch (e: ApiException) {
             when (e.statusCode) {
                 CommonStatusCodes.CANCELED, 12501, 12502 -> GoogleSignInResult.Cancelled
-                // 10 = DEVELOPER_ERROR (e.g. Play App Signing SHA-1 not yet added in Firebase),
-                // 12500 = SIGN_IN_FAILED -> fall back seamlessly to Firebase Web OAuth provider.
-                10, 12500, CommonStatusCodes.DEVELOPER_ERROR ->
-                    GoogleSignInResult.FallbackNeeded("Google Play Sign-In code ${e.statusCode}")
-                else -> GoogleSignInResult.Error(e.message ?: "Google Sign-In failed (${e.statusCode})")
+                else -> GoogleSignInResult.FallbackNeeded("Google Play Sign-In code ${e.statusCode}")
             }
+        } catch (e: Exception) {
+            GoogleSignInResult.FallbackNeeded(e.message ?: "Google Play Sign-In failed")
         }
     }
 
     /**
-     * Signs in with Google through Firebase Auth's native OAuth provider (`google.com`),
+     * Tier 3: Signs in with Google through Firebase Auth's native OAuth provider (`google.com`),
      * returning a ready-to-verify Firebase ID token directly for `POST /api/auth/login`.
      */
     suspend fun signInWithFirebaseWebOAuth(activity: Activity): GoogleSignInResult {
@@ -96,9 +173,17 @@ class GoogleSignInManager @Inject constructor(
                     isFirebaseIdToken = true,
                 )
             }
+        } catch (e: FirebaseAuthUserCollisionException) {
+            GoogleSignInResult.Error(
+                e.localizedMessage
+                    ?: "An account already exists with the same email address using another sign-in method.",
+            )
         } catch (e: Exception) {
             val msg = e.message.orEmpty()
-            if (msg.contains("cancel", ignoreCase = true) || msg.contains("web-context-canceled", ignoreCase = true)) {
+            if (msg.contains("cancel", ignoreCase = true) ||
+                msg.contains("web-context-canceled", ignoreCase = true) ||
+                msg.contains("ERROR_OPERATION_CANCELED", ignoreCase = true)
+            ) {
                 GoogleSignInResult.Cancelled
             } else {
                 GoogleSignInResult.Error(msg.ifBlank { "Google Sign-In could not complete. Please try again." })
@@ -108,6 +193,11 @@ class GoogleSignInManager @Inject constructor(
 
     fun signOut() {
         runCatching { googleSignInClient.signOut() }
+        CoroutineScope(Dispatchers.IO).launch {
+            runCatching {
+                CredentialManager.create(context).clearCredentialState(ClearCredentialStateRequest())
+            }
+        }
     }
 }
 

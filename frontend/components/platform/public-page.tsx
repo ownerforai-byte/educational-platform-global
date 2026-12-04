@@ -81,7 +81,7 @@ export function PublicPage({ current, eyebrow, title, intro, children }: {
   return <div className="relative flex min-h-screen flex-col overflow-x-clip bg-background text-foreground">
     <JsonLd data={structuredData} />
     <a href="#platform-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:p-3 focus:text-primary-foreground">Skip to content</a>
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
+    <header data-rn-web-chrome="" className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
         <Link href="/home" className="flex items-center gap-3 rounded-lg font-bold focus-visible:ring-2 focus-visible:ring-ring">
           <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-600/20">
@@ -123,6 +123,6 @@ export function PublicPage({ current, eyebrow, title, intro, children }: {
       </div>
       <div className="relative space-y-8">{children}</div>
     </main>
-    <Footer />
+    <div data-rn-web-chrome=""><Footer /></div>
   </div>;
 }

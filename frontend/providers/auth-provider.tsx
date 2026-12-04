@@ -17,6 +17,7 @@ import {
   isTokenExpiringSoon,
   readCachedSession,
 } from "@/lib/auth/session-store";
+import { isAndroidNativeShell, readNativeBridgeUser } from "@/lib/native-android";
 
 /**
  * Auth state shared across the app.
@@ -88,14 +89,20 @@ function sameSessionUser(a: SessionUser | null, b: SessionUser | null): boolean 
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  // Read once, lazily — a synchronous localStorage read on every render would
-  // be wasted work (and the value is only the *starting* state).
-  const [cached] = useState(readCachedSession);
+  // Read once, lazily — prefer the native Android bridge's identity when
+  // running inside the WebView so a newly created or switched app account is
+  // recognised immediately before /api/auth/me completes.
+  const [initialUser] = useState<SessionUser | null>(() => {
+    const cached = readCachedSession()?.user ?? null;
+    const nativeUser = readNativeBridgeUser();
+    if (nativeUser && cached?.id !== nativeUser.id) return nativeUser;
+    return cached ?? nativeUser;
+  });
 
-  const [user, setUser] = useState<SessionUser | null>(cached?.user ?? null);
-  // A cached session is already trustworthy enough to render — the background
-  // revalidation below corrects it if the backend disagrees.
-  const [isLoading, setIsLoading] = useState(cached === null);
+  const [user, setUser] = useState<SessionUser | null>(initialUser);
+  // A cached or native-bridge session is already trustworthy enough to render —
+  // the background revalidation below validates it against /api/auth/me.
+  const [isLoading, setIsLoading] = useState(initialUser === null);
   const [tick, setTick] = useState(0);
   const mounted = useRef(true);
   const userRef = useRef<SessionUser | null>(user);
@@ -138,6 +145,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     void load();
   }, [load, tick]);
+
+  // Inside the Android WebView, re-validate whenever the native bridge finishes
+  // syncing the Firebase cookie or refreshes the token.
+  useEffect(() => {
+    if (!isAndroidNativeShell()) return;
+    const syncNativeSession = () => {
+      void load();
+    };
+    window.addEventListener("rn-native-ready", syncNativeSession);
+    window.addEventListener("rn-native-token", syncNativeSession);
+    return () => {
+      window.removeEventListener("rn-native-ready", syncNativeSession);
+      window.removeEventListener("rn-native-token", syncNativeSession);
+    };
+  }, [load]);
 
   const isAuthenticated = Boolean(user);
 

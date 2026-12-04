@@ -5,6 +5,7 @@ import com.ravikisan.platform.compose.core.contract.LoginRequest
 import com.ravikisan.platform.compose.core.contract.SignupRequest
 import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.core.network.HttpException
+import com.ravikisan.platform.compose.core.network.WebSessionCookieSync
 import com.ravikisan.platform.compose.data.auth.FirebaseAuthBridge
 import com.ravikisan.platform.compose.data.session.SessionStore
 import kotlinx.coroutines.CancellationException
@@ -112,11 +113,15 @@ class AuthRepository(
     fun signOut() {
         firebaseAuth?.signOut()
         session.clear()
+        WebSessionCookieSync.clearCookie()
     }
 
     private suspend fun handleAuthResponse(response: retrofit2.Response<AuthResponse>): Result {
         val status = response.code()
-        if (status == 401 || status == 403) session.clear()
+        if (status == 401 || status == 403) {
+            session.clear()
+            WebSessionCookieSync.clearCookie()
+        }
         if (!response.isSuccessful) {
             return Result.Failure(errorBodyMessage(response), status)
         }
@@ -128,6 +133,7 @@ class AuthRepository(
         }
         session.setAccessToken(token)
         body.user?.let { session.setUser(it) }
+        WebSessionCookieSync.writeCookie(token)
         return Result.Success(body.user, body.message)
     }
 

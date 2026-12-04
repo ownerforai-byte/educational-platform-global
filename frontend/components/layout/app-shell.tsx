@@ -96,6 +96,7 @@ export function AppShell({ children, breadcrumbs }: AppShellProps) {
     >
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-background focus:px-4 focus:py-3 focus:text-primary focus:shadow-lg">Skip to content</a>
       <header
+        data-rn-web-chrome=""
         className={
           inNativeApp && flushStudy
             ? "pt-safe-top sticky top-0 z-40 border-b border-border/40 bg-background/95"
@@ -177,6 +178,7 @@ export function AppShell({ children, breadcrumbs }: AppShellProps) {
       <div className={`relative flex flex-1 ${isChatRoom ? "min-h-0 overflow-hidden" : ""}`}>
         {/* Persistent navigation: lg+ only (tablet matches phone tabs + drawer). */}
         <aside
+          data-rn-web-chrome=""
           className={`
             hidden lg:block
             lg:sticky lg:top-16
@@ -239,13 +241,13 @@ export function AppShell({ children, breadcrumbs }: AppShellProps) {
 
       {/* Tablet-only site directory footer — phones stay compact (You / settings). */}
       {!isChatRoom ? (
-        <div className="hidden md:block lg:hidden pb-tabbar">
+        <div data-rn-web-chrome="" className="hidden md:block lg:hidden pb-tabbar">
           <Footer user={user} />
         </div>
       ) : null}
 
       {/* Phone + tablet tab bar; hide on chat so Veer sits flush to the bottom */}
-      {!isChatRoom && <BottomTabBar />}
+      {!isChatRoom && !inNativeApp && <BottomTabBar />}
 
       {/* Back navigation — chat has its own header controls */}
       {!isChatRoom && !inNativeApp && <BackButton />}

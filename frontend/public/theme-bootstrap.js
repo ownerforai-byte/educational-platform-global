@@ -1,7 +1,26 @@
 (function () {
   try {
     var root = document.documentElement;
-    var storedTheme = localStorage.getItem("neb-theme");
+    var ua = typeof navigator !== "undefined" ? navigator.userAgent || "" : "";
+    if (/RavikisanAndroid\//i.test(ua)) {
+      root.classList.add("rn-native-android");
+    }
+    if (/RnNativeChrome\//i.test(ua)) {
+      root.classList.add("rn-native-chrome");
+    }
+
+    var search = typeof location !== "undefined" ? location.search || "" : "";
+    var match = /(?:^|[?&])rn_theme=(dark|light)(?:&|$)/i.exec(search);
+    var hintTheme = match ? match[1].toLowerCase() : null;
+    if (hintTheme === "dark" || hintTheme === "light") {
+      try {
+        localStorage.setItem("neb-theme", hintTheme);
+      } catch {
+        // Ignore storage errors inside restricted WebViews.
+      }
+    }
+
+    var storedTheme = hintTheme || localStorage.getItem("neb-theme");
     var theme = storedTheme || "system";
     var themes = {
       light: 0,

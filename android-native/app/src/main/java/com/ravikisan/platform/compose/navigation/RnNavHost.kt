@@ -664,6 +664,15 @@ fun RnNavHost() {
             if (route != null) openNativeRoute(route)
         }
     }
+    val openWebOrNative: (String) -> Boolean = { targetPath ->
+        val resolved = resolveKnownNativeRoute(targetPath)
+        if (resolved != null) {
+            openNativeRoute(resolved)
+            true
+        } else {
+            false
+        }
+    }
 
     val shellViewModel: AppShellViewModel = hiltViewModel()
     val shellState by shellViewModel.state.collectAsStateWithLifecycle()
@@ -895,6 +904,7 @@ fun RnNavHost() {
             composable(Routes.AUTH_LOGIN) {
                 LoginScreen(
                     onSignedIn = {
+                        shellViewModel.refresh()
                         navController.navigate(Routes.HOME) {
                             popUpTo(Routes.AUTH) { inclusive = true }
                             launchSingleTop = true
@@ -906,6 +916,7 @@ fun RnNavHost() {
             composable(Routes.AUTH_SIGNUP) {
                 SignupScreen(
                     onSignedUp = {
+                        shellViewModel.refresh()
                         navController.navigate(Routes.HOME) {
                             popUpTo(Routes.AUTH) { inclusive = true }
                             launchSingleTop = true
@@ -1019,11 +1030,29 @@ fun RnNavHost() {
             composable(
                 route = Routes.AD_P_TABLE,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ad-p-table" }),
-            ) { PeriodicTableScreen(isAdvanced = true) }
+            ) {
+                WebContentScreen(
+                    path = "/ad-p-table",
+                    title = "Ad P Table & CEE",
+                    onBack = { navController.popBackStack() },
+                    onNavigatePath = openWebOrNative,
+                    offlineFallback = { PeriodicTableScreen(isAdvanced = true) },
+                    showBackButton = false,
+                )
+            }
             composable(
                 route = Routes.PERIODIC_TABLE,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/periodic-table" }),
-            ) { PeriodicTableScreen(isAdvanced = false) }
+            ) {
+                WebContentScreen(
+                    path = "/periodic-table",
+                    title = "Periodic Table & CEE",
+                    onBack = { navController.popBackStack() },
+                    onNavigatePath = openWebOrNative,
+                    offlineFallback = { PeriodicTableScreen(isAdvanced = false) },
+                    showBackButton = false,
+                )
+            }
 
             composable(
                 route = Routes.LOKSEWA,
@@ -1819,15 +1848,6 @@ fun RnNavHost() {
             }
 
             // ── Web-content structure routes (native shell + WebView) ───────
-            val openWebOrNative: (String) -> Boolean = { targetPath ->
-                val resolved = resolveKnownNativeRoute(targetPath)
-                if (resolved != null) {
-                    openNativeRoute(resolved)
-                    true
-                } else {
-                    false
-                }
-            }
             composable(
                 route = "web-page?path={path}&title={title}",
                 arguments = listOf(

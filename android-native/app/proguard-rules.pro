@@ -44,5 +44,16 @@
 -keep @dagger.hilt.android.lifecycle.HiltViewModel class * { <init>(...); }
 -keep class **_HiltModules* { *; }
 
+# ── WebView @JavascriptInterface bridge ───────────────────────────────────
+-keepattributes JavascriptInterface
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}
+
+# ── Android Credential Manager & Google Identity ──────────────────────────
+-if class androidx.credentials.CredentialManager
+-keep class androidx.credentials.playservices.** { *; }
+-keep class com.google.android.libraries.identity.googleid.** { *; }
+
 # ── Firebase (consumer rules ship with the SDKs; silence harmless warnings)
 -dontwarn com.google.firebase.**

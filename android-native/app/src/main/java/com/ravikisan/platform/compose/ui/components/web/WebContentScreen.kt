@@ -5,6 +5,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
 import android.webkit.CookieManager
+import android.webkit.JavascriptInterface
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
@@ -28,6 +29,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
@@ -45,6 +47,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -52,17 +55,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import com.google.firebase.auth.FirebaseAuth
 import com.ravikisan.platform.compose.BuildConfig
+import com.ravikisan.platform.compose.core.contract.UserDto
+import com.ravikisan.platform.compose.core.network.FreshTokenResolver
+import com.ravikisan.platform.compose.core.network.WebSessionCookieSync
 import com.ravikisan.platform.compose.data.session.SessionManager
 import com.ravikisan.platform.compose.ui.theme.RnMotion
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import org.json.JSONObject
 
-private const val WEB_ORIGIN = "https://harindrasah.com.np"
-private const val SESSION_COOKIE_NAME = "sb-access-token"
+private const val WEB_ORIGIN = WebSessionCookieSync.WEB_ORIGIN
 
 /**
  * UA token the website keys its "native chrome" mode on (see
@@ -85,7 +100,8 @@ aside[class*="lg:sticky"],
 footer.mt-auto.border-t-2,
 header.sticky.top-0.z-40 > div.mx-auto.flex.max-w-6xl{display:none!important}
 .pb-tabbar{padding-bottom:max(env(safe-area-inset-bottom,0px),16px)!important}
-html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain;max-width:100%;overflow-x:hidden}
+#main-content{-webkit-overflow-scrolling:touch}
+html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain;max-width:100%;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 img,svg,video,canvas,iframe{max-width:100%}
 table{max-width:100%}
 """.trimIndent().replace("\n", "")
@@ -94,17 +110,58 @@ table{max-width:100%}
 private const val WEB_THEME_CLASSES =
     "'dark','light','sepia','cyberpunk','emerald','nord','amber','oled','nebula'"
 
+private fun resolveNativeUid(context: android.content.Context): String? {
+    val firebaseUid = runCatching { FirebaseAuth.getInstance().currentUser?.uid }.getOrNull()
+        ?.takeIf { it.isNotBlank() }
+    return firebaseUid ?: SessionManager(context.applicationContext).getUser()?.id?.takeIf { it.isNotBlank() }
+}
+
+private fun encodeUserForWebBridge(user: UserDto?): String {
+    if (user == null || user.id.isNullOrBlank() || user.email.isNullOrBlank()) return ""
+    val normalizedRole = user.role?.trim()?.lowercase()?.takeIf { it.isNotBlank() } ?: "member"
+    val normalizedPlan = when (user.tier?.trim()?.lowercase()) {
+        "pro" -> "pro"
+        "plus", "plus_20" -> "plus"
+        else -> if (normalizedRole == "owner") "pro" else "member"
+    }
+    val credits = user.sparkBalance ?: if (normalizedRole == "owner") 999999 else 0
+    val isPremium = normalizedPlan != "member" || normalizedRole == "owner"
+    return JSONObject().apply {
+        put("id", user.id)
+        put("email", user.email)
+        put("fullName", user.fullName ?: JSONObject.NULL)
+        put("role", normalizedRole)
+        put("plan", normalizedPlan)
+        put("credits", credits)
+        put("creditsLimit", if (normalizedRole == "owner") 999999 else maxOf(credits, 100))
+        put("premiumStatus", isPremium)
+    }.toString()
+}
+
 /**
  * Idempotent bridge injected on every page lifecycle callback: flags the
- * native shell, writes the website's real theme key (`neb-theme`), applies the
- * matching `<html>` classes, and installs the native-chrome stylesheet.
+ * native shell, exposes `window.__RN_NATIVE_UID__`, clears any mismatched or
+ * signed-out cached web session (`rvk:session`), syncs `neb-theme`, applies
+ * `<html>` classes, and installs `#rn-native-chrome-css`.
  */
-internal fun buildNativeBridgeJs(isDark: Boolean): String {
+internal fun buildNativeBridgeJs(isDark: Boolean, nativeUid: String? = null): String {
     val theme = if (isDark) "dark" else "light"
     val css = NATIVE_CHROME_CSS.replace("\\", "\\\\").replace("'", "\\'")
+    val uidLiteral = if (nativeUid.isNullOrBlank()) {
+        "null"
+    } else {
+        JSONObject.quote(nativeUid)
+    }
     return "(function(){try{" +
         "var d=document.documentElement;if(!d)return;" +
+        "var uid=$uidLiteral;" +
         "window.__RN_NATIVE_ANDROID__=true;" +
+        "window.__RN_NATIVE_UID__=uid;" +
+        "try{" +
+        "var raw=localStorage.getItem('rvk:session');" +
+        "if(raw){var parsed=JSON.parse(raw);var cid=parsed&&parsed.user&&parsed.user.id;" +
+        "if(!uid||cid!==uid){localStorage.removeItem('rvk:session');}}" +
+        "}catch(e){try{localStorage.removeItem('rvk:session');}catch(_){}}" +
         "d.classList.add('rn-native-android','rn-native-chrome');" +
         "try{localStorage.setItem('neb-theme','$theme');}catch(e){}" +
         "if(d.dataset.theme!=='$theme'||!d.classList.contains('$theme')){" +
@@ -128,31 +185,57 @@ internal fun withNativeThemeHint(url: String, isDark: Boolean): String {
 }
 
 /**
- * Syncs the native Firebase/session token into WebView's CookieManager for
- * [WEB_ORIGIN] so website routes opened in WebView share the exact same
- * authenticated session as native Compose screens.
+ * Resolves a fresh Firebase ID token for the natively signed-in account (the
+ * 60-minute JWT is renewed by the Firebase SDK when needed), persists it, and
+ * writes it as the website session cookie. Must complete BEFORE a page loads so
+ * the website's first `/api/auth/me` already sees a valid session.
  */
-private fun syncNativeSessionToWebView(context: android.content.Context, freshToken: String? = null) {
-    runCatching {
-        val cookieManager = CookieManager.getInstance()
-        cookieManager.setAcceptCookie(true)
-        val sessionManager = SessionManager(context)
-        if (!freshToken.isNullOrBlank()) {
-            sessionManager.setAccessToken(freshToken)
+internal suspend fun prepareWebSession(
+    context: android.content.Context,
+    forceRefresh: Boolean = false,
+): String? {
+    val store = SessionManager(context.applicationContext)
+    val token = withTimeoutOrNull(8_000L) {
+        FreshTokenResolver.resolveAsync(store, forceRefresh)
+    } ?: store.getAccessToken()
+    withContext(Dispatchers.Main) { WebSessionCookieSync.writeCookie(token) }
+    return token
+}
+
+/**
+ * JS bridge (`window.RnNativeAuth`) the website reads for non-secret account
+ * identity (`getNativeUserId`, `getNativeUserJson`) and token renewal
+ * (`requestFreshToken`) inside the native shell. Never exposes the raw JWT.
+ */
+private class NativeAuthBridge(
+    private val appContext: android.content.Context,
+    private val scope: CoroutineScope,
+    private val webViewProvider: () -> WebView?,
+) {
+    @JavascriptInterface
+    fun isSignedIn(): Boolean =
+        runCatching { FirebaseAuth.getInstance().currentUser != null }.getOrDefault(false) ||
+            !SessionManager(appContext).getAccessToken().isNullOrBlank()
+
+    @JavascriptInterface
+    fun getNativeUserId(): String = resolveNativeUid(appContext).orEmpty()
+
+    @JavascriptInterface
+    fun getNativeUserJson(): String =
+        encodeUserForWebBridge(SessionManager(appContext).getUser())
+
+    @JavascriptInterface
+    fun requestFreshToken() {
+        scope.launch {
+            val token = prepareWebSession(appContext, forceRefresh = true)
+            val ok = !token.isNullOrBlank()
+            withContext(Dispatchers.Main) {
+                webViewProvider()?.evaluateJavascript(
+                    "window.dispatchEvent(new CustomEvent('rn-native-token',{detail:{ok:$ok}}))",
+                    null,
+                )
+            }
         }
-        val token = freshToken ?: sessionManager.getAccessToken()
-        if (!token.isNullOrBlank()) {
-            cookieManager.setCookie(
-                WEB_ORIGIN,
-                "$SESSION_COOKIE_NAME=$token; Path=/; Secure; SameSite=Lax",
-            )
-        } else {
-            cookieManager.setCookie(
-                WEB_ORIGIN,
-                "$SESSION_COOKIE_NAME=; Path=/; Max-Age=0; Secure; SameSite=Lax",
-            )
-        }
-        cookieManager.flush()
     }
 }
 
@@ -160,10 +243,10 @@ private fun syncNativeSessionToWebView(context: android.content.Context, freshTo
  * Native screen that embeds the live website page in a WebView.
  *
  * The persistent native [com.ravikisan.platform.compose.ui.components.shell.AppHeader]
- * already provides Back/menu/theme, so this screen only adds a slim action
- * strip (title, reload, open in browser) instead of a second TopAppBar. The
- * website hides its own header/sidebar/tab bar in native-chrome mode, leaving
- * only the page content with the website's full CSS.
+ * provides Back/menu/theme on top-level/shell routes, while standalone WebView
+ * routes (`ownTopBarRoutes`) rely on [showBackButton] inside [WebActionStrip].
+ * The website hides its own header/sidebar/tab bar in native-chrome mode,
+ * leaving only the page content with the website's full CSS.
  *
  * @param offlineFallback optional native content shown when the page cannot load.
  */
@@ -174,22 +257,11 @@ fun WebContentScreen(
     onBack: () -> Unit,
     onNavigatePath: ((String) -> Boolean)? = null,
     offlineFallback: (@Composable () -> Unit)? = null,
+    showBackButton: Boolean = true,
 ) {
     val context = LocalContext.current
     val normalizedPath = if (path.startsWith("/")) path else "/$path"
     val fullUrl = "$WEB_ORIGIN$normalizedPath"
-
-    LaunchedEffect(normalizedPath) {
-        syncNativeSessionToWebView(context)
-        runCatching {
-            FirebaseAuth.getInstance().currentUser?.getIdToken(false)?.addOnSuccessListener { res ->
-                val fresh = res.token
-                if (!fresh.isNullOrBlank()) {
-                    syncNativeSessionToWebView(context, fresh)
-                }
-            }
-        }
-    }
 
     var progress by remember { mutableIntStateOf(0) }
     var isLoading by remember { mutableStateOf(true) }
@@ -214,6 +286,14 @@ fun WebContentScreen(
         WebActionStrip(
             title = title,
             subtitle = "harindrasah.com.np$normalizedPath",
+            showBackButton = showBackButton,
+            onBack = {
+                if (canGoBack && !showOffline) {
+                    webViewRef?.goBack()
+                } else {
+                    onBack()
+                }
+            },
             onReload = {
                 errorMessage = null
                 showOffline = false
@@ -271,6 +351,8 @@ fun WebContentScreen(
 private fun WebActionStrip(
     title: String,
     subtitle: String,
+    showBackButton: Boolean,
+    onBack: () -> Unit,
     onReload: () -> Unit,
     onOpenExternal: () -> Unit,
 ) {
@@ -279,9 +361,18 @@ private fun WebActionStrip(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(44.dp)
-                .padding(start = 16.dp, end = 4.dp),
+                .padding(start = if (showBackButton) 4.dp else 16.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            if (showBackButton) {
+                IconButton(onClick = onBack) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Back",
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+            }
             Column(Modifier.weight(1f)) {
                 Text(
                     text = title,
@@ -378,25 +469,59 @@ private fun WebsiteWebView(
     onNavigatePath: ((String) -> Boolean)?,
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val surfaceBgColor = MaterialTheme.colorScheme.background.toArgb()
-    // Callbacks are created once in `factory`; read the latest theme through state.
+    // Callbacks are created once in `factory`; read the latest theme/uid through state.
     val currentIsDark by rememberUpdatedState(isDark)
-    val bridgeJs = remember(isDark) { buildNativeBridgeJs(isDark) }
-    // Plain (non-snapshot) holder: written from the AndroidView callbacks, so it
-    // must not trigger recomposition.
+    val currentUid by rememberUpdatedState(resolveNativeUid(context))
+    val bridgeJs = remember(isDark, currentUid) { buildNativeBridgeJs(isDark, currentUid) }
+    // Plain (non-snapshot) holders written from AndroidView callbacks so they do
+    // not re-trigger recomposition.
     val appliedTheme = remember { arrayOfNulls<Boolean>(1) }
+    val loadedUrl = remember { arrayOfNulls<String>(1) }
+    val webViewHolder = remember { arrayOfNulls<WebView>(1) }
+
+    // 1) Hand the native Firebase session to the website BEFORE the first load,
+    // 2) keep it fresh while the page stays open (ID tokens expire after 60 min),
+    // 3) re-sync whenever the app returns to the foreground.
+    var sessionReady by remember(url) { mutableStateOf(false) }
+    LaunchedEffect(url) {
+        prepareWebSession(context)
+        sessionReady = true
+        while (true) {
+            delay(40L * 60L * 1000L)
+            prepareWebSession(context)
+        }
+    }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                scope.launch { prepareWebSession(context) }
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            webViewHolder[0] = null
+        }
+    }
 
     AndroidView(
         modifier = Modifier.fillMaxSize(),
         factory = { ctx ->
             WebView(ctx).apply {
                 WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
+                webViewHolder[0] = this
+                addJavascriptInterface(
+                    NativeAuthBridge(ctx.applicationContext, scope) { webViewHolder[0] },
+                    "RnNativeAuth",
+                )
                 setBackgroundColor(surfaceBgColor)
                 isVerticalScrollBarEnabled = true
                 isHorizontalScrollBarEnabled = false
                 overScrollMode = WebView.OVER_SCROLL_NEVER
-                syncNativeSessionToWebView(ctx)
                 CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                 settings.apply {
                     javaScriptEnabled = true
@@ -437,7 +562,9 @@ private fun WebsiteWebView(
                 }
                 webChromeClient = object : WebChromeClient() {
                     override fun onProgressChanged(view: WebView?, newProgress: Int) {
-                        if (newProgress >= 10) view?.evaluateJavascript(buildNativeBridgeJs(currentIsDark), null)
+                        if (newProgress >= 10) {
+                            view?.evaluateJavascript(buildNativeBridgeJs(currentIsDark, currentUid), null)
+                        }
                         onProgressChanged(newProgress)
                     }
                 }
@@ -447,18 +574,18 @@ private fun WebsiteWebView(
                     }
 
                     override fun onPageCommitVisible(view: WebView?, url: String?) {
-                        view?.evaluateJavascript(buildNativeBridgeJs(currentIsDark), null)
+                        view?.evaluateJavascript(buildNativeBridgeJs(currentIsDark, currentUid), null)
                     }
 
                     override fun onPageFinished(view: WebView?, url: String?) {
-                        view?.evaluateJavascript(buildNativeBridgeJs(currentIsDark), null)
+                        view?.evaluateJavascript(buildNativeBridgeJs(currentIsDark, currentUid), null)
                         if (view != null) onPageFinished(view)
                     }
 
                     override fun doUpdateVisitedHistory(view: WebView?, url: String?, isReload: Boolean) {
                         // Client-side (Next.js) navigations keep the same document;
                         // re-assert the bridge so newly mounted chrome stays hidden.
-                        view?.evaluateJavascript(buildNativeBridgeJs(currentIsDark), null)
+                        view?.evaluateJavascript(buildNativeBridgeJs(currentIsDark, currentUid), null)
                     }
 
                     override fun onReceivedError(
@@ -481,7 +608,9 @@ private fun WebsiteWebView(
                         view: WebView?,
                         request: WebResourceRequest?,
                     ): Boolean {
-                        val target = request?.url ?: return false
+                        // Allow embedded iframes (e.g. /ad-p-table's /ad-p-table.html) to load inline.
+                        if (request?.isForMainFrame != true) return false
+                        val target = request.url ?: return false
                         val host = target.host.orEmpty()
                         if (host == "harindrasah.com.np" || host == "www.harindrasah.com.np") {
                             val targetPath = target.path.orEmpty().ifBlank { "/" }
@@ -496,7 +625,10 @@ private fun WebsiteWebView(
                         return true
                     }
                 }
-                loadUrl(withNativeThemeHint(url, isDark))
+                if (sessionReady) {
+                    loadedUrl[0] = url
+                    loadUrl(withNativeThemeHint(url, isDark))
+                }
                 appliedTheme[0] = isDark
                 onWebViewCreated(this)
             }
@@ -507,7 +639,9 @@ private fun WebsiteWebView(
                 appliedTheme[0] = isDark
                 webView.evaluateJavascript(bridgeJs, null)
             }
-            if (webView.url == null) {
+            if (sessionReady && loadedUrl[0] != url) {
+                loadedUrl[0] = url
+                webView.evaluateJavascript(bridgeJs, null)
                 webView.loadUrl(withNativeThemeHint(url, isDark))
             }
         },
@@ -537,18 +671,6 @@ fun EmbeddedWebsiteContent(
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var canGoBack by remember { mutableStateOf(false) }
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
-
-    LaunchedEffect(normalizedPath) {
-        syncNativeSessionToWebView(context)
-        runCatching {
-            FirebaseAuth.getInstance().currentUser?.getIdToken(false)?.addOnSuccessListener { res ->
-                val fresh = res.token
-                if (!fresh.isNullOrBlank()) {
-                    syncNativeSessionToWebView(context, fresh)
-                }
-            }
-        }
-    }
 
     BackHandler(enabled = canGoBack) {
         webViewRef?.goBack()

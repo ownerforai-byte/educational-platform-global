@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -25,6 +25,7 @@ export function BottomTabBar() {
 
   return (
     <nav
+      data-rn-web-chrome=""
       aria-label="App tabs"
       className={cn(
         "fixed inset-x-0 bottom-0 z-40 lg:hidden",
