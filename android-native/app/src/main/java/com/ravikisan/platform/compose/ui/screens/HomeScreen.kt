@@ -23,6 +23,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Check
@@ -30,12 +31,16 @@ import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.EventAvailable
 import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.TrendingUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -135,28 +140,45 @@ fun HomeScreen(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 24.dp),
         verticalArrangement = Arrangement.spacedBy(28.dp),
     ) {
-        state.summary?.let { summary ->
+        // Guest header - only show for GUEST access level
+        if (access == StudyAccessLevel.GUEST) {
             item {
-                SyllabusCoverageBar(
-                    summary = summary,
-                    onContinue = onContinue,
+                GuestHeader(
+                    onOpenSearch = onOpenSearch,
+                    onOpenAuth = onOpenAuth,
                 )
             }
         }
 
-        item {
-            TierHero(
-                state = state,
-                onOpenAuth = onOpenAuth,
-            )
-        }
+        // Hide tier-related cards (TierHero, DeskPulse, NextRungTeaser, SyllabusCoverageBar) for guests
+        if (access != StudyAccessLevel.GUEST) {
+            state.summary?.let { summary ->
+                item {
+                    SyllabusCoverageBar(
+                        summary = summary,
+                        onContinue = onContinue,
+                    )
+                }
+            }
 
-        item {
-            DeskPulse(
-                state = state,
-                onContinue = onContinue,
-                onOpenRoute = open,
-            )
+            item {
+                TierHero(
+                    state = state,
+                    onOpenAuth = onOpenAuth,
+                )
+            }
+
+            item {
+                DeskPulse(
+                    state = state,
+                    onContinue = onContinue,
+                    onOpenRoute = open,
+                )
+            }
+
+            nextRung(access)?.let { next ->
+                item { NextRungTeaser(next = next, current = access) }
+            }
         }
 
         item { QuickLinksRail(access = access, onOpenRoute = open) }
@@ -176,9 +198,106 @@ fun HomeScreen(
                 onOpenRoute = open,
             )
         }
+    }
+}
 
-        nextRung(access)?.let { next ->
-            item { NextRungTeaser(next = next, current = access) }
+// ── 0. Guest Header ─────────────────────────────────────────────────────────
+
+/**
+ * Header for guest users with title on left, search in middle, icons on right.
+ * Increased height for better visibility.
+ */
+@Composable
+private fun GuestHeader(
+    onOpenSearch: () -> Unit,
+    onOpenAuth: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        // Top row: Title on left, icons on right
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(56.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            // Left: App title
+            Text(
+                text = "NEB STUDY PLATFORM",
+                style = MaterialTheme.typography.titleLarge.copy(
+                    fontWeight = FontWeight.ExtraBold,
+                    letterSpacing = 0.5.sp
+                ),
+                color = colors.onSurface,
+            )
+
+            // Right: Notification and Sign in icons
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                IconButton(
+                    onClick = { /* TODO: Notifications */ },
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(CircleShape)
+                        .background(colors.surfaceVariant.copy(alpha = 0.5f)),
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Notifications,
+                        contentDescription = "Notifications",
+                        tint = colors.onSurfaceVariant,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
+
+                IconButton(
+                    onClick = onOpenAuth,
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(CircleShape)
+                        .background(colors.primary.copy(alpha = 0.1f)),
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Person,
+                        contentDescription = "Sign in",
+                        tint = colors.primary,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
+            }
+        }
+
+        // Middle row: Search bar
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp)
+                .clip(RoundedCornerShape(28.dp))
+                .background(colors.surfaceVariant.copy(alpha = 0.6f))
+                .border(1.dp, colors.outline.copy(alpha = 0.5f), RoundedCornerShape(28.dp))
+                .clickable { onOpenSearch() }
+                .padding(horizontal = 20.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Icon(
+                imageVector = Icons.Filled.Search,
+                contentDescription = null,
+                tint = colors.onSurfaceVariant,
+                modifier = Modifier.size(22.dp),
+            )
+            Text(
+                text = "Search notes, topics, PYQs...",
+                style = MaterialTheme.typography.bodyLarge,
+                color = colors.onSurfaceVariant.copy(alpha = 0.7f),
+            )
         }
     }
 }
