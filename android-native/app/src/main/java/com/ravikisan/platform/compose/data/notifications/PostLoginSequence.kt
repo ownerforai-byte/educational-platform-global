@@ -120,7 +120,7 @@ fun ownerRecall(
             kind = "owner_recall",
             title = "Still in progress: $title",
             body = "You opened this unit recently - finish it while it is fresh, or jump back from Home.",
-            navigateTo = "/study/${android.net.Uri.encode(routeId)}",
+            navigateTo = "/study/${java.net.URLEncoder.encode(routeId, "UTF-8")}",
         )
     }
     val (label, body, link) = concepts[slot - recentUnits.size]

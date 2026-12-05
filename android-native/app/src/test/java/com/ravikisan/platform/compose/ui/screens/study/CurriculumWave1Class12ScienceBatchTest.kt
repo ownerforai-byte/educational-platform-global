@@ -245,7 +245,13 @@ class CurriculumWave1Class12ScienceBatchTest {
         val fields = RavikishanContentFile::class.java.declaredFields
             .filter { !java.lang.reflect.Modifier.isStatic(it.modifiers) }
             .map { it.name }.sorted()
-        assertEquals(listOf("detail", "examSource", "notes", "questions", "title", "unitSlug", "year"), fields)
+        assertEquals(
+            listOf(
+                "card", "classSlug", "detail", "draft", "examSource", "notes", "questions",
+                "rows", "schema", "subjectSlug", "title", "unitSlug", "unitTitle", "year",
+            ),
+            fields,
+        )
     }
 
     /**
