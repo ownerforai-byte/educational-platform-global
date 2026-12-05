@@ -222,6 +222,7 @@ describe("offline pack", () => {
       { year: 2080, title: "2080", units: ["u1"], questions: [{ question: "Q1", marks: 2, solution: "A1" }] },
       { year: 2079, title: "2079", units: ["u2"], questions: [{ question: "Q2" }] },
     ],
+    practice: [],
     drills: [
       { id: "d1", question: "D1", unit: "u1", kind: "concept" },
       { id: "d2", question: "D2", unit: "u2", kind: "concept" },

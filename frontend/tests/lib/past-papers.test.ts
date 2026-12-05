@@ -48,7 +48,8 @@ describe("practice past papers", () => {
 
     expect(counts.physics.years).toBeGreaterThanOrEqual(10);
     expect(counts.physics.questions).toBe(counts.physics.years * 4);
-    expect(counts.english.years).toBe(2);
+    // English's authored practice declares year:null, so it is not an exam year.
+    expect(counts.english.years).toBe(0);
     expect(counts["not-a-subject"]).toEqual({ years: 0, questions: 0 });
   });
 

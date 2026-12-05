@@ -38,7 +38,8 @@ function contentRoots(): string[] {
 
 type YearFile = {
   title?: string;
-  year?: number;
+  /** `null` = authored practice with no exam year; never inferred from the name. */
+  year?: number | null;
   examSource?: string;
   questions?: Array<{ question?: string; marks?: string | number; solution?: string }>;
 };
@@ -103,6 +104,9 @@ export function getSubjectPastPapers(
         });
         if (questions.length === 0) continue;
 
+        // An explicit `year: null` is authored practice, not an exam paper:
+        // the filename's year token must not turn it into an official card.
+        if ("year" in file && file.year === null) continue;
         const fromName = Number.parseInt(name.match(/(\d{4})/)?.[1] ?? "", 10);
         const year = typeof file.year === "number" ? file.year : fromName;
         if (!Number.isFinite(year)) continue;

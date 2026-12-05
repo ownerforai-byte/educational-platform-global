@@ -27,11 +27,26 @@ export type SubjectPyqBank = {
   /** Sorted newest first. */
   pyqs: PyqYear[];
   /**
+   * Authored practice with no exam year (`year: null`): skills and unit
+   * practice that is not an official paper. Kept out of the year cards so it
+   * is never presented as an NEB paper, but still reachable by unit.
+   */
+  practice: PracticeSet[];
+  /**
    * Authored concept-clearing drills (`content/drills/<class>/<subject>/…`).
    * Unlike PYQs these are not year-bound — each one targets a classic
    * misconception and resolves it — so they ride outside the year buckets.
    */
   drills: ConceptDrill[];
+};
+
+/** One yearless authored practice set (see SubjectPyqBank.practice). */
+export type PracticeSet = {
+  id: string;
+  title: string;
+  unit: string;
+  examSource?: string;
+  questions: PyqYear["questions"];
 };
 
 /** One concept drill: a misconception-busting Q&A that clears the concept. */
@@ -73,7 +88,8 @@ type ContentIndex = Record<
   string,
   {
     title?: string;
-    year?: number;
+    /** `null` = authored practice with no exam year (never a year card). */
+    year?: number | null;
     examSource?: string;
     subject?: string;
     unitSlug?: string;
@@ -188,6 +204,7 @@ export async function getSubjectPyqBank(
     titles: string[];
   };
   const byYear = new Map<number, YearBucket>();
+  const practice: PracticeSet[] = [];
   const absorbedPaths = new Set<string>();
 
   const absorb = (path: string, file: ContentIndex[string] | undefined, manifestData?: ManifestItem["data"]) => {
@@ -197,6 +214,19 @@ export async function getSubjectPyqBank(
       ? file?.questions ?? manifestData?.questions ?? []
       : [];
     if (questions.length === 0) return;
+    // An explicit `year: null` means authored practice: the filename's year
+    // token is not an exam year, so it must never become a year card.
+    if (file && "year" in file && file.year === null) {
+      practice.push({
+        id: path,
+        title: file.title ?? "Practice",
+        unit: file.unitSlug ?? "general",
+        examSource: file.examSource,
+        questions,
+      });
+      absorbedPaths.add(path);
+      return;
+    }
     const declaredYear = file?.year ?? manifestData?.year;
     const fromName = Number.parseInt(path.match(/neb-(\d{4})/)?.[1] ?? path.match(/(\d{4})/)?.[1] ?? "", 10);
     const year = typeof declaredYear === "number" ? declaredYear : fromName;
@@ -301,6 +331,7 @@ export async function getSubjectPyqBank(
   return {
     theory,
     pyqs: pyqs.slice(0, Math.max(1, maxYears)),
+    practice,
     drills,
   };
 }

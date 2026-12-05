@@ -48,6 +48,12 @@ vi.mock("@/lib/data-loader", () => ({
           },
         ],
       },
+      "practice/questions/class-11/physics/kinematics/03-neb-2025.json": {
+        title: "Authored practice",
+        year: null,
+        unitSlug: "kinematics",
+        questions: [{ question: "Yearless practice question" }],
+      },
     };
   },
 }));
@@ -74,6 +80,23 @@ describe("subject bank loader", () => {
         solution: "Repeat and average measurements.",
         unit: "measurement",
         kind: "practical",
+      },
+    ]);
+  });
+
+  it("keeps an explicit year:null bank out of year cards", async () => {
+    const bank = await getSubjectPyqBank("class-11-notes", "physics");
+
+    // The filename says 2025, but year:null means authored practice: it must
+    // never be presented as a 2025 exam paper.
+    expect(bank.pyqs.map((year) => year.year)).not.toContain(2025);
+    expect(bank.practice).toEqual([
+      {
+        id: "practice/questions/class-11/physics/kinematics/03-neb-2025.json",
+        title: "Authored practice",
+        unit: "kinematics",
+        examSource: undefined,
+        questions: [{ question: "Yearless practice question" }],
       },
     ]);
   });

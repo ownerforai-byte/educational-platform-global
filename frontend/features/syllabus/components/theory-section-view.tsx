@@ -32,7 +32,7 @@ export async function TheorySectionView({
   try {
     bank = await getSubjectPyqBank(classSlug, subjectSlug);
   } catch {
-    bank = { theory: [], pyqs: [], drills: [] };
+    bank = { theory: [], pyqs: [], practice: [], drills: [] };
   }
 
   return (
@@ -110,7 +110,7 @@ export async function TheorySectionView({
           questions, then each question to reveal its step-by-step solution.
         </p>
 
-        {bank.pyqs.length === 0 ? (
+        {bank.pyqs.length === 0 && bank.practice.length === 0 ? (
           <EmptyState
             title="No PYQs yet"
             description="Year-wise previous year questions for this subject will appear here once published."
@@ -120,6 +120,34 @@ export async function TheorySectionView({
             {bank.pyqs.map((pyq) => (
               <PyqYearCard key={pyq.year} year={pyq.year} pyq={pyq} />
             ))}
+            {bank.practice.length > 0 ? (
+              <div className="space-y-2">
+                <h3 className="text-sm font-bold">Authored practice</h3>
+                <p className="text-xs text-muted-foreground">
+                  Practice written for these units. Not official NEB papers and not tied to an exam year.
+                </p>
+                {bank.practice.map((set) => (
+                  <details key={set.id} className="rounded-xl border border-border bg-card px-4 py-3">
+                    <summary className="cursor-pointer text-sm font-semibold">
+                      {set.title}
+                      <span className="ml-2 text-[11px] font-normal text-muted-foreground">
+                        {set.questions.length} question{set.questions.length === 1 ? "" : "s"}
+                      </span>
+                    </summary>
+                    <ol className="mt-3 space-y-3">
+                      {set.questions.map((q, i) => (
+                        <li key={i} className="space-y-1 text-sm">
+                          <p>{q.question}</p>
+                          {q.solution ? (
+                            <MathMarkdown content={q.solution} className="text-sm text-muted-foreground" />
+                          ) : null}
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                ))}
+              </div>
+            ) : null}
           </div>
         )}
       </section>

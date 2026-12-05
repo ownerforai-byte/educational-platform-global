@@ -30,7 +30,7 @@ const INDEX_ROOT = existsSync(join(ROOT, "_index.json"))
   : join(process.cwd(), "..", "content");
 const index = JSON.parse(readFileSync(join(INDEX_ROOT, "_index.json"), "utf8")) as Record<
   string,
-  { title?: string; year?: number; examSource?: string; unitSlug?: string; questions?: unknown[] }
+  { title?: string; year?: number | null; examSource?: string; unitSlug?: string; questions?: unknown[] }
 >;
 
 const SUBJECTS = ["physics", "chemistry", "mathematics", "biology", "english", "nepali"] as const;
@@ -50,6 +50,8 @@ function aggregate(subjectSlug: string, classSlug = "class-11-notes"): Map<numbe
     if (path.startsWith("practice/solutions/")) continue;
     const questions = Array.isArray(file.questions) ? file.questions : [];
     if (questions.length === 0) continue;
+    // Explicit year:null = authored practice, kept out of the year cards.
+    if ("year" in file && file.year === null) continue;
     const year = typeof file.year === "number" ? file.year : Number.NaN;
     if (!Number.isFinite(year)) continue;
     const bucket = byYear.get(year) ?? { questions: [], units: [], titles: [] };
@@ -114,6 +116,8 @@ describe("PYQ bank — Class 12 banks reach the loader", () => {
             p.includes(`/class-12/${subject}/`) &&
             !p.includes("drills/") &&
             !p.includes("practicals/") &&
+            // year:null banks are authored practice, not year cards.
+            !("year" in f && f.year === null) &&
             (f.questions?.length ?? 0) > 0,
         )
         .map(([, f]) => f.unitSlug ?? "general"),
