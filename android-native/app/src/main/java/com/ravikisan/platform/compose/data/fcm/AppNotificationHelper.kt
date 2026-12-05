@@ -29,7 +29,7 @@ internal data class PostLoginNotificationSpec(
  */
 object AppNotificationHelper {
 
-    const val OFFICIAL_NAME = "Ravikisan's Platform"
+    const val OFFICIAL_NAME = "Verner"
     const val BRAND_TEAL = 0xFF0D9488.toInt()
     private const val DEDUP_WINDOW_MS = 5_000L
     private const val FEATURE_COOLDOWN_MS = 24L * 60L * 60L * 1000L
@@ -57,7 +57,7 @@ object AppNotificationHelper {
             notificationId = 4101,
             kind = "login_success",
             title = "Successfully logged in",
-            body = "Welcome back$nameSuffix to Ravikisan's Platform. Your study space is ready.",
+            body = "Welcome back$nameSuffix to Verner. Your study space is ready.",
         )
     }
 
@@ -73,7 +73,7 @@ object AppNotificationHelper {
             context = context,
             notificationId = 4102,
             kind = "welcome",
-            title = "Welcome to Ravikisan's Platform!",
+            title = "Welcome to Verner!",
             body = "Hi$nameSuffix, your account is ready. Explore NEB notes, PYQs, labs, and Veer AI.",
         )
     }

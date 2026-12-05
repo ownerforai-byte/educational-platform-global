@@ -59,7 +59,7 @@ fun WelcomeScreen(
             }
             Spacer(Modifier.width(10.dp))
             Text(
-                "Ravikisan's Platform",
+                "Verner",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,

@@ -103,7 +103,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
     // ── Account welcome & login confirmations ───────────────────────────
 
     private fun showWelcomeNotification(message: RemoteMessage, data: Map<String, String>) {
-        val title = message.notification?.title ?: data["title"] ?: "Welcome to Ravikisan's Platform!"
+        val title = message.notification?.title ?: data["title"] ?: "Welcome to Verner!"
         val body = message.notification?.body ?: data["body"]
             ?: "Your account is ready. Explore NEB notes, PYQs, labs, and Veer AI."
         val intent = Intent(this, MainActivity::class.java).apply {
@@ -124,7 +124,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
     private fun showLoginSuccessNotification(message: RemoteMessage, data: Map<String, String>) {
         val title = message.notification?.title ?: data["title"] ?: "Successfully logged in"
         val body = message.notification?.body ?: data["body"]
-            ?: "Welcome back to Ravikisan's Platform. Your study space is ready."
+            ?: "Welcome back to Verner. Your study space is ready."
         val intent = Intent(this, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             putExtra(MainActivity.EXTRA_NAVIGATE_TO, "login_success")
@@ -320,7 +320,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
 
     private fun showAnnouncementNotification(message: RemoteMessage, data: Map<String, String>) {
         val title = message.notification?.title ?: data["title"] ?: "Announcement"
-        val body = message.notification?.body ?: data["message"] ?: "New announcement from Ravikisan's Platform."
+        val body = message.notification?.body ?: data["message"] ?: "New announcement from Verner."
         val announcementId = data["announcementId"]
 
         val intent = Intent(this, MainActivity::class.java).apply {
@@ -343,7 +343,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
 
     private fun showAccountApprovedNotification(message: RemoteMessage, data: Map<String, String>) {
         val title = message.notification?.title ?: data["title"] ?: "Your account is active"
-        val body = message.notification?.body ?: data["body"] ?: "Sign in to start learning on Ravikisan's Platform."
+        val body = message.notification?.body ?: data["body"] ?: "Sign in to start learning on Verner."
         val deepLink = data["deepLink"]
 
         val intent = Intent(this, MainActivity::class.java).apply {

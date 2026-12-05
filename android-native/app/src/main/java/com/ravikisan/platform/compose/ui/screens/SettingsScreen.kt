@@ -369,7 +369,7 @@ fun SettingsScreen(
                 }
                 if (rated) {
                     Text(
-                        "Thanks for rating Ravikisan's Platform!",
+                        "Thanks for rating Verner!",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(start = 12.dp, bottom = 4.dp),

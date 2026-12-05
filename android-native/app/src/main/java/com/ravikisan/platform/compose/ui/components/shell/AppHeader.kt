@@ -224,7 +224,7 @@ private fun BrandMark(
         }
         Spacer(Modifier.width(8.dp))
         Text(
-            text = "Ravikisan's Platform",
+            text = "Verner",
             style = MaterialTheme.typography.titleSmall.copy(
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 14.sp,
