@@ -106,7 +106,7 @@ jobs:
             exit 1
           fi
           umask 077
-          printf '%s' "$GOOGLE_SERVICES_JSON" | base64 --decode > android-native/app/google-services.json
+          printf '%s' "$GOOGLE_SERVICES_JSON" | base64 --decode > app/google-services.json
 
       # ── Build ──────────────────────────────────────────────────────
       - name: Run unit tests
