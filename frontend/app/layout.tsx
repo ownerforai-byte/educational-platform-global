@@ -8,6 +8,7 @@ import "./hover-effects.css";
 import "katex/dist/katex.min.css";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { AuthProvider } from "@/providers/auth-provider";
+import { FirebaseTokenRefreshProvider } from "@/providers/firebase-token-refresh-provider";
 import { CreditProvider } from "@/features/credits";
 import { ServiceWorkerRegistrar } from "@/components/pwa/service-worker-registrar";
 import { FcmNotificationListener } from "@/lib/fcm/notification-listener";
@@ -96,7 +97,8 @@ export default async function RootLayout({
         <ThemeProvider defaultTheme="system" storageKey="neb-theme">
           <StarField />
           <AuthProvider>
-            <CreditProvider>
+            <FirebaseTokenRefreshProvider>
+              <CreditProvider>
               <RawEventRejectionGuard />
               <ServiceWorkerRegistrar />
               <FcmNotificationListener />
@@ -122,6 +124,7 @@ export default async function RootLayout({
               {/* Owner-tier focus timer — hidden for every other rung. */}
               <FocusTimer />
             </CreditProvider>
+            </FirebaseTokenRefreshProvider>
           </AuthProvider>
         </ThemeProvider>
       </body>

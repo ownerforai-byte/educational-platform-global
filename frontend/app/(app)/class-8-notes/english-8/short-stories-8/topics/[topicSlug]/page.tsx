@@ -6,7 +6,7 @@ import { useParams } from 'next/navigation';
 import { ArrowLeft, BookOpen } from 'lucide-react';
 
 export default function TopicPage() {
-  const params = useParams();
+  const params = useParams<Record<string, string>>();
   const classNum = params['class-num'];
   const subjectSlug = params.subject;
   const unitId = params.unit;

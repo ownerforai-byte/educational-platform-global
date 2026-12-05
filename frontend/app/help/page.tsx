@@ -19,7 +19,7 @@ const faqJsonLd = {
 export default function HelpPage() {
   return <PublicPage current="/help" eyebrow="The help center" title="Less confusion. A useful next step." intro="Find out how accounts, access, and sparks work, or narrow down a problem before getting in touch.">
     <JsonLd data={faqJsonLd} />
-    <div className="grid gap-5 md:grid-cols-3">{[
+    <div className="grid gap-6 md:grid-cols-3">{[
       ["New here?", "Start with the study workflow.", "/how-it-works", "How it works"],
       ["Need to report something?", "Prepare the details that make a support request useful.", "/contact", "Contact checklist"],
       ["Checking an exam notice?", "Verify the source before relying on a date or deadline.", "/neb-updates", "Verify a notice"],

@@ -42,9 +42,34 @@ class CurriculumWave1CoverageTest {
         assertEquals(CurriculumEntry(CurriculumSurface.SYLLABUS), CurriculumRouteMap.resolve("/syllabus"))
         assertEquals(CurriculumEntry(CurriculumSurface.SUBJECTS), CurriculumRouteMap.resolve("/subjects"))
         // 2 class hubs + 12 subjects × 2 (subject hub + theory) = 26 class-family
-        // rows; + /syllabus + /subjects = the 28 canonical web sections.
+        // rows; + /syllabus + /subjects = the 28 canonical senior-track sections.
+        // Classes 6–10 add 5 hubs + their syllabus subjects (35 more paths).
         assertEquals(26, count)
-        assertEquals(28, CurriculumRouteMap.paths.size)
+        assertEquals(28 + 5 + LowerGradeSyllabus.trackSlugs.sumOf { LowerGradeSyllabus.subjectSlugs(it).size }, CurriculumRouteMap.paths.size)
+    }
+
+    @Test
+    fun `lower grade tracks resolve hubs and syllabus subjects`() {
+        for (track in LowerGradeSyllabus.trackSlugs) {
+            assertEquals(
+                CurriculumEntry(CurriculumSurface.CLASS_HUB, track),
+                CurriculumRouteMap.resolve("/$track"),
+            )
+            for (subject in LowerGradeSyllabus.subjectSlugs(track)) {
+                assertEquals(
+                    CurriculumEntry(CurriculumSurface.SUBJECT_HUB, track, subject),
+                    CurriculumRouteMap.resolve("/$track/$subject"),
+                )
+            }
+            // Theory is a senior-track surface; the website has no theory route here.
+            assertNull(CurriculumRouteMap.resolve("/$track/nepali/theory"))
+        }
+        // The website nav links the short form; it resolves to the grade-suffixed subject.
+        assertEquals(
+            CurriculumEntry(CurriculumSurface.SUBJECT_HUB, "class-6-notes", "nepali"),
+            CurriculumRouteMap.resolve("/class-6-notes/nepali"),
+        )
+        assertEquals("nepali-6", LowerGradeSyllabus.canonicalSubject("class-6-notes", "nepali"))
     }
 
     @Test

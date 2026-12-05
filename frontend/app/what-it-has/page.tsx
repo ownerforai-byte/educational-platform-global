@@ -58,6 +58,7 @@ const ITEMS = [
 export default function WhatItHasPage() {
   return (
     <PublicPage
+      smallHeader
       current="/what-it-has"
       eyebrow="Not everything, but ;"
       title="What it has"

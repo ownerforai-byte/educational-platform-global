@@ -44,17 +44,17 @@ export function PlansPageFooter() {
 
       <IndependenceDisclaimer variant="compact" className="border-amber-500/40" />
 
-      <div className="grid gap-6 rounded-2xl border border-border/70 bg-muted/20 p-5 sm:grid-cols-3">
+      <div className="grid gap-8 rounded-2xl border border-border/70 bg-card p-6 shadow-elev-1 sm:grid-cols-3">
         <nav aria-label="LEGALITY and policies">
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-primary">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
             LEGALITY &amp; policies
           </h3>
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
             {LEGAL_LINKS.map(([label, href]) => (
               <li key={href}>
                 <Link
                   href={href}
-                  className="inline-flex min-h-8 items-center text-xs text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex min-h-11 items-center text-xs font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   {label}
                 </Link>
@@ -64,15 +64,15 @@ export function PlansPageFooter() {
         </nav>
 
         <nav aria-label="Platform information">
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-primary">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
             Platform information
           </h3>
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
             {PLANS_INFO_LINKS.map(([label, href]) => (
               <li key={href}>
                 <Link
                   href={href}
-                  className="inline-flex min-h-8 items-center text-xs text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex min-h-11 items-center text-xs font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   {label}
                 </Link>
@@ -85,11 +85,11 @@ export function PlansPageFooter() {
             from Platform information) as links, sealed behind a Confidential
             overlay so they stay hidden until the destinations go public. */}
         <nav aria-label="Further">
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-primary">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
             Further
           </h3>
           <div className="relative mt-3">
-            <ul className="flex flex-wrap gap-x-4 gap-y-2" aria-hidden="true">
+            <ul className="flex flex-wrap gap-x-5 gap-y-1" aria-hidden="true">
               {FURTHER_LINKS.map(([label, href]) => (
                 <li key={href}>
                   <Link
@@ -104,7 +104,7 @@ export function PlansPageFooter() {
             </ul>
             {/* Confidential overlay — the section is locked. */}
             <div className="absolute inset-0 flex items-center justify-start">
-              <span className="inline-flex items-center gap-1 rounded-md border border-border/70 bg-background/85 px-2 py-1 text-[9px] font-bold uppercase tracking-widest text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/90 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground shadow-elev-1">
                 <Lock className="h-2.5 w-2.5" aria-hidden="true" />
                 Not Good
               </span>
@@ -114,7 +114,7 @@ export function PlansPageFooter() {
         </nav>
       </div>
 
-      <div className="space-y-2 text-center text-[11px] leading-relaxed text-muted-foreground">
+      <div className="space-y-2 rounded-2xl border border-border/60 bg-muted/30 px-5 py-4 text-center text-[11px] leading-relaxed text-muted-foreground">
         <p>
           Create your account and sign in to open your study home.
         </p>

@@ -39,6 +39,55 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
         when (kind) {
             "welcome", "account_created" -> showWelcomeNotification(message, data)
             "login_success", "new_device_login" -> showLoginSuccessNotification(message, data)
+            "plan_upgrade" -> showFeatureOrPlanNotification(
+                message = message,
+                data = data,
+                kind = "plan_upgrade",
+                defaultTitle = "Upgrade your plan",
+                defaultBody = "Upgrade your plan and improve your access to notes, labs, and Veer AI.",
+                defaultRoute = "/plans",
+                priority = NotificationCompat.PRIORITY_HIGH,
+            )
+            "feature_ai_veer" -> showFeatureOrPlanNotification(
+                message = message,
+                data = data,
+                kind = "feature_ai_veer",
+                defaultTitle = "Veer AI is ready",
+                defaultBody = "Ask doubts, solve math, and build diagrams with Veer AI.",
+                defaultRoute = "/ai",
+            )
+            "feature_notes_streams" -> showFeatureOrPlanNotification(
+                message = message,
+                data = data,
+                kind = "feature_notes_streams",
+                defaultTitle = "All unit notes & PDFs",
+                defaultBody = "Open NEB Class 11–12 notes and direct solution streams.",
+                defaultRoute = "/resources",
+            )
+            "feature_practice_exams" -> showFeatureOrPlanNotification(
+                message = message,
+                data = data,
+                kind = "feature_practice_exams",
+                defaultTitle = "Practice PYQs & quizzes",
+                defaultBody = "Try NEB past papers, CEE sets, and instant mock tests.",
+                defaultRoute = "/practice",
+            )
+            "feature_periodic_labs" -> showFeatureOrPlanNotification(
+                message = message,
+                data = data,
+                kind = "feature_periodic_labs",
+                defaultTitle = "Periodic Table & Labs",
+                defaultBody = "Explore the interactive periodic table, formulas, and labs.",
+                defaultRoute = "/periodic-table",
+            )
+            "feature_community" -> showFeatureOrPlanNotification(
+                message = message,
+                data = data,
+                kind = "feature_community",
+                defaultTitle = "Student community",
+                defaultBody = "Discuss doubts and study with NEB peers.",
+                defaultRoute = "/ai/community",
+            )
             "chat_message" -> showChatNotification(message, data)
             "quiz_result" -> showQuizResultNotification(message, data)
             "new_note" -> showNewNoteNotification(message, data)
@@ -88,6 +137,35 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
             intent = intent,
             category = NotificationCompat.CATEGORY_STATUS,
             priority = NotificationCompat.PRIORITY_HIGH,
+        )
+    }
+
+    private fun showFeatureOrPlanNotification(
+        message: RemoteMessage,
+        data: Map<String, String>,
+        kind: String,
+        defaultTitle: String,
+        defaultBody: String,
+        defaultRoute: String,
+        priority: Int = NotificationCompat.PRIORITY_DEFAULT,
+    ) {
+        val title = message.notification?.title ?: data["title"] ?: defaultTitle
+        val body = message.notification?.body ?: data["body"] ?: data["message"] ?: defaultBody
+        val deepLink = data["deepLink"] ?: data["navigateTo"] ?: defaultRoute
+        val intent = Intent(this, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            putExtra(MainActivity.EXTRA_KIND, kind)
+            putExtra(MainActivity.EXTRA_NAVIGATE_TO, deepLink)
+            putExtra(MainActivity.EXTRA_DEEP_LINK, deepLink)
+        }
+        showNotification(
+            id = kind.hashCode(),
+            title = title,
+            body = body,
+            channelId = RnApp.CHANNEL_FEATURES,
+            intent = intent,
+            category = NotificationCompat.CATEGORY_RECOMMENDATION,
+            priority = priority,
         )
     }
 

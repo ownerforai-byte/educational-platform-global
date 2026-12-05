@@ -94,17 +94,17 @@ export default async function HelpArticlePage({
   const article = HELP_ARTICLES[articleSlug];
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8 py-10 px-4">
+    <div className="mx-auto max-w-3xl space-y-8 px-4 py-12 sm:px-6">
       {article ? (
         <>
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">{article.title}</h1>
-            <p className="mt-2 text-muted-foreground">Help Center article</p>
+            <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{article.title}</h1>
+            <p className="mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Help Center article</p>
           </div>
           <div className="space-y-6">
             {article.sections.map((s, i) => (
               <section key={i}>
-                <h2 className="text-lg font-semibold text-foreground">{s.heading}</h2>
+                <h2 className="text-lg font-bold tracking-tight text-foreground">{s.heading}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {s.body}
                 </p>
@@ -115,7 +115,7 @@ export default async function HelpArticlePage({
       ) : (
         <>
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Article not found</h1>
+            <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Article not found</h1>
             <p className="mt-2 text-muted-foreground">
               We couldn&apos;t find a help article with that title. Try searching
               the Help Center instead.
@@ -124,7 +124,7 @@ export default async function HelpArticlePage({
           <div className="grid gap-3 sm:grid-cols-2">
             <Link
               href="/help"
-              className="flex items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition-colors hover:bg-muted/50"
+              className="flex min-h-24 items-center gap-3 rounded-2xl border border-border/70 bg-card p-5 shadow-elev-2 transition-colors hover:border-primary/25 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Search className="h-5 w-5 text-primary" />
               <div>
@@ -134,7 +134,7 @@ export default async function HelpArticlePage({
             </Link>
             <Link
               href="/contact"
-              className="flex items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition-colors hover:bg-muted/50"
+              className="flex min-h-24 items-center gap-3 rounded-2xl border border-border/70 bg-card p-5 shadow-elev-2 transition-colors hover:border-primary/25 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Mail className="h-5 w-5 text-primary" />
               <div>
@@ -148,7 +148,7 @@ export default async function HelpArticlePage({
 
       <Link
         href="/help"
-        className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
+        className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Help Center

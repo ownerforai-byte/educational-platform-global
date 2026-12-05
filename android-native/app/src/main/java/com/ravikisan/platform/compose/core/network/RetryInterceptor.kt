@@ -2,52 +2,61 @@ package com.ravikisan.platform.compose.core.network
 
 import okhttp3.Interceptor
 import okhttp3.Response
+import java.io.IOException
+import java.io.InterruptedIOException
 import kotlin.random.Random
 
 /**
  * HTTP retry interceptor with exponential backoff + jitter.
  *
- * Retries transient failures (5xx, timeout, I/O errors) up to [maxRetries] times.
+ * Retries transient failures (408, 5xx, I/O errors) up to [maxRetries] times.
  * Backoff follows: delay_ms = initialDelayMs * (2 ^ attempt) + jitter, capped at maxDelayMs.
  *
- * Example: 3 retries with 1s initial delay
- *  - Attempt 1 fails: wait 1s (± 10%), retry
- *  - Attempt 2 fails: wait 2s (± 10%), retry
- *  - Attempt 3 fails: wait 4s (± 10%), retry
- *  - Attempt 4 fails: give up
+ * Always closes any retryable [Response] before sleeping and issuing the next
+ * [Interceptor.Chain.proceed] call so OkHttp's RetryAndFollowUpInterceptor never
+ * sees an unclosed previous response.
  */
 class RetryInterceptor(
     private val maxRetries: Int = 3,
     private val initialDelayMs: Long = 1_000,
     private val maxDelayMs: Long = 16_000,
     private val jitterFraction: Double = 0.1, // ± 10% random variance
+    private val sleeper: (Long) -> Unit = { Thread.sleep(it) },
 ) : Interceptor {
 
     override fun intercept(chain: Interceptor.Chain): Response {
-        var lastException: Exception? = null
-        var lastResponse: Response? = null
+        var lastException: IOException? = null
 
         for (attempt in 0..maxRetries) {
+            if (attempt > 0 && chain.call().isCanceled()) {
+                throw lastException ?: IOException("Canceled")
+            }
             try {
                 val response = chain.proceed(chain.request())
-                // Success or non-retryable response (4xx, 2xx)
-                lastResponse?.close()
-                if (response.code < 500) return response
-                lastResponse = response
-                if (attempt == maxRetries) return response // Last attempt; return the 5xx
-            } catch (e: Exception) {
+                if (!isRetryable(response.code) || attempt == maxRetries) {
+                    return response
+                }
+                // Must close the response before sleeping and starting the next attempt.
+                response.close()
+            } catch (e: IOException) {
                 lastException = e
-                if (attempt == maxRetries) throw e // Last attempt; throw the exception
+                if (chain.call().isCanceled() || attempt == maxRetries) {
+                    throw e
+                }
             }
 
             if (attempt < maxRetries) {
                 val delay = calculateBackoffDelayMs(attempt)
-                Thread.sleep(delay)
+                try {
+                    sleeper(delay)
+                } catch (ie: InterruptedException) {
+                    Thread.currentThread().interrupt()
+                    throw InterruptedIOException("Retry interrupted").apply { initCause(ie) }
+                }
             }
         }
 
-        // Should not reach here, but for type safety
-        return lastResponse ?: throw lastException ?: Exception("Retry failed for unknown reason")
+        throw lastException ?: IOException("Retry failed for unknown reason")
     }
 
     private fun calculateBackoffDelayMs(attemptIndex: Int): Long {
@@ -63,8 +72,8 @@ class RetryInterceptor(
     }
 
     private companion object {
-        // Transient status codes worth retrying
-        private val RETRYABLE_STATUS_CODES = setOf(408, 429, 500, 502, 503, 504)
+        // Transient status codes worth retrying (exclude 429 so rate limits fail fast)
+        private val RETRYABLE_STATUS_CODES = setOf(408, 500, 502, 503, 504)
 
         fun isRetryable(statusCode: Int): Boolean = statusCode in RETRYABLE_STATUS_CODES
     }

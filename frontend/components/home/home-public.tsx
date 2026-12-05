@@ -22,7 +22,7 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { VisitorHomeChat } from "@/components/home/visitor-home-chat";
+import { VisitorGuideWidget } from "@/components/home/visitor-guide-widget";
 import { LEGAL_LINKS } from "@/lib/core/legal-links";
 import {
   NAV_SECTIONS,
@@ -487,17 +487,17 @@ export function HomePublic() {
         </section>
 
         {/* Free Public Guide */}
-        <section id="public-guide" aria-labelledby="guide-title" className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8 lg:py-20">
+        <section id="public-guide" aria-labelledby="guide-title" className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 lg:py-20">
           <div>
             <p className="inline-flex items-center gap-2 rounded-md border border-primary/25 bg-primary/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-primary">
               <MessageCircleQuestion className="h-3.5 w-3.5" aria-hidden="true" />
               Free public guide
             </p>
             <h2 id="guide-title" className="prose-fluid-h2 mt-5">Ask a concept question before you begin.</h2>
-            <p className="prose-fluid-body mt-4 text-muted-foreground">
+            <p className="prose-fluid-body mx-auto mt-4 max-w-2xl text-muted-foreground">
               Veer’s public guide gives concise answers on science, math, and curriculum topics. Create an account when you are ready for the full study library.
             </p>
-            <ul className="mt-6 space-y-3">
+            <ul className="mx-auto mt-6 flex max-w-md flex-col items-center gap-3">
               {["No account required", "Instant concept explanations", "Curriculum-aligned guidance"].map((item) => (
                 <li key={item} className="prose-fluid-small flex items-center gap-3 font-semibold text-foreground">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600" aria-hidden="true">
@@ -507,8 +507,10 @@ export function HomePublic() {
                 </li>
               ))}
             </ul>
+            <p className="prose-fluid-small mt-6 text-muted-foreground">
+              Tap the <span className="font-semibold text-foreground">Veer button</span> in the corner to ask your first question.
+            </p>
           </div>
-          <VisitorHomeChat />
         </section>
 
         {/* Audiences */}
@@ -599,6 +601,7 @@ export function HomePublic() {
         </section>
       </main>
       <PublicFooter />
+      <VisitorGuideWidget />
     </div>
   );
 }

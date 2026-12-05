@@ -207,4 +207,35 @@ class MathRunParserTest {
             splitMathRuns("a \\(x"),
         )
     }
+
+    @Test
+    fun `inline code spans keep dollar signs literal`() {
+        assertEquals(
+            listOf(MathRun.Plain("Use `\$x$` for inline math and "), MathRun.Inline("y")),
+            splitMathRuns("Use `\$x$` for inline math and \$y$"),
+        )
+    }
+
+    @Test
+    fun `bare align and equation environments become display math`() {
+        val alignBlock = "\\begin{align}\na &= b \\\\\nc &= d\n\\end{align}"
+        assertEquals(
+            listOf(MathRun.Plain("Solve:\n"), MathRun.Display(alignBlock)),
+            splitMathRuns("Solve:\n$alignBlock"),
+        )
+
+        val eqStar = "\\begin{equation*}E = mc^2\\end{equation*}"
+        assertEquals(
+            listOf(MathRun.Display(eqStar)),
+            splitMathRuns(eqStar),
+        )
+    }
+
+    @Test
+    fun `multi-line bracket delimiters produce display math`() {
+        assertEquals(
+            listOf(MathRun.Display("\nx = 1 \\\\\ny = 2\n")),
+            splitMathRuns("\\[\nx = 1 \\\\\ny = 2\n\\]"),
+        )
+    }
 }

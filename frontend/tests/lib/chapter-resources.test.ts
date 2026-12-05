@@ -1,6 +1,9 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { SYLLABUS } from "@/lib/core/syllabus";
 import { DOCS } from "@/lib/docs-catalog";
+import { LANGUAGE_UNIT_SOLUTIONS } from "@/lib/streams/language-unit-solutions";
 import { WEBNOTEE_DOCS } from "@/lib/webnotee-catalog";
 import {
   DIRECT_STREAM_ENABLED,
@@ -42,8 +45,11 @@ describe("chapter resource classification", () => {
     const empty: string[] = [];
     let class12Chapters = 0;
     let class12Blocks = 0;
+    const plusTwoTracks = SYLLABUS.filter(
+      (track) => track.slug === CLASS_11 || track.slug === CLASS_12,
+    );
 
-    for (const track of SYLLABUS) {
+    for (const track of plusTwoTracks) {
       for (const subject of track.subjects) {
         for (const unit of subject.units) {
           const key = `${track.slug}/${subject.slug}/${unit.id}`;
@@ -101,7 +107,10 @@ describe("chapter resource classification", () => {
   });
 
   it("retains the NepalEnotes crawl across all six subjects of both classes", () => {
-    for (const track of SYLLABUS) {
+    const plusTwoTracks = SYLLABUS.filter(
+      (track) => track.slug === CLASS_11 || track.slug === CLASS_12,
+    );
+    for (const track of plusTwoTracks) {
       expect(track.subjects).toHaveLength(6);
       for (const subject of track.subjects) {
         expect(
@@ -153,10 +162,13 @@ describe("chapter resource classification", () => {
 
   it("covers exactly six subjects in EACH class track (11 and 12)", () => {
     const sixSubjects = ["biology", "chemistry", "english", "mathematics", "nepali", "physics"];
-    expect(SYLLABUS.map((track) => track.slug).sort()).toEqual(
-      [CLASS_11, "class-12-notes"].sort(),
+    const plusTwoTracks = SYLLABUS.filter(
+      (track) => track.slug === CLASS_11 || track.slug === CLASS_12,
     );
-    for (const track of SYLLABUS) {
+    expect(plusTwoTracks.map((track) => track.slug).sort()).toEqual(
+      [CLASS_11, CLASS_12].sort(),
+    );
+    for (const track of plusTwoTracks) {
       expect(track.subjects.map((subject) => subject.slug).sort()).toEqual(sixSubjects);
     }
   });
@@ -218,5 +230,64 @@ describe("chapter resource classification", () => {
     expect(streams.length).toBeGreaterThan(0);
     expect(streams.every((pdf) => pdf.src.length > 0)).toBe(true);
     expect(streams.some((pdf) => pdf.src.includes("gauko-maya-class-11-nepali-exercise"))).toBe(true);
+  });
+
+  it("streams dedicated chapter-scoped solutions across ALL English & Nepali units of Class 11 and 12", () => {
+    const root = process.cwd().endsWith("frontend")
+      ? process.cwd()
+      : join(process.cwd(), "frontend");
+
+    for (const item of LANGUAGE_UNIT_SOLUTIONS) {
+      const diskPath = join(root, "public", item.href.replace(/^\/+/, ""));
+      expect(existsSync(diskPath), `missing solution file ${item.href}`).toBe(true);
+      expect(readFileSync(diskPath, "utf8").length, item.href).toBeGreaterThan(500);
+    }
+
+    const plusTwoTracks = SYLLABUS.filter(
+      (track) => track.slug === CLASS_11 || track.slug === CLASS_12,
+    );
+    for (const track of plusTwoTracks) {
+      for (const subjectSlug of ["english", "nepali"] as const) {
+        const subject = track.subjects.find((s) => s.slug === subjectSlug)!;
+        for (const unit of subject.units) {
+          const docs = getChapterDocs(track.slug, subjectSlug, unit.id);
+          const streams = getChapterStreamPdfs(track.slug, subjectSlug, unit.id);
+          expect(docs.length, `${track.slug}/${subjectSlug}/${unit.id} docs`).toBeGreaterThan(0);
+          expect(
+            streams.some((s) => s.scope === "chapter"),
+            `${track.slug}/${subjectSlug}/${unit.id} chapter stream`,
+          ).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("never leaks misfiled cross-subject Drive PDFs or dead 404 NepaliEducate Drive IDs", () => {
+    expect(
+      getChapterStreamPdfs(CLASS_12, "english", "language-development").some((p) =>
+        p.src.includes("1bSeAXsgCAiCAbGyXx2qsTDjlp9phtrXq"),
+      ),
+    ).toBe(false);
+    expect(
+      getChapterStreamPdfs(CLASS_11, "mathematics", "algebra").some((p) =>
+        p.src.includes("1d1sSL8YW0qPS0UuqiwP-6GtmVQ9sQ9BO"),
+      ),
+    ).toBe(false);
+    expect(
+      getChapterStreamPdfs(CLASS_12, "chemistry", "general-and-organic-fundamentals").some((p) =>
+        p.src.includes("1V8763hiaREUxUsaMXGvvxyIvuHYa-YTn"),
+      ),
+    ).toBe(false);
+
+    expect(
+      getChapterNepalieducateStreamPdfs(CLASS_11, "chemistry", "states-of-matter").some((p) =>
+        p.src.includes("1UmI1OkdJ3Et1M7kynR77lguWAOS42PVb"),
+      ),
+    ).toBe(false);
+    expect(
+      getChapterNepalieducateStreamPdfs(CLASS_11, "chemistry", "foundation-and-fundamentals").some(
+        (p) => p.src.includes("17JiLYG43WpuFGfEwewdCLpb3jmuNhxlH"),
+      ),
+    ).toBe(false);
   });
 });

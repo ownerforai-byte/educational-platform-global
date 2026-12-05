@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import {
   Atom,
   BookOpen,
+  Clock,
   Dna,
   Download,
   ExternalLink,
@@ -34,6 +35,7 @@ import {
   frameSrcFor,
 } from "@/lib/pdf-src";
 import { SHOW_SOURCE_BADGE } from "@/lib/stream-sources";
+import { UPCOMING_STREAM_SLOTS } from "@/lib/streams/upcoming-stream-slots";
 import { publicOrigin } from "@/lib/site-url";
 import { ResourcesFormulasPanel } from "@/features/formulas/components/resources-formulas-panel";
 
@@ -504,6 +506,90 @@ export default function ResourcesPage() {
             );
           })}
         </div>
+      )}
+
+      {!normalizedQuery && UPCOMING_STREAM_SLOTS.length > 0 && (
+        <section className="space-y-4 pt-4" aria-label="Upcoming direct streams">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-border/60">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-amber-500/20 bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                <Clock className="h-4 w-4" />
+              </div>
+              <h2 className="text-xl font-bold tracking-tight text-foreground">
+                Upcoming Direct Streams
+              </h2>
+            </div>
+            <span className="text-xs font-medium text-muted-foreground">
+              {UPCOMING_STREAM_SLOTS.length} reserved slots
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {UPCOMING_STREAM_SLOTS.map((slot) => {
+              const liveSrc = slot.src.trim();
+              if (liveSrc) {
+                const slotTitle = slot.title.trim() || `Stream ${slot.slotNumber}`;
+                return (
+                  <div
+                    key={slot.id}
+                    className="flex flex-col justify-between rounded-2xl border border-border/60 bg-card/80 backdrop-blur-sm p-4 shadow-sm"
+                  >
+                    <div className="space-y-2.5">
+                      <h4 className="font-bold text-sm text-foreground leading-snug">
+                        {slotTitle}
+                      </h4>
+                      <div className="relative w-full h-72 sm:h-80 rounded-xl overflow-hidden border border-border/70 bg-slate-900 shadow-inner flex flex-col">
+                        <div className="flex items-center justify-between px-3 py-1 bg-slate-100 dark:bg-slate-900 border-b border-border/40 text-[10px] font-medium text-muted-foreground select-none">
+                          <span className="flex items-center gap-1.5">
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                            <span>Direct Stream</span>
+                          </span>
+                          <span className="text-[9px] uppercase tracking-wider font-semibold opacity-75">
+                            Slot {slot.slotNumber}
+                          </span>
+                        </div>
+                        <iframe
+                          src={frameSrcFor(liveSrc)}
+                          title={slotTitle}
+                          loading="lazy"
+                          className="w-full flex-1 border-0 bg-white"
+                          allow="autoplay; encrypted-media; fullscreen"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <div
+                  key={slot.id}
+                  data-stream-slot="coming"
+                  data-slot-number={slot.slotNumber}
+                  className="flex flex-col justify-between rounded-2xl border border-dashed border-border/70 bg-card/60 p-4"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                        Stream {slot.slotNumber}
+                      </span>
+                      <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-amber-600 dark:text-amber-400">
+                        Coming
+                      </span>
+                    </div>
+                    <div className="flex h-56 flex-col items-center justify-center gap-2 rounded-xl border border-border/50 bg-muted/20 p-4 text-center">
+                      <Clock className="h-5 w-5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                      <p className="text-sm font-semibold text-foreground">Coming</p>
+                      <p className="text-[11px] text-muted-foreground max-w-xs">
+                        Reserved stream slot · ready for future stream replacement
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
       )}
 
           </div>

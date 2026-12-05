@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.CloudOff
@@ -85,14 +86,45 @@ object CurriculumRouteMap {
     private val subjectSlugs = listOf("physics", "chemistry", "biology", "mathematics", "english", "nepali")
     private val classes = listOf("class-11-notes", "class-12-notes")
 
+    /** Classes 6–10 (static website syllabus) accepted alongside 11–12. */
+    private val lowerClasses = LowerGradeSyllabus.trackSlugs
+    private val allClasses = classes + lowerClasses
+
+    /**
+     * Subjects accepted for one class track: the fixed 11–12 list for the
+     * senior tracks, the bundled syllabus subjects (`nepali-6`,
+     * `social-studies-9`, …) for classes 6–10, plus any subject the live
+     * syllabus tree carries for that track (DB-driven tracks can add rows).
+     */
+    fun subjectSlugsFor(classSlug: String?, tree: List<com.ravikisan.platform.compose.core.contract.MobileClassDto> = emptyList()): List<String> {
+        val lower = if (LowerGradeSyllabus.isLowerGradeTrack(classSlug)) LowerGradeSyllabus.subjectSlugs(classSlug) else emptyList()
+        val fromTree = tree.firstOrNull { matchesClassTrack(it.slug, classSlug) }?.subjects?.map { it.slug } ?: emptyList()
+        return (subjectSlugs + lower + fromTree).distinct()
+    }
+
+    private fun isKnownClass(classSlug: String): Boolean = classSlug in allClasses
+
+    private fun isKnownSubject(classSlug: String, subjectSlug: String): Boolean {
+        if (LowerGradeSyllabus.isLowerGradeTrack(classSlug)) {
+            return LowerGradeSyllabus.canonicalSubject(classSlug, subjectSlug) != null
+        }
+        return subjectSlug in subjectSlugs
+    }
+
     val paths: Set<String> = buildSet {
         add("/syllabus")
         add("/subjects")
-        classes.forEach { classSlug ->
+        allClasses.forEach { classSlug ->
             add("/$classSlug")
-            subjectSlugs.forEach { subjectSlug ->
-                add("/$classSlug/$subjectSlug")
-                add("/$classSlug/$subjectSlug/theory")
+            if (classSlug in lowerClasses) {
+                LowerGradeSyllabus.subjectSlugs(classSlug).forEach { subjectSlug ->
+                    add("/$classSlug/$subjectSlug")
+                }
+            } else {
+                subjectSlugs.forEach { subjectSlug ->
+                    add("/$classSlug/$subjectSlug")
+                    add("/$classSlug/$subjectSlug/theory")
+                }
             }
         }
     }
@@ -102,13 +134,13 @@ object CurriculumRouteMap {
         if (normalized == "/syllabus") return CurriculumEntry(CurriculumSurface.SYLLABUS)
         if (normalized == "/subjects") return CurriculumEntry(CurriculumSurface.SUBJECTS)
         val segments = normalized.removePrefix("/").split('/')
-        val classSlug = segments.getOrNull(0)?.takeIf { it in classes } ?: return null
+        val classSlug = segments.getOrNull(0)?.takeIf { isKnownClass(it) } ?: return null
         return when (segments.size) {
             1 -> CurriculumEntry(CurriculumSurface.CLASS_HUB, classSlug)
-            2 -> segments[1].takeIf { it in subjectSlugs }?.let {
+            2 -> segments[1].takeIf { isKnownSubject(classSlug, it) }?.let {
                 CurriculumEntry(CurriculumSurface.SUBJECT_HUB, classSlug, it)
             }
-            3 -> if (segments[1] in subjectSlugs && segments[2] == "theory") {
+            3 -> if (isKnownSubject(classSlug, segments[1]) && segments[2] == "theory" && classSlug in classes) {
                 CurriculumEntry(CurriculumSurface.THEORY, classSlug, segments[1])
             } else null
             else -> null
@@ -125,11 +157,11 @@ object CurriculumRouteMap {
         if (trimmed.isEmpty()) return null
         val dot = trimmed.indexOf('.')
         return if (dot < 0) {
-            trimmed.takeIf { it in classes }?.let { CurriculumEntry(CurriculumSurface.CLASS_HUB, it) }
+            trimmed.takeIf { isKnownClass(it) }?.let { CurriculumEntry(CurriculumSurface.CLASS_HUB, it) }
         } else {
             val classSlug = trimmed.substring(0, dot)
             val subjectSlug = trimmed.substring(dot + 1)
-            if (classSlug in classes && subjectSlug in subjectSlugs) {
+            if (isKnownClass(classSlug) && isKnownSubject(classSlug, subjectSlug)) {
                 CurriculumEntry(CurriculumSurface.SUBJECT_HUB, classSlug, subjectSlug)
             } else null
         }
@@ -224,9 +256,11 @@ fun CurriculumScreen(
     }
 
     val access = state.access
+    // Classes 6–10 have no owning section on the website, so SparkGate leaves
+    // them open above sign-in (CurriculumSections.forTrack returns null for them).
     val section = CurriculumSections.forTrack(entry.classSlug)
     val needsSignIn = access == StudyAccessLevel.GUEST
-    val locked = section != null && !hasStudyLevel(access, section.minTier)
+    val locked = section?.let { !hasStudyLevel(access, it.minTier) } == true
 
     Column(Modifier.fillMaxSize()) {
         when {
@@ -251,14 +285,107 @@ private fun SurfaceContent(
     onOpenUnit: (String) -> Unit,
     onNavigatePath: (String) -> Unit,
 ) {
+    val lowerClass = LowerGradeSyllabus.classFor(entry.classSlug)
+    val lowerSubject = LowerGradeSyllabus.subjectFor(entry.classSlug, entry.subjectSlug)
     val klass = state.tree.firstOrNull { matchesClassTrack(it.slug, entry.classSlug) }
     val subject = klass?.subjects?.firstOrNull { it.slug == entry.subjectSlug }
     when (entry.surface) {
         CurriculumSurface.SYLLABUS -> SyllabusSurface(state, viewModel, onNavigatePath)
         CurriculumSurface.SUBJECTS -> SubjectsSurface(state, viewModel, onNavigatePath)
-        CurriculumSurface.CLASS_HUB -> ClassHubSurface(entry, state, klass, viewModel, onNavigatePath)
-        CurriculumSurface.SUBJECT_HUB -> SubjectHubSurface(entry, state, klass, subject, viewModel, onOpenUnit, onNavigatePath)
+        CurriculumSurface.CLASS_HUB ->
+            if (lowerClass != null) LowerClassHubSurface(entry, lowerClass, onNavigatePath)
+            else ClassHubSurface(entry, state, klass, viewModel, onNavigatePath)
+        CurriculumSurface.SUBJECT_HUB ->
+            if (lowerSubject != null) LowerSubjectHubSurface(entry, lowerSubject, onOpenUnit, onNavigatePath)
+            else SubjectHubSurface(entry, state, klass, subject, viewModel, onOpenUnit, onNavigatePath)
         CurriculumSurface.THEORY -> TheorySurface(entry, state, subject, viewModel, onNavigatePath)
+    }
+}
+
+// ── Lower-grade hubs (classes 6–10; static website syllabus) ─────────────────
+//
+// The website renders these grades straight from frontend/lib/core/syllabus.ts
+// (class hub → subject page → unit page with its topic list). The DB-backed
+// /api/mobile endpoints only carry classes 11–12, so the native hubs read the
+// same static syllabus through the bundled LowerGradeSyllabus asset.
+
+@Composable
+private fun LowerClassHubSurface(
+    entry: CurriculumEntry,
+    klass: LowerGradeClass,
+    onNavigatePath: (String) -> Unit,
+) {
+    SurfaceScaffold(
+        title = klass.name,
+        eyebrow = "Official NEB Curriculum Order",
+        subtitle = klass.description
+            ?: "Every subject structured in official board syllabus sequence.",
+    ) {
+        item { StatPillRow(stats = listOf("Subjects" to klass.subjects.size.toString())) }
+        items(klass.subjects, key = { it.slug }) { row ->
+            SubjectIdentityCard(
+                glyph = CurriculumSurfaceMeta.subjectGlyph(row.slug),
+                name = row.name,
+                accentKey = row.slug,
+                tagline = CurriculumSurfaceMeta.subjectTagline(row.name)
+                    ?: (row.name + " \u2014 official NEB subject"),
+                meta = "${row.units.size} Units",
+                dock = emptyList(),
+                action = "Open Subject",
+                onClick = { onNavigatePath("/${entry.classSlug}/${row.slug}") },
+            )
+        }
+    }
+}
+
+@Composable
+private fun LowerSubjectHubSurface(
+    entry: CurriculumEntry,
+    subject: LowerGradeSubject,
+    onOpenUnit: (String) -> Unit,
+    onNavigatePath: (String) -> Unit,
+) {
+    SurfaceScaffold(
+        title = "${CurriculumSurfaceMeta.subjectGlyph(subject.slug)} ${subject.name}",
+        eyebrow = "NEB Curriculum Subject Hub",
+        subtitle = subject.description.ifBlank { "Official curriculum order" },
+    ) {
+        item {
+            OfficialSyllabusPanelCard(
+                heading = "Complete Official Subject Syllabus",
+                description = "Official Curriculum Development Centre (CDC) syllabus guidelines. Units and topics are listed in official order.",
+                units = subject.units.map { unit ->
+                    com.ravikisan.platform.compose.core.contract.MobileUnitDto(
+                        id = unit.id,
+                        slug = unit.id,
+                        title = unit.title,
+                        order = subject.units.indexOf(unit) + 1,
+                        topicCount = unit.topics.size,
+                    )
+                },
+            )
+        }
+        item {
+            Column {
+                SectionHeading("Syllabus Units (${subject.units.size})")
+                Text(
+                    "Select any unit to open its topics and study notes.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        if (subject.units.isEmpty()) item {
+            EmptyMessage("No units published", "No units are available for this subject in the syllabus.")
+        }
+        itemsIndexed(subject.units, key = { _, unit -> unit.id }) { index, unit ->
+            UnitCard(
+                order = index + 1,
+                title = unit.title,
+                topics = unit.topics.size,
+                onClick = { onOpenUnit("${entry.classSlug}:${entry.subjectSlug}:${unit.id}") },
+            )
+        }
     }
 }
 

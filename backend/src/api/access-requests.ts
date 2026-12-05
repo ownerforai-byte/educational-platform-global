@@ -11,6 +11,7 @@ import {
   saveFcmTokenForUser,
 } from "../services/access-requests";
 import { deleteFcmTokenDoc } from "../storage/firebase-store.js";
+import { sendConditionalNotification } from "../notifications/notification.service.js";
 
 const router = Router();
 
@@ -132,6 +133,53 @@ router.get("/me", requireAuth, async (req: Request, res: Response) => {
   const row = await ensureAccessRequest(userId);
   // Additive envelope: keep top-level ok + request for legacy, also `data`.
   res.json({ ok: true, request: row, data: { request: row } });
+});
+
+const featureNudgeSchema = z.object({
+  kind: z
+    .enum([
+      "plan_upgrade",
+      "feature_ai_veer",
+      "feature_notes_streams",
+      "feature_practice_exams",
+      "feature_periodic_labs",
+      "feature_community",
+    ])
+    .optional(),
+});
+
+/**
+ * POST /api/access-requests/fcm/feature-nudge
+ * Dispatches a concise post-login feature or plan upgrade FCM notification
+ * subject to the 24-hour per-kind cooldown.
+ */
+router.post("/fcm/feature-nudge", requireAuth, async (req: Request, res: Response) => {
+  const authed = (req as AuthedRequest).user;
+  if (!authed?.id) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
+  const parsed = featureNudgeSchema.safeParse(req.body ?? {});
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid feature notification kind" });
+    return;
+  }
+
+  const defaultKind =
+    authed.role !== "owner" && authed.plan !== "pro" ? "plan_upgrade" : "feature_ai_veer";
+  const kind = parsed.data.kind ?? defaultKind;
+  const result = await sendConditionalNotification(kind, {
+    userId: authed.id,
+    email: authed.email,
+    metadata: { plan: authed.plan, role: authed.role },
+  });
+
+  res.json({
+    ok: true,
+    sent: result.sent,
+    kind: result.kind,
+    reason: result.reason ?? null,
+  });
 });
 
 export default router;

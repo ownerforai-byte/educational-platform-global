@@ -45,6 +45,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.ui.components.chat.ChatMarkdown
+import com.ravikisan.platform.compose.ui.components.chat.ChatRichText
 import com.ravikisan.platform.compose.ui.components.chat.dashedBorder
 import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
 import com.ravikisan.platform.compose.ui.screens.mynotes.accessLevelFor
@@ -513,10 +514,10 @@ fun AiBriefingCard(
                                     .padding(12.dp),
                                 verticalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
-                                Text(
-                                    if (step.title.isNotEmpty()) "Step ${index + 1} — ${step.title}" else "Step ${index + 1}",
-                                    style = MaterialTheme.typography.labelLarge,
-                                    fontWeight = FontWeight.SemiBold,
+                                ChatRichText(
+                                    text = if (step.title.isNotEmpty()) "Step ${index + 1} — ${step.title}" else "Step ${index + 1}",
+                                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                                    color = MaterialTheme.colorScheme.onSurface,
                                 )
                                 if (step.body.isNotEmpty()) {
                                     ChatMarkdown(step.body)

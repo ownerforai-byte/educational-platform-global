@@ -24,26 +24,26 @@ export default function LegalLayout({ children }: { children: React.ReactNode })
     <main
       id="main-content"
       tabIndex={-1}
-      className="mx-auto w-full max-w-3xl px-5 py-10 md:py-14"
+      className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-6 md:py-14"
     >
-      <nav className="mb-6 flex flex-wrap gap-2" aria-label="Legal documents">
+      <nav className="mb-8 flex flex-wrap gap-2" aria-label="Legal documents">
         {NAV.map((item) => (
           <Link
             key={item.href}
             href={item.href}
-            className="rounded-full border border-border/60 bg-muted/40 px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-primary"
+            className="inline-flex min-h-11 items-center rounded-full border border-border/60 bg-muted/40 px-4 text-xs font-semibold text-muted-foreground transition-colors hover:border-primary/30 hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             {item.label}
           </Link>
         ))}
       </nav>
 
-      <article className="legal-prose rounded-2xl border border-border/50 bg-background/70 p-6 backdrop-blur-sm md:p-10">
+      <article className="legal-prose rounded-2xl border border-border/70 bg-card/90 p-6 shadow-elev-2 md:p-10">
         {children}
       </article>
 
       <p className="mt-6 text-xs text-muted-foreground">
-        <Link href="/" className="hover:text-primary">
+        <Link href="/" className="inline-flex min-h-11 items-center font-medium underline underline-offset-2 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
           ← Back to home
         </Link>
         <span className="mx-2">·</span>

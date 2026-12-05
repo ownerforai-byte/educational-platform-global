@@ -1,6 +1,11 @@
 import { Request, Response, NextFunction } from "express";
 import { verifyAccessToken } from "../auth/token-verify.js";
 import {
+  verifyFirebaseIdToken,
+  firebaseSessionEmail,
+} from "../auth/firebase-admin-auth.js";
+import { getUserByToken } from "../auth/supabase.js";
+import {
   getProfileAccessRow,
   getProfileFullName,
   getProfilePlanRow,
@@ -23,10 +28,52 @@ export const SESSION_COOKIE = "sb-access-token";
 /** Alias documented for Firebase cutover — same cookie value. */
 export const FIREBASE_SESSION_COOKIE = SESSION_COOKIE;
 
+/**
+ * Structured auth operation for logging.
+ */
+type AuthOperation = "token_verified" | "token_invalid" | "token_expired" | "token_revoked" | "auth_failed";
+
+/**
+ * Auth attempt context for structured logging.
+ */
+interface AuthLogContext {
+  operation: AuthOperation;
+  tokenType: "firebase" | "supabase" | "unknown";
+  errorCode?: string;
+  userId?: string;
+  durationMs: number;
+  requestId?: string;
+}
+
+/**
+ * Mask token for safe logging: show first 10 and last 4 chars.
+ */
+function maskToken(token: string): string {
+  if (token.length <= 20) return "***";
+  return `${token.slice(0, 10)}...${token.slice(-4)}`;
+}
+
 const USER_ROLE_SET = new Set<string>(USER_ROLES);
 
 function isUserRole(value: unknown): value is UserRole {
   return typeof value === "string" && USER_ROLE_SET.has(value.toUpperCase());
+}
+
+/**
+ * Log auth attempts with structured context. Masks token and sensitive data.
+ */
+function logAuthAttempt(context: AuthLogContext): void {
+  const { operation, tokenType, errorCode, userId, durationMs, requestId } = context;
+  const level = operation === "token_verified" ? "info" : "warn";
+  const logFn = level === "info" ? console.info : console.warn;
+  
+  const maskedUserId = userId ? userId.slice(0, 8) : "unknown";
+  const errorMsg = errorCode ? ` error=${errorCode}` : "";
+  const requestIdStr = requestId ? ` req=${requestId}` : "";
+  
+  logFn(
+    `[Auth] operation=${operation} tokenType=${tokenType} userId=${maskedUserId}${errorMsg} durationMs=${durationMs}${requestIdStr}`,
+  );
 }
 
 /**
@@ -40,6 +87,153 @@ export function extractToken(req: Request): string | undefined {
     return header.slice(7).trim() || undefined;
   }
   return req.cookies?.[SESSION_COOKIE] as string | undefined;
+}
+
+/**
+ * Verify a token against Firebase ID token verification, with structured logging.
+ * Returns { identity, tokenType } on success, or null on failure.
+ */
+async function verifyFirebaseToken(
+  token: string,
+  context: { requestId?: string; startMs: number },
+): Promise<{ identity: { id: string; email: string | null; fullName: string | null; providerIds: string[] }; tokenType: "firebase" } | null> {
+  try {
+    const firebaseUser = await verifyFirebaseIdToken(token, { checkRevoked: true });
+    if (!firebaseUser) {
+      logAuthAttempt({
+        operation: "token_invalid",
+        tokenType: "firebase",
+        durationMs: Date.now() - context.startMs,
+        requestId: context.requestId,
+      });
+      return null;
+    }
+    
+    // Require email or phone
+    if (!firebaseUser.email && !firebaseUser.phoneNumber) {
+      logAuthAttempt({
+        operation: "token_invalid",
+        tokenType: "firebase",
+        errorCode: "missing_identity",
+        durationMs: Date.now() - context.startMs,
+        requestId: context.requestId,
+      });
+      return null;
+    }
+    
+    // Require email verified if email is present
+    if (firebaseUser.email && !firebaseUser.emailVerified) {
+      logAuthAttempt({
+        operation: "token_invalid",
+        tokenType: "firebase",
+        errorCode: "email_unverified",
+        durationMs: Date.now() - context.startMs,
+        requestId: context.requestId,
+      });
+      return null;
+    }
+    
+    logAuthAttempt({
+      operation: "token_verified",
+      tokenType: "firebase",
+      userId: firebaseUser.uid,
+      durationMs: Date.now() - context.startMs,
+      requestId: context.requestId,
+    });
+    
+    return {
+      identity: {
+        id: firebaseUser.uid,
+        email: firebaseSessionEmail(firebaseUser),
+        fullName: firebaseUser.displayName,
+        providerIds: firebaseUser.providerIds,
+      },
+      tokenType: "firebase",
+    };
+  } catch (err) {
+    const errorCode = err instanceof Error ? err.message.split(" ")[0] : "unknown";
+    logAuthAttempt({
+      operation: "token_invalid",
+      tokenType: "firebase",
+      errorCode,
+      durationMs: Date.now() - context.startMs,
+      requestId: context.requestId,
+    });
+    return null;
+  }
+}
+
+/**
+ * Verify a token against Supabase JWT, with structured logging.
+ * Returns { identity, tokenType } on success, or null on failure.
+ */
+async function verifySupabaseToken(
+  token: string,
+  context: { requestId?: string; startMs: number },
+): Promise<{ identity: { id: string; email: string | null; fullName: string | null; providerIds: string[] }; tokenType: "supabase" } | null> {
+  try {
+    const supabaseUser = await getUserByToken(token);
+    if (!supabaseUser) {
+      logAuthAttempt({
+        operation: "token_invalid",
+        tokenType: "supabase",
+        durationMs: Date.now() - context.startMs,
+        requestId: context.requestId,
+      });
+      return null;
+    }
+    
+    // Require email confirmed
+    if (supabaseUser.email && !supabaseUser.email_confirmed_at) {
+      logAuthAttempt({
+        operation: "token_invalid",
+        tokenType: "supabase",
+        errorCode: "email_unverified",
+        durationMs: Date.now() - context.startMs,
+        requestId: context.requestId,
+      });
+      return null;
+    }
+    
+    const providers =
+      (supabaseUser.identities ?? [])
+        .map((identity) => identity?.provider)
+        .filter((p): p is string => typeof p === "string") ?? [];
+    const primary = supabaseUser.app_metadata?.provider;
+    const providerIds =
+      typeof primary === "string" ? [...new Set([primary, ...providers])] : providers;
+    
+    logAuthAttempt({
+      operation: "token_verified",
+      tokenType: "supabase",
+      userId: supabaseUser.id,
+      durationMs: Date.now() - context.startMs,
+      requestId: context.requestId,
+    });
+    
+    return {
+      identity: {
+        id: supabaseUser.id,
+        email: supabaseUser.email ?? null,
+        fullName:
+          (typeof supabaseUser.user_metadata?.full_name === "string"
+            ? supabaseUser.user_metadata.full_name
+            : null) ?? null,
+        providerIds,
+      },
+      tokenType: "supabase",
+    };
+  } catch (err) {
+    const errorCode = err instanceof Error ? err.message.split(" ")[0] : "unknown";
+    logAuthAttempt({
+      operation: "token_invalid",
+      tokenType: "supabase",
+      errorCode,
+      durationMs: Date.now() - context.startMs,
+      requestId: context.requestId,
+    });
+    return null;
+  }
 }
 
 export async function loadProfileAccess(userId: string): Promise<{
@@ -165,7 +359,15 @@ export function buildSessionUser(
 }
 
 /**
+ * Union type for verification results (Firebase or Supabase).
+ */
+type VerificationResult = 
+  | { identity: { id: string; email: string | null; fullName: string | null; providerIds: string[] }; tokenType: "firebase" }
+  | { identity: { id: string; email: string | null; fullName: string | null; providerIds: string[] }; tokenType: "supabase" };
+
+/**
  * Validate the request token and resolve an approved session user (with role).
+ * Attempts Firebase verification first, then falls back to Supabase JWT.
  * Returns null for invalid sessions or unapproved non-owner accounts.
  */
 export async function getUserFromRequest(
@@ -175,9 +377,27 @@ export async function getUserFromRequest(
   const token = extractToken(req);
   if (!token) return null;
 
+  const startMs = Date.now();
+  const requestId = req.headers["x-request-id"] as string | undefined;
+  const context = { requestId, startMs };
+
   try {
-    const identity = await verifyAccessToken(token);
-    if (!identity) return null;
+    // Fallback chain: try Firebase first, then Supabase
+    let result: VerificationResult | null = null;
+    
+    result = await verifyFirebaseToken(token, context);
+    
+    if (!result) {
+      // Firebase verification failed; try Supabase as fallback
+      result = await verifySupabaseToken(token, context);
+    }
+    
+    if (!result) {
+      // Both failed
+      return null;
+    }
+
+    const { identity } = result;
     const [profileAccess, profileName, planInfo] = await Promise.all([
       loadProfileAccess(identity.id),
       loadProfileFullName(identity.id),
@@ -196,6 +416,13 @@ export async function getUserFromRequest(
     );
   } catch (err) {
     console.error("[Auth] Unexpected error during getUserFromRequest:", err);
+    logAuthAttempt({
+      operation: "auth_failed",
+      tokenType: "unknown",
+      errorCode: err instanceof Error ? err.message : "unknown",
+      durationMs: Date.now() - startMs,
+      requestId,
+    });
     return null;
   }
 }

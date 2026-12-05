@@ -46,12 +46,12 @@ export default function TeachersPage() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl space-y-10 py-10 px-4">
+    <div className="mx-auto max-w-3xl space-y-10 px-4 py-12 sm:px-6">
       <div className="text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary shadow-elev-1">
           <GraduationCap className="h-7 w-7" />
         </div>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight">Teacher Portal</h1>
+        <h1 className="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Teacher Portal</h1>
         <p className="mt-2 text-muted-foreground">
           Assign topics to classes, track student progress, flag weak units and
           manage your classroom.
@@ -62,9 +62,9 @@ export default function TeachersPage() {
         {FEATURES.map((f) => (
           <div
             key={f.title}
-            className="rounded-2xl border border-border bg-card p-5 shadow-sm"
+            className="rounded-2xl border border-border/70 bg-card p-5 shadow-elev-2 transition-colors hover:border-primary/25"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
               <f.icon className="h-5 w-5" />
             </div>
             <h2 className="mt-3 font-semibold text-foreground">{f.title}</h2>
@@ -73,17 +73,17 @@ export default function TeachersPage() {
         ))}
       </div>
 
-      <div className="rounded-2xl border border-primary/30 bg-primary/5 p-6 text-center">
+      <div className="rounded-2xl border border-primary/30 bg-primary/5 p-6 text-center shadow-elev-1 sm:p-8">
         <h2 className="text-lg font-semibold text-foreground">
           Join the waitlist for early access
         </h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-muted-foreground">
           The teacher portal is being rolled out to select schools. Join the
           waitlist to get early access for your institution.
         </p>
         <Link
           href="/contact"
-          className="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+          className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 transition-all duration-200 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           Join the waitlist
           <ArrowRight className="h-4 w-4" />
@@ -95,12 +95,12 @@ export default function TeachersPage() {
         <h2 className="mb-3 text-sm font-semibold text-foreground">
           Subjects you can assign
         </h2>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2.5">
           {subjects.map((s, i) => (
             <Link
               key={i}
               href={s.href}
-              className="rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted"
+              className="inline-flex min-h-11 items-center rounded-full border border-border/70 bg-card px-4 py-2 text-sm font-medium text-foreground shadow-elev-1 transition-colors hover:border-primary/30 hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               {s.name} — {s.className}
             </Link>

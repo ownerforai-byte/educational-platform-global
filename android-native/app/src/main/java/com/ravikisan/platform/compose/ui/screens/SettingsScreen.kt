@@ -2,6 +2,7 @@ package com.ravikisan.platform.compose.ui.screens
 
 import android.app.Activity
 import android.content.Intent
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -347,8 +348,24 @@ fun SettingsScreen(
 }
 
 private fun openUrl(context: android.content.Context, url: String) {
+    val parsed = android.net.Uri.parse(url)
+    val host = parsed.host.orEmpty()
+    if (host == "harindrasah.com.np" || host == "www.harindrasah.com.np") {
+        val path = buildString {
+            append(parsed.path.orEmpty().ifBlank { "/home" })
+            if (!parsed.encodedQuery.isNullOrBlank()) append("?${parsed.encodedQuery}")
+        }
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launch {
+            val bridged = com.ravikisan.platform.compose.core.network.AppWebBridgeHandoff
+                .buildAuthenticatedWebUrl(context, path)
+            runCatching {
+                context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(bridged)))
+            }
+        }
+        return
+    }
     runCatching {
-        context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)))
+        context.startActivity(Intent(Intent.ACTION_VIEW, parsed))
     }
 }
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import "../portal-reveal.css";
 import { buildSiteIndex, siteIndexTotals } from "@/lib/core/site-index";
 import { PublicPage, Panel, Action } from "@/components/platform/public-page";
 
@@ -45,10 +46,10 @@ export default function SitemapPage() {
             className="sequential-block-reveal min-w-0"
             style={{ animationDelay: `${Math.min(index, 6) * 80}ms` }}
           >
-            <section className="flex h-full flex-col rounded-2xl border border-border bg-card p-6">
+            <section className="flex h-full flex-col rounded-2xl border border-border/70 bg-card p-6 shadow-elev-2">
               <div className="flex items-start justify-between gap-3">
                 <h2 className="text-lg font-bold tracking-tight text-foreground">{group.name}</h2>
-                <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                <span className="shrink-0 rounded-full border border-border/60 bg-muted/60 px-2.5 py-1 text-[10px] font-semibold text-muted-foreground">
                   {group.entries.length}
                 </span>
               </div>
@@ -57,18 +58,18 @@ export default function SitemapPage() {
               {group.href && (
                 <Link
                   href={group.href}
-                  className="mt-3 inline-flex w-fit text-xs font-semibold text-primary hover:underline"
+                  className="mt-3 inline-flex min-h-9 w-fit items-center text-xs font-semibold text-primary underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   Open group hub
                 </Link>
               )}
 
-              <ul className="mt-4 space-y-2 border-t border-border/60 pt-4">
+              <ul className="mt-4 space-y-1 border-t border-border/60 pt-3">
                 {group.entries.slice(0, SITEMAP_PREVIEW).map((entry) => (
-                  <li key={`${group.id}-${entry.href}`} className="min-w-0">
+                  <li key={`${group.id}-${entry.href}`} className="min-w-0 rounded-lg px-2 transition-colors hover:bg-muted/40">
                     <Link
                       href={entry.href}
-                      className="block truncate text-sm font-medium text-foreground transition-colors hover:text-primary"
+                      className="block truncate py-1.5 text-sm font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       {entry.name}
                     </Link>

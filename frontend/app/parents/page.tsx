@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "../portal-reveal.css";
 import { PublicPage, Panel, Action } from "@/components/platform/public-page";
 
 export const metadata: Metadata = {

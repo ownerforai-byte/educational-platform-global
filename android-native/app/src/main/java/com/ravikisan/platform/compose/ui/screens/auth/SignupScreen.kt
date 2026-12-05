@@ -82,6 +82,14 @@ fun SignupScreen(
         }
     }
 
+    LaunchedEffect(Unit) {
+        when (val pending = googleSignInManager.consumePendingFirebaseOAuthResult()) {
+            is GoogleSignInResult.Success -> completeGoogleSuccess(pending)
+            is GoogleSignInResult.Error -> googleError = pending.message
+            else -> Unit
+        }
+    }
+
     val runFirebaseGoogleFallback: () -> Unit = {
         if (activity == null) {
             googleError = "Unable to open Google Sign-In from this context."
@@ -113,6 +121,7 @@ fun SignupScreen(
     val googleSignInLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult(),
     ) { result ->
+        googleBusy = false
         when (val signInResult = googleSignInManager.handleSignInResult(result.data)) {
             is GoogleSignInResult.Success -> completeGoogleSuccess(signInResult)
             is GoogleSignInResult.Cancelled -> {
@@ -145,10 +154,16 @@ fun SignupScreen(
                         googleBusy = false
                     }
                     is GoogleSignInResult.FallbackNeeded -> {
-                        googleBusy = false
                         if (isGooglePlayAvailable) {
-                            googleSignInLauncher.launch(googleSignInManager.prepareLegacySignInIntent())
+                            val launched = runCatching {
+                                googleSignInLauncher.launch(googleSignInManager.prepareLegacySignInIntent())
+                            }.isSuccess
+                            if (!launched) {
+                                googleBusy = false
+                                runFirebaseGoogleFallback()
+                            }
                         } else {
+                            googleBusy = false
                             runFirebaseGoogleFallback()
                         }
                     }

@@ -127,7 +127,7 @@ export function ResetPasswordForm() {
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="-mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2223D]"
+            className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2223D]"
             aria-label={showPassword ? "Hide password" : "Show password"}
           >
             {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
@@ -177,7 +177,7 @@ export function ResetPasswordForm() {
       <Link
         href="/forgot-password"
         transitionTypes={["auth-forward"]}
-        className="block w-full pt-1 text-center text-sm font-bold text-[#D2223D] transition-colors hover:underline"
+        className="inline-flex min-h-11 w-full items-center justify-center rounded-full text-sm font-bold text-[#D2223D] transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2223D]"
       >
         Request a new link instead
       </Link>

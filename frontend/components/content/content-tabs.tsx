@@ -484,7 +484,12 @@ function TabPanel({
             streaming. Owner request 2026-11-08 hides ONLY the small source
             badge. DO NOT remove this call or its imports — the renderer is
             doc-count driven with no fixed two-block cap. */}
-        <DirectStreamPdfBlocks pdfs={streamPdfs} />
+        <DirectStreamPdfBlocks
+          pdfs={streamPdfs}
+          classSlug={classSlug}
+          subjectSlug={subjectSlug}
+          unitId={unitId}
+        />
         <NoteswiftStreamBlocks pdfs={noteswiftPdfs} />
         <NepalieducateStreamBlocks pdfs={nepalieducatePdfs} />
         <RavikishanTopicResources

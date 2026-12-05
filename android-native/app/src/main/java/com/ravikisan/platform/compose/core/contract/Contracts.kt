@@ -57,4 +57,14 @@ data class MeResponse(val user: UserDto? = null, val error: String? = null)
 data class FcmRegistrationRequest(val fcmToken: String)
 
 @Serializable
+data class AppBridgeTokenRequest(val next: String)
+
+@Serializable
+data class AppBridgeTokenResponse(
+    val code: String? = null,
+    val bridgeUrl: String? = null,
+    val expiresInSec: Int? = null,
+)
+
+@Serializable
 data class ApiError(val error: String? = null, val code: String? = null)

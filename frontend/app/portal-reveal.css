@@ -1,0 +1,24 @@
+/* Scoped entrance reveal for public portal pages (parents, site map).
+   Import only from the pages that apply .sequential-block-reveal — this file
+   is deliberately not part of the shared global stylesheets. */
+
+@keyframes portal-block-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sequential-block-reveal {
+  animation: portal-block-reveal 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sequential-block-reveal {
+    animation: none;
+  }
+}

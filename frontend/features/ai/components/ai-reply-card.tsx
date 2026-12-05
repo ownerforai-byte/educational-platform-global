@@ -3,7 +3,7 @@
 /**
  * AI REPLY CARD — signed-in / premium Veer replies as a compact briefing
  * document: smaller type, invitation-like section spacing, report hierarchy.
- * VisitorHomeChat (public sign-in widget) does not use this component.
+ * The visitor guide widget (public landing corner widget) does not use this component.
  */
 
 import {

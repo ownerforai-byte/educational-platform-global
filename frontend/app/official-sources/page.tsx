@@ -31,9 +31,9 @@ function ExternalSource({
   publishes,
 }: (typeof OFFICIAL_GOVERNMENT_SOURCES)[number]) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
+    <div className="rounded-2xl border border-border/70 bg-card p-5 shadow-elev-1 transition-shadow duration-200 hover:shadow-elev-2">
       <div className="flex items-start gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-[10px] font-extrabold text-primary">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-[10px] font-extrabold tracking-wide text-primary">
           {abbr}
         </span>
         <div className="min-w-0">
@@ -80,7 +80,7 @@ export default function OfficialSourcesPage() {
           them directly for the current curriculum, notices and results —
           especially before quoting a date or a rule.
         </p>
-        <div className="grid gap-3">
+        <div className="grid gap-4">
           {OFFICIAL_GOVERNMENT_SOURCES.map((source) => (
             <ExternalSource key={source.url} {...source} />
           ))}

@@ -42,11 +42,20 @@ export function InfoWorkspace({
   }, [user]);
 
   if (isLoading) {
+    // Skeleton mirrors the loaded frame (same padding + gaps) so the page
+    // does not jump when the session resolves.
     return (
-      <div className="mx-auto max-w-6xl space-y-4 px-4 py-8 md:px-8">
-        <div className="h-28 animate-pulse rounded-lg bg-muted/50" />
-        <div className="h-10 animate-pulse rounded-lg bg-muted/40" />
-        <div className="h-64 animate-pulse rounded-lg bg-muted/30" />
+      <div className="mx-auto w-full max-w-6xl space-y-3 px-3 py-4 md:px-6">
+        <div className="flex items-center gap-4 rounded-2xl border border-border/70 bg-card p-4 shadow-elev-1 sm:p-5">
+          <div className="h-14 w-14 animate-pulse rounded-full bg-muted/60" />
+          <div className="flex-1 space-y-2">
+            <div className="h-2.5 w-12 animate-pulse rounded-full bg-muted/50" />
+            <div className="h-4 w-40 max-w-full animate-pulse rounded-full bg-muted/40" />
+          </div>
+          <div className="hidden h-10 w-28 animate-pulse rounded-lg bg-muted/40 sm:block" />
+        </div>
+        <div className="h-[60px] animate-pulse rounded-2xl border border-border/70 bg-muted/30" />
+        <div className="h-64 animate-pulse rounded-2xl border border-border/70 bg-muted/20" />
       </div>
     );
   }
@@ -57,57 +66,71 @@ export function InfoWorkspace({
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-3 px-3 py-4 md:px-6">
-      <header className="flex flex-col gap-3 rounded-lg border border-border bg-card p-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex min-w-0 items-center gap-3">
-          <ProfileAvatar
-            url={media?.avatarUrl}
-            name={displayName}
-            className="h-12 w-12 rounded-md"
-            textClassName="text-base"
-            priority
-          />
-          <div className="min-w-0">
-            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">Info</p>
-            <h1 className="truncate text-lg font-semibold tracking-tight">{displayName}</h1>
-            <p className="truncate text-xs text-muted-foreground">
-              {media?.username ? `@${media.username}` : user?.email || "Sign in to continue"} · {ACCESS_LABELS[tier]}
-            </p>
+      <header className="rounded-2xl border border-border/70 bg-card shadow-elev-1">
+        <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <div className="flex min-w-0 items-center gap-4">
+            <ProfileAvatar
+              url={media?.avatarUrl}
+              name={displayName}
+              className="h-14 w-14 shrink-0 rounded-full ring-2 ring-primary/20 ring-offset-2 ring-offset-card"
+              textClassName="text-lg"
+              priority
+            />
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Info</p>
+              <h1 className="mt-0.5 truncate text-xl font-semibold tracking-tight text-card-foreground">
+                {displayName}
+              </h1>
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <p className="min-w-0 truncate text-sm text-muted-foreground">
+                  {media?.username ? `@${media.username}` : user?.email || "Sign in to continue"}
+                </p>
+                <span className="inline-flex shrink-0 items-center rounded-full border border-border bg-muted/40 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                  {ACCESS_LABELS[tier]}
+                </span>
+              </div>
+            </div>
           </div>
+          {onOpenRecord ? (
+            <Button onClick={onOpenRecord} className="h-10 shrink-0 rounded-lg px-4">
+              My Profile
+              <ChevronRight className="h-4 w-4" aria-hidden />
+            </Button>
+          ) : media?.username || media?.id ? (
+            <Button variant="outline" className="h-10 shrink-0 rounded-lg px-4" asChild>
+              <Link href={profilePath(media.username, media.id)}>Public page</Link>
+            </Button>
+          ) : null}
         </div>
-        {onOpenRecord ? (
-          <Button onClick={onOpenRecord} className="h-9 shrink-0 rounded-md px-3">
-            My Profile
-            <ChevronRight className="h-4 w-4" aria-hidden />
-          </Button>
-        ) : media?.username || media?.id ? (
-          <Button variant="outline" className="h-9 shrink-0 rounded-md" asChild>
-            <Link href={profilePath(media.username, media.id)}>Public page</Link>
-          </Button>
-        ) : null}
       </header>
 
-      <nav aria-label="Info sections" className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-        {INFO_NAV.map((tab) => {
-          const active = tab.exact ? pathname === tab.href : pathname === tab.href || pathname.startsWith(`${tab.href}/`);
-          return (
-            <Link
-              key={tab.href}
-              href={tab.href}
-              aria-current={active ? "page" : undefined}
-              className={cn(
-                "rounded-lg border px-3 py-2 text-center text-sm font-medium",
-                active
-                  ? "border-foreground bg-foreground text-background"
-                  : "border-border bg-card text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {tab.label}
-            </Link>
-          );
-        })}
+      {/* Segmented tab bar — one horizontal row that scrolls on narrow phones,
+          with the active tab on the primary pill so it reads at a glance. */}
+      <nav aria-label="Info sections" className="overflow-x-auto rounded-2xl border border-border/70 bg-muted/30 p-1.5 shadow-elev-1">
+        <ul className="flex w-max min-w-full items-center gap-1">
+          {INFO_NAV.map((tab) => {
+            const active = tab.exact ? pathname === tab.href : pathname === tab.href || pathname.startsWith(`${tab.href}/`);
+            return (
+              <li key={tab.href} className="flex-1">
+                <Link
+                  href={tab.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ring-offset-background",
+                    active
+                      ? "bg-primary text-primary-foreground shadow-elev-1"
+                      : "text-muted-foreground hover:bg-card/80 hover:text-foreground",
+                  )}
+                >
+                  {tab.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </nav>
 
-      <div className="rounded-lg border border-border bg-card p-3 md:p-4">{children}</div>
+      <div className="rounded-2xl border border-border/70 bg-card p-4 shadow-elev-1 md:p-6">{children}</div>
     </div>
   );
 }
@@ -123,15 +146,15 @@ export function InfoLinkGrid({
 }) {
   return (
     <section>
-      <header className="mb-3">
-        <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
+      <header className="mb-4">
+        <h2 className="text-xl font-semibold tracking-tight text-card-foreground">{title}</h2>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{lede}</p>
       </header>
       <ul
         // Single column: rows stack one over another, and the hairline
         // boundary never shows an empty corner cell (the old 2/3-column
         // grid left a border-coloured block whenever the link count was odd).
-        className="grid gap-px overflow-hidden rounded-lg border border-border bg-border"
+        className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border shadow-elev-1"
       >
         {links.map((item) => {
           const Icon = item.icon;
@@ -139,14 +162,22 @@ export function InfoLinkGrid({
             <li key={item.href} className="bg-card">
               <Link
                 href={item.href}
-                className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-muted/50"
+                className="group flex min-h-[56px] items-center gap-3.5 px-4 py-3 transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset sm:px-5"
               >
-                <Icon className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-medium">{item.title}</span>
-                  <span className="block truncate text-xs text-muted-foreground">{item.detail}</span>
+                <span
+                  aria-hidden
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-muted/40 text-muted-foreground transition-colors group-hover:border-primary/30 group-hover:bg-primary/10 group-hover:text-primary"
+                >
+                  <Icon className="h-[18px] w-[18px]" />
                 </span>
-                <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground/70" aria-hidden />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-semibold text-card-foreground">{item.title}</span>
+                  <span className="mt-0.5 block truncate text-xs text-muted-foreground">{item.detail}</span>
+                </span>
+                <ChevronRight
+                  className="h-4 w-4 shrink-0 text-muted-foreground/50 transition-all group-hover:translate-x-0.5 group-hover:text-primary"
+                  aria-hidden
+                />
               </Link>
             </li>
           );

@@ -12,8 +12,9 @@ export function InfoOverviewBoard() {
   return (
     <div className="space-y-8">
       <section>
-        <h2 className="text-lg font-semibold tracking-tight">Overview</h2>
-        <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Info</p>
+        <h2 className="mt-1 text-xl font-semibold tracking-tight text-card-foreground">Overview</h2>
+        <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground">
           Your details, study tools, people and account — each listed once on its own page.
         </p>
       </section>
@@ -54,27 +55,35 @@ export function InfoDetailsBoard() {
 
   return (
     <section>
-      <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
+      <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold tracking-tight">Personal information</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Info</p>
+          <h2 className="mt-1 text-xl font-semibold tracking-tight text-card-foreground">
+            Personal information
+          </h2>
+          <p className="mt-1.5 text-sm text-muted-foreground">
             Shown on your public page when the profile is visible.
           </p>
         </div>
         <Link
           href="/profile/edit"
-          className="text-sm font-medium underline-offset-4 hover:underline"
+          className="inline-flex min-h-[44px] items-center rounded-lg px-2 text-sm font-medium text-primary underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ring-offset-background"
         >
           Edit details
         </Link>
       </header>
-      <dl className="grid overflow-hidden rounded-lg border border-border md:grid-cols-2">
+      <dl className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border shadow-elev-1 md:grid-cols-2">
         {rows.map((row) => (
-          <div key={row.label} className="border-b border-border px-4 py-3 odd:md:border-r">
-            <dt className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+          // An odd last row spans both columns so the hairline grid never
+          // leaves an empty border-coloured cell behind.
+          <div
+            key={row.label}
+            className="bg-card px-4 py-3.5 md:[&:last-child:nth-child(odd)]:col-span-2"
+          >
+            <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
               {row.label}
             </dt>
-            <dd className="mt-1 break-words text-sm">{row.value}</dd>
+            <dd className="mt-1 break-words text-sm text-card-foreground">{row.value}</dd>
           </div>
         ))}
       </dl>
@@ -105,11 +114,13 @@ export function InfoPeopleBoard() {
 export function InfoAccountBoard() {
   const { storage } = useInfoMedia();
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {storage ? (
         <StorageMeter storage={storage} />
       ) : (
-        <p className="text-sm text-muted-foreground">Storage quota is not available for this account yet.</p>
+        <p className="rounded-2xl border border-dashed border-border px-4 py-5 text-sm text-muted-foreground">
+          Storage quota is not available for this account yet.
+        </p>
       )}
       <InfoLinkGrid
         title="Account"

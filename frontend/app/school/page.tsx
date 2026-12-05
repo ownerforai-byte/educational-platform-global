@@ -32,12 +32,12 @@ const FEATURES = [
 
 export default function SchoolPage() {
   return (
-    <div className="mx-auto max-w-3xl space-y-10 py-10 px-4">
+    <div className="mx-auto max-w-3xl space-y-10 px-4 py-12 sm:px-6">
       <div className="text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary shadow-elev-1">
           <Building2 className="h-7 w-7" />
         </div>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight">
+        <h1 className="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
           Schools &amp; Institutions
         </h1>
         <p className="mt-2 text-muted-foreground">
@@ -50,9 +50,9 @@ export default function SchoolPage() {
         {FEATURES.map((f) => (
           <div
             key={f.title}
-            className="rounded-2xl border border-border bg-card p-5 shadow-sm"
+            className="rounded-2xl border border-border/70 bg-card p-5 shadow-elev-2 transition-colors hover:border-primary/25"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
               <f.icon className="h-5 w-5" />
             </div>
             <h2 className="mt-3 font-semibold text-foreground">{f.title}</h2>
@@ -61,18 +61,18 @@ export default function SchoolPage() {
         ))}
       </div>
 
-      <div className="rounded-2xl border border-primary/30 bg-primary/5 p-6 text-center">
+      <div className="rounded-2xl border border-primary/30 bg-primary/5 p-6 text-center shadow-elev-1 sm:p-8">
         <h2 className="text-lg font-semibold text-foreground">
           Enquire about institutional access
         </h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-muted-foreground">
           Tell us your school name, the number of students, and the class levels
           (Class 11, 12, or both). We&apos;ll get back to you with a plan and
           pricing.
         </p>
         <Link
           href="/contact"
-          className="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+          className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 transition-all duration-200 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <Mail className="h-4 w-4" />
           Leave a message to this email; sahrocky81@gmail.com
@@ -86,7 +86,7 @@ export default function SchoolPage() {
         </p>
         <Link
           href="/school/demo"
-          className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+          className="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           Access your school dashboard
           <ArrowRight className="h-4 w-4" />

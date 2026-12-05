@@ -19,6 +19,7 @@ import com.google.android.gms.common.GoogleApiAvailability
 import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.common.api.CommonStatusCodes
 import com.google.android.gms.tasks.Task
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException
@@ -74,15 +75,38 @@ class GoogleSignInManager @Inject constructor(
     }
 
     /**
-     * Tier 1: Jetpack Credential Manager explicit Google Sign-In sheet.
+     * Tier 1: Jetpack Credential Manager Google Sign-In sheet.
+     * Tries [GetGoogleIdOption] first for saved device Google accounts, then
+     * falls back to [GetSignInWithGoogleOption] explicit account picker.
      */
     suspend fun signInWithCredentialManager(activity: Activity): GoogleSignInResult {
+        val credentialManager = CredentialManager.create(activity)
+        val googleIdOption = GetGoogleIdOption.Builder()
+            .setFilterByAuthorizedAccounts(false)
+            .setServerClientId(webClientId)
+            .setAutoSelectEnabled(false)
+            .build()
+
+        when (val firstPass = requestCredential(activity, credentialManager, googleIdOption)) {
+            is GoogleSignInResult.Success,
+            GoogleSignInResult.Cancelled,
+            is GoogleSignInResult.Error -> return firstPass
+            is GoogleSignInResult.FallbackNeeded -> {
+                val explicitOption = GetSignInWithGoogleOption.Builder(webClientId).build()
+                return requestCredential(activity, credentialManager, explicitOption)
+            }
+        }
+    }
+
+    private suspend fun requestCredential(
+        activity: Activity,
+        credentialManager: CredentialManager,
+        option: androidx.credentials.CredentialOption,
+    ): GoogleSignInResult {
         return try {
-            val googleOption = GetSignInWithGoogleOption.Builder(webClientId).build()
             val request = GetCredentialRequest.Builder()
-                .addCredentialOption(googleOption)
+                .addCredentialOption(option)
                 .build()
-            val credentialManager = CredentialManager.create(activity)
             val result = credentialManager.getCredential(
                 context = activity,
                 request = request,
@@ -143,12 +167,34 @@ class GoogleSignInManager @Inject constructor(
                 GoogleSignInResult.FallbackNeeded("No ID token received from Google Play Services")
             }
         } catch (e: ApiException) {
-            when (e.statusCode) {
-                CommonStatusCodes.CANCELED, 12501, 12502 -> GoogleSignInResult.Cancelled
-                else -> GoogleSignInResult.FallbackNeeded("Google Play Sign-In code ${e.statusCode}")
-            }
+            mapGoogleApiStatusCode(e.statusCode)
         } catch (e: Exception) {
             GoogleSignInResult.FallbackNeeded(e.message ?: "Google Play Sign-In failed")
+        }
+    }
+
+    /**
+     * Tier 3 recovery: consumes any pending Firebase OAuth result if Android
+     * recreated the Activity while Chrome Custom Tabs handled Google Sign-In.
+     */
+    suspend fun consumePendingFirebaseOAuthResult(): GoogleSignInResult? {
+        val pendingTask = runCatching { FirebaseAuth.getInstance().pendingAuthResult }.getOrNull()
+            ?: return null
+        return try {
+            val result = pendingTask.awaitOAuthTask()
+            val user = result.user ?: return GoogleSignInResult.Error("Google sign-in returned no user")
+            val firebaseToken = user.getIdToken(true).awaitOAuthTask().token
+            if (firebaseToken.isNullOrBlank()) {
+                GoogleSignInResult.Error("Firebase returned an empty ID token")
+            } else {
+                GoogleSignInResult.Success(
+                    idToken = firebaseToken,
+                    email = user.email,
+                    isFirebaseIdToken = true,
+                )
+            }
+        } catch (e: Exception) {
+            mapFirebaseOAuthException(e)
         }
     }
 
@@ -165,7 +211,7 @@ class GoogleSignInManager @Inject constructor(
             val task = auth.pendingAuthResult ?: auth.startActivityForSignInWithProvider(activity, provider)
             val result = task.awaitOAuthTask()
             val user = result.user ?: return GoogleSignInResult.Error("Google sign-in returned no user")
-            val firebaseToken = user.getIdToken(false).awaitOAuthTask().token
+            val firebaseToken = user.getIdToken(true).awaitOAuthTask().token
             if (firebaseToken.isNullOrBlank()) {
                 GoogleSignInResult.Error("Firebase returned an empty ID token")
             } else {
@@ -175,21 +221,35 @@ class GoogleSignInManager @Inject constructor(
                     isFirebaseIdToken = true,
                 )
             }
-        } catch (e: FirebaseAuthUserCollisionException) {
-            GoogleSignInResult.Error(
+        } catch (e: Exception) {
+            mapFirebaseOAuthException(e)
+        }
+    }
+
+    private fun mapFirebaseOAuthException(e: Exception): GoogleSignInResult {
+        if (e is FirebaseAuthUserCollisionException) {
+            return GoogleSignInResult.Error(
                 e.localizedMessage
                     ?: "An account already exists with the same email address using another sign-in method.",
             )
-        } catch (e: Exception) {
-            val msg = e.message.orEmpty()
-            if (msg.contains("cancel", ignoreCase = true) ||
-                msg.contains("web-context-canceled", ignoreCase = true) ||
-                msg.contains("ERROR_OPERATION_CANCELED", ignoreCase = true)
-            ) {
-                GoogleSignInResult.Cancelled
-            } else {
-                GoogleSignInResult.Error(msg.ifBlank { "Google Sign-In could not complete. Please try again." })
-            }
+        }
+        val msg = e.message.orEmpty()
+        return if (msg.contains("cancel", ignoreCase = true) ||
+            msg.contains("web-context-canceled", ignoreCase = true) ||
+            msg.contains("ERROR_OPERATION_CANCELED", ignoreCase = true)
+        ) {
+            GoogleSignInResult.Cancelled
+        } else {
+            GoogleSignInResult.Error(msg.ifBlank { "Google Sign-In could not complete. Please try again." })
+        }
+    }
+
+    internal companion object {
+        internal fun mapGoogleApiStatusCode(statusCode: Int): GoogleSignInResult = when (statusCode) {
+            CommonStatusCodes.CANCELED, 12501 -> GoogleSignInResult.Cancelled
+            12502, 12500, CommonStatusCodes.DEVELOPER_ERROR ->
+                GoogleSignInResult.FallbackNeeded("Google Play Sign-In code $statusCode")
+            else -> GoogleSignInResult.FallbackNeeded("Google Play Sign-In code $statusCode")
         }
     }
 

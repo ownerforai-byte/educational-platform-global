@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -67,15 +68,30 @@ fun SyllabusScreen(
 
     LaunchedEffect(Unit) { viewModel.loadTree() }
 
+    // Classes 6–10 come from the bundled static syllabus (the DB tree only
+    // carries 11–12); one unified row list keeps every grade reachable here.
+    val lowerClass = LowerGradeSyllabus.classFor(selectedClassSlug)
+    val lowerSubject = LowerGradeSyllabus.subjectFor(selectedClassSlug, selectedSubjectSlug)
     val selectedClass = state.tree.firstOrNull { it.slug == selectedClassSlug }
     val selectedSubject = selectedClass?.subjects?.firstOrNull { it.slug == selectedSubjectSlug }
 
     // Load units when entering level 3; clear them on the way back.
     LaunchedEffect(selectedSubjectSlug) {
-        selectedSubjectSlug?.let { viewModel.loadUnits(it) }
+        if (selectedSubjectSlug != null && lowerSubject == null) viewModel.loadUnits(selectedSubjectSlug)
     }
 
     when {
+        lowerClass != null && lowerSubject == null -> LowerSubjectList(
+            klass = lowerClass,
+            onBack = { selectedClassSlug = null },
+            onPickSubject = { selectedSubjectSlug = it },
+        )
+        lowerClass != null && lowerSubject != null -> LowerUnitList(
+            klass = lowerClass,
+            subject = lowerSubject,
+            onBack = { selectedSubjectSlug = null },
+            onOpenUnit = onOpenUnit,
+        )
         selectedClass == null -> ClassList(
             state = state,
             onPickClass = { selectedClassSlug = it },
@@ -101,6 +117,48 @@ fun SyllabusScreen(
     }
 }
 
+/** Lower-grade subject list (classes 6–10, bundled syllabus). */
+@Composable
+private fun LowerSubjectList(
+    klass: LowerGradeClass,
+    onBack: () -> Unit,
+    onPickSubject: (String) -> Unit,
+) {
+    ScreenScaffold(title = klass.name, subtitle = "Choose a subject", onBack = onBack) {
+        items(klass.subjects, key = { it.slug }) { subject ->
+            ListCard(
+                title = "${CurriculumSurfaceMeta.subjectGlyph(subject.slug)} ${subject.name}",
+                subtitle = CurriculumSurfaceMeta.subjectTagline(subject.name) ?: "${subject.units.size} units",
+                onClick = { onPickSubject(subject.slug) },
+            )
+        }
+    }
+}
+
+/** Lower-grade unit list (classes 6–10, bundled syllabus). */
+@Composable
+private fun LowerUnitList(
+    klass: LowerGradeClass,
+    subject: LowerGradeSubject,
+    onBack: () -> Unit,
+    onOpenUnit: (String) -> Unit,
+) {
+    ScreenScaffold(
+        title = subject.name,
+        subtitle = "${klass.name} · official NEB curriculum order",
+        onBack = onBack,
+    ) {
+        itemsIndexed(subject.units, key = { _, unit -> unit.id }) { index, unit ->
+            ListCard(
+                title = "Unit ${index + 1} · ${unit.title}",
+                subtitle = "${unit.topics.size} Topic${if (unit.topics.size == 1) "" else "s"}" +
+                    (unit.hours?.let { " · $it teaching hours" } ?: ""),
+                action = "Open Unit Topics",
+                onClick = { onOpenUnit("${klass.slug}:${subject.slug}:${unit.id}") },
+            )
+        }
+    }
+
 @Composable
 private fun ClassList(
     state: SyllabusUiState,
@@ -118,6 +176,15 @@ private fun ClassList(
             else -> {
                 if (state.fromCache) item { OfflineBanner() }
                 items(state.tree, key = { it.slug }) { klass ->
+                    ListCard(
+                        title = klass.name,
+                        subtitle = "${klass.subjects.size} subjects",
+                        onClick = { onPickClass(klass.slug) },
+                    )
+                }
+                // Classes 6–10 are served from the bundled static syllabus, not
+                // the DB tree, so they are appended after the live tracks.
+                items(LowerGradeSyllabus.file.classes, key = { it.slug }) { klass ->
                     ListCard(
                         title = klass.name,
                         subtitle = "${klass.subjects.size} subjects",

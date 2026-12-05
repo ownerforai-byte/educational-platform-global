@@ -1,0 +1,127 @@
+/**
+ * Firebase Cloud Storage Security Rules — Multi-user Educational Platform
+ * 
+ * Storage structure:
+ * - users/{uid}/profile/avatar/{filename} - Profile photos
+ * - users/{uid}/conversations/{conversationId}/artifacts/{artifactId} - Generated figures, images
+ * - users/{uid}/uploads/{uploadId}/{filename} - User uploaded files
+ * 
+ * Rules enforce:
+ * 1. User data isolation (read/write only own paths)
+ * 2. File size limits
+ * 3. File type validation
+ * 4. Authenticated access only
+ */
+
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // ===== HELPER FUNCTIONS =====
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(uid) {
+      return request.auth.uid == uid;
+    }
+    
+    function isValidImageType() {
+      return request.resource.contentType in [
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+        'image/svg+xml'
+      ];
+    }
+    
+    function isValidImageSize() {
+      return request.resource.size <= 5 * 1024 * 1024; // 5MB max
+    }
+    
+    function isThumbnail() {
+      return resource.metadata.customMetadata.thumbnail == 'true';
+    }
+    
+    // ===== USER PROFILE AVATARS =====
+    
+    match /users/{uid}/profile/avatar/{filename} {
+      // Read: Owner and public profile viewers can read
+      allow read: if isAuthenticated() && (isOwner(uid) ||
+                     get(/databases/firestore/documents/users/$(uid)/profile).data.visibility == 'public');
+      
+      // Create: Only owner can upload profile avatar
+      allow create: if isAuthenticated() && isOwner(uid) &&
+                       isValidImageType() &&
+                       isValidImageSize();
+      
+      // Update: Only owner can update
+      allow update: if isAuthenticated() && isOwner(uid);
+      
+      // Delete: Only owner can delete
+      allow delete: if isAuthenticated() && isOwner(uid);
+    }
+    
+    // ===== CONVERSATION ARTIFACTS (Figures, Generated Images) =====
+    
+    match /users/{uid}/conversations/{conversationId}/artifacts/{artifactId} {
+      // Read: Only the owner of the conversation can read artifacts
+      allow read: if isAuthenticated() && isOwner(uid) &&
+                     exists(/databases/firestore/documents/users/$(uid)/conversations/$(conversationId));
+      
+      // Create: Only owner can create artifacts in their conversations
+      allow create: if isAuthenticated() && isOwner(uid) &&
+                       exists(/databases/firestore/documents/users/$(uid)/conversations/$(conversationId)) &&
+                       isValidImageSize(); // Artifact files can be various types
+      
+      // Delete: Only owner can delete
+      allow delete: if isAuthenticated() && isOwner(uid);
+      
+      // Prevent direct updates
+      allow update: if false;
+    }
+    
+    // ===== USER UPLOADS =====
+    
+    match /users/{uid}/uploads/{uploadId}/{filename} {
+      // Read: Only owner can read their uploads
+      allow read: if isAuthenticated() && isOwner(uid);
+      
+      // Create: Only owner can upload
+      allow create: if isAuthenticated() && isOwner(uid) &&
+                       isValidImageSize(); // 5MB max per file
+      
+      // Delete: Only owner can delete uploads
+      allow delete: if isAuthenticated() && isOwner(uid);
+      
+      // Prevent updates
+      allow update: if false;
+    }
+    
+    // ===== PUBLIC ASSETS (Read-Only) =====
+    
+    match /public/{filename} {
+      // Any authenticated user can read public assets
+      allow read: if isAuthenticated();
+      allow write: if false;
+    }
+    
+    // ===== TEMPORARY FILES (Signed URLs, Cache) =====
+    
+    match /temp/{uid}/{filename} {
+      // Owner can read/write temporary files
+      allow read, write: if isAuthenticated() && isOwner(uid);
+      
+      // Auto-cleanup: Temporary files should be deleted by backend scheduled task
+      allow delete: if isAuthenticated() && isOwner(uid);
+    }
+    
+    // ===== DEFAULT DENY =====
+    
+    match /{filename=**} {
+      allow read, write, delete: if false;
+    }
+  }
+}

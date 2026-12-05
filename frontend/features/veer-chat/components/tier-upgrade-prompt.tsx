@@ -68,7 +68,7 @@ export function TierUpgradePrompt() {
           <div className="mb-8 space-y-2">
             <div className="flex items-center gap-3 text-sm">
               <Sparkles className="h-4 w-4 text-primary flex-shrink-0" />
-              <span className="text-foreground/80">25 Veer messages per day</span>
+              <span className="text-foreground/80">Veer messages </span>
             </div>
             <div className="flex items-center gap-3 text-sm">
               <Sparkles className="h-4 w-4 text-primary flex-shrink-0" />

@@ -96,4 +96,50 @@ describe("Notification Service & Condition Engine", () => {
     expect(kinds).toContain("streak_milestone");
     expect(kinds).not.toContain("sparks_low");
   });
+
+  it("sends plan_upgrade to member/plus users, skips pro/owner, and enforces 24h cooldown", async () => {
+    const memberRes = await sendConditionalNotification("plan_upgrade", {
+      userId: "member-1",
+      metadata: { plan: "member", role: "member" },
+    });
+    expect(memberRes.sent).toBe(true);
+    expect(memberRes.payload?.title).toBe("Upgrade your plan");
+    expect(memberRes.payload?.deepLink).toBe("/plans");
+
+    const memberRepeat = await sendConditionalNotification("plan_upgrade", {
+      userId: "member-1",
+      metadata: { plan: "member", role: "member" },
+    });
+    expect(memberRepeat.sent).toBe(false);
+    expect(memberRepeat.reason).toContain("Cooldown");
+
+    const proRes = await sendConditionalNotification("plan_upgrade", {
+      userId: "pro-1",
+      metadata: { plan: "pro", role: "member" },
+    });
+    expect(proRes.sent).toBe(false);
+
+    const ownerRes = await sendConditionalNotification("plan_upgrade", {
+      userId: "owner-1",
+      metadata: { plan: "member", role: "owner" },
+    });
+    expect(ownerRes.sent).toBe(false);
+  });
+
+  it("dispatches concise feature notifications with matching deep links", async () => {
+    const pairs = [
+      ["feature_ai_veer", "/ai"],
+      ["feature_notes_streams", "/resources"],
+      ["feature_practice_exams", "/practice"],
+      ["feature_periodic_labs", "/periodic-table"],
+      ["feature_community", "/ai/community"],
+    ] as const;
+
+    for (const [kind, deepLink] of pairs) {
+      const res = await sendConditionalNotification(kind, { userId: `u-${kind}` });
+      expect(res.sent, kind).toBe(true);
+      expect(res.payload?.deepLink, kind).toBe(deepLink);
+      expect(res.payload?.body.length ?? 0, kind).toBeLessThan(90);
+    }
+  });
 });

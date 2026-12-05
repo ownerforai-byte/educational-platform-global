@@ -115,10 +115,12 @@ private fun UserBubble(text: String, modifier: Modifier = Modifier) {
                     .background(MaterialTheme.colorScheme.primary)
                     .padding(horizontal = 14.dp, vertical = 8.dp),
             ) {
-                Text(
-                    text,
+                ChatRichText(
+                    text = text,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimary,
+                    inlineCodeBackground = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.18f),
+                    linkTextColor = MaterialTheme.colorScheme.onPrimary,
                 )
             }
             Box(
@@ -315,8 +317,8 @@ private fun StepCard(step: AiStepCard, index: Int) {
                 )
             }
             if (step.title.isNotEmpty()) {
-                Text(
-                    chatAnnotated(step.title, inlineCodeColor(), linkColor()),
+                ChatRichText(
+                    text = step.title,
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f),

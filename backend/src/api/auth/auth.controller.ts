@@ -1,7 +1,8 @@
 import { Request, Response, Router } from "express";
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
-import { isProductionEnv } from "../../config/env";
+import { isProductionEnv, PUBLIC_SITE_URL } from "../../config/env";
+import { getFirestore } from "../../storage/firebase-admin.js";
 import { createAuthClient, supabaseAdmin } from "../../db/supabase";
 import {
   getProfileById,
@@ -39,7 +40,10 @@ import {
   AuthProviderError,
 } from "../../auth/supabase";
 import { alignNonOwnerToMemberBaseline, ensureAuthProfile } from "../../services/auth-profile.js";
-import { sendNotification } from "../../notifications/notification.service.js";
+import {
+  sendConditionalNotification,
+  sendNotification,
+} from "../../notifications/notification.service.js";
 import {
   SESSION_COOKIE,
   extractToken,
@@ -189,6 +193,32 @@ const oauthSessionSchema = z.object({
   refreshToken: z.string().min(1).max(8192).optional(),
   state: z.string().regex(/^[a-f0-9]{64}$/),
 });
+
+type AppBridgeRecord = {
+  uid: string;
+  email: string;
+  token: string;
+  next: string;
+  expiresAt: number;
+  used: boolean;
+};
+
+const APP_BRIDGE_COLLECTION = "app_bridge_codes";
+const APP_BRIDGE_TTL_MS = 90_000;
+const appBridgeMemoryStore = new Map<string, AppBridgeRecord>();
+
+export function sanitizeBridgeNextPath(raw: unknown): string {
+  if (typeof raw !== "string") return "/home";
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.length > 512) return "/home";
+  if (!trimmed.startsWith("/") || trimmed.startsWith("//") || trimmed.includes("\\")) {
+    return "/home";
+  }
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed) || trimmed.includes("://")) {
+    return "/home";
+  }
+  return trimmed;
+}
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -419,6 +449,11 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
         body: "Welcome back to Ravikisan's Platform. Your study space is ready.",
         deepLink: "/home",
         actionLabel: "Open Home",
+      }).catch(() => { });
+      void sendConditionalNotification("plan_upgrade", {
+        userId: identity.id,
+        email: identity.email,
+        metadata: { plan: user.plan, role: user.role },
       }).catch(() => {});
     }
     res.json({ user, accessToken: parsed.data.accessToken });
@@ -460,7 +495,7 @@ router.post("/login", async (req: Request, res: Response) => {
       });
       return;
     }
-    if (verified.email && !verified.emailVerified) {
+    if (verified.email && !verified.emailVerified && !verified.providerIds.includes("google.com")) {
       const base = (
         process.env.FRONTEND_URL ||
         process.env.NEXT_PUBLIC_SITE_URL ||
@@ -492,6 +527,11 @@ router.post("/login", async (req: Request, res: Response) => {
         body: "Welcome back to Ravikisan's Platform. Your study space is ready.",
         deepLink: "/home",
         actionLabel: "Open Home",
+      }).catch(() => { });
+      void sendConditionalNotification("plan_upgrade", {
+        userId: verified.uid,
+        email: accountEmail,
+        metadata: { plan: extended.plan, role: extended.role },
       }).catch(() => {});
     }
     const body: LoginResponse = { user: extended, accessToken: idToken };
@@ -661,7 +701,7 @@ router.post("/signup", async (req: Request, res: Response) => {
         body: "Your account is ready. Explore NEB notes, PYQs, labs, and Veer AI.",
         deepLink: "/home",
         actionLabel: "Start Learning",
-      }).catch(() => {});
+      }).catch(() => { });
     }
     res.json({ user: extended, accessToken } satisfies SignupResponse);
     return;
@@ -717,67 +757,67 @@ router.post("/signup", async (req: Request, res: Response) => {
       return;
     }
 
-// Force the live profile tier on every signup. The profiles.role column
-// must accept ladder text (member/plus/pro/owner); a leftover user_role
-// enum made these writes fail silently and left STUDENT/OWNER defaults
-// that graded as owner. Non-owner tier is member ACTIVE (approval gate retired).
-if (result.user) {
-  const { error: profileErr } = await updateProfileFields(
-    result.user.id,
-    ownerSignup
-      ? { access_status: "ACTIVE", role: "owner", plan: "pro", premium_status: true }
-      : memberSignupProfileFields(parsed.data.fullName),
-  );
-  if (profileErr) {
-    console.error("[auth] signup profile tier write failed:", profileErr.message);
-  }
-}
+    // Force the live profile tier on every signup. The profiles.role column
+    // must accept ladder text (member/plus/pro/owner); a leftover user_role
+    // enum made these writes fail silently and left STUDENT/OWNER defaults
+    // that graded as owner. Non-owner tier is member ACTIVE (approval gate retired).
+    if (result.user) {
+      const { error: profileErr } = await updateProfileFields(
+        result.user.id,
+        ownerSignup
+          ? { access_status: "ACTIVE", role: "owner", plan: "pro", premium_status: true }
+          : memberSignupProfileFields(parsed.data.fullName),
+      );
+      if (profileErr) {
+        console.error("[auth] signup profile tier write failed:", profileErr.message);
+      }
+    }
 
-if (result.needsEmailConfirmation || !result.user || !result.session) {
-  const body: SignupResponse = {
-    user: null,
-    accessToken: null,
-    message: "Check your email to confirm your account before logging in.",
-  };
-  res.status(202).json(body);
-  return;
-}
+    if (result.needsEmailConfirmation || !result.user || !result.session) {
+      const body: SignupResponse = {
+        user: null,
+        accessToken: null,
+        message: "Check your email to confirm your account before logging in.",
+      };
+      res.status(202).json(body);
+      return;
+    }
 
-// ── Account created: the session starts immediately (approval gate retired).
-// Only a REJECTED account is denied.
-const accessStatus = await readAccessStatus(result.user.id);
-if (accessStatus === "REJECTED") {
-  accessDenied(res, accessStatus, result.user.id);
-  return;
-}
+    // ── Account created: the session starts immediately (approval gate retired).
+    // Only a REJECTED account is denied.
+    const accessStatus = await readAccessStatus(result.user.id);
+    if (accessStatus === "REJECTED") {
+      accessDenied(res, accessStatus, result.user.id);
+      return;
+    }
 
-await alignNonOwnerToMemberBaseline(result.user.id, result.user.email);
-const user = await resolveSessionUser(result.user.id, result.user.email);
-const extended = await buildExtendedUser(
-  user.id,
-  user.email,
-  user.role,
-  parsed.data.fullName ?? null,
-);
+    await alignNonOwnerToMemberBaseline(result.user.id, result.user.email);
+    const user = await resolveSessionUser(result.user.id, result.user.email);
+    const extended = await buildExtendedUser(
+      user.id,
+      user.email,
+      user.role,
+      parsed.data.fullName ?? null,
+    );
 
-setSessionCookie(res, result.session.access_token, result.session.expires_in);
-if (result.session.refresh_token) setRefreshCookie(res, result.session.refresh_token);
+    setSessionCookie(res, result.session.access_token, result.session.expires_in);
+    if (result.session.refresh_token) setRefreshCookie(res, result.session.refresh_token);
 
-const body: SignupResponse = { user: extended, accessToken: result.session.access_token };
-res.json(body);
+    const body: SignupResponse = { user: extended, accessToken: result.session.access_token };
+    res.json(body);
   } catch (err) {
-  if (err instanceof AuthProviderError) {
-    const tooMany = err.code === "over_email_send_rate_limit" || err.status === 429;
-    res.status(err.status === 429 ? 429 : err.status || 400).json({
-      error: tooMany
-        ? "Too many signup attempts right now — please wait a minute and try again."
-        : err.message,
-      code: err.code ?? undefined,
-    });
-    return;
+    if (err instanceof AuthProviderError) {
+      const tooMany = err.code === "over_email_send_rate_limit" || err.status === 429;
+      res.status(err.status === 429 ? 429 : err.status || 400).json({
+        error: tooMany
+          ? "Too many signup attempts right now — please wait a minute and try again."
+          : err.message,
+        code: err.code ?? undefined,
+      });
+      return;
+    }
+    throw err;
   }
-  throw err;
-}
 });
 
 /**
@@ -1109,6 +1149,118 @@ router.post("/reset-password", async (req: Request, res: Response) => {
     console.error("[auth] reset-password error:", err?.message ?? err);
     res.status(500).json({ error: "Internal server error" });
   }
+});
+
+/**
+ * POST /api/auth/app-bridge-token
+ * Authenticated native-app callers mint a short-lived (90s), single-use handoff
+ * code bound to their real Firebase/session credential so opening a website page
+ * externally or in WebView lands at `next` logged in with zero login/paywall.
+ */
+router.post("/app-bridge-token", async (req: Request, res: Response) => {
+  const token = extractToken(req);
+  if (!token) {
+    res.status(401).json({ error: "Authentication required" });
+    return;
+  }
+  const identity = await verifyAccessToken(token);
+  if (!identity?.id || !identity.email) {
+    res.status(401).json({ error: "Invalid session" });
+    return;
+  }
+
+  const next = sanitizeBridgeNextPath((req.body as { next?: unknown } | undefined)?.next);
+  const code = randomBytes(32).toString("hex");
+  const expiresAt = Date.now() + APP_BRIDGE_TTL_MS;
+  const record = {
+    uid: identity.id,
+    email: identity.email,
+    token,
+    next,
+    expiresAt,
+    used: false,
+  };
+
+  try {
+    const db = getFirestore();
+    if (db) {
+      await db.collection(APP_BRIDGE_COLLECTION).doc(code).set(record);
+    } else {
+      appBridgeMemoryStore.set(code, record);
+    }
+  } catch (err) {
+    console.warn("[auth] app-bridge Firestore write failed, using memory store:", err);
+    appBridgeMemoryStore.set(code, record);
+  }
+
+  // Opportunistic cleanup of expired in-memory entries.
+  const now = Date.now();
+  for (const [k, v] of appBridgeMemoryStore.entries()) {
+    if (v.used || v.expiresAt <= now) appBridgeMemoryStore.delete(k);
+  }
+
+  const bridgeUrl = `${PUBLIC_SITE_URL}/api/auth/app-bridge?code=${encodeURIComponent(code)}&next=${encodeURIComponent(next)}`;
+  res.json({
+    code,
+    bridgeUrl,
+    expiresInSec: Math.floor(APP_BRIDGE_TTL_MS / 1000),
+  });
+});
+
+/**
+ * GET /api/auth/app-bridge?code=...&next=...
+ * Consumes a single-use bridge code, sets the real same-origin session cookie,
+ * and 302-redirects straight to `next`.
+ */
+router.get("/app-bridge", async (req: Request, res: Response) => {
+  const code = typeof req.query.code === "string" ? req.query.code.trim() : "";
+  const queryNext = sanitizeBridgeNextPath(req.query.next);
+  res.setHeader("Cache-Control", "private, no-store");
+
+  if (!/^[a-f0-9]{64}$/.test(code)) {
+    res.redirect(302, queryNext);
+    return;
+  }
+
+  let record: AppBridgeRecord | null = null;
+
+  const mem = appBridgeMemoryStore.get(code);
+  if (mem) {
+    appBridgeMemoryStore.delete(code);
+    record = mem;
+  } else {
+    try {
+      const db = getFirestore();
+      if (db) {
+        const ref = db.collection(APP_BRIDGE_COLLECTION).doc(code);
+        record = await db.runTransaction(async (tx) => {
+          const snap = await tx.get(ref);
+          if (!snap.exists) return null;
+          const data = snap.data() as unknown as AppBridgeRecord | undefined;
+          if (!data || data.used) return null;
+          tx.set(ref, { used: true, token: "" }, { merge: true });
+          return data;
+        });
+      }
+    } catch (err) {
+      console.warn("[auth] app-bridge Firestore read failed:", err);
+    }
+  }
+
+  const targetNext = record?.next ? sanitizeBridgeNextPath(record.next) : queryNext;
+  if (!record || record.used || record.expiresAt <= Date.now()) {
+    res.redirect(302, targetNext);
+    return;
+  }
+
+  const verified = await verifyAccessToken(record.token).catch(() => null);
+  if (!verified || verified.id !== record.uid) {
+    res.redirect(302, targetNext);
+    return;
+  }
+
+  setSessionCookie(res, record.token);
+  res.redirect(302, targetNext);
 });
 
 export default router;

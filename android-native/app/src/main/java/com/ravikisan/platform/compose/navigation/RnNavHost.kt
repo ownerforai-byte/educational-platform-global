@@ -379,6 +379,37 @@ object WebParity {
         "/mock-exams" to Routes.MOCK_EXAMS,
         "/class-11-notes" to Routes.CLASS_HUB,
         "/class-12-notes" to Routes.CLASS_HUB,
+        // Classes 6–10 (static website syllabus; shared CLASS_HUB surface)
+        "/class-6-notes" to Routes.CLASS_HUB,
+        "/class-7-notes" to Routes.CLASS_HUB,
+        "/class-8-notes" to Routes.CLASS_HUB,
+        "/class-9-notes" to Routes.CLASS_HUB,
+        "/class-10-notes" to Routes.CLASS_HUB,
+        "/class-6-notes/nepali" to Routes.CLASS_HUB,
+        "/class-6-notes/english" to Routes.CLASS_HUB,
+        "/class-6-notes/mathematics" to Routes.CLASS_HUB,
+        "/class-6-notes/science" to Routes.CLASS_HUB,
+        "/class-6-notes/social-studies" to Routes.CLASS_HUB,
+        "/class-7-notes/nepali" to Routes.CLASS_HUB,
+        "/class-7-notes/english" to Routes.CLASS_HUB,
+        "/class-7-notes/mathematics" to Routes.CLASS_HUB,
+        "/class-7-notes/science" to Routes.CLASS_HUB,
+        "/class-7-notes/social-studies" to Routes.CLASS_HUB,
+        "/class-8-notes/nepali" to Routes.CLASS_HUB,
+        "/class-8-notes/english" to Routes.CLASS_HUB,
+        "/class-8-notes/mathematics" to Routes.CLASS_HUB,
+        "/class-8-notes/science" to Routes.CLASS_HUB,
+        "/class-8-notes/social-studies" to Routes.CLASS_HUB,
+        "/class-9-notes/nepali" to Routes.CLASS_HUB,
+        "/class-9-notes/english" to Routes.CLASS_HUB,
+        "/class-9-notes/mathematics" to Routes.CLASS_HUB,
+        "/class-9-notes/science" to Routes.CLASS_HUB,
+        "/class-9-notes/social-studies" to Routes.CLASS_HUB,
+        "/class-10-notes/nepali" to Routes.CLASS_HUB,
+        "/class-10-notes/english" to Routes.CLASS_HUB,
+        "/class-10-notes/mathematics" to Routes.CLASS_HUB,
+        "/class-10-notes/science" to Routes.CLASS_HUB,
+        "/class-10-notes/social-studies" to Routes.CLASS_HUB,
         "/class-11-notes/physics" to Routes.CLASS_HUB,
         "/class-11-notes/physics/theory" to Routes.CLASS_THEORY,
         "/class-11-notes/chemistry" to Routes.CLASS_HUB,
@@ -927,10 +958,14 @@ fun RnNavHost() {
                     onSignedIn = {
                         shellViewModel.refresh()
                         fcmRegistrar?.registerForSignedInUser()
-                        val displayName = com.ravikisan.platform.compose.data.session.SessionManager(appContext).getUser()?.fullName
+                        val signedInUser = com.ravikisan.platform.compose.data.session.SessionManager(appContext).getUser()
                         com.ravikisan.platform.compose.data.fcm.AppNotificationHelper.showLoginSuccessNotification(
                             appContext,
-                            displayName,
+                            signedInUser?.fullName,
+                        )
+                        com.ravikisan.platform.compose.data.fcm.AppNotificationHelper.showPostLoginFeatureAndPlanNotifications(
+                            appContext,
+                            signedInUser,
                         )
                         navController.navigateSafely(Routes.HOME) {
                             popUpTo(Routes.AUTH) { inclusive = true }
@@ -945,10 +980,14 @@ fun RnNavHost() {
                     onSignedUp = {
                         shellViewModel.refresh()
                         fcmRegistrar?.registerForSignedInUser()
-                        val displayName = com.ravikisan.platform.compose.data.session.SessionManager(appContext).getUser()?.fullName
+                        val signedInUser = com.ravikisan.platform.compose.data.session.SessionManager(appContext).getUser()
                         com.ravikisan.platform.compose.data.fcm.AppNotificationHelper.showWelcomeNotification(
                             appContext,
-                            displayName,
+                            signedInUser?.fullName,
+                        )
+                        com.ravikisan.platform.compose.data.fcm.AppNotificationHelper.showPostLoginFeatureAndPlanNotifications(
+                            appContext,
+                            signedInUser,
                         )
                         navController.navigateSafely(Routes.HOME) {
                             popUpTo(Routes.AUTH) { inclusive = true }
@@ -1243,8 +1282,18 @@ fun RnNavHost() {
                 deepLinks = listOf(
                     navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-11-notes" },
                     navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-12-notes" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-6-notes" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-7-notes" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-8-notes" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-9-notes" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-10-notes" },
                     navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-11-notes/{slug}" },
                     navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-12-notes/{slug}" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-6-notes/{slug}" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-7-notes/{slug}" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-8-notes/{slug}" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-9-notes/{slug}" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-10-notes/{slug}" },
                 ),
             ) { entry ->
                 val slug = entry.arguments?.getString("slug").orEmpty()

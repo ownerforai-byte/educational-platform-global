@@ -12,15 +12,19 @@ export function StorageMeter({ storage }: { storage: StorageInfo }) {
       : 0;
 
   return (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between text-sm">
-        <span className="text-muted-foreground">Profile storage</span>
-        <span className="font-medium tabular-nums">
+    <section className="rounded-2xl border border-border/60 bg-muted/20 p-4 sm:p-5">
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+          Profile storage
+        </span>
+        <span className="text-sm font-semibold tabular-nums text-card-foreground">
           {formatBytes(storage.usedBytes)}
           {storage.unlimited ? " · unlimited" : ` / ${formatBytes(storage.limitBytes)}`}
         </span>
       </div>
-      {!storage.unlimited ? <Progress value={pct} className="h-2" /> : null}
-    </div>
+      {!storage.unlimited ? (
+        <Progress value={pct} className="mt-3 h-2" indicatorClassName="bg-primary" />
+      ) : null}
+    </section>
   );
 }

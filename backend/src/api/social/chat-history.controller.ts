@@ -3,6 +3,10 @@ import { z } from "zod";
 import { requireAuth } from "../../middleware/auth";
 import { asyncHandler } from "../../middleware/asyncHandler";
 import * as chatHistory from "../../services/chat-history.service.js";
+import { saveChatMessage, getChatHistory, type ChatMessage } from "../../services/firestore-chat.service.js";
+import { logger } from "../../lib/logger.js";
+import { initializeListenerRegistry, cleanupListeners } from "../../services/firestore-client.js";
+import { v4 as uuidv4 } from "uuid";
 
 /**
  * Per-user AI chat history, mirrored to Supabase (`chat_messages`) and durably
@@ -39,19 +43,84 @@ router.get("/sessions", requireAuth, asyncHandler(async (req: Request, res: Resp
   res.json({ sessions: result.sessions, migrated: result.migrated });
 }));
 
-/** GET /api/chat-history?session=default&limit=200 — newest-last. */
+/** 
+ * GET /api/chat-history?session=default&limit=50&startAfter=<timestamp>
+ * Retrieve chat messages with cursor-based pagination.
+ * - Tries Firestore first (users/{uid}/conversations/{conversationId}/messages)
+ * - Fallback to Postgres if Firestore fails
+ * - Returns messages sorted by createdAt ascending (oldest first)
+ * - Pagination: limit (max 500, default 50), startAfter (timestamp for cursor)
+ */
 router.get("/", requireAuth, asyncHandler(async (req: Request, res: Response) => {
   const user = (req as Request & { user: { id: string } }).user;
-  const session = typeof req.query.session === "string" ? req.query.session.slice(0, 64) : "default";
-  const limitRaw = Number(req.query.limit);
-  const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(Math.trunc(limitRaw), 1), 500) : 200;
+  const uid = user.id;
+  const conversationId = typeof req.query.session === "string" ? req.query.session.slice(0, 64) : "default";
+  const requestId = req.get("x-request-id") || `req-${Date.now()}`;
 
-  const result = await chatHistory.loadChatSession(user.id, session, limit);
-  if ("error" in result) {
-    res.status(500).json({ error: result.error });
-    return;
+  // Initialize listener registry for this request
+  initializeListenerRegistry(requestId);
+
+  try {
+    // Parse pagination params
+    const limitRaw = Number(req.query.limit);
+    const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(Math.trunc(limitRaw), 1), 500) : 50;
+
+    const startAfterRaw = req.query.startAfter;
+    let startAfter: Date | undefined;
+    if (typeof startAfterRaw === "string") {
+      const timestamp = Number(startAfterRaw);
+      if (Number.isFinite(timestamp) && timestamp > 0) {
+        startAfter = new Date(timestamp);
+      }
+    }
+
+    // Try Firestore first
+    try {
+      const firestoreMessages = await getChatHistory(uid, conversationId, { limit, startAfter }, requestId);
+      if (firestoreMessages.length > 0 || !startAfter) {
+        // If we got results or this is the first page, return Firestore results
+        res.set("x-request-id", requestId);
+        res.json({ 
+          messages: firestoreMessages,
+          source: "firestore",
+          migrated: true 
+        });
+        return;
+      }
+    } catch (err) {
+      // Log Firestore error but continue to fallback
+      logger.warn("[chat-history] Firestore read failed, falling back to Postgres", {
+        userId: uid,
+        conversationId,
+        error: err instanceof Error ? err.message : String(err),
+        requestId,
+      });
+    }
+
+    // Fallback to Postgres
+    const result = await chatHistory.loadChatSession(uid, conversationId, limit);
+    if ("error" in result) {
+      res.set("x-request-id", requestId);
+      res.status(500).json({ error: result.error });
+      return;
+    }
+
+    res.set("x-request-id", requestId);
+    res.json({ 
+      messages: result.messages, 
+      source: "postgres",
+      migrated: result.migrated 
+    });
+  } finally {
+    // Clean up all listeners registered for this request
+    const listenersCleanedUp = await cleanupListeners(requestId);
+    if (listenersCleanedUp > 0) {
+      logger.info("[chat-history] Cleaned up listeners", {
+        requestId,
+        listenerCount: listenersCleanedUp,
+      });
+    }
   }
-  res.json({ messages: result.messages, migrated: result.migrated });
 }));
 
 /** POST /api/chat-history — { session, messages: [{role, content}, ...] }. */
@@ -63,34 +132,97 @@ router.post("/", requireAuth, asyncHandler(async (req: Request, res: Response) =
   }
 
   const user = (req as Request & { user: { id: string } }).user;
-  const result = await chatHistory.saveChatBatch(user.id, parsed.data.session, parsed.data.messages);
+  const uid = user.id;
+  const conversationId = parsed.data.session;
+  const requestId = req.get("x-request-id") || uuidv4();
 
-  if ("error" in result) {
-    if (result.log) {
-      console.error(
-        "[chat-history] save failed:",
-        result.log.code,
-        result.error,
-        JSON.stringify(result.log.details ?? ""),
-      );
+  // Initialize listener registry for this request
+  initializeListenerRegistry(requestId);
+
+  try {
+    // Save to Postgres first
+    const result = await chatHistory.saveChatBatch(uid, conversationId, parsed.data.messages);
+
+    if ("error" in result) {
+      if (result.log) {
+        console.error(
+          "[chat-history] save failed:",
+          result.log.code,
+          result.error,
+          JSON.stringify(result.log.details ?? ""),
+        );
+      }
+      res.status(500).json({ error: result.error });
+      return;
     }
-    res.status(500).json({ error: result.error });
-    return;
+
+    // Write to Firestore in parallel (graceful degradation if Firestore fails)
+    if (result.saved > 0) {
+      const firestoreMessages: ChatMessage[] = parsed.data.messages.map((msg, idx) => ({
+        messageId: `${Date.now()}-${idx}-${uuidv4().split("-")[0]}`,
+        role: msg.role,
+        content: msg.content,
+        createdAt: new Date(),
+        metadata: { model: "unknown", temperature: 0 },
+      }));
+
+      // Fire and forget: don't block response on Firestore write
+      Promise.all(
+        firestoreMessages.map((msg) =>
+          saveChatMessage(uid, conversationId, msg, requestId).catch((err) => {
+            logger.warn("[chat-history] Firestore write failed, but Postgres succeeded", {
+              userId: uid,
+              conversationId,
+              messageId: msg.messageId,
+              error: err instanceof Error ? err.message : String(err),
+              requestId,
+            });
+          }),
+        ),
+      ).catch(() => {
+        // Silence any unhandled rejections from the async Firestore writes
+      });
+    }
+
+    res.status(201).json({ saved: result.saved, migrated: result.migrated, messageIds: result.saved > 0 ? [] : undefined });
+  } finally {
+    // Clean up all listeners registered for this request
+    const listenersCleanedUp = await cleanupListeners(requestId);
+    if (listenersCleanedUp > 0) {
+      logger.info("[chat-history] Cleaned up listeners", {
+        requestId,
+        listenerCount: listenersCleanedUp,
+      });
+    }
   }
-  res.json({ saved: result.saved, migrated: result.migrated });
 }));
 
 /** DELETE /api/chat-history?session=default — clear one session (or all). */
 router.delete("/", requireAuth, asyncHandler(async (req: Request, res: Response) => {
   const user = (req as Request & { user: { id: string } }).user;
   const session = typeof req.query.session === "string" ? req.query.session.slice(0, 64) : null;
+  const requestId = req.get("x-request-id") || `req-${Date.now()}`;
 
-  const result = await chatHistory.clearChatHistory(user.id, session);
-  if ("error" in result) {
-    res.status(500).json({ error: result.error });
-    return;
+  // Initialize listener registry for this request
+  initializeListenerRegistry(requestId);
+
+  try {
+    const result = await chatHistory.clearChatHistory(user.id, session);
+    if ("error" in result) {
+      res.status(500).json({ error: result.error });
+      return;
+    }
+    res.json({ cleared: result.cleared, migrated: result.migrated });
+  } finally {
+    // Clean up all listeners registered for this request
+    const listenersCleanedUp = await cleanupListeners(requestId);
+    if (listenersCleanedUp > 0) {
+      logger.info("[chat-history] Cleaned up listeners", {
+        requestId,
+        listenerCount: listenersCleanedUp,
+      });
+    }
   }
-  res.json({ cleared: result.cleared, migrated: result.migrated });
 }));
 
 export default router;

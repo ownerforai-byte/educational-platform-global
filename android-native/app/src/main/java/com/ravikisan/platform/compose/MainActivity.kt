@@ -118,7 +118,13 @@ class MainActivity : ComponentActivity() {
             val unit = intent.getStringExtra("unit")
 
             val target = when (navigateTo) {
-                "chat", "chat_message", "community", "social", "community_activity" -> Routes.COMMUNITY
+                "chat", "chat_message", "community", "social", "community_activity",
+                "feature_community", "/ai/community" -> Routes.COMMUNITY
+                "plan_upgrade", "plans", "/plans", "billing", "/billing" -> Routes.BILLING
+                "feature_ai_veer", "ai", "/ai" -> Routes.AI_TOOLS
+                "feature_notes_streams", "resources", "/resources" -> Routes.RESOURCES
+                "feature_practice_exams", "practice", "/practice" -> Routes.PRACTICE
+                "feature_periodic_labs", "periodic_table", "/periodic-table" -> Routes.PERIODIC_TABLE
                 "notifications" -> Routes.NOTIFICATIONS
                 "quiz_result" -> if (!quizId.isNullOrBlank()) Routes.quiz(quizId) else Routes.PRACTICE_HISTORY
                 "notes", "new_note" -> {

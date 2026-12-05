@@ -36,6 +36,7 @@ import {
   physicsXiSolutionDocKey,
   physicsXiSolutionUrl,
 } from "./physics-xi-solutions";
+import { languageUnitSolutionDocs } from "./language-unit-solutions";
 
 // Static study materials. PDFs live under /pdfs, everything else under /materials
 // (both served from frontend/public, so they need no backend / auth).
@@ -515,6 +516,9 @@ export const DOCS: Doc[] = [
     kind: "html" as Kind,
     classSlug: CLASS_12_NOTES,
   })),
+
+  // ── English & Nepali (Class 11 & 12) · All-Units Solutions ───────────
+  ...languageUnitSolutionDocs(),
 ];
 
 /**

@@ -103,6 +103,15 @@ describe("SparkGate — route mode (section registry)", () => {
       }),
     ).toBeInTheDocument();
   });
+
+  it("shows checking status while session/bridge is still hydrating instead of flashing unavailable", () => {
+    session.user = null;
+    session.isLoading = true;
+    pathname.value = "/pdfs";
+    render(<SparkGate>{CONTENT}</SparkGate>);
+    expect(screen.getByTestId("sparkgate-verifying")).toBeInTheDocument();
+    expect(screen.queryByText(/is unavailable on this plan/i)).toBeNull();
+  });
 });
 
 describe("SparkGate — inline mode (explicit rung)", () => {

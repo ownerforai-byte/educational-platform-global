@@ -7,9 +7,10 @@ import org.junit.Test
 
 class CurriculumRouteMapTest {
     @Test
-    fun `route inventory contains exactly the 28 requested web sections`() {
-        assertEquals(28, CurriculumRouteMap.paths.size)
-        assertEquals(28, CurriculumRouteMap.paths.count { CurriculumRouteMap.resolve(it) != null })
+    fun `route inventory covers the 28 senior sections plus the lower grade hubs`() {
+        val expected = 28 + 5 + LowerGradeSyllabus.trackSlugs.sumOf { LowerGradeSyllabus.subjectSlugs(it).size }
+        assertEquals(expected, CurriculumRouteMap.paths.size)
+        assertEquals(expected, CurriculumRouteMap.paths.count { CurriculumRouteMap.resolve(it) != null })
     }
 
     @Test

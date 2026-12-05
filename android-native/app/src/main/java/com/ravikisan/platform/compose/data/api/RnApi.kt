@@ -256,4 +256,13 @@ interface RnApi {
     ): Response<com.ravikisan.platform.compose.core.contract.JourneyRowsResponse> {
         throw UnsupportedOperationException("Fake must override progress")
     }
+
+    /** `POST /api/auth/app-bridge-token` — short-lived single-use handoff code for external website links. */
+    @POST("api/auth/app-bridge-token")
+    suspend fun createAppBridgeToken(
+        @Body body: com.ravikisan.platform.compose.core.contract.AppBridgeTokenRequest,
+        @Header("Authorization") authorization: String,
+    ): Response<com.ravikisan.platform.compose.core.contract.AppBridgeTokenResponse> {
+        throw UnsupportedOperationException("Fake must override createAppBridgeToken")
+    }
 }

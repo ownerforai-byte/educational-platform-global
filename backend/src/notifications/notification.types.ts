@@ -14,6 +14,7 @@ export type NotificationKind =
   | "login_success"
   | "sparks_refilled"
   | "sparks_low"
+  | "plan_upgrade"
   | "device_limit_warning"
   | "new_device_login"
   // Curriculum & Study
@@ -22,13 +23,18 @@ export type NotificationKind =
   | "study_reminder"
   | "quiz_completed"
   | "new_content"
+  | "feature_notes_streams"
+  | "feature_practice_exams"
+  | "feature_periodic_labs"
   // AI & Veer Tutor
   | "ai_insight_ready"
   | "ai_deep_dive_ready"
+  | "feature_ai_veer"
   // System & Platform Notices
   | "system_notice"
   | "system_maintenance"
-  | "community_activity";
+  | "community_activity"
+  | "feature_community";
 
 export interface NotificationPayload {
   kind: NotificationKind;

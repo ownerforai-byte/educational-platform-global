@@ -249,4 +249,86 @@ export const NOTIFICATION_RULES: Record<NotificationKind, NotificationRule> = {
       actionLabel: "Open",
     }),
   },
+
+  plan_upgrade: {
+    kind: "plan_upgrade",
+    category: "account",
+    cooldownMs: 24 * 60 * 60 * 1000,
+    condition: (ctx) => {
+      const role = typeof ctx.metadata?.role === "string" ? ctx.metadata.role.toLowerCase() : "member";
+      const plan = typeof ctx.metadata?.plan === "string" ? ctx.metadata.plan.toLowerCase() : "member";
+      return role !== "owner" && plan !== "pro";
+    },
+    buildPayload: () => ({
+      title: "Upgrade your plan",
+      body: "Upgrade your plan and improve your access to notes, labs, and Veer AI.",
+      deepLink: "/plans",
+      actionLabel: "View Plans",
+    }),
+  },
+
+  feature_ai_veer: {
+    kind: "feature_ai_veer",
+    category: "ai",
+    cooldownMs: 24 * 60 * 60 * 1000,
+    condition: () => true,
+    buildPayload: () => ({
+      title: "Veer AI is ready",
+      body: "Ask doubts, solve math, and build diagrams with Veer AI.",
+      deepLink: "/ai",
+      actionLabel: "Open Veer AI",
+    }),
+  },
+
+  feature_notes_streams: {
+    kind: "feature_notes_streams",
+    category: "curriculum",
+    cooldownMs: 24 * 60 * 60 * 1000,
+    condition: () => true,
+    buildPayload: () => ({
+      title: "All unit notes & PDFs",
+      body: "Open NEB Class 11–12 notes and direct solution streams.",
+      deepLink: "/resources",
+      actionLabel: "Open Resources",
+    }),
+  },
+
+  feature_practice_exams: {
+    kind: "feature_practice_exams",
+    category: "curriculum",
+    cooldownMs: 24 * 60 * 60 * 1000,
+    condition: () => true,
+    buildPayload: () => ({
+      title: "Practice PYQs & quizzes",
+      body: "Try NEB past papers, CEE sets, and instant mock tests.",
+      deepLink: "/practice",
+      actionLabel: "Practice Now",
+    }),
+  },
+
+  feature_periodic_labs: {
+    kind: "feature_periodic_labs",
+    category: "curriculum",
+    cooldownMs: 24 * 60 * 60 * 1000,
+    condition: () => true,
+    buildPayload: () => ({
+      title: "Periodic Table & Labs",
+      body: "Explore the interactive periodic table, formulas, and labs.",
+      deepLink: "/periodic-table",
+      actionLabel: "Explore",
+    }),
+  },
+
+  feature_community: {
+    kind: "feature_community",
+    category: "system",
+    cooldownMs: 24 * 60 * 60 * 1000,
+    condition: () => true,
+    buildPayload: () => ({
+      title: "Student community",
+      body: "Discuss doubts and study with NEB peers.",
+      deepLink: "/ai/community",
+      actionLabel: "Join Chat",
+    }),
+  },
 };

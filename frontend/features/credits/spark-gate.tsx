@@ -7,6 +7,7 @@ import { useSession } from "@/features/auth/hooks/use-session";
 import { ACCESS_LABELS, hasLevel, type AccessLevel } from "@/lib/core/access-level";
 import { isSectionUnlocked, sectionForPath } from "@/lib/sections";
 import { useSectionTierOverrides } from "@/lib/hooks/use-section-tiers";
+import { VerifyingStatus } from "@/features/auth/components/verifying-status";
 
 /**
  * SparkGate — THE gate. Every access decision on the platform goes through
@@ -53,6 +54,16 @@ export function SparkGate({
   if (!minLevel) {
     const section = sectionForPath(pathname, overrides);
     if (!section || isSectionUnlocked(user, section)) return <>{children}</>;
+    if (isLoading) {
+      return (
+        <div
+          data-testid="sparkgate-verifying"
+          className="flex min-h-[40vh] items-center justify-center"
+        >
+          <VerifyingStatus label="Checking your access" />
+        </div>
+      );
+    }
 
     return (
       <div className="mx-auto max-w-2xl px-4 py-14">

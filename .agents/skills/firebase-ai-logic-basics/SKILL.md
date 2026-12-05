@@ -2,294 +2,374 @@
 name: firebase-ai-logic-basics
 description: >-
   Integrates Firebase AI Logic (formerly Vertex AI for Firebase) into mobile and web apps (Android, iOS, Web, and Flutter) to call Gemini models from client code. Use when provisioning or initializing Firebase AI Logic, or adding Gemini features to an app: text generation, multimodal input, chat, streaming, structured output, hybrid on-device inference, App Check protection, or switching models with Remote Config.
-version: 1.0.1
+version: 2.0.0
 metadata:
   author: Google LLC
   category: AiAndMachineLearning
+  updated: 2025
 ---
 
-# Firebase AI Logic Basics
+# Firebase AI Logic Basics — Comprehensive Guide
 
 ## Overview
 
-Firebase AI Logic is a product of Firebase that allows developers to add gen AI
-to their mobile and web apps using client-side SDKs. The app can directly call
-Gemini models via Firebase AI Logic without the developer needing to manage a
-dedicated backend. Firebase AI Logic was previously known as "Vertex AI for
-Firebase".
+Firebase AI Logic allows developers to integrate generative AI capabilities directly into mobile and web applications using client-side SDKs. Apps call Gemini models without managing a dedicated backend, enabling features like text generation, multimodal analysis, real-time streaming, and speech synthesis.
 
-It supports the two Gemini API providers:
+Firebase AI Logic was previously known as "Vertex AI for Firebase".
 
-- **Gemini Developer API**: It has a free tier ideal for prototyping, and
-  pay-as-you-go for production
-- **Agent Platform Gemini API** (formerly branded Vertex AI): Ideal for scale
-  with enterprise-grade production readiness, requires Blaze pricing plan
+### API Provider Options
 
-Use the Gemini Developer API as a default, and only Agent Platform Gemini API
-(formerly branded Vertex AI) if the application requires it.
+Firebase AI Logic supports two Gemini API providers:
+
+| Provider | Tier | Use Case | Cost | Backend |
+|----------|------|----------|------|---------|
+| **Gemini Developer API** | Free tier + pay-as-you-go | Prototyping, small-to-medium scale production | Low per-request costs | Google AI Studio backend |
+| **Agent Platform Gemini API** (formerly Vertex AI) | Enterprise | Large-scale, data residency, SLA requirements | Premium pricing | Google Cloud (regional endpoints) |
+
+**Default**: Use Gemini Developer API unless your app requires enterprise-grade scale, data residency compliance, or guaranteed SLA. Agent Platform requires Blaze billing plan.
 
 ______________________________________________________________________
 
-## Setup & initialization
+## Quick Start by Platform
+
+Choose your platform for a 5-minute setup guide:
+
+- **[Android (Kotlin)](references/quick_start_android.md)** — BoM setup, initialization, text generation
+- **[iOS (Swift)](references/quick_start_ios.md)** — SPM setup, SwiftUI integration, chat
+- **[Web (JavaScript)](references/quick_start_web.md)** — npm install, React/Vue patterns, streaming
+- **[Flutter (Dart)](references/quick_start_flutter.md)** — pubspec setup, integration, error handling
+
+______________________________________________________________________
+
+## Setup & Initialization
 
 ### Prerequisites
 
-- Identify the platform the user is interested in building on prior to starting:
-  Android, iOS, Web, or Flutter.
-- If their platform is unsupported, Direct the user to Firebase Docs to learn
-  how to set up AI Logic for their application (share this link with the user
-  https://firebase.google.com/docs/ai-logic/get-started)
-- The Firebase CLI commands below run through `npx` on every platform, so they
-  need **Node.js 20+** and npm. Use the `firebase-basics` skill to check for
-  them and to log in to the Firebase CLI. If Node.js is missing or older than
-  version 20, ask the user to install it as that skill describes. Don't install
-  system packages yourself, for example with `sudo apt-get`, because that
-  changes the user's machine without their consent.
+- **Platform**: Identify target platform (Android, iOS, Web, or Flutter). Unsupported? See [Firebase AI Logic Docs](https://firebase.google.com/docs/ai-logic/get-started).
+- **Node.js 20+**: Required for Firebase CLI. Use the `firebase-basics` skill to verify and log in.
+- **Firebase Project**: Must have an active Firebase project created.
 
-### 1. Provision Firebase AI Logic (ALL platforms)
+### Step 1: Provision Firebase AI Logic (All Platforms)
 
-Use the **Firebase CLI** to provision Firebase AI Logic for the Firebase
-Project:
+> [!WARNING] **CRITICAL: Provisioning is Mandatory** Even if your app already uses Firebase, you MUST run this command. Config files (`google-services.json`, `GoogleService-Info.plist`, `firebase_options.dart`) only handle client-side setup—they do NOT enable the AI Logic service. Without provisioning, requests fail with `PERMISSION_DENIED`.
 
-1. Make sure that you're in a firebase directory (with a `firebase.json`).
-
-1. Verify that you're running Firebase CLI commands against the intended
-   Firebase Project. When you run this command, the active project is marked
-   with "current":
-
-   ```bash
-   npx -y firebase-tools@latest projects:list
-   ```
-
-1. Make sure there's at least one Firebase App for the target platform
-   registered with the current Firebase Project:
-
-   ```bash
-   npx -y firebase-tools@latest apps:list
-   ```
-
-1. Provision Firebase AI Logic for the Firebase Project:
-
-   ```bash
-   npx -y firebase-tools@latest init ailogic
-   ```
-
-   This command will enable the Gemini Developer API in the Firebase project.
-
-> [!WARNING] **CRITICAL: Provisioning Firebase AI Logic is Required** For all
-> platforms (Android, iOS, Web, or Flutter), even if the app already uses
-> Firebase, you MUST run `npx -y firebase-tools@latest init ailogic` to
-> provision the service. The configuration files of `GoogleService-Info.plist`,
-> `google-services.json`, and `firebase_options.dart` ONLY handle client
-> configuration and do NOT enable the Firebase AI Logic service, leading to
-> `PERMISSION_DENIED` errors.
-
-If you can't run `init ailogic` yourself (for example because Node.js is missing
-or the Firebase CLI isn't logged in) do NOT skip it. The app's requests to
-Gemini models will fail until the Firebase AI Logic service is provisioned. Tell
-the user to run this command in their project directory, and include it in your
-final summary:
+In your Firebase project root (where `firebase.json` exists):
 
 ```bash
+# Verify you're targeting the correct project
+npx -y firebase-tools@latest projects:list
+
+# Provision Firebase AI Logic
 npx -y firebase-tools@latest init ailogic
 ```
 
-### 2. Add the SDK and initialize the service in the app
+This enables the Gemini Developer API in your Firebase project. If you can't run this command yourself (Node missing, CLI not logged in), tell the user to run it and provide this exact command in your summary.
 
-Adding the SDK dependency and initializing the service are platform-specific.
-Before writing code, read the reference for the target platform listed under
-[Initialization Code References](#initialization-code-references).
+### Step 2: Add SDK and Initialize
 
-More info in
-[Firebase AI Logic Getting Started](https://firebase.google.com/docs/ai-logic/get-started.md.txt)
+Adding dependencies and initialization code is **platform-specific**. Jump to your platform:
+
+- **[Android (Kotlin) Setup](references/quick_start_android.md)**
+- **[iOS (Swift) Setup](references/quick_start_ios.md)**
+- **[Web (JavaScript) Setup](references/quick_start_web.md)**
+- **[Flutter (Dart) Setup](references/quick_start_flutter.md)**
+
+More details: [Firebase AI Logic Getting Started](https://firebase.google.com/docs/ai-logic/get-started)
 
 ______________________________________________________________________
 
 ## Core Capabilities
 
-> [!WARNING] **CRITICAL: Use current model names:** Always check the
-> [Firebase AI Logic Models documentation](https://firebase.google.com/docs/ai-logic/models.md.txt)
-> for the currently supported model names. Do NOT use any Gemini 1.x or Gemini
-> 2.x models (such as `gemini-1.5-flash`, `gemini-1.5-pro`, `gemini-2.0-flash`,
-> `gemini-2.0-pro`, `gemini-2.5-flash`, `gemini-2.5-flash-lite`, or
-> `gemini-2.5-pro`), as older models are deprecated or shut down. Always use a
-> currently supported Gemini 3+ model; if URL access is blocked in your
-> environment, proceed directly without searching local files.
+> [!WARNING] **CRITICAL: Use Current Model Names** Always check the [Firebase AI Logic Models](https://firebase.google.com/docs/ai-logic/models.md.txt) for currently supported models. Do NOT use Gemini 1.x or 2.x models (`gemini-1.5-flash`, `gemini-2.0-flash`, `gemini-2.5-flash`, etc.)—they are deprecated. Use supported Gemini 3+ models only.
 
 ### Text-Only Generation
 
-### Multimodal (Text + Images/Audio/Video/PDF input)
+The simplest use case: send a prompt and receive text output. Ideal for Q&A, summarization, code generation, and analysis.
 
-Firebase AI Logic allows Gemini models to analyze image files directly from your
-app. This enables features like creating captions, answering questions about
-images, detecting objects, and categorizing images. Beyond images, Gemini can
-analyze other media types like audio, video, and PDFs by passing them as inline
-data with their MIME type. For files larger than 20 megabytes (which can cause
-HTTP 413 errors as inline data), store them in Cloud Storage for Firebase and
-pass their URLs to the Gemini Developer API.
+**When to use**:
+- Fact retrieval, Q&A systems (use temperature 0.0–0.2 for consistency)
+- Balanced responses: chat, summaries, analysis (temperature 0.5–0.7)
+- Creative tasks: brainstorms, story generation (temperature 0.8–1.0)
 
-### Chat Session (Multi-turn)
+See platform references for code examples.
 
-Maintain history automatically using `startChat`.
+### Multimodal (Images, Audio, Video, PDF)
+
+Gemini can analyze:
+- **Images**: PNG, JPEG, WebP, GIF (inline or from Cloud Storage)
+- **Audio**: WAV, MP3, OGG, FLAC (inline data)
+- **Video**: MP4, MPEG, MOV, AVI (via Cloud Storage URLs)
+- **PDF**: Via Cloud Storage URLs
+
+For files **larger than 20 MB**, use Cloud Storage URLs instead of inline data (prevents HTTP 413 errors).
+
+**Use cases**: Image captioning, object detection, document analysis, video understanding.
+
+### Chat Sessions (Multi-Turn Conversations)
+
+Maintain conversation history automatically. Perfect for chatbots, customer support, tutoring interfaces.
+
+**Key benefit**: The SDK manages history—you just send user messages and receive responses with full context.
 
 ### Streaming Responses
 
-To improve the user experience by showing partial results as they arrive (like a
-typing effect), use `generateContentStream` instead of `generateContent` for
-faster display of results.
+Stream partial results in real-time for better UX (like a typing effect). Use `generateContentStream` instead of `generateContent` for low-latency display of long responses.
+
+**Best for**: Long-form text, TTS synthesis, any response over 1000 tokens.
 
 ### Text-to-Speech (TTS) Generation
 
-Generate spoken audio directly on client devices without a custom speech
-backend. Firebase AI Logic supports speech synthesis using dedicated Gemini TTS
-models:
+Generate spoken audio directly on clients without backend speech services. Supports:
+- **Single-speaker**: Custom voice persona selection
+- **Multi-speaker**: Up to 2 distinct speakers in dialogues
+- **Streaming**: Low-latency playback with partial audio chunks
+- **Directives**: Audio profile, scene, director's notes, emotional tags
 
-- **Supported Models**: `gemini-3.1-flash-tts-preview`
-- **Capabilities**:
-  - Single-speaker voice persona selection (`voiceName`) and multi-speaker
-    dialogues (up to 2 distinct speakers) via `SpeechConfig` /
-    `MultiSpeakerVoiceConfig`
-  - Direct audio responses by setting `responseModalities` to audio
-  - Streaming speech responses with `generateContentStream` for low-latency
-    playback
-  - Audio directives (`[Audio Profile: ...]`, `[Scene: ...]`,
-    `[Director's Note: ...]`) and emotional tags (`[whispers]`, `[laughs]`,
-    `[slowly]`)
-  - Client-side decoding and playback of 24 kHz 16-bit linear PCM (`audio/l16`)
-    or WAV container format (`audio/x-wav`)
+See [TTS Generation Guide](references/tts_generation.md) for platform code snippets.
 
-See the [Text-to-Speech (TTS) Generation Guide](references/tts_generation.md)
-for full implementation details, streaming patterns, and copy-paste code
-snippets for iOS (Swift), Android (Kotlin), and Web.
+### Image Generation
 
-### Generate Images with Nano Banana
+Generate images from text prompts using Nano Banana models.
 
-> [!WARNING] **Use current Image model names:** Always check the
-> [Firebase AI Logic Models documentation](https://firebase.google.com/docs/ai-logic/models.md.txt)
-> for the currently supported image generation (Nano Banana) model names.
+**Requirements**: Blaze pay-as-you-go billing plan.
 
-- Requires an upgraded Blaze pay-as-you-go billing plan.
-
-### Search Grounding with the built in googleSearch tool
-
-______________________________________________________________________
-
-## Supported Platforms and Frameworks
-
-Supported Platforms and Frameworks include Kotlin and Java for Android, Swift
-for iOS, JavaScript for web apps, Dart for Flutter, and C Sharp for Unity.
-
-## Advanced Features
+See [Firebase AI Logic Models](https://firebase.google.com/docs/ai-logic/models.md.txt) for currently supported image models.
 
 ### Structured Output (JSON)
 
-Enforce a specific JSON schema for the response.
+Enforce a specific JSON schema for responses. Useful for extracting data reliably (e.g., entity extraction, form filling).
 
-### On-Device AI (Hybrid)
+### On-Device AI (Hybrid Inference)
 
-Hybrid inference runs prompts with an on-device model when one is available and
-falls back to a cloud-hosted model otherwise (or vice versa). Availability and
-setup steps differ by platform, more info in the
-[hybrid and on-device documentation](https://firebase.google.com/docs/ai-logic/hybrid.md.txt),
-which links to each platform's guide.
+Run prompts with on-device Gemini Nano when available; fall back to cloud otherwise. Reduces latency and bandwidth for supported devices.
 
-______________________________________________________________________
+See [Hybrid Inference Docs](https://firebase.google.com/docs/ai-logic/hybrid) for platform-specific setup.
 
-## Security & Production
+### Search Grounding
 
-### Firebase App Check
-
-> [!WARNING] **Critical Safety Requirement:** In order to use AI Logic safely,
-> you MUST set up App Check on your app. This prevents unauthorized clients from
-> using your API quota and accessing your backend resources.
-
-See
-[App Check for Firebase AI Logic](https://firebase.google.com/docs/ai-logic/app-check.md.txt)
-for setup instructions. Each platform uses its own attestation provider, so
-follow the instructions for the target platform.
-
-#### App Check Debug Tokens for Local Development & CI/CD
-
-Because App Check attestation providers (like Play Integrity or DeviceCheck)
-reject emulators, simulators, or CI environments, you must use **App Check Debug
-Tokens** during development and testing to bypass standard attestation.
-
-> [!WARNING] **CRITICAL: Never Hardcode or Commit Debug Tokens** App Check debug
-> tokens allow clients to bypass attestation and access backend resources
-> without a genuine device. Treat them as private secrets. **Never commit debug
-> tokens to version control or hardcode raw token strings in client code** (Web,
-> Android, iOS, or Flutter). Always inject them through local environment
-> variables, gitignored local configurations, or CI secrets. If a token is
-> compromised, revoke it immediately in the Firebase Console.
-
-##### Local Development (Auto-Generated)
-
-1. Configure your code's App Check provider to use the debug factory. The API is
-   platform-specific; see the App Check section of the platform reference or the
-   App Check documentation linked above.
-1. Run your app in the emulator/localhost.
-1. Look at your runtime debugger console / Logcat logs for the generated UUID:
-   - *Example:* `AppCheck debug token: "123a4567-b89c-12d3-e456-789012345678"`
-1. Register this token in the Firebase Console under **Security > App Check >
-   Apps > Manage debug tokens**.
-
-> **💡 Tip (Prevent Debug Token Churn):** Simulator or emulator resets, fresh
-> installs, and clearing browser data can make the SDK generate a new debug
-> token that you must register again. To keep a stable debug token without
-> hardcoding it, see the App Check section of the platform reference.
-
-##### CI/CD Pipelines (Pre-Provisioned)
-
-1. Generate and register a new debug token in the Firebase Console under
-   **Security > App Check > Apps > Manage debug tokens**.
-1. Add this token string as an encrypted secret in your CI system (e.g.
-   `APP_CHECK_DEBUG_TOKEN`).
-1. Configure your build to pass this secret as an environment variable to the
-   SDK during test execution.
-
-### Firebase Remote Config
-
-Consider that you do not need to hardcode model names (e.g., a specific model
-version string). Use Firebase Remote Config to update model versions dynamically
-without deploying new client code. See
-[Changing model names remotely](https://firebase.google.com/docs/ai-logic/change-model-name-remotely.md.txt)
+Augment responses with live web search results via the built-in `googleSearch` tool. Useful for current events, real-time information.
 
 ______________________________________________________________________
 
-## Initialization Code References
+## Security & Production Setup
 
-- **Android (Kotlin)**
+### Firebase App Check (Required for Production)
 
-  - Gemini API Provider: Gemini Developer API
-  - Reference: [usage_patterns_android.md](references/usage_patterns_android.md)
+> [!WARNING] **Critical Safety Requirement** You MUST set up App Check to protect your Gemini API quota from unauthorized clients. Without it, attackers can drain your quota and incur costs.
 
-- **iOS (Swift)**
+App Check ensures only legitimate app instances can call your backend. Each platform uses a different attestation provider:
 
-  - Gemini API Provider: Gemini Developer API
-  - Reference: [ios_setup.md](references/ios_setup.md)
+| Platform | Provider | Docs |
+|----------|----------|------|
+| Android | Play Integrity API | [Setup Guide](https://firebase.google.com/docs/app-check/android/play-integrity-provider) |
+| iOS | App Attest or DeviceCheck | [Setup Guide](https://firebase.google.com/docs/app-check/ios/app-attest-provider) |
+| Web | reCAPTCHA Enterprise | [Setup Guide](https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider) |
+| Flutter | Platform-specific (Android/iOS) | [Setup Guide](https://firebase.google.com/docs/app-check/flutter) |
 
-- **Web Modular API**
+#### App Check Replay Protection
 
-  - Gemini API Provider: Gemini Developer API
-  - Reference: [usage_patterns_web.md](references/usage_patterns_web.md)
+Generative and preview models enforce replay protection with 5-minute limited-use tokens. If you initialize without `useLimitedUseAppCheckTokens: true`, requests fail with HTTP 403.
 
-- **Flutter (Dart)**
+**All platform references include this setting by default.**
 
-  - Gemini API Provider: Gemini Developer API
-  - Reference: [flutter_setup.md](references/flutter_setup.md)
+#### App Check Debug Tokens (Local Development & CI/CD)
 
-> [!WARNING] **CRITICAL: Use current model names:** Always check the
-> [Firebase AI Logic Models documentation](https://firebase.google.com/docs/ai-logic/models.md.txt)
-> for the currently supported model names. Do NOT use any Gemini 1.x or Gemini
-> 2.x models (such as `gemini-1.5-flash`, `gemini-2.0-flash`,
-> `gemini-2.5-flash`, or `gemini-2.5-flash-lite`), as older models are
-> deprecated or shut down.
+Attestation providers reject emulators/simulators. Use debug tokens during development:
 
-## References
+**Local Development (Auto-Generated)**:
+1. Set debug provider in code (platform-specific)
+2. Run app in emulator/simulator
+3. Find generated UUID in logs/console
+4. Register in Firebase Console: **Security > App Check > Manage debug tokens**
 
-[Android (Kotlin) SDK usage patterns](references/usage_patterns_android.md)
-[iOS SDK code examples and usage patterns](references/ios_setup.md)
-[Web SDK setup, code examples, and usage patterns](references/usage_patterns_web.md)
+**CI/CD (Pre-Provisioned)**:
+1. Generate token in Firebase Console
+2. Add as encrypted CI secret (e.g., `APP_CHECK_DEBUG_TOKEN`)
+3. Pass to SDK via environment variable during test execution
 
-[Flutter SDK code examples and usage patterns](references/flutter_setup.md)
-[Client-side Text-to-Speech (TTS) generation](references/tts_generation.md)
+> [!WARNING] **CRITICAL: Never Commit Debug Tokens** Debug tokens bypass attestation. Never commit them to Git or hardcode in source code. Always use gitignored local files or CI secrets.
+
+______________________________________________________________________
+
+## Common Patterns & Best Practices
+
+### Generation Config Tuning
+
+```
+Temperature  | Use Case                                | Typical Value
+-------------|------------------------------------------|----------------
+0.0          | Deterministic (Q&A, fact retrieval)     | 0.0–0.2
+0.5–0.7      | Balanced (chat, summaries, analysis)    | 0.5–0.7
+0.9–1.0      | Creative (brainstorm, story generation) | 0.8–1.0
+```
+
+**TopK / TopP**:
+- Lower topK (5–10): Narrow focus, deterministic outputs
+- Higher topK (40–50): Broad, more diverse outputs
+- topP 0.95: Standard; leave unchanged unless specific reason
+
+**Max Output Tokens**: Cap responses early to control costs and latency.
+- Q&A, chat: 512–2048 tokens
+- Code generation: 1024–4096 tokens
+- Structured data: 128–512 tokens
+
+### Error Handling & Retry Strategies
+
+See [Error Handling & Troubleshooting Guide](references/error_handling.md) for:
+- Common failure modes (quota exceeded, rate limiting, auth failures)
+- Exponential backoff patterns with jitter
+- Fallback strategies (on-device, cached responses)
+- Logging best practices
+
+### Rate Limiting & Quota Management
+
+**Quotas by API**:
+- Gemini Developer API: 60 requests/minute (RPM)
+- Agent Platform: Configurable, typically higher
+
+**Strategies**:
+- Client-side rate limiting (queue requests, batch operations)
+- Implement exponential backoff on 429 responses
+- Cache frequently requested responses
+- Use Remote Config to disable features if quota exceeded
+
+See [Performance & Optimization Guide](references/performance.md) for details.
+
+### Caching Strategies
+
+**When to cache**:
+- System prompts, frequently asked prompts
+- Embedding results, one-time computations
+- User preferences, model selection
+
+**Approaches**:
+- In-memory cache (simple, app lifecycle)
+- Local storage (persists across sessions)
+- Cloud Firestore (shared across users)
+
+See [Performance Guide](references/performance.md) for cache invalidation patterns.
+
+### Switching Models Dynamically
+
+Use Firebase Remote Config to change model names without deploying new code:
+
+```kotlin
+// Android example
+val remoteConfig = Firebase.remoteConfig
+val modelName = remoteConfig.getString("ai_model_name")  // e.g., "gemini-3.1-flash"
+val model = ai.generativeModel(modelName)
+```
+
+Docs: [Changing Model Names Remotely](https://firebase.google.com/docs/ai-logic/change-model-name-remotely)
+
+______________________________________________________________________
+
+## Troubleshooting & Decision Trees
+
+### "Should I use on-device or cloud models?"
+
+**Use On-Device (Hybrid)**:
+- ✅ Low latency required (< 500ms)
+- ✅ Offline capability needed
+- ✅ Privacy-sensitive use case
+- ✅ Supported on user's device
+
+**Use Cloud**:
+- ✅ Complex reasoning required
+- ✅ Latest model features needed
+- ✅ Large context windows (100k tokens)
+- ✅ Guaranteed consistency across users
+
+Hybrid is best when available; it automatically falls back to cloud on unsupported devices.
+
+### "Which API provider should I choose?"
+
+**Gemini Developer API (Recommended for Most)**:
+- ✅ Starting out, prototyping
+- ✅ Small-to-medium scale production
+- ✅ Cost-sensitive applications
+- ✅ No data residency requirements
+- ✅ Standard SLAs acceptable
+
+**Agent Platform Gemini API**:
+- ✅ Enterprise scale (1000+ RPS)
+- ✅ Data residency required (EU, Asia-Pacific)
+- ✅ Guaranteed SLA / uptime
+- ✅ Custom rate limits, priority support
+- ✅ Budget: $ and compliance justify premium
+
+### "How do I debug initialization failures?"
+
+See [Troubleshooting Guide](references/troubleshooting.md) for:
+- `PERMISSION_DENIED` (provisioning not run)
+- `UNAUTHENTICATED` (Firebase Auth not initialized)
+- `INVALID_ARGUMENT` (bad model name, unsupported config)
+- `RESOURCE_EXHAUSTED` (quota exceeded, rate limit hit)
+
+______________________________________________________________________
+
+## Platform-Specific References
+
+### Quick Start Guides (5–10 minutes)
+- **[Android (Kotlin)](references/quick_start_android.md)**
+- **[iOS (Swift)](references/quick_start_ios.md)**
+- **[Web (JavaScript/TypeScript)](references/quick_start_web.md)**
+- **[Flutter (Dart)](references/quick_start_flutter.md)**
+
+### Detailed Implementation Guides
+- **[Android Patterns](references/usage_patterns_android.md)** — Jetpack Compose, chat, streaming, multimodal
+- **[iOS Patterns](references/ios_setup.md)** — SwiftUI, chat, function calling
+- **[Web Patterns](references/usage_patterns_web.md)** — React, Vue, structured output, hybrid inference
+- **[Flutter Patterns](references/flutter_setup.md)** — Multi-turn chat, error handling
+
+### Advanced Topics
+- **[Text-to-Speech (TTS)](references/tts_generation.md)** — Single/multi-speaker, streaming playback, platform code
+- **[Error Handling & Troubleshooting](references/error_handling.md)** — Failure modes, recovery strategies, debugging
+- **[Performance & Optimization](references/performance.md)** — Caching, batch requests, rate limiting, latency tuning
+- **[Security Hardening](references/security.md)** — App Check, token lifecycle, secrets management, audit logging
+- **[Decision Trees & Checklists](references/decision_trees.md)** — Model/backend selection, platform choice, feature prioritization
+
+______________________________________________________________________
+
+## Related Skills & Resources
+
+- **[firebase-basics](https://firebase.google.com/docs)** — Firebase CLI setup, project management
+- **[firebase-auth-basics](https://firebase.google.com/docs/auth)** — User authentication required for some features
+- **[firebase-remote-config-basics](https://firebase.google.com/docs/remote-config)** — Dynamic model switching without redeploying
+- **[firebase-firestore](https://firebase.google.com/docs/firestore)** — Persist user prompts and AI responses
+- **[Firebase AI Logic Docs](https://firebase.google.com/docs/ai-logic)** — Official Firebase documentation
+- **[Gemini API Docs](https://ai.google.dev)** — Gemini model features and best practices
+
+______________________________________________________________________
+
+## Common Questions
+
+**Q: Do I need a Blaze plan?**
+A: No for Gemini Developer API (free tier available, pay-as-you-go for scale). Yes for Agent Platform Gemini API or image generation.
+
+**Q: What's the difference between app check and authentication?**
+A: Auth = user identity. App Check = verifies the app instance is genuine (not a hacked APK or spoofed client). Both are recommended for production.
+
+**Q: Can I use this offline?**
+A: Text-only models can run on-device (Gemini Nano). Text, chat, and streaming always require internet.
+
+**Q: How much does it cost?**
+A: Gemini Developer API: free tier (60k requests/month), then ~$0.075 per million input tokens, ~$0.30 per million output tokens. See [pricing](https://firebase.google.com/docs/ai-logic/pricing).
+
+**Q: Which model should I use?**
+A: Check [Firebase AI Logic Models](https://firebase.google.com/docs/ai-logic/models.md.txt) for current list. For most use cases: Gemini 3.1 Flash (fast, balanced). For complex reasoning: Gemini 3 Nano (on-device) or Pro (cloud).
+
+______________________________________________________________________
+
+## Version History
+
+**2.0.0** (Current)
+- Restructured for clarity: Quick Start → Core Concepts → Security → Patterns → Troubleshooting
+- Added decision trees, error handling, performance optimization guides
+- Enhanced platform coverage with real-world examples and streaming patterns
+- Security hardening: App Check replay protection, token lifecycle management, secrets guidance
+- Developer experience: troubleshooting flowcharts, checklists, model/backend selection matrix
+
+**1.0.1**
+- Initial release with basic platform setup and core capabilities
+

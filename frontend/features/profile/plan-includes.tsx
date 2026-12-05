@@ -55,7 +55,7 @@ export function PlanIncludes({ editable = false }: { editable?: boolean }) {
   return (
     <section className="space-y-3">
       <header>
-        <h2 className="text-lg font-semibold tracking-tight">What each plan includes</h2>
+        <h2 className="text-xl font-semibold tracking-tight text-card-foreground">What each plan includes</h2>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
           {editable
             ? "Each section is listed once. Click a plan to open the section there. The marks update on that click."
@@ -63,11 +63,11 @@ export function PlanIncludes({ editable = false }: { editable?: boolean }) {
         </p>
       </header>
       {error ? (
-        <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-600">
+        <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-600">
           {error}
         </p>
       ) : null}
-      <div className="overflow-x-auto rounded-lg border border-border">
+      <div className="overflow-x-auto rounded-2xl border border-border/70 shadow-elev-1">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
             <tr className="border-b border-border bg-muted/40 text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
@@ -88,7 +88,7 @@ export function PlanIncludes({ editable = false }: { editable?: boolean }) {
           </thead>
           <tbody>
             {sections.map((section) => (
-              <tr key={section.id} className="border-b border-border last:border-0">
+              <tr key={section.id} className="border-b border-border transition-colors last:border-0 hover:bg-muted/30">
                 <td className="px-4 py-2.5">
                   <span className="block font-medium">{section.title}</span>
                   <span className="block text-xs text-muted-foreground">Opens at {ACCESS_LABELS[section.minTier]}</span>
@@ -111,7 +111,7 @@ export function PlanIncludes({ editable = false }: { editable?: boolean }) {
                           disabled={busyId === section.id}
                           onClick={() => void choose(section.id, plan)}
                           className={cn(
-                            "inline-flex h-7 w-7 items-center justify-center rounded-md border transition-colors",
+                            "inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ring-offset-background",
                             isMinimum
                               ? "border-foreground bg-foreground text-background"
                               : on

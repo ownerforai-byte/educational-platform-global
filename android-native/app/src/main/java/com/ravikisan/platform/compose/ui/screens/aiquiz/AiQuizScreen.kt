@@ -39,6 +39,7 @@ import com.ravikisan.platform.compose.core.contract.SaveQuizHistoryRequestDto
 import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
+import com.ravikisan.platform.compose.ui.components.reader.MathText
 import com.ravikisan.platform.compose.ui.screens.ai.AiClusterNav
 import com.ravikisan.platform.compose.ui.screens.ai.AiDraftHandoff
 import com.ravikisan.platform.compose.ui.screens.ai.AiErrorState
@@ -456,7 +457,11 @@ fun AiQuizScreen(
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Text(question.prompt, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+        MathText(
+            text = question.prompt,
+            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
+            color = MaterialTheme.colorScheme.onSurface,
+        )
 
         if (isChoiceFormat(state.format)) {
             val chosen = state.selectedIndices[index]
@@ -499,7 +504,12 @@ fun AiQuizScreen(
                                     )
                                     .padding(horizontal = 8.dp, vertical = 5.dp),
                             )
-                            Text(option, style = MaterialTheme.typography.bodyMedium)
+                            MathText(
+                                text = option,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(1f),
+                            )
                         }
                         if (revealed) {
                             val analysis = when ('A' + optionIndex) {
@@ -509,8 +519,8 @@ fun AiQuizScreen(
                                 'D' -> question.optionAnalysis?.D
                                 else -> null
                             }
-                            Text(
-                                analysis ?: question.explanation,
+                            MathText(
+                                text = analysis ?: question.explanation,
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -529,7 +539,11 @@ fun AiQuizScreen(
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold,
                         )
-                        Text(question.explanation, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        MathText(
+                            text = question.explanation,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 }
             }
@@ -601,7 +615,11 @@ fun AiQuizScreen(
             }
             state.evaluation?.let { evaluation ->
                 Text("AI Submission Report", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                Text(evaluation.summary, style = MaterialTheme.typography.bodySmall)
+                MathText(
+                    text = evaluation.summary,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
                 evaluation.results.forEachIndexed { i, result ->
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -610,12 +628,24 @@ fun AiQuizScreen(
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.Bold,
                             )
-                            Text(result.feedback, style = MaterialTheme.typography.bodySmall)
+                            MathText(
+                                text = result.feedback,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
                             if (result.modelAnswer.isNotEmpty()) {
-                                Text("Model answer: ${result.modelAnswer}", style = MaterialTheme.typography.labelSmall)
+                                MathText(
+                                    text = "Model answer: ${result.modelAnswer}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                )
                             }
                             result.improvements.forEach {
-                                Text("• $it", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                MathText(
+                                    text = "• $it",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
                             }
                         }
                     }

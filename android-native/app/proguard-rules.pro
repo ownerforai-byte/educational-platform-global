@@ -57,3 +57,9 @@
 
 # ── Firebase (consumer rules ship with the SDKs; silence harmless warnings)
 -dontwarn com.google.firebase.**
+
+# ── JLaTeXMath Android (uses reflection for PredefMacros & XML font tables) ──
+-keep class ru.noties.jlatexmath.** { *; }
+-keep class org.scilab.forge.jlatexmath.** { *; }
+-dontwarn ru.noties.jlatexmath.**
+-dontwarn org.scilab.forge.jlatexmath.**

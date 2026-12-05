@@ -1222,7 +1222,7 @@ code, kbd, samp, pre {
   /*
    * Signed-in AI replies — report / briefing document (not a chat dump).
    * Smaller type, invitation-like spacing, clear section hierarchy.
-   * VisitorHomeChat does NOT use this class.
+   * The visitor guide widget does NOT use this class.
    */
   .prose.chat-reading {
     min-width: 0;

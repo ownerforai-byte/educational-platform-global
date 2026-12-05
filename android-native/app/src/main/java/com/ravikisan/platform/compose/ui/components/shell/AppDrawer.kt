@@ -114,6 +114,11 @@ private val DRAWER_GROUPS: List<DrawerGroup> = listOf(
         items = listOf(
             DrawerNavItem("Class 11 Notes", "/class-11-notes", Icons.Filled.MenuBook),
             DrawerNavItem("Class 12 Notes", "/class-12-notes", Icons.Filled.School),
+            DrawerNavItem("Class 6 Notes", "/class-6-notes", Icons.Filled.MenuBook),
+            DrawerNavItem("Class 7 Notes", "/class-7-notes", Icons.Filled.MenuBook),
+            DrawerNavItem("Class 8 Notes", "/class-8-notes", Icons.Filled.MenuBook),
+            DrawerNavItem("Class 9 Notes", "/class-9-notes", Icons.Filled.MenuBook),
+            DrawerNavItem("Class 10 Notes", "/class-10-notes", Icons.Filled.MenuBook),
             DrawerNavItem("Official Syllabus", "/syllabus", Icons.Filled.LibraryBooks),
             DrawerNavItem("Notes Archive", "/notes", Icons.Filled.MenuBook),
             DrawerNavItem("Past Year Questions (PYQs)", "/pyqs", Icons.Filled.HistoryEdu),

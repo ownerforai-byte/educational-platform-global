@@ -49,6 +49,7 @@ import {
   PHYSICS_XI_SOLUTION_UNITS,
   physicsXiSolutionDocKey,
 } from "@/lib/physics-xi-solutions";
+import { LANGUAGE_UNIT_SOLUTIONS } from "@/lib/streams/language-unit-solutions";
 
 export const CLASS_11 = "class-11-notes";
 export const CLASS_12 = "class-12-notes";
@@ -136,9 +137,17 @@ const DOC_LOCATIONS: Record<string, readonly string[]> = {
   // English XII authored unit deep-dives — one per theme unit, filed under the
   // class-12 language-development unit (all 20 theme units share that unit id,
   // so each chapter's Resources tab lists every unit deep-dive with its own
-  // unit named in the title). Docs carry classSlug "class-12-notes".
+  // unit named in the title).
   ...Object.fromEntries(
-    DOCS.filter((doc) => doc.classSlug === CLASS_12).map((doc) => [doc.key, ["language-development"] as readonly string[]]),
+    DOCS.filter((doc) => doc.key.startsWith("english-xii-")).map((doc) => [
+      doc.key,
+      ["language-development"] as readonly string[],
+    ]),
+  ),
+  // English & Nepali (Class 11 & 12) all-units solution documents — mapped to
+  // their exact syllabus unitId so every language chapter has its own live stream.
+  ...Object.fromEntries(
+    LANGUAGE_UNIT_SOLUTIONS.map((item) => [item.key, [item.unitId] as readonly string[]]),
   ),
 };
 
@@ -265,18 +274,22 @@ function streamPool(): PoolEntry[] {
   if (isStreamSourceEnabled("platform")) {
     for (const doc of DOCS) {
       if (doc.kind !== "pdf" && doc.kind !== "html") continue;
-      entries.push({
-        id: doc.key,
-        title: doc.title,
-        src: frameSrcFor(doc.href),
-        sourceLabel: "Platform document",
-        scope: "chapter",
-        source: "platform",
-        // Docs may declare their class track; the historical default is class 11.
-        classSlug: doc.classSlug ?? CLASS_11,
-        subject: doc.subject,
-        unitId: DOC_LOCATIONS[doc.key]?.[0] ?? null,
-      });
+      const units = DOC_LOCATIONS[doc.key] ?? [];
+      const targetUnitIds = units.length > 0 ? units : [null];
+      for (const unitId of targetUnitIds) {
+        entries.push({
+          id: unitId && units.length > 1 ? `${doc.key}:${unitId}` : doc.key,
+          title: doc.title,
+          src: frameSrcFor(doc.href),
+          sourceLabel: "Platform document",
+          scope: "chapter",
+          source: "platform",
+          // Docs may declare their class track; the historical default is class 11.
+          classSlug: doc.classSlug ?? CLASS_11,
+          subject: doc.subject,
+          unitId,
+        });
+      }
     }
   }
 

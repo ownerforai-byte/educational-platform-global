@@ -147,49 +147,97 @@ describe("public entry routing", () => {
   });
 });
 
-describe("visitor platform chat", () => {
-  it("introduces Veer AI without volunteering the creator's name", () => {
+describe("visitor guide widget", () => {
+  function openGuide() {
     render(<HomePublic />);
-    const chat = within(screen.getByRole("region", { name: "Chat with AI" }));
-    expect(chat.queryByText(/Ravikisan/)).toBeNull();
-    expect(chat.getByText(/Quick answers/)).toBeInTheDocument();
-    expect(chat.getByPlaceholderText("Ask me anything")).toHaveAttribute("maxLength", "500");
-    expect(chat.getByRole("button", { name: "Send" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Open Veer AI guide" }));
+    return within(screen.getByRole("dialog", { name: "Veer AI public guide" }));
+  }
+
+  it("introduces Veer AI without volunteering the creator's name", () => {
+    const guide = openGuide();
+    expect(guide.queryByText(/Ravikisan/)).toBeNull();
+    expect(
+      guide.getByText(/Hi — I'm Veer AI\. Ask me anything — I'll keep it short and simple\./),
+    ).toBeInTheDocument();
+    expect(guide.getByText("Free public guide · quick answers")).toBeInTheDocument();
+    expect(guide.getByPlaceholderText("Ask me anything")).toHaveAttribute("maxLength", "500");
+    expect(guide.getByRole("button", { name: "Send" })).toBeDisabled();
+  });
+
+  it("offers suggestion chips that send directly", async () => {
+    const reply = "Notes, PYQs, virtual labs, and concept maps — much of it open before you sign in.";
+    postGuide.mockResolvedValue({ reply });
+    const guide = openGuide();
+    fireEvent.click(guide.getByRole("button", { name: "Explain Newton's second law simply" }));
+    expect(postGuide).toHaveBeenCalledWith("Explain Newton's second law simply");
+    expect(await guide.findByText(reply)).toBeInTheDocument();
   });
 
   it("names the creator only when the visitor asks who created the platform", async () => {
     const reply = "Ravikisan created this platform. They built it in around three months while continuing their studies.";
     postGuide.mockResolvedValue({ reply });
-    render(<HomePublic />);
-    const chat = within(screen.getByRole("region", { name: "Chat with AI" }));
-    fireEvent.change(chat.getByRole("textbox"), { target: { value: "Who created this platform?" } });
-    fireEvent.click(chat.getByRole("button", { name: "Send" }));
+    const guide = openGuide();
+    fireEvent.change(guide.getByRole("textbox"), { target: { value: "Who created this platform?" } });
+    fireEvent.click(guide.getByRole("button", { name: "Send" }));
     expect(postGuide).toHaveBeenCalledWith("Who created this platform?");
-    expect(await chat.findByText(reply)).toBeInTheDocument();
+    expect(await guide.findByText(reply)).toBeInTheDocument();
+    expect(guide.queryByText(/Ravikisan/)).toBeInTheDocument();
   });
 
   it("answers an unrelated question briefly instead of redirecting", async () => {
     const reply = "Gravity is the pull between masses; on Earth it accelerates falling objects at about 9.8 m/s².";
     postGuide.mockResolvedValue({ reply });
-    render(<HomePublic />);
-    const chat = within(screen.getByRole("region", { name: "Chat with AI" }));
-    fireEvent.change(chat.getByRole("textbox"), { target: { value: "Explain gravity" } });
-    fireEvent.click(chat.getByRole("button", { name: "Send" }));
-    expect(await chat.findByText(reply)).toBeInTheDocument();
+    const guide = openGuide();
+    fireEvent.change(guide.getByRole("textbox"), { target: { value: "Explain gravity" } });
+    fireEvent.click(guide.getByRole("button", { name: "Send" }));
+    expect(await guide.findByText(reply)).toBeInTheDocument();
   });
 
   it("allows another attempt after a request fails", async () => {
     postGuide.mockRejectedValueOnce(new Error("Guide unavailable"));
-    render(<HomePublic />);
-    const chat = within(screen.getByRole("region", { name: "Chat with AI" }));
-    fireEvent.change(chat.getByRole("textbox"), { target: { value: "Where are the notes?" } });
-    fireEvent.click(chat.getByRole("button", { name: "Send" }));
-    expect(await chat.findByText("Guide unavailable")).toBeInTheDocument();
-    await waitFor(() => expect(chat.getByRole("textbox")).not.toBeDisabled());
+    const guide = openGuide();
+    fireEvent.change(guide.getByRole("textbox"), { target: { value: "Where are the notes?" } });
+    fireEvent.click(guide.getByRole("button", { name: "Send" }));
+    expect(await guide.findByText("Guide unavailable")).toBeInTheDocument();
+    await waitFor(() => expect(guide.getByRole("textbox")).not.toBeDisabled());
     postGuide.mockResolvedValueOnce({ reply: "Use the platform's notes section." });
-    fireEvent.change(chat.getByRole("textbox"), { target: { value: "Where are the notes?" } });
-    fireEvent.click(chat.getByRole("button", { name: "Send" }));
-    expect(await chat.findByText("Use the platform's notes section.")).toBeInTheDocument();
-    expect(chat.queryByText("Guide unavailable")).toBeNull();
+    fireEvent.change(guide.getByRole("textbox"), { target: { value: "Where are the notes?" } });
+    fireEvent.click(guide.getByRole("button", { name: "Send" }));
+    expect(await guide.findByText("Use the platform's notes section.")).toBeInTheDocument();
+    expect(guide.queryByText("Guide unavailable")).toBeNull();
+  });
+
+  it("returns to suggestions and can start fresh after an exchange", async () => {
+    postGuide.mockResolvedValue({ reply: "Short answer: force equals mass times acceleration." });
+    const guide = openGuide();
+    fireEvent.click(guide.getByRole("button", { name: "Explain Newton's second law simply" }));
+    await guide.findByText("Short answer: force equals mass times acceleration.");
+
+    fireEvent.click(guide.getByRole("button", { name: "Suggestions" }));
+    expect(guide.getByRole("button", { name: "What can I study here?" })).toBeInTheDocument();
+    fireEvent.click(guide.getByRole("button", { name: "Resume chat" }));
+    expect(guide.getByText("Short answer: force equals mass times acceleration.")).toBeInTheDocument();
+
+    fireEvent.click(guide.getByRole("button", { name: "Start a fresh conversation" }));
+    expect(guide.queryByText("Short answer: force equals mass times acceleration.")).toBeNull();
+    expect(
+      guide.getByText(/Hi — I'm Veer AI\. Ask me anything — I'll keep it short and simple\./),
+    ).toBeInTheDocument();
+  });
+
+  it("toggles with the trigger button and closes on Escape", () => {
+    render(<HomePublic />);
+    const trigger = screen.getByRole("button", { name: "Open Veer AI guide" });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("dialog", { name: "Veer AI public guide" })).toBeNull();
+
+    fireEvent.click(trigger);
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("dialog", { name: "Veer AI public guide" })).toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog", { name: "Veer AI public guide" })).toBeNull();
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
 });

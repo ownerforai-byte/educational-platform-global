@@ -6,7 +6,7 @@ import { useParams } from 'next/navigation';
 import { ChevronRight, Layers } from 'lucide-react';
 
 export default function SubjectPage() {
-  const params = useParams();
+  const params = useParams<Record<string, string>>();
   const classNum = params['class-num'];
   const subjectSlug = params.subject;
 

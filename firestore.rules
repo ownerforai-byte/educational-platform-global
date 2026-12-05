@@ -1,0 +1,174 @@
+/**
+ * Firestore Security Rules — Multi-user Educational Platform
+ * 
+ * Architecture:
+ * - users/{uid}/profile - User profile documents
+ * - users/{uid}/conversations/{conversationId} - AI chat conversations
+ * - users/{uid}/conversations/{conversationId}/messages/{messageId} - Chat messages
+ * - fcm_tokens/{uid} - Firebase Cloud Messaging tokens
+ * 
+ * Rules enforce:
+ * 1. User data isolation (read/write only own documents)
+ * 2. Profile ownership (cannot modify other users' profiles)
+ * 3. Conversation ownership (cannot read other users' conversations)
+ * 4. Message integrity (messages in owned conversations only)
+ * 5. FCM token isolation (read/write only own tokens)
+ */
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ===== HELPER FUNCTIONS =====
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(uid) {
+      return request.auth.uid == uid;
+    }
+    
+    function userExists(uid) {
+      return exists(/databases/$(database)/documents/users/$(uid));
+    }
+    
+    // ===== USER PROFILES =====
+    
+    match /users/{uid}/profile {
+      // Read: Only the owner can read their profile
+      allow read: if isAuthenticated() && isOwner(uid);
+      
+      // Write: Only the owner can update their profile
+      allow write: if isAuthenticated() && isOwner(uid) && 
+                      request.resource.data.keys().hasOnly([
+                        'fullName', 'email', 'photoUrl', 'bio', 
+                        'location', 'website', 'createdAt', 'updatedAt',
+                        'visibility', 'tier', 'role'
+                      ]);
+      
+      // Delete: Prevent deletion (profile should persist)
+      allow delete: if false;
+    }
+    
+    // ===== AI CONVERSATIONS =====
+    
+    match /users/{uid}/conversations/{conversationId} {
+      // Read: Only the owner can read their conversations
+      allow read: if isAuthenticated() && isOwner(uid);
+      
+      // Create: Only the owner can create conversations
+      allow create: if isAuthenticated() && isOwner(uid) && 
+                       request.resource.data.keys().hasOnly([
+                         'title', 'createdAt', 'updatedAt', 'aiModel', 
+                         'archived', 'messageCount', 'lastMessage'
+                       ]) &&
+                       request.resource.data.createdAt == request.time &&
+                       request.resource.data.updatedAt == request.time &&
+                       request.resource.data.messageCount == 0;
+      
+      // Update: Only the owner can update metadata
+      allow update: if isAuthenticated() && isOwner(uid) && 
+                       request.resource.data.keys().hasOnly([
+                         'title', 'updatedAt', 'archived', 'messageCount', 'lastMessage'
+                       ]);
+      
+      // Delete: Only the owner can delete
+      allow delete: if isAuthenticated() && isOwner(uid);
+      
+      // ===== CONVERSATION MESSAGES =====
+      
+      match /messages/{messageId} {
+        // Read: Only owner of parent conversation can read messages
+        allow read: if isAuthenticated() && isOwner(uid);
+        
+        // Create: Only owner can add messages
+        allow create: if isAuthenticated() && isOwner(uid) && 
+                         request.resource.data.keys().hasOnly([
+                           'messageId', 'role', 'content', 'createdAt', 
+                           'status', 'model', 'tokens', 'error'
+                         ]) &&
+                         request.resource.data.createdAt == request.time &&
+                         request.resource.data.role in ['user', 'assistant', 'system'] &&
+                         request.resource.data.status in ['pending', 'completed', 'failed'];
+        
+        // Update: Allow status updates (pending → completed/failed)
+        allow update: if isAuthenticated() && isOwner(uid) && 
+                         request.resource.data.keys().hasOnly([
+                           'messageId', 'role', 'content', 'createdAt', 
+                           'status', 'model', 'tokens', 'error', 'updatedAt'
+                         ]) &&
+                         request.resource.data.status in ['pending', 'completed', 'failed'];
+        
+        // Delete: Prevent message deletion (maintain history)
+        allow delete: if false;
+      }
+    }
+    
+    // ===== FCM TOKENS =====
+    
+    match /fcm_tokens/{uid} {
+      // Read: Only the owner can read their tokens
+      allow read: if isAuthenticated() && isOwner(uid);
+      
+      // Write: Only the owner can register/update tokens
+      allow write: if isAuthenticated() && isOwner(uid) && 
+                      request.resource.data.keys().hasOnly([
+                        'userId', 'tokens', 'createdAt', 'updatedAt', 'platform'
+                      ]);
+      
+      // Delete: Allow cleanup
+      allow delete: if isAuthenticated() && isOwner(uid);
+    }
+    
+    // ===== PUBLIC PROFILES (READ-ONLY) =====
+    
+    match /public_profiles/{uid} {
+      // Any authenticated user can read public profiles
+      allow read: if isAuthenticated() && 
+                     get(/databases/$(database)/documents/users/$(uid)/profile).data.visibility == 'public';
+      
+      // Prevent direct writes (maintain via user profile writes)
+      allow write: if false;
+    }
+    
+    // ===== REALTIME CHATS (GROUP/PUBLIC CONVERSATIONS) =====
+    
+    match /realtime_chats/{roomId} {
+      // Read: Only participants can read the room
+      allow read: if isAuthenticated() && 
+                     request.auth.uid in resource.data.participants;
+      
+      // Write: Only creators or admins can update room metadata
+      allow write: if isAuthenticated() && 
+                      (request.auth.uid == resource.data.createdBy || 
+                       request.auth.uid in resource.data.admins);
+      
+      // ===== REALTIME CHAT MESSAGES =====
+      
+      match /messages/{messageId} {
+        // Read: Participants can read messages
+        allow read: if isAuthenticated() && 
+                       request.auth.uid in get(/databases/$(database)/documents/realtime_chats/$(roomId)).data.participants;
+        
+        // Create: Participants can post messages
+        allow create: if isAuthenticated() && 
+                        request.auth.uid in get(/databases/$(database)/documents/realtime_chats/$(roomId)).data.participants &&
+                        request.resource.data.authorId == request.auth.uid &&
+                        request.resource.data.createdAt == request.time;
+        
+        // Delete: Only message author or room admin can delete
+        allow delete: if isAuthenticated() && 
+                        (request.auth.uid == resource.data.authorId ||
+                         request.auth.uid in get(/databases/$(database)/documents/realtime_chats/$(roomId)).data.admins);
+      }
+    }
+    
+    // ===== DEFAULT DENY =====
+    
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

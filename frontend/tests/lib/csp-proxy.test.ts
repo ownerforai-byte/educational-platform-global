@@ -55,4 +55,21 @@ describe("CSP nonce coverage", () => {
 
     expect(scriptSource(first)).not.toBe(scriptSource(second));
   });
+
+  it("allows static study documents under /resources/ and /materials/ to run their paginator inside SAMEORIGIN iframes", () => {
+    const physicsDoc = proxy(
+      new NextRequest(`${ORIGIN}/resources/physics-xi/unit-01-physical-quantities-solutions.html`),
+    );
+    const englishDoc = proxy(
+      new NextRequest(`${ORIGIN}/resources/english-xi/unit-01-language-development-solutions.html`),
+    );
+
+    for (const res of [physicsDoc, englishDoc]) {
+      const scriptSrc = scriptSource(res);
+      expect(scriptSrc).toContain("script-src 'self'");
+      expect(scriptSrc).not.toContain("'strict-dynamic'");
+      expect(res.headers.get("x-frame-options")).toBe("SAMEORIGIN");
+      expect(res.headers.get("content-security-policy")).toContain("frame-ancestors 'self'");
+    }
+  });
 });

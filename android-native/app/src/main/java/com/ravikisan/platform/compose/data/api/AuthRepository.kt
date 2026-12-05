@@ -9,7 +9,9 @@ import com.ravikisan.platform.compose.core.network.WebSessionCookieSync
 import com.ravikisan.platform.compose.data.auth.FirebaseAuthBridge
 import com.ravikisan.platform.compose.data.session.SessionStore
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.serialization.json.Json
+import java.io.IOException
 
 /**
  * Auth orchestration: signs in via Firebase Client SDK to obtain an ID token,
@@ -46,12 +48,12 @@ class AuthRepository(
 
     /**
      * Google Sign-In: exchanges the Google ID token for a Firebase ID token
-     * via [FirebaseAuthBridge], then POSTs it to /api/auth/login.
+     * via [FirebaseAuthBridge], then POSTs it to /api/auth/login with a
+     * bounded retry on transient Cloud Functions cold-start failures.
      */
     suspend fun googleLogin(idToken: String): Result = try {
         val firebaseIdToken = firebaseAuth?.signInWithGoogleIdToken(idToken) ?: idToken
-        val response = api.login(LoginRequest(idToken = firebaseIdToken))
-        handleAuthResponse(response)
+        handleAuthResponse(loginWithColdStartRetry(LoginRequest(idToken = firebaseIdToken)))
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
@@ -63,12 +65,26 @@ class AuthRepository(
      * issued the Firebase ID token for Google Sign-In).
      */
     suspend fun loginWithFirebaseIdToken(firebaseIdToken: String): Result = try {
-        val response = api.login(LoginRequest(idToken = firebaseIdToken))
-        handleAuthResponse(response)
+        handleAuthResponse(loginWithColdStartRetry(LoginRequest(idToken = firebaseIdToken)))
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
         Result.Failure(HttpException.truncate(e.message ?: "Network error"))
+    }
+
+    private suspend fun loginWithColdStartRetry(request: LoginRequest): retrofit2.Response<AuthResponse> {
+        return try {
+            val first = api.login(request)
+            if (first.code() in 502..504) {
+                delay(800)
+                api.login(request)
+            } else {
+                first
+            }
+        } catch (e: IOException) {
+            delay(800)
+            api.login(request)
+        }
     }
 
     suspend fun signup(fullName: String, email: String, password: String): Result = try {
@@ -133,6 +149,7 @@ class AuthRepository(
         }
         session.setAccessToken(token)
         body.user?.let { session.setUser(it) }
+        WebSessionCookieSync.clearCookie()
         WebSessionCookieSync.writeCookie(token)
         return Result.Success(body.user, body.message)
     }

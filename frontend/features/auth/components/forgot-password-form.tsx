@@ -58,7 +58,7 @@ export function ForgotPasswordForm() {
             setSent(false);
             setEmail("");
           }}
-          className="w-full text-center text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-full text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2223D]"
         >
           Use a different email
         </button>
@@ -91,7 +91,7 @@ export function ForgotPasswordForm() {
       <Link
         href="/login"
         transitionTypes={["auth-back"]}
-        className="block w-full pt-1 text-center text-sm font-bold text-[#D2223D] transition-colors hover:underline"
+        className="inline-flex min-h-11 w-full items-center justify-center rounded-full text-sm font-bold text-[#D2223D] transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2223D]"
       >
         Back to sign in
       </Link>

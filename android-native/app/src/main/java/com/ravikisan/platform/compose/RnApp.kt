@@ -10,6 +10,7 @@ import dagger.hilt.android.HiltAndroidApp
 class RnApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        runCatching { ru.noties.jlatexmath.JLatexMathAndroid.init(this) }
         createNotificationChannels()
     }
 
@@ -61,6 +62,13 @@ class RnApp : Application() {
             ).apply {
                 description = "New content and feature updates"
             },
+            NotificationChannel(
+                CHANNEL_FEATURES,
+                "Features & Plans",
+                NotificationManager.IMPORTANCE_DEFAULT,
+            ).apply {
+                description = "Study tools, plan access updates, and quick shortcuts"
+            },
         )
 
         manager.createNotificationChannels(channels)
@@ -73,5 +81,6 @@ class RnApp : Application() {
         const val CHANNEL_COMMUNITY = "community_activity"
         const val CHANNEL_GENERAL = "general"
         const val CHANNEL_UPDATES = "app_updates"
+        const val CHANNEL_FEATURES = "feature_access"
     }
 }

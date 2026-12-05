@@ -65,6 +65,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import com.google.firebase.auth.FirebaseAuth
 import com.ravikisan.platform.compose.BuildConfig
 import com.ravikisan.platform.compose.core.contract.UserDto
+import com.ravikisan.platform.compose.core.network.AppWebBridgeHandoff
 import com.ravikisan.platform.compose.core.network.FreshTokenResolver
 import com.ravikisan.platform.compose.core.network.WebSessionCookieSync
 import com.ravikisan.platform.compose.data.session.SessionManager
@@ -75,7 +76,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import org.json.JSONObject
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 
 private const val WEB_ORIGIN = WebSessionCookieSync.WEB_ORIGIN
 
@@ -116,51 +121,75 @@ private fun resolveNativeUid(context: android.content.Context): String? {
     return firebaseUid ?: SessionManager(context.applicationContext).getUser()?.id?.takeIf { it.isNotBlank() }
 }
 
-private fun encodeUserForWebBridge(user: UserDto?): String {
+internal fun encodeUserForWebBridge(user: UserDto?): String {
     if (user == null || user.id.isNullOrBlank() || user.email.isNullOrBlank()) return ""
     val normalizedRole = user.role?.trim()?.lowercase()?.takeIf { it.isNotBlank() } ?: "member"
-    val normalizedPlan = when (user.tier?.trim()?.lowercase()) {
+    val rawPlan = (user.plan ?: user.tier)?.trim()?.lowercase()
+    val normalizedPlan = when (rawPlan) {
+        "owner" -> "pro"
         "pro" -> "pro"
         "plus", "plus_20" -> "plus"
-        else -> if (normalizedRole == "owner") "pro" else "member"
+        else -> when {
+            normalizedRole == "owner" -> "pro"
+            user.premiumStatus == true -> "plus"
+            else -> "member"
+        }
     }
-    val credits = user.sparkBalance ?: if (normalizedRole == "owner") 999999 else 0
-    val isPremium = normalizedPlan != "member" || normalizedRole == "owner"
-    return JSONObject().apply {
+    val credits = user.credits ?: user.sparkBalance ?: if (normalizedRole == "owner") 999999 else 0
+    val creditsLimit = user.creditsLimit ?: if (normalizedRole == "owner") 999999 else maxOf(credits, 100)
+    val isPremium = user.premiumStatus ?: (normalizedPlan != "member" || normalizedRole == "owner")
+    return buildJsonObject {
         put("id", user.id)
         put("email", user.email)
-        put("fullName", user.fullName ?: JSONObject.NULL)
+        if (user.fullName != null) put("fullName", user.fullName) else put("fullName", JsonNull)
         put("role", normalizedRole)
         put("plan", normalizedPlan)
         put("credits", credits)
-        put("creditsLimit", if (normalizedRole == "owner") 999999 else maxOf(credits, 100))
+        put("creditsLimit", creditsLimit)
         put("premiumStatus", isPremium)
     }.toString()
 }
 
 /**
  * Idempotent bridge injected on every page lifecycle callback: flags the
- * native shell, exposes `window.__RN_NATIVE_UID__`, clears any mismatched or
- * signed-out cached web session (`rvk:session`), syncs `neb-theme`, applies
- * `<html>` classes, and installs `#rn-native-chrome-css`.
+ * native shell, exposes `window.__RN_NATIVE_UID__`, keeps `rvk:session`
+ * aligned with the signed-in native account (preventing stale guest or
+ * downgraded-tier flashes), syncs `neb-theme`, applies `<html>` classes, and
+ * installs `#rn-native-chrome-css`.
  */
-internal fun buildNativeBridgeJs(isDark: Boolean, nativeUid: String? = null): String {
+internal fun buildNativeBridgeJs(
+    isDark: Boolean,
+    nativeUid: String? = null,
+    nativeUserJson: String? = null,
+): String {
     val theme = if (isDark) "dark" else "light"
     val css = NATIVE_CHROME_CSS.replace("\\", "\\\\").replace("'", "\\'")
     val uidLiteral = if (nativeUid.isNullOrBlank()) {
         "null"
     } else {
-        JSONObject.quote(nativeUid)
+        Json.encodeToString(JsonPrimitive.serializer(), JsonPrimitive(nativeUid))
+    }
+    val userJsonLiteral = if (nativeUserJson.isNullOrBlank()) {
+        "null"
+    } else {
+        Json.encodeToString(JsonPrimitive.serializer(), JsonPrimitive(nativeUserJson))
     }
     return "(function(){try{" +
         "var d=document.documentElement;if(!d)return;" +
         "var uid=$uidLiteral;" +
+        "var ujson=$userJsonLiteral;" +
         "window.__RN_NATIVE_ANDROID__=true;" +
         "window.__RN_NATIVE_UID__=uid;" +
         "try{" +
         "var raw=localStorage.getItem('rvk:session');" +
-        "if(raw){var parsed=JSON.parse(raw);var cid=parsed&&parsed.user&&parsed.user.id;" +
-        "if(!uid||cid!==uid){localStorage.removeItem('rvk:session');}}" +
+        "var parsed=raw?JSON.parse(raw):null;" +
+        "var cid=parsed&&parsed.user&&parsed.user.id;" +
+        "if(!uid){localStorage.removeItem('rvk:session');}" +
+        "else if(ujson){" +
+        "var nu=JSON.parse(ujson);" +
+        "if(cid!==uid||!parsed||!parsed.user||parsed.user.plan!==nu.plan||parsed.user.role!==nu.role){" +
+        "localStorage.setItem('rvk:session',JSON.stringify({user:nu,expiresAt:Date.now()+3600000,savedAt:Date.now()}));}" +
+        "}else if(cid!==uid){localStorage.removeItem('rvk:session');}" +
         "}catch(e){try{localStorage.removeItem('rvk:session');}catch(_){}}" +
         "d.classList.add('rn-native-android','rn-native-chrome');" +
         "try{localStorage.setItem('neb-theme','$theme');}catch(e){}" +
@@ -265,6 +294,7 @@ fun WebContentScreen(
     val normalizedPath = if (path.startsWith("/")) path else "/$path"
     val fullUrl = "$WEB_ORIGIN$normalizedPath"
 
+    val scope = rememberCoroutineScope()
     var progress by remember { mutableIntStateOf(0) }
     var isLoading by remember { mutableStateOf(true) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
@@ -309,7 +339,12 @@ fun WebContentScreen(
                 }
             },
             onOpenExternal = {
-                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(fullUrl))) }
+                scope.launch {
+                    val targetUrl = AppWebBridgeHandoff.buildAuthenticatedWebUrl(context, normalizedPath)
+                    runCatching {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(targetUrl)))
+                    }
+                }
             },
         )
         Box(modifier = Modifier.fillMaxSize()) {
@@ -484,7 +519,10 @@ private fun WebsiteWebView(
     // Callbacks are created once in `factory`; read the latest theme/uid through state.
     val currentIsDark by rememberUpdatedState(isDark)
     val currentUid by rememberUpdatedState(resolveNativeUid(context))
-    val bridgeJs = remember(isDark, currentUid) { buildNativeBridgeJs(isDark, currentUid) }
+    val currentUserJson by rememberUpdatedState(encodeUserForWebBridge(SessionManager(context.applicationContext).getUser()))
+    val bridgeJs = remember(isDark, currentUid, currentUserJson) {
+        buildNativeBridgeJs(isDark, currentUid, currentUserJson)
+    }
     // Plain (non-snapshot) holders written from AndroidView callbacks so they do
     // not re-trigger recomposition.
     val appliedTheme = remember { arrayOfNulls<Boolean>(1) }
@@ -580,7 +618,7 @@ private fun WebsiteWebView(
                 webChromeClient = object : WebChromeClient() {
                     override fun onProgressChanged(view: WebView?, newProgress: Int) {
                         if (newProgress >= 10) {
-                            safeEvalJs(view, buildNativeBridgeJs(currentIsDark, currentUid))
+                            safeEvalJs(view, buildNativeBridgeJs(currentIsDark, currentUid, currentUserJson))
                         }
                         onProgressChanged(newProgress)
                     }
@@ -591,18 +629,18 @@ private fun WebsiteWebView(
                     }
 
                     override fun onPageCommitVisible(view: WebView?, url: String?) {
-                        safeEvalJs(view, buildNativeBridgeJs(currentIsDark, currentUid))
+                        safeEvalJs(view, buildNativeBridgeJs(currentIsDark, currentUid, currentUserJson))
                     }
 
                     override fun onPageFinished(view: WebView?, url: String?) {
-                        safeEvalJs(view, buildNativeBridgeJs(currentIsDark, currentUid))
+                        safeEvalJs(view, buildNativeBridgeJs(currentIsDark, currentUid, currentUserJson))
                         if (view != null && !destroyed[0]) onPageFinished(view)
                     }
 
                     override fun doUpdateVisitedHistory(view: WebView?, url: String?, isReload: Boolean) {
                         // Client-side (Next.js) navigations keep the same document;
                         // re-assert the bridge so newly mounted chrome stays hidden.
-                        safeEvalJs(view, buildNativeBridgeJs(currentIsDark, currentUid))
+                        safeEvalJs(view, buildNativeBridgeJs(currentIsDark, currentUid, currentUserJson))
                     }
 
                     override fun onReceivedError(

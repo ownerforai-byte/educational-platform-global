@@ -16,8 +16,14 @@ import {
   clearCachedSession,
   isTokenExpiringSoon,
   readCachedSession,
+  writeCachedSession,
 } from "@/lib/auth/session-store";
-import { isAndroidNativeShell, readNativeBridgeUser } from "@/lib/native-android";
+import {
+  isAndroidNativeShell,
+  isNativeAccountSignedIn,
+  readNativeBridgeUser,
+  requestNativeFreshToken,
+} from "@/lib/native-android";
 
 /**
  * Auth state shared across the app.
@@ -130,12 +136,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const next = await ensureSession();
       if (!mounted.current) return;
+      if (!next && isAndroidNativeShell() && isNativeAccountSignedIn()) {
+        const nativeUser = readNativeBridgeUser();
+        if (nativeUser) {
+          writeCachedSession(nativeUser, getStoredToken());
+          setUser((prev) => (sameSessionUser(prev, nativeUser) ? prev : nativeUser));
+          void requestNativeFreshToken();
+          return;
+        }
+      }
       setUser((prev) => (sameSessionUser(prev, next ?? null) ? prev : (next ?? null)));
       if (!next) clearCachedSession();
     } catch {
       // Backend unreachable / cold start / offline. Trust the cache and let the
       // next focus or interval tick try again.
-      if (mounted.current && !readCachedSession()) setUser(null);
+      if (mounted.current && !readCachedSession()) {
+        const nativeUser = readNativeBridgeUser();
+        setUser(nativeUser ?? null);
+      }
     } finally {
       if (mounted.current) setIsLoading(false);
     }

@@ -203,7 +203,13 @@ export async function ChapterDetailView({
           role="tabpanel"
           aria-labelledby="chapter-resources-tab"
         >
-          <DirectStreamPdfBlocks pdfs={streamPdfs} unitTitle={unit.title} />
+          <DirectStreamPdfBlocks
+            pdfs={streamPdfs}
+            unitTitle={unit.title}
+            classSlug={classSlug}
+            subjectSlug={subjectSlug}
+            unitId={unitId}
+          />
           <NoteswiftStreamBlocks pdfs={noteswiftPdfs} unitTitle={unit.title} />
           <NepalieducateStreamBlocks pdfs={nepalieducatePdfs} unitTitle={unit.title} />
         </div>

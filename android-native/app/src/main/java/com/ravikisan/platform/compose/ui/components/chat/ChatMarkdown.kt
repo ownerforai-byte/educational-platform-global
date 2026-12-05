@@ -2,16 +2,22 @@ package com.ravikisan.platform.compose.ui.components.chat
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
@@ -21,8 +27,11 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
@@ -31,24 +40,33 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
+import androidx.compose.ui.unit.sp
+import com.ravikisan.platform.compose.ui.components.reader.DisplayMathBlock
+import com.ravikisan.platform.compose.ui.components.reader.InlineMathRunText
+import com.ravikisan.platform.compose.ui.components.reader.MathRun
+import com.ravikisan.platform.compose.ui.components.reader.groupMathBlocks
+import com.ravikisan.platform.compose.ui.components.reader.rememberMathDrawables
+import com.ravikisan.platform.compose.ui.components.reader.splitMathRuns
 
 /**
- * Markdown-lite renderer for Veer replies — the native twin of the website's
- * "report body" styling in `AiReplyCard` (`frontend/features/ai/components/
- * ai-reply-card.tsx`): bordered heading chips, dashed list boxes, the
- * left-bar blockquote, muted code blocks and the thin divider. Inline
- * `**bold**`, `*italic*`, `` `code` `` and `[text](url)` follow the same
- * report hierarchy. Everything derives from MaterialTheme tokens.
+ * Markdown + KaTeX/LaTeX renderer for Veer replies — the native twin of the
+ * website's "report body" styling in `AiReplyCard`: bordered heading chips,
+ * dashed list boxes, left-bar blockquotes, muted code blocks, GFM tables,
+ * centered display equations (`$$...$$`, `\[...\]`, `\begin{align}...`), and
+ * inline LaTeX (`$...$`, `\(...\)`).
  */
 
-private sealed class MdBlock {
+internal sealed class MdBlock {
     data class Heading(val level: Int, val text: String) : MdBlock()
     data class Para(val text: String) : MdBlock()
+    data class MathBlock(val latex: String) : MdBlock()
     data class Bullets(val items: List<String>) : MdBlock()
     data class Numbers(val items: List<String>) : MdBlock()
     data class Quote(val text: String) : MdBlock()
     data class Code(val code: String) : MdBlock()
     data class Image(val caption: String, val url: String) : MdBlock()
+    data class Table(val headers: List<String>, val rows: List<List<String>>) : MdBlock()
     object Divider : MdBlock()
 }
 
@@ -56,8 +74,29 @@ private val ORDERED = Regex("^\\s*\\d+[.)]\\s+(.*)$")
 private val BULLET = Regex("^\\s*[-*•]\\s+(.*)$")
 private val HEADING = Regex("^#{1,6}\\s+(.*)$")
 private val IMAGE = Regex("!\\[([^]]*)]\\(([^)\\s]+)\\)")
+private val TABLE_SEPARATOR = Regex("^\\s*\\|?\\s*:?-{3,}:?\\s*(\\|\\s*:?-{3,}:?\\s*)+\\|?\\s*$")
+private val ENV_BEGIN_LINE = Regex("^\\s*\\\\begin\\{([A-Za-z]+\\*?)\\}")
 
-private fun parseBlocks(content: String): List<MdBlock> {
+private val MATH_BLOCK_ENVS = setOf(
+    "align",
+    "align*",
+    "aligned",
+    "equation",
+    "equation*",
+    "gather",
+    "gather*",
+    "eqnarray",
+    "eqnarray*",
+    "cases",
+    "pmatrix",
+    "bmatrix",
+    "vmatrix",
+    "Bmatrix",
+    "Vmatrix",
+    "matrix",
+)
+
+internal fun parseBlocks(content: String): List<MdBlock> {
     val blocks = mutableListOf<MdBlock>()
     val para = mutableListOf<String>()
     val bullets = mutableListOf<String>()
@@ -95,22 +134,74 @@ private fun parseBlocks(content: String): List<MdBlock> {
         flushQuote()
     }
 
-    val lines = content.split("\n")
+    val lines = content.replace("\r\n", "\n").split("\n")
     var i = 0
     while (i < lines.size) {
         val line = lines[i]
         val trimmed = line.trim()
-        when {
-            trimmed.startsWith("```") -> {
-                flushAll()
-                val code = mutableListOf<String>()
+
+        // 1. Fenced code blocks (` ``` `) stay verbatim.
+        if (trimmed.startsWith("```")) {
+            flushAll()
+            val code = mutableListOf<String>()
+            i += 1
+            while (i < lines.size && !lines[i].trim().startsWith("```")) {
+                code.add(lines[i])
                 i += 1
-                while (i < lines.size && !lines[i].trim().startsWith("```")) {
-                    code.add(lines[i])
-                    i += 1
-                }
-                if (code.isNotEmpty()) blocks.add(MdBlock.Code(code.joinToString("\n")))
             }
+            if (code.isNotEmpty()) blocks.add(MdBlock.Code(code.joinToString("\n")))
+            i += 1
+            continue
+        }
+
+        // 2. Display math blocks: $$...$$, \[...\], and \begin{env}...\end{env}.
+        if (trimmed.startsWith("$$")) {
+            val mathResult = consumeDelimitedMathBlock(lines, i, "$$", "$$")
+            if (mathResult != null) {
+                flushAll()
+                blocks.add(MdBlock.MathBlock(mathResult.first))
+                i = mathResult.second
+                continue
+            }
+        }
+        if (trimmed.startsWith("\\[")) {
+            val mathResult = consumeDelimitedMathBlock(lines, i, "\\[", "\\]")
+            if (mathResult != null) {
+                flushAll()
+                blocks.add(MdBlock.MathBlock(mathResult.first))
+                i = mathResult.second
+                continue
+            }
+        }
+        val envMatch = ENV_BEGIN_LINE.find(trimmed)
+        if (envMatch != null && envMatch.groupValues[1] in MATH_BLOCK_ENVS) {
+            val envResult = consumeEnvironmentMathBlock(lines, i, envMatch.groupValues[1])
+            if (envResult != null) {
+                flushAll()
+                blocks.add(MdBlock.MathBlock(envResult.first))
+                i = envResult.second
+                continue
+            }
+        }
+
+        // 3. GFM tables (`| h1 | h2 |` followed by `| --- | --- |`).
+        if (trimmed.contains('|') && i + 1 < lines.size && TABLE_SEPARATOR.matches(lines[i + 1].trim())) {
+            flushAll()
+            val headers = splitTableRow(trimmed)
+            val rows = mutableListOf<List<String>>()
+            var j = i + 2
+            while (j < lines.size) {
+                val rowTrimmed = lines[j].trim()
+                if (rowTrimmed.isEmpty() || !rowTrimmed.contains('|')) break
+                rows.add(splitTableRow(rowTrimmed))
+                j += 1
+            }
+            blocks.add(MdBlock.Table(headers, rows))
+            i = j
+            continue
+        }
+
+        when {
             trimmed == "---" || trimmed == "***" || trimmed == "___" -> {
                 flushAll()
                 blocks.add(MdBlock.Divider)
@@ -140,8 +231,6 @@ private fun parseBlocks(content: String): List<MdBlock> {
             }
             trimmed.isEmpty() -> flushAll()
             IMAGE.containsMatchIn(trimmed) -> {
-                // Web image blocks (`![caption](url)`): render as figures; any
-                // surrounding text stays prose before/after them.
                 var rest = trimmed
                 while (true) {
                     val match = IMAGE.find(rest) ?: break
@@ -171,16 +260,76 @@ private fun parseBlocks(content: String): List<MdBlock> {
     return blocks
 }
 
+private fun consumeDelimitedMathBlock(
+    lines: List<String>,
+    startIndex: Int,
+    open: String,
+    close: String,
+): Pair<String, Int>? {
+    val firstTrimmed = lines[startIndex].trim()
+    val afterOpen = firstTrimmed.removePrefix(open)
+    // Single-line form (`$$expr$$` or `\[expr\]` with no trailing prose after close)
+    val closeOnSameLine = afterOpen.indexOf(close)
+    if (closeOnSameLine >= 0) {
+        val tail = afterOpen.substring(closeOnSameLine + close.length).trim()
+        if (tail.isEmpty()) {
+            return afterOpen.substring(0, closeOnSameLine).trim() to (startIndex + 1)
+        }
+        return null
+    }
+    // Multi-line form
+    val body = mutableListOf<String>()
+    if (afterOpen.isNotBlank()) body.add(afterOpen.trim())
+    for (j in startIndex + 1 until lines.size) {
+        val currentTrimmed = lines[j].trim()
+        if (currentTrimmed.endsWith(close)) {
+            val beforeClose = currentTrimmed.removeSuffix(close).trim()
+            if (beforeClose.isNotEmpty()) body.add(beforeClose)
+            return body.joinToString("\n").trim() to (j + 1)
+        }
+        body.add(lines[j])
+    }
+    // Unclosed mid-stream: fall back to Para so partial text still streams visibly.
+    return null
+}
+
+private fun consumeEnvironmentMathBlock(
+    lines: List<String>,
+    startIndex: Int,
+    envName: String,
+): Pair<String, Int>? {
+    val closeToken = "\\end{$envName}"
+    val body = mutableListOf<String>()
+    for (j in startIndex until lines.size) {
+        val line = lines[j]
+        body.add(line)
+        if (line.contains(closeToken)) {
+            val tail = line.substringAfter(closeToken).trim()
+            if (tail.isEmpty()) {
+                return body.joinToString("\n").trim() to (j + 1)
+            }
+            return null
+        }
+    }
+    return null
+}
+
+private fun splitTableRow(line: String): List<String> =
+    line.trim()
+        .removePrefix("|")
+        .removeSuffix("|")
+        .split('|')
+        .map { it.trim() }
+
 /**
- * Inline markdown → AnnotatedString. Bold/italic/code/links; anything else
- * passes through verbatim so partial (mid-stream) text never loses characters.
- * Colors are passed in so this stays pure (no composable context needed).
+ * Appends inline markdown (bold/italic/code/links) into an [AnnotatedString.Builder].
+ * Unclosed delimiters pass through verbatim so streaming text never loses characters.
  */
-fun chatAnnotated(
+internal fun AnnotatedString.Builder.appendChatAnnotated(
     text: String,
     inlineCodeBackground: Color = Color.Unspecified,
     linkColor: Color = Color.Unspecified,
-): AnnotatedString = buildAnnotatedString {
+) {
     var i = 0
     while (i < text.length) {
         val c = text[i]
@@ -231,8 +380,6 @@ fun chatAnnotated(
                 val paren = text.indexOf('(', close + 1)
                 val end = text.indexOf(')', paren + 1)
                 if (close > i + 1 && paren == close + 1 && end > paren + 1) {
-                    // Link text is shown; the URL never renders as raw text
-                    // (website clean-copy rule — links work, URLs stay hidden).
                     withStyle(
                         SpanStyle(
                             color = linkColor,
@@ -258,7 +405,91 @@ fun chatAnnotated(
     }
 }
 
+/**
+ * Inline markdown → AnnotatedString. Bold/italic/code/links; anything else
+ * passes through verbatim so partial (mid-stream) text never loses characters.
+ */
+fun chatAnnotated(
+    text: String,
+    inlineCodeBackground: Color = Color.Unspecified,
+    linkColor: Color = Color.Unspecified,
+): AnnotatedString = buildAnnotatedString {
+    appendChatAnnotated(text, inlineCodeBackground, linkColor)
+}
+
 private fun Char?.isWhitespaceOrNullOrEmpty(): Boolean = this == null || this.isWhitespace()
+
+/**
+ * Renders rich chat text combining LaTeX (`$...$`, `$$...$$`, `\(...\)`,
+ * `\[...\]`, `\begin{...}`) and inline markdown (`**bold**`, `*italic*`,
+ * `` `code` ``, `[text](url)`). Splits math runs FIRST so subscripts like
+ * `$x_1 + x_2$` are never corrupted by markdown `_italic_` parsing.
+ */
+@Composable
+fun ChatRichText(
+    text: String,
+    style: TextStyle,
+    color: Color,
+    modifier: Modifier = Modifier,
+    uppercasePlain: Boolean = false,
+    inlineCodeBackground: Color = inlineCodeColor(),
+    linkTextColor: Color = linkColor(),
+) {
+    val resolvedColor = when {
+        color != Color.Unspecified -> color
+        style.color != Color.Unspecified -> style.color
+        else -> LocalContentColor.current
+    }
+    val runs = remember(text) { splitMathRuns(text) }
+    if (runs.isEmpty()) return
+
+    if (runs.all { it is MathRun.Plain }) {
+        val plain = runs.joinToString("") { (it as MathRun.Plain).text }
+        Text(
+            text = chatAnnotated(
+                text = if (uppercasePlain) plain.uppercase() else plain,
+                inlineCodeBackground = inlineCodeBackground,
+                linkColor = linkTextColor,
+            ),
+            modifier = modifier,
+            style = style,
+            color = resolvedColor,
+        )
+        return
+    }
+
+    val density = LocalDensity.current
+    val fontSize = if (style.fontSize.isSpecified) style.fontSize else 14.sp
+    val textSizePx = with(density) { fontSize.toPx() }
+    val argb = resolvedColor.toArgb()
+
+    val drawables = rememberMathDrawables(runs, textSizePx, argb)
+    val blocks = remember(runs) { groupMathBlocks(runs) }
+
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        blocks.forEach { block ->
+            val first = block.first()
+            val run = first.value
+            if (run is MathRun.Display) {
+                DisplayMathBlock(run.latex, drawables[first.index], style, resolvedColor)
+            } else {
+                InlineMathRunText(
+                    block = block,
+                    drawables = drawables,
+                    style = style,
+                    color = resolvedColor,
+                    appendPlain = { plain ->
+                        appendChatAnnotated(
+                            text = if (uppercasePlain) plain.uppercase() else plain,
+                            inlineCodeBackground = inlineCodeBackground,
+                            linkColor = linkTextColor,
+                        )
+                    },
+                )
+            }
+        }
+    }
+}
 
 /** Dashed rounded border — the website's `border-dashed rounded-xl` boxes. */
 fun Modifier.dashedBorder(
@@ -287,27 +518,47 @@ fun ChatMarkdown(
     content: String,
     modifier: Modifier = Modifier,
 ) {
-    val blocks = parseBlocks(content)
+    val blocks = remember(content) { parseBlocks(content) }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         blocks.forEach { block ->
             when (block) {
                 is MdBlock.Heading -> ChatHeading(block)
-                is MdBlock.Para -> Text(
-                    chatAnnotated(block.text, inlineCodeColor(), linkColor()),
+                is MdBlock.Para -> ChatRichText(
+                    text = block.text,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.fillMaxWidth(),
                 )
+                is MdBlock.MathBlock -> ChatDisplayMathBlock(block.latex)
                 is MdBlock.Bullets -> ChatList(block.items, ordered = false)
                 is MdBlock.Numbers -> ChatList(block.items, ordered = true)
                 is MdBlock.Quote -> ChatQuote(block.text)
                 is MdBlock.Code -> ChatCodeBlock(block.code)
                 is MdBlock.Image -> ChatImage(block)
+                is MdBlock.Table -> ChatTable(block.headers, block.rows)
                 is MdBlock.Divider -> HorizontalDivider(
                     color = MaterialTheme.colorScheme.outlineVariant,
                 )
             }
         }
     }
+}
+
+@Composable
+private fun ChatDisplayMathBlock(latex: String) {
+    val style = MaterialTheme.typography.bodySmall
+    val color = MaterialTheme.colorScheme.onSurface
+    val density = LocalDensity.current
+    val fontSize = if (style.fontSize.isSpecified) style.fontSize else 13.sp
+    val textSizePx = with(density) { fontSize.toPx() }
+    val runs = remember(latex) { listOf(MathRun.Display(latex)) }
+    val drawables = rememberMathDrawables(runs, textSizePx, color.toArgb())
+    DisplayMathBlock(
+        latex = latex,
+        drawable = drawables[0],
+        style = style,
+        color = color,
+    )
 }
 
 /** h2 chip (`rounded-lg border bg-muted/50 uppercase tracking`) and h3/h4 kickers. */
@@ -322,20 +573,20 @@ private fun ChatHeading(heading: MdBlock.Heading) {
                 .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
                 .padding(horizontal = 10.dp, vertical = 6.dp),
         ) {
-            Text(
-                heading.text.uppercase(),
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.ExtraBold,
+            ChatRichText(
+                text = heading.text,
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.ExtraBold),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                uppercasePlain = true,
             )
         }
     } else {
-        Text(
-            heading.text.uppercase(),
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.Bold,
+        ChatRichText(
+            text = heading.text,
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp),
+            uppercasePlain = true,
         )
     }
 }
@@ -360,8 +611,8 @@ private fun ChatList(items: List<String>, ordered: Boolean) {
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Text(
-                    chatAnnotated(item, inlineCodeColor(), linkColor()),
+                ChatRichText(
+                    text = item,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f),
@@ -391,11 +642,75 @@ private fun ChatQuote(text: String) {
             }
             .padding(start = 18.dp, end = 14.dp, top = 10.dp, bottom = 10.dp),
     ) {
-        Text(
-            chatAnnotated(text, inlineCodeColor(), linkColor()),
+        ChatRichText(
+            text = text,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.fillMaxWidth(),
         )
+    }
+}
+
+/** Horizontally scrollable GFM table with math-enabled cells. */
+@Composable
+private fun ChatTable(headers: List<String>, rows: List<List<String>>) {
+    val colCount = maxOf(headers.size, rows.maxOfOrNull { it.size } ?: 0)
+    if (colCount == 0) return
+
+    val colWidths = remember(headers, rows, colCount) {
+        List(colCount) { col ->
+            val maxChars = maxOf(
+                headers.getOrNull(col)?.length ?: 0,
+                rows.maxOfOrNull { it.getOrNull(col)?.length ?: 0 } ?: 0,
+            )
+            (maxChars * 7 + 24).coerceIn(92, 220).dp
+        }
+    }
+
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(10.dp))
+            .horizontalScroll(rememberScrollState()),
+    ) {
+        Column {
+            Row(
+                Modifier.background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)),
+            ) {
+                for (c in 0 until colCount) {
+                    Box(
+                        Modifier
+                            .width(colWidths[c])
+                            .padding(horizontal = 10.dp, vertical = 8.dp),
+                    ) {
+                        ChatRichText(
+                            text = headers.getOrNull(c).orEmpty(),
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                }
+            }
+            rows.forEach { row ->
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f))
+                Row {
+                    for (c in 0 until colCount) {
+                        Box(
+                            Modifier
+                                .width(colWidths[c])
+                                .padding(horizontal = 10.dp, vertical = 8.dp),
+                        ) {
+                            ChatRichText(
+                                text = row.getOrNull(c).orEmpty(),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 

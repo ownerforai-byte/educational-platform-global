@@ -69,8 +69,18 @@ class StudyUnitViewModel @Inject constructor(
         val classSlug = parsed.classSlug
         val subjectSlug = parsed.subjectSlug
         val unitSlug = parsed.unitSlug
-        val track = if (classSlug?.startsWith("class-12") == true) "class-12-notes" else "class-11-notes"
-        val webPath = "/$track/$subjectSlug/chapters/$unitSlug"
+        // Classes 6–10 are served from the static website syllabus, not the DB
+        // units endpoint: resolve the unit + its topic outline from the bundled
+        // syllabus (the website's unit page is an outline of these topics).
+        val lowerUnit = LowerGradeSyllabus.unitFor(classSlug, subjectSlug, unitSlug)
+        val canonicalLowerSubject = LowerGradeSyllabus.canonicalSubject(classSlug, subjectSlug)
+        val track = classSlug?.takeIf { it.endsWith("-notes") }
+            ?: if (classSlug?.startsWith("class-12") == true) "class-12-notes" else "class-11-notes"
+        val webPath = if (lowerUnit != null) {
+            "/$track/$canonicalLowerSubject/$unitSlug"
+        } else {
+            "/$track/$subjectSlug/chapters/$unitSlug"
+        }
         _state.value = StudyUnitUiState(
             loading = true,
             classSlug = classSlug,
@@ -78,6 +88,25 @@ class StudyUnitViewModel @Inject constructor(
             unitSlug = unitSlug,
             webPath = webPath,
         )
+        if (lowerUnit != null) {
+            val lowerSubject = LowerGradeSyllabus.subjectFor(classSlug, subjectSlug)
+            val index = lowerSubject?.units?.indexOfFirst { it.id == unitSlug } ?: 0
+            _state.value = _state.value.copy(
+                loading = false,
+                unit = MobileUnitDto(
+                    id = lowerUnit.id,
+                    slug = lowerUnit.id,
+                    title = lowerUnit.title,
+                    order = index + 1,
+                    topicCount = lowerUnit.topics.size,
+                ),
+                noteTitle = lowerUnit.title,
+                noteIntro = lowerUnit.topics.joinToString("\n"),
+                sections = listOf(ReaderSectionUi(heading = "Topics", paragraphs = lowerUnit.topics)),
+            )
+            recents.record(routeArg, lowerUnit.title)
+            return
+        }
         viewModelScope.launch {
             // 1. Unit metadata (class-scoped when the id carries a class track).
             when (val unitsResult = repository.loadUnits(subjectSlug, classSlug)) {

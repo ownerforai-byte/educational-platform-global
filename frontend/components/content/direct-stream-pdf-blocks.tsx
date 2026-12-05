@@ -18,20 +18,54 @@
  * ═══════════════════════════════════════════════════════════════════════════
  */
 
-import { FileText, Radio } from "lucide-react";
+import { Clock, FileText, Radio } from "lucide-react";
 import { type ChapterStreamPdf } from "@/lib/chapter-resources";
+import { frameSrcFor } from "@/lib/pdf-src";
 import { SHOW_SOURCE_BADGE } from "@/lib/stream-sources";
+import {
+  UPCOMING_STREAM_SLOTS,
+  type ReservedStreamSlot,
+  resolveUpcomingStreamSlots,
+} from "@/lib/streams/upcoming-stream-slots";
 
 export function DirectStreamPdfBlocks({
   pdfs,
   unitTitle,
+  classSlug,
+  subjectSlug,
+  unitId,
+  upcomingSlots = UPCOMING_STREAM_SLOTS,
 }: {
   pdfs: ChapterStreamPdf[];
   unitTitle?: string;
+  classSlug?: string;
+  subjectSlug?: string;
+  unitId?: string;
+  upcomingSlots?: readonly ReservedStreamSlot[];
 }) {
-  // All sources are live. This view is pure and doc-count driven: no streams
-  // for a chapter simply means that chapter has no documents filed to it.
-  if (pdfs.length === 0) return null;
+  const resolvedSlots = resolveUpcomingStreamSlots(upcomingSlots, {
+    classSlug,
+    subjectSlug,
+    unitId,
+  });
+
+  const promotedStreams: ChapterStreamPdf[] = resolvedSlots
+    .filter((slot) => slot.src.trim().length > 0)
+    .map((slot) => ({
+      id: slot.id,
+      title: slot.title.trim() || `Stream ${slot.slotNumber}`,
+      src: frameSrcFor(slot.src.trim()),
+      sourceLabel: slot.sourceLabel ?? "Platform document",
+      scope: slot.scope ?? "chapter",
+      source: "platform",
+    }));
+
+  const livePdfs = [...pdfs, ...promotedStreams];
+  const comingSlots = resolvedSlots.filter((slot) => slot.src.trim().length === 0);
+
+  // All sources are live. If neither live PDFs nor reserved upcoming slots
+  // exist, render nothing.
+  if (livePdfs.length === 0 && comingSlots.length === 0) return null;
 
   return (
     <section className="space-y-3" aria-label="Direct stream documents">
@@ -42,12 +76,13 @@ export function DirectStreamPdfBlocks({
           {unitTitle ? <span className="font-normal text-muted-foreground">· {unitTitle}</span> : null}
         </h3>
         <span className="text-[11px] font-medium text-muted-foreground">
-          Live read · no download · {pdfs.length} {pdfs.length === 1 ? "stream" : "streams"}
+          Live read · no download · {livePdfs.length} {livePdfs.length === 1 ? "stream" : "streams"}
+          {comingSlots.length > 0 ? ` · ${comingSlots.length} coming` : ""}
         </span>
       </div>
 
       <div className="space-y-4">
-        {pdfs.map((pdf, index) => (
+        {livePdfs.map((pdf, index) => (
           <div
             key={pdf.id}
             className="overflow-hidden rounded-2xl border border-border/70 bg-background"
@@ -81,6 +116,46 @@ export function DirectStreamPdfBlocks({
                   Retained markup — flip SHOW_SOURCE_BADGE to show it again. */}
               {SHOW_SOURCE_BADGE ? <span>{pdf.sourceLabel}</span> : <span />}
               <span>Direct stream · read in place</span>
+            </div>
+          </div>
+        ))}
+
+        {comingSlots.map((slot, index) => (
+          <div
+            key={slot.id}
+            data-stream-slot="coming"
+            data-slot-number={slot.slotNumber}
+            className="overflow-hidden rounded-2xl border border-dashed border-border/70 bg-background"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-muted/30 px-4 py-2.5">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-amber-500/80" aria-hidden="true" />
+                <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  Stream {livePdfs.length + index + 1}
+                </span>
+                <FileText className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <span className="truncate text-sm font-medium text-muted-foreground">
+                  {slot.title.trim() || "Coming"}
+                </span>
+              </div>
+              <span className="shrink-0 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
+                Coming
+              </span>
+            </div>
+
+            <div className="flex min-h-[220px] flex-col items-center justify-center gap-2 bg-muted/10 px-6 py-10 text-center sm:min-h-[260px]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-amber-500/25 bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                <Clock className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <p className="text-base font-semibold text-foreground">Coming</p>
+              <p className="max-w-md text-xs text-muted-foreground">
+                Reserved stream slot · ready to be replaced directly by an upcoming PDF stream
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 px-4 py-2 text-[11px] text-muted-foreground">
+              {SHOW_SOURCE_BADGE ? <span>{slot.sourceLabel ?? "Upcoming stream"}</span> : <span />}
+              <span>Direct stream · coming soon</span>
             </div>
           </div>
         ))}

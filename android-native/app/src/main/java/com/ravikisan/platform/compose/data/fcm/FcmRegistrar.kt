@@ -61,6 +61,31 @@ class FcmRegistrar(
         }
     }
 
+    /** Subscribe signed-in devices to feature updates and their current plan topic. */
+    fun subscribeToSignedInTopics() {
+        val user = session.getUser()
+        val plan = (user?.plan ?: user?.tier)?.trim()?.lowercase()
+        val role = user?.role?.trim()?.lowercase()
+        val activeTierTopic = when {
+            role == "owner" -> TOPIC_TIER_OWNER
+            plan == "pro" -> TOPIC_TIER_PRO
+            plan == "plus" || plan == "plus_20" -> TOPIC_TIER_PLUS
+            else -> TOPIC_TIER_MEMBER
+        }
+        runCatching {
+            val messaging = FirebaseMessaging.getInstance()
+            messaging.subscribeToTopic(TOPIC_LOGGED_IN_USERS)
+            messaging.subscribeToTopic(TOPIC_FEATURE_UPDATES)
+            for (tierTopic in ALL_TIER_TOPICS) {
+                if (tierTopic == activeTierTopic) {
+                    messaging.subscribeToTopic(tierTopic)
+                } else {
+                    messaging.unsubscribeFromTopic(tierTopic)
+                }
+            }
+        }
+    }
+
     /** Called from [RnFirebaseMessagingService.onNewToken] when FCM issues or rotates a token. */
     fun onNewDeviceToken(
         token: String,
@@ -79,6 +104,7 @@ class FcmRegistrar(
         if (!session.isSignedIn && runCatching { FirebaseAuth.getInstance().currentUser }.getOrNull() == null) {
             return
         }
+        subscribeToSignedInTopics()
         // First push any cached token from onNewToken, then verify live FirebaseMessaging.token.
         getCachedFcmToken()?.takeIf { FcmTokenPolicy.isValid(it) }?.let { cached ->
             pushTokenToBackendIfSignedIn(cached, scope)
@@ -123,8 +149,15 @@ class FcmRegistrar(
         }
     }
 
-    /** Sign-out: best-effort server-side deregistration, then local session wipe. */
+    /** Sign-out: best-effort server-side deregistration, unsubscribe tier topics, then local session wipe. */
     suspend fun unregisterAndSignOut(authRepository: AuthRepository) {
+        runCatching {
+            val messaging = FirebaseMessaging.getInstance()
+            messaging.unsubscribeFromTopic(TOPIC_LOGGED_IN_USERS)
+            for (tierTopic in ALL_TIER_TOPICS) {
+                messaging.unsubscribeFromTopic(tierTopic)
+            }
+        }
         session.getAccessToken()?.let { token ->
             runCatching { api.unregisterFcmToken("Bearer $token") }
         }
@@ -142,6 +175,18 @@ class FcmRegistrar(
         const val REQUEST_CODE = 9102
         const val TOPIC_ALL_USERS = "all_users"
         const val TOPIC_ANNOUNCEMENTS = "announcements"
+        const val TOPIC_LOGGED_IN_USERS = "logged_in_users"
+        const val TOPIC_FEATURE_UPDATES = "feature_updates"
+        const val TOPIC_TIER_MEMBER = "tier_member"
+        const val TOPIC_TIER_PLUS = "tier_plus"
+        const val TOPIC_TIER_PRO = "tier_pro"
+        const val TOPIC_TIER_OWNER = "tier_owner"
+        private val ALL_TIER_TOPICS = listOf(
+            TOPIC_TIER_MEMBER,
+            TOPIC_TIER_PLUS,
+            TOPIC_TIER_PRO,
+            TOPIC_TIER_OWNER,
+        )
         private const val PREFS_NAME = "rn_fcm_prefs"
         private const val KEY_LAST_FCM_TOKEN = "last_fcm_token"
     }

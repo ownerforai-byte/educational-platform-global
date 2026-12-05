@@ -130,7 +130,7 @@ export const TIER_CARDS: TierCard[] = [
 export function TierCardView({ tier }: { tier: TierCard }) {
   const Icon = tier.icon;
   return (
-    <Card className={`flex flex-col justify-between ${tier.accent}`}>
+    <Card className={`flex flex-col justify-between rounded-2xl ${tier.accent}`}>
       <CardHeader>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -139,7 +139,7 @@ export function TierCardView({ tier }: { tier: TierCard }) {
             </div>
             <CardTitle className="text-lg">{tier.name}</CardTitle>
           </div>
-          <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${tier.chip}`}>
+          <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${tier.chip}`}>
             {tier.id === "guest" ? "Free" : tier.id === "owner" ? "Full" : "Plan"}
           </span>
         </div>
@@ -159,12 +159,12 @@ export function TierCardView({ tier }: { tier: TierCard }) {
         {tier.cta ? (
           <Link
             href={tier.cta.href}
-            className="inline-flex h-9 w-full items-center justify-center rounded-xl bg-primary text-xs font-semibold text-primary-foreground shadow-md shadow-primary/20 transition hover:opacity-90"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground shadow-elev-2 transition-all duration-200 hover:bg-primary/90 hover:shadow-elev-3 motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             {tier.cta.label}
           </Link>
         ) : (
-          <p className="rounded-xl border border-border/60 bg-background/60 px-3 py-2 text-center text-[11px] text-muted-foreground">
+          <p className="rounded-full border border-border/60 bg-background/60 px-3 py-2 text-center text-[11px] text-muted-foreground">
             {tier.id === "owner"
               ? "Full access to the platform."
               : "Available with a signed-in account."}
@@ -183,7 +183,7 @@ export function TierCardView({ tier }: { tier: TierCard }) {
  */
 export function TierCards({ stacked = false }: { stacked?: boolean }) {
   return (
-    <div className={stacked ? "mx-auto grid w-full max-w-3xl gap-4" : "grid gap-4 sm:grid-cols-2 lg:grid-cols-3"}>
+    <div className={stacked ? "mx-auto grid w-full max-w-3xl gap-5" : "grid gap-5 sm:grid-cols-2 lg:grid-cols-3"}>
       {TIER_CARDS.map((tier) => (
         <TierCardView key={tier.id} tier={tier} />
       ))}

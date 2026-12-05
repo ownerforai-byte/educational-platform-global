@@ -23,25 +23,34 @@ class ResponseCapInterceptor : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
         val response = chain.proceed(request)
-        val contentType = response.header("Content-Type").orEmpty()
-        if (
-            contentType.contains("text/event-stream", ignoreCase = true) ||
-            request.header("Accept")?.contains("text/event-stream", ignoreCase = true) == true
-        ) {
-            return response
-        }
-        val length = response.body?.contentLength() ?: -1L
-        if (length > SecurityContract.MAX_RESPONSE_BYTES) {
+        return try {
+            val contentType = response.header("Content-Type").orEmpty()
+            if (
+                contentType.contains("text/event-stream", ignoreCase = true) ||
+                request.header("Accept")?.contains("text/event-stream", ignoreCase = true) == true
+            ) {
+                return response
+            }
+            val length = response.body?.contentLength() ?: -1L
+            if (length > SecurityContract.MAX_RESPONSE_BYTES) {
+                response.close()
+                throw IOException("Response body too large: $length bytes")
+            }
+            val body = response.body ?: return response
+            val capped = object : ResponseBody() {
+                private val cappedSource: BufferedSource by lazy { body.source().peekAndCap() }
+                override fun contentType(): MediaType? = body.contentType()
+                override fun contentLength(): Long = length
+                override fun source(): BufferedSource = cappedSource
+                override fun close() {
+                    body.close()
+                }
+            }
+            response.newBuilder().body(capped).build()
+        } catch (t: Throwable) {
             response.close()
-            throw IOException("Response body too large: $length bytes")
+            throw t
         }
-        val body = response.body ?: return response
-        val capped = object : ResponseBody() {
-            override fun contentType(): MediaType? = body.contentType()
-            override fun contentLength(): Long = length
-            override fun source(): BufferedSource = body.source().peekAndCap()
-        }
-        return response.newBuilder().body(capped).build()
     }
 
     private fun BufferedSource.peekAndCap(): BufferedSource {

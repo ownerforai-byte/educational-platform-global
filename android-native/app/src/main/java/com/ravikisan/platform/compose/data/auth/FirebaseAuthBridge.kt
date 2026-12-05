@@ -52,7 +52,7 @@ class AndroidFirebaseAuthBridge(
         val credential = GoogleAuthProvider.getCredential(googleIdToken, null)
         val result = auth.signInWithCredential(credential).awaitTask()
         val user = result.user ?: error("Firebase Google sign-in returned no user")
-        return user.getIdToken(false).awaitTask().token
+        return user.getIdToken(true).awaitTask().token
             ?: error("Firebase returned an empty ID token")
     }
 

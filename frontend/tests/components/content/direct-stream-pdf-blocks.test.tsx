@@ -2,6 +2,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { DirectStreamPdfBlocks } from "@/components/content/direct-stream-pdf-blocks";
 import type { ChapterStreamPdf } from "@/lib/chapter-resources";
+import { UPCOMING_STREAM_SLOTS } from "@/lib/streams/upcoming-stream-slots";
 
 afterEach(cleanup);
 
@@ -22,8 +23,10 @@ describe("DirectStreamPdfBlocks", () => {
    * three sources stay live; only the small source badge is hidden. Synthetic
    * entries prove the renderer scales with the document count.
    */
-  it.each([1, 2, 3, 5, 8])("renders one large stream block per document (%i docs)", (count) => {
-    render(<DirectStreamPdfBlocks pdfs={makePdfs(count)} unitTitle="Kinematics" />);
+  it.each([1, 2, 3, 5, 8])("renders one large stream block per document (%i docs) plus 10 Coming slots", (count) => {
+    const { container } = render(
+      <DirectStreamPdfBlocks pdfs={makePdfs(count)} unitTitle="Kinematics" />,
+    );
 
     const frames = screen.getAllByTitle(/Chapter document/).filter((el) => el.tagName === "IFRAME");
     expect(frames).toHaveLength(count);
@@ -35,17 +38,44 @@ describe("DirectStreamPdfBlocks", () => {
       expect(frame.className).toMatch(/min-h-\[480px\]/);
     }
 
+    const comingSlots = container.querySelectorAll('[data-stream-slot="coming"]');
+    expect(comingSlots).toHaveLength(10);
+
     expect(screen.getByText("Direct stream")).toBeInTheDocument();
     expect(screen.getByText(/no download/i)).toBeInTheDocument();
     expect(screen.getByText(new RegExp(`${count} streams?`))).toBeInTheDocument();
+    expect(screen.getByText(/10 coming/i)).toBeInTheDocument();
     // Only the small source badge is hidden (SHOW_SOURCE_BADGE = false).
     expect(screen.queryByText("Platform document")).toBeNull();
     expect(screen.queryByRole("button", { name: /download/i })).toBeNull();
     expect(screen.queryByRole("link", { name: /download/i })).toBeNull();
   });
 
-  it("renders nothing when a chapter has no stream sources", () => {
+  it("renders 10 Coming placeholder stream slots even when a chapter has 0 live streams", () => {
     const { container } = render(<DirectStreamPdfBlocks pdfs={[]} />);
-    expect(container).toBeEmptyDOMElement();
+    expect(container.querySelectorAll("iframe")).toHaveLength(0);
+    expect(container.querySelectorAll('[data-stream-slot="coming"]')).toHaveLength(10);
+  });
+
+  it("promotes a Coming slot into a live iframe stream as soon as src is filled", () => {
+    const customSlots = UPCOMING_STREAM_SLOTS.map((slot, index) =>
+      index === 0
+        ? {
+            ...slot,
+            title: "Future Unit Solution PDF",
+            src: "https://drive.google.com/file/d/abc123/view",
+          }
+        : slot,
+    );
+
+    const { container } = render(
+      <DirectStreamPdfBlocks pdfs={[]} upcomingSlots={customSlots} />,
+    );
+
+    const frames = container.querySelectorAll("iframe");
+    expect(frames).toHaveLength(1);
+    expect(frames[0].getAttribute("src")).toBe("https://drive.google.com/file/d/abc123/preview");
+    expect(frames[0].getAttribute("title")).toBe("Future Unit Solution PDF");
+    expect(container.querySelectorAll('[data-stream-slot="coming"]')).toHaveLength(9);
   });
 });

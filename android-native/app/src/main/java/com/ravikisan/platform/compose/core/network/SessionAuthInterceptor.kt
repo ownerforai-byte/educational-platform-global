@@ -34,7 +34,12 @@ class SessionAuthInterceptor(
             return response
         }
 
-        val forcedToken = FreshTokenResolver.resolveBlockingOffMain(sessionStore, forceRefresh = true)
+        val forcedToken = try {
+            FreshTokenResolver.resolveBlockingOffMain(sessionStore, forceRefresh = true)
+        } catch (t: Throwable) {
+            response.close()
+            throw t
+        }
         if (forcedToken.isNullOrBlank() || forcedToken == freshToken) {
             return response
         }

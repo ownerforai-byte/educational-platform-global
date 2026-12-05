@@ -16,19 +16,19 @@ export function LegalDoc({
   return (
     <div className="space-y-6">
       <header>
-        <span className="inline-block rounded-full bg-blue-100 text-[11px] font-bold uppercase tracking-wide text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
           Legal · {doc}
         </span>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight">{title}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{title}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
           Last updated: {updated}
         </p>
-        <p className="mt-4 rounded-xl border border-amber-300/50 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">
+        <p className="mt-5 rounded-2xl border border-accent-amber/40 bg-accent-amber/10 px-4 py-3.5 text-sm leading-6 text-accent-amber shadow-elev-1">
           {intro}
         </p>
       </header>
 
-      <div className="space-y-6 text-[15px] leading-relaxed text-foreground/90">
+      <div className="mt-2 space-y-6 text-[15px] leading-relaxed text-foreground/90">
         {children}
       </div>
     </div>
