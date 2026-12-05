@@ -42,5 +42,5 @@ val RnOnSurfaceDark = Color(0xFFF8FAFC)     // .dark --card-foreground
 val RnSurfaceVariantDark = Color(0xFF27303F)  // .dark --muted: 217 24% 20%
 val RnOnSurfaceVariantDark = Color(0xFF9DABBE) // .dark --muted-foreground: 215 20% 68%
 val RnOutlineDark = Color(0xFF313A49)       // .dark --border: 217 20% 24%
-val RnSecondaryDark = Color(0xFF049578)     // .dark --accent-cyan: 192 95% 58%
+val RnSecondaryDark = Color(0xFF2ED1FA)     // .dark --accent-cyan: 192 95% 58%
 val RnErrorDark = Color(0xFFF6657D)         // .dark --accent-rose: 350 89% 68%

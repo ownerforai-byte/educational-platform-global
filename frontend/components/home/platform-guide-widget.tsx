@@ -34,7 +34,7 @@ type ChatLine = { role: "user" | "assistant"; content: string };
 type View = "home" | "thread";
 
 function buildOpening(planLabel: string): string {
-  return `Hi — I'm Veer AI. You're on the ${planLabel} plan. Ask me anything — I'll keep it short and simple.`;
+  return `Hi — I'm Veer AI, and I work here on this platform. You're on the ${planLabel} plan. Ask me anything — I'll keep it short and simple.`;
 }
 
 /** Collect all available user context from localStorage. */

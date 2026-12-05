@@ -13,16 +13,21 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -63,22 +68,43 @@ fun CommunityScreen(viewModel: CommunityViewModel = hiltViewModel()) {
             state.posts.isEmpty() && !state.loading -> Column(Modifier.padding(32.dp)) {
                 Text("No posts yet", style = MaterialTheme.typography.titleMedium)
             }
-            else -> LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                items(state.posts, key = { it.id }) { post ->
-                    PostCard(post = post)
+            else -> {
+                // Page in the next cursor window a few rows before the end so
+                // the feed never stalls on page 1.
+                val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+                androidx.compose.runtime.LaunchedEffect(listState, state.posts.size, state.endReached) {
+                    androidx.compose.runtime.snapshotFlow {
+                        val info = listState.layoutInfo
+                        val lastVisible = info.visibleItemsInfo.lastOrNull()?.index ?: 0
+                        lastVisible >= info.totalItemsCount - 3
+                    }.collect { nearEnd ->
+                        if (nearEnd && !state.endReached && !state.loadingMore) viewModel.loadMore()
+                    }
                 }
-                if (!state.endReached) {
-                    item {
-                        Text(
-                            "Pull-to-load-more arrives with the refresh contract — " +
-                                "open the website for the full feed.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    items(state.posts, key = { it.id }) { post ->
+                        PostCard(post = post)
+                    }
+                    if (state.loadingMore) {
+                        item {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(12.dp),
+                                horizontalArrangement = Arrangement.Center,
+                            ) { CircularProgressIndicator(Modifier.size(20.dp)) }
+                        }
+                    } else if (!state.endReached) {
+                        item {
+                            Text(
+                                "Scroll for more posts",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                 }
             }

@@ -163,6 +163,13 @@ open class FakeAiChatRepository : AiChatRepository {
         savedQuizzes.add(request)
         return saveQuizResult
     }
+
+    var clearQuizCount: Int = 0
+    var clearQuizResult: Result<ClearChatHistoryResponseDto> = Result.success(ClearChatHistoryResponseDto(cleared = true, migrated = true))
+    override suspend fun clearQuizHistory(): Result<ClearChatHistoryResponseDto> {
+        clearQuizCount++
+        return clearQuizResult
+    }
 }
 
 /** In-memory console prefs fake (mode + guest-count persistence). */

@@ -122,6 +122,13 @@ object CurriculumRouteMap {
         if (normalized == "/syllabus") return CurriculumEntry(CurriculumSurface.SYLLABUS)
         if (normalized == "/subjects") return CurriculumEntry(CurriculumSurface.SUBJECTS)
         val segments = normalized.removePrefix("/").split('/')
+        // /syllabus/{subject}: the per-subject syllabus view. The native
+        // SYLLABUS surface aggregates every subject across tracks, so the
+        // subject segment narrows to that surface (the website's per-subject
+        // history tables are web-only data). Unknown subjects fall through.
+        if (segments.size == 2 && segments[0] == "syllabus") {
+            return if (segments[1] in subjectSlugs) CurriculumEntry(CurriculumSurface.SYLLABUS) else null
+        }
         val classSlug = segments.getOrNull(0)?.takeIf { isKnownClass(it) } ?: return null
         return when (segments.size) {
             1 -> CurriculumEntry(CurriculumSurface.CLASS_HUB, classSlug)
@@ -774,11 +781,14 @@ private fun SubjectSectionNav(
 ) {
     val science = subjectSlug in SCIENCE_SUBJECTS
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        // Syllabus and Chapters are embedded in the hub itself (official-syllabus
+        // panel + unit list); the hub is their destination.
         SectionChip("Syllabus", active == "syllabus") { onNavigatePath(basePath) }
         SectionChip("Curriculum", active == "curriculum") { onNavigatePath(basePath) }
         SectionChip("Chapters", active == "chapters") { onNavigatePath(basePath) }
         SectionChip("Theory & PYQs", active == "theory") { onNavigatePath("$basePath/theory") }
         SectionChip("Mind Maps", active == "mindmap") { onNavigatePath("$basePath/mindmap") }
+        SectionChip("Formulas", active == "formulas") { onNavigatePath("$basePath/formulas") }
         FilterChip(
             selected = active == "practical",
             onClick = { onNavigatePath(if (science) "/practical/$subjectSlug" else "/practical") },

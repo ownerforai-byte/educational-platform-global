@@ -103,6 +103,7 @@ import java.time.LocalTime
 fun HomeScreen(
     onOpenSearch: () -> Unit = {},
     onOpenUnit: (unitId: String) -> Unit = {},
+    onOpenNotifications: () -> Unit = {},
     onOpenLearn: () -> Unit = {},
     onOpenPractice: () -> Unit = {},
     onOpenAiTutor: () -> Unit = {},
@@ -146,6 +147,7 @@ fun HomeScreen(
                 GuestHeader(
                     onOpenSearch = onOpenSearch,
                     onOpenAuth = onOpenAuth,
+                    onOpenNotifications = onOpenNotifications,
                 )
             }
         }
@@ -198,6 +200,15 @@ fun HomeScreen(
                 onOpenRoute = open,
             )
         }
+
+        // The website's six continuous subject rails (knowledge cards streamed
+        // per subject, with pause/play and swipe held exactly like the web).
+        item {
+            com.ravikisan.platform.compose.ui.screens.rails.SubjectRailsSection(
+                onNavigatePath = open,
+                modifier = Modifier.padding(top = 4.dp),
+            )
+        }
     }
 }
 
@@ -211,6 +222,7 @@ fun HomeScreen(
 private fun GuestHeader(
     onOpenSearch: () -> Unit,
     onOpenAuth: () -> Unit,
+    onOpenNotifications: () -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
 
@@ -243,7 +255,7 @@ private fun GuestHeader(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 IconButton(
-                    onClick = { /* TODO: Notifications */ },
+                    onClick = onOpenNotifications,
                     modifier = Modifier
                         .size(44.dp)
                         .clip(CircleShape)

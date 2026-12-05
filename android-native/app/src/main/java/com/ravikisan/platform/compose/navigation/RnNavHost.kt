@@ -202,7 +202,7 @@ object Routes {
     const val LAB_TOPIC = "lab/{id}"
     const val AD_P_TABLE = "ad-p-table"
     const val PERIODIC_TABLE = "periodic-table"
-    const val FORMULAS = "formulas"
+    const val FORMULAS = "formulas?subject={subject}"
     const val THEOREMS = "theorems"
     const val DERIVATIONS = "derivations"
     const val GRAPHS = "graphs"
@@ -688,6 +688,11 @@ fun RnNavHost() {
             parts.size == 4 && parts[2] == "chapters" -> Routes.studyUnit(android.net.Uri.encode("${parts[0]}:${parts[1]}:${parts[3]}"))
             href.startsWith("/lab/") -> Routes.LAB_TOPIC.replace("{id}", android.net.Uri.encode(href.removePrefix("/lab/")))
             href == "/mindmap" || href.endsWith("/mindmap") -> Routes.MINDMAP
+            // Subject sub-pages that have a native bank surface: open the
+            // native screen instead of a generic WebView page.
+            parts.size >= 3 && parts[0].endsWith("-notes") && parts[2] == "formulas" ->
+                Routes.FORMULAS.replace("{subject}", android.net.Uri.encode(parts[1]))
+            parts.size >= 3 && parts[0].endsWith("-notes") && parts[2] == "pyqs" -> Routes.PYQS
             href == "/practical" || href.startsWith("/practical/") -> Routes.PRACTICAL
             href.startsWith("/lessons/") -> Routes.lesson(href.removePrefix("/lessons/"))
             href.startsWith("/legend/") -> Routes.legendSubject(href.removePrefix("/legend/"))
@@ -819,7 +824,7 @@ fun RnNavHost() {
                 currentRoute == Routes.OFFICIAL_SYLLABUS ||
                 currentRoute == Routes.NOTES_ARCHIVE ||
                 currentRoute == Routes.PYQS ||
-                currentRoute == Routes.FORMULAS ||
+                currentRoute.startsWith("formulas") ||
                 currentRoute == Routes.DERIVATIONS ||
                 currentRoute == Routes.THEOREMS ||
                 currentRoute == Routes.PRACTICAL ||
@@ -856,12 +861,17 @@ fun RnNavHost() {
                     themeMode = themeMode,
                     onSelectTheme = { mode -> themePref.setThemeMode(mode) },
                     onNavigateHref = { href ->
-                        when (href) {
-                            "/home" -> goTopLevel(Routes.HOME)
-                            "/subjects" -> goTopLevel(Routes.SUBJECTS)
-                            "/ai" -> goTopLevel(Routes.AI_TOOLS)
-                            "/ai/community" -> goTopLevel(Routes.COMMUNITY)
-                            "/profile" -> goTopLevel(Routes.PROFILE)
+                        when {
+                            // Absolute website URLs open in the in-app web view.
+                            href.startsWith("https://harindrasah.com.np") -> {
+                                val path = href.removePrefix("https://harindrasah.com.np").ifBlank { "/" }
+                                openNativeRoute(Routes.webPage(path, path.trim('/').substringAfterLast('/').replace('-', ' ').replaceFirstChar { it.uppercase() }.ifBlank { "Website" }))
+                            }
+                            href == "/home" -> goTopLevel(Routes.HOME)
+                            href == "/subjects" -> goTopLevel(Routes.SUBJECTS)
+                            href == "/ai" -> goTopLevel(Routes.AI_TOOLS)
+                            href == "/ai/community" -> goTopLevel(Routes.COMMUNITY)
+                            href == "/profile" -> goTopLevel(Routes.PROFILE)
                             else -> openPath(href)
                         }
                     },
@@ -908,10 +918,13 @@ fun RnNavHost() {
             }
         },
     ) { innerPadding ->
+        com.ravikisan.platform.compose.ui.components.effects.RnAnimatedBackground(
+            modifier = Modifier.padding(innerPadding),
+        ) {
         NavHost(
             navController = navController,
             startDestination = Routes.HOME,
-            modifier = Modifier.padding(innerPadding),
+            modifier = Modifier.fillMaxSize(),
             enterTransition = { RnNavTransitions.resolveEnter(this, topLevelRouteSet, modalRouteSet) },
             exitTransition = { RnNavTransitions.resolveExit(this, topLevelRouteSet, modalRouteSet) },
             popEnterTransition = { RnNavTransitions.resolvePopEnter(this, topLevelRouteSet, modalRouteSet) },
@@ -928,6 +941,7 @@ fun RnNavHost() {
                 HomeScreen(
                     onOpenSearch = { navController.navigateSafely(Routes.SEARCH) },
                     onOpenUnit = { unitId -> navController.navigateSafely(Routes.studyUnit(unitId)) },
+                    onOpenNotifications = { navController.navigateSafely(Routes.NOTIFICATIONS) },
                     onOpenLearn = { goTopLevel(Routes.SUBJECTS) },
                     onOpenPractice = { navController.navigateSafely(Routes.PRACTICE) },
                     onOpenAiTutor = { navController.navigateSafely(Routes.AI_TUTOR) },
@@ -1048,6 +1062,7 @@ fun RnNavHost() {
                 ProfileScreen(
                     onOpenNotifications = { navController.navigateSafely(Routes.NOTIFICATIONS) },
                     onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
+                    onOpenRecord = { navController.navigateSafely(Routes.PROFILE_EDIT) },
                     onNavigatePath = openPath,
                 )
             }
@@ -1362,7 +1377,11 @@ fun RnNavHost() {
             }
             composable(
                 route = Routes.OFFICIAL_SYLLABUS,
-                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/syllabus" }),
+                arguments = listOf(navArgument("slug") { type = NavType.StringType; defaultValue = "" }),
+                deepLinks = listOf(
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/syllabus" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/syllabus/{slug}" },
+                ),
             ) {
                 CurriculumScreen(
                     entry = CurriculumEntry(CurriculumSurface.SYLLABUS),
@@ -1478,10 +1497,12 @@ fun RnNavHost() {
             }
             composable(
                 route = Routes.FORMULAS,
+                arguments = listOf(navArgument("subject") { type = NavType.StringType; defaultValue = "" }),
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/formulas" }),
-            ) {
+            ) { entry ->
                 ManifestBankScreen(
                     kind = BankKind.FORMULAS,
+                    subject = entry.arguments?.getString("subject")?.takeIf { it.isNotBlank() },
                     onBack = { navController.popBackSafely() },
                     onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
                     onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
@@ -2062,6 +2083,7 @@ fun RnNavHost() {
                     }
                 }
             }
+        }
         }
         }
         }

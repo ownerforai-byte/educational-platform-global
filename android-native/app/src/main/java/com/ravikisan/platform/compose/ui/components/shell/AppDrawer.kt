@@ -50,6 +50,13 @@ import androidx.compose.material.icons.filled.SpaceDashboard
 import androidx.compose.material.icons.filled.TableChart
 import androidx.compose.material.icons.filled.Toll
 import androidx.compose.material.icons.filled.TrendingUp
+import androidx.compose.material.icons.filled.Campaign
+import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Gavel
+import androidx.compose.material.icons.filled.Help
+import androidx.compose.material.icons.filled.Policy
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -151,6 +158,19 @@ private val DRAWER_GROUPS: List<DrawerGroup> = listOf(
             DrawerNavItem("Saved Bookmarks", "/bookmarks", Icons.Filled.Bookmark),
             DrawerNavItem("Spark Wallet", "/credits", Icons.Filled.Toll),
             DrawerNavItem("Settings", "/settings", Icons.Filled.Settings),
+        ),
+    ),
+    DrawerGroup(
+        title = "Website & Help",
+        items = listOf(
+            DrawerNavItem("Website", "https://harindrasah.com.np", Icons.Filled.Public),
+            DrawerNavItem("Help Center", "/help", Icons.Filled.Help),
+            DrawerNavItem("Contact Us", "/contact", Icons.Filled.Email),
+            DrawerNavItem("Official Sources", "/official-sources", Icons.Filled.LibraryBooks),
+            DrawerNavItem("Changelog", "/changelog", Icons.Filled.Campaign),
+            DrawerNavItem("Service Status", "/status", Icons.Filled.CloudOff),
+            DrawerNavItem("Privacy Policy", "https://harindrasah.com.np/legal/privacy", Icons.Filled.Policy),
+            DrawerNavItem("Terms of Use", "https://harindrasah.com.np/legal/terms", Icons.Filled.Gavel),
         ),
     ),
 )

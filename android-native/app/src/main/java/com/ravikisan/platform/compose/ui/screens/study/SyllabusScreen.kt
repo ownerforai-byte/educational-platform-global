@@ -76,8 +76,9 @@ fun SyllabusScreen(
     val selectedSubject = selectedClass?.subjects?.firstOrNull { it.slug == selectedSubjectSlug }
 
     // Load units when entering level 3; clear them on the way back.
-    LaunchedEffect(selectedSubjectSlug) {
-        if (selectedSubjectSlug != null && lowerSubject == null) viewModel.loadUnits(selectedSubjectSlug)
+    val pendingSubjectSlug = selectedSubjectSlug
+    LaunchedEffect(pendingSubjectSlug) {
+        if (pendingSubjectSlug != null && lowerSubject == null) viewModel.loadUnits(pendingSubjectSlug)
     }
 
     when {
@@ -158,6 +159,7 @@ private fun LowerUnitList(
             )
         }
     }
+}
 
 @Composable
 private fun ClassList(

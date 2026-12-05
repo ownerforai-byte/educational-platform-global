@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -62,6 +63,8 @@ data class BookmarksUiState(
     val error: String? = null,
     val items: List<MobileBookmarkDto> = emptyList(),
     val deleting: Set<String> = emptySet(),
+    val nextCursor: String? = null,
+    val loadingMore: Boolean = false,
 )
 
 @HiltViewModel
@@ -103,7 +106,31 @@ class BookmarksViewModel @Inject constructor(
             loading = false,
             fromCache = fromCache,
             items = payload.page.items,
+            nextCursor = payload.page.nextCursor,
         )
+    }
+
+    /** Append the next cursor page (the website keeps scrolling the list). */
+    fun loadMore() {
+        val cursor = _state.value.nextCursor ?: return
+        if (_state.value.loadingMore || _state.value.loading) return
+        _state.value = _state.value.copy(loadingMore = true)
+        viewModelScope.launch {
+            when (val result = repository.loadBookmarks(cursor = cursor)) {
+                is ProgressRepository.Result.Unavailable ->
+                    _state.value = _state.value.copy(loadingMore = false, error = result.message)
+                is ProgressRepository.Result.Fresh -> {
+                    val page = result.payload as ProgressRepository.Payload.BookmarksPage
+                    _state.value = _state.value.copy(
+                        loadingMore = false,
+                        items = _state.value.items + page.page.items,
+                        nextCursor = page.page.nextCursor,
+                    )
+                }
+                is ProgressRepository.Result.Cached ->
+                    _state.value = _state.value.copy(loadingMore = false)
+            }
+        }
     }
 
     fun delete(item: MobileBookmarkDto) {
@@ -188,6 +215,7 @@ private fun BookmarkCard(
     }
 }
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun BookmarksScreen(
     onSignIn: () -> Unit = {},
@@ -196,6 +224,13 @@ fun BookmarksScreen(
     viewModel: BookmarksViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+    val refreshState = androidx.compose.material3.pulltorefresh.rememberPullToRefreshState()
+    androidx.compose.material3.pulltorefresh.PullToRefreshBox(
+        isRefreshing = state.loading,
+        onRefresh = viewModel::refresh,
+        state = refreshState,
+        modifier = Modifier.fillMaxSize(),
+    ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
         contentPadding = PaddingValues(vertical = 16.dp),
@@ -286,7 +321,23 @@ fun BookmarksScreen(
                 items(state.items, key = { it.id }) { item ->
                     BookmarkCard(item, item.id in state.deleting) { viewModel.delete(item) }
                 }
+                if (state.nextCursor != null) {
+                    item(key = "load-more") {
+                        if (state.loadingMore) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(12.dp),
+                                horizontalArrangement = Arrangement.Center,
+                            ) { CircularProgressIndicator(Modifier.size(20.dp)) }
+                        } else {
+                            Button(
+                                onClick = viewModel::loadMore,
+                                modifier = Modifier.fillMaxWidth().padding(8.dp),
+                            ) { Text("Load more bookmarks") }
+                        }
+                    }
+                }
             }
         }
+    }
     }
 }

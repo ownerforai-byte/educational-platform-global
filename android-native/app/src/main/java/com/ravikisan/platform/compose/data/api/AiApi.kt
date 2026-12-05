@@ -149,4 +149,10 @@ interface AiApi {
         @Body body: SaveQuizHistoryRequestDto,
         @Header("Authorization") authorization: String? = null,
     ): Response<SaveQuizHistoryResponseDto>
+
+    /** `DELETE /api/ai-quiz-history` — clear all saved quizzes for the user. */
+    @DELETE("api/ai-quiz-history")
+    suspend fun clearQuizHistory(
+        @Header("Authorization") authorization: String? = null,
+    ): Response<ClearChatHistoryResponseDto>
 }

@@ -40,6 +40,9 @@ describe("isViewableSrc", () => {
     expect(isViewableSrc("https://tsvbksfegvdjwczzfdcx.supabase.co/object/public/bucket/a.pdf")).toBe(true);
     expect(isViewableSrc("https://lqzjcwbkpeiqslqhxxmu.supabase.co/object/public/bucket/a.pdf")).toBe(true);
     expect(isViewableSrc("https://www.youtube.com/watch?v=abc")).toBe(true);
+    expect(
+      isViewableSrc("https://giwmscdnone.gov.np/media/pdf_upload/biology-grade-11.pdf"),
+    ).toBe(true);
     expect(isViewableSrc("https://evil.example/file.pdf")).toBe(false);
     expect(isViewableSrc("javascript:alert(1)")).toBe(false);
     expect(isViewableSrc("data:text/html,<script></script>")).toBe(false);

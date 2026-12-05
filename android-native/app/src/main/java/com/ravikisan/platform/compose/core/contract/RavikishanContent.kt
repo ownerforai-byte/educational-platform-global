@@ -1,5 +1,7 @@
 package com.ravikisan.platform.compose.core.contract
 
+import com.ravikisan.platform.compose.ui.screens.rails.RailCard
+import com.ravikisan.platform.compose.ui.screens.rails.RailRow
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 
@@ -40,6 +42,15 @@ data class RavikishanContentFile(
     val detail: String? = null,
     /** PYQ bank files (`practice/questions/…`): question + marks + solution. */
     val questions: List<RavikishanQuestionDto> = emptyList(),
+    // ── Home-rail card files (`visuals/rails/…`, schema "home-rail/v1") ──
+    // Additive with defaults so every other classified file still parses.
+    val schema: String? = null,
+    val draft: Boolean = false,
+    val classSlug: String? = null,
+    val subjectSlug: String? = null,
+    val unitTitle: String? = null,
+    val card: RailCard? = null,
+    val rows: List<RailRow> = emptyList(),
 )
 
 @Serializable

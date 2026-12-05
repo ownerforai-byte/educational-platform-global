@@ -141,6 +141,34 @@ describe("chapter resource classification", () => {
     expect(algebra.every((p) => p.src.includes("drive.google.com"))).toBe(true);
   });
 
+  it("streams official CDC Grade 11 textbooks as subject references", () => {
+    const textbookBySubject = {
+      biology: "cdc-grade11-biology-textbook",
+      physics: "cdc-grade11-physics-textbook",
+      chemistry: "cdc-grade11-chemistry-textbook",
+      english: "cdc-grade11-english-textbook",
+      nepali: "cdc-grade11-nepali-textbook",
+    } as const;
+
+    for (const [subject, id] of Object.entries(textbookBySubject)) {
+      const unit = SYLLABUS.find((track) => track.slug === CLASS_11)!
+        .subjects.find((item) => item.slug === subject)!.units[0];
+      const textbook = getChapterStreamPdfs(CLASS_11, subject, unit.id).find(
+        (stream) => stream.id === id,
+      );
+      expect(textbook, `${subject} CDC textbook`).toBeDefined();
+      expect(textbook!.src).toMatch(
+        /^https:\/\/giwmscdnone\.gov\.np\/media\/pdf_upload\/.+\.pdf$/,
+      );
+      expect(textbook!.scope).toBe("subject");
+      expect(textbook!.source).toBe("platform");
+    }
+
+    expect(getChapterStreamPdfs(CLASS_12, "physics", "physical-quantities")).not.toContainEqual(
+      expect.objectContaining({ id: "cdc-grade11-physics-textbook" }),
+    );
+  });
+
   it("streams real chapter PDFs from the live sources, not empty arrays", () => {
     const algebra = getChapterStreamPdfs(CLASS_11, "mathematics", "algebra");
     expect(algebra.length).toBeGreaterThan(0);

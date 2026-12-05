@@ -7,8 +7,8 @@ import { postPlatformGuideMessage } from "@/lib/api/platform-guide";
 type ChatLine = { role: "user" | "assistant"; content: string };
 type View = "home" | "thread";
 
-const OPENING =
-  "Hi — I'm Veer AI. Ask me anything — I'll keep it short and simple.";
+/** Greeting reply — shown only after the visitor asks their first question. */
+const GREETING = "Hi — I'm Veer AI, and this platform's guide. Ask me anything…";
 
 const SUGGESTIONS = [
   "What can I study here?",
@@ -21,7 +21,8 @@ const SUGGESTIONS = [
  * Free public guide for the landing page — a compact corner widget.
  * Same fuel as the old embedded chat: postPlatformGuideMessage transcript
  * with a suggestion-first home view, typing state, error line, and
- * auto-scrolling thread. Escape closes; the trigger toggles aria-expanded.
+ * auto-scrolling thread. The greeting is never shown proactively — it is
+ * sent as the first reply only after the visitor asks something.
  */
 export function VisitorGuideWidget() {
   const [open, setOpen] = useState(false);
@@ -29,10 +30,9 @@ export function VisitorGuideWidget() {
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [lines, setLines] = useState<ChatLine[]>([
-    { role: "assistant", content: OPENING },
-  ]);
+  const [lines, setLines] = useState<ChatLine[]>([]);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const greetedRef = useRef(false);
 
   useEffect(() => {
     if (!open) return;
@@ -58,7 +58,13 @@ export function VisitorGuideWidget() {
       setInput("");
       setError(null);
       setView("thread");
-      setLines((prev) => [...prev, { role: "user", content: text }]);
+      setLines((prev) => {
+        const withUser: ChatLine[] = [...prev, { role: "user", content: text }];
+        return greetedRef.current
+          ? withUser
+          : [...withUser, { role: "assistant", content: GREETING }];
+      });
+      greetedRef.current = true;
       setSending(true);
       try {
         const { reply } = await postPlatformGuideMessage(text);
@@ -73,7 +79,8 @@ export function VisitorGuideWidget() {
   );
 
   const startFresh = useCallback(() => {
-    setLines([{ role: "assistant", content: OPENING }]);
+    setLines([]);
+    greetedRef.current = false;
     setError(null);
     setInput("");
     setView("home");
@@ -141,7 +148,6 @@ export function VisitorGuideWidget() {
           {/* ── Body ── */}
           {view === "home" ? (
             <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
-              <p className="text-xs leading-relaxed text-foreground/90">{OPENING}</p>
               {lines.length > 1 && (
                 <button
                   type="button"

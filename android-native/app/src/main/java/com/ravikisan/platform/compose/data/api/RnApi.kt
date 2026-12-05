@@ -75,6 +75,12 @@ interface RnApi {
         @Query("cursor") cursor: String? = null,
     ): Response<MobileNotesResponse>
 
+    /** `POST /api/search` — Veer semantic search over the whole curriculum. */
+    @POST("api/search")
+    suspend fun search(
+        @Body body: com.ravikisan.platform.compose.core.contract.SearchRequestDto,
+    ): Response<com.ravikisan.platform.compose.core.contract.SearchResponseDto>
+
     /**
      * `GET /api/ravikishan-notes?path=<key>` — the WEBSITE's classified content
      * API (`backend/src/api/content/ravikishan-notes.controller.ts`; the site

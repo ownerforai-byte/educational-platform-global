@@ -56,6 +56,35 @@ object RnMotion {
     const val ROUTE_EXIT_MS: Int = 200
     const val FLIP_MS: Int = 420
 
+    // ── Named `@keyframes` of globals.css, as Compose durations ─────────────
+    /** `.animate-fade-in` — fadeIn 0.25s. */
+    const val FADE_IN_MS: Int = 250
+    /** `.animate-slide-in-left` — slideInLeft 0.28s. */
+    const val SLIDE_IN_LEFT_MS: Int = 280
+    /** `.animate-backdrop-in` — backdropIn 0.2s. */
+    const val BACKDROP_IN_MS: Int = 200
+    /** `.animate-pop-in` — popIn 0.3s. */
+    const val POP_IN_MS: Int = 300
+    /** `.card-rise-in` / `portal-block-reveal` entrance. */
+    const val CARD_RISE_MS: Int = 500
+    /** `.viz-in` / `viz-fade-up` 360ms. */
+    const val VIZ_IN_MS: Int = 360
+    /** `.auth-card-in` 520ms. */
+    const val AUTH_CARD_MS: Int = 520
+    /** `.animate-gradient-text` gradientShift 5s. */
+    const val GRADIENT_SHIFT_MS: Int = 5000
+    /** `.auth-shell-aurora` 16s alternate. */
+    const val AURORA_MS: Int = 16000
+    /** `.merit-badge-flash` shimmer 3.2s. */
+    const val SHIMMER_MS: Int = 3200
+    /** `.subject-rail-track` marquee 48s linear. */
+    const val RAIL_SCROLL_MS: Int = 48000
+    /** Hover/press micro-interactions (`hover-effects.css`) 100ms. */
+    const val HOVER_MS: Int = 100
+
+    /** `cubic-bezier(0.22, 1, 0.36, 1)` used by viz/card entrances. */
+    val SoftEnterEasing = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
+
     /** Mirrors `--motion-enter: cubic-bezier(0.16, 1, 0.3, 1)`. */
     val EnterEasing = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)
 

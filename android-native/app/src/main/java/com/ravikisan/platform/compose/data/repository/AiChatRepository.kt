@@ -119,6 +119,7 @@ interface AiChatRepository {
     suspend fun quizHistory(limit: Int? = null): Result<QuizHistoryListResponseDto>
     suspend fun quizHistoryDetail(id: String): Result<QuizHistoryDetailDto>
     suspend fun saveQuizHistory(request: SaveQuizHistoryRequestDto): Result<SaveQuizHistoryResponseDto>
+    suspend fun clearQuizHistory(): Result<ClearChatHistoryResponseDto>
 }
 
 @Singleton
@@ -317,6 +318,10 @@ class SseAiChatRepository @Inject constructor(
 
     override suspend fun quizHistoryDetail(id: String): Result<QuizHistoryDetailDto> =
         gateCall { api.quizHistoryDetail(id, bearerOrNull()) }
+
+    override suspend fun clearQuizHistory(): Result<ClearChatHistoryResponseDto> =
+        gateCall { api.clearQuizHistory(bearerOrNull()) }
+            .invalidateOnSuccess("ai-cluster:quiz-history")
 
     // ── Writes (honest errors, never cached) ────────────────────────────────
 

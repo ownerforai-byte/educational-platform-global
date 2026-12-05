@@ -22,10 +22,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Policy
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material.icons.filled.Star
@@ -298,6 +301,36 @@ fun SettingsScreen(
                     "NEB, CDC, MoEST · not affiliated",
                 ) {
                     openUrl(context, "https://harindrasah.com.np/official-sources")
+                }
+            }
+
+            // ── About & legal (website footer registry) ───────────────
+            GroupCard(Icons.Filled.Policy, RnAccent.sky, "About & legal") {
+                val webLegal = listOf(
+                    Triple("Privacy", "How your data is handled", "/legal/privacy"),
+                    Triple("Terms", "Terms of use", "/legal/terms"),
+                    Triple("Cookies", "Cookie policy", "/legal/cookies"),
+                    Triple("Purchases", "Payments and refunds", "/legal/purchases"),
+                    Triple("Data safety", "What is stored and why", "/legal/data-safety"),
+                    Triple("Content rating", "Age-appropriate content", "/legal/content-rating"),
+                    Triple("Attribution", "Curriculum sources credited", "/legal/attribution"),
+                    Triple("Takedown", "Report content", "/legal/takedown"),
+                )
+                webLegal.forEachIndexed { index, (title, detail, path) ->
+                    SettingsLink(
+                        if (index % 2 == 0) Icons.Filled.Policy else Icons.Filled.Info,
+                        if (index % 2 == 0) RnAccent.sky else RnAccent.violet,
+                        title,
+                        detail,
+                    ) {
+                        openUrl(context, "https://harindrasah.com.np$path")
+                    }
+                }
+                SettingsLink(Icons.Filled.Public, RnAccent.emerald, "Open website", "harindrasah.com.np") {
+                    openUrl(context, "https://harindrasah.com.np")
+                }
+                SettingsLink(Icons.Filled.Campaign, RnAccent.amber, "Changelog & status", "What shipped, live service status") {
+                    openUrl(context, "https://harindrasah.com.np/changelog")
                 }
             }
 

@@ -58,6 +58,7 @@ data class AiQuizHistoryState(
     val error: String? = null,
     val accessLevel: AccessLevel = AccessLevel.GUEST,
     val openDetail: QuizHistoryDetailDto? = null,
+    val clearing: Boolean = false,
 )
 
 @HiltViewModel
@@ -121,6 +122,25 @@ class AiQuizHistoryViewModel @Inject constructor(
     fun closeDetail() {
         _state.value = _state.value.copy(openDetail = null)
     }
+
+    /** `DELETE /api/ai-quiz-history` — the website's Clear-all action. */
+    fun clearAll() {
+        if (_state.value.clearing) return
+        _state.value = _state.value.copy(clearing = true)
+        scope.launch {
+            repository.clearQuizHistory().fold(
+                onSuccess = {
+                    _state.value = _state.value.copy(clearing = false, rows = emptyList(), openDetail = null)
+                },
+                onFailure = { err ->
+                    _state.value = _state.value.copy(
+                        clearing = false,
+                        error = err.message?.takeIf { it.isNotBlank() } ?: "Could not clear quiz history",
+                    )
+                },
+            )
+        }
+    }
 }
 
 @Composable
@@ -162,6 +182,12 @@ fun AiQuizHistoryScreen(
             title = "Quiz History",
             description = "Review your quiz attempts, answers and AI feedback.",
         )
+        if (state.rows.isNotEmpty()) {
+            androidx.compose.material3.TextButton(
+                onClick = viewModel::clearAll,
+                enabled = !state.clearing,
+            ) { Text(if (state.clearing) "Clearing…" else "Clear all") }
+        }
         val errMsg = state.error
         when {
             state.loading -> AiLoadingState(label = "Loading your quizzes…")

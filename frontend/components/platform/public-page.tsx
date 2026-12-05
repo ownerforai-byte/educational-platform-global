@@ -2,17 +2,14 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { Footer } from "@/components/layout/footer";
+import { PublicNav } from "./public-nav";
 import { CANONICAL_SITE_URL } from "@/lib/site-url";
+import { platformLinks } from "@/lib/core/platform-links";
 import { JsonLd } from "./json-ld";
 
 const PUBLIC_SITE = CANONICAL_SITE_URL.replace(/\/+$/, "");
 
-export const platformLinks = [
-  ["About", "/about"], ["What it has", "/what-it-has"], ["Blog", "/blog"], ["NEB Updates", "/neb-updates"],
-  ["Official sources", "/official-sources"],
-  ["How It Works", "/how-it-works"], ["Contact", "/contact"], ["Help", "/help"],
-  ["Parents", "/parents"], ["Site Map", "/sitemap-page"],
-] as const;
+export { platformLinks };
 
 export function Action({ href, children, secondary = false }: {
   href: string; children: ReactNode; secondary?: boolean;
@@ -85,30 +82,30 @@ export function PublicPage({ current, eyebrow, title, intro, children, smallHead
     <JsonLd data={structuredData} />
     <a href="#platform-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-primary-foreground">Skip to content</a>
     <header data-rn-web-chrome="" className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
-        <Link href="/home" className="group flex items-center gap-3 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-          <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-600/20 ring-1 ring-white/10 transition-transform duration-200 motion-safe:group-hover:-translate-y-0.5">
-            <BookOpen className="h-5 w-5" />
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <Link href="/home" className="group flex min-w-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+          <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-600/20 ring-1 ring-white/10">
+            <BookOpen className="h-4 w-4" />
           </span>
-          <span className="font-bold leading-tight">Ravikisan&apos;s Platform<span className="block text-xs font-normal text-muted-foreground">NEB Class 11 &amp; 12 · Nepal</span></span>
+          <span className="min-w-0 truncate text-sm font-bold leading-tight">Ravikisan&apos;s Platform<span className="block truncate text-[11px] font-normal text-muted-foreground">NEB Class 11 &amp; 12 · Nepal</span></span>
         </Link>
-        <Link href="/signup" className="inline-flex min-h-12 items-center rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 transition-all duration-200 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">Create an account</Link>
-      </div>
-      <nav aria-label="Platform information" className="mx-auto max-w-6xl px-4 pb-3 sm:px-6">
-        <ul className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <nav aria-label="Platform information" className="hidden items-center gap-1 md:flex">
           {platformLinks.map(([label, href]) => (
-            <li key={href} className="shrink-0">
-              <Link
-                href={href}
-                aria-current={current === href ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full border px-4 py-2.5 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${current === href ? "border-primary/30 bg-primary/10 text-primary shadow-sm" : "border-border/60 bg-muted/40 text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground"}`}
-              >
-                {label}
-              </Link>
-            </li>
+            <Link
+              key={href}
+              href={href}
+              aria-current={current === href ? "page" : undefined}
+              className={`inline-flex h-9 items-center whitespace-nowrap rounded-lg px-2.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${current === href ? "bg-primary/10 font-semibold text-primary" : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"}`}
+            >
+              {label}
+            </Link>
           ))}
-        </ul>
-      </nav>
+        </nav>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <Link href="/signup" className="inline-flex h-9 items-center rounded-lg bg-primary px-3.5 text-[13px] font-semibold text-primary-foreground shadow-sm shadow-primary/25 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">Create an account</Link>
+          <PublicNav current={current} />
+        </div>
+      </div>
     </header>
     <main id="platform-content" className="relative mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
       {/* Soft light bloom behind the hero — the platform&apos;s entrance signature */}

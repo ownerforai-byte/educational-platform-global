@@ -89,7 +89,7 @@ describe("official sources page", () => {
     expect(read("app/about/page.tsx")).toContain("/official-sources");
     expect(read("components/layout/footer.tsx")).toContain('"/official-sources"');
     expect(read("lib/core/site-index.ts")).toContain('"/official-sources"');
-    expect(read("components/platform/public-page.tsx")).toContain('"/official-sources"');
+    expect(read("lib/core/platform-links.ts")).toContain('"/official-sources"');
   });
 
   it("is routable and indexed, not a dangling link", () => {

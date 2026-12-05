@@ -46,6 +46,7 @@ describe("proxy security headers", () => {
     // the CSP can never silently point at a stale project.
     expect(csp).toContain("https://drive.google.com");
     expect(csp).toContain("https://docs.google.com");
+    expect(csp).toContain("https://giwmscdnone.gov.np");
     expect(csp).toContain("https://www.youtube.com");
     expect(csp).toContain("https://player.vimeo.com");
     expect(csp).toContain("https://webnotee.com");

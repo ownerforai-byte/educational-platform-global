@@ -121,6 +121,25 @@ export async function firebaseDeleteUser(uid: string): Promise<boolean> {
   }
 }
 
+/**
+ * Whether a Firebase Auth account exists for the email.
+ * `null` = the lookup itself failed (do not claim "no account" then).
+ */
+export async function firebaseUserExistsByEmail(email: string): Promise<boolean | null> {
+  const adminAuth = auth();
+  if (!adminAuth) return null;
+  try {
+    await adminAuth.getUserByEmail(email.trim());
+    return true;
+  } catch (err) {
+    const code =
+      typeof err === "object" && err && "code" in err ? String((err as { code?: unknown }).code) : "";
+    if (code === "auth/user-not-found") return false;
+    console.warn("[Auth] getUserByEmail failed:", err instanceof Error ? err.message : err);
+    return null;
+  }
+}
+
 function emailActionHtml(heading: string, link: string): string {
   const safeLink = link.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   return `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#111827;padding:24px"><h1 style="font-size:20px">${heading}</h1><p><a href="${safeLink}" style="display:inline-block;padding:12px 20px;background:#2563eb;color:#fff;border-radius:8px;text-decoration:none">Continue</a></p><p>If the button does not work, open this link directly:</p><p><a href="${safeLink}">${safeLink}</a></p></body></html>`;

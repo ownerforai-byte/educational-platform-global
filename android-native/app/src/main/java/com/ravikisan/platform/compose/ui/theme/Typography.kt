@@ -5,6 +5,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ravikisan.platform.compose.R
 
@@ -108,11 +109,25 @@ object RnType {
     )
 }
 
-/** Web `.type-numerical` font-feature list: tabular + lining figures. */
-private const val TABULAR_FIGURES = "\"tnum\" on, \"lnum\" on"
+/** Web `.type-numerical` font-feature list: tabular + lining + cv11 figures. */
+private const val TABULAR_FIGURES = "\"tnum\" on, \"lnum\" on, \"cv11\" on"
 
 /** `.type-numerical` for any style — shared entry point for numeric UI. */
 fun TextStyle.tabular(): TextStyle = copy(fontFeatureSettings = TABULAR_FIGURES)
+
+/**
+ * Web `.type-nepali`: Devanagari text keeps Inter's fallback chain on Android
+ * (the system Devanagari face substitutes), with the web's kern feature and
+ * +0.005em tracking.
+ */
+fun TextStyle.nepali(): TextStyle = copy(
+    fontFeatureSettings = "\"kern\" on",
+    letterSpacing = (fontSize.value * 0.005f).sp,
+)
+
+/** Web `.prose` h2 left rule: 4px primary bar on the heading. Not a text style
+ *  token, but the same scale family, so the metric lives beside the scale. */
+val RnProseHeading2Rule: androidx.compose.ui.unit.Dp = 4.dp
 
 /**
  * Material 3 slot → website class map (ascending, so a screen that already

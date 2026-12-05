@@ -48,6 +48,16 @@ const CLASS_12_NOTES = "class-12-notes";
 export const DOCS: Doc[] = [
   // ── Biology ───────────────────────────────────────────────────────────
   {
+    key: "cdc-grade11-biology-textbook",
+    title: "Biology Grade 11 — CDC Textbook (Feedback Copy, 2081)",
+    subject: "Biology",
+    topic: "Class 11 · Official textbook",
+    description:
+      "Complete Grade 11 Biology textbook published by Nepal's Curriculum Development Centre (CDC), streamed from the official government media host.",
+    href: "https://giwmscdnone.gov.np/media/pdf_upload/3.%20Reduced-Biology_grade_11_ck4uozj.pdf",
+    kind: "pdf",
+  },
+  {
     key: "study-hub",
     title: "Study Hub — Biology · Chemistry · Physics",
     subject: "Biology",
@@ -147,6 +157,16 @@ export const DOCS: Doc[] = [
 
   // ── Physics ───────────────────────────────────────────────────────────
   {
+    key: "cdc-grade11-physics-textbook",
+    title: "Physics Grade 11 — CDC Textbook (Feedback Copy, 2081)",
+    subject: "Physics",
+    topic: "Class 11 · Official textbook",
+    description:
+      "Complete Grade 11 Physics textbook published by Nepal's Curriculum Development Centre (CDC), streamed from the official government media host.",
+    href: "https://giwmscdnone.gov.np/media/pdf_upload/1.%20Reduced-%20Grde-11-Physics_ogc1tkt.pdf",
+    kind: "pdf",
+  },
+  {
     key: "ideal-and-real-gases-notes",
     title: "Ideal & Real Gases — Notes",
     subject: "Physics",
@@ -221,6 +241,16 @@ export const DOCS: Doc[] = [
   },
 
   // ── Chemistry ─────────────────────────────────────────────────────────
+  {
+    key: "cdc-grade11-chemistry-textbook",
+    title: "Chemistry Grade 11 — CDC Textbook (Feedback Copy, 2081)",
+    subject: "Chemistry",
+    topic: "Class 11 · Official textbook",
+    description:
+      "Complete Grade 11 Chemistry textbook published by Nepal's Curriculum Development Centre (CDC), streamed from the official government media host.",
+    href: "https://giwmscdnone.gov.np/media/pdf_upload/5.%20Reduced-Chemistry%20grade%2011_jndm9il.pdf",
+    kind: "pdf",
+  },
   {
     key: "chemistry-mcq-test",
     title: "Chemistry — MCQ Test",
@@ -416,6 +446,16 @@ export const DOCS: Doc[] = [
 
   // English
   {
+    key: "cdc-grade11-english-textbook",
+    title: "English Grade 11 — CDC Textbook (2080)",
+    subject: "English",
+    topic: "Class 11 · Official textbook",
+    description:
+      "Complete Grade 11 English textbook published by Nepal's Curriculum Development Centre (CDC), streamed from the official government media host.",
+    href: "https://giwmscdnone.gov.np/media/pdf_upload/Reds-eng%2011%20for%20web%20site_jwout4l.pdf",
+    kind: "pdf",
+  },
+  {
     key: "neb-essays-grade11-12",
     title: "NEB Essays — Grade 11 & 12",
     subject: "English",
@@ -437,6 +477,16 @@ export const DOCS: Doc[] = [
   },
 
   // ── Nepali ────────────────────────────────────────────────────────────
+  {
+    key: "cdc-grade11-nepali-textbook",
+    title: "नेपाली कक्षा ११ — CDC पाठ्यपुस्तक (२०७८)",
+    subject: "Nepali",
+    topic: "Class 11 · Official textbook",
+    description:
+      "कक्षा ११ को पूर्ण नेपाली पाठ्यपुस्तक — पाठ्यक्रम विकास केन्द्र (CDC) को आधिकारिक सरकारी मिडिया होस्टबाट प्रत्यक्ष स्ट्रिम।",
+    href: "https://giwmscdnone.gov.np/media/pdf_upload/Reds-nepali11%20for%20web_7k85crc.pdf",
+    kind: "pdf",
+  },
   {
     key: "nepali-hub",
     title: "नेपाली हब — भाषा, व्याकरण र साहित्य",

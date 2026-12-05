@@ -67,6 +67,13 @@ export const STREAM_BLOCK_LIMIT: number | null = null;
  */
 const DOC_LOCATIONS: Record<string, readonly string[]> = {
   "study-hub": [],
+  // Official CDC Grade 11 textbooks — subject references appear on every
+  // chapter Resources tab in their own subject's class-11 track.
+  "cdc-grade11-biology-textbook": [],
+  "cdc-grade11-physics-textbook": [],
+  "cdc-grade11-chemistry-textbook": [],
+  "cdc-grade11-english-textbook": [],
+  "cdc-grade11-nepali-textbook": [],
   "pioneer-grade11-biology-examcram": [],
   "bacteria-nutrition-classified-v2": ["introductory-microbiology"],
   "biology-8mark-long-questions": [],

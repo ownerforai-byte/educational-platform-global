@@ -33,6 +33,7 @@ const FRAME_HOSTS = new Set([
   "player.vimeo.com",
   "webnotee.com",           // WebNotee article pages embedded for English & Nepali
   "www.webnotee.com",       // alternate hostname
+  "giwmscdnone.gov.np",     // Nepal CDC official PDF media host
 ]);
 
 /** Google Drive `/file/d/{id}/…` → the URL that renders inside an iframe. */
