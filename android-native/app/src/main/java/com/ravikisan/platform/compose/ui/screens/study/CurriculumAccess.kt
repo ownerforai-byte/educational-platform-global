@@ -39,13 +39,16 @@ fun studyAccessLevelFor(user: UserDto?): StudyAccessLevel {
     if (user == null) return StudyAccessLevel.GUEST
     val email = user.email?.trim()?.lowercase()
     if (email == OWNER_EMAIL) return StudyAccessLevel.OWNER
-    val role = user.role?.lowercase().orEmpty()
+    val role = user.role?.trim()?.lowercase().orEmpty()
     if (role == "owner") return StudyAccessLevel.OWNER
-    val plan = user.tier?.lowercase().orEmpty()
-    if (role == "pro" || plan == "pro") return StudyAccessLevel.PRO
-    if (role == "plus" || plan == "plus" || plan == "plus_20") return StudyAccessLevel.PLUS
+    val plan = (user.plan ?: user.tier)?.trim()?.lowercase().orEmpty()
+    val tier = user.tier?.trim()?.lowercase().orEmpty()
+    if (role == "pro" || plan == "pro" || tier == "pro" || user.premiumStatus == true) return StudyAccessLevel.PRO
+    if (role == "plus" || plan in STUDY_PLUS_ALIASES || tier in STUDY_PLUS_ALIASES) return StudyAccessLevel.PLUS
     return StudyAccessLevel.MEMBER
 }
+
+private val STUDY_PLUS_ALIASES = setOf("plus", "plus_20")
 
 /** Whether [level] reaches at least [min] (guest = 0, owner = 4). */
 fun hasStudyLevel(level: StudyAccessLevel, min: StudyAccessLevel): Boolean = level.rank >= min.rank

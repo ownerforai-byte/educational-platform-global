@@ -20,6 +20,10 @@ data class UserDto(
     val role: String? = null,
     val status: String? = null,
     val tier: String? = null,
+    val plan: String? = null,
+    val premiumStatus: Boolean? = null,
+    val credits: Int? = null,
+    val creditsLimit: Int? = null,
     @SerialName("spark_balance") val sparkBalance: Int? = null,
 )
 

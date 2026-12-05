@@ -25,6 +25,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -32,6 +34,7 @@ import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.repository.AiChatTurn
 import com.ravikisan.platform.compose.data.session.SessionStore
 import com.ravikisan.platform.compose.ui.components.chat.ChatBubble
+import com.ravikisan.platform.compose.ui.components.chat.ChatThinkingBubble
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -73,8 +76,22 @@ class AiDiagramsViewModel @Inject constructor(
     private val _enhancing = MutableStateFlow(false)
     val enhancing: StateFlow<Boolean> = _enhancing.asStateFlow()
 
+    private val _online = MutableStateFlow<Boolean?>(null)
+    val online: StateFlow<Boolean?> = _online.asStateFlow()
+
+    private val _spark = MutableStateFlow(SparkStripState())
+    val spark: StateFlow<SparkStripState> = _spark.asStateFlow()
+
     /** Fresh conversation id — its own saved history, like the website's. */
     private var sessionId: String = "diagram:${System.currentTimeMillis().toString(36)}"
+
+    fun refresh() {
+        val user = sessionStore.getUser()
+        scope.launch {
+            _online.value = repository.status().online
+            _spark.value = loadSparkStrip(repository, user)
+        }
+    }
 
     fun updateTopic(value: String) {
         _topic.value = value
@@ -126,8 +143,12 @@ fun AiDiagramsScreen(
     val topic by viewModel.topic.collectAsState()
     val subject by viewModel.subject.collectAsState()
     val enhancing by viewModel.enhancing.collectAsState()
+    val online by viewModel.online.collectAsState()
+    val spark by viewModel.spark.collectAsState()
     val listState = rememberLazyListState()
+    val clipboard = LocalClipboardManager.current
 
+    LaunchedEffect(Unit) { viewModel.refresh() }
     LaunchedEffect(messages.size, messages.lastOrNull()?.text?.length) {
         if (messages.isNotEmpty()) listState.animateScrollToItem(messages.lastIndex)
     }
@@ -142,6 +163,12 @@ fun AiDiagramsScreen(
             AiToolShellHeader(
                 title = "Diagram hub",
                 description = "Detailed, labelled diagrams — drawn as sharp vector figures, researched from real references and always in English.",
+                online = online,
+            )
+            AiPlanStrip(
+                state = spark,
+                onSignIn = { AiClusterNav.routeForWebHref("/login")?.let(onNavigate) },
+                onOpenProfile = { AiClusterNav.routeForWebHref("/profile")?.let(onNavigate) },
             )
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -186,19 +213,21 @@ fun AiDiagramsScreen(
         ) {
             items(messages, key = { it.hashCode() }) { message ->
                 if (message.role == ChatRole.ASSISTANT && !message.isStreaming) {
-                    AiBriefingCard(label = "Diagram briefing", content = message.text)
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        AiBriefingCard(label = "Diagram briefing", content = message.text)
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                            OutlinedButton(onClick = { clipboard.setText(AnnotatedString(message.text)) }) {
+                                Text("Copy Briefing")
+                            }
+                        }
+                    }
                 } else {
                     ChatBubble(message = message)
                 }
             }
             if (isStreaming) {
                 item {
-                    Text(
-                        phase ?: "Researching the real diagram, then drawing it…",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontStyle = FontStyle.Italic,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    ChatThinkingBubble(phase = phase ?: "Researching the real diagram, then drawing it…")
                 }
             }
         }

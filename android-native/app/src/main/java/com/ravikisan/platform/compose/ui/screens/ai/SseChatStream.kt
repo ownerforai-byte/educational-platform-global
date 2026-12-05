@@ -1,7 +1,11 @@
 package com.ravikisan.platform.compose.ui.screens.ai
 
 import com.ravikisan.platform.compose.core.network.HttpException
+import com.ravikisan.platform.compose.data.repository.SseAiChatRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
+import kotlinx.coroutines.CancellationException
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -26,25 +30,24 @@ interface ChatEventStream {
 @Serializable
 data class AiChatMessageDto(val role: String, val content: String)
 
-/** `POST /api/ai` body — `stream: true` opens the live SSE answer channel. */
+/** `POST /api/ai` body — `stream: true` MUST be serialized (`@EncodeDefault`). */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class AiChatRequestDto(
     val messages: List<AiChatMessageDto> = emptyList(),
-    val stream: Boolean = true,
+    @EncodeDefault val stream: Boolean = true,
 )
 
 /**
  * Real Veer chat transport: `POST /api/ai {messages, stream:true}` over
  * [SseClient]. The backend writes JSON frames on `data:` lines —
  * `{content}` token deltas, `{phase, label}` status, `{imageStart, …}`,
- * `{done: true, …}` and `{error, errorId}` on failure. Only content deltas
- * surface here as chunks; an error frame throws so the ViewModel can show an
- * honest error instead of a silently truncated reply.
+ * `{done: true, …}` and `{error, errorId}` on failure.
  */
 class SseChatStream(
     private val sseClient: com.ravikisan.platform.compose.core.stream.SseClient,
     private val session: SessionStore,
-    private val json: Json = Json { ignoreUnknownKeys = true },
+    private val json: Json = Json { ignoreUnknownKeys = true; explicitNulls = false },
 ) : ChatEventStream {
 
     override fun stream(history: List<ChatTurn>): Flow<String> = flow {
@@ -62,15 +65,32 @@ class SseChatStream(
                 },
             ),
         )
-        sseClient.stream(url = "api/ai", authToken = token, body = body).collect { event ->
-            val data = event.data ?: return@collect
-            contentOrThrow(data)?.let { chunk -> if (chunk.isNotEmpty()) emit(chunk) }
+        try {
+            sseClient.stream(url = "api/ai", authToken = token, body = body).collect { event ->
+                val data = event.data ?: return@collect
+                contentOrThrow(data)?.let { chunk -> if (chunk.isNotEmpty()) emit(chunk) }
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (http: HttpException) {
+            throw translateFailure(http)
+        }
+    }
+
+    private fun translateFailure(http: HttpException): HttpException {
+        val raw = http.message?.takeIf { it.isNotBlank() && !it.startsWith("SSE request failed:") }
+        return when (http.status) {
+            401 -> HttpException(401, raw ?: "Sign in to chat with Veer")
+            403 -> HttpException(403, raw ?: SseAiChatRepository.VEER_CHAT_TIER_DENIED)
+            402 -> HttpException(402, raw ?: "Daily AI sparks used — they reset at 12:00 AM UTC.")
+            503 -> HttpException(503, raw ?: "Veer is temporarily unavailable. Please try again in a moment.")
+            504 -> HttpException(504, raw ?: "The AI took too long to answer. Please try again in a moment.")
+            else -> http
         }
     }
 
     /**
-     * Extract the `{content}` delta from one SSE frame. `{error}` frames throw;
-     * status frames (`phase`/`done`/`imageStart`) return null.
+     * Extract the `{content}` delta (or non-stream `{response}` fallback) from one frame.
      */
     private fun contentOrThrow(data: String): String? {
         val obj = runCatching { json.parseToJsonElement(data).jsonObject }.getOrNull() ?: return null
@@ -78,5 +98,6 @@ class SseChatStream(
             throw HttpException(502, errorText)
         }
         return (obj["content"] as? JsonPrimitive)?.content
+            ?: (obj["response"] as? JsonPrimitive)?.content
     }
 }

@@ -112,7 +112,10 @@ fun AiWorkspaceScreen(
         Text("Study suggestions", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
         AI_WORKSPACE_SUGGESTIONS.forEach { (label, prompt) ->
             OutlinedButton(
-                onClick = { AiClusterNav.routeForWebHref("/chat")?.let(onNavigate) },
+                onClick = {
+                    AiDraftHandoff.setChatPrompt(prompt)
+                    AiClusterNav.routeForWebHref("/chat")?.let(onNavigate)
+                },
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(Modifier.fillMaxWidth()) {

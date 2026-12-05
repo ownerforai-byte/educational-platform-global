@@ -1003,7 +1003,7 @@ fun RnNavHost() {
                     onExit = { navController.popBackSafely() },
                 )
             }
-            composable(Routes.AI_TUTOR) { VeerChatScreen() }
+            composable(Routes.AI_TUTOR) { VeerChatScreen(onNavigate = navigateAiOrPath) }
             composable(Routes.COMMUNITY) { CommunityScreen() }
             composable(Routes.PROFILE) {
                 ProfileScreen(

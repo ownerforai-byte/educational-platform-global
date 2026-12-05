@@ -109,8 +109,11 @@ object AiClusterNav {
         href == "/ai/workspace" -> Routes.AI_WORKSPACE
         href == "/ai/subjects" -> Routes.AI_SUBJECTS
         href == "/ai/history" -> Routes.AI_HISTORY
+        href == "/ai/quad" -> Routes.AI_QUAD
+        href == "/mind-studio" -> Routes.MIND_STUDIO
         href == "/ai-quiz" -> Routes.AI_QUIZ
         href == "/ai-quiz/history" -> Routes.AI_QUIZ_HISTORY
+        href == "/plans" -> Routes.PLANS
         href == "/chat/nepali" -> "chat/nepali"
         href == "/chat/grammar" -> "chat/grammar"
         href == "/chat" || href == "/ask" -> Routes.AI_TUTOR

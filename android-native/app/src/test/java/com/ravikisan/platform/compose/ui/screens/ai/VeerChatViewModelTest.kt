@@ -1,8 +1,17 @@
 package com.ravikisan.platform.compose.ui.screens.ai
 
+import com.ravikisan.platform.compose.core.contract.UserDto
+import com.ravikisan.platform.compose.core.stream.FakeSseClient
+import com.ravikisan.platform.compose.core.stream.SseParser
+import com.ravikisan.platform.compose.data.FakeSessionStore
 import com.ravikisan.platform.compose.ui.screens.ai.local.FakeChatStream
+import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
+import com.ravikisan.platform.compose.ui.screens.mynotes.accessLevelFor
+import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
+import com.ravikisan.platform.compose.ui.screens.study.studyAccessLevelFor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -75,5 +84,29 @@ class VeerChatViewModelTest {
         val stream = FakeChatStream(chunkDelayMs = 0)
         assertTrue(stream.replyFor("what are vectors").contains("parallelogram", ignoreCase = true))
         assertTrue(stream.replyFor("cell structure").contains("mitochondrion", ignoreCase = true))
+    }
+
+    @Test
+    fun `SseChatStream always serializes stream true on POST api ai`() = runBlocking {
+        val sse = FakeSseClient(
+            scripted = listOf(SseParser.Event(data = """{"content":"Hi"}""")),
+        )
+        val session = FakeSessionStore().apply { storedToken = "tok" }
+        val chunks = SseChatStream(sse, session).stream(listOf(ChatTurn(ChatRole.USER, "hello"))).toList()
+        assertEquals(listOf("Hi"), chunks)
+        assertTrue(
+            "expected stream:true in body, got ${sse.lastBody.value}",
+            sse.lastBody.value?.contains("\"stream\":true") == true,
+        )
+    }
+
+    @Test
+    fun `accessLevelFor and studyAccessLevelFor resolve plan and premiumStatus`() {
+        val plusUser = UserDto(id = "u1", role = "member", plan = "plus")
+        val proFlagUser = UserDto(id = "u2", role = "member", premiumStatus = true)
+        assertEquals(AccessLevel.PLUS, accessLevelFor(plusUser))
+        assertEquals(StudyAccessLevel.PLUS, studyAccessLevelFor(plusUser))
+        assertEquals(AccessLevel.PRO, accessLevelFor(proFlagUser))
+        assertEquals(StudyAccessLevel.PRO, studyAccessLevelFor(proFlagUser))
     }
 }

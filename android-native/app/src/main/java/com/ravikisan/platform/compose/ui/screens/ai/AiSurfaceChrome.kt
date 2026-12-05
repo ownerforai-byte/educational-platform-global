@@ -2,16 +2,24 @@ package com.ravikisan.platform.compose.ui.screens.ai
 
 import android.annotation.SuppressLint
 import android.webkit.WebView
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import com.ravikisan.platform.compose.ui.icons.Coins
@@ -26,14 +34,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
+import com.ravikisan.platform.compose.ui.components.chat.ChatMarkdown
 import com.ravikisan.platform.compose.ui.components.chat.dashedBorder
 import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
 import com.ravikisan.platform.compose.ui.screens.mynotes.accessLevelFor
@@ -84,13 +95,18 @@ suspend fun loadSparkStrip(
     }
     val level = accessLevelFor(user)
     val usage = repository.sparkUsage().getOrNull()
+    val serverTier = usage?.tier?.trim()?.lowercase()
+    val resolvedLabel = when (serverTier) {
+        "owner", "pro", "plus", "member" -> serverTier.replaceFirstChar { it.uppercase() }
+        else -> level.label
+    }
     return SparkStripState(
         loading = false,
         signedIn = true,
-        tierLabel = level.label,
+        tierLabel = resolvedLabel,
         limit = usage?.limit ?: clientLimitFor(level),
         used = usage?.used ?: 0,
-        contentSparks = user.sparkBalance ?: 0,
+        contentSparks = user.credits ?: user.sparkBalance ?: 0,
     )
 }
 
@@ -218,19 +234,78 @@ fun AiPlanStrip(
     }
 }
 
-/** AiToolShell header: icon chip + title + description (copy per page). */
+/** Website `ai-status-dot.tsx`: emerald pulsing "Veer online", amber "Checking…", muted "Offline". */
+@Composable
+fun AiStatusDot(
+    online: Boolean?,
+    modifier: Modifier = Modifier,
+) {
+    val transition = rememberInfiniteTransition(label = "aiStatusPulse")
+    val pulseAlpha by transition.animateFloat(
+        initialValue = 1f,
+        targetValue = 0.35f,
+        animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
+        label = "pulseAlpha",
+    )
+    val dotColor = when (online) {
+        true -> RnAccent.emerald
+        null -> RnAccent.amber
+        false -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+    }
+    val label = when (online) {
+        true -> "Veer online"
+        null -> "Checking…"
+        false -> "Offline"
+    }
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(999.dp))
+            .background(dotColor.copy(alpha = 0.12f))
+            .border(1.dp, dotColor.copy(alpha = 0.35f), RoundedCornerShape(999.dp))
+            .padding(horizontal = 8.dp, vertical = 3.dp),
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier
+                .size(7.dp)
+                .clip(CircleShape)
+                .alpha(if (online == true) pulseAlpha else 1f)
+                .background(dotColor),
+        )
+        Text(
+            label,
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = if (online == false) MaterialTheme.colorScheme.onSurfaceVariant else dotColor,
+        )
+    }
+}
+
+/** AiToolShell header: title + optional live status dot + description. */
 @Composable
 fun AiToolShellHeader(
     title: String,
     description: String,
     modifier: Modifier = Modifier,
+    online: Boolean? = null,
 ) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(
-            title,
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-        )
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                title,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f),
+            )
+            if (online != null) {
+                AiStatusDot(online = online)
+            }
+        }
         Text(
             description,
             style = MaterialTheme.typography.bodySmall,
@@ -428,10 +503,7 @@ fun AiBriefingCard(
             ) {
                 splitAiReplySegments(content).forEach { segment ->
                     when (segment) {
-                        is AiReplySegment.Prose -> Text(
-                            segment.text,
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
+                        is AiReplySegment.Prose -> ChatMarkdown(segment.text)
                         is AiReplySegment.Steps -> segment.steps.forEachIndexed { index, step ->
                             Column(
                                 Modifier
@@ -447,7 +519,7 @@ fun AiBriefingCard(
                                     fontWeight = FontWeight.SemiBold,
                                 )
                                 if (step.body.isNotEmpty()) {
-                                    Text(step.body, style = MaterialTheme.typography.bodySmall)
+                                    ChatMarkdown(step.body)
                                 }
                             }
                         }
@@ -478,7 +550,11 @@ fun AiBriefingCard(
 @Composable
 fun SvgFigure(svg: String, modifier: Modifier = Modifier) {
     AndroidView(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 220.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f), RoundedCornerShape(12.dp)),
         factory = { context ->
             WebView(context).apply {
                 settings.javaScriptEnabled = false

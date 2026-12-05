@@ -1,7 +1,15 @@
 package com.ravikisan.platform.compose.ui.screens.ai
 
+import android.app.Activity
+import android.content.Intent
+import android.speech.RecognizerIntent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,14 +23,25 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.outlined.Warning
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -33,37 +52,42 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.ravikisan.platform.compose.navigation.Routes
 import com.ravikisan.platform.compose.ui.components.chat.ChatBubble
 import com.ravikisan.platform.compose.ui.components.chat.ChatComposer
 import com.ravikisan.platform.compose.ui.components.chat.ChatThinkingBubble
 import com.ravikisan.platform.compose.ui.components.chat.VeerChip
 import com.ravikisan.platform.compose.ui.components.chat.VeerScroll
 import com.ravikisan.platform.compose.ui.components.chat.VeerSection
+import com.ravikisan.platform.compose.ui.components.chat.encodeImageUriToDataUrl
 import com.ravikisan.platform.compose.ui.theme.RnAccent
 
 /**
- * Veer chat — the native port of the website's chat surface
- * (`ai-chat-interface.tsx`): the gradient "Veer" header strip, the ChatHome
- * greeting with the suggestion deck before the first question, the briefing
- * cards (via [ChatBubble]), the thinking indicator, the destructive error
- * banner and the bordered composer with its footer hint. REAL SSE stream
- * (`POST /api/ai`) through [VeerChatViewModel]; Stop cancels mid-reply.
+ * Veer chat — native counterpart of `/chat` (`TutorConsole` + `ChatHome`):
+ * - Gradient header with live [AiStatusDot], spark badge, and New Chat (`+`)
+ * - Mode picker rail (`General`, `Physics`, `Chemistry`, `Biology`, `Mathematics`, `नेपाली`, `Grammar`)
+ * - Opening `ChatHome`: greeting card, Recent Chats strip with `"See all ›"`,
+ *   Knowledge / Ideas / Derivations lenses, and mode starters
+ * - Live SSE streaming bubbles with Copy / Regenerate / Deeper / Shorter / Summarize / Quiz me
+ * - Full [ChatComposer] with photo attachments, voice input, and prompt enhancer
  */
 
-/** `GO_DEEPER_INSTRUCTION` (features/ai/chat-actions.ts), verbatim. */
 const val GO_DEEPER_INSTRUCTION =
     "Go deeper on your last answer: add the underlying intuition, the full step-by-step working, " +
         "the derivation where it applies, a worked example, and the exam angle — keep everything you already said correct."
 
-/** `KEEP_IT_SHORT_INSTRUCTION` (features/ai/chat-actions.ts), verbatim. */
 const val KEEP_IT_SHORT_INSTRUCTION =
     "Keep it short now: same topic, same correctness, but compress it to the essentials — the core " +
         "definition, the key formula(e), and one exam-ready line. Drop repetition, keep the 250-word minimum."
 
-/** `VEER_CHAT_SUGGESTIONS` (features/ai/lib/veer-home.ts), verbatim. */
 val VEER_CHAT_SUGGESTIONS: List<Pair<String, String>> = listOf(
     "Today's deep plan" to "Build today's deepest study plan from our chat and the NEB Class 11–12 syllabus: subject order, proofs to attempt, misconceptions to kill, and one exam-grade check per focus.",
     "Deep learning map" to "Map my learning history from this chat subject by subject at full depth: what I understand, what is half-formed, and the exact next concept chain to climb.",
@@ -75,47 +99,106 @@ val VEER_CHAT_SUGGESTIONS: List<Pair<String, String>> = listOf(
     "Board-level ideas" to "Give board-exam style ideas for topics we've touched: mark-worthy structure, common examiner traps, and one full model answer outline at depth.",
 )
 
+private val LENS_PROMPTS = listOf(
+    "Knowledge" to "Teach the deepest core knowledge for this subject: precise definitions, syllabus anchors, contrasts, and one hard check that proves mastery.",
+    "Ideas" to "Open the richest idea-space for this subject: mechanisms, mental models, cross-links, and exam-grade intuition.",
+    "Derivations" to "Derive the central result for this subject from first principles with full working, reasons on every line, and the exam form of the result.",
+)
+
 @Composable
 fun VeerChatScreen(
+    onNavigate: (String) -> Unit = {},
     viewModel: VeerChatViewModel = hiltViewModel(),
 ) {
     val messages by viewModel.messages.collectAsState()
     val isStreaming by viewModel.isStreaming.collectAsState()
+    val phase by viewModel.phase.collectAsState()
     val error by viewModel.error.collectAsState()
+    val errorStatus by viewModel.errorStatus.collectAsState()
+    val mode by viewModel.mode.collectAsState()
+    val lens by viewModel.lens.collectAsState()
+    val online by viewModel.online.collectAsState()
+    val spark by viewModel.spark.collectAsState()
+    val sessions by viewModel.sessions.collectAsState()
+    val enhancing by viewModel.enhancing.collectAsState()
+    val enhancedDraft by viewModel.enhancedDraft.collectAsState()
+    val attachments by viewModel.attachments.collectAsState()
     var input by remember { mutableStateOf("") }
     val listState = rememberLazyListState()
+    val context = LocalContext.current
 
-    val hasConversation = messages.any { it.role == ChatRole.USER }
+    val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) {
+            encodeImageUriToDataUrl(uri, context.contentResolver).fold(
+                onSuccess = { viewModel.addAttachment(it) },
+                onFailure = { err -> viewModel.setLocalError(err.message ?: "Couldn't read image.") },
+            )
+        }
+    }
+
+    val voiceLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+            if (!spoken.isNullOrBlank()) {
+                input = if (input.isBlank()) spoken else "${input.trimEnd()} $spoken"
+            }
+        }
+    }
+
+    LaunchedEffect(enhancedDraft) {
+        enhancedDraft?.let {
+            input = it
+            viewModel.consumeEnhancedDraft()
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        viewModel.refresh()
+        AiDraftHandoff.consumeChatPrompt()?.let { viewModel.send(it) }
+    }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) viewModel.refresh()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    val hasConversation = messages.any { it.role == ChatRole.USER } ||
+        messages.size > 1
     val lastAssistantIndex = messages.indexOfLast { it.role == ChatRole.ASSISTANT }
-    val thinking = isStreaming && messages.lastOrNull()?.let { it.role == ChatRole.ASSISTANT && it.text.isEmpty() } == true
+    val thinking = isStreaming && (
+        messages.lastOrNull()?.let { it.role == ChatRole.ASSISTANT && it.text.isEmpty() } == true || phase != null
+        )
 
-    // Keep the newest message visible while streaming chunks arrive.
     LaunchedEffect(messages.size, messages.lastOrNull()?.text?.length) {
         if (messages.isNotEmpty()) listState.animateScrollToItem(messages.lastIndex)
     }
 
     Column(Modifier.fillMaxSize()) {
-        // ── Header strip (web chat header) ────────────────────────────
+        // ── Gradient Header Strip ─────────────────────────────────────────
         Row(
             Modifier
                 .fillMaxWidth()
                 .background(
                     Brush.horizontalGradient(
                         listOf(
-                            MaterialTheme.colorScheme.primary.copy(alpha = 0.05f),
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.08f),
                             MaterialTheme.colorScheme.background,
-                            MaterialTheme.colorScheme.primary.copy(alpha = 0.05f),
+                            RnAccent.violet.copy(alpha = 0.08f),
                         ),
                     ),
                 )
                 .padding(horizontal = 12.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
                 Modifier
                     .size(32.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(10.dp))
                     .background(
                         Brush.linearGradient(
                             listOf(MaterialTheme.colorScheme.primary, RnAccent.violet),
@@ -130,39 +213,207 @@ fun VeerChatScreen(
                     tint = MaterialTheme.colorScheme.onPrimary,
                 )
             }
-            Column {
+            Column(Modifier.weight(1f)) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        "Veer",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    AiStatusDot(online = online)
+                }
                 Text(
-                    "Veer",
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                Text(
-                    "Grounded in the NEB Class 11 & 12 syllabus · ask me anything",
+                    if (!spark.signedIn) "Sign in on Plus+ for private Veer Study chat"
+                    else if (spark.metered) "${spark.remaining}/${spark.limit} sparks left · ${spark.tierLabel}"
+                    else "Unlimited AI sparks · ${spark.tierLabel}",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
+            }
+            IconButton(
+                onClick = viewModel::newConversation,
+                enabled = !isStreaming,
+            ) {
+                Icon(Icons.Filled.Add, contentDescription = "New conversation")
             }
         }
 
-        // ── Message stream (max-w-3xl on the web) ─────────────────────
+        // ── Subject Mode Rail ─────────────────────────────────────────────
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
+            VeerSection(title = "Subjects", scroll = VeerScroll.X) {
+                AI_CONSOLE_MODES.forEach { m ->
+                    VeerChip(
+                        label = m.id,
+                        active = mode == m.id,
+                        onClick = { viewModel.selectMode(m.id) },
+                    )
+                }
+            }
+        }
+
+        // ── Message Stream / ChatHome ─────────────────────────────────────
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
             LazyColumn(
                 state = listState,
                 modifier = Modifier.widthIn(max = 768.dp),
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 if (!hasConversation && !isStreaming) {
-                    // ChatHome — greeting card + the suggestion deck.
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Text(
-                                "Hey! I'm Veer 👋",
-                                style = MaterialTheme.typography.headlineSmall,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
+                            // ChatHome greeting card
+                            Card(
+                                colors = CardDefaults.cardColors(
+                                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                                ),
+                                shape = RoundedCornerShape(18.dp),
+                            ) {
+                                Column(
+                                    Modifier.padding(16.dp),
+                                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                                ) {
+                                    Text(
+                                        "Hey! I'm Veer",
+                                        style = MaterialTheme.typography.titleLarge,
+                                        fontWeight = FontWeight.ExtraBold,
+                                    )
+                                    Text(
+                                        "Grounded in the NEB Class 11 & 12 syllabus — and I remember our conversations. Ask anything for a complete step-by-step briefing.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
+
+                            // Recent chats strip (web ChatHome)
+                            if (sessions.isNotEmpty()) {
+                                Row(
+                                    Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Row(
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        Icon(
+                                            Icons.Filled.History,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(16.dp),
+                                            tint = MaterialTheme.colorScheme.primary,
+                                        )
+                                        Text(
+                                            "Recent Chats",
+                                            style = MaterialTheme.typography.titleSmall,
+                                            fontWeight = FontWeight.Bold,
+                                        )
+                                    }
+                                    TextButton(onClick = { onNavigate(Routes.AI_HISTORY) }) {
+                                        Text("See all ›")
+                                    }
+                                }
+                                sessions.take(3).forEach { s ->
+                                    Row(
+                                        Modifier
+                                            .fillMaxWidth()
+                                            .clip(RoundedCornerShape(14.dp))
+                                            .border(
+                                                1.dp,
+                                                MaterialTheme.colorScheme.outlineVariant,
+                                                RoundedCornerShape(14.dp),
+                                            )
+                                            .background(MaterialTheme.colorScheme.surface)
+                                            .clickable { viewModel.openSession(s.session) }
+                                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        Column(Modifier.weight(1f)) {
+                                            Text(
+                                                s.preview.ifBlank { "Conversation" },
+                                                style = MaterialTheme.typography.bodySmall,
+                                                fontWeight = FontWeight.SemiBold,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                            )
+                                            Text(
+                                                "${s.messages} message${if (s.messages == 1) "" else "s"}",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        }
+                                        Icon(
+                                            Icons.Filled.ChevronRight,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(16.dp),
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                }
+                            }
+
+                            // Lens chips: Knowledge / Ideas / Derivations
+                            VeerSection(title = "Focus", scroll = VeerScroll.X) {
+                                LENS_PROMPTS.forEach { (label, prompt) ->
+                                    VeerChip(
+                                        label = label,
+                                        active = lens == label,
+                                        onClick = {
+                                            viewModel.selectLens(label)
+                                            val subjectTag = if (mode == "General") "" else " for $mode"
+                                            viewModel.send("$prompt$subjectTag")
+                                        },
+                                    )
+                                }
+                            }
+
+                            // Mode-specific starter cards
+                            val starters = AI_CONSOLE_STARTERS[mode].orEmpty()
+                            if (starters.isNotEmpty()) {
+                                Text(
+                                    "$mode starters",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                starters.take(4).forEach { starter ->
+                                    Row(
+                                        Modifier
+                                            .fillMaxWidth()
+                                            .clip(RoundedCornerShape(14.dp))
+                                            .border(
+                                                1.dp,
+                                                MaterialTheme.colorScheme.outlineVariant,
+                                                RoundedCornerShape(14.dp),
+                                            )
+                                            .background(MaterialTheme.colorScheme.surface)
+                                            .clickable { viewModel.send(starter.text) }
+                                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        Text(
+                                            starter.text,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            modifier = Modifier.weight(1f),
+                                        )
+                                        Icon(
+                                            Icons.Filled.ChevronRight,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(16.dp),
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                }
+                            }
+
                             VeerSection(
                                 title = "Suggestions",
                                 scroll = VeerScroll.WRAP,
@@ -173,30 +424,45 @@ fun VeerChatScreen(
                             }
                         }
                     }
+                } else {
+                    itemsIndexed(messages, key = { index, message -> "$index-${message.hashCode()}" }) { index, message ->
+                        val isLatestAssistant = message.role == ChatRole.ASSISTANT && index == lastAssistantIndex
+                        val modeSlug = AI_CONSOLE_MODES.find { it.id == mode }?.subjectSlug
+                        ChatBubble(
+                            message = message,
+                            onRegenerate = if (isLatestAssistant && !isStreaming) {
+                                {
+                                    messages.lastOrNull { it.role == ChatRole.USER }?.let { viewModel.send(it.text) }
+                                }
+                            } else null,
+                            onDeeper = if (isLatestAssistant && !isStreaming) {
+                                { viewModel.send(GO_DEEPER_INSTRUCTION) }
+                            } else null,
+                            onShorter = if (isLatestAssistant && !isStreaming) {
+                                { viewModel.send(KEEP_IT_SHORT_INSTRUCTION) }
+                            } else null,
+                            onSummarize = if (isLatestAssistant && !isStreaming) {
+                                { viewModel.send(VeerChatViewModel.SUMMARIZE_INSTRUCTION) }
+                            } else null,
+                            onQuizMe = if (isLatestAssistant && !isStreaming) {
+                                {
+                                    val lastPrompt = messages.lastOrNull { it.role == ChatRole.USER }?.text ?: message.text
+                                    val subject = modeSlug ?: AiDraftHandoff.inferSubjectSlug(lastPrompt)
+                                    AiDraftHandoff.setQuizSeed(subject, lastPrompt)
+                                    onNavigate(Routes.AI_QUIZ)
+                                }
+                            } else null,
+                        )
+                    }
                 }
-                itemsIndexed(messages, key = { _, message -> message.hashCode() }) { index, message ->
-                    val isLatestAssistant = message.role == ChatRole.ASSISTANT && index == lastAssistantIndex
-                    ChatBubble(
-                        message = message,
-                        onRegenerate = if (isLatestAssistant && !isStreaming) {
-                            {
-                                messages.lastOrNull { it.role == ChatRole.USER }?.let { viewModel.send(it.text) }
-                            }
-                        } else null,
-                        onDeeper = if (isLatestAssistant && !isStreaming) {
-                            { viewModel.send(GO_DEEPER_INSTRUCTION) }
-                        } else null,
-                        onShorter = if (isLatestAssistant && !isStreaming) {
-                            { viewModel.send(KEEP_IT_SHORT_INSTRUCTION) }
-                        } else null,
-                    )
-                }
+
                 if (thinking) {
-                    item { ChatThinkingBubble(phase = null) }
+                    item { ChatThinkingBubble(phase = phase) }
                 }
+
                 error?.let { message ->
                     item {
-                        Row(
+                        Column(
                             Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(16.dp))
@@ -207,28 +473,41 @@ fun VeerChatScreen(
                                     RoundedCornerShape(16.dp),
                                 )
                                 .padding(14.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            Icon(
-                                Icons.Outlined.Warning,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp),
-                                tint = MaterialTheme.colorScheme.error,
-                            )
-                            Text(
-                                message,
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.error,
-                                modifier = Modifier.weight(1f),
-                            )
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Icon(
+                                    Icons.Outlined.Warning,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(16.dp),
+                                    tint = MaterialTheme.colorScheme.error,
+                                )
+                                Text(
+                                    message,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.error,
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                            if (errorStatus == 401 || !spark.signedIn) {
+                                Button(onClick = { onNavigate(Routes.AUTH_LOGIN) }) {
+                                    Text("Sign in")
+                                }
+                            } else if (errorStatus == 403) {
+                                OutlinedButton(onClick = { onNavigate(Routes.PLANS) }) {
+                                    Text("View Plans")
+                                }
+                            }
                         }
                     }
                 }
             }
         }
 
-        // ── Composer (web bottom bar) ─────────────────────────────────
+        // ── Composer ──────────────────────────────────────────────────────
         ChatComposer(
             value = input,
             onValueChange = { input = it },
@@ -238,7 +517,23 @@ fun VeerChatScreen(
             },
             onStop = viewModel::stopStreaming,
             isStreaming = isStreaming,
-            placeholder = "Ask me anything…",
+            placeholder = if (mode == "नेपाली") "नेपालीमा प्रश्न सोध्नुहोस्…" else "Ask me anything…",
+            onEnhance = { viewModel.enhance(input) },
+            enhancing = enhancing,
+            attachments = attachments,
+            onAttachImage = {
+                imagePicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            },
+            onRemoveAttachment = viewModel::removeAttachment,
+            onVoiceInput = {
+                val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                    putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                    putExtra(RecognizerIntent.EXTRA_LANGUAGE, if (mode == "नेपाली") "ne-NP" else "en-US")
+                }
+                runCatching { voiceLauncher.launch(intent) }.onFailure {
+                    viewModel.setLocalError("Speech input is not available on this device.")
+                }
+            },
             footerHint = "Each conversation is saved as its own chat history.",
         )
     }

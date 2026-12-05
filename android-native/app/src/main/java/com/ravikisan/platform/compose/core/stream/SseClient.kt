@@ -1,9 +1,15 @@
 package com.ravikisan.platform.compose.core.stream
 
 import com.ravikisan.platform.compose.core.network.HttpException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.channels.ProducerScope
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.channels.trySendBlocking
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -35,6 +41,8 @@ class OkHttpSseClient(
             val request = Request.Builder()
                 .url(fullUrl)
                 .header("Accept", "text/event-stream")
+                .header("Cache-Control", "no-cache")
+                .header("Accept-Encoding", "identity")
                 .apply {
                     if (authToken != null) header("Authorization", "Bearer $authToken")
                     if (body != null) {
@@ -60,24 +68,38 @@ class OkHttpSseClient(
                     try {
                         response.use { resp ->
                             if (!resp.isSuccessful) {
-                                trySend(
+                                val rawBody = runCatching { resp.body?.string() }.getOrNull()
+                                val serverMessage = extractErrorMessage(rawBody)
+                                emitBlocking(
                                     SseParser.Event(
                                         event = "error",
-                                        data = "HTTP ${resp.code}",
+                                        data = rawBody ?: "HTTP ${resp.code}",
                                     ),
                                 )
-                                close(HttpException(resp.code, "SSE request failed: HTTP ${resp.code}"))
+                                close(HttpException(resp.code, serverMessage ?: "SSE request failed: HTTP ${resp.code}"))
+                                return
+                            }
+                            val contentType = resp.header("Content-Type") ?: resp.body?.contentType()?.toString().orEmpty()
+                            if (contentType.contains("application/json", ignoreCase = true)) {
+                                val jsonBody = runCatching { resp.body?.string() }.getOrNull()?.trim()
+                                if (!jsonBody.isNullOrEmpty()) {
+                                    emitBlocking(SseParser.Event(event = "message", data = jsonBody))
+                                }
+                                close()
                                 return
                             }
                             val source = resp.body?.byteStream() ?: run { close(); return }
                             BufferedReader(InputStreamReader(source, Charsets.UTF_8)).useLines { lines ->
                                 val state = SseParser.MutableState()
                                 for (line in lines) {
-                                    SseParser.feed(state, line)?.let { trySend(it) }
+                                    SseParser.feed(state, line)?.let { emitBlocking(it) }
                                 }
+                                SseParser.flush(state)?.let { emitBlocking(it) }
                             }
                             close()
                         }
+                    } catch (c: CancellationException) {
+                        close(c)
                     } catch (e: java.io.IOException) {
                         close(e)
                     }
@@ -85,6 +107,18 @@ class OkHttpSseClient(
             })
             awaitClose { call.cancel() }
         }
+
+    private fun ProducerScope<SseParser.Event>.emitBlocking(event: SseParser.Event) {
+        runCatching { trySendBlocking(event) }
+    }
+
+    private fun extractErrorMessage(rawBody: String?): String? {
+        if (rawBody.isNullOrBlank()) return null
+        val obj = runCatching { Json.parseToJsonElement(rawBody).jsonObject }.getOrNull() ?: return null
+        val msg = (obj["message"] as? JsonPrimitive)?.takeIf { it.isString }?.content?.takeIf { it.isNotBlank() }
+        if (msg != null) return msg
+        return (obj["error"] as? JsonPrimitive)?.takeIf { it.isString }?.content?.takeIf { it.isNotBlank() }
+    }
 }
 
 /**

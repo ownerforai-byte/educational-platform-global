@@ -1,7 +1,15 @@
 package com.ravikisan.platform.compose.ui.screens.ai
 
 import androidx.lifecycle.ViewModel
+import com.ravikisan.platform.compose.core.contract.AiChatHistoryMessageDto
+import com.ravikisan.platform.compose.core.contract.ChatSessionSummaryDto
+import com.ravikisan.platform.compose.core.contract.UserDto
+import com.ravikisan.platform.compose.core.network.HttpException
 import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
+import com.ravikisan.platform.compose.data.repository.AiChatRepository
+import com.ravikisan.platform.compose.data.repository.AiChatTurn
+import com.ravikisan.platform.compose.data.repository.AiStreamChunk
+import com.ravikisan.platform.compose.data.session.SessionStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -15,27 +23,43 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
- * Veer chat state — REAL transport (fake→real swap): replies stream from
- * `POST /api/ai {messages, stream:true}` over the OkHttp SSE client
- * ([SseChatStream]), token chunk by token chunk, exactly like the website.
- * Requires a signed-in session — the backend gates the route on auth; a
- * signed-out send surfaces an honest "Sign in to chat with Veer" message.
+ * Veer chat state — syncs the website's `/chat` (`TutorConsole` + `ChatHome`)
+ * feature set over the real `POST /api/ai {messages, stream:true}` SSE channel:
  *
- * [scope] is injectable so JVM tests run with Dispatchers.Unconfined and the
- * fake stream; production uses a Main-dispatcher scope cancelled in
- * [onCleared] (viewModelScope's ktx artifact is not declared in the module).
+ * - Subject mode picker (`General`, `Physics`, `Chemistry`, `Biology`, `Mathematics`, `नेपाली`, `Grammar`)
+ * - Knowledge / Ideas / Derivations lens switcher + mode starters
+ * - Recent Chats strip (up to 3 non-classroom threads) + saved session switching & new chat
+ * - Prompt enhancer (`POST /api/ai/enhance`), photo attachments, and SSE phase + SVG figure streaming
+ * - Live `/api/ai/status` health dot + `/api/ai/spark` meter
+ *
+ * Keeps `constructor(stream: ChatEventStream, scope: CoroutineScope)` backwards-compatible
+ * with all existing JVM unit tests in `VeerChatViewModelTest`.
  */
 @HiltViewModel
-class VeerChatViewModel @Inject constructor(
+class VeerChatViewModel private constructor(
     private val stream: ChatEventStream,
+    private val repository: AiChatRepository?,
+    private val sessionStore: SessionStore?,
+    private val prefs: AiConsolePrefs?,
+    overrideScope: CoroutineScope?,
 ) : ViewModel() {
 
-    /** Test constructor: injectable scope (Dispatchers.Unconfined on the JVM). */
-    constructor(stream: ChatEventStream, scope: CoroutineScope) : this(stream) {
-        this.scope = scope
+    @Inject
+    constructor(
+        stream: ChatEventStream,
+        repository: AiChatRepository,
+        sessionStore: SessionStore,
+        prefs: AiConsolePrefs,
+    ) : this(stream, repository, sessionStore, prefs, null) {
+        refresh()
     }
 
-    internal var scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + safeCoroutineExceptionHandler)
+    /** Test constructor: injectable scope (Dispatchers.Unconfined on the JVM). */
+    constructor(stream: ChatEventStream, scope: CoroutineScope) :
+        this(stream, null, null, null, scope)
+
+    internal var scope: CoroutineScope =
+        overrideScope ?: CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + safeCoroutineExceptionHandler)
 
     private val _messages = MutableStateFlow<List<ChatMessage>>(emptyList())
     val messages: StateFlow<List<ChatMessage>> = _messages.asStateFlow()
@@ -43,35 +67,291 @@ class VeerChatViewModel @Inject constructor(
     private val _isStreaming = MutableStateFlow(false)
     val isStreaming: StateFlow<Boolean> = _isStreaming.asStateFlow()
 
-    /** Failure banner state (web `ai-chat-interface.tsx` shows the error banner). */
+    private val _phase = MutableStateFlow<String?>(null)
+    val phase: StateFlow<String?> = _phase.asStateFlow()
+
     private val _error = MutableStateFlow<String?>(null)
     val error: StateFlow<String?> = _error.asStateFlow()
 
-    fun clearError() {
-        _error.value = null
-    }
+    private val _errorStatus = MutableStateFlow<Int?>(null)
+    val errorStatus: StateFlow<Int?> = _errorStatus.asStateFlow()
+
+    private val _mode = MutableStateFlow("General")
+    val mode: StateFlow<String> = _mode.asStateFlow()
+
+    private val _lens = MutableStateFlow("Knowledge")
+    val lens: StateFlow<String> = _lens.asStateFlow()
+
+    private val _online = MutableStateFlow<Boolean?>(null)
+    val online: StateFlow<Boolean?> = _online.asStateFlow()
+
+    private val _user = MutableStateFlow<UserDto?>(null)
+    val user: StateFlow<UserDto?> = _user.asStateFlow()
+
+    private val _spark = MutableStateFlow(SparkStripState())
+    val spark: StateFlow<SparkStripState> = _spark.asStateFlow()
+
+    private val _sessions = MutableStateFlow<List<ChatSessionSummaryDto>>(emptyList())
+    val sessions: StateFlow<List<ChatSessionSummaryDto>> = _sessions.asStateFlow()
+
+    private val _activeSession = MutableStateFlow("default")
+    val activeSession: StateFlow<String> = _activeSession.asStateFlow()
+
+    private val _enhancing = MutableStateFlow(false)
+    val enhancing: StateFlow<Boolean> = _enhancing.asStateFlow()
+
+    private val _enhancedDraft = MutableStateFlow<String?>(null)
+    val enhancedDraft: StateFlow<String?> = _enhancedDraft.asStateFlow()
+
+    private val _attachments = MutableStateFlow<List<String>>(emptyList())
+    val attachments: StateFlow<List<String>> = _attachments.asStateFlow()
 
     private var streamJob: Job? = null
 
     init {
-        _messages.value = listOf(
-            ChatMessage(
-                role = ChatRole.ASSISTANT,
-                text = "Namaste! I'm Veer, your study companion. Ask me anything from your syllabus.",
-            ),
-        )
+        _messages.value = listOf(INITIAL_GREETING)
+    }
+
+    fun refresh() {
+        val repo = repository ?: return
+        val store = sessionStore ?: return
+        val currentUser = store.getUser()
+        _user.value = currentUser
+        scope.launch {
+            _online.value = repo.status().online
+            _spark.value = loadSparkStrip(repo, currentUser)
+            prefs?.read(PREF_CONSOLE_MODE)?.takeIf { saved ->
+                AI_CONSOLE_MODES.any { it.id == saved }
+            }?.let { _mode.value = it }
+            if (store.isSignedIn) {
+                repo.chatSessions().onSuccess { res ->
+                    _sessions.value = res.sessions.filter { !it.session.startsWith("subj:") }
+                }
+            } else {
+                _sessions.value = emptyList()
+            }
+        }
+    }
+
+    fun clearError() {
+        _error.value = null
+        _errorStatus.value = null
+    }
+
+    fun selectMode(modeId: String) {
+        if (AI_CONSOLE_MODES.none { it.id == modeId }) return
+        _mode.value = modeId
+        scope.launch { prefs?.write(PREF_CONSOLE_MODE, modeId) }
+    }
+
+    fun selectLens(lensLabel: String) {
+        _lens.value = lensLabel
+    }
+
+    fun addAttachment(dataUrl: String) {
+        val list = _attachments.value
+        if (list.size < 4) {
+            _attachments.value = list + dataUrl
+        }
+    }
+
+    fun removeAttachment(index: Int) {
+        val list = _attachments.value
+        if (index in list.indices) {
+            _attachments.value = list.filterIndexed { i, _ -> i != index }
+        }
+    }
+
+    fun setLocalError(message: String) {
+        _error.value = message
+        _errorStatus.value = null
+    }
+
+    fun newConversation() {
+        if (_isStreaming.value) return
+        val id = "c-${System.currentTimeMillis().toString(36)}${(0..999).random().toString(36)}"
+        _activeSession.value = id
+        _messages.value = listOf(INITIAL_GREETING)
+        _attachments.value = emptyList()
+        clearError()
+    }
+
+    fun openSession(session: String) {
+        val repo = repository ?: return
+        if (_isStreaming.value) return
+        _activeSession.value = session
+        clearError()
+        scope.launch {
+            repo.chatHistory(session, 200).onSuccess { history ->
+                val mapped = history.messages.mapNotNull { m ->
+                    when (m.role) {
+                        "user" -> ChatMessage(ChatRole.USER, m.content)
+                        "assistant" -> ChatMessage(ChatRole.ASSISTANT, m.content)
+                        else -> null
+                    }
+                }
+                _messages.value = if (mapped.isEmpty()) listOf(INITIAL_GREETING) else mapped
+            }
+        }
+    }
+
+    fun enhance(draft: String) {
+        val repo = repository ?: return
+        val text = draft.trim()
+        if (text.isEmpty() || _enhancing.value) return
+        _enhancing.value = true
+        scope.launch {
+            repo.enhancePrompt(text).onSuccess { enhanced ->
+                if (enhanced.isNotBlank()) _enhancedDraft.value = enhanced
+            }
+            _enhancing.value = false
+        }
+    }
+
+    fun consumeEnhancedDraft() {
+        _enhancedDraft.value = null
     }
 
     fun send(prompt: String) {
-        val trimmed = prompt.trim()
+        val pendingImages = _attachments.value
+        val trimmed = prompt.trim().ifEmpty {
+            if (pendingImages.isNotEmpty()) PHOTO_ONLY_PROMPT else ""
+        }
         if (trimmed.isEmpty() || _isStreaming.value) return
-        _error.value = null
+        clearError()
+        _attachments.value = emptyList()
 
+        val repo = repository
+        if (repo == null) {
+            sendViaLegacyStream(trimmed)
+            return
+        }
+
+        _messages.value = _messages.value +
+            ChatMessage(role = ChatRole.USER, text = trimmed) +
+            ChatMessage(role = ChatRole.ASSISTANT, text = "", isStreaming = true)
+        _isStreaming.value = true
+        _phase.value = null
+
+        val modeDef = AI_CONSOLE_MODES.find { it.id == _mode.value } ?: AI_CONSOLE_MODES.first()
+        val focus = consoleFocusFor(modeDef.id)
+        val historyTurns = _messages.value.dropLast(1)
+            .dropWhile { it == INITIAL_GREETING }
+            .filter { it.text.isNotBlank() }
+            .takeLast(MAX_HISTORY_TURNS)
+            .dropLast(1)
+            .map { AiChatTurn(role = if (it.role == ChatRole.USER) "user" else "assistant", content = it.text) }
+
+        val outbound = buildList {
+            if (focus.isNotEmpty()) add(AiChatTurn(role = "system", content = focus))
+            addAll(historyTurns)
+            add(AiChatTurn(role = "user", content = trimmed, images = pendingImages))
+        }
+
+        val figs = linkedMapOf<Int, FigState>()
+        var acc = ""
+
+        fun figureBlocks(): String = figs.values.joinToString("") { f ->
+            when {
+                f.done && f.svg != null -> "\n\n```svg ${f.caption ?: "Veer-drawn figure"}\n${f.svg}\n```\n\n"
+                f.done && f.url != null -> "\n\n![${f.caption ?: "Veer-drawn figure"}](${f.url})\n\n"
+                !f.done && !f.failed -> "\n\n*🎨 Veer is drawing a figure…*"
+                else -> ""
+            }
+        }
+
+        fun paint() {
+            val current = _messages.value
+            val last = current.lastOrNull() ?: return
+            if (last.role == ChatRole.ASSISTANT) {
+                _messages.value = current.dropLast(1) + last.copy(text = acc + figureBlocks())
+            }
+        }
+
+        val sessionId = _activeSession.value
+        streamJob = scope.launch {
+            try {
+                try {
+                    repo.streamChat(
+                        turns = outbound,
+                        console = modeDef.console,
+                        session = sessionId,
+                    ).collect { chunk ->
+                        when (chunk) {
+                            is AiStreamChunk.Content -> {
+                                acc += chunk.text
+                                _phase.value = null
+                                paint()
+                            }
+                            is AiStreamChunk.Phase -> _phase.value = chunk.label
+                            is AiStreamChunk.Continuing -> _phase.value = chunk.label ?: "Continuing the answer…"
+                            is AiStreamChunk.ImageStart -> {
+                                figs[chunk.id] = FigState(chunk.caption)
+                                paint()
+                            }
+                            is AiStreamChunk.ImageSuccess -> {
+                                figs[chunk.id]?.let { existing ->
+                                    figs[chunk.id] = existing.copy(
+                                        done = true,
+                                        url = chunk.url,
+                                        svg = chunk.svg,
+                                        caption = existing.caption ?: chunk.caption,
+                                    )
+                                }
+                                paint()
+                            }
+                            is AiStreamChunk.ImageFailed -> {
+                                figs[chunk.id]?.let { existing -> figs[chunk.id] = existing.copy(failed = true) }
+                            }
+                            is AiStreamChunk.Done -> Unit
+                        }
+                    }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (t: Throwable) {
+                    if (acc.isBlank()) throw t
+                }
+
+                val finalText = acc + figureBlocks()
+                paint()
+                if (finalText.isBlank()) {
+                    throw IllegalStateException("No reply received from the AI. Please try again.")
+                }
+                if (sessionStore?.isSignedIn == true) {
+                    repo.saveChatTurns(
+                        sessionId,
+                        listOf(
+                            AiChatHistoryMessageDto(role = "user", content = trimmed),
+                            AiChatHistoryMessageDto(role = "assistant", content = finalText),
+                        ),
+                    )
+                    _spark.value = loadSparkStrip(repo, sessionStore.getUser())
+                    repo.chatSessions().onSuccess { res ->
+                        _sessions.value = res.sessions.filter { !it.session.startsWith("subj:") }
+                    }
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (t: Throwable) {
+                _errorStatus.value = (t as? HttpException)?.status
+                _error.value = t.message?.takeIf { it.isNotBlank() }
+                    ?: "Veer is unreachable right now — try again in a moment."
+                val current = _messages.value
+                val last = current.lastOrNull()
+                if (last != null && last.isStreaming && last.text.isEmpty()) {
+                    _messages.value = current.dropLast(1)
+                }
+            } finally {
+                finishStreaming()
+            }
+        }
+    }
+
+    private fun sendViaLegacyStream(trimmed: String) {
         _messages.value = _messages.value + ChatMessage(role = ChatRole.USER, text = trimmed)
         _messages.value = _messages.value + ChatMessage(role = ChatRole.ASSISTANT, text = "", isStreaming = true)
         _isStreaming.value = true
 
-        // Send the visible conversation tail (never the streaming placeholder).
         val history = _messages.value.dropLast(1)
             .filter { it.text.isNotBlank() }
             .takeLast(MAX_HISTORY_TURNS)
@@ -82,8 +362,7 @@ class VeerChatViewModel @Inject constructor(
                 stream.stream(history).collect { chunk ->
                     val current = _messages.value
                     val last = current.last()
-                    _messages.value = current.dropLast(1) +
-                        last.copy(text = last.text + chunk)
+                    _messages.value = current.dropLast(1) + last.copy(text = last.text + chunk)
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
@@ -94,8 +373,6 @@ class VeerChatViewModel @Inject constructor(
                 val current = _messages.value
                 val last = current.lastOrNull()
                 if (last != null && last.isStreaming && last.text.isEmpty()) {
-                    // No answer arrived: roll the empty placeholder back so the
-                    // banner alone reports the failure (web behaviour).
                     _messages.value = current.dropLast(1)
                 }
             } finally {
@@ -116,6 +393,7 @@ class VeerChatViewModel @Inject constructor(
             _messages.value = current.dropLast(1) + last.copy(isStreaming = false)
         }
         _isStreaming.value = false
+        _phase.value = null
     }
 
     override fun onCleared() {
@@ -123,8 +401,24 @@ class VeerChatViewModel @Inject constructor(
         super.onCleared()
     }
 
-    private companion object {
-        /** Conversation tail sent with each request (the server re-anchors on its own corpus). */
+    private data class FigState(
+        val caption: String?,
+        val done: Boolean = false,
+        val failed: Boolean = false,
+        val url: String? = null,
+        val svg: String? = null,
+    )
+
+    companion object {
         const val MAX_HISTORY_TURNS = 8
+        private const val PREF_CONSOLE_MODE = "ai_cluster_console_mode"
+        const val PHOTO_ONLY_PROMPT =
+            "Read what is inside this image carefully and solve or explain it clearly step by step."
+        const val SUMMARIZE_INSTRUCTION =
+            "Summarize our conversation so far into clear revision notes: key definitions, formulas, and one check question."
+        val INITIAL_GREETING = ChatMessage(
+            role = ChatRole.ASSISTANT,
+            text = "Namaste! I'm Veer, your study companion. Ask me anything from your syllabus.",
+        )
     }
 }

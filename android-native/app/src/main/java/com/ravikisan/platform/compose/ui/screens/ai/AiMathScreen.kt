@@ -98,6 +98,7 @@ data class AiMathState(
     val notice: String? = null,
     val spark: SparkStripState = SparkStripState(),
     val user: UserDto? = null,
+    val online: Boolean? = null,
 )
 
 @HiltViewModel
@@ -123,7 +124,10 @@ class AiMathViewModel @Inject constructor(
         val user = sessionStore.getUser()
         _state.value = _state.value.copy(user = user)
         scope.launch {
-            _state.value = _state.value.copy(spark = loadSparkStrip(repository, user))
+            _state.value = _state.value.copy(
+                online = repository.status().online,
+                spark = loadSparkStrip(repository, user),
+            )
         }
     }
 
@@ -225,6 +229,7 @@ fun AiMathScreen(
         AiToolShellHeader(
             title = "Math & derivation studio",
             description = "Rigorous step-by-step calculus, trigonometry, mechanics & algebraic derivations with verified proofs.",
+            online = state.online,
         )
         AiPlanStrip(
             state = state.spark,
@@ -294,8 +299,12 @@ fun AiMathScreen(
                 onClick = viewModel::solve,
                 enabled = !state.loading && state.problem.isNotBlank(),
             ) {
-                Text(if (state.loading) "Solving with Cerebras..." else "Solve Step-by-Step")
+                Text(if (state.loading) "Solving step by step…" else "Solve Step-by-Step")
             }
+        }
+
+        if (state.loading) {
+            AiLoadingState(label = "Working through the derivation step by step…")
         }
 
         state.response?.let { response ->
@@ -313,11 +322,6 @@ fun AiMathScreen(
                     viewModel.dismissNotice()
                 }) { Text("Copy Solution") }
             }
-            Text(
-                "Provider: ${response.provider}",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
             AiBriefingCard(label = "Solution briefing", content = response.solution)
         }
     }

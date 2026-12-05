@@ -1,22 +1,46 @@
 package com.ravikisan.platform.compose.ui.screens.ai
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Biotech
+import androidx.compose.material.icons.filled.Calculate
+import androidx.compose.material.icons.filled.Category
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.Psychology
+import androidx.compose.material.icons.filled.QuestionAnswer
+import androidx.compose.material.icons.filled.Science
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.TrackChanges
+import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -28,9 +52,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -40,8 +70,11 @@ import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
+import com.ravikisan.platform.compose.navigation.Routes
+import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
 import com.ravikisan.platform.compose.ui.screens.mynotes.accessLevelFor
 import com.ravikisan.platform.compose.ui.screens.mynotes.hasLevel
+import com.ravikisan.platform.compose.ui.theme.RnAccent
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -55,6 +88,7 @@ import javax.inject.Inject
 data class AiToolsHubState(
     val user: UserDto? = null,
     val spark: SparkStripState = SparkStripState(),
+    val online: Boolean? = null,
 )
 
 @HiltViewModel
@@ -80,9 +114,48 @@ class AiToolsHubViewModel @Inject constructor(
         val user = sessionStore.getUser()
         _state.value = _state.value.copy(user = user)
         scope.launch {
-            _state.value = _state.value.copy(spark = loadSparkStrip(repository, user))
+            _state.value = _state.value.copy(
+                online = repository.status().online,
+                spark = loadSparkStrip(repository, user),
+            )
         }
     }
+}
+
+private data class ToolVisual(val icon: ImageVector, val tint: Color)
+
+@Composable
+private fun visualForTool(tool: AiDirectoryTool): ToolVisual = when {
+    tool.href == "/chat" -> ToolVisual(Icons.Filled.QuestionAnswer, RnAccent.violet)
+    tool.href == "/ask" -> ToolVisual(Icons.Filled.AutoAwesome, RnAccent.violet)
+    tool.href == "/ai/math" -> ToolVisual(Icons.Filled.Calculate, RnAccent.emerald)
+    tool.href == "/ai-quiz" -> ToolVisual(Icons.Filled.Psychology, RnAccent.sky)
+    tool.href == "/chat/nepali" -> ToolVisual(Icons.Filled.Translate, RnAccent.amber)
+    tool.href == "/chat/grammar" -> ToolVisual(Icons.AutoMirrored.Filled.MenuBook, RnAccent.sky)
+    tool.href == "/ai/deep-dive" -> ToolVisual(Icons.Filled.Lightbulb, RnAccent.amber)
+    tool.href == "/ai/tutor" -> ToolVisual(Icons.Filled.AutoAwesome, RnAccent.violet)
+    tool.href == "/ai/diagrams" -> ToolVisual(Icons.Filled.Category, RnAccent.rose)
+    tool.href == "/ai/subjects" -> ToolVisual(Icons.Filled.Groups, RnAccent.amber)
+    tool.href == "/search" -> ToolVisual(Icons.Filled.Search, RnAccent.emerald)
+    tool.href == "/ai/workspace" || tool.href == "/practice" -> ToolVisual(Icons.Filled.TrackChanges, RnAccent.sky)
+    tool.href == "/ai/community" -> ToolVisual(Icons.Filled.Groups, RnAccent.emerald)
+    tool.href == "/ai/history" || tool.href == "/ai-quiz/history" -> ToolVisual(Icons.Filled.History, RnAccent.sky)
+    tool.href == "/mind-studio" -> ToolVisual(Icons.Filled.Category, RnAccent.rose)
+    tool.href == "/ai/quad" -> ToolVisual(Icons.Filled.GridView, RnAccent.amber)
+    tool.href.endsWith("/physics") -> ToolVisual(Icons.Filled.Science, RnAccent.sky)
+    tool.href.endsWith("/chemistry") -> ToolVisual(Icons.Filled.Science, RnAccent.emerald)
+    tool.href.endsWith("/biology") -> ToolVisual(Icons.Filled.Biotech, RnAccent.emeraldDeep)
+    tool.href.endsWith("/nepali") || tool.href.endsWith("/english") -> ToolVisual(Icons.Filled.Translate, RnAccent.amber)
+    else -> ToolVisual(Icons.Filled.Calculate, MaterialTheme.colorScheme.primary)
+}
+
+@Composable
+private fun categoryColors(category: String): Pair<Color, Color> = when (category) {
+    "Learning" -> RnAccent.sky.copy(alpha = 0.14f) to RnAccent.sky
+    "Language" -> RnAccent.amber.copy(alpha = 0.16f) to RnAccent.amber
+    "Math & Science" -> RnAccent.emerald.copy(alpha = 0.15f) to RnAccent.emeraldDeep
+    "Visual Learning" -> RnAccent.rose.copy(alpha = 0.15f) to RnAccent.rose
+    else -> RnAccent.violet.copy(alpha = 0.15f) to RnAccent.violet
 }
 
 @Composable
@@ -111,7 +184,7 @@ fun AiToolsHubScreen(
             title = classroom.title,
             category = if (isLang) "Language" else "Math & Science",
             description = classroom.tagline,
-            minLevel = com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel.PLUS,
+            minLevel = AccessLevel.PLUS,
         )
     }
     val all = AI_DIRECTORY_TOOLS + classroomTools
@@ -132,11 +205,10 @@ fun AiToolsHubScreen(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
                 )
-                Text("AI Tools", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black)
-                Text(
-                    "Choose an assistant or classroom for the way you want to study.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                AiToolShellHeader(
+                    title = "AI Tools",
+                    description = "Choose an assistant or classroom for the way you want to study.",
+                    online = state.online,
                 )
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -178,56 +250,110 @@ fun AiToolsHubScreen(
 
         items(visible, key = { it.href }) { tool ->
             val available = hasLevel(level, tool.minLevel)
-            val route = AiClusterNav.routeForWebHref(tool.href)
-                ?: if (tool.href.startsWith("/")) {
-                    RoutesRef.webRouteOrNull(tool.href, tool.title)
-                } else null
+            val route = AiClusterNav.routeForWebHref(tool.href) ?: Routes.webPage(tool.href, tool.title)
+            val visual = visualForTool(tool)
+            val (chipBg, chipFg) = categoryColors(tool.category)
             Card(
                 onClick = {
-                    if (available && route != null) {
-                        onNavigate(route)
-                    } else if (!available && state.user == null) {
-                        AiClusterNav.routeForWebHref("/login")?.let(onNavigate)
+                    when {
+                        available -> onNavigate(route)
+                        state.user == null -> onNavigate(Routes.AUTH_LOGIN)
+                        else -> onNavigate(Routes.PLANS)
                     }
                 },
-                enabled = (available && route != null) || state.user == null,
+                shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = if (available) MaterialTheme.colorScheme.surface
-                    else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                    else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                 ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(
+                        1.dp,
+                        if (available) MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
+                        else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                        RoundedCornerShape(20.dp),
+                    )
+                    .alpha(if (available) 1f else 0.7f),
             ) {
-                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Box(
+                            Modifier
+                                .size(42.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(visual.tint.copy(alpha = 0.14f)),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                visual.icon,
+                                contentDescription = null,
+                                modifier = Modifier.size(22.dp),
+                                tint = visual.tint,
+                            )
+                        }
+                        tool.badge?.let { badge ->
+                            Box(
+                                Modifier
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(RnAccent.amber)
+                                    .padding(horizontal = 8.dp, vertical = 2.dp),
+                            ) {
+                                Text(
+                                    badge,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = Color.White,
+                                )
+                            }
+                        }
+                    }
+                    Text(
+                        tool.title,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Box(
+                        Modifier
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(chipBg)
+                            .padding(horizontal = 8.dp, vertical = 2.dp),
+                    ) {
                         Text(
                             tool.category,
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.SemiBold,
+                            color = chipFg,
                         )
-                        tool.badge?.let {
-                            Text(it, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.ExtraBold)
-                        }
                     }
-                    Text(tool.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
                     Text(
                         tool.description,
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
                     )
-                    if (!available) {
-                        Text(
-                            if (state.user == null) "Tap to sign in (${tool.minLevel.label}+)" else "${tool.minLevel.label}+",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = if (state.user == null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                    Spacer(Modifier.weight(1f, fill = false))
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        if (available) {
+                            Icon(
+                                Icons.Filled.ChevronRight,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        } else {
+                            Text(
+                                if (state.user == null) "Sign in (${tool.minLevel.label}+)" else "${tool.minLevel.label}+",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (state.user == null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                 }
             }
         }
     }
-}
-
-private object RoutesRef {
-    fun webRouteOrNull(href: String, title: String): String =
-        com.ravikisan.platform.compose.navigation.Routes.webPage(href, title)
 }

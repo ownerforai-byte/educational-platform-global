@@ -50,13 +50,16 @@ fun accessLevelFor(user: UserDto?): AccessLevel {
     if (user == null) return AccessLevel.GUEST
     val email = user.email?.trim()?.lowercase()
     if (email == OWNER_EMAIL) return AccessLevel.OWNER
-    val role = user.role?.lowercase().orEmpty()
+    val role = user.role?.trim()?.lowercase().orEmpty()
     if (role == "owner") return AccessLevel.OWNER
-    val plan = user.tier?.lowercase().orEmpty()
-    if (role == "pro" || plan == "pro") return AccessLevel.PRO
-    if (role == "plus" || plan == "plus" || plan == "plus_20") return AccessLevel.PLUS
+    val plan = (user.plan ?: user.tier)?.trim()?.lowercase().orEmpty()
+    val tier = user.tier?.trim()?.lowercase().orEmpty()
+    if (role == "pro" || plan == "pro" || tier == "pro" || user.premiumStatus == true) return AccessLevel.PRO
+    if (role == "plus" || plan in PLUS_ALIASES || tier in PLUS_ALIASES) return AccessLevel.PLUS
     return AccessLevel.MEMBER
 }
+
+private val PLUS_ALIASES = setOf("plus", "plus_20")
 
 /** Whether [level] reaches at least [min] (guest = 0, owner = 4). */
 fun hasLevel(level: AccessLevel, min: AccessLevel): Boolean = level.rank >= min.rank

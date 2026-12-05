@@ -1,5 +1,8 @@
 package com.ravikisan.platform.compose.ui.components.chat
 
+import android.content.ContentResolver
+import android.net.Uri
+import android.util.Base64
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -7,6 +10,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,12 +19,16 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.AttachFile
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Square
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -68,6 +76,16 @@ val THINKING_LINES = listOf(
     "Connecting the dots…",
 )
 
+/** Encode a picked image URI as a base64 data URL (4MB limit, mirrors web ChatAttachButton). */
+fun encodeImageUriToDataUrl(uri: Uri, resolver: ContentResolver): Result<String> = runCatching {
+    val mimeType = resolver.getType(uri) ?: "image/jpeg"
+    check(mimeType.startsWith("image/")) { "Only image files are supported." }
+    val bytes = resolver.openInputStream(uri)?.use { it.readBytes() }
+        ?: error("Couldn't read the selected image.")
+    check(bytes.size <= 4L * 1024 * 1024) { "Image size must be under 4MB" }
+    "data:$mimeType;base64,${Base64.encodeToString(bytes, Base64.NO_WRAP)}"
+}
+
 @Composable
 fun ChatComposer(
     value: String,
@@ -81,8 +99,53 @@ fun ChatComposer(
     enhancing: Boolean = false,
     enabled: Boolean = true,
     footerHint: String? = null,
+    attachments: List<String> = emptyList(),
+    onAttachImage: (() -> Unit)? = null,
+    onRemoveAttachment: ((Int) -> Unit)? = null,
+    onVoiceInput: (() -> Unit)? = null,
 ) {
-    Column(modifier.fillMaxWidth()) {
+    val canSend = enabled && (value.isNotBlank() || attachments.isNotEmpty())
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (attachments.isNotEmpty()) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                attachments.forEachIndexed { index, _ ->
+                    Row(
+                        Modifier
+                            .clip(RoundedCornerShape(10.dp))
+                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(10.dp))
+                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                            .padding(start = 10.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            "Photo ${index + 1}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        if (onRemoveAttachment != null) {
+                            IconButton(
+                                onClick = { onRemoveAttachment(index) },
+                                modifier = Modifier.size(20.dp),
+                            ) {
+                                Icon(
+                                    Icons.Filled.Close,
+                                    contentDescription = "Remove photo",
+                                    modifier = Modifier.size(12.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
         Row(
             Modifier
                 .fillMaxWidth()
@@ -96,13 +159,27 @@ fun ChatComposer(
                     .background(MaterialTheme.colorScheme.surface)
                     .padding(horizontal = 8.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.Bottom,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
+                if (onAttachImage != null) {
+                    IconButton(
+                        onClick = onAttachImage,
+                        enabled = enabled && !isStreaming && attachments.size < 4,
+                        modifier = Modifier.size(34.dp),
+                    ) {
+                        Icon(
+                            Icons.Filled.AttachFile,
+                            contentDescription = "Attach photo",
+                            modifier = Modifier.size(18.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
                 Box(
                     Modifier
                         .weight(1f)
                         .defaultMinSize(minHeight = 36.dp)
-                        .padding(vertical = 8.dp, horizontal = 8.dp),
+                        .padding(vertical = 8.dp, horizontal = 6.dp),
                 ) {
                     if (value.isEmpty()) {
                         Text(
@@ -121,6 +198,20 @@ fun ChatComposer(
                         cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                         modifier = Modifier.fillMaxWidth(),
                     )
+                }
+                if (onVoiceInput != null) {
+                    IconButton(
+                        onClick = onVoiceInput,
+                        enabled = enabled && !isStreaming,
+                        modifier = Modifier.size(34.dp),
+                    ) {
+                        Icon(
+                            Icons.Filled.Mic,
+                            contentDescription = "Voice input",
+                            modifier = Modifier.size(18.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
                 if (onEnhance != null) {
                     // "Enhance my prompt" — violet square button (web composer).
@@ -163,7 +254,7 @@ fun ChatComposer(
                 } else {
                     IconButton(
                         onClick = onSend,
-                        enabled = enabled && value.isNotBlank(),
+                        enabled = canSend,
                         modifier = Modifier
                             .size(36.dp)
                             .clip(CircleShape)
@@ -172,7 +263,7 @@ fun ChatComposer(
                                     listOf(MaterialTheme.colorScheme.primary, RnAccent.violet),
                                 ),
                             )
-                            .alpha(if (enabled && value.isNotBlank()) 1f else 0.4f),
+                            .alpha(if (canSend) 1f else 0.4f),
                         colors = IconButtonDefaults.iconButtonColors(contentColor = MaterialTheme.colorScheme.onPrimary),
                     ) {
                         Icon(
@@ -193,7 +284,7 @@ fun ChatComposer(
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 4.dp),
+                    .padding(top = 2.dp),
             )
         }
     }

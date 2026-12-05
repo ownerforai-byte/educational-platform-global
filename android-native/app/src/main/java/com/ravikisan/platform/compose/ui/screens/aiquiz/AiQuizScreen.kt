@@ -40,6 +40,7 @@ import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
 import com.ravikisan.platform.compose.ui.screens.ai.AiClusterNav
+import com.ravikisan.platform.compose.ui.screens.ai.AiDraftHandoff
 import com.ravikisan.platform.compose.ui.screens.ai.AiErrorState
 import com.ravikisan.platform.compose.ui.screens.ai.AiPlanStrip
 import com.ravikisan.platform.compose.ui.screens.ai.AiToolShellHeader
@@ -113,6 +114,7 @@ data class AiQuizState(
     val notice: String? = null,
     val spark: SparkStripState = SparkStripState(),
     val user: UserDto? = null,
+    val online: Boolean? = null,
 ) {
     val answered: Int
         get() = if (isChoiceFormat(format)) selectedIndices.size
@@ -146,8 +148,19 @@ class AiQuizViewModel @Inject constructor(
         val user = sessionStore.getUser()
         _state.value = _state.value.copy(user = user)
         scope.launch {
-            _state.value = _state.value.copy(spark = loadSparkStrip(repository, user))
+            _state.value = _state.value.copy(
+                online = repository.status().online,
+                spark = loadSparkStrip(repository, user),
+            )
         }
+    }
+
+    fun applySeed(subjectSlug: String, topic: String) {
+        _state.value = _state.value.copy(
+            phase = "config",
+            subjectSlug = subjectSlug,
+            topic = topic,
+        )
     }
 
     fun selectClass(slug: String) {
@@ -338,7 +351,12 @@ fun AiQuizScreen(
     viewModel: AiQuizViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
-    androidx.compose.runtime.LaunchedEffect(Unit) { viewModel.refresh() }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        viewModel.refresh()
+        AiDraftHandoff.consumeQuizSeed()?.let { seed ->
+            viewModel.applySeed(seed.subjectSlug, seed.topic)
+        }
+    }
 
     Column(
         Modifier
@@ -350,6 +368,7 @@ fun AiQuizScreen(
         AiToolShellHeader(
             title = "Veer Quiz Generator",
             description = "Generate a practice set in any format, answer it, and get it graded with worked feedback.",
+            online = state.online,
         )
         AiPlanStrip(
             state = state.spark,

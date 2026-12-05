@@ -51,6 +51,9 @@ class AppShellViewModel @Inject constructor(
     private val _state = MutableStateFlow(initialState())
     val state: StateFlow<AppShellUiState> = _state.asStateFlow()
 
+    @Volatile
+    private var lastProfileSyncAtMs: Long = 0L
+
     init {
         refresh()
     }
@@ -69,6 +72,23 @@ class AppShellViewModel @Inject constructor(
             return
         }
         fcmRegistrar.registerForSignedInUser(viewModelScope)
+        val now = System.currentTimeMillis()
+        if (now - lastProfileSyncAtMs >= PROFILE_SYNC_INTERVAL_MS) {
+            lastProfileSyncAtMs = now
+            viewModelScope.launch {
+                val res = runCatching { auth.refreshMe() }.getOrNull()
+                if (res is AuthRepository.Result.Success) {
+                    val fresh = res.user ?: session.getUser()
+                    val freshAccess = studyAccessLevelFor(fresh)
+                    _state.value = _state.value.copy(
+                        user = fresh,
+                        access = freshAccess,
+                        creditsHidden = fresh == null || freshAccess == StudyAccessLevel.OWNER,
+                        credits = fresh?.credits ?: _state.value.credits,
+                    )
+                }
+            }
+        }
         viewModelScope.launch {
             val unread = runCatching { api.notifications() }.getOrNull()
                 ?.takeIf { it.isSuccessful }
@@ -101,5 +121,9 @@ class AppShellViewModel @Inject constructor(
             access = access,
             creditsHidden = user == null || access == StudyAccessLevel.OWNER,
         )
+    }
+
+    private companion object {
+        const val PROFILE_SYNC_INTERVAL_MS = 60_000L
     }
 }

@@ -199,6 +199,20 @@ class SseAiChatRepository @Inject constructor(
                 (obj["content"] as? JsonPrimitive)?.content?.let { chunk ->
                     if (chunk.isNotEmpty()) emit(AiStreamChunk.Content(chunk))
                 }
+                if ((obj["content"] as? JsonPrimitive)?.content == null) {
+                    (obj["response"] as? JsonPrimitive)?.content?.takeIf { it.isNotEmpty() }?.let { full ->
+                        emit(AiStreamChunk.Content(full))
+                        emit(
+                            AiStreamChunk.Done(
+                                remaining = obj.intOrNull("remaining"),
+                                limit = obj.intOrNull("limit"),
+                                continued = false,
+                            ),
+                        )
+                        finished = true
+                        return@collect
+                    }
+                }
                 if ((obj["done"] as? JsonPrimitive)?.content == "true") {
                     emit(
                         AiStreamChunk.Done(
@@ -222,23 +236,26 @@ class SseAiChatRepository @Inject constructor(
      * body. Map each gate status to the server's exact human copy so the
      * native banner reads byte-identically to the website's.
      */
-    private suspend fun translateStreamFailure(http: HttpException): HttpException = when (http.status) {
-        401 -> HttpException(401, "Sign in to chat with Veer")
-        403 -> HttpException(403, VEER_CHAT_TIER_DENIED)
-        402 -> {
-            val limit = runCatching { sparkUsage().getOrNull()?.limit }.getOrNull()
-            HttpException(
-                402,
-                if (limit != null) {
-                    "You've used all $limit AI sparks for today — they reset at 12:00 AM UTC. Plus gets 25/day and Pro gets 50/day."
-                } else {
-                    "Daily AI sparks used — they reset at 12:00 AM UTC."
-                },
-            )
+    private suspend fun translateStreamFailure(http: HttpException): HttpException {
+        val parsedMsg = http.message?.takeIf { it.isNotBlank() && !it.startsWith("SSE request failed:") }
+        return when (http.status) {
+            401 -> HttpException(401, parsedMsg ?: "Sign in to chat with Veer")
+            403 -> HttpException(403, parsedMsg ?: VEER_CHAT_TIER_DENIED)
+            402 -> {
+                val limit = runCatching { sparkUsage().getOrNull()?.limit }.getOrNull()
+                HttpException(
+                    402,
+                    parsedMsg ?: if (limit != null) {
+                        "You've used all $limit AI sparks for today — they reset at 12:00 AM UTC. Plus gets 25/day and Pro gets 50/day."
+                    } else {
+                        "Daily AI sparks used — they reset at 12:00 AM UTC."
+                    },
+                )
+            }
+            503 -> HttpException(503, parsedMsg ?: "Veer is temporarily unavailable. Please try again in a moment.")
+            504 -> HttpException(504, parsedMsg ?: "The AI took too long to answer. Please try again in a moment.")
+            else -> http
         }
-        503 -> HttpException(503, "Veer is temporarily unavailable. Please try again in a moment.")
-        504 -> HttpException(504, "The AI took too long to answer. Please try again in a moment.")
-        else -> http
     }
 
     // ── Spark meter + status probe ──────────────────────────────────────────

@@ -1,5 +1,12 @@
 package com.ravikisan.platform.compose.ui.screens.ai
 
+import android.app.Activity
+import android.content.Intent
+import android.speech.RecognizerIntent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -10,12 +17,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -23,7 +28,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -35,6 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -43,9 +48,11 @@ import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.repository.AiChatTurn
 import com.ravikisan.platform.compose.data.session.SessionStore
+import com.ravikisan.platform.compose.navigation.Routes
 import com.ravikisan.platform.compose.ui.components.chat.ChatBubble
 import com.ravikisan.platform.compose.ui.components.chat.ChatComposer
 import com.ravikisan.platform.compose.ui.components.chat.ChatThinkingBubble
+import com.ravikisan.platform.compose.ui.components.chat.encodeImageUriToDataUrl
 import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
 import com.ravikisan.platform.compose.ui.screens.mynotes.accessLevelFor
 import com.ravikisan.platform.compose.ui.screens.mynotes.hasLevel
@@ -70,10 +77,12 @@ data class AiTutorState(
     val sessions: List<ChatSessionSummaryDto> = emptyList(),
     val activeSession: String = "default",
     val spark: SparkStripState = SparkStripState(),
+    val online: Boolean? = null,
     val enhancing: Boolean = false,
     val enhancedDraft: String? = null,
     val historyMigrated: Boolean = true,
     val recentPrompts: List<String> = emptyList(),
+    val attachments: List<String> = emptyList(),
 )
 
 @HiltViewModel
@@ -102,7 +111,10 @@ class AiTutorConsoleViewModel @Inject constructor(
         val user = sessionStore.getUser()
         _state.value = _state.value.copy(user = user)
         scope.launch {
-            _state.value = _state.value.copy(spark = loadSparkStrip(repository, user))
+            _state.value = _state.value.copy(
+                online = repository.status().online,
+                spark = loadSparkStrip(repository, user),
+            )
             if (hasLevel(accessLevelFor(user), AccessLevel.PLUS)) {
                 val stored = prefs.read("ai_cluster_tutor_active_session") ?: "default"
                 refreshSessions()
@@ -184,16 +196,36 @@ class AiTutorConsoleViewModel @Inject constructor(
         _state.value = _state.value.copy(enhancedDraft = null)
     }
 
+    fun addAttachment(dataUrl: String) {
+        val current = _state.value.attachments
+        if (current.size < 4) _state.value = _state.value.copy(attachments = current + dataUrl)
+    }
+
+    fun removeAttachment(index: Int) {
+        val current = _state.value.attachments
+        if (index in current.indices) {
+            _state.value = _state.value.copy(attachments = current.filterIndexed { i, _ -> i != index })
+        }
+    }
+
+    fun setLocalError(msg: String) {
+        _error.value = msg
+    }
+
     fun send(text: String) {
-        val content = text.trim()
+        val pendingImages = _state.value.attachments
+        val content = text.trim().ifEmpty {
+            if (pendingImages.isNotEmpty()) VeerChatViewModel.PHOTO_ONLY_PROMPT else ""
+        }
         if (content.isEmpty() || isStreaming.value || !unlocked) return
+        _state.value = _state.value.copy(attachments = emptyList())
         val session = _state.value.activeSession
         val history = _messages.value
             .filter { it.text.isNotBlank() }
             .takeLast(8)
             .map { AiChatTurn(if (it.role == ChatRole.USER) "user" else "assistant", it.text) }
         streamReply(
-            turns = history + AiChatTurn("user", content),
+            turns = history + AiChatTurn("user", content, images = pendingImages),
             userText = content,
             session = session,
             persistSession = session,
@@ -214,6 +246,23 @@ fun AiTutorConsoleScreen(
     val error by viewModel.error.collectAsState()
     var input by remember { mutableStateOf("") }
     val listState = rememberLazyListState()
+    val context = LocalContext.current
+
+    val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) {
+            encodeImageUriToDataUrl(uri, context.contentResolver).fold(
+                onSuccess = { viewModel.addAttachment(it) },
+                onFailure = { err -> viewModel.setLocalError(err.message ?: "Couldn't read image.") },
+            )
+        }
+    }
+
+    val voiceLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+            if (!spoken.isNullOrBlank()) input = if (input.isBlank()) spoken else "${input.trimEnd()} $spoken"
+        }
+    }
 
     LaunchedEffect(state.enhancedDraft) {
         state.enhancedDraft?.let {
@@ -235,6 +284,7 @@ fun AiTutorConsoleScreen(
             AiToolShellHeader(
                 title = "Veer Tutor Console",
                 description = "Saved conversations, prompt enhancer and full answer history for signed-in students.",
+                online = state.online,
             )
             AiPlanStrip(
                 state = state.spark,
@@ -266,15 +316,21 @@ fun AiTutorConsoleScreen(
                 Icon(Icons.Filled.Add, contentDescription = null)
                 Text("New conversation")
             }
+            if (state.activeSession != "default") {
+                IconButton(onClick = { viewModel.deleteChat(state.activeSession) }) {
+                    Icon(Icons.Filled.Delete, contentDescription = "Delete conversation")
+                }
+            }
         }
         if (state.sessions.isNotEmpty()) {
             Row(
                 Modifier
                     .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                state.sessions.take(6).forEach { s ->
+                state.sessions.take(8).forEach { s ->
                     FilterChip(
                         selected = s.session == state.activeSession,
                         onClick = { viewModel.openChat(s.session) },
@@ -310,11 +366,24 @@ fun AiTutorConsoleScreen(
                     message = message,
                     title = "Veer tutor",
                     meta = "AI Tutor",
+                    onRegenerate = if (!isStreaming && isLatestAssistant) {
+                        { messages.lastOrNull { it.role == ChatRole.USER }?.let { viewModel.send(it.text) } }
+                    } else null,
                     onDeeper = if (!isStreaming && isLatestAssistant) {
                         { viewModel.send(GO_DEEPER_INSTRUCTION) }
                     } else null,
                     onShorter = if (!isStreaming && isLatestAssistant) {
                         { viewModel.send(KEEP_IT_SHORT_INSTRUCTION) }
+                    } else null,
+                    onSummarize = if (!isStreaming && isLatestAssistant) {
+                        { viewModel.send(VeerChatViewModel.SUMMARIZE_INSTRUCTION) }
+                    } else null,
+                    onQuizMe = if (!isStreaming && isLatestAssistant) {
+                        {
+                            val topic = messages.lastOrNull { it.role == ChatRole.USER }?.text ?: message.text
+                            AiDraftHandoff.setQuizSeed(AiDraftHandoff.inferSubjectSlug(topic), topic)
+                            onNavigate(Routes.AI_QUIZ)
+                        }
                     } else null,
                 )
             }
@@ -351,6 +420,20 @@ fun AiTutorConsoleScreen(
             placeholder = "Ask about your syllabus…",
             onEnhance = { viewModel.enhance(input) },
             enhancing = state.enhancing,
+            attachments = state.attachments,
+            onAttachImage = {
+                imagePicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            },
+            onRemoveAttachment = viewModel::removeAttachment,
+            onVoiceInput = {
+                val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                    putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                    putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-US")
+                }
+                runCatching { voiceLauncher.launch(intent) }.onFailure {
+                    viewModel.setLocalError("Speech input is not available on this device.")
+                }
+            },
         )
 
         // The console ANSWERS; the history console SEARCHES what was already

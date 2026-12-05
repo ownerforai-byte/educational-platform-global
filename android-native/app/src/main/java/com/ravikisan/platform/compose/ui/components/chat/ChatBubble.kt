@@ -7,6 +7,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
@@ -74,6 +76,8 @@ fun ChatBubble(
     onRegenerate: (() -> Unit)? = null,
     onDeeper: (() -> Unit)? = null,
     onShorter: (() -> Unit)? = null,
+    onSummarize: (() -> Unit)? = null,
+    onQuizMe: (() -> Unit)? = null,
 ) {
     if (message.role == ChatRole.USER) {
         UserBubble(message.text, modifier)
@@ -86,6 +90,8 @@ fun ChatBubble(
             onRegenerate = onRegenerate,
             onDeeper = onDeeper,
             onShorter = onShorter,
+            onSummarize = onSummarize,
+            onQuizMe = onQuizMe,
         )
     }
 }
@@ -144,6 +150,8 @@ private fun AssistantCard(
     onRegenerate: (() -> Unit)?,
     onDeeper: (() -> Unit)?,
     onShorter: (() -> Unit)?,
+    onSummarize: (() -> Unit)?,
+    onQuizMe: (() -> Unit)?,
 ) {
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Box(
@@ -207,13 +215,15 @@ private fun AssistantCard(
                     StreamingCursor()
                 }
             }
-            if (onRegenerate != null || onDeeper != null || onShorter != null) {
+            if (onRegenerate != null || onDeeper != null || onShorter != null || onSummarize != null || onQuizMe != null) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f))
                 MessageActions(
                     messageText = message.text,
                     onRegenerate = onRegenerate,
                     onDeeper = onDeeper,
                     onShorter = onShorter,
+                    onSummarize = onSummarize,
+                    onQuizMe = onQuizMe,
                 )
             }
         }
@@ -346,6 +356,8 @@ private fun MessageActions(
     onRegenerate: (() -> Unit)?,
     onDeeper: (() -> Unit)?,
     onShorter: (() -> Unit)?,
+    onSummarize: (() -> Unit)?,
+    onQuizMe: (() -> Unit)?,
 ) {
     var copied by remember { mutableStateOf(false) }
     val clipboard = LocalClipboardManager.current
@@ -358,8 +370,9 @@ private fun MessageActions(
     Row(
         Modifier
             .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
             .padding(horizontal = 8.dp, vertical = 2.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         TextButton(onClick = {
@@ -388,6 +401,16 @@ private fun MessageActions(
         onShorter?.let {
             TextButton(onClick = it) {
                 Text("Keep it short")
+            }
+        }
+        onSummarize?.let {
+            TextButton(onClick = it) {
+                Text("Summarize")
+            }
+        }
+        onQuizMe?.let {
+            TextButton(onClick = it) {
+                Text("Quiz me")
             }
         }
     }

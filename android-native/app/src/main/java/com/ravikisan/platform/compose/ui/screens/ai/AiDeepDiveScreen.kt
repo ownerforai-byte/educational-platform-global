@@ -84,6 +84,7 @@ data class AiDeepDiveState(
     val notice: String? = null,
     val spark: SparkStripState = SparkStripState(),
     val user: UserDto? = null,
+    val online: Boolean? = null,
 )
 
 @HiltViewModel
@@ -109,7 +110,10 @@ class AiDeepDiveViewModel @Inject constructor(
         val user = sessionStore.getUser()
         _state.value = _state.value.copy(user = user)
         scope.launch {
-            _state.value = _state.value.copy(spark = loadSparkStrip(repository, user))
+            _state.value = _state.value.copy(
+                online = repository.status().online,
+                spark = loadSparkStrip(repository, user),
+            )
         }
     }
 
@@ -245,6 +249,7 @@ fun AiDeepDiveScreen(
         AiToolShellHeader(
             title = "Deep dive",
             description = "Exhaustive first-principles breakdown, intuitive analogies, multimodal diagram parsing, and board exam trap alerts.",
+            online = state.online,
         )
         AiPlanStrip(
             state = state.spark,
@@ -316,7 +321,7 @@ fun AiDeepDiveScreen(
         }
 
         Text(
-            "Gemini Vision parses diagrams, equations & curves",
+            "Veer parses textbook diagrams, equations & curves",
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -334,8 +339,12 @@ fun AiDeepDiveScreen(
                 onClick = viewModel::deepDive,
                 enabled = !state.loading && state.topic.isNotBlank(),
             ) {
-                Text(if (state.loading) "Synthesizing with Gemini..." else "Deep-Dive Concept")
+                Text(if (state.loading) "Synthesizing concept…" else "Deep-Dive Concept")
             }
+        }
+
+        if (state.loading) {
+            AiLoadingState(label = "Synthesizing concept from first principles…")
         }
 
         state.response?.let { response ->

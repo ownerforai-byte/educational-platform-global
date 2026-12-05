@@ -10,6 +10,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.asResponseBody
+import okhttp3.ResponseBody.Companion.toResponseBody
 import okio.Buffer
 import okio.Source
 import okio.Timeout
@@ -160,5 +161,57 @@ class SseParserTest {
         val event = SseParser.feed(state, "")
         assertEquals("token", event?.event)
         assertEquals("{\"t\":\"Hi\"}", event?.data)
+    }
+
+    @Test
+    fun `flush emits trailing buffered event at eof`() {
+        val state = SseParser.MutableState()
+        assertNull(SseParser.feed(state, "data: {\"done\":true}"))
+        val flushed = SseParser.flush(state)
+        assertEquals("{\"done\":true}", flushed?.data)
+        assertNull(SseParser.flush(state))
+    }
+
+    @Test
+    fun `http error response extracts human json message`() = runBlocking {
+        val client = OkHttpClient.Builder().addInterceptor { chain ->
+            Response.Builder()
+                .request(chain.request())
+                .protocol(Protocol.HTTP_1_1)
+                .code(403)
+                .message("Forbidden")
+                .body(
+                    """{"error":"Veer chat opens at Plus","message":"Members can use Community and bot answers on posts."}"""
+                        .toResponseBody("application/json".toMediaType()),
+                )
+                .build()
+        }.build()
+        val failure = runCatching {
+            withTimeout(5_000) {
+                OkHttpSseClient(client, "https://example.test")
+                    .stream("api/ai", "tok", "{}").toList()
+            }
+        }.exceptionOrNull() as? com.ravikisan.platform.compose.core.network.HttpException
+        assertEquals(403, failure?.status)
+        assertEquals("Members can use Community and bot answers on posts.", failure?.message)
+    }
+
+    @Test
+    fun `json 200 fallback emits single event`() = runBlocking {
+        val client = OkHttpClient.Builder().addInterceptor { chain ->
+            Response.Builder()
+                .request(chain.request())
+                .protocol(Protocol.HTTP_1_1)
+                .code(200)
+                .message("OK")
+                .body("""{"response":"Quick fallback"}""".toResponseBody("application/json".toMediaType()))
+                .build()
+        }.build()
+        val events = withTimeout(5_000) {
+            OkHttpSseClient(client, "https://example.test")
+                .stream("api/ai", "tok", "{}").toList()
+        }
+        assertEquals(1, events.size)
+        assertEquals("{\"response\":\"Quick fallback\"}", events[0].data)
     }
 }

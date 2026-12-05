@@ -32,6 +32,15 @@ object SseParser {
         return null
     }
 
+    /** Dispatch any buffered incomplete frame at EOF and reset state. */
+    fun flush(state: MutableState): Event? {
+        val data = state.data ?: return null
+        val event = Event(state.event, data)
+        state.event = null
+        state.data = null
+        return event
+    }
+
     /** Parse a complete SSE text chunk (already received, e.g. in tests) into events. */
     fun parse(chunk: String): List<Event> {
         val state = MutableState()
