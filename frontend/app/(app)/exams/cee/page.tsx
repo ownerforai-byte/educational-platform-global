@@ -33,6 +33,24 @@ export default function CeePage() {
       ]}
       resources={[
         {
+          label: "Biology Study Hub",
+          description: "Syllabus, chapters, theory, mind maps and streamed resources for Biology.",
+          href: "/exams/cee/biology",
+          meta: "Study hub",
+        },
+        {
+          label: "Chemistry Study Hub",
+          description: "Syllabus, chapters, theory, mind maps and streamed resources for Chemistry.",
+          href: "/exams/cee/chemistry",
+          meta: "Study hub",
+        },
+        {
+          label: "Physics Study Hub",
+          description: "Syllabus, chapters, theory, mind maps and streamed resources for Physics.",
+          href: "/exams/cee/physics",
+          meta: "Study hub",
+        },
+        {
           label: "Class 11 Hub",
           description: "The first-year science foundation for entrance revision.",
           href: "/class-11-notes",

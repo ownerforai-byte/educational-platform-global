@@ -45,6 +45,24 @@ export default function IoePage() {
           meta: "Standalone App",
         },
         {
+          label: "Mathematics Study Hub",
+          description: "Syllabus, chapters, theory, mind maps and streamed resources for Mathematics.",
+          href: "/exams/ioe/mathematics",
+          meta: "Study hub",
+        },
+        {
+          label: "Physics Study Hub",
+          description: "Syllabus, chapters, theory, mind maps and streamed resources for Physics.",
+          href: "/exams/ioe/physics",
+          meta: "Study hub",
+        },
+        {
+          label: "English Study Hub",
+          description: "Comprehension, grammar and vocabulary with theory and resources.",
+          href: "/exams/ioe/english",
+          meta: "Study hub",
+        },
+        {
           label: "Class 11 Mathematics",
           description: "The first-year mathematics hub and its chapter routes.",
           href: "/class-11-notes/mathematics",
