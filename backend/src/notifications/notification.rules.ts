@@ -39,8 +39,8 @@ export const NOTIFICATION_RULES: Record<NotificationKind, NotificationRule> = {
     cooldownMs: 5 * 60 * 1000,
     condition: () => true,
     buildPayload: () => ({
-      title: "Successfully logged in",
-      body: "Welcome back to Ravikisan's Platform. Your study space is ready.",
+      title: "Welcome to Verner",
+      body: "Signed in. Your study space is ready - notes, PYQs, labs and Veer AI are one tap away.",
       deepLink: "/home",
       actionLabel: "Open Home",
     }),

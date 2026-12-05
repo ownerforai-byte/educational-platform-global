@@ -27,6 +27,7 @@ import {
   firebaseCreateUser,
   firebaseSendPasswordResetEmail,
   firebaseSendEmailVerificationEmail,
+  firebaseUserExistsByEmail,
   isFirebaseAuthReady,
   revokeFirebaseSessions,
   firebaseSessionEmail,
@@ -445,8 +446,8 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
       void sendNotification(identity.id, {
         kind: "login_success",
         category: "account",
-        title: "Successfully logged in",
-        body: "Welcome back to Ravikisan's Platform. Your study space is ready.",
+        title: "Welcome to Verner",
+        body: "Signed in. Your study space is ready - notes, PYQs, labs and Veer AI are one tap away.",
         deepLink: "/home",
         actionLabel: "Open Home",
       }).catch(() => { });
@@ -523,8 +524,8 @@ router.post("/login", async (req: Request, res: Response) => {
       void sendNotification(verified.uid, {
         kind: "login_success",
         category: "account",
-        title: "Successfully logged in",
-        body: "Welcome back to Ravikisan's Platform. Your study space is ready.",
+        title: "Welcome to Verner",
+        body: "Signed in. Your study space is ready - notes, PYQs, labs and Veer AI are one tap away.",
         deepLink: "/home",
         actionLabel: "Open Home",
       }).catch(() => { });
@@ -1056,9 +1057,11 @@ const forgotPasswordSchema = z.object({ email: z.string().trim().email() });
 
 /**
  * POST /api/auth/forgot-password — { email }
- * 200 always (anti-enumeration): Supabase emails the recovery link when the
- * account exists; the response is identical when it does not. Rate-limited
- * by middleware (password-reset tier, 3/hour).
+ * Owner direction (2026-12-05): a reset link goes ONLY to existing accounts;
+ * any other address gets an explicit "no registered account" answer (404)
+ * instead of a silent success. A failed existence lookup never claims the
+ * account is missing: the mail attempt still runs and the response stays
+ * generic. Rate-limited by middleware (password-reset tier, 3/hour).
  */
 router.post("/forgot-password", async (req: Request, res: Response) => {
   const parsed = forgotPasswordSchema.safeParse(req.body);
@@ -1067,6 +1070,7 @@ router.post("/forgot-password", async (req: Request, res: Response) => {
     return;
   }
 
+  const email = parsed.data.email.trim().toLowerCase();
   const base = (
     process.env.FRONTEND_URL ||
     process.env.NEXT_PUBLIC_SITE_URL ||
@@ -1074,18 +1078,38 @@ router.post("/forgot-password", async (req: Request, res: Response) => {
   ).replace(/\/+$/, "");
   const redirectTo = `${base}/reset-password`;
 
+  // Existence gate: true / false / null (lookup failed → do not accuse).
+  let exists: boolean | null = null;
   try {
     if (useFirebaseAuth()) {
-      const ok = await firebaseSendPasswordResetEmail(parsed.data.email, redirectTo);
+      exists = await firebaseUserExistsByEmail(email);
+    } else {
+      const { data: profile, error: profileError } = await supabaseAdmin
+        .from("profiles")
+        .select("id")
+        .ilike("email", email)
+        .limit(1);
+      if (!profileError) exists = (profile ?? []).length > 0;
+    }
+  } catch (err: unknown) {
+    console.warn("[auth] account lookup failed:", err instanceof Error ? err.message : err);
+  }
+  if (exists === false) {
+    res.status(404).json({ error: "There is no registered account with this email" });
+    return;
+  }
+
+  try {
+    if (useFirebaseAuth()) {
+      const ok = await firebaseSendPasswordResetEmail(email, redirectTo);
       if (!ok) {
         console.warn("[auth] Firebase resetPasswordForEmail failed");
       }
     } else {
-      const { error } = await supabaseAdmin.auth.resetPasswordForEmail(parsed.data.email, {
+      const { error } = await supabaseAdmin.auth.resetPasswordForEmail(email, {
         redirectTo,
       });
       if (error) {
-        // Never leak whether the address exists; log for ops instead.
         console.warn("[auth] resetPasswordForEmail failed:", error.message);
       }
     }

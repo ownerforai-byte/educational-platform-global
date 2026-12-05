@@ -79,7 +79,9 @@ interface RnApi {
     @POST("api/search")
     suspend fun search(
         @Body body: com.ravikisan.platform.compose.core.contract.SearchRequestDto,
-    ): Response<com.ravikisan.platform.compose.core.contract.SearchResponseDto>
+    ): Response<com.ravikisan.platform.compose.core.contract.SearchResponseDto> {
+        throw UnsupportedOperationException("Fake must override search")
+    }
 
     /**
      * `GET /api/ravikishan-notes?path=<key>` — the WEBSITE's classified content

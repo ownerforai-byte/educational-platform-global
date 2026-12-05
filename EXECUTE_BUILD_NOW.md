@@ -16,7 +16,7 @@
 ### ✅ Firebase Project
 - **Project ID:** rn01-af00b
 - **Project Number:** 906118704805
-- **App ID (Compose):** 1:906118704805:android:2f77cb0356da98a0b7e74c
+- **App ID (Android):** 1:906118704805:android:daad45b523fbedd0b7e74c
 - **Package:** com.ravikisan.platform
 - **Firebase CLI:** ✅ Configured
 

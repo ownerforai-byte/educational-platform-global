@@ -56,8 +56,34 @@ object AppNotificationHelper {
             context = context,
             notificationId = 4101,
             kind = "login_success",
-            title = "Successfully logged in",
-            body = "Welcome back$nameSuffix to Verner. Your study space is ready.",
+            title = "Welcome to Verner",
+            body = "Signed in$nameSuffix. Your study space is ready.",
+        )
+    }
+
+    /**
+     * Delivers one timed post-login sequence notification (see
+     * `data/notifications/PostLoginSequence.kt`): member welcome / potential /
+     * upgrade steps and owner recall reminders.
+     */
+    fun showSequenceNotification(
+        context: Context,
+        id: Int,
+        kind: String,
+        title: String,
+        body: String,
+        navigateTo: String,
+        highPriority: Boolean = false,
+    ) {
+        showBrandedNotification(
+            context = context,
+            notificationId = id,
+            kind = kind,
+            title = title,
+            body = body,
+            channelId = if (kind == "owner_recall") RnApp.CHANNEL_UPDATES else RnApp.CHANNEL_ACCOUNT,
+            navigateTo = navigateTo,
+            priority = if (highPriority) NotificationCompat.PRIORITY_HIGH else NotificationCompat.PRIORITY_DEFAULT,
         )
     }
 

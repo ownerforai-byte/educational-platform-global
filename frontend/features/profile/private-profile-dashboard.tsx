@@ -913,16 +913,16 @@ export function PrivateProfileDashboard({
 
                   <div className="min-w-0 sm:pb-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h1 className="truncate text-2xl font-extrabold tracking-tight">
+                      <h1 className="min-w-0 max-w-full truncate text-2xl font-extrabold tracking-tight">
                         {displayName}
                       </h1>
                       <span
-                        className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] font-bold ${badge.className}`}
+                        className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border px-2 py-0.5 text-[10px] font-bold ${badge.className}`}
                       >
                         <RoleIcon className="h-3 w-3" aria-hidden="true" />
                         {ACCESS_LABELS[tier]}
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded-md border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">
+                      <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">
                         <Award className="h-3 w-3 text-amber-500" aria-hidden="true" />
                         Level {scholarLevel.level} · {scholarLevel.title}
                       </span>
@@ -939,27 +939,27 @@ export function PrivateProfileDashboard({
                         {media.bio}
                       </p>
                     ) : null}
-                    <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-                      <span className="inline-flex items-center gap-1">
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                      <span className="inline-flex items-center gap-1 whitespace-nowrap">
                         <Flame className="h-3.5 w-3.5 text-orange-500" aria-hidden="true" />
                         <span className="font-semibold text-foreground">{streak}-day</span> streak
                       </span>
-                      <span className="text-muted-foreground/40">•</span>
-                      <span className="inline-flex items-center gap-1">
+                      <span className="hidden text-muted-foreground/40 sm:inline">•</span>
+                      <span className="inline-flex items-center gap-1 whitespace-nowrap">
                         <Coins className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
                         <span className="font-semibold text-foreground">{user.credits ?? 0}</span>
                         {user.creditsLimit !== undefined && ` / ${user.creditsLimit}`} credits
                       </span>
-                      <span className="text-muted-foreground/40">•</span>
-                      <span className="inline-flex items-center gap-1">
+                      <span className="hidden text-muted-foreground/40 sm:inline">•</span>
+                      <span className="inline-flex items-center gap-1 whitespace-nowrap">
                         <Sparkles className="h-3.5 w-3.5 text-indigo-400" aria-hidden="true" />
                         <span className="font-semibold text-foreground">
                           {scholarLevel.currentXp}
                         </span>{" "}
                         XP
                       </span>
-                      <span className="text-muted-foreground/40">•</span>
-                      <span className="inline-flex items-center gap-1">
+                      <span className="hidden text-muted-foreground/40 sm:inline">•</span>
+                      <span className="inline-flex items-center gap-1 whitespace-nowrap">
                         <GraduationCap className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                         {targetGrade}
                       </span>
@@ -967,14 +967,14 @@ export function PrivateProfileDashboard({
                   </div>
                 </div>
 
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
-                  <Button asChild size="sm" className="rounded-xl">
+                <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+                  <Button asChild size="sm" className="w-full rounded-xl sm:w-auto">
                     <Link href="/profile/edit">
                       <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                       Edit Profile
                     </Link>
                   </Button>
-                  <Button asChild size="sm" variant="outline" className="rounded-xl">
+                  <Button asChild size="sm" variant="outline" className="w-full rounded-xl sm:w-auto">
                     <Link href={publicHref}>
                       <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
                       View Public Profile

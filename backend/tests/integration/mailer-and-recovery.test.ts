@@ -56,6 +56,11 @@ function listen(app: express.Express): Promise<{ url: string; server: ReturnType
 }
 
 beforeAll(async () => {
+  // This suite mocks the Supabase client; pin the auth mode so an ambient
+  // USE_FIREBASE_AUTH=true in backend/.env cannot route the reset flow to
+  // Firebase Admin (the Firebase path has its own suite: auth-firebase).
+  delete process.env.USE_FIREBASE_AUTH;
+
   const app = express();
   app.use(express.json());
   app.use(cookieParser());
@@ -167,6 +172,34 @@ describe("Mailer unit tests (backend/src/utils/mailer.ts)", () => {
 });
 
 describe("Forgot Password flow (POST /api/auth/forgot-password)", () => {
+  /**
+   * Deterministic profiles query: resolves the queried email against
+   * [registered] (or a forced DB error) no matter how many from() calls run.
+   */
+  function installProfiles(registered: string[], dbError: string | null = null) {
+    mocked.from.mockImplementation(() => {
+      let queried = "";
+      const chain: Record<string, unknown> = {};
+      chain.select = () => chain;
+      chain.ilike = (_col: string, value: string) => {
+        queried = String(value).toLowerCase();
+        return chain;
+      };
+      chain.limit = () =>
+        Promise.resolve(
+          dbError
+            ? { data: null, error: { message: dbError } }
+            : {
+                data: registered
+                  .filter((email) => email.toLowerCase() === queried)
+                  .map((email, i) => ({ id: `user-${i}`, email })),
+                error: null,
+              },
+        );
+      return chain;
+    });
+  }
+
   test("returns 400 when email format is invalid", async () => {
     const res = await fetch(`${baseUrl}/api/auth/forgot-password`, {
       method: "POST",
@@ -180,7 +213,8 @@ describe("Forgot Password flow (POST /api/auth/forgot-password)", () => {
     expect(mocked.auth.resetPasswordForEmail).not.toHaveBeenCalled();
   });
 
-  test("calls Supabase resetPasswordForEmail and returns 200 { sent: true } for valid email", async () => {
+  test("calls Supabase resetPasswordForEmail and returns 200 { sent: true } for a registered email", async () => {
+    installProfiles(["student@example.com"]);
     mocked.auth.resetPasswordForEmail.mockResolvedValueOnce({
       data: {},
       error: null,
@@ -203,7 +237,23 @@ describe("Forgot Password flow (POST /api/auth/forgot-password)", () => {
     );
   });
 
-  test("anti-enumeration: returns 200 { sent: true } even if Supabase returns an error", async () => {
+  test("unknown email: 404 'no registered account' and no email is sent", async () => {
+    installProfiles([]);
+
+    const res = await fetch(`${baseUrl}/api/auth/forgot-password`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "nonexistent@example.com" }),
+    });
+
+    expect(res.status).toBe(404);
+    const body = await res.json();
+    expect(body.error).toBe("There is no registered account with this email");
+    expect(mocked.auth.resetPasswordForEmail).not.toHaveBeenCalled();
+  });
+
+  test("a failed existence lookup never accuses the account: mail still attempted, 200", async () => {
+    installProfiles([], "db down");
     mocked.auth.resetPasswordForEmail.mockResolvedValueOnce({
       data: null,
       error: { message: "User not found", status: 404 },
@@ -212,12 +262,12 @@ describe("Forgot Password flow (POST /api/auth/forgot-password)", () => {
     const res = await fetch(`${baseUrl}/api/auth/forgot-password`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "nonexistent@example.com" }),
+      body: JSON.stringify({ email: "maybe@example.com" }),
     });
 
     expect(res.status).toBe(200);
-    const body = await res.json();
-    expect(body).toEqual({ sent: true });
+    expect(await res.json()).toEqual({ sent: true });
+    expect(mocked.auth.resetPasswordForEmail).toHaveBeenCalled();
   });
 });
 

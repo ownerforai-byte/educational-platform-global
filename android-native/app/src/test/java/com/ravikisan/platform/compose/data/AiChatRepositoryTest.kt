@@ -89,6 +89,8 @@ class AiChatRepositoryTest {
             Response.success(QuizHistoryDetailDto())
         override suspend fun saveQuizHistory(body: SaveQuizHistoryRequestDto, authorization: String?): Response<SaveQuizHistoryResponseDto> =
             Response.success(SaveQuizHistoryResponseDto())
+        override suspend fun clearQuizHistory(authorization: String?): Response<ClearChatHistoryResponseDto> =
+            Response.success(ClearChatHistoryResponseDto(cleared = true))
     }
 
     private fun repo(

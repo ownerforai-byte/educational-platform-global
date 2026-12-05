@@ -84,6 +84,7 @@ type FirebaseBucket = {
   file: (path: string) => {
     save: (buf: Buffer, opts: object) => Promise<void>;
     getSignedUrl: (opts: object) => Promise<[string]>;
+    delete: () => Promise<void>;
     makePublic?: () => Promise<void>;
   };
 };

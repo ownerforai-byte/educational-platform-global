@@ -3,7 +3,6 @@ import {
   firebaseEmailSignup,
   firebaseRefreshIdToken,
   firebaseClientLogout,
-  firebaseClientForgotPassword,
   firebaseClientConfirmPasswordReset,
   isFirebaseAuthEnabled,
   FirebaseMfaRequiredError,
@@ -248,17 +247,16 @@ export async function ensureSession(): Promise<SessionUser | null> {
 }
 
 /**
- * Request a password-reset email (Supabase recovery link).
- * The server answers identically whether or not the account exists
- * (anti-enumeration), so this resolves `sent: true` for any valid email.
+ * Request a password-reset email.
+ * Owner direction (2026-12-05): the link is sent only to existing accounts;
+ * unknown addresses answer 404 "There is no registered account with this
+ * email". Always goes through the backend so the answer is identical in
+ * Firebase and Supabase modes (the Firebase client SDK does not reliably
+ * reveal whether an account exists).
  */
 export async function forgotPassword(
   email: string
 ): Promise<{ sent: boolean }> {
-  if (isFirebaseAuthEnabled()) {
-    await firebaseClientForgotPassword(email);
-    return { sent: true };
-  }
   return apiFetch<{ sent: boolean }>("/api/auth/forgot-password", {
     method: "POST",
     body: JSON.stringify({ email }),

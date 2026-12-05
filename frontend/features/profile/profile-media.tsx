@@ -31,7 +31,17 @@ export function ProfileCover({
   const showImage = Boolean(url) && failedUrl !== url;
 
   return (
-    <div className={cn("relative overflow-hidden bg-muted", className)}>
+    <div
+      className={cn(
+        "relative overflow-hidden",
+        // Branded fallback when no cover is set: a soft primary→violet wash
+        // instead of a flat muted band.
+        showImage
+          ? "bg-muted"
+          : "bg-gradient-to-br from-primary/25 via-primary/10 to-violet-500/20",
+        className,
+      )}
+    >
       {showImage ? (
         // Media URLs are R2 / /api/profile/media — not the Next image optimizer.
         // eslint-disable-next-line @next/next/no-img-element
@@ -71,7 +81,9 @@ export function ProfileAvatar({
   return (
     <div
       className={cn(
-        "relative flex items-center justify-center overflow-hidden bg-muted text-primary",
+        "relative flex items-center justify-center overflow-hidden text-primary",
+        // Solid branded tile for initials; real images sit on the plain muted base.
+        showImage ? "bg-muted" : "bg-gradient-to-br from-primary/20 to-violet-500/15 ring-1 ring-inset ring-primary/10",
         className,
       )}
     >

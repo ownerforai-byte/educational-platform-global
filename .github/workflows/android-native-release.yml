@@ -4,11 +4,13 @@ name: android-native-release
 # and optionally distributes a debug APK via Firebase App Distribution.
 #
 # Required repository secrets (Settings → Secrets and variables → Actions):
-#   ANDROID_KEYSTORE_BASE64   base64 of the upload keystore (.jks), e.g.
+#   KEYSTORE_BASE64           base64 of the upload keystore (.jks), e.g.
 #                             `base64 -w0 upload-keystore.jks`
-#   ANDROID_KEYSTORE_PASSWORD keystore store password (storePassword)
-#   ANDROID_KEY_ALIAS         key alias inside the keystore (keyAlias)
-#   ANDROID_KEY_PASSWORD      key password (keyPassword)
+#   KEYSTORE_PASSWORD         keystore store password (storePassword)
+#   KEY_ALIAS                 key alias inside the keystore (keyAlias)
+#   KEY_PASSWORD              key password (keyPassword)
+#   GOOGLE_SERVICES_JSON      base64 of android-native/app/google-services.json
+#                             (Verner app config; the file is gitignored)
 #
 # Optional (Firebase App Distribution):
 #   FIREBASE_SERVICE_ACCOUNT  base64-encoded Firebase service account JSON
@@ -54,24 +56,24 @@ jobs:
       - name: Decode upload keystore
         shell: bash
         env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
           set -euo pipefail
-          if [ -z "${ANDROID_KEYSTORE_BASE64:-}" ]; then
-            echo "::error::Secret ANDROID_KEYSTORE_BASE64 is not configured" >&2
+          if [ -z "${KEYSTORE_BASE64:-}" ]; then
+            echo "::error::Secret KEYSTORE_BASE64 is not configured" >&2
             exit 1
           fi
           keystore="$RUNNER_TEMP/upload-keystore.jks"
           umask 077
-          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
           echo "ANDROID_KEYSTORE_FILE=$keystore" >> "$GITHUB_ENV"
 
       - name: Write key.properties
         shell: bash
         env:
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -euo pipefail
           for name in ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
@@ -92,6 +94,19 @@ jobs:
           print('keyAlias=' + esc(os.environ['ANDROID_KEY_ALIAS']))
           print('keyPassword=' + esc(os.environ['ANDROID_KEY_PASSWORD']))
           PY
+
+      - name: Decode google-services.json
+        shell: bash
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GOOGLE_SERVICES_JSON:-}" ]; then
+            echo "::error::Secret GOOGLE_SERVICES_JSON is not configured" >&2
+            exit 1
+          fi
+          umask 077
+          printf '%s' "$GOOGLE_SERVICES_JSON" | base64 --decode > android-native/app/google-services.json
 
       # ── Build ──────────────────────────────────────────────────────
       - name: Run unit tests

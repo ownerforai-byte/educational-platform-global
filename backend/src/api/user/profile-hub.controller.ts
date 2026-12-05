@@ -6,6 +6,12 @@ import { requireAuth, getUserFromRequest, type AuthedRequest } from "../../middl
 import { asyncHandler } from "../../middleware/asyncHandler";
 import { serverError } from "../../middleware/error-handler";
 import { isR2StorageActive, r2Download, r2Upload, r2Delete } from "../../storage/r2";
+import {
+  isCloudStorageActive,
+  uploadAvatarToCloudStorage,
+  deleteAvatarFromCloudStorage,
+  extractFilenameFromCloudPath,
+} from "../../storage/cloud-storage-avatars.js";
 import { normalizeMediaObjectPath } from "../../storage/safe-object-path";
 import {
   findProfileIdByUsername,
@@ -34,6 +40,7 @@ import {
 import { profileMediaPublicUrl } from "../../services/profile-media-url";
 import type { SessionUser } from "../../auth/types";
 import { PayloadTooLargeError, readBoundedRequestBody } from "../../http/bounded-body.js";
+import { saveProfile } from "../../services/firestore-profile.service.js";
 
 const router = Router();
 
@@ -443,6 +450,33 @@ router.patch(
       serverError(res, error, "profile-hub");
       return;
     }
+
+    // Write to Firestore (users/{uid}/profile) with graceful fallback
+    // Error handling: log Firestore failure at warn level but continue if Postgres succeeds
+    const requestId = (req as any).id;
+    try {
+      const firestoreProfile = {
+        displayName: parsed.data.fullName ?? user.fullName ?? "",
+        email: user.email,
+        tier:
+          user.plan === "pro"
+            ? ("Pro" as const)
+            : user.plan === "plus"
+              ? ("Plus" as const)
+              : ("Member" as const),
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      };
+      await saveProfile(user.id, firestoreProfile, requestId);
+    } catch (err) {
+      // Log Firestore failure at warn level but do not fail the response
+      console.warn(
+        "[profile-hub] Firestore profile write failed (non-fatal):",
+        err instanceof Error ? err.message : String(err),
+        { userId: user.id, requestId },
+      );
+    }
+
     const loaded = await loadHubProfile(user.id);
     if (!loaded.row) {
       serverError(res, loaded.error ?? { message: "read-after-write missed the profile" }, "profile-hub");
@@ -547,10 +581,15 @@ async function uploadProfileImage(
   raw: Buffer,
   res: Response,
 ): Promise<void> {
-  if (!isR2StorageActive()) {
+  // For avatars, try Cloud Storage first. For covers, use R2.
+  const useCloudStorage = kind === "avatar" && isCloudStorageActive();
+  const useR2 = isR2StorageActive();
+
+  if (!useCloudStorage && !useR2) {
     bad(res, "Image storage is not configured on this server.", 503);
     return;
   }
+
   let processed: { buffer: Buffer; contentType: string };
   try {
     processed = await processProfileImage(raw, kind);
@@ -566,6 +605,7 @@ async function uploadProfileImage(
     bad(res, "Could not process image — use a JPEG, PNG, WebP, GIF, AVIF, BMP or TIFF photo.");
     return;
   }
+
   const current = await getProfileById(user.id, "avatar_path, cover_path, avatar_bytes, cover_bytes");
   if (current.error && isMissingTable(current.error) && !current.data) {
     unavailable(res);
@@ -575,70 +615,125 @@ async function uploadProfileImage(
     serverError(res, current.error, "profile-hub");
     return;
   }
-  const path = profileImagePath(user.id, kind);
+
   const oldPath =
     kind === "avatar"
       ? (current.data?.avatar_path as string | null | undefined)
       : (current.data?.cover_path as string | null | undefined);
-  const reserved = await replaceReservedPath(
-    user.id,
-    oldPath,
-    path,
-    processed.buffer.length,
-    user,
-  );
-  if (!reserved.ok) {
-    if (reserved.reason === "missing") unavailable(res);
-    else bad(res, "Storage quota exceeded — delete files or upgrade your plan.", 413);
-    return;
+
+  // For avatars in Cloud Storage, use a simple path without quota tracking
+  let newPath: string;
+  let newUrl: string | null = null;
+
+  if (useCloudStorage && kind === "avatar") {
+    // Generate filename with timestamp for uniqueness
+    const timestamp = Date.now();
+    const filename = `avatar-${timestamp}.webp`;
+
+    try {
+      const result = await uploadAvatarToCloudStorage(
+        user.id,
+        filename,
+        processed.buffer,
+        processed.contentType,
+      );
+      if (!result) {
+        bad(res, "Failed to upload avatar to Cloud Storage.", 500);
+        return;
+      }
+      newPath = result.path;
+      newUrl = result.signedUrl;
+    } catch (err) {
+      serverError(res, err, "profile-hub");
+      return;
+    }
+  } else {
+    // Fall back to R2 for covers or when Cloud Storage is unavailable
+    newPath = profileImagePath(user.id, kind);
+
+    // For R2 uploads, still use quota tracking
+    const reserved = await replaceReservedPath(
+      user.id,
+      oldPath,
+      newPath,
+      processed.buffer.length,
+      user,
+    );
+    if (!reserved.ok) {
+      if (reserved.reason === "missing") unavailable(res);
+      else bad(res, "Storage quota exceeded — delete files or upgrade your plan.", 413);
+      return;
+    }
+
+    try {
+      // Processed WebP is small (≤300 KB); stream avoids holding a second full copy during PUT.
+      await r2Upload(newPath, Readable.from(processed.buffer), processed.contentType, {
+        cacheControl: PROFILE_MEDIA_CACHE_CONTROL,
+        contentLength: processed.buffer.length,
+      });
+    } catch (err) {
+      await releaseStoragePath(user.id, newPath);
+      serverError(res, err, "profile-hub");
+      return;
+    }
   }
-  try {
-    // Processed WebP is small (≤300 KB); stream avoids holding a second full copy during PUT.
-    await r2Upload(path, Readable.from(processed.buffer), processed.contentType, {
-      cacheControl: PROFILE_MEDIA_CACHE_CONTROL,
-      contentLength: processed.buffer.length,
-    });
-  } catch (err) {
-    await releaseStoragePath(user.id, path);
-    serverError(res, err, "profile-hub");
-    return;
-  }
+
   const colPath = kind === "avatar" ? "avatar_path" : "cover_path";
   const colBytes = kind === "avatar" ? "avatar_bytes" : "cover_bytes";
+
   const { error } = await updateProfileFields(user.id, {
-    [colPath]: path,
+    [colPath]: newPath,
     [colBytes]: processed.buffer.length,
   });
+
   if (error) {
-    try {
-      await r2Delete(path);
-    } catch {
-      /* best effort — quota already reserved */
+    // Best-effort cleanup: delete the uploaded file
+    if (useCloudStorage && kind === "avatar") {
+      await deleteAvatarFromCloudStorage(newPath);
+    } else {
+      try {
+        await r2Delete(newPath);
+      } catch {
+        /* best effort — quota already reserved */
+      }
+      await releaseStoragePath(user.id, newPath);
     }
-    await releaseStoragePath(user.id, path);
     serverError(res, error, "profile-hub");
     return;
   }
-  if (oldPath && oldPath !== path) {
+
+  // Delete old avatar/cover from both Cloud Storage and R2 (for migration)
+  if (oldPath && oldPath !== newPath) {
+    // Try to delete from Cloud Storage if it looks like a Cloud Storage path
+    if (oldPath.includes("users/") && oldPath.includes("/profile/avatar/")) {
+      await deleteAvatarFromCloudStorage(oldPath);
+    }
+    // Also try R2 cleanup in case old path is there
     try {
       await r2Delete(oldPath);
     } catch {
       /* best effort */
     }
-    await releaseStoragePath(user.id, oldPath);
+    if (!useCloudStorage || kind !== "avatar") {
+      await releaseStoragePath(user.id, oldPath);
+    }
   }
-  const liveAvatar = kind === "avatar" ? path : (current.data?.avatar_path as string | null | undefined);
-  const liveCover = kind === "cover" ? path : (current.data?.cover_path as string | null | undefined);
+
+  const liveAvatar = kind === "avatar" ? newPath : (current.data?.avatar_path as string | null | undefined);
+  const liveCover = kind === "cover" ? newPath : (current.data?.cover_path as string | null | undefined);
+
   try {
     await purgeAbandonedProfileMedia(user.id, [liveAvatar, liveCover]);
   } catch {
     /* best effort — live object is already committed */
   }
+
   const loaded = await loadHubProfile(user.id);
   if (!loaded.row) {
     serverError(res, loaded.error ?? { message: "read-after-write missed the profile" }, "profile-hub");
     return;
   }
+
   const snap = await getStorageSnapshot(user.id, user);
   noStore(res);
   res.json({
@@ -709,12 +804,24 @@ async function removeProfileImage(
       serverError(res, error, "profile-hub");
       return;
     }
+
+    // Best-effort cleanup from both storage backends
+    if (kind === "avatar" && oldPath.includes("users/") && oldPath.includes("/profile/avatar/")) {
+      // Try Cloud Storage first if path looks like a Cloud Storage path
+      await deleteAvatarFromCloudStorage(oldPath);
+    }
+
+    // Also try R2 cleanup in case old path is there
     try {
       await r2Delete(oldPath);
     } catch {
       /* best effort — the DB released the slot either way */
     }
-    await releaseStoragePath(user.id, oldPath);
+
+    // Only release quota for R2 paths
+    if (!oldPath.includes("users/") || !oldPath.includes("/profile/avatar/")) {
+      await releaseStoragePath(user.id, oldPath);
+    }
   }
 
   try {

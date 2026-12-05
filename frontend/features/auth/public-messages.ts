@@ -129,6 +129,11 @@ function resolveAuthFailureMessage(err: unknown, kind: AuthFailureKind): string 
     return AUTH_INVALID_CREDENTIALS;
   }
 
+  // Password reset: the API answers 404 for an address with no account.
+  if (kind === "password" && status === 404) {
+    return "There is no registered account with this email";
+  }
+
   if (kind === "signup" && status === undefined && message === "validation") {
     return AUTH_TRY_AGAIN;
   }

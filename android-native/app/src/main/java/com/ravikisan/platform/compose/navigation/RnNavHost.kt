@@ -977,10 +977,9 @@ fun RnNavHost() {
                             appContext,
                             signedInUser?.fullName,
                         )
-                        com.ravikisan.platform.compose.data.fcm.AppNotificationHelper.showPostLoginFeatureAndPlanNotifications(
-                            appContext,
-                            signedInUser,
-                        )
+                        // Timed follow-ups (5 min potential, 10 min one-time upgrade;
+                        // owners get 10-minute awareness recalls instead).
+                        com.ravikisan.platform.compose.data.notifications.PostLoginSequenceScheduler.schedule(appContext)
                         navController.navigateSafely(Routes.HOME) {
                             popUpTo(Routes.AUTH) { inclusive = true }
                             launchSingleTop = true
@@ -999,10 +998,7 @@ fun RnNavHost() {
                             appContext,
                             signedInUser?.fullName,
                         )
-                        com.ravikisan.platform.compose.data.fcm.AppNotificationHelper.showPostLoginFeatureAndPlanNotifications(
-                            appContext,
-                            signedInUser,
-                        )
+                        com.ravikisan.platform.compose.data.notifications.PostLoginSequenceScheduler.schedule(appContext)
                         navController.navigateSafely(Routes.HOME) {
                             popUpTo(Routes.AUTH) { inclusive = true }
                             launchSingleTop = true

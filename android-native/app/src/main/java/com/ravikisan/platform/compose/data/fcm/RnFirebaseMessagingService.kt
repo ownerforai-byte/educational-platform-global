@@ -122,9 +122,9 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
     }
 
     private fun showLoginSuccessNotification(message: RemoteMessage, data: Map<String, String>) {
-        val title = message.notification?.title ?: data["title"] ?: "Successfully logged in"
+        val title = message.notification?.title ?: data["title"] ?: "Welcome to Verner"
         val body = message.notification?.body ?: data["body"]
-            ?: "Welcome back to Verner. Your study space is ready."
+            ?: "Signed in. Your study space is ready."
         val intent = Intent(this, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             putExtra(MainActivity.EXTRA_NAVIGATE_TO, "login_success")

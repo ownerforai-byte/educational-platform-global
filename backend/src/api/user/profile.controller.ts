@@ -26,6 +26,8 @@ import {
   DAILY_CREDIT_POOL,
 } from "../../services/credit.service.js";
 import { getStorageSnapshot, TIER_STORAGE_LIMITS } from "../../services/profile-storage";
+import { getProfile } from "../../services/firestore-profile.service.js";
+import { profileMediaPublicUrl } from "../../services/profile-media-url.js";
 
 /**
  * Persist one server-derived spark-unlock identity into
@@ -75,19 +77,44 @@ router.get("/storage", requireAuth, async (req: Request, res: Response) => {
 
 router.get("/me", requireAuth, async (req: Request, res: Response) => {
   const user = (req as AuthedRequest).user;
+  const requestId = (req as any).id;
 
   try {
     const ensured = await ensureDailyCredits(user.id, user.email, user.role);
 
-    const { data: profile, error } = await getProfileById(
-      user.id,
-      "id, full_name, role, credits, credits_limit, premium_status, premium_approved_at",
-    );
+    // Try to read from Firestore first
+    let firestoreProfile = null;
+    try {
+      firestoreProfile = await getProfile(user.id, requestId);
+    } catch (err) {
+      console.warn("Firestore profile read failed, will fall back to Postgres:", err);
+    }
 
-    if (error) {
-      console.error("Failed to fetch profile:", error.message);
-      res.status(500).json({ error: "Failed to fetch profile" });
-      return;
+    // Fallback to Postgres if Firestore read fails or returns null
+    let profile = firestoreProfile;
+    if (!profile) {
+      const { data: postgresProfile, error } = await getProfileById(
+        user.id,
+        "id, full_name, role, credits, credits_limit, premium_status, premium_approved_at, avatar_path",
+      );
+
+      if (error) {
+        console.error("Failed to fetch profile from Postgres:", error.message);
+        res.status(500).json({ error: "Failed to fetch profile" });
+        return;
+      }
+
+      // Convert Postgres profile to unified format
+      if (postgresProfile) {
+        profile = {
+          displayName: (postgresProfile.full_name as string | null) ?? null,
+          email: user.email,
+          avatar: (postgresProfile.avatar_path as string | null) ?? null,
+          tier: "Member", // Default tier; in Postgres context, use role normalization
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        };
+      }
     }
 
     const { data: pendingRequests, error: pendingError } = await listPremiumRequests(user.id, 5);
@@ -99,16 +126,15 @@ router.get("/me", requireAuth, async (req: Request, res: Response) => {
     res.json({
       id: user.id,
       email: user.email,
-      fullName: (profile?.full_name as string | null) ?? null,
-      role: normalizeRole(profile?.role as string | null) ?? user.role,
-      plan: user.plan ?? (profile?.premium_status === true ? "pro" : "member"),
-      credits: ensured.unlimited
-        ? ((profile?.credits as number | undefined) ?? 0)
-        : ((profile?.credits as number | undefined) ?? ensured.credits),
+      fullName: profile?.displayName ?? null,
+      avatarUrl: (profile?.avatar ? profileMediaPublicUrl(profile.avatar) : null) ?? null,
+      role: (normalizeRole(user.role) ?? "viewer") as string,
+      plan: (user.plan ?? "member") as string,
+      credits: ensured.unlimited ? 0 : ensured.credits,
       dailyPool: ensured.unlimited ? null : DAILY_CREDIT_POOL,
-      creditsLimit: (profile?.credits_limit as number | undefined) ?? 100,
-      premiumStatus: (profile?.premium_status as boolean | undefined) ?? false,
-      premiumApprovedAt: (profile?.premium_approved_at as string | null) ?? null,
+      creditsLimit: 100,
+      premiumStatus: false,
+      premiumApprovedAt: null,
       pendingRequests: pendingRequests ?? [],
     });
   } catch (err: any) {

@@ -18,7 +18,10 @@ export function QuickToolsLauncher() {
   if (tools.length === 0) return null;
 
   return (
-    <div className="fixed bottom-safe right-3 z-[60] flex flex-col items-end gap-2 sm:right-4">
+    // Clears the mobile tab bar (h ≈ 3.5rem + safe area) so the pill never
+    // overlaps page buttons; on large screens the bar is hidden and the
+    // original 1.5rem offset applies.
+    <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] right-3 z-[60] flex flex-col items-end gap-2 sm:right-4 lg:bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">
       {menuOpen ? (
         <ul
           className="flex w-[min(calc(100vw-1.5rem),18rem)] flex-col gap-1 rounded-xl border border-border bg-card p-1.5 shadow-xl"
@@ -59,7 +62,7 @@ export function QuickToolsLauncher() {
           setActiveQuickTool(null);
           setMenuOpen((open) => !open);
         }}
-        className="flex h-14 items-center gap-2 rounded-2xl border border-border bg-foreground px-4 text-background shadow-lg"
+        className="flex h-11 items-center gap-2 rounded-2xl border border-border bg-foreground px-3.5 text-background shadow-lg sm:h-14 sm:px-4"
       >
         {menuOpen ? <X className="h-5 w-5" /> : <LayoutGrid className="h-5 w-5" />}
         <span className="text-xs font-semibold tracking-wide">{menuOpen ? "Close" : "Quick tools"}</span>
