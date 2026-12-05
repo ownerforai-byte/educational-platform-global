@@ -63,10 +63,12 @@ object LowerGradeSyllabus {
     private val json = Json { ignoreUnknownKeys = true }
 
     val file: LowerGradeSyllabusFile by lazy {
-        val stream = LowerGradeSyllabus::class.java.classLoader
-            ?.getResourceAsStream("syllabus/lower-grades.json")
-            ?: return@lazy LowerGradeSyllabusFile()
-        stream.use { json.decodeFromString(LowerGradeSyllabusFile.serializer(), it.readBytes().decodeToString()) }
+        runCatching {
+            val stream = LowerGradeSyllabus::class.java.classLoader
+                ?.getResourceAsStream("syllabus/lower-grades.json")
+                ?: return@runCatching LowerGradeSyllabusFile()
+            stream.use { json.decodeFromString(LowerGradeSyllabusFile.serializer(), it.readBytes().decodeToString()) }
+        }.getOrDefault(LowerGradeSyllabusFile())
     }
 
     fun isLowerGradeTrack(trackSlug: String?): Boolean = trackSlug in trackSlugs

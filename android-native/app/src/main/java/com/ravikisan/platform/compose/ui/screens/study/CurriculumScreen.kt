@@ -90,18 +90,6 @@ object CurriculumRouteMap {
     private val lowerClasses = LowerGradeSyllabus.trackSlugs
     private val allClasses = classes + lowerClasses
 
-    /**
-     * Subjects accepted for one class track: the fixed 11–12 list for the
-     * senior tracks, the bundled syllabus subjects (`nepali-6`,
-     * `social-studies-9`, …) for classes 6–10, plus any subject the live
-     * syllabus tree carries for that track (DB-driven tracks can add rows).
-     */
-    fun subjectSlugsFor(classSlug: String?, tree: List<com.ravikisan.platform.compose.core.contract.MobileClassDto> = emptyList()): List<String> {
-        val lower = if (LowerGradeSyllabus.isLowerGradeTrack(classSlug)) LowerGradeSyllabus.subjectSlugs(classSlug) else emptyList()
-        val fromTree = tree.firstOrNull { matchesClassTrack(it.slug, classSlug) }?.subjects?.map { it.slug } ?: emptyList()
-        return (subjectSlugs + lower + fromTree).distinct()
-    }
-
     private fun isKnownClass(classSlug: String): Boolean = classSlug in allClasses
 
     private fun isKnownSubject(classSlug: String, subjectSlug: String): Boolean {

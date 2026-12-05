@@ -69,8 +69,19 @@ offline-tolerant, gated by the same spark/tier rules as the web.
 | 5 | Core study experience (syllabus → note reader) | ✅ **DONE (native JLaTeXMath)** |
 | 6 | Practice & AI (Veer SSE) | ✅ **DONE** |
 | 7 | Social, profile depth, mindmaps/labs decision | ✅ **DONE** |
+| 7b | Classes 6–10 curriculum (static website syllabus) | ✅ **DONE (2026-12-05)** |
 | 8 | Promotion & legacy freeze (needs explicit owner approval) | ⬜ Blocked by design |
 | 9 | Play rollout | ⬜ Blocked by Phase 8 |
+
+**Classes 6–10 (2026-12-05):** the website added classes 6–10 notes routes
+(navigation.ts), served from the STATIC `frontend/lib/core/syllabus.ts` module
+rather than the database. The native app now covers all 30 sections: the
+classes 6–10 slice of that syllabus is generated into
+`app/src/main/resources/syllabus/lower-grades.json` by
+`android-native/golden/generate-syllabus-asset.ts` and read by
+`LowerGradeSyllabus.kt`; the shared class-hub/subject-hub surfaces render it,
+unit rows open the topic outline, deep links and the drawer cover every grade,
+and the parity ledger is back to full coverage (181/181, 0 placeholders).
 
 **Time estimate (owner question, answered):** full program ≈ 45–49 engineer-weeks
 (~9–12 months solo human). With agent-written code + owner device testing:
