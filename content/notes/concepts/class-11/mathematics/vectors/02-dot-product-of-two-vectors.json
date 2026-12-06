@@ -21,17 +21,13 @@
     "Compute five dot products with angles and classify acute/right/obtuse.",
     "Solve three unknown-component perpendicularity problems."
   ],
-  "universalFacts": [],
   "animation3D": "vectors",
   "motionGraphics": "vectors",
-  "examples": [],
   "practiceQuestions": [
     "Find the angle between (1,2,2) and (2,−1,2) — expect cosθ = 2/9.",
     "For which λ is (2,λ,1) ⊥ (1,−2,3)?",
     "Compute the projection of (3,4,0) on (1,0,0) and interpret it."
   ],
-  "formulas": [],
-  "keyPoints": [],
   "summary": "In components a·b = Σaᵢbᵢ; the product is commutative, distributes over addition, and a·a = |a|².",
   "specialNotes": [
     "Dot product tests perpendicularity instantly — the go-to tool for right angles in 3D.",
@@ -42,7 +38,6 @@
     "a·b = |a||b|cosθ = a₁b₁+a₂b₂+a₃b₃ — geometric and component forms.",
     "Key uses: angle, ⊥ test, projection (a·b)/|b|, work W = F·d."
   ],
-  "examShortTricks": [],
   "examNotes": [
     "Angle between vectors: cosθ = a·b/(|a||b|) — quote before substituting; take the inverse cosine at the end.",
     "Perpendicularity: a·b = 0 is the fastest test in 3D — use it before any angle computation."
@@ -82,7 +77,6 @@
       "explanation": "Scalar output; a·b = b·a."
     }
   ],
-  "importantConcepts": [],
   "importantTasks": [
     "Compute five dot products and the corresponding angles.",
     "Prove the Cauchy–Schwarz inequality |a·b| ≤ |a||b| from cos²θ ≤ 1."

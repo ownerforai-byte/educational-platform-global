@@ -55,7 +55,6 @@
     "Compute perpendicular distances from three points to one line and interpret the signs.",
     "Find both bisectors of a line pair and verify one by equidistance."
   ],
-  "universalFacts": [],
   "animation3D": "analytic-geometry",
   "motionGraphics": "analytic-geometry",
   "examples": [
@@ -70,7 +69,6 @@
     "Q6. **NEB-style (6m):** Find the bisectors of the lines 3x + y = 7 and x - 3y = 1, and explain the shape of the answer. **Solution.** Standardise: L$_1$: $-3x-y+7=0$; L$_2$: $-x+3y-1=0$ has $c=-1<0$ ⟹ rewrite $x-3y+1=0$. Normalisers $\\sqrt{10}$ and $\\sqrt{10}$ - equal. Skeleton: $-3x-y+7=\\pm(x-3y+1)$. (+): $-3x-y+7=x-3y+1$ ⟹ $-4x+2y+6=0$ ⟹ $2x-y-3=0$. (-): $-3x-y+7=-x+3y-1$ ⟹ $-2x-4y+8=0$ ⟹ $x+2y-4=0$. Shape: slopes 2 and $-\\frac12$ ⟹ product $-1$ ✓ perpendicular; the lines' slopes $-3$ and $\\frac13$ are negative reciprocals - the original pair is perpendicular, so its bisectors sit at 45 degrees to each line. Deep point: when the original lines are perpendicular ($a_1a_2+b_1b_2=0$), the acute/obtuse distinction dissolves and both bisectors bisect right angles - the classification step retires.",
     "Q7. **NEB-style (6m):** A circle is inscribed in the angle formed by 3x + 4y - 5 = 0 and 4x - 3y + 10 = 0 with centre on the internal bisector through the origin's side. Find the bisector line the centre lies on. **Solution.** Standardise: L$_1$: $-3x-4y+5=0$; L$_2$: $4x-3y+10=0$ ($c=10>0$). Normalisers 5 and 5. (+) bisector: $-3x-4y+5=4x-3y+10$ ⟹ $-7x-y+5=0$ ⟹ $7x+y-5=0$. Origin check: (0,0) gives $+\\frac55$ and $+\\frac{10}5$ - both positive ⟹ the (+) bisector $7x+y-5=0$ is the origin-side (internal, for this wedge) bisector; an inscribed circle's centre lies on it. Deep point: the in-centre application is the bisector's purpose - equal distances to both arms is exactly the circle's tangency condition, which is why bisector loci and incircles are the same geometry."
   ],
-  "formulas": [],
   "keyPoints": [
     "Application of Geometry 9-1",
     "Connection of Geometry 9-1 to other topics"

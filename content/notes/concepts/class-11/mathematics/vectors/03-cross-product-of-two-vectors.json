@@ -21,17 +21,13 @@
     "Compute five cross products via determinants and verify each is ⊥ to both factors.",
     "Find two triangle areas using ½|AB×AC|."
   ],
-  "universalFacts": [],
   "animation3D": "vectors",
   "motionGraphics": "vectors",
-  "examples": [],
   "practiceQuestions": [
     "Compute i×(j+k) and interpret.",
     "Find a unit vector perpendicular to both (1,2,3) and (2,1,0).",
     "For which λ is λi + 3j − k parallel to 2i + 6j − 2k?"
   ],
-  "formulas": [],
-  "keyPoints": [],
   "summary": "The cross product a×b is a vector perpendicular to both a and b with magnitude |a||b| sin θ, equal to the area of the parallelogram they span.",
   "specialNotes": [
     "Determinant expansion of a×b: i(a₂b₃−a₃b₂) − j(a₁b₃−a₃b₁) + k(a₁b₂−a₂b₁) — mind the minus on j.",
@@ -42,7 +38,6 @@
     "a×b = |a||b|sinθ n̂; anti-commutative; distributive; zero ⇔ parallel.",
     "Determinant form: i(a₂b₃−a₃b₂) − j(a₁b₃−a₃b₁) + k(a₁b₂−a₂b₁)."
   ],
-  "examShortTricks": [],
   "examNotes": [
     "Determinant expansion with the minus sign on j — write the full determinant to avoid the sign slip.",
     "|a×b| = parallelogram area; triangle area = ½|a×b| — quote the factor of ½."
@@ -82,7 +77,6 @@
       "explanation": "sinθ = 0 → collinear."
     }
   ],
-  "importantConcepts": [],
   "importantTasks": [
     "Compute four cross products via the determinant and verify perpendicularity by dotting back.",
     "Find one triangle area using ½|AB×AC|."
