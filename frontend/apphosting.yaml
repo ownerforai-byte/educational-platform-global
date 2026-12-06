@@ -36,8 +36,10 @@ env:
     availability:
       - BUILD
       - RUNTIME
+  # Value lives in Secret Manager (project rn01-af00b), not in git.
+  # The App Hosting backend service account needs Secret Manager Secret Accessor.
   - variable: NEXT_PUBLIC_FIREBASE_API_KEY
-    value: AIzaSyAWR3GCcnqfVOaxgBW7uH_YiuAffMxYJD4
+    secret: FIREBASE_WEB_API_KEY
     availability:
       - BUILD
       - RUNTIME

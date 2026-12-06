@@ -17,6 +17,21 @@
 
 Env secrets: App Hosting console overrides; git carries `NEXT_PUBLIC_*` only in `apphosting.yaml`.
 
+The Firebase web API key is NOT in git: `apphosting.yaml` references Secret Manager
+secret `FIREBASE_WEB_API_KEY`. One-time setup (project `rn01-af00b`):
+
+```bash
+# create/update the secret from the local (gitignored) value
+gcloud secrets create FIREBASE_WEB_API_KEY --replication-policy=automatic --project=rn01-af00b
+grep -o 'AIza[A-Za-z0-9_-]*' "../All gitignore secrets/frontend/firebase-web.env" | head -1 \
+  | gcloud secrets versions add FIREBASE_WEB_API_KEY --data-file=- --project=rn01-af00b
+# let the App Hosting backend read it
+gcloud secrets add-iam-policy-binding FIREBASE_WEB_API_KEY --project=rn01-af00b \
+  --member="serviceAccount:<app-hosting-backend-sa>" --role="roles/secretmanager.secretAccessor"
+```
+
+Rotating the key later: add a new secret version (the command above), then redeploy.
+
 To copy secrets from a legacy Vercel pull (one-time migration):
 
 ```bash
