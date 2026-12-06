@@ -28,7 +28,8 @@
   "animation3D": "vector-algebra",
   "motionGraphics": "vector-algebra",
   "examples": [
-    "Example 5: Application in daily life involving Triple Products"
+    "Example: a = (1,2,3), b = (−1,0,2), c = (0,1,1): [abc] = |1 2 3; −1 0 2; 0 1 1| = 1(0−2) − 2(−1−0) + 3(−1−0) = −2+2−3 = −1 → volume 1 cubic unit.",
+    "Example: a×(b×c) with a = i, b = j, c = i: = (a·c)b − (a·b)c = 1·j − 0·i = j — while (a×b)×c gives −j; order matters."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Triple Products with suitable example.",
@@ -43,22 +44,16 @@
     "Linear dependence of three vectors ⇔ zero triple product — the general dimension-3 test."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Triple Products",
-    "Statement 2: Theorem related to Triple Products",
-    "Statement 3: Condition for Triple Products to be valid",
-    "Statement 4: Principle governing Triple Products",
-    "Statement 5: Corollary or consequence of Triple Products"
+    "The scalar triple product of three vectors equals the volume of the parallelepiped formed on them and vanishes exactly when they are coplanar.",
+    "The vector triple product satisfies the expansion a×(b×c) = (a·c)b − (a·b)c and is not associative."
   ],
   "importantNotes": [
     "[a b c] = determinant; zero ⇔ coplanar; |·| = parallelepiped volume.",
     "Vector triple: a×(b×c) = (a·c)b − (a·b)c — brackets matter."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Triple Products formula",
-    "Trick 2: Elimination technique for Triple Products MCQs",
-    "Trick 3: Dimensional analysis shortcut for Triple Products",
-    "Trick 4: Memory aid for Triple Products formulas",
-    "Trick 5: Time-saving approach for Triple Products problems"
+    "Coplanarity of four points: make three difference vectors from one point and test [abc] = 0 — one determinant decides.",
+    "For a×(b×c) write bac-cab immediately — never attempt to expand the double cross directly."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Triple Products",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Triple Products",
-    "Concept 2: Key theorem or principle in Triple Products",
-    "Concept 3: Important application area of Triple Products",
-    "Concept 4: Fundamental relationship in Triple Products",
-    "Concept 5: Connection between Triple Products and other topics"
+    "The scalar triple product is cyclic-invariant: [abc] = [bca] = [cab] but flips sign on any swap — volume problems exploit the cyclic property.",
+    "The vector triple product is NOT associative: a×(b×c) ≠ (a×b)×c in general — the bac-cab rule resolves it into in-plane components."
   ],
   "importantTasks": [
     "Compute three triple products and classify coplanarity.",
@@ -202,5 +194,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Scalar triple product [a b c] = a·(b×c) = determinant of the three component rows = volume of the parallelepiped",
+    "Coplanar ⇔ [a b c] = 0; volume of tetrahedron = (1/6)|[a b c]|",
+    "Vector triple product: a×(b×c) = (a·c)b − (a·b)c (the 'bac-cab' rule) — NOT associative"
   ]
 }

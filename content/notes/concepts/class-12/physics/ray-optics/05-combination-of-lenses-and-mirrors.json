@@ -27,7 +27,7 @@
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ lens maker: 1/f = (μ − 1)(1/r₁ − 1/r₂). power p = 1/f (dioptre, f in metres); lenses add powers in contact..",
     "Separated lenses do not add powers.",
-    "A concave power is negative.",
+    "A concave power is negative: adding a −2 D lens REDUCES the system's power — +5 D with −2 D is +3 D, longer focal length; negative lenses weaken, never strengthen, a converging combination.",
     "A virtual object for the second element has positive u.",
     "The mirror formula uses a plus sign. The lens formula uses a minus sign."
   ],
@@ -58,9 +58,9 @@
     "When is the object for the second lens virtual?"
   ],
   "formulas": [
-    "1/f = (μ−1)(1/R₁ − 1/R₂)",
-    "P = 1/f",
-    "n = sin((A+D)/2)/sin(A/2)"
+    "Maker's formula role: 1/f = (μ − 1)(1/R₁ − 1/R₂) gives each lens's individual power; the combination then adds them (in contact) or chains them (separated) — design first, combine second.",
+    "P = 1/f per lens: the combination's P is the sum for contact — +5 D and −2 D give +3 D, f = 33 cm; separated combinations need position tracking instead.",
+    "Not this topic: the prism formula stays with prisms; lens combinations run on powers, separations and chained images."
   ],
   "numericals": [
     "A 4.0 D lens and a 2.0 D lens are in contact. Find the equivalent power and focal length."
@@ -124,22 +124,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "In contact: add powers.",
+    "In contact: add powers — P = P₁ + P₂ assumes thin lenses touching; a 1 cm separation on 20 cm focal lengths already shifts the answer by ~5 %, so 'in contact' is a physical claim, not just algebra.",
     "Separated: image of the first is object of the second."
   ],
   "specialNotes": [
-    "F in metres is 1/P.",
+    "F in metres is 1/P: +3 D combination means F = 33 cm — the dioptre-to-length inversion again; state the combination's focal length in cm to keep it visible.",
     "A 4 D and a −1 D lens in contact give 3 D."
   ],
   "importantNotes": [
     "Check whether the lenses touch before adding powers.",
-    "Sketch the intermediate image."
+    "Sketch the intermediate image: lens 1's image is lens 2's object — draw it, decide real-vs-virtual (before or after lens 2), and the second application of the lens equation writes itself; skipping the sketch is how sign errors enter."
   ],
   "importantConcepts": [
-    "Powers in contact",
-    "Separated lenses",
-    "Virtual object",
-    "Lens and mirror"
+    "Powers in contact — P = P₁ + P₂ for thin lenses touching: +4 D and −2 D combine to +2 D, f = 50 cm. Example: optometrists sum prescriptions directly; the equivalent single lens replaces the pair.",
+    "Separated lenses — the first lens's image becomes the second's object: chain the thin-lens equation through each element. Example: two +10 D lenses 10 cm apart do NOT behave as +20 D in contact — the 10 cm gap reroutes the converging cone before the second lens sees it.",
+    "Virtual object — when converging rays approach the second lens before meeting, the first image lies BEHIND lens 2 and enters with positive u: the sign flip that separated-lens problems hinge on. Example: the intermediate image 5 cm behind lens 2 acts as a virtual object 5 cm from it — draw it, label it, and the equation's signs follow.",
+    "Lens and mirror — a lens plus a mirror chains refraction then reflection: treat the mirror's image as the lens's object for the return path. Example: a lens-mirror combination folds the optical path in a compact camera; each element is applied in sequence with its own sign convention."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

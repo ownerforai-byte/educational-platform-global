@@ -36,7 +36,8 @@
   "animation3D": "current-electricity",
   "motionGraphics": "current-electricity",
   "examples": [
-    "Example 5: Application in daily life involving Wheatstone and Meter Bridge"
+    "Example: balancing length 40 cm with S = 3 Ω in the right gap → R = 3×40/60 = 2 Ω.",
+    "Example: unknown wire 0.5 m long, 0.4 mm diameter, R = 2 Ω → ρ = 2×π(0.2×10⁻³)²/0.5 ≈ 5.0×10⁻⁷ Ω·m."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Wheatstone and Meter Bridge with suitable example.",
@@ -56,14 +57,11 @@
   ],
   "importantNotes": [
     "Wheatstone balance condition; meter-bridge formula.",
-    "Sensitivity near the middle."
+    "Metre bridge sensitivity: the balance is most accurate near the 50 cm mark — contact-resistance errors divide by the balance length, so choose the known resistance to land the jockey mid-wire; at the ends, errors explode."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Wheatstone and Meter Bridge formula",
-    "Trick 2: Elimination technique for Wheatstone and Meter Bridge MCQs",
-    "Trick 3: Dimensional analysis shortcut for Wheatstone and Meter Bridge",
-    "Trick 4: Memory aid for Wheatstone and Meter Bridge formulas",
-    "Trick 5: Time-saving approach for Wheatstone and Meter Bridge problems"
+    "Balancing-length problems: keep the 100 − l complement straight (R = S·l/(100−l) when S is on the right) — reversing the complement flips the answer.",
+    "Best accuracy near 50 cm: if the balance is at an extreme, interchange R and S and average — quote this as the experimental improvement."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Wheatstone and Meter Bridge",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Wheatstone and Meter Bridge",
-    "Concept 2: Key theorem or principle in Wheatstone and Meter Bridge",
-    "Concept 3: Important application area of Wheatstone and Meter Bridge",
-    "Concept 4: Fundamental relationship in Wheatstone and Meter Bridge",
-    "Concept 5: Connection between Wheatstone and Meter Bridge and other topics"
+    "The meter bridge is a practical Wheatstone bridge where the two ratio arms are segments of a uniform wire — the balance point nulls the galvanometer.",
+    "The balance condition is independent of the supply voltage and battery internal resistance — a null method measures ratios, not absolute values, which is why it is accurate."
   ],
   "importantTasks": [
     "Find one unknown resistance from a meter-bridge balance point."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: In a meter bridge the balance point is at 40 cm with R = 6 Ω in the left gap. Find the unknown resistance.",
     "Problem: Explain why the balance point should be near the middle for accuracy."
+  ],
+  "formulas": [
+    "Wheatstone bridge: P/Q = R/S (balanced, Ig = 0)",
+    "Meter bridge: R = S·(l)/(100 − l) where l = balancing length in cm from the left gap",
+    "Specific resistance: ρ = R·A/L with A = πd²/4 from the wire diameter"
   ]
 }

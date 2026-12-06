@@ -18,9 +18,9 @@
     "❌ 'If one slit is covered, intensity doubles at the center.' ✅ With one slit, the central intensity becomes *one-fourth* (since amplitude halves: I ∝ A²).",
     "❌ 'Path difference of λ/2 gives a bright fringe.' ✅ Path difference of λ/2 gives a *dark* fringe (destructive interference); bright fringes need path difference = nλ.",
     "The central fringe is bright, not dark.",
-    "β = λ D / d, not λ d / D.",
-    "Closer slits make wider fringes.",
-    "Two lamps are not coherent."
+    "β = λD/d, not λd/D: D (screen distance) in the numerator — a 2 m screen and 0.2 mm slits with 600 nm light give 6 mm fringes; the inverted formula would predict fringes shrinking as you step back, which no experiment shows.",
+    "Closer slits make wider fringes: d in the denominator — the inverse relation surprises everyone once; quote β = λD/d and the direction is settled.",
+    "Two lamps are not coherent: independent sources have random, drifting phase — fringes need phase-locked beams, which is why Young split ONE wavefront in two; the laser postscript made coherence a switch, not a trick."
   ],
   "practice": [
     "Solve at least 5 problems on young's double slit from your textbook.",
@@ -36,7 +36,8 @@
   "animation3D": "wave-optics-12",
   "motionGraphics": "wave-optics-12",
   "examples": [
-    "Example 5: Application in daily life involving Young's Double Slit"
+    "Example: λ = 600 nm, D = 2 m, d = 1 mm: β = (6×10⁻⁷ × 2)/(10⁻³) = 1.2 mm — measurable with a millimetre scale.",
+    "Example: inserting mica t = 2 μm, n = 1.5 → shift = 0.5 × 2×10⁻⁶ × 2/10⁻³ = 2×10⁻³ m = 2 mm sideways."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Young's Double Slit with suitable example.",
@@ -59,11 +60,8 @@
     "β = λD/d and its proportionality logic."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Young's Double Slit formula",
-    "Trick 2: Elimination technique for Young's Double Slit MCQs",
-    "Trick 3: Dimensional analysis shortcut for Young's Double Slit",
-    "Trick 4: Memory aid for Young's Double Slit formulas",
-    "Trick 5: Time-saving approach for Young's Double Slit problems"
+    "β = λD/d ratios: doubling D doubles β, doubling d halves it — ratio reasoning answers most MCQs without recomputation.",
+    "Sheet-insertion shift: (μ − 1)tD/d — three factors to identify (μ−1, t, D/d) and one division."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Young's Double Slit",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Young's Double Slit",
-    "Concept 2: Key theorem or principle in Young's Double Slit",
-    "Concept 3: Important application area of Young's Double Slit",
-    "Concept 4: Fundamental relationship in Young's Double Slit",
-    "Concept 5: Connection between Young's Double Slit and other topics"
+    "Fringes come from PATH DIFFERENCE: bright where the difference is a whole number of wavelengths (constructive), dark at half-odd multiples — the entire pattern is geometry plus λ.",
+    "All fringes have equal width in YDSE (unlike diffraction) and the pattern survives even when both slits are covered alternately — interference needs coherent sources, not continuous illumination."
   ],
   "importantTasks": [
     "Compute one fringe width and one wavelength from fringes."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: In Young's experiment, d = 0.2 mm, D = 1 m, λ = 600 nm — find the fringe width.",
     "Problem: The fringe width changes from 2 mm to 3 mm when D increases — find the new distance if the original was 1 m."
+  ],
+  "formulas": [
+    "Fringe width β = λD/d (D = slit-screen distance, d = slit separation)",
+    "Bright: d sin θ = nλ; dark: d sin θ = (n + ½)λ",
+    "In medium of refractive index n: β' = β/n; fringe count change when a mica sheet (t, n) covers a slit: shift = (n−1)tD/d"
   ]
 }

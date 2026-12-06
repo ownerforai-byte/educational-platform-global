@@ -120,13 +120,13 @@
     "Apply it to write Kc for three reactions."
   ],
   "formulas": [
-    "Kc = [Products]/[Reactants]",
-    "Kp = Kc(RT)^Δn",
-    "pH = -log[H⁺]",
-    "Ka × Kb = Kw"
+    "Kc expression: for CaCO₃(s) ⇌ CaO(s) + CO₂(g), Kc = [CO₂] only — the solids drop out, which is why heating limestone in a closed vessel reaches equilibrium at one fixed CO₂ pressure.",
+    "Kp = Kc(RT)^Δn: for H₂ + I₂ ⇌ 2HI, Δn = 0, so Kp = Kc numerically — a quick exam check that costs one line.",
+    "pH = −log[H⁺]: 0.01 M HCl gives [H⁺] = 10⁻², pH = 2 — the log scale turns a 10⁻² concentration into a readable 2.",
+    "Ka × Kb = Kw: for acetic acid (Ka = 1.8 × 10⁻⁵) the acetate ion has Kb = Kw/Ka = 5.6 × 10⁻¹⁰ — a weak base, exactly as the weak-acid parent demands."
   ],
   "keyPoints": [
-    "Core point for 02 law mass action."
+    "The law of mass action (Guldberg–Waage): at equilibrium the rate of the forward reaction equals the rate of the reverse, so the ratio [C]^c[D]^d/[A]^a[B]^b is a constant (Kc) fixed by temperature alone."
   ],
   "summary": "Chemical equilibrium describes the state where opposing reactions occur at equal rates, maintaining constant concentrations.",
   "specialNotes": [
@@ -216,5 +216,9 @@
   "visualType": "mass-action-equilibrium",
   "numericals": [
     "Problem: Derive the Kc expression for PCl₅ ⇌ PCl₃ + Cl₂."
+  ],
+  "importantConcepts": [
+    "Law of mass action (Guldberg & Waage, 1864): rate ∝ product of active masses raised to stoichiometric powers; for aA + bB ⇌ cC + dD, Kc = [C]^c[D]^d / [A]^a[B]^b.",
+    "Pure solids and liquids are excluded from K (their activity is 1): CaCO₃(s) ⇌ CaO(s) + CO₂(g) gives Kp = P(CO₂) alone — so the equilibrium pressure of CO₂ is fixed by temperature only."
   ]
 }

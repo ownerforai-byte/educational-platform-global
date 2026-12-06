@@ -56,7 +56,8 @@
   "animation3D": "refraction-at-plane-surfaces",
   "motionGraphics": "refraction-at-plane-surfaces",
   "examples": [
-    "Example 5: Application in daily life involving Laws of refraction: refractive index"
+    "Example: pool appears 2 m deep actually 2/1.33 ≈ 1.5 m — apparent depth = real/n; the 'shallow pool' illusion quantified.",
+    "Example: glass n = 1.5 → C = sin⁻¹(1/1.5) ≈ 42° — angles beyond this undergo total internal reflection."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Laws of refraction: refractive index with suitable example.",
@@ -70,22 +71,16 @@
     "Optical fibres use continuous TIR at grazing incidence — explain the core-and-cladding design."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Laws of refraction: refractive index",
-    "Statement 2: Theorem related to Laws of refraction: refractive index",
-    "Statement 3: Condition for Laws of refraction: refractive index to be valid",
-    "Statement 4: Principle governing Laws of refraction: refractive index",
-    "Statement 5: Corollary or consequence of Laws of refraction: refractive index"
+    "Snell's law states that the ratio of the sines of the angles of incidence and refraction equals the ratio of wave speeds, i.e. the relative refractive index.",
+    "Light travelling from a denser to a rarer medium undergoes total internal reflection when the angle of incidence exceeds the critical angle."
   ],
   "importantNotes": [
-    "Snell's law; n = c/v.",
-    "TIR: i > C where sin C = 1/n."
+    "Snell's law n₁ sin i = n₂ sin r with n = c/v: glass (n = 1.5) slows light to 2 × 10⁸ m/s — the speed ratio IS the bending ratio, the two faces of one definition.",
+    "Total internal reflection: beyond C where sin C = 1/n — glass's C = 41.8°; rays inside glass striking shallower than 41.8° from the normal reflect completely, the fibre-optic principle."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Laws of refraction: refractive index formula",
-    "Trick 2: Elimination technique for Laws of refraction: refractive index MCQs",
-    "Trick 3: Dimensional analysis shortcut for Laws of refraction: refractive index",
-    "Trick 4: Memory aid for Laws of refraction: refractive index formulas",
-    "Trick 5: Time-saving approach for Laws of refraction: refractive index problems"
+    "Apparent-depth problems: n = real/apparent — one ratio solves pool, coin-in-water and slab questions.",
+    "Critical angle: only for dense-to-rare transitions; quote sin C = 1/n and compute in one step."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Laws of refraction: refractive index",
@@ -128,11 +123,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Laws of refraction: refractive index",
-    "Concept 2: Key theorem or principle in Laws of refraction: refractive index",
-    "Concept 3: Important application area of Laws of refraction: refractive index",
-    "Concept 4: Fundamental relationship in Laws of refraction: refractive index",
-    "Concept 5: Connection between Laws of refraction: refractive index and other topics"
+    "Refraction happens because light CHANGES SPEED at the interface — frequency stays constant, wavelength changes (λ_medium = λ/n).",
+    "Bending toward the normal means entering a denser (slower) medium; Snell's law quantifies what Huygens' construction explains."
   ],
   "importantTasks": [
     "Compute one refraction angle and one critical angle."
@@ -187,5 +179,10 @@
   "numericals": [
     "Problem: Light passes from water (n = 1.33) to glass (n = 1.5) at 40° incidence — find the refraction angle.",
     "Problem: Find the critical angle for glass–air (n = 1.5)."
+  ],
+  "formulas": [
+    "Snell's law: n₁ sin i = n₂ sin r; n = c/v = real depth/apparent depth",
+    "Lateral shift (glass slab): d = t sin(i − r)/cos r",
+    "Critical angle: sin C = 1/n (denser-to-rarer)"
   ]
 }

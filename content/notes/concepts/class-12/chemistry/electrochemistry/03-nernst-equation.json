@@ -28,7 +28,8 @@
   "animation3D": "electrochemistry",
   "motionGraphics": "electrochemistry",
   "examples": [
-    "Example 5: Application in daily life involving Nernst Equation"
+    "Example: [Zn²⁺] = 1 M, [Cu²⁺] = 0.1 M → E = 1.10 − (0.0591/2) log 10 = 1.10 − 0.0295 ≈ 1.07 V.",
+    "Example: E° = 1.10 V, n = 2 → log K = (2 × 1.10)/0.0591 ≈ 37.2 → K ≈ 10³⁷ — essentially complete reaction."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Nernst Equation with suitable example.",
@@ -43,22 +44,16 @@
     "The Nernst equation applies to electrode potentials too: E(Mⁿ⁺/M) = E° + (0.0591/n) log[Mⁿ⁺]."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Nernst Equation",
-    "Statement 2: Theorem related to Nernst Equation",
-    "Statement 3: Condition for Nernst Equation to be valid",
-    "Statement 4: Principle governing Nernst Equation",
-    "Statement 5: Corollary or consequence of Nernst Equation"
+    "The Nernst equation gives the electrode potential under non-standard conditions as E = E° − (RT/nF) ln Q, where Q is the reaction quotient.",
+    "At equilibrium the cell potential is zero and the Nernst equation reduces to a direct relation between E° and the equilibrium constant K."
   ],
   "importantNotes": [
     "E = E° − (0.0591/n)·log Q at 298 K; E = 0 and Q = K at equilibrium.",
     "log K = nE°/0.0591 links cell potential to equilibrium constant."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Nernst Equation formula",
-    "Trick 2: Elimination technique for Nernst Equation MCQs",
-    "Trick 3: Dimensional analysis shortcut for Nernst Equation",
-    "Trick 4: Memory aid for Nernst Equation formulas",
-    "Trick 5: Time-saving approach for Nernst Equation problems"
+    "Use 0.0591/n at 298 K without re-deriving — recomputing 2.303RT/F wastes time and risks error; only adjust if T ≠ 298 K.",
+    "Concentration-ratio direction: numerator = OXIDISED side (anode ions), denominator = REDUCED side — get this backwards and the sign flips."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Nernst Equation",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Nernst Equation",
-    "Concept 2: Key theorem or principle in Nernst Equation",
-    "Concept 3: Important application area of Nernst Equation",
-    "Concept 4: Fundamental relationship in Nernst Equation",
-    "Concept 5: Connection between Nernst Equation and other topics"
+    "The Nernst equation converts standard potentials into real conditions — dilution of the cathode ion lowers E, because Le Chatelier's pull on the reduction is weaker at low concentration.",
+    "E = 0 at equilibrium connects electrochemistry to K: the cell 'runs down' exactly when the reaction quotient reaches the equilibrium constant."
   ],
   "importantTasks": [
     "Compute E for one Daniell variant with non-standard concentrations.",
@@ -212,5 +204,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Nernst equation (298 K): E = E° − (0.0591/n) log([products]/[reactants])",
+    "For Zn|Zn²⁺‖Cu²⁺|Cu: E = 1.10 − (0.0591/2) log([Zn²⁺]/[Cu²⁺])",
+    "At equilibrium: E = 0 and log K = nE°/0.0591 (298 K)"
   ]
 }

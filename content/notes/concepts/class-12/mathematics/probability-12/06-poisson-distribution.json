@@ -28,7 +28,8 @@
   "animation3D": "probability-12",
   "motionGraphics": "probability-12",
   "examples": [
-    "Example 5: Application in daily life involving Poisson Distribution"
+    "Example: a call centre averages 4 calls/minute: P(no calls) = e⁻⁴ ≈ 0.018; P(exactly 2) = e⁻⁴·16/2 ≈ 0.147.",
+    "Example: 1% of 500 LED bulbs fail in a year: m = np = 5 → P(no failure) = e⁻⁵ ≈ 0.0067."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Poisson Distribution with suitable example.",
@@ -43,22 +44,16 @@
     "Σ λʳ/r! = e^λ — the normalisation fact behind the probabilities summing to 1."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Poisson Distribution",
-    "Statement 2: Theorem related to Poisson Distribution",
-    "Statement 3: Condition for Poisson Distribution to be valid",
-    "Statement 4: Principle governing Poisson Distribution",
-    "Statement 5: Corollary or consequence of Poisson Distribution"
+    "The Poisson distribution gives the probability of r occurrences of an event in a fixed interval when events occur independently at a constant average rate.",
+    "It arises as the limiting form of the binomial distribution when the number of trials is large and the success probability small."
   ],
   "importantNotes": [
     "P(X=r) = e^(−λ)λʳ/r!; mean = variance = λ.",
     "Use when: rare events, fixed interval, independent arrivals."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Poisson Distribution formula",
-    "Trick 2: Elimination technique for Poisson Distribution MCQs",
-    "Trick 3: Dimensional analysis shortcut for Poisson Distribution",
-    "Trick 4: Memory aid for Poisson Distribution formulas",
-    "Trick 5: Time-saving approach for Poisson Distribution problems"
+    "Given 'n large, p small', convert to m = np and use Poisson — even moderate n (≥ 50) with p ≤ 0.05 works.",
+    "Compute e^(−m) once per problem and reuse its value for all r — a calculator-time saver."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Poisson Distribution",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Poisson Distribution",
-    "Concept 2: Key theorem or principle in Poisson Distribution",
-    "Concept 3: Important application area of Poisson Distribution",
-    "Concept 4: Fundamental relationship in Poisson Distribution",
-    "Concept 5: Connection between Poisson Distribution and other topics"
+    "Poisson = counting rare random events per unit time/space — calls, typos per page, accidents per day — with no fixed upper bound n.",
+    "Mean = variance is both the definition-check and the identification tool in applied problems."
   ],
   "importantTasks": [
     "Compute three Poisson probabilities from given rates.",
@@ -201,5 +193,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "P(X = r) = e^(−m) mʳ/r!; single parameter m (mean)",
+    "Mean = m; Variance = m (equal — the defining signature)",
+    "Binomial limit: n → ∞, p → 0, np = m fixed (rare events)"
   ]
 }

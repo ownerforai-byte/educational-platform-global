@@ -55,10 +55,10 @@
     "Derivation result for Work and Power in Circuits"
   ],
   "keyPoints": [
-    "P = I^2 R = V I",
-    "Energy = P t",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "P = I²R = VI = V²/R: three forms of Joule heating — use I²R when current is common (series), V²/R when voltage is common (parallel); a 2 A current through 10 Ω dissipates 40 W.",
+    "Energy = Pt: a 40 W lamp for 25 hours consumes 1 kWh — the electricity board's unit equals 3.6 × 10⁶ J, and billing is this multiplication.",
+    "Convert units before substituting: mA to A and kΩ to Ω before P = I²R — 2 mA through 10 kΩ is (2 × 10⁻³)² × 10⁴ = 0.04 W, not 40 W.",
+    "Quote the unit with the result: 'P = 40 W' or 'E = 1 kWh = 3.6 MJ' — watts for rates, kilowatt-hours for totals; the two answer different questions."
   ],
   "summary": "Work and Power in Circuits is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
@@ -70,15 +70,12 @@
     "A 60 W, 220 V lamp is run at 220 V for 10 minutes. Find the current and the energy used. At the rated voltage, P = 60 W. I = P/V = 60/220 = 0.27 A."
   ],
   "importantNotes": [
-    "W = Fd cosθ; P = Fv.",
+    "Mechanical-to-electrical bridge: W = Fd cos θ and P = Fv are the same ideas as W = VIt and P = VI — a motor lifting at F = 200 N, v = 0.5 m/s draws P = 100 W minimum; real motors draw more because efficiency is not 1.",
     "Variable force → area under F–x graph."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Work and Power in Circuits formula",
-    "Trick 2: Elimination technique for Work and Power in Circuits MCQs",
-    "Trick 3: Dimensional analysis shortcut for Work and Power in Circuits",
-    "Trick 4: Memory aid for Work and Power in Circuits formulas",
-    "Trick 5: Time-saving approach for Work and Power in Circuits problems"
+    "Series bulbs: power divides inversely with resistance (P = I²R) — the HIGHEST resistance bulb glows brightest in series; the lowest in parallel.",
+    "Energy billing: 1 kWh = 3.6×10⁶ J — convert appliance watts × hours directly to units."
   ],
   "examNotes": [
     "Mention θ = 90° → W = 0 cases (carrying a load horizontally) — standard conceptual marks.",
@@ -121,11 +118,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Work and Power in Circuits",
-    "Concept 2: Key theorem or principle in Work and Power in Circuits",
-    "Concept 3: Important application area of Work and Power in Circuits",
-    "Concept 4: Fundamental relationship in Work and Power in Circuits",
-    "Concept 5: Connection between Work and Power in Circuits and other topics"
+    "Power triangle: P = VI = I²R = V²/R — use I²R when current is common (series), V²/R when voltage is common (parallel).",
+    "Rating and reality: a '100 W/220 V' bulb draws 100 W only at 220 V; at lower voltage P ∝ V²/R drops quadratically — dimming is quadratic."
   ],
   "importantTasks": [
     "Compute one variable-force work from an F–x graph."

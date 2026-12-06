@@ -28,8 +28,8 @@
     "❌ skip the key fact → ✅ bohr model: electron in fixed circular orbits; angular momentum mvr = nh/2π; energy en = −13.6 ev·z²/n² (for h, z=1)..",
     "The electron does not radiate in an orbit.",
     "−13.6 eV is not the energy of a Balmer photon.",
-    "Balmer ends on n = 2, not n = 1.",
-    "The photon energy is a difference."
+    "Balmer ends on n = 2, not n = 1: transitions TO n = 2 are visible (Balmer); transitions TO n = 1 are Lyman and ultraviolet — the final level names the series, and mixing them misplaces every line in the spectrum.",
+    "The photon energy is a difference: hν = E_high − E_low, never a single level's energy — levels are negative (bound), and the emitted photon carries the gap; quoting '−1.51 eV photon' confuses a level with a transition."
   ],
   "bounds": [
     "Covers only: atom — bohr's model, hydrogen spectrum (within Modern Physics).",
@@ -53,23 +53,22 @@
     "A hydrogen electron falls from n = 3 to n = 2. Find the photon energy. Use E_3 = −1.51 eV and E_2 = −3.40 eV."
   ],
   "practiceQuestions": [
-    "Write E_n.",
+    "Write E_n: E_n = −13.6/n² eV for hydrogen — E₁ = −13.6, E₂ = −3.4, E₃ = −1.51, E₄ = −0.85 eV; the levels crowd toward zero, and ionisation from the ground state costs exactly 13.6 eV.",
     "Which series ends on n = 2?",
     "What is the photon energy of a jump?"
   ],
   "formulas": [
-    "En(H) = −13.6 Z²/n² eV",
-    "hν = ΔE",
-    "λ = h/(mv) (de Broglie)"
+    "Bohr energies: E_n = −13.6Z²/n² eV — hydrogen's n = 2 level sits at −3.4 eV; for He⁺ (Z = 2) the same level quadruples to −13.6 eV, the Z² that makes hydrogenic ions punchy.",
+    "Photon energy: hν = ΔE — the 3→2 jump gives hν = −1.51 − (−3.4) = 1.89 eV → λ = 1240/1.89 ≈ 656 nm, the red Hα line; every spectral line is one such subtraction.",
+    "Standing-wave condition: λ = h/mv = 2πr/n — the electron's wave fits a whole number of times around the orbit, which is the de Broglie RE-derivation of Bohr's mvr = nh/2π; the ad-hoc postulate becomes geometry."
   ],
   "numericals": [
     "A hydrogen electron falls from n = 3 to n = 2. Find the photon energy. Use E_3 = −1.51 eV and E_2 = −3.40 eV."
   ],
   "keyPoints": [
-    "Angular momentum is n h / 2π.",
-    "The electron does not radiate in an allowed orbit.",
-    "A jump emits one photon.",
-    "Balmer jumps end on n = 2."
+    "Angular momentum is n h/2π: Bohr's quantisation condition — mvr = nh/2π for n = 1, 2, 3…, which singles out the allowed orbits.",
+    "A jump emits one photon: hν = E_high − E_low — the energy difference leaves as a single quantum; a 3→2 jump emits exactly 1.89 eV.",
+    "Balmer jumps end on n = 2: the visible series (Hα 656 nm from 3→2, Hβ 486 nm from 4→2); Lyman ends on n = 1 and is ultraviolet."
   ],
   "summary": "Bohr's orbits have angular momentum n h/(2π) and hydrogen energies −13.6/n^2 eV. The electron radiates only in a jump, and the photon energy is the difference of the levels. The Balmer series is the set of jumps that end on n = 2.",
   "mcqs": [
@@ -124,22 +123,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "Difference of levels.",
+    "Difference of levels: hν = E_high − E_low — 1240/λ(nm) equals the energy difference in eV; the conversion constant 1240 eV·nm turns every level diagram into a wavelength in one division.",
     "Balmer: down to 2. Lyman: down to 1."
   ],
   "specialNotes": [
-    "E_2 = −3.40 eV and E_3 = −1.51 eV.",
-    "R is about 1.097 × 10^7 per metre."
+    "E₂ = −3.40 eV, E₃ = −1.51 eV: their difference 1.89 eV is Hα at 656 nm — memorise these two levels and the Balmer α line is arithmetic.",
+    "Rydberg constant: R ≈ 1.097 × 10⁷ m⁻¹ — 1/λ = R(1/n_f² − 1/n_i²); the Balmer Hα check: 1/λ = R(1/4 − 1/9) = 5R/36 → λ ≈ 656 nm, matching the photon-route answer."
   ],
   "importantNotes": [
-    "Name the two values of n.",
+    "Name the two values of n: every spectral line is a TRANSITION — 'from n = 3 to n = 2' identifies Hα completely; a bare wavelength answer without both levels is half an answer.",
     "A negative level energy is not the photon energy."
   ],
   "importantConcepts": [
-    "Bohr orbits",
-    "Energy levels",
-    "Balmer series",
-    "Photon difference"
+    "Bohr orbits — stationary states where mvr = nh/2π: only these orbits are allowed; between them the electron cannot exist. Example: n = 1 sits at r = 0.529 Å with E = −13.6 eV — the ground state every excitation starts from.",
+    "Energy levels — E_n = −13.6/n² eV: negative (bound), crowding toward zero as n grows. Example: E₂ = −3.4, E₃ = −1.51, E₄ = −0.85 eV — the levels bunch up like rungs near the top of a ladder.",
+    "Balmer series — transitions ending on n = 2, visible light: Hα (3→2, 656 nm red), Hβ (4→2, 486 nm blue-green). Example: the four visible Balmer lines were known BEFORE Bohr; his levels explained them in one subtraction each.",
+    "Photon difference — hν = E_high − E_low: each line is one level difference. Example: the 3→2 jump gives 1.89 eV → 656 nm via λ = 1240/1.89; every line in the spectrum is one such subtraction."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

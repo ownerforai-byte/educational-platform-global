@@ -28,7 +28,8 @@
   "animation3D": "alcohols-phenols-ethers-12",
   "motionGraphics": "alcohols-phenols-ethers-12",
   "examples": [
-    "Example 5: Application in daily life involving Alcohols"
+    "Example: distinguish 1°/2°/3° alcohols in one test: Lucas reagent gives immediate cloudiness for tert-butanol, delayed for isopropanol, none for ethanol.",
+    "Example: iodoform test: CH₃CH(OH)– (methyl carbinol) gives yellow CHI₃ — ethanol and isopropanol positive, methanol negative."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Alcohols with suitable example.",
@@ -43,22 +44,16 @@
     "Hydroboration gives anti-Markovnikov alcohol (1°) while direct hydration gives 2°/3° — the contrast pair to quote."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Alcohols",
-    "Statement 2: Theorem related to Alcohols",
-    "Statement 3: Condition for Alcohols to be valid",
-    "Statement 4: Principle governing Alcohols",
-    "Statement 5: Corollary or consequence of Alcohols"
+    "Alcohols are prepared by nucleophilic substitution on alkyl halides, hydration of alkenes, reduction of carbonyl compounds and addition of Grignard reagents to carbonyls.",
+    "The reactivity of alcohols toward Lucas reagent decreases from tertiary through secondary to primary because the reaction proceeds through carbocation stability."
   ],
   "importantNotes": [
     "Luca's test speed (3° instant) tracks carbocation stability; Victor Meyer colour codes 1°/2°/3°.",
     "Dehydration ease and oxidation products both follow 1°/2°/3° — one order, two consequences."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Alcohols formula",
-    "Trick 2: Elimination technique for Alcohols MCQs",
-    "Trick 3: Dimensional analysis shortcut for Alcohols",
-    "Trick 4: Memory aid for Alcohols formulas",
-    "Trick 5: Time-saving approach for Alcohols problems"
+    "Three classic tests and their targets: Lucas (1°/2°/3° alcohols), iodoform (methyl carbinols), Victor Meyer (1° red, 2° blue, 3° colourless) — one line each.",
+    "Dehydration mechanism: 3° goes via the most stable carbocation, hence easiest — connect ease order to cation stability."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Alcohols",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Alcohols",
-    "Concept 2: Key theorem or principle in Alcohols",
-    "Concept 3: Important application area of Alcohols",
-    "Concept 4: Fundamental relationship in Alcohols",
-    "Concept 5: Connection between Alcohols and other topics"
+    "Acidity order of alcohols: CH₃OH > 1° > 2° > 3° — alkyl +I groups destabilise the alkoxide; phenol (pKa 10) is far more acidic than any alcohol (pKa 16) by resonance.",
+    "Grignard carbon-count logic: HCHO adds one carbon (1° alcohols), other aldehydes two (2°), ketones three (3°) — count carbons before writing the product."
   ],
   "importantTasks": [
     "Tabulate 1°/2°/3° against Luca's, Victor Meyer and oxidation product columns.",
@@ -212,5 +204,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Preparation: R–X + aq. KOH → ROH; C₂H₄ + H₂O →(H⁺) C₂H₅OH; CH₃CHO + LiAlH₄ → CH₃CH₂OH; Grignard: R–Mg–X + HCHO → 1° alcohol, + R′CHO → 2°, + R′COR″ → 3°",
+    "Lucas test: ZnCl₂/HCl — 3° turbid immediately, 2° in 5 min, 1° no turbidity at room temperature",
+    "Dehydration: ROH →(conc. H₂SO₄ 170 °C) alkene; order of ease 3° > 2° > 1°",
+    "Oxidation: 1° → aldehyde → acid (K₂Cr₂O₇); 3° resist (no α-H)"
   ]
 }

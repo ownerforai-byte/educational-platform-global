@@ -42,8 +42,8 @@
   ],
   "universalFacts": [
     "answer pattern for \"Kirchhoff's laws and their applications\": define → method → result. Structure earns the marks on 6–10 mark questions.",
-    "Junction: I1 + I2 = I3",
-    "Loop: Σ E = Σ IR"
+    "Junction rule I₁ + I₂ = I₃ is Kirchhoff's current law: charge has nowhere to pile up in a steady circuit — the conservation law that makes node analysis possible.",
+    "Loop rule ΣE = ΣIR is Kirchhoff's voltage law: potential is single-valued, so any closed trip returns to the start's potential — the conservation law that makes mesh analysis possible."
   ],
   "examples": [
     "An application starts with a circuit diagram and one arrow on every branch. At each junction write one current as the sum of the others so that the junction law is already built in.",
@@ -57,8 +57,8 @@
   ],
   "formulas": [
     "Governing equation for \"Kirchhoff's laws and their applications\" — state with units, then use in one numerical.",
-    "Junction: I1 + I2 = I3",
-    "Loop: Σ E = Σ IR"
+    "Junction rule: I₁ + I₂ = I₃ — charge conservation at a node: what flows in equals what flows out; 3 A in from two branches must leave as 3 A in the third.",
+    "Loop rule: ΣE = ΣIR — energy conservation around a closed path: battery lifts, resistors drop; traversing a resistor against the current ADDS +IR, with it subtracts."
   ],
   "numericals": [
     "Set up the defining equation for \"Kirchhoff's laws and their applications\", substitute simple values, and compute the result with units.",
@@ -66,10 +66,8 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "Label every branch current.",
-    "Use the shared resistor once, with the net current.",
-    "Solve the linear equations.",
-    "Check the junction after the numbers."
+    "Label every branch current with an arrow before writing anything: the arrows are guesses, and a wrong guess only flips a sign — an unlabeled branch guarantees a sign error.",
+    "Solve the linear equations: junction rules give the count, loop rules give the equations; n unknowns need n independent equations, and the junction rules are not all independent."
   ],
   "summary": "Label branch currents so each junction is already balanced, then write one loop equation per independent loop. The shared resistor carries the net current. A negative answer reverses an arrow, and a final junction check catches sign mistakes.",
   "mcqs": [
@@ -125,7 +123,7 @@
   ],
   "examShortTricks": [
     "Build the junction law into the labels.",
-    "Check in = out at the end."
+    "Check in = out at the end: after solving, verify every junction — a solution violating a junction rule hides an arithmetic slip; the check costs one line and catches half the errors."
   ],
   "specialNotes": [
     "Two cells in one loop oppose or add according to their arrows.",
@@ -136,10 +134,10 @@
     "State the direction with the answer."
   ],
   "importantConcepts": [
-    "Branch labelling",
-    "Shared resistor",
-    "Balanced bridge",
-    "Power check"
+    "Branch labelling — assign a current (with arrow) to every branch before writing any equation: guesses are free, sign discipline is not. Example: three branches meeting at a node get I₁, I₂, I₃ with directions chosen; a wrong direction only flips the answer's sign, an unlabelled branch guarantees confusion.",
+    "Shared resistor — a resistor between two meshes carries the DIFFERENCE of the mesh currents: mesh analysis's bookkeeping rule. Example: the middle 2 Ω in a two-loop circuit sees (I₁ − I₂) through it — write the loop equations with this difference, not either current alone.",
+    "Balanced bridge — when P/Q = R/S the galvanometer branch carries zero current and can be ignored: the bridge collapses to simple series-parallel. Example: a balanced Wheatstone's central 10 Ω does nothing — remove it and the network reduces to two series pairs in parallel.",
+    "Power check — after solving, verify ΣP_delivered = ΣP_dissipated: the energy audit that catches sign slips. Example: batteries' ΣEI should equal the resistors' ΣI²R within rounding — a 5 % mismatch means a loop equation was mis-signed."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

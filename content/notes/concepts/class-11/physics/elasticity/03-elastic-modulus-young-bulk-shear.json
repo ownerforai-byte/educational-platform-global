@@ -410,8 +410,8 @@
   ],
   "formulas": [
     "Young's modulus: E = (F/A)/(Δl/l) = Fl/(AΔl)",
-    "Bulk modulus: B = −P/(ΔV/V)",
-    "Shear modulus: G = (F/A)/θ = τ/θ",
+    "Bulk modulus: B = −P/(ΔV/V) — resistance to uniform compression; water's B ≈ 2.2 × 10⁹ Pa means 1 atm pressure shrinks water by only ~0.005 %, why hydraulics work.",
+    "Shear modulus: G = τ/θ — resistance to shape change at constant volume; a book pushed sideways on a table shears by angle θ = τ/G, and G < B always (solids resist compression better than sliding).",
     "Relation: E = 2G(1 + σ) = 3B(1 − 2σ)",
     "Combined: E = 9BG/(3B + G); compressibility k = 1/B"
   ],

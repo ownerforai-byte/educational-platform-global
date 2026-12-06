@@ -31,7 +31,6 @@ import { classDirOfTrack, parseContentPath, type ContentKind } from "@/lib/conte
 import { MathMarkdown } from "@/components/content/math-markdown";
 import { NoteBlocks } from "@/components/content/rich-note";
 import { EntranceQuiz } from "@/components/content/entrance-quiz";
-import { TopicDocView } from "@/features/docs/doc-view";
 import { A4DocumentSurface } from "@/features/docs/academic-doc-layout";
 import { getEntranceQuestions } from "@/lib/entrance-questions";
 import { FormulaCard } from "@/components/content/formula-card";
@@ -721,27 +720,6 @@ export function TopicVerticalNotes({
     [factBank],
   );
 
-  const docData = useMemo(
-    () => ({
-      summary,
-      notes: rawNotes,
-      importantConcepts: rawImportantConcepts,
-      universalFacts: rawUniversalFacts,
-      keyPoints: populatedKeyPoints,
-      formulas: populatedFormulas,
-      examShortTricks: rawExamShortTricks,
-      specialNotes: rawSpecialNotes,
-      confusion: rawConfusion,
-      importantNotes: rawImportantNotes,
-      importantStatements: rawImportantStatements,
-      practiceQuestions: rawPracticeQuestions,
-      practice: rawPractice,
-      mindmap: rawMindmap,
-      languageStudy,
-    }),
-    [summary, rawNotes, rawImportantConcepts, rawUniversalFacts, populatedKeyPoints, populatedFormulas, rawExamShortTricks, rawSpecialNotes, rawConfusion, rawImportantNotes, rawImportantStatements, rawPracticeQuestions, rawPractice, rawMindmap, languageStudy],
-  );
-
   if (loading) {
     return (
       <div id="topic-notes" className="flex scroll-mt-24 flex-col items-center justify-center gap-3 py-12" role="status" aria-live="polite" aria-busy="true">
@@ -936,16 +914,6 @@ export function TopicVerticalNotes({
             This topic&apos;s document body could not be loaded. Refresh the page to retry; diagrams and checks below may still work.
           </p>
         )}
-
-        <TopicDocView
-          hostPaper
-          classSlug={classSlug}
-          subjectSlug={subjectSlug}
-          unitId={unitId}
-          topicSlug={topicSlug}
-          topicTitle={topicTitle}
-          data={docData}
-        />
 
         {languageStudy && (
           <LanguageStudyView

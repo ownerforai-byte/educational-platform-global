@@ -33,9 +33,7 @@
     "- W_conservative (closed path) = 0\n- W_conservative = −(PE_f − PE_i)\n- With friction: KE₁ + PE₁ = KE₂ + PE₂ + E_heat"
   ],
   "keyPoints": [
-    "Conservative: path-independent work, zero closed-loop work, PE definable, mechanical energy conserved — gravity, spring, electrostatic.",
-    "Non-conservative: path-dependent, dissipative — friction, air resistance, viscosity.",
-    "W_conservative = −ΔPE."
+    "Work by a conservative force over a closed loop is zero: W = −ΔPE — gravity returns every joule it took on the way up; friction (non-conservative) never does, converting the loop's work to heat instead."
   ],
   "summary": "Forces split by their bookkeeping. **Conservative forces** — gravity, the spring, electrostatic — do work independent of path and zero work around any closed loop; their work can be stored as potential energy ($W = -\\Delta PE$), and mechanical energy is conserved. **Non-conservative forces** — friction, air resistance, viscosity — do path-dependent, dissipative work: dragging a box 13 m zigzag costs more than 5 m direct, the closed-loop work is negative, and no friction-PE can exist. If a force's work were path-dependent, an out-and-back loop would create energy from nothing — impossible. Hence mechanical energy conservation ($KE + PE = $ const) is exactly the statement that all acting forces are conservative; friction rewrites the ledger with a heat term.",
   "specialNotes": [
@@ -52,7 +50,7 @@
     "No verified PYQ in the bank; practise the two definitions with examples as NEB-style practice."
   ],
   "examShortTricks": [
-    "\"Closed loop zero → conservative.\""
+    "Closed loop zero → conservative: lift a mass up and back down — gravity's net work is 0 J; drag the same mass around a loop on a rough table and friction's net work is negative every time — the loop test separates the two classes in one line."
   ],
   "examNotes": [
     "Most likely items: distinguish with examples; why friction has no PE; link to mechanical energy conservation."

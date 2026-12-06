@@ -22,11 +22,8 @@
     "Review common mistakes related to Total Internal Reflection"
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Total Internal Reflection formula",
-    "Trick 2: Elimination technique for Total Internal Reflection MCQs",
-    "Trick 3: Dimensional analysis shortcut for Total Internal Reflection",
-    "Trick 4: Memory aid for Total Internal Reflection formulas",
-    "Trick 5: Time-saving approach for Total Internal Reflection problems"
+    "Two conditions for TIR: travel dense→rare AND i > C where sin C = 1/n — check both before answering.",
+    "Applications with numbers: optical fibres (n_core > n_clad), diamond brilliance (C ≈ 24°), mirage (air gradient) — one example each."
   ],
   "practiceQuestions": [
     "Q2. Solve problems related to Total Internal Reflection.",
@@ -134,8 +131,8 @@
     "Optical fibres use continuous TIR at grazing incidence — explain the core-and-cladding design."
   ],
   "importantNotes": [
-    "Snell's law; n = c/v.",
-    "TIR: i > C where sin C = 1/n."
+    "TIR's foundation is Snell's law (n = c/v): as i grows, r approaches 90°, and setting sin r = 1 gives sin C = n₂/n₁ = 1/n — the critical angle is Snell's law at its limit.",
+    "TIR conditions in full: denser-to-rarer AND i > C (sin C = 1/n) — glass-air C = 41.8°; meet both and reflection is 100 %, the mirror-clause that optical fibres and binocular prisms exploit."
   ],
   "numericals": [
     "Problem: Light passes from water (n = 1.33) to glass (n = 1.5) at 40° incidence — find the refraction angle.",

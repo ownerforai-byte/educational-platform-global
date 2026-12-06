@@ -42,7 +42,7 @@
   ],
   "universalFacts": [
     "answer pattern for \"Potentiometer and its applications\": define → method → result. Structure earns the marks on 6–10 mark questions.",
-    "r = R (l1 − l2)/l2",
+    "r = R(l₁ − l₂)/l₂ follows from two null conditions: E = kl₁ (open) and E − IR = kl₂ (closed) — subtract and solve; the potentiometer measures what a voltmeter cannot see.",
     "A small series calibration resistor can standardise k"
   ],
   "examples": [
@@ -57,7 +57,7 @@
   ],
   "formulas": [
     "Governing equation for \"Potentiometer and its applications\" — state with units, then use in one numerical.",
-    "r = R (l1 − l2)/l2",
+    "Internal resistance: r = R(l₁ − l₂)/l₂ — open-circuit balance 150 cm, loaded balance 120 cm with R = 4 Ω gives r = 4 × 30/120 = 1 Ω; the lengths do the measurement, no ammeter needed.",
     "A small series calibration resistor can standardise k"
   ],
   "numericals": [
@@ -66,10 +66,9 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "Compare emfs.",
-    "Measure internal resistance.",
-    "Measure a small voltage with a standard cell.",
-    "Sensitivity is a small k."
+    "Compare emfs: ε₁/ε₂ = l₁/l₂ at null — no current drawn from either cell, so internal resistance cannot distort the comparison.",
+    "Measure internal resistance: r = R(l₁ − l₂)/l₂ from the balance lengths with the switch open (l₁) and closed (l₂) — the drop l₁ − l₂ is the internal loss made visible.",
+    "Sensitivity is a small k: potential gradient k = V_driver/L — a smaller k (longer wire, lower drive) resolves smaller emf differences; the thermocouple's microvolts need it."
   ],
   "summary": "The potentiometer compares emfs, finds internal resistance from two balance lengths, and can be standardised with a standard cell. A smaller potential gradient makes the null more sensitive. Polarity must oppose the wire drop or there is no balance.",
   "mcqs": [
@@ -125,21 +124,21 @@
   ],
   "examShortTricks": [
     "Open-circuit length is the longer one.",
-    "r = R (l1 − l2)/l2."
+    "r = R(l₁ − l₂)/l₂: one formula turns two balance lengths into the internal resistance — quote the open/closed distinction and the formula carries the marks."
   ],
   "specialNotes": [
-    "A thermocouple needs a small k.",
+    "A thermocouple needs a small k: its emf is microvolts, so the potentiometer's gradient must be correspondingly tiny (long wire, small driver current) — sensitivity is k's smallness.",
     "Do not draw current from a standard cell except at the brief test."
   ],
   "importantNotes": [
     "Identify which length is open circuit.",
-    "Polarity must oppose."
+    "Polarity must oppose: the cell under test and the driver must oppose each other along the wire for a null to exist — same-sign polarity gives no balance point anywhere on the wire."
   ],
   "importantConcepts": [
-    "Internal resistance",
-    "Standard cell",
-    "Potential gradient",
-    "Sensitivity"
+    "Internal resistance measurement — r = R(l₁ − l₂)/l₂ from two balance lengths: open circuit (l₁ ∝ E) and loaded (l₂ ∝ terminal V). Example: 150 cm open, 120 cm loaded with R = 4 Ω gives r = 4 × 30/120 = 1 Ω — no ammeter, no voltmeter loading error.",
+    "Standard cell — a Weston cell's stable 1.0186 V calibrates the potentiometer's gradient k: the reference every comparison inherits. Example: balancing the Weston cell at 101.86 cm sets k = 0.01 V/cm; every subsequent balance length then reads emf directly in volts.",
+    "Potential gradient — k = V_driver/L, volts per cm of wire: smaller k means finer resolution. Example: a 10 m wire on a 2 V driver gives k = 0.2 mV/mm — resolving microvolt thermocouple emfs needs a longer wire or smaller drive.",
+    "Sensitivity — the smallest emf difference the null can reveal: improves with small k and a sensitive galvanometer. Example: two cells differing by 1 mV separate by 10 cm on a 0.1 mV/mm potentiometer — the comparison the voltmeter could never resolve."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

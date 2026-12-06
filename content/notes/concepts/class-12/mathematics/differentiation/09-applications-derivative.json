@@ -32,7 +32,8 @@
   "animation3D": "differentiation",
   "motionGraphics": "differentiation",
   "examples": [
-    "Example 5: Application in daily life involving Applications of Derivatives"
+    "Example: sphere r = 5 cm, dr/dt = 0.2 cm/s → dV/dt = 4πr²·dr/dt = 4π(25)(0.2) = 20π ≈ 62.8 cm³/s.",
+    "Example: approximate √25.3: f = √x, f′ = 1/(2√x); √25.3 ≈ 5 + (0.3)(1/10) = 5.03."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Applications of Derivatives with suitable example.",
@@ -47,22 +48,16 @@
     "Error propagation: relative errors of powers multiply by the exponent — (1+r)ⁿ style bookkeeping."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Applications of Derivatives",
-    "Statement 2: Theorem related to Applications of Derivatives",
-    "Statement 3: Condition for Applications of Derivatives to be valid",
-    "Statement 4: Principle governing Applications of Derivatives",
-    "Statement 5: Corollary or consequence of Applications of Derivatives"
+    "Differentials approximate small changes of a function linearly: Δy ≈ f′(x) Δx, with the approximation improving as Δx shrinks.",
+    "In related-rate problems the chain rule converts known rates of change into rates of change of other dependent quantities."
   ],
   "importantNotes": [
     "Related rates: equation → differentiate in t → substitute rates — never substitute before differentiating.",
     "Differentials estimate f(a + dx) ≈ f(a) + f′(a)dx — the linearisation idea."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Applications of Derivatives formula",
-    "Trick 2: Elimination technique for Applications of Derivatives MCQs",
-    "Trick 3: Dimensional analysis shortcut for Applications of Derivatives",
-    "Trick 4: Memory aid for Applications of Derivatives formulas",
-    "Trick 5: Time-saving approach for Applications of Derivatives problems"
+    "Related-rates recipe: equation → differentiate w.r.t. t → substitute known values LAST — three fixed steps, always in that order.",
+    "For approximations pick x where f(x) is exact and easy (√25 for 25.3) — the quality of the anchor controls the accuracy of the estimate."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Applications of Derivatives",
@@ -116,11 +111,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Applications of Derivatives",
-    "Concept 2: Key theorem or principle in Applications of Derivatives",
-    "Concept 3: Important application area of Applications of Derivatives",
-    "Concept 4: Fundamental relationship in Applications of Derivatives",
-    "Concept 5: Connection between Applications of Derivatives and other topics"
+    "Related rates: differentiate the RELATION (not the numbers) with respect to time, then substitute instantaneous values — substituting first is the classic blunder.",
+    "Percentage error: (Δy/y)×100 = (f′(x)/f(x))·Δx × 100 — relative errors multiply through products (errors add)."
   ],
   "importantTasks": [
     "Solve two related-rates problems (sphere, ladder) with labelled diagrams.",
@@ -206,5 +198,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Rate of change: dV/dt = (dV/dr)(dr/dt) — chain related rates",
+    "Approximation: f(x + Δx) ≈ f(x) + f′(x)·Δx; error: Δy ≈ dy = f′(x)dx",
+    "Increasing/decreasing: f′ > 0 up, f′ < 0 on the interval"
   ]
 }

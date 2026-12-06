@@ -33,7 +33,10 @@
     "Determinant expansion of a×b: i(a₂b₃−a₃b₂) − j(a₁b₃−a₃b₁) + k(a₁b₂−a₂b₁) — mind the minus on j.",
     "Cross product is the 3D-only tool; it does not exist in 2D — scope note worth stating."
   ],
-  "importantStatements": [],
+  "importantStatements": [
+    "The vector product of two vectors is perpendicular to both, with magnitude equal to the area of the parallelogram they span.",
+    "The cross product vanishes exactly when the two vectors are parallel or one of them is zero."
+  ],
   "importantNotes": [
     "a×b = |a||b|sinθ n̂; anti-commutative; distributive; zero ⇔ parallel.",
     "Determinant form: i(a₂b₃−a₃b₂) − j(a₁b₃−a₃b₁) + k(a₁b₂−a₂b₁)."
@@ -152,5 +155,27 @@
       "answer": "B",
       "explanation": "sinθ = 0 → collinear."
     }
+  ],
+  "formulas": [
+    "a×b = |a||b|sin θ n̂ = determinant |i j k; a₁ a₂ a₃; b₁ b₂ b₃| (a vector)",
+    "Area: parallelogram |a×b|; triangle ½|a×b|; anti-commutative a×b = −b×a",
+    "Coplanarity of points: (B−A)×(C−A) ≠ 0 for a genuine triangle"
+  ],
+  "keyPoints": [
+    "Anti-commutativity: swapping the factors reverses the direction of the result.",
+    "a×a = 0 for every vector — parallel vectors enclose no area.",
+    "Right-hand rule fixes the direction of n̂; the result's direction is conventional, its magnitude physical."
+  ],
+  "examples": [
+    "Example: a = (2,3,0), b = (1,0,4): a×b = (3×4−0, 0−8, −3) = (12, −8, −3); area = ½√(144+64+9) = ½√217 ≈ 7.4 square units.",
+    "Example: A(1,1,1), B(4,5,6), C(2,3,4): (B−A) = (3,4,5), (C−A) = (1,2,3) → cross = (2,−4,2) ≠ 0 → not collinear, triangle area = ½√24 = √6."
+  ],
+  "examShortTricks": [
+    "Expand the 3×3 determinant along the top row and SUBTRACT the j-term — the sign slip is the single most common cross-product error.",
+    "Area questions never need the angle: compute the cross product directly from components."
+  ],
+  "universalFacts": [
+    "Torque (τ = r×F) and angular momentum are cross products — mechanics consumes this chapter wholesale.",
+    "The scalar triple product [a·(b×c)] equals the parallelepiped volume and tests coplanarity in one determinant."
   ]
 }

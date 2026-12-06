@@ -14,17 +14,21 @@ import javax.inject.Inject
 /**
  * Profile state — REAL session (fake→real swap): the user card mirrors the
  * signed-in session store. Unread count comes from
- * `GET /api/notifications` when signed in. Sign out lives in Settings → Account.
+ * `GET /api/notifications` when signed in. Sign out is the red row at the
+ * bottom of the profile (the web keeps it in the record footer).
  */
 data class ProfileUiState(
     val user: UserDto? = null,
     val unreadCount: Int? = null,
+    val signingOut: Boolean = false,
 )
 
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
     private val session: SessionStore,
     private val api: com.ravikisan.platform.compose.data.api.RnApi,
+    private val authRepository: com.ravikisan.platform.compose.data.api.AuthRepository,
+    private val fcmRegistrar: com.ravikisan.platform.compose.data.fcm.FcmRegistrar,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ProfileUiState())
@@ -44,6 +48,16 @@ class ProfileViewModel @Inject constructor(
             if (body != null) {
                 _state.value = _state.value.copy(unreadCount = body.unreadCount)
             }
+        }
+    }
+
+    /** Sign out from the profile footer: deregister FCM, then wipe the session. */
+    fun signOut() {
+        if (_state.value.signingOut) return
+        _state.value = _state.value.copy(signingOut = true)
+        viewModelScope.launch {
+            fcmRegistrar.unregisterAndSignOut(authRepository)
+            _state.value = ProfileUiState(user = null, unreadCount = null)
         }
     }
 }

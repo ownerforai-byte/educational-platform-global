@@ -36,7 +36,8 @@
   "animation3D": "emi",
   "motionGraphics": "emi",
   "examples": [
-    "Example 5: Application in daily life involving Lenz's Law"
+    "Example: magnet dropped into a copper tube falls slowly — the induced current creates an opposing field (eddy-current braking), the physics of maglev brakes.",
+    "Example: pulling a magnet's N-pole away from a coil makes the coil's near face a SOUTH pole (attraction resists removal); pushing it in makes the near face NORTH (repulsion resists entry)."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Lenz's Law with suitable example.",
@@ -55,15 +56,12 @@
     "If the north pole is pulled away, the flux is decreasing, and the near face becomes a south pole to attract the magnet and oppose the removal."
   ],
   "importantNotes": [
-    "ε = −dΦ/dt; Lenz's opposition.",
-    "Motional EMF = Blv."
+    "Lenz in the formula: ε = −dΦ/dt — the minus sign IS the law; the induced current opposes the flux change, so pushing a magnet into a coil always costs work, and the work becomes the electrical energy.",
+    "Motional emf and Lenz: ε = Blv drives a current whose BIL force opposes the rod's motion — the rod slows as it generates, the electromagnetic brake in one paragraph."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Lenz's Law formula",
-    "Trick 2: Elimination technique for Lenz's Law MCQs",
-    "Trick 3: Dimensional analysis shortcut for Lenz's Law",
-    "Trick 4: Memory aid for Lenz's Law formulas",
-    "Trick 5: Time-saving approach for Lenz's Law problems"
+    "Face-polarity method: name the near face of the coil (N or S) that opposes the magnet's motion — faster than applying the right-hand rule under exam pressure.",
+    "Whenever a question asks 'why is energy conserved?', answer via Lenz: opposition means external work supplies the electrical energy."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Lenz's Law",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Lenz's Law",
-    "Concept 2: Key theorem or principle in Lenz's Law",
-    "Concept 3: Important application area of Lenz's Law",
-    "Concept 4: Fundamental relationship in Lenz's Law",
-    "Concept 5: Connection between Lenz's Law and other topics"
+    "Lenz's law is nature's minus sign: without it, induced currents would reinforce the change, creating runaway energy — violating conservation.",
+    "Eddy currents are Lenz's law in bulk conductors: unwanted in transformer cores (laminations reduce them) but harnessed in induction cooktops and braking."
   ],
   "importantTasks": [
     "Compute one changing-flux EMF and derive one motional EMF."
@@ -173,5 +168,9 @@
   "numericals": [
     "Problem: A coil of 100 turns, area 0.01 m², experiences B falling from 0.5 T to 0 in 0.1 s (field ⊥ coil). Find the induced EMF.",
     "Problem: A rod of length l moves at v perpendicular to B — derive the motional EMF."
+  ],
+  "formulas": [
+    "Lenz's law: induced effects oppose the CAUSE of induction — ε = −dΦ/dt (the minus sign IS Lenz's law)",
+    "Conservation anchor: work done against the opposing force = electrical energy generated"
   ]
 }

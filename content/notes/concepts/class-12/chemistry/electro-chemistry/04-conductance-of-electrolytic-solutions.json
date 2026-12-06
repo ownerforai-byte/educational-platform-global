@@ -51,16 +51,18 @@
     "solve / apply for \"Conductance of electrolytic solutions\" and verify the answer is plausible."
   ],
   "formulas": [
-    "ΔT_b = K_b m",
-    "π = CRT",
-    "Δp/p = x₂ (Raoult)"
+    "Conductivity κ (Ω⁻¹ cm⁻¹) measures ions per volume — a 0.1 M KCl standard is 0.0129 S/cm at 25 °C, the calibration point every conductivity meter starts from.",
+    "Molar conductivity Λm = κ/C rises on dilution for weak electrolytes: more dissociation per mole — the plot against √C extrapolates to Λ°m (Kohlrausch).",
+    "Ionic mobilities differ: H⁺ (349.6) and OH⁻ (198) tower over Na⁺ (50.1) and Cl⁻ (76.3) S·cm²/mol — the Grotthuss proton-hopping mechanism is why acid solutions conduct so well."
   ],
   "numericals": [
     "κ = 0.014 S cm⁻¹, cell constant 1.2 cm⁻¹ → G = κ/l = 0.014/1.2 = 0.0117 S... (verify: G = κ/cell constant).",
     "0.1 M KCl with κ = 0.0129 S cm⁻¹: Λm = 1000 × 0.0129/0.1 = 129 S cm² mol⁻¹."
   ],
   "keyPoints": [
-    "• Conductance of electrolytic solutions"
+    "Conductance chain: G = 1/R → conductivity κ = G·(l/A) → molar conductivity Λm = κ × 1000/C — each step normalises away geometry and concentration so different solutions can be compared.",
+    "Kohlrausch's law: Λ°m = ν₊·λ°₊ + ν₋·λ°₋ — limiting molar conductivities add independently; it lets you compute Λ° for weak electrolytes (CH₃COOH) that never fully dissociate to measure directly.",
+    "Strong vs weak electrolytes: Λm for KCl falls only slightly with dilution (more ions already free), while acetic acid's Λm rises steeply (dissociation increases) — the Λm-vs-√C plot shape identifies the type."
   ],
   "summary": "Conductance of electrolytic solutions (Electrochemistry, Chemistry, class-12-notes) covers Conductance of electrolytic solutions. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
   "mcqs": [

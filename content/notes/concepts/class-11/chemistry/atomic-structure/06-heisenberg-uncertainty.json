@@ -64,9 +64,9 @@
     "$$\\Delta x\\cdot\\Delta p\\ge\\frac{h}{4\\pi},\\qquad \\Delta x\\cdot\\Delta v\\ge\\frac{h}{4\\pi m}$$",
     "$$\\Delta E\\cdot\\Delta t\\ge\\frac{h}{4\\pi},\\qquad \\Delta L\\cdot\\Delta\\theta\\ge\\frac{h}{4\\pi}$$",
     "$$\\Delta p=m\\Delta v,\\qquad KE=\\frac{(\\Delta p)^{2}}{2m}$$",
-    "P(A∪B) = P(A)+P(B)−P(A∩B)",
-    "P(A∩B) = P(A)P(B|A)",
-    "P(A') = 1 − P(A)",
+    "Position–momentum uncertainty: Δx·Δp ≥ h/4π — confining an electron to a 0.1 nm atom forces Δp ≈ 10⁻²⁴ kg·m/s; the orbit picture dies and the probability picture begins.",
+    "Energy–time uncertainty: ΔE·Δt ≥ h/4π — excited states lasting 10⁻⁸ s spread their energy by ~10⁻⁷ eV, which is why spectral lines have natural width.",
+    "Probability density: the chance of finding the electron in volume dV is |ψ|²·dV — integrating |ψ|² over all space must give exactly 1 (the electron exists somewhere).",
     "$$\\Delta x\\,\\Delta p\\ge\\frac{h}{4\\pi};\\quad \\Delta E\\,\\Delta t\\ge\\frac{h}{4\\pi};\\quad \\Delta L\\,\\Delta\\theta\\ge\\frac{h}{4\\pi}$$",
     "$$KE\\approx\\frac{(\\Delta p)^{2}}{2m}$$"
   ],
@@ -95,8 +95,8 @@
   ],
   "visualType": "heisenberg-uncertainty",
   "keyPoints": [
-    "• Heisenberg's Uncertainty Principle",
-    "• Concept of probability"
+    "Heisenberg's uncertainty principle: Δx·Δp ≥ h/4π — exact position and exact momentum cannot coexist, so Bohr's precisely defined orbits are impossible in principle.",
+    "Concept of probability: because position is uncertain, quantum mechanics gives |ψ|², the probability density of finding the electron — the orbital is a probability map, not a path."
   ],
   "practiceQuestions": [
     "Why can we never know both the exact position and velocity of an electron? Answer with the inequality and one sentence.",

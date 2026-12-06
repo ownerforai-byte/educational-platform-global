@@ -44,7 +44,8 @@
   "animation3D": "nuclear-physics",
   "motionGraphics": "nuclear-physics",
   "examples": [
-    "Example 5: Application in daily life involving Creation and annihilation; nuclear fission and fusion"
+    "Example: 1 g of U-235 fully fissioned releases ~8×10¹⁰ J ≈ 2.5×10⁴ kWh — a day's electricity for hundreds of homes from a gram.",
+    "Example: the Sun converts 4 million tonnes of mass to energy every second via the p-p fusion chain."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Creation and annihilation; nuclear fission and fusion with suitable example.",
@@ -58,22 +59,16 @@
     "Fusion needs extreme temperature to overcome Coulomb repulsion — explain the barrier."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Creation and annihilation; nuclear fission and fusion",
-    "Statement 2: Theorem related to Creation and annihilation; nuclear fission and fusion",
-    "Statement 3: Condition for Creation and annihilation; nuclear fission and fusion to be valid",
-    "Statement 4: Principle governing Creation and annihilation; nuclear fission and fusion",
-    "Statement 5: Corollary or consequence of Creation and annihilation; nuclear fission and fusion"
+    "Nuclear fission is the splitting of a heavy nucleus into two comparable fragments with release of energy and neutrons.",
+    "Nuclear fusion combines light nuclei into heavier ones, releasing more energy per nucleon than fission but requiring extreme temperatures."
   ],
   "importantNotes": [
     "Fission: neutron-induced splitting, chain reaction.",
     "Fusion: light nuclei, extreme temperature, stellar energy."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Creation and annihilation; nuclear fission and fusion formula",
-    "Trick 2: Elimination technique for Creation and annihilation; nuclear fission and fusion MCQs",
-    "Trick 3: Dimensional analysis shortcut for Creation and annihilation; nuclear fission and fusion",
-    "Trick 4: Memory aid for Creation and annihilation; nuclear fission and fusion formulas",
-    "Trick 5: Time-saving approach for Creation and annihilation; nuclear fission and fusion problems"
+    "Balance fission equations by A and Z: the sum of mass numbers and atomic numbers must match on both sides — the missing fragment follows from arithmetic.",
+    "'Why fusion needs heat': Coulomb barrier between positive nuclei — quote ~10⁷ K and tunnelling for the complete answer."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Creation and annihilation; nuclear fission and fusion",
@@ -116,11 +111,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Creation and annihilation; nuclear fission and fusion",
-    "Concept 2: Key theorem or principle in Creation and annihilation; nuclear fission and fusion",
-    "Concept 3: Important application area of Creation and annihilation; nuclear fission and fusion",
-    "Concept 4: Fundamental relationship in Creation and annihilation; nuclear fission and fusion",
-    "Concept 5: Connection between Creation and annihilation; nuclear fission and fusion and other topics"
+    "Both processes climb the binding-energy curve toward iron-56 — fusion merges light nuclei upward, fission splits heavy nuclei downward; direction of BE increase = energy release.",
+    "Fission needs a neutron to start and releases more neutrons (chain); fusion needs enormous temperature (~10⁷ K) to overcome Coulomb repulsion — the two activation problems differ completely."
   ],
   "importantTasks": [
     "Explain both processes via the BE curve with one example each."
@@ -166,5 +158,10 @@
   "numericals": [
     "Problem: Explain why both fission and fusion release energy using the BE/nucleon curve.",
     "Problem: Estimate the energy from 1 g of U-235 fissioning (~2.6×10¹⁰ J) — outline the calculation."
+  ],
+  "formulas": [
+    "Fission: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; chain reaction needs k = 1 (critical)",
+    "Fusion (p-p cycle): 4¹H → ⁴He + 2e⁺ + 2ν + ~26.7 MeV; D–T: ²H + ³H → ⁴He + n + 17.6 MeV",
+    "Energy comparison: fusion per nucleon ~3.5 MeV vs fission ~1 MeV; 1 kg D–T ≈ 4× fission energy"
   ]
 }

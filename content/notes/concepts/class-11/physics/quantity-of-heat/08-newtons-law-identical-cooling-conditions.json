@@ -26,11 +26,8 @@
     "Same K and same interval: m1 c1 / t1 = m2 c2 / t2"
   ],
   "keyPoints": [
-    "Connection of Newton's Law of Cooling — Identical Cooling Conditions to other topics",
-    "Same surface area and same surface nature.",
-    "Same surrounding temperature.",
-    "Compare over the same temperature interval.",
-    "Then m1 c1 / t1 = m2 c2 / t2."
+    "Same surrounding temperature: both liquids must cool toward the SAME θ₀ in the same enclosure — a draught on one vessel invalidates the comparison.",
+    "Then m1 c1 / t1 = m2 c2 / t2: equal heat-loss rates under identical conditions tie thermal capacity to cooling time; the unknown c follows from two measured times."
   ],
   "summary": "Newton's Law of Cooling — Identical Cooling Conditions covers essential principles and applications.",
   "specialNotes": [
@@ -50,7 +47,7 @@
   "examShortTricks": [
     "Recall the formula for Newton's Law of Cooling — Identical Cooling Conditions.",
     "Same cup, same interval, same room.",
-    "Larger mc means a longer time."
+    "Larger mc means a longer time: the thermal capacity is the buffer — doubling mc doubles the cooling time for the same excess interval; the comparison formula m₁c₁/t₁ = m₂c₂/t₂ is this proportionality inverted."
   ],
   "examNotes": [
     "Definition, then formula, then substitution.",
@@ -99,11 +96,10 @@
     }
   ],
   "importantConcepts": [
-    "Definition and significance of Newton's Law of Cooling — Identical Cooling Conditions.",
-    "Identical cooling",
-    "Comparison of specific heats",
-    "Same temperature interval",
-    "Water equivalent"
+    "Identical cooling — two liquids cooling in the SAME environment (same enclosure, same surface conditions) share the same K: the environment's contribution cancels in comparison. Example: equal volumes of oil and water in identical calorimeters under the same fan cool at rates whose ratio reflects only their thermal capacities.",
+    "Comparison of specific heats — for identical cooling conditions and equal excess temperatures, m₁c₁/t₁ = m₂c₂/t₂: the heat-loss rates match, so the thermal capacities divide by the times. Example: if equal masses cool such that water takes 200 s to fall a given excess and the unknown liquid takes 100 s, then c_liquid = ½c_water ≈ 2,100 J/kg·K.",
+    "Same temperature interval — the comparison must use the SAME excess range (e.g. both from 60 °C to 50 °C): the law's proportionality holds locally, and different intervals sample different cooling rates. Example: comparing water's fall from 80→70 with oil's 60→50 compares different excesses — invalid; align the intervals first.",
+    "Water equivalent — each calorimeter's water equivalent W adds to the liquid's mc: use m_eff·c_eff = mc + W·c_water. Example: ignoring a 0.05 kg water equivalent on a 0.2 kg sample inflates c by 25 % — the correction the experiment sheet demands."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",
@@ -113,7 +109,7 @@
     "Same room is not enough if the cups have different surfaces.",
     "Equal times do not mean equal specific heats unless the masses and the intervals match.",
     "The law compares rates, not the final temperatures after an unlimited wait. Both end at room temperature.",
-    "A lid or a fan changes K."
+    "A lid or a fan changes K: any change to the environment between the two measurements breaks the 'identical conditions' premise — lid on for water and off for oil compares two different K values; keep the enclosure state fixed for both runs."
   ],
   "practice": [
     "Write (mc / t) proportional to the mean excess, under the same K and say what each symbol means.",

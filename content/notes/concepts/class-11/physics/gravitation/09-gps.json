@@ -404,7 +404,7 @@
     "Explain how dual-frequency GPS removes ionospheric delay."
   ],
   "formulas": [
-    "Distance from delay: d = c × Δt",
+    "GPS ranging: d = c × Δt — a 0.067 s signal delay means 20,000 km; four satellites triangulate position, and relativistic clock corrections (7 μs/day fast) must be applied or positions drift ~10 km/day.",
     "GPS speed: v = √(GM/r) (r ≈ 26,600 km)",
     "GPS period: T = 2π√(r³/GM) ≈ 12 h sidereal",
     "Clock error mapping: Δposition = c × Δt_clock",

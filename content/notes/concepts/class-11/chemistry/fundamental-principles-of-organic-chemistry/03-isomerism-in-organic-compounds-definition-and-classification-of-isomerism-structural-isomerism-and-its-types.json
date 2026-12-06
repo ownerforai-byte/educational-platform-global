@@ -241,5 +241,13 @@
   "visualType": "isomerism",
   "numericals": [
     "Problem: Classify five given isomer pairs into their type."
+  ],
+  "importantConcepts": [
+    "Structural isomerism taxonomy: chain (butane vs isobutane), position (butan-1-ol vs butan-2-ol), functional (ethanol vs dimethyl ether — C₂H₆O both), metamerism (C₂H₅–O–C₂H₅ vs CH₃–O–C₃H₇), tautomerism (keto–enol dynamic equilibrium).",
+    "Isomers share the molecular formula but differ in connectivity; they differ in physical properties almost always and in chemical properties when functional groups differ."
+  ],
+  "examShortTricks": [
+    "Count isomers systematically: vary the longest chain first, then move the substituent along it — a fixed order avoids missing any structure.",
+    "Identify type by asking 'what changed?': skeleton → chain; location → position; group → functional; chain length on both sides of a divalent group → metamerism."
   ]
 }

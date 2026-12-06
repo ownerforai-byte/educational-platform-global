@@ -20,7 +20,7 @@
     "The straight-wire field is not μ0 I /(2R). That is the loop centre.",
     "The field circles a straight wire. It is not radial.",
     "sinθ is zero for a point on the line of the element.",
-    "μ0 and μ0/4π are different."
+    "μ₀ and μ₀/4π are different: μ₀ = 4π × 10⁻⁷ T·m/A goes into ∮B·dl = μ₀I, while μ₀/4π = 10⁻⁷ T·m/A goes into Biot–Savart's dB = (μ₀/4π)Idl sin θ/r² — mixing them shifts every answer by 4π."
   ],
   "practice": [
     "Solve at least 5 problems on biot-savart law from your textbook.",
@@ -36,7 +36,8 @@
   "animation3D": "magnetism",
   "motionGraphics": "magnetism",
   "examples": [
-    "Example 5: Application in daily life involving Biot-Savart Law"
+    "Example: field 5 cm from a long wire carrying 10 A: B = (2×10⁻⁷ × 10)/0.05 = 4×10⁻⁵ T — comparable to Earth's field (~5×10⁻⁵ T).",
+    "Example: loop radius 10 cm, 50 turns, 2 A: B_centre = (4π×10⁻⁷ × 50 × 2)/(0.2) ≈ 6.3×10⁻⁴ T."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Biot-Savart Law with suitable example.",
@@ -59,11 +60,8 @@
     "Ampère's law for symmetric currents."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Biot-Savart Law formula",
-    "Trick 2: Elimination technique for Biot-Savart Law MCQs",
-    "Trick 3: Dimensional analysis shortcut for Biot-Savart Law",
-    "Trick 4: Memory aid for Biot-Savart Law formulas",
-    "Trick 5: Time-saving approach for Biot-Savart Law problems"
+    "Infinite-wire field is the workhorse: B = μ₀I/2πd — memorise with the 2×10⁻⁷ factor (μ₀/2π).",
+    "Loop field doubles with turns N: B = μ₀NI/2r — flat coil vs single turn differs only by N."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Biot-Savart Law",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Biot-Savart Law",
-    "Concept 2: Key theorem or principle in Biot-Savart Law",
-    "Concept 3: Important application area of Biot-Savart Law",
-    "Concept 4: Fundamental relationship in Biot-Savart Law",
-    "Concept 5: Connection between Biot-Savart Law and other topics"
+    "Field at the centre of a circular loop is perpendicular to the loop plane (right-hand curl); at the centre of a long straight wire it circles the wire.",
+    "Ampere's law is the integrated form of Biot–Savart for symmetric cases — Biot–Savart is the general tool, Ampère the shortcut."
   ],
   "importantTasks": [
     "Compute one wire field and one solenoid field."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: Find B at 5 cm from a long wire carrying 10 A.",
     "Problem: A solenoid of 1000 turns/m carries 2 A — find the field inside."
+  ],
+  "formulas": [
+    "Biot–Savart: dB = (μ₀/4π)(I dl sin θ)/r²; μ₀ = 4π×10⁻⁷ T·m/A",
+    "Straight wire: B = μ₀I( sin θ₁ + sin θ₂)/(4πd); infinite wire: B = μ₀I/(2πd)",
+    "Circular loop centre: B = μ₀NI/(2r); on axis: B = μ₀NIr²/(2(r² + x²)^(3/2))"
   ]
 }

@@ -28,7 +28,8 @@
   "animation3D": "three-dimensional-geometry",
   "motionGraphics": "three-dimensional-geometry",
   "examples": [
-    "Example 5: Application in daily life involving Equation of a Plane"
+    "Example: plane through (1,2,−1) with normal (3,2,2): 3(x−1) + 2(y−2) + 2(z+1) = 0 → 3x + 2y + 2z = 5.",
+    "Example: plane through (2,0,0), (0,3,0), (0,0,4): x/2 + y/3 + z/4 = 1 → multiply by 12: 6x + 4y + 3z = 12."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Equation of a Plane with suitable example.",
@@ -43,22 +44,16 @@
     "Plane through origin has d = 0 — check before computing distances."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Equation of a Plane",
-    "Statement 2: Theorem related to Equation of a Plane",
-    "Statement 3: Condition for Equation of a Plane to be valid",
-    "Statement 4: Principle governing Equation of a Plane",
-    "Statement 5: Corollary or consequence of Equation of a Plane"
+    "The equation of a plane is determined by a point on it and a vector normal to it.",
+    "Three non-collinear points determine a unique plane, whose normal is the cross product of the two difference vectors."
   ],
   "importantNotes": [
     "Plane: r·n = d; Cartesian ax+by+cz = d with normal (a,b,c).",
     "Distance formula |ax₁+by₁+cz₁+d|/√(a²+b²+c²) — the workhorse."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Equation of a Plane formula",
-    "Trick 2: Elimination technique for Equation of a Plane MCQs",
-    "Trick 3: Dimensional analysis shortcut for Equation of a Plane",
-    "Trick 4: Memory aid for Equation of a Plane formulas",
-    "Trick 5: Time-saving approach for Equation of a Plane problems"
+    "Normal from three points: take the cross product of (B−A) and (C−A) — the cross product is the normal, no exceptions.",
+    "Check your plane equation by substituting all given points — every point must satisfy it exactly."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Equation of a Plane",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Equation of a Plane",
-    "Concept 2: Key theorem or principle in Equation of a Plane",
-    "Concept 3: Important application area of Equation of a Plane",
-    "Concept 4: Fundamental relationship in Equation of a Plane",
-    "Concept 5: Connection between Equation of a Plane and other topics"
+    "A plane needs a POINT and a NORMAL (perpendicular direction) — the normal comes from the cross product of two in-plane vectors when three points are given.",
+    "The constant d in r·n̂ = d is the perpendicular distance from the origin when n̂ is a unit vector — normalise before reading distances."
   ],
   "importantTasks": [
     "Write three planes in normal form and read off distances from the origin.",
@@ -201,5 +193,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Normal form: r·n̂ = d; Cartesian: ax + by + cz = d with (a,b,c) = normal",
+    "Plane through point with normal: a(x−x₁) + b(y−y₁) + c(z−z₁) = 0",
+    "Intercept form: x/a + y/b + z/c = 1; Plane through 3 points: solve for coefficients"
   ]
 }

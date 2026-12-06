@@ -28,7 +28,8 @@
   "animation3D": "hydrocarbons-12",
   "motionGraphics": "hydrocarbons-12",
   "examples": [
-    "Example 5: Application in daily life involving Alkynes"
+    "Example: CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂ — industrial ethyne from calcium carbide; 64 g CaC₂ gives 22.4 L ethyne at STP.",
+    "Example: ethyne + dilute HCl (HgCl₂ catalyst) → vinyl chloride CH₂=CHCl → PVC polymerisation."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Alkynes with suitable example.",
@@ -43,22 +44,16 @@
     "Preparation routes: CaC₂ + water and dehydrohalogenation — quote both with equations."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Alkynes",
-    "Statement 2: Theorem related to Alkynes",
-    "Statement 3: Condition for Alkynes to be valid",
-    "Statement 4: Principle governing Alkynes",
-    "Statement 5: Corollary or consequence of Alkynes"
+    "Terminal alkynes are weakly acidic because the sp-hybridised carbon holds its electrons close to the nucleus, stabilising the acetylide anion.",
+    "Partial hydrogenation of alkynes with Lindlar's catalyst stops at the cis-alkene, while complete hydrogenation with Ni gives the alkane."
   ],
   "importantNotes": [
     "Terminal ≡C–H is acidic (sp, 50% s-character) — acetylides form with Ag⁺, Cu⁺, Na.",
     "Kucherov hydration: enol → keto tautomerism gives acetaldehyde from ethyne."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Alkynes formula",
-    "Trick 2: Elimination technique for Alkynes MCQs",
-    "Trick 3: Dimensional analysis shortcut for Alkynes",
-    "Trick 4: Memory aid for Alkynes formulas",
-    "Trick 5: Time-saving approach for Alkynes problems"
+    "Distinguish the three unsaturation families with ammoniacal AgNO₃: only terminal alkynes precipitate — one test, three-way discrimination.",
+    "Hydration of ethyne uniquely gives an ALDEHYDE (all other alkynes give ketones) — the tautomerisation exception worth a mark."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Alkynes",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Alkynes",
-    "Concept 2: Key theorem or principle in Alkynes",
-    "Concept 3: Important application area of Alkynes",
-    "Concept 4: Fundamental relationship in Alkynes",
-    "Concept 5: Connection between Alkynes and other topics"
+    "sp-hybrid acidity: 50% s-character pulls the C–H electron pair toward carbon, so terminal H is proton-donating — the ONLY common hydrocarbon family acidic enough to form acetylides.",
+    "Addition to alkynes is stepwise and can be stopped at the alkene stage (Lindlar catalyst for partial hydrogenation → cis-alkene)."
   ],
   "importantTasks": [
     "Write three addition reactions of ethyne (Br₂, HCl ×2, H₂O) with conditions.",
@@ -202,5 +194,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "General formula CₙH₂ₙ₋₂; sp hybridised, linear 180°",
+    "Terminal alkyne acidity: RC≡CH + NaNH₂ → RC≡C⁻Na⁺ + NH₃ (pKa ≈ 25)",
+    "Hydration: RC≡CH + H₂O →(HgSO₄/H₂SO₄) Markovnikov enol → aldehyde/ketone (ethyne → acetaldehyde)",
+    "Alkylation: RC≡C⁻ + R′X → RC≡C–R′ (builds higher alkynes)"
   ]
 }

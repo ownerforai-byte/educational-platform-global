@@ -411,8 +411,8 @@
   ],
   "formulas": [
     "Young's modulus: E = (F/A)/(Δl/l) = Fl/(AΔl)",
-    "Bulk modulus: B = −P/(ΔV/V)",
-    "Shear modulus: G = (F/A)/θ = τ/θ",
+    "Bulk modulus B = −P/(ΔV/V): gases have tiny B (compressible), liquids large B, solids largest — the modulus hierarchy mirrors compressibility, its exact inverse.",
+    "Shear modulus G = τ/θ: it vanishes for liquids (no shape resistance) — a fluid cannot support shear, which is the formal definition of a fluid.",
     "Relation: E = 2G(1 + σ) = 3B(1 − 2σ)",
     "Combined: E = 9BG/(3B + G); compressibility k = 1/B"
   ],

@@ -47,9 +47,9 @@
     "❌ In-situ and ex-situ conservation are the same. ✅ In-situ = conservation in natural habitat (national parks); Ex-situ = conservation outside habitat (zoos, seed banks)."
   ],
   "examples": [
-    "H₂O: bent, 104.5°",
-    "CH₄: tetrahedral, 109.5°",
-    "NH₃: pyramidal, 107°"
+    "Water (AX₂E₂): four electron domains in tetrahedral arrangement, but two are lone pairs — the molecular shape is bent at 104.5°, and each extra lone pair compresses the angle further.",
+    "Methane (AX₄): four bond pairs, no lone pairs — the ideal tetrahedron with 109.5° angles; it is the reference geometry every departure is measured against.",
+    "Ammonia (AX₃E): one lone pair pushes the three N–H bonds down to a pyramid with 107° angles — between methane's 109.5° and water's 104.5°, exactly as one lone pair should."
   ],
   "formulas": [
     "$F = m \\cdot a$ (relevant formula for 02 vsepr theory)"
@@ -58,13 +58,13 @@
     "Important note regarding 02 vsepr theory."
   ],
   "importantStatements": [
-    "Key statement for 02 vsepr theory."
+    "VSEPR treats a molecule's shape as the geometry that keeps electron domains — bonding pairs and lone pairs alike — as far apart as possible, with lone pairs occupying more space than bond pairs."
   ],
   "importantTasks": [
-    "Task for studying 02 vsepr theory."
+    "Apply VSEPR to three molecules and tabulate: CH₄ (AX₄, tetrahedral, 109.5°), NH₃ (AX₃E, pyramidal, 107°), H₂O (AX₂E₂, bent, 104.5°) — then explain the angle shrinkage by lone-pair–bond-pair repulsion outdoing bond-pair–bond-pair repulsion."
   ],
   "keyPoints": [
-    "Core point for 02 vsepr theory."
+    "VSEPR counts electron domains around the central atom and spreads them maximally apart; lone pairs repel more strongly than bond pairs, bending shapes and shrinking angles in the order LP–LP > LP–BP > BP–BP."
   ],
   "mcs": [
     {
@@ -270,5 +270,13 @@
   },
   "numericals": [
     "Problem: Predict the shapes of five molecules using VSEPR with the repulsion argument."
+  ],
+  "importantConcepts": [
+    "Repulsion order lp–lp > lp–bp > bp–bp: lone pairs occupy more angular space, so CH₄ (109.5°) → NH₃ (107°, one lp) → H₂O (104.5°, two lp) — quote the angle cascade for full marks.",
+    "Steric number = σ bonds + lone pairs: 2 → linear (BeCl₂), 3 → trigonal planar (BF₃), 4 → tetrahedral (CH₄), 5 → trigonal bipyramidal (PCl₅), 6 → octahedral (SF₆)."
+  ],
+  "examShortTricks": [
+    "Draw the Lewis structure first, count lone pairs on the CENTRAL atom only, then pick the shape — skipping the Lewis step is the #1 cause of wrong VSEPR answers.",
+    "XeF₄ is square planar (4 bp + 2 lp), not tetrahedral — the classic trick question; count lone pairs before naming."
   ]
 }

@@ -20,7 +20,7 @@
     "A larger mass defect means a more tightly bound nucleus, not a heavier one.",
     "Binding energy is the energy to pull the nucleus apart.",
     "Per nucleon, not the total, is what the stability curve plots.",
-    "1 u is 931 MeV, not 931 joules."
+    "1 u is 931 MeV, not 931 joules: Δm(u) × 931.5 gives MeV — He-4's 0.0304 u defect is 28.3 MeV; the joule equivalent is 4.5 × 10⁻¹² J, twelve orders smaller than '931 J'."
   ],
   "practice": [
     "Solve at least 5 problems on nucleus and binding energy from your textbook.",
@@ -36,7 +36,8 @@
   "animation3D": "modern-physics-12",
   "motionGraphics": "modern-physics-12",
   "examples": [
-    "Example 5: Application in daily life involving Nucleus and Binding Energy"
+    "Example: He-4: Δm = 2(1.0073) + 2(1.0087) − 4.0026 = 0.0294 u → BE = 27.3 MeV → 6.8 MeV/nucleon.",
+    "Example: U-235 fission releases ~200 MeV per event — about 1 MeV/nucleon of the ~7.6 available."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Nucleus and Binding Energy with suitable example.",
@@ -59,11 +60,8 @@
     "Reactor components: fuel, moderator, control rods, coolant."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Nucleus and Binding Energy formula",
-    "Trick 2: Elimination technique for Nucleus and Binding Energy MCQs",
-    "Trick 3: Dimensional analysis shortcut for Nucleus and Binding Energy",
-    "Trick 4: Memory aid for Nucleus and Binding Energy formulas",
-    "Trick 5: Time-saving approach for Nucleus and Binding Energy problems"
+    "Mass-defect numericals: sum free nucleon masses, subtract nuclear mass, multiply by 931.5 — keep masses to 4 decimal places.",
+    "Fusion-vs-fission logic: ask 'which direction moves BE/nucleon UP toward 8.8?' — that direction releases energy."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Nucleus and Binding Energy",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Nucleus and Binding Energy",
-    "Concept 2: Key theorem or principle in Nucleus and Binding Energy",
-    "Concept 3: Important application area of Nucleus and Binding Energy",
-    "Concept 4: Fundamental relationship in Nucleus and Binding Energy",
-    "Concept 5: Connection between Nucleus and Binding Energy and other topics"
+    "Mass defect is the energy that glued the nucleons: E = mc² at nuclear scale, 1 u ↔ 931.5 MeV — the conversion factor is the chapter's key number.",
+    "The BE/nucleon curve explains BOTH energy sources: light nuclei climb toward iron by fusion; heavy nuclei descend toward iron by fission — iron is the ash of the universe."
   ],
   "importantTasks": [
     "Compute one mass-defect energy and explain the BE curve."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: A mass defect of 0.3 u in a reaction — find the energy released in MeV and joules.",
     "Problem: Explain the role of moderators and control rods in a reactor."
+  ],
+  "formulas": [
+    "Binding energy: BE = Δm·931.5 MeV/u where Δm = (Zm_p + Nm_n) − M_nucleus",
+    "BE per nucleon peaks ~8.8 MeV at Fe-56 — fusion releases energy below it, fission above it",
+    "Radius: R = R₀A^(1/3), R₀ = 1.2 fm; nuclear density constant (~2.3×10¹⁷ kg/m³)"
   ]
 }

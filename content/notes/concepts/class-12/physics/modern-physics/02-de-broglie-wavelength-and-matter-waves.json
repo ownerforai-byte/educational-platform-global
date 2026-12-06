@@ -42,7 +42,7 @@
   ],
   "universalFacts": [
     "answer pattern for \"De Broglie wavelength and matter waves\": define → method → result. Structure earns the marks on 6–10 mark questions.",
-    "λ = h / p",
+    "λ = h/p applies universally: light (photon p = h/λ), electrons, neutrons, molecules — the Davisson–Germer experiment confirmed it for electrons at 54 V with a 1.65 Å diffraction ring matching 12.27/√54.",
     "λ = h / √(2 m e V) for an electron accelerated through V"
   ],
   "examples": [
@@ -57,7 +57,7 @@
   ],
   "formulas": [
     "Governing equation for \"De Broglie wavelength and matter waves\" — state with units, then use in one numerical.",
-    "λ = h / p",
+    "de Broglie wavelength: λ = h/p — an electron accelerated through 100 V has p = √(2meV) and λ = 0.123 nm, matching atomic spacings (hence diffraction); the same formula for a 0.15 kg ball at 40 m/s gives λ ≈ 10⁻³⁴ m — unobservable by 34 orders.",
     "λ = h / √(2 m e V) for an electron accelerated through V"
   ],
   "numericals": [
@@ -66,10 +66,7 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "Every particle has a wavelength.",
-    "A larger momentum means a shorter wavelength.",
-    "The electron is the usual classroom particle.",
-    "The wave is a probability wave, not a sound wave."
+    "Every particle has a wavelength: λ = h/p — not just electrons; a cricket ball's λ is 10⁻³⁴ m, why nobody diffracts one."
   ],
   "summary": "Matter has wavelength h/p. Electrons accelerated through V volts have λ about 12.27/√V angstroms, short enough at 100 V to diffract from a crystal. Heavier everyday objects have wavelengths too small to notice. The wave describes probability, and the particle is still detected whole.",
   "mcqs": [
@@ -124,22 +121,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "λ(Å) ≈ 12.27 / √V for electrons.",
-    "Big momentum, short wavelength."
+    "λ(Å) ≈ 12.27/√V for electrons: 100 V → 1.23 Å, 10⁴ V → 0.12 Å — the shortcut every electron-diffraction numerical uses; the wavelength shrinks as voltage's square root.",
+    "Big momentum, short wavelength: λ = h/p is inverse — the electron microscope's 100 kV electrons (λ = 0.004 nm) resolve atoms because their momentum dwarfs a light microscope photon's effective scale."
   ],
   "specialNotes": [
-    "h = 6.63 × 10^−34 J s.",
-    "1 Å = 10^−10 m."
+    "Planck's constant: h = 6.63 × 10⁻³⁴ J·s — the conversion factor between momentum and wavelength; 1 Å = 10⁻¹⁰ m is the natural wavelength unit for electrons at tens of volts.",
+    "1 Å = 10⁻¹⁰ m: the angstrom is atomic spacing's native unit — an electron at 150 V has λ = 1 Å, matching lattice planes; quoting λ in Å keeps the numbers human-sized."
   ],
   "importantNotes": [
     "Use p = mv only when the speed is well below light.",
     "Name the particle before using the 12.27 formula."
   ],
   "importantConcepts": [
-    "Matter wave",
-    "Momentum",
-    "Electron wavelength",
-    "Davisson–Germer"
+    "Matter wave — every moving particle has a wavelength λ = h/p: matter behaves as a wave at small momentum. Example: an electron at 100 eV has λ = 0.123 nm, atomic-scale; the wave is as real as the particle.",
+    "Momentum — p = mv (or √(2mE) for accelerated particles): the wavelength's denominator. Example: doubling the accelerating voltage raises momentum by √2 and cuts λ by √2 — the electron microscope's zoom control.",
+    "Electron wavelength — λ(Å) ≈ 12.27/√V: the shortcut for electrons accelerated through V volts. Example: 100 V → 1.23 Å; 10⁴ V → 0.12 Å — the same formula spanning crystal diffraction to electron microscopy.",
+    "Davisson–Germer — electrons diffracted off nickel showed ring/peak patterns matching λ = h/p: matter waves confirmed. Example: 54 V electrons gave a 65° peak exactly where the Bragg analysis predicted — the Nobel-winning verification that particles diffract."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

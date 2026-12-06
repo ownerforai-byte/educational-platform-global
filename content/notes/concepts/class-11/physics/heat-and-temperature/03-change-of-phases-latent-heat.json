@@ -59,18 +59,18 @@
     "**Phase Change and Temperature:** The temperature of a substance remains constant during a phase change, even though heat is being added or removed. This is a key characteristic of phase changes."
   ],
   "formulas": [
-    "Heat for phase change: Q = mL",
-    "Latent heat of fusion: L_f",
-    "Latent heat of vaporization: L_v",
+    "Phase-change heat: Q = mL — melting 0.5 kg of ice needs 0.5 × 334,000 = 167 kJ at constant 0 °C; the temperature does not move while the phase does.",
+    "Latent heat of fusion L_f = 334 kJ/kg for ice–water: the energy that loosens the crystal lattice without raising molecular speed — why ice boxes hold 0 °C so stubbornly.",
+    "Latent heat of vaporisation L_v = 2,260 kJ/kg for water: ~7× the fusion value because vaporisation breaks ALL remaining attractions, not just loosens them.",
     "Latent heat of sublimation: L_s ≈ L_f + L_v",
     "Heat transfer rate during phase change: Q = mL/t",
     "Energy required for phase change: ΔU = mL",
     "Phase change and temperature: ΔT = 0 during phase change",
-    "Specific latent heat: L = Q/m",
-    "Molar latent heat: L_m = Q/n",
+    "Specific latent heat: L = Q/m, units J/kg — measured by a calorimeter: melt a known mass, divide the electrical energy supplied by the mass melted.",
+    "Molar latent heat: L_m = Q/n in J/mol — water's 6.0 kJ/mol (fusion) vs 40.7 kJ/mol (vaporisation); molar values let different substances be compared per molecule.",
     "Triple point of water: T = 273.16 K, P = 611.657 Pa",
     "Critical point of water: T = 647 K, P = 21.8 MPa",
-    "Phase change energy: ΔU = Q = mL"
+    "Internal energy in a phase change: ΔU = mL at constant temperature — for vaporisation, ΔU = mL − pΔV; most of the 2,260 kJ/kg goes to separating molecules, only ~170 kJ/kg to pushing back the atmosphere."
   ],
   "keyPoints": [
     "Phase change is the transition of a substance from one state of matter to another without a change in temperature.",
@@ -161,14 +161,11 @@
     "Use phase diagrams to determine the conditions under which a substance exists in different phases."
   ],
   "importantConcepts": [
-    "Phase change and its types",
-    "Latent heat and its calculation",
-    "Phase diagrams and their interpretation",
-    "Triple point and critical point",
-    "Applications of phase changes in natural phenomena and technology",
-    "Energy considerations during phase changes",
-    "Changes in volume and density during phase changes",
-    "Heat transfer during phase changes"
+    "Phase change and its types — melting/freezing (solid ↔ liquid) and vaporisation/condensation (liquid ↔ gas) occur at constant temperature; sublimation (solid → gas, dry ice) skips the liquid. Example: ice water stays at 0 °C until the last crystal melts — the thermometer pauses while the phase does the work.",
+    "Latent heat and its calculation — Q = mL with L_f = 334 kJ/kg (ice) and L_v = 2,260 kJ/kg (water): vaporisation costs ~7× fusion because ALL intermolecular bonds must break, not just loosen. Example: 0.1 kg of steam condensing on skin releases 226 kJ — worse than the same mass of boiling water (42 kJ), the scald lesson hidden in the table.",
+    "Triple point and critical point — the triple point (0.01 °C, 0.006 atm for water) is where solid, liquid and gas coexist; the critical point (374 °C, 218 atm) beyond which liquid and gas become indistinguishable. Example: above the critical point there is no boiling, because 'liquid' has stopped being a meaningful category — supercritical CO₂ decaffeinates coffee this way.",
+    "Heat transfer during phase changes — the temperature plateau on a heating curve IS the latent heat; conduction delivers the energy, the phase change absorbs it. Example: the flat segment of an ice-to-steam curve at 0 °C consumes 334 kJ/kg — five times the energy of heating the same water from 0 to 20 °C.",
+    "Applications — sweating (L_v cooling the skin), pressure cooking (raised pressure raises boiling point), freeze-drying (sublimation under vacuum). Example: sweat at 37 °C removing 2,260 kJ/kg is the body's most powerful cooling mechanism — a litre of sweat dumps as much heat as a 1 kW heater runs for 37 minutes."
   ],
   "importantTasks": [
     "Calculate the heat required or released during phase changes using Q = mL.",

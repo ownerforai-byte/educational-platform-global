@@ -25,16 +25,14 @@
     "When is the component method the same as the polygon law?"
   ],
   "formulas": [
-    "R_x = Σ F cosθ",
-    "R_y = Σ F sinθ",
-    "R = sqrt(R_x^2 + R_y^2)"
+    "Rₓ = ΣF cos θ: sum of every x-component with signs — east-positive, west-negative; the sum is the resultant's x-component, nothing more.",
+    "R_y = ΣF sin θ: sum of every y-component — north-positive, south-negative; a vector pointing south contributes a negative sin term automatically.",
+    "R = √(Rₓ² + R_y²): the Pythagorean recombination — 3.66 and 13.66 give 14.1 N; the magnitude never depends on the order of addition, which is the point of components."
   ],
   "keyPoints": [
-    "Connection of Resolution of Vectors — Finding Components to other topics",
-    "Resolve every vector.",
-    "Add the x-components.",
-    "Add the y-components.",
-    "Then find R and the angle."
+    "Resolve every vector before adding: mixing a 30° vector's full magnitude with another's component is the commonest route to a wrong resultant.",
+    "Add the x-components and the y-components separately — opposite directions cancel through the signs, never through extra reasoning.",
+    "Then find R and the angle: R = √(Rₓ² + R_y²) and θ = tan⁻¹(R_y/Rₓ), corrected into the quadrant the signs demand."
   ],
   "summary": "Resolution of Vectors — Finding Components covers essential principles and applications.",
   "specialNotes": [
@@ -53,7 +51,7 @@
   ],
   "examShortTricks": [
     "Recall the formula for Resolution of Vectors — Finding Components.",
-    "Signs first, then Pythagoras.",
+    "Signs first, then Pythagoras: attach ± to every component from its quadrant, add algebraically, and only then square and add — a sign lost at the start is invisible at the end.",
     "A vector on an axis has only one non-zero component."
   ],
   "examNotes": [
@@ -103,11 +101,9 @@
     }
   ],
   "importantConcepts": [
-    "Definition and significance of Resolution of Vectors — Finding Components.",
-    "Component sum",
-    "Resultant magnitude",
-    "Quadrant from signs",
-    "Polygon law in numbers"
+    "Resolving several vectors — resolve EVERY vector into components before adding anything: no exceptions, no shortcuts. Example: 10 N at 30° + 10 N at 120° → (8.66, 5) + (−5, 8.66) = (3.66, 13.66), not '10 + 10 = 20 N'.",
+    "Adding x-components and y-components — Rₓ = ΣF cos θ, R_y = ΣF sin θ, each with its own sign from the quadrant. Example: the two vectors above give Rₓ = 3.66 N, R_y = 13.66 N; opposite-pointing contributions subtract automatically once signs are attached.",
+    "Resultant and angle — R = √(Rₓ² + R_y²), θ = tan⁻¹(R_y/Rₓ) with the quadrant taken from the SIGNS. Example: √(3.66² + 13.66²) ≈ 14.1 N at 75°; tan⁻¹ of a negative ratio must be corrected into the correct quadrant, not read blindly off the calculator."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",
@@ -125,8 +121,8 @@
     "Finish with the number, the unit, and the direction when the quantity has one."
   ],
   "universalFacts": [
-    "R_x = Σ F cosθ",
-    "R_y = Σ F sinθ"
+    "Rₓ = ΣF cos θ holds for any number of vectors, in any order — addition of components is commutative where direct vector addition is error-prone.",
+    "R_y = ΣF sin θ completes the pair: together with Rₓ it fully determines the resultant — two scalars encode everything a vector addition knows."
   ],
   "animation3D": "physics",
   "motionGraphics": "physics",

@@ -19,7 +19,7 @@
     "Solve at least 5 problems on hardy-weinberg equilibrium from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Compute one HW distribution."
+    "Compute one Hardy–Weinberg distribution: if the homozygous recessive frequency q² = 0.04, then q = 0.2, p = 0.8, and carriers 2pq = 0.32 — state every step."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -29,7 +29,8 @@
   "animation3D": "heredity-evolution",
   "motionGraphics": "heredity-evolution",
   "examples": [
-    "Example 5: Application in daily life involving Hardy-Weinberg Equilibrium"
+    "Example: 16% of a population shows a recessive trait: q² = 0.16 → q = 0.4, p = 0.6, carriers 2pq = 0.48 — nearly half the population hides the allele.",
+    "Example: PKU incidence 1/10,000 → q² = 0.0001 → q = 0.01 → carriers 2(0.99)(0.01) ≈ 2% — rare diseases hide common carriers."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Hardy-Weinberg Equilibrium with suitable example.",
@@ -43,22 +44,16 @@
     "Heterozygote advantage (sickle-cell) shows balancing selection — a favourite extension."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Hardy-Weinberg Equilibrium",
-    "Statement 2: Theorem related to Hardy-Weinberg Equilibrium",
-    "Statement 3: Condition for Hardy-Weinberg Equilibrium to be valid",
-    "Statement 4: Principle governing Hardy-Weinberg Equilibrium",
-    "Statement 5: Corollary or consequence of Hardy-Weinberg Equilibrium"
+    "The Hardy–Weinberg principle states that allele and genotype frequencies remain constant across generations in a large randomly mating population free of evolutionary forces.",
+    "Disturbance of Hardy–Weinberg equilibrium by natural selection, mutation, migration or drift is the mechanism of evolutionary change."
   ],
   "importantNotes": [
     "Evolution evidence: fossils, homology, biogeography, molecules.",
     "HW: p² + 2pq + q² = 1 under five conditions."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Hardy-Weinberg Equilibrium formula",
-    "Trick 2: Elimination technique for Hardy-Weinberg Equilibrium MCQs",
-    "Trick 3: Dimensional analysis shortcut for Hardy-Weinberg Equilibrium",
-    "Trick 4: Memory aid for Hardy-Weinberg Equilibrium formulas",
-    "Trick 5: Time-saving approach for Hardy-Weinberg Equilibrium problems"
+    "Given phenotype frequency of the recessive, take its square root to get q — then everything else follows from the two equations.",
+    "Five violations to name for 'why do populations evolve?': mutation, selection, drift, migration, non-random mating — list them in one line each."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Hardy-Weinberg Equilibrium",
@@ -101,11 +96,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Hardy-Weinberg Equilibrium",
-    "Concept 2: Key theorem or principle in Hardy-Weinberg Equilibrium",
-    "Concept 3: Important application area of Hardy-Weinberg Equilibrium",
-    "Concept 4: Fundamental relationship in Hardy-Weinberg Equilibrium",
-    "Concept 5: Connection between Hardy-Weinberg Equilibrium and other topics"
+    "Allele frequency p is the fraction of all alleles that are dominant; genotype frequencies p², 2pq, q² follow from random combination of gametes — a binomial, not a biological, result.",
+    "Hardy–Weinberg is the NULL MODEL of evolution: a population matching its predictions is NOT evolving; deviation from p²:2pq:q² measures the evolutionary forces at work."
   ],
   "importantTasks": [
     "Compute one Hardy–Weinberg distribution and list the five equilibrium conditions."
@@ -149,5 +141,10 @@
   ],
   "numericals": [
     "HW drill: given p = 0.6, compute p², 2pq, q² and state conditions for equilibrium."
+  ],
+  "formulas": [
+    "p + q = 1 (allele frequencies); p² + 2pq + q² = 1 (genotype frequencies)",
+    "p² = homozygous dominant, 2pq = heterozygote, q² = homozygous recessive",
+    "Five conditions for equilibrium: no mutation, no selection, random mating, infinite population, no migration"
   ]
 }

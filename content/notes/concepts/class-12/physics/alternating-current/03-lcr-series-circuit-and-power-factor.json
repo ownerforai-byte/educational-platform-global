@@ -26,7 +26,7 @@
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "Power factor is not the phase angle itself. It is the cosine.",
-    "cosφ = R/Z, not Z/R.",
+    "cos φ = R/Z, not Z/R: the power factor cannot exceed 1, so R (a leg) over Z (the hypotenuse) — Z/R would exceed 1 whenever reactance exists, which is the self-check.",
     "Resonance makes the power factor 1, not 0.",
     "A high power factor means less reactive current, not a larger resistance by itself."
   ],
@@ -42,8 +42,8 @@
   ],
   "universalFacts": [
     "answer pattern for \"LCR series circuit and power factor\": define → method → result. Structure earns the marks on 6–10 mark questions.",
-    "Average power = V_rms I_rms cosφ",
-    "cosφ = R/Z"
+    "Average power P = V_rms I_rms cos φ: the cos φ integrates out the reactive exchanges — over a full cycle the inductor and capacitor return what they borrowed, leaving only the resistor's share.",
+    "cos φ = R/Z: the impedance triangle's ratio — the same triangle that gives Z by Pythagoras gives the power factor by division; one diagram, both quantities."
   ],
   "examples": [
     "The average power in a series LCR circuit is V_rms I_rms cosφ, not the product of the rms voltage and current alone. The extra factor cosφ is the power factor.",
@@ -57,8 +57,8 @@
   ],
   "formulas": [
     "Governing equation for \"LCR series circuit and power factor\" — state with units, then use in one numerical.",
-    "Average power = V_rms I_rms cosφ",
-    "cosφ = R/Z"
+    "Average power: P = V_rms I_rms cos φ — 220 V, 4.4 A, cos φ = 0.6 gives 580 W; the cos φ subtracts the reactive shuttling from the apparent 968 W.",
+    "cos φ = R/Z: the power factor as a resistance fraction — at resonance R/Z = 1 (all real); for a pure capacitor R/Z = 0 (all reactive)."
   ],
   "numericals": [
     "Set up the defining equation for \"LCR series circuit and power factor\", substitute simple values, and compute the result with units.",
@@ -66,10 +66,10 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "Power factor is cosφ.",
-    "It equals R/Z.",
-    "It is 1 at resonance.",
-    "It is 0 for a pure L or C."
+    "Power factor is cos φ: the ratio R/Z — the fraction of the applied voltage doing real work.",
+    "It equals R/Z: R = 30, Z = 50 gives 0.6 — three-fifths of the current's effort is productive.",
+    "It is 1 at resonance: X_L = X_C leaves pure R, φ = 0 — V and I in step, maximum real power.",
+    "It is 0 for a pure L or C: no net energy transfer, all shuttling — the reactive limit."
   ],
   "summary": "Average power is V_rms I_rms times the power factor cosφ, and cosφ = R/Z. It is 1 at resonance and 0 in a pure reactor. A lagging power factor is inductive and is often corrected with capacitors.",
   "mcqs": [
@@ -124,22 +124,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "Power factor 1 means φ = 0.",
-    "Useful power is I^2 R."
+    "Power factor 1 means φ = 0: voltage and current perfectly in step — resonance, or a pure resistor; the condition for maximum power transfer in one number.",
+    "Useful power is I²R: only the resistive part heats — I²R = (V/Z)²R = VI·(R/Z) = VI cos φ; the three power formulas are one formula seen three ways."
   ],
   "specialNotes": [
     "Leading means capacitive. Lagging means inductive.",
     "Use rms values in the power formula."
   ],
   "importantNotes": [
-    "Do not drop cosφ.",
-    "R/Z cannot exceed 1."
+    "Do not drop cos φ: P = V_rms I_rms cos φ — the cos φ is the difference between apparent power (VI) and billed power; dropping it claims 968 W from a circuit that actually uses 580 W.",
+    "R/Z cannot exceed 1: the power factor is bounded by unity — a 'power factor of 1.2' means an arithmetic slip (usually R and Z swapped), since the hypotenuse never shrinks below a leg."
   ],
   "importantConcepts": [
-    "Power factor",
-    "Average power",
-    "Resonance at cosφ = 1",
-    "Lagging and leading"
+    "Power factor — cos φ = R/Z: the fraction of apparent power doing real work; industries pay penalties below ~0.9. Example: R = 30 Ω, Z = 50 Ω gives cos φ = 0.6 — 40 % of the current's effort is reactive shuttling that heats nothing.",
+    "Average power — P = V_rms I_rms cos φ: the meter-recorded power; dropping cos φ overstates the bill. Example: 220 V, 4.4 A, cos φ = 0.6 gives 580 W real against 968 W apparent — the difference sloshes between source and reactance each cycle.",
+    "Resonance at cos φ = 1 — X_L = X_C leaves pure R: V and I in step, maximum real power. Example: at resonance the 220 V supply delivers its full V²/R to the resistor; below or above, the phase angle steals part of it.",
+    "Lagging and leading — inductive circuits draw lagging current (φ > 0), capacitive leading (φ < 0): the sign of (X_L − X_C) decides. Example: motors (inductive) drag factory power factors down; capacitor banks are installed specifically to push cos φ back toward 1."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

@@ -17,7 +17,7 @@
     "❌ 'Electric field intensity is the force on a charge.' ✅ It is the *force per unit positive test charge* at a point: E = F/q₀.",
     "❌ 'Electric field lines represent the path of a particle.' ✅ They show the *direction* of the force on a positive charge; they don't necessarily represent the actual trajectory (except for stationary charges).",
     "❌ 'Electric field is zero inside a conductor.' ✅ It is zero *inside the material of a static conductor*, but not necessarily inside a cavity within it or in non-static conditions.",
-    "E is not the force. Force is qE.",
+    "E is not the force: E = F/q is the field's own property (N/C), independent of any test charge; the force a charge q feels is F = qE — a −2 μC charge in a 5 × 10⁶ N/C field feels 10 N OPPOSITE the field.",
     "A negative charge feels a force opposite the field.",
     "Field lines are not trajectories in every case.",
     "You cannot add field magnitudes that point different ways."
@@ -36,7 +36,8 @@
   "animation3D": "electrostatics",
   "motionGraphics": "electrostatics",
   "examples": [
-    "Example 5: Application in daily life involving Electric Field Intensity"
+    "Example: field 3 cm from a 2 μC charge: E = 9×10⁹ × 2×10⁻⁶/(0.03)² = 2×10⁷ N/C — pointing away from the charge.",
+    "Example: electron in a 5000 V/m field: a = eE/m = (1.6×10⁻¹⁹ × 5000)/(9.1×10⁻³¹) ≈ 8.8×10¹⁴ m/s² — enormous, field-reversed (negative charge)."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Electric Field Intensity with suitable example.",
@@ -55,15 +56,12 @@
     "A point charge Q produces E = k Q / r^2. The direction is outward if Q is positive and inward if Q is negative."
   ],
   "importantNotes": [
-    "Coulomb's law with ε₀; E = F/q.",
-    "Dipole: torque pE sinθ."
+    "Field intensity: E = F/q = kq_source/r² — 1 μC at 3 cm gives E = 10⁷ N/C; the field is the Coulomb force wearing a per-charge costume, and the dipole adds torque τ = pE sin θ on top.",
+    "Dipole in a field: τ = pE sin θ with U = −pE cos θ — torque turns the dipole, potential energy is lowest when aligned; the two formulas together explain why polar molecules rotate and then settle."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Electric Field Intensity formula",
-    "Trick 2: Elimination technique for Electric Field Intensity MCQs",
-    "Trick 3: Dimensional analysis shortcut for Electric Field Intensity",
-    "Trick 4: Memory aid for Electric Field Intensity formulas",
-    "Trick 5: Time-saving approach for Electric Field Intensity problems"
+    "Direction discipline: E points away from + and toward −; forces on NEGATIVE charges reverse — electrons accelerate opposite to E.",
+    "Dipole axial/equatorial ratio: axial field is TWICE the equatorial at equal distance — a memorised ratio for MCQs."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Electric Field Intensity",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Electric Field Intensity",
-    "Concept 2: Key theorem or principle in Electric Field Intensity",
-    "Concept 3: Important application area of Electric Field Intensity",
-    "Concept 4: Fundamental relationship in Electric Field Intensity",
-    "Concept 5: Connection between Electric Field Intensity and other topics"
+    "Field lines never cross (two directions at one point is impossible), start on + and end on −, and their density maps the field strength.",
+    "Dipole field falls as 1/r³ (faster than a point charge's 1/r²) because the two opposite charges nearly cancel at distance."
   ],
   "importantTasks": [
     "Compute one dipole field by superposition."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: Two charges +4 μC and −4 μC are 10 cm apart (a dipole). Find E on the axis at 20 cm from the centre.",
     "Problem: Find E at a point due to two perpendicular charges by superposition."
+  ],
+  "formulas": [
+    "E = F/q₀ (test charge) — vector, units N/C or V/m",
+    "Point charge: E = kq/r², radially outward for +q; dipole on axis: E = 2kp/r³, equatorial: E = kp/r³ (opposite to dipole moment)",
+    "Uniform field between plates: E = V/d; force on charge: F = qE; torque on dipole: τ = pE sin θ"
   ]
 }

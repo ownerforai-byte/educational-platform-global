@@ -22,11 +22,8 @@
     "Review common mistakes related to Lateral Shift"
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Lateral Shift formula",
-    "Trick 2: Elimination technique for Lateral Shift MCQs",
-    "Trick 3: Dimensional analysis shortcut for Lateral Shift",
-    "Trick 4: Memory aid for Lateral Shift formulas",
-    "Trick 5: Time-saving approach for Lateral Shift problems"
+    "d = t sin(i − r)/cos r — identify t (slab thickness), then the two angles; the formula is the whole answer.",
+    "Maximum shift approaches t as i → 90° (grazing) — the limiting behaviour question."
   ],
   "practiceQuestions": [
     "Q2. Solve problems related to Lateral Shift.",
@@ -134,8 +131,8 @@
     "Optical fibres use continuous TIR at grazing incidence — explain the core-and-cladding design."
   ],
   "importantNotes": [
-    "Snell's law; n = c/v.",
-    "TIR: i > C where sin C = 1/n."
+    "Lateral shift through a slab: d = t sin(i − r)/cos r — a 5 cm glass slab (n = 1.5) at 45° shifts the emerging ray ~1.6 cm sideways without changing its direction; Snell's law (n = c/v) set the internal angle r that the shift formula consumes.",
+    "Slabs never show TIR from air side, but internal rays CAN: inside the slab, rays beyond C = 41.8° (sin C = 1/n) reflect off the faces — the geometry that makes light pipes work."
   ],
   "numericals": [
     "Problem: Light passes from water (n = 1.33) to glass (n = 1.5) at 40° incidence — find the refraction angle.",

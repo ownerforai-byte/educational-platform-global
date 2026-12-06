@@ -44,7 +44,7 @@
   ],
   "universalFacts": [
     "Capacitance C = Q/V; parallel-plate C = ε₀A/d (larger with dielectric: C = ε₀εᵣA/d).",
-    "Energy stored U = ½CV² = Q²/2C.",
+    "U = ½CV² = Q²/2C applies instant-by-instant in AC: the energy sloshes between capacitor and source at 2f — the same formula, now time-dependent; rms values give the average only after the cos φ bookkeeping.",
     "Series: 1/C = Σ1/C (same Q); Parallel: C = ΣC (same V)."
   ],
   "examples": [
@@ -58,18 +58,17 @@
     "Why is the average power zero in a pure inductor?"
   ],
   "formulas": [
-    "C = Q/V",
-    "C = ε₀A/d",
-    "U = ½CV²"
+    "Capacitor's DC definition still holds: C = Q/V — but in AC the charge reverses every half-cycle, so the 'resistance' becomes reactance X_C = 1/ωC, frequency-dependent.",
+    "Geometry unchanged: C = ε₀A/d sets the capacitance; the AC behaviour (X_C = 1/2πfC) then follows — a 100 μF cap at 50 Hz looks like 31.8 Ω.",
+    "Instantaneous energy: U = ½CV² pulsates at twice the supply frequency — zero at voltage zero, peak at voltage peak; the capacitor breathes energy in and out twice per cycle."
   ],
   "numericals": [
     "A 50 Hz supply of 10 V rms is connected to a 0.20 H pure inductor. Find X_L. Take π = 3.14."
   ],
   "keyPoints": [
-    "Resistor: current and voltage in phase.",
-    "Inductor: current lags by 90°.",
-    "Capacitor: current leads by 90°.",
-    "Use rms with rms."
+    "Inductor: current lags by 90° — the coil's back-emf opposes current change, so the current arrives late; draw V first, I a quarter-cycle behind.",
+    "Capacitor: current leads by 90° — the capacitor charges first, current flows before the voltage builds; V first, I a quarter-cycle AHEAD.",
+    "Use rms with rms: P = V_rms I_rms cos φ — mixing rms with peak inflates power by √2 twice, a factor of 2; every AC meter reads rms."
   ],
   "summary": "A resistor takes an in-phase current and dissipates I_rms squared R. An inductor has reactance 2πfL and makes the voltage lead. A capacitor has reactance 1/(2πfC) and makes the current lead. Pure L and C exchange energy with the source and take no average power.",
   "mcqs": [
@@ -125,21 +124,21 @@
   ],
   "examShortTricks": [
     "ELI: voltage leads current in L. ICE: current leads voltage in C.",
-    "Pure L or C: average power zero."
+    "Pure L or C: average power zero — the element returns every joule it borrows within the cycle (reactive power); only R dissipates, which is why the electricity board charges for cos φ < 1."
   ],
   "specialNotes": [
     "Take π = 3.14 when a decimal reactance is required.",
     "A lamp in series with a coil is dimmer on AC than the resistance alone would suggest."
   ],
   "importantNotes": [
-    "Name the element before the phase.",
+    "Name the element before the phase: resistor (in phase), inductor (I lags), capacitor (I leads) — the phase answer is meaningless until the element is named; '90°' alone earns nothing.",
     "Keep peak and rms in separate lines of the working."
   ],
   "importantConcepts": [
-    "Resistive AC",
-    "Inductive reactance",
-    "Capacitive reactance",
-    "rms values"
+    "Resistive AC — V and I in phase: I = V/R instantaneously, power P = I²R always positive, average power V_rms I_rms. Example: a 220 V rms heater through 48.4 Ω draws 4.55 A rms and dissipates 1,000 W — the resistor is AC's honest citizen.",
+    "Inductive reactance — X_L = ωL = 2πfL: the inductor opposes CURRENT change, so current LAGS voltage by 90°; X_L grows with frequency (a choke blocks highs). Example: 0.1 H at 50 Hz gives X_L = 31.4 Ω; at 5 kHz it is 3,142 Ω — the frequency-selective behaviour radios exploit.",
+    "Capacitive reactance — X_C = 1/ωC: the capacitor opposes VOLTAGE change, so current LEADS voltage by 90°; X_C shrinks with frequency (a bypass passes highs). Example: 100 μF at 50 Hz gives X_C = 31.8 Ω; at 5 kHz, 0.318 Ω — X_L and X_C run opposite ways with f.",
+    "RMS values — I_rms = I₀/√2 ≈ 0.707 I₀: the DC-equivalent that delivers the same heating. Example: '220 V mains' is rms; the peak is 311 V — insulation is specified against the PEAK, bills against the RMS."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

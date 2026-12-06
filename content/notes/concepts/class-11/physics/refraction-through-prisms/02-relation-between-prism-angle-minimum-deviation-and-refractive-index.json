@@ -49,7 +49,8 @@
   "animation3D": "refraction-through-prisms",
   "motionGraphics": "refraction-through-prisms",
   "examples": [
-    "Example 5: Application in daily life involving Prism formula — relation between A, δ_min and n"
+    "Example: A = 60°, δ_m = 40°: n = sin 50°/sin 30° = 0.766/0.5 ≈ 1.53 — the classic measurement of glass refractive index.",
+    "Example: thin prism A = 5°, n = 1.5 → δ = 0.5 × 5° = 2.5° — deviation independent of incidence angle for thin prisms."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Prism formula — relation between A, δ_min and n with suitable example.",
@@ -63,22 +64,16 @@
     "Optical fibres use continuous TIR at grazing incidence — explain the core-and-cladding design."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Prism formula — relation between A, δ_min and n",
-    "Statement 2: Theorem related to Prism formula — relation between A, δ_min and n",
-    "Statement 3: Condition for Prism formula — relation between A, δ_min and n to be valid",
-    "Statement 4: Principle governing Prism formula — relation between A, δ_min and n",
-    "Statement 5: Corollary or consequence of Prism formula — relation between A, δ_min and n"
+    "At minimum deviation the ray passes symmetrically through the prism, and the refractive index follows from the prism formula.",
+    "For a thin prism the angle of deviation is independent of the angle of incidence and equals (n − 1)A."
   ],
   "importantNotes": [
-    "Snell's law; n = c/v.",
-    "TIR: i > C where sin C = 1/n."
+    "Prism relations ride on Snell's law (n = c/v): at minimum deviation r₁ = r₂ = A/2 and i = (A + δ_m)/2, so μ = sin((A + δ_m)/2)/sin(A/2) — one measured angle pins the index.",
+    "Prisms and TIR: if the incidence angle is too shallow, the second face exceeds C (sin C = 1/n) and the ray reflects internally instead of exiting — the reason some prism entrances show no emergent beam at all."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Prism formula — relation between A, δ_min and n formula",
-    "Trick 2: Elimination technique for Prism formula — relation between A, δ_min and n MCQs",
-    "Trick 3: Dimensional analysis shortcut for Prism formula — relation between A, δ_min and n",
-    "Trick 4: Memory aid for Prism formula — relation between A, δ_min and n formulas",
-    "Trick 5: Time-saving approach for Prism formula — relation between A, δ_min and n problems"
+    "At δ_m substitute r = A/2 directly into Snell — the symmetric condition halves the algebra.",
+    "Thin-prism deviation δ = (n − 1)A is independent of i — a one-line answer worth memorising."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Prism formula — relation between A, δ_min and n",
@@ -121,11 +116,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Prism formula — relation between A, δ_min and n",
-    "Concept 2: Key theorem or principle in Prism formula — relation between A, δ_min and n",
-    "Concept 3: Important application area of Prism formula — relation between A, δ_min and n",
-    "Concept 4: Fundamental relationship in Prism formula — relation between A, δ_min and n",
-    "Concept 5: Connection between Prism formula — relation between A, δ_min and n and other topics"
+    "Minimum deviation is symmetric: the ray inside the prism runs parallel to the base, and i = e — the experimental condition that makes n measurable.",
+    "Dispersion follows because n varies with λ: violet bends more (higher n) → violet deviated most, red least, giving the spectrum."
   ],
   "importantTasks": [
     "Compute one refraction angle and one critical angle."
@@ -180,5 +172,10 @@
   "numericals": [
     "Problem: Light passes from water (n = 1.33) to glass (n = 1.5) at 40° incidence — find the refraction angle.",
     "Problem: Find the critical angle for glass–air (n = 1.5)."
+  ],
+  "formulas": [
+    "Prism formula: n = sin((A + δ_m)/2)/sin(A/2)",
+    "At minimum deviation: i = e, r₁ = r₂ = A/2, ray parallel to the base",
+    "Deviation: δ = i + e − A; small-angle prism: δ = (n − 1)A"
   ]
 }

@@ -25,7 +25,7 @@
   "confusion": [
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
-    "A wavefront is not a ray.",
+    "A wavefront is not a ray: the wavefront is a surface of equal phase (spheres, planes); the ray is the perpendicular direction arrow — the wavefront tells WHERE the wave is, the ray tells WHERE IT GOES.",
     "The envelope is the new wavefront, not one wavelet.",
     "The backward wave is not drawn at this level.",
     "Refraction tilts the wavefront because the speed changes."
@@ -66,10 +66,8 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "Rays are perpendicular to wavefronts.",
-    "A point source gives spheres.",
-    "A distant source gives planes.",
-    "The new wavefront is the envelope of the wavelets."
+    "A point source gives spheres: wavefronts are spheres expanding at v — the locus of equal phase.",
+    "A distant source gives planes: at large distance the sphere's curvature flattens — sunlight arrives as plane wavefronts, which is why aperture problems simplify."
   ],
   "summary": "A wavefront is a surface of equal phase, and rays stand perpendicular to it. Huygens' principle rebuilds the next wavefront as the forward envelope of wavelets from every point. Reflection and refraction are that envelope in a new direction or a new speed.",
   "mcqs": [
@@ -124,22 +122,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "Ray perpendicular to wavefront.",
+    "Ray perpendicular to wavefront: the ray marks the direction of energy transport, always normal to the constant-phase surface — drawing the normal converts every wavefront problem into a geometry problem.",
     "Forward envelope only, in this course."
   ],
   "specialNotes": [
     "Plane wavefronts mean parallel rays.",
-    "Wavelet radius = speed × time."
+    "Wavelet radius = speed × time: each point on a wavefront launches a secondary wavelet of radius vt in time t — the ENVELOPE of all wavelets is the new wavefront; in a new medium the wavelet radius uses v/n, which derives Snell's law geometrically."
   ],
   "importantNotes": [
     "Draw the envelope, not a single wavelet, as the answer.",
     "The speed belongs to the medium the wavelet is in."
   ],
   "importantConcepts": [
-    "Wavefront",
-    "Ray",
-    "Secondary wavelet",
-    "Envelope"
+    "Wavefront — the locus of points at equal phase: spheres from a point source, planes from a distant one. Example: a pebble's ripples are circular wavefronts on water; sunlight's are planes by the time they arrive.",
+    "Ray — the perpendicular to the wavefront marking energy's direction: rays and wavefronts are two views of one wave. Example: drawing the normal from each wavefront converts Huygens problems into geometry problems.",
+    "Secondary wavelet — Huygens' construction: every point on a wavefront launches a spherical wavelet of radius vt in time t. Example: the construction needs no source at the wavefront itself — each point IS a source, which is how diffraction through slits arises.",
+    "Envelope — the new wavefront is the tangent envelope of all secondary wavelets: forward only (no back-wave, with the obliquity correction). Example: in a new medium the wavelets use v/n, and the tilted envelope yields sin i/sin r = n₂/n₁ — Snell's law from pure construction."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

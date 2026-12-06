@@ -19,7 +19,7 @@
     "Solve at least 5 problems on immune system from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Build the four-axis comparison."
+    "Build the four-axis comparison of immunity: origin (inborn vs acquired), specificity (non-specific vs antigen-specific), memory (absent vs present) and speed (immediate vs days) — place one example on each axis."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -29,7 +29,8 @@
   "animation3D": "human-health-diseases",
   "motionGraphics": "human-health-diseases",
   "examples": [
-    "Example 5: Application in daily life involving Immune System"
+    "Example: primary vs secondary response — first exposure: slow IgM then IgG; second exposure: rapid, massive IgG (memory B cells) — the basis of vaccination.",
+    "Example: MHC presentation: infected cells display peptide on MHC-I for CD8 killers; APCs use MHC-II for CD4 helpers — two presentation routes, two cell armies."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Immune System with suitable example.",
@@ -43,22 +44,16 @@
     "Humoral (B-cell → antibody → extracellular pathogens) vs cell-mediated (intracellular) — match arm to pathogen type."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Immune System",
-    "Statement 2: Theorem related to Immune System",
-    "Statement 3: Condition for Immune System to be valid",
-    "Statement 4: Principle governing Immune System",
-    "Statement 5: Corollary or consequence of Immune System"
+    "The immune system combines nonspecific innate barriers with specific acquired responses mediated by lymphocytes and antibodies.",
+    "Memory lymphocytes formed during a primary response provide accelerated and stronger protection on re-exposure."
   ],
   "importantNotes": [
     "Immunity tiers: innate (fast, nonspecific) and adaptive (specific, memory).",
-    "APCs connect the tiers."
+    "APCs (dendritic cells, macrophages) connect the tiers: they engulf antigen and present it on MHC II to helper T cells, converting innate ingestion into adaptive specificity."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Immune System formula",
-    "Trick 2: Elimination technique for Immune System MCQs",
-    "Trick 3: Dimensional analysis shortcut for Immune System",
-    "Trick 4: Memory aid for Immune System formulas",
-    "Trick 5: Time-saving approach for Immune System problems"
+    "Antibody-class matching: IgG crosses placenta; IgA in secretions (milk); IgE in allergy; IgM first-response (pentamer) — four anchors.",
+    "B vs T in one line: B makes antibodies (humoral, extracellular pathogens); T kills infected cells (cell-mediated, intracellular)."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Immune System",
@@ -101,11 +96,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Immune System",
-    "Concept 2: Key theorem or principle in Immune System",
-    "Concept 3: Important application area of Immune System",
-    "Concept 4: Fundamental relationship in Immune System",
-    "Concept 5: Connection between Immune System and other topics"
+    "Clonal selection: antigen picks the pre-existing lymphocyte with the matching receptor; that clone expands — 'selection', not 'instruction', explains immunity's specificity.",
+    "Active (own antibodies, long-lasting) vs passive (borrowed, e.g. maternal IgG through placenta, antiserum — immediate but temporary) immunity."
   ],
   "importantTasks": [
     "Build the four-axis innate-vs-adaptive comparison table."
@@ -149,5 +141,10 @@
   ],
   "numericals": [
     "Cell-drill: assign eight immune cells to innate or adaptive arms."
+  ],
+  "formulas": [
+    "Innate (nonspecific: skin, mucus, phagocytes, complement) vs acquired (specific, memory)",
+    "Humoral: B cells → plasma cells → antibodies (IgG, IgA, IgM, IgE, IgD); Cell-mediated: T cells (helper CD4, killer CD8)",
+    "Antibody structure: Y-shaped, 2 heavy + 2 light chains, antigen-binding sites at tips"
   ]
 }

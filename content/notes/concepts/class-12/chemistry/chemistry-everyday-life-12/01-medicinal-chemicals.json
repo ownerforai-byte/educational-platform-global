@@ -28,7 +28,8 @@
   "animation3D": "chemistry-everyday-life-12",
   "motionGraphics": "chemistry-everyday-life-12",
   "examples": [
-    "Example 5: Application in daily life involving Medicinal Chemicals"
+    "Example: aspirin (acetylsalicylic acid) inhibits prostaglandin synthesis — less pain and fever, but also stomach-lining thinning as the side effect.",
+    "Example: competitive inhibitor example — sulfa drugs mimic para-aminobenzoic acid (PABA) and starve bacteria of folic acid; humans get folate from diet, so we are unaffected."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Medicinal Chemicals with suitable example.",
@@ -43,22 +44,16 @@
     "Narrow-spectrum vs broad-spectrum antibiotics; overuse breeds resistance — the public-health remark examiners reward."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Medicinal Chemicals",
-    "Statement 2: Theorem related to Medicinal Chemicals",
-    "Statement 3: Condition for Medicinal Chemicals to be valid",
-    "Statement 4: Principle governing Medicinal Chemicals",
-    "Statement 5: Corollary or consequence of Medicinal Chemicals"
+    "Drugs act by binding to specific biological target molecules — receptors or enzymes — and their effect depends on how strongly and where they bind.",
+    "Antacid bases neutralise excess stomach hydrochloric acid, while H₂-receptor antagonists reduce acid secretion itself."
   ],
   "importantNotes": [
     "Drug answers: class + example + receptor/mechanism one-liner — the triangle scores every time.",
     "Antiseptic (living tissue) vs disinfectant (surfaces) vs antibiotic (inside the body, microbial target)."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Medicinal Chemicals formula",
-    "Trick 2: Elimination technique for Medicinal Chemicals MCQs",
-    "Trick 3: Dimensional analysis shortcut for Medicinal Chemicals",
-    "Trick 4: Memory aid for Medicinal Chemicals formulas",
-    "Trick 5: Time-saving approach for Medicinal Chemicals problems"
+    "Antiseptic vs disinfectant: same chemicals, different concentration/target — 'applied to living tissue' is the antiseptic keyword.",
+    "Broad vs narrow spectrum: chloramphenicol kills many species (broad); penicillin mainly gram-positive (narrower) — match example to term."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Medicinal Chemicals",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Medicinal Chemicals",
-    "Concept 2: Key theorem or principle in Medicinal Chemicals",
-    "Concept 3: Important application area of Medicinal Chemicals",
-    "Concept 4: Fundamental relationship in Medicinal Chemicals",
-    "Concept 5: Connection between Medicinal Chemicals and other topics"
+    "Drug–target fit: drugs bind receptors by ionic, hydrogen and van der Waals forces — the 'lock and key' idea explains why small structural changes (thiomorpholinyl substitution in sulfonamide classes) switch activity.",
+    "Chemicals in medicine are classified by ACTION (antacid, antibiotic, analgesic, antiseptic vs antibiotic distinction: antiseptics act on living tissue, disinfectants on objects)."
   ],
   "importantTasks": [
     "Tabulate six drug classes with example, target and one side effect.",
@@ -202,5 +194,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Drug action targets: receptors (agonist mimics, antagonist blocks), enzymes (competitive inhibitors occupy the active site), nucleic acids",
+    "Antacid chemistry: NaHCO₃/Mg(OH)₂ neutralise excess HCl; ranitidine blocks histamine H₂ receptors instead",
+    "Antibiotic classes: chloramphenicol (broad-spectrum, typhoid), tetracycline (protein synthesis inhibitor), penicillin (cell-wall synthesis blocker)"
   ]
 }

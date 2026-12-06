@@ -24,7 +24,7 @@
     "Solve at least 5 problems on tools: restriction enzymes, vectors from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "List plasmid features."
+    "List the plasmid features that make a good vector and say why each matters: origin of replication (self-copying), selectable marker (survival selection), multiple cloning site (cutting options), high copy number (yield), small size (transformation efficiency)."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -34,7 +34,8 @@
   "animation3D": "biotech-principles",
   "motionGraphics": "biotech-principles",
   "examples": [
-    "Example 5: Application in daily life involving Tools: Restriction Enzymes, Vectors"
+    "Example: pBR322 carries amp^R and tet^R; inserting at the tet^R site kills tetracycline resistance — survivors on ampicillin but not tetracycline plates carry inserts.",
+    "Example: EcoRI's sticky ends AATT anneal with any other EcoRI-cut DNA, and DNA ligase seals the phosphodiester backbone — the join is the recombinant molecule."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Tools: Restriction Enzymes, Vectors with suitable example.",
@@ -48,22 +49,16 @@
     "Competence induction (CaCl2 + heat shock) is the standard transformation method — describe it."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Tools: Restriction Enzymes, Vectors",
-    "Statement 2: Theorem related to Tools: Restriction Enzymes, Vectors",
-    "Statement 3: Condition for Tools: Restriction Enzymes, Vectors to be valid",
-    "Statement 4: Principle governing Tools: Restriction Enzymes, Vectors",
-    "Statement 5: Corollary or consequence of Tools: Restriction Enzymes, Vectors"
+    "Restriction endonucleases recognise specific palindromic sequences and cut the phosphodiester backbone, often leaving complementary sticky ends.",
+    "Recombinant DNA molecules are selected by markers whose function is disrupted by insertion of foreign DNA."
   ],
   "importantNotes": [
     "Tools: restriction enzymes, vectors (plasmid/Ti/phage), competent hosts.",
     "Vector essentials: ori, selectable marker, cloning site."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Tools: Restriction Enzymes, Vectors formula",
-    "Trick 2: Elimination technique for Tools: Restriction Enzymes, Vectors MCQs",
-    "Trick 3: Dimensional analysis shortcut for Tools: Restriction Enzymes, Vectors",
-    "Trick 4: Memory aid for Tools: Restriction Enzymes, Vectors formulas",
-    "Trick 5: Time-saving approach for Tools: Restriction Enzymes, Vectors problems"
+    "Name the enzyme by its source: EcoRI = E. coli, strain R, first enzyme — the naming convention is itself a question.",
+    "Blue-white screening: intact lacZ → blue colonies (no insert); disrupted lacZ → white colonies (recombinant) — pick the WHITE ones."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Tools: Restriction Enzymes, Vectors",
@@ -106,11 +101,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Tools: Restriction Enzymes, Vectors",
-    "Concept 2: Key theorem or principle in Tools: Restriction Enzymes, Vectors",
-    "Concept 3: Important application area of Tools: Restriction Enzymes, Vectors",
-    "Concept 4: Fundamental relationship in Tools: Restriction Enzymes, Vectors",
-    "Concept 5: Connection between Tools: Restriction Enzymes, Vectors and other topics"
+    "Restriction enzymes are bacterial immune weapons: they cut INVADING phage DNA at specific palindromes while methylase-protected host DNA survives — 'molecular scissors' with sequence specificity.",
+    "A cloning vector must replicate autonomously (ori), be selectable (marker), and accept inserts at defined sites — three requirements, three functions."
   ],
   "importantTasks": [
     "List the five essential plasmid-vector features with functions."
@@ -154,5 +146,10 @@
   ],
   "numericals": [
     "Vector-drill: list five required plasmid features with functions."
+  ],
+  "formulas": [
+    "Restriction enzymes cut palindromic sites: EcoRI recognises GAATTC and leaves sticky ends (5'-AATT); BamHI recognises GGATCC",
+    "Vector essentials: origin of replication (ori), selectable marker (amp^R), cloning site (MCS); plasmid size 1–10 kb vs insert ≤ ~10 kb",
+    "Transformation efficiency: recombinant selection by insertional inactivation (blue-white screening on X-gal)"
   ]
 }

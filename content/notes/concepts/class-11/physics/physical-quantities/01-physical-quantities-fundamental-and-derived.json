@@ -23,14 +23,11 @@
   ],
   "formulas": [
     "Derived unit = combination of base units",
-    "Speed unit = m/s"
+    "Derived units from base ones: speed = distance/time = m/s; force = mass × acceleration = kg·m/s² = 1 N; energy = force × distance = kg·m²/s² = 1 J — each derived unit is its defining equation read out loud."
   ],
   "keyPoints": [
-    "Connection of Physical Quantities — Fundamental & Derived to other topics",
-    "A physical quantity has a number and a unit.",
-    "Seven SI base quantities.",
-    "Derived quantities are products or quotients of base ones.",
-    "A unit must travel with the number."
+    "Seven SI base quantities with units: length (metre), mass (kilogram), time (second), current (ampere), temperature (kelvin), amount (mole), luminous intensity (candela) — everything else is built from these.",
+    "Derived quantities inherit base units: speed = m/s, force = kg·m/s² (the newton), energy = kg·m²/s² (the joule) — write the unit in the final line of every numerical answer."
   ],
   "summary": "Physical Quantities — Fundamental & Derived covers essential principles and applications.",
   "specialNotes": [
@@ -44,7 +41,7 @@
   ],
   "importantNotes": [
     "Physical Quantities — Fundamental & Derived is based on fundamental principles.",
-    "Write the unit in the final line.",
+    "Write the unit in the final line: 'v = 12 m/s' earns full credit, bare 'v = 12' does not — the unit is part of the answer, and dimensional slips show up there first.",
     "A prefix sits on the unit, not on the dimension."
   ],
   "examShortTricks": [
@@ -99,11 +96,10 @@
     }
   ],
   "importantConcepts": [
-    "Definition and significance of Physical Quantities — Fundamental & Derived.",
-    "Base quantity",
-    "Derived quantity",
-    "SI unit",
-    "Prefix"
+    "Base quantity — one of the seven independently defined pillars of SI: length (m), mass (kg), time (s), current (A), temperature (K), amount of substance (mol), luminous intensity (cd). Example: the metre is defined by fixing c = 299,792,458 m/s and the second via caesium transitions — two base units already locked to constants of nature.",
+    "Derived quantity — built from base quantities by definition equations: speed (m/s), force (kg·m/s² = N), energy (kg·m²/s² = J), pressure (N/m² = Pa). Example: density = mass/volume gives kg/m³ — water's 1,000 kg/m³ is a derived quantity carrying no hidden constants.",
+    "SI unit — the agreed unit of each quantity, base or derived: N, J, W, Pa, Hz — all traceable to the seven bases. Example: 1 W = 1 J/s = 1 kg·m²/s³; every SI unit unfolds into base units, which is the machinery behind dimensional checking.",
+    "Prefix — decimal multipliers on units: milli (10⁻³), centi (10⁻²), kilo (10³), mega (10⁶), giga (10⁹), nano (10⁻⁹), pico (10⁻¹²). Example: 470 nF capacitors and 2.4 GHz processors sit eleven orders apart on the same prefix ladder — fluency in prefixes is half of practical units work."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",
@@ -122,7 +118,7 @@
   ],
   "universalFacts": [
     "Derived unit = combination of base units",
-    "Speed unit = m/s"
+    "Speed's unit is m/s: distance (m) over time (s) — read the defining equation aloud and the unit writes itself; the same recipe gives N = kg·m/s² and J = N·m."
   ],
   "animation3D": "physics",
   "motionGraphics": "physics",

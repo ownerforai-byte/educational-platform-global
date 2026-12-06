@@ -34,7 +34,8 @@
   "animation3D": "differentiation",
   "motionGraphics": "differentiation",
   "examples": [
-    "Example 5: Application in daily life involving Logarithmic Differentiation"
+    "Example: y = x^x → ln y = x ln x → y′/y = ln x + 1 → y′ = x^x (1 + ln x) — the classic x^x result.",
+    "Example: y = ((x+1)²(x+2)³)/(x+3)⁴ → ln y = 2ln(x+1) + 3ln(x+2) − 4ln(x+3); differentiate term-by-term and multiply by y."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Logarithmic Differentiation with suitable example.",
@@ -49,22 +50,16 @@
     "Only take ln of POSITIVE quantities — note domain assumptions in the working."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Logarithmic Differentiation",
-    "Statement 2: Theorem related to Logarithmic Differentiation",
-    "Statement 3: Condition for Logarithmic Differentiation to be valid",
-    "Statement 4: Principle governing Logarithmic Differentiation",
-    "Statement 5: Corollary or consequence of Logarithmic Differentiation"
+    "Logarithmic differentiation computes derivatives of functions of the form u(x)^v(x) by differentiating the natural logarithm of both sides.",
+    "Taking logarithms converts products and quotients into sums and differences and powers into coefficients, simplifying differentiation."
   ],
   "importantNotes": [
     "u^v forms: ln first — y′ = y·d/dx(ln y) is the whole method.",
     "Log laws turn products/quotients/powers into sums/differences/coefficients before differentiating."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Logarithmic Differentiation formula",
-    "Trick 2: Elimination technique for Logarithmic Differentiation MCQs",
-    "Trick 3: Dimensional analysis shortcut for Logarithmic Differentiation",
-    "Trick 4: Memory aid for Logarithmic Differentiation formulas",
-    "Trick 5: Time-saving approach for Logarithmic Differentiation problems"
+    "Trigger words for the method: variable base AND variable exponent (x^sin x, x^x) → logarithmic differentiation immediately.",
+    "For long products, log first even when not required — the algebra shrinks by an order of magnitude."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Logarithmic Differentiation",
@@ -118,11 +113,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Logarithmic Differentiation",
-    "Concept 2: Key theorem or principle in Logarithmic Differentiation",
-    "Concept 3: Important application area of Logarithmic Differentiation",
-    "Concept 4: Fundamental relationship in Logarithmic Differentiation",
-    "Concept 5: Connection between Logarithmic Differentiation and other topics"
+    "Log differentiation turns products into sums and powers into coefficients — it is the only clean route for variable-base, variable-power functions.",
+    "Always finish by multiplying back by y itself — forgetting the final y′ = y × (...) step halves the answer."
   ],
   "importantTasks": [
     "Differentiate three u^v forms and one many-factor product by logs.",
@@ -207,5 +199,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Method: take ln of both sides → ln y = f(x)·ln g(x) → differentiate → y′/y = f′·ln g + f·g′/g → y′ = y × (that)",
+    "For y = u^v (both functions of x): y′ = u^v [v′ ln u + v·u′/u]",
+    "Also useful for messy products/quotients: ln y = Σ ln factors turns products into sums"
   ]
 }

@@ -50,13 +50,9 @@
     "Addition/subtraction: least precise decimal place; percentage uncertainty≈100Δx/x."
   ],
   "keyPoints": [
-    "Leading zeros only locate the decimal point; they are not significant.",
-    "Round at the end of multistep calculations.",
-    "Use decimal-place rules for sums and significant-figure rules for products.",
-    "In multiplication, the result keeps the smaller number of significant figures",
-    "Absolute errors add for a sum",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "Absolute errors add for a sum: (2.31 ± 0.01) + (1.20 ± 0.03) = (3.51 ± 0.04) s — errors never cancel by addition, they accumulate.",
+    "Convert units before substituting: match units first, then apply s.f. rules to the final number — 72 km/h and 20 m/s carry the same physics but different digit counts.",
+    "Quote the unit with the result: 18 s, not 18 — significant figures without a unit are a maths exercise, not physics."
   ],
   "summary": "Significant figures and uncertainty keep reported precision tied to measurements. Apply the operation-specific rule and avoid premature rounding.",
   "specialNotes": [
@@ -79,22 +75,16 @@
   ],
   "examNotes": [
     "How many significant figures are in 0.006070?",
-    "Round 8.764×2.1 correctly.",
+    "Round 8.764 × 2.1 once, at the end: product 18.4044, fewest s.f. is 2, answer 18 — show the unrounded product and the rounding step; both earn the method mark.",
     "Why do addition and multiplication use different rounding rules?"
   ],
   "importantConcepts": [
-    "Leading zeros only locate the decimal point; they are not significant.",
-    "Round at the end of multistep calculations.",
-    "Use decimal-place rules for sums and significant-figure rules for products.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Significant-figure counting — nonzero digits, trapped zeros and trailing zeros after a decimal point all count: 2.50 has 3 s.f., 0.025 has 2, 250 is ambiguous (write 2.5 × 10²). Example: 1.20 × 10³ m has 3 s.f. even though it is '1200 m'.",
+    "Rounding rules — round half up (or to even, stated once) at the FINAL step only: 8.764 × 2.1 = 18.4044 → 2 s.f. → 18. Example: rounding at each step (8.764→8.8, then 8.8×2.1 = 18.48→18) can shift the last digit — carry precision, round once.",
+    "Error bounds from s.f. — a value quoted as 2.5 implies 2.45–2.55, i.e. ±0.05; significant figures ARE an error statement. Example: 9.8 m/s² carries ±0.05, so computing with it caps the answer at 2 s.f."
   ],
   "importantTasks": [
-    "How many significant figures are in 0.006070?",
-    "Round 8.764×2.1 correctly.",
-    "Why do addition and multiplication use different rounding rules?"
+    "Round 8.764 × 2.1 correctly — 8.764 has 4 s.f., 2.1 has 2, so the product reports 2 s.f.: 18.4044 → 18; state the rule (fewest s.f. wins in multiplication) in the working."
   ],
   "duplicateType": 1,
   "mcs": [

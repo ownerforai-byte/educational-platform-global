@@ -452,20 +452,12 @@
     "The work-energy theorem (W_net = ΔK) works for ALL forces — it is more general than energy conservation.",
     "Gravity is conservative — work depends only on vertical displacement, not on the path.",
     "NEB work problems: always identify the force, the displacement, and the angle between them.",
-    "W = Fd cosθ; P = Fv.",
+    "Work–energy theorem: W_net = ΔKE — the net work of ALL forces equals the kinetic-energy change; a 10 N force over 5 m on a 2 kg body from rest gives ΔKE = 50 J → v = √50 ≈ 7.1 m/s, with no kinematics needed.",
     "Variable force → area under F–x graph."
   ],
   "examShortTricks": [
-    "Perpendicular shortcut: if force ⊥ displacement, W = 0 — no calculation needed.",
-    "Gravity shortcut: W_g = mgΔh — only the vertical displacement matters, not the path.",
-    "Spring shortcut: W = ½k(x_i² − x_f²) — just plug in initial and final extensions.",
-    "Work-energy shortcut: W_net = ΔK — find the change in kinetic energy directly.",
-    "Constant force shortcut: W = Fd cos θ — just multiply force, distance, and cosine of the angle.",
-    "Trick 1: Quick method to identify applicable Work-Energy Theorem formula",
-    "Trick 2: Elimination technique for Work-Energy Theorem MCQs",
-    "Trick 3: Dimensional analysis shortcut for Work-Energy Theorem",
-    "Trick 4: Memory aid for Work-Energy Theorem formulas",
-    "Trick 5: Time-saving approach for Work-Energy Theorem problems"
+    "Braking-distance problems: W_friction = −μmgd = 0 − ½mv² → d = v²/2μg — one-line derivation, doubled speed quadruples distance.",
+    "Power numericals: P = Fv at constant velocity (F balances resistance) — car engine problems reduce to this."
   ],
   "examNotes": [
     "Constant-force work (W = Fd cos θ) is the most common problem type.",
@@ -479,16 +471,8 @@
     "Review common mistakes related to Work-Energy Theorem"
   ],
   "importantConcepts": [
-    "Work is the dot product of force and displacement: W = Fd cos θ — a scalar quantity measured in joules.",
-    "The work-energy theorem: W_net = ΔK = ½mv² − ½mu² — connects forces to motion.",
-    "Gravity is a conservative force — work depends only on vertical displacement (mgΔh).",
-    "Friction is a non-conservative force — work depends on the path length and is always negative.",
-    "A spring stores elastic potential energy U = ½kx² — this energy is fully recoverable.",
-    "Concept 1: Core definition of Work-Energy Theorem",
-    "Concept 2: Key theorem or principle in Work-Energy Theorem",
-    "Concept 3: Important application area of Work-Energy Theorem",
-    "Concept 4: Fundamental relationship in Work-Energy Theorem",
-    "Concept 5: Connection between Work-Energy Theorem and other topics"
+    "Work-energy theorem: W_net = ΔKE — the net work of ALL forces (including friction) equals the change in kinetic energy; it holds path-independently for the total.",
+    "Power = F·v (instantaneous) — the dot product form explains why forces perpendicular to motion (magnetic, normal) deliver zero power."
   ],
   "importantTasks": [
     "Solve 5 constant-force work problems (W = Fd cos θ) for different angles.",

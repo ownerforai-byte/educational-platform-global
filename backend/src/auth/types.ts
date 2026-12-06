@@ -44,6 +44,8 @@ export interface ExtendedSessionUser extends SessionUser {
   creditsLimit: number;
   premiumStatus: boolean;
   premiumApprovedAt: string | null;
+  /** Owner-assigned badge ids (teacher / special / honorary) from profile_extras. */
+  assignedBadgeIds?: string[];
 }
 
 /** Response shape for login. */

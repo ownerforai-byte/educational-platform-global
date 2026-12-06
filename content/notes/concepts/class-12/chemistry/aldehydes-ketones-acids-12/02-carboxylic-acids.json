@@ -28,7 +28,8 @@
   "animation3D": "aldehydes-ketones-acids-12",
   "motionGraphics": "aldehydes-ketones-acids-12",
   "examples": [
-    "Example 5: Application in daily life involving Carboxylic Acids"
+    "Example: trichloroacetic acid (pKa 0.66) is ~10,000× stronger than acetic acid — three chlorines stabilise the anion by −I.",
+    "Example: HVZ on propanoic acid gives 2-bromopropanoic acid; formic acid (no α-H) does NOT undergo HVZ — the structural condition is examinable."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Carboxylic Acids with suitable example.",
@@ -43,22 +44,16 @@
     "Acid chlorides, anhydrides, esters, amides: the acid-derivative family reacts by nucleophilic acyl substitution — one framework, four derivatives."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Carboxylic Acids",
-    "Statement 2: Theorem related to Carboxylic Acids",
-    "Statement 3: Condition for Carboxylic Acids to be valid",
-    "Statement 4: Principle governing Carboxylic Acids",
-    "Statement 5: Corollary or consequence of Carboxylic Acids"
+    "Carboxylic acids are stronger acids than alcohols and phenols because the carboxylate anion delocalises the negative charge equally over two oxygen atoms.",
+    "Electron-withdrawing substituents on the carbon adjacent to the carboxyl group increase acidity by dispersing the negative charge of the carboxylate ion."
   ],
   "importantNotes": [
     "Acidity lives in the two-equivalent-resonance carboxylate; −I substituents strengthen, +I weaken.",
     "NaHCO₃ effervescence confirms –COOH; HVZ α-halogenates acids having α-H."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Carboxylic Acids formula",
-    "Trick 2: Elimination technique for Carboxylic Acids MCQs",
-    "Trick 3: Dimensional analysis shortcut for Carboxylic Acids",
-    "Trick 4: Memory aid for Carboxylic Acids formulas",
-    "Trick 5: Time-saving approach for Carboxylic Acids problems"
+    "Acidity comparisons: count −I groups on the α-carbon first, then resonance effects — a memorised pKa ladder (HCOOH 3.75, C₆H₅COOH 4.2, CH₃COOH 4.76) settles most questions.",
+    "Esterification mechanism: acid-catalysed, reversible; removing water (Dean-Stark) or using excess alcohol drives it forward — Le Chatelier in organic clothes."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Carboxylic Acids",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Carboxylic Acids",
-    "Concept 2: Key theorem or principle in Carboxylic Acids",
-    "Concept 3: Important application area of Carboxylic Acids",
-    "Concept 4: Fundamental relationship in Carboxylic Acids",
-    "Concept 5: Connection between Carboxylic Acids and other topics"
+    "Carboxylic acids are more acidic than phenols (pKa 10) because the carboxylate charge is shared equally between two oxygens; phenoxide spreads over carbons with less stabilisation.",
+    "Formic acid is unique: it is BOTH an acid and an aldehyde (H–CO–OH), so it reduces Tollens reagent — the only carboxylic acid that does."
   ],
   "importantTasks": [
     "Order five acids by strength with a one-line reason for each step.",
@@ -202,5 +194,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Acidity: HCOOH (3.75) > C₆H₅COOH (4.2) > CH₃COOH (4.76); Cl₃CCOOH (0.66) ≫ CH₃COOH — −I stabilises the carboxylate",
+    "Hell–Volhard–Zelinsky: RCH₂COOH + Br₂/P → RCHBrCOOH (α-halogenation only)",
+    "Esterification: RCOOH + R′OH ⇌(conc. H₂SO₄) RCOOR′ + H₂O (Fischer, reversible)",
+    "Decarboxylation: RCOONa + NaOH(CaO) → RH + Na₂CO₃ (soda lime)"
   ]
 }

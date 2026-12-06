@@ -65,7 +65,7 @@
     "Task for studying 02 balancing redox."
   ],
   "keyPoints": [
-    "Core point for 02 balancing redox."
+    "Balancing by ion-electron method: split into half-reactions, balance O with H₂O and H with H⁺, balance charge with electrons, then add so electrons cancel — in MnO₄⁻ + Fe²⁺, one MnO₄⁻ consumes exactly 5 Fe²⁺ (Mn +7 → +2 takes 5 electrons)."
   ],
   "mcs": [
     {
@@ -234,5 +234,13 @@
   "numericals": [
     "Problem: Balance MnO₄⁻ + Fe²⁺ → Mn²⁺ + Fe³⁺ in acidic medium.",
     "Problem: Balance Cr₂O₇²⁻ + SO₃²⁻ → Cr³⁺ + SO₄²⁻ by the ion-electron method."
+  ],
+  "importantConcepts": [
+    "Ion-electron method recipe: split into half-reactions → balance atoms (O with H₂O, H with H⁺) → balance charge with electrons → equalise electrons and add → convert to basic medium by adding OH⁻ to both sides if needed.",
+    "Worked example: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O and Fe²⁺ → Fe³⁺ + e⁻ combine to MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O."
+  ],
+  "examShortTricks": [
+    "Check balance by BOTH atoms and charge — a balanced-atom equation with unbalanced charge is the most common redox error.",
+    "In basic medium, add one OH⁻ per H⁺ to both sides, then merge H⁺ + OH⁻ → H₂O — mechanical, error-free."
   ]
 }

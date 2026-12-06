@@ -28,7 +28,8 @@
   "animation3D": "integration",
   "motionGraphics": "integration",
   "examples": [
-    "Example 5: Application in daily life involving Area Under Curve"
+    "Example: area under y = x² from 0 to 3 = [x³/3]₀³ = 9 square units.",
+    "Example: area of y² = 4x cut by x = 4: A = ∫₀⁴ 2√(4x) dx = 4∫₀⁴ √x dx = 4·(2/3)·8 = 64/3 square units."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Area Under Curve with suitable example.",
@@ -43,22 +44,16 @@
     "Parametric areas: A = ∫y(dx/dt)dt — connect to the parametric differentiation unit."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Area Under Curve",
-    "Statement 2: Theorem related to Area Under Curve",
-    "Statement 3: Condition for Area Under Curve to be valid",
-    "Statement 4: Principle governing Area Under Curve",
-    "Statement 5: Corollary or consequence of Area Under Curve"
+    "The area of the region bounded by a curve, the x-axis and two ordinates equals the definite integral of the function between the abscissae.",
+    "Where the curve lies below the axis the integral is negative, and the geometric area is its absolute value."
   ],
   "importantNotes": [
     "Area recipe: sketch → intersections → ∫(upper−lower) — never integrate before sketching.",
     "Circle/ellipse areas come from ∫√(a²−x²)dx — memorise the antiderivative."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Area Under Curve formula",
-    "Trick 2: Elimination technique for Area Under Curve MCQs",
-    "Trick 3: Dimensional analysis shortcut for Area Under Curve",
-    "Trick 4: Memory aid for Area Under Curve formulas",
-    "Trick 5: Time-saving approach for Area Under Curve problems"
+    "Find intersection points by solving the two equations — the x-values ARE your limits; never integrate beyond them.",
+    "For y² = 4ax-type parabolas integrate the ±√ branches (2√(ax) form) rather than solving for x."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Area Under Curve",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Area Under Curve",
-    "Concept 2: Key theorem or principle in Area Under Curve",
-    "Concept 3: Important application area of Area Under Curve",
-    "Concept 4: Fundamental relationship in Area Under Curve",
-    "Concept 5: Connection between Area Under Curve and other topics"
+    "Sketch FIRST: the intersection points define the limits, and which curve is upper decides the integrand — integration without a sketch is guesswork.",
+    "Area below the axis contributes negative integral values; physical area needs |·| or splitting the interval at the roots."
   ],
   "importantTasks": [
     "Compute three areas with sketches: axis-bounded, two-curve, closed loop.",
@@ -200,5 +192,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Area = ∫ₐᵇ (upper − lower) dx; below the x-axis take the modulus or integrate −f",
+    "Area w.r.t. y-axis: ∫ (right − left) dy (swap roles when the curve is x = g(y))",
+    "Parabola–line standard: area between y² = 4ax and x = a is (16√2 a²)/3... standard result: (8/3)a·√(4a·a)/... use integration of 2√(4ax)"
   ]
 }

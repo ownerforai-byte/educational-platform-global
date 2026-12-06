@@ -64,13 +64,16 @@ describe("Footer account column", () => {
     expect(further.textContent).toContain("Not Good");
   });
 
-  it("seals Plans & Pricing in the mobile essentials strip too", () => {
-    render(<Footer user={null} />);
+  it("keeps Plans & Pricing out of the mobile strip (owner request)", () => {
+    const { container } = render(<Footer user={null} />);
 
-    // The mobile strip is aria-hidden by design, so the plans text must never
-    // be a live link role — only blurred, sealed text plus the Not Good badge.
+    // The mobile essentials strip shows only the legal links and copyright;
+    // Plans stays in the desktop/tablet footer's sealed Further group.
+    const mobileStrip = container.querySelector(".md\\:hidden");
+    expect(mobileStrip).not.toBeNull();
+    expect(mobileStrip?.textContent).not.toContain("Plans & Pricing");
+    expect(mobileStrip?.textContent).not.toContain("Not Good");
     expect(screen.queryByRole("link", { name: /Plans & Pricing/i })).toBeNull();
-    expect(screen.getAllByText(/Not Good/i).length).toBeGreaterThanOrEqual(2);
   });
 
   it("adds 'What it has' under Platform as a live guest link (owner 2026-11-08)", () => {

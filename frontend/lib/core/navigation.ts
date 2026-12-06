@@ -79,6 +79,8 @@ import {
   Bell,
   MessageSquare,
   Landmark,
+  Stethoscope,
+  DraftingCompass,
 } from "lucide-react";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -335,6 +337,8 @@ const toolsItems: NavItem[] = [
   { href: "/ai/community", label: "Community",               icon: Users,      minLevel: "guest" },
   { href: "/exams/cee",    label: "CEE Medical Entrance",    icon: Target,     minLevel: "guest", hideFromSidebar: true },
   { href: "/exams/ioe",    label: "IOE Engineering Entrance", icon: Calculator, minLevel: "guest", hideFromSidebar: true },
+  { href: "/cee-entrance",  label: "CEE Entrance Landing",    icon: Stethoscope, minLevel: "guest", hideFromSidebar: true },
+  { href: "/ioe-entrance",  label: "IOE Entrance Landing",    icon: DraftingCompass, minLevel: "guest", hideFromSidebar: true },
   { href: "/ai/math",      label: "Veer Math Solver",        icon: Sigma,      minLevel: "plus", hideWhenLocked: true },
   { href: "/ai/deep-dive", label: "Deep Concept Studio",     icon: Lightbulb,  minLevel: "plus", hideWhenLocked: true },
   { href: "/ai/diagrams",  label: "Diagram Hub",             icon: Shapes,     minLevel: "plus", hideWhenLocked: true },

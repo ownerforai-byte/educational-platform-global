@@ -36,7 +36,8 @@
   "animation3D": "modern-physics-12",
   "motionGraphics": "modern-physics-12",
   "examples": [
-    "Example 5: Application in daily life involving de Broglie Waves"
+    "Example: electron through 100 V: λ = 12.27/√100 ≈ 1.23 Å — matches atomic spacings, which is exactly why electron microscopes resolve atoms.",
+    "Example: a cricket ball (0.15 kg at 30 m/s): λ = 6.63×10⁻³⁴/(0.15×30) ≈ 1.5×10⁻³⁴ m — unobservably small, hence no wave behaviour for cricket balls."
   ],
   "practiceQuestions": [
     "Q1. Define and explain de Broglie Waves with suitable example.",
@@ -59,11 +60,8 @@
     "Wave–particle duality spans light and matter."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable de Broglie Waves formula",
-    "Trick 2: Elimination technique for de Broglie Waves MCQs",
-    "Trick 3: Dimensional analysis shortcut for de Broglie Waves",
-    "Trick 4: Memory aid for de Broglie Waves formulas",
-    "Trick 5: Time-saving approach for de Broglie Waves problems"
+    "Electron-voltage shortcut λ = 12.27/√V Å — compute mentally for 100 V (1.23 Å), 400 V (0.61 Å), 1 V (12.3 Å).",
+    "Macroscopic-object questions: compute λ and note it is absurdly smaller than the object — that IS the full answer."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from de Broglie Waves",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of de Broglie Waves",
-    "Concept 2: Key theorem or principle in de Broglie Waves",
-    "Concept 3: Important application area of de Broglie Waves",
-    "Concept 4: Fundamental relationship in de Broglie Waves",
-    "Concept 5: Connection between de Broglie Waves and other topics"
+    "Wave-particle duality is scale-dependent: λ becomes observable only for tiny masses — the de Broglie wavelength is the bridge between the two pictures.",
+    "Electron microscopes beat light microscopes because 1 Å electron wavelengths are ~5000× shorter than visible light's 500 nm."
   ],
   "importantTasks": [
     "Compute two de Broglie wavelengths and comment on observability."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: Find the de Broglie wavelength of an electron accelerated through 100 V.",
     "Problem: Compare λ for an electron and a cricket ball at the same speed — comment on observability."
+  ],
+  "formulas": [
+    "de Broglie: λ = h/p = h/mv = 12.27/√V Å for electrons accelerated through V volts",
+    "Photon vs electron: photon λ = hc/E; electron λ = h/√(2meV)",
+    "Wave nature verified by Davisson–Germer electron diffraction from nickel crystals"
   ]
 }

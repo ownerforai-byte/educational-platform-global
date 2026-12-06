@@ -31,7 +31,8 @@
   "animation3D": "integration",
   "motionGraphics": "integration",
   "examples": [
-    "Example 5: Application in daily life involving Integration of Trigonometric Functions"
+    "Example: ∫sin²x dx uses sin²x = (1−cos2x)/2 → x/2 − sin2x/4 — always convert squares to double angles first.",
+    "Example: ∫sin 2x cos 3x dx → product-to-sum: ½∫(sin5x − sin x)dx = −cos5x/10 + cos x/2."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Integration of Trigonometric Functions with suitable example.",
@@ -46,22 +47,16 @@
     "The inverse-trig integral trio answers most 'special form' questions — write them on your rough sheet first."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Integration of Trigonometric Functions",
-    "Statement 2: Theorem related to Integration of Trigonometric Functions",
-    "Statement 3: Condition for Integration of Trigonometric Functions to be valid",
-    "Statement 4: Principle governing Integration of Trigonometric Functions",
-    "Statement 5: Corollary or consequence of Integration of Trigonometric Functions"
+    "Integrals of even powers of sine and cosine are reduced by the half-angle identities to integrals of cosines of multiple angles.",
+    "The substitution t = tan(x/2) expresses sin x and cos x rationally in t, converting trigonometric integrals into integrals of rational functions."
   ],
   "importantNotes": [
     "Even power → double-angle; odd power → peel one factor and substitute.",
     "Standard forms: ∫dx/(a²+x²) = (1/a)tan⁻¹(x/a); ∫dx/√(a²−x²) = sin⁻¹(x/a); ∫dx/(x²−a²) = (1/2a)ln|(x−a)/(x+a)|."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Integration of Trigonometric Functions formula",
-    "Trick 2: Elimination technique for Integration of Trigonometric Functions MCQs",
-    "Trick 3: Dimensional analysis shortcut for Integration of Trigonometric Functions",
-    "Trick 4: Memory aid for Integration of Trigonometric Functions formulas",
-    "Trick 5: Time-saving approach for Integration of Trigonometric Functions problems"
+    "See sin²/cos² → write the half-angle identity immediately; see sin·cos of different angles → product-to-sum — two reflexes handle 90% of questions.",
+    "∫dx/(a+b cos x) family: t = tan(x/2) turns it into a standard quadratic-denominator form."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Integration of Trigonometric Functions",
@@ -115,11 +110,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Integration of Trigonometric Functions",
-    "Concept 2: Key theorem or principle in Integration of Trigonometric Functions",
-    "Concept 3: Important application area of Integration of Trigonometric Functions",
-    "Concept 4: Fundamental relationship in Integration of Trigonometric Functions",
-    "Concept 5: Connection between Integration of Trigonometric Functions and other topics"
+    "Every trig integral reduces to one of: powers (double-angle), products (product-to-sum), or rational in sin/cos (t = tan x/2 universal substitution).",
+    "The t-substitution converts any rational trig integrand into a rational algebraic integral — the guaranteed last resort."
   ],
   "importantTasks": [
     "Integrate sin²x, cos³x, sin x cos x and 1/(4+x²).",
@@ -203,5 +195,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Power reduction: ∫sin²x dx = x/2 − sin2x/4 + C; ∫cos²x dx = x/2 + sin2x/4 + C",
+    "Product-to-sum: ∫sin mx cos nx dx = −cos(m+n)x/(2(m+n)) − cos(m−n)x/(2(m−n)) + C",
+    "∫dx/(a sin x + b cos x) → multiply top and bottom by (a cos x − b sin x) or use t = tan(x/2)",
+    "∫sec³x dx = ½sec x tan x + ½ln|sec x + tan x| + C"
   ]
 }

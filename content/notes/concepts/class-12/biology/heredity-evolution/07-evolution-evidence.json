@@ -19,7 +19,7 @@
     "Solve at least 5 problems on evidences of evolution from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Compute one HW distribution."
+    "Compute one Hardy–Weinberg distribution: if the homozygous recessive frequency q² = 0.04, then q = 0.2, p = 0.8, and carriers 2pq = 0.32 — state every step."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -29,7 +29,8 @@
   "animation3D": "heredity-evolution",
   "motionGraphics": "heredity-evolution",
   "examples": [
-    "Example 5: Application in daily life involving Evidences of Evolution"
+    "Example: bat wing and whale flipper share the same bone layout (humerus-radius-carpals) adapted to flight vs swimming — homology proves common descent.",
+    "Example: marsupial vs placental mice/tasmanian wolf — similar forms evolved independently on separated continents (convergent evolution via analogy)."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Evidences of Evolution with suitable example.",
@@ -43,22 +44,16 @@
     "Heterozygote advantage (sickle-cell) shows balancing selection — a favourite extension."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Evidences of Evolution",
-    "Statement 2: Theorem related to Evidences of Evolution",
-    "Statement 3: Condition for Evidences of Evolution to be valid",
-    "Statement 4: Principle governing Evidences of Evolution",
-    "Statement 5: Corollary or consequence of Evidences of Evolution"
+    "Homologous structures share a common anatomical plan modified for different functions, evidencing descent from a common ancestor.",
+    "Analogous structures perform similar functions but arise from different developmental origins, evidencing convergent evolution."
   ],
   "importantNotes": [
     "Evolution evidence: fossils, homology, biogeography, molecules.",
     "HW: p² + 2pq + q² = 1 under five conditions."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Evidences of Evolution formula",
-    "Trick 2: Elimination technique for Evidences of Evolution MCQs",
-    "Trick 3: Dimensional analysis shortcut for Evidences of Evolution",
-    "Trick 4: Memory aid for Evidences of Evolution formulas",
-    "Trick 5: Time-saving approach for Evidences of Evolution problems"
+    "Homology vs analogy in one test: same STRUCTURE = homologous (common ancestor); same FUNCTION = analogous (convergent) — structure/function, not appearance.",
+    "Connect each evidence type to a named example — palaeontology → Archaeopteryx; embryology → gill clefts; biogeography → Darwin's finches."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Evidences of Evolution",
@@ -101,11 +96,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Evidences of Evolution",
-    "Concept 2: Key theorem or principle in Evidences of Evolution",
-    "Concept 3: Important application area of Evidences of Evolution",
-    "Concept 4: Fundamental relationship in Evidences of Evolution",
-    "Concept 5: Connection between Evidences of Evolution and other topics"
+    "Palaeontology: fossil age by strata (older deeper) and radioisotope dating; missing links like Archaeopteryx (reptile scales + feathers) bridge groups.",
+    "Biogeography: Darwin's finches (13 species, one ancestor, different beaks) and Galapagos tortoises — isolation plus adaptation generate diversity."
   ],
   "importantTasks": [
     "Compute one Hardy–Weinberg distribution and list the five equilibrium conditions."
@@ -149,5 +141,10 @@
   ],
   "numericals": [
     "HW drill: given p = 0.6, compute p², 2pq, q² and state conditions for equilibrium."
+  ],
+  "formulas": [
+    "Homologous organs: same structure, different function (forelimbs of human, whale, bat, cat — pentadactyl plan)",
+    "Analogous organs: different structure, same function (wings of bat and insect; eyes of octopus and human) — convergent evolution",
+    "Embryological evidence: Haeckel's observation of gill-slits and tail in vertebrate embryos"
   ]
 }

@@ -22,14 +22,19 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.AlarmOn
 import androidx.compose.material.icons.filled.Campaign
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Policy
 import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material.icons.filled.Star
 import com.ravikisan.platform.compose.ui.icons.Award
@@ -45,11 +50,15 @@ import com.ravikisan.platform.compose.ui.icons.Target
 import com.ravikisan.platform.compose.ui.icons.Trash2
 import com.ravikisan.platform.compose.ui.icons.Type
 import com.ravikisan.platform.compose.ui.icons.Users
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -123,6 +132,14 @@ fun SettingsScreen(
     var notifyStreakAlerts by rememberSaveable { mutableStateOf(savedNotificationPrefs.streakAlerts) }
     var reduceMotion by rememberSaveable { mutableStateOf(false) }
     var rated by rememberSaveable { mutableStateOf(false) }
+    var qrOpen by rememberSaveable { mutableStateOf(false) }
+
+    if (qrOpen) {
+        ProfileQrDialog(
+            profileUrl = "https://harindrasah.com.np/profile",
+            onDismiss = { qrOpen = false },
+        )
+    }
 
     // Re-arm scheduled work on entry so a reinstall/restore keeps the reminders.
     LaunchedEffect(Unit) {
@@ -154,13 +171,24 @@ fun SettingsScreen(
             // ── Appearance ─────────────────────────────────────────────
             GroupCard(Icons.Filled.Palette, RnAccent.violet, "Appearance") {
                 SettingsRow(Icons.Filled.Sun, RnAccent.amber, "Theme") {
-                    ThemeSegmented(state.themeMode, viewModel::setThemeMode)
+                    DropdownValue(
+                        label = state.themeMode.name.lowercase().replaceFirstChar { it.uppercase() },
+                        options = listOf("System", "Light", "Dark"),
+                    ) { chosen ->
+                        viewModel.setThemeMode(ThemeMode.from(chosen))
+                    }
                 }
-                SettingsRow(Icons.Filled.Type, RnAccent.blue, "Text size", "Larger text across the app") {
-                    Switch(checked = largeText, onCheckedChange = { largeText = it })
+                SettingsRow(Icons.Filled.Type, RnAccent.blue, "Text Size") {
+                    DropdownValue(
+                        label = if (largeText) "Large" else "Default",
+                        options = listOf("Default", "Large"),
+                    ) { chosen -> largeText = chosen == "Large" }
                 }
-                SettingsRow(Icons.Filled.Languages, RnAccent.emerald, "Language", "UI, tutor and Ask AI answers") {
-                    LanguageSegmented(language) { language = it }
+                SettingsRow(Icons.Filled.Languages, RnAccent.emerald, "Language", "Language for AI tutor and Ask AI answers") {
+                    DropdownValue(
+                        label = if (language == "ne") "नेपाली" else "English",
+                        options = listOf("English", "नेपाली"),
+                    ) { chosen -> language = if (chosen == "नेपाली") "ne" else "en" }
                 }
             }
 
@@ -224,6 +252,23 @@ fun SettingsScreen(
 
             // ── Account ────────────────────────────────────────────────
             GroupCard(Icons.Filled.Person, RnAccent.sky, "Account") {
+                SettingsRow(Icons.Filled.Share, RnAccent.sky, "Linked Accounts", "Google") {
+                    Icon(
+                        Icons.Filled.ChevronRight,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                SettingsRow(Icons.Filled.QrCode2, RnAccent.sky, "My QR Code", "Share your profile with others") {
+                    Text(
+                        "Show",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.clickable { qrOpen = true },
+                    )
+                }
                 SettingsLink(Icons.Filled.Person, RnAccent.violet, "My profile", "Identity, progress and saved work") {
                     onNavigatePath("/profile")
                 }
@@ -261,9 +306,12 @@ fun SettingsScreen(
             }
 
             // ── Notifications & accessibility ──────────────────────────
-            GroupCard(Icons.Filled.Bell, RnAccent.rose, "Notifications & accessibility") {
+            GroupCard(Icons.Filled.Bell, RnAccent.rose, "Notifications") {
                 val notificationPrefs = remember { com.ravikisan.platform.compose.data.notifications.NotificationPrefs(context) }
-                SettingsRow(Icons.Filled.Bell, RnAccent.amber, "Daily study reminder", "One reminder a day at 7 PM") {
+                var reminderHour by rememberSaveable {
+                    mutableStateOf(notificationPrefs.dailyReminderHour)
+                }
+                SettingsRow(Icons.Filled.NotificationsActive, RnAccent.blue, "Enable Notifications") {
                     Switch(
                         checked = notifyDailyReminder,
                         onCheckedChange = {
@@ -272,6 +320,28 @@ fun SettingsScreen(
                             com.ravikisan.platform.compose.data.notifications.StudyReminderScheduler.apply(context)
                         },
                     )
+                }
+                SettingsRow(Icons.Filled.Bell, RnAccent.amber, "Study Reminders", "Daily reminder if you haven't studied") {
+                    Switch(
+                        checked = notifyDailyReminder,
+                        onCheckedChange = {
+                            notifyDailyReminder = it
+                            notificationPrefs.dailyReminder = it
+                            com.ravikisan.platform.compose.data.notifications.StudyReminderScheduler.apply(context)
+                        },
+                    )
+                }
+                SettingsRow(Icons.Filled.AlarmOn, RnAccent.amber, "Daily Reminder", "Remind me at ${formatHour(reminderHour)} if I haven't studied") {
+                    DropdownValue(
+                        label = formatHour(reminderHour),
+                        // Quiet hours 23:00–03:30: no slots inside the window.
+                        options = listOf("6:00 AM", "9:00 AM", "12:00 PM", "3:00 PM", "6:00 PM", "9:00 PM"),
+                    ) { chosen ->
+                        val hour = hourFromLabel(chosen)
+                        reminderHour = com.ravikisan.platform.compose.data.notifications.NotificationPrefs.Companion.effectiveHour(hour)
+                        notificationPrefs.dailyReminderHour = hour
+                        com.ravikisan.platform.compose.data.notifications.StudyReminderScheduler.apply(context)
+                    }
                 }
                 SettingsRow(
                     Icons.Filled.Bell,
@@ -288,7 +358,7 @@ fun SettingsScreen(
                         },
                     )
                 }
-                SettingsRow(Icons.Filled.Award, RnAccent.violet, "Streak & achievement alerts") {
+                SettingsRow(Icons.Filled.Award, RnAccent.violet, "Achievement Alerts") {
                     Switch(
                         checked = notifyStreakAlerts,
                         onCheckedChange = {
@@ -654,6 +724,155 @@ private fun LanguageSegmented(current: String, onSelect: (String) -> Unit) {
                     fontWeight = FontWeight.Medium,
                     color = if (active) MaterialTheme.colorScheme.surface
                     else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+/** "9:00 AM" for hour 9 (24 h input). */
+internal fun formatHour(hour: Int): String {
+    val h12 = when {
+        hour == 0 -> 12
+        hour in 1..12 -> hour
+        else -> hour - 12
+    }
+    return "$h12:00 ${if (hour < 12) "AM" else "PM"}"
+}
+
+/** Reverse of [formatHour] for the picker labels (defaults to 9 AM). */
+internal fun hourFromLabel(label: String): Int {
+    val h = label.substringBefore(':').trim().toIntOrNull() ?: return 9
+    val pm = label.contains("PM", ignoreCase = true)
+    return when {
+        pm && h != 12 -> h + 12
+        !pm && h == 12 -> 0
+        else -> h
+    }
+}
+
+/**
+ * QR matrix (29x29, version 3, error correction M, no quiet zone) of
+ * `https://harindrasah.com.np/profile`, generated once offline. Rendered as a
+ * constant so the app needs no QR dependency; regenerate if the URL changes.
+ */
+private val PROFILE_QR_ROWS = listOf(
+    "11111110110010011010001111111",
+    "10000010101110001001001000001",
+    "10111010110000011000101011101",
+    "10111010011000001111101011101",
+    "10111010111100111011001011101",
+    "10000010000110011000101000001",
+    "11111110101010101010101111111",
+    "00000000001001011010100000000",
+    "10011111110011001101010010111",
+    "01101001101111001111000110110",
+    "11100110111001011000101010100",
+    "10111100010011000111100101001",
+    "01000011010001011000101100001",
+    "00011100101101111000101111111",
+    "11010111110001011011001000101",
+    "10101000100010000010101010101",
+    "11010011000000100011100001000",
+    "11000100010001110011110010110",
+    "11101011010110010001011011001",
+    "11100000100010100001101011100",
+    "11111011010101101101111111110",
+    "00000000111000110000100011000",
+    "11111110101000110111101011000",
+    "10000010101110110111100010000",
+    "10111010101101111001111111011",
+    "10111010111100011000010000001",
+    "10111010000010110111010110111",
+    "10000010010101010011001011101",
+    "11111110111110000001100100000",
+)
+
+/** My QR Code sheet: the profile link as a scannable QR + the URL itself. */
+@Composable
+private fun ProfileQrDialog(profileUrl: String, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text("Done") }
+        },
+        title = { Text("My QR Code") },
+        text = {
+            Column(
+                Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(
+                    "Share your profile with others",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                androidx.compose.foundation.Canvas(
+                    Modifier
+                        .size(220.dp)
+                        .background(androidx.compose.ui.graphics.Color.White)
+                        .padding(12.dp),
+                ) {
+                    val n = PROFILE_QR_ROWS.size
+                    val cell = size.minDimension / n
+                    for (y in 0 until n) {
+                        val row = PROFILE_QR_ROWS[y]
+                        for (x in 0 until n) {
+                            if (row[x] == '1') {
+                                drawRect(
+                                    color = androidx.compose.ui.graphics.Color.Black,
+                                    topLeft = androidx.compose.ui.geometry.Offset(x * cell, y * cell),
+                                    size = androidx.compose.ui.geometry.Size(cell, cell),
+                                )
+                            }
+                        }
+                    }
+                }
+                Text(
+                    profileUrl,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        },
+    )
+}
+
+/** Screenshot row value: current label + a small dropdown chevron (Theme / Text Size / Language). */
+@Composable
+private fun DropdownValue(label: String, options: List<String>, onSelect: (String) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        Row(
+            Modifier
+                .clip(RoundedCornerShape(8.dp))
+                .clickable { open = true }
+                .padding(horizontal = 6.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                label,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Icon(
+                Icons.Filled.ExpandMore,
+                contentDescription = "Choose $label",
+                modifier = Modifier.size(16.dp),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            options.forEach { option ->
+                DropdownMenuItem(
+                    text = { Text(option, style = MaterialTheme.typography.labelMedium) },
+                    onClick = {
+                        open = false
+                        onSelect(option)
+                    },
                 )
             }
         }

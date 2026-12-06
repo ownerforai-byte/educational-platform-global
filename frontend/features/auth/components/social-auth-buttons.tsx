@@ -168,7 +168,7 @@ export function SocialAuthButtons({
       aria-label={`${actionText} with Google`}
       title={`${actionText} with Google`}
       aria-busy={socialLoading}
-      className="auth-social-button group h-[52px] w-full rounded-full border-border bg-background text-sm font-bold shadow-sm hover:bg-muted/50"
+      className="auth-social-button group h-[52px] w-full gap-2.5 rounded-full border-border bg-background text-sm font-bold shadow-sm hover:bg-muted/50"
       onClick={handleGoogleSignIn}
       disabled={disabled || socialLoading}
     >

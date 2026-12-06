@@ -17,6 +17,7 @@ import { assignedBadgeIdsSchema, PROFILE_EXTRAS_BADGE_KEY } from "../../badges/a
 import { compactProfileExtras } from "../../services/profile-storage.js";
 import { useFirebaseAuth } from "../../auth/auth-mode.js";
 import { firebaseDeleteUser, revokeFirebaseSessions } from "../../auth/firebase-admin-auth.js";
+import { sendConditionalNotification } from "../../notifications/notification.service.js";
 
 /**
  * Owner-only router — mounted at /api/owner.
@@ -31,6 +32,32 @@ import { firebaseDeleteUser, revokeFirebaseSessions } from "../../auth/firebase-
  * email itself cannot be re-tiered, revoked, or deleted.
  */
 const router = Router();
+
+/**
+ * Owner decisions reach the user's devices through FCM (and the in-app log):
+ * approval, rejection, re-tiering and spark adjustments all dispatch a
+ * notification for the affected account. Fire-and-forget — a push failure
+ * must never fail the owner's write.
+ */
+function notifyOwnerDecision(
+  userId: string,
+  kind: "account_approved" | "account_rejected" | "account_suspended" | "tier_changed" | "sparks_granted",
+  metadata?: Record<string, unknown>,
+): void {
+  // The approval/rejection rules condition on accessStatus, so pass it along.
+  const accessStatus = kind === "account_approved"
+    ? "ACTIVE"
+    : kind === "account_rejected"
+      ? "REJECTED"
+      : undefined;
+  void sendConditionalNotification(kind, { userId, metadata, accessStatus })
+    .catch((err: unknown) => {
+      console.warn(
+        "[owner] notification dispatch failed:",
+        err instanceof Error ? err.message : err,
+      );
+    });
+}
 
 // ── Gate ────────────────────────────────────────────────────────────────────
 
@@ -793,7 +820,7 @@ router.patch("/users/:id/storage-limit", requireAuth, async (req: Request, res: 
 });
 
 /** PATCH /api/owner/users/:id/credits — adjust credits (signed amount). */
-router.patch("/users/:id/credits", requireAuth, async (req: Request, res: Response) => {
+router.patch("/users/:id/credits", requireAuth, async (req: Request<{ id: string }>, res: Response) => {
   const owner = ownerGate(req, res);
   if (!owner) return;
 
@@ -837,6 +864,7 @@ router.patch("/users/:id/credits", requireAuth, async (req: Request, res: Respon
       reason: reason ?? `Owner adjustment by ${owner.user.email}`,
     });
 
+    notifyOwnerDecision(req.params.id, "sparks_granted", { amount, newCredits });
     res.json({ success: true, userId: req.params.id, newCredits });
   } catch (err: any) {
     console.error("[owner] credits error:", err?.message ?? err);
@@ -894,6 +922,18 @@ router.patch("/users/:id/status", requireAuth, async (req: Request<{ id: string 
         status === "ACTIVE" && role ? ` at ${role}` : ""
       } for ${req.params.id} by ${owner.user.email}`,
     );
+
+    // Push for the decision: approved (with the granted tier), rejected, or a
+    // plain access change. Fire-and-forget like the email below.
+    if (target.access_status !== status) {
+      if (status === "ACTIVE") {
+        notifyOwnerDecision(req.params.id, "account_approved", { tier: role ?? "member" });
+      } else if (status === "REJECTED") {
+        notifyOwnerDecision(req.params.id, "account_rejected");
+      } else {
+        notifyOwnerDecision(req.params.id, "account_suspended", { status });
+      }
+    }
 
     // Auto-approval email (owner policy 2026-09-28): the moment an account
     // becomes ACTIVE the user is told they can sign in. Fire-and-forget —
@@ -977,6 +1017,7 @@ router.patch("/users/:id/role", requireAuth, async (req: Request<{ id: string }>
       plan: grant.plan,
       premiumStatus: grant.premium_status,
     });
+    notifyOwnerDecision(req.params.id, "tier_changed", { tier: grant.role });
     res.json({
       success: true,
       userId: req.params.id,

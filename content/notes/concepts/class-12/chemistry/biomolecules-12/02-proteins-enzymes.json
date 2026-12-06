@@ -28,7 +28,8 @@
   "animation3D": "biomolecules-12",
   "motionGraphics": "biomolecules-12",
   "examples": [
-    "Example 5: Application in daily life involving Proteins and Enzymes"
+    "Example: boiling an egg denatures albumin — the 3D structure unfolds (H-bonds break) but the amino-acid sequence is intact; that is why denaturation is reversible in some proteins only.",
+    "Example: enzyme specificity — urease hydrolyses ONLY urea; the active site's shape and functional groups define the substrate fit (lock-and-key/induced-fit)."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Proteins and Enzymes with suitable example.",
@@ -43,22 +44,16 @@
     "Fibrous (keratin, collagen) vs globular (haemoglobin, enzymes) proteins tie structure class to function — one contrast line."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Proteins and Enzymes",
-    "Statement 2: Theorem related to Proteins and Enzymes",
-    "Statement 3: Condition for Proteins and Enzymes to be valid",
-    "Statement 4: Principle governing Proteins and Enzymes",
-    "Statement 5: Corollary or consequence of Proteins and Enzymes"
+    "Proteins are polymers of amino acids joined by peptide bonds, whose sequence (primary structure) determines all higher levels of folding.",
+    "Denaturation disrupts the secondary and tertiary structure of a protein by breaking hydrogen bonds and other non-covalent interactions, without cleaving the peptide backbone."
   ],
   "importantNotes": [
     "The peptide bond is a planar, resonance-stiffened amide — it fixes the backbone geometry.",
     "Denaturation unravels secondary/tertiary structure only; the primary sequence survives."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Proteins and Enzymes formula",
-    "Trick 2: Elimination technique for Proteins and Enzymes MCQs",
-    "Trick 3: Dimensional analysis shortcut for Proteins and Enzymes",
-    "Trick 4: Memory aid for Proteins and Enzymes formulas",
-    "Trick 5: Time-saving approach for Proteins and Enzymes problems"
+    "Denaturation questions: which structures break? 2°, 3°, 4° (non-covalent) — primary covalent sequence survives; quote this distinction.",
+    "Zwitterion questions: at the isoelectric point the protein does not migrate in an electric field — the definition is also the application."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Proteins and Enzymes",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Proteins and Enzymes",
-    "Concept 2: Key theorem or principle in Proteins and Enzymes",
-    "Concept 3: Important application area of Proteins and Enzymes",
-    "Concept 4: Fundamental relationship in Proteins and Enzymes",
-    "Concept 5: Connection between Proteins and Enzymes and other topics"
+    "Amino acids: 20 standard ones, all L-configured (except glycine — achiral); classified by side-chain polarity (non-polar, polar uncharged, acidic, basic) — the classification drives protein folding.",
+    "Enzyme kinetics intuition: enzymes lower Ea by stabilising the transition state; pH and temperature optima exist because bonding in the active site is itself pH- and heat-sensitive."
   ],
   "importantTasks": [
     "Draw the four structure levels schematically with the forces holding each.",
@@ -212,5 +204,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Peptide bond: –CO–NH– formed by condensation, planar and rigid (partial C–N double-bond character)",
+    "Structure ladder: primary (sequence) → secondary (α-helix 3.6 residues/turn; β-sheet) via H-bonds → tertiary (3D fold) → quaternary (subunit assembly)",
+    "Zwitterion: +H₃N–CHR–COO⁻ at isoelectric pH; denaturation breaks 2°/3° but NOT 1°"
   ]
 }

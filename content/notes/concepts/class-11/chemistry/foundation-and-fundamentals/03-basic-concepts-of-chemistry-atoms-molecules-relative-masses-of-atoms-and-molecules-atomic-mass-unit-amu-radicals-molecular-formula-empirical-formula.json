@@ -72,11 +72,11 @@
     "LONG (5 marks): A compound contains 40% C, 6.7% H, 53.3% O. If vapour density = 45, find molecular formula."
   ],
   "formulas": [
-    "n = m / M",
-    "n = V / 22.4 (g at STP)",
-    "n = N / Nₐ",
-    "M_r = Σ A_r",
-    "M_r = 2 × vapour density (H₂ = 2)",
+    "Mole from mass: n = m/M — e.g. 9 g of water (M = 18 g/mol) is 0.5 mol, containing 3 × 10²³ molecules.",
+    "Mole from gas volume: n = V/22.4 L at STP — e.g. 11.2 L of any ideal gas at STP is 0.5 mol, whatever the gas is (Avogadro's law at work).",
+    "Mole from particle count: n = N/Nₐ with Nₐ = 6.022 × 10²³ — 12.044 × 10²³ CO₂ molecules are exactly 2 mol.",
+    "Molecular mass = sum of atomic masses: H₂SO₄ = 2(1) + 32 + 4(16) = 98 u — the arithmetic behind every molarity calculation.",
+    "Vapour density relation: molecular mass = 2 × VD (relative to H₂) — a gas with VD 22 has M = 44, identifying it as CO₂ or C₃H₈ before any test.",
     "% yield = (actual / theoretical) × 100",
     "n = M_r / E_r (empirical → molecular)"
   ],
@@ -275,7 +275,7 @@
     "Radicals: cationic (NH₄⁺) and anionic (NO₃⁻, SO₄²⁻) — classify each."
   ],
   "importantNotes": [
-    "amu = 1/12 mass of C-12.",
+    "One amu (u) = 1/12 the mass of a C-12 atom = 1.66 × 10⁻²⁴ g — C-12 was chosen as the standard so atomic masses come out near whole numbers.",
     "Empirical formula × n = molecular formula."
   ],
   "importantTasks": [

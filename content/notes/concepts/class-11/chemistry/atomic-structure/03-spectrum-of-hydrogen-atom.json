@@ -74,8 +74,8 @@
   "formulas": [
     "1/λ = R(1/n_f² - 1/nᵢ²) where R = 1.097×10⁷ m⁻¹",
     "ν̃ = 1/λ = R(1/n_f² - 1/nᵢ²) cm⁻¹ (R = 109737 cm⁻¹)",
-    "E (eV) = 13.6(1/n_f² - 1/nᵢ²)",
-    "E (J) = hc/λ = hcR(1/n_f² - 1/nᵢ²)",
+    "Hydrogen line energy: ΔE = 13.6(1/n_f² − 1/nᵢ²) eV — e.g. the Balmer Hα line (3→2) emits 1.89 eV, λ ≈ 656 nm, the red line every emission-tube spectrum shows.",
+    "Rydberg form: 1/λ = R(1/n_f² − 1/nᵢ²) with R = 1.097 × 10⁷ m⁻¹ — the same transition expressed as a wavelength, which is what the spectrometer actually measures.",
     "For hydrogen-like ions: 1/λ = RZ²(1/n_f² - 1/nᵢ²)",
     "Series limit (nᵢ→∞): 1/λ = R/n_f²; λ_limit = n_f²/R",
     "Number of spectral lines from de-excitation n → 1: n(n-1)/2",
@@ -253,8 +253,8 @@
     "Balmer series is the only visible series — the common identifier question."
   ],
   "importantNotes": [
-    "Lyman: to n=1 (UV).",
-    "Balmer: to n=2 (visible)."
+    "Series names encode the final level: Lyman ends at n = 1 (all UV, seen by vacuum instruments), Balmer at n = 2 (visible — Hα 656 nm red, Hβ 486 nm blue-green), Paschen at n = 3 (infrared).",
+    "Balmer transitions land on n = 2 from n = 3, 4, 5… and are the only hydrogen series in the visible region — the reason classroom discharge tubes look pink-red."
   ],
   "importantTasks": [
     "Name the five spectral series with their lower levels and regions."

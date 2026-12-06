@@ -31,7 +31,8 @@
   "animation3D": "limits-and-continuity",
   "motionGraphics": "limits-and-continuity",
   "examples": [
-    "Example 5: Application in daily life involving Indeterminate Forms"
+    "Example: lim(x→0) (1+3x)^(1/x) = e³ by the 1^∞ rule (g·(f−1) = (1/x)(3x) = 3).",
+    "Example: lim(x→0) (x − sin x)/x³ = lim (1−cos x)/3x² = lim sin x/6x = 1/6 — two rounds of L'Hôpital."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Indeterminate Forms with suitable example.",
@@ -46,22 +47,16 @@
     "∞−∞ yields to algebra (common denominator or conjugate) more often than to L'Hôpital."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Indeterminate Forms",
-    "Statement 2: Theorem related to Indeterminate Forms",
-    "Statement 3: Condition for Indeterminate Forms to be valid",
-    "Statement 4: Principle governing Indeterminate Forms",
-    "Statement 5: Corollary or consequence of Indeterminate Forms"
+    "An indeterminate form signals that the limit depends on the relative rates at which numerator and denominator approach their bounds.",
+    "L'Hôpital's rule states that for indeterminate 0/0 or ∞/∞ forms, the limit of the quotient equals the limit of the quotient of derivatives."
   ],
   "importantNotes": [
     "Seven indeterminate forms: 0/0, ∞/∞, 0·∞, ∞−∞, 1^∞, 0⁰, ∞⁰.",
     "Powers → logs first; products → quotients; differences → common denominators."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Indeterminate Forms formula",
-    "Trick 2: Elimination technique for Indeterminate Forms MCQs",
-    "Trick 3: Dimensional analysis shortcut for Indeterminate Forms",
-    "Trick 4: Memory aid for Indeterminate Forms formulas",
-    "Trick 5: Time-saving approach for Indeterminate Forms problems"
+    "Verify the form BEFORE applying L'Hôpital — applying it to a determinate form (e.g. 2/3) gives a wrong answer and zero marks.",
+    "Iterate L'Hôpital only while the form persists; stop the moment the ratio becomes determinate."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Indeterminate Forms",
@@ -115,11 +110,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Indeterminate Forms",
-    "Concept 2: Key theorem or principle in Indeterminate Forms",
-    "Concept 3: Important application area of Indeterminate Forms",
-    "Concept 4: Fundamental relationship in Indeterminate Forms",
-    "Concept 5: Connection between Indeterminate Forms and other topics"
+    "Indeterminate ≠ undefined: 0/0 means the ratio's value is decided by rates of approach, not by arithmetic — that is why derivatives (rates) resolve it.",
+    "Convert 0·∞ to 0/0 by moving a factor to the denominator (x·ln x = ln x / (1/x)); convert 1^∞ via the exponential identity."
   ],
   "importantTasks": [
     "Evaluate one example of each indeterminate form.",
@@ -205,5 +197,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Seven indeterminate forms: 0/0, ∞/∞, 0·∞, ∞−∞, 0⁰, ∞⁰, 1^∞",
+    "L'Hôpital: for 0/0 or ∞/∞, lim f/g = lim f′/g′ (if the latter exists)",
+    "1^∞ handling: lim f^g = e^(lim g·(f−1)) when f → 1 and g → ∞"
   ]
 }

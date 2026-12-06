@@ -28,7 +28,8 @@
   "animation3D": "differentiation",
   "motionGraphics": "differentiation",
   "examples": [
-    "Example 5: Application in daily life involving Leibniz's Theorem"
+    "Example: nth derivative of x eˣ: expand C(n,0)xeˣ + C(n,1)·1·eˣ = eˣ(x + n) — only two terms survive because higher derivatives of x vanish.",
+    "Example: y = x² sin x: keep u = x² (three non-zero derivatives), v = sin x shifted phases — assemble with binomial weights."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Leibniz's Theorem with suitable example.",
@@ -43,22 +44,16 @@
     "Trig u-factors cycle with period 4 (sines/cosines) — reduce ⁿ mod 4 in the terms."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Leibniz's Theorem",
-    "Statement 2: Theorem related to Leibniz's Theorem",
-    "Statement 3: Condition for Leibniz's Theorem to be valid",
-    "Statement 4: Principle governing Leibniz's Theorem",
-    "Statement 5: Corollary or consequence of Leibniz's Theorem"
+    "Leibniz's theorem gives the nth derivative of a product as a binomial-weighted sum of cross derivatives of the two factors.",
+    "The theorem reduces to the ordinary product rule when n = 1 and is most efficient when one factor is a polynomial whose higher derivatives vanish."
   ],
   "importantNotes": [
     "(uv)ₙ = Σ ⁿCᵣ u_{n−r}vᵣ — binomial coefficients over shifted derivatives.",
     "u = exponential/trig (never dies), v = polynomial (dies fast) — the assignment rule."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Leibniz's Theorem formula",
-    "Trick 2: Elimination technique for Leibniz's Theorem MCQs",
-    "Trick 3: Dimensional analysis shortcut for Leibniz's Theorem",
-    "Trick 4: Memory aid for Leibniz's Theorem formulas",
-    "Trick 5: Time-saving approach for Leibniz's Theorem problems"
+    "Choose u = the POLYNOMIAL factor (its derivatives terminate) and v = the cyclic factor (eˣ, sin, cos) — the sum collapses to a few terms.",
+    "Write the first three terms of the expansion with binomial coefficients, verify with n = 1 (should reproduce the ordinary product rule), then pattern-extend."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Leibniz's Theorem",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Leibniz's Theorem",
-    "Concept 2: Key theorem or principle in Leibniz's Theorem",
-    "Concept 3: Important application area of Leibniz's Theorem",
-    "Concept 4: Fundamental relationship in Leibniz's Theorem",
-    "Concept 5: Connection between Leibniz's Theorem and other topics"
+    "Leibniz's theorem is the product rule lifted to nth derivatives — each term differentiates u some times and v the rest, weighted by binomial coefficients.",
+    "Termination trick: polynomials have finitely many non-zero derivatives, so pairing a polynomial with a cyclic function (eˣ, sin x) keeps the sum short."
   ],
   "importantTasks": [
     "Apply Leibniz to find the nth derivative of x²eˣ and xe^(2x).",
@@ -202,5 +194,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Leibniz: (uv)⁽ⁿ⁾ = Σ C(n,r) u⁽ⁿ⁻ʳ⁾ v⁽ʳ⁾ — the product rule generalised to n derivatives with binomial coefficients",
+    "Worked pattern for (x·eˣ)⁽ⁿ⁾: take u = x (dies after 2nd derivative), v = eˣ → result = eˣ(x + n)",
+    "For (x² eˣ)⁽ⁿ⁾: eˣ(x² + 2nx + n(n−1))"
   ]
 }

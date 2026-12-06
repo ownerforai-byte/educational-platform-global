@@ -46,17 +46,13 @@
     "What does k=0.95 imply for a chain reaction?"
   ],
   "formulas": [
-    "Q=(mi−mf)c²; 1 u c²≈931.5 MeV.",
+    "Q-value: Q = (m_initial − m_final)c² with 1 u·c² ≈ 931.5 MeV — a 0.215 u defect in U-235 fission gives ~200 MeV; the conversion constant is the topic's centrepiece.",
     "Chain factor k<1 subcritical, k=1 critical, k>1 supercritical."
   ],
   "keyPoints": [
-    "Energy comes from reduced total rest mass.",
-    "Fission splits heavy nuclei; fusion combines light nuclei.",
-    "Fusion must overcome or tunnel through Coulomb repulsion.",
-    "Fission splits a heavy nucleus",
-    "Fusion joins light nuclei. Both can release energy",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "Fission splits a heavy nucleus into two mid-weight fragments plus neutrons — mass converts to energy because the fragments bind tighter per nucleon.",
+    "Convert units before substituting: mass defects in u, energies in MeV via 1 u ↔ 931.5 MeV — mixing kg and joules here buries the answer in exponents.",
+    "Quote the unit with the result: 'Q ≈ 200 MeV per fission' — MeV per event, J per kilogram; state which accounting you are using."
   ],
   "summary": "Fission and fusion release energy when products are more tightly bound, with Q=(mi−mf)c². Fission can multiply neutrons; fusion needs extreme conditions.",
   "specialNotes": [
@@ -74,7 +70,7 @@
     "Fusion must overcome or tunnel through Coulomb repulsion."
   ],
   "examShortTricks": [
-    "Q=(mi−mf)c²; 1 u c²≈931.5 MeV.",
+    "Q = Δm·c² with 1 u → 931.5 MeV: count nucleons before and after, subtract masses, multiply by 931.5 — three lines from reaction to MeV, no kg or J needed.",
     "Chain factor k<1 subcritical, k=1 critical, k>1 supercritical."
   ],
   "examNotes": [
@@ -83,13 +79,10 @@
     "What does k=0.95 imply for a chain reaction?"
   ],
   "importantConcepts": [
-    "Energy comes from reduced total rest mass.",
-    "Fission splits heavy nuclei; fusion combines light nuclei.",
-    "Fusion must overcome or tunnel through Coulomb repulsion.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Fission — a heavy nucleus splits (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV): the fragments' binding energy per nucleon exceeds the parent's, and the difference is released. Example: 1 kg of U-235 fissioning releases ~8 × 10¹³ J — two million times the burning of 1 kg of coal.",
+    "Fusion — light nuclei merge (D + T → He-4 + n + 17.6 MeV): the curve of binding energy rises steeply at the light end. Example: the Sun converts 4 million tonnes of mass to energy every second by fusing hydrogen; a fusion gram outshines a fission kilogram per gram.",
+    "Chain reaction and criticality — each fission's 2-3 neutrons can trigger more: subcritical (dies out), critical (steady), supercritical (exponential). Example: reactors hold k = 1 with control rods absorbing the excess neutrons; bombs run k ≫ 1 — the same physics with a dial between them.",
+    "Energy accounting — Q = (m_initial − m_final)c² with 1 u c² = 931.5 MeV. Example: the U-235 fission's mass defect of ~0.215 u gives 0.215 × 931.5 ≈ 200 MeV per fission — the arithmetic every reactor design starts from."
   ],
   "importantTasks": [
     "Contrast fission and fusion by reactant mass and mechanism.",

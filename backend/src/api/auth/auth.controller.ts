@@ -304,13 +304,23 @@ async function buildExtendedUser(
 
   const { data: profile } = await getProfileById(
     userId,
-    "full_name, credits, credits_limit, premium_status, premium_approved_at",
+    "full_name, credits, credits_limit, premium_status, premium_approved_at, profile_extras",
   );
 
   const persistedName =
     typeof profile?.full_name === "string" && profile.full_name.trim()
       ? profile.full_name.trim()
       : null;
+
+  // Owner-assigned badges (teacher/special/honorary) live in profile_extras;
+  // the app renders its verified tick from this list.
+  const extras =
+    profile?.profile_extras && typeof profile.profile_extras === "object"
+      ? (profile.profile_extras as Record<string, unknown>)
+      : {};
+  const assignedBadgeIds = Array.isArray(extras.assignedBadgeIds)
+    ? (extras.assignedBadgeIds as unknown[]).filter((v): v is string => typeof v === "string")
+    : [];
 
   return {
     id: session.id,
@@ -326,6 +336,7 @@ async function buildExtendedUser(
     premiumApprovedAt: isOwner
       ? ((profile?.premium_approved_at as string | null) ?? new Date().toISOString())
       : ((profile?.premium_approved_at as string | null) ?? null),
+    assignedBadgeIds,
   };
 }
 

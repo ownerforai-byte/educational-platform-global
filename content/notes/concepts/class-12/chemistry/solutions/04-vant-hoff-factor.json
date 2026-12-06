@@ -28,7 +28,8 @@
   "animation3D": "solutions",
   "motionGraphics": "solutions",
   "examples": [
-    "Example 5: Application in daily life involving Van't Hoff Factor"
+    "Example: 0.1 m NaCl freezes at −0.372 °C instead of −0.186 → i = 0.372/0.186 = 2 → fully dissociated (α = 1).",
+    "Example: K₄[Fe(CN)₆] gives 5 particles (4K⁺ + [Fe(CN)₆]⁴⁻), so its ΔTf is 5× that of glucose at the same molality."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Van't Hoff Factor with suitable example.",
@@ -43,22 +44,16 @@
     "Benzoic acid in benzene (dimer via H-bond) is the standard association example; NaCl/KCl are the dissociation standards."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Van't Hoff Factor",
-    "Statement 2: Theorem related to Van't Hoff Factor",
-    "Statement 3: Condition for Van't Hoff Factor to be valid",
-    "Statement 4: Principle governing Van't Hoff Factor",
-    "Statement 5: Corollary or consequence of Van't Hoff Factor"
+    "The van't Hoff factor i is the ratio of the actual number of particles in solution to the number of formula units dissolved, correcting colligative properties for dissociation or association.",
+    "Electrolyte solutions show enhanced colligative effects because each formula unit yields more than one particle on dissociation."
   ],
   "importantNotes": [
     "i > 1 dissociation, i < 1 association (benzoic acid dimer in benzene), i = 1 non-electrolyte.",
     "Observed molar mass = true molar mass ÷ i; α = (i − 1)/(n − 1)."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Van't Hoff Factor formula",
-    "Trick 2: Elimination technique for Van't Hoff Factor MCQs",
-    "Trick 3: Dimensional analysis shortcut for Van't Hoff Factor",
-    "Trick 4: Memory aid for Van't Hoff Factor formulas",
-    "Trick 5: Time-saving approach for Van't Hoff Factor problems"
+    "Count particles per formula unit for instant i: Na₂SO₄ → 3, Al₂(SO₄)₃ → 5 — then multiply the colligative value.",
+    "Association trap: benzoic acid in benzene has i = 0.5, so observed molar mass ≈ 2 × 244 — 'double the normal mass' is the giveaway of dimerisation."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Van't Hoff Factor",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Van't Hoff Factor",
-    "Concept 2: Key theorem or principle in Van't Hoff Factor",
-    "Concept 3: Important application area of Van't Hoff Factor",
-    "Concept 4: Fundamental relationship in Van't Hoff Factor",
-    "Concept 5: Connection between Van't Hoff Factor and other topics"
+    "i > 1 means dissociation (electrolytes); i < 1 means association (acids in benzene dimerise via H-bonds); i = 1 means no change (non-electrolytes).",
+    "Abnormal molar mass: dissociation makes the observed molar mass LOWER than the formula mass; association makes it HIGHER — direction questions come straight from i."
   ],
   "importantTasks": [
     "Derive α = (i − 1)/(n − 1) and apply it to one KCl (n = 2) and one Na₂SO₄ (n = 3) measurement.",
@@ -213,5 +205,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "i = observed colligative value / calculated (no-dissociation) value = actual particles / formula units",
+    "ΔTb(observed) = i · Kb · m; π(observed) = i · cRT; ΔTf(observed) = i · Kf · m",
+    "i for NaCl → 2; CaCl₂ → 3; K₄[Fe(CN)₆] → 5; benzoic acid in benzene → 0.5 (dimerisation)",
+    "α (degree of dissociation) = (i − 1)/(n − 1) for a solute giving n particles"
   ]
 }

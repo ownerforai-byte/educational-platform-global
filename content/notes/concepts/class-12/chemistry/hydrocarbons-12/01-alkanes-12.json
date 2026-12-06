@@ -28,7 +28,8 @@
   "animation3D": "hydrocarbons-12",
   "motionGraphics": "hydrocarbons-12",
   "examples": [
-    "Example 5: Application in daily life involving Alkanes"
+    "Example: methane chlorination gives CH₃Cl : CH₂Cl₂ : CHCl₃ : CCl₄ in roughly 1 : 2 : 3 : 4 proportions under ordinary conditions — controlling the Cl₂/CH₄ ratio enriches the mono-product.",
+    "Example: Kolbe electrolysis of sodium acetate: anode 2CH₃COO⁻ − 2e⁻ → C₂H₆ + 2CO₂; cathode 2H₂O + 2e⁻ → H₂ + 2OH⁻."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Alkanes with suitable example.",
@@ -43,22 +44,16 @@
     "Alkanes are inert because C–C and C–H σ bonds are strong and non-polar — their reactions need UV, heat or catalysts."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Alkanes",
-    "Statement 2: Theorem related to Alkanes",
-    "Statement 3: Condition for Alkanes to be valid",
-    "Statement 4: Principle governing Alkanes",
-    "Statement 5: Corollary or consequence of Alkanes"
+    "Alkanes undergo substitution rather than addition because their strong, non-polar sigma bonds leave no site of high electron density for electrophiles.",
+    "The stability of the staggered conformation of ethane results from minimum repulsion between bonding electron pairs on adjacent carbons."
   ],
   "importantNotes": [
     "Staggered ethane is ~12.5 kJ/mol below eclipsed — free rotation with an energy barrier.",
     "Alkane halogenation needs UV: homolysis of X₂ starts the radical chain."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Alkanes formula",
-    "Trick 2: Elimination technique for Alkanes MCQs",
-    "Trick 3: Dimensional analysis shortcut for Alkanes",
-    "Trick 4: Memory aid for Alkanes formulas",
-    "Trick 5: Time-saving approach for Alkanes problems"
+    "Combustion numericals: count C and H to balance — C₃H₈ + 5O₂ → 3CO₂ + 4H₂O comes straight from (3n+1)/2 with n = 3.",
+    "For isomer counts of alkanes: C₄H₁₀ = 2, C₅H₁₂ = 3, C₆H₁₄ = 5 — memorise the ladder."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Alkanes",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Alkanes",
-    "Concept 2: Key theorem or principle in Alkanes",
-    "Concept 3: Important application area of Alkanes",
-    "Concept 4: Fundamental relationship in Alkanes",
-    "Concept 5: Connection between Alkanes and other topics"
+    "Conformational isomerism of ethane: staggered (12.5 kJ/mol lower) vs eclipsed forms separated by a small rotational barrier — Newman projections are the standard depiction.",
+    "Alkanes are inert because C–C and C–H σ bonds are strong and non-polar — 'paraffin' (little affinity); they react only by radical substitution, combustion and cracking."
   ],
   "importantTasks": [
     "Draw Newman projections of ethane through one full 360° rotation and mark energy maxima/minima.",
@@ -202,5 +194,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "General formula CₙH₂ₙ₊₂; combustion: CₙH₂ₙ₊₂ + (3n+1)/2 O₂ → nCO₂ + (n+1)H₂O",
+    "Wurtz: 2RX + 2Na →(dry ether) R–R + 2NaX; decarboxylation: CH₃COONa + NaOH(CaO) → CH₄ + Na₂CO₃",
+    "Free-radical halogenation: CH₄ + Cl₂ →(hv) CH₃Cl + HCl (chain: init/prop/termination)"
   ]
 }

@@ -52,10 +52,10 @@
     "Derivation result for Laws of Refraction"
   ],
   "keyPoints": [
-    "n1 sin i = n2 sin r",
-    "n = c / v",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "n₁ sin i = n₂ sin r: angles from the normal; into a denser medium the ray bends toward it — air (1.00) to water (1.33) at 45° gives r = 32°.",
+    "n = c/v: refractive index as the speed ratio — water's 1.33 means light travels 2.25 × 10⁸ m/s there; the faster the medium, the smaller n, the less the bend.",
+    "Convert units before substituting: angles in degrees into sin directly; n values are ratios, wavelength-dependent (blue bends more than red in the same glass).",
+    "Quote the unit with the result: 'r = 32°' for angles; 'n = 1.33' for indices — neither carries a unit, and pretending otherwise confuses the marker."
   ],
   "summary": "Laws of Refraction is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
@@ -67,15 +67,12 @@
     "A ray in air meets glass of index 1.50 at 45° to the normal. Find sin r. n1 sin i = n2 sin r, with n1 = 1. sin 45° = 0.707."
   ],
   "importantNotes": [
-    "Snell's law; n = c/v.",
-    "TIR: i > C where sin C = 1/n."
+    "Snell's law with n = c/v: the SAME quantity enters as a speed ratio and as a bending law — n_water = 1.33 means light at 2.25 × 10⁸ m/s and sin r = sin i/1.33.",
+    "TIR condition: i > C with sin C = 1/n (dense-to-rare only) — water-to-air C = 48.6°; an underwater lamp shining up at 50° from vertical reflects back into the pool entirely."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Laws of Refraction formula",
-    "Trick 2: Elimination technique for Laws of Refraction MCQs",
-    "Trick 3: Dimensional analysis shortcut for Laws of Refraction",
-    "Trick 4: Memory aid for Laws of Refraction formulas",
-    "Trick 5: Time-saving approach for Laws of Refraction problems"
+    "Slab lateral shift d = t sin(i − r)/cos r — substitute and compute; at i = 0 the shift is zero.",
+    "Multiple media chains: multiply refractive indices pairwise (n₁₃ = n₁₂ × n₂₃) — relative indices chain like ratios."
   ],
   "examNotes": [
     "TIR needs BOTH conditions stated — angle and direction of density change.",
@@ -118,11 +115,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Laws of Refraction",
-    "Concept 2: Key theorem or principle in Laws of Refraction",
-    "Concept 3: Important application area of Laws of Refraction",
-    "Concept 4: Fundamental relationship in Laws of Refraction",
-    "Concept 5: Connection between Laws of Refraction and other topics"
+    "Refractive index measures optical density via speed ratio n = c/v; it also equals real/apparent depth — two independent definitions, one number.",
+    "Lateral shift through a slab grows with thickness and incidence angle but vanishes at normal incidence — the slab displaces without deviating."
   ],
   "importantTasks": [
     "Compute one refraction angle and one critical angle."

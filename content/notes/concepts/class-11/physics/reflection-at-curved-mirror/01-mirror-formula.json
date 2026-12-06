@@ -50,13 +50,10 @@
     "Cartesian mirror equation: 1/f=1/v+1/u; magnification m=−v/u."
   ],
   "keyPoints": [
-    "Keep mirror signs consistent with the stated convention.",
-    "R is measured from pole to centre of curvature.",
-    "Aperture reduction suppresses marginal-ray aberration.",
-    "1/v + 1/u = 1/f",
-    "m = −v/u",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "1/v + 1/u = 1/f: the mirror equation — every concave/convex numerical reduces to this plus m = −v/u.",
+    "m = −v/u: negative means inverted (real), positive means upright (virtual) — the sign of m IS the orientation answer.",
+    "Convert units before substituting: u, v, f all in cm (or all in m); mixing them inside one fraction is the fastest route to a nonsense image distance.",
+    "Quote the unit with the result: 'v = 15 cm behind the mirror (virtual, upright, 2×)' — the image nature in words completes the numerical."
   ],
   "summary": "Curved-mirror image formation follows reflection geometry. The paraxial focus lies halfway to the centre of curvature, and signed equations agree with ray constructions.",
   "specialNotes": [
@@ -80,21 +77,15 @@
   "examNotes": [
     "A concave mirror has R=40 cm. Find signed f in the stated convention.",
     "Describe two principal rays for a concave-mirror construction.",
-    "Why are paraxial rays assumed?"
+    "Why are paraxial rays assumed? The derivation uses sin θ ≈ θ for small angles; wide-angle rays from a spherical mirror focus progressively nearer the mirror (spherical aberration), so a single focal length — and a single formula — exists only for paraxial rays."
   ],
   "importantConcepts": [
-    "Keep mirror signs consistent with the stated convention.",
-    "R is measured from pole to centre of curvature.",
-    "Aperture reduction suppresses marginal-ray aberration.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Mirror formula derivation sketch — from similar triangles in the ray diagram (paraxial rays, small angles), 1/f = 1/v + 1/u emerges with f = R/2 built in. Example: u = 30 cm, f = 10 cm gives 1/v = 1/10 − 1/30 = 2/30 → v = 15 cm, between f and 2f, inverted and reduced — the formula's numbers match the diagram every time.",
+    "Magnification and image nature — m = −v/u: negative m means inverted real image, positive m upright virtual. Example: the u = 30 case gives m = −15/30 = −0.5: half-size, inverted, real; move the object inside f and m turns positive — virtual, upright, magnified, the shaving-mirror regime.",
+    "Sign convention discipline — distances measured from the pole, real-is-positive for mirrors; stating the convention once prevents every downstream sign error. Example: the same numbers under the Cartesian convention (real-is-negative) give the same PHYSICS with different signed algebra — the convention is a tool, not the truth."
   ],
   "importantTasks": [
-    "A concave mirror has R=40 cm. Find signed f in the stated convention.",
-    "Describe two principal rays for a concave-mirror construction.",
-    "Why are paraxial rays assumed?"
+    "Answer why paraxial rays are assumed in the mirror formula derivation: the small-angle approximation (sin θ ≈ tan θ ≈ θ) collapses the spherical geometry to f = R/2 and a single focal point; without it, wide-angle rays focus at different distances (spherical aberration) and no single v exists."
   ],
   "duplicateType": 2,
   "tabGroup": "mirror-formula",

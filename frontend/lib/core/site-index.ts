@@ -1012,10 +1012,12 @@ export function buildSiteIndex(): SiteIndexGroup[] {
         links: [
           { label: "NEB Board Exam", href: "/exams/neb" },
           { label: "CEE Medical Entrance", href: "/exams/cee" },
+          { label: "CEE Entrance Landing", href: "/cee-entrance" },
           { label: "CEE Biology Hub", href: "/exams/cee/biology" },
           { label: "CEE Chemistry Hub", href: "/exams/cee/chemistry" },
           { label: "CEE Physics Hub", href: "/exams/cee/physics" },
           { label: "IOE Engineering Entrance", href: "/exams/ioe" },
+          { label: "IOE Entrance Landing", href: "/ioe-entrance" },
           { label: "IOE Mathematics Hub", href: "/exams/ioe/mathematics" },
           { label: "IOE Physics Hub", href: "/exams/ioe/physics" },
           { label: "IOE English Hub", href: "/exams/ioe/english" },

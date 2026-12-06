@@ -19,7 +19,7 @@
     "Solve at least 5 problems on bioremediation and biogas from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Order digestion stages."
+    "Order the biogas digestion stages: hydrolysis → acidogenesis → acetogenesis → methanogenesis (Methanobacterium) — each stage's products feed the next, and a pH drop below 6.5 stalls the final step."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -29,7 +29,8 @@
   "animation3D": "microbes-welfare",
   "motionGraphics": "microbes-welfare",
   "examples": [
-    "Example 5: Application in daily life involving Bioremediation and Biogas"
+    "Example: methanogens (Methanobacterium) in anaerobic sludge convert acetate/CO₂ + H₂ to CH₄ — cow-dung plants feed families and fertiliser slurry comes out the other end.",
+    "Example: sewage treatment: primary (physical settling) → secondary (aerobic flocs, activated sludge) → anaerobic sludge digestion makes the plant self-powered in biogas."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Bioremediation and Biogas with suitable example.",
@@ -43,22 +44,16 @@
     "Nepal's biogas programme (household plants) is a national success — the local citation."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Bioremediation and Biogas",
-    "Statement 2: Theorem related to Bioremediation and Biogas",
-    "Statement 3: Condition for Bioremediation and Biogas to be valid",
-    "Statement 4: Principle governing Bioremediation and Biogas",
-    "Statement 5: Corollary or consequence of Bioremediation and Biogas"
+    "Biogas is produced by anaerobic methanogenic bacteria from organic wastes, yielding a methane-rich fuel and nutrient-rich slurry.",
+    "Bioremediation uses microbes to degrade pollutants such as hydrocarbons and sewage organics into harmless products."
   ],
   "importantNotes": [
     "Bioremediation: microbial pollutant degradation.",
     "Biogas: four-stage anaerobic digestion by methanogens."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Bioremediation and Biogas formula",
-    "Trick 2: Elimination technique for Bioremediation and Biogas MCQs",
-    "Trick 3: Dimensional analysis shortcut for Bioremediation and Biogas",
-    "Trick 4: Memory aid for Bioremediation and Biogas formulas",
-    "Trick 5: Time-saving approach for Bioremediation and Biogas problems"
+    "Biogas composition: ~60% methane, 25–35% CO₂, traces H₂S — quote the methane percentage.",
+    "STP stages: primary physical, secondary biological (aeration + flocs), sludge digester — three stages, one mark each."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Bioremediation and Biogas",
@@ -101,11 +96,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Bioremediation and Biogas",
-    "Concept 2: Key theorem or principle in Bioremediation and Biogas",
-    "Concept 3: Important application area of Bioremediation and Biogas",
-    "Concept 4: Fundamental relationship in Bioremediation and Biogas",
-    "Concept 5: Connection between Bioremediation and Biogas and other topics"
+    "Biogas turns waste into dual value: fuel (CH₄) and fertiliser (spent slurry) — the closed-loop argument makes it Nepal-relevant rural technology.",
+    "BOD (biochemical oxygen demand) measures organic pollution: higher BOD = more microbes = dirtier water; treatment aims to cut BOD before discharge."
   ],
   "importantTasks": [
     "Order the four anaerobic-digestion stages with their organism groups."
@@ -149,5 +141,10 @@
   ],
   "numericals": [
     "Stage-drill: order the four anaerobic-digestion stages with the organism group for each."
+  ],
+  "formulas": [
+    "Biogas: anaerobic digestion — hydrolysis → acidogenesis → acetogenesis → methanogenesis; product ~60% CH₄ + CO₂ + traces",
+    "Biogas plant parts: digester (anaerobic) + floating-dome or fixed-dome gas holder; fed with dung/slurry",
+    "Bioremediation: Pseudomonas putida (oil spills — 'superbug'),activated sludge treatment of sewage; BOD as pollution index"
   ]
 }

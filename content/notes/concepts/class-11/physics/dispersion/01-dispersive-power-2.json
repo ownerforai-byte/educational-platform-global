@@ -43,7 +43,8 @@
   "animation3D": "dispersion",
   "motionGraphics": "dispersion",
   "examples": [
-    "Example 5: Application in daily life involving Pure spectrum and dispersive power"
+    "Example: crown prism A = 6°, n_V = 1.525, n_R = 1.515 → angular dispersion = 0.010 × 6° = 0.06°; with n_y = 1.52, ω = 0.010/0.52 ≈ 0.019.",
+    "Example: an achromatic combination needs ω₁δ₁ + ω₂δ₂ = 0 — crown (small ω, small δ) plus inverted flint (large ω, opposite δ) cancels colour but keeps some net deviation."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Pure spectrum and dispersive power with suitable example.",
@@ -64,22 +65,16 @@
     "Sign of work: positive when force aids motion, negative when opposing — state it."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Pure spectrum and dispersive power",
-    "Statement 2: Theorem related to Pure spectrum and dispersive power",
-    "Statement 3: Condition for Pure spectrum and dispersive power to be valid",
-    "Statement 4: Principle governing Pure spectrum and dispersive power",
-    "Statement 5: Corollary or consequence of Pure spectrum and dispersive power"
+    "The dispersive power of a prism is the ratio of the angular dispersion of its extreme wavelengths to its mean deviation.",
+    "Because refractive index increases as wavelength decreases, violet light deviates more than red in a prism, spreading white light into a spectrum."
   ],
   "importantNotes": [
-    "W = Fd cosθ; P = Fv.",
+    "Dispersive power in use: ω = (μ_v − μ_r)/(μ − 1) — it ratios colour spread to mean bending; flint glass (ω ≈ 0.03) disperses twice crown's (0.016), the property table behind every achromatic pair.",
     "Variable force → area under F–x graph."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Pure spectrum and dispersive power formula",
-    "Trick 2: Elimination technique for Pure spectrum and dispersive power MCQs",
-    "Trick 3: Dimensional analysis shortcut for Pure spectrum and dispersive power",
-    "Trick 4: Memory aid for Pure spectrum and dispersive power formulas",
-    "Trick 5: Time-saving approach for Pure spectrum and dispersive power problems"
+    "Compute ω in two moves: numerator (n_V − n_R), denominator (mean n − 1) — never use the prism angle in ω itself.",
+    "Spectrum-order memory: 'VIBGYOR from top violet?' — no: violet deviates MOST so it appears at the BOTTOM of the emerging fan; red on top."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Pure spectrum and dispersive power",
@@ -122,11 +117,9 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Pure spectrum and dispersive power",
-    "Concept 2: Key theorem or principle in Pure spectrum and dispersive power",
-    "Concept 3: Important application area of Pure spectrum and dispersive power",
-    "Concept 4: Fundamental relationship in Pure spectrum and dispersive power",
-    "Concept 5: Connection between Pure spectrum and dispersive power and other topics"
+    "Dispersion separates white light because refractive index depends on wavelength — n_violet > n_red, so violet bends most and emerges lowest in the spectrum.",
+    "Dispersive power ω = (n_V − n_R)/(n − 1) measures spread per unit mean deviation — flint glass (ω ≈ 0.05) disperses about twice as strongly as crown glass (ω ≈ 0.02).",
+    "Angular dispersion = (n_V − n_R)A is the actual fan-out; dividing by mean deviation δ_y gives the dimensionless dispersive power."
   ],
   "importantTasks": [
     "Compute one variable-force work from an F–x graph."

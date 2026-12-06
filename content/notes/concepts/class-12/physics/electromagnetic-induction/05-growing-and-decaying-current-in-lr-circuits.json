@@ -25,9 +25,9 @@
   "confusion": [
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
-    "The current does not jump to V/R.",
+    "The current does not jump to V/R: at t = 0⁺ the inductor's back-emf cancels the supply exactly, so I = 0 — the jump to V/R happens only in a purely resistive circuit; the exponential IS the transition.",
     "Growth and decay use different formulas.",
-    "τ = L/R, not R/L.",
+    "τ = L/R, not R/L: more inductance means MORE inertia and a SLOWER circuit; more resistance drains faster — R/L would predict the opposite of both, and the seconds in τ = L/R check it dimensionally.",
     "After a long time a pure inductor on DC has no voltage."
   ],
   "bounds": [
@@ -42,8 +42,8 @@
   ],
   "universalFacts": [
     "answer pattern for \"Growing and decaying current in LR circuits\": define → method → result. Structure earns the marks on 6–10 mark questions.",
-    "Growth: I = I_0 (1 − e^(−Rt/L))",
-    "Decay: I = I_0 e^(−Rt/L)"
+    "Growth: I = I₀(1 − e^(−t/τ)) starts at ZERO — the inductor's back-emf equals the supply at t = 0, so no current can leap; the current approaches V/R the way a falling body approaches terminal velocity.",
+    "Decay: I = I₀e^(−t/τ) — the inductor becomes the SOURCE, driving its stored ½LI² through R; the current direction stays the same as before the switch opened, the inductor's momentum made visible."
   ],
   "examples": [
     "When a battery is connected to a resistor and an inductor in series, the current starts at zero and rises toward I_0 = V/R. The self-induced emf opposes the rise, so the rise is gradual.",
@@ -57,9 +57,9 @@
   ],
   "formulas": [
     "Governing equation for \"Growing and decaying current in LR circuits\" — state with units, then use in one numerical.",
-    "Growth: I = I_0 (1 − e^(−Rt/L))",
-    "Decay: I = I_0 e^(−Rt/L)",
-    "τ = L/R"
+    "Growth: I = I₀(1 − e^(−t/τ)) with I₀ = V/R — 12 V, 4 Ω, 2 H: I₀ = 3 A, τ = 0.5 s, so at t = 0.5 s the current is 3 × 0.63 ≈ 1.9 A; the exponential is the back-emf dying away.",
+    "Decay: I = I₀e^(−t/τ) — opening the switch at 3 A with τ = 0.5 s leaves 1.1 A after 0.5 s; the stored ½LI² = 9 J dissipates through R as the field collapses.",
+    "Time constant: τ = L/R — 2 H over 4 Ω gives 0.5 s; big L (more inertia) slows, big R (more drain) speeds; τ is the circuit's reaction time in seconds."
   ],
   "numericals": [
     "Set up the defining equation for \"Growing and decaying current in LR circuits\", substitute simple values, and compute the result with units.",
@@ -67,10 +67,8 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "Current cannot jump in an inductor.",
-    "Growth is toward V/R.",
-    "Decay is toward zero after the battery is removed.",
-    "The time constant is L/R."
+    "Growth is toward V/R: I = I₀(1 − e^(−t/τ)) — the current starts at zero (the back-emf forbids a jump) and approaches V/R asymptotically.",
+    "The time constant is τ = L/R: the time to reach 63 % of the final current — L = 2 H, R = 4 Ω gives τ = 0.5 s; five τ makes the growth complete for practical purposes."
   ],
   "summary": "An LR current grows as I_0 (1 − e^(−Rt/L)) toward V/R and decays as I_0 e^(−Rt/L) toward zero. The time constant is L/R. The inductor stops the current from jumping, and the stored energy returns as heat during decay.",
   "mcqs": [
@@ -125,22 +123,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "τ = L/R.",
+    "τ = L/R in seconds: 2 H/4 Ω = 0.5 s — quote it with units; writing τ = R/L inverts the physics (more resistance would then slow the decay, absurdly).",
     "At the first instant an inductor is an open circuit for DC."
   ],
   "specialNotes": [
     "63% on the way up, 37% left on the way down, after one τ.",
-    "e^(−1) ≈ 0.37."
+    "e⁻¹ ≈ 0.37: at t = τ the decay current is 37 % and the growth current is 63 % — the two faces of the same time constant; five τ leaves under 1 %."
   ],
   "importantNotes": [
     "Say growth or decay before writing the formula.",
-    "I_0 is V/R, not V/L."
+    "I₀ is V/R, not V/L: the final current is set by OHM's law (the inductor is transparent to DC); V/L would give an acceleration-like quantity with wrong units — the asymptote is V/R, always."
   ],
   "importantConcepts": [
-    "LR growth",
-    "LR decay",
-    "Time constant",
-    "Stored energy"
+    "LR growth — I = I₀(1 − e^(−t/τ)) with I₀ = V/R: the current starts at zero (back-emf forbids the jump) and approaches V/R exponentially. Example: 12 V, 4 Ω, 2 H gives I₀ = 3 A, τ = 0.5 s; at t = 0.5 s the current is 1.9 A.",
+    "LR decay — I = I₀e^(−t/τ): opening the circuit lets the inductor drive its stored energy through R. Example: the 3 A current decays to 1.1 A in one τ = 0.5 s; the ½LI² = 9 J dissipates as heat during the collapse.",
+    "Time constant — τ = L/R in seconds: the 63 % mark of growth or the 37 % mark of decay. Example: 2 H/4 Ω = 0.5 s; five τ (2.5 s) leaves the transient effectively over.",
+    "Stored energy — U = ½LI²: the magnetic field's reservoir, filling as the current grows. Example: at 3 A the 2 H coil holds 9 J — the energy an opening switch must suddenly find a home for, hence the spark."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

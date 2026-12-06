@@ -37,9 +37,9 @@
   "animation3D": "alcohols-phenols-ethers-12",
   "motionGraphics": "alcohols-phenols-ethers-12",
   "examples": [
-    "Real-world application of Ethers",
+    "Ether applications: diethyl ether as the historical anaesthetic and still a extraction solvent; MTBE (methyl tert-butyl ether) as the octane booster petrol blended for decades.",
     "Practical demonstration of Ethers concepts",
-    "Diagram-based question on Ethers",
+    "Draw anisole's resonance: oxygen's lone pair delocalises into the ring, activating ortho/para — which is why anisole nitrates gently to o- and p-nitroanisole without strong acid.",
     "Application in daily life involving Ethers",
     "Worked: identify given → pick sub-concept → apply standard form → check units / edges."
   ],
@@ -53,18 +53,18 @@
     "solve / apply for \"Ethers: preparation and chemical reactions (cleavage by HI)\" and verify the answer is plausible."
   ],
   "formulas": [
-    "Application formula for Ethers",
-    "Derivation result for Ethers",
-    "F = qvB sinθ",
-    "ε = −N dΦ/dt",
-    "F = BIL",
-    "L = NΦ/I"
+    "Williamson worked: C₆H₅ONa + CH₃I → C₆H₅OCH₃ + NaI — anisole in one step; reverse the halide (iodobenzene + CH₃ONa) and the SN2 fails, which is the exam's favourite contrast.",
+    "HI cleavage worked: CH₃O–C₂H₅ + HI → CH₃I + C₂H₅OH; with excess HI the ethanol also gives C₂H₅I — track which bond broke and why (SN2 at the less hindered carbon).",
+    "Ether boiling points sit between alkanes and alcohols: dimethyl ether −24 °C vs ethanol 78 °C — no O–H means no hydrogen-bond donation, only weak dipole attraction.",
+    "Ether's Lewis basicity: the oxygen lone pairs coordinate BF₃ and Grignard reagents (RMgX dissolves BECAUSE ether solvates Mg) — the solvent is a reagent partner.",
+    "Aryl–alkyl ether cleavage direction: C₆H₅OCH₃ + HI → C₆H₅OH + CH₃I — the methyl side goes (SN2 feasible); the phenyl side cannot invert, so it never goes.",
+    "Peroxide test: old ether + KI/starch turns blue — auto-oxidation products (ROOR) oxidise iodide; shake and check before every distillation."
   ],
   "keyPoints": [
-    "• Ethers",
-    "• Preparation",
-    "• Chemical reactions",
-    "• Cleavage by HI"
+    "Ethers are inert sweet-smelling solvents: no O–H bond means no hydrogen-bond donation, so they dissolve organic substrates without reacting — diethyl ether ran the first anaesthesia for exactly this blandness.",
+    "Williamson synthesis builds them: R–X + R'ONa → R–O–R' (SN2); use a primary halide or elimination competes — phenoxide + CH₃I gives anisole cleanly.",
+    "The signature reaction is cleavage by excess HI: R–O–R' + HI → R–I + R'OH (and with more HI, the alcohol also converts) — for aryl alkyl ethers the alkyl–O bond always breaks (phenyl–O cannot undergo SN2).",
+    "Peroxide hazard: ethers auto-oxidise on standing to explosive peroxides — never distil an old ether bottle to dryness; the lab rule exists because of this chemistry."
   ],
   "summary": "Ethers is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics. Ethers: preparation and chemical reactions (cleavage by HI) (Alcohols, Phenols and Ethers, Chemistry, class-12-notes) covers Ethers, preparation, chemical reactions. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
   "specialNotes": [
@@ -72,22 +72,16 @@
     "Williamson synthesis (alkyl halide + sodium alkoxide) is the general ether route — asymmetric ethers need it; quote with one equation."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Ethers",
-    "Statement 2: Theorem related to Ethers",
-    "Statement 3: Condition for Ethers to be valid",
-    "Statement 4: Principle governing Ethers",
-    "Statement 5: Corollary or consequence of Ethers"
+    "Ethers are prepared in the laboratory by Williamson synthesis, an SN2 reaction of an alkyl halide with a sodium alkoxide.",
+    "Ethers are cleaved by hot concentrated hydrohalic acids, with the iodide attacking the less hindered alkyl–oxygen bond."
   ],
   "importantNotes": [
     "No O–H bond → low b.p., poor H-bond donation, low reactivity — ethers are solvents, not reactants.",
     "HI cleaves at the less hindered carbon (SN2); 3° ethers cleave SN1 — state which path before writing the product."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Ethers formula",
-    "Trick 2: Elimination technique for Ethers MCQs",
-    "Trick 3: Dimensional analysis shortcut for Ethers",
-    "Trick 4: Memory aid for Ethers formulas",
-    "Trick 5: Time-saving approach for Ethers problems"
+    "HI cleavage questions: iodide attacks the less hindered alkyl side; aryl C–O is unbreakable — two rules settle every cleavage problem.",
+    "Williamson trap: put the halogen on the SIMPLE partner — writing t-BuBr as the halide scores zero because elimination wins."
   ],
   "examNotes": [
     "Ether cleavage: state which side the I⁻ attacks (less hindered, SN2) — the regiochemistry is the mark.",
@@ -141,11 +135,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Ethers",
-    "Concept 2: Key theorem or principle in Ethers",
-    "Concept 3: Important application area of Ethers",
-    "Concept 4: Fundamental relationship in Ethers",
-    "Concept 5: Connection between Ethers and other topics"
+    "Ethers are chemically inert (no O–H, weakly polar C–O) — they are ideal solvents for Grignard reactions because the O lone pairs stabilise R–Mg–X.",
+    "Williamson constraints: the HALIDE must be primary (SN2 needs backside access); making t-BuOEt requires EtBr + t-BuONa, never t-BuBr + EtONa (elimination dominates)."
   ],
   "importantTasks": [
     "Write both HI-cleavage paths: SN2 for primary/secondary and SN1 for tertiary ethers.",

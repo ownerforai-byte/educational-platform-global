@@ -124,10 +124,10 @@
     "Practice calculating Kc and Kp from equilibrium concentrations."
   ],
   "formulas": [
-    "Kc = [Products]/[Reactants]",
-    "Kp = Kc(RT)^Δn",
-    "pH = -log[H⁺]",
-    "Ka × Kb = Kw"
+    "Equilibrium constant: Kc = [C]^c[D]^d / [A]^a[B]^b for aA + bB ⇌ cC + dD — e.g. for N₂ + 3H₂ ⇌ 2NH₃, Kc = [NH₃]²/[N₂][H₂]³; only gases and solutes appear, pure solids and liquids are omitted.",
+    "Kp = Kc(RT)^Δn where Δn = moles of gaseous products − reactants; e.g. N₂ + 3H₂ ⇌ 2NH₃ has Δn = −2, so Kp = Kc(RT)⁻².",
+    "pH = −log[H⁺] — a water-splashed hand at pH 5.6 vs soap at pH 10 is a 10⁴·⁴ fold H⁺ difference; each pH unit is a tenfold change, which is why pH 2 acid and pH 4 acid are NOT 'twice as strong'.",
+    "Ka × Kb = Kw = 1.0 × 10⁻¹⁴ (25 °C) for a conjugate acid–base pair — strong acid ⇒ negligibly weak conjugate base, which is why Cl⁻ does not hydrolyse but CH₃COO⁻ does."
   ],
   "keyPoints": [
     "Core point for 01 dynamic equilibrium."
@@ -220,5 +220,9 @@
   "visualType": "chemical-equilibrium",
   "numericals": [
     "Problem: Explain why a closed bottle of water shows constant level though molecules keep escaping."
+  ],
+  "importantConcepts": [
+    "Dynamic, not static: at equilibrium the forward and reverse rates are equal but NOT zero — isotope-tracer experiments (adding radioactive I₂ to an H₂/HI equilibrium) show both reactions continue.",
+    "Characteristics set: concentrations constant, equilibrium can be approached from either side, requires a closed system, catalyst shortens the journey without moving the destination."
   ]
 }

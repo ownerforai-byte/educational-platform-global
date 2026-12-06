@@ -49,8 +49,8 @@
     "$$n=\\frac{m}{M}=\\frac{N}{N_{A}}=\\frac{V\\ (\\text{STP})}{22.4\\ \\text{L}}=\\frac{PV}{RT}=M_{\\text{conc}}\\times V_{\\text{L}}$$",
     "$$N_{A}=6.022\\times10^{23}\\ \\text{mol}^{-1};\\qquad 1\\ \\text{u}=1.66\\times10^{-27}\\ \\text{kg}$$",
     "$$\\text{mass of one molecule}=\\frac{M}{N_{A}}$$",
-    "n = m / M",
-    "n = V / 22.4 (g at STP)",
+    "n = m/M: 8 g of O₂ (M = 32) is 0.25 mol — the most-used line in stoichiometry; get M right (O₂ = 32, not 16) or every downstream number doubles.",
+    "n = V/22.4 L at STP: 5.6 L of CO₂ is 0.25 mol — and at room temperature use 24 L instead; the 22.4 belongs to 273 K only.",
     "% yield = (actual / theoretical) × 100"
   ],
   "universalFacts": [
@@ -72,10 +72,11 @@
   ],
   "visualType": "mole-concept",
   "keyPoints": [
-    "• Mole",
-    "• Its relation with mass",
-    "• Volume",
-    "• Number of particles"
+    "One mole = 6.022 × 10²³ particles = 22.4 L of gas at STP = the molar mass in grams — three faces of the same counting unit; 1 mol of H₂O is 18 g, 18 mL of liquid, and 3 × 10²³ molecules' worth of O atoms plus 6 × 10²³ of H.",
+    "Mole conversions run through n = m/M, n = V/22.4 (STP gases) and n = N/Nₐ — pick the bridge the question gives you; 9 g H₂O → 0.5 mol → 3 × 10²³ molecules → 1 g H atoms, all in two lines.",
+    "Stoichiometry is mole algebra: balance the equation, convert everything to moles, use the coefficient ratio, convert back — CH₄ + 2O₂ → CO₂ + 2H₂O means 16 g CH₄ needs exactly 64 g O₂, not 'some amount'.",
+    "Limiting reagent: the reactant that runs out first caps the product — 2 g H₂ (1 mol) with 71 g Cl₂ (1 mol) makes 2 mol HCl and leaves... nothing? No: H₂ + Cl₂ is 1:1, so both finish together; change to 4 g H₂ and H₂ becomes limiting, capping HCl at 4 mol.",
+    "Percentage yield compares reality to theory: if the HCl synthesis above yields 65.6 g instead of 72.9 g theoretical, the yield is 90 % — losses to side reactions, transfer and measurement, never to 'bad chemistry'."
   ],
   "practiceQuestions": [
     "How many moles are 4.4 g of CO₂, and how many molecules does that represent?",

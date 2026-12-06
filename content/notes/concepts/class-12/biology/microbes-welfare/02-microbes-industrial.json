@@ -19,7 +19,7 @@
     "Solve at least 5 problems on industrial production from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Outline three bioprocess flows."
+    "Outline three bioprocess flows: penicillin (ferment Penicillium on corn-steep liquor → filter → extract → crystallise); ethanol (yeast on molasses → ferment → distil); citric acid (Aspergillus niger on molasses → precipitate as calcium citrate → regenerate with acid)."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -29,7 +29,8 @@
   "animation3D": "microbes-welfare",
   "motionGraphics": "microbes-welfare",
   "examples": [
-    "Example 5: Application in daily life involving Industrial Production"
+    "Example: penicillin discovery — Fleming's contaminated Staphylococcus plate showed a bacterial-free halo around the Penicillium colony; Florey/Chain scaled it during WWII.",
+    "Example: biogas and biofuel microbes; Aspergillus niger citric acid goes into every soft drink — industrial microbes hide in daily products."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Industrial Production with suitable example.",
@@ -43,22 +44,16 @@
     "Downstream processing (extraction, purification) completes every bioprocess — include it."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Industrial Production",
-    "Statement 2: Theorem related to Industrial Production",
-    "Statement 3: Condition for Industrial Production to be valid",
-    "Statement 4: Principle governing Industrial Production",
-    "Statement 5: Corollary or consequence of Industrial Production"
+    "Industrial microbial products are manufactured in bioreactors where temperature, pH, aeration and nutrition are controlled for maximal yield.",
+    "Antibiotics such as penicillin are secondary metabolites produced by moulds during the stationary phase of growth."
   ],
   "importantNotes": [
     "Industrial products: antibiotics, ethanol, citric acid.",
     "Fermenter controls + downstream processing."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Industrial Production formula",
-    "Trick 2: Elimination technique for Industrial Production MCQs",
-    "Trick 3: Dimensional analysis shortcut for Industrial Production",
-    "Trick 4: Memory aid for Industrial Production formulas",
-    "Trick 5: Time-saving approach for Industrial Production problems"
+    "Three-stage answer frame (upstream, fermenter, downstream) fits every industrial-microbiology question — name one operation in each.",
+    "Strain improvement by mutation/selection is why antibiotic yields rose from mg/L to g/L — quote it for the 'how is production increased?' question."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Industrial Production",
@@ -101,11 +96,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Industrial Production",
-    "Concept 2: Key theorem or principle in Industrial Production",
-    "Concept 3: Important application area of Industrial Production",
-    "Concept 4: Fundamental relationship in Industrial Production",
-    "Concept 5: Connection between Industrial Production and other topics"
+    "Fermenter design controls aeration, pH and temperature — submerged aerobic fermentation differs from anaerobic brewing; the bioreactor is the factory's heart.",
+    "Downstream processing often costs more than fermentation: filtration, solvent extraction, crystallisation and quality control turn broth into pharma-grade product."
   ],
   "importantTasks": [
     "Outline three bioprocess flows and list four fermenter controls."
@@ -149,5 +141,10 @@
   ],
   "numericals": [
     "Process-drill: outline each product's steps (substrate → organism → conditions → product)."
+  ],
+  "formulas": [
+    "Industrial fermentation stages: upstream (strain, media, sterilisation) → fermenter (bioreactor) → downstream (separation, purification)",
+    "Products: penicillin (Penicillium notatum/chrysogenum), citric acid (Aspergillus niger), ethanol (yeast), statins (Monascus), biofertilisers (Rhizobium, Azotobacter)",
+    "Antibiotic scale: penicillin produced in 100,000-litre fermenters; yield improved ~1000× by strain selection and mutation"
   ]
 }

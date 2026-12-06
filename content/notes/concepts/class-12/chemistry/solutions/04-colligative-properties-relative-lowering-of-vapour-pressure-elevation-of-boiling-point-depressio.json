@@ -55,9 +55,9 @@
     "solve / apply for \"Colligative properties — relative lowering of vapour pres…\" and verify the answer is plausible."
   ],
   "formulas": [
-    "ΔT_b = K_b m",
-    "π = CRT",
-    "Δp/p = x₂ (Raoult)"
+    "ΔT_b = K_b·m: 0.1 molal glucose in water boils 0.052 K higher — small but measurable, and the basis of ebullioscopic molar-mass determination.",
+    "π = CRT worked: 1 g/L of a protein giving 0.37 mm Hg at 300 K → M = (wRT)/(πV) ≈ 50,000 g/mol — osmometry measures masses no other method can reach.",
+    "Δp/p° = x₂: dissolve 1 mol glucose in 19 mol water → x₂ = 0.05 → vapour pressure falls 5 % — the parent law behind the other three colligative effects."
   ],
   "numericals": [
     "ΔTf = Kf·m: 1.8 g glucose (180) in 100 g water, Kf = 1.86 → m = 0.1 → ΔTf = 0.186 K; f.p. = −0.186 °C.",
@@ -65,11 +65,11 @@
     "ΔTb = Kb·m: 1 molal NaCl with i = 2 → effective molality 2 → ΔTb = 2 × 0.52 = 1.04 K (Kb water = 0.52 K kg mol⁻¹)."
   ],
   "keyPoints": [
-    "• Colligative properties — relative lowering of vapour pressure",
-    "• Elevation of boiling point",
-    "• Depression of freezing point",
-    "• Osmosis",
-    "• Osmotic pressure"
+    "Colligative = 'depends on the number of particles': relative vapour-pressure lowering, boiling-point elevation, freezing-point depression and osmotic pressure all scale with solute moles, not identity — 1 mol sugar and 1 mol urea depress freezing by the same 1.86 K in water.",
+    "The four formulas share one skeleton: Δp/p° = x₂, ΔT_b = K_b·m, ΔT_f = K_f·m, π = CRT — molar-mass determination from any of them: m_sol = K_f·w₂·1000/(ΔT_f·w₁) is the working form.",
+    "Freezing depression is the everyday one: ethylene glycol in radiator water (depresses freezing to −37 °C for 50 % v/v), salt on icy roads, and ice-cream churning with salt-ice mixtures.",
+    "Osmosis drives biology: π = CRT explains why 0.9 % saline matches blood (isotonic), why pure water swells red cells (hypotonic haemolysis) and why plants stand turgid.",
+    "Abnormal molar masses flag association/dissociation: benzoic acid in benzene dimerises (molar mass comes out DOUBLE), KCl in water splits to 2 particles (HALF) — the van't Hoff factor i corrects both."
   ],
   "summary": "Colligative properties — relative lowering of vapour pres… (Solutions, Chemistry, class-12-notes) covers Colligative properties — relative lowering of vapour pressure, elevation of boiling point, depression of freezing point. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
   "mcqs": [

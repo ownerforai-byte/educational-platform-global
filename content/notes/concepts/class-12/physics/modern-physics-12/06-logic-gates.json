@@ -19,7 +19,7 @@
     "❌ Misinterpreting Truth Tables for complex gates ✅ Truth tables must be evaluated step-by-step for complex gate combinations, not by guessing the output based on a single input.",
     "OR is not exclusive. It is also 1 when both inputs are 1.",
     "NAND is not 'both zero'. It is the opposite of AND.",
-    "NOT has one input.",
+    "NOT has one input: a single-input inverter (0→1, 1→0); an AND gate with both inputs tied is NOT an AND, it is a two-input NAND... it is an AND of A with itself (A·A = A), i.e. a buffer — tying inputs changes the gate's identity, and the truth table proves which.",
     "1 is a voltage band, not necessarily 1 volt."
   ],
   "practice": [
@@ -55,14 +55,11 @@
   ],
   "formulas": [
     "Application formula for Logic Gates",
-    "Derivation result for Logic Gates",
+    "Boolean identities as 'derivations': A + A·B = A (absorption), A + Ā·B = A + B — verify by truth table: the first holds for all four input combinations; these identities are how circuits shrink before fabrication.",
     "Governing equation for \"Logic gates — AND, OR, NOT, NAND, NOR\" — state with units, then use in one numerical."
   ],
   "keyPoints": [
-    "A gate is a circuit with a truth table.",
-    "AND, OR and NOT are the basic three.",
-    "NAND and NOR are universal.",
-    "1 and 0 are voltage levels, not the numbers of the arithmetic lesson."
+    "NAND and NOR are universal: any logic function can be built from NAND alone (or NOR alone) — NOT is the gate with tied inputs, AND is NAND followed by inversion."
   ],
   "summary": "Logic Gates is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
@@ -75,14 +72,11 @@
   ],
   "importantNotes": [
     "Basic and derived gates with truth tables.",
-    "NAND/NOR universality."
+    "NAND/NOR universality: NOT = NAND(A,A), AND = NOT(NAND(A,B)), OR = NAND(NOT A, NOT B) — three constructions prove every gate derivable; chip fabrication standardises on one primitive for exactly this reason."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Logic Gates formula",
-    "Trick 2: Elimination technique for Logic Gates MCQs",
-    "Trick 3: Dimensional analysis shortcut for Logic Gates",
-    "Trick 4: Memory aid for Logic Gates formulas",
-    "Trick 5: Time-saving approach for Logic Gates problems"
+    "Gate identification from Boolean forms: AB → AND, A+B → OR, complement → NAND/NOR — translate before truth-tabling.",
+    "NAND is universal: show NOT (both inputs tied), AND (NAND + NOT), OR (NAND on inverted inputs) — three constructions prove it."
   ],
   "examNotes": [
     "Truth tables must be complete (all 2ⁿ rows) — partial tables lose marks.",
@@ -125,11 +119,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Logic Gates",
-    "Concept 2: Key theorem or principle in Logic Gates",
-    "Concept 3: Important application area of Logic Gates",
-    "Concept 4: Fundamental relationship in Logic Gates",
-    "Concept 5: Connection between Logic Gates and other topics"
+    "NAND and NOR are universal gates: every Boolean function can be built from either alone — show NOT, AND and OR constructed from NAND to prove the claim.",
+    "De Morgan's theorems bridge the gates: (A·B)′ = A′ + B′ and (A+B)′ = A′·B′ — they convert between AND-logic and OR-logic and simplify every circuit analysis."
   ],
   "importantTasks": [
     "Write four truth tables and build NOT from NAND."

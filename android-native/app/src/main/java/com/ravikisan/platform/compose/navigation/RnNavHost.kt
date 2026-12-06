@@ -188,7 +188,7 @@ object Routes {
     const val SUBJECTS = "subjects"
     const val PYQS = "pyqs"
     const val OFFICIAL_SYLLABUS = "syllabus"
-    const val PRACTICAL = "practical"
+    const val PRACTICAL = "practical?subject={subject}&experiment={experiment}"
     const val LEGEND = "legend"
     const val NOTES_ARCHIVE = "notes"
     const val PROFILE_EDIT = "profile/edit"
@@ -285,7 +285,10 @@ object Routes {
     const val ADMIN = "admin"
     const val OWNER = "owner"
     const val OWNER_USERS = "owner/users"
+    const val OWNER_PREMIUM = "owner/premium"
     const val CONTROLLER = "controller"
+    const val CEE_ENTRANCE = "cee-entrance"
+    const val IOE_ENTRANCE = "ioe-entrance"
 
     /** Helper for navigating to a concrete study unit. */
     fun studyUnit(unitId: String): String {
@@ -319,6 +322,13 @@ object Routes {
     }
 
     fun lesson(slug: String) = "lessons/${android.net.Uri.encode(slug)}"
+
+    /** /practical, /practical/{subject} or /practical/{subject}/{experiment}. */
+    fun practical(subject: String? = null, experiment: String? = null): String {
+        val s = android.net.Uri.encode(subject.orEmpty())
+        val e = android.net.Uri.encode(experiment.orEmpty())
+        return "practical?subject=$s&experiment=$e"
+    }
 
     fun knowledgeTopic(topic: String) = "knowledge/${android.net.Uri.encode(topic)}"
 
@@ -530,6 +540,8 @@ object WebParity {
         "/exams/neb" to Routes.EXAM_NEB,
         "/exams/cee" to Routes.EXAM_CEE,
         "/exams/ioe" to Routes.EXAM_IOE,
+        "/cee-entrance" to Routes.CEE_ENTRANCE,
+        "/ioe-entrance" to Routes.IOE_ENTRANCE,
         "/quiz" to Routes.QUIZ_BANK,
         // Native structure + WebView content pages
         "/mind-studio" to Routes.MIND_STUDIO,
@@ -557,7 +569,12 @@ object WebParity {
         "/plans" to Routes.PLANS,
     )
 
-    /** Owner-only and auxiliary web routes also wired natively via WebView structure. */
+    /**
+     * Owner-only and auxiliary web routes wired natively. `/owner` and
+     * `/owner/users` now resolve to native owner screens (OwnerGate); the rest
+     * are WebView structure routes. All of them are in the nav registry so a
+     * deep link can still reach them.
+     */
     val webViewRoutes: Map<String, String> = mapOf(
         "/ai/quad" to Routes.AI_QUAD,
         "/admin" to Routes.ADMIN,
@@ -708,7 +725,11 @@ fun RnNavHost() {
             parts.size >= 3 && parts[0].endsWith("-notes") && parts[2] == "formulas" ->
                 Routes.FORMULAS.replace("{subject}", android.net.Uri.encode(parts[1]))
             parts.size >= 3 && parts[0].endsWith("-notes") && parts[2] == "pyqs" -> Routes.PYQS
-            href == "/practical" || href.startsWith("/practical/") -> Routes.PRACTICAL
+            href == "/practical" -> Routes.practical()
+            href.startsWith("/practical/") -> {
+                val segments = href.removePrefix("/practical/").trim('/').split('/')
+                Routes.practical(segments.getOrNull(0), segments.getOrNull(1))
+            }
             href.startsWith("/lessons/") -> Routes.lesson(href.removePrefix("/lessons/"))
             href.startsWith("/legend/") -> Routes.legendSubject(href.removePrefix("/legend/"))
             href.startsWith("/knowledge/") && parts.size == 2 -> Routes.knowledgeTopic(parts[1])
@@ -800,7 +821,6 @@ fun RnNavHost() {
             Routes.HOW_IT_WORKS,
             Routes.BLOG,
             Routes.NEB_UPDATES,
-            Routes.OFFICIAL_SOURCES,
             Routes.CONTACT,
             Routes.HELP,
             Routes.SITEMAP_PAGE,
@@ -821,8 +841,6 @@ fun RnNavHost() {
             Routes.PLANS,
             Routes.AI_QUAD,
             Routes.ADMIN,
-            Routes.OWNER,
-            Routes.OWNER_USERS,
             Routes.CONTROLLER,
         )
     }
@@ -1407,7 +1425,10 @@ fun RnNavHost() {
                         val route = when {
                             // The native subject hub combines the website's chapter and syllabus views.
                             path.endsWith("/chapters") || path.endsWith("/syllabus") -> subjectRoute
-                            path == "/practical" || path.startsWith("/practical/") -> Routes.PRACTICAL
+                            path == "/practical" || path.startsWith("/practical/") -> {
+                                val segments = path.removePrefix("/practical").trim('/').split('/').filter { it.isNotEmpty() }
+                                Routes.practical(segments.getOrNull(0), segments.getOrNull(1))
+                            }
                             else -> CurriculumRouteMap.nativeRouteForPath(path) ?: WebParity.live[path]
                         }
                         if (route != null) navController.navigateSafely(route)
@@ -1567,17 +1588,30 @@ fun RnNavHost() {
             }
             composable(
                 route = Routes.PRACTICAL,
+                arguments = listOf(
+                    navArgument("subject") { type = NavType.StringType; defaultValue = "" },
+                    navArgument("experiment") { type = NavType.StringType; defaultValue = "" },
+                ),
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/practical" }),
-            ) {
-                CorpusScreen(
-                    catalog = "practical-syllabus",
-                    title = "Practical Manuals",
-                    subtitle = "Official NEB practical activities, apparatus, observations and safety notes.",
-                    minLevel = StudyAccessLevel.PLUS,
-                    onBack = { navController.popBackSafely() },
+            ) { entry ->
+                val subject = entry.arguments?.getString("subject").orEmpty().ifBlank { null }
+                val experiment = entry.arguments?.getString("experiment").orEmpty().ifBlank { null }
+                com.ravikisan.platform.compose.ui.screens.practical.PracticalScreen(
+                    subjectSlug = subject,
+                    experimentSlugParam = experiment,
+                    onBack = {
+                        if (subject != null) {
+                            navController.navigateSafely(Routes.PRACTICAL) { launchSingleTop = true }
+                        } else {
+                            navController.popBackSafely()
+                        }
+                    },
                     onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
                     onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
-                    onOpenItem = { openCorpusItem("practical-syllabus", it) },
+                    onOpenSubject = { slug -> openNativeRoute(Routes.practical(slug)) },
+                    onOpenExperiment = { slug, exp ->
+                        openNativeRoute(Routes.practical(slug, exp))
+                    },
                 )
             }
             composable(
@@ -2047,7 +2081,15 @@ fun RnNavHost() {
                 WebContentScreen("/neb-updates", "NEB Updates", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.OFFICIAL_SOURCES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/official-sources" })) {
-                WebContentScreen("/official-sources", "Official Sources", { navController.popBackSafely() }, openWebOrNative)
+                val context = androidx.compose.ui.platform.LocalContext.current
+                com.ravikisan.platform.compose.ui.screens.about.OfficialSourcesScreen(
+                    onOpenUrl = { url ->
+                        runCatching {
+                            context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)))
+                        }
+                    },
+                    onOpenPath = openPath,
+                )
             }
             composable(route = Routes.CONTACT, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/contact" })) {
                 WebContentScreen("/contact", "Contact", { navController.popBackSafely() }, openWebOrNative)
@@ -2104,13 +2146,49 @@ fun RnNavHost() {
                 WebContentScreen("/admin", "Admin Console", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.OWNER, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/owner" })) {
-                WebContentScreen("/owner", "Owner Console", { navController.popBackSafely() }, openWebOrNative)
+                com.ravikisan.platform.compose.ui.screens.owner.OwnerGate(
+                    user = shellState.user,
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                ) {
+                    com.ravikisan.platform.compose.ui.screens.owner.OwnerHomeScreen(
+                        onOpenWebPath = openPath,
+                        onOpenNativeUsers = { openNativeRoute(Routes.OWNER_USERS) },
+                        onOpenNativePremium = { openNativeRoute(Routes.OWNER_PREMIUM) },
+                        onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    )
+                }
             }
             composable(route = Routes.OWNER_USERS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/owner/users" })) {
-                WebContentScreen("/owner/users", "Owner Users", { navController.popBackSafely() }, openWebOrNative)
+                com.ravikisan.platform.compose.ui.screens.owner.OwnerGate(
+                    user = shellState.user,
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                ) {
+                    com.ravikisan.platform.compose.ui.screens.owner.OwnerUsersScreen()
+                }
+            }
+            composable(route = Routes.OWNER_PREMIUM, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/owner/premium" })) {
+                com.ravikisan.platform.compose.ui.screens.owner.OwnerGate(
+                    user = shellState.user,
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                ) {
+                    com.ravikisan.platform.compose.ui.screens.owner.OwnerPremiumScreen()
+                }
             }
             composable(route = Routes.CONTROLLER, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/controller" })) {
                 WebContentScreen("/controller", "Controller", { navController.popBackSafely() }, openWebOrNative)
+            }
+            composable(route = Routes.CEE_ENTRANCE, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/cee-entrance" })) {
+                com.ravikisan.platform.compose.ui.screens.entrance.EntranceLandings.forTrack("cee")?.let { landing ->
+                    com.ravikisan.platform.compose.ui.screens.entrance.EntranceLandingScreen(landing, onOpenPath = openPath)
+                }
+            }
+            composable(route = Routes.IOE_ENTRANCE, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ioe-entrance" })) {
+                com.ravikisan.platform.compose.ui.screens.entrance.EntranceLandings.forTrack("ioe")?.let { landing ->
+                    com.ravikisan.platform.compose.ui.screens.entrance.EntranceLandingScreen(landing, onOpenPath = openPath)
+                }
             }
 
             // ── Parity stubs (Agent 1, parity plan B0) ──────────────────────
@@ -2149,6 +2227,13 @@ fun RnNavHost() {
             exit = RnNavTransitions.splashExit(),
         ) {
             AppOpeningSplash()
+        }
+        // Shown on every app open (fresh launch): material is for revision.
+        // Signed-in members and above only (Member, Plus, Pro, Owner).
+        if (shellState.access != com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.GUEST) {
+            com.ravikisan.platform.compose.ui.components.shell.RevisionNoticePopup(
+                onOpenDisclaimer = { openNativeRoute(Routes.OFFICIAL_SOURCES) },
+            )
         }
     }
 }

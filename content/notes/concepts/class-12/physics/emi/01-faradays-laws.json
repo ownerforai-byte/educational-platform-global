@@ -36,7 +36,8 @@
   "animation3D": "emi",
   "motionGraphics": "emi",
   "examples": [
-    "Example 5: Application in daily life involving Faraday's Laws"
+    "Example: rod 0.5 m moving at 4 m/s perpendicular to B = 0.2 T: ε = 0.2 × 0.5 × 4 = 0.4 V.",
+    "Example: coil 100 turns, A = 0.01 m², B = 0.5 T, rotating at 50 Hz (ω = 314 rad/s): ε₀ = 100 × 0.5 × 0.01 × 314 ≈ 157 V."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Faraday's Laws with suitable example.",
@@ -55,15 +56,12 @@
     "Faraday's law says the induced emf equals the negative of the rate of change of flux linkage. A faster change means a larger emf."
   ],
   "importantNotes": [
-    "ε = −dΦ/dt; Lenz's opposition.",
-    "Motional EMF = Blv."
+    "Faraday plus Lenz: ε = −dΦ/dt — the magnitude from the rate of flux change, the direction from the minus sign (oppose the change); a coil losing 0.1 Wb in 0.05 s gives ε = 2 V, opposing the loss.",
+    "Motional emf: ε = Blv — a 0.2 m rod at 5 m/s across a 0.5 T field generates 0.5 V; it is Faraday's law for a moving circuit (dΦ/dt = Blv), the rail-generator's working equation."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Faraday's Laws formula",
-    "Trick 2: Elimination technique for Faraday's Laws MCQs",
-    "Trick 3: Dimensional analysis shortcut for Faraday's Laws",
-    "Trick 4: Memory aid for Faraday's Laws formulas",
-    "Trick 5: Time-saving approach for Faraday's Laws problems"
+    "Flux questions: identify what CHANGES (B, A, or θ) and differentiate that only — most errors come from differentiating the wrong factor.",
+    "Motional EMF: only the velocity component PERPENDICULAR to B counts — use v⊥ in Blv."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Faraday's Laws",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Faraday's Laws",
-    "Concept 2: Key theorem or principle in Faraday's Laws",
-    "Concept 3: Important application area of Faraday's Laws",
-    "Concept 4: Fundamental relationship in Faraday's Laws",
-    "Concept 5: Connection between Faraday's Laws and other topics"
+    "Only CHANGE of flux induces EMF — a coil sitting motionless in a huge field induces nothing; motion or field change is required.",
+    "The minus sign (Lenz) encodes energy conservation: the induced current opposes the change, so you must do work against it — free energy is impossible."
   ],
   "importantTasks": [
     "Compute one changing-flux EMF and derive one motional EMF."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: A coil of 100 turns, area 0.01 m², experiences B falling from 0.5 T to 0 in 0.1 s (field ⊥ coil). Find the induced EMF.",
     "Problem: A rod of length l moves at v perpendicular to B — derive the motional EMF."
+  ],
+  "formulas": [
+    "Faraday's law: ε = −dΦ/dt (Φ = BA cos θ); N-turn coil: ε = −N dΦ/dt",
+    "Motional EMF: ε = Blv (rod length l moving at v perpendicular to B)",
+    "Rotating coil (generator): ε = NBAω sin ωt (peak ε₀ = NBAω)"
   ]
 }

@@ -70,6 +70,51 @@ export const NOTIFICATION_RULES: Record<NotificationKind, NotificationRule> = {
     }),
   },
 
+  account_suspended: {
+    kind: "account_suspended",
+    category: "account",
+    condition: () => true,
+    buildPayload: () => ({
+      title: "Access update",
+      body: "Your account access was changed by the operator. Open the app to see your current status.",
+      deepLink: "/welcome/pending",
+      actionLabel: "Check Status",
+    }),
+  },
+
+  tier_changed: {
+    kind: "tier_changed",
+    category: "account",
+    condition: () => true,
+    buildPayload: (ctx) => {
+      const tier = typeof ctx.metadata?.tier === "string" ? ctx.metadata.tier : "member";
+      const label = tier.charAt(0).toUpperCase() + tier.slice(1);
+      return {
+        title: `Your plan is now ${label}`,
+        body: `Your access was updated to ${label}. Your new sections are open in the app.`,
+        deepLink: "/billing",
+        actionLabel: "View Plan",
+      };
+    },
+  },
+
+  sparks_granted: {
+    kind: "sparks_granted",
+    category: "account",
+    condition: () => true,
+    buildPayload: (ctx) => {
+      const amount = typeof ctx.metadata?.amount === "number" ? ctx.metadata.amount : 0;
+      return {
+        title: amount >= 0 ? "Sparks added" : "Sparks adjusted",
+        body: amount >= 0
+          ? `${amount} sparks were added to your balance by the operator.`
+          : `${Math.abs(amount)} sparks were deducted from your balance by the operator.`,
+        deepLink: "/credits",
+        actionLabel: "Open Wallet",
+      };
+    },
+  },
+
   sparks_low: {
     kind: "sparks_low",
     category: "account",

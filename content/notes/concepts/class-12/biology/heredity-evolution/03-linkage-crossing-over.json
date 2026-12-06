@@ -29,7 +29,8 @@
   "animation3D": "heredity-evolution",
   "motionGraphics": "heredity-evolution",
   "examples": [
-    "Example 5: Application in daily life involving Linkage and Crossing Over"
+    "Example: Drosophila yellow-body and white-eye genes recombine ~1.5% — they sit nearly together on the X chromosome; Bateson–Punnett's sweet-pea data deviated from 9:3:3:1 the same way.",
+    "Example: three-point testcross order: the double-crossover class is the SMALLEST; comparing it with parentals places the middle gene."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Linkage and Crossing Over with suitable example.",
@@ -43,22 +44,16 @@
     "Stronger linkage = fewer recombinants — state the inverse relationship."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Linkage and Crossing Over",
-    "Statement 2: Theorem related to Linkage and Crossing Over",
-    "Statement 3: Condition for Linkage and Crossing Over to be valid",
-    "Statement 4: Principle governing Linkage and Crossing Over",
-    "Statement 5: Corollary or consequence of Linkage and Crossing Over"
+    "Linked genes tend to be inherited together because they reside on the same chromosome, but crossing over between them generates recombinant gametes.",
+    "The frequency of recombination between two genes is proportional to the map distance separating them."
   ],
   "importantNotes": [
     "Linkage: same-chromosome co-inheritance; phases coupling/repulsion.",
     "Crossing over generates recombination proportional to distance."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Linkage and Crossing Over formula",
-    "Trick 2: Elimination technique for Linkage and Crossing Over MCQs",
-    "Trick 3: Dimensional analysis shortcut for Linkage and Crossing Over",
-    "Trick 4: Memory aid for Linkage and Crossing Over formulas",
-    "Trick 5: Time-saving approach for Linkage and Crossing Over problems"
+    "Identify recombinants by comparing to the PARENTAL phenotypes — the two least-frequent classes are usually the crossovers.",
+    "Gene-order problems: largest pair-sum distance = ends; subtract to find the middle gene's position."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Linkage and Crossing Over",
@@ -101,11 +96,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Linkage and Crossing Over",
-    "Concept 2: Key theorem or principle in Linkage and Crossing Over",
-    "Concept 3: Important application area of Linkage and Crossing Over",
-    "Concept 4: Fundamental relationship in Linkage and Crossing Over",
-    "Concept 5: Connection between Linkage and Crossing Over and other topics"
+    "Linkage keeps parental combinations together; crossing over during pachytene swaps segments between nonsister chromatids — the balance decides the ratio.",
+    "Recombination frequency is a DISTANCE measure: genes 50 cM apart assort independently; closer genes show parent-heavy testcross ratios."
   ],
   "importantTasks": [
     "Arrange three genes from recombination data and draw the map."
@@ -149,5 +141,10 @@
   ],
   "numericals": [
     "Map-drill: given recombination percentages, arrange three genes in order."
+  ],
+  "formulas": [
+    "Recombination frequency = (recombinants / total offspring) × 100%; 1 map unit (centimorgan) = 1% recombination",
+    "Testcross with linked genes gives parent-rich ratios (e.g. 8:1:1:8 instead of 1:1:1:1)",
+    "Map distance order: genes farther apart recombine more; maximum observable ≈ 50% (independent assortment limit)"
   ]
 }

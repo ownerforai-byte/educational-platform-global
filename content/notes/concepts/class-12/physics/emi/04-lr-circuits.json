@@ -19,7 +19,7 @@
     "❌ 'LR circuit decay time is infinite.' ✅ Current in an LR circuit decays exponentially; after $5\\tau$ (where $\\tau = L/R$), it is effectively zero.",
     "The inductor does not keep the battery voltage forever.",
     "At the first instant the resistor voltage is zero.",
-    "τ is L/R in seconds.",
+    "τ is L/R in seconds: 2 H/4 Ω = 0.5 s — check the units (H/Ω = V·s/A ÷ V/A = s); writing τ = R/L gives seconds⁻¹, and the dimensional slip flags itself.",
     "Decay is not a second growth formula."
   ],
   "practice": [
@@ -36,7 +36,8 @@
   "animation3D": "emi",
   "motionGraphics": "emi",
   "examples": [
-    "Example 5: Application in daily life involving LR Circuits"
+    "Example: L = 2 H, R = 10 Ω → τ = 0.2 s; current reaches ~99% (5τ) in 1 s.",
+    "Example: after one time constant, I = 0.632 I₀; after three, 0.95 I₀ — quote the 63%/95% ladder for graph questions."
   ],
   "practiceQuestions": [
     "Q1. Define and explain LR Circuits with suitable example.",
@@ -56,14 +57,11 @@
   ],
   "importantNotes": [
     "ε = −L dI/dt; mutual ε₂ = −M dI₁/dt.",
-    "LR transients with τ = L/R."
+    "LR transient: I = I₀(1 − e^(−t/τ)) growing toward V/R with τ = L/R — 2 H and 4 Ω give τ = 0.5 s and a final 3 A; the back-emf ε = −L dI/dt starts at V and decays to zero."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable LR Circuits formula",
-    "Trick 2: Elimination technique for LR Circuits MCQs",
-    "Trick 3: Dimensional analysis shortcut for LR Circuits",
-    "Trick 4: Memory aid for LR Circuits formulas",
-    "Trick 5: Time-saving approach for LR Circuits problems"
+    "Graph questions: mark τ, 2τ, 3τ on the time axis with 63%, 86%, 95% — the exponential ladder answers all reading questions.",
+    "Steady state: inductor acts as a plain wire (dI/dt = 0 → no back-EMF); all drop across R."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from LR Circuits",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of LR Circuits",
-    "Concept 2: Key theorem or principle in LR Circuits",
-    "Concept 3: Important application area of LR Circuits",
-    "Concept 4: Fundamental relationship in LR Circuits",
-    "Concept 5: Connection between LR Circuits and other topics"
+    "The time constant L/R measures the circuit's inertia: large L (more stored energy per amp) or small R (weak dissipation) → slower approach to steady state.",
+    "LR is the magnetic mirror of RC: τ = L/R ↔ τ = RC; growth/decay curves have identical shapes with the roles of V and I swapped."
   ],
   "importantTasks": [
     "Compute one LR time constant and one induced EMF."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: An inductor of 2 H carries a current changing at 5 A/s. Find the induced EMF.",
     "Problem: An LR circuit with L = 4 H, R = 8 Ω — find the time constant and current after one time constant."
+  ],
+  "formulas": [
+    "LR growth: I = I₀(1 − e^(−Rt/L)); decay: I = I₀e^(−Rt/L)",
+    "Time constant τ = L/R (seconds) — current reaches 63.2% of final in one τ",
+    "Energy during decay returns through R: U = ½LI² dissipated"
   ]
 }

@@ -79,11 +79,9 @@
     "Normal form needs the constant term positive after normalising — flip all signs first if needed."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Geometry 9-1",
-    "Statement 2: Theorem related to Geometry 9-1",
-    "Statement 3: Condition for Geometry 9-1 to be valid",
-    "Statement 4: Principle governing Geometry 9-1",
-    "Statement 5: Corollary or consequence of Geometry 9-1"
+    "Two lines are perpendicular exactly when the product of their slopes is −1, provided neither is vertical.",
+    "The section formula divides a segment internally in a given ratio, and the centroid of a triangle is its special case with ratio 2:1 from each vertex to the opposite side's midpoint.",
+    "The area of a triangle with coordinates (x₁,y₁), (x₂,y₂), (x₃,y₃) is half the absolute value of x₁(y₂−y₃) + x₂(y₃−y₁) + x₃(y₁−y₂), and three points are collinear exactly when this vanishes."
   ],
   "importantNotes": [
     "Geometry 9-1 is based on fundamental principles."
@@ -215,5 +213,15 @@
       "answer": "A",
       "explanation": "m₁m₂ = −1 translates to a₁a₂ + b₁b₂ = 0."
     }
+  ],
+  "formulas": [
+    "Distance: d = √((x₂−x₁)² + (y₂−y₁)²); midpoint M = ((x₁+x₂)/2, (y₁+y₂)/2)",
+    "Slope: m = (y₂−y₁)/(x₂−x₁); parallel m₁ = m₂; perpendicular m₁·m₂ = −1",
+    "Section formula (m:n internal): ((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n)); centroid = mean of vertices",
+    "Line forms: y − y₁ = m(x − x₁); ax + by + c = 0; distance from point = |ax₁+by₁+c|/√(a²+b²)"
+  ],
+  "universalFacts": [
+    "The shortest distance from a point to a line is along the perpendicular — the formula's modulus and normalisation encode this.",
+    "Three points are collinear exactly when the area of the triangle they form is zero: ½|x₁(y₂−y₃) + x₂(y₃−y₁) + x₃(y₁−y₂)| = 0."
   ]
 }

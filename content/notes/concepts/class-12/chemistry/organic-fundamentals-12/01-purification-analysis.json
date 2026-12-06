@@ -28,7 +28,8 @@
   "animation3D": "organic-fundamentals-12",
   "motionGraphics": "organic-fundamentals-12",
   "examples": [
-    "Example 5: Application in daily life involving Purification and Analysis"
+    "Example: sublimation purifies camphor from table salt (camphor sublimes, NaCl stays); crystallisation picks benzoic acid from a hot-saturated solution on cooling.",
+    "Example: Kjeldahl: 0.3 g organic compound consumes 20 mL of 0.5 N H₂SO₄ → %N = (1.4 × 0.5 × 20)/0.3 ≈ 46.7% (urea-like)."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Purification and Analysis with suitable example.",
@@ -43,22 +44,16 @@
     "Carius method (halogens/S via AgX/BaSO₄ precipitates) complements Lassaigne — name both when asked for quantitative halogen analysis."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Purification and Analysis",
-    "Statement 2: Theorem related to Purification and Analysis",
-    "Statement 3: Condition for Purification and Analysis to be valid",
-    "Statement 4: Principle governing Purification and Analysis",
-    "Statement 5: Corollary or consequence of Purification and Analysis"
+    "Organic compounds are purified by methods that exploit a single physical property differing sharply between the target and its impurities.",
+    "The carbon and hydrogen of an organic compound are estimated by complete combustion, absorbing the CO₂ in KOH and the water in anhydrous calcium chloride."
   ],
   "importantNotes": [
     "Every purification method exploits one physical property — name the property, not just the method.",
     "Kjeldahl fails for nitro/azo N; Dumas covers everything — quote the limitation."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Purification and Analysis formula",
-    "Trick 2: Elimination technique for Purification and Analysis MCQs",
-    "Trick 3: Dimensional analysis shortcut for Purification and Analysis",
-    "Trick 4: Memory aid for Purification and Analysis formulas",
-    "Trick 5: Time-saving approach for Purification and Analysis problems"
+    "Choose purification by ONE property: volatility → distillation; sublimability → sublimation; steam-volatility → steam distillation; solubility difference → crystallisation — property-matching is the whole answer.",
+    "Kjeldahl fails for nitro and azo compounds (N not converted to NH₄⁺) — the exception question."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Purification and Analysis",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Purification and Analysis",
-    "Concept 2: Key theorem or principle in Purification and Analysis",
-    "Concept 3: Important application area of Purification and Analysis",
-    "Concept 4: Fundamental relationship in Purification and Analysis",
-    "Concept 5: Connection between Purification and Analysis and other topics"
+    "Purification method matching: sublimation for sublimable solids (camphor, naphthalene); distillation for volatile liquids; fractional for close b.p.; steam distillation for steam-volatile/immiscible (aniline, o-nitrophenol); chromatography for close polarities.",
+    "Quantitative analysis: C by Liebig (CO₂ absorption), H by water absorption, N by Dumas/Kjeldahl, X by Carius, S by BaSO₄, O by difference."
   ],
   "importantTasks": [
     "Match six mixtures to their best purification method with one-line reasons.",
@@ -212,5 +204,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Rf = distance moved by spot / distance moved by solvent front (paper/TLC chromatography, 0 < Rf < 1)",
+    "DUMAS method: %N = (28/22400) × (V_N2 at STP / mass) × 100; KJELDAHL: %N = (1.4 × M × V)/w",
+    "Carius method for halogens/sulphur: AgX or BaSO₄ gravimetrically"
   ]
 }

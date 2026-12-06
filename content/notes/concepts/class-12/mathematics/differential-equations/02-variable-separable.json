@@ -28,7 +28,8 @@
   "animation3D": "differential-equations",
   "motionGraphics": "differential-equations",
   "examples": [
-    "Example 5: Application in daily life involving Variable Separable Equations"
+    "Example: dy/dx = xy → dy/y = x dx → ln|y| = x²/2 + C → y = Ae^(x²/2).",
+    "Example: dy/dx = e^(x+y) = eˣeʸ → ∫e^(−y)dy = ∫eˣdx → −e^(−y) = eˣ + C."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Variable Separable Equations with suitable example.",
@@ -43,22 +44,16 @@
     "Verify each solution by substituting back into the DE — cheap insurance against algebra slips."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Variable Separable Equations",
-    "Statement 2: Theorem related to Variable Separable Equations",
-    "Statement 3: Condition for Variable Separable Equations to be valid",
-    "Statement 4: Principle governing Variable Separable Equations",
-    "Statement 5: Corollary or consequence of Variable Separable Equations"
+    "A variable-separable equation can be written with all y-terms on one side and all x-terms on the other, allowing term-by-term integration.",
+    "Exponential growth and decay models arise from the separable equation dy/dt = ky, whose solution is proportional exponential growth."
   ],
   "importantNotes": [
     "Type decision tree: separable → separate; same degree in x,y → y = vx; linear form → integrating factor.",
     "Always add +C at the integration step, then apply initial conditions — the constant is where marks hide."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Variable Separable Equations formula",
-    "Trick 2: Elimination technique for Variable Separable Equations MCQs",
-    "Trick 3: Dimensional analysis shortcut for Variable Separable Equations",
-    "Trick 4: Memory aid for Variable Separable Equations formulas",
-    "Trick 5: Time-saving approach for Variable Separable Equations problems"
+    "Factor before you conclude: e^(x+y) separates (product) but e^(x+y) + 1 does not — check the algebraic form, not the look.",
+    "Initial-value problems: find C from the condition immediately after integrating — carrying a live C to the end doubles the algebra."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Variable Separable Equations",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Variable Separable Equations",
-    "Concept 2: Key theorem or principle in Variable Separable Equations",
-    "Concept 3: Important application area of Variable Separable Equations",
-    "Concept 4: Fundamental relationship in Variable Separable Equations",
-    "Concept 5: Connection between Variable Separable Equations and other topics"
+    "Separability test: the right side must factor into a pure-x times a pure-y product — sums like dy/dx = x + y are NOT separable (need other methods).",
+    "The constant of integration appears once, on either side — merging the two constants into one A = e^C is standard."
   ],
   "importantTasks": [
     "Solve one DE of each type: separable, homogeneous, linear.",
@@ -202,5 +194,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Form: dy/dx = f(x)g(y) → separate: dy/g(y) = f(x)dx → integrate both sides",
+    "Standard separable results: ∫dy/(y) = ln|y|; growth/decay: dy/dt = ky → y = Ae^(kt)",
+    "Check by differentiating the solution — it must reproduce the DE"
   ]
 }

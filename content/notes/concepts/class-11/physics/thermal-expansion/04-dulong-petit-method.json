@@ -52,10 +52,9 @@
     "Derivation result for Dulong and Petit Method"
   ],
   "keyPoints": [
-    "ΔL = α L ΔT",
-    "The Dulong–Petit method reads expansion between fixed temperatures",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "ΔL = αLΔT: the linear expansion the Dulong–Petit apparatus measures — a heated rod pushes a lever, and the pointer's sweep reads ΔL from which α = ΔL/(LΔT) follows.",
+    "Convert units before substituting: rod length in metres, temperature rise in K (equals °C difference), pointer readings scaled to actual extension before α is computed.",
+    "Quote the unit with the result: 'α = 1.9 × 10⁻⁵ K⁻¹ (brass)' — per kelvin, quoted against the material; the value's smallness is the point, not an error."
   ],
   "summary": "Dulong and Petit Method is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
@@ -67,15 +66,12 @@
     "A rod is 1.00 m at 0°C and extends by 1.7 mm at 100°C. Find α. ΔL = 1.7 × 10^−3 m and L = 1.00 m. ΔT = 100 K."
   ],
   "importantNotes": [
-    "γ_abs = γ_app + γ_container.",
-    "Water: maximum density at 4 °C."
+    "Liquid vs solid bookkeeping: γ_abs = γ_app + γ_container — Dulong–Petit's apparent expansion under-measures the true one by the vessel's own growth; the correction is the method's reason for existing.",
+    "Water's 4 °C maximum density: cooling from 4 to 0 °C EXPANDS water — the γ < 0 window that bursts pipes and floats ice; every other liquid in the syllabus expands monotonically."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Dulong and Petit Method formula",
-    "Trick 2: Elimination technique for Dulong and Petit Method MCQs",
-    "Trick 3: Dimensional analysis shortcut for Dulong and Petit Method",
-    "Trick 4: Memory aid for Dulong and Petit Method formulas",
-    "Trick 5: Time-saving approach for Dulong and Petit Method problems"
+    "Final formula: γ_liquid = γ_measured + γ_bulb — quote the addition explicitly; the correction direction is the examined idea.",
+    "Describe the apparatus in one line: U-shaped bulb-and-tube, two constant-temperature baths, level readings — the diagram description earns its own mark."
   ],
   "examNotes": [
     "Water's anomalous expansion (maximum density at 4 °C) is the classic discussion point — explain the lake consequence.",
@@ -118,11 +114,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Dulong and Petit Method",
-    "Concept 2: Key theorem or principle in Dulong and Petit Method",
-    "Concept 3: Important application area of Dulong and Petit Method",
-    "Concept 4: Fundamental relationship in Dulong and Petit Method",
-    "Concept 5: Connection between Dulong and Petit Method and other topics"
+    "The Dulong–Petit method measures a liquid's apparent expansion in a graduated bulb immersed in baths at two temperatures, then adds the bulb's own γ to recover the real expansivity.",
+    "Because liquids have no fixed shape, every liquid-expansion measurement is relative to its container — the method's entire design exists to correct for that."
   ],
   "importantTasks": [
     "Convert one apparent expansivity to absolute and explain the water anomaly."

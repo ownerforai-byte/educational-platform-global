@@ -36,7 +36,8 @@
   "animation3D": "current-electricity",
   "motionGraphics": "current-electricity",
   "examples": [
-    "Example 5: Application in daily life involving Resistors in Combination"
+    "Example: 6 Ω and 3 Ω in parallel → (6×3)/9 = 2 Ω; in series → 9 Ω — the pair spans a factor of 4.5.",
+    "Example: 4 equal resistors R: all series 4R; all parallel R/4 — extremes bracket every mixed network."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Resistors in Combination with suitable example.",
@@ -56,14 +57,11 @@
   ],
   "importantNotes": [
     "Series/parallel reduction; current division.",
-    "Wheatstone balance: P/Q = R/S."
+    "Series and parallel in one line: R_series = ΣR (currents shared, voltages add) and 1/R_parallel = Σ1/R (voltages shared, currents add) — two 4 Ω in series make 8 Ω; in parallel, 2 Ω; the Wheatstone balance P/Q = R/S is the parallel rule dressed as a bridge."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Resistors in Combination formula",
-    "Trick 2: Elimination technique for Resistors in Combination MCQs",
-    "Trick 3: Dimensional analysis shortcut for Resistors in Combination",
-    "Trick 4: Memory aid for Resistors in Combination formulas",
-    "Trick 5: Time-saving approach for Resistors in Combination problems"
+    "For two resistors in parallel use the product-over-sum formula — three-resistor cases are faster via 1/R addition.",
+    "Balance-check your answer: parallel result < min branch; series result > max branch — two seconds of verification."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Resistors in Combination",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Resistors in Combination",
-    "Concept 2: Key theorem or principle in Resistors in Combination",
-    "Concept 3: Important application area of Resistors in Combination",
-    "Concept 4: Fundamental relationship in Resistors in Combination",
-    "Concept 5: Connection between Resistors in Combination and other topics"
+    "Parallel resistance is always LESS than the smallest branch (extra paths ease current flow) — a sanity check that catches combination errors instantly.",
+    "In series the largest resistor takes the most voltage; in parallel the smallest resistor draws the most current — current takes the easy path."
   ],
   "importantTasks": [
     "Reduce one network and balance one Wheatstone bridge."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: Find the equivalent resistance of 6 Ω and 3 Ω in parallel, in series with 5 Ω, across 12 V — find all currents.",
     "Problem: A Wheatstone bridge has P = 4, Q = 6, R = 8 — find S for balance."
+  ],
+  "formulas": [
+    "Series: R_eq = R₁ + R₂ + ... (same current, voltages add)",
+    "Parallel: 1/R_eq = 1/R₁ + 1/R₂ + ... (same voltage, currents add); two-resistor shortcut R_eq = R₁R₂/(R₁+R₂)",
+    "Current divider (two branches): I₁ = I·R₂/(R₁+R₂); voltage divider: V₁ = V·R₁/(R₁+R₂)"
   ]
 }

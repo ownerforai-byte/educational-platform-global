@@ -28,7 +28,7 @@
     "❌ skip the key fact → ✅ lens maker: 1/f = (μ − 1)(1/r₁ − 1/r₂). power p = 1/f (dioptre, f in metres); lenses add powers in contact..",
     "Power uses metres, not centimetres.",
     "R2 for the second convex surface is negative in this convention.",
-    "A concave lens has negative power.",
+    "A concave lens has negative power: P = 1/f with f < 0 (virtual focus) — a −2 D lens diverges rays as if from 50 cm behind it; the negative sign is the lens's character, not a bookkeeping choice.",
     "The lens formula is 1/v − 1/u, not the mirror's plus sign."
   ],
   "bounds": [
@@ -58,18 +58,15 @@
     "What is the sign of f for a convex lens in air?"
   ],
   "formulas": [
-    "1/f = (μ−1)(1/R₁ − 1/R₂)",
-    "P = 1/f",
-    "n = sin((A+D)/2)/sin(A/2)"
+    "Lens-maker's formula: 1/f = (μ − 1)(1/R₁ − 1/R₂) — μ = 1.5, R₁ = 20 cm, R₂ = −20 cm gives f = 20 cm, P = +5 D; the lens grinder designs f by choosing radii and glass.",
+    "Power: P = 1/f with f in metres — f = 20 cm gives P = +5 D; powers in contact add, which is how optometrists sum prescriptions.",
+    "Not this topic: the prism formula belongs to refraction through prisms; the lens topic runs on the maker's formula, the thin-lens equation 1/f = 1/v − 1/u and P = 1/f."
   ],
   "numericals": [
     "A symmetric double-convex lens has μ = 1.50 and both radii of magnitude 20 cm. Find f and the power."
   ],
   "keyPoints": [
-    "A convex lens has positive power.",
-    "The lens-maker formula uses both radii.",
-    "Power in dioptres needs f in metres.",
-    "A shorter focal length is a stronger lens."
+    "A convex lens has positive power: P = 1/f > 0 converges parallel rays to a real focus; a concave lens's negative power diverges them as if from a virtual focus."
   ],
   "summary": "The lens-maker formula builds 1/f from the index and the two radii. A symmetric convex lens of index 1.50 and radii 20 cm has f = 20 cm. Power is 1/f in metres, so that lens is 5.0 D. The imaging equation is 1/v − 1/u = 1/f.",
   "mcqs": [
@@ -124,22 +121,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "P = 1/f in metres.",
+    "P = 1/f in metres: 25 cm → 0.25 m → +4 D — the cm-to-m conversion is the whole numerical; powers in contact then add algebraically.",
     "Symmetric convex: the two radii add in the bracket."
   ],
   "specialNotes": [
-    "A 2 D lens has f = 0.50 m.",
+    "A 2 D lens has f = 0.50 m: P = 2 → f = 1/P = 0.5 m — the inversion between dioptres and focal length; reading-glass powers (+1 to +3 D) mean focal lengths of 1 m down to 33 cm.",
     "μ is the index of the glass relative to the surrounding medium."
   ],
   "importantNotes": [
     "Convert f to metres before calling the result dioptres.",
-    "Draw the sign of each radius."
+    "Draw the sign of each radius: R positive when the surface bulges toward the incident light — a biconvex lens is (+R, −R) and the subtraction (1/R₁ − 1/R₂) doubles; sign errors here flip converging to diverging on paper."
   ],
   "importantConcepts": [
-    "Lens maker",
-    "Dioptre",
-    "Convex and concave",
-    "Thin-lens equation"
+    "Lens maker — 1/f = (μ − 1)(1/R₁ − 1/R₂): focal length from glass index and surface curvatures. Example: μ = 1.5, R₁ = 20 cm, R₂ = −20 cm gives f = 20 cm; the lens grinder chooses radii to hit a target f.",
+    "Dioptre — P = 1/f with f in metres, the lens's rating unit: +4 D converges with f = 25 cm. Example: reading glasses +1 to +3 D mean focal lengths 1 m down to 33 cm; the optometrist's prescription is a power list.",
+    "Convex and concave — positive P converges (real focus), negative P diverges (virtual focus): the sign IS the identity. Example: a −2 D lens spreads rays as if from 50 cm behind it — myopia's correcting lens.",
+    "Thin-lens equation — 1/f = 1/v − 1/u: object 30 cm from a 10 cm lens images at 15 cm (real, inverted, ½×); object inside f gives a virtual upright magnified image. Example: the magnifying glass regime is u < f — same lens, two regimes, one equation."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

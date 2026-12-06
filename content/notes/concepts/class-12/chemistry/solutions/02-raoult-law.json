@@ -28,7 +28,8 @@
   "animation3D": "solutions",
   "motionGraphics": "solutions",
   "examples": [
-    "Example 5: Application in daily life involving Raoult's Law"
+    "Example: pure water P° = 31.8 mmHg at 25 °C; with x(glucose) = 0.1, P = 0.9 × 31.8 = 28.6 mmHg; relative lowering = 0.1 exactly.",
+    "Example: benzene–toluene (both volatile) with x(benzene) = 0.5, P° = 120/40 mmHg → P_total = 60 + 20 = 80 mmHg, vapour richer in benzene (75%)."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Raoult's Law with suitable example.",
@@ -43,22 +44,16 @@
     "Raoult's law is the liquid-phase analogue of Dalton's law; stating this link earns comprehension marks."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Raoult's Law",
-    "Statement 2: Theorem related to Raoult's Law",
-    "Statement 3: Condition for Raoult's Law to be valid",
-    "Statement 4: Principle governing Raoult's Law",
-    "Statement 5: Corollary or consequence of Raoult's Law"
+    "Raoult's law states that the partial vapour pressure of a component in solution equals its mole fraction times its pure-component vapour pressure.",
+    "Solutions obeying Raoult's law over the whole composition range are ideal; real solutions deviate because unlike-molecule interactions differ from like-molecule interactions."
   ],
   "importantNotes": [
     "p_total = x₁p₁° + x₂p₂° for ideal solutions; vapour composition y_i = p_i/p_total completes the calculation.",
     "Positive deviation → minimum-boiling azeotrope (ethanol–water); negative deviation → maximum-boiling (HNO₃–water)."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Raoult's Law formula",
-    "Trick 2: Elimination technique for Raoult's Law MCQs",
-    "Trick 3: Dimensional analysis shortcut for Raoult's Law",
-    "Trick 4: Memory aid for Raoult's Law formulas",
-    "Trick 5: Time-saving approach for Raoult's Law problems"
+    "Classify deviation in one step: ΔH_mix < 0 → negative deviation; ΔH_mix > 0 → positive — thermodynamics decides, not intuition.",
+    "Azeotrope questions: remember azeotropes CANNOT be separated by simple distillation — that is their defining exam fact."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Raoult's Law",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Raoult's Law",
-    "Concept 2: Key theorem or principle in Raoult's Law",
-    "Concept 3: Important application area of Raoult's Law",
-    "Concept 4: Fundamental relationship in Raoult's Law",
-    "Concept 5: Connection between Raoult's Law and other topics"
+    "Positive deviation (P > Raoult, e.g. ethanol + cyclohexane): solute–solvent attraction WEAKER than self-attraction → endothermic mixing, expanded volume.",
+    "Negative deviation (P < Raoult, e.g. chloroform + acetone): H-bonding between unlike molecules → exothermic, contracted volume; strong deviation can produce azeotropes (constant-boiling mixtures that distil like pure liquids)."
   ],
   "importantTasks": [
     "Sketch the p–x–y diagram for positive and negative deviations marking the azeotrope point.",
@@ -202,5 +194,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Raoult's law (volatile solvent): P_A = x_A · P°_A",
+    "Ideal solution total pressure: P_total = x_A P°_A + x_B P°_B",
+    "Relative lowering of vapour pressure: (P° − P)/P° = x_solute (non-volatile solute)",
+    "Ideal-solution conditions: ΔH_mix = 0, ΔV_mix = 0, A–B interactions = A–A = B–B"
   ]
 }

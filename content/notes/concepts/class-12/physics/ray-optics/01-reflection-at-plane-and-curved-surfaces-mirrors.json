@@ -58,18 +58,15 @@
     "What image does an object at the centre of a concave mirror give?"
   ],
   "formulas": [
-    "1/f = (μ−1)(1/R₁ − 1/R₂)",
-    "P = 1/f",
-    "n = sin((A+D)/2)/sin(A/2)"
+    "Lens-maker's formula context: 1/f = (μ − 1)(1/R₁ − 1/R₂) sets the lens focal length that mirrors do not need — mirrors reflect, lenses refract; the mirror formula 1/f = 1/v + 1/u and f = R/2 govern this topic.",
+    "Power context: P = 1/f applies to lenses; a mirror's 'power' is 2/R — mixing the dioptre convention across mirrors and lenses is a sign-chapter error.",
+    "Prism context: n = sin((A + D_m)/2)/sin(A/2) belongs to refraction through prisms; the mirror topic needs only 1/f = 1/v + 1/u, m = −v/u and f = R/2 — knowing which formulas belong where is itself the discipline."
   ],
   "numericals": [
     "A concave mirror has f = −10 cm. An object is at u = −20 cm. Find v."
   ],
   "keyPoints": [
-    "Angle of incidence equals angle of reflection.",
-    "A plane-mirror image is virtual.",
-    "A concave mirror can form a real image.",
-    "Cartesian u is negative for a real object."
+    "A plane-mirror image is virtual, upright, same-size and laterally reversed — perverted left-right; the image is as far BEHIND the mirror as the object is in front."
   ],
   "summary": "Reflection equates the angles from the normal. A plane mirror gives a virtual image as far behind as the object is in front. A concave mirror uses 1/v + 1/u = 1/f with negative f, and an object at the centre is imaged at the centre, real and inverted.",
   "mcqs": [
@@ -128,18 +125,18 @@
     "At the centre: image at the centre, same size, inverted."
   ],
   "specialNotes": [
-    "f = R/2.",
+    "f = R/2: the focal length is half the radius of curvature — a 40 cm-radius concave mirror focuses parallel light at 20 cm; the paraxial approximation buys this simplicity.",
     "A convex mirror's image is always virtual for a real object."
   ],
   "importantNotes": [
-    "State the sign convention.",
+    "State the sign convention: real-is-positive for mirrors (u, v positive for real object/image) or the Cartesian convention — declare it once, apply it consistently, and the algebra keeps the physics honest.",
     "Negative mirror magnification means inverted."
   ],
   "importantConcepts": [
-    "Law of reflection",
-    "Plane mirror",
-    "Concave mirror",
-    "Sign convention"
+    "Law of reflection — angle of incidence equals angle of reflection, both from the normal, in one plane: the founding law of ray optics. Example: a 30°-from-normal ray leaves at 30°; measured from the surface instead, both become 60° — the normal convention keeps every law consistent.",
+    "Plane mirror — virtual, upright, same-size image as far behind the mirror as the object is in front, laterally reversed. Example: your mirror image raises the hand your real left hand is on — left-right is flipped, up-down is not; the reversal is front-to-back, perceived as left-right.",
+    "Concave mirror — converging with real focus at f = R/2: object beyond C gives a diminished inverted real image; inside f gives a magnified virtual one. Example: the shaving mirror (object inside f) magnifies; the telescope mirror (object at infinity) focuses to a point.",
+    "Sign convention — distances measured from the pole, real-is-positive (or Cartesian, declared once): consistency is the entire skill. Example: u = 30 cm, f = 10 cm in real-is-positive gives 1/v = 1/10 − 1/30 → v = 15 cm real inverted; the same physics under Cartesian signs moves the minus signs, not the answer."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

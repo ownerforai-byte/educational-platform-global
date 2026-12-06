@@ -19,7 +19,7 @@
     "Solve at least 5 problems on vaccination and immunization from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Classify ten vaccines."
+    "Classify ten vaccines by type: killed (rabies, whole-cell pertussis), live attenuated (BCG, MMR, oral polio), toxoid (tetanus, diphtheria), subunit/recombinant (hepatitis B, HPV), conjugate (pneumococcal) — name the type before the brand."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -29,7 +29,8 @@
   "animation3D": "human-health-diseases",
   "motionGraphics": "human-health-diseases",
   "examples": [
-    "Example 5: Application in daily life involving Vaccination and Immunization"
+    "Example: BCG contains live attenuated Mycobacterium bovis — gives a cellular response (Mantoux-positive) protecting against severe childhood TB.",
+    "Example: Hepatitis B vaccine is a recombinant surface-antigen protein made in yeast — no live organism, safe even for immunocompromised."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Vaccination and Immunization with suitable example.",
@@ -43,22 +44,16 @@
     "Herd immunity protects those who cannot be vaccinated — the equity argument in one line."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Vaccination and Immunization",
-    "Statement 2: Theorem related to Vaccination and Immunization",
-    "Statement 3: Condition for Vaccination and Immunization to be valid",
-    "Statement 4: Principle governing Vaccination and Immunization",
-    "Statement 5: Corollary or consequence of Vaccination and Immunization"
+    "Vaccination immunises by exposing the immune system to antigenic material without causing the disease, generating memory lymphocytes.",
+    "Herd immunity protects unvaccinated individuals when a sufficiently high proportion of the population is immune."
   ],
   "importantNotes": [
     "Vaccination: antigen exposure → memory → protection.",
-    "Vaccine types and herd immunity."
+    "Vaccine types and herd immunity: killed (rabies), live attenuated (BCG, MMR), toxoid (tetanus) and subunit/recombinant (hepatitis B); coverage above ~90% protects even the unvaccinated by starving the pathogen of hosts."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Vaccination and Immunization formula",
-    "Trick 2: Elimination technique for Vaccination and Immunization MCQs",
-    "Trick 3: Dimensional analysis shortcut for Vaccination and Immunization",
-    "Trick 4: Memory aid for Vaccination and Immunization formulas",
-    "Trick 5: Time-saving approach for Vaccination and Immunization problems"
+    "Classify vaccines by type when asked 'which is live?': BCG, OPV, MMR live; DPT, rabies killed; HepB recombinant — three buckets.",
+    "Active vs passive in one line: active = your own memory (slow, lasting); passive = borrowed antibodies (instant, temporary)."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Vaccination and Immunization",
@@ -101,11 +96,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Vaccination and Immunization",
-    "Concept 2: Key theorem or principle in Vaccination and Immunization",
-    "Concept 3: Important application area of Vaccination and Immunization",
-    "Concept 4: Fundamental relationship in Vaccination and Immunization",
-    "Concept 5: Connection between Vaccination and Immunization and other topics"
+    "Vaccination creates ACTIVE artificial immunity: exposure to a harmless antigen form primes memory cells without causing disease — Edward Jenner's cowpox (vacca = cow) named the field.",
+    "Passive immunisation (antivenom, tetanus immunoglobulin) gives ready-made antibodies for emergencies — immediate protection, no memory."
   ],
   "importantTasks": [
     "Classify ten vaccines by type and explain one herd-immunity calculation."
@@ -149,5 +141,10 @@
   ],
   "numericals": [
     "Vaccine-type drill: classify ten vaccines by type."
+  ],
+  "formulas": [
+    "Vaccine types: live attenuated (BCG, MMR), killed/inactivated (rabies), toxoid (tetanus), subunit/recombinant (Hepatitis B surface antigen)",
+    "Herd immunity threshold: when a sufficient fraction is immune, epidemics cannot sustain — protection extends to the unvaccinated",
+    "Cold chain: 2–8 °C for most live vaccines (OPV below freezing)"
   ]
 }

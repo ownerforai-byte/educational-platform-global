@@ -28,7 +28,8 @@
   "animation3D": "differentiation",
   "motionGraphics": "differentiation",
   "examples": [
-    "Example 5: Application in daily life involving Parametric and Implicit Functions"
+    "Example: x = at², y = 2at → dx/dt = 2at, dy/dt = 2a → dy/dx = 2a/2at = 1/t (parabola's slope in parameter form).",
+    "Example: find dy/dx for x² + xy + y² = 4: 2x + y + x(dy/dx) + 2y(dy/dx) = 0 → dy/dx = −(2x+y)/(x+2y)."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Parametric and Implicit Functions with suitable example.",
@@ -43,22 +44,16 @@
     "Eliminate the parameter when a Cartesian check is possible — verification beats doubt."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Parametric and Implicit Functions",
-    "Statement 2: Theorem related to Parametric and Implicit Functions",
-    "Statement 3: Condition for Parametric and Implicit Functions to be valid",
-    "Statement 4: Principle governing Parametric and Implicit Functions",
-    "Statement 5: Corollary or consequence of Parametric and Implicit Functions"
+    "For a curve given parametrically, the derivative dy/dx is the ratio of the rates of change of y and x with respect to the parameter.",
+    "Implicit functions are differentiated by applying the chain rule to each occurrence of the dependent variable and solving the resulting linear equation for dy/dx."
   ],
   "importantNotes": [
     "dy/dx = (dy/dt)/(dx/dt); d²y/dx² = [d(dy/dx)/dt]/(dx/dt) — the division by dx/dt is the exam trap.",
     "Cycloid/astroid standard results are worth memorising with their slopes."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Parametric and Implicit Functions formula",
-    "Trick 2: Elimination technique for Parametric and Implicit Functions MCQs",
-    "Trick 3: Dimensional analysis shortcut for Parametric and Implicit Functions",
-    "Trick 4: Memory aid for Parametric and Implicit Functions formulas",
-    "Trick 5: Time-saving approach for Parametric and Implicit Functions problems"
+    "In implicit work, collect all dy/dx terms on one side BEFORE solving — mixing them with constants is the standard algebra slip.",
+    "For second parametric derivatives, differentiate the FIRST result (a function of t) with respect to t, then divide by dx/dt — two steps, in that order."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Parametric and Implicit Functions",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Parametric and Implicit Functions",
-    "Concept 2: Key theorem or principle in Parametric and Implicit Functions",
-    "Concept 3: Important application area of Parametric and Implicit Functions",
-    "Concept 4: Fundamental relationship in Parametric and Implicit Functions",
-    "Concept 5: Connection between Parametric and Implicit Functions and other topics"
+    "Implicit differentiation uses the chain rule on every y: d/dx(y²) = 2y·dy/dx — the dy/dx factor is the whole trick.",
+    "Parametric curves describe x and y independently through t; the slope combines the two rates as a ratio."
   ],
   "importantTasks": [
     "Find dy/dx and d²y/dx² for two parametric pairs.",
@@ -199,5 +191,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Parametric: dy/dx = (dy/dt)/(dx/dt); second derivative d²y/dx² = d(dy/dx)/dt ÷ dx/dt",
+    "Implicit: differentiate both sides w.r.t. x treating y as y(x) — every y-term produces a dy/dx factor; then solve algebraically",
+    "Example structure: x² + y² = 25 → 2x + 2y(dy/dx) = 0 → dy/dx = −x/y"
   ]
 }

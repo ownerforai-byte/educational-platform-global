@@ -27,7 +27,8 @@
   "animation3D": "three-dimensional-geometry",
   "motionGraphics": "three-dimensional-geometry",
   "examples": [
-    "Example 5: Application in daily life involving Distance of Point from Plane"
+    "Example: distance of (1,2,3) from 2x + 3y − z + 5 = 0: |2+6−3+5|/√(4+9+1) = 10/√14 ≈ 2.67.",
+    "Example: parallel planes x+y+z = 2 and x+y+z = 8: distance = 6/√3 = 2√3."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Distance of Point from Plane with suitable example.",
@@ -42,22 +43,16 @@
     "Foot of perpendicular: parametrise the line, impose perpendicularity — the alternative full-length method."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Distance of Point from Plane",
-    "Statement 2: Theorem related to Distance of Point from Plane",
-    "Statement 3: Condition for Distance of Point from Plane to be valid",
-    "Statement 4: Principle governing Distance of Point from Plane",
-    "Statement 5: Corollary or consequence of Distance of Point from Plane"
+    "The perpendicular distance from a point to a plane equals the absolute value of the plane equation evaluated at the point, divided by the norm of the normal vector.",
+    "The distance between two parallel planes is the difference of their constants divided by the norm of the common normal vector."
   ],
   "importantNotes": [
     "Point-plane: |ax₁+by₁+cz₁+d|/|n|; parallel planes: Δd/|n|.",
     "Point-line (3D): |(P−A)×d̂| — cross product does the geometry."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Distance of Point from Plane formula",
-    "Trick 2: Elimination technique for Distance of Point from Plane MCQs",
-    "Trick 3: Dimensional analysis shortcut for Distance of Point from Plane",
-    "Trick 4: Memory aid for Distance of Point from Plane formulas",
-    "Trick 5: Time-saving approach for Distance of Point from Plane problems"
+    "Bring the plane equation to ax+by+cz+d = 0 form BEFORE substituting — the sign of d matters inside the modulus.",
+    "For parallel planes, make the coefficients identical by multiplying one equation; then subtract the constants."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Distance of Point from Plane",
@@ -111,11 +106,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Distance of Point from Plane",
-    "Concept 2: Key theorem or principle in Distance of Point from Plane",
-    "Concept 3: Important application area of Distance of Point from Plane",
-    "Concept 4: Fundamental relationship in Distance of Point from Plane",
-    "Concept 5: Connection between Distance of Point from Plane and other topics"
+    "The formula is the projection of the point-to-plane vector onto the unit normal — understanding it as a projection explains the modulus and the denominator.",
+    "Parallel planes share normals; the distance between them needs the SAME (a,b,c) — normalise the second equation first if they differ by a scalar."
   ],
   "importantTasks": [
     "Compute four point-to-plane distances including one with sign analysis.",
@@ -199,5 +191,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Point–plane: d = |ax₁ + by₁ + cz₁ + d|/√(a²+b²+c²)",
+    "Distance between parallel planes ax+by+cz = d₁ and = d₂: |d₁ − d₂|/√(a²+b²+c²)",
+    "Foot of perpendicular and image of a point in a plane follow from the normal direction"
   ]
 }

@@ -125,6 +125,10 @@ fun AppHeader(
 
                 Spacer(Modifier.weight(1f))
 
+                // Universal clock - the exact time at the device's place.
+                HeaderClock()
+                Spacer(Modifier.width(6.dp))
+
                 if (!showSearchRow) {
                     IconActionButton(Icons.Filled.Search, "Search the platform", onOpenSearch)
                     Spacer(Modifier.width(6.dp))

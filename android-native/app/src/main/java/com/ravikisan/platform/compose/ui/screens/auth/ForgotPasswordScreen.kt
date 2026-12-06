@@ -100,7 +100,7 @@ fun ForgotPasswordScreen(
             Button(onClick = onBackToLogin, modifier = Modifier.fillMaxWidth()) {
                 Text("Back to sign in")
             }
-            TextButton(onClick = { viewModel.clearError() }, modifier = Modifier.fillMaxWidth()) {
+            TextButton(onClick = { viewModel.resetRecoveryState() }, modifier = Modifier.fillMaxWidth()) {
                 Text("Use a different email")
             }
             Spacer(Modifier.height(16.dp))

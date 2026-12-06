@@ -55,10 +55,10 @@
     "Derivation result for Electric Current and Drift Velocity"
   ],
   "keyPoints": [
-    "I = n e A v_d",
-    "J = I/A = n e v_d",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "I = neAv_d: current from carrier density, charge, area and drift speed — copper (n = 8.5 × 10²⁸ /m³) carrying 1 A in 1 mm² has v_d ≈ 7 × 10⁻⁵ m/s, slower than a snail.",
+    "J = I/A = ne v_d: current density as the local statement — the vector form J = σE is Ohm's law's microscopic face.",
+    "Convert units before substituting: mm² to m² (×10⁻⁶) and minutes to seconds before I = neAv_d — the drift-velocity answer lives or dies on the area conversion.",
+    "Quote the unit with the result: 'v_d = 7 × 10⁻⁵ m/s' — drift speeds are small; quoting '0.07 mm/s' without context invites the mark-loss that it is the ELECTRONS, not the signal, that drift."
   ],
   "summary": "Electric Current and Drift Velocity is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
@@ -70,15 +70,12 @@
     "n = 8.0 × 10^28 per cubic metre, A = 2.0 × 10^−6 m^2 and I = 2.56 A. Take e = 1.6 × 10^−19 C. Find v_d. v_d = I / (n e A). n e = 8.0 × 10^28 × 1.6 × 10^−19 = 1.28 × 10^10."
   ],
   "importantNotes": [
-    "I = neAv_d; V = IR.",
+    "The current pair: I = neAv_d (microscopic — carriers in the wire) and V = IR (macroscopic — circuit behaviour); the first explains WHY copper conducts, the second predicts WHAT the ammeter reads.",
     "ρ = RA/l; stretching changes R via l and A."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Electric Current and Drift Velocity formula",
-    "Trick 2: Elimination technique for Electric Current and Drift Velocity MCQs",
-    "Trick 3: Dimensional analysis shortcut for Electric Current and Drift Velocity",
-    "Trick 4: Memory aid for Electric Current and Drift Velocity formulas",
-    "Trick 5: Time-saving approach for Electric Current and Drift Velocity problems"
+    "Numericals: compute v_d from I/(neA) with n ≈ 8.5×10²⁸ m⁻³ for copper — the tiny answer (~mm/s) is the discussion point.",
+    "Distinguish three speeds: thermal (~10⁶ m/s), drift (~10⁻⁴ m/s), signal (~10⁸ m/s) — one line each."
   ],
   "examNotes": [
     "Drift speed is surprisingly small (~mm/s) though lights turn on instantly — explain the field-propagation distinction.",
@@ -121,11 +118,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Electric Current and Drift Velocity",
-    "Concept 2: Key theorem or principle in Electric Current and Drift Velocity",
-    "Concept 3: Important application area of Electric Current and Drift Velocity",
-    "Concept 4: Fundamental relationship in Electric Current and Drift Velocity",
-    "Concept 5: Connection between Electric Current and Drift Velocity and other topics"
+    "Drift velocity v_d = eEτ/m arises from repeated acceleration and collision — the average velocity superimposed on random thermal motion (~10⁶ m/s) is only ~10⁻⁴ m/s.",
+    "I = neAv_d links the macroscopic current to carrier density n — semiconductors have small n but adequate I because v_d can be large."
   ],
   "importantTasks": [
     "Compute one drift velocity and one stretched-wire resistance."

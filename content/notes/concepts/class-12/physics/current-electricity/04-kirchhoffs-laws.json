@@ -36,7 +36,8 @@
   "animation3D": "current-electricity",
   "motionGraphics": "current-electricity",
   "examples": [
-    "Example 5: Application in daily life involving Kirchhoff's Laws"
+    "Example: two-loop circuit: label currents, write junction equation I₁ = I₂ + I₃, then two loop equations — three equations, three unknowns, solve linearly.",
+    "Example: Wheatstone with P = 4 Ω, Q = 6 Ω, R = 8 Ω balanced → S = QR/P = 12 Ω."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Kirchhoff's Laws with suitable example.",
@@ -56,14 +57,11 @@
   ],
   "importantNotes": [
     "V = ε ± Ir by mode; cell combination rules.",
-    "Systematic loop equations."
+    "Systematic loop equations: label every branch current with a direction, write ΣI = 0 at each junction and ΣE = ΣIR around each closed loop — consistency of sign matters more than the direction you guessed; a wrong guess just flips the sign of the answer."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Kirchhoff's Laws formula",
-    "Trick 2: Elimination technique for Kirchhoff's Laws MCQs",
-    "Trick 3: Dimensional analysis shortcut for Kirchhoff's Laws",
-    "Trick 4: Memory aid for Kirchhoff's Laws formulas",
-    "Trick 5: Time-saving approach for Kirchhoff's Laws problems"
+    "Assign current directions arbitrarily; a negative answer means the true direction is opposite — never restart the problem.",
+    "Number of independent loop equations = branches − nodes + 1; use it to check you have enough equations before solving."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Kirchhoff's Laws",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Kirchhoff's Laws",
-    "Concept 2: Key theorem or principle in Kirchhoff's Laws",
-    "Concept 3: Important application area of Kirchhoff's Laws",
-    "Concept 4: Fundamental relationship in Kirchhoff's Laws",
-    "Concept 5: Connection between Kirchhoff's Laws and other topics"
+    "Kirchhoff's rules are bookkeeping of two conserved quantities: charge (junction) and energy (loop) — they work for ANY circuit, lumped or branched.",
+    "Sign discipline: pick a loop direction, count battery + on the way from − to +, count −IR when traversing a resistor WITH the assumed current — consistency beats cleverness."
   ],
   "importantTasks": [
     "Solve one two-loop circuit with Kirchhoff's rules."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: Two cells (2 V, 0.5 Ω) and (1.5 V, 0.3 Ω) in parallel drive a 2.7 Ω load — find the load current.",
     "Problem: Apply loop analysis to a two-loop circuit and solve for the branch currents."
+  ],
+  "formulas": [
+    "Junction rule: ΣI_in = ΣI_out (charge conservation)",
+    "Loop rule: ΣΔV = 0 around any closed loop (energy conservation); battery rises +, resistor drops in current direction −IR",
+    "Wheatstone balance condition: P/Q = R/S (no galvanometer current)"
   ]
 }

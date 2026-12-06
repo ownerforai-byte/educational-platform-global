@@ -22,15 +22,13 @@
     "Does the body reach θ0 in a finite time?"
   ],
   "formulas": [
-    "θ − θ0 = (θ1 − θ0) e^(−Kt/mc)",
-    "Half-excess time = (mc/K) ln 2"
+    "Exponential solution: θ − θ₀ = (θ₁ − θ₀)e^(−kt) with k = K/mc — tea's excess falls as e^(−t/1150 s) for a typical cup; after one half-time (800 s), half the excess remains.",
+    "Half-cooling time: t½ = (mc/K)ln2 = 0.693/k — the excess halves every t½ regardless of its size; three half-times leave one-eighth, the exponential's promise."
   ],
   "keyPoints": [
-    "Connection of Newton's Law of Cooling — Exponential Solution & Graph to other topics",
-    "Separate variables.",
-    "Integrate from the initial excess.",
-    "The excess decays exponentially.",
-    "The body approaches θ0 but does not cross it."
+    "Separate variables: dθ/(θ − θ₀) = −k dt — the one manipulation that unlocks the solution.",
+    "Integrate from the initial excess: ln[(θ − θ₀)/(θ₁ − θ₀)] = −kt, the logarithmic form the log-graph uses.",
+    "The excess decays exponentially: θ − θ₀ = (θ₁ − θ₀)e^(−kt) — equal halves in equal times, never touching the surroundings' temperature."
   ],
   "summary": "Newton's Law of Cooling — Exponential Solution & Graph covers essential principles and applications.",
   "specialNotes": [
@@ -49,8 +47,8 @@
   ],
   "examShortTricks": [
     "Recall the formula for Newton's Law of Cooling — Exponential Solution & Graph.",
-    "ln(excess) versus t is linear.",
-    "Half-excess time is (mc/K) ln 2."
+    "ln(excess) versus t is linear with slope −k: plot the logarithm, read k off the gradient — if the plotted points curve, the conditions were not Newtonian (too hot, draughty, or radiating significantly).",
+    "Half-excess time = (mc/K)ln2: doubling mc doubles every half-time — the thermal capacity sets the clock; quote the halving property as the exponential's experimental test."
   ],
   "examNotes": [
     "Definition, then formula, then substitution.",
@@ -99,11 +97,10 @@
     }
   ],
   "importantConcepts": [
-    "Definition and significance of Newton's Law of Cooling — Exponential Solution & Graph.",
-    "Separation of variables",
-    "Exponential excess",
-    "Half-cooling time",
-    "Log graph"
+    "Separation of variables — from dθ/dt = −k(θ − θ₀), write dθ/(θ − θ₀) = −k dt and integrate: the technique that turns the law into its solution. Example: the integral runs from θ₁ (initial) to θ (time t), yielding ln[(θ − θ₀)/(θ₁ − θ₀)] = −kt.",
+    "Exponential excess — θ − θ₀ = (θ₁ − θ₀)e^(−kt): the excess decays exponentially, never reaching zero. Example: tea's 55 K excess falls to 20 K in t = ln(55/20)/k; with k = 8.7 × 10⁻⁴ s⁻¹ that is ~112 minutes.",
+    "Half-cooling time — the excess halves every t½ = (ln 2)/k = 0.693/k: equal halves in equal times, the exponential's fingerprint. Example: if the excess falls 55→27.5 K in 13 minutes, the next 27.5→13.75 K takes another 13 minutes — a property usable to measure k without any formula.",
+    "Log graph — ln(θ − θ₀) vs t is a straight line of slope −k: plotting converts the law into a line whose gradient measures k. Example: a curved θ–t plot straightens under the logarithm — the graph-paper test of whether cooling truly follows Newton's law."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",
@@ -121,8 +118,8 @@
     "Finish with the number, the unit, and the direction when the quantity has one."
   ],
   "universalFacts": [
-    "θ − θ0 = (θ1 − θ0) e^(−Kt/mc)",
-    "Half-excess time = (mc/K) ln 2"
+    "θ − θ₀ = (θ₁ − θ₀)e^(−kt) is the same exponential as RC discharge and LR decay — one mathematical shape across the syllabus; the cooling constant k plays τ's reciprocal.",
+    "t½ = (mc/K)ln2 is independent of the starting excess: 80 °C tea and 40 °C tea halve their excesses in the SAME time — the property that distinguishes exponential from linear decay on sight."
   ],
   "animation3D": "physics",
   "motionGraphics": "physics",

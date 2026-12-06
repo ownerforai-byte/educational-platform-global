@@ -22,11 +22,8 @@
     "Review common mistakes related to Higher Order Derivatives"
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Higher Order Derivatives formula",
-    "Trick 2: Elimination technique for Higher Order Derivatives MCQs",
-    "Trick 3: Dimensional analysis shortcut for Higher Order Derivatives",
-    "Trick 4: Memory aid for Higher Order Derivatives formulas",
-    "Trick 5: Time-saving approach for Higher Order Derivatives problems"
+    "For sin/cos nth derivatives use the phase-shift formula sin(x + nπ/2) — never differentiate n times mechanically in exams.",
+    "Physics-flavoured problems: name s, v, a explicitly and mark t-values where each is zero — the question usually asks for those instants."
   ],
   "practiceQuestions": [
     "Q2. Solve problems related to Higher Order Derivatives.",
@@ -148,5 +145,22 @@
   "confusion": [
     "❌ The nth derivative of a product is the product of nth derivatives. ✅ Products need Leibniz's theorem — a binomial sum of shifted derivatives.",
     "❌ Higher derivatives of sin x cycle between ±sin and ±cos chaotically. ✅ The cycle has period 4: sin → cos → −sin → −cos → sin."
+  ],
+  "formulas": [
+    "f″(x) = d²y/dx² — derivative of the derivative; concavity: f″ > 0 concave up, f″ < 0 concave down",
+    "nth derivative notation: y, y′, y″, ..., y⁽ⁿ⁾; dⁿ/dxⁿ (eˣ) = eˣ for all n; dⁿ/dxⁿ (sin x) = sin(x + nπ/2)",
+    "Velocity–acceleration link: s(t) → v = s′, a = s″"
+  ],
+  "importantConcepts": [
+    "Second derivative as curvature: f″ > 0 → the curve bends upward (minima candidates); f″ < 0 → bends downward (maxima candidates); f″ = 0 → possible inflection — test sign change.",
+    "Higher derivatives of e^(ax) scale by a each time: dⁿ/dxⁿ e^(ax) = aⁿ e^(ax) — the neatest pattern in the chapter."
+  ],
+  "examples": [
+    "Example: y = sin 2x → y′ = 2cos2x → y″ = −4 sin 2x → y⁽ⁿ⁾ = 2ⁿ sin(2x + nπ/2) — amplitude multiplies, phase shifts.",
+    "Example: s(t) = t³ − 6t² → v = 3t² − 12t, a = 6t − 12; a = 0 at t = 2 s (zero acceleration instant)."
+  ],
+  "importantStatements": [
+    "The second derivative measures the rate of change of the slope, i.e. the concavity of the graph.",
+    "Higher-order derivatives of exponential and trigonometric functions follow simple cyclic or scaling patterns."
   ]
 }

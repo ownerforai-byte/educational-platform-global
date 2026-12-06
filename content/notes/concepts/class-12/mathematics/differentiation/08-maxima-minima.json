@@ -28,7 +28,8 @@
   "animation3D": "differentiation",
   "motionGraphics": "differentiation",
   "examples": [
-    "Example 5: Application in daily life involving Maxima and Minima"
+    "Example: maximum area rectangle with perimeter 40: sides x, 20−x → A = 20x − x² → A′ = 20 − 2x = 0 → x = 10, A″ = −2 < 0 → square of area 100.",
+    "Example: open-top box from a 12×12 sheet with corner squares x: V = x(12−2x)² → V′ = 0 gives x = 2 → V = 128 cm³."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Maxima and Minima with suitable example.",
@@ -43,22 +44,16 @@
     "Practical domains often make endpoints inadmissible — state the physical domain before concluding."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Maxima and Minima",
-    "Statement 2: Theorem related to Maxima and Minima",
-    "Statement 3: Condition for Maxima and Minima to be valid",
-    "Statement 4: Principle governing Maxima and Minima",
-    "Statement 5: Corollary or consequence of Maxima and Minima"
+    "At a local extremum of a differentiable function the first derivative vanishes; the sign of the second derivative distinguishes maxima from minima.",
+    "Constrained optimisation problems are reduced to unconstrained ones by expressing the objective function in a single variable using the constraint."
   ],
   "importantNotes": [
     "Extrema recipe: f′ = 0 → classify (f″ or sign chart) → evaluate → check endpoints for absolute.",
     "Word problems: objective + constraint + domain — write all three before differentiating."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Maxima and Minima formula",
-    "Trick 2: Elimination technique for Maxima and Minima MCQs",
-    "Trick 3: Dimensional analysis shortcut for Maxima and Minima",
-    "Trick 4: Memory aid for Maxima and Minima formulas",
-    "Trick 5: Time-saving approach for Maxima and Minima problems"
+    "Always run the second-derivative check after f′ = 0 — answering 'x = 10' without proving max/min loses the verification mark.",
+    "Word problems: write the constraint equation FIRST and substitute it to reduce to one variable — two-variable optimisation is the classic dead end."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Maxima and Minima",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Maxima and Minima",
-    "Concept 2: Key theorem or principle in Maxima and Minima",
-    "Concept 3: Important application area of Maxima and Minima",
-    "Concept 4: Fundamental relationship in Maxima and Minima",
-    "Concept 5: Connection between Maxima and Minima and other topics"
+    "Critical points are candidates only — endpoints and non-differentiable points must also be compared for global maxima/minima on closed intervals.",
+    "Point of inflection: f″ = 0 WITH sign change of f″ — concavity flips there; f″ = 0 alone proves nothing."
   ],
   "importantTasks": [
     "Complete two optimisation word problems (box, fence) with the full frame.",
@@ -201,5 +193,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "First-derivative test: f′ = 0 at c, and f′ changes + → − (maximum) or − → + (minimum)",
+    "Second-derivative test: f′(c) = 0 and f″(c) < 0 → maximum; f″(c) > 0 → minimum",
+    "Optimisation recipe: model the quantity → single variable via constraint → f′ = 0 → verify with f″ → answer the ASKED quantity"
   ]
 }

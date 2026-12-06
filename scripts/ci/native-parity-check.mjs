@@ -137,16 +137,23 @@ function parseNavHost() {
   for (const m of src.matchAll(/exception\("([^"]+)"\)/g)) exceptions.add(m[1]);
 
   // Explicit composables: split the NavHost block on `composable(` and take
-  // each chunk up to the next one. First Routes.X reference is the route;
-  // a body calling StubScreen( or ComingToNative( marks the destination a
-  // placeholder shell (RQ-11: ComingToNative replaced the deleted StubScreen).
+  // each chunk up to the next one. The route is the first `route = Routes.X`
+  // argument (or the first Routes.X when the route is positional) INSIDE the
+  // composable's argument list; a body calling StubScreen( or ComingToNative(
+  // marks the destination a placeholder shell (RQ-11: ComingToNative replaced
+  // the deleted StubScreen).
   const registered = new Map(); // routeConst -> { placeholder: boolean }
   const parts = src.split("composable(");
   for (let i = 1; i < parts.length; i++) {
     const chunk = parts[i];
-    const rm = chunk.match(/Routes\.(\w+)/);
+    // Argument list = everything up to the first `)` that closes the call
+    // header `composable(` … `) {`; a simple split on `) {` is enough here
+    // because every registration in this file uses a block lambda.
+    const header = chunk.split(/\)\s*\{/)[0];
+    const body = chunk.slice(header.length);
+    const rm = header.match(/route\s*=\s*Routes\.(\w+)/) ?? header.match(/^\s*Routes\.(\w+)/);
     if (!rm) continue;
-    registered.set(rm[1], { placeholder: chunk.includes("StubScreen(") || chunk.includes("ComingToNative(") });
+    registered.set(rm[1], { placeholder: body.includes("StubScreen(") || body.includes("ComingToNative(") });
   }
 
   // The stub-registration loop must exist — WebParity.stubs entries are

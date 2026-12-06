@@ -28,7 +28,8 @@
   "animation3D": "probability-12",
   "motionGraphics": "probability-12",
   "examples": [
-    "Example 5: Application in daily life involving Binomial Distribution"
+    "Example: 5 coins tossed, P(exactly 3 heads) = C(5,3)(1/2)⁵ = 10/32 = 5/16.",
+    "Example: 6% defective, sample of 10: P(no defective) = (0.94)¹⁰ ≈ 0.539; E(defectives) = 0.6."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Binomial Distribution with suitable example.",
@@ -43,22 +44,16 @@
     "Poisson is the n → ∞, p → 0 limit (np fixed) — the bridge to the next topic."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Binomial Distribution",
-    "Statement 2: Theorem related to Binomial Distribution",
-    "Statement 3: Condition for Binomial Distribution to be valid",
-    "Statement 4: Principle governing Binomial Distribution",
-    "Statement 5: Corollary or consequence of Binomial Distribution"
+    "The binomial distribution models the number of successes in n independent trials each with the same success probability p.",
+    "For a binomial distribution the mean is np and the variance is npq, so the variance is always less than the mean."
   ],
   "importantNotes": [
     "P(X=r) = ⁿCᵣpʳq^(n−r); mean np, variance npq.",
     "Conditions: fixed n, two outcomes, constant p, independent trials."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Binomial Distribution formula",
-    "Trick 2: Elimination technique for Binomial Distribution MCQs",
-    "Trick 3: Dimensional analysis shortcut for Binomial Distribution",
-    "Trick 4: Memory aid for Binomial Distribution formulas",
-    "Trick 5: Time-saving approach for Binomial Distribution problems"
+    "'At least one' → 1 − P(none) — the complement is always shorter than summing the upper tail.",
+    "Memorise mean = np and variance = npq as a pair; questions give one and ask for the other via p and q."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Binomial Distribution",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Binomial Distribution",
-    "Concept 2: Key theorem or principle in Binomial Distribution",
-    "Concept 3: Important application area of Binomial Distribution",
-    "Concept 4: Fundamental relationship in Binomial Distribution",
-    "Concept 5: Connection between Binomial Distribution and other topics"
+    "Binomial needs all four conditions; drawing WITHOUT replacement from a small population violates independence — that case is hypergeometric, not binomial (exam trap).",
+    "Mean > variance is the binomial fingerprint; Poisson (its limit) has mean = variance — comparing these two statistics identifies the distribution in data questions."
   ],
   "importantTasks": [
     "Compute three binomial probabilities (exact r, at least, at most).",
@@ -202,5 +194,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "B(n, p): P(X = r) = C(n,r) pʳ qⁿ⁻ʳ, q = 1 − p",
+    "Mean = np; Variance = npq (SD = √npq); mean > variance always",
+    "Conditions: fixed n trials, two outcomes, constant p, independent trials"
   ]
 }

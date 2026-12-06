@@ -144,8 +144,8 @@
   "animation3D": "chemistry",
   "motionGraphics": "chemistry",
   "examples": [
-    "Water: H₂O (compound)",
-    "Air: mixture of N₂, O₂, etc."
+    "Formula reading: H₂O says two H atoms bonded to one O; CO₂ says one C to two O — subscripts count atoms, and a missing subscript (NaCl) means 1:1.",
+    "Molecule vs mixture: N₂ and O₂ are molecules (fixed internal bonding); air is a mixture of those molecules in variable proportion — the distinction sits between chemical bond and physical mixing."
   ],
   "practiceQuestions": [
     "Practice drawing Lewis structures for ionic and covalent compounds.",
@@ -348,5 +348,9 @@
   "numericals": [
     "Problem: Calculate the percentage of nitrogen in NH₄NO₃.",
     "Problem: Find the empirical formula of an oxide containing 40% S and 60% O."
+  ],
+  "importantConcepts": [
+    "amu definition: 1 u = 1/12 the mass of one C-12 atom = 1.66 × 10⁻²⁷ kg — every atomic mass on the periodic table is a ratio against this standard.",
+    "Radical bookkeeping: cationic NH₄⁺, anionic NO₃⁻, SO₄²⁻, CO₃²⁻, OH⁻ act as unbreakable units in formula writing — balance charges, never split them (Ca(NO₃)₂, not CaNO₃₂)."
   ]
 }

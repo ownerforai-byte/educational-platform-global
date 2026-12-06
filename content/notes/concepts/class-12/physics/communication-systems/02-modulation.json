@@ -53,15 +53,14 @@
     "solve / apply for \"Modulation — amplitude modulation and frequency modulation\" and verify the answer is plausible."
   ],
   "formulas": [
-    "Application formula for Modulation",
-    "Derivation result for Modulation",
+    "Modulation index: m = A_m/A_c — the envelope's fractional swing; m = 0.5 means the carrier amplitude rises 50 % above and falls 50 % below its mean at the audio rate.",
+    "AM spectrum result: the modulated wave contains the carrier ω_c plus sidebands ω_c ± ω_m — the message now occupies a BAND of width 2ω_m, which is why each AM station needs 10 kHz of spectrum.",
     "η (rectifier) ≤ 40.6% (half-wave) / 81% (full-wave) max AC utilisation"
   ],
   "keyPoints": [
-    "The message is low frequency.",
-    "The carrier can be radiated.",
-    "AM varies the carrier amplitude.",
-    "Sidebands sit f_m above and below the carrier."
+    "The message is low frequency: audio spans 20 Hz–20 kHz — too low to radiate efficiently from practical antennas.",
+    "The carrier can be radiated: a high-frequency carrier (530 kHz–1.7 GHz) couples to an antenna of practical size (antenna ~ λ/4).",
+    "AM varies the carrier amplitude: V_c(1 + m sin ω_m t) — the envelope IS the message; modulation index m = A_m/A_c must stay ≤ 1 or distortion sets in."
   ],
   "summary": "Modulation is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
@@ -73,15 +72,12 @@
     "The modulated wave contains the carrier and two sidebands, one at f_c + f_m and one at f_c − f_m. If the highest message frequency is f_m, the bandwidth occupied is 2 f_m."
   ],
   "importantNotes": [
-    "AM vs FM characteristics.",
+    "AM vs FM: AM modulates amplitude (envelope carries the message, sidebands at ω_c ± ω_m, noise-prone); FM modulates frequency (noise-resistant, constant amplitude, ~200 kHz channels) — the broadcast bands split on exactly this choice.",
     "Three propagation modes and their ranges."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Modulation formula",
-    "Trick 2: Elimination technique for Modulation MCQs",
-    "Trick 3: Dimensional analysis shortcut for Modulation",
-    "Trick 4: Memory aid for Modulation formulas",
-    "Trick 5: Time-saving approach for Modulation problems"
+    "μ = A_m/A_c ≤ 1; over-modulation distorts the envelope — quote the condition with the definition.",
+    "AM bandwidth = 2 f_m; sidebands at ω_c ± ω_m — one multiplication gives the spectrum."
   ],
   "examNotes": [
     "AM sidebands at f_c ± f_m — the frequency-domain picture earns marks.",
@@ -124,11 +120,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Modulation",
-    "Concept 2: Key theorem or principle in Modulation",
-    "Concept 3: Important application area of Modulation",
-    "Concept 4: Fundamental relationship in Modulation",
-    "Concept 5: Connection between Modulation and other topics"
+    "Modulation index μ = A_m/A_c measures how deeply the carrier is modulated; μ ≤ 1 keeps the envelope faithful — over-modulation clips and distorts demodulation.",
+    "Sidebands carry the information: AM shifts the message to carrier ± message frequencies, so bandwidth = twice the highest message frequency — spectrum space is the resource being spent."
   ],
   "importantTasks": [
     "Compute one AM bandwidth and one line-of-sight range."

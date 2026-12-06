@@ -58,19 +58,19 @@
     "Why is the kinetic energy constant?"
   ],
   "formulas": [
-    "F = qvB sinθ",
-    "ε = −N dΦ/dt",
-    "F = BIL",
-    "L = NΦ/I"
+    "Magnetic force: F = qvB sin θ — maximum when v ⊥ B (θ = 90°), zero when v ∥ B; a 1 C charge at 1 m/s in 1 T feels 1 N, and the direction comes from the right-hand rule.",
+    "Not a magnetic-force formula: ε = −N dΦ/dt belongs to induction — a charged particle in a STATIC B field feels only qv×B; mixing the two chapters' formulas is the planted error here.",
+    "Force on a current-carrying wire: F = BIL sin θ — the sum of every charge's qvB along the wire; 1 m of wire carrying 1 A in a 1 T field feels 1 N, the ampere's defining experiment.",
+    "Not this topic's formula: L = NΦ/I is inductance (EMI chapter) — the magnetic-force chapter runs on qvB and BIL; knowing which formulas belong where is itself examinable."
   ],
   "numericals": [
     "A proton moves at 2.0 × 10^6 m/s perpendicular to a 0.10 T field. Take q = 1.6 × 10^−19 C and m = 1.67 × 10^−27 kg. Find the force and the radius."
   ],
   "keyPoints": [
-    "No force if the charge is at rest.",
-    "The force is perpendicular to v.",
-    "Speed does not change.",
-    "Perpendicular motion is a circle."
+    "No force if the charge is at rest: F = qvB sin θ vanishes at v = 0 — magnets act on MOVING charges only, the deep difference from electric fields.",
+    "The force is perpendicular to v: it changes direction, never speed — a magnetic field can curve a particle's path but cannot slow or speed it.",
+    "Speed does not change: since F ⊥ v, the work done is zero (W = F·v = 0) — kinetic energy is conserved in a pure magnetic field, whatever the spiral.",
+    "Perpendicular motion is a circle: radius r = mv/qB — faster or heavier means wider circle; stronger field or bigger charge means tighter."
   ],
   "summary": "A moving charge feels q v B sinθ, perpendicular to its velocity, so the speed stays constant. Perpendicular motion is a circle of radius m v /(q B). Motion along the field feels no magnetic force, and a general velocity makes a helix.",
   "mcqs": [
@@ -125,22 +125,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "Parallel to B: no force.",
-    "Radius = m v / (q B)."
+    "Parallel to B: no force — sin 0° = 0; a charge moving along the field sails straight through undeflected, the velocity-selector's blind spot.",
+    "Radius r = mv/qB: an electron (m = 9.1 × 10⁻³¹ kg) at 10⁶ m/s in 0.5 T circles at r = 1.1 cm — heavier, faster or weaker-field all widen the circle; the formula's ratios ARE the design rules of cyclotrons and mass spectrometers."
   ],
   "specialNotes": [
     "The proton mass is 1.67 × 10^−27 kg.",
-    "e = 1.6 × 10^−19 C."
+    "Elementary charge: e = 1.6 × 10⁻¹⁹ C — the charge unit every qvB calculation plugs in; an electron's q is −e, flipping the force direction via the minus sign."
   ],
   "importantNotes": [
     "Use the perpendicular component of velocity.",
     "State the sign of the charge before the direction of the curve."
   ],
   "importantConcepts": [
-    "Magnetic force",
-    "No work",
-    "Cyclotron radius",
-    "Helix"
+    "Magnetic force — F = qvB sin θ, perpendicular to both v and B: the cross product qv×B in magnitude. Example: 1 C at 1 m/s in 1 T feels 1 N; direction by the right-hand rule.",
+    "No work — the force being perpendicular to v does zero work: W = F·v = 0. Example: the magnetic field curves the particle's path while its speed and kinetic energy stay untouched — fields steer, they never fuel.",
+    "Cyclotron radius — r = mv/qB: the circular orbit's size for perpendicular motion. Example: an electron at 10⁶ m/s in 0.5 T circles at 1.1 cm; heavier, faster, or weaker-field all widen it.",
+    "Helix — velocity components both parallel and perpendicular to B combine: circular motion around the field plus drift along it. Example: the spiral path of particles in Earth's field funnels them toward the poles — the aurora's delivery mechanism."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

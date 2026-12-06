@@ -131,11 +131,11 @@
     }
   ],
   "importantConcepts": [
-    "Sticky ends and EcoRI",
-    "Role of DNA ligase",
-    "Plasmid as a vector",
-    "Selectable marker",
-    "Competent host and transformation"
+    "Sticky ends and EcoRI — restriction endonucleases cut palindromic recognition sites; EcoRI cuts GAATTC in a staggered way, leaving 5'-AATT single-stranded overhangs that anneal stably with any other EcoRI-generated end. Example: plasmid and human DNA cut with the same enzyme share identical sticky ends — complementary overhangs are the molecular Velcro of cloning.",
+    "Role of DNA ligase — after sticky ends anneal by base pairing, the sugar-phosphate backbones still have nicks; DNA ligase seals phosphodiester bonds, making the recombinant molecule a permanent, replicating circle. Example: annealed ends held only by hydrogen bonds fall apart at 65 °C; ligase's covalent seal survives the bacterial cell cycle.",
+    "Plasmid as a vector — an ideal plasmid vector carries an origin of replication (self-copying in the host), a selectable marker (antibiotic resistance), a multiple cloning site with several restriction sites, and a high copy number; its small size keeps transformation efficient. Example: insert a gene into the tetR marker of pBR322 and tetracycline sensitivity instantly identifies recombinants — selection built into the vector.",
+    "Selectable marker — a gene (usually antibiotic resistance) that lets only transformed cells survive selection; insertional inactivation turns the marker into a recombinant detector when the insert disrupts the resistance gene. Example: blue-white screening uses lacZ disruption — recombinant colonies stay white while non-recombinant ones turn blue.",
+    "Competent host and transformation — the host (usually E. coli) must be made competent (CaCl₂ + heat shock, or electroporation) so membranes admit the recombinant DNA; after uptake, cells are plated on selective medium to recover only the transformed ones. Example: ice-cold calcium chloride followed by a 42 °C pulse makes E. coli take up plasmids that naked cells ignore — competence is a lab-made state."
   ],
   "importantTasks": [
     "Draw the word-path from cut to colony in five steps.",

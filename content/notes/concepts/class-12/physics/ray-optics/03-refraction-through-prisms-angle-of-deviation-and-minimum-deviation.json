@@ -26,10 +26,10 @@
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ lens maker: 1/f = (μ − 1)(1/r₁ − 1/r₂). power p = 1/f (dioptre, f in metres); lenses add powers in contact..",
-    "Deviation is not the apex angle.",
+    "Deviation is not the apex angle: δ is the total bending (i + e − A), A is merely the prism's geometry — a 60° prism deviates a typical ray by 40–50°, and the minimum can be smaller or larger than A.",
     "Minimum deviation is the symmetric passage.",
     "The thin-prism formula is not the general one.",
-    "Violet deviates more than red."
+    "Violet deviates more than red: n_violet > n_red in every normal glass, so violet bends more and emerges lower — the spectrum's violet edge is the deviated extreme; saying 'red deviates more' reverses the dispersion."
   ],
   "bounds": [
     "Covers only: refraction through prisms — angle of deviation, minimum deviation (within Ray Optics).",
@@ -58,19 +58,15 @@
     "Which colour is deviated more?"
   ],
   "formulas": [
-    "1/f = (μ−1)(1/R₁ − 1/R₂)",
-    "P = 1/f",
-    "n = sin((A+D)/2)/sin(A/2)"
+    "Not this topic: the lens-maker's formula belongs to thin lenses; the prism topic runs on δ = i + e − A, the minimum-deviation condition (i = e, r₁ = r₂ = A/2) and μ = sin((A + δ_m)/2)/sin(A/2).",
+    "Not this topic: P = 1/f is lens power; the prism's 'power' is its deviation δ and its dispersion δ_v − δ_r — different quantities in a different geometry.",
+    "Prism formula: n = sin((A + δ_m)/2)/sin(A/2) — A = 60°, δ_m = 40° gives n = sin 50°/sin 30° = 1.53; the spectrometer's two measurements (A, δ_m) yield the refractive index."
   ],
   "numericals": [
     "A prism has A = 60° and μ = √2. Show that the angle of minimum deviation is 30°."
   ],
   "keyPoints": [
-    "• Refraction through prisms — angle of deviation",
-    "A prism deviates light toward the base.",
-    "Deviation depends on the angle and the index.",
-    "Minimum deviation is the symmetric case.",
-    "The index is found from A and δ_m."
+    "The index is found from A and δ_m: μ = sin((A + δ_m)/2)/sin(A/2) — measure the minimum deviation with a spectrometer, compute the index in one substitution; A = 60°, δ_m = 40° gives μ = 1.53."
   ],
   "summary": "A prism deviates a ray toward its base. The deviation is least when the passage is symmetric, and the index is then sin((A+δ_m)/2) divided by sin(A/2). A 60° prism of index √2 has a minimum deviation of 30°. Violet, with the higher index, is deviated more than red.",
   "mcqs": [
@@ -125,11 +121,11 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "At minimum deviation, i = e.",
+    "At minimum deviation, i = e and r₁ = r₂ = A/2: the internal ray runs parallel to the base — the symmetry that converts the general deviation formula into the index formula; rotating the prism past δ_m shows the deviation rising again, the experimental signature.",
     "μ from the sine formula, not from A alone."
   ],
   "specialNotes": [
-    "For A = 60° and μ = √2, δ_m = 30°.",
+    "For A = 60° and μ = √2: δ_m = 2 sin⁻¹(μ sin 30°) − A = 2 × 45° − 60° = 30° — the classic worked pair; verify with μ = sin((60 + 30)/2)/sin 30° = sin 45°/0.5 = √2.",
     "Angles in the sine formula are in degrees only after you take the sine of those degrees."
   ],
   "importantNotes": [
@@ -137,10 +133,10 @@
     "Do not add δ to A and call it the index."
   ],
   "importantConcepts": [
-    "Prism deviation",
-    "Minimum deviation",
-    "Index formula",
-    "Dispersion"
+    "Prism deviation — δ = i + e − A: the total bending is the sum of the exterior angles; the apex angle A is geometry, not bending. Example: a 60° prism deviates a typical ray by 40–50° — deviation and apex are different numbers.",
+    "Minimum deviation — rotating the prism, δ falls to a minimum δ_m then rises: at δ_m the path is symmetric, i = e and r₁ = r₂ = A/2. Example: the experimental signature is the deviation stopping and reversing as the prism turns — the spectrometer reads δ_m there.",
+    "Index formula — μ = sin((A + δ_m)/2)/sin(A/2): two measured angles give the refractive index. Example: A = 60°, δ_m = 40° gives μ = sin 50°/sin 30° = 1.53 — the spectrometer's index measurement.",
+    "Dispersion — μ varies with wavelength, so δ does too: violet deviates more than red, spreading white light into a spectrum. Example: the same 60° prism spreads 400–700 nm light by ~2° — the angular foundation of every spectroscope."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

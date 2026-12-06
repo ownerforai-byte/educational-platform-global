@@ -33,7 +33,8 @@
   "animation3D": "vector-algebra",
   "motionGraphics": "vector-algebra",
   "examples": [
-    "Example 5: Application in daily life involving Addition and Subtraction"
+    "Example: a = i + 2j, b = 3i − j → a + b = 4i + j, a − b = −2i + 3j — component-wise arithmetic.",
+    "Example: when |a + b| = |a| + |b|, the vectors are parallel (same direction) — equality case of the triangle inequality."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Addition and Subtraction with suitable example.",
@@ -48,22 +49,16 @@
     "Scalar multiplication distributes over vector addition: k(a+b) = ka + kb."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Addition and Subtraction",
-    "Statement 2: Theorem related to Addition and Subtraction",
-    "Statement 3: Condition for Addition and Subtraction to be valid",
-    "Statement 4: Principle governing Addition and Subtraction",
-    "Statement 5: Corollary or consequence of Addition and Subtraction"
+    "Vector addition follows the triangle law: the sum is the vector from the tail of the first to the head of the second when placed head to tail.",
+    "The magnitude of a resultant of two vectors depends on the angle between them, ranging from the difference to the sum of the magnitudes."
   ],
   "importantNotes": [
     "Addition: component-wise; subtraction: q − p gives the vector from p to q.",
     "|a+b|² = |a|² + |b|² + 2a·b — the cosine rule."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Addition and Subtraction formula",
-    "Trick 2: Elimination technique for Addition and Subtraction MCQs",
-    "Trick 3: Dimensional analysis shortcut for Addition and Subtraction",
-    "Trick 4: Memory aid for Addition and Subtraction formulas",
-    "Trick 5: Time-saving approach for Addition and Subtraction problems"
+    "For magnitude of a resultant at angle θ: R = √(a² + b² + 2ab cos θ) — θ = 0 gives a+b, θ = 180° gives |a−b|, θ = 90° gives √(a²+b²).",
+    "Resultant-maximum/minimium questions: same direction (sum) and opposite direction (difference) — extremes first, then general angle."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Addition and Subtraction",
@@ -117,11 +112,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Addition and Subtraction",
-    "Concept 2: Key theorem or principle in Addition and Subtraction",
-    "Concept 3: Important application area of Addition and Subtraction",
-    "Concept 4: Fundamental relationship in Addition and Subtraction",
-    "Concept 5: Connection between Addition and Subtraction and other topics"
+    "Subtraction is adding the reversed vector: a − b = a + (−b) — the 'difference' diagonal runs from b's head to a's head in the parallelogram.",
+    "The triangle inequality bounds the resultant — if a question gives |a| = 3, |b| = 4, the resultant must lie between 1 and 7."
   ],
   "importantTasks": [
     "Perform five vector arithmetic operations component-wise.",
@@ -207,5 +199,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Triangle law: a + b is the third side of the triangle formed by placing a and b head-to-tail",
+    "Parallelogram law: diagonals a + b and a − b of the parallelogram on a, b",
+    "Properties: commutative, associative; |a + b| ≤ |a| + |b| (triangle inequality)"
   ]
 }

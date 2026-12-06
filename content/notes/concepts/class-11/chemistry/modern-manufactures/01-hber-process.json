@@ -47,8 +47,8 @@
     "❌ In-situ and ex-situ conservation are the same. ✅ In-situ = conservation in natural habitat (national parks); Ex-situ = conservation outside habitat (zoos, seed banks)."
   ],
   "examples": [
-    "Portland cement: Ca₃SiO₅, Ca₂SiO₄",
-    "Soda-lime glass: SiO₂, Na₂O, CaO"
+    "Haber's product at work: NH₃ → urea and ammonium sulphate fertilisers; without the 150-million-tonne annual ammonia output, conventional farming could not feed the current population.",
+    "Haber's by-product logic: the H₂ feed comes from methane steam reforming (CH₄ + H₂O → CO + 3H₂), and the N₂ from liquefied air — the process is an exercise in sourcing two unreactive gases cheaply."
   ],
   "formulas": [
     "$F = m \\cdot a$ (relevant formula for 01 hber process)"
@@ -57,13 +57,13 @@
     "Important note regarding 01 hber process."
   ],
   "importantStatements": [
-    "Key statement for 01 hber process."
+    "The Haber process balances three opposing demands — fast rate (high T), high yield (low T, high P) and cost (moderate conditions with catalyst) — the template for every industrial equilibrium since."
   ],
   "importantTasks": [
-    "Task for studying 01 hber process."
+    "Describe the Haber process with conditions and reasons: N₂ + 3H₂ ⇌ 2NH₃, ΔH = −92 kJ — 450 °C (compromise between rate and the exothermic equilibrium), 200 atm (favours fewer gas moles), Fe catalyst with K₂O/Al₂O₃ promoters (rate), and recycling unreacted gas — four conditions, four justifications."
   ],
   "keyPoints": [
-    "Core point for 01 hber process."
+    "The Haber process is a Le Chatelier showcase: exothermic equilibrium shifted right by pressure, compromised on temperature, catalysed for rate — and it fixes the nitrogen that feeds half the world."
   ],
   "mcs": [
     {
@@ -231,5 +231,13 @@
   "visualType": "haber-process",
   "numericals": [
     "Problem: Write the equilibrium expression for ammonia synthesis and predict the shift when volume decreases."
+  ],
+  "importantConcepts": [
+    "Haber conditions and why: N₂ + 3H₂ ⇌ 2NH₃, ΔH = −92 kJ — high pressure (200 atm) favours fewer moles; low temperature favours yield but slows rate, so 450 °C with Fe/K₂O/Al₂O₃ catalyst is the compromise; NH₃ is liquefied out and unreacted gases recycled.",
+    "Hydrogen source: steam reforming of natural gas CH₄ + H₂O → CO + 3H₂, then water-gas shift CO + H₂O → CO₂ + H₂; nitrogen from fractional distillation of liquid air."
+  ],
+  "examShortTricks": [
+    "The four numbers to quote: ΔH = −92 kJ, 450 °C, 200 atm, Fe catalyst — any manufacture question on ammonia is answered with these plus the recycle loop.",
+    "If asked 'why not lower temperature for more yield?', answer the rate-vs-equilibrium compromise — kinetics, not thermodynamics, sets the operating temperature."
   ]
 }

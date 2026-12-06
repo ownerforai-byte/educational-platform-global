@@ -20,7 +20,7 @@
     "Frequency does not drop when light enters glass.",
     "Wavelength does drop if the speed drops.",
     "The envelope tilts. The wavelets do not all keep the old radius.",
-    "Refractive index is c/v, not v/c."
+    "Refractive index is c/v, not v/c: n > 1 means light SLOWS in the medium (v = c/n) — glass n = 1.5 gives v = 2 × 10⁸ m/s; the inverted definition would put light faster than c in glass, which is both wrong and impossible."
   ],
   "practice": [
     "Solve at least 5 problems on huygens' principle from your textbook.",
@@ -36,7 +36,8 @@
   "animation3D": "wave-optics-12",
   "motionGraphics": "wave-optics-12",
   "examples": [
-    "Example 5: Application in daily life involving Huygens' Principle"
+    "Example: light from air (n=1) to glass (n=1.5): θ₁ = 45° → sin θ₂ = sin45°/1.5 = 0.471 → θ₂ ≈ 28° — the ray bends toward the normal.",
+    "Example: plane wavefront hitting a plane mirror at angle θ reflects at angle θ — the envelope construction shows the equality directly."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Huygens' Principle with suitable example.",
@@ -56,14 +57,11 @@
   ],
   "importantNotes": [
     "Huygens: secondary sources + envelope.",
-    "Refraction from speed change."
+    "Huygens derives refraction from speed change: the wavelet radius is v₂t in the second medium while v₁t in the first — the envelope tilts, and the tilt angle obeys sin i/sin r = v₁/v₂ = n₂/n₁; Snell's law from pure geometry."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Huygens' Principle formula",
-    "Trick 2: Elimination technique for Huygens' Principle MCQs",
-    "Trick 3: Dimensional analysis shortcut for Huygens' Principle",
-    "Trick 4: Memory aid for Huygens' Principle formulas",
-    "Trick 5: Time-saving approach for Huygens' Principle problems"
+    "Derivation questions: draw incident and refracted wavefronts, mark vt₁ and vt₂, use the common hypotenuse to get sin θ₁/sin θ₂ = v₁/v₂ — the standard proof sequence.",
+    "Connect Snell to speed: n = c/v, so bending toward the normal MEANS entering a slower medium — direction and speed are two sides of one fact."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Huygens' Principle",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Huygens' Principle",
-    "Concept 2: Key theorem or principle in Huygens' Principle",
-    "Concept 3: Important application area of Huygens' Principle",
-    "Concept 4: Fundamental relationship in Huygens' Principle",
-    "Concept 5: Connection between Huygens' Principle and other topics"
+    "Huygens' principle explains WHY laws hold geometrically: refraction bends toward the normal when light slows because the wavelet circle in the slower medium is smaller.",
+    "Wavefront types: spherical (point source), cylindrical (line source), plane (far source) — identify the wavefront first, then construct."
   ],
   "importantTasks": [
     "Derive Snell's law by Huygens' construction."
@@ -172,5 +167,10 @@
   ],
   "numericals": [
     "Conceptual: show via Huygens' construction that sin i/sin r = v₁/v₂."
+  ],
+  "formulas": [
+    "Huygens: every point on a wavefront is a source of secondary wavelets; the new wavefront is the envelope of these wavelets",
+    "Snell from wavefronts: n₁ sin θ₁ = n₂ sin θ₂ (wavefront bends because v changes: v = c/n)",
+    "Reflection and refraction both derive from the construction — including the prediction that light slows in denser media"
   ]
 }

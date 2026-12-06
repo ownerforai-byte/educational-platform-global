@@ -55,8 +55,14 @@ import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.Help
+import androidx.compose.material.icons.filled.MonitorHeart
+import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Policy
 import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.WorkspacePremium
+import com.ravikisan.platform.compose.ui.icons.Crown
+import com.ravikisan.platform.compose.ui.icons.ShieldCheck
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -73,6 +79,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ravikisan.platform.compose.core.theme.ThemeMode
+import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
 import com.ravikisan.platform.compose.ui.theme.RnShapes
 
 private data class DrawerNavItem(
@@ -172,6 +179,25 @@ private val DRAWER_GROUPS: List<DrawerGroup> = listOf(
             DrawerNavItem("Privacy Policy", "https://harindrasah.com.np/legal/privacy", Icons.Filled.Policy),
             DrawerNavItem("Terms of Use", "https://harindrasah.com.np/legal/terms", Icons.Filled.Gavel),
         ),
+    ),
+)
+
+/**
+ * Owner rail (navigation.ts ownerItems + the /owner layout tools) — rendered
+ * only for the operator account, exactly like the website hides the whole
+ * "Owner" section from everyone else.
+ */
+private val DRAWER_OWNER_GROUP: DrawerGroup = DrawerGroup(
+    title = "Owner",
+    items = listOf(
+        DrawerNavItem("Owner Console", "/owner", Icons.Filled.Crown),
+        DrawerNavItem("User Management", "/owner/users", Icons.Filled.People),
+        DrawerNavItem("Sparks", "/owner/credits", Icons.Filled.Toll),
+        DrawerNavItem("Platform Settings", "/owner/settings", Icons.Filled.Settings),
+        DrawerNavItem("Plans & Sections", "/owner/sections", Icons.Filled.Tune),
+        DrawerNavItem("Upgrade Approvals", "/owner/premium", Icons.Filled.WorkspacePremium),
+        DrawerNavItem("Activity Log", "/owner/activity", Icons.Filled.MonitorHeart),
+        DrawerNavItem("Controller", "/controller", Icons.Filled.ShieldCheck),
     ),
 )
 
@@ -309,12 +335,20 @@ fun AppDrawerSheet(
                 color = colors.outline.copy(alpha = 0.5f),
             )
 
+            // Owner rail: the website hides the whole "Owner" section from
+            // every non-owner (navigation.ts ownerOnly), so it is appended
+            // only when the viewer's rung is OWNER.
+            val groups = if (state.access == StudyAccessLevel.OWNER) {
+                DRAWER_GROUPS + DRAWER_OWNER_GROUP
+            } else {
+                DRAWER_GROUPS
+            }
             LazyColumn(
                 modifier = Modifier.weight(1f),
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                DRAWER_GROUPS.forEach { group ->
+                groups.forEach { group ->
                     item(key = "hdr:${group.title}") {
                         Text(
                             text = group.title.uppercase(),

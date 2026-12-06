@@ -36,7 +36,7 @@
   ],
   "formulas": [
     "Limiting static friction: $f_{s(max)} = \\mu_s N$",
-    "Kinetic friction: $f_k = \\mu_k N$",
+    "Kinetic friction: f_k = μ_k N, proportional to the NORMAL force and independent of contact area — dragging the same block on a different face changes nothing, doubling the load doubles the friction.",
     "Coefficient of friction: $\\mu = f/N$",
     "Angle of repose: $\\tan \\theta = \\mu$",
     "Friction on incline (just sliding): $mg \\sin \\theta = \\mu mg \\cos \\theta$",
@@ -64,7 +64,7 @@
     "In NEB exams, verification experiments (horizontal pull and inclined plane) are frequently asked as long-answer questions."
   ],
   "examShortTricks": [
-    "f ∝ N → plot f vs N → slope = μ.",
+    "f ∝ N → plot f vs N → slope = μ: load the block with known weights, plot friction against normal force, and the straight line's gradient is μ_k — the verification experiment in one sentence.",
     "tan(angle of repose) = μ — no force measurement needed.",
     "Area doesn't matter — doubling area with same weight gives same friction.",
     "μ_s > μ_k — harder to start than to keep moving.",

@@ -1,39 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { WORDS } from "@/lib/core/words-collection";
 
-const QUOTES = [
-  {
-    text: "To strive, to seek, to find, and not to yield.",
-    author: "Alfred, Lord Tennyson",
-    source: "https://en.wikisource.org/wiki/Ulysses_(Tennyson)",
-  },
-  {
-    text: "Much have I seen and known.",
-    author: "Alfred, Lord Tennyson",
-    source: "https://en.wikisource.org/wiki/Ulysses_(Tennyson)",
-  },
-  {
-    text: "That which we are, we are.",
-    author: "Alfred, Lord Tennyson",
-    source: "https://en.wikisource.org/wiki/Ulysses_(Tennyson)",
-  },
-  {
-    text: "I am the master of my fate: I am the captain of my soul.",
-    author: "William Ernest Henley",
-    source: "https://en.wikisource.org/wiki/Poems_(Henley)/Out_of_the_night_that_covers_me",
-  },
-  {
-    text: "My head is bloody, but unbowed.",
-    author: "William Ernest Henley",
-    source: "https://en.wikisource.org/wiki/Poems_(Henley)/Out_of_the_night_that_covers_me",
-  },
-  {
-    text: "For my unconquerable soul.",
-    author: "William Ernest Henley",
-    source: "https://en.wikisource.org/wiki/Poems_(Henley)/Out_of_the_night_that_covers_me",
-  },
-] as const;
+/**
+ * Rotating "Some words" strip. The line bank lives in lib/core/words-collection.ts
+ * so the landing pages share it; every entry has an author and only shows a
+ * Source link when a real source text is recorded.
+ */
+const QUOTES = WORDS;
 
 export function FooterQuote() {
   const [quoteIndex, setQuoteIndex] = useState(0);
@@ -66,14 +41,16 @@ export function FooterQuote() {
         </p>
         <footer className="mt-2 text-xs text-muted-foreground">
           — {quote.author}
-          <a
-            href={quote.source}
-            target="_blank"
-            rel="noreferrer"
-            className="ml-2 underline decoration-primary/40 underline-offset-2 transition-colors hover:text-primary"
-          >
-            Source
-          </a>
+          {quote.source && (
+            <a
+              href={quote.source}
+              target="_blank"
+              rel="noreferrer"
+              className="ml-2 underline decoration-primary/40 underline-offset-2 transition-colors hover:text-primary"
+            >
+              Source
+            </a>
+          )}
         </footer>
       </blockquote>
     </section>

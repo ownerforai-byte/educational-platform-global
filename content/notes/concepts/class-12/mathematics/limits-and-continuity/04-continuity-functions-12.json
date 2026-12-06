@@ -31,7 +31,8 @@
   "animation3D": "limits-and-continuity",
   "motionGraphics": "limits-and-continuity",
   "examples": [
-    "Example 5: Application in daily life involving Continuity of Functions"
+    "Example: f(x) = (x²−1)/(x−1) is discontinuous at x = 1 (removable — define f(1) = 2 to fix it); g(x) = 1/x is non-removable at 0.",
+    "Example: f(x) = x for x ≤ 1, x² for x > 1: left limit 1, right limit 1, f(1) = 1 → continuous at 1 despite the formula change."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Continuity of Functions with suitable example.",
@@ -46,22 +47,16 @@
     "Continuous on closed interval ⇒ bounded (EVT) — the theorem behind max/min existence."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Continuity of Functions",
-    "Statement 2: Theorem related to Continuity of Functions",
-    "Statement 3: Condition for Continuity of Functions to be valid",
-    "Statement 4: Principle governing Continuity of Functions",
-    "Statement 5: Corollary or consequence of Continuity of Functions"
+    "A function is continuous at a point when its limit equals its value there, which for piecewise functions requires the two one-sided limits to agree with the defined value.",
+    "Sums, products and quotients (non-zero denominator) of continuous functions are continuous, and so are compositions of continuous functions."
   ],
   "importantNotes": [
     "Continuity = limit exists AND equals the value — test all three legs.",
     "Elementary functions are continuous wherever defined; look only at poles/joints."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Continuity of Functions formula",
-    "Trick 2: Elimination technique for Continuity of Functions MCQs",
-    "Trick 3: Dimensional analysis shortcut for Continuity of Functions",
-    "Trick 4: Memory aid for Continuity of Functions formulas",
-    "Trick 5: Time-saving approach for Continuity of Functions problems"
+    "For piecewise functions check THREE things at the joint: left limit, right limit, value — all three equal means continuous; write all three explicitly for method marks.",
+    "Modulus functions are continuous but not differentiable at the kink — continuity and differentiability are separate checks."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Continuity of Functions",
@@ -115,11 +110,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Continuity of Functions",
-    "Concept 2: Key theorem or principle in Continuity of Functions",
-    "Concept 3: Important application area of Continuity of Functions",
-    "Concept 4: Fundamental relationship in Continuity of Functions",
-    "Concept 5: Connection between Continuity of Functions and other topics"
+    "Discontinuity types: removable (limit exists, value wrong/absent — redefine), jump (one-sided limits differ — floor function), infinite (function blows up — 1/x).",
+    "Continuity of composite: if g is continuous at a and f at g(a), then f∘g is continuous at a — chains of standard functions inherit continuity."
   ],
   "importantTasks": [
     "Classify discontinuities of four functions with reasons.",
@@ -204,5 +196,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Continuity at a: lim(x→a⁻) f = f(a) = lim(x→a⁺) f — three values must exist and agree",
+    "Polynomials, sin x, cos x, eˣ continuous everywhere; rational functions continuous except where the denominator is 0",
+    "f·g and f+g continuous where both are; f/g continuous where g ≠ 0"
   ]
 }

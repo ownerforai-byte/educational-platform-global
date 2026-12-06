@@ -19,7 +19,7 @@
     "Solve at least 5 problems on molecular basis of inheritance from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Label the central-dogma diagram."
+    "Label the central-dogma diagram with the enzyme at each arrow (DNA polymerase for replication, RNA polymerase for transcription, ribosome for translation) and mark the 5'→3' direction of every synthesis step."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -29,7 +29,8 @@
   "animation3D": "heredity-evolution",
   "motionGraphics": "heredity-evolution",
   "examples": [
-    "Example 5: Application in daily life involving Molecular Basis of Inheritance"
+    "Example: transcription unit — promoter → structural gene → terminator; RNA polymerase binds the promoter, TATA box positions it.",
+    "Example: translation — ribosome reads mRNA 5'→3', tRNA anticodons match codons, peptide bond forms on the large subunit; initiation at AUG."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Molecular Basis of Inheritance with suitable example.",
@@ -43,22 +44,16 @@
     "Meselson–Stahl experiment proved semiconservative replication — name it in replication answers."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Molecular Basis of Inheritance",
-    "Statement 2: Theorem related to Molecular Basis of Inheritance",
-    "Statement 3: Condition for Molecular Basis of Inheritance to be valid",
-    "Statement 4: Principle governing Molecular Basis of Inheritance",
-    "Statement 5: Corollary or consequence of Molecular Basis of Inheritance"
+    "DNA replication is semi-conservative: each new double helix conserves one parental strand and synthesises one complementary strand.",
+    "The flow of genetic information proceeds from DNA to RNA to protein, with the genetic code specifying each amino acid as a nucleotide triplet."
   ],
   "importantNotes": [
     "DNA: antiparallel double helix; replication semiconservative.",
     "Dogma: replication → transcription → translation; code triplet-degenerate-universal."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Molecular Basis of Inheritance formula",
-    "Trick 2: Elimination technique for Molecular Basis of Inheritance MCQs",
-    "Trick 3: Dimensional analysis shortcut for Molecular Basis of Inheritance",
-    "Trick 4: Memory aid for Molecular Basis of Inheritance formulas",
-    "Trick 5: Time-saving approach for Molecular Basis of Inheritance problems"
+    "Meselson–Stahl interpretation: after one generation ALL DNA is hybrid density (rules out conservative); after two, half light + half hybrid (confirms semi-conservative).",
+    "Codon problems: write mRNA from DNA template strand (complementary, T→U) before translating — reading the coding strand directly is the classic error."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Molecular Basis of Inheritance",
@@ -101,11 +96,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Molecular Basis of Inheritance",
-    "Concept 2: Key theorem or principle in Molecular Basis of Inheritance",
-    "Concept 3: Important application area of Molecular Basis of Inheritance",
-    "Concept 4: Fundamental relationship in Molecular Basis of Inheritance",
-    "Concept 5: Connection between Molecular Basis of Inheritance and other topics"
+    "Semi-conservative replication: each daughter duplex keeps one parental strand — Meselson–Stahl proved it with ¹⁵N/¹⁴N density shifts after one and two generations.",
+    "The genetic code's degeneracy (wobble) protects against point mutations at the third position — synonymous codons often change nothing."
   ],
   "importantTasks": [
     "Draw the central dogma (replication, transcription, translation) fully labelled."
@@ -160,5 +152,10 @@
   ],
   "numericals": [
     "Central-dogma drill: label a replication/transcription/translation diagram completely."
+  ],
+  "formulas": [
+    "Central dogma: DNA →(transcription) RNA →(translation) protein; retroviruses add RNA → DNA (reverse transcriptase)",
+    "Replication: semi-conservative (Meselson–Stahl), 5'→3' synthesis, leading strand continuous, lagging in Okazaki fragments",
+    "Genetic code: triplet, degenerate (64 codons/20 amino acids), universal, non-overlapping; AUG = start/met, UAA/UAG/UGA = stop"
   ]
 }

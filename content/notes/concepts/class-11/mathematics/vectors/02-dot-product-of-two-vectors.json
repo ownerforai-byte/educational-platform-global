@@ -33,7 +33,10 @@
     "Dot product tests perpendicularity instantly — the go-to tool for right angles in 3D.",
     "cosθ = a·b/(|a||b|) gives the angle between vectors AND between lines (via direction vectors)."
   ],
-  "importantStatements": [],
+  "importantStatements": [
+    "The dot product of two vectors equals the product of their magnitudes and the cosine of the angle between them.",
+    "Two non-zero vectors are perpendicular if and only if their dot product is zero."
+  ],
   "importantNotes": [
     "a·b = |a||b|cosθ = a₁b₁+a₂b₂+a₃b₃ — geometric and component forms.",
     "Key uses: angle, ⊥ test, projection (a·b)/|b|, work W = F·d."
@@ -152,5 +155,27 @@
       "answer": "B",
       "explanation": "Scalar output; a·b = b·a."
     }
+  ],
+  "formulas": [
+    "a·b = |a||b|cos θ = a₁b₁ + a₂b₂ + a₃b₃ (a scalar)",
+    "Perpendicular ⇔ a·b = 0; cos θ = a·b/(|a||b|)",
+    "Work: W = F·d; |a ± b|² = |a|² + |b|² ± 2a·b"
+  ],
+  "keyPoints": [
+    "Dot product is commutative and distributive over addition but yields a SCALAR, not a vector.",
+    "a·a = |a|², the fastest magnitude route.",
+    "Sign of a·b tells the angle class: positive acute, zero right, negative obtuse."
+  ],
+  "examples": [
+    "Example: a = (2,3,1), b = (1,−2,4): a·b = 2−6+4 = 0 → perpendicular, no angle computation needed.",
+    "Example: |a| = 5, |b| = 3, θ = 60°: a·b = 15 × 0.5 = 7.5."
+  ],
+  "examShortTricks": [
+    "Test perpendicularity by the component dot before computing any angle — many 'find θ' questions secretly have cos θ = 0.",
+    "Expand |a+b|² = |a|²+|b|²+2a·b to recover a·b from resultant magnitudes — the reverse-question trick."
+  ],
+  "universalFacts": [
+    "The work done by a constant force is the dot product of force and displacement — physics reads this chapter directly.",
+    "Projection of a on b has magnitude a·b/|b| — dot products measure shadows."
   ]
 }

@@ -67,10 +67,10 @@
     "LONG (5 marks): Excess air in combustion: pros, cons, optimal range."
   ],
   "formulas": [
-    "n = m / M",
-    "n = V / 22.4 (gas at STP)",
-    "n = M_conc × V_L (solution)",
-    "limiting: min( n_i / coeff_i )",
+    "Mole bridge: n = m/M — convert every reactant to moles before comparing; 28 g N₂ is 1 mol and 6 g H₂ is 3 mol, the numbers the ratio test needs.",
+    "Gas mole bridge: n = V/22.4 L at STP — 5.6 L of H₂ is 0.25 mol; gases enter stoichiometry through volume, not mass.",
+    "Solution mole bridge: n = M × V(L) — 250 mL of 0.2 M HCl carries 0.05 mol; titration stoichiometry starts here.",
+    "Limiting test: compute n_i ÷ coefficient for each reactant — the SMALLEST quotient marks the limiting reagent; e.g. 1 mol N₂ (÷1 = 1) vs 1.5 mol H₂ (÷3 = 0.5) makes hydrogen limiting, capping NH₃ at 1 mol.",
     "n_product = n_limiting × (coeff_product / coeff_limiting)",
     "excess remaining = n_initial − n_limiting × (coeff_excess / coeff_limiting)",
     "% yield = (actual / theoretical) × 100",

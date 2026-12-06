@@ -52,10 +52,7 @@
     "Derivation result for Radiation and Black-body Radiation"
   ],
   "keyPoints": [
-    "A black body radiates power proportional to T^4",
-    "A good absorber is a good emitter",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "A good absorber is a good emitter (Kirchhoff): blackened surfaces both absorb and radiate best — the thermos flask silvered inside exploits the converse (poor absorber = poor emitter)."
   ],
   "summary": "Radiation and Black-body Radiation is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
@@ -67,15 +64,12 @@
     "Compare the power radiated by a black surface at 600 K with the same surface at 300 K. Power is proportional to T^4. 600/300 = 2."
   ],
   "importantNotes": [
-    "Stefan–Boltzmann: E = σAT⁴.",
+    "Stefan–Boltzmann: E = σAT⁴ with σ = 5.67 × 10⁻⁸ W/m²K⁴ — a person at 300 K radiates ~900 W net to a 293 K room; the T⁴ law is why doubling temperature multiplies radiation sixteenfold.",
     "Black body: perfect absorber = perfect emitter."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Radiation and Black-body Radiation formula",
-    "Trick 2: Elimination technique for Radiation and Black-body Radiation MCQs",
-    "Trick 3: Dimensional analysis shortcut for Radiation and Black-body Radiation",
-    "Trick 4: Memory aid for Radiation and Black-body Radiation formulas",
-    "Trick 5: Time-saving approach for Radiation and Black-body Radiation problems"
+    "Wien numericals: divide 2.9×10⁻³ by the temperature in kelvin — Sun (5800 K) → 500 nm; human body (310 K) → 9.4 μm (infrared imaging).",
+    "Prevost's theory: ALL bodies radiate AND absorb continuously; net exchange decides heating or cooling."
   ],
   "examNotes": [
     "Convert °C to K BEFORE using T⁴ — the most common calculation slip.",
@@ -118,11 +112,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Radiation and Black-body Radiation",
-    "Concept 2: Key theorem or principle in Radiation and Black-body Radiation",
-    "Concept 3: Important application area of Radiation and Black-body Radiation",
-    "Concept 4: Fundamental relationship in Radiation and Black-body Radiation",
-    "Concept 5: Connection between Radiation and Black-body Radiation and other topics"
+    "A black body absorbs ALL incident radiation and is the perfect emitter; its spectrum depends only on temperature — the cavity-with-small-hole is the practical realisation.",
+    "Wien's law: λ_max T = 2.9×10⁻³ m·K — the Sun's λ_max ≈ 500 nm (yellow) vs a 1000 K body at 2.9 μm (infrared); colour is a thermometer."
   ],
   "importantTasks": [
     "Compute one σAT⁴ power and one temperature-doubling comparison."

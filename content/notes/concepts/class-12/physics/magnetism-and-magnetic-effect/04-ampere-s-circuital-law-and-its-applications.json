@@ -42,8 +42,8 @@
   ],
   "universalFacts": [
     "answer pattern for \"Ampere's circuital law and its applications\": define → method → result. Structure earns the marks on 6–10 mark questions.",
-    "Wire: B × 2πr = μ0 I",
-    "Toroid: B = μ0 N I /(2π r)"
+    "Wire: B × 2πr = μ₀I — the field circulates (right-hand rule), and the 2πr comes from the chosen circle's circumference; the law plus the symmetry IS the derivation.",
+    "Toroid: B = μ₀NI/2πr — the r in the denominator says the inner edge's field exceeds the outer edge's; the toroid is not perfectly uniform, unlike the long solenoid."
   ],
   "examples": [
     "The applications are the reason the law is taught. You invent an Amperian path that follows the suspected field, write B times the length if B is constant, and set that equal to μ0 I_enclosed.",
@@ -57,8 +57,8 @@
   ],
   "formulas": [
     "Governing equation for \"Ampere's circuital law and its applications\" — state with units, then use in one numerical.",
-    "Wire: B × 2πr = μ0 I",
-    "Toroid: B = μ0 N I /(2π r)"
+    "Wire application: B × 2πr = μ₀I — the circular path makes B constant, so the integral collapses to B × 2πr; B = μ₀I/2πr follows in one line.",
+    "Toroid: B = μ₀NI/2πr inside the ring — N total turns threading the circular path; the field outside is zero, the confinement property transformers exploit."
   ],
   "numericals": [
     "Set up the defining equation for \"Ampere's circuital law and its applications\", substitute simple values, and compute the result with units.",
@@ -66,10 +66,9 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "Same law, applied.",
-    "The path is chosen, not measured.",
-    "A thick wire needs the current inside radius r only.",
-    "The toroid is the curved solenoid."
+    "Same law, applied: ∮B·dl = μ₀I_enc — Ampère's law is Gauss's law for magnetism's cousin; pick the Amperian path to MATCH the symmetry (circle for a wire, rectangle for a solenoid).",
+    "The path is chosen, not measured: any closed loop satisfies the law, but only symmetric ones make B constant along it — that is the entire art of the application.",
+    "The toroid is the curved solenoid: B = μ₀NI/2πr inside the ring — a solenoid bent into a doughnut confines its field completely; the toroid's field outside is zero."
   ],
   "summary": "Ampere's law is applied by a path that matches the symmetry. Inside a uniform wire only the inner share of the current counts and B grows with r. A toroid's field is μ0 N I over the circular circumference, and an ideal toroid has no field on a path that encloses nothing.",
   "mcqs": [
@@ -124,7 +123,7 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "Inside a uniform wire, B ∝ r.",
+    "Inside a uniform wire, B ∝ r: the enclosed current grows as r² (area fraction) while the path grows as r — B = μ₀Ir/2πR², rising linearly to the surface value μ₀I/2πR, then falling as 1/r outside.",
     "Toroid: μ0 N I over the circumference."
   ],
   "specialNotes": [
@@ -136,10 +135,10 @@
     "Use N for the toroid and n for the solenoid."
   ],
   "importantConcepts": [
-    "Field inside a wire",
-    "Toroid",
-    "Amperian path",
-    "Matching at the surface"
+    "Field inside a wire — for uniform current density, B = μ₀Ir/2πR² inside (rises linearly), μ₀I/2πr outside: Ampère's law with r-dependent enclosed current. Example: at half the radius the field is half the surface value; outside it follows the usual 1/r.",
+    "Toroid — B = μ₀NI/2πr inside the ring, zero outside: a solenoid bent into a circle. Example: the field confines itself entirely within the doughnut — transformers and RF chokes use toroids to avoid stray flux.",
+    "Amperian path — any closed loop satisfies ∮B·dl = μ₀I_enc, but only SYMMETRIC paths make B constant along them: the choice is the solution. Example: the circle around a wire and the rectangle through a solenoid are the two geometries that turn the integral into arithmetic.",
+    "Matching at the surface — inside and outside formulas agree at r = R: B_surface = μ₀I/2πR from both. Example: the continuity check verifies the wire's field derivation; a mismatch means the enclosed-current bookkeeping slipped."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

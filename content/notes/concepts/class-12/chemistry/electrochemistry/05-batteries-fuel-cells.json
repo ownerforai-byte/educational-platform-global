@@ -28,7 +28,8 @@
   "animation3D": "electrochemistry",
   "motionGraphics": "electrochemistry",
   "examples": [
-    "Example 5: Application in daily life involving Batteries and Fuel Cells"
+    "Example: a 12 V car battery is six lead-acid cells in series — each contributes ~2 V, and hydrometer reading of H₂SO₄ density (~1.25 charged vs 1.15 discharged) shows the state of charge.",
+    "Example: Apollo spacecraft ran on H₂–O₂ fuel cells — electricity plus drinking water from the same reaction."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Batteries and Fuel Cells with suitable example.",
@@ -43,22 +44,16 @@
     "Fuel cells are NOT batteries in the storage sense — they convert a continuous fuel flow; the distinction appears in definition questions."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Batteries and Fuel Cells",
-    "Statement 2: Theorem related to Batteries and Fuel Cells",
-    "Statement 3: Condition for Batteries and Fuel Cells to be valid",
-    "Statement 4: Principle governing Batteries and Fuel Cells",
-    "Statement 5: Corollary or consequence of Batteries and Fuel Cells"
+    "A secondary (rechargeable) battery is one whose discharge reactions can be reversed by applying an external current, restoring the original electrode materials.",
+    "In a hydrogen–oxygen fuel cell the combustion reaction of hydrogen is carried out electrochemically, converting chemical energy directly into electricity with water as the only product."
   ],
   "importantNotes": [
     "Lead-acid discharge: Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O; acid density tracks state of charge.",
     "Fuel cells convert fuel flow directly to electricity (~70% efficient), product water only."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Batteries and Fuel Cells formula",
-    "Trick 2: Elimination technique for Batteries and Fuel Cells MCQs",
-    "Trick 3: Dimensional analysis shortcut for Batteries and Fuel Cells",
-    "Trick 4: Memory aid for Batteries and Fuel Cells formulas",
-    "Trick 5: Time-saving approach for Batteries and Fuel Cells problems"
+    "Battery questions hinge on reversibility: 'can it be recharged?' → check whether the discharge products stay on the electrodes (PbSO₄ does; dry-cell MnOOH migrates away).",
+    "Fuel cell efficiency comparison: quote ~70% (electrochemical) vs ~40% (thermal) — the number anchors any 'why fuel cells?' answer."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Batteries and Fuel Cells",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Batteries and Fuel Cells",
-    "Concept 2: Key theorem or principle in Batteries and Fuel Cells",
-    "Concept 3: Important application area of Batteries and Fuel Cells",
-    "Concept 4: Fundamental relationship in Batteries and Fuel Cells",
-    "Concept 5: Connection between Batteries and Fuel Cells and other topics"
+    "Primary vs secondary: dry cells (Zn–MnO₂) cannot be recharged (products not reversible); lead-acid and Li-ion can, because both electrode reactions reverse cleanly.",
+    "Fuel cell advantage: electrodes are not consumed — fuel (H₂) is fed continuously, efficiency ~70% (double combustion engines), only water as emission."
   ],
   "importantTasks": [
     "Write both half-reactions and the overall reaction for the lead-acid cell in discharge and charge directions.",
@@ -212,5 +204,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Lead-acid cell reaction: Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O (E° ≈ 2.0 V per cell); discharged when both plates are PbSO₄",
+    "Ni–Cd: Cd + 2NiO(OH) + 2H₂O → Cd(OH)₂ + 2Ni(OH)₂ (≈1.4 V, rechargeable)",
+    "H₂–O₂ fuel cell: H₂ → 2H⁺ + 2e⁻ (anode); O₂ + 4H⁺ + 4e⁻ → 2H₂O (cathode); net 2H₂ + O₂ → 2H₂O, E ≈ 1.23 V"
   ]
 }

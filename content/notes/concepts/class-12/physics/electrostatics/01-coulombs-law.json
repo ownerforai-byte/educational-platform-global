@@ -33,7 +33,8 @@
   "animation3D": "electrostatics",
   "motionGraphics": "electrostatics",
   "examples": [
-    "Example 5: Application in daily life involving Coulomb's Law"
+    "Example: two 1 μC charges 3 cm apart: F = 9×10⁹ × (10⁻⁶)²/(0.03)² = 10 N — everyday-scale charges give huge forces at small distances.",
+    "Example: in water (K = 80) the same pair's force drops 80-fold to 0.125 N — dielectrics screen charge."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Coulomb's Law with suitable example.",
@@ -52,15 +53,12 @@
     "The force on q1 due to q2 is equal and opposite to the force on q2 due to q1. They are a Newton's third-law pair, even though the charges may be unequal."
   ],
   "importantNotes": [
-    "Coulomb's law with ε₀; E = F/q.",
-    "Dipole: torque pE sinθ."
+    "Coulomb's law in ε₀ form: F = q₁q₂/4πε₀r² with ε₀ = 8.85 × 10⁻¹² F/m; the field E = F/q reads the same law per unit charge — and a dipole in that field feels torque τ = pE sin θ, zero when p aligns with E.",
+    "Dipole torque: τ = pE sin θ, maximum when the dipole sits perpendicular to the field (θ = 90°) and zero when aligned — p = q(2a) for charges ±q separated by 2a; the torque drives every dipole toward alignment, the molecular origin of dielectric behaviour."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Coulomb's Law formula",
-    "Trick 2: Elimination technique for Coulomb's Law MCQs",
-    "Trick 3: Dimensional analysis shortcut for Coulomb's Law",
-    "Trick 4: Memory aid for Coulomb's Law formulas",
-    "Trick 5: Time-saving approach for Coulomb's Law problems"
+    "Distance-squared questions: halving r quadruples F — quick ratio reasoning (F ∝ 1/r²) beats recomputing constants.",
+    "Medium questions divide by K (dielectric constant); keep the vacuum constant 9×10⁹ memorised."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Coulomb's Law",
@@ -103,11 +101,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Coulomb's Law",
-    "Concept 2: Key theorem or principle in Coulomb's Law",
-    "Concept 3: Important application area of Coulomb's Law",
-    "Concept 4: Fundamental relationship in Coulomb's Law",
-    "Concept 5: Connection between Coulomb's Law and other topics"
+    "Coulomb's law is the electrostatic inverse-square law; the force acts along the line joining the charges and obeys superposition — vector addition, not scalar.",
+    "Comparing with gravity: electrostatic force between two electrons is ~10⁴² times their gravitational attraction — which is why chemistry is electric, not gravitational."
   ],
   "importantTasks": [
     "Compute one dipole field by superposition."
@@ -170,5 +165,10 @@
   "numericals": [
     "Problem: Two charges +4 μC and −4 μC are 10 cm apart (a dipole). Find E on the axis at 20 cm from the centre.",
     "Problem: Find E at a point due to two perpendicular charges by superposition."
+  ],
+  "formulas": [
+    "Coulomb's law: F = (1/4πε₀)·q₁q₂/r² = 9×10⁹ q₁q₂/r² N (in vacuum); F_medium = F_vacuum/K",
+    "Superposition: F_total = vector sum of all pairwise forces",
+    "ε₀ = 8.85×10⁻¹² C²N⁻¹m⁻²; 1/4πε₀ = 9×10⁹ N·m²/C²"
   ]
 }

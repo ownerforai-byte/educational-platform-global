@@ -48,17 +48,12 @@
     "Why can heating an intrinsic semiconductor increase conductivity?"
   ],
   "formulas": [
-    "Band gap Eg=Ec−Ev.",
+    "Band gap: Eg = Ec − Ev — conduction-band minimum minus valence-band maximum; Si 1.1 eV, Ge 0.7 eV, diamond 5.5 eV — the single number that sorts conductors from insulators.",
     "Photon excitation: hν≥Eg; threshold wavelength λ≤hc/Eg."
   ],
   "keyPoints": [
-    "Allowed bands and forbidden gaps arise in the periodic solid.",
-    "Carrier concentration and mobility jointly determine conductivity.",
-    "An electron promoted to conduction leaves a hole.",
-    "A conductor has overlapping or partly filled bands",
-    "An insulator has a large gap. A semiconductor has a smaller gap",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "Convert units before substituting: band gaps quoted in eV convert to joules (1 eV = 1.6 × 10⁻¹⁹ J) before entering kT comparisons — Si's 1.1 eV is 1.76 × 10⁻¹⁹ J.",
+    "Quote the unit with the result: 'Eg = 1.1 eV' or '1.76 × 10⁻¹⁹ J' — electron-volts for band diagrams, joules for thermal comparisons."
   ],
   "summary": "Band theory explains conductivity through allowed energy bands, gaps and carrier availability. Thermal and optical excitation can create mobile electron–hole pairs.",
   "specialNotes": [
@@ -76,7 +71,7 @@
     "An electron promoted to conduction leaves a hole."
   ],
   "examShortTricks": [
-    "Band gap Eg=Ec−Ev.",
+    "Band gap Eg = Ec − Ev: compare it with kT (0.026 eV at room temperature) — gap ≫ kT means insulator, gap a few eV means semiconductor whose carriers thermally appear in small numbers.",
     "Photon excitation: hν≥Eg; threshold wavelength λ≤hc/Eg."
   ],
   "examNotes": [
@@ -85,13 +80,9 @@
     "Why can heating an intrinsic semiconductor increase conductivity?"
   ],
   "importantConcepts": [
-    "Allowed bands and forbidden gaps arise in the periodic solid.",
-    "Carrier concentration and mobility jointly determine conductivity.",
-    "An electron promoted to conduction leaves a hole.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Band formation — bringing N atoms together splits each atomic level into N closely-spaced levels forming continuous bands: valence band (filled, bonding states) and conduction band (empty, free-electron states). Example: silicon's 4 valence electrons fill its valence band completely, leaving the conduction band empty — the band picture behind every semiconductor statement.",
+    "Band gap Eg = Ec − Ev — the forbidden zone between bands; conductors have overlapping bands (no gap), semiconductors a small gap (Si 1.1 eV), insulators a large one (diamond 5.5 eV). Example: 1.1 eV is the photon energy threshold for silicon — visible light (1.6–3 eV) can excite carriers, infrared cannot, which is why silicon is opaque to visible and transparent to IR.",
+    "Classification by gap — conductor (bands overlap or partially filled), semiconductor (small gap, thermally excitable), insulator (large gap, thermally unreachable). Example: at room temperature kT ≈ 0.026 eV, far below silicon's 1.1 eV gap — yet ~10¹⁰ thermal carriers per cm³ still appear, enough to conduct measurably."
   ],
   "importantTasks": [
     "Compare band diagrams for metal, semiconductor and insulator.",

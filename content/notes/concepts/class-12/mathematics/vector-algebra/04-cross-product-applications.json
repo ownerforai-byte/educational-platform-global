@@ -28,7 +28,8 @@
   "animation3D": "vector-algebra",
   "motionGraphics": "vector-algebra",
   "examples": [
-    "Example 5: Application in daily life involving Cross Product Applications"
+    "Example: a = (1,2,3), b = (4,5,6): a×b = i(12−15) − j(6−12) + k(5−8) = (−3, 6, −3); |a×b| = √54 ≈ 7.35 = parallelogram area.",
+    "Example: area of triangle with vertices A, B, C = ½|(B−A)×(C−A)| — subtract first, cross second."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Cross Product Applications with suitable example.",
@@ -43,22 +44,16 @@
     "Cross product exists only in 3D — a structural limitation worth stating."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Cross Product Applications",
-    "Statement 2: Theorem related to Cross Product Applications",
-    "Statement 3: Condition for Cross Product Applications to be valid",
-    "Statement 4: Principle governing Cross Product Applications",
-    "Statement 5: Corollary or consequence of Cross Product Applications"
+    "The vector (cross) product of two vectors is a vector perpendicular to both, with magnitude equal to the area of the parallelogram they span.",
+    "The cross product is anti-commutative and vanishes exactly when the vectors are parallel."
   ],
   "importantNotes": [
     "a×b: |a||b|sinθ n̂, anti-commutative, distributive.",
     "|a×b| = parallelogram area; ½ of it = triangle area."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Cross Product Applications formula",
-    "Trick 2: Elimination technique for Cross Product Applications MCQs",
-    "Trick 3: Dimensional analysis shortcut for Cross Product Applications",
-    "Trick 4: Memory aid for Cross Product Applications formulas",
-    "Trick 5: Time-saving approach for Cross Product Applications problems"
+    "Area questions: parallelogram → |a×b|; triangle → half of it; points → differences then cross — the chain never varies.",
+    "Determinant expansion sign: the j-term is SUBTRACTED — writing +j(...) is the classic determinant error."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Cross Product Applications",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Cross Product Applications",
-    "Concept 2: Key theorem or principle in Cross Product Applications",
-    "Concept 3: Important application area of Cross Product Applications",
-    "Concept 4: Fundamental relationship in Cross Product Applications",
-    "Concept 5: Connection between Cross Product Applications and other topics"
+    "Cross product encodes perpendicularity AND orientation: the result points by right-hand rule; magnitude measures how perpendicular the vectors are (sin θ).",
+    "Parallel vectors have zero cross product (sin 0 = 0) — the area-zero test for collinearity of three points."
   ],
   "importantTasks": [
     "Compute four cross products and verify perpendicularity by dotting back.",
@@ -202,5 +194,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "a×b = |a||b|sin θ n̂ (vector, perpendicular to both); magnitude = area of parallelogram on a, b",
+    "Determinant form: |i j k; a₁ a₂ a₃; b₁ b₂ b₃|",
+    "a×b = −b×a (anti-commutative); a×a = 0; area of triangle = ½|a×b|",
+    "Parallelogram on diagonals: area = ½|d₁ × d₂|"
   ]
 }

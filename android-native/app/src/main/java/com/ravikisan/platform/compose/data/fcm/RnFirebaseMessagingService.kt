@@ -95,7 +95,10 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
             "achievement" -> showAchievementNotification(message, data)
             "social", "community_activity" -> showSocialNotification(message, data)
             "announcement" -> showAnnouncementNotification(message, data)
-            "account_approved" -> showAccountApprovedNotification(message, data)
+            // Owner decisions (approve / reject / re-tier / sparks) all land on
+            // the account channel; the deep link decides the screen on tap.
+            "account_approved", "account_rejected", "account_suspended",
+            "tier_changed", "sparks_granted" -> showAccountApprovedNotification(message, data)
             else -> showGenericNotification(message)
         }
     }
@@ -344,16 +347,19 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
     private fun showAccountApprovedNotification(message: RemoteMessage, data: Map<String, String>) {
         val title = message.notification?.title ?: data["title"] ?: "Your account is active"
         val body = message.notification?.body ?: data["body"] ?: "Sign in to start learning on Verner."
-        val deepLink = data["deepLink"]
+        // The deep link is the destination when present (approval → home,
+        // tier → billing, sparks → wallet); the kind is the fallback.
+        val target = data["deepLink"]?.takeIf { it.isNotBlank() }
+            ?: data["kind"]?.takeIf { it.isNotBlank() }
+            ?: "account_approved"
 
         val intent = Intent(this, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            putExtra("navigateTo", "account_approved")
-            if (!deepLink.isNullOrBlank()) putExtra("deepLink", deepLink)
+            putExtra("navigateTo", target)
         }
 
         showNotification(
-            id = "account_approved".hashCode(),
+            id = target.hashCode(),
             title = title,
             body = body,
             channelId = RnApp.CHANNEL_ACCOUNT,

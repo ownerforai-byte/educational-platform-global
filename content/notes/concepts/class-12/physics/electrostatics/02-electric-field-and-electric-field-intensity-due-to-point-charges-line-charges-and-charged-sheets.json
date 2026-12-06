@@ -26,7 +26,7 @@
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ coulomb: f = (1/4πε₀)·q₁q₂/r². electric field e = f/q = kq/r²; for a line/dipole use superposition..",
-    "The sheet field is not k Q / r^2.",
+    "The sheet field is not kQ/r²: an infinite sheet gives E = σ/2ε₀, uniform with distance — Gauss's law's pillbox, not Coulomb's inverse square; the difference is the whole point of the geometry.",
     "The line field falls as 1/r, not 1/r^2.",
     "σ / (2 ε0) is the non-conducting sheet. A conductor surface is σ / ε0.",
     "E is not the force. The force is q E."
@@ -58,20 +58,19 @@
     "What is E for an infinite non-conducting sheet?"
   ],
   "formulas": [
-    "F = k q₁q₂/r²",
-    "E = F/q",
-    "∮E·dA = Q/ε₀",
-    "V = kq/r"
+    "Point charge field: E = kq/r² — 1 μC at 3 cm gives 10⁷ N/C; the inverse square is the geometry of spreading field lines over a sphere.",
+    "E = F/q: the definition — force per unit positive charge, N/C or V/m; the field is real whether or not a probe is there to feel it.",
+    "Gauss's law: ∮E·dA = Q_enc/ε₀ — the pillbox on an infinite sheet (σ = 2 μC/m²) gives 2EA = σA/ε₀ → E = 1.13 × 10⁵ N/C, uniform at every distance.",
+    "Potential from the same charge: V = kq/r — 3 × 10⁵ V at 3 cm for 1 μC; potential is the scalar partner of the vector field, easier to add and easier to measure."
   ],
   "numericals": [
     "An infinite non-conducting sheet has σ = 1.77 × 10^−8 C/m^2. Take 2 ε0 = 1.77 × 10^−11. Find E and its direction if σ is positive."
   ],
   "keyPoints": [
-    "• Electric field intensity due to point charges",
-    "Field is force per unit positive charge.",
-    "A point charge falls as 1/r^2.",
-    "A long line falls as 1/r.",
-    "An infinite sheet gives a constant field."
+    "A point charge's field falls as 1/r²: E = kq/r² — triple the distance, ninth the field; field lines radiate and thin out.",
+    "A long line charge's field falls as 1/r: E = λ/2πε₀r — slower decay because each added distance ring still contributes; field lines radiate horizontally from the wire.",
+    "An infinite sheet's field is uniform: E = σ/2ε₀, no distance dependence at all — the field lines are parallel and equally spaced, the geometry capacitors rely on.",
+    "A conductor's surface field is σ/ε₀ (twice the sheet's) and zero inside — charges reside on the surface, the electrostatic shielding fact behind Faraday cages."
   ],
   "summary": "Field intensity is force per unit positive charge. A point charge gives kQ/r^2, a long line gives a field that falls as 1/r, and an infinite insulating sheet gives the constant field σ/(2ε0). Just outside a conductor the field is σ/ε0.",
   "mcqs": [
@@ -130,18 +129,18 @@
     "Conductor surface: σ/ε0. Insulating sheet: σ/(2ε0)."
   ],
   "specialNotes": [
-    "ε0 = 8.85 × 10^−12.",
-    "k = 1/(4 π ε0) = 9.0 × 10^9."
+    "ε₀ = 8.85 × 10⁻¹² C²/N·m² and k = 1/4πε₀ = 9.0 × 10⁹ N·m²/C² — the two constants of electrostatics; every formula contains exactly one of them.",
+    "k = 1/(4πε₀) = 9.0 × 10⁹ N·m²/C²: the Coulomb constant in its Gauss's-law costume — memorise both values and the unit conversions they encode."
   ],
   "importantNotes": [
-    "Name the shape before the formula.",
+    "Name the shape before the formula: point (1/r²), line (1/r), sheet (uniform) — three geometries, three decays; quoting kq/r² for a sheet is the exam's planted error.",
     "Give the direction: away from positive charge."
   ],
   "importantConcepts": [
-    "Point-charge field",
-    "Line charge",
-    "Infinite sheet",
-    "Conductor surface"
+    "Point-charge field — E = kq/r², radially outward from positive charge: inverse-square decay. Example: 1 μC at 3 cm gives 10⁷ N/C; triple the distance, ninth the field.",
+    "Line charge — E = λ/2πε₀r for an infinite line: 1/r decay, slower than a point's. Example: a charged wire's field at 5 cm is twice its field at 10 cm, not four times — the geometry's extra contributions flatten the fall.",
+    "Infinite sheet — E = σ/2ε₀, uniform at every distance: the field lines are parallel and equally spaced. Example: σ = 2 μC/m² gives E = 1.13 × 10⁵ N/C at 1 mm and at 1 m alike — the geometry capacitors are built on.",
+    "Conductor surface — E = σ/ε₀ just outside a charged conductor surface and zero inside: charges sit on the surface. Example: a charged hollow sphere's interior is field-free — the Faraday cage principle in its purest form."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

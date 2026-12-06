@@ -20,7 +20,7 @@
     "The electron does not radiate in an allowed orbit.",
     "−13.6 eV is the ground state, not an emitted photon.",
     "The larger jump gives the larger photon energy.",
-    "Lyman is not the visible series."
+    "Lyman is not the visible series: Lyman ends on n = 1 and is ultraviolet; the VISIBLE series is Balmer (ending on n = 2) with Hα at 656 nm — naming the series by its FINAL level is the whole trick."
   ],
   "practice": [
     "Solve at least 5 problems on bohr's atom from your textbook.",
@@ -36,7 +36,8 @@
   "animation3D": "modern-physics-12",
   "motionGraphics": "modern-physics-12",
   "examples": [
-    "Example 5: Application in daily life involving Bohr's Atom"
+    "Example: Hα line (n=3→2): 1/λ = 1.097×10⁷(1/4 − 1/9) = 1.097×10⁷ × 5/36 → λ ≈ 656 nm — the red hydrogen line.",
+    "Example: ionisation from ground state: 13.6 eV = 2.18×10⁻¹⁸ J — the energy to lift the electron to n = ∞."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Bohr's Atom with suitable example.",
@@ -55,15 +56,12 @@
     "The energy of hydrogen is E_n = −13.6 / n^2 electronvolts. The negative sign means the electron is bound. n = 1 is the ground state, the most tightly bound."
   ],
   "importantNotes": [
-    "E_n = −13.6/n² eV; radii ∝ n².",
+    "Bohr's levels and radii: E_n = −13.6/n² eV with r_n = 0.529n² Å — n = 1 sits at −13.6 eV and 0.53 Å; the levels crowd toward zero while the orbits spread quadratically.",
     "Spectral series and the Rydberg formula."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Bohr's Atom formula",
-    "Trick 2: Elimination technique for Bohr's Atom MCQs",
-    "Trick 3: Dimensional analysis shortcut for Bohr's Atom",
-    "Trick 4: Memory aid for Bohr's Atom formulas",
-    "Trick 5: Time-saving approach for Bohr's Atom problems"
+    "Energy ladder: −13.6, −3.4, −1.51, −0.85 eV for n = 1..4 — transitions subtract these directly, no formula needed for common lines.",
+    "Series identification by lower level: 1 → Lyman (UV), 2 → Balmer (visible), 3 → Paschen (IR) — three anchors cover all series questions."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Bohr's Atom",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Bohr's Atom",
-    "Concept 2: Key theorem or principle in Bohr's Atom",
-    "Concept 3: Important application area of Bohr's Atom",
-    "Concept 4: Fundamental relationship in Bohr's Atom",
-    "Concept 5: Connection between Bohr's Atom and other topics"
+    "Bohr's quantisation mvr = nh/2π forces discrete orbits, which force discrete energies, which produce the observed LINE spectrum — the logical chain is the answer skeleton.",
+    "Bohr's model fails for multi-electron atoms, fine structure, and violates the uncertainty principle — its successes (H spectrum, Rydberg constant) and failures are both examinable."
   ],
   "importantTasks": [
     "Compute one Balmer wavelength from the Rydberg formula."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: Find the wavelength of the Balmer α line (n = 3 → 2).",
     "Problem: Find the ionisation energy of hydrogen from Bohr's model."
+  ],
+  "formulas": [
+    "Bohr postulates: mvr = nh/2π; E_n = −13.6/n² eV (hydrogen); r_n = 0.529 n² Å",
+    "Transition energy: hν = 13.6(1/n₁² − 1/n₂²) eV; Rydberg: 1/λ = R(1/n₁² − 1/n₂²), R = 1.097×10⁷ m⁻¹",
+    "Series: Lyman → n=1 (UV), Balmer → n=2 (visible), Paschen → n=3 (IR)"
   ]
 }

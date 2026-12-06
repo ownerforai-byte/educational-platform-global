@@ -19,7 +19,7 @@
     "Solve at least 5 problems on pathogens and diseases from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Fill the disease matrix."
+    "Fill the disease matrix — for malaria, dengue, filariasis, ascariasis, pneumonia, typhoid and TB: give the pathogen, the vector or transmission mode, one key symptom and one diagnostic or control measure."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -29,7 +29,8 @@
   "animation3D": "human-health-diseases",
   "motionGraphics": "human-health-diseases",
   "examples": [
-    "Example 5: Application in daily life involving Pathogens and Diseases"
+    "Example: malaria cycle — sporozoites injected → liver schizogony → merozoites invade RBCs → release causes fever paroxysms every 48 h (P. vivax).",
+    "Example: HIV progression: acute → latent (years, virus replicating) → AIDS when CD4 count falls below 200/mm³; transmission by body fluids, NOT casual contact."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Pathogens and Diseases with suitable example.",
@@ -43,22 +44,16 @@
     "Nepal context: dengue expansion and TB-elimination targets — one local line each."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Pathogens and Diseases",
-    "Statement 2: Theorem related to Pathogens and Diseases",
-    "Statement 3: Condition for Pathogens and Diseases to be valid",
-    "Statement 4: Principle governing Pathogens and Diseases",
-    "Statement 5: Corollary or consequence of Pathogens and Diseases"
+    "Communicable diseases are caused by pathogens — bacteria, viruses, fungi, protozoa or helminths — transmitted through air, water, food or vectors.",
+    "AIDS results from progressive destruction of helper T lymphocytes by HIV, leaving the body defenceless against opportunistic infections."
   ],
   "importantNotes": [
     "Disease matrix: pathogen → transmission → symptom → control.",
     "Vector-borne vs faecal-oral vs airborne groups."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Pathogens and Diseases formula",
-    "Trick 2: Elimination technique for Pathogens and Diseases MCQs",
-    "Trick 3: Dimensional analysis shortcut for Pathogens and Diseases",
-    "Trick 4: Memory aid for Pathogens and Diseases formulas",
-    "Trick 5: Time-saving approach for Pathogens and Diseases problems"
+    "Match disease → pathogen → vector/portal in a three-column table; NEB questions sample any two columns.",
+    "Malaria species fevers: P. vivax 48 h tertian, P. malariae 72 h quartan — the periodicity identifies the species."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Pathogens and Diseases",
@@ -101,11 +96,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Pathogens and Diseases",
-    "Concept 2: Key theorem or principle in Pathogens and Diseases",
-    "Concept 3: Important application area of Pathogens and Diseases",
-    "Concept 4: Fundamental relationship in Pathogens and Diseases",
-    "Concept 5: Connection between Pathogens and Diseases and other topics"
+    "Pathogen taxonomy drives symptom and treatment: bacteria respond to antibiotics; viruses need antivirals/vaccines; protozoan and helminth drugs differ again — never prescribe penicillin for flu.",
+    "Vector-borne diseases need vector control (mosquito nets, larvicide) alongside drug treatment — two-pronged public health."
   ],
   "importantTasks": [
     "Complete the seven-disease matrix (pathogen, vector, symptom, control) from memory."
@@ -150,5 +142,10 @@
   ],
   "numericals": [
     "Table-drill: complete the seven-disease matrix (pathogen, vector, symptom, control)."
+  ],
+  "formulas": [
+    "Typhoid: Salmonella typhi (bacterium), faecal-oral, Widal test; Malaria: Plasmodium via female Anopheles",
+    "AIDS: HIV (retrovirus) attacks helper T cells, diagnosed by ELISA; Cancer: uncontrolled mitosis, metastasis",
+    "Common cold: Rhinovirus; Ringworm: fungi (Microsporum); Ascariasis/elephantiasis: helminths"
   ]
 }

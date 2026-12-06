@@ -142,4 +142,49 @@ describe("Notification Service & Condition Engine", () => {
       expect(res.payload?.body.length ?? 0, kind).toBeLessThan(90);
     }
   });
+
+  it("dispatches owner decisions: approval, rejection, tier change and sparks", async () => {
+    const approved = await sendConditionalNotification("account_approved", {
+      userId: "owner-target-1",
+      accessStatus: "ACTIVE",
+      metadata: { tier: "plus" },
+    });
+    expect(approved.sent).toBe(true);
+    expect(approved.payload?.deepLink).toBe("/welcome/approved");
+
+    const rejected = await sendConditionalNotification("account_rejected", {
+      userId: "owner-target-2",
+      accessStatus: "REJECTED",
+    });
+    expect(rejected.sent).toBe(true);
+    expect(rejected.payload?.deepLink).toBe("/welcome/pending");
+
+    const suspended = await sendConditionalNotification("account_suspended", {
+      userId: "owner-target-3",
+    });
+    expect(suspended.sent).toBe(true);
+    expect(suspended.payload?.deepLink).toBe("/welcome/pending");
+
+    const tier = await sendConditionalNotification("tier_changed", {
+      userId: "owner-target-4",
+      metadata: { tier: "pro" },
+    });
+    expect(tier.sent).toBe(true);
+    expect(tier.payload?.title).toContain("Pro");
+    expect(tier.payload?.deepLink).toBe("/billing");
+
+    const sparks = await sendConditionalNotification("sparks_granted", {
+      userId: "owner-target-5",
+      metadata: { amount: 100 },
+    });
+    expect(sparks.sent).toBe(true);
+    expect(sparks.payload?.body).toContain("100 sparks");
+    expect(sparks.payload?.deepLink).toBe("/credits");
+
+    const deducted = await sendConditionalNotification("sparks_granted", {
+      userId: "owner-target-6",
+      metadata: { amount: -25 },
+    });
+    expect(deducted.payload?.body).toContain("25 sparks were deducted");
+  });
 });

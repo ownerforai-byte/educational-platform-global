@@ -28,7 +28,7 @@
     "❌ skip the key fact → ✅ coulomb: f = (1/4πε₀)·q₁q₂/r². electric field e = f/q = kq/r²; for a line/dipole use superposition..",
     "The force is not proportional to distance.",
     "Unequal charges still share equal forces.",
-    "Superposition is a vector sum.",
+    "Superposition is a vector sum, not arithmetic: two 5 N forces at 120° give 5 N resultant, not 10 N — resolve, add components, recombine; the angle between charges decides everything.",
     "Inside a charged shell the net force from the shell is zero."
   ],
   "bounds": [
@@ -58,19 +58,18 @@
     "How do you combine two forces that are not along the same line?"
   ],
   "formulas": [
-    "F = k q₁q₂/r²",
-    "E = F/q",
-    "∮E·dA = Q/ε₀",
-    "V = kq/r"
+    "Coulomb's law: F = kq₁q₂/r² with k = 9 × 10⁹ N·m²/C² — two 1 μC charges 3 cm apart push with 9 × 10⁹ × 10⁻¹²/9 × 10⁻⁴ = 10 N; static charges pack real forces.",
+    "E = F/q: field as force per unit positive test charge — 10 N on a 2 μC probe means E = 5 × 10⁶ N/C there; the field exists whether or not the probe is present.",
+    "Gauss's law: ∮E·dA = Q_enc/ε₀ — a sphere around 1 μC gives E × 4πr² = 10⁻⁶/8.85 × 10⁻¹², E = 9 × 10⁵/r² N/C; symmetry turns the integral into algebra.",
+    "Potential of a point charge: V = kq/r — 1 μC at 3 cm sits at 3 × 10⁵ V; scalars add algebraically, which is why potential problems are easier than field ones."
   ],
   "numericals": [
     "Two charges of 3.0 μC are 0.10 m apart in air. Find the force. Use k = 9.0 × 10^9."
   ],
   "keyPoints": [
-    "Inverse square.",
-    "Like charges repel.",
-    "The two forces are equal and opposite.",
-    "Superposition uses components."
+    "Inverse square: F = kq₁q₂/r² — double the separation and the force quarters; the 1/r² is what makes field lines spread and potentials fall as 1/r.",
+    "Like charges repel, unlike attract, along the line joining them — the force is central and pairwise; a third charge feels each pair independently.",
+    "Superposition is a vector sum: add the force components, not the magnitudes — two 30°-off forces of 5 N each do not give 10 N."
   ],
   "summary": "Point charges repel or attract with k |q1 q2| / r^2 along the line joining them. The two forces are equal and opposite. Several charges are handled by adding force vectors, and a charge inside a uniform spherical shell feels no net force from that shell.",
   "mcqs": [
@@ -125,22 +124,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "Double r, quarter F.",
+    "Double r, quarter F: the inverse square in one line — r → 2r gives F/4; r → 3r gives F/9; quick ratio questions die here.",
     "Add components, not slanted magnitudes."
   ],
   "specialNotes": [
-    "k = 9.0 × 10^9.",
-    "1 μC = 10^−6 C."
+    "k = 1/4πε₀ = 9.0 × 10⁹ N·m²/C² — the Coulomb constant that encodes ε₀ = 8.85 × 10⁻¹² F/m; memorise k, derive ε₀ or vice versa.",
+    "Charge prefixes: 1 μC = 10⁻⁶ C, 1 nC = 10⁻⁹ C, 1 pC = 10⁻¹² C — electrostatics works in micro- and nanocoulombs; convert before every substitution."
   ],
   "importantNotes": [
-    "Convert microcoulombs first.",
+    "Convert microcoulombs first: 1 μC = 10⁻⁶ C enters the formula before squaring — (3 μC)² is 9 × 10⁻¹² C², and forgetting the conversion inflates the force by 10¹².",
     "Draw the directions before the arithmetic."
   ],
   "importantConcepts": [
-    "Coulomb force",
-    "Inverse square",
-    "Superposition",
-    "Spherical shell"
+    "Coulomb force — F = kq₁q₂/r² along the line joining the charges: k = 9 × 10⁹ N·m²/C². Example: two 1 μC charges 3 cm apart push with 10 N — electrostatic forces at cm scales are newton-scale.",
+    "Inverse square — F ∝ 1/r²: double the separation, quarter the force. Example: r → 3r gives F/9; the same law that dims light with distance shapes electric force.",
+    "Superposition — the net force on a charge is the VECTOR sum of all pairwise forces: components, not magnitudes. Example: two 5 N forces at 120° give 5 N resultant — the angle, not the count, decides.",
+    "Spherical shell — a uniformly charged shell acts as a point charge OUTSIDE and zero field INSIDE: the shell theorem. Example: a test charge anywhere inside a hollow charged sphere feels nothing — the electrostatic core of the gravitation-shell argument."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

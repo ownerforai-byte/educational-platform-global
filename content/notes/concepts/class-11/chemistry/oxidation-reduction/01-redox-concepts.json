@@ -65,7 +65,7 @@
     "Task for studying 01 redox concepts."
   ],
   "keyPoints": [
-    "Core point for 01 redox concepts."
+    "Redox is electron bookkeeping: oxidation is loss (OIL), reduction is gain (RIG); the oxidising agent itself gets reduced — in Zn + Cu²⁺ → Zn²⁺ + Cu, Cu²⁺ is the oxidising agent even though zinc is the metal being 'oxidised'."
   ],
   "mcs": [
     {
@@ -239,5 +239,13 @@
   "visualType": "redox-reactions",
   "numericals": [
     "Problem: Compute the oxidation number of S in H₂SO₄, S₈ and Na₂S₂O₃."
+  ],
+  "importantConcepts": [
+    "Four historical definitions in one line each: oxygen gain / hydrogen loss / electron loss / oxidation-number increase — the ON definition is the only universal one.",
+    "Agent inversion: the oxidising agent is itself REDUCED (MnO₄⁻ → Mn²⁺); the reducing agent is itself oxidised — MCQs bank on confusing this."
+  ],
+  "examShortTricks": [
+    "Assign ON by the fixed ladder: free element 0, O −2 (except peroxides −1), H +1 (except metal hydrides −1), F always −1, then sum = charge — five rules cover every compound.",
+    "For 'identify the reducing agent', find the species whose ON INCREASES — it is donating electrons."
   ]
 }

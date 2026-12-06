@@ -52,18 +52,20 @@
     "solve / apply for \"Chemical cleansers — soaps and detergents\" and verify the answer is plausible."
   ],
   "formulas": [
-    "F = qvB sinθ",
-    "ε = −N dΦ/dt",
-    "F = BIL",
-    "L = NΦ/I"
+    "Saponification: fat ester + 3NaOH → 3C₁₇H₃₅COONa (soap) + glycerol — a triglyceride yields three soap molecules and one glycerol per hydrolysis.",
+    "Scum formation: 2C₁₇H₃₅COO⁻ + Ca²⁺ → (C₁₇H₃₅COO)₂Ca↓ — the insoluble calcium salt is the bathtub ring; detergents' sulphonate salts don't precipitate.",
+    "Micelle structure: ~100 soap molecules cluster tail-in, head-out — the grease sits in the hydrocarbon core; draw the sphere with the head layer outside to answer 'how does soap work?'.",
+    "CMC (critical micelle concentration): below ~10⁻³ M the molecules act individually; above it, micelles form — the concentration where detergency actually switches on."
   ],
   "numericals": [
     "Soap from fat: triglyceride + 3 NaOH → glycerol + 3 sodium stearate — saponification stoichiometry (1:3).",
     "CMC (critical micelle concentration) marks the concentration where micelles form — below it, cleaning is inefficient."
   ],
   "keyPoints": [
-    "• Chemical cleansers — soaps",
-    "• Detergents"
+    "Soaps are sodium salts of long-chain fatty acids (C₁₇H₃₅COONa, sodium stearate) made by saponification: fat + NaOH → soap + glycerol.",
+    "Detergents are sulphonates (sodium alkylbenzene sulphonate) — they work in HARD water because their Ca²⁺/Mg²⁺ salts stay soluble, where soap scums (forms insoluble calcium stearate).",
+    "The cleansing mechanism: the hydrophobic tail embeds in grease, the hydrophilic head faces water — micelles lift oil into the wash water and the rinse carries it away.",
+    "Detergent drawback: branched alkyl chains resist bacterial breakdown (foaming rivers, 1950s); LAS (linear alkyl sulphonate) biodegrades — the chemistry of an environmental lesson."
   ],
   "summary": "Chemical cleansers — soaps and detergents (Chemistry in Everyday Life, Chemistry, class-12-notes) covers Chemical cleansers — soaps, detergents. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
   "mcqs": [

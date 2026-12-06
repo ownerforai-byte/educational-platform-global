@@ -18,7 +18,7 @@
     "❌ 'A potentiometer is the same as a voltmeter.' ✅ A voltmeter draws current and has finite resistance; a potentiometer draws *zero current* at balance, giving a more accurate measurement.",
     "❌ 'A longer potentiometer wire always gives more accuracy.' ✅ Accuracy improves with a *longer* wire (smaller potential gradient), but only if the wire has uniform cross-section and material.",
     "The potentiometer is a null method. It is not an ordinary voltmeter.",
-    "k cancels in a comparison.",
+    "k cancels in a comparison: the potential gradient k depends on the driver current, but ε₁/ε₂ = l₁/l₂ needs only the ratio of balance lengths — k's instability between measurements does not matter, only its stability DURING one.",
     "No balance point means the driving emf is too small or the cell is connected the wrong way.",
     "The longer length is the larger emf."
   ],
@@ -36,7 +36,8 @@
   "animation3D": "current-electricity",
   "motionGraphics": "current-electricity",
   "examples": [
-    "Example 5: Application in daily life involving Potentiometer"
+    "Example: 4 m wire driven by 2 V → k = 0.5 V/m; a cell balances at 120 cm → EMF = 0.5 × 1.2 = 0.6 V.",
+    "Example: open balance 150 cm, with 10 Ω shunt balance 120 cm → r = 10(150−120)/120 = 2.5 Ω."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Potentiometer with suitable example.",
@@ -55,15 +56,12 @@
     "Because the test cell is on open circuit at balance, the potentiometer measures emf rather than a terminal voltage under load. A voltmeter that draws current measures a slightly smaller terminal voltage."
   ],
   "importantNotes": [
-    "ε ratio = length ratio at null.",
+    "Potentiometer comparison: at null, ε₁/ε₂ = l₁/l₂ — the balance lengths ARE the emf ratio; no current flows through the cell at balance, so internal resistance cannot corrupt the reading.",
     "Internal resistance: r = R(l₁−l₂)/l₂."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Potentiometer formula",
-    "Trick 2: Elimination technique for Potentiometer MCQs",
-    "Trick 3: Dimensional analysis shortcut for Potentiometer",
-    "Trick 4: Memory aid for Potentiometer formulas",
-    "Trick 5: Time-saving approach for Potentiometer problems"
+    "Internal-resistance formula uses the DIFFERENCE of balance lengths over the closed-circuit length — keep l₁ (open) and l₂ (closed) in order.",
+    "'Why potentiometer over voltmeter?' — the null (zero current) answer, every time."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Potentiometer",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Potentiometer",
-    "Concept 2: Key theorem or principle in Potentiometer",
-    "Concept 3: Important application area of Potentiometer",
-    "Concept 4: Fundamental relationship in Potentiometer",
-    "Concept 5: Connection between Potentiometer and other topics"
+    "The potentiometer measures EMF exactly because at balance NO current is drawn from the cell — the reading is the true EMF, not terminal voltage (unlike a voltmeter).",
+    "Longer wire → smaller potential gradient → finer balance → more precise measurement; the wire's uniformity is the calibration assumption."
   ],
   "importantTasks": [
     "Compare two EMFs and one internal resistance by potentiometer."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: Two cells balance at 60 cm and 45 cm. Find the ratio of their EMFs.",
     "Problem: A cell balances at 75 cm; with a 10 Ω shunt it balances at 65 cm. Find internal resistance."
+  ],
+  "formulas": [
+    "Potential gradient k = V_AB/L (fall of potential per unit length of wire)",
+    "Comparing EMFs: E₁/E₂ = l₁/l₂ (balance lengths)",
+    "Internal resistance: r = R(l₁ − l₂)/l₂ where l₁ open-circuit, l₂ with shunt R"
   ]
 }

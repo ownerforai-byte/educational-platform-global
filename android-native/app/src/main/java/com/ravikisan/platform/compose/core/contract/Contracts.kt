@@ -25,6 +25,8 @@ data class UserDto(
     val credits: Int? = null,
     val creditsLimit: Int? = null,
     @SerialName("spark_balance") val sparkBalance: Int? = null,
+    /** Owner-assigned badge ids (teacher/special/honorary) - drives the verified tick. */
+    val assignedBadgeIds: List<String> = emptyList(),
 )
 
 @Serializable

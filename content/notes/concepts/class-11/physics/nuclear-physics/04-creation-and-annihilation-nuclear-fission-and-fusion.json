@@ -50,13 +50,8 @@
     "Pair-production energy balance: Eγ=2mec²+Kpair+Knucleus."
   ],
   "keyPoints": [
-    "Conserve momentum as well as energy.",
-    "Pair production has a threshold set by rest masses.",
-    "Annihilation does not violate charge conservation.",
-    "An electron and a positron annihilate into photons",
-    "The rest energy of an electron is 511 keV",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "Convert units before substituting: energies in MeV and masses in u ride together via 1 u c² = 931.5 MeV — the topic's unit system, not SI.",
+    "Quote the unit with the result: '1.022 MeV threshold' and '17.6 MeV per fusion' — MeV per event; converting to joules only when totals over macroscopic amounts are asked."
   ],
   "summary": "Pair creation and annihilation convert energy between photons and particle rest mass. Threshold energy and momentum conservation determine what processes are allowed.",
   "specialNotes": [
@@ -83,13 +78,9 @@
     "Why must pair production occur near another body?"
   ],
   "importantConcepts": [
-    "Conserve momentum as well as energy.",
-    "Pair production has a threshold set by rest masses.",
-    "Annihilation does not violate charge conservation.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Creation and annihilation — pair production (γ → e⁻ + e⁺ near a nucleus, needs E > 1.022 MeV) and annihilation (e⁺ + e⁻ → 2γ): mass and energy convert both ways at the rate c². Example: a 1.5 MeV photon makes an electron-positron pair costing 1.022 MeV, with the remainder as kinetic energy — matter from light, measured in the lab.",
+    "Fission vs fusion energetics — both move UP the binding-energy-per-nucleon curve: heavy splits (U-235 → ~200 MeV), light merges (D-T → 17.6 MeV). Example: per nucleon, fusion releases ~3.5 MeV vs fission's ~0.9 — the sun outpowers reactors per gram, which is why fusion research persists.",
+    "Conservation bookkeeping — charge, nucleon number and energy-momentum balance in every nuclear equation. Example: U-235 + n → Ba-141 + Kr-92 + 3n balances A (236 = 236) and Z (92 = 92) — the equation is checked before any energy is computed."
   ],
   "importantTasks": [
     "Why are two photons normally produced in annihilation of a pair initially at rest?",

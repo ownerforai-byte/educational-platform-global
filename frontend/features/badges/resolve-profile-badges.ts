@@ -17,6 +17,25 @@ export function readAssignedBadgeIds(extras: Record<string, unknown> | undefined
   return parseAssignedBadgeIds(extras?.[PROFILE_EXTRAS_BADGE_KEY]);
 }
 
+/**
+ * True when the owner has assigned at least one TEACHER badge to this profile
+ * (catalog audience "teacher") - the verified-tick rule. Paid tiers alone do
+ * not qualify.
+ */
+export function isOwnerAssignedTeacher(extras: Record<string, unknown> | undefined): boolean {
+  return readAssignedBadgeIds(extras).some(
+    (id) => getBadgeDefinition(id)?.audience === "teacher",
+  );
+}
+
+/**
+ * The verified-tick rule: the platform owner always has it, plus any teacher
+ * the owner has assigned. Always rendered in the same blue.
+ */
+export function isVerifiedAccount(role: string | null | undefined, extras: Record<string, unknown> | undefined): boolean {
+  return (role ?? "").trim().toLowerCase() === "owner" || isOwnerAssignedTeacher(extras);
+}
+
 export function resolveProfileBadges(input: {
   quizRows: QuizHistoryRow[];
   rank?: number | null;

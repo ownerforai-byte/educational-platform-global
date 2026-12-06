@@ -118,11 +118,8 @@
     "Connection of Newton's Law of Cooling — Statement to other topics"
   ],
   "importantStatements": [
-    "Statement 1: Definition of Newton's Law of Cooling — Statement",
-    "Statement 2: Theorem related to Newton's Law of Cooling — Statement",
-    "Statement 3: Condition for Newton's Law of Cooling — Statement to be valid",
-    "Statement 4: Principle governing Newton's Law of Cooling — Statement",
-    "Statement 5: Corollary or consequence of Newton's Law of Cooling — Statement"
+    "Newton's law of cooling states that the rate of loss of heat of a body is proportional to the difference between its temperature and that of its surroundings.",
+    "The law holds accurately for small excess temperatures, where it approximates the fourth-power radiation law."
   ],
   "importantNotes": [
     "Newton's Law of Cooling — Statement is based on fundamental principles."
@@ -134,7 +131,7 @@
     "Definition and significance of Newton's Law of Cooling — Statement."
   ],
   "examples": [
-    "Application of Newton's Law of Cooling — Statement"
+    "Newton's cooling law applied: a cup of tea at 80 °C in a 25 °C room cools fastest initially (rate ∝ excess 55 K) and slows as the excess shrinks — the rate of fall of temperature is proportional to (θ − θ₀), valid for small excesses."
   ],
   "practiceQuestions": [
     "Q1. Define Newton's Law of Cooling — Statement.",
@@ -225,5 +222,10 @@
   "numericals": [
     "Problem: A liquid cools from 70 °C to 60 °C in 5 min and from 60 °C to 50 °C in 8 min. Comment on the law's validity and estimate k behaviour.",
     "Problem: Outline how two liquids with equal masses compare specific heats via cooling rates."
+  ],
+  "formulas": [
+    "Newton's law: dT/dt = −k(T − T_s) → T = T_s + (T₀ − T_s)e^(−kt)",
+    "Small excess assumption: valid when (T − T_s) ≪ T_s (linearised radiation)",
+    "Rate form: rate of fall ∝ excess temperature"
   ]
 }

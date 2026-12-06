@@ -55,15 +55,12 @@
   "formulas": [
     "Application formula for Photoelectric Effect",
     "Derivation result for Photoelectric Effect",
-    "K_max = hν − φ",
-    "V_s = (h/e)(ν − ν₀)",
-    "p = h/λ"
+    "Einstein's equation: KE_max = hν − φ — 400 nm light (3.1 eV) on a 2 eV surface gives KE_max = 1.1 eV; below the threshold frequency (hν < φ) NO electrons emerge regardless of intensity.",
+    "Stopping potential: eV_s = KE_max → V_s = (h/e)(ν − ν₀) — the V–ν plot is a straight line of slope h/e; Millikan's measurement of that slope gave the first accurate h.",
+    "Photon momentum: p = h/λ — a 400 nm photon carries p = 1.66 × 10⁻²⁷ kg·m/s; light pressure and Compton scattering are this momentum in action."
   ],
   "keyPoints": [
-    "Light arrives in photons.",
-    "Below the threshold frequency there is no emission.",
-    "A brighter beam means more electrons, not faster ones.",
-    "The stopping potential measures the maximum kinetic energy."
+    "Light arrives in photons: E = hν packets — one photon ejects one electron (if E > φ); intensity sets the RATE, frequency sets the KE."
   ],
   "summary": "Photoelectric Effect is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
@@ -75,15 +72,12 @@
     "K_max = h f − φ. Below the threshold, h f is less than φ and no electron escapes, however bright the light. Brightness is the number of photons, not the energy of each one."
   ],
   "importantNotes": [
-    "Einstein: hν = φ + KE_max.",
+    "Einstein's photoelectric equation: hν = φ + KE_max — the photon's energy splits into escape cost and kinetic energy; the graph of KE_max vs ν is a line with slope h and x-intercept ν₀ = φ/h.",
     "Threshold frequency and stopping potential."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Photoelectric Effect formula",
-    "Trick 2: Elimination technique for Photoelectric Effect MCQs",
-    "Trick 3: Dimensional analysis shortcut for Photoelectric Effect",
-    "Trick 4: Memory aid for Photoelectric Effect formulas",
-    "Trick 5: Time-saving approach for Photoelectric Effect problems"
+    "I–V graph: intensity shifts the saturation CURRENT, frequency shifts the STOPPING POTENTIAL — label both axes' dependencies.",
+    "Instant emission ( <10⁻⁹ s) even at dim light defeats wave theory — the historical argument that forced quanta."
   ],
   "examNotes": [
     "List the experimental observations FIRST, then show how Einstein's equation explains each — the expected essay structure.",
@@ -126,11 +120,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Photoelectric Effect",
-    "Concept 2: Key theorem or principle in Photoelectric Effect",
-    "Concept 3: Important application area of Photoelectric Effect",
-    "Concept 4: Fundamental relationship in Photoelectric Effect",
-    "Concept 5: Connection between Photoelectric Effect and other topics"
+    "Einstein's photon picture: one photon liberates one electron, hν = φ + KEmax — intensity (photon rate) sets current, frequency (photon energy) sets kinetic energy; the two controls never mix.",
+    "The existence of a threshold frequency with ZERO delay even in dim light cannot be explained by wave accumulation of energy — it is the experimental verdict for quantisation."
   ],
   "importantTasks": [
     "Compute one KE_max and stopping potential from Einstein's equation."

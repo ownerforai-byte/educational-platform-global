@@ -73,22 +73,16 @@
     "Higher-order derivatives feed Leibniz's theorem — the next topic uses these patterns directly."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Higher Order Derivatives",
-    "Statement 2: Theorem related to Higher Order Derivatives",
-    "Statement 3: Condition for Higher Order Derivatives to be valid",
-    "Statement 4: Principle governing Higher Order Derivatives",
-    "Statement 5: Corollary or consequence of Higher Order Derivatives"
+    "The second derivative measures the rate of change of the first derivative and determines the concavity of the graph.",
+    "Higher-order derivatives of elementary functions follow recognisable patterns of amplitude scaling and phase shifting."
   ],
   "importantNotes": [
     "Three nth-derivative families: aⁿe^(ax), aⁿ sin/cos(ax+b+nπ/2), (−1)ⁿn!/(x+a)^(n+1).",
     "Higher derivatives of products need Leibniz — spot products early."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Higher Order Derivatives formula",
-    "Trick 2: Elimination technique for Higher Order Derivatives MCQs",
-    "Trick 3: Dimensional analysis shortcut for Higher Order Derivatives",
-    "Trick 4: Memory aid for Higher Order Derivatives formulas",
-    "Trick 5: Time-saving approach for Higher Order Derivatives problems"
+    "For sin/cos nth derivatives use the phase-shift formula — never iterate n times in the exam.",
+    "Concavity questions: compute y″, test its SIGN on either side of the point — sign change means inflection."
   ],
   "examNotes": [
     "Higher-order patterns: exponential (power of a), trig (π/2 phase shifts), 1/(x+a) (factorial) — three families cover the exam.",
@@ -142,11 +136,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Higher Order Derivatives",
-    "Concept 2: Key theorem or principle in Higher Order Derivatives",
-    "Concept 3: Important application area of Higher Order Derivatives",
-    "Concept 4: Fundamental relationship in Higher Order Derivatives",
-    "Concept 5: Connection between Higher Order Derivatives and other topics"
+    "The second derivative is curvature: positive bends the graph upward (minima basin), negative downward (maxima dome); a sign CHANGE of y″ marks an inflection point.",
+    "Cyclic patterns replace iteration: e^(ax) scales by a each derivative; sin x shifts phase by π/2 each time — recognise the pattern instead of differentiating repeatedly."
   ],
   "importantTasks": [
     "Derive the nth derivative formulas for e^(ax), sin(ax+b), 1/(x+a).",

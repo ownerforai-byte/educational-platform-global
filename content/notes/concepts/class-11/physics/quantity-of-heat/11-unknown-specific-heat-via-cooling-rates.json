@@ -117,15 +117,12 @@
     "Coastal climates are milder because of water's high c — a favourite application."
   ],
   "importantNotes": [
-    "Q = mcΔT; C = mc.",
-    "Water's c = 4200 J/kgK."
+    "Calorimetry basics under the cooling method: Q = mcΔT with heat capacity C = mc — the same bookkeeping the comparison formula inherits; water's c = 4200 J/kg·K is the reference standard.",
+    "Water's c = 4200 J/kgK is the comparison's anchor: the unknown liquid's specific heat emerges as a RATIO to water's — c₂/c₁ = m₁t₂/m₂t₁ under identical cooling conditions."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Measurement of specific heat capacity of solids and liquids formula",
-    "Trick 2: Elimination technique for Measurement of specific heat capacity of solids and liquids MCQs",
-    "Trick 3: Dimensional analysis shortcut for Measurement of specific heat capacity of solids and liquids",
-    "Trick 4: Memory aid for Measurement of specific heat capacity of solids and liquids formulas",
-    "Trick 5: Time-saving approach for Measurement of specific heat capacity of solids and liquids problems"
+    "Ratio setup: (m₁c₁ + w₁)/(m₂c₂ + w₂) = t₁/t₂ for equal temperature falls — include both water equivalents w.",
+    "Assumptions to state: identical containers, same excess temperature range, same surroundings — three lines earn the discussion marks."
   ],
   "examNotes": [
     "Quote water's c = 4200 J/kgK in every solution — it is expected.",
@@ -134,11 +131,8 @@
     "Review common mistakes related to Measurement of specific heat capacity of solids and liquids"
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Measurement of specific heat capacity of solids and liquids",
-    "Concept 2: Key theorem or principle in Measurement of specific heat capacity of solids and liquids",
-    "Concept 3: Important application area of Measurement of specific heat capacity of solids and liquids",
-    "Concept 4: Fundamental relationship in Measurement of specific heat capacity of solids and liquids",
-    "Concept 5: Connection between Measurement of specific heat capacity of solids and liquids and other topics"
+    "Cooling-curve comparison method: two calorimeters (one with water, one with the test liquid) cooling in the same environment lose heat at rates proportional to their heat capacities — the ratio of cooling times gives the unknown specific heat.",
+    "The method avoids measuring absolute heat loss: only the RATIO between the known (water) and unknown enters the answer, cancelling systematic errors."
   ],
   "importantTasks": [
     "Determine one unknown specific heat by the method of mixtures."
@@ -179,10 +173,9 @@
   ],
   "summary": "Measurement of specific heat capacity of solids and liquids is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "keyPoints": [
-    "Use a known liquid, usually water.",
-    "Same calorimeter and same interval.",
-    "Times are measured, not assumed.",
-    "Solve for the unknown c."
+    "Use a known liquid, usually water: c₁ = 4,200 J/kg·K anchors the comparison.",
+    "Times are measured, not assumed: the two cooling times over the SAME interval carry the answer.",
+    "Solve for the unknown c: c₂ = m₁c₁t₂/(m₂t₁) — equal masses make it a pure time ratio."
   ],
   "importantStatements": [
     "An unknown specific heat can be found by timing how long the liquid takes to cool through a chosen interval, then repeating the run with water in the same calorimeter.",

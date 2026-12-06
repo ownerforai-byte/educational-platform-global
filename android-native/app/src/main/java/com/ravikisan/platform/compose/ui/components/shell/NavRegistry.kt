@@ -1,6 +1,7 @@
 package com.ravikisan.platform.compose.ui.components.shell
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.Assessment
 import androidx.compose.material.icons.filled.Assignment
 import androidx.compose.material.icons.filled.AutoAwesome
@@ -10,6 +11,7 @@ import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.ChatBubble
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Draw
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Engineering
 import androidx.compose.material.icons.filled.Event
@@ -59,9 +61,8 @@ import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.PRO
  *  • `frontend/lib/core/navigation.ts` (QUICK_LINKS + APP_TABS).
  *
  * Same rows, same tiers, same hrefs — the rails can never drift from the web.
- * Two website rows are deliberately absent because the parity plan keeps them
- * web-only: `/mind-studio` (owner Diagram Studio) and `/owner` (owner console,
- * parity plan §1 exceptions). Their taps would have no native destination.
+ * The owner console row (`owner-console`, owner rung) is included: its href
+ * `/owner` resolves to the native owner screens behind OwnerGate.
  */
 
 data class NavSection(
@@ -120,15 +121,29 @@ val HOME_SECTIONS: List<NavSection> = listOf(
     NavSection("downloads", "Offline Study", "Offline packs for airplane mode.", "/downloads", OWNER, Icons.Filled.Download),
     NavSection("billing", "Billing", "Plan, receipts and the spark wallet.", "/billing", MEMBER, Icons.Filled.Payments),
     NavSection("referrals", "Referrals", "Invite friends and earn sparks.", "/referrals", PLUS, Icons.Filled.Share),
+    // sections.ts "owner-console" row (owner rung) — the owner rail entry.
+    NavSection("owner-console", "Owner Console & Control", "Users, tiers, grants, content control and platform settings.", "/owner", OWNER, Icons.Filled.AdminPanelSettings),
+    // sections.ts "diagram-hub" row (plus) — /mind-studio opens the native WebView structure route.
+    NavSection("diagram-hub", "Diagram Hub", "The drawing studio — every diagram, editable. Opens at Plus.", "/mind-studio", PLUS, Icons.Filled.Draw),
 )
+
+/**
+ * Sections this viewer may SEE. Locked sections stay visible (dimmed cards
+ * drive upgrades), except the operator-only owner console, which is hidden
+ * entirely below the owner rung (sections.ts `sectionsFor` filter).
+ */
+private fun visibleSections(level: StudyAccessLevel): List<NavSection> =
+    HOME_SECTIONS.filter { section ->
+        section.id != "owner-console" || level.rank >= section.minTier.rank
+    }
 
 /** Website `sectionsFor(viewer)` → (section, unlocked) in registry order. */
 fun sectionsFor(level: StudyAccessLevel): List<Pair<NavSection, Boolean>> =
-    HOME_SECTIONS.map { it to (level.rank >= it.minTier.rank) }
+    visibleSections(level).map { it to (level.rank >= it.minTier.rank) }
 
 /** Only the sections the viewer can open ("Open for you" rail). */
 fun openSectionsFor(level: StudyAccessLevel): List<NavSection> =
-    HOME_SECTIONS.filter { level.rank >= it.minTier.rank }
+    visibleSections(level).filter { level.rank >= it.minTier.rank }
 
 /** `navigation.ts` QUICK_LINKS + their rung (`quickLinkMinTier`). */
 data class QuickLink(val href: String, val label: String, val minTier: StudyAccessLevel)

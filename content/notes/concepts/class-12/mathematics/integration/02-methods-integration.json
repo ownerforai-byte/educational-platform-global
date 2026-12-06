@@ -31,7 +31,8 @@
   "animation3D": "integration",
   "motionGraphics": "integration",
   "examples": [
-    "Example 5: Application in daily life involving Methods: Substitution and Parts"
+    "Example: ∫x eˣ dx = x eˣ − eˣ + C — ILATE picks u = x, v = eˣ; the eˣ special form confirms it.",
+    "Example: ∫dx/(x²−a²) = (1/2a)ln|(x−a)/(x+a)| + C — partial fractions then two logs."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Methods: Substitution and Parts with suitable example.",
@@ -46,22 +47,16 @@
     "Cyclic by-parts (eˣ·trig) returns to the start — solve the linear equation for the integral."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Methods: Substitution and Parts",
-    "Statement 2: Theorem related to Methods: Substitution and Parts",
-    "Statement 3: Condition for Methods: Substitution and Parts to be valid",
-    "Statement 4: Principle governing Methods: Substitution and Parts",
-    "Statement 5: Corollary or consequence of Methods: Substitution and Parts"
+    "Integration by substitution transforms an integral by replacing an inner function with a single variable, undoing the chain rule.",
+    "Integration by parts, derived from the product rule, is essential when the integrand is a product of unlike function types."
   ],
   "importantNotes": [
     "Spot ∫f′/f first (→ ln|f|); then substitution; then parts; partial fractions last — the triage order.",
     "By-parts: u by LIATE (Log, Inverse trig, Algebraic, Trig, Exponential)."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Methods: Substitution and Parts formula",
-    "Trick 2: Elimination technique for Methods: Substitution and Parts MCQs",
-    "Trick 3: Dimensional analysis shortcut for Methods: Substitution and Parts",
-    "Trick 4: Memory aid for Methods: Substitution and Parts formulas",
-    "Trick 5: Time-saving approach for Methods: Substitution and Parts problems"
+    "Cyclic by-parts trap: ∫eˣ sin x dx returns to itself — solve algebraically (call it I, rearrange, 2I = ...), never integrate a third time.",
+    "Spot f′/f and eˣ[f+f′] patterns before trying anything heavier — recognition beats technique."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Methods: Substitution and Parts",
@@ -115,11 +110,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Methods: Substitution and Parts",
-    "Concept 2: Key theorem or principle in Methods: Substitution and Parts",
-    "Concept 3: Important application area of Methods: Substitution and Parts",
-    "Concept 4: Fundamental relationship in Methods: Substitution and Parts",
-    "Concept 5: Connection between Methods: Substitution and Parts and other topics"
+    "Substitution reverses the chain rule; by parts reverses the product rule — every integration method is an differentiation rule run backwards.",
+    "ILATE ordering: differentiate the factor that comes first alphabetically-priority (log before algebraic before trig); wrong choice makes the next integral HARDER, which is how you detect it."
   ],
   "importantTasks": [
     "Integrate six functions across substitution, parts and partial fractions.",
@@ -205,5 +197,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Substitution: ∫f(g(x))g′(x)dx = ∫f(u)du with u = g(x)",
+    "By parts: ∫u·v dx = u∫v dx − ∫(u′·∫v dx)dx; ILATE priority (Inverse, Log, Algebraic, Trig, Exponential) picks u",
+    "Partial fractions: proper rational → sum of A/(x−a), B/(x−b)², (Cx+D)/(quadratic) pieces",
+    "∫eˣ[f(x) + f′(x)]dx = eˣ f(x) + C (the 'eˣ special')"
   ]
 }

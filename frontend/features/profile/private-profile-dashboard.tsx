@@ -17,7 +17,7 @@
  * No placeholder numbers.
  */
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -28,12 +28,15 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Brain,
   Clock,
   Coins,
   Crown,
+  Download,
   Filter,
   Flame,
   GraduationCap,
+  Headphones,
   History,
   Layers,
   Lock,
@@ -85,6 +88,7 @@ import type { ProgressEntry } from "@/types/api";
 import { key } from "@/lib/scoped-storage";
 import { PREFERENCES_NAMESPACE, scheduleNamespacePush } from "@/lib/state/user-state";
 import { ProfileAvatar, ProfileCover } from "@/features/profile/profile-media";
+import { isVerifiedAccount } from "@/features/badges/resolve-profile-badges";
 import { ProfileImageEditButton } from "@/features/profile/profile-image-editor";
 import { StorageMeter } from "@/features/profile/storage-meter";
 import {
@@ -584,6 +588,7 @@ export function PrivateProfileDashboard({
   onBack,
 }: PrivateProfileDashboardProps) {
   const router = useRouter();
+  const openTabPath = (path: string) => router.push(path);
   const { user, isLoading, logoutUser } = useSession();
 
   const [tab, setTab] = useState("overview");
@@ -839,7 +844,7 @@ export function PrivateProfileDashboard({
       ) : null}
 
       <Tabs value={tab} onValueChange={setTab}>
-        <TabsList className="grid max-w-3xl grid-cols-3 sm:grid-cols-6">
+        <TabsList className="grid max-w-3xl grid-cols-4">
           <TabsTrigger value="overview" className="gap-1.5">
             <User className="h-4 w-4" aria-hidden="true" />
             Overview
@@ -848,21 +853,13 @@ export function PrivateProfileDashboard({
             <UserCheck className="h-4 w-4" aria-hidden="true" />
             Progress
           </TabsTrigger>
-          <TabsTrigger value="achievements" className="gap-1.5">
-            <Award className="h-4 w-4" aria-hidden="true" />
-            Achievements
+          <TabsTrigger value="saved" className="gap-1.5">
+            <Bookmark className="h-4 w-4" aria-hidden="true" />
+            Saved
           </TabsTrigger>
-          <TabsTrigger value="curriculum" className="gap-1.5">
-            <Layers className="h-4 w-4" aria-hidden="true" />
-            Curriculum
-          </TabsTrigger>
-          <TabsTrigger value="activity" className="gap-1.5">
-            <History className="h-4 w-4" aria-hidden="true" />
-            Activity
-          </TabsTrigger>
-          <TabsTrigger value="account" className="gap-1.5">
+          <TabsTrigger value="more" className="gap-1.5">
             <Settings className="h-4 w-4" aria-hidden="true" />
-            Account
+            More
           </TabsTrigger>
         </TabsList>
 
@@ -916,25 +913,17 @@ export function PrivateProfileDashboard({
                       <h1 className="min-w-0 max-w-full truncate text-2xl font-extrabold tracking-tight">
                         {displayName}
                       </h1>
-                      {/* Verified tick, colored by tier: Plus blue, Pro rose, Owner amber. */}
-                      {tier === "plus" || tier === "pro" || tier === "owner" ? (
+                      {/* Verified tick (blue) for the owner and owner-assigned teachers. */}
+                      {isVerifiedAccount(media?.role ?? user?.role, media?.extras) ? (
                         <span
                           role="img"
-                          aria-label={`Verified ${ACCESS_LABELS[tier]}`}
-                          title={`Verified ${ACCESS_LABELS[tier]}`}
-                          className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-white ${
-                            tier === "owner" ? "bg-amber-500" : tier === "pro" ? "bg-rose-500" : "bg-blue-500"
-                          }`}
+                          aria-label="Verified"
+                          title="Verified"
+                          className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-blue-500 text-white"
                         >
                           <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                         </span>
                       ) : null}
-                      <span
-                        className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border px-2 py-0.5 text-[10px] font-bold ${badge.className}`}
-                      >
-                        <RoleIcon className="h-3 w-3" aria-hidden="true" />
-                        {ACCESS_LABELS[tier]}
-                      </span>
                       <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">
                         <Award className="h-3 w-3 text-amber-500" aria-hidden="true" />
                         Level {scholarLevel.level} · {scholarLevel.title}
@@ -1288,15 +1277,6 @@ export function PrivateProfileDashboard({
               </CardHeader>
               <CardContent className="space-y-1.5 text-xs">
                 <div className="flex items-center justify-between gap-3 border-b py-1">
-                  <span className="text-muted-foreground">Access tier</span>
-                  <span
-                    className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold ${badge.className}`}
-                  >
-                    <RoleIcon className="h-3 w-3" aria-hidden="true" />
-                    {ACCESS_LABELS[tier]}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-3 border-b py-1">
                   <span className="text-muted-foreground">Credits</span>
                   <span className="font-medium tabular-nums">
                     {user.credits ?? 0}
@@ -1569,6 +1549,27 @@ export function PrivateProfileDashboard({
         </TabsContent>
 
         {/* ── Progress: the full shared tracker ─────────────────────────── */}
+        <TabsContent value="saved" className="space-y-4 pt-2">
+          <h2 className="sr-only">Saved</h2>
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="flex items-center gap-2 text-base font-bold">
+                <Bookmark className="h-5 w-5 text-primary" aria-hidden="true" />
+                Saved Bookmarks
+              </CardTitle>
+              <CardDescription>Pages and questions you saved while studying.</CardDescription>
+            </CardHeader>
+            <CardContent className="pt-2">
+              <Button asChild size="sm" variant="outline" className="rounded-xl">
+                <Link href="/bookmarks">
+                  <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+                  Open all bookmarks
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
         <TabsContent value="progress" className="space-y-4 pt-2">
           <div className="mb-2 space-y-1">
             <h2 className="text-lg font-semibold tracking-tight">My Progress</h2>
@@ -1835,8 +1836,31 @@ export function PrivateProfileDashboard({
         </TabsContent>
 
         {/* ── Account ───────────────────────────────────────────────────── */}
-        <TabsContent value="account" className="space-y-4 pt-2">
-          <h2 className="sr-only">Account</h2>
+        <TabsContent value="more" className="space-y-4 pt-2">
+          <h2 className="sr-only">More</h2>
+
+          {/* Menu rows (screenshot layout: grouped list, chevron right).
+              Donation and Blocked Users are intentionally absent. */}
+          <Card>
+            <CardContent className="p-0">
+              <MoreGroup title="Learning">
+                <MoreRow icon={Download} label="Downloads" onClick={() => setTab("curriculum")} />
+                <MoreRow icon={Brain} label="AI Memory" onClick={() => setTab("activity")} />
+              </MoreGroup>
+              <MoreGroup title="Customise">
+                <MoreRow icon={Sparkles} label="Profile Frame" onClick={() => setTab("overview")} />
+                <MoreRow icon={Award} label="Achievements" onClick={() => setTab("achievements")} />
+              </MoreGroup>
+              <MoreGroup title="Privacy">
+                <MoreRow icon={ShieldCheck} label="Privacy Policy" onClick={() => openTabPath("/legal/privacy")} />
+              </MoreGroup>
+              <MoreGroup title="Support us">
+                <MoreRow icon={MessageSquare} label="Send Feedback" onClick={() => openTabPath("/contact")} />
+                <MoreRow icon={Headphones} label="Support" onClick={() => openTabPath("/help")} />
+              </MoreGroup>
+            </CardContent>
+          </Card>
+
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-2 text-base font-bold">
@@ -1958,18 +1982,59 @@ export function PrivateProfileDashboard({
                 App settings
               </Link>
             </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              className="rounded-xl border-rose-500/40 text-rose-500 hover:bg-rose-500/10"
-              onClick={handleLogout}
-            >
-              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-              Log out
-            </Button>
           </div>
         </TabsContent>
       </Tabs>
+
+      {/* Sign out footer (screenshot: red row at the bottom of the profile). */}
+      <button
+        type="button"
+        onClick={handleLogout}
+        className="mt-4 flex w-full items-center gap-3 rounded-xl border border-rose-500/30 bg-card p-3 text-left transition-colors hover:bg-rose-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+      >
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-rose-500/10">
+          <LogOut className="h-4 w-4 text-rose-500" aria-hidden="true" />
+        </span>
+        <span className="flex-1 text-sm font-medium text-rose-500">Sign Out</span>
+        <ChevronRight className="h-4 w-4 text-rose-500" aria-hidden="true" />
+      </button>
     </div>
+  );
+}
+
+/** One grouped menu block on the More tab (uppercase kicker + rows). */
+function MoreGroup({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="border-b p-3 last:border-b-0">
+      <p className="px-1 pb-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+        {title}
+      </p>
+      <div className="divide-y">{children}</div>
+    </div>
+  );
+}
+
+/** Chevron row: tinted icon tile · label · › */
+function MoreRow({
+  icon: Icon,
+  label,
+  onClick,
+}: {
+  icon: typeof Download;
+  label: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex w-full items-center gap-3 rounded-lg px-1 py-3 text-left transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
+        <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
+      </span>
+      <span className="flex-1 text-sm font-medium">{label}</span>
+      <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+    </button>
   );
 }

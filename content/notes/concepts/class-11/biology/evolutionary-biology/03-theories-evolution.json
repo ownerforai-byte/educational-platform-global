@@ -519,21 +519,20 @@
     }
   ],
   "importantConcepts": [
-    "Lamarckism",
-    "Darwinism (natural selection)",
-    "Neo-Darwinism (modern synthesis)",
-    "Genetic drift",
-    "Gene flow",
-    "Hardy-Weinberg",
-    "Antibiotic resistance",
-    "Use vs disuse"
+    "Lamarckism — inheritance of acquired characters: use and disuse modify organs and the modifications pass to offspring; four tenets (internal urge, use/disuse, acquired inheritance, gradual change). Example: the giraffe's neck stretching is Lamarck's famous example — refuted because acquired muscle changes do not alter germ-line DNA, but historically the first coherent evolutionary mechanism.",
+    "Darwinism (natural selection) — variation + overproduction + struggle for existence + survival of the fittest + inheritance of favoured variations; selection acts on existing heritable variation without any directed change. Example: Darwin's finches — beak size shifts on Daphne Major tracked seed size within a few drought seasons, selection measurable in real time.",
+    "Neo-Darwinism (modern synthesis) — Darwin's selection fused with Mendelian genetics and population genetics: mutation supplies variation, recombination reshuffles it, selection and drift change allele frequencies; the units are GENES, not individuals. Example: Hardy–Weinberg equilibrium is the null model whose disturbances (selection, drift, migration, mutation) define evolution precisely.",
+    "Genetic drift — random change in allele frequencies strongest in small populations; can fix or eliminate alleles without any adaptive advantage. Example: a bottleneck that leaves 10 elephants randomly fixes whatever alleles survived — drift, not fitness, decided.",
+    "Gene flow — migration of individuals or gametes between populations transfers alleles, counteracting divergence; the Bactrian-era human migrations carried lactose-tolerance alleles across continents. Example: one migrant per generation is enough to prevent two populations from diverging genetically.",
+    "Hardy-Weinberg — p² + 2pq + q² = 1 describes genotype frequencies in a non-evolving population; deviations measure the evolutionary forces acting. Example: recessive disease frequency 1/10,000 → q = 0.01 → carriers 2% — the equation turns patient counts into carrier estimates.",
+    "Antibiotic resistance — a textbook live demonstration of selection: resistant mutants pre-exist at low frequency, the antibiotic kills susceptibles, resistant cells repopulate; misuse accelerates the process. Example: MRSA emerged within two years of methicillin's 1960 introduction — selection has no faster classroom.",
+    "Use vs disuse — Lamarck's claim that used organs strengthen and disused ones atrophy heritably; disuse part is true individually (muscles atrophy) but false heritably — Weismann's mouse-tail-cutting experiment (22 generations) disproved the inheritance. Example: cave-dwelling fish lost eyes through mutation accumulation in darkness, NOT through disuse — the change is genetic."
   ],
   "importantTasks": [
-    "Compare Lamarck vs Darwin",
-    "Explain modern synthesis",
-    "Differentiate selection vs drift",
-    "State Hardy-Weinberg principle",
-    "Give an example of observed selection"
+    "Compare Lamarck and Darwin — same observation (giraffe necks), different mechanisms (acquired inheritance vs selection of pre-existing variation), and state which experiment (Weismann) decided the debate.",
+    "Explain the modern synthesis — name the three fused fields (Darwinian selection, Mendelian inheritance, population genetics) and state the units (allele frequencies) that make evolution measurable.",
+    "Differentiate selection from drift — selection is directional and fitness-based, drift is random and strongest in small populations; give the elephant-bottleneck example for drift.",
+    "State the Hardy–Weinberg principle — write both equations, list the five conditions, and solve one numerical (recessive disease frequency → carrier frequency)."
   ],
   "exercises": [
     {

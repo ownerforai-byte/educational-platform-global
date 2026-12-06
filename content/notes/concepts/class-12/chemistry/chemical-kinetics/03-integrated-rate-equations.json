@@ -31,7 +31,8 @@
   "animation3D": "chemical-kinetics",
   "motionGraphics": "chemical-kinetics",
   "examples": [
-    "Example 5: Application in daily life involving Integrated Rate Equations"
+    "Example: a first-order reaction has t½ = 20 min; time for 75% completion = 2 × 20 = 40 min — no k needed.",
+    "Example: [A]₀ = 0.8 M falls to 0.1 M in 60 s (first order): k = (2.303/60) log 8 = (2.303/60)(0.903) ≈ 0.0347 s⁻¹."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Integrated Rate Equations with suitable example.",
@@ -46,22 +47,16 @@
     "Second-order t½ = 1/(k[A]₀) — it DOES depend on initial concentration; quote when asked to contrast."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Integrated Rate Equations",
-    "Statement 2: Theorem related to Integrated Rate Equations",
-    "Statement 3: Condition for Integrated Rate Equations to be valid",
-    "Statement 4: Principle governing Integrated Rate Equations",
-    "Statement 5: Corollary or consequence of Integrated Rate Equations"
+    "Integrating the differential rate law gives concentration–time relations: [A]₀/[A] = e^(kt) for first-order processes, the basis of all radioactive-decay and drug-elimination calculations.",
+    "The first-order half-life depends only on the rate constant, which is why half-life is the standard measure for first-order processes."
   ],
   "importantNotes": [
     "First order: t½ = 0.693/k, concentration-independent; zero order: t½ = [A]₀/2k.",
     "Order-identification plots: [A] vs t, ln[A] vs t, 1/[A] vs t — whichever is linear names the order."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Integrated Rate Equations formula",
-    "Trick 2: Elimination technique for Integrated Rate Equations MCQs",
-    "Trick 3: Dimensional analysis shortcut for Integrated Rate Equations",
-    "Trick 4: Memory aid for Integrated Rate Equations formulas",
-    "Trick 5: Time-saving approach for Integrated Rate Equations problems"
+    "For 'time to 75%/87.5% completion' never compute k — count half-lives (2 and 3) and multiply; it is a 5-second answer.",
+    "Given two concentrations and a time for a first-order reaction, go straight to k = (2.303/t) log([A]₀/[A]) — the only formula needed."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Integrated Rate Equations",
@@ -115,11 +110,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Integrated Rate Equations",
-    "Concept 2: Key theorem or principle in Integrated Rate Equations",
-    "Concept 3: Important application area of Integrated Rate Equations",
-    "Concept 4: Fundamental relationship in Integrated Rate Equations",
-    "Concept 5: Connection between Integrated Rate Equations and other topics"
+    "The half-life test identifies order from data: constant t½ → first order; t½ ∝ 1/[A]₀ → zero order; t½ ∝ 1/[A]₀ → second order (doubling).",
+    "Graphical identification: [A] linear in t → zero order; log[A] linear → first; 1/[A] linear → second."
   ],
   "importantTasks": [
     "Compute t½ and 90%-completion time for one first-order reaction.",
@@ -216,5 +208,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "First order: k = (2.303/t) log([A]₀/[A]); half-life t½ = 0.693/k (independent of initial concentration)",
+    "Zero order: [A] = [A]₀ − kt; t½ = [A]₀/2k (depends on initial concentration)",
+    "First-order plot: log[A] vs t is a straight line with slope −k/2.303",
+    "75% completion time = 2 × t½; 87.5% = 3 × t½ (successive half-lives)"
   ]
 }

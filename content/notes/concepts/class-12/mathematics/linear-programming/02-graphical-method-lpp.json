@@ -28,7 +28,8 @@
   "animation3D": "linear-programming",
   "motionGraphics": "linear-programming",
   "examples": [
-    "Example 5: Application in daily life involving Graphical Method"
+    "Example: maximise Z = 3x + 4y over region with corners (0,0), (4,0), (4,2), (0,3): Z values 0, 12, 20, 12 → optimum at (4,2), Z = 20.",
+    "Example: a constraint 2x + y ≤ 10 — test (0,0): 0 ≤ 10 true → shade the origin side."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Graphical Method with suitable example.",
@@ -43,22 +44,16 @@
     "Integer solutions are not guaranteed by the graphical method — note the practical caveat."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Graphical Method",
-    "Statement 2: Theorem related to Graphical Method",
-    "Statement 3: Condition for Graphical Method to be valid",
-    "Statement 4: Principle governing Graphical Method",
-    "Statement 5: Corollary or consequence of Graphical Method"
+    "The graphical method solves two-variable LPPs by locating the feasible region as the intersection of half-planes and evaluating the objective at its vertices.",
+    "If the feasible region is unbounded in the direction of optimisation, the objective function may have no finite optimum."
   ],
   "importantNotes": [
     "Graphical method: plot → intersect → vertices → evaluate Z — four steps, always.",
     "Bounded region ⇒ optimum exists at a vertex; unbounded needs a direction check."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Graphical Method formula",
-    "Trick 2: Elimination technique for Graphical Method MCQs",
-    "Trick 3: Dimensional analysis shortcut for Graphical Method",
-    "Trick 4: Memory aid for Graphical Method formulas",
-    "Trick 5: Time-saving approach for Graphical Method problems"
+    "Use the origin as test point whenever it is not ON the line — one substitution shades the correct half-plane.",
+    "List ALL corner points in a table with their Z values — the table itself is the method-mark evidence."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Graphical Method",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Graphical Method",
-    "Concept 2: Key theorem or principle in Graphical Method",
-    "Concept 3: Important application area of Graphical Method",
-    "Concept 4: Fundamental relationship in Graphical Method",
-    "Concept 5: Connection between Graphical Method and other topics"
+    "Unbounded feasible regions may have NO maximum (Z grows forever) — check boundedness before declaring an optimum.",
+    "Infeasible problems have an empty feasible region (contradictory constraints) — the graph shows it instantly."
   ],
   "importantTasks": [
     "Solve two LPPs graphically with full vertex tables.",
@@ -202,5 +194,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Graph each constraint as a line; shade the half-plane containing a test point (usually origin) that satisfies it",
+    "Feasible region = common shaded area; find corner points by solving constraint pairs simultaneously",
+    "Evaluate Z at every corner; pick max/min"
   ]
 }

@@ -82,16 +82,16 @@
     "LONG (5 marks): Why do s orbitals give non-directional bonds?"
   ],
   "formulas": [
-    "Radial nodes = n - l - 1",
-    "Angular nodes = l",
-    "Total nodes = n - 1",
+    "Radial (spherical) nodes = n − l − 1: a 3p orbital (n=3, l=1) has one radial node — a spherical surface where the probability density falls to zero.",
+    "Angular (planar/conical) nodes = l: a p orbital's one angular node is the nodal plane through the nucleus where |ψ|² = 0.",
+    "Total nodes = radial + angular = (n − l − 1) + l = n − 1: a 3s orbital (n=3) carries two radial nodes even though it is spherical.",
     "P(r) = 4πr²|R(r)|² dr (radial probability)",
     "r_mp = n²a₀/Z (most probable radius for hydrogen-like)",
-    "Penetration order: s > p > d > f",
+    "Penetration order s > p > d > f: an s electron's probability cloud reaches the nucleus, so it feels the full nuclear charge and is held lower in energy — the origin of the 4s-before-3d filling order.",
     "Energy order (same n): E(s) < E(p) < E(d) < E(f)",
     "Box diagram: max 2 e⁻ per box (Pauli); singly first, parallel (Hund); n+l rule (Aufbau)",
     "Paramagnetic: unpaired e⁻ (u > 0); μ = √[u(u+2)] BM",
-    "Diamagnetic: all paired (u = 0)"
+    "Diamagnetism: all electrons paired gives zero net magnetic moment (Ne: 1s²2s²2p⁶); any unpaired electron (O: two in 2p) makes the substance paramagnetic and attracted into a field."
   ],
   "numericals": [
     "3p: radial nodes = 1, angular nodes = 1, total = 2.",
@@ -268,7 +268,7 @@
     "d orbitals exist (5 shapes) but the syllabus restricts detail to s and p."
   ],
   "importantNotes": [
-    "s — spherical; p — dumbbell × 3.",
+    "Shapes: every s orbital is a sphere; every p orbital is a dumbbell along one axis, and the three p orbitals (pₓ, p_y, p_z) lie mutually perpendicular — the geometry that later becomes sp³, sp² and sp hybridisation.",
     "Nodes divide positive and negative phases."
   ],
   "importantTasks": [

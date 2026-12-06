@@ -28,7 +28,7 @@
     "❌ skip the key fact → ✅ force on moving charge f = q(v×b); on a wire f = bil sinθ..",
     "A steady field does not induce an emf.",
     "The emf depends on the rate, not on the flux alone.",
-    "N multiplies the emf.",
+    "N multiplies the emf, not the flux: each turn links the SAME flux Φ, so ε_total = N × dΦ/dt — the turns add voltages in series; saying 'more turns, more flux' reverses the logic.",
     "An open circuit can have an emf and no current."
   ],
   "bounds": [
@@ -58,20 +58,19 @@
     "What does the minus sign mean?"
   ],
   "formulas": [
-    "F = qvB sinθ",
-    "ε = −N dΦ/dt",
-    "F = BIL",
-    "L = NΦ/I"
+    "Magnetic force context: F = qvB sin θ acts on the charges that drift in response to the induced emf — the force chapter explains the current; Faraday's law explains the emf that drives it.",
+    "Faraday's law: ε = −N dΦ/dt — a 100-turn coil with flux falling 0.02 Wb in 0.1 s induces ε = 100 × 0.2 = 20 V; the N multiplies, the rate decides.",
+    "Motional force companion: F = BIL — the induced current I (from ε/R) in the same field B feels a force that OPPOSES the motion (Lenz); 20 V across 4 Ω gives 5 A, and B = 0.5 T over 0.2 m pushes back with 0.5 N.",
+    "Inductance connection: L = NΦ/I — the same NΦ that Faraday differentiates defines the inductance L; a coil's L is its flux-per-ampere fingerprint."
   ],
   "numericals": [
     "A coil of 100 turns has its flux increased by 0.020 Wb in 0.50 s. Find the magnitude of the average induced emf."
   ],
   "keyPoints": [
-    "• Faraday's laws of electromagnetic induction",
-    "A changing flux induces an emf.",
-    "More turns mean a larger emf.",
-    "A steady flux induces nothing.",
-    "The minus sign is Lenz's law."
+    "A changing flux induces an emf: ε = −dΦ/dt — the rate, not the size, of the change matters; a slowly moved magnet induces almost nothing.",
+    "More turns mean a larger emf: ε = −N dΦ/dt — N coils in series add their emfs; 100 turns give 100× a single turn.",
+    "A steady flux induces nothing: constant Φ gives dΦ/dt = 0 — a magnet sitting still in a coil reads zero on the galvanometer; only CHANGES register.",
+    "The minus sign is Lenz's law: the induced emf opposes the change producing it — energy conservation written into the sign."
   ],
   "summary": "An emf is induced only while flux linkage is changing, and its magnitude is N times the rate of change of flux. More turns or a faster change mean a larger emf. A steady flux induces nothing, and Lenz's law fixes the direction.",
   "mcqs": [
@@ -126,22 +125,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "No change, no emf.",
+    "No change, no emf: a magnet resting inside a coil, a DC-carrying wire beside it, a steady field through a fixed loop — all give zero; the galvanometer deflects only while something is in motion.",
     "emf = N times the rate of change of flux."
   ],
   "specialNotes": [
-    "1 V = 1 Wb/s.",
+    "Unit check: 1 V = 1 Wb/s — the weber per second is the volt; ε = −dΦ/dt is dimensionally consistent by construction, and the check catches flux-unit slips.",
     "A search coil measures a changing field by the induced emf."
   ],
   "importantNotes": [
     "Include N when the coil has many turns.",
-    "Say what is changing."
+    "Say what is changing: Φ = BA cos θ can change via B, A or θ — a rotating coil (θ changes), a shrinking loop (A changes) or a dying magnet (B changes) all induce emf; naming the channel earns the reasoning mark."
   ],
   "importantConcepts": [
-    "Flux linkage",
-    "Faraday emf",
-    "Many turns",
-    "Open-circuit emf"
+    "Flux linkage — NΦ = NBA cos θ: the total magnetic threading through all turns; the quantity whose CHANGE induces emf. Example: a 100-turn coil of 50 cm² in a 0.2 T field links 1 mWb — rotate it 90° and the linkage swings the full 1 mWb, driving the emf.",
+    "Faraday emf — ε = −dΦ/dt: the induced emf equals the rate of flux change. Example: the coil above rotated in 0.1 s induces ε = 1 mWb/0.1 s = 10 V — the rate, not the size, of the change is the emf.",
+    "Many turns — ε = −N dΦ/dt: turns add emfs in series. Example: 100 turns give 100× a single turn's emf for the same flux change — the winding count is the generator's voltage dial.",
+    "Open-circuit emf — with the coil's circuit open, the emf appears with no current: the voltmeter reading IS Faraday's emf. Example: the rotating coil on a scope shows a sinusoidal emf with zero current drawn — the pure induced emf before any load shapes it."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

@@ -52,17 +52,18 @@
     "solve / apply for \"Types of solutions and expression of concentration\" and verify the answer is plausible."
   ],
   "formulas": [
-    "ΔT_b = K_b m",
-    "π = CRT",
-    "Δp/p = x₂ (Raoult)"
+    "Boiling-point elevation: ΔT_b = K_b·m — for water K_b = 0.52 K·kg/mol, so 1 molal sugar solution boils at 100.52 °C; the effect counts particles, not identity.",
+    "Osmotic pressure: π = CRT — the ONLY colligative property measurable at room temperature, which is why protein and polymer molar masses are measured this way.",
+    "Raoult relative lowering: Δp/p° = x₂ (mole fraction of solute) — the most direct colligative law: vapour pressure falls exactly in proportion to solute mole fraction."
   ],
   "numericals": [
     "58.5 g NaCl dissolved to make 1 L solution: molarity = 58.5/58.5 ÷ 1 = 1.0 M; if instead dissolved in 1 kg water, molality = 1.0 mol kg⁻¹.",
     "A 2 M solution is diluted from 250 mL to 1 L: M₁V₁ = M₂V₂ → M₂ = 2 × 250/1000 = 0.5 M."
   ],
   "keyPoints": [
-    "• Types of solutions",
-    "• Expression of concentration"
+    "Solution types by state: gas-in-gas (air), gas-in-liquid (soda water), liquid-in-liquid (ethanol/water — miscible), solid-in-liquid (sugar syrup), solid-in-solid (alloys, brass) — nine combinations exist, five are common.",
+    "Concentration units to pick by use: molarity (M, per litre of solution — changes with temperature), molality (m, per kg of solvent — temperature-independent, so colligative calculations use it), mole fraction (Raoult's law) and ppm (trace pollutants).",
+    "Molarity trap: 1 M NaOH means 1 mol per litre of SOLUTION, not per litre of water — dissolve the solute and make up to the mark; molality avoids exactly this ambiguity."
   ],
   "summary": "Types of solutions and expression of concentration (Solutions, Chemistry, class-12-notes) covers Types of solutions, expression of concentration. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
   "mcqs": [

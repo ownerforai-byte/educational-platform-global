@@ -35,8 +35,7 @@
     "- T cos θ = mg; T sin θ = mv²/r\n- tan θ = v²/rg\n- T₀ = 2π√(L cos θ/g) = 2π√(h/g)\n- r = L sin θ"
   ],
   "keyPoints": [
-    "$T\\cos\\theta = mg$; $T\\sin\\theta = mv^2/r$; period $T_0 = 2\\pi\\sqrt{L\\cos\\theta/g} = 2\\pi\\sqrt{h/g}$.",
-    "Independent of bob mass."
+    "Conical pendulum period T = 2π√(L cos θ/g) — the period depends on the vertical component of the string length; a 1 m string at 30° swings with T ≈ 1.9 s regardless of bob mass."
   ],
   "summary": "A conical pendulum whirs its bob in a horizontal circle; tension splits into $T\\cos\\theta = mg$ (vertical balance) and $T\\sin\\theta = mv^2/r$ (centripetal force). Dividing and inserting $v = 2\\pi r/T_0$ gives the period $T_0 = 2\\pi\\sqrt{L\\cos\\theta/g} = 2\\pi\\sqrt{h/g}$ — set only by the vertical depth of the cone, independent of mass. A 1 m string at 30° has depth 0.866 m and period 1.87 s (NEB 2024). It differs from the simple pendulum, whose period $2\\pi\\sqrt{L/g}$ is always longer for the same length, and it mirrors the banked-road analysis where the normal force replaces tension.",
   "specialNotes": [

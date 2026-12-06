@@ -17,7 +17,7 @@
     "❌ 'A galvanometer measures current directly like an ammeter.' ✅ A galvanometer detects *small* currents; an ammeter is a galvanometer with a *shunt resistor* added in parallel to measure larger currents.",
     "❌ 'Increasing the number of turns reduces sensitivity.' ✅ Sensitivity is *directly proportional* to the number of turns (N): more turns = greater deflection for the same current.",
     "❌ 'A galvanometer has zero resistance.' ✅ It has a *finite* resistance; an ideal ammeter has zero resistance, but the galvanometer itself does not.",
-    "The shunt is parallel, not series.",
+    "The shunt is parallel, not series: the shunt must bypass most of the current around the delicate coil — parallel for the ammeter (low resistance), series multiplier for the voltmeter (high resistance); swapping them destroys both the reading and possibly the coil.",
     "The voltmeter multiplier is series, not parallel.",
     "Sensitivity is not the same as the range.",
     "The radial field is what keeps the torque independent of angle."
@@ -36,7 +36,8 @@
   "animation3D": "magnetism",
   "motionGraphics": "magnetism",
   "examples": [
-    "Example 5: Application in daily life involving Moving Coil Galvanometer"
+    "Example: galvanometer 50 Ω, full-scale 1 mA → ammeter for 1 A: S = (10⁻³ × 50)/(1 − 10⁻³) ≈ 0.05 Ω (tiny, parallel).",
+    "Example: same meter as 5 V voltmeter: R = 5/10⁻³ − 50 = 4950 Ω (huge, series)."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Moving Coil Galvanometer with suitable example.",
@@ -56,14 +57,11 @@
   ],
   "importantNotes": [
     "F/l = μ₀I₁I₂/2πd; ampere definition.",
-    "Galvanometer conversion formulas."
+    "Galvanometer conversions: ammeter shunt S = I_gG/(I − I_g) in PARALLEL; voltmeter multiplier R = V/I_g − G in SERIES — a 1 mA, 100 Ω galvanometer becomes a 1 A ammeter with S ≈ 0.1 Ω or a 10 V voltmeter with R = 9,900 Ω."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Moving Coil Galvanometer formula",
-    "Trick 2: Elimination technique for Moving Coil Galvanometer MCQs",
-    "Trick 3: Dimensional analysis shortcut for Moving Coil Galvanometer",
-    "Trick 4: Memory aid for Moving Coil Galvanometer formulas",
-    "Trick 5: Time-saving approach for Moving Coil Galvanometer problems"
+    "Conversion formulas: shunt S = I_g R_g/(I − I_g); multiplier R = V/I_g − R_g — memorise both; every conversion question is one substitution.",
+    "Sensitivity trade-off: increasing N raises sensitivity but also resistance — voltage sensitivity involves R_g in the denominator."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Moving Coil Galvanometer",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Moving Coil Galvanometer",
-    "Concept 2: Key theorem or principle in Moving Coil Galvanometer",
-    "Concept 3: Important application area of Moving Coil Galvanometer",
-    "Concept 4: Fundamental relationship in Moving Coil Galvanometer",
-    "Concept 5: Connection between Moving Coil Galvanometer and other topics"
+    "Radial pole pieces keep the coil plane parallel to B at all angles → torque constant with deflection → linear scale — the design feature that makes the scale uniform.",
+    "Ammeter needs LOW shunt resistance (inserted in series, must not disturb the circuit); voltmeter needs HIGH multiplier (parallel connection) — opposite resistances for opposite jobs."
   ],
   "importantTasks": [
     "Convert one galvanometer into an ammeter with a shunt."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: Two parallel wires 10 cm apart carry 5 A each in the same direction. Find the force per metre.",
     "Problem: A galvanometer of 50 Ω, full-scale 1 mA — find the shunt for a 1 A ammeter."
+  ],
+  "formulas": [
+    "Deflection torque: τ = NIAB (radial field keeps B ⊥ coil); equilibrium: NIAB = kθ",
+    "Current sensitivity: θ/I = NAB/k (rad per amp); voltage sensitivity: θ/V = NAB/(kR_g)",
+    "Conversion: ammeter shunt S = I_g·R_g/(I − I_g); voltmeter multiplier R = V/I_g − R_g"
   ]
 }

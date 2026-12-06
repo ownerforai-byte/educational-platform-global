@@ -28,7 +28,8 @@
   "animation3D": "chemical-kinetics",
   "motionGraphics": "chemical-kinetics",
   "examples": [
-    "Example 5: Application in daily life involving Rate of Reaction"
+    "Example: N₂ + 3H₂ → 2NH₃ — if [NH₃] rises 0.6 mol/L in 2 min, rate = 0.6/2 = 0.3 mol L⁻¹ min⁻¹, and −d[N₂]/dt = 0.3/2 = 0.15 mol L⁻¹ min⁻¹ (coefficients divide).",
+    "Example: a 0.5 M reactant falls to 0.2 M in 100 s → average rate = (0.5−0.2)/100 = 3 × 10⁻³ mol L⁻¹ s⁻¹."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Rate of Reaction with suitable example.",
@@ -43,22 +44,16 @@
     "The rate falls with time but the rate constant k does not — separating rate from k is a favourite conceptual check."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Rate of Reaction",
-    "Statement 2: Theorem related to Rate of Reaction",
-    "Statement 3: Condition for Rate of Reaction to be valid",
-    "Statement 4: Principle governing Rate of Reaction",
-    "Statement 5: Corollary or consequence of Rate of Reaction"
+    "Reaction rate is defined as the change in molar concentration of a reactant or product per unit time, with reactant disappearance written negative so the rate is always positive.",
+    "For reactions with unequal stoichiometric coefficients, the rate of consumption of each species differs by the ratio of those coefficients."
   ],
   "importantNotes": [
     "Divide concentration changes by stoichiometric coefficients to get THE reaction rate.",
     "Rate falls as reactants are consumed; the rate constant k stays constant."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Rate of Reaction formula",
-    "Trick 2: Elimination technique for Rate of Reaction MCQs",
-    "Trick 3: Dimensional analysis shortcut for Rate of Reaction",
-    "Trick 4: Memory aid for Rate of Reaction formulas",
-    "Trick 5: Time-saving approach for Rate of Reaction problems"
+    "Always divide by the stoichiometric coefficient before comparing rates of different species — comparing raw d[ ]/dt values between N₂ and NH₃ is the classic error.",
+    "Sign convention saves marks: reactants carry a minus sign so every reported rate is positive; if your answer is negative, you dropped the minus."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Rate of Reaction",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Rate of Reaction",
-    "Concept 2: Key theorem or principle in Rate of Reaction",
-    "Concept 3: Important application area of Rate of Reaction",
-    "Concept 4: Fundamental relationship in Rate of Reaction",
-    "Concept 5: Connection between Rate of Reaction and other topics"
+    "Rate depends on concentration, temperature, catalyst and surface area — but NOT on the overall stoichiometry of the balanced equation (that is the rate law's job).",
+    "Instantaneous vs average: average rate smears over an interval; instantaneous rate (calculus slope) is what rate laws use because concentration changes continuously."
   ],
   "importantTasks": [
     "Convert one tangent-slope reading into an instantaneous rate with correct units.",
@@ -202,5 +194,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Average rate = −Δ[R]/Δt = +Δ[P]/Δt ( disappearance of reactant = appearance of product )",
+    "Instantaneous rate = −d[R]/dt — the slope of the concentration–time curve at time t",
+    "For aA + bB → products: rate = −(1/a) d[A]/dt = −(1/b) d[B]/dt (divide each by its stoichiometric coefficient)",
+    "Units: mol L⁻¹ s⁻¹ for all rates; rates are always positive because of the sign convention"
   ]
 }

@@ -55,7 +55,8 @@
   "animation3D": "ideal-gas",
   "motionGraphics": "ideal-gas",
   "examples": [
-    "Example 5: Application in daily life involving Kinetic-molecular model of an ideal gas"
+    "Example: O₂ at 300 K: v_rms = √(3 × 8.314 × 300/0.032) ≈ 483 m/s — faster than sound in air (~340 m/s).",
+    "Example: at the same T, hydrogen's v_rms is 4× oxygen's (√32/2) — why H₂ leaks through pores that O₂ cannot."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Kinetic-molecular model of an ideal gas with suitable example.",
@@ -69,22 +70,16 @@
     "rms speed of hydrogen vs oxygen at the same T differs by √16 = 4 — vivid comparison."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Kinetic-molecular model of an ideal gas",
-    "Statement 2: Theorem related to Kinetic-molecular model of an ideal gas",
-    "Statement 3: Condition for Kinetic-molecular model of an ideal gas to be valid",
-    "Statement 4: Principle governing Kinetic-molecular model of an ideal gas",
-    "Statement 5: Corollary or consequence of Kinetic-molecular model of an ideal gas"
+    "The kinetic theory derives gas pressure from the rate of molecular momentum transfer to the container walls.",
+    "At a given temperature the average translational kinetic energy of gas molecules is the same for all gases."
   ],
   "importantNotes": [
     "P = (1/3)ρc_rms²; c_rms = √(3RT/M).",
-    "KE_avg = (3/2)kT."
+    "Average kinetic energy ⟨KE⟩ = (3/2)kT per molecule — 6.2 × 10⁻²¹ J at 300 K for ANY gas; temperature is this energy in disguise, which is why heavier molecules move slower at the same T."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Kinetic-molecular model of an ideal gas formula",
-    "Trick 2: Elimination technique for Kinetic-molecular model of an ideal gas MCQs",
-    "Trick 3: Dimensional analysis shortcut for Kinetic-molecular model of an ideal gas",
-    "Trick 4: Memory aid for Kinetic-molecular model of an ideal gas formulas",
-    "Trick 5: Time-saving approach for Kinetic-molecular model of an ideal gas problems"
+    "Speed-order memory: v_mp < v_avg < v_rms with √2 : √(8/π) : √3 — the peak, mean and RMS of one Maxwell distribution.",
+    "Temperature-only fact: average KE is the same for ALL gases at the same T — heavier molecules move slower, and by exactly the factor that equalises KE."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Kinetic-molecular model of an ideal gas",
@@ -127,11 +122,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Kinetic-molecular model of an ideal gas",
-    "Concept 2: Key theorem or principle in Kinetic-molecular model of an ideal gas",
-    "Concept 3: Important application area of Kinetic-molecular model of an ideal gas",
-    "Concept 4: Fundamental relationship in Kinetic-molecular model of an ideal gas",
-    "Concept 5: Connection between Kinetic-molecular model of an ideal gas and other topics"
+    "The kinetic model derives pressure from molecular impacts: momentum transfer per collision × collision rate — temperature is nothing but mean kinetic energy.",
+    "Graham's law of diffusion (rate ∝ 1/√M) follows directly from equal average KE at equal T — one derivation links two chapters."
   ],
   "importantTasks": [
     "Compute one rms speed and one average translational KE."
@@ -188,5 +180,10 @@
   "numericals": [
     "Problem: Find the rms speed of O₂ molecules at 300 K (M = 0.032 kg/mol).",
     "Problem: Compute the average translational KE of a gas molecule at 300 K."
+  ],
+  "formulas": [
+    "Pressure from kinetics: P = (1/3)ρ(v_rms)² = (1/3)(mn/V)v²_rms",
+    "v_rms = √(3RT/M); v_avg = √(8RT/πM); v_mp = √(2RT/M) — ratio v_mp : v_avg : v_rms = 1.41 : 1.59 : 1.73",
+    "Average KE per molecule = (3/2)kT — depends ONLY on temperature"
   ]
 }

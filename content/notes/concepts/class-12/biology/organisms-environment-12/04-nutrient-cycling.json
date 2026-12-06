@@ -19,7 +19,7 @@
     "Solve at least 5 problems on nutrient cycling from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Draw three cycles."
+    "Draw three nutrient cycles — carbon, nitrogen and phosphorus — labelling the reservoir, the uptake step and the return step; for nitrogen, name the bacteria at fixation, nitrification and denitrification."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -29,7 +29,8 @@
   "animation3D": "organisms-environment-12",
   "motionGraphics": "organisms-environment-12",
   "examples": [
-    "Example 5: Application in daily life involving Nutrient Cycling"
+    "Example: legume root nodules — Rhizobium fixes ~100–300 kg N/ha/year symbiotically, the biological basis of crop rotation.",
+    "Example: ocean sink: CO₂ + H₂O → H₂CO₃ → HCO₃⁻ — the bicarbonate buffer stores far more carbon than the atmosphere."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Nutrient Cycling with suitable example.",
@@ -43,22 +44,16 @@
     "Link nutrient cycles to the decomposition section — mineralisation feeds uptake."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Nutrient Cycling",
-    "Statement 2: Theorem related to Nutrient Cycling",
-    "Statement 3: Condition for Nutrient Cycling to be valid",
-    "Statement 4: Principle governing Nutrient Cycling",
-    "Statement 5: Corollary or consequence of Nutrient Cycling"
+    "Nutrient cycles move elements between biotic and abiotic reservoirs; gaseous cycles (carbon, nitrogen) are faster than sedimentary cycles (phosphorus, sulphur).",
+    "Biological nitrogen fixation converts atmospheric N₂ to ammonia through nitrogen-fixing bacteria, free-living or symbiotic."
   ],
   "importantNotes": [
     "C and N cycles include atmospheric phases; P is sedimentary.",
     "Microbes drive nitrogen transformations."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Nutrient Cycling formula",
-    "Trick 2: Elimination technique for Nutrient Cycling MCQs",
-    "Trick 3: Dimensional analysis shortcut for Nutrient Cycling",
-    "Trick 4: Memory aid for Nutrient Cycling formulas",
-    "Trick 5: Time-saving approach for Nutrient Cycling problems"
+    "Nitrogen-cycle bacteria matching: fixation (Rhizobium/Azotobacter/Cyanobacteria), nitrification (Nitrosomonas/Nitrobacter), denitrification (Pseudomonas) — three pairs, three marks.",
+    "Phosphorus questions: no gaseous phase — that single fact answers 'why is P slower/rainfall-poor?' questions."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Nutrient Cycling",
@@ -101,11 +96,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Nutrient Cycling",
-    "Concept 2: Key theorem or principle in Nutrient Cycling",
-    "Concept 3: Important application area of Nutrient Cycling",
-    "Concept 4: Fundamental relationship in Nutrient Cycling",
-    "Concept 5: Connection between Nutrient Cycling and other topics"
+    "Carbon and nitrogen are gaseous cycles (atmosphere as reservoir); phosphorus is sedimentary (rocks as reservoir) — reservoir type dictates cycle speed.",
+    "Human interference: fossil-fuel burning overloads the carbon cycle; fertiliser runoff overloads nitrogen (eutrophication) — cycles have finite processing capacity."
   ],
   "importantTasks": [
     "Draw carbon, nitrogen and phosphorus cycles; mark the non-gaseous one."
@@ -149,5 +141,10 @@
   ],
   "numericals": [
     "Cycle-drill: draw all three cycles; mark which lacks a gaseous phase."
+  ],
+  "formulas": [
+    "Carbon cycle: photosynthesis vs respiration/combustion; carbon sinks — ocean (~40× atmospheric CO₂ as bicarbonate), fossil fuels, carbonates",
+    "Nitrogen cycle: N₂ fixation (Rhizobium, Azotobacter, lightning) → nitrification (Nitrosomonas NH₄⁺→NO₂⁻, Nitrobacter NO₂⁻→NO₃⁻) → assimilation → denitrification (Pseudomonas)",
+    "Phosphorus cycle: sedimentary (no gas phase) — rocks → soil → organisms → detritus → back; slowest of the cycles"
   ]
 }

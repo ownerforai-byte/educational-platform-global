@@ -28,7 +28,8 @@
   "animation3D": "electrochemistry",
   "motionGraphics": "electrochemistry",
   "examples": [
-    "Example 5: Application in daily life involving Galvanic Cells"
+    "Example: Daniell cell Zn|Zn²⁺‖Cu²⁺|Cu: E° = 0.34 − (−0.76) = 1.10 V, n = 2 → ΔG° = −2 × 96500 × 1.10 ≈ −212 kJ/mol.",
+    "Example: comparing metals — Mg (−2.37 V) displaces Zn (−0.76 V) from solution because E°cell = −0.76 − (−2.37) = +1.61 V > 0."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Galvanic Cells with suitable example.",
@@ -43,22 +44,16 @@
     "A dead battery is an equilibrium-reached cell: E = 0 when the reaction quotient equals the equilibrium condition."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Galvanic Cells",
-    "Statement 2: Theorem related to Galvanic Cells",
-    "Statement 3: Condition for Galvanic Cells to be valid",
-    "Statement 4: Principle governing Galvanic Cells",
-    "Statement 5: Corollary or consequence of Galvanic Cells"
+    "The electromotive force of a galvanic cell is the difference between the standard reduction potentials of its cathode and anode half-cells.",
+    "A positive cell potential corresponds to a negative ΔG°, i.e. a spontaneous cell reaction."
   ],
   "importantNotes": [
     "Anode = oxidation = − terminal even in a galvanic cell; electrons flow anode → cathode through the wire.",
     "The salt bridge keeps both half-cells neutral and completes the circuit — no bridge, no current."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Galvanic Cells formula",
-    "Trick 2: Elimination technique for Galvanic Cells MCQs",
-    "Trick 3: Dimensional analysis shortcut for Galvanic Cells",
-    "Trick 4: Memory aid for Galvanic Cells formulas",
-    "Trick 5: Time-saving approach for Galvanic Cells problems"
+    "Never subtract in the wrong order: E°cell = cathode − anode, both reduction values — writing 'anode − cathode' flips the sign and the answer.",
+    "Displacement feasibility: metal A displaces B²⁺ if E°(A) < E°(B) — check with one subtraction before writing any equation."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Galvanic Cells",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Galvanic Cells",
-    "Concept 2: Key theorem or principle in Galvanic Cells",
-    "Concept 3: Important application area of Galvanic Cells",
-    "Concept 4: Fundamental relationship in Galvanic Cells",
-    "Concept 5: Connection between Galvanic Cells and other topics"
+    "Standard reduction potential is a ranking device: the more positive E°, the stronger the oxidising agent; the more negative, the stronger the reducing agent — one table orders every displacement question.",
+    "EMF is an intensive property (does not scale with amount); ΔG is extensive (scales with n) — that is why ΔG, not E, tells you the total energy."
   ],
   "importantTasks": [
     "Write three cell notations from given couples and mark anode/cathode/E°cell for each.",
@@ -202,5 +194,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "E°cell = E°cathode − E°anode (both as reduction potentials)",
+    "E°cell > 0 → spontaneous; ΔG° = −nFE°cell (n = electrons transferred)",
+    "Cell potential decreases as the reaction proceeds; equilibrium → E = 0"
   ]
 }

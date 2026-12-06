@@ -28,7 +28,8 @@
   "animation3D": "amines-12",
   "motionGraphics": "amines-12",
   "examples": [
-    "Example 5: Application in daily life involving Diazotisation and Coupling"
+    "Example: benzenediazonium chloride + β-naphthol in NaOH → the brilliant orange-red dye 'aniline yellow' family — the basis of azo-dye chemistry and the diazo test.",
+    "Example: diazonium + KI at room temperature gives iodobenzene directly, but chlorination/bromination need CuCl/CuBr (Sandmeyer) — I⁻ is nucleophilic enough alone."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Diazotisation and Coupling with suitable example.",
@@ -43,22 +44,16 @@
     "Diazonium route replaces –NH₂ by almost anything — the synthetic 'switchboard' of aromatic chemistry; summarise in one scheme."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Diazotisation and Coupling",
-    "Statement 2: Theorem related to Diazotisation and Coupling",
-    "Statement 3: Condition for Diazotisation and Coupling to be valid",
-    "Statement 4: Principle governing Diazotisation and Coupling",
-    "Statement 5: Corollary or consequence of Diazotisation and Coupling"
+    "Diazotisation converts a primary aromatic amine into an arenediazonium salt using nitrous acid generated in situ at 0–5 °C.",
+    "Diazonium salts undergo coupling with phenols and aromatic amines to form azo dyes, the colour arising from the extended conjugated –N=N– system."
   ],
   "importantNotes": [
     "0–5 °C keeps the diazonium salt alive; warm water hydrolyses it to phenol.",
     "Diazonium = the synthetic switchboard: → Cl/Br/CN (Sandmeyer), I, F, OH, H, and azo dyes."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Diazotisation and Coupling formula",
-    "Trick 2: Elimination technique for Diazotisation and Coupling MCQs",
-    "Trick 3: Dimensional analysis shortcut for Diazotisation and Coupling",
-    "Trick 4: Memory aid for Diazotisation and Coupling formulas",
-    "Trick 5: Time-saving approach for Diazotisation and Coupling problems"
+    "Temperature is the marks question: 0–5 °C for diazotisation; warms to decompose — quote both numbers.",
+    "Sandmeyer needs CuX catalysts; iodide and hydroxide replacements do NOT — a two-column mental table answers all replacement MCQs."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Diazotisation and Coupling",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Diazotisation and Coupling",
-    "Concept 2: Key theorem or principle in Diazotisation and Coupling",
-    "Concept 3: Important application area of Diazotisation and Coupling",
-    "Concept 4: Fundamental relationship in Diazotisation and Coupling",
-    "Concept 5: Connection between Diazotisation and Coupling and other topics"
+    "Why 0–5 °C: diazonium salts decompose above ~5 °C (phenol + N₂); the cold, slightly acidic medium keeps the salt intact long enough to react.",
+    "Diazonium salts are synthetic gold: they replace NH₂ by Cl, Br, CN, I, OH, H — every substitution chemistry that direct electrophilic substitution cannot achieve on the ring."
   ],
   "importantTasks": [
     "Draw the reaction map from benzene → aniline → diazonium → six products.",
@@ -202,5 +194,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Diazotisation: C₆H₅NH₂ + NaNO₂ + 2HCl →(0–5 °C) C₆H₅N₂⁺Cl⁻ + NaCl + 2H₂O",
+    "Sandmeyer: C₆H₅N₂⁺Cl⁻ + CuCl/HCl → C₆H₅Cl + N₂ (also CuBr, CuCN → benzonitrile)",
+    "Coupling: C₆H₅N₂⁺Cl⁻ + phenol (alkaline) → p-hydroxyazobenzene (orange dye); + aniline → p-aminoazobenzene",
+    "Replacement reactions: +H₂O/H⁺ → phenol; +H₃PO₂ → benzene; +KI → iodobenzene (no Cu needed)"
   ]
 }

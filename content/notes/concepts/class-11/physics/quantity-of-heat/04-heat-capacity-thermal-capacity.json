@@ -42,11 +42,7 @@
   ],
   "universalFacts": [
     "Heat capacity is sometimes called \"thermal mass\" in engineering. A brick wall has high thermal mass - it absorbs heat during the day and releases it at night, moderating indoor temperatures.",
-    "The concept of heat capacity was developed by Joseph Black in the 1760s. He realized that \"heat content",
-    "(what he called",
-    "quantity of heat",
-    ") is different from",
-    "temperature\" - two objects at the same temperature can have different heat capacities.",
+    "He realised that heat content — what he called the \"quantity of heat\" — is different from temperature: two objects at the same temperature can store different amounts of heat.",
     "In chemistry, the molar heat capacity ($C_m$) is more useful than mass heat capacity. For gases, $C_p$ (constant pressure) and $C_v$ (constant volume) are both molar heat capacities and differ by $R = 8.314\\text{ J/mol·K}$.",
     "Phase changes involve enormous heat capacities in a sense - during melting, temperature doesn't change despite continuous heat input, so $C' = H/\\Delta\\theta \\to \\infty$. This is why the concept of heat capacity breaks down at phase transitions.",
     "The heat capacity of the Earth's oceans ($\\sim 1.4 \\times 10^{21}\\text{ J/K}$) is so large that absorbing 1 W per square meter of ocean surface raises the ocean temperature by only about 0.02 K per century - yet this small change drives global sea level rise through thermal expansion."
@@ -58,11 +54,8 @@
     "Connection of Heat Capacity (Thermal Capacity, C′) to other topics"
   ],
   "importantStatements": [
-    "Statement 1: Definition of Heat Capacity (Thermal Capacity, C′)",
-    "Statement 2: Theorem related to Heat Capacity (Thermal Capacity, C′)",
-    "Statement 3: Condition for Heat Capacity (Thermal Capacity, C′) to be valid",
-    "Statement 4: Principle governing Heat Capacity (Thermal Capacity, C′)",
-    "Statement 5: Corollary or consequence of Heat Capacity (Thermal Capacity, C′)"
+    "The thermal capacity of a body is the heat required to raise its temperature by one kelvin, equal to the product of its mass and specific heat.",
+    "The water equivalent of a body is the mass of water requiring the same heat for the same temperature rise."
   ],
   "importantNotes": [
     "Heat Capacity (Thermal Capacity, C′) is based on fundamental principles."
@@ -74,7 +67,7 @@
     "Definition and significance of Heat Capacity (Thermal Capacity, C′)."
   ],
   "examples": [
-    "Application of Heat Capacity (Thermal Capacity, C′)"
+    "Heat capacity in practice: a 2 kg cast-iron pan (C = 2 × 450 = 900 J/K) stays hot long after leaving the stove — its large C means a small ΔT per joule lost; the same reason oil-filled radiators warm rooms steadily."
   ],
   "practiceQuestions": [
     "Q1. Define Heat Capacity (Thermal Capacity, C′).",
@@ -154,5 +147,10 @@
   "numericals": [
     "Problem: How much heat raises 2 kg of water from 20 °C to 80 °C? (c = 4200 J/kgK)",
     "Problem: A 0.5 kg metal at 100 °C dropped into 0.4 kg water at 20 °C raises it to 25 °C — find the metal's c (neglect calorimeter)."
+  ],
+  "formulas": [
+    "Thermal capacity C' = mc (J/K) — heat per kelvin for the WHOLE body",
+    "Water equivalent W = mc/4200 (kg of water with the same capacity)",
+    "Water equivalent: W = C′/4200 — a body with C′ = 8,400 J/K behaves thermally like 2 kg of water; expressing heat capacity as 'water equivalent kg' makes mixture problems one-step."
   ]
 }

@@ -50,16 +50,12 @@
   ],
   "formulas": [
     "Contact thin doublet: ω1/f1+ω2/f2=0.",
-    "Net power: 1/F=1/f1+1/f2."
+    "Net power of the doublet: 1/F = 1/f₁ + 1/f₂ — crown f₁ = +20 cm and flint f₂ = −11.8 cm give F = +28 cm: less power than the crown alone, but one colour focus instead of three."
   ],
   "keyPoints": [
-    "Opposite-signed powers let dispersion cancel while net power remains nonzero.",
-    "Keep focal-length signs in the achromatism equation.",
-    "Two-colour correction can leave secondary spectrum.",
-    "Separated lenses: ω1 f1 + ω2 f2 = 0 is not the contact rule",
-    "Contact rule: ω1/f1 + ω2/f2 = 0",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "Contact rule: ω₁/f₁ + ω₂/f₂ = 0 — the dispersion-to-power ratio equalised; choose the flint's focal length from the crown's once both ω values are known.",
+    "Convert units before substituting: focal lengths in the same unit (cm) inside the contact rule; ω values are dimensionless material constants.",
+    "Quote the unit with the result: 'f₂ = −11.8 cm (flint, inverted)' — the negative sign IS the concave partner; achromatism lives in that minus."
   ],
   "summary": "An achromatic doublet balances wavelength dispersion with signed lens powers: ω1/f1+ω2/f2=0. It reduces but does not eliminate every colour error.",
   "specialNotes": [
@@ -78,7 +74,7 @@
   ],
   "examShortTricks": [
     "Contact thin doublet: ω1/f1+ω2/f2=0.",
-    "Net power: 1/F=1/f1+1/f2."
+    "Two equations run achromatism: dispersion kill ω₁/f₁ + ω₂/f₂ = 0, then net power 1/F = 1/f₁ + 1/f₂ — solve the first for f₂, substitute in the second; the residual F is always longer than f₁."
   ],
   "examNotes": [
     "Find f2 for f1=+30 cm, ω1=0.02, ω2=0.05.",
@@ -86,13 +82,9 @@
     "Does primary achromatism correct every visible wavelength?"
   ],
   "importantConcepts": [
-    "Opposite-signed powers let dispersion cancel while net power remains nonzero.",
-    "Keep focal-length signs in the achromatism equation.",
-    "Two-colour correction can leave secondary spectrum.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Achromatic condition — ω₁δ₁ + ω₂δ₂ = 0: the two prisms' dispersions must cancel exactly while their deviations need not. Example: crown (ω = 0.017, A = 6°) with inverted flint (ω = 0.030, A = 3.4°) zeroes the colour spread and keeps ~2.9° of net deviation.",
+    "Achromatic lens pair — convex crown + concave flint in contact: 1/F = 1/f₁ + 1/f₂ with ω₁/f₁ + ω₂/f₂ = 0. Example: f₁ = 20 cm crown (ω = 0.017) needs f₂ = −11.8 cm flint (ω = 0.030) — the combination's net power stays positive while its colour error vanishes.",
+    "Residual limitation — achromats fix two wavelengths; secondary spectrum remains for others, cured only by apochromats (three glasses). Example: a cheap doublet still shows faint purple fringes off-axis — the third wavelength's leftover, the reason premium lenses carry three-element groups."
   ],
   "importantTasks": [
     "Find f2 for f1=+30 cm, ω1=0.02, ω2=0.05.",

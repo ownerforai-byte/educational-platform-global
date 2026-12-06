@@ -28,7 +28,8 @@
   "animation3D": "differential-equations",
   "motionGraphics": "differential-equations",
   "examples": [
-    "Example 5: Application in daily life involving Growth and Decay Applications"
+    "Example: radioactive sample halves in 5 days → k = −0.693/5 ≈ −0.139/day; after 15 days, N = N₀(1/2)³ = N₀/8.",
+    "Example: coffee at 90 °C in a 20 °C room cools to 60 °C in 10 min → e^(−10k) = 40/70 → k ≈ 0.056/min; at 20 min: T = 20 + 70e^(−1.12) ≈ 43 °C."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Growth and Decay Applications with suitable example.",
@@ -43,22 +44,16 @@
     "Cooling problems model the EXCESS over room temperature — subtract ambient first."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Growth and Decay Applications",
-    "Statement 2: Theorem related to Growth and Decay Applications",
-    "Statement 3: Condition for Growth and Decay Applications to be valid",
-    "Statement 4: Principle governing Growth and Decay Applications",
-    "Statement 5: Corollary or consequence of Growth and Decay Applications"
+    "If the rate of change of a quantity is proportional to the quantity itself, the quantity changes exponentially with time.",
+    "Newton's law of cooling states that the rate of fall of temperature is proportional to the excess of the body's temperature over that of its surroundings."
   ],
   "importantNotes": [
     "dP/dt = kP → P = P₀e^(kt) — one equation covers bacteria, radioactive decay (k < 0) and cooling (on the excess).",
     "Half-life/doubling time = ln2/|k| — compute k from data first."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Growth and Decay Applications formula",
-    "Trick 2: Elimination technique for Growth and Decay Applications MCQs",
-    "Trick 3: Dimensional analysis shortcut for Growth and Decay Applications",
-    "Trick 4: Memory aid for Growth and Decay Applications formulas",
-    "Trick 5: Time-saving approach for Growth and Decay Applications problems"
+    "Convert 'halves every t½' to k = −0.693/t½ immediately — then any time-point is N₀e^(kt), no logarithms needed again.",
+    "Cooling: work with the excess temperature (T − Ts); it decays exponentially with the SAME k regardless of room temperature."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Growth and Decay Applications",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Growth and Decay Applications",
-    "Concept 2: Key theorem or principle in Growth and Decay Applications",
-    "Concept 3: Important application area of Growth and Decay Applications",
-    "Concept 4: Fundamental relationship in Growth and Decay Applications",
-    "Concept 5: Connection between Growth and Decay Applications and other topics"
+    "The exponential model assumes the rate is proportional to the amount PRESENT — constant-percentage change, not constant-amount change.",
+    "Cooling problems are the same model applied to the temperature DIFFERENCE (T − Ts), not the temperature itself."
   ],
   "importantTasks": [
     "Solve one growth and one decay application end to end.",
@@ -201,5 +193,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Model: dN/dt = kN → N = N₀e^(kt) (k > 0 growth, k < 0 decay)",
+    "Half-life: t½ = ln2/|k| ≈ 0.693/|k|; N(t) = N₀(1/2)^(t/t½)",
+    "Newton's cooling: dT/dt = −k(T − Ts) → T = Ts + (T₀ − Ts)e^(−kt)"
   ]
 }

@@ -28,7 +28,8 @@
   "animation3D": "chemical-kinetics",
   "motionGraphics": "chemical-kinetics",
   "examples": [
-    "Example 5: Application in daily life involving Rate Law and Order"
+    "Example: doubling [A] doubles the rate and doubling [B] quadruples it → rate = k[A][B]², overall order 3, k units mol⁻² L² s⁻¹.",
+    "Example: for 2N₂O₅ → 4NO₂ + O₂ the measured law is rate = k[N₂O₅] (first order) — proving coefficients ≠ orders."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Rate Law and Order with suitable example.",
@@ -43,22 +44,16 @@
     "For multi-step reactions, molecularity is defined per elementary step only — 'molecularity of the overall reaction' is meaningless; say so."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Rate Law and Order",
-    "Statement 2: Theorem related to Rate Law and Order",
-    "Statement 3: Condition for Rate Law and Order to be valid",
-    "Statement 4: Principle governing Rate Law and Order",
-    "Statement 5: Corollary or consequence of Rate Law and Order"
+    "The rate law expresses the experimentally found dependence of rate on concentration; its exponents (orders) are determined by measurement, not by the balanced equation.",
+    "The proportionality constant k (specific rate constant) equals the rate at unit concentration and changes only with temperature."
   ],
   "importantNotes": [
     "Order is experimental (can be 0 or fractional); molecularity is theoretical and whole-numbered per elementary step.",
     "Units of k encode the order: M s⁻¹ (0), s⁻¹ (1), M⁻¹ s⁻¹ (2)."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Rate Law and Order formula",
-    "Trick 2: Elimination technique for Rate Law and Order MCQs",
-    "Trick 3: Dimensional analysis shortcut for Rate Law and Order",
-    "Trick 4: Memory aid for Rate Law and Order formulas",
-    "Trick 5: Time-saving approach for Rate Law and Order problems"
+    "Get orders from a data table by ratio method: (rate₂/rate₁) = ([A]₂/[A]₁)^m — take logs or compare simple doublings to read off m directly.",
+    "Units of k give the order away: s⁻¹ = first order; mol⁻¹ L s⁻¹ = second; mol L⁻¹ s⁻¹ = zero — a free mark when options show units."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Rate Law and Order",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Rate Law and Order",
-    "Concept 2: Key theorem or principle in Rate Law and Order",
-    "Concept 3: Important application area of Rate Law and Order",
-    "Concept 4: Fundamental relationship in Rate Law and Order",
-    "Concept 5: Connection between Rate Law and Order and other topics"
+    "Order is experimental and can be zero, fractional or negative; molecularity (elementary-step count) is theoretical and always a whole number — the pair is a favourite contrast question.",
+    "Molecularity applies only to elementary steps; a complex reaction's overall molecularity is meaningless."
   ],
   "importantTasks": [
     "Determine order and k from a three-row data table.",
@@ -212,5 +204,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Rate law: rate = k[A]^m[B]^n where m, n are EXPERIMENTAL orders (not necessarily the coefficients)",
+    "Overall order = m + n; units of k for order n: mol^(1−n) L^(n−1) s⁻¹",
+    "Zero order: rate = k, units mol L⁻¹ s⁻¹; First order: rate = k[A], units s⁻¹; Second order: rate = k[A]², units mol⁻¹ L s⁻¹"
   ]
 }

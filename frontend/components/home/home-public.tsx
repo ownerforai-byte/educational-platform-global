@@ -23,6 +23,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { VisitorGuideWidget } from "@/components/home/visitor-guide-widget";
+import { PublicFooter as PublicFooterShared } from "@/components/layout/public-footer";
 import { LEGAL_LINKS } from "@/lib/core/legal-links";
 import {
   NAV_SECTIONS,
@@ -169,11 +170,6 @@ const publicGroups = NAV_SECTIONS.flatMap((section) => {
       !hiddenNavHrefs.has(item.href),
   );
   return items.length ? [{ label: section.label, items }] : [];
-});
-
-const footerGroups = publicGroups.flatMap((group) => {
-  const items = group.items.filter((item) => item.href !== "/plans");
-  return items.length ? [{ ...group, items }] : [];
 });
 
 function Brand({ compact = false }: { compact?: boolean }) {
@@ -329,58 +325,7 @@ function StudyPreview() {
 }
 
 function PublicFooter() {
-  return (
-    <footer className="border-t border-border bg-muted/20">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-10 lg:grid-cols-[1.15fr_2fr]">
-          <div>
-            <Brand />
-            <p className="mt-5 max-w-sm text-sm leading-7 text-muted-foreground">
-              An independent, syllabus-first study companion for NEB Class 11 and 12 students in Nepal.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              <Link href="/signup" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground transition hover:bg-primary/90">
-                Create account <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link href="/login" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-bold text-foreground transition hover:border-primary hover:text-primary">
-                <LogIn className="h-4 w-4" aria-hidden="true" />
-                Sign in
-              </Link>
-            </div>
-          </div>
-          <nav aria-label="Public site directory" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
-            {footerGroups.map((group) => (
-              <div key={group.label}>
-                <h2 className="text-xs font-extrabold uppercase tracking-[0.14em] text-foreground">{group.label}</h2>
-                <ul className="mt-3 space-y-1">
-                  {group.items.map((item) => (
-                    <li key={item.href}>
-                      <Link href={item.href} className="inline-flex min-h-8 items-center text-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
-        </div>
-        <div className="mt-10 border-t border-border/80 pt-6">
-          <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-3">
-            {LEGAL_LINKS.map(([label, href]) => (
-              <Link key={href} href={href} className="inline-flex min-h-8 items-center text-xs font-semibold text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                {label}
-              </Link>
-            ))}
-          </nav>
-          <div className="mt-5 flex flex-col gap-2 text-xs text-muted-foreground">
-            <p>Independent platform · Not affiliated with NEB or the Government of Nepal.</p>
-            <p suppressHydrationWarning>© {new Date().getFullYear()} {PLATFORM_DISPLAY_NAME} · {PLATFORM_TAGLINE}</p>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
+  return <PublicFooterShared />;
 }
 
 export function HomePublic() {

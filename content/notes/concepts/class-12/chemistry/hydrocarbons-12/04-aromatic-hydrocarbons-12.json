@@ -28,7 +28,8 @@
   "animation3D": "hydrocarbons-12",
   "motionGraphics": "hydrocarbons-12",
   "examples": [
-    "Example 5: Application in daily life involving Aromatic Hydrocarbons"
+    "Example: toluene + CH₃Cl/AlCl₃ → xylene mixture (o- and p- directed by the +R methyl group); benzene + CH₃Cl gives toluene in one step.",
+    "Example: benzene + Cl₂ under UV → C₆H₆Cl₆ (gammaxene, addition) vs Cl₂/FeCl₃ in the dark → chlorobenzene (substitution) — conditions switch the entire mechanism."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Aromatic Hydrocarbons with suitable example.",
@@ -43,22 +44,16 @@
     "Benzene's substituting-vs-adding behaviour is the definition-level evidence for aromaticity — open long answers with it."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Aromatic Hydrocarbons",
-    "Statement 2: Theorem related to Aromatic Hydrocarbons",
-    "Statement 3: Condition for Aromatic Hydrocarbons to be valid",
-    "Statement 4: Principle governing Aromatic Hydrocarbons",
-    "Statement 5: Corollary or consequence of Aromatic Hydrocarbons"
+    "Aromatic compounds preferentially undergo electrophilic substitution because substitution preserves the resonance-stabilised aromatic sextet, whereas addition destroys it.",
+    "Existing substituents direct incoming electrophiles to ortho/para or meta positions according to whether they donate or withdraw electron density from the ring."
   ],
   "importantNotes": [
     "Aromaticity = planar cyclic conjugation with (4n+2) π electrons; benzene's resonance energy ≈ 150 kJ/mol.",
     "EAS: generate NO₂⁺, form the σ-complex, lose H⁺ — substitution preserves the aromatic sextet."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Aromatic Hydrocarbons formula",
-    "Trick 2: Elimination technique for Aromatic Hydrocarbons MCQs",
-    "Trick 3: Dimensional analysis shortcut for Aromatic Hydrocarbons",
-    "Trick 4: Memory aid for Aromatic Hydrocarbons formulas",
-    "Trick 5: Time-saving approach for Aromatic Hydrocarbons problems"
+    "Orientation in 10 seconds: +R/alkyl → ortho-para; −R → meta; halogens → ortho-para but slower — three lines cover all substituent questions.",
+    "Side-chain oxidation gives ONLY benzoic acid whatever the alkyl length — a reliable MCQ answer."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Aromatic Hydrocarbons",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Aromatic Hydrocarbons",
-    "Concept 2: Key theorem or principle in Aromatic Hydrocarbons",
-    "Concept 3: Important application area of Aromatic Hydrocarbons",
-    "Concept 4: Fundamental relationship in Aromatic Hydrocarbons",
-    "Concept 5: Connection between Aromatic Hydrocarbons and other topics"
+    "Directive influence hierarchy: −NH₂, −OH (strong o/p activators) > alkyl (weak activators) > halogens (o/p deactivators) > −NO₂, −CN (meta deactivators) — the rank table answers every orientation problem.",
+    "Arenium-ion mechanism: electrophile adds to ring → σ-complex (positive charge delocalised over o/p positions) → H⁺ lost; substitution beats addition because aromaticity is restored."
   ],
   "importantTasks": [
     "Write the complete nitration mechanism with arrows described in words.",
@@ -202,5 +194,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "EAS conditions: nitration HNO₃/H₂SO₄ 50 °C; halogenation Cl₂/FeCl₃ (dark); sulphonation fuming H₂SO₄; Friedel–Crafts RCl/AlCl₃",
+    "Toluene side-chain oxidation: C₆H₅CH₃ + 3[O] →(KMnO₄/H⁺) C₆H₅COOH — side chain burns to COOH regardless of length",
+    "Resonance energy ≈ 150 kJ/mol; all C–C = 1.39 Å"
   ]
 }

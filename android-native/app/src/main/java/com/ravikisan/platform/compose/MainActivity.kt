@@ -142,6 +142,17 @@ class MainActivity : ComponentActivity() {
                 "announcement", "announcements" -> Routes.ANNOUNCEMENTS
                 "welcome", "account_created", "login_success", "new_device_login",
                 "account_approved", "/welcome/approved", "/home" -> Routes.HOME
+                "account_rejected", "account_suspended", "/welcome/pending" -> Routes.AUTH_LOGIN
+                "tier_changed", "sparks_granted" -> {
+                    // Deep link decides (billing vs wallet); fall back by kind.
+                    if (navigateTo.startsWith("/")) {
+                        Routes.webPage(navigateTo, "Notification")
+                    } else if (navigateTo == "sparks_granted") {
+                        Routes.CREDITS
+                    } else {
+                        Routes.BILLING
+                    }
+                }
                 else -> if (navigateTo.startsWith("/")) Routes.webPage(navigateTo, "Notification") else return
             }
             PendingRoute.post(target)

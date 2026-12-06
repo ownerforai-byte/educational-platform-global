@@ -121,9 +121,7 @@
     "Derivation of constitutive relation κ = 1 + χ_e."
   ],
   "importantTasks": [
-    "Differentiate between polar and non-polar dielectrics.",
-    "Derive the relation κ = 1 + χ_e.",
-    "Calculate induced bound surface charge density σ_p from free plate charge and dielectric constant κ."
+    "Derive κ = 1 + χ_e: polarisation P = χ_eε₀E gives the bound (depolarising) field E_p = P/ε₀ = χ_eE opposing the applied field, so net E = E₀(1 − χ_e); since κ = E₀/E, κ = 1/(1 − χ_e)... state carefully which convention your text uses and derive the inserted-dielectric capacitance C = κC₀."
   ],
   "duplicateType": 2,
   "visualType": "parallel-plate-capacitor",

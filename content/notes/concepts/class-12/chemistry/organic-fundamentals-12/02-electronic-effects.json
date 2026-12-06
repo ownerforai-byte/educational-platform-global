@@ -28,7 +28,8 @@
   "animation3D": "organic-fundamentals-12",
   "motionGraphics": "organic-fundamentals-12",
   "examples": [
-    "Example 5: Application in daily life involving Electronic Effects"
+    "Example: aniline is 10⁶ times weaker a base than cyclohexylamine — the lone pair delocalises into the ring (−R) and is unavailable for H⁺.",
+    "Example: phenol (pKa 10) is more acidic than ethanol (pKa 16) because the phenoxide charge delocalises over the ring while ethoxide is stuck on oxygen."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Electronic Effects with suitable example.",
@@ -43,22 +44,16 @@
     "Carbanion stability is the mirror image of carbocation: methyl > primary > secondary > tertiary — opposite order, worth quoting."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Electronic Effects",
-    "Statement 2: Theorem related to Electronic Effects",
-    "Statement 3: Condition for Electronic Effects to be valid",
-    "Statement 4: Principle governing Electronic Effects",
-    "Statement 5: Corollary or consequence of Electronic Effects"
+    "The inductive effect is the permanent polarisation of sigma bonds transmitted through the carbon chain, weakening rapidly with distance.",
+    "Resonance (mesomeric) effect redistributes pi electron density through conjugated systems and can stabilise charged intermediates more strongly than inductive effects."
   ],
   "importantNotes": [
     "Induction: σ bonds, short-range; resonance: π system, long-range; hyperconjugation: σ(C–H) into adjacent p/π.",
     "Carbocation stability and alkene stability both rise with hyperconjugative α-H count."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Electronic Effects formula",
-    "Trick 2: Elimination technique for Electronic Effects MCQs",
-    "Trick 3: Dimensional analysis shortcut for Electronic Effects",
-    "Trick 4: Memory aid for Electronic Effects formulas",
-    "Trick 5: Time-saving approach for Electronic Effects problems"
+    "For acid/base ordering, first ask 'does resonance stabilise the charged species?' — resonance beats induction whenever both are available (phenol vs chloroacetic acid contexts).",
+    "Aniline basicity: state the −R delocalisation explicitly; 'less basic because lone pair in the ring' is the full-mark phrase."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Electronic Effects",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Electronic Effects",
-    "Concept 2: Key theorem or principle in Electronic Effects",
-    "Concept 3: Important application area of Electronic Effects",
-    "Concept 4: Fundamental relationship in Electronic Effects",
-    "Concept 5: Connection between Electronic Effects and other topics"
+    "Four effects ranked by reach: inductive (σ, permanent, dies with distance) > resonance (π, permanent, full reach) > hyperconjugation (σ-π, 'no-bond resonance', needs α-H) > electromeric (temporary, only in reaction).",
+    "Hyperconjugation explains alkene stability order (more α-H = more stable alkene) and o/p-directing power of alkyl groups."
   ],
   "importantTasks": [
     "Draw the hyperconjugative structures of the ethyl carbocation (three no-bond forms).",
@@ -202,5 +194,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Acidity ladders: CH₃COOH (4.76) < ClCH₂COOH (2.86) < Cl₂CHCOOH (1.29) < Cl₃CCOOH (0.66); formic (3.75) > acetic (4.76)",
+    "Basicity in water: NH₃ (9.25) > CH₃NH₂ (9.4... actually CH₃NH₂ 10.6 > NH₃) — aqueous order: (C₂H₅)₂NH > (CH₃)₂NH ≈ C₂H₅NH₂ > CH₃NH₂ > NH₃ > C₆H₅NH₂",
+    "Resonance structures: benzene C–C bond order 1.5; carboxylate two equal C–O bonds"
   ]
 }

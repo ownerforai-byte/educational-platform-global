@@ -25,7 +25,7 @@
     "How is relative velocity formed?"
   ],
   "formulas": [
-    "v_AB = v_A − v_B",
+    "Relative velocity: v_AB = v_A − v_B, subtracted component-wise — two cars at 20 and 15 m/s in the same lane: 5 m/s closing; head-on: 35 m/s.",
     "A frame fixed to the ground is treated as inertial in this course."
   ],
   "keyPoints": [
@@ -52,7 +52,7 @@
   ],
   "examShortTricks": [
     "Recall the formula for Motion, Frames of Reference & Branches of Mechanics.",
-    "Name the frame in the first line.",
+    "Name the frame in the first line — 'the ball is moving' is incomplete until you say relative to WHAT; half the marks in relative-motion questions sit in that one sentence.",
     "Relative velocity is a vector difference."
   ],
   "examNotes": [
@@ -102,11 +102,10 @@
     }
   ],
   "importantConcepts": [
-    "Definition and significance of Motion, Frames of Reference & Branches of Mechanics.",
-    "Frame of reference",
-    "Inertial frame",
-    "Kinematics",
-    "Relative velocity"
+    "Frame of reference — the observer's coordinate system against which motion is measured; motion is meaningless without naming one. Example: a passenger sitting still relative to the train is moving at 20 m/s relative to the platform — both statements are correct once the frame is named.",
+    "Inertial frame — one in which Newton's first law holds (no acceleration); the train moving at constant velocity is inertial, the braking train is not. Example: in a braking bus, loose objects 'lurch forward' with no force acting — non-inertial frames invent pseudo-forces.",
+    "Branches of mechanics — kinematics (description: displacement, velocity, acceleration), dynamics (causes: force, mass), statics (equilibrium). Example: 'the ball reached 20 m/s' is kinematics; 'the kick supplied the 20 m/s' is dynamics.",
+    "Relative velocity — v_AB = v_A − v_B (velocity of A as seen from B); subtract vectors component-wise. Example: two cars at 20 m/s and 15 m/s in the same lane close at 5 m/s; head-on they close at 35 m/s — same speeds, different relative velocity."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",
@@ -124,7 +123,7 @@
     "Finish with the number, the unit, and the direction when the quantity has one."
   ],
   "universalFacts": [
-    "v_AB = v_A − v_B",
+    "Relative velocity v_AB = v_A − v_B is antisymmetric: v_AB = −v_BA — if you see the car approach at 5 m/s, it sees you approach at 5 m/s in the opposite sense.",
     "A frame fixed to the ground is treated as inertial in this course."
   ],
   "animation3D": "physics",

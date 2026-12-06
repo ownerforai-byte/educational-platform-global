@@ -53,9 +53,9 @@
     "solve / apply for \"Integrated rate equations — zero order and first order re…\" and verify the answer is plausible."
   ],
   "formulas": [
-    "∫xⁿ dx = x^{n+1}/(n+1)+C",
-    "∫u dv = uv − ∫v du",
-    "∫_a^b f = F(b) − F(a)"
+    "Integration gives the rate law its time form: from −d[A]/dt = k[A] (first order), integrating yields ln[A]₀/[A] = kt — calculus is where the straight-line graphs come from.",
+    "Integrated forms to memorise: zero order [A] = [A]₀ − kt; first order ln[A]₀/[A] = kt — two equations, and every kinetics numerical is one of them.",
+    "Half-life pair: zero order t½ = [A]₀/2k (depends on start), first order t½ = 0.693/k (does not) — quote both and the contrast IS the answer."
   ],
   "numericals": [
     "k = 0.03 s⁻¹ first order → t½ = 0.693/0.03 = 23.1 s.",
@@ -63,8 +63,10 @@
     "Zero order: [A]₀ = 1 M, k = 0.01 M s⁻¹ → t½ = [A]₀/2k = 50 s (depends on [A]₀)."
   ],
   "keyPoints": [
-    "• Integrated rate equations — zero order",
-    "• First order reactions"
+    "Zero order integrates to [A] = [A]₀ − kt: concentration falls linearly with time, and t½ = [A]₀/2k DEPENDS on starting concentration — the mirror image of first-order behaviour.",
+    "First order integrates to ln[A]₀/[A] = kt (or [A] = [A]₀e^(−kt)): a plot of ln[A] vs t is linear with slope −k — this graph identifies first order in one line.",
+    "Half-life discriminates: zero-order t½ ∝ [A]₀ (each half takes longer than... no — each half is EQUAL in time? No: each successive half takes HALF as long), while first-order t½ is constant — test with data, then commit.",
+    "Pseudo-first order: ester hydrolysis with water in huge excess behaves first-order in ester — the excess reactant's concentration is effectively constant, folding its order into k."
   ],
   "summary": "Integrated rate equations — zero order and first order re… (Chemical Kinetics, Chemistry, class-12-notes) covers Integrated rate equations — zero order, first order reactions. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
   "mcqs": [

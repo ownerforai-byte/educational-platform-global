@@ -52,18 +52,19 @@
     "solve / apply for \"Electrolysis and Faraday's laws\" and verify the answer is plausible."
   ],
   "formulas": [
-    "F = qvB sinθ",
-    "ε = −N dΦ/dt",
-    "F = BIL",
-    "L = NΦ/I"
+    "First law worked: m = ZIt — copper plating at 2 A for 30 min: Q = 3,600 C, m = 63.5 × 3,600/(2 × 96,485) ≈ 1.18 g; the electroplater's daily arithmetic.",
+    "Faraday constant: F = 96,485 C per mole of electrons — one F deposits 1 equivalent of ANY ion; the conversion constant between coulombs and chemistry.",
+    "Second law in series cells: same Q through Cu²⁺ and Ag⁺ deposits mass ratio 63.5/2 : 108/1 = 31.75 : 108 — equivalent weights, not molar weights, set the ratio.",
+    "Current efficiency: actual deposit ÷ theoretical (from m = ZIt) × 100 — industrial cells run 90–97 %; the shortfall is side reactions like hydrogen evolution."
   ],
   "numericals": [
     "2 A for 30 min through CuSO₄: Q = 3600 C = 0.0373 F → Cu deposited = 0.0373 × 63.5/2 ≈ 1.19 g.",
     "Same charge through AgNO₃ deposits 0.0373 × 108 ≈ 4.03 g — the Faraday second-law ratio Cu:Ag = 31.75:108."
   ],
   "keyPoints": [
-    "• Electrolysis",
-    "• Faraday's laws"
+    "Faraday's first law: m ∝ Q — m = ZIt with electrochemical equivalent Z = M/nF; doubling the time doubles the deposit, the law electroplating runs on.",
+    "Faraday's second law: for the same charge, masses deposited are in the ratio of equivalent weights — passing 1 F through CuSO₄ and AgNO₃ in series deposits 31.75 g Cu and 107.9 g Ag (E = M/n: 63.5/2 vs 108/1).",
+    "Products depend on the electrode AND the electrolyte: molten NaCl gives Na + Cl₂, but brine gives H₂ + Cl₂ + NaOH (water discharges at the cathode) — the chlor-alkali industry is this difference."
   ],
   "summary": "Electrolysis and Faraday's laws (Electrochemistry, Chemistry, class-12-notes) covers Electrolysis, Faraday's laws. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
   "mcqs": [

@@ -27,7 +27,8 @@
   "animation3D": "three-dimensional-geometry",
   "motionGraphics": "three-dimensional-geometry",
   "examples": [
-    "Example 5: Application in daily life involving Angle Between Lines and Planes"
+    "Example: line direction (1,1,2), plane x + 2y + 3z = 5: sin θ = |1+2+6|/(√6·√14) = 9/√84 ≈ 0.982 → θ ≈ 79°.",
+    "Example: planes x+y+z = 1 and x−y = 0: cos θ = |1−1+0|/(√3·√2) = 0 → perpendicular planes."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Angle Between Lines and Planes with suitable example.",
@@ -42,22 +43,16 @@
     "Absolute values keep angles in [0, π/2] — state the convention."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Angle Between Lines and Planes",
-    "Statement 2: Theorem related to Angle Between Lines and Planes",
-    "Statement 3: Condition for Angle Between Lines and Planes to be valid",
-    "Statement 4: Principle governing Angle Between Lines and Planes",
-    "Statement 5: Corollary or consequence of Angle Between Lines and Planes"
+    "The angle between a line and a plane is the complement of the angle between the line and the plane's normal.",
+    "The angle between two planes equals the angle between their normals."
   ],
   "importantNotes": [
     "Line-line: cosθ = d₁·d₂/(|d₁||d₂|); plane-plane: normals; line-plane: sinθ = |d·n|/(|d||n|).",
     "Dot product zero tests: perpendicularity of lines, parallelism of line-plane."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Angle Between Lines and Planes formula",
-    "Trick 2: Elimination technique for Angle Between Lines and Planes MCQs",
-    "Trick 3: Dimensional analysis shortcut for Angle Between Lines and Planes",
-    "Trick 4: Memory aid for Angle Between Lines and Planes formulas",
-    "Trick 5: Time-saving approach for Angle Between Lines and Planes problems"
+    "For line–plane angles, compute with the normal first and then take the complement (use sin) — or reason: if the line is parallel to the normal it meets the plane at 90°.",
+    "Verify special cases: b·n = 0 → θ = 0 (line lies in/parallel to plane); b ∥ n → θ = 90°."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Angle Between Lines and Planes",
@@ -111,11 +106,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Angle Between Lines and Planes",
-    "Concept 2: Key theorem or principle in Angle Between Lines and Planes",
-    "Concept 3: Important application area of Angle Between Lines and Planes",
-    "Concept 4: Fundamental relationship in Angle Between Lines and Planes",
-    "Concept 5: Connection between Angle Between Lines and Planes and other topics"
+    "Line–plane uses sine, line–line and plane–plane use cosine — mixing these up is the single most common 3D angle error.",
+    "Perpendicularity conditions differ: line ⊥ plane means direction ∥ normal (cross product zero); plane ⊥ plane means normals perpendicular."
   ],
   "importantTasks": [
     "Compute two line-line, two plane-plane and one line-plane angle.",
@@ -201,5 +193,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Line–plane angle: sin θ = |b·n|/(|b||n|) — note the SINE, because the line's angle with the plane complements its angle with the normal",
+    "Plane–plane angle: cos θ = |n₁·n₂|/(|n₁||n₂|)",
+    "Line ∥ plane ⇔ b·n = 0; line ⊥ plane ⇔ b ∥ n"
   ]
 }

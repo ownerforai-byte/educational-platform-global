@@ -28,7 +28,7 @@
     "Self-inductance is not mutual inductance.",
     "The emf is zero when the current is steady, even if it is large.",
     "The minus sign is opposition, not a negative inductance.",
-    "Energy is (1/2) L I^2, not L I."
+    "Energy is ½LI², not LI: the energy stored while the current grows from 0 is ∫εI dt = ∫LI(dI/dt)dt = ½LI² — a 2 H coil at 3 A stores 9 J; LI alone is flux linkage, not energy."
   ],
   "bounds": [
     "Covers only: self-induction, self-inductance (within Electromagnetic Induction).",
@@ -42,8 +42,8 @@
   ],
   "universalFacts": [
     "answer pattern for \"Self-induction and self-inductance\": define → method → result. Structure earns the marks on 6–10 mark questions.",
-    "Φ = L I",
-    "Induced emf = −L dI/dt"
+    "Φ = LI defines L structurally: flux linkage per ampere — the solenoid's L = μ₀N²A/l shows L grows with the SQUARE of turns; 2× the turns, 4× the inductance.",
+    "ε = −L dI/dt is the coil's inertia law: current cannot change instantly through an inductor any more than velocity can through mass — the LR circuit's exponential is this law integrated."
   ],
   "examples": [
     "Self-induction is the emf induced in a coil by a change of its own current. The changing current changes the coil's own flux, and Faraday's law gives an emf.",
@@ -51,14 +51,14 @@
     "A coil of inductance 0.50 H carries a current that falls at 4.0 A/s. Find the magnitude of the induced emf."
   ],
   "practiceQuestions": [
-    "Define L.",
+    "Define L: self-inductance is flux linkage per unit current, L = NΦ/I — 1 henry means 1 Wb of flux linkage per ampere, equivalently 1 V of back-emf per A/s of change; L is the coil's inertia for current.",
     "When is the self-induced emf zero?",
     "What does the minus sign mean?"
   ],
   "formulas": [
     "Governing equation for \"Self-induction and self-inductance\" — state with units, then use in one numerical.",
-    "Φ = L I",
-    "Induced emf = −L dI/dt"
+    "Flux linkage: Φ = LI — the coil's own flux proportional to its current; doubling I doubles Φ, with L the proportionality constant set by geometry (solenoid: L = μ₀N²A/l).",
+    "Back-emf: ε = −L dI/dt — a 2 H coil with current rising at 5 A/s develops ε = −10 V opposing the growth; the minus sign is Lenz's, always."
   ],
   "numericals": [
     "Set up the defining equation for \"Self-induction and self-inductance\", substitute simple values, and compute the result with units.",
@@ -66,10 +66,7 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "A coil's own changing current induces an emf.",
-    "L is the flux linkage per unit current.",
-    "The emf opposes the change.",
-    "L depends on turns, area and the core."
+    "The emf opposes the change: ε = −L dI/dt — growing current induces a back-emf, decaying current a forward one; the coil resists change in either direction."
   ],
   "summary": "Self-inductance L links a coil's flux to its own current, and the induced emf is −L dI/dt. It is zero for a steady current and it opposes any change. The stored energy is (1/2) L I^2.",
   "mcqs": [
@@ -124,22 +121,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "Steady current, zero self-emf.",
+    "Steady current, zero self-emf: dI/dt = 0 kills ε = −L dI/dt — a DC-carrying ideal coil is just a wire (its resistance only); the inductor is a device for CHANGING currents.",
     "Emf = L times the rate, opposing the change."
   ],
   "specialNotes": [
     "A lamp in series with a coil lights slowly.",
-    "The unit is the henry."
+    "The unit is the henry (H) = Wb/A = V·s/A — a 2 H coil develops 2 V of back-emf per A/s; millihenries are the practical currency of radio circuits."
   ],
   "importantNotes": [
     "Say whether the current is rising or falling before you say the direction.",
-    "Use dI/dt in A/s."
+    "Use dI/dt in A/s: a current rising from 0 to 4 A in 0.2 s gives dI/dt = 20 A/s — dividing by milliseconds without converting multiplies the emf by 1,000."
   ],
   "importantConcepts": [
-    "Self-inductance",
-    "Lenz opposition",
-    "Henry",
-    "Stored energy"
+    "Self-inductance — a coil's flux linkage per unit of its own current: L = NΦ/I; the coil's electrical inertia. Example: a solenoid's L = μ₀N²A/l — 1,000 turns, 10 cm², 20 cm gives L ≈ 6.3 mH; L grows with the SQUARE of turns.",
+    "Lenz opposition — the self-induced emf ε = −L dI/dt opposes the current's own change in either direction. Example: opening the switch on a 2 H coil carrying 3 A tries to stop the current instantly — the coil answers with a huge forward emf, the spark across the opening contacts.",
+    "Henry — the unit: 1 H = 1 Wb/A = 1 V·s/A. Example: a 2 H coil develops 2 V of back-emf for every A/s of change; millihenries are radio's currency, henries are mains-frequency chokes.",
+    "Stored energy — U = ½LI²: the magnetic field's energy, built as the current grows against the back-emf. Example: the 2 H coil at 3 A stores 9 J — released when the circuit opens, which is why inductive circuits spark at switch-off."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

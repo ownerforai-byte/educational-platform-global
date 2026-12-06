@@ -25,10 +25,10 @@
   "confusion": [
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
-    "P/Q = R/S only at balance.",
+    "P/Q = R/S only at balance: away from the null point the bridge carries galvanometer current and the ratio equation is simply false — quoting it without the null condition is the topic's standard trap.",
     "The short length is the less trustworthy one.",
     "Closing the galvanometer first is the worse order.",
-    "The wire is not the unknown."
+    "The wire is not the unknown: the 100 cm wire provides two ratio arms; the unknown sits in a GAP — confusing the wire's resistance with X confuses the map with the destination."
   ],
   "bounds": [
     "Covers only: wheatstone bridge, meter bridge (within Current Electricity).",
@@ -42,7 +42,7 @@
   ],
   "universalFacts": [
     "answer pattern for \"Wheatstone bridge and meter bridge\": define → method → result. Structure earns the marks on 6–10 mark questions.",
-    "P/Q = R/S",
+    "P/Q = R/S at balance is geometry-independent: it holds for the Wheatstone box, the metre bridge and the post-office box alike — one condition, three instruments.",
     "X = R (100 − l)/l for the usual right-hand unknown"
   ],
   "examples": [
@@ -51,13 +51,13 @@
     "Ratio arms are P = 10 Ω and Q = 30 Ω. The known R is 5.0 Ω and balance is obtained. Find the unknown S."
   ],
   "practiceQuestions": [
-    "Write P/Q = R/S.",
+    "Write P/Q = R/S and mean it: the balance condition holds ONLY at null (galvanometer reads zero) — away from balance the ratios are unequal and the equation is false; state the condition with the equation.",
     "Why is a central balance better?",
     "Which key is closed first?"
   ],
   "formulas": [
     "Governing equation for \"Wheatstone bridge and meter bridge\" — state with units, then use in one numerical.",
-    "P/Q = R/S",
+    "Balance condition: P/Q = R/S — for the metre bridge, R/S = l/(100 − l), so an unknown X in the right gap with known R in the left gives X = R(100 − l)/l.",
     "X = R (100 − l)/l for the usual right-hand unknown"
   ],
   "numericals": [
@@ -66,10 +66,9 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "Same balance idea.",
-    "The metre wire replaces two arms.",
-    "A centre balance is preferred.",
-    "The unknown is calculated from the known and the two lengths."
+    "Same balance idea: the Wheatstone bridge and metre bridge both detect P/Q = R/S by a null — no current through the galvanometer means the ratios match.",
+    "The metre wire replaces two arms: the 100 cm wire's two segments ARE R and S, so the balance point's position reads the ratio directly — X = R·l/(100 − l).",
+    "A centre balance is preferred: sensitivity peaks when the null sits near 50 cm, where a 1 cm jockey shift still moves the galvanometer visibly."
   ],
   "summary": "The bridge balances when P/Q = R/S and the galvanometer current is zero. On a metre wire the ratio is a length ratio, and a balance near the middle is the accurate one. Close the battery key before the galvanometer key.",
   "mcqs": [
@@ -124,7 +123,7 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "Near 50 cm is the accurate region.",
+    "Near 50 cm is the accurate region: contact and end errors shrink relative to the balance length — choose the known resistor so the null lands mid-wire; balances at 5 cm or 95 cm are systematically unreliable.",
     "Battery key first, galvanometer key second."
   ],
   "specialNotes": [
@@ -133,13 +132,13 @@
   ],
   "importantNotes": [
     "Assign P, Q, R and S on the sketch.",
-    "Report X in ohms."
+    "Report X in ohms: X = R(100 − l)/l with R = 2 Ω and balance at 40 cm gives X = 3 Ω — quote the unit; a bare '3' in a bridge report is a number, not a resistance."
   ],
   "importantConcepts": [
-    "Ratio arms",
-    "Central balance",
-    "Key order",
-    "Unknown in one gap"
+    "Ratio arms — the bridge's two known arms set the ratio P/Q: the comparison is ratiometric, so the known's absolute accuracy matters less than its stability. Example: choosing P = Q makes the null sit at the mid-wire, the most sensitive configuration.",
+    "Central balance — the null point's position IS the measurement: X = R(100 − l)/l for the metre bridge. Example: balance at 40 cm with R = 2 Ω gives X = 3 Ω; the jockey taps along the wire until the galvanometer stays silent.",
+    "Key order — close the battery key FIRST, the galvanometer key AFTER: the inductive kick on first contact would throw the needle. Example: the standard operating sequence protects the galvanometer — reversing it risks a full-scale slam every time the circuit closes.",
+    "Unknown in one gap — the unknown X sits in the RIGHT gap with known R in the left: the balance then reads X directly as R(100 − l)/l. Example: swapping the gaps inverts the formula (X = R·l/(100 − l)) — the geometry decides which end of the wire is which."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

@@ -52,7 +52,7 @@
   ],
   "practiceQuestions": [
     "What does an input transducer do?",
-    "What is the medium?",
+    "What is the medium? — the physical path the signal travels: twisted-pair copper (telephone), coaxial cable (TV), optical fibre (light pulses), or free space (radio waves); each medium's bandwidth and attenuation define its service.",
     "What does the demodulator remove?"
   ],
   "formulas": [
@@ -66,10 +66,8 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "A transducer starts the electrical chain.",
-    "The transmitter modulates and amplifies.",
-    "The medium may be cable or space.",
-    "The destination is the user."
+    "The medium may be cable or space: guided (twisted pair, coax, fibre) versus unguided (radio) — the channel's bandwidth and noise set what the system can carry.",
+    "The destination is the user: the transducer chain ends at the loudspeaker or display — the whole system exists to reproduce the message there faithfully."
   ],
   "summary": "The elements are an input transducer, a transmitter that modulates, a medium, and a receiver with an output transducer. The message and the modulated carrier are different signals. The medium is where attenuation and noise appear.",
   "mcqs": [
@@ -124,22 +122,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "Microphone in, loudspeaker out.",
+    "Microphone in, loudspeaker out: the block diagram's two ends — transducer → modulator → (channel) → demodulator → transducer; sketch all five blocks and label the signal form between each.",
     "Select the carrier, then demodulate."
   ],
   "specialNotes": [
     "Amplitude modulation and frequency modulation are two ways to load the carrier.",
-    "Fibre uses light as the carrier."
+    "Fibre uses light as the carrier: infrared pulses (~1550 nm) in glass fibre, modulated at GHz rates — total internal reflection keeps the light inside, and the fibre's enormous bandwidth carries the internet's backbone."
   ],
   "importantNotes": [
-    "Name the transducer at each end.",
+    "Name the transducer at each end: microphone (sound→electrical) at transmit, loudspeaker (electrical→sound) at receive — naming both closes the block diagram; an unnamed end leaves the system open.",
     "The medium is physical. The message is not."
   ],
   "importantConcepts": [
-    "Transducer",
-    "Modulated wave",
-    "Medium",
-    "Demodulator"
+    "Transducer — converts one energy form to another at each end: microphone (sound → electrical) at transmission, loudspeaker (electrical → sound) at reception. Example: the microphone's diaphragm moves a coil in a field, generating a voltage that mirrors the sound pressure — the first conversion of every phone call.",
+    "Modulated wave — the carrier carrying the message: the information rides on a high-frequency wave (AM on amplitude, FM on frequency) suitable for the channel. Example: a 1 MHz carrier modulated by 5 kHz audio carries the message efficiently where the raw audio could never radiate.",
+    "Medium — the physical path: copper cable, optical fibre, or free space. Example: twisted pair for telephone, coaxial for cable TV, fibre for backbone internet, free space for broadcast — the medium's bandwidth sets the service's ceiling.",
+    "Demodulator — extracts the message from the carrier at reception: a diode envelope-detector for AM, a discriminator for FM. Example: the AM detector's RC circuit follows the envelope and ignores the 1 MHz carrier, returning the 5 kHz audio to the amplifier."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

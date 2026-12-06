@@ -404,10 +404,10 @@
     "A spring (k = 500 N/m) is compressed by 4 cm and used to launch a 50 g ball. Find the launch speed."
   ],
   "formulas": [
-    "Hooke's law: F = kx",
+    "Hooke's law: F = kx — restoring force proportional to extension; a spring stretching 2 cm under 4 N has k = 200 N/m, and doubling the load doubles the extension (until the elastic limit).",
     "Spring constant: k = F/x (units N/m)",
-    "Series springs: 1/k = 1/k₁ + 1/k₂",
-    "Parallel springs: k = k₁ + k₂",
+    "Series springs: 1/k = 1/k₁ + 1/k₂ — two 200 N/m springs in series act as one 100 N/m spring (softer); the same force passes through both and the extensions add.",
+    "Parallel springs: k = k₁ + k₂ — two 200 N/m springs side by side act as one 400 N/m spring (stiffer); both stretch by the same amount and the forces add.",
     "Elastic potential energy: U = ½kx²; oscillation ω = √(k/m)"
   ],
   "keyPoints": [

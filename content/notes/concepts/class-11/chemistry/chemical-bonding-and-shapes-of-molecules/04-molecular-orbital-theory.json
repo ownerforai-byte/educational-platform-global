@@ -49,9 +49,9 @@
     "❌ Osmotic pressure is a colligative property. ✅ Yes — π = CRT depends on solute particle concentration."
   ],
   "examples": [
-    "H₂O: bent, 104.5°",
-    "CH₄: tetrahedral, 109.5°",
-    "NH₃: pyramidal, 107°"
+    "MOT beyond diatomics: water's bent shape and two lone pairs arise from localised O–H bonding MOs — but MOT's real power is paramagnetism, e.g. O₂'s two unpaired electrons in π* orbitals, which valence-bond theory cannot explain.",
+    "In MOT terms methane's four C–H bonds form delocalised MOs spanning the whole tetrahedron — the picture is equivalent to four sp³ hybrids but explains the identical ionisation behaviour of all four H atoms.",
+    "Ammonia's lone pair occupies a non-bonding MO — its high energy explains why NH₃ is a good electron-pair donor and why its first ionisation removes that lone-pair electron."
   ],
   "formulas": [
     "$F = m \\cdot a$ (relevant formula for 04 molecular orbital theory)"
@@ -270,5 +270,14 @@
   "numericals": [
     "Problem: Compute the bond order of O₂⁻ and state its magnetic behaviour.",
     "Problem: Why does He₂ not exist? Answer via bond order."
+  ],
+  "importantConcepts": [
+    "Bond order = (Nb − Na)/2 where Nb/Na are electrons in bonding/antibonding MOs: N₂ = (10−4)/2 = 3 (diamagnetic), O₂ = (10−6)/2 = 2 with TWO unpaired π* electrons (paramagnetic) — MOT's signature win over Lewis theory.",
+    "Energy-order switch: for B₂, C₂, N₂ the order is σ2s σ*2s π2p σ2p; for O₂, F₂ it is σ2s σ*2s σ2p π2p — forgetting the switch misplaces electrons and gives wrong magnetism.",
+    "He₂ does not exist: bond order (2−2)/2 = 0; but He₂⁺ exists (bond order 0.5) and has been observed spectroscopically."
+  ],
+  "examShortTricks": [
+    "For any 'does X₂ exist / is it magnetic?' MCQ: fill the MO diagram, compute bond order, check unpaired electrons — three steps, always the same order.",
+    "O₂⁻ (superoxide) bond order 1.5, O₂²⁻ (peroxide) 1.0, O₂⁺ 2.5 — memorise this ladder; at least one NEB question uses it."
   ]
 }

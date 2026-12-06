@@ -28,7 +28,8 @@
   "animation3D": "solutions",
   "motionGraphics": "solutions",
   "examples": [
-    "Example 5: Application in daily life involving Types and Concentration of Solutions"
+    "Example: 4 g NaOH (M = 40) in 500 mL → M = 0.2 mol/0.5 L = 0.4 M.",
+    "Example: 18 g glucose in 500 g water → molality = 0.1 mol / 0.5 kg = 0.2 m."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Types and Concentration of Solutions with suitable example.",
@@ -43,22 +44,16 @@
     "For electrolytes, van't Hoff factor multiplies the particle count — carry it into every colligative formula."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Types and Concentration of Solutions",
-    "Statement 2: Theorem related to Types and Concentration of Solutions",
-    "Statement 3: Condition for Types and Concentration of Solutions to be valid",
-    "Statement 4: Principle governing Types and Concentration of Solutions",
-    "Statement 5: Corollary or consequence of Types and Concentration of Solutions"
+    "Concentration may be expressed as molarity, molality, mole fraction, mass percentage or ppm, each defined by a different choice of denominator.",
+    "Molality uses the mass of solvent, so it is independent of temperature, unlike molarity which uses solution volume."
   ],
   "importantNotes": [
     "Molality and mole fraction are temperature-independent; molarity is not — choose the unit the question implies.",
     "Every colligative-property formula carries the van't Hoff factor i for electrolytes."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Types and Concentration of Solutions formula",
-    "Trick 2: Elimination technique for Types and Concentration of Solutions MCQs",
-    "Trick 3: Dimensional analysis shortcut for Types and Concentration of Solutions",
-    "Trick 4: Memory aid for Types and Concentration of Solutions formulas",
-    "Trick 5: Time-saving approach for Types and Concentration of Solutions problems"
+    "Convert between M and m via density: m = 1000M/(1000d − M·M_solute) — only needed when density is given; otherwise compute each from its own definition.",
+    "Dilution shortcut: M₁V₁ = M₂V₂ — works for any concentration×volume pair in the same units."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Types and Concentration of Solutions",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Types and Concentration of Solutions",
-    "Concept 2: Key theorem or principle in Types and Concentration of Solutions",
-    "Concept 3: Important application area of Types and Concentration of Solutions",
-    "Concept 4: Fundamental relationship in Types and Concentration of Solutions",
-    "Concept 5: Connection between Types and Concentration of Solutions and other topics"
+    "Molality and mole fraction are preferred for colligative-property work because they do not change with temperature; molarity does (volume expands).",
+    "Concentration ladder: % (rough) → molarity (lab work) → molality/mole fraction (thermodynamics) — each unit fits a purpose."
   ],
   "importantTasks": [
     "Rehearse M ↔ m ↔ mole-fraction conversions for one glucose and one NaCl example until automatic.",
@@ -212,5 +204,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Molarity M = moles of solute / litres of solution; Molality m = moles of solute / kg of solvent (temperature-independent)",
+    "Mole fraction x_A = n_A/(n_A + n_B); sum of all mole fractions = 1",
+    "ppm = (mass of solute / mass of solution) × 10⁶; % w/w = (mass solute / mass solution) × 100",
+    "Normality N = M × basicity/acidity factor (equivalents per litre)"
   ]
 }

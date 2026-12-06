@@ -52,17 +52,18 @@
     "solve / apply for \"Nernst equation and its applications\" and verify the answer is plausible."
   ],
   "formulas": [
-    "ΔG = −nFE",
-    "E = E° − (0.0592/n)log Q (25°C)",
-    "m = (M/F)Q"
+    "ΔG = −nFE: the Daniell cell's −2 × 96,485 × 1.10 ≈ −212 kJ/mol — electrical work equals free energy; the bridge between the electrochemical series and thermodynamics.",
+    "Nernst at 25 °C: E = E° − (0.0592/n)·log Q — for the Daniell cell with [Zn²⁺]/[Cu²⁺] = 10, E drops by 0.0296 V; every tenfold concentration ratio costs one 0.0592/n step.",
+    "Mass–charge link in electrolysis: m = MQ/(nF) — the Nernst equation's F appears again as the 96,485 C that deposits one equivalent; same constant, two roles."
   ],
   "numericals": [
     "E° = 0.46 V, n = 2 → log K = 2 × 0.46/0.0591 = 15.6 → K ≈ 4 × 10¹⁵.",
     "Zn|Zn²⁺(0.01 M)||Cu²⁺(0.1 M)|Cu: E = 1.10 − 0.0296 log(0.01/0.1) = 1.10 + 0.0296 ≈ 1.13 V."
   ],
   "keyPoints": [
-    "• Nernst equation",
-    "• Its applications"
+    "Nernst corrects for non-standard conditions: E = E° − (0.0592/n)·log Q at 25 °C — Q = [Zn²⁺]/[Cu²⁺] for the Daniell cell; when Q = 1, E = E°; when Q = K, E = 0 (equilibrium).",
+    "Application to concentration cells: identical electrodes in different concentrations generate voltage purely from the concentration ratio — E = (0.0592/n)·log(C₂/C₁), the principle inside pH meters.",
+    "Equilibrium link: at E = 0, log K = nE°/0.0592 — the Daniell cell's K comes out ~10³⁷, which is why the reaction is effectively one-way."
   ],
   "summary": "Nernst equation and its applications (Electrochemistry, Chemistry, class-12-notes) covers Nernst equation, its applications. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
   "mcqs": [

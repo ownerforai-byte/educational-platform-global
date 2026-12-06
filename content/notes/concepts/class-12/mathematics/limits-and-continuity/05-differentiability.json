@@ -71,22 +71,16 @@
     "Piecewise differentiability checks happen at the joints only — interior pieces are smooth by construction."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Differentiability",
-    "Statement 2: Theorem related to Differentiability",
-    "Statement 3: Condition for Differentiability to be valid",
-    "Statement 4: Principle governing Differentiability",
-    "Statement 5: Corollary or consequence of Differentiability"
+    "A function is differentiable at a point when the defining difference quotient has a unique two-sided limit there.",
+    "Differentiability implies continuity, but continuity alone does not guarantee differentiability."
   ],
   "importantNotes": [
     "Differentiable ⇔ one-sided derivatives exist and agree — the operational test.",
     "differentiable ⊂ continuous (strict): |x| is the canonical counterexample."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Differentiability formula",
-    "Trick 2: Elimination technique for Differentiability MCQs",
-    "Trick 3: Dimensional analysis shortcut for Differentiability",
-    "Trick 4: Memory aid for Differentiability formulas",
-    "Trick 5: Time-saving approach for Differentiability problems"
+    "At piecewise joints compute left and right derivatives from the DEFINITION; equality → differentiable, inequality → continuous but kinked (quote |x|).",
+    "One-way implication: differentiable ⇒ continuous; disprove the converse with |x| at 0 — two-line answers score fully."
   ],
   "examNotes": [
     "Differentiability checks: compute both one-sided derivatives at the joint — unequal means non-differentiable.",
@@ -140,11 +134,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Differentiability",
-    "Concept 2: Key theorem or principle in Differentiability",
-    "Concept 3: Important application area of Differentiability",
-    "Concept 4: Fundamental relationship in Differentiability",
-    "Concept 5: Connection between Differentiability and other topics"
+    "Differentiability is local smoothness: no kinks, no vertical tangents, no oscillation — geometrically the graph has a unique non-vertical tangent.",
+    "The implication chain is one-way: differentiable → continuous → limit exists → bounded near the point; each arrow fails in reverse."
   ],
   "importantTasks": [
     "Test differentiability of three piecewise functions at their joints.",

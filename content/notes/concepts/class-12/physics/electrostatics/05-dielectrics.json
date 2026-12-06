@@ -20,7 +20,7 @@
     "Polar and non-polar both reduce the net field.",
     "Bound charge does not flow around the circuit.",
     "Energy falls at fixed Q and rises at fixed V.",
-    "E = E_0/K, not E_0 times K."
+    "E = E₀/K, not E₀ × K: the dielectric WEAKENS the internal field — K = 3 means E drops to a third; the field division and the capacitance multiplication are the same fact seen from two sides."
   ],
   "practice": [
     "Solve at least 5 problems on dielectrics from your textbook.",
@@ -36,7 +36,8 @@
   "animation3D": "electrostatics",
   "motionGraphics": "electrostatics",
   "examples": [
-    "Example 5: Application in daily life involving Dielectrics"
+    "Example: inserting a slab with K = 4 into a 10 μF capacitor → 40 μF; at constant charge the voltage drops 4× (energy ¼ of before, work done BY the slab).",
+    "Example: mica (K ≈ 6) between plates raises capacitance 6-fold — why mica capacitors are compact."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Dielectrics with suitable example.",
@@ -55,15 +56,12 @@
     "The bound charge is not free to flow in a wire. It stays on the dielectric surface. Leakage through a poor insulator is a separate, unwanted current."
   ],
   "importantNotes": [
-    "K raises capacitance K-fold.",
+    "K raises capacitance K-fold: C = KC₀ — paper triples, water multiplies by 80; the inserted slab's polarised molecules weaken the internal field, letting more charge sit at the same voltage.",
     "Battery connected: V fixed; disconnected: Q fixed."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Dielectrics formula",
-    "Trick 2: Elimination technique for Dielectrics MCQs",
-    "Trick 3: Dimensional analysis shortcut for Dielectrics",
-    "Trick 4: Memory aid for Dielectrics formulas",
-    "Trick 5: Time-saving approach for Dielectrics problems"
+    "Energy-change questions: first ask 'is the battery connected?' — connected → energy increases when inserting dielectric; disconnected → decreases.",
+    "Partially-filled slab formula: replace (d) by (d − t + t/K) — one substitution solves every slab MCQ."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Dielectrics",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Dielectrics",
-    "Concept 2: Key theorem or principle in Dielectrics",
-    "Concept 3: Important application area of Dielectrics",
-    "Concept 4: Fundamental relationship in Dielectrics",
-    "Concept 5: Connection between Dielectrics and other topics"
+    "Polar vs non-polar dielectrics: H₂O has permanent dipoles that align; N₂/O₂ acquire induced dipoles — both reduce the internal field, water far more effectively (K ≈ 80).",
+    "Battery connected vs disconnected: connected keeps V fixed (Q rises, energy rises); disconnected keeps Q fixed (V falls, energy falls) — the two cases give opposite energy changes."
   ],
   "importantTasks": [
     "Solve one dielectric-insertion problem both battery modes."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: A 2 μF capacitor charged to 200 V is disconnected and a dielectric (K = 5) inserted. Find the new voltage and energy.",
     "Problem: Derive the energy density formula for a parallel-plate capacitor."
+  ],
+  "formulas": [
+    "Capacitance with dielectric: C = KC₀ (K = dielectric constant > 1)",
+    "Polarisation: E_inside = E₀/K (field reduced); induced surface charge density σ_p = σ(1 − 1/K)",
+    "Partially filled capacitor (slab t, plate separation d): C = ε₀A/(d − t + t/K)"
   ]
 }

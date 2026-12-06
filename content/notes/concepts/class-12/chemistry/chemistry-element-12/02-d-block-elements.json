@@ -28,7 +28,8 @@
   "animation3D": "chemistry-element-12",
   "motionGraphics": "chemistry-element-12",
   "examples": [
-    "Example 5: Application in daily life involving d-Block Elements"
+    "Example: Fe³⁺ (d⁵) has 5 unpaired electrons → μ = √35 ≈ 5.9 BM — maximum-spin stability explains why Fe³⁺ beats Fe²⁺ in aqueous solution.",
+    "Example: colour of [Cu(H₂O)₆]²⁺ is blue due to d–d transition (d⁹, one hole); Zn²⁺ (d¹⁰) salts are white — no d–d transition possible."
   ],
   "practiceQuestions": [
     "Q1. Define and explain d-Block Elements with suitable example.",
@@ -43,22 +44,16 @@
     "Mn²⁺ is d⁵ (pale pink, half-filled stability); MnO₄⁻ colour is charge-transfer, not d–d — one subtle distinction examiners reward."
   ],
   "importantStatements": [
-    "Statement 1: Definition of d-Block Elements",
-    "Statement 2: Theorem related to d-Block Elements",
-    "Statement 3: Condition for d-Block Elements to be valid",
-    "Statement 4: Principle governing d-Block Elements",
-    "Statement 5: Corollary or consequence of d-Block Elements"
+    "Transition metals exhibit variable oxidation states because the (n−1)d and ns electrons differ only slightly in energy and can be lost successively.",
+    "Compounds of transition metals are usually coloured because d–d electronic transitions absorb visible light of specific wavelengths."
   ],
   "importantNotes": [
     "Variable states, colour (d–d), catalysis and complexes all trace back to partly filled d orbitals.",
     "Zn/Cd/Hg are d¹⁰ in all common states — they sit in the d-block without being true transition elements."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable d-Block Elements formula",
-    "Trick 2: Elimination technique for d-Block Elements MCQs",
-    "Trick 3: Dimensional analysis shortcut for d-Block Elements",
-    "Trick 4: Memory aid for d-Block Elements formulas",
-    "Trick 5: Time-saving approach for d-Block Elements problems"
+    "Colour questions: count d electrons — d⁰ (Sc³⁺, Ti⁴⁺) and d¹⁰ (Zn²⁺, Cu⁺) are colourless; everything between is coloured.",
+    "Magnetism: μ = √(n(n+2)) BM — compute n from the d-count, not from the group."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from d-Block Elements",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of d-Block Elements",
-    "Concept 2: Key theorem or principle in d-Block Elements",
-    "Concept 3: Important application area of d-Block Elements",
-    "Concept 4: Fundamental relationship in d-Block Elements",
-    "Concept 5: Connection between d-Block Elements and other topics"
+    "Why transition metals are transitional: incomplete d subshell in atoms or ions → variable oxidation states, coloured ions, catalysis (Fe in Haber, V₂O₅ in contact), complex formation, magnetism — all trace to the d electrons.",
+    "Lanthanoid contraction: poor 4f shielding shrinks Zr (160 pm) to nearly match Hf (159 pm) — the reason Zr/Hf chemistry is nearly identical."
   ],
   "importantTasks": [
     "Write half-equations for acid and neutral KMnO₄ reductions and their equivalent masses.",
@@ -203,5 +195,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Variable oxidation states from (n−1)d and ns electrons: Mn shows +2 → +7 (Mn²⁺, MnO₂, MnO₄⁻)",
+    "Standard potentials: Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O (E° = 1.33 V); MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O (E° = 1.51 V)",
+    "Magnetic moment μ = √(n(n+2)) BM for n unpaired electrons"
   ]
 }

@@ -53,18 +53,18 @@
     "solve / apply for \"Tools: restriction enzymes, vectors, competent host\" and verify the answer is plausible."
   ],
   "formulas": [
-    "a·b = a₁b₁+a₂b₂+a₃b₃",
-    "|a×b| = |a||b|sinθ",
-    "|a| = √(a²+b²+c²)"
+    "EcoRI recognition site: G↓AATTC — a staggered cut leaving 5'-AATT sticky ends; any two EcoRI-cut molecules anneal, which is how plasmid and insert find each other.",
+    "PCR copy arithmetic: N = N₀ × 2ⁿ — 30 cycles from 10 template molecules give ~3.4 × 10⁸ copies; the accumulation is exponential, not additive.",
+    "Transformation efficiency: colonies per μg DNA = transformants ÷ DNA μg — plating dilutions on antibiotic medium turns a molecular event into a countable number."
   ],
   "numericals": [
     "Vector-drill: list five required plasmid features with functions."
   ],
   "keyPoints": [
-    "• Tools",
-    "• Restriction enzymes",
-    "• Vectors",
-    "• Competent host"
+    "Tools of rDNA technology: restriction enzymes (molecular scissors), DNA ligase (molecular glue), vectors (delivery vehicles) and a competent host (the factory).",
+    "Restriction enzymes cut palindromic sites — EcoRI at GAATTC leaves 5'-AATT sticky ends that anneal with any other EcoRI cut.",
+    "Vectors need an origin of replication, a selectable marker and a multiple cloning site; pBR322's ampR/tetR markers identify recombinants by insertional inactivation.",
+    "The competent host: CaCl₂ plus heat shock makes E. coli membranes admit plasmids; plating on antibiotic medium recovers only transformed cells."
   ],
   "summary": "Tools: restriction enzymes, vectors, competent host (Biotechnology — Principles and Processes, Biology, class-12-notes) covers Tools, restriction enzymes, vectors. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
   "mcqs": [

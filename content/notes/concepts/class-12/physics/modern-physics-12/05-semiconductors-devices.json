@@ -36,7 +36,8 @@
   "animation3D": "modern-physics-12",
   "motionGraphics": "modern-physics-12",
   "examples": [
-    "Example 5: Application in daily life involving Semiconductors and Devices"
+    "Example: silicon diode at 0.5 V forward → μA current; at 0.7 V → mA current — the knee makes diodes effective one-way valves.",
+    "Example: full-wave rectifier with 50 Hz mains gives 100 Hz ripple — easier to smooth with a smaller filter capacitor."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Semiconductors and Devices with suitable example.",
@@ -59,11 +60,8 @@
     "Rectification and transistor action."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Semiconductors and Devices formula",
-    "Trick 2: Elimination technique for Semiconductors and Devices MCQs",
-    "Trick 3: Dimensional analysis shortcut for Semiconductors and Devices",
-    "Trick 4: Memory aid for Semiconductors and Devices formulas",
-    "Trick 5: Time-saving approach for Semiconductors and Devices problems"
+    "Bias questions: forward reduces the depletion width (majority carriers flood across); reverse widens it — draw the depletion region, the answer follows.",
+    "Rectifier comparison: full-wave gives double ripple frequency and uses both halves — two advantages, one mark each."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Semiconductors and Devices",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Semiconductors and Devices",
-    "Concept 2: Key theorem or principle in Semiconductors and Devices",
-    "Concept 3: Important application area of Semiconductors and Devices",
-    "Concept 4: Fundamental relationship in Semiconductors and Devices",
-    "Concept 5: Connection between Semiconductors and Devices and other topics"
+    "Doping creates majority carriers: pentavalent P in Si donates electrons (n-type); trivalent B accepts (p-type) — the junction's depletion region and barrier potential (~0.7 V) do all the rectifying work.",
+    "Energy-band picture: conductors have overlapping bands, insulators wide gaps (~6 eV), semiconductors narrow gaps (~1 eV) — temperature excites carriers across the narrow gap, hence thermistors."
   ],
   "importantTasks": [
     "Draw the diode characteristic and explain one rectifier."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: Sketch the diode's I–V characteristic and mark the barrier potential.",
     "Problem: Explain full-wave rectification with a centre-tapped transformer."
+  ],
+  "formulas": [
+    "Intrinsic carrier product: n_e·n_h = n_i²; extrinsic: n-type (donors, majority electrons), p-type (acceptors, majority holes)",
+    "Diode: forward-biased below knee (~0.2 Ge, 0.7 Si V) → little current; above → exponential rise; reverse → small saturation current until breakdown",
+    "Rectifier: half-wave conducts half cycles; full-wave (centre-tap) both halves; ripple frequency 50 Hz vs 100 Hz"
   ]
 }

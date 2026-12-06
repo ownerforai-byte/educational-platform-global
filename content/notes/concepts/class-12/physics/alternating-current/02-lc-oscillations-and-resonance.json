@@ -17,13 +17,13 @@
   ],
   "examNotes": [
     "Learn the energy conservation derivation.",
-    "Practice frequency calculations.",
+    "Practice frequency calculations: the conversion μF → F under the square root is where every LC numerical slips — one missed 10⁻⁶ shifts the answer by a factor of 1,000.",
     "Understand the graphical representation of energy.",
     "LC circuit problems are frequent, practice thoroughly.",
     "Damping is a common theoretical question."
   ],
   "examShortTricks": [
-    "Trick 1: Frequency f = 1/(2π√LC).",
+    "f = 1/(2π√LC): convert μF to farads BEFORE the root — 8 μF is 8 × 10⁻⁶ F; √(LC) = √(16 × 10⁻⁶) = 4 × 10⁻³ s, and f = 1/(2π × 4 × 10⁻³) ≈ 40 Hz.",
     "Trick 2: Angular frequency ω = 1/√LC.",
     "Trick 3: Maximum Energy U = q_max²/2C = ½L I_max².",
     "Trick 4: Current is zero when charge is maximum.",
@@ -167,7 +167,7 @@
     "Power conservation (ideal): I_s/I_p = N_p/N_s — voltage up means current down."
   ],
   "importantNotes": [
-    "LC oscillation f = 1/2π√(LC).",
+    "LC oscillation: f = 1/2π√(LC) — 2 H and 8 μF give f = 1/(2π√(16 × 10⁻⁶)) ≈ 40 Hz; the charge sloshes between C's electric field and L's magnetic field at exactly this frequency.",
     "Transformer ratio and transmission economics."
   ],
   "numericals": [

@@ -49,8 +49,8 @@
     "❌ Osmotic pressure is a colligative property. ✅ Yes — π = CRT depends on solute particle concentration."
   ],
   "examples": [
-    "Group 1: alkali metals (Li, Na, K)",
-    "Group 17: halogens (F, Cl, Br)"
+    "Radius trend measured: Li 152 pm → Na 186 pm → K 227 pm down the group, but Na 186 pm → Mg 160 pm → Al 143 pm across the period — down grows, across shrinks.",
+    "IE trend measured: first ionisation energies rise across period 2 (Li 520 → Ne 2,080 kJ/mol) with dips at Be→B and N→O — the dips are the exam-favourite exceptions."
   ],
   "formulas": [
     "$F = m \\cdot a$ (relevant formula for 02 periodic trends)"
@@ -65,7 +65,7 @@
     "Task for studying 02 periodic trends."
   ],
   "keyPoints": [
-    "Core point for 02 periodic trends."
+    "Periodic trends in one line each: atomic radius falls left→right (rising Z_eff) and rises down a group (new shells); IE and electronegativity mirror the radius; metallic character runs opposite to both."
   ],
   "mcs": [
     {
@@ -305,5 +305,14 @@
   },
   "numericals": [
     "Problem: Arrange Na⁺, Mg²⁺, Al³⁺ by radius and justify."
+  ],
+  "importantConcepts": [
+    "Effective nuclear charge drives everything: across a period Zeff rises (same shell, more protons) → radius ↓, IE ↑, EA more negative, electronegativity ↑; down a group shells increase → radius ↑, IE ↓, metallic character ↑.",
+    "The two IE anomalies and their reasons: Be > B (Be's 2s² is a filled, penetrating subshell; B removes from higher-energy 2p¹) and N > O (N's 2p³ is half-filled and symmetric; O's first removal creates a paired, repelled 2p⁴).",
+    "Electron-affinity anomaly: Cl (−349 kJ/mol) beats F (−328) despite F's higher electronegativity, because F's tiny 2p shell suffers severe interelectronic repulsion when the extra electron arrives."
+  ],
+  "examShortTricks": [
+    "Every trend MCQ reduces to: count shells (down) vs Zeff (across) — decide which the option changes and the answer follows.",
+    "For IE comparisons involving Be/B or N/O, name the subshell argument explicitly ('half-filled stability' / 'penetration') — the reason carries the mark, not the order."
   ]
 }

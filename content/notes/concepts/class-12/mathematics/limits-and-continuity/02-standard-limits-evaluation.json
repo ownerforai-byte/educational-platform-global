@@ -31,7 +31,8 @@
   "animation3D": "limits-and-continuity",
   "motionGraphics": "limits-and-continuity",
   "examples": [
-    "Example 5: Application in daily life involving Standard Limits and Evaluation"
+    "Example: lim(x→0) sin 5x/3x = (5/3)·lim sin5x/5x = 5/3 — multiply and divide to force the standard form.",
+    "Example: lim(x→0) (e^(3x)−1)/x = 3 (standard limit with a = e³)."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Standard Limits and Evaluation with suitable example.",
@@ -46,22 +47,16 @@
     "Keep a one-page equivalences card — these five lines solve 90% of the limit paper."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Standard Limits and Evaluation",
-    "Statement 2: Theorem related to Standard Limits and Evaluation",
-    "Statement 3: Condition for Standard Limits and Evaluation to be valid",
-    "Statement 4: Principle governing Standard Limits and Evaluation",
-    "Statement 5: Corollary or consequence of Standard Limits and Evaluation"
+    "The fundamental trigonometric limit sin x/x → 1 as x → 0 follows from the squeeze between two geometric bounds on a unit circle sector.",
+    "The number e is defined by the limit (1 + 1/x)ˣ as x → ∞ and equivalently by (1 + x)^(1/x) as x → 0."
   ],
   "importantNotes": [
     "Equivalences at 0: sin u ≈ u; tan u ≈ u; 1−cos u ≈ u²/2; eᵘ−1 ≈ u; ln(1+u) ≈ u.",
     "Rescale (kx → u) before applying; equivalences may replace factors inside products/quotients."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Standard Limits and Evaluation formula",
-    "Trick 2: Elimination technique for Standard Limits and Evaluation MCQs",
-    "Trick 3: Dimensional analysis shortcut for Standard Limits and Evaluation",
-    "Trick 4: Memory aid for Standard Limits and Evaluation formulas",
-    "Trick 5: Time-saving approach for Standard Limits and Evaluation problems"
+    "Force every limit into a standard form by multiplying and dividing — sin ax/bx becomes (a/b)(sin ax/ax); no L'Hôpital needed at this level.",
+    "Memorise the six standard limits as a set; recognition beats derivation in exams."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Standard Limits and Evaluation",
@@ -115,11 +110,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Standard Limits and Evaluation",
-    "Concept 2: Key theorem or principle in Standard Limits and Evaluation",
-    "Concept 3: Important application area of Standard Limits and Evaluation",
-    "Concept 4: Fundamental relationship in Standard Limits and Evaluation",
-    "Concept 5: Connection between Standard Limits and Evaluation and other topics"
+    "The sin x/x limit is proven geometrically from areas (triangle ≤ sector ≤ triangle) and underlies ALL trigonometric limit work — quote it as the parent result.",
+    "The (1+1/x)ˣ limit defines e; every compound-interest and continuous-growth problem routes through it."
   ],
   "importantTasks": [
     "Evaluate six limits by equivalence substitution.",
@@ -202,5 +194,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "lim(x→0) sin x/x = 1; lim(x→0) tan x/x = 1; lim(x→0) (1−cos x)/x² = 1/2",
+    "lim(x→0) (eˣ−1)/x = 1; lim(x→0) (aˣ−1)/x = ln a; lim(x→0) ln(1+x)/x = 1",
+    "lim(x→∞) (1+1/x)ˣ = e; lim(x→0) (1+x)^(1/x) = e; lim(x→0) (1+kx)^(1/x) = e^k",
+    "lim(x→a) (xⁿ−aⁿ)/(x−a) = n·aⁿ⁻¹"
   ]
 }

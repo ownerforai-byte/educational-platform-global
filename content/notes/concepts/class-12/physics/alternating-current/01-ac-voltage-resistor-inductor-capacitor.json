@@ -50,18 +50,18 @@
     "Q5. Calculate the current in a circuit with known R, L, C values at a specific frequency."
   ],
   "formulas": [
-    "Inductive Reactance X_L = 2πfL",
+    "Inductive reactance: X_L = 2πfL — 0.1 H at 50 Hz gives 31.4 Ω; the reactance doubles every frequency doubling, which is why chokes block radio frequencies but pass mains.",
     "Capacitive Reactance X_C = 1 / (2πfC)",
-    "Impedance Z = √(R² + (X_L - X_C)²)",
+    "Impedance: Z = √(R² + (X_L − X_C)²) — R = 30, X_L = 40, X_C = 0 gives Z = 50 Ω; the square-root is the phasor diagram's Pythagoras, not arithmetic.",
     "Resonance frequency f_r = 1 / (2π√LC)",
-    "Power Factor cos φ = R/Z"
+    "Power factor: cos φ = R/Z — R = 30, Z = 50 gives 0.6; at resonance Z = R so cos φ = 1, all power real."
   ],
   "keyPoints": [
-    "Phasor diagram representations",
-    "Definition of Impedance and Reactance",
-    "Condition for Resonance",
-    "Power in AC circuits",
-    "Frequency dependence of reactances"
+    "Phasor diagram representations: V_R along I, V_L 90° ahead, V_C 90° behind — the phasor sum (not arithmetic) gives the total voltage.",
+    "Definition of impedance and reactance: Z = √(R² + (X_L − X_C)²) in ohms — reactance stores/returns energy, impedance includes the resistive loss.",
+    "Condition for resonance: X_L = X_C → f_r = 1/2π√(LC), where Z = R and the current peaks.",
+    "Power in AC circuits: P = V_rms I_rms cos φ — only the in-phase component does net work.",
+    "Frequency dependence of reactances: X_L ∝ f rises, X_C ∝ 1/f falls — their crossover IS the resonance."
   ],
   "summary": "This topic covers the analysis of AC voltage applied to resistors, inductors, and capacitors. It focuses on understanding impedance, phase relationships through phasor diagrams, and the concept of resonance.",
   "specialNotes": [
@@ -73,8 +73,8 @@
     "In a pure capacitor the current leads the voltage by 90°. The capacitive reactance is X_C = 1/(ωC), and it falls as the frequency rises. The average power over a cycle is again zero because energy is stored in the electric field and then returned."
   ],
   "importantNotes": [
-    "X_L = ωL, X_C = 1/ωC; Z and phase.",
-    "Resonance frequency 1/2π√(LC)."
+    "Reactances and impedance: X_L = ωL rises with frequency, X_C = 1/ωC falls — Z = √(R² + (X_L − X_C)²) with phase tan φ = (X_L − X_C)/R; the frequency dependence is what makes the circuit tunable.",
+    "Resonance: f_r = 1/2π√(LC) — where X_L = X_C, Z collapses to R and the current peaks; L = 2 H, C = 8 μF gives ≈ 40 Hz."
   ],
   "examShortTricks": [
     "Trick 1: Use the mnemonic 'ELI' (Voltage leads Current in Inductor) and 'ICE' (Current leads Voltage in Capacitor).",
@@ -143,11 +143,11 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Phasor Diagrams",
-    "Concept 2: Impedance and Reactance",
-    "Concept 3: Series Resonance",
-    "Concept 4: Power Factor",
-    "Concept 5: Quality Factor"
+    "Phasor diagrams — rotating arrows represent sinusoidal quantities; the angle between phasors IS the phase difference. Example: for a series LCR, V_R along I, V_L 90° ahead, V_C 90° behind — the diagram turns trigonometry into geometry.",
+    "Impedance and reactance — Z = √(R² + (X_L − X_C)²): the total opposition, with X_L = 2πfL and X_C = 1/2πfC frequency-dependent. Example: R = 30 Ω, X_L = 40 Ω, X_C = 0 gives Z = 50 Ω — a 3-4-5 triangle in complex-plane clothing.",
+    "Series resonance — at X_L = X_C the reactances cancel: Z = R (minimum), I maximum, f_r = 1/2π√(LC). Example: L = 2 H, C = 8 μF resonate at f_r = 1/(2π√(16 × 10⁻⁶)) ≈ 40 Hz; below it the circuit is capacitive, above it inductive.",
+    "Power factor — cos φ = R/Z: the fraction of apparent power that does real work; P = V_rms I_rms cos φ. Example: Z = 50, R = 30 gives cos φ = 0.6 — 40 % of the current's effort is reactive shuttling, which is why industries pay power-factor penalties.",
+    "Quality factor — Q = (1/R)√(L/C): the resonance's sharpness; high Q means narrow band and high voltage magnification at resonance. Example: Q = 50 means the voltage across L (or C) at resonance is 50× the supply voltage — the radio's station-selecting mechanism."
   ],
   "importantTasks": [
     "Solve one series LCR circuit for Z, I and phase."

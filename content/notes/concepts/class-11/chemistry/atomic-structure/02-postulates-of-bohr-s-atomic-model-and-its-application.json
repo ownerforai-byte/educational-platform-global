@@ -73,7 +73,7 @@
     "mvr = n·h/2π (quantized angular momentum)",
     "rₙ = n²a₀/Z where a₀ = 4πε₀ħ²/me² = 0.529 Å",
     "vₙ = Z·e²/2ε₀nh = Z·v₁/n where v₁ = 2.18×10⁶ m/s",
-    "Eₙ = -13.6·Z²/n² eV (total energy)",
+    "Bohr energy: Eₙ = −13.6·Z²/n² eV — negative because the electron is bound; e.g. H in n = 2 sits at −3.4 eV, so ionising it from there needs only 3.4 eV.",
     "1/λ = R·Z²(1/n_f² - 1/nᵢ²) where R = 1.097×10⁷ m⁻¹",
     "IE = 13.6·Z² eV (ionization energy)",
     "KE = -E; PE = 2E (virial theorem for 1/r potential)",
@@ -89,11 +89,7 @@
     "He⁺ 2→1: ΔE = 40.8 eV; λ = 30.4 nm (Lyman-α for Z=2)."
   ],
   "keyPoints": [
-    "Bohr's 4 postulates: stationary states; mvr = nħ; hν = Eᵢ - E_f; correspondence n→∞.",
-    "Formulas: rₙ = n²a₀/Z, vₙ = Zv₁/n, Eₙ = -13.6Z²/n² eV.",
-    "Rydberg: 1/λ = RZ²(1/n_f² - 1/nᵢ²); Lyman (UV), Balmer (vis), Paschen (IR).",
-    "Works for H, He⁺, Li²⁺...; fails for multi-e⁻ atoms, fine structure, Zeeman/Stark.",
-    "KE = -E, PE = 2E; IE = 13.6Z² eV."
+    "In a Bohr orbit the electron's kinetic energy is −E and potential energy is 2E (so PE = −2KE), and the ionisation energy from level n is 13.6·Z²/n² eV — for hydrogen's ground state, exactly 13.6 eV."
   ],
   "summary": "Bohr's model (1913) introduced quantized orbits (mvr = nħ) where electrons don't radiate. Derived formulas: rₙ = n²a₀/Z, vₙ = Zv₁/n, Eₙ = -13.6Z²/n² eV. Explains hydrogen spectrum via 1/λ = RZ²(1/n_f² - 1/nᵢ²). Works for H-like ions only; fails for multi-electron atoms, fine structure, Zeeman/Stark. Correspondence principle: n→∞ recovers classical physics. Figures: Bohr orbits, energy level diagram, spectral series regions.",
   "mcqs": [
@@ -263,7 +259,7 @@
     "Radius rₙ ∝ n² and energy Eₙ = −13.6/n² eV — the two derived results to memorise."
   ],
   "importantNotes": [
-    "mvr = nh/2π.",
+    "Angular momentum is quantised: mvr = nh/2π (n = 1, 2, 3…) — Bohr's ad hoc postulate, later derived from de Broglie's standing-wave condition 2πr = nλ.",
     "hν = E₂ − E₁ explains line spectra."
   ],
   "importantTasks": [

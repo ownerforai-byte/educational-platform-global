@@ -53,13 +53,9 @@
     "ω=(δv−δr)/δy=(nv−nr)/(ny−1) for a prism in air."
   ],
   "keyPoints": [
-    "For normal dispersion in glass, violet deviates more than red.",
-    "Dispersive power is a relative spread; total deviation also depends on A.",
-    "The thin-prism formula assumes small angles.",
-    "ω = (μ_v − μ_r) / (μ − 1)",
-    "Deviation of a thin prism ≈ (μ − 1) A",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "ω = (μ_v − μ_r)/(μ − 1): dispersive power as a ratio — crown ~0.016, flint ~0.030; it says how much colour per unit deviation, not how much deviation.",
+    "Convert units before substituting: A in degrees and refractive indices as decimals — δ_v − δ_r = (μ_v − μ_r)A comes out in degrees directly.",
+    "Quote the unit with the result: 'ω = 0.016 (crown)' — dispersive power is dimensionless; angular dispersion is in degrees, and the two must not be conflated."
   ],
   "summary": "A prism separates colours because refractive index varies with wavelength. For a thin prism, ω=(nv−nr)/(ny−1) measures relative colour spread.",
   "specialNotes": [
@@ -86,13 +82,9 @@
     "Distinguish angular dispersion from mean deviation."
   ],
   "importantConcepts": [
-    "For normal dispersion in glass, violet deviates more than red.",
-    "Dispersive power is a relative spread; total deviation also depends on A.",
-    "The thin-prism formula assumes small angles.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Dispersive power definition — ω = (μ_v − μ_r)/(μ − 1): the fractional spread of refractive index over the mean; a material property, angle-independent. Example: crown glass ω ≈ 0.016, flint ω ≈ 0.030 — flint disperses nearly twice as much per unit deviation, which is why it takes the second seat in achromats.",
+    "Angular dispersion — δ_v − δ_r = (μ_v − μ_r)A for a thin prism: the actual colour spread in degrees. Example: A = 8° crown prism with μ_v − μ_r = 0.012 spreads colours by 0.096° — small, but a spectroscope slit turns it into a measurable spectrum.",
+    "Mean deviation — δ = (μ − 1)A with μ the mean index (yellow): the yellow ray's bending defines the prism's 'main' deviation. Example: the 8° crown prism deviates yellow by (1.52 − 1) × 8° = 4.2° while spreading violet-red by only 0.1° — deviation dominates dispersion, the fact achromats exploit."
   ],
   "importantTasks": [
     "Find ω for nv=1.60, nr=1.58 and ny=1.59.",

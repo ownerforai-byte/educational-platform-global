@@ -1,8 +1,8 @@
 /**
- * Practical (lab) syllabus for NEB (+2) ΓÇö Biology, Physics, Chemistry.
+ * Practical (lab) syllabus for NEB (+2) — Biology, Physics, Chemistry.
  *
  * Every experiment is written in the standard NEB practical-record order:
- *   Aim ΓåÆ Requirement ΓåÆ Theory ΓåÆ Procedure ΓåÆ Observation ΓåÆ Calculation ΓåÆ Result ΓåÆ Precautions
+ *   Aim → Requirement → Theory → Procedure → Observation → Calculation → Result → Precautions
  *
  * This module is intentionally separate from `syllabus.ts` (theory syllabus).
  */
@@ -47,18 +47,18 @@ export type SubjectPracticalSyllabus = {
 };
 
 export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
-  // ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+  // ═══════════════════════════════════════════════════════════════════════
   //  BIOLOGY  (Botany + Zoology)
-  // ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+  // ═══════════════════════════════════════════════════════════════════════
   {
     slug: "biology",
     name: "Biology Practical",
     description:
-      "NEB Class 11 & 12 Biology practical syllabus (Bio 301 & 302) ΓÇö cell biology, floral diversity, genetics, ecology, human physiology and field work, written in the standard NEB practical-record format.",
-    emoji: "≡ƒº½",
+      "NEB Class 11 & 12 Biology practical syllabus (Bio 301 & 302) — cell biology, floral diversity, genetics, ecology, human physiology and field work, written in the standard NEB practical-record format.",
+    emoji: "🧫",
     colorClass: "from-emerald-500 to-teal-500",
     units: [
-      // ΓöÇΓöÇ Grade 11 ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+      // ── Grade 11 ─────────────────────────────────────────────────────────
       {
         id: "bio11-cell",
         title: "Cell Biology & Microscopy",
@@ -72,7 +72,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Clean glass slide and cover slip",
               "Iodine solution (stain)",
               "Forceps",
-              "Light microscope (10├ù and 40├ù objectives)",
+              "Light microscope (10× and 40× objectives)",
             ],
             theory: [
               "A plant cell is bounded by a rigid cell wall and contains a distinct nucleus, cytoplasm and vacuoles.",
@@ -82,7 +82,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Peel a thin layer of inner epidermis from an onion bulb using forceps.",
               "Place the peel on a clean slide and add one drop of iodine solution.",
               "Cover with a cover slip, avoiding air bubbles.",
-              "Observe under the 10├ù objective, then switch to 40├ù for detail.",
+              "Observe under the 10× objective, then switch to 40× for detail.",
               "Draw and label the observed cells (cell wall, nucleus, cytoplasm).",
             ],
             observation: [
@@ -91,11 +91,11 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "The cell wall is the outermost boundary of each cell.",
             ],
             result:
-              "The rectangular plant cell with a distinct cell wall, nucleus and cytoplasm is clearly observed under 40├ù magnification.",
+              "The rectangular plant cell with a distinct cell wall, nucleus and cytoplasm is clearly observed under 40× magnification.",
             precautions: [
-              "Use only one drop of iodine ΓÇö over-staining obscures cellular detail.",
+              "Use only one drop of iodine — over-staining obscures cellular detail.",
               "Avoid air bubbles under the cover slip.",
-              "Start at low power (10├ù) before switching to 40├ù.",
+              "Start at low power (10×) before switching to 40×.",
             ],
             
           },
@@ -107,7 +107,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Normal saline (0.9 % NaCl)",
               "Methylene blue solution (stain)",
               "Glass slide and cover slip",
-              "Light microscope (10├ù and 40├ù)",
+              "Light microscope (10× and 40×)",
             ],
             theory: [
               "Animal cells lack a cell wall and chloroplasts, unlike plant cells.",
@@ -119,7 +119,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Smear the sample on a clean slide.",
               "Add one drop of normal saline to keep the cells isotonic.",
               "Add one drop of methylene blue and cover with a cover slip.",
-              "Observe under 10├ù and 40├ù magnification.",
+              "Observe under 10× and 40× magnification.",
               "Draw and label the cells.",
             ],
             observation: [
@@ -128,7 +128,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "No cell wall or chloroplasts are present.",
             ],
             result:
-              "The animal cell has an irregular shape, a stained nucleus and no cell wall or chloroplast ΓÇö confirming the key differences from a plant cell.",
+              "The animal cell has an irregular shape, a stained nucleus and no cell wall or chloroplast — confirming the key differences from a plant cell.",
             precautions: [
               "Use isotonic saline to prevent cell lysis.",
               "Do not press too hard with the cover slip.",
@@ -143,7 +143,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Fresh pond water sample",
               "Glass slide and cover slip",
               "Iodine (optional, for staining)",
-              "Light microscope (10├ù and 40├ù)",
+              "Light microscope (10× and 40×)",
             ],
             theory: [
               "Pond water contains a variety of unicellular and multicellular micro-organisms, including Amoeba, Paramecium, Euglena and various algae.",
@@ -152,8 +152,8 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             procedure: [
               "Collect a fresh pond water sample.",
               "Place a small drop on a clean slide.",
-              "Cover with a cover slip (do not press hard ΓÇö the organisms are alive and will move).",
-              "Observe under 10├ù to locate moving organisms, then 40├ù for detail.",
+              "Cover with a cover slip (do not press hard — the organisms are alive and will move).",
+              "Observe under 10× to locate moving organisms, then 40× for detail.",
               "Sketch and label the organisms identified.",
             ],
             observation: [
@@ -165,7 +165,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "A variety of micro-organisms is observed and identified; their locomotion method and general morphology are noted.",
             precautions: [
               "Let the sample settle briefly so organisms are easier to track.",
-              "Use a thin film to focus clearly at 40├ù.",
+              "Use a thin film to focus clearly at 40×.",
               "Label each identified species.",
             ],
             
@@ -207,7 +207,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             result:
               "Each family is identified and its diagnostic floral characters are written down correctly.",
             precautions: [
-              "Use the key in a specific sequence ΓÇö do not skip steps.",
+              "Use the key in a specific sequence — do not skip steps.",
               "Handle herbarium specimens with care.",
             ],
             
@@ -256,7 +256,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
           },
         ],
       },
-      // ΓöÇΓöÇ Grade 12 ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+      // ── Grade 12 ─────────────────────────────────────────────────────────
       {
         id: "bio12-anatomy",
         title: "Botany & Plant Anatomy (Grade 12)",
@@ -267,7 +267,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             aim: "To compare the internal anatomy of dicot and monocot roots and stems from permanent T.S. slides.",
             requirement: [
               "Permanent T.S. slides of dicot & monocot roots and stems",
-              "Light microscope (10├ù and 40├ù)",
+              "Light microscope (10× and 40×)",
               "Reference anatomy diagrams",
             ],
             theory: [
@@ -292,7 +292,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             result:
               "The distinct anatomical differences between dicot and monocot roots and stems are identified and drawn.",
             precautions: [
-              "Focus carefully at 40├ù to distinguish Cambium layers.",
+              "Focus carefully at 40× to distinguish Cambium layers.",
               "Do not confuse monocot stem's scattered bundles with an artifact.",
             ],
             
@@ -301,11 +301,11 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             title: "Temporary Mount of Onion Root Tip to Study Mitosis",
             aim: "To observe the different stages of mitosis in dividing plant cells.",
             requirement: [
-              "Growing onion root tips (1ΓÇô2 cm, grown in water for 24 h)",
+              "Growing onion root tips (1–2 cm, grown in water for 24 h)",
               "Acetocarmine or orcein stain",
               "Cresol violet (optional)",
               "Slide, cover slip, forceps",
-              "Light microscope (10├ù and 40├ù)",
+              "Light microscope (10× and 40×)",
             ],
             theory: [
               "Mitosis consists of five visible stages: Interphase, Prophase, Metaphase, Anaphase and Telophase.",
@@ -316,7 +316,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Fix the onion root tips in fixative for a short time.",
               "Hydrolyse and stain the tips with acetocarmine/orcein.",
               "Squash the tip on a slide between the cover slip to spread the cells.",
-              "Scan under 10├ù to locate the region of active division, then 40├ù.",
+              "Scan under 10× to locate the region of active division, then 40×.",
               "Identify and draw cells in each of the five mitotic stages.",
             ],
             observation: [
@@ -329,9 +329,9 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             result:
               "The five stages of mitosis are identified, drawn and labelled.",
             precautions: [
-              "Metaphase cells are the easiest to draw ΓÇö use them for the main figure.",
+              "Metaphase cells are the easiest to draw — use them for the main figure.",
               "Avoid crushing the cells too hard; the chromosomes will become invisible.",
-              "Use fresh, actively growing root tips (1ΓÇô2 cm from the tip).",
+              "Use fresh, actively growing root tips (1–2 cm from the tip).",
             ],
             
           },
@@ -369,7 +369,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             result:
               "Osmosis is demonstrated: the change in liquid height in the tube is a relative measure of the solute concentration of the solution.",
             precautions: [
-              "Ensure no leaks at the corkΓÇôpotato interface.",
+              "Ensure no leaks at the cork–potato interface.",
               "Use the same potato variety and the same time interval for all concentrations.",
             ],
             
@@ -382,11 +382,11 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Strong NaCl or sugar solution",
               "Distilled water",
               "Slides and cover slips",
-              "Light microscope (10├ù and 40├ù)",
+              "Light microscope (10× and 40×)",
             ],
             theory: [
               "Plasmolysis occurs when the external solution has a lower water potential than the cell sap, so water leaves the cell and the living protoplast shrinks away from the rigid cell wall.",
-              "In distilled water the process reverses ΓÇö de-plasmolysis.",
+              "In distilled water the process reverses — de-plasmolysis.",
             ],
             procedure: [
               "Prepare a temporary mount of the coloured epidermis in water and note the normal cell.",
@@ -403,13 +403,13 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Plasmolysis and de-plasmolysis are observed, confirming that the protoplast is osmotically active and the cell wall is rigid.",
             precautions: [
               "Use a thin epidermal peel to avoid overlapping cells.",
-              "Avoid over-staining or using too strong a solution ΓÇö cells may die.",
+              "Avoid over-staining or using too strong a solution — cells may die.",
             ],
             
           },
           {
             title: "Study of the Rate of Respiration in Germinating Seeds",
-            aim: "To show that respiration in germinating seeds releases heat and COΓéé.",
+            aim: "To show that respiration in germinating seeds releases heat and CO₂.",
             requirement: [
               "Germinating seeds (moistened and kept for 48 h)",
               "Two identical flasks / thermometers",
@@ -417,14 +417,14 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Graph paper",
             ],
             theory: [
-              "Respiration is the oxidation of food (CΓéåHΓéüΓééOΓéå + 6OΓéé ΓåÆ 6COΓéé + 6HΓééO + energy).",
-              "Energy released is partly lost as heat; COΓéé is a gaseous product.",
-              "Limewater (Ca(OH)Γéé solution) turns milky in the presence of COΓéé: Ca(OH)Γéé + COΓéé ΓåÆ CaCOΓéâΓåô + HΓééO.",
+              "Respiration is the oxidation of food (C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy).",
+              "Energy released is partly lost as heat; CO₂ is a gaseous product.",
+              "Limewater (Ca(OH)₂ solution) turns milky in the presence of CO₂: Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O.",
             ],
             procedure: [
               "Place germinating seeds in one flask and a non-germinating control in another.",
               "Fit each with a thermometer; record the temperature at regular intervals.",
-              "Pipe the air from the germinating seeds through limewater to test for COΓéé.",
+              "Pipe the air from the germinating seeds through limewater to test for CO₂.",
               "Compare the temperature rise and limewater change between the two flasks.",
             ],
             observation: [
@@ -433,7 +433,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "The non-germinating control shows little temperature change and no limewater reaction.",
             ],
             result:
-              "Germinating seeds produce heat and COΓéé, confirming active respiration; the control confirms the difference is due to active respiration.",
+              "Germinating seeds produce heat and CO₂, confirming active respiration; the control confirms the difference is due to active respiration.",
             precautions: [
               "Keep the two flasks identical in size and initial temperature.",
               "Use the same number of seeds in both flasks.",
@@ -449,28 +449,28 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
         experiments: [
           {
             title: "Study of Mendelian Inheritance Using Seeds of Different Colours / Sizes",
-            aim: "To observe dominant and recessive traits in the FΓéé generation and illustrate Mendel's Law of Segregation.",
+            aim: "To observe dominant and recessive traits in the F₂ generation and illustrate Mendel's Law of Segregation.",
             requirement: [
-              "Mendel pea seeds of contrasting colours / sizes (or FΓéü and FΓéé data set)",
+              "Mendel pea seeds of contrasting colours / sizes (or F₁ and F₂ data set)",
               "Data table",
               "Punnett square sheet",
             ],
             theory: [
               "Mendel's Law of Segregation: the two alleles of a gene separate equally during gamete formation, so each gamete carries only one allele.",
-              "For a monohybrid cross Tt ├ù Tt, the expected FΓéé genotypes are 1 TT : 2 Tt : 1 tt, giving a 3:1 phenotypic ratio.",
+              "For a monohybrid cross Tt × Tt, the expected F₂ genotypes are 1 TT : 2 Tt : 1 tt, giving a 3:1 phenotypic ratio.",
             ],
             procedure: [
               "Note the contrasting traits in the seeds (round vs wrinkled, yellow vs green).",
-              "Record the proportion of each phenotype in the FΓéé data set.",
+              "Record the proportion of each phenotype in the F₂ data set.",
               "Work out the expected 3:1 ratio for a monohybrid cross.",
               "Compare observed vs expected ratios.",
             ],
             observation: [
-              "The FΓéé generation shows approximately 3 dominant : 1 recessive for each trait.",
+              "The F₂ generation shows approximately 3 dominant : 1 recessive for each trait.",
               "The observed ratio is close to the expected Mendelian ratio.",
             ],
             result:
-              "Mendel's Law of Segregation is illustrated: the FΓéé generation shows a 3:1 dominant:recessive phenotypic ratio.",
+              "Mendel's Law of Segregation is illustrated: the F₂ generation shows a 3:1 dominant:recessive phenotypic ratio.",
             precautions: [
               "Use a large enough sample to reduce chance deviation from 3:1.",
               "Record both observed and expected values for comparison.",
@@ -525,7 +525,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Legume seeds / crops",
             ],
             theory: [
-              "Rhizobium bacteria in the root nodules of legumes fix atmospheric NΓéé into ammonium, which is usable by the plant.",
+              "Rhizobium bacteria in the root nodules of legumes fix atmospheric N₂ into ammonium, which is usable by the plant.",
               "This is a biological alternative to chemical nitrogen fertilizer, reducing environmental damage.",
             ],
             procedure: [
@@ -558,7 +558,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             aim: "To identify the four tissue types from prepared permanent slides.",
             requirement: [
               "Permanent slides: squamous epithelium, skeletal muscle, mammalian blood smear",
-              "Light microscope (10├ù and 40├ù)",
+              "Light microscope (10× and 40×)",
               "Reference tissue diagrams",
             ],
             theory: [
@@ -581,7 +581,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             result:
               "The three tissue types are identified and their characteristic shapes are drawn and labelled.",
             precautions: [
-              "Label each structure before drawing ΓÇö it is easier to identify at 40├ù.",
+              "Label each structure before drawing — it is easier to identify at 40×.",
               "Do not confuse RBCs with platelets (RBCs are much larger).",
             ],
             
@@ -591,15 +591,15 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             aim: "To observe the stages of mitosis in an animal cell and compare with plant mitosis.",
             requirement: [
               "Grasshopper testis permanent slide",
-              "Light microscope (10├ù and 40├ù)",
+              "Light microscope (10× and 40×)",
               "Reference mitosis diagram",
             ],
             theory: [
               "Mitosis in animal cells shows the same five stages as in plant cells.",
-              "The key difference is the absence of a cell wall ΓÇö the animal cell rounds up during division instead of forming a cell plate.",
+              "The key difference is the absence of a cell wall — the animal cell rounds up during division instead of forming a cell plate.",
             ],
             procedure: [
-              "Scan the slide under 10├ù to locate dividing cells, then switch to 40├ù.",
+              "Scan the slide under 10× to locate dividing cells, then switch to 40×.",
               "Find cells in prophase, metaphase, anaphase and telophase.",
               "Compare with the onion root-tip mitosis mount.",
               "Draw the stages observed.",
@@ -611,7 +611,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             result:
               "Animal mitosis is identified and compared with plant mitosis; the absence of a cell wall is noted.",
             precautions: [
-              "Look for metaphase cells first ΓÇö the chromosomes are most distinct.",
+              "Look for metaphase cells first — the chromosomes are most distinct.",
               "Label each stage clearly.",
             ],
             
@@ -621,17 +621,17 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             aim: "To observe early embryonic development in the frog from permanent slides.",
             requirement: [
               "Permanent slides of frog developmental stages",
-              "Light microscope (10├ù and 40├ù)",
+              "Light microscope (10× and 40×)",
               "Reference developmental diagram",
             ],
             theory: [
-              "Frog development: Zygote ΓåÆ Cleavage (morula) ΓåÆ Blastula (with blastocoel cavity) ΓåÆ Gastrula (3 germ layers).",
-              "Gastrulation is the key event: invagination forms the three germ layers ΓÇö ectoderm, mesoderm and endoderm.",
+              "Frog development: Zygote → Cleavage (morula) → Blastula (with blastocoel cavity) → Gastrula (3 germ layers).",
+              "Gastrulation is the key event: invagination forms the three germ layers — ectoderm, mesoderm and endoderm.",
             ],
             procedure: [
               "Examine the fertilized egg (zygote) slide.",
               "Examine the cleavage (morula) slide.",
-              "Examine the blastula slide ΓÇö note the hollow blastocoel cavity.",
+              "Examine the blastula slide — note the hollow blastocoel cavity.",
               "Examine the gastrula slide and identify the three germ layers.",
             ],
             observation: [
@@ -641,7 +641,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Gastrula: invagination (archenteron) and three distinct germ layers.",
             ],
             result:
-              "The successive developmental stages are identified in the correct order: zygote ΓåÆ cleavage ΓåÆ blastula ΓåÆ gastrula.",
+              "The successive developmental stages are identified in the correct order: zygote → cleavage → blastula → gastrula.",
             precautions: [
               "Memorise the order of the stages.",
               "Draw the gastrula with all three germ layers labelled.",
@@ -691,12 +691,12 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             aim: "To test a sample for protein using Biuret reagent.",
             requirement: [
               "Sample (e.g. egg white, milk)",
-              "Biuret reagent (CuSOΓéä + NaOH)",
+              "Biuret reagent (CuSO₄ + NaOH)",
               "Test tubes",
             ],
             theory: [
-              "Biuret reagent (Cu┬▓Γü║ in alkaline solution) reacts with the peptide bonds in proteins to form a purple/violet complex.",
-              "A purple/violet colour is positive; a blue colour (colour of CuSOΓéä) is negative.",
+              "Biuret reagent (Cu²⁺ in alkaline solution) reacts with the peptide bonds in proteins to form a purple/violet complex.",
+              "A purple/violet colour is positive; a blue colour (colour of CuSO₄) is negative.",
             ],
             procedure: [
               "Add the sample (or dilute egg white / milk) to a test tube.",
@@ -723,12 +723,12 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Saliva (or amylase solution)",
               "Starch solution",
               "Iodine solution",
-              "Water baths at various temperatures (0 ┬░C, room, 37 ┬░C, 100 ┬░C)",
+              "Water baths at various temperatures (0 °C, room, 37 °C, 100 °C)",
               "Buffer solutions (acidic and alkaline)",
             ],
             theory: [
               "Amylase is an enzyme that breaks down starch into maltose.",
-              "Enzymes have an optimal temperature (~37 ┬░C) and optimal pH (near-neutral for amylase).",
+              "Enzymes have an optimal temperature (~37 °C) and optimal pH (near-neutral for amylase).",
               "At extreme temperatures the enzyme denatures and loses its active site shape; the reaction stops.",
             ],
             procedure: [
@@ -738,11 +738,11 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Compare the time taken at different conditions.",
             ],
             observation: [
-              "Starch disappears fastest at ~37 ┬░C and near-neutral pH.",
-              "At high temperature (100 ┬░C) and extreme pH, starch persists longer ΓÇö the enzyme is denatured.",
+              "Starch disappears fastest at ~37 °C and near-neutral pH.",
+              "At high temperature (100 °C) and extreme pH, starch persists longer — the enzyme is denatured.",
             ],
             result:
-              "Amylase is most active at body temperature (~37 ┬░C) and near-neutral pH; the time until the blue-black colour disappears is a measure of the rate of digestion.",
+              "Amylase is most active at body temperature (~37 °C) and near-neutral pH; the time until the blue-black colour disappears is a measure of the rate of digestion.",
             precautions: [
               "Use the same amount of saliva and starch in each tube.",
               "Check each sample at the same time intervals.",
@@ -754,13 +754,13 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             aim: "To test a blood sample for reducing sugar (glucose) using Benedict's reagent.",
             requirement: [
               "Blood or diluted sample",
-              "Benedict's reagent (CuSOΓéä + citrate + NaΓééCOΓéâ)",
+              "Benedict's reagent (CuSO₄ + citrate + Na₂CO₃)",
               "Water bath",
               "Test tubes",
             ],
             theory: [
-              "Benedict's reagent (blue Cu┬▓Γü║ in alkaline solution) is reduced by glucose (a reducing sugar) to a green/yellow/brick-red precipitate of CuΓééO.",
-              "The colour depends on the sugar concentration: green (low) ΓåÆ yellow ΓåÆ brick-red (high).",
+              "Benedict's reagent (blue Cu²⁺ in alkaline solution) is reduced by glucose (a reducing sugar) to a green/yellow/brick-red precipitate of Cu₂O.",
+              "The colour depends on the sugar concentration: green (low) → yellow → brick-red (high).",
             ],
             procedure: [
               "Add the blood / diluted sample to a test tube.",
@@ -775,7 +775,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             result:
               "A brick-red precipitate confirms the presence of glucose in the blood sample.",
             precautions: [
-              "Do not boil directly ΓÇö use a water bath.",
+              "Do not boil directly — use a water bath.",
               "Keep the sample concentration low enough to get a clear colour distinction.",
             ],
             
@@ -800,7 +800,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             observation: [
               "Ball-and-socket joints (shoulder, hip) allow the greatest range of motion.",
               "Hinge joints (knee, elbow) move in one plane.",
-              "Pivot joints (neck ΓÇö atlas/axis) allow rotation.",
+              "Pivot joints (neck — atlas/axis) allow rotation.",
             ],
             result:
               "The main bones are identified and the joint types are listed with examples.",
@@ -818,7 +818,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
         grade: "class-12",
         experiments: [
           {
-            title: "Sample Project ΓÇö Survey on Local Communicable Diseases",
+            title: "Sample Project — Survey on Local Communicable Diseases",
             aim: "To investigate common communicable diseases in a local area and their prevention measures.",
             requirement: [
               "Survey questionnaire",
@@ -852,18 +852,18 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
     ],
   },
 
-  // ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+  // ═══════════════════════════════════════════════════════════════════════
   //  PHYSICS
-  // ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+  // ═══════════════════════════════════════════════════════════════════════
   {
     slug: "physics",
     name: "Physics Practical",
     description:
-      "NEB Class 11 & 12 Physics practical syllabus (Phy 101 & 102) ΓÇö mechanics, heat determinations, electricity, waves & optics experiments, written in the standard NEB practical-record format.",
-    emoji: "ΓÜù∩╕Å",
+      "NEB Class 11 & 12 Physics practical syllabus (Phy 101 & 102) — mechanics, heat determinations, electricity, waves & optics experiments, written in the standard NEB practical-record format.",
+    emoji: "⚗️",
     colorClass: "from-sky-500 to-blue-500",
     units: [
-      // ΓöÇΓöÇ Grade 11 ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+      // ── Grade 11 ─────────────────────────────────────────────────────────
       {
         id: "phy11-measure",
         title: "Measurement & Mechanics",
@@ -879,12 +879,12 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Scale (metre rule)",
             ],
             theory: [
-              "Vernier calipers: reading = main scale reading + (vernier coincidence ├ù least count).",
-              "Screw gauge: reading = main scale reading + (circular scale reading ├ù least count).",
+              "Vernier calipers: reading = main scale reading + (vernier coincidence × least count).",
+              "Screw gauge: reading = main scale reading + (circular scale reading × least count).",
               "All measurements must be recorded to the least count of the instrument.",
             ],
             procedure: [
-              "Find the least count of the vernier calipers (main scale ├╖ number of vernier divisions).",
+              "Find the least count of the vernier calipers (main scale ÷ number of vernier divisions).",
               "Measure the external diameter of the object at five positions and average.",
               "Find the least count of the screw gauge.",
               "Measure the thickness of a thin sheet and average five readings.",
@@ -894,7 +894,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "The average values are recorded to the correct number of significant figures.",
             ],
             calculation: [
-              "Example (caliper, LC = 0.01 cm): main scale = 2.3 cm + vernier coincidence 0.6 ├ù 0.01 cm = 2.36 cm.",
+              "Example (caliper, LC = 0.01 cm): main scale = 2.3 cm + vernier coincidence 0.6 × 0.01 cm = 2.36 cm.",
               "Average of 5 readings = (sum of readings) / 5.",
             ],
             result:
@@ -916,29 +916,29 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Graph paper",
             ],
             theory: [
-              "For a simple pendulum, the period is T = 2╧Ç ΓêÜ(L / g).",
-              "Rearranging: T┬▓ = (4╧Ç┬▓ / g) ┬╖ L. This is the equation of a straight line y = mx where y = T┬▓, x = L and slope m = 4╧Ç┬▓ / g.",
-              "Therefore g = 4╧Ç┬▓ / slope.",
+              "For a simple pendulum, the period is T = 2π √(L / g).",
+              "Rearranging: T² = (4π² / g) · L. This is the equation of a straight line y = mx where y = T², x = L and slope m = 4π² / g.",
+              "Therefore g = 4π² / slope.",
             ],
             procedure: [
               "Suspend a small, dense bob with a thread of about 1 m length.",
-              "Displace the bob with a small amplitude (< 10┬░) and release.",
+              "Displace the bob with a small amplitude (< 10°) and release.",
               "Measure the time for 20 oscillations using a stopwatch.",
               "Change the length and repeat for 5 different lengths (40 cm to 100 cm).",
-              "Plot L on the y-axis and T┬▓ on the x-axis.",
+              "Plot L on the y-axis and T² on the x-axis.",
               "Find the slope of the straight line.",
             ],
             observation: [
-              "A table of L, T (20 oscillations), and T┬▓ (per oscillation) is recorded.",
-              "The L vs T┬▓ graph is a straight line through the origin.",
+              "A table of L, T (20 oscillations), and T² (per oscillation) is recorded.",
+              "The L vs T² graph is a straight line through the origin.",
             ],
             calculation: [
-              "Example: if L = 1.00 m gives T = 2.01 s, then T┬▓ = 4.04 s┬▓.",
-              "Slope = L / T┬▓ = 1.00 / 4.04 Γëê 0.248 m/s┬▓.",
-              "g = 4╧Ç┬▓ / 0.248 Γëê 39.47 / 0.248 Γëê 9.8 m/s┬▓.",
+              "Example: if L = 1.00 m gives T = 2.01 s, then T² = 4.04 s².",
+              "Slope = L / T² = 1.00 / 4.04 ≈ 0.248 m/s².",
+              "g = 4π² / 0.248 ≈ 39.47 / 0.248 ≈ 9.8 m/s².",
             ],
             result:
-              "g is determined to be approximately 9.8 m/s┬▓, matching the standard value at sea level.",
+              "g is determined to be approximately 9.8 m/s², matching the standard value at sea level.",
             precautions: [
               "Use a small amplitude so the period is independent of amplitude.",
               "Take the average of at least 20 oscillations to reduce stopwatch error.",
@@ -956,18 +956,18 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             ],
             theory: [
               "The principle of moments: for a body in rotational equilibrium, the sum of clockwise moments about any point equals the sum of anticlockwise moments about that point.",
-              "Moment of a force = force ├ù perpendicular distance from the pivot.",
+              "Moment of a force = force × perpendicular distance from the pivot.",
             ],
             procedure: [
               "Balance the metre rule on a knife-edge support at its centre.",
               "Suspend two weights on opposite sides at chosen distances from the pivot.",
               "Adjust the distances until the rule is in equilibrium.",
               "Record the forces and distances on each side.",
-              "Show numerically that FΓéü ├ù dΓéü = FΓéé ├ù dΓéé.",
+              "Show numerically that F₁ × d₁ = F₂ × d₂.",
             ],
             observation: [
               "The rule is in horizontal equilibrium when the moments are balanced.",
-              "The products FΓéüdΓéü and FΓéédΓéé are equal (within experimental error).",
+              "The products F₁d₁ and F₂d₂ are equal (within experimental error).",
             ],
             result:
               "The principle of moments is verified: the clockwise moment equals the anticlockwise moment.",
@@ -987,7 +987,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
         experiments: [
           {
             title: "Determining the Coefficient of Linear Expansion of a Metal Rod (Searle's Method)",
-            aim: "To measure the coefficient of linear expansion ╬▒ of a metal rod.",
+            aim: "To measure the coefficient of linear expansion α of a metal rod.",
             requirement: [
               "Searle's apparatus",
               "Metal rod (e.g. brass)",
@@ -996,26 +996,26 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Vernier calipers",
             ],
             theory: [
-              "Coefficient of linear expansion ╬▒ = (change in length) / (original length ├ù temperature rise) = ╬öL / (LΓéÇ ┬╖ ╬öT).",
-              "The micrometer in Searle's apparatus measures ╬öL directly as the rod expands.",
+              "Coefficient of linear expansion α = (change in length) / (original length × temperature rise) = ΔL / (L₀ · ΔT).",
+              "The micrometer in Searle's apparatus measures ΔL directly as the rod expands.",
             ],
             procedure: [
-              "Measure the initial length LΓéÇ of the rod with a vernier caliper.",
+              "Measure the initial length L₀ of the rod with a vernier caliper.",
               "Place the rod in the Searle apparatus and pass steam through the tube.",
               "Record the initial and final micrometer readings as the rod heats up.",
-              "Record the temperature rise ╬öT from the thermometer.",
-              "Calculate ╬▒ = ╬öL / (LΓéÇ ┬╖ ╬öT).",
+              "Record the temperature rise ΔT from the thermometer.",
+              "Calculate α = ΔL / (L₀ · ΔT).",
             ],
             observation: [
-              "The micrometer reading increases as the rod heats up (╬öL is positive).",
+              "The micrometer reading increases as the rod heats up (ΔL is positive).",
               "The thermometer shows a steady temperature rise.",
             ],
             calculation: [
-              "Example: LΓéÇ = 50.0 cm = 0.500 m; ╬öL = 0.002 m; ╬öT = 100 ┬░C.",
-              "╬▒ = 0.002 / (0.500 ├ù 100) = 4 ├ù 10Γü╗Γü╡ /┬░C (typical for steel Γëê 1.2 ├ù 10Γü╗Γü╡ /┬░C for brass).",
+              "Example: L₀ = 50.0 cm = 0.500 m; ΔL = 0.002 m; ΔT = 100 °C.",
+              "α = 0.002 / (0.500 × 100) = 4 × 10⁻⁵ /°C (typical for steel ≈ 1.2 × 10⁻⁵ /°C for brass).",
             ],
             result:
-              "╬▒ for the metal rod is approximately 1.2 ├ù 10Γü╗Γü╡ /┬░C (brass) or 1.0 ├ù 10Γü╗Γü╡ /┬░C (steel).",
+              "α for the metal rod is approximately 1.2 × 10⁻⁵ /°C (brass) or 1.0 × 10⁻⁵ /°C (steel).",
             precautions: [
               "Use steam (not boiling water) for a uniform and higher temperature.",
               "Ensure the apparatus is free from external vibrations.",
@@ -1028,7 +1028,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             aim: "To observe the temperature-time profile during melting and boiling, and identify the latent heat regions.",
             requirement: [
               "Substance (e.g. solid wax / ice)",
-              "Thermometer (0ΓÇô100 ┬░C)",
+              "Thermometer (0–100 °C)",
               "Spirit lamp",
               "Stopwatch",
               "Graph paper",
@@ -1067,40 +1067,40 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
         grade: "class-11",
         experiments: [
           {
-            title: "Verification of Ohm's Law (VΓÇôI Graph for a Fixed Resistor)",
+            title: "Verification of Ohm's Law (V–I Graph for a Fixed Resistor)",
             aim: "To verify that the potential difference across a conductor is proportional to the current through it (V = IR).",
             requirement: [
               "Battery / cell",
-              "Fixed resistor (e.g. 10 ╬⌐)",
-              "Ammeter (0ΓÇô1 A)",
-              "Voltmeter (0ΓÇô3 V)",
+              "Fixed resistor (e.g. 10 Ω)",
+              "Ammeter (0–1 A)",
+              "Voltmeter (0–3 V)",
               "Rheostat",
               "Key and connecting wires",
             ],
             theory: [
               "Ohm's law: V = IR, where R is constant for a conductor at constant temperature.",
-              "The VΓÇôI graph is a straight line through the origin; its slope = R.",
+              "The V–I graph is a straight line through the origin; its slope = R.",
             ],
             procedure: [
               "Set up a series circuit: battery, key, rheostat, ammeter and resistor in series; voltmeter in parallel with the resistor.",
               "Close the key and adjust the rheostat to get a reading on the ammeter.",
-              "Record the voltage (V) and current (I) at 5ΓÇô6 settings.",
+              "Record the voltage (V) and current (I) at 5–6 settings.",
               "Plot V on the y-axis and I on the x-axis.",
               "Find the slope of the straight line.",
             ],
             observation: [
-              "A table of V and I at 5ΓÇô6 settings is recorded.",
-              "The VΓÇôI graph is a straight line through the origin.",
+              "A table of V and I at 5–6 settings is recorded.",
+              "The V–I graph is a straight line through the origin.",
             ],
             calculation: [
-              "Example: slope = ╬öV / ╬öI = (2.4 V ΓêÆ 0.4 V) / (0.24 A ΓêÆ 0.04 A) = 2.0 / 0.20 = 10 ╬⌐.",
-              "R = 10 ╬⌐ (matches the labelled resistance).",
+              "Example: slope = ΔV / ΔI = (2.4 V − 0.4 V) / (0.24 A − 0.04 A) = 2.0 / 0.20 = 10 Ω.",
+              "R = 10 Ω (matches the labelled resistance).",
             ],
             result:
-              "Ohm's law is verified: the VΓÇôI graph is linear and the slope equals the resistance.",
+              "Ohm's law is verified: the V–I graph is linear and the slope equals the resistance.",
             precautions: [
               "Start from zero current and build up gradually to avoid initial errors.",
-              "If the line curves at high currents, the resistor is heating ΓÇö stop before the resistance changes.",
+              "If the line curves at high currents, the resistor is heating — stop before the resistance changes.",
               "Keep the temperature of the resistor constant (do not touch it with hands).",
             ],
             
@@ -1115,7 +1115,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Connecting wires and key",
             ],
             theory: [
-              "Kirchhoff's first law (junction law): ╬úI_in = ╬úI_out. This is a statement of conservation of charge.",
+              "Kirchhoff's first law (junction law): ΣI_in = ΣI_out. This is a statement of conservation of charge.",
               "In a parallel circuit, the total current from the cell splits into the branch currents and recombines at the other junction.",
             ],
             procedure: [
@@ -1126,8 +1126,8 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             ],
             observation: [
               "The total current (I_total) is read from the main ammeter.",
-              "The two branch currents (IΓéü and IΓéé) are read from the branch ammeters.",
-              "I_total Γëê IΓéü + IΓéé (within 1ΓÇô2 % experimental error).",
+              "The two branch currents (I₁ and I₂) are read from the branch ammeters.",
+              "I_total ≈ I₁ + I₂ (within 1–2 % experimental error).",
             ],
             result:
               "Kirchhoff's first law is verified: the sum of currents entering the junction equals the sum leaving it.",
@@ -1140,7 +1140,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
           },
         ],
       },
-      // ΓöÇΓöÇ Grade 12 ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+      // ── Grade 12 ─────────────────────────────────────────────────────────
       {
         id: "phy12-mechanics",
         title: "Mechanics (Grade 12)",
@@ -1156,9 +1156,9 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Graph paper",
             ],
             theory: [
-              "For a liquid capillary tube of radius r, the height of rise h is given by: h = 2T cos ╬╕ / (╧ügr).",
-              "Rearranging: h = (2T / (╧üg)) ┬╖ (1/r) = (2T / (╧üg)) ┬╖ (1/d) ├ù 2 (since r = d/2).",
-              "Plotting h against 1/d gives a straight line through the origin with slope = 2T/(╧üg), so T = (╧üg/2) ├ù slope.",
+              "For a liquid capillary tube of radius r, the height of rise h is given by: h = 2T cos θ / (ρgr).",
+              "Rearranging: h = (2T / (ρg)) · (1/r) = (2T / (ρg)) · (1/d) × 2 (since r = d/2).",
+              "Plotting h against 1/d gives a straight line through the origin with slope = 2T/(ρg), so T = (ρg/2) × slope.",
             ],
             procedure: [
               "Dip five capillary tubes of different diameters into water simultaneously.",
@@ -1171,12 +1171,12 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "The h vs 1/d graph is a straight line through the origin.",
             ],
             calculation: [
-              "Example: slope = 0.0012 m ┬╖ m; T = (1000 kg/m┬│ ├ù 9.8 m/s┬▓ / 2) ├ù 0.0012 m┬▓ = 0.0588 N/m Γëê 0.059 N/m (Γëê 59 dyn/cm).",
+              "Example: slope = 0.0012 m · m; T = (1000 kg/m³ × 9.8 m/s² / 2) × 0.0012 m² = 0.0588 N/m ≈ 0.059 N/m (≈ 59 dyn/cm).",
             ],
             result:
               "The surface tension of water is measured as approximately 0.059 N/m at room temperature.",
             precautions: [
-              "Ensure the capillary tubes are clean ΓÇö grease or dirt reduces the contact angle.",
+              "Ensure the capillary tubes are clean — grease or dirt reduces the contact angle.",
               "Use a travelling microscope to read the meniscus height accurately.",
               "Keep the water temperature constant throughout the experiment.",
             ],
@@ -1184,7 +1184,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
           },
           {
             title: "Determination of the Coefficient of Viscosity of a Liquid by Stoke's Method",
-            aim: "To find the coefficient of viscosity ╬╖ of a liquid from the terminal velocity of falling balls.",
+            aim: "To find the coefficient of viscosity η of a liquid from the terminal velocity of falling balls.",
             requirement: [
               "Six metal balls of different diameters",
               "Glass cylinder with the test liquid",
@@ -1193,34 +1193,34 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Thermometer",
             ],
             theory: [
-              "Stoke's law: drag force F = 6╧Ç╬╖rv where r is the radius and v is the terminal velocity.",
-              "At terminal velocity, drag = net weight: 6╧Ç╬╖rv = (4/3)╧Çr┬│g(╧ü_ball ΓêÆ ╧ü_liquid).",
-              "Solving for v: v = (2r┬▓g(╧ü_ball ΓêÆ ╧ü_liquid)) / (9╬╖).",
-              "Time to fall distance L: t = L/v = 9╬╖L / (2r┬▓g(╧ü_ball ΓêÆ ╧ü_liquid)).",
-              "Plotting t vs d (diameter) gives a straight line through the origin; slope = 9╬╖L / (2 ├ù (4/9)d┬▓ ├ù g(╧ü_ballΓêÆ╧ü_liquid)).",
+              "Stoke's law: drag force F = 6πηrv where r is the radius and v is the terminal velocity.",
+              "At terminal velocity, drag = net weight: 6πηrv = (4/3)πr³g(ρ_ball − ρ_liquid).",
+              "Solving for v: v = (2r²g(ρ_ball − ρ_liquid)) / (9η).",
+              "Time to fall distance L: t = L/v = 9ηL / (2r²g(ρ_ball − ρ_liquid)).",
+              "Plotting t vs d (diameter) gives a straight line through the origin; slope = 9ηL / (2 × (4/9)d² × g(ρ_ball−ρ_liquid)).",
             ],
             procedure: [
               "Measure the diameter of each of the six balls with a vernier calliper.",
               "Release each ball in the cylinder and time its fall over a known distance L.",
               "Record the temperature of the liquid.",
               "Plot time t against diameter d.",
-              "Use the slope to compute ╬╖.",
+              "Use the slope to compute η.",
             ],
             observation: [
-              "A table of diameter d, time t, and the product d ├ù t is recorded.",
+              "A table of diameter d, time t, and the product d × t is recorded.",
               "The t vs d graph is a straight line through the origin.",
             ],
             calculation: [
-              "Example: L = 0.5 m, slope (t/d┬▓) = 0.4 s/m┬▓.",
-              "╬╖ = slope ├ù 2g(╧ü_ball ΓêÆ ╧ü_liquid) / 9L (use the correct form from the derivation).",
-              "╬╖ Γëê 1.14 ├ù 10Γü╗┬│ N┬╖s/m┬▓ (for glycerine at 20 ┬░C).",
+              "Example: L = 0.5 m, slope (t/d²) = 0.4 s/m².",
+              "η = slope × 2g(ρ_ball − ρ_liquid) / 9L (use the correct form from the derivation).",
+              "η ≈ 1.14 × 10⁻³ N·s/m² (for glycerine at 20 °C).",
             ],
             result:
-              "The coefficient of viscosity of the liquid is calculated from the slope of the t vs d┬▓ graph.",
+              "The coefficient of viscosity of the liquid is calculated from the slope of the t vs d² graph.",
             precautions: [
               "Use clean, smooth balls to reduce surface roughness effects.",
               "Ensure the balls are released gently to avoid initial turbulence.",
-              "Keep the liquid at a constant temperature ΓÇö viscosity is temperature-dependent.",
+              "Keep the liquid at a constant temperature — viscosity is temperature-dependent.",
             ],
             
           },
@@ -1232,36 +1232,36 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
         grade: "class-12",
         experiments: [
           {
-            title: "Determination of the Wavelength of HeΓÇôNe Laser Light Using a Plane Diffraction Grating",
-            aim: "To find the wavelength of a HeΓÇôNe laser from a plane diffraction grating.",
+            title: "Determination of the Wavelength of He–Ne Laser Light Using a Plane Diffraction Grating",
+            aim: "To find the wavelength of a He–Ne laser from a plane diffraction grating.",
             requirement: [
-              "HeΓÇôNe laser",
+              "He–Ne laser",
               "Plane diffraction grating",
               "Screen",
               "Metre scale",
             ],
             theory: [
-              "For a plane diffraction grating, the condition for the m-th order maximum is: d sin ╬╕ = m╬╗, where d is the grating spacing and ╬╗ is the wavelength.",
-              "For the first order (m = 1): sin ╬╕ = ╬╗ / d, so ╬╗ = d sin ╬╕.",
+              "For a plane diffraction grating, the condition for the m-th order maximum is: d sin θ = mλ, where d is the grating spacing and λ is the wavelength.",
+              "For the first order (m = 1): sin θ = λ / d, so λ = d sin θ.",
             ],
             procedure: [
               "Set up the laser and the grating in front of a screen at a known distance D.",
               "Observe the central bright fringe and the first-order fringes on either side.",
               "Measure the distance between the two first-order fringes (2y).",
-              "Calculate sin ╬╕ Γëê y / D (for small angles).",
-              "Use ╬╗ = d sin ╬╕ to compute the wavelength.",
+              "Calculate sin θ ≈ y / D (for small angles).",
+              "Use λ = d sin θ to compute the wavelength.",
             ],
             observation: [
               "The central bright fringe is the brightest; first-order fringes are visible on either side.",
               "The distance 2y between the two first-order fringes is measured.",
             ],
             calculation: [
-              "Example: D = 2.0 m, y = 0.05 m (first-order fringe at 5 cm from centre), grating spacing d = 1/600 mm = 1.67 ├ù 10Γü╗Γü╢ m.",
-              "sin ╬╕ Γëê 0.05 / 2.0 = 0.025.",
-              "╬╗ = 1.67 ├ù 10Γü╗Γü╢ ├ù 0.025 Γëê 4.2 ├ù 10Γü╗Γü╕ m (Γëê 420 nm ΓÇö use the correct grating spacing for HeΓÇôNe: d Γëê 1/6000 mm gives ╬╗ Γëê 632.8 nm).",
+              "Example: D = 2.0 m, y = 0.05 m (first-order fringe at 5 cm from centre), grating spacing d = 1/600 mm = 1.67 × 10⁻⁶ m.",
+              "sin θ ≈ 0.05 / 2.0 = 0.025.",
+              "λ = 1.67 × 10⁻⁶ × 0.025 ≈ 4.2 × 10⁻⁸ m (≈ 420 nm — use the correct grating spacing for He–Ne: d ≈ 1/6000 mm gives λ ≈ 632.8 nm).",
             ],
             result:
-              "The wavelength of the HeΓÇôNe laser is measured to be approximately 632.8 nm (red light).",
+              "The wavelength of the He–Ne laser is measured to be approximately 632.8 nm (red light).",
             precautions: [
               "Do not look directly into the laser beam.",
               "Keep the grating perpendicular to the laser beam.",
@@ -1279,30 +1279,30 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Metre scale",
             ],
             theory: [
-              "In a closed tube, resonance occurs when the air column length = ╬╗/4 (first resonance) or 3╬╗/4 (second resonance).",
-              "The difference lΓéé ΓêÆ lΓéü = ╬╗/2, so ╬╗ = 2(lΓéé ΓêÆ lΓéü) and v = 2n(lΓéé ΓêÆ lΓéü).",
+              "In a closed tube, resonance occurs when the air column length = λ/4 (first resonance) or 3λ/4 (second resonance).",
+              "The difference l₂ − l₁ = λ/2, so λ = 2(l₂ − l₁) and v = 2n(l₂ − l₁).",
             ],
             procedure: [
               "Strike the tuning fork and bring it near the open end of the tube.",
-              "Adjust the water level until the first resonance (maximum sound) is heard. Record lΓéü.",
-              "Continue lowering the water until the second resonance is heard. Record lΓéé.",
-              "Correct for end correction: v = 2n(lΓéé ΓêÆ lΓéü).",
+              "Adjust the water level until the first resonance (maximum sound) is heard. Record l₁.",
+              "Continue lowering the water until the second resonance is heard. Record l₂.",
+              "Correct for end correction: v = 2n(l₂ − l₁).",
               "Record the temperature to relate the speed to NTP.",
             ],
             observation: [
               "Two resonances are heard as the water level is lowered.",
-              "The lengths lΓéü and lΓéé are measured.",
+              "The lengths l₁ and l₂ are measured.",
             ],
             calculation: [
-              "Example: n = 512 Hz, lΓéü = 0.15 m, lΓéé = 0.45 m.",
-              "v = 2 ├ù 512 ├ù (0.45 ΓêÆ 0.15) = 2 ├ù 512 ├ù 0.30 = 307.2 m/s.",
-              "Corrected to NTP (0 ┬░C): v_NTP = 307.2 ├ù 273/(273 + T_room) Γëê 332 m/s.",
+              "Example: n = 512 Hz, l₁ = 0.15 m, l₂ = 0.45 m.",
+              "v = 2 × 512 × (0.45 − 0.15) = 2 × 512 × 0.30 = 307.2 m/s.",
+              "Corrected to NTP (0 °C): v_NTP = 307.2 × 273/(273 + T_room) ≈ 332 m/s.",
             ],
             result:
               "The velocity of sound at room temperature is found; corrected to NTP it is approximately 332 m/s.",
             precautions: [
               "Use a clean, dry tuning fork to avoid frequency changes.",
-              "Measure the resonances carefully ΓÇö the first resonance is the faintest.",
+              "Measure the resonances carefully — the first resonance is the faintest.",
               "Keep the room temperature constant during the experiment.",
             ],
             
@@ -1317,7 +1317,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Graph paper",
             ],
             theory: [
-              "For a stretched wire, the resonating length L is inversely proportional to the fork frequency n for a particular harmonic: L Γê¥ 1/n.",
+              "For a stretched wire, the resonating length L is inversely proportional to the fork frequency n for a particular harmonic: L ∝ 1/n.",
               "Plotting L against 1/n gives a straight line; the mains frequency can be read where L = 0 on the extrapolated line.",
             ],
             procedure: [
@@ -1332,7 +1332,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "The L vs 1/n graph is a straight line.",
             ],
             calculation: [
-              "The mains frequency is the value of n when L = 0 on the extrapolated line (Γëê 50 Hz for Nepal / India).",
+              "The mains frequency is the value of n when L = 0 on the extrapolated line (≈ 50 Hz for Nepal / India).",
             ],
             result:
               "The frequency of the mains is read from the graph and found to be approximately 50 Hz.",
@@ -1350,7 +1350,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
         grade: "class-12",
         experiments: [
           {
-            title: "Use of a Potentiometer ΓÇö Comparison of E.M.F.s of Two Cells",
+            title: "Use of a Potentiometer — Comparison of E.M.F.s of Two Cells",
             aim: "To compare the emfs of two cells without drawing current from them.",
             requirement: [
               "Potentiometer (uniform wire)",
@@ -1361,12 +1361,12 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Resistance box and key",
             ],
             theory: [
-              "At the balance point of a potentiometer, no current flows through the galvanometer, so the emf of the cell is equal to the potential drop along the wire: E Γê¥ l (where l is the balance length).",
+              "At the balance point of a potentiometer, no current flows through the galvanometer, so the emf of the cell is equal to the potential drop along the wire: E ∝ l (where l is the balance length).",
               "Therefore E_A / E_B = l_A / l_B, where l_A and l_B are the balance lengths for cells A and B respectively.",
             ],
             procedure: [
               "Set up the potentiometer with the standard cell.",
-              "Find the balance point for the standard cell (lΓéÇ).",
+              "Find the balance point for the standard cell (l₀).",
               "Find the balance point for cell A (l_A) and cell B (l_B).",
               "The ratio of emfs is E_A / E_B = l_A / l_B.",
             ],
@@ -1375,8 +1375,8 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "The ratio l_A / l_B is calculated.",
             ],
             calculation: [
-              "Example: l_A = 80 cm, l_B = 60 cm ΓåÆ E_A / E_B = 80/60 = 4/3.",
-              "If E_A = 1.5 V, then E_B = 1.5 ├ù 3/4 = 1.125 V.",
+              "Example: l_A = 80 cm, l_B = 60 cm → E_A / E_B = 80/60 = 4/3.",
+              "If E_A = 1.5 V, then E_B = 1.5 × 3/4 = 1.125 V.",
             ],
             result:
               "The ratio of the emfs of the two cells is found without internal resistance affecting the result.",
@@ -1388,7 +1388,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             
           },
           {
-            title: "Use of a Potentiometer ΓÇö Determination of the Internal Resistance of a Cell",
+            title: "Use of a Potentiometer — Determination of the Internal Resistance of a Cell",
             aim: "To find the internal resistance of a cell using a potentiometer.",
             requirement: [
               "Potentiometer",
@@ -1397,27 +1397,27 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Galvanometer, jockey, key",
             ],
             theory: [
-              "Open-circuit emf E = k ┬╖ lΓéü (k = potential gradient).",
-              "Terminal voltage with resistance R in parallel: V = k ┬╖ lΓéé.",
-              "Internal resistance: r = (E ΓêÆ V) / I, and since I = V/R, then r = R(lΓéü ΓêÆ lΓéé) / lΓéé.",
+              "Open-circuit emf E = k · l₁ (k = potential gradient).",
+              "Terminal voltage with resistance R in parallel: V = k · l₂.",
+              "Internal resistance: r = (E − V) / I, and since I = V/R, then r = R(l₁ − l₂) / l₂.",
             ],
             procedure: [
-              "Find the balance length lΓéü with no resistance box connected (open circuit).",
-              "Connect the resistance box in parallel with the cell and find the new balance length lΓéé.",
+              "Find the balance length l₁ with no resistance box connected (open circuit).",
+              "Connect the resistance box in parallel with the cell and find the new balance length l₂.",
               "Read the resistance R from the resistance box.",
-              "Calculate r = R(lΓéü ΓêÆ lΓéé) / lΓéé.",
+              "Calculate r = R(l₁ − l₂) / l₂.",
             ],
             observation: [
-              "A table of balance lengths lΓéü, lΓéé and the resistance R is recorded.",
+              "A table of balance lengths l₁, l₂ and the resistance R is recorded.",
             ],
             calculation: [
-              "Example: lΓéü = 90 cm, lΓéé = 60 cm, R = 5 ╬⌐.",
-              "r = 5 ├ù (90 ΓêÆ 60) / 60 = 5 ├ù 30/60 = 2.5 ╬⌐.",
+              "Example: l₁ = 90 cm, l₂ = 60 cm, R = 5 Ω.",
+              "r = 5 × (90 − 60) / 60 = 5 × 30/60 = 2.5 Ω.",
             ],
             result:
               "The internal resistance of the cell is calculated from the ratio of balance lengths.",
             precautions: [
-              "Keep the resistance box at zero when finding lΓéü (open circuit).",
+              "Keep the resistance box at zero when finding l₁ (open circuit).",
               "Use a high resistance value to avoid drawing too much current from the cell.",
             ],
             
@@ -1428,21 +1428,21 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             requirement: [
               "Thermistor (NTC)",
               "Water bath with spirit lamp",
-              "Thermometer (0ΓÇô100 ┬░C)",
+              "Thermometer (0–100 °C)",
               "Multimeter / Ohmmeter",
             ],
             theory: [
               "An NTC (Negative Temperature Coefficient) thermistor is a semiconductor whose resistance falls as temperature rises.",
-              "The RΓÇôT curve is a steep downward curve: as T increases, R decreases exponentially.",
+              "The R–T curve is a steep downward curve: as T increases, R decreases exponentially.",
             ],
             procedure: [
               "Place the thermistor in a water bath and measure its resistance at each temperature.",
-              "Raise the temperature step by step (e.g. every 10 ┬░C), recording resistance at each step.",
+              "Raise the temperature step by step (e.g. every 10 °C), recording resistance at each step.",
               "Plot resistance against temperature.",
             ],
             observation: [
               "A table of temperature and corresponding resistance is recorded.",
-              "The RΓÇôT curve shows a falling (steep downward) curve.",
+              "The R–T curve shows a falling (steep downward) curve.",
             ],
             result:
               "The NTC thermistor's resistance falls with increasing temperature, confirming its temperature-sensing property.",
@@ -1462,24 +1462,24 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Metre scale",
             ],
             theory: [
-              "The field of a bar magnet in the tangent position at distance d from its centre: B = (╬╝ΓéÇ/4╧Ç) ├ù 2Md/d┬│ where M is the magnetic moment.",
-              "The magnetometer gives B = HΓéÇ tan ╬╕, where HΓéÇ is the horizontal component of Earth's magnetic field.",
-              "Equating: M = (HΓéÇ/2) ├ù (4╧Ç/╬╝ΓéÇ) ├ù d┬│ tan ╬╕. Pole strength m = M / (2l) where l is the half-length of the magnet.",
+              "The field of a bar magnet in the tangent position at distance d from its centre: B = (μ₀/4π) × 2Md/d³ where M is the magnetic moment.",
+              "The magnetometer gives B = H₀ tan θ, where H₀ is the horizontal component of Earth's magnetic field.",
+              "Equating: M = (H₀/2) × (4π/μ₀) × d³ tan θ. Pole strength m = M / (2l) where l is the half-length of the magnet.",
             ],
             procedure: [
               "Place the magnet at a known distance from the magnetometer in the tangent position (magnet axis perpendicular to the magnetic meridian).",
-              "Record the deflection angle ╬╕ at two symmetric positions (to cancel out any zero error).",
+              "Record the deflection angle θ at two symmetric positions (to cancel out any zero error).",
               "Average the two readings.",
               "Use the formula to find M (magnetic moment) and m (pole strength).",
             ],
             observation: [
               "Deflection angles are recorded at two symmetric positions.",
-              "The average deflection angle ╬╕ is calculated.",
+              "The average deflection angle θ is calculated.",
             ],
             calculation: [
-              "Example: HΓéÇ = 0.3 ├ù 10Γü╗Γü┤ T, d = 0.1 m, ╬╕ = 45┬░ (tan ╬╕ = 1).",
-              "M = (0.3 ├ù 10Γü╗Γü┤ / 2) ├ù (4╧Ç / 4╧Ç ├ù 10Γü╗Γü╖) ├ù (0.1)┬│ ├ù 1 Γëê 7.5 ├ù 10Γü╗Γü╡ A┬╖m┬▓.",
-              "If half-length l = 0.03 m: m = M/(2├ù0.03) = 7.5 ├ù 10Γü╗Γü╡ / 0.06 Γëê 1.25 ├ù 10Γü╗┬│ A.",
+              "Example: H₀ = 0.3 × 10⁻⁴ T, d = 0.1 m, θ = 45° (tan θ = 1).",
+              "M = (0.3 × 10⁻⁴ / 2) × (4π / 4π × 10⁻⁷) × (0.1)³ × 1 ≈ 7.5 × 10⁻⁵ A·m².",
+              "If half-length l = 0.03 m: m = M/(2×0.03) = 7.5 × 10⁻⁵ / 0.06 ≈ 1.25 × 10⁻³ A.",
             ],
             result:
               "The pole strength and magnetic moment of the bar magnet are calculated from the deflection angle.",
@@ -1491,11 +1491,11 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             
           },
           {
-            title: "Study of IΓÇôV Characteristics of a Semiconductor Diode (Forward and Reverse Bias)",
-            aim: "To plot the IΓÇôV curve of a pΓÇôn junction diode in forward and reverse bias.",
+            title: "Study of I–V Characteristics of a Semiconductor Diode (Forward and Reverse Bias)",
+            aim: "To plot the I–V curve of a p–n junction diode in forward and reverse bias.",
             requirement: [
-              "pΓÇôn junction diode",
-              "Variable DC supply (0ΓÇô10 V)",
+              "p–n junction diode",
+              "Variable DC supply (0–10 V)",
               "Microammeter (for reverse current)",
               "Multimeter / voltmeter",
               "Graph paper",
@@ -1508,14 +1508,14 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Connect the diode in forward bias (anode to positive terminal).",
               "Increase the supply voltage in small steps (0.1 V increments) and record the current at each step.",
               "Reverse the connections and repeat for reverse bias.",
-              "Plot the IΓÇôV curve (current on y-axis, voltage on x-axis).",
+              "Plot the I–V curve (current on y-axis, voltage on x-axis).",
             ],
             observation: [
               "In forward bias: below ~0.7 V the current is negligible; above it, the current rises sharply.",
-              "In reverse bias: the current is near zero (┬╡A range) until the breakdown voltage is reached.",
+              "In reverse bias: the current is near zero (µA range) until the breakdown voltage is reached.",
             ],
             result:
-              "The IΓÇôV characteristic shows a forward knee at ~0.7 V and near-zero reverse current, confirming the diode's rectifying behaviour.",
+              "The I–V characteristic shows a forward knee at ~0.7 V and near-zero reverse current, confirming the diode's rectifying behaviour.",
             precautions: [
               "Do not exceed the breakdown voltage in reverse bias to avoid damaging the diode.",
               "Use a microammeter for the reverse current readings.",
@@ -1528,18 +1528,18 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
     ],
   },
 
-  // ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+  // ═══════════════════════════════════════════════════════════════════════
   //  CHEMISTRY
-  // ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+  // ═══════════════════════════════════════════════════════════════════════
   {
     slug: "chemistry",
     name: "Chemistry Practical",
     description:
-      "NEB Class 11 & 12 Chemistry practical syllabus (Code 301 & 202) ΓÇö laboratory techniques, reactions, gas preparation, quantitative analysis, titration and organic tests, written in the standard NEB practical-record format.",
-    emoji: "≡ƒº¬",
+      "NEB Class 11 & 12 Chemistry practical syllabus (Code 301 & 202) — laboratory techniques, reactions, gas preparation, quantitative analysis, titration and organic tests, written in the standard NEB practical-record format.",
+    emoji: "🧪",
     colorClass: "from-amber-500 to-orange-500",
     units: [
-      // ΓöÇΓöÇ Grade 11 ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+      // ── Grade 11 ─────────────────────────────────────────────────────────
       {
         id: "chem11-techniques",
         title: "Laboratory Techniques (Grade 11)",
@@ -1563,7 +1563,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "The three separations exploit sublimation, insolubility and solubility respectively.",
             ],
             procedure: [
-              "Sublimation: Heat the mixture gently ΓÇö camphor sublimes and condenses on a cold surface above the dish.",
+              "Sublimation: Heat the mixture gently — camphor sublimes and condenses on a cold surface above the dish.",
               "Filtration: Add water to the remaining solid to dissolve NaCl, then filter out the sand.",
               "Evaporation: Evaporate the filtrate to recover NaCl crystals.",
             ],
@@ -1575,43 +1575,43 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             result:
               "All three components are recovered in pure and dry state.",
             precautions: [
-              "Do not heat the mixture too strongly ΓÇö camphor may decompose at very high temperatures.",
+              "Do not heat the mixture too strongly — camphor may decompose at very high temperatures.",
               "Use a clean evaporating dish for NaCl recovery.",
               "Wear safety goggles throughout.",
             ],
             
           },
           {
-            title: "To Separate a Mixture of Two Soluble Solids by Fractional Crystallization (KNOΓéâ + NaCl)",
-            aim: "To separate KNOΓéâ and NaCl by taking advantage of their different solubility curves.",
+            title: "To Separate a Mixture of Two Soluble Solids by Fractional Crystallization (KNO₃ + NaCl)",
+            aim: "To separate KNO₃ and NaCl by taking advantage of their different solubility curves.",
             requirement: [
-              "KNOΓéâ + NaCl mixture",
+              "KNO₃ + NaCl mixture",
               "Distilled water",
               "Evaporating dish, beaker",
               "Filter paper and funnel",
               "Hot plate / spirit lamp",
             ],
             theory: [
-              "KNOΓéâ has a very steep solubility curve: it is highly soluble when hot but much less so when cold.",
+              "KNO₃ has a very steep solubility curve: it is highly soluble when hot but much less so when cold.",
               "NaCl has a nearly constant solubility with temperature.",
-              "By controlled crystallization from a hot saturated solution, KNOΓéâ precipitates first on cooling, while NaCl stays in solution.",
+              "By controlled crystallization from a hot saturated solution, KNO₃ precipitates first on cooling, while NaCl stays in solution.",
             ],
             procedure: [
               "Dissolve the mixture in a minimum amount of hot water.",
               "Filter hot to remove insoluble impurities.",
-              "Allow the hot filtrate to cool slowly ΓÇö KNOΓéâ crystallizes first.",
-              "Filter to collect the KNOΓéâ crystals.",
+              "Allow the hot filtrate to cool slowly — KNO₃ crystallizes first.",
+              "Filter to collect the KNO₃ crystals.",
               "Evaporate the remaining mother liquor to recover NaCl.",
             ],
             observation: [
-              "KNOΓéâ crystals (colourless, large) form on cooling.",
+              "KNO₃ crystals (colourless, large) form on cooling.",
               "NaCl crystals (small, white) form in the concentrated mother liquor.",
             ],
             result:
-              "KNOΓéâ and NaCl are separately recovered as pure crystals.",
+              "KNO₃ and NaCl are separately recovered as pure crystals.",
             precautions: [
-              "Cool slowly to get larger, purer KNOΓéâ crystals.",
-              "Do not evaporate the mother liquor to dryness ΓÇö stop when NaCl crystals begin to form and filter.",
+              "Cool slowly to get larger, purer KNO₃ crystals.",
+              "Do not evaporate the mother liquor to dryness — stop when NaCl crystals begin to form and filter.",
             ],
             
           },
@@ -1619,7 +1619,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             title: "To Determine the Number of Water of Crystallization in a Hydrated Salt",
             aim: "To find how many moles of water are present in a known mass of a hydrated salt.",
             requirement: [
-              "Hydrated salt (e.g. CuSOΓéä┬╖5HΓééO)",
+              "Hydrated salt (e.g. CuSO₄·5H₂O)",
               "Drying oven (or spirit lamp)",
               "Analytical balance",
               "Desiccator",
@@ -1627,8 +1627,8 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             ],
             theory: [
               "A hydrated salt contains water molecules in its crystal lattice (water of crystallization).",
-              "On strong heating, the water is driven off: MΓéôHΓééO ΓåÆ M + xHΓééO.",
-              "Moles of water lost = mass lost / M(HΓééO) = mass lost / 18.",
+              "On strong heating, the water is driven off: MₓH₂O → M + xH₂O.",
+              "Moles of water lost = mass lost / M(H₂O) = mass lost / 18.",
               "Moles of anhydrous salt = mass of anhydrous salt / M(anhydrous salt).",
               "The ratio of moles of water to moles of salt gives x.",
             ],
@@ -1644,11 +1644,11 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "The mass reaches a constant value after two or three heatings.",
             ],
             calculation: [
-              "Example: CuSOΓéä┬╖xHΓééO; mass of hydrated salt = 5.00 g; mass of anhydrous CuSOΓéä = 3.20 g.",
-              "Mass of water = 5.00 ΓêÆ 3.20 = 1.80 g.",
+              "Example: CuSO₄·xH₂O; mass of hydrated salt = 5.00 g; mass of anhydrous CuSO₄ = 3.20 g.",
+              "Mass of water = 5.00 − 3.20 = 1.80 g.",
               "Moles of water = 1.80 / 18 = 0.10 mol.",
-              "Moles of CuSOΓéä = 3.20 / 159.6 = 0.020 mol.",
-              "x = 0.10 / 0.020 = 5 ΓåÆ formula is CuSOΓéä┬╖5HΓééO.",
+              "Moles of CuSO₄ = 3.20 / 159.6 = 0.020 mol.",
+              "x = 0.10 / 0.020 = 5 → formula is CuSO₄·5H₂O.",
             ],
             result:
               "The number of water molecules of crystallization per formula unit is found.",
@@ -1661,24 +1661,24 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
           },
           {
             title: "To Determine the Volume of 1 Mole of Hydrogen Gas at NTP",
-            aim: "To show that 1 mole of any gas occupies 22.4 L at NTP (0 ┬░C, 1 atm).",
+            aim: "To show that 1 mole of any gas occupies 22.4 L at NTP (0 °C, 1 atm).",
             requirement: [
               "Zinc granules",
-              "Dilute HΓééSOΓéä / HCl",
+              "Dilute H₂SO₄ / HCl",
               "Gas collection setup (eudiometer or gas jar)",
               "Measuring cylinder / gas jar",
               "Distilled water",
               "Thermometer and barometer",
             ],
             theory: [
-              "Zn + HΓééSOΓéä ΓåÆ ZnSOΓéä + HΓééΓåæ.",
-              "The gas collected is hydrogen. The moles of HΓéé = moles of Zn reacted.",
-              "The gas is collected over water, so the pressure of dry gas = P_atm ΓêÆ P_HΓééO (water vapour pressure at the temperature).",
-              "Correcting to NTP: V_NTP = V_measured ├ù (273 / T) ├ù (P_dry / 760).",
+              "Zn + H₂SO₄ → ZnSO₄ + H₂↑.",
+              "The gas collected is hydrogen. The moles of H₂ = moles of Zn reacted.",
+              "The gas is collected over water, so the pressure of dry gas = P_atm − P_H₂O (water vapour pressure at the temperature).",
+              "Correcting to NTP: V_NTP = V_measured × (273 / T) × (P_dry / 760).",
               "Molar volume at NTP = V_NTP / moles of Zn.",
             ],
             procedure: [
-              "React a known mass of zinc with dilute HΓééSOΓéä to generate HΓéé.",
+              "React a known mass of zinc with dilute H₂SO₄ to generate H₂.",
               "Collect the gas by downward displacement of water in a gas jar.",
               "Measure the volume of gas collected.",
               "Record the temperature and atmospheric pressure.",
@@ -1689,16 +1689,16 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "The temperature and pressure at collection are recorded.",
             ],
             calculation: [
-              "Example: mass of Zn = 0.65 g ΓåÆ moles of Zn = 0.65 / 65 = 0.01 mol.",
-              "Volume of HΓéé collected = 240 mL at 25 ┬░C, 750 mm Hg; water vapour pressure at 25 ┬░C = 24 mm Hg.",
-              "P_dry = 750 ΓêÆ 24 = 726 mm Hg.",
-              "V_NTP = 240 ├ù (273/298) ├ù (726/760) Γëê 224 mL.",
+              "Example: mass of Zn = 0.65 g → moles of Zn = 0.65 / 65 = 0.01 mol.",
+              "Volume of H₂ collected = 240 mL at 25 °C, 750 mm Hg; water vapour pressure at 25 °C = 24 mm Hg.",
+              "P_dry = 750 − 24 = 726 mm Hg.",
+              "V_NTP = 240 × (273/298) × (726/760) ≈ 224 mL.",
               "Molar volume = 224 mL / 0.01 mol = 22.4 L/mol.",
             ],
             result:
               "The measured molar volume at NTP is close to 22.4 L/mol, confirming the standard value.",
             precautions: [
-              "Collect the gas by downward displacement of water (HΓéé is lighter than air).",
+              "Collect the gas by downward displacement of water (H₂ is lighter than air).",
               "Record the temperature and pressure immediately after collection.",
               "Use excess zinc to ensure all the acid is consumed.",
             ],
@@ -1712,31 +1712,31 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
         grade: "class-11",
         experiments: [
           {
-            title: "To Perform a Precipitation Reaction of BaClΓéé and HΓééSOΓéä",
+            title: "To Perform a Precipitation Reaction of BaCl₂ and H₂SO₄",
             aim: "To observe the formation of a white precipitate when barium chloride reacts with sulphuric acid.",
             requirement: [
-              "BaClΓéé solution",
-              "HΓééSOΓéä solution",
+              "BaCl₂ solution",
+              "H₂SO₄ solution",
               "Test tubes and droppers",
             ],
             theory: [
-              "Molecular equation: BaClΓéé(aq) + HΓééSOΓéä(aq) ΓåÆ BaSOΓéä(s)Γåô + 2HCl(aq).",
-              "Net ionic equation: Ba┬▓Γü║(aq) + SOΓéä┬▓Γü╗(aq) ΓåÆ BaSOΓéä(s).",
-              "BaSOΓéä is highly insoluble (Ksp Γëê 1.1 ├ù 10Γü╗┬╣Γü░), so it precipitates as a white solid.",
+              "Molecular equation: BaCl₂(aq) + H₂SO₄(aq) → BaSO₄(s)↓ + 2HCl(aq).",
+              "Net ionic equation: Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s).",
+              "BaSO₄ is highly insoluble (Ksp ≈ 1.1 × 10⁻¹⁰), so it precipitates as a white solid.",
             ],
             procedure: [
-              "Add a few drops of BaClΓéé solution to a test tube containing HΓééSOΓéä solution.",
+              "Add a few drops of BaCl₂ solution to a test tube containing H₂SO₄ solution.",
               "Observe the formation of a white precipitate.",
               "Write the molecular and ionic equations.",
             ],
             observation: [
-              "A white curdy precipitate forms immediately on adding BaClΓéé to HΓééSOΓéä.",
+              "A white curdy precipitate forms immediately on adding BaCl₂ to H₂SO₄.",
             ],
             result:
-              "BaSOΓéä is precipitated, confirming the presence of sulphate ions.",
+              "BaSO₄ is precipitated, confirming the presence of sulphate ions.",
             precautions: [
-              "Use dilute HΓééSOΓéä to control the rate of precipitation.",
-              "Do not use hot solutions ΓÇö BaSOΓéä may dissolve slightly at high temperature.",
+              "Use dilute H₂SO₄ to control the rate of precipitation.",
+              "Do not use hot solutions — BaSO₄ may dissolve slightly at high temperature.",
             ],
             
           },
@@ -1750,7 +1750,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Evaporating dish and glass rod",
             ],
             theory: [
-              "NaOH + HCl ΓåÆ NaCl + HΓééO. This is a neutralization reaction between a strong base and a strong acid.",
+              "NaOH + HCl → NaCl + H₂O. This is a neutralization reaction between a strong base and a strong acid.",
               "At the endpoint, all the NaOH is consumed and the solution is neutral.",
               "On evaporating the neutral NaCl solution, white NaCl crystals are recovered.",
             ],
@@ -1762,48 +1762,48 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             ],
             observation: [
               "The solution is pink with phenolphthalein in NaOH.",
-              "At the endpoint the pink just disappears ΓÇö the solution is neutral.",
+              "At the endpoint the pink just disappears — the solution is neutral.",
               "White NaCl crystals form on evaporation.",
             ],
             result:
               "NaCl crystals are recovered from the evaporated neutral solution.",
             precautions: [
-              "Do not evaporate to complete dryness ΓÇö stop when crystals form and air-dry the residue.",
+              "Do not evaporate to complete dryness — stop when crystals form and air-dry the residue.",
               "Use phenolphthalein for the base titration (colourless in acid, pink in base).",
             ],
             
           },
           {
             title: "To Test for Ferrous Ions and Oxidize Them to Ferric Ions",
-            aim: "To detect Fe┬▓Γü║ ions and confirm their oxidation to Fe┬│Γü║.",
+            aim: "To detect Fe²⁺ ions and confirm their oxidation to Fe³⁺.",
             requirement: [
-              "FeSOΓéä solution",
-              "Potassium ferrocyanide KΓéâ[Fe(CN)Γéå] (for Fe┬▓Γü║)",
-              "Potassium ferricyanide KΓéâ[Fe(CN)Γéå] (for Fe┬│Γü║ ΓÇö optional)",
-              "KMnOΓéä solution (oxidant)",
-              "Dilute HΓééSOΓéä",
+              "FeSO₄ solution",
+              "Potassium ferrocyanide K₃[Fe(CN)₆] (for Fe²⁺)",
+              "Potassium ferricyanide K₃[Fe(CN)₆] (for Fe³⁺ — optional)",
+              "KMnO₄ solution (oxidant)",
+              "Dilute H₂SO₄",
               "Test tubes",
             ],
             theory: [
-              "Fe┬▓Γü║ + KΓéâ[Fe(CN)Γéå] ΓåÆ FeΓéâ[Fe(CN)Γéå]ΓééΓåô (Turnbull's blue ΓÇö dark blue precipitate).",
-              "Fe┬│Γü║ gives a red-brown precipitate (Prussian blue) with KΓéâ[Fe(CN)Γéå].",
-              "KMnOΓéä in acid oxidizes Fe┬▓Γü║ to Fe┬│Γü║: 5Fe┬▓Γü║ + MnOΓéäΓü╗ + 8HΓü║ ΓåÆ 5Fe┬│Γü║ + Mn┬▓Γü║ + 4HΓééO.",
+              "Fe²⁺ + K₃[Fe(CN)₆] → Fe₃[Fe(CN)₆]₂↓ (Turnbull's blue — dark blue precipitate).",
+              "Fe³⁺ gives a red-brown precipitate (Prussian blue) with K₃[Fe(CN)₆].",
+              "KMnO₄ in acid oxidizes Fe²⁺ to Fe³⁺: 5Fe²⁺ + MnO₄⁻ + 8H⁺ → 5Fe³⁺ + Mn²⁺ + 4H₂O.",
             ],
             procedure: [
-              "Add a few drops of KΓéâ[Fe(CN)Γéå] to the FeSOΓéä solution ΓÇö observe a blue precipitate (Turnbull's blue).",
-              "Add dilute HΓééSOΓéä to another sample of FeSOΓéä.",
-              "Add KMnOΓéä drop by drop to the acidified sample.",
-              "Observe the colour change of KMnOΓéä (purple ΓåÆ colourless) as Fe┬▓Γü║ is oxidized to Fe┬│Γü║.",
+              "Add a few drops of K₃[Fe(CN)₆] to the FeSO₄ solution — observe a blue precipitate (Turnbull's blue).",
+              "Add dilute H₂SO₄ to another sample of FeSO₄.",
+              "Add KMnO₄ drop by drop to the acidified sample.",
+              "Observe the colour change of KMnO₄ (purple → colourless) as Fe²⁺ is oxidized to Fe³⁺.",
             ],
             observation: [
-              "A dark blue precipitate (Turnbull's blue) confirms Fe┬▓Γü║.",
-              "The purple colour of KMnOΓéä disappears as Fe┬▓Γü║ is oxidized to Fe┬│Γü║.",
+              "A dark blue precipitate (Turnbull's blue) confirms Fe²⁺.",
+              "The purple colour of KMnO₄ disappears as Fe²⁺ is oxidized to Fe³⁺.",
             ],
             result:
-              "Fe┬▓Γü║ is detected by the Turnbull's blue test; the oxidation to Fe┬│Γü║ is confirmed by the decolourization of KMnOΓéä.",
+              "Fe²⁺ is detected by the Turnbull's blue test; the oxidation to Fe³⁺ is confirmed by the decolourization of KMnO₄.",
             precautions: [
-              "Use acidified KMnOΓéä ΓÇö the reaction will not proceed without HΓü║.",
-              "Do not add too much KMnOΓéä at once ΓÇö add drop by drop.",
+              "Use acidified KMnO₄ — the reaction will not proceed without H⁺.",
+              "Do not add too much KMnO₄ at once — add drop by drop.",
             ],
             
           },
@@ -1819,97 +1819,97 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             aim: "To generate hydrogen from zinc and dilute acid and test its properties.",
             requirement: [
               "Zinc granules",
-              "Dilute HCl / HΓééSOΓéä",
+              "Dilute HCl / H₂SO₄",
               "Gas collection setup (gas jar, funnel, delivery tube)",
               "Lighted splint",
               "CuO powder (optional, for reduction test)",
             ],
             theory: [
-              "Zn + HΓééSOΓéä ΓåÆ ZnSOΓéä + HΓééΓåæ.",
-              "Hydrogen is the lightest element ΓÇö it is collected by downward displacement of water (or upward displacement of air).",
-              "HΓéé burns with a pale blue flame: 2HΓéé + OΓéé ΓåÆ 2HΓééO.",
-              "HΓéé is a reducing agent: CuO + HΓéé ΓåÆ Cu + HΓééO.",
+              "Zn + H₂SO₄ → ZnSO₄ + H₂↑.",
+              "Hydrogen is the lightest element — it is collected by downward displacement of water (or upward displacement of air).",
+              "H₂ burns with a pale blue flame: 2H₂ + O₂ → 2H₂O.",
+              "H₂ is a reducing agent: CuO + H₂ → Cu + H₂O.",
             ],
             procedure: [
-              "React zinc with dilute HΓééSOΓéä in a gas generator.",
+              "React zinc with dilute H₂SO₄ in a gas generator.",
               "Collect the gas by downward displacement of water in a gas jar.",
-              "Bring a lighted splint to the mouth of the gas jar ΓÇö observe the 'pop'.",
-              "Pass HΓéé over CuO powder in a dry test tube ΓÇö observe the black colour turning red.",
+              "Bring a lighted splint to the mouth of the gas jar — observe the 'pop'.",
+              "Pass H₂ over CuO powder in a dry test tube — observe the black colour turning red.",
             ],
             observation: [
               "The 'pop' test confirms the gas is hydrogen.",
-              "The black CuO turns to red-brown Cu, confirming HΓéé's reducing nature.",
+              "The black CuO turns to red-brown Cu, confirming H₂'s reducing nature.",
             ],
             result:
-              "HΓéé is generated and its properties (flammable, reducing) are demonstrated.",
+              "H₂ is generated and its properties (flammable, reducing) are demonstrated.",
             precautions: [
-              "HΓéé is highly flammable ΓÇö keep the gas jar away from open flames until the 'pop' test.",
-              "Do not collect large volumes of HΓéé without proper ventilation.",
+              "H₂ is highly flammable — keep the gas jar away from open flames until the 'pop' test.",
+              "Do not collect large volumes of H₂ without proper ventilation.",
             ],
             
           },
           {
             title: "To Prepare and Study the Properties of Ammonia Gas",
-            aim: "To generate NHΓéâ from a mixture of Ca(OH)Γéé and NHΓéäCl and test its properties.",
+            aim: "To generate NH₃ from a mixture of Ca(OH)₂ and NH₄Cl and test its properties.",
             requirement: [
-              "Ca(OH)Γéé + NHΓéäCl mixture",
+              "Ca(OH)₂ + NH₄Cl mixture",
               "Dry test tube",
               "Glass rod dipped in dilute HCl",
               "Red and blue litmus paper",
             ],
             theory: [
-              "2NHΓéäCl + Ca(OH)Γéé ΓåÆ CaClΓéé + 2NHΓéâ + 2HΓééO.",
-              "NHΓéâ is alkaline (turns red litmus blue) and forms white fumes of NHΓéäCl with HCl.",
-              "NHΓéâ is lighter than air, so it is collected by upward displacement of air.",
+              "2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃ + 2H₂O.",
+              "NH₃ is alkaline (turns red litmus blue) and forms white fumes of NH₄Cl with HCl.",
+              "NH₃ is lighter than air, so it is collected by upward displacement of air.",
             ],
             procedure: [
-              "Heat the mixture of Ca(OH)Γéé and NHΓéäCl in a dry test tube.",
+              "Heat the mixture of Ca(OH)₂ and NH₄Cl in a dry test tube.",
               "Collect the gas by upward displacement of air in an inverted gas jar.",
-              "Bring a glass rod dipped in dilute HCl near the gas jar mouth ΓÇö observe white fumes.",
+              "Bring a glass rod dipped in dilute HCl near the gas jar mouth — observe white fumes.",
               "Test with red and blue litmus paper.",
             ],
             observation: [
               "A pungent smell of ammonia is noticed.",
-              "White fumes of NHΓéäCl form when the HCl-coated rod is brought near the gas.",
+              "White fumes of NH₄Cl form when the HCl-coated rod is brought near the gas.",
               "Red litmus turns blue (alkaline gas).",
             ],
             result:
-              "NHΓéâ is generated and its properties (alkaline, forms ammonium chloride) are demonstrated.",
+              "NH₃ is generated and its properties (alkaline, forms ammonium chloride) are demonstrated.",
             precautions: [
-              "Work in a well-ventilated area ΓÇö NHΓéâ is a respiratory irritant.",
+              "Work in a well-ventilated area — NH₃ is a respiratory irritant.",
               "Keep the gas jar mouth slightly open when handling to prevent pressure build-up.",
             ],
             
           },
           {
             title: "To Prepare and Study the Properties of Carbon Dioxide Gas",
-            aim: "To generate COΓéé from marble chips and dilute HCl and test its properties.",
+            aim: "To generate CO₂ from marble chips and dilute HCl and test its properties.",
             requirement: [
-              "Marble chips (CaCOΓéâ)",
+              "Marble chips (CaCO₃)",
               "Dilute HCl",
               "Gas collection setup (upward displacement of air)",
-              "Limewater (Ca(OH)Γéé solution)",
+              "Limewater (Ca(OH)₂ solution)",
             ],
             theory: [
-              "CaCOΓéâ + 2HCl ΓåÆ CaClΓéé + HΓééO + COΓééΓåæ.",
-              "COΓéé is about 1.5├ù heavier than air ΓÇö it is collected by upward displacement of air.",
-              "COΓéé turns limewater milky: Ca(OH)Γéé + COΓéé ΓåÆ CaCOΓéâΓåô + HΓééO.",
-              "Excess COΓéé dissolves the precipitate: CaCOΓéâ + COΓéé + HΓééO ΓåÆ Ca(HCOΓéâ)Γéé (clear).",
+              "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑.",
+              "CO₂ is about 1.5× heavier than air — it is collected by upward displacement of air.",
+              "CO₂ turns limewater milky: Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O.",
+              "Excess CO₂ dissolves the precipitate: CaCO₃ + CO₂ + H₂O → Ca(HCO₃)₂ (clear).",
             ],
             procedure: [
-              "React marble chips with dilute HCl to generate COΓéé.",
+              "React marble chips with dilute HCl to generate CO₂.",
               "Collect the gas by upward displacement of air in a gas jar.",
-              "Pass the gas through limewater ΓÇö observe the milky precipitate.",
-              "Continue passing excess COΓéé ΓÇö observe the milky colour clearing.",
+              "Pass the gas through limewater — observe the milky precipitate.",
+              "Continue passing excess CO₂ — observe the milky colour clearing.",
             ],
             observation: [
-              "Limewater turns milky on first passing COΓéé through it.",
-              "On continued passing, the milkiness clears (excess COΓéé dissolves the CaCOΓéâ).",
+              "Limewater turns milky on first passing CO₂ through it.",
+              "On continued passing, the milkiness clears (excess CO₂ dissolves the CaCO₃).",
             ],
             result:
-              "COΓéé is generated and its properties (turns limewater milky, heavier than air) are demonstrated.",
+              "CO₂ is generated and its properties (turns limewater milky, heavier than air) are demonstrated.",
             precautions: [
-              "Use dilute HCl ΓÇö concentrated HCl fumes and is too aggressive.",
+              "Use dilute HCl — concentrated HCl fumes and is too aggressive.",
               "Wear safety goggles when handling HCl.",
             ],
             
@@ -1932,10 +1932,10 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Analytical balance",
             ],
             theory: [
-              "MΓééCOΓéâ + 2HCl ΓåÆ 2MCl + HΓééO + COΓééΓåæ.",
-              "Moles of HCl used = M(HCl) ├ù V(HCl).",
-              "Moles of MΓééCOΓéâ = (M(HCl) ├ù V(HCl)) / 2.",
-              "Molar mass of MΓééCOΓéâ = mass / moles.",
+              "M₂CO₃ + 2HCl → 2MCl + H₂O + CO₂↑.",
+              "Moles of HCl used = M(HCl) × V(HCl).",
+              "Moles of M₂CO₃ = (M(HCl) × V(HCl)) / 2.",
+              "Molar mass of M₂CO₃ = mass / moles.",
             ],
             procedure: [
               "Weigh a known mass of the carbonate accurately.",
@@ -1949,15 +1949,15 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "The average titre volume is calculated.",
             ],
             calculation: [
-              "Example: mass of MΓééCOΓéâ = 2.00 g (in 250 mL).",
-              "Moles of HCl = 0.10 M ├ù 0.025 L = 0.0025 mol (average titre).",
-              "Moles of MΓééCOΓéâ = 0.0025 / 2 = 0.00125 mol per 250 mL.",
+              "Example: mass of M₂CO₃ = 2.00 g (in 250 mL).",
+              "Moles of HCl = 0.10 M × 0.025 L = 0.0025 mol (average titre).",
+              "Moles of M₂CO₃ = 0.0025 / 2 = 0.00125 mol per 250 mL.",
               "Molar mass = 2.00 / 0.00125 = 1600 g/mol (adjust for the actual sample).",
             ],
             result:
               "The molar mass of the carbonate is calculated; the identity of the metal is confirmed from the molar mass.",
             precautions: [
-              "Use methyl orange for the COΓéé endpoint (faint orange).",
+              "Use methyl orange for the CO₂ endpoint (faint orange).",
               "Make sure the carbonate is completely dissolved before diluting.",
               "Repeat until 3 concordant titres are obtained.",
             ],
@@ -1989,8 +1989,8 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "The solubility is calculated from the mass of solute in 100 g of water.",
             ],
             calculation: [
-              "Solubility = (mass of solute recovered / mass of water in filtrate) ├ù 100.",
-              "Example: 3.20 g solute in 25.0 g water ΓåÆ solubility = (3.20/25.0) ├ù 100 = 12.8 g/100 g water.",
+              "Solubility = (mass of solute recovered / mass of water in filtrate) × 100.",
+              "Example: 3.20 g solute in 25.0 g water → solubility = (3.20/25.0) × 100 = 12.8 g/100 g water.",
             ],
             result:
               "The solubility of the solid at the given temperature is found.",
@@ -2009,8 +2009,8 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Beakers, counter",
             ],
             theory: [
-              "The weight of a drop = surface tension ├ù circumference of the drop.",
-              "For the same volume of two liquids, the number of drops N is inversely proportional to the surface tension: NΓéü/NΓéé = ╧âΓéé/╧âΓéü.",
+              "The weight of a drop = surface tension × circumference of the drop.",
+              "For the same volume of two liquids, the number of drops N is inversely proportional to the surface tension: N₁/N₂ = σ₂/σ₁.",
               "A liquid with more drops has lower surface tension (lighter drops); a liquid with fewer drops has higher surface tension.",
             ],
             procedure: [
@@ -2024,15 +2024,15 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "The ratio of drop counts is calculated.",
             ],
             calculation: [
-              "╧âΓéü/╧âΓéé = NΓéé/NΓéü.",
-              "Example: NΓéü = 40 drops, NΓéé = 25 drops ΓåÆ ╧âΓéü/╧âΓéé = 25/40 = 0.625.",
+              "σ₁/σ₂ = N₂/N₁.",
+              "Example: N₁ = 40 drops, N₂ = 25 drops → σ₁/σ₂ = 25/40 = 0.625.",
             ],
             result:
               "The relative surface tension of the two liquids is found from the ratio of drop counts.",
             precautions: [
               "Clean the pipette between the two liquids to avoid contamination.",
               "Use the same pipette for both liquids.",
-              "Count drops carefully ΓÇö do not let drops merge.",
+              "Count drops carefully — do not let drops merge.",
             ],
             
           },
@@ -2048,43 +2048,43 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             aim: "To identify the cation (basic radical) and anion (acid radical) of an unknown salt.",
             requirement: [
               "Unknown salt solution",
-              "BaClΓéé solution (for SOΓéä┬▓Γü╗)",
-              "AgNOΓéâ solution (for ClΓü╗)",
-              "NaΓééCOΓéâ solution (for Ca┬▓Γü║ / Ba┬▓Γü║)",
-              "NHΓéäOH solution (for Zn┬▓Γü║ / Al┬│Γü║)",
-              "HCl / HNOΓéâ for acidification",
+              "BaCl₂ solution (for SO₄²⁻)",
+              "AgNO₃ solution (for Cl⁻)",
+              "Na₂CO₃ solution (for Ca²⁺ / Ba²⁺)",
+              "NH₄OH solution (for Zn²⁺ / Al³⁺)",
+              "HCl / HNO₃ for acidification",
             ],
             theory: [
-              "Basic radicals (cations) are detected by their characteristic precipitates with reagents like NaΓééCOΓéâ, NHΓéäOH, HΓééS.",
-              "Acid radicals (anions) are detected by their characteristic precipitates or effervescence with reagents like BaClΓéé, AgNOΓéâ, NaHCOΓéâ.",
-              "Ba┬▓Γü║ + COΓéâ┬▓Γü╗ ΓåÆ BaCOΓéâΓåô (white); Ca┬▓Γü║ + COΓéâ┬▓Γü╗ ΓåÆ CaCOΓéâΓåô (white).",
-              "Zn┬▓Γü║ + 2NHΓéäOH ΓåÆ Zn(OH)ΓééΓåô (white, dissolves in excess NHΓéäOH).",
-              "SOΓéä┬▓Γü╗ + Ba┬▓Γü║ ΓåÆ BaSOΓéäΓåô (white); ClΓü╗ + AgΓü║ ΓåÆ AgClΓåô (white, dissolves in NHΓéäOH).",
-              "COΓéâ┬▓Γü╗ + HΓü║ ΓåÆ COΓééΓåæ (effervescence).",
+              "Basic radicals (cations) are detected by their characteristic precipitates with reagents like Na₂CO₃, NH₄OH, H₂S.",
+              "Acid radicals (anions) are detected by their characteristic precipitates or effervescence with reagents like BaCl₂, AgNO₃, NaHCO₃.",
+              "Ba²⁺ + CO₃²⁻ → BaCO₃↓ (white); Ca²⁺ + CO₃²⁻ → CaCO₃↓ (white).",
+              "Zn²⁺ + 2NH₄OH → Zn(OH)₂↓ (white, dissolves in excess NH₄OH).",
+              "SO₄²⁻ + Ba²⁺ → BaSO₄↓ (white); Cl⁻ + Ag⁺ → AgCl↓ (white, dissolves in NH₄OH).",
+              "CO₃²⁻ + H⁺ → CO₂↑ (effervescence).",
             ],
             procedure: [
               "Dilute the salt solution with distilled water.",
-              "Test for basic radicals: add NHΓéäOH, NaΓééCOΓéâ, HΓééS to detect Zn┬▓Γü║, Ca┬▓Γü║, etc.",
-              "Test for acid radicals: add BaClΓéé (SOΓéä┬▓Γü╗), AgNOΓéâ (ClΓü╗), NaHCOΓéâ (COΓéâ┬▓Γü╗).",
+              "Test for basic radicals: add NH₄OH, Na₂CO₃, H₂S to detect Zn²⁺, Ca²⁺, etc.",
+              "Test for acid radicals: add BaCl₂ (SO₄²⁻), AgNO₃ (Cl⁻), NaHCO₃ (CO₃²⁻).",
               "Record all observations.",
             ],
             observation: [
-              "White precipitate with NaΓééCOΓéâ ΓåÆ Ca┬▓Γü║ or Ba┬▓Γü║.",
-              "White precipitate with BaClΓéé ΓåÆ SOΓéä┬▓Γü╗.",
-              "White precipitate with AgNOΓéâ (dissolves in NHΓéäOH) ΓåÆ ClΓü╗.",
-              "Effervescence with NaHCOΓéâ ΓåÆ COΓéâ┬▓Γü╗.",
+              "White precipitate with Na₂CO₃ → Ca²⁺ or Ba²⁺.",
+              "White precipitate with BaCl₂ → SO₄²⁻.",
+              "White precipitate with AgNO₃ (dissolves in NH₄OH) → Cl⁻.",
+              "Effervescence with NaHCO₃ → CO₃²⁻.",
             ],
             result:
               "Both the cation and the anion are identified from the characteristic precipitates and effervescence.",
             precautions: [
-              "Always acidify with dilute HNOΓéâ before the AgNOΓéâ test (to remove interfering anions).",
+              "Always acidify with dilute HNO₃ before the AgNO₃ test (to remove interfering anions).",
               "Run a blank test to confirm the reagents themselves do not give the observed result.",
             ],
             
           },
         ],
       },
-      // ΓöÇΓöÇ Grade 12 ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+      // ── Grade 12 ─────────────────────────────────────────────────────────
       {
         id: "chem12-recovery",
         title: "Recovery and Preparation of Salts (Grade 12)",
@@ -2092,28 +2092,28 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
         experiments: [
           {
             title: "To Recover Blue Vitriol Crystals from a Mixture of Copper Sulphate and Sodium Chloride",
-            aim: "To separate CuSOΓéä┬╖5HΓééO (blue vitriol) from NaCl by fractional crystallization.",
+            aim: "To separate CuSO₄·5H₂O (blue vitriol) from NaCl by fractional crystallization.",
             requirement: [
-              "Mixture of CuSOΓéä and NaCl",
+              "Mixture of CuSO₄ and NaCl",
               "Distilled water",
               "Evaporating dish",
               "Filter paper and funnel",
               "Spirit lamp / hot plate",
             ],
             theory: [
-              "CuSOΓéä has a very steep solubility curve: highly soluble when hot, much less so when cold.",
+              "CuSO₄ has a very steep solubility curve: highly soluble when hot, much less so when cold.",
               "NaCl has a nearly constant solubility with temperature.",
-              "On cooling a hot saturated solution, CuSOΓéä┬╖5HΓééO crystallizes first; NaCl stays in solution.",
+              "On cooling a hot saturated solution, CuSO₄·5H₂O crystallizes first; NaCl stays in solution.",
             ],
             procedure: [
               "Dissolve the mixture in a minimum amount of hot water.",
               "Filter hot to remove insoluble impurities.",
-              "Allow the filtrate to cool slowly ΓÇö blue vitriol crystallizes first.",
+              "Allow the filtrate to cool slowly — blue vitriol crystallizes first.",
               "Separate the blue crystals by filtration.",
               "Evaporate the remaining mother liquor to recover NaCl.",
             ],
             observation: [
-              "Blue CuSOΓéä┬╖5HΓééO crystals form on cooling.",
+              "Blue CuSO₄·5H₂O crystals form on cooling.",
               "White NaCl crystals form from the concentrated mother liquor.",
             ],
             result:
@@ -2125,28 +2125,28 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             
           },
           {
-            title: "To Recover CaCOΓéâ from a Mixture of Sodium Carbonate and Calcium Chloride",
-            aim: "To precipitate and recover CaCOΓéâ by double displacement.",
+            title: "To Recover CaCO₃ from a Mixture of Sodium Carbonate and Calcium Chloride",
+            aim: "To precipitate and recover CaCO₃ by double displacement.",
             requirement: [
-              "NaΓééCOΓéâ solution",
-              "CaClΓéé solution",
+              "Na₂CO₃ solution",
+              "CaCl₂ solution",
               "Filter paper and funnel",
               "Desiccator / drying oven",
             ],
             theory: [
-              "NaΓééCOΓéâ + CaClΓéé ΓåÆ CaCOΓéâΓåô + 2NaCl.",
-              "CaCOΓéâ is highly insoluble (Ksp Γëê 3.4 ├ù 10Γü╗Γü╣) and precipitates as a white solid.",
+              "Na₂CO₃ + CaCl₂ → CaCO₃↓ + 2NaCl.",
+              "CaCO₃ is highly insoluble (Ksp ≈ 3.4 × 10⁻⁹) and precipitates as a white solid.",
             ],
             procedure: [
-              "Mix equal volumes of NaΓééCOΓéâ and CaClΓéé solutions in a beaker.",
-              "A white precipitate of CaCOΓéâ forms.",
+              "Mix equal volumes of Na₂CO₃ and CaCl₂ solutions in a beaker.",
+              "A white precipitate of CaCO₃ forms.",
               "Filter the precipitate, wash it with distilled water, and dry it.",
             ],
             observation: [
               "A white curdy precipitate forms immediately on mixing the two solutions.",
             ],
             result:
-              "CaCOΓéâ precipitate is recovered as a white solid.",
+              "CaCO₃ precipitate is recovered as a white solid.",
             precautions: [
               "Use dilute solutions to get a fine precipitate that is easier to filter.",
               "Wash the precipitate thoroughly to remove NaCl before drying.",
@@ -2161,7 +2161,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
         grade: "class-12",
         experiments: [
           {
-            title: "Standardization of NaOH Solution Using Standard HCl (AcidΓÇôBase Titration)",
+            title: "Standardization of NaOH Solution Using Standard HCl (Acid–Base Titration)",
             aim: "To determine the molarity of an NaOH solution by titrating against standard HCl.",
             requirement: [
               "Standard HCl solution (molarity known)",
@@ -2173,15 +2173,15 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "White tile",
             ],
             theory: [
-              "NaOH + HCl ΓåÆ NaCl + HΓééO.",
-              "At the endpoint, moles of NaOH = moles of HCl: M(NaOH) ├ù V(NaOH) = M(HCl) ├ù V(HCl).",
-              "M(NaOH) = M(HCl) ├ù V(HCl) / V(NaOH).",
+              "NaOH + HCl → NaCl + H₂O.",
+              "At the endpoint, moles of NaOH = moles of HCl: M(NaOH) × V(NaOH) = M(HCl) × V(HCl).",
+              "M(NaOH) = M(HCl) × V(HCl) / V(NaOH).",
               "Phenolphthalein is pink in NaOH and colourless in HCl; the endpoint is the faint pink that persists for 30 s.",
             ],
             procedure: [
               "Rinse the burette with standard HCl and fill it; note the initial reading.",
               "Pipette 25 mL of NaOH into a conical flask on a white tile.",
-              "Add 2ΓÇô3 drops of phenolphthalein (solution turns pink).",
+              "Add 2–3 drops of phenolphthalein (solution turns pink).",
               "Titrate with HCl until the pink just disappears (endpoint).",
               "Record the final burette reading. Repeat 2 more times.",
               "Calculate the average titre and the molarity of NaOH.",
@@ -2192,7 +2192,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             ],
             calculation: [
               "Example: M(HCl) = 0.100 M; average titre = 24.50 mL; V(NaOH) = 25.00 mL.",
-              "M(NaOH) = (0.100 ├ù 24.50) / 25.00 = 0.0980 M.",
+              "M(NaOH) = (0.100 × 24.50) / 25.00 = 0.0980 M.",
             ],
             result:
               "The molarity of the NaOH solution is calculated from the average titre.",
@@ -2206,7 +2206,7 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
           },
           {
             title: "To Determine the Molar Mass of a Diprotic Organic Acid by Neutralisation",
-            aim: "To find the molar mass of a diprotic organic acid (e.g. HΓééCΓééOΓéä┬╖2HΓééO) by titrating against standard NaOH.",
+            aim: "To find the molar mass of a diprotic organic acid (e.g. H₂C₂O₄·2H₂O) by titrating against standard NaOH.",
             requirement: [
               "Standard NaOH solution",
               "Diprotic organic acid solution (approx. 5 g/L)",
@@ -2214,10 +2214,10 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
               "Phenolphthalein indicator",
             ],
             theory: [
-              "For a diprotic acid HΓééA: 2NaOH + HΓééA ΓåÆ NaΓééA + 2HΓééO.",
-              "2 moles of NaOH neutralize 1 mole of HΓééA.",
-              "2 ├ù M(acid) ├ù V(acid) = M(NaOH) ├ù V(NaOH).",
-              "M(acid) = M(NaOH) ├ù V(NaOH) / (2 ├ù V(acid)).",
+              "For a diprotic acid H₂A: 2NaOH + H₂A → Na₂A + 2H₂O.",
+              "2 moles of NaOH neutralize 1 mole of H₂A.",
+              "2 × M(acid) × V(acid) = M(NaOH) × V(NaOH).",
+              "M(acid) = M(NaOH) × V(NaOH) / (2 × V(acid)).",
             ],
             procedure: [
               "Pipette 25 mL of the acid into a conical flask with phenolphthalein.",
@@ -2231,13 +2231,13 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             ],
             calculation: [
               "Example: M(NaOH) = 0.100 M; average titre = 30.00 mL; V(acid) = 25.00 mL.",
-              "M(acid) = (0.100 ├ù 30.00) / (2 ├ù 25.00) = 0.0600 M.",
-              "For HΓééCΓééOΓéä┬╖2HΓééO (M = 126 g/mol): 0.0600 M ├ù 126 g/mol = 7.56 g/L (check against the prepared concentration).",
+              "M(acid) = (0.100 × 30.00) / (2 × 25.00) = 0.0600 M.",
+              "For H₂C₂O₄·2H₂O (M = 126 g/mol): 0.0600 M × 126 g/mol = 7.56 g/L (check against the prepared concentration).",
             ],
             result:
-              "The molar mass of the diprotic acid is calculated; the ├ù2 factor for diprotic acids is applied correctly.",
+              "The molar mass of the diprotic acid is calculated; the ×2 factor for diprotic acids is applied correctly.",
             precautions: [
-              "Do not forget the factor of 2 in the diprotic equation ΓÇö this is the most common exam error.",
+              "Do not forget the factor of 2 in the diprotic equation — this is the most common exam error.",
               "Use phenolphthalein for the endpoint (faint pink in a diprotic acid titration).",
               "Repeat until 3 concordant titres are obtained.",
             ],
@@ -2251,32 +2251,32 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
         grade: "class-12",
         experiments: [
           {
-            title: "To Test for the Presence of a Carboxylic Acid (NaHCOΓéâ Test)",
+            title: "To Test for the Presence of a Carboxylic Acid (NaHCO₃ Test)",
             aim: "To confirm the presence of a carboxylic acid group in an organic sample.",
             requirement: [
               "Sample (e.g. benzoic acid)",
-              "Saturated NaHCOΓéâ solution",
-              "Limewater (Ca(OH)Γéé solution)",
+              "Saturated NaHCO₃ solution",
+              "Limewater (Ca(OH)₂ solution)",
               "Test tubes and delivery tube",
             ],
             theory: [
-              "RCOOH + NaHCOΓéâ ΓåÆ RCOONa + HΓééO + COΓééΓåæ.",
-              "COΓéé turns limewater milky: Ca(OH)Γéé + COΓéé ΓåÆ CaCOΓéâΓåô + HΓééO.",
-              "Alcohols do not react with NaHCOΓéâ, so this test distinguishes carboxylic acids from alcohols.",
+              "RCOOH + NaHCO₃ → RCOONa + H₂O + CO₂↑.",
+              "CO₂ turns limewater milky: Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O.",
+              "Alcohols do not react with NaHCO₃, so this test distinguishes carboxylic acids from alcohols.",
             ],
             procedure: [
-              "Add a few drops of the sample to a test tube containing saturated NaHCOΓéâ solution.",
+              "Add a few drops of the sample to a test tube containing saturated NaHCO₃ solution.",
               "Observe effervescence.",
               "Pass the evolved gas through limewater.",
             ],
             observation: [
-              "Effervescence (fizzing) is observed when the sample is added to NaHCOΓéâ.",
-              "Limewater turns milky, confirming COΓéé.",
+              "Effervescence (fizzing) is observed when the sample is added to NaHCO₃.",
+              "Limewater turns milky, confirming CO₂.",
             ],
             result:
               "Effervescence and a milky limewater confirm the presence of a carboxylic acid group.",
             precautions: [
-              "Use saturated NaHCOΓéâ ΓÇö dilute solutions give weaker effervescence.",
+              "Use saturated NaHCO₃ — dilute solutions give weaker effervescence.",
               "Test a known alcohol alongside as a negative control.",
             ],
             
@@ -2286,21 +2286,21 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             aim: "To confirm the presence of an aldehyde group in an organic sample.",
             requirement: [
               "Sample (e.g. benzaldehyde or acetaldehyde)",
-              "Tollens' reagent (ammoniacal AgNOΓéâ)",
+              "Tollens' reagent (ammoniacal AgNO₃)",
               "2,4-DNP reagent",
-              "Water bath (60 ┬░C)",
+              "Water bath (60 °C)",
             ],
             theory: [
-              "Aldehydes are oxidized by Tollens' reagent: RCHO + 2[Ag(NHΓéâ)Γéé]Γü║ + HΓééO ΓåÆ RCOOH + 2AgΓåô + 4NHΓéâ.",
+              "Aldehydes are oxidized by Tollens' reagent: RCHO + 2[Ag(NH₃)₂]⁺ + H₂O → RCOOH + 2Ag↓ + 4NH₃.",
               "The silver mirror confirms an aldehyde. Ketones do not react with Tollens' reagent.",
               "2,4-DNP gives an orange/yellow precipitate with both aldehydes and ketones (carbonyl group test).",
               "Combining both tests distinguishes aldehydes (Tollens' + 2,4-DNP positive) from ketones (Tollens' negative, 2,4-DNP positive).",
             ],
             procedure: [
               "Add the sample to Tollens' reagent in a clean test tube.",
-              "Warm gently in a water bath (60 ┬░C) for a few minutes.",
+              "Warm gently in a water bath (60 °C) for a few minutes.",
               "Observe the formation of a silver mirror on the inside of the tube.",
-              "Separately, add the sample to 2,4-DNP reagent ΓÇö observe the orange precipitate.",
+              "Separately, add the sample to 2,4-DNP reagent — observe the orange precipitate.",
             ],
             observation: [
               "A silver mirror forms on the inside of the test tube (Tollens' positive).",
@@ -2309,8 +2309,8 @@ export const PRACTICAL_SYLLABUS: SubjectPracticalSyllabus[] = [
             result:
               "A silver mirror with Tollens' reagent confirms the presence of an aldehyde group.",
             precautions: [
-              "Prepare Tollens' reagent fresh ΓÇö do not store it (it can form explosive silver nitride).",
-              "Do not use a flame to warm the Tollens' test ΓÇö use a water bath only.",
+              "Prepare Tollens' reagent fresh — do not store it (it can form explosive silver nitride).",
+              "Do not use a flame to warm the Tollens' test — use a water bath only.",
             ],
             
           },

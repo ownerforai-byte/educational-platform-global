@@ -28,7 +28,8 @@
   "animation3D": "three-dimensional-geometry",
   "motionGraphics": "three-dimensional-geometry",
   "examples": [
-    "Example 5: Application in daily life involving Equation of a Line in Space"
+    "Example: through (1,2,3) with direction (2,−1,4): (x−1)/2 = (y−2)/(−1) = (z−3)/4.",
+    "Example: through (1,0,2) and (3,4,6): direction (2,4,4) → simplify (1,2,2) → (x−1)/1 = y/2 = (z−2)/2."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Equation of a Line in Space with suitable example.",
@@ -43,22 +44,16 @@
     "Zero denominator in symmetric form means the coordinate is constant — handle the x = x₁ case separately."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Equation of a Line in Space",
-    "Statement 2: Theorem related to Equation of a Line in Space",
-    "Statement 3: Condition for Equation of a Line in Space to be valid",
-    "Statement 4: Principle governing Equation of a Line in Space",
-    "Statement 5: Corollary or consequence of Equation of a Line in Space"
+    "The equation of a line in space is determined by one point on it and a direction vector parallel to it.",
+    "Lines in three-dimensional space can be skew — neither parallel nor intersecting — a possibility absent in the plane."
   ],
   "importantNotes": [
     "Line: r = a + λd ↔ (x−x₁)/a = (y−y₁)/b = (z−z₁)/c.",
     "Two-point form: DRs = coordinate differences; anchor either point."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Equation of a Line in Space formula",
-    "Trick 2: Elimination technique for Equation of a Line in Space MCQs",
-    "Trick 3: Dimensional analysis shortcut for Equation of a Line in Space",
-    "Trick 4: Memory aid for Equation of a Line in Space formulas",
-    "Trick 5: Time-saving approach for Equation of a Line in Space problems"
+    "Convert between vector and Cartesian forms by matching components — a is the point, b is the direction, always in that role.",
+    "Direction ratios may be divided by their GCD for cleaner numbers — 2,4,4 → 1,2,2 with no change in the line."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Equation of a Line in Space",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Equation of a Line in Space",
-    "Concept 2: Key theorem or principle in Equation of a Line in Space",
-    "Concept 3: Important application area of Equation of a Line in Space",
-    "Concept 4: Fundamental relationship in Equation of a Line in Space",
-    "Concept 5: Connection between Equation of a Line in Space and other topics"
+    "A line in space needs a POINT and a DIRECTION — every equation form encodes exactly these two data; identify them before manipulating.",
+    "Unlike 2D, two lines in 3D generally do not meet (skew) — absence of intersection does not imply parallel."
   ],
   "importantTasks": [
     "Write three lines in both forms and convert between them.",
@@ -200,5 +192,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Vector form: r = a + λb; Cartesian: (x−x₁)/a = (y−y₁)/b = (z−z₁)/c",
+    "Line through two points: r = a + λ(b − a); direction ratios = (x₂−x₁, y₂−y₁, z₂−z₁)",
+    "Skew lines: non-parallel, non-intersecting; check by shortest distance > 0"
   ]
 }

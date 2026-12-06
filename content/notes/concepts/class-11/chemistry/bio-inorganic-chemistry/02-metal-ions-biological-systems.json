@@ -81,8 +81,8 @@
   "animation3D": "chemistry",
   "motionGraphics": "chemistry",
   "examples": [
-    "Hemoglobin: heme group with Fe",
-    "Vitamin B₁₂: Co-containing"
+    "Haemoglobin's Fe²⁺ binds O₂ reversibly in the heme pocket; oxidation to Fe³⁺ (methaemoglobin) destroys the binding — the metal's oxidation state is the function.",
+    "Vitamin B₁₂'s cobalt centre performs methyl transfers in enzyme reactions; without dietary Co the haematopoietic system fails — a metal ion as a vitamin."
   ],
   "practiceQuestions": [
     "List roles of Ca²⁺, Fe²⁺, Zn²⁺ in the body.",
@@ -246,5 +246,10 @@
   "visualType": "metal-ions-biology",
   "numericals": [
     "Problem: Explain why anaemia responds to iron supplementation at the chemistry level."
+  ],
+  "importantConcepts": [
+    "Haemoglobin chemistry: each of the four Fe²⁺-haem units binds one O₂ reversibly; CO binds ~200× more strongly, which is why carboxyhaemoglobin poisoning is so efficient — treatment is pure O₂, not an antidote.",
+    "Chlorophyll vs haem: both are tetrapyrrole (porphyrin-like) rings, but chlorophyll holds Mg²⁺ and harvests light while haem holds Fe²⁺ and carries O₂ — same ligand design, different metal, different job.",
+    "Toxicity threshold idea: Fe, Zn, Cu are essential in trace doses but toxic in excess (Fe overload → haemochromatosis); Hg, Pb, Cd have no biological role and bind –SH groups of enzymes irreversibly."
   ]
 }

@@ -410,12 +410,12 @@
     "$h = R$: $g' = g/4 = 2.45 \\text{ m/s}^2$.",
     "$h = 200$ km: $g' \\approx g(1 - 2\\times 200/6400) = 9.8 \\times 0.9375 = 9.2 \\text{ m/s}^2$ (ISS altitude $\\approx 400$ km → $\\approx 8.7 \\text{ m/s}^2$).",
     "$d = R/2$: $g' = g/2 = 4.9 \\text{ m/s}^2$.",
-    "$d = R$: $g' = 0$.",
+    "At depth d = R (Earth's centre): g' = g(1 − R/R) = 0 — the shell theorem says all the mass pulls outward equally in every direction, cancelling exactly.",
     "Equator vs pole: $g_{\\text{eq}} \\approx 9.78$, $g_{\\text{pole}} \\approx 9.83$ — difference $\\approx 0.5\\%$.",
-    "h = R: g' = g/4 = 2.45 m/s².",
+    "At altitude h = R (two radii from centre): g' = g/4 = 2.45 m/s² — the inverse-square law doubling distance quarters the field.",
     "h = 200 km: g' ≈ g(1 − 2×200/6400) = 9.8 × 0.9375 = 9.2 m/s² (ISS altitude ≈ 400 km → ≈8.7 m/s²).",
-    "d = R/2: g' = g/2 = 4.9 m/s².",
-    "d = R: g' = 0.",
+    "At depth d = R/2 (3,200 km down): g' = g/2 = 4.9 m/s² — only the inner core-plus-mantle sphere still attracts, and it holds half the mass.",
+    "At depth d = R (Earth's centre): g' = g(1 − R/R) = 0 — the shell theorem cancels every pull; a body at the exact centre is weightless though surrounded by the whole planet's mass.",
     "Equator vs pole: g_eq ≈ 9.78, g_pole ≈ 9.83 — difference ≈ 0.5%."
   ],
   "practiceQuestions": [
@@ -434,21 +434,14 @@
     "g at depth d: $g' = g\\left(1 - \\frac{d}{R}\\right)$",
     "g at latitude λ due to rotation: $g' = g - \\omega^2 R \\cos^2 \\lambda$",
     "g inside a uniform sphere: $g' = \\frac{gr}{R}$ ($r \\le R$)",
-    "g at altitude h: g' = g(R/(R+h))²",
+    "Altitude: g' = g(R/(R+h))² — GPS satellites at 20,200 km (h ≈ 3.2R) feel g' ≈ 0.06g; clocks there also run fast by relativity, both effects the system must correct.",
     "Small-h approximation: g' ≈ g(1 − 2h/R)",
-    "g at depth d: g' = g(1 − d/R)",
+    "Depth: g' = g(1 − d/R) — linear because the shell above you contributes NOTHING (shell theorem); a train through a diameter tunnel would experience simple harmonic motion under exactly this profile.",
     "g at latitude λ due to rotation: g' = g − ω²R cos²λ",
     "g inside a uniform sphere: g' = g·r/R (r ≤ R)"
   ],
   "keyPoints": [
-    "Above the surface: $g' = g\\left(\\frac{R}{R+h}\\right)^2$ — decreases as $\\frac{1}{(R+h)^2}$.",
-    "Below the surface: $g' = g\\left(1 - \\frac{d}{R}\\right)$ — decreases linearly to zero at the centre.",
-    "g is maximum at the surface.",
-    "Rotation and oblateness also reduce g at the equator.",
-    "The $g$–$r$ graph: linear rise inside, $1/r^2$ fall outside.",
-    "Above the surface: g' = g(R/(R+h))² — decreases as 1/(R+h)².",
-    "Below the surface: g' = g(1 − d/R) — decreases linearly to zero at the centre.",
-    "The g–r graph: linear rise inside, 1/r² fall outside."
+    "g is maximum at the surface: it falls as (R/(R+h))² upward and linearly as (1 − d/R) downward — two different curves meeting at the same peak."
   ],
   "specialNotes": [
     "Small-height formula: $g' \\approx g\\left(1 - \\frac{2h}{R}\\right)$ — remember the factor 2.",
@@ -463,11 +456,11 @@
   "importantStatements": [
     "At altitude h, $g' = g\\left(\\frac{R}{R+h}\\right)^2$.",
     "At depth d, $g' = g\\left(1 - \\frac{d}{R}\\right)$.",
-    "g is maximum at Earth's surface.",
+    "g is maximum at Earth's surface — altitude gives an inverse-square fall, depth a linear fall, and both curves peak exactly at sea level; no point inside or outside beats the surface.",
     "Inside a uniform sphere, g varies linearly with distance from the centre.",
     "Rotation and non-spherical shape cause additional small variations of g with latitude.",
-    "At altitude h, g' = g(R/(R+h))².",
-    "At depth d, g' = g(1 − d/R)."
+    "At altitude h, g' = g(R/(R+h))² — the inverse-square law rewritten for heights above the surface; double the distance from the CENTRE and g quarters.",
+    "At depth d, g' = g(1 − d/R) — the shell theorem strips the mass above you; only the sphere of radius (R − d) beneath attracts, and its mass shrinks with its volume."
   ],
   "importantNotes": [
     "At altitude: $g' = g\\left(\\frac{R}{R+h}\\right)^2$; at depth: $g' = g\\left(1 - \\frac{d}{R}\\right)$.",
@@ -501,14 +494,9 @@
     "The rotation term g' = g − ω²R cos²λ is a common short answer."
   ],
   "importantConcepts": [
-    "Altitude: $g' = g\\left(\\frac{R}{R+h}\\right)^2$ (inverse-square fall above the surface).",
-    "Depth: $g' = g\\left(1 - \\frac{d}{R}\\right)$ (linear fall inside).",
-    "g is maximum at Earth's surface.",
-    "Rotation and ellipticity cause small latitude variations.",
-    "The $g$–$r$ graph is triangular-like: linear rise then inverse-square fall.",
-    "Altitude: g' = g(R/(R+h))² (inverse-square fall above the surface).",
-    "Depth: g' = g(1 − d/R) (linear fall inside).",
-    "The g–r graph is triangular-like: linear rise then inverse-square fall."
+    "g is maximum at Earth's surface — altitude reduces it by the inverse-square factor, depth reduces it LINEARLY because only the mass below you still attracts. Example: g' = g at h = 0 AND at d = 0, and both formulas agree there — the surface is the peak of the g-profile.",
+    "Altitude formula — g' = g(R/(R+h))²: at the ISS (h ≈ 400 km ≈ R/16), g' ≈ 0.89 g — astronauts float not because g vanished but because they are in free fall. Example: at h = R, g' = g/4 = 2.45 m/s².",
+    "Depth formula — g' = g(1 − d/R): linear fall, reaching zero at the centre. Example: a mine 3,200 km deep (d = R/2) has g' = g/2 = 4.9 m/s²; at d = R (the centre), g' = 0 — you would be weightless, pulled equally in all directions."
   ],
   "importantTasks": [
     "Derive the altitude formula and its small-h approximation.",

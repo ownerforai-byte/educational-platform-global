@@ -28,7 +28,8 @@
   "animation3D": "differentiation",
   "motionGraphics": "differentiation",
   "examples": [
-    "Example 5: Application in daily life involving Tangent and Normal"
+    "Example: y = x² at (2,4): m = 4 → tangent y = 4x − 4; normal y − 4 = −(1/4)(x − 2) → x + 4y = 18.",
+    "Example: circle x² + y² = 25 at (3,4): dy/dx = −x/y = −3/4 → tangent 3x + 4y = 25 (radically perpendicular to radius — the radius IS the normal)."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Tangent and Normal with suitable example.",
@@ -43,22 +44,16 @@
     "Vertical tangents occur where dx/dy = 0 — flip the differentiation direction."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Tangent and Normal",
-    "Statement 2: Theorem related to Tangent and Normal",
-    "Statement 3: Condition for Tangent and Normal to be valid",
-    "Statement 4: Principle governing Tangent and Normal",
-    "Statement 5: Corollary or consequence of Tangent and Normal"
+    "The tangent to a curve at a point is the line through that point with slope equal to the derivative there; the normal is perpendicular to it.",
+    "For a circle, the normal at any point passes through the centre, since the radius is perpendicular to the tangent."
   ],
   "importantNotes": [
     "Tangent: y − y₁ = y′(x − x₁); normal: slope −1/y′ — the pair always comes together.",
     "Angle between curves = angle between their tangents at the common point."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Tangent and Normal formula",
-    "Trick 2: Elimination technique for Tangent and Normal MCQs",
-    "Trick 3: Dimensional analysis shortcut for Tangent and Normal",
-    "Trick 4: Memory aid for Tangent and Normal formulas",
-    "Trick 5: Time-saving approach for Tangent and Normal problems"
+    "Convert both lines to the form y − y₁ = m(x − x₁) with the SAME point — sharing the point is what makes them tangent and normal to the same curve.",
+    "Circle shortcut: write the normal through the centre (slope of radius) and the tangent perpendicular to it — no implicit differentiation needed."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Tangent and Normal",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Tangent and Normal",
-    "Concept 2: Key theorem or principle in Tangent and Normal",
-    "Concept 3: Important application area of Tangent and Normal",
-    "Concept 4: Fundamental relationship in Tangent and Normal",
-    "Concept 5: Connection between Tangent and Normal and other topics"
+    "Tangent ⊥ normal always (product of slopes −1); for circles the normal passes through the centre — a geometric shortcut that saves half the work.",
+    "Horizontal tangent: dy/dx = 0 (max/min candidates); vertical tangent: dx/dy = 0 (dy/dx infinite)."
   ],
   "importantTasks": [
     "Write tangent and normal at three points on three curves.",
@@ -201,5 +193,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Slope at (x₁,y₁): m = dy/dx|(x₁,y₁); tangent: y − y₁ = m(x − x₁)",
+    "Normal slope = −1/m (m ≠ 0); normal: y − y₁ = −(1/m)(x − x₁)",
+    "For implicit/parametric curves compute dy/dx first, then plug the point"
   ]
 }

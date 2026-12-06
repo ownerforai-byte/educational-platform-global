@@ -17,10 +17,10 @@
     "❌ 'Electric potential is the same as electric potential energy.' ✅ Potential is *energy per unit charge* (J/C); potential energy is the *total energy* (J) required to assemble charges.",
     "❌ 'Electric potential is zero where the electric field is zero.' ✅ Not always true (e.g., at the center of a charged ring, E=0 but V≠0).",
     "❌ 'Electric potential is a vector quantity.' ✅ It is a *scalar* quantity; it has magnitude but no direction, though it can be positive or negative.",
-    "Potential is not a vector.",
+    "Potential is not a vector: V = kq/r adds as plain numbers — +3 kV and −1 kV give 2 kV with no angle; confusing it with field E (vector) is the topic's standard error.",
     "Zero potential does not mean zero field.",
     "A negative charge is attracted toward higher potential.",
-    "Work on an equipotential is zero."
+    "Work on an equipotential is zero: W = qΔV = q × 0 — moving a charge along a constant-V surface costs nothing, which is why field lines must cross equipotentials at 90°."
   ],
   "practice": [
     "Solve at least 5 problems on electric potential from your textbook.",
@@ -59,10 +59,8 @@
     "Governing equation for \"Electric potential and potential difference\" — state with units, then use in one numerical."
   ],
   "keyPoints": [
-    "Potential is potential energy per unit charge.",
-    "It is a scalar.",
-    "Positive charge makes positive potential.",
-    "The zero is usually at infinity."
+    "Potential is a scalar: V = kq/r adds algebraically — two +5 V contributions make 10 V, no angles needed; the field needed vectors, the potential does not.",
+    "The zero of potential is conventional, usually at infinity — 'V = 3,000 V' means 3,000 V above infinity; only differences are physical."
   ],
   "summary": "Electric Potential is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
@@ -74,15 +72,12 @@
     "The potential difference between two points is the work per unit charge to move a test charge between them. A charge q changes its potential energy by q ΔV."
   ],
   "importantNotes": [
-    "V = kq/r; C = Q/V = ε₀A/d.",
-    "U = ½CV²; combination rules."
+    "The potential-capacitance pair: V = kq/r for a point charge, and C = Q/V = ε₀A/d for a parallel-plate capacitor — one formula per geometry; a 1 m² plate pair 1 mm apart holds C = 8.85 nF.",
+    "Capacitor energy and combinations: U = ½CV² with series 1/C = Σ1/Cᵢ and parallel C = ΣCᵢ (opposite to resistors) — two 2 μF in parallel make 4 μF; in series, 1 μF."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Electric Potential formula",
-    "Trick 2: Elimination technique for Electric Potential MCQs",
-    "Trick 3: Dimensional analysis shortcut for Electric Potential",
-    "Trick 4: Memory aid for Electric Potential formulas",
-    "Trick 5: Time-saving approach for Electric Potential problems"
+    "Potential is scalar: V = Σkqᵢ/rᵢ — no directions; field is vector — resolve and add. Mixing them is the classic error.",
+    "Equipotential ⊥ E everywhere; W = qΔV = 0 along an equipotential — two facts settle most conceptual items."
   ],
   "examNotes": [
     "Scalar addition of potentials beats vector methods — mention why potential is easier than field.",
@@ -125,11 +120,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Electric Potential",
-    "Concept 2: Key theorem or principle in Electric Potential",
-    "Concept 3: Important application area of Electric Potential",
-    "Concept 4: Fundamental relationship in Electric Potential",
-    "Concept 5: Connection between Electric Potential and other topics"
+    "Potential is work per unit charge against the field — a SCALAR, so potentials from several charges add as numbers while fields add as vectors.",
+    "Equipotential surfaces are perpendicular to field lines everywhere, and moving a charge along one costs zero work — geometry and energy agree."
   ],
   "importantTasks": [
     "Reduce one capacitor network both ways and compare."

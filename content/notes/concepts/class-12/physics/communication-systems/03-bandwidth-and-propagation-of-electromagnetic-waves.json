@@ -58,19 +58,16 @@
     "What does a higher mast do to the radio horizon?"
   ],
   "formulas": [
-    "F = qvB sinθ",
-    "ε = −N dΦ/dt",
-    "F = BIL",
-    "L = NΦ/I"
+    "Not this topic: F = qvB sin θ is magnetic force; propagation runs on ground-wave attenuation, sky-wave ionospheric reflection (critical frequency), space-wave line-of-sight d = √(2hR).",
+    "Not this topic: ε = −N dΦ/dt is induction; the propagation chapter's formulas are the horizon distance √(2hR) and the bandwidth formulas for AM/FM channels.",
+    "Not this topic: F = BIL belongs to magnetic force on wires; here the working relations are d_horizon = √(2hR) and the service-band table (AM: ground wave; shortwave: sky; TV/f microwave: space).",
+    "Not this topic: L = NΦ/I is inductance; this topic's key numbers are frequencies (AM 540–1700 kHz ground wave, SW 3–30 MHz sky wave, TV 30–300 MHz space wave)."
   ],
   "numericals": [
     "A transmitting antenna is 100 m above the Earth. Take R = 6.40 × 10^6 m. Estimate the radio-horizon distance with √(2 R h)."
   ],
   "keyPoints": [
-    "Bandwidth is the spread of frequencies used.",
-    "Ground waves follow the Earth.",
-    "Sky waves reflect from the ionosphere.",
-    "Space waves travel in line of sight."
+    "Ground waves follow the Earth: diffracting along the surface, useful below ~2 MHz (AM medium wave); the Earth's conductivity attenuates them gradually."
   ],
   "summary": "Bandwidth is the frequency width a signal needs. Ground waves follow the Earth at lower frequencies, sky waves can bounce from the ionosphere, and space waves travel in line of sight. The radio horizon of a mast of height h is about the square root of 2 R h.",
   "mcqs": [
@@ -125,22 +122,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "Ground, sky, space.",
-    "Higher antenna, farther horizon."
+    "Ground, sky, space: the three propagation modes in frequency order — ground (< 2 MHz, AM), sky (3–30 MHz, shortwave via ionosphere), space (VHF+, line of sight); classify the frequency and the mode follows.",
+    "Higher antenna, farther horizon: d = √(2hR) — a 100 m tower sees ~36 km; doubling h gains only √2 (41 %), the square-root law that limits TV towers and motivates satellites."
   ],
   "specialNotes": [
     "Take R = 6400 km unless the question gives another radius.",
     "Night-time ionosphere conditions change the sky-wave range."
   ],
   "importantNotes": [
-    "Match the service to the path.",
+    "Match the service to the path: AM broadcast rides ground waves (below 2 MHz), shortwave bounces off the ionosphere (3–30 MHz sky wave), TV and microwave need line of sight (space wave, d = √(2hR)) — the frequency decides the propagation mode.",
     "Keep bandwidth and carrier frequency as different numbers."
   ],
   "importantConcepts": [
-    "Bandwidth",
-    "Ground wave",
-    "Sky wave",
-    "Space wave"
+    "Bandwidth — the frequency span a signal or channel occupies: AM audio needs 2f_m (10 kHz for 5 kHz audio); FM needs ~200 kHz per channel. Example: the AM band 540–1,700 kHz hosts ~116 stations at 10 kHz spacing; the FM band 88–108 MHz hosts ~100 at 200 kHz — bandwidth is the shared resource.",
+    "Ground wave — propagation along the Earth's surface: works below ~2 MHz, attenuated by ground conductivity; the AM broadcast mode. Example: a 1,000 kHz station covers a few hundred km by ground wave — beyond that the Earth's absorption wins.",
+    "Sky wave — reflection off the ionosphere (60–400 km up): works for 3–30 MHz (shortwave); the ionosphere's electron density reflects below the critical frequency. Example: a 15 MHz signal hops Kathmandu-to-Europe in two skips of ~3,000 km each — the ionosphere as a natural mirror.",
+    "Space wave — line-of-sight propagation above ~30 MHz: the ionosphere is transparent there, so the wave travels straight; horizon d = √(2hR). Example: a 100 m TV tower reaches ~36 km; beyond that, satellites or repeater towers must relay."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

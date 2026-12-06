@@ -32,7 +32,8 @@
   "animation3D": "limits-and-continuity",
   "motionGraphics": "limits-and-continuity",
   "examples": [
-    "Example 5: Application in daily life involving Concept of Limit"
+    "Example: lim(x→0) x·sin(1/x) = 0 by sandwich — since −|x| ≤ x sin(1/x) ≤ |x| and both bounds → 0.",
+    "Example: f(x) = |x|/x: left limit −1, right +1 → limit does not exist at 0; a one-sided disagreement kills the limit."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Concept of Limit with suitable example.",
@@ -47,22 +48,16 @@
     "Graphical reading: open/closed dots encode limit vs value distinctions."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Concept of Limit",
-    "Statement 2: Theorem related to Concept of Limit",
-    "Statement 3: Condition for Concept of Limit to be valid",
-    "Statement 4: Principle governing Concept of Limit",
-    "Statement 5: Corollary or consequence of Concept of Limit"
+    "The limit of a function at a point is the value the function approaches as the input approaches that point from either side.",
+    "A two-sided limit exists only when the left-hand and right-hand limits are equal."
   ],
   "importantNotes": [
     "Derivative = limit of the difference quotient; tangent slope = limit of secant slopes.",
     "Substitution is legal exactly at continuity points."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Concept of Limit formula",
-    "Trick 2: Elimination technique for Concept of Limit MCQs",
-    "Trick 3: Dimensional analysis shortcut for Concept of Limit",
-    "Trick 4: Memory aid for Concept of Limit formulas",
-    "Trick 5: Time-saving approach for Concept of Limit problems"
+    "For |x|-type functions always split into x<0 and x>0 cases and compare one-sided limits — guessing 'exists' is the classic error.",
+    "Use the sandwich theorem whenever a function oscillates (x sin(1/x), sin x/x as x→∞) — direct substitution fails but bounds work."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Concept of Limit",
@@ -116,11 +111,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Concept of Limit",
-    "Concept 2: Key theorem or principle in Concept of Limit",
-    "Concept 3: Important application area of Concept of Limit",
-    "Concept 4: Fundamental relationship in Concept of Limit",
-    "Concept 5: Connection between Concept of Limit and other topics"
+    "A limit describes the VALUE APPROACHED, not the value at the point — f(a) may be undefined or different while the limit exists (removable discontinuity).",
+    "One-sided limits are the diagnostic tool: they exist independently and must agree for the two-sided limit to exist."
   ],
   "importantTasks": [
     "Compute two derivatives from the limit definition.",
@@ -205,5 +197,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Left limit lim(x→a⁻) f(x); right limit lim(x→a⁺) f(x); limit exists iff both are equal",
+    "Limit laws: lim[f±g] = lim f ± lim g; lim[f·g] = lim f · lim g; lim f/g = lim f / lim g (denominator ≠ 0)",
+    "Sandwich theorem: if g(x) ≤ f(x) ≤ h(x) and lim g = lim h = L, then lim f = L"
   ]
 }

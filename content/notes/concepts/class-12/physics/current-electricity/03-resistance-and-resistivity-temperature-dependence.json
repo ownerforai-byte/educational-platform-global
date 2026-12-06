@@ -26,8 +26,8 @@
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ ohm's law: v = ir; r = ρl/a (resistivity ρ depends on material)..",
-    "Resistivity is not resistance.",
-    "α for a metal is positive.",
+    "Resistivity is not resistance: ρ (Ω·m) is the material's fingerprint; R (Ω) is what geometry does to it — copper's ρ is 1.7 × 10⁻⁸ Ω·m whether the wire is 1 cm or 1 km, but the resistances differ a million-fold.",
+    "α for a metal is positive: heating a metal raises R (α ≈ +0.004/K for copper); a semiconductor's α is negative — the sign of α is the quickest material-class test in the chapter.",
     "A semiconductor does not follow a positive α.",
     "L and A must be in metres and square metres if ρ is in ohm metres."
   ],
@@ -58,18 +58,16 @@
     "Why does a metal's resistivity rise with temperature?"
   ],
   "formulas": [
-    "V = IR",
-    "P = IV = I²R = V²/R",
-    "V_term = E − Ir"
+    "V = IR: 240 V through a 48 Ω heater draws 5 A — the working equation, valid while temperature stays fixed.",
+    "P = IV = I²R = V²/R: the heater dissipates 1,200 W — V²/R since the supply voltage is what the wall fixes.",
+    "Terminal voltage: V_term = E − Ir — a car battery (E = 12.6 V, r = 0.02 Ω) delivering 100 A sags to 10.6 V; the starter-motor dim is internal resistance made visible."
   ],
   "numericals": [
     "A metal has ρ_0 = 1.70 × 10^−8 Ω m and α = 0.0040 per kelvin. Find ρ after a rise of 50 K."
   ],
   "keyPoints": [
-    "Resistance depends on shape.",
-    "Resistivity depends on the material.",
-    "Metals increase in resistivity when heated.",
-    "Semiconductors usually decrease."
+    "Resistance depends on shape: R = ρL/A — a long thin wire resists more; resistivity ρ is the material's own property, geometry-free.",
+    "Semiconductors usually decrease: heating a semiconductor frees more carriers, so R falls — opposite to metals, whose lattice scattering grows; the sign of α separates the two classes."
   ],
   "summary": "Resistance is resistivity times length over area. Metals have a positive temperature coefficient, so ρ and R rise when they are heated. Semiconductors usually do the opposite because more carriers are freed. The linear formula is only for a limited temperature range.",
   "mcqs": [
@@ -124,7 +122,7 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "Long and thin: large R.",
+    "Long and thin: large R — R = ρL/A doubles with length and doubles again when the area halves; fuse wires are thin to guarantee their R heats them first.",
     "Metal: heat raises R. Semiconductor: heat lowers R."
   ],
   "specialNotes": [
@@ -136,10 +134,10 @@
     "Say whether α is the metal value or a semiconductor."
   ],
   "importantConcepts": [
-    "Resistivity",
-    "Temperature coefficient",
-    "Metal scattering",
-    "Semiconductor contrast"
+    "Resistivity — the material's own opposition, ρ in Ω·m: copper 1.7 × 10⁻⁸, nichrome 10⁻⁶, glass 10¹⁰ — fifteen orders of span. Example: ρ is the same for a hair-thin or hose-thick copper wire; only R = ρL/A changes with geometry.",
+    "Temperature coefficient — α in R = R₀(1 + αΔT): copper +0.004/K, nichrome +0.0004/K, semiconductors negative. Example: a copper coil warming 50 K raises R by 20 % — motor windings run hotter and draw more than their cold rating suggests.",
+    "Metal scattering — heating increases lattice vibrations, scattering electrons more often: mobility falls, R rises. Example: the free-electron picture explains α > 0 directly — more thermal jitter means shorter mean free path τ, so R = m/(ne²τ) grows.",
+    "Semiconductor contrast — heating frees MORE carriers (exponentially), overwhelming the mobility loss: R falls. Example: silicon's carrier density doubles every ~10 K near room temperature — the negative α that makes thermistors into thermometers."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

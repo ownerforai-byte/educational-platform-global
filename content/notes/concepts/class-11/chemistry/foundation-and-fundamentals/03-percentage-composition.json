@@ -82,8 +82,8 @@
   "animation3D": "chemistry",
   "motionGraphics": "chemistry",
   "examples": [
-    "Water: H₂O (compound)",
-    "Air: mixture of N₂, O₂, etc."
+    "Percentage composition worked: in H₂O, %H = (2×1)/18 × 100 = 11.1 %, %O = 88.9 % — every 18 g of water carries 2 g of hydrogen, the arithmetic fertiliser bags and ore grades are built on.",
+    "Air's composition is volume-percent, not mass: 78 % N₂ by volume but only ~75 % by mass — a reminder that gas percentages are counted in moles, not grams."
   ],
   "practiceQuestions": [
     "Compute % C in glucose (C₆H₁₂O₆).",
@@ -236,5 +236,9 @@
   "visualType": "percentage-composition",
   "numericals": [
     "Problem: Calculate the percentage of N in NH₃ and urea and compare."
+  ],
+  "importantConcepts": [
+    "Percentage composition = (mass of element in one formula unit / molar mass) × 100 — e.g. urea CO(NH₂)₂: N = 28/60 × 100 = 46.7%, the highest of any solid fertiliser.",
+    "Reverse direction: percentage data → empirical formula via mole ratios (assume 100 g, divide by atomic masses, normalise) — the forward and reverse uses make this the workhorse of formula analysis."
   ]
 }

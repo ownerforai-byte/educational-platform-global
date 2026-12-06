@@ -42,8 +42,8 @@
   ],
   "universalFacts": [
     "answer pattern for \"Polarization — Brewster's law and polaroids\": define → method → result. Structure earns the marks on 6–10 mark questions.",
-    "n = tan i_p",
-    "Malus: I = I_0 cos^2 θ"
+    "n = tan i_p holds for every dielectric: the Brewster angle rises with n — diamond (2.42) polarises at 67.5°, water (1.33) at 53°; the refracted-and-reflected-perpendicular condition is the law's proof.",
+    "I = I₀cos²θ is intensity through an ANALYSER: the transmitted E-amplitude is E₀cos θ, and intensity goes as amplitude squared — the cos² that no amount of intuition substitutes for."
   ],
   "examples": [
     "Light is a transverse electromagnetic wave. Its electric field can point in any direction in the plane perpendicular to the ray. Polarised light has that field along one line.",
@@ -57,8 +57,8 @@
   ],
   "formulas": [
     "Governing equation for \"Polarization — Brewster's law and polaroids\" — state with units, then use in one numerical.",
-    "n = tan i_p",
-    "Malus: I = I_0 cos^2 θ"
+    "Brewster's law: n = tan i_p — glass (n = 1.5) polarises reflected light at i_p = tan⁻¹(1.5) ≈ 57°; at this angle reflected and refracted rays are perpendicular, and the reflection is fully plane-polarised.",
+    "Malus's law: I = I₀cos²θ — polarised light through a polaroid at angle θ loses cos² of its intensity; crossed polaroids (θ = 90°) pass NOTHING, and 45° passes half."
   ],
   "numericals": [
     "Set up the defining equation for \"Polarization — Brewster's law and polaroids\", substitute simple values, and compute the result with units.",
@@ -66,10 +66,7 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "Polarisation is a transverse-wave fact.",
-    "Brewster's angle gives full polarisation of the reflected ray.",
-    "At that angle the reflected and refracted rays are perpendicular.",
-    "A Polaroid passes one direction."
+    "A Polaroid passes one direction: the transmission axis admits only the parallel E-component — unpolarised light emerges at half intensity, polarised light obeys Malus."
   ],
   "summary": "Brewster's angle, where n = tan i_p, fully polarises the reflected light, and the reflected and refracted rays are perpendicular. A Polaroid selects one transverse direction, and Malus' law gives I_0 cos^2 θ for a second Polaroid. Crossed axes pass nothing.",
   "mcqs": [
@@ -124,22 +121,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "n = tan i_p.",
-    "Crossed means dark."
+    "n = tan i_p: glass 1.5 → i_p = 57°; water 1.33 → 53° — polaroid sunglasses cut the horizontal glare off roads and lakes because that glare is Brewster-polarised.",
+    "Crossed means dark: two polaroids at 90° pass zero — Malus's cos²90° = 0; rotate one and light returns as cos²θ — the demonstration that IS the law."
   ],
   "specialNotes": [
     "Unpolarised through one Polaroid: intensity about half.",
-    "i_p is often near 57° for glass."
+    "i_p ≈ 57° for glass (n = 1.5): tan⁻¹(1.5) = 56.3° — at this incidence the refracted ray at 33.7° makes 90° with the reflected; photographers' polarising filters rotate to this geometry."
   ],
   "importantNotes": [
-    "Use tan, not sin.",
-    "Square the cosine in Malus."
+    "Use tan, not sin: Brewster's law is n = tan i_p — the sine version belongs to Snell's law and the critical angle; the tangent is Brewster's signature and swapping them fails every polarisation numerical.",
+    "Square the cosine in Malus: I = I₀cos²θ — the square reflects amplitude-to-intensity conversion; cos θ (unsquared) is the AMPLITUDE transmission, cos²θ the intensity."
   ],
   "importantConcepts": [
-    "Plane polarisation",
-    "Brewster angle",
-    "Malus",
-    "Polaroid"
+    "Plane polarisation — the E-vector confined to one plane perpendicular to propagation: transverse waves only (sound cannot polarise). Example: reflected light off a lake is horizontally polarised — the wave's electric field lies parallel to the surface.",
+    "Brewster angle — tan i_p = n: at this incidence the reflected ray is fully polarised and perpendicular to the refracted ray. Example: glass (1.5) polarises at 57° — photographers' polarising filters exploit the glare's polarisation at just this geometry.",
+    "Malus — I = I₀cos²θ: polarised light through an analyser loses cos² of intensity. Example: crossed polaroids pass nothing (cos²90° = 0); at 45°, half passes — the law every polarimeter runs on.",
+    "Polaroid — a sheet transmitting one polarisation direction: sunglasses and camera filters are analyser-and-polariser in one. Example: rotating polaroid sunglasses kills road glare at Brewster's angle — the consumer product built on this chapter."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

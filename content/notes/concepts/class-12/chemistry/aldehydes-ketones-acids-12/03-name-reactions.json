@@ -28,7 +28,8 @@
   "animation3D": "aldehydes-ketones-acids-12",
   "motionGraphics": "aldehydes-ketones-acids-12",
   "examples": [
-    "Example 5: Application in daily life involving Name Reactions"
+    "Example: acetamide + Br₂/KOH → methylamine — the carbon count drops by one because the carbonyl carbon leaves as carbonate.",
+    "Example: acetyl chloride + H₂ over Pd/BaSO₄ (poisoned) → acetaldehyde; unpoisoned Pd would over-reduce to ethanol — the catalyst poison IS the selectivity."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Name Reactions with suitable example.",
@@ -43,22 +44,16 @@
     "Perkin, benzoin, Tollens/Fehling belong to the same carbonyl family — cluster them in revision."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Name Reactions",
-    "Statement 2: Theorem related to Name Reactions",
-    "Statement 3: Condition for Name Reactions to be valid",
-    "Statement 4: Principle governing Name Reactions",
-    "Statement 5: Corollary or consequence of Name Reactions"
+    "The Cannizzaro reaction is a disproportionation in which two molecules of an aldehyde without alpha hydrogen give one alcohol and one carboxylate in strong alkali.",
+    "The Hofmann bromamide degradation converts a primary amide to a primary amine with one fewer carbon atom using bromine and alkali."
   ],
   "importantNotes": [
     "α-H present → aldol; absent → Cannizzaro — run the check before choosing the mechanism.",
     "Clemmensen (Zn-Hg/HCl) and Wolff–Kishner (N₂H₄/KOH) both give CH₂ from C=O — pick by substrate's acid/base tolerance."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Name Reactions formula",
-    "Trick 2: Elimination technique for Name Reactions MCQs",
-    "Trick 3: Dimensional analysis shortcut for Name Reactions",
-    "Trick 4: Memory aid for Name Reactions formulas",
-    "Trick 5: Time-saving approach for Name Reactions problems"
+    "Name-reaction answers need: reagents + conditions + one balanced example — three components, three marks.",
+    "Hoffmann bromamide's 'one carbon down' is its fingerprint — any question converting an amide to an amine with fewer carbons is this reaction."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Name Reactions",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Name Reactions",
-    "Concept 2: Key theorem or principle in Name Reactions",
-    "Concept 3: Important application area of Name Reactions",
-    "Concept 4: Fundamental relationship in Name Reactions",
-    "Concept 5: Connection between Name Reactions and other topics"
+    "Every name reaction has a structural trigger: Cannizzaro needs NO α-H; aldol needs α-H; HVZ needs α-H; HVZ on formic acid fails — matching structure to reaction is the exam skill.",
+    "Reduction choice: Clemmensen works where base-sensitive groups exist... inverse — Clemmensen (acidic) for base-sensitive substrates, Wolff–Kishner (basic) for acid-sensitive ones."
   ],
   "importantTasks": [
     "Write mechanisms for aldol, Cannizzaro and HVZ with all intermediates.",
@@ -202,5 +194,12 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Cannizzaro: 2HCHO + NaOH → CH₃OH + HCOONa (disproportionation, no α-H)",
+    "Aldol: 2CH₃CHO →(dil. NaOH) CH₃CH(OH)CH₂CHO →(heat) CH₃CH=CHCHO (crotonaldehyde)",
+    "Clemmensen: C=O + Zn–Hg/HCl → CH₂ (acidic reduction); Wolff–Kishner: C=O + N₂H₄/KOH → CH₂ (basic reduction)",
+    "Hoffmann bromamide: RCONH₂ + Br₂/KOH → RNH₂ (one carbon LESS — amine from amide)",
+    "Rosenmund: RCOCl + H₂/Pd-BaSO₄ → RCHO (stops at aldehyde)"
   ]
 }

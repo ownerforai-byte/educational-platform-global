@@ -143,11 +143,11 @@
     }
   ],
   "importantConcepts": [
-    "Genetic engineering",
-    "Bioprocess engineering",
-    "Sterile culture",
-    "Host choice",
-    "Downstream processing"
+    "Genetic engineering — directly altering an organism's genome by cutting, joining and transferring DNA; its twin pillars are restriction enzymes that cut at defined sites and ligase that seals the join, making recombination a designable act. Example: moving the human insulin gene into a plasmid is genetic engineering; selective breeding is not — the difference is a test tube and a cut site.",
+    "Bioprocess engineering — scaling a laboratory reaction to industrial production: fermenter design, aeration, temperature and pH control, feeding strategy and product recovery; the biology is the same, the engineering turns litres into tonnes. Example: insulin in a 10 mL bench culture versus a 10,000 L fermenter differ only in bioprocess engineering — sterile operation at scale is the whole game.",
+    "Sterile culture — maintaining a culture free of contaminant microbes: sterilised vessels and media, aseptic transfer, filtered air; one contaminant outcompeting a slow transgenic line can destroy a batch. Example: fermenters run with steam-sterilised ports and HEPA-filtered air because a single airborne spore can eat the entire batch.",
+    "Host choice — E. coli grows fast but cannot glycosylate proteins; yeast and mammalian cells are slower but modify proteins correctly; the host decides whether the product is functional. Example: erythropoietin must be made in mammalian cells because E. coli's un-glycosylated version is destroyed in the bloodstream.",
+    "Downstream processing — after biosynthesis: cell separation, disruption, purification (chromatography, precipitation), formulation and quality control; typically the majority of total production cost. Example: the enzyme in the fermenter is biology; the vial on the shelf is downstream processing — purification decides whether the medicine is pure enough to inject."
   ],
   "importantTasks": [
     "Write the pipeline from isolated DNA to a purified product.",

@@ -56,7 +56,7 @@
   ],
   "formulas": [
     "S = c A^z, where S is species number, A is area, c is a constant and z is the slope.",
-    "log S = log c + z log A.",
+    "Species–area relationship: log S = log c + z log A — with z ≈ 0.25, a 10-fold area gain adds only ~78% more species, so bigger reserves buy fewer species than the raw area suggests.",
     "Hotspot thresholds: endemic vascular plants >= 1500, and original habitat lost > 70 percent."
   ],
   "practice": [
@@ -128,11 +128,11 @@
     }
   ],
   "importantConcepts": [
-    "Latitudinal diversity gradient",
-    "Species-area relationship",
-    "Slope z",
-    "Biodiversity hotspot criteria",
-    "Nepal's altitude gradient"
+    "Latitudinal diversity gradient — species richness rises from poles toward the tropics: a temperate forest holds a few hundred plant species while a single hectare of Amazon holds over a thousand; explanations include year-round productivity, low seasonality and long uninterrupted evolutionary time. Example: Nepal mirrors it in miniature — Terai sal forest (few dominant trees) vs mid-hill forests with hundreds of tree species.",
+    "Species-area relationship — species number rises with area as S = cA^z; larger islands and habitats sample more niches and populations, and 10× the area adds roughly 0.2–0.4 in log terms (z ≈ 0.25 typical, up to 0.7 for isolated islands). Example: doubling reserve area does not double species — it adds only ~20–30%, so reserve design must protect whole habitat types, not just size.",
+    "Slope z — the exponent in S = cA^z measures how fast richness accumulates with area; z is ~0.15–0.35 on contiguous mainland, steeper (~0.5–0.7) on isolated islands or habitat fragments where immigration fails. Example: a fragmented forest patch behaves like an island with high z — losing area costs disproportionately many species, the quantitative argument against fragmentation.",
+    "Biodiversity hotspot criteria — Myers's criteria: exceptionally high endemic plant species (≥1,500 endemic vascular plants) plus habitat loss of ≥70% of original extent; 36 hotspots hold most of Earth's endangered endemics on a small land fraction. Example: the Himalaya qualifies with ~10,000 endemic plants and heavy deforestation — Nepal sits inside a global priority zone.",
+    "Nepal's altitude gradient — 60 m to 8,848 m compresses tropical-to-nival zones into ~150 km, stacking 6 vegetation belts and exceptionally high richness per km²; richness peaks at mid-altitudes (1,000–2,500 m) where moisture and warmth overlap. Example: mid-hill forests hold more breeding birds than both the hot Terai and the barren high Himal — the mid-altitude peak is a real ecological pattern."
   ],
   "importantTasks": [
     "Plot the idea of log S against log A and mark z as the slope.",

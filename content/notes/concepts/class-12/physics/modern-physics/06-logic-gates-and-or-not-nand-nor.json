@@ -22,11 +22,8 @@
     "Review common mistakes related to Logic Gates"
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Logic Gates formula",
-    "Trick 2: Elimination technique for Logic Gates MCQs",
-    "Trick 3: Dimensional analysis shortcut for Logic Gates",
-    "Trick 4: Memory aid for Logic Gates formulas",
-    "Trick 5: Time-saving approach for Logic Gates problems"
+    "De Morgan: NAND = Ā + B̄ (OR of inverted inputs); NOR = Ā·B̄ — write both identities and most gate-circuit questions collapse.",
+    "Truth-table discipline: list all 2ⁿ input combinations in binary order — skipping rows loses the marks the table was meant to earn."
   ],
   "practiceQuestions": [
     "Q2. Solve problems related to Logic Gates.",
@@ -122,10 +119,7 @@
     }
   ],
   "keyPoints": [
-    "AND, OR, NOT are the basic gates; NAND, NOR are universal.",
-    "Output expressions: AND = A·B, OR = A + B, NAND = (A·B)', NOR = (A + B)'.",
-    "De Morgan's theorems convert between NAND/NOR forms.",
-    "XOR gives 1 for unequal inputs."
+    "XOR gives 1 for unequal inputs: 00→0, 01→1, 10→1, 11→0 — the 'difference detector', built from two ANDs, an OR and a NOT."
   ],
   "confusion": [
     "❌ XOR and OR are the same. ✅ XOR excludes the both-1 case — its output is 0 when inputs match."
@@ -148,7 +142,7 @@
   ],
   "importantNotes": [
     "Basic and derived gates with truth tables.",
-    "NAND/NOR universality."
+    "NAND/NOR universality: every gate (AND, OR, NOT, XOR) can be built from NAND alone (or NOR alone) — NOT is NAND tied inputs, AND is NAND followed by NAND-as-NOT; the fact that makes NAND the chip industry's primitive."
   ],
   "numericals": [
     "Problem: Write the truth table for a NAND gate and show how to build NOT from NAND.",

@@ -19,7 +19,7 @@
     "Solve at least 5 problems on sex determination from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Solve the carrier-mother cross."
+    "Solve the carrier-mother cross: XᴴXʰ × XᴴY — show that half the sons inherit haemophilia and half the daughters are carriers, demonstrating criss-cross inheritance."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -29,7 +29,8 @@
   "animation3D": "heredity-evolution",
   "motionGraphics": "heredity-evolution",
   "examples": [
-    "Example 5: Application in daily life involving Sex Determination"
+    "Example: colour-blind mother (X^c X^c) × normal father (X^Y) → all daughters carriers (X^c X), all sons colour-blind (X^c Y) — the classic criss-cross.",
+    "Example: haemophilia pedigree: affected males descend from CARRIER mothers through unaffected sires — queen Victoria's descendants spread it across European royalty."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Sex Determination with suitable example.",
@@ -43,22 +44,16 @@
     "Colour-blindness frequency in males (~8%) exceeds females because males are hemizygous — explain it."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Sex Determination",
-    "Statement 2: Theorem related to Sex Determination",
-    "Statement 3: Condition for Sex Determination to be valid",
-    "Statement 4: Principle governing Sex Determination",
-    "Statement 5: Corollary or consequence of Sex Determination"
+    "In humans the sex of the child is determined by the sex chromosome carried by the father's sperm.",
+    "X-linked recessive traits such as colour blindness and haemophilia appear predominantly in males and pass from carrier mothers to sons."
   ],
   "importantNotes": [
-    "XX–XY: father determines sex.",
+    "XX–XY: the father determines sex — every egg carries an X, sperm carry X or Y; the Y-linked SRY gene switches testis development on, so the sperm's cargo decides.",
     "X-linked recessives show criss-cross inheritance and male bias."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Sex Determination formula",
-    "Trick 2: Elimination technique for Sex Determination MCQs",
-    "Trick 3: Dimensional analysis shortcut for Sex Determination",
-    "Trick 4: Memory aid for Sex Determination formulas",
-    "Trick 5: Time-saving approach for Sex Determination problems"
+    "Pedigree sex-linked test: affected MALE with affected SON (via unaffected mother) suggests X-linked recessive; male-to-male transmission rules OUT X-linkage.",
+    "Always write sex chromosomes in gametes for these problems — omitting them causes the common '50% affected' error."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Sex Determination",
@@ -101,11 +96,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Sex Determination",
-    "Concept 2: Key theorem or principle in Sex Determination",
-    "Concept 3: Important application area of Sex Determination",
-    "Concept 4: Fundamental relationship in Sex Determination",
-    "Concept 5: Connection between Sex Determination and other topics"
+    "Sex determination mechanisms vary: XX–XY (humans), ZW (birds, female heterogametic), XO (some insects), haplo-diploid (bees — fertilisation decides female).",
+    "X-linked recessive traits appear far more in males (hemizygous — one X only); females need both X's affected, so carriers bridge generations."
   ],
   "importantTasks": [
     "Work the carrier-mother × normal-father cross with sex and trait outcomes."
@@ -149,5 +141,10 @@
   ],
   "numericals": [
     "Pedigree-drill: work the carrier-mother cross and predict offspring outcomes."
+  ],
+  "formulas": [
+    "XX–XY system (humans): father's sperm (X or Y) decides sex — 50:50 expectation",
+    "Humans: 23 pairs; sex determined by SRY gene on Y; ZW system (birds): female is heterogametic (ZW)",
+    "Sex-linked inheritance: X-linked recessive shows criss-cross pattern (father→daughter, mother→son)"
   ]
 }

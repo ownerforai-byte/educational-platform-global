@@ -36,7 +36,8 @@
   "animation3D": "current-electricity",
   "motionGraphics": "current-electricity",
   "examples": [
-    "Example 5: Application in daily life involving Ohm's Law"
+    "Example: copper wire, l = 10 m, d = 1 mm (A = π×(0.5×10⁻³)² ≈ 7.85×10⁻⁷ m²): R = (1.7×10⁻⁸ × 10)/(7.85×10⁻⁷) ≈ 0.22 Ω.",
+    "Example: a 60 W, 220 V bulb: R = V²/P = 220²/60 ≈ 807 Ω when hot (at operating temperature — its cold resistance is far lower)."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Ohm's Law with suitable example.",
@@ -59,11 +60,8 @@
     "Metal vs semiconductor temperature behaviour."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Ohm's Law formula",
-    "Trick 2: Elimination technique for Ohm's Law MCQs",
-    "Trick 3: Dimensional analysis shortcut for Ohm's Law",
-    "Trick 4: Memory aid for Ohm's Law formulas",
-    "Trick 5: Time-saving approach for Ohm's Law problems"
+    "Resistivity questions: keep SI units (ρ in Ω·m, dimensions in m) — mixing mm² with metres is the top numerical error.",
+    "Bulb brightness questions hinge on HOT resistance: quote R = V²/P at rated values, and mention cold resistance is lower (why bulbs fail at switch-on)."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Ohm's Law",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Ohm's Law",
-    "Concept 2: Key theorem or principle in Ohm's Law",
-    "Concept 3: Important application area of Ohm's Law",
-    "Concept 4: Fundamental relationship in Ohm's Law",
-    "Concept 5: Connection between Ohm's Law and other topics"
+    "Ohm's law is a MATERIAL behaviour (linear conductors at constant temperature), not a universal law — diodes and electrolytes violate it, which is why V–I graphs curve.",
+    "Drift velocity is tiny (~10⁻⁴ m/s) yet lights turn on instantly because the ELECTRIC FIELD propagates at near light speed, not the electrons."
   ],
   "importantTasks": [
     "Compute one temperature coefficient and sketch two I–V curves."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: A wire's resistance is 5 Ω at 20 °C and 5.4 Ω at 60 °C. Find α.",
     "Problem: Sketch I–V curves for an ohmic resistor and a diode."
+  ],
+  "formulas": [
+    "Ohm's law: V = IR (constant temperature); R = ρl/A (ρ = resistivity, Ω·m)",
+    "Temperature dependence: R_t = R₀(1 + αΔT) for conductors (α positive); thermistors have negative α",
+    "Current density J = I/A = σE (microscopic Ohm's law); conductivity σ = 1/ρ = ne²τ/m"
   ]
 }

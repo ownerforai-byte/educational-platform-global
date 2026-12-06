@@ -53,7 +53,7 @@
   "animation3D": "thermal-expansion",
   "motionGraphics": "thermal-expansion",
   "examples": [
-    "Example 5: Application in daily life involving Dulong and Petit method of determining expansivity of liquid"
+    "Example: measured apparent γ = 150×10⁻⁶ with glass bulb γ = 27×10⁻⁶ → real γ = 177×10⁻⁶ (typical of a liquid like olive oil)."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Dulong and Petit method of determining expansivity of liquid with suitable example.",
@@ -67,22 +67,16 @@
     "Aquatic life survives winter because 4 °C water sinks, insulating the lake bottom — the payoff of the anomaly."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Dulong and Petit method of determining expansivity of liquid",
-    "Statement 2: Theorem related to Dulong and Petit method of determining expansivity of liquid",
-    "Statement 3: Condition for Dulong and Petit method of determining expansivity of liquid to be valid",
-    "Statement 4: Principle governing Dulong and Petit method of determining expansivity of liquid",
-    "Statement 5: Corollary or consequence of Dulong and Petit method of determining expansivity of liquid"
+    "The Dulong and Petit method determines the real expansivity of a liquid by measuring its apparent expansion and correcting for the expansion of the containing vessel.",
+    "The real cubical expansivity of a liquid is the sum of its apparent expansivity in a given vessel and the cubical expansivity of that vessel."
   ],
   "importantNotes": [
-    "γ_abs = γ_app + γ_container.",
-    "Water: maximum density at 4 °C."
+    "Dulong–Petit logic: weigh the liquid's overflow for a known temperature rise; γ_app = overflow/(V·ΔT), and the true γ_abs = γ_app + γ_vessel — the container's expansion must be added back, which is the method's whole point.",
+    "Water's 4 °C anomaly in context: below 4 °C water EXPANDS on cooling — pipes burst from the freezing end, lakes stratify — the exception that proves expansion coefficients are usually positive."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Dulong and Petit method of determining expansivity of liquid formula",
-    "Trick 2: Elimination technique for Dulong and Petit method of determining expansivity of liquid MCQs",
-    "Trick 3: Dimensional analysis shortcut for Dulong and Petit method of determining expansivity of liquid",
-    "Trick 4: Memory aid for Dulong and Petit method of determining expansivity of liquid formulas",
-    "Trick 5: Time-saving approach for Dulong and Petit method of determining expansivity of liquid problems"
+    "Always add the container's γ to the measured apparent value — real = apparent + vessel.",
+    "Describe the apparatus in one sentence (U-tube, two baths, level difference) for the diagram mark."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Dulong and Petit method of determining expansivity of liquid",
@@ -125,11 +119,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Dulong and Petit method of determining expansivity of liquid",
-    "Concept 2: Key theorem or principle in Dulong and Petit method of determining expansivity of liquid",
-    "Concept 3: Important application area of Dulong and Petit method of determining expansivity of liquid",
-    "Concept 4: Fundamental relationship in Dulong and Petit method of determining expansivity of liquid",
-    "Concept 5: Connection between Dulong and Petit method of determining expansivity of liquid and other topics"
+    "Any liquid-expansion measurement through a vessel sees APPARENT expansion; the vessel's own expansion must be added back.",
+    "The Dulong–Petit method uses a U-tube with the bulb immersed in baths at two temperatures — the liquid level difference gives the expansion directly."
   ],
   "importantTasks": [
     "Convert one apparent expansivity to absolute and explain the water anomaly."
@@ -185,5 +176,9 @@
   "numericals": [
     "Problem: A liquid's apparent γ = 8×10⁻⁴ K⁻¹ in a glass vessel with γ_glass = 2.7×10⁻⁵ K⁻¹. Find the absolute γ.",
     "Problem: Anomalous expansion of water — explain why lakes freeze from the top at 4 °C."
+  ],
+  "formulas": [
+    "Dulong–Petit apparatus: γ_liquid = γ_app + γ_vessel (measuring apparent, correcting for the bulb)",
+    "Balance-column method: the liquid column height compensates expansion — γ from the column shift"
   ]
 }

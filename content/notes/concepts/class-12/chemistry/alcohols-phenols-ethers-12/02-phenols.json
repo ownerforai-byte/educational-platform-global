@@ -31,9 +31,9 @@
   "animation3D": "alcohols-phenols-ethers-12",
   "motionGraphics": "alcohols-phenols-ethers-12",
   "examples": [
-    "Real-world application of Phenols",
+    "Phenol at work: dilute phenol was carbolic acid, Lister's original antiseptic; today 2,4,6-trichlorophenol preserves wood and bisphenol-A builds polycarbonate — one hydroxyl-on-benzene motif, three industries.",
     "Practical demonstration of Phenols concepts",
-    "Diagram-based question on Phenols",
+    "Draw phenol's resonance: the O lone pair delocalises into the ring, putting negative charge at ortho and para positions — the same drawing that explains both its acidity and its directing effects.",
     "Application in daily life involving Phenols",
     "Worked: identify given → pick sub-concept → apply standard form → check units / edges."
   ],
@@ -47,15 +47,15 @@
     "solve / apply for \"Phenols: acidity, electrophilic substitution, Kolbe's rea…\" and verify the answer is plausible."
   ],
   "formulas": [
-    "Application formula for Phenols",
-    "Derivation result for Phenols"
+    "pKa ladder: p-cresol 10.3 > phenol 10.0 > p-chlorophenol 9.4 > p-nitrophenol 7.2 — each substituent's electronic effect is readable straight off the pKa.",
+    "Kolbe–Schmidt net: C₆H₅ONa + CO₂ → o-HOC₆H₄COONa; acidify → salicylic acid — acetylate with acetic anhydride and the product is aspirin."
   ],
   "keyPoints": [
-    "• Phenols",
-    "• Acidity",
-    "• Electrophilic substitution",
-    "• Kolbe's reaction",
-    "• Reimer-Tiemann reaction"
+    "Phenol is acidic (pKa ≈ 10) because the phenoxide anion delocalises its negative charge into the ring; electron-withdrawing groups boost acidity and electron-donating groups reduce it.",
+    "Electrophilic substitution is ring-directed and fast: –OH activates so strongly that bromination without a catalyst gives 2,4,6-tribromophenol instantly — the white precipitate that is the phenol test.",
+    "Kolbe–Schmidt: sodium phenoxide + CO₂ under pressure → sodium salicylate → salicylic acid — the start of every aspirin synthesis.",
+    "Reimer–Tiemann: phenol + CHCl₃ + aq. NaOH → salicylaldehyde — the –CHO lands ortho.",
+    "Phenol vs alcohol: no reaction with NaHCO₃ but dissolves in NaOH — the two-tube test separating phenol from acid and alcohol at once."
   ],
   "summary": "Phenols is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
@@ -63,22 +63,16 @@
     "Phenol turns FeCl₃ violet (complex) — the distinguishing test from alcohols; quote it with Luca's contrast."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Phenols",
-    "Statement 2: Theorem related to Phenols",
-    "Statement 3: Condition for Phenols to be valid",
-    "Statement 4: Principle governing Phenols",
-    "Statement 5: Corollary or consequence of Phenols"
+    "Phenols are more acidic than alcohols because the negative charge of the phenoxide ion is delocalised over the aromatic ring by resonance.",
+    "Electron-withdrawing substituents at ortho and para positions increase the acidity of phenols by stabilising the phenoxide ion."
   ],
   "importantNotes": [
     "Phenol's acidity comes from the resonance-stabilised phenoxide; ring substituents tune it (NO₂ up, CH₃ down).",
     "Bromine water reacts instantly to 2,4,6-tribromophenol — no catalyst needed, the standard test."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Phenols formula",
-    "Trick 2: Elimination technique for Phenols MCQs",
-    "Trick 3: Dimensional analysis shortcut for Phenols",
-    "Trick 4: Memory aid for Phenols formulas",
-    "Trick 5: Time-saving approach for Phenols problems"
+    "Acidity ordering by substituent: NO₂ (−R,−I) raises acidity at o/p positions most; CH₃ (+I) lowers — draw the resonance of phenoxide with the substituent's position in mind.",
+    "Ortho-para physical-property question: intramolecular H-bond → steam-volatile (o-nitrophenol); intermolecular → non-volatile (p-nitrophenol) — one application worth memorising."
   ],
   "examNotes": [
     "Acidity comparisons: electron-withdrawing groups strengthen phenol's acidity; donors weaken — quote one pair (p-nitrophenol vs p-cresol).",
@@ -132,11 +126,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Phenols",
-    "Concept 2: Key theorem or principle in Phenols",
-    "Concept 3: Important application area of Phenols",
-    "Concept 4: Fundamental relationship in Phenols",
-    "Concept 5: Connection between Phenols and other topics"
+    "Phenol's acidity is resonance: the negative charge of phenoxide delocalises to ortho/para ring carbons, while an alkoxide's charge is trapped on oxygen.",
+    "o-Nitrophenol steam-distils while p-nitrophenol does not — INTRAMOLECULAR H-bonding (chelation) in the ortho isomer kills intermolecular association, lowering b.p."
   ],
   "importantTasks": [
     "Write Kolbe and Reimer–Tiemann with conditions and products.",

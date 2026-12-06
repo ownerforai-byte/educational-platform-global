@@ -28,7 +28,8 @@
   "animation3D": "aldehydes-ketones-acids-12",
   "motionGraphics": "aldehydes-ketones-acids-12",
   "examples": [
-    "Example 5: Application in daily life involving Aldehydes and Ketones"
+    "Example: acetaldehyde gives silver mirror with Tollens but acetone does not — the single most-used distinction pair.",
+    "Example: formaldehyde undergoes Cannizzaro (no α-carbon) while acetaldehyde undergoes aldol (α-H present) — one structural feature decides the reaction."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Aldehydes and Ketones with suitable example.",
@@ -43,22 +44,16 @@
     "Haloform test mechanism: three α-halogenations then C–C cleavage — write the overall equation for acetone → CHI₃ + CH₃COONa."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Aldehydes and Ketones",
-    "Statement 2: Theorem related to Aldehydes and Ketones",
-    "Statement 3: Condition for Aldehydes and Ketones to be valid",
-    "Statement 4: Principle governing Aldehydes and Ketones",
-    "Statement 5: Corollary or consequence of Aldehydes and Ketones"
+    "Aldehydes are generally more reactive than ketones toward nucleophilic addition because of greater positive character at the carbonyl carbon and less steric hindrance.",
+    "Aldehydes lacking alpha hydrogen undergo Cannizzaro disproportionation with concentrated alkali, yielding an alcohol and a carboxylate salt."
   ],
   "importantNotes": [
     "C=O carbon is electrophilic: Nu attacks, O⁻ forms, then protonation — addition, not substitution.",
     "Aldehydes > ketones in reactivity (electronic + steric); Tollens'/Fehling's separate the two families."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Aldehydes and Ketones formula",
-    "Trick 2: Elimination technique for Aldehydes and Ketones MCQs",
-    "Trick 3: Dimensional analysis shortcut for Aldehydes and Ketones",
-    "Trick 4: Memory aid for Aldehydes and Ketones formulas",
-    "Trick 5: Time-saving approach for Aldehydes and Ketones problems"
+    "Test matrix: Tollens/Fehling/Benedict/Schiff → aldehyde-only; iodoform → methyl ketones + acetaldehyde; 2,4-DNP → both — memorise who responds to what.",
+    "Aldol vs Cannizzaro in one question: check for α-hydrogen — its presence forces aldol, its absence forces Cannizzaro."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Aldehydes and Ketones",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Aldehydes and Ketones",
-    "Concept 2: Key theorem or principle in Aldehydes and Ketones",
-    "Concept 3: Important application area of Aldehydes and Ketones",
-    "Concept 4: Fundamental relationship in Aldehydes and Ketones",
-    "Concept 5: Connection between Aldehydes and Ketones and other topics"
+    "Why aldehydes are more reactive than ketones: two alkyl groups in ketones donate (+I/+R) electron density and crowd the carbonyl — less δ+, more hindered; formaldehyde > aldehyde > ketone in every addition.",
+    "Carbonyl polarity: C δ+ = the electrophilic site attacked by nucleophiles (CN⁻, NH₂OH, RMgX); O δ− is protonated in acid-catalysed additions."
   ],
   "importantTasks": [
     "Tabulate aldehyde vs ketone reactivity through HCN, NaHSO₃, Tollens', Fehling's and iodoform columns.",
@@ -212,5 +204,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Nucleophilic addition: >C=O + HCN → cyanohydrin; + NaHSO₃ → bisulphite adduct; + RMgX → alcohol (after H₃O⁺)",
+    "Tollens: RCHO + 2[Ag(NH₃)₂]⁺ + 3OH⁻ → RCOO⁻ + 2Ag↓ (silver mirror) + 4NH₃ + 2H₂O; ketones NEGATIVE",
+    "Haloform: CH₃CO– + I₂/NaOH → CHI₃ (yellow); aldehyde test: Schiff's reagent pink (aldehydes only)",
+    "Cannizzaro: 2HCHO + NaOH(conc.) → CH₃OH + HCOONa (no α-H); Aldol: 2CH₃CHO →(dil. NaOH) β-hydroxy aldehyde (has α-H)"
   ]
 }

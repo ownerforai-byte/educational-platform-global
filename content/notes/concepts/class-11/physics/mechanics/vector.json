@@ -47,16 +47,12 @@
   ],
   "formulas": [
     "Ax=Acosθ, Ay=Asinθ; |A|=√(Ax²+Ay²).",
-    "A·B=ABcosθ; |A×B|=ABsinθ."
+    "Dot and cross: A·B = AB cos θ (scalar; θ = 90° gives zero — perpendicular vectors do no work on each other) and |A×B| = AB sin θ (vector; θ = 0 gives zero — parallel vectors make no torque)."
   ],
   "keyPoints": [
-    "Set axes and angle reference before resolving.",
-    "Components carry signs; magnitude is nonnegative.",
-    "Check resultant direction and magnitude geometrically.",
-    "A vector has magnitude and direction",
-    "Components add separately",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "Components add separately: 3 N east + 4 N north is 5 N at 53°, not 7 N — resolve, add, recombine.",
+    "Convert units before substituting: match metres with metres before the Pythagoras step — mixing cm with m inflates one component silently.",
+    "Quote the unit with the result: 'R = 5 N at 53° north of east' — magnitude, unit AND direction; a vector answer missing direction is half an answer."
   ],
   "summary": "Vector calculations become systematic through components: resolve, add componentwise, then recover magnitude and direction. Scalars do not use this procedure.",
   "specialNotes": [
@@ -75,7 +71,7 @@
   ],
   "examShortTricks": [
     "Ax=Acosθ, Ay=Asinθ; |A|=√(Ax²+Ay²).",
-    "A·B=ABcosθ; |A×B|=ABsinθ."
+    "One-line distinguishers: dot = AB cos θ (zero for perpendicular; used in work), cross = AB sin θ (zero for parallel; used in torque) — pick the product by which way the zero must fall."
   ],
   "examNotes": [
     "Resolve a 20 m vector at 60° above +x.",
@@ -83,13 +79,9 @@
     "Why is path length not added as a vector?"
   ],
   "importantConcepts": [
-    "Set axes and angle reference before resolving.",
-    "Components carry signs; magnitude is nonnegative.",
-    "Check resultant direction and magnitude geometrically.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Scalar vs vector — scalars carry magnitude only (mass 5 kg, speed 20 m/s); vectors carry magnitude AND direction (velocity 20 m/s north, force 10 N at 30°). Example: driving a full circle at constant 20 m/s has zero displacement — the vector said so all along.",
+    "Vector addition by components — resolve, add x and y separately, recombine: R = √(Rx² + Ry²), θ = tan⁻¹(Ry/Rx). Example: 3 N east + 4 N north = 5 N at 53° — never '3 + 4 = 7 N', that arithmetic belongs to scalars.",
+    "Dot and cross products — A·B = AB cos θ (scalar, work), |A×B| = AB sin θ (vector, torque), with direction by right-hand rule. Example: W = F·d uses the dot (θ = 0 gives full Fd; θ = 90° gives zero), while τ = r×F uses the cross."
   ],
   "importantTasks": [
     "Resolve a 20 m vector at 60° above +x.",

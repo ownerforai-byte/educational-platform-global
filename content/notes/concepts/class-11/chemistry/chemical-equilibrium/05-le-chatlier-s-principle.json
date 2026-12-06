@@ -119,10 +119,10 @@
     "Why does a catalyst not shift equilibrium?"
   ],
   "formulas": [
-    "Kc = [Products]/[Reactants]",
-    "Kp = Kc(RT)^Δn",
-    "pH = -log[H⁺]",
-    "Ka × Kb = Kw"
+    "Kc is temperature's property alone: for N₂ + 3H₂ ⇌ 2NH₃, Kc = [NH₃]²/[N₂][H₂]³ — Le Chatelier shifts the position, but only changing T shifts the constant itself.",
+    "Kp = Kc(RT)^Δn — for the ammonia synthesis Δn = −2; compressing the mixture shifts equilibrium toward fewer moles (NH₃), the industrial reason for 200 atm.",
+    "pH = −log[H⁺]: adding acid to pure water at pH 7 pushes [H⁺] up and the reading falls — the scale is inverse, which surprises every first-time titration student.",
+    "Ka × Kb = Kw: adding common ion CH₃COO⁻ to acetic acid suppresses dissociation — the buffer's mathematical backbone, since Ka stays fixed while [H⁺] readjusts."
   ],
   "keyPoints": [
     "Core point for 05 le chatlier s principle."
@@ -215,5 +215,9 @@
   "visualType": "le-chateliers-principle",
   "numericals": [
     "Problem: Apply Le Chatelier to N₂ + 3H₂ ⇌ 2NH₃ for (a) ↑P (b) ↑T (c) remove NH₃."
+  ],
+  "importantConcepts": [
+    "Industrial applications: Haber (NH₃) uses 200 atm because 4 mol → 2 mol favours high pressure and ~450 °C as the yield-vs-rate compromise; Contact (H₂SO₄) uses 1–2 atm because Δn = 0 makes pressure pointless.",
+    "Concentration removal trick: continuously liquefying/absorbing the product (NH₃ condenses, SO₃ absorbed in H₂SO₄) drags the equilibrium forward — this is how industry beats an unfavourable K."
   ]
 }

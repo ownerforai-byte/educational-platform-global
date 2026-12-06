@@ -28,7 +28,8 @@
   "animation3D": "differential-equations",
   "motionGraphics": "differential-equations",
   "examples": [
-    "Example 5: Application in daily life involving Homogeneous and Linear DEs"
+    "Example: dy/dx = (x + y)/x → homogeneous: y = vx gives v + x dv/dx = 1 + v → x dv/dx = 1 → v = ln x + C → y = x ln x + Cx.",
+    "Example: dy/dx + y/x = x² → IF = e^(ln x) = x → y·x = ∫x³ dx = x⁴/4 + C → y = x³/4 + C/x."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Homogeneous and Linear DEs with suitable example.",
@@ -43,22 +44,16 @@
     "Verify each solution by substituting back into the DE — cheap insurance against algebra slips."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Homogeneous and Linear DEs",
-    "Statement 2: Theorem related to Homogeneous and Linear DEs",
-    "Statement 3: Condition for Homogeneous and Linear DEs to be valid",
-    "Statement 4: Principle governing Homogeneous and Linear DEs",
-    "Statement 5: Corollary or consequence of Homogeneous and Linear DEs"
+    "A homogeneous first-order equation in x and y reduces to a separable equation by the substitution y = vx.",
+    "A linear first-order equation is solved by multiplying through by the integrating factor e^(∫P dx), which renders the left side an exact derivative."
   ],
   "importantNotes": [
     "Type decision tree: separable → separate; same degree in x,y → y = vx; linear form → integrating factor.",
     "Always add +C at the integration step, then apply initial conditions — the constant is where marks hide."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Homogeneous and Linear DEs formula",
-    "Trick 2: Elimination technique for Homogeneous and Linear DEs MCQs",
-    "Trick 3: Dimensional analysis shortcut for Homogeneous and Linear DEs",
-    "Trick 4: Memory aid for Homogeneous and Linear DEs formulas",
-    "Trick 5: Time-saving approach for Homogeneous and Linear DEs problems"
+    "Compute IF with ∫P dx — for P = 1/x it is x, for P = 2x it is e^(x²); never integrate P itself into the solution.",
+    "Homogeneous substitution: replace EVERY y by vx including inside dy/dx via the product rule — forgetting the x(dv/dx) term is the top error."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Homogeneous and Linear DEs",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Homogeneous and Linear DEs",
-    "Concept 2: Key theorem or principle in Homogeneous and Linear DEs",
-    "Concept 3: Important application area of Homogeneous and Linear DEs",
-    "Concept 4: Fundamental relationship in Homogeneous and Linear DEs",
-    "Concept 5: Connection between Homogeneous and Linear DEs and other topics"
+    "Homogeneity test: replace x → tx, y → ty; if the equation is unchanged in form (all terms same degree), substitute y = vx.",
+    "The integrating factor is chosen precisely so that (IF·y)′ = IF·Q — the left side becomes an exact product derivative."
   ],
   "importantTasks": [
     "Solve one DE of each type: separable, homogeneous, linear.",
@@ -202,5 +194,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Homogeneous DE: dy/dx = F(y/x) → substitute y = vx → dy/dx = v + x(dv/dx) → separable in v and x",
+    "Linear first-order: dy/dx + Py = Q → integrating factor IF = e^(∫P dx) → solution: y·IF = ∫Q·IF dx + C",
+    "Check linearity: y and dy/dx appear to power 1 and are not inside other functions"
   ]
 }

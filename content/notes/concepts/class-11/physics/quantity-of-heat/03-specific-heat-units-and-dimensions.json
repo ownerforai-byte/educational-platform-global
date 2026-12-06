@@ -22,15 +22,13 @@
     "How does heat capacity differ from specific heat?"
   ],
   "formulas": [
-    "Q = mc Δθ",
-    "[c] = [L^2 T^-2 K^-1]"
+    "Q = mcΔθ: 0.5 kg copper through 100 K takes 0.5 × 385 × 100 = 19.25 kJ — mass, specific heat and rise, multiplied in that order.",
+    "Dimensions: [c] = L²T⁻²K⁻¹, from [Q]/([m][Δθ]) = ML²T⁻²/(M·K) — the kelvin rides through because temperature differences carry their own dimension."
   ],
   "keyPoints": [
-    "Connection of Specific Heat Capacity — Units & Dimensional Formula to other topics",
-    "c is heat per unit mass per unit temperature rise.",
-    "SI unit J kg^-1 K^-1.",
-    "Water has a large specific heat.",
-    "Dimensions follow from Q = mc Δθ."
+    "SI unit J kg⁻¹ K⁻¹: water 4200, copper 385, aluminium 900 — the three values most numericals quote.",
+    "Water has a large specific heat: it absorbs ~5× iron's heat per kg per kelvin — the physical reason behind coolers, climate moderation and calorimeter design.",
+    "Dimensions follow from Q = mcΔθ: [c] = L²T⁻²K⁻¹ — check it once and dimensional questions in this topic become free marks."
   ],
   "summary": "Specific Heat Capacity — Units & Dimensional Formula covers essential principles and applications.",
   "specialNotes": [
@@ -99,11 +97,10 @@
     }
   ],
   "importantConcepts": [
-    "Definition and significance of Specific Heat Capacity — Units & Dimensional Formula.",
-    "Specific heat",
-    "Q = mc Δθ",
-    "Dimensions of c",
-    "Heat capacity"
+    "Specific heat definition — heat per unit mass per unit temperature rise: c = Q/(mΔθ). Example: 4,200 J raises 1 kg water by 1 K — the definition, the number and the unit (J kg⁻¹ K⁻¹) in one sentence.",
+    "Q = mcΔθ — the working equation: 0.5 kg copper (c = 385) through 100 K absorbs 19.25 kJ. Example: the same heat would push 0.5 kg water (c = 4200) only 9.2 K — specific heat is the thermal inertia per kilogram.",
+    "Dimensions of c — from Q = mcΔθ: [c] = [Q]/([m][Δθ]) = L²T⁻²K⁻¹. Example: the same dimensions as (velocity)²/temperature — a hint that specific heat connects microscopic speeds to macroscopic temperature.",
+    "Heat capacity vs specific heat — C = mc (J/K, whole object) vs c (J/kg·K, per unit mass). Example: a 2 kg copper block has C = 770 J/K but c = 385 J/kg·K — double the mass and C doubles while c stays put."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",
@@ -111,7 +108,7 @@
   ],
   "confusion": [
     "Specific heat is not latent heat. Latent heat changes the state at constant temperature.",
-    "c and C are different. C = mc.",
+    "c and C are different: c is specific heat (per kg, J/kg·K), C = mc is heat capacity (whole object, J/K) — a 2 kg block: c = 385, C = 770; using C where c belongs (or the reverse) scales the answer by the mass.",
     "A temperature in °C may be used for a difference. A formula that needs the thermodynamic temperature needs kelvin.",
     "The calorie is an older heat unit. The SI answer is in joules."
   ],
@@ -121,8 +118,8 @@
     "Finish with the number, the unit, and the direction when the quantity has one."
   ],
   "universalFacts": [
-    "Q = mc Δθ",
-    "[c] = [L^2 T^-2 K^-1]"
+    "Q = mcΔθ is linear in all three factors: double the mass, the rise or the specific heat and the heat doubles — the proportionality calorimetry's mixing problems exploit.",
+    "[c] = L²T⁻²K⁻¹ — the same dimensions as speed² per kelvin, the microscopic hint that specific heat measures how much molecular kinetic energy a kelvin buys."
   ],
   "animation3D": "physics",
   "motionGraphics": "physics",

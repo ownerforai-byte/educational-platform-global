@@ -36,7 +36,8 @@
   "animation3D": "emi",
   "motionGraphics": "emi",
   "examples": [
-    "Example 5: Application in daily life involving Self and Mutual Induction"
+    "Example: solenoid 1000 turns, 0.5 m, A = 10 cm²: L = (4π×10⁻⁷ × 10⁶ × 10⁻³)/0.5 ≈ 2.5 mH; at I changing 4 A/s, ε = 2.5×10⁻³ × 4 = 10 mV back-EMF.",
+    "Example: energy at 2 A through 0.5 H: U = ½ × 0.5 × 4 = 1 J — stored in the magnetic field, returned when current falls."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Self and Mutual Induction with suitable example.",
@@ -56,14 +57,11 @@
   ],
   "importantNotes": [
     "ε = −L dI/dt; mutual ε₂ = −M dI₁/dt.",
-    "LR transients with τ = L/R."
+    "Self and mutual together: self-inductance L gives ε = −L dI/dt within a coil; mutual M gives ε₂ = −M dI₁/dt between coils — and the LR transient τ = L/R is self-induction's exponential signature."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Self and Mutual Induction formula",
-    "Trick 2: Elimination technique for Self and Mutual Induction MCQs",
-    "Trick 3: Dimensional analysis shortcut for Self and Mutual Induction",
-    "Trick 4: Memory aid for Self and Mutual Induction formulas",
-    "Trick 5: Time-saving approach for Self and Mutual Induction problems"
+    "Energy questions mirror capacitors: ½LI² ↔ ½CV² — quote the pair and you answer both chapters' energy questions.",
+    "Back-EMF direction: opposes the change (Lenz); at switch-ON it fights the rise, at switch-OFF it sustains the current (sparks at switch opening)."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Self and Mutual Induction",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Self and Mutual Induction",
-    "Concept 2: Key theorem or principle in Self and Mutual Induction",
-    "Concept 3: Important application area of Self and Mutual Induction",
-    "Concept 4: Fundamental relationship in Self and Mutual Induction",
-    "Concept 5: Connection between Self and Mutual Induction and other topics"
+    "Self-inductance is electrical inertia: it resists CHANGES in current just as mass resists changes in velocity — the reason inductors smooth current in filters.",
+    "M = k√(L₁L₂) with k ≤ 1 the coupling coefficient; k = 1 only when all flux from one coil threads the other (iron core)."
   ],
   "importantTasks": [
     "Compute one LR time constant and one induced EMF."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: An inductor of 2 H carries a current changing at 5 A/s. Find the induced EMF.",
     "Problem: An LR circuit with L = 4 H, R = 8 Ω — find the time constant and current after one time constant."
+  ],
+  "formulas": [
+    "Self-inductance: ε = −L dI/dt; L = μ₀N²A/l (solenoid, henry = Wb/A)",
+    "Mutual inductance: ε₂ = −M dI₁/dt; M = μ₀N₁N₂A/l for coaxial solenoids",
+    "Energy stored: U = ½LI² (magnetic analog of ½CV²)"
   ]
 }

@@ -22,11 +22,8 @@
     "Review common mistakes related to Electric Current and Drift Velocity"
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Electric Current and Drift Velocity formula",
-    "Trick 2: Elimination technique for Electric Current and Drift Velocity MCQs",
-    "Trick 3: Dimensional analysis shortcut for Electric Current and Drift Velocity",
-    "Trick 4: Memory aid for Electric Current and Drift Velocity formulas",
-    "Trick 5: Time-saving approach for Electric Current and Drift Velocity problems"
+    "v_d = eEτ/m — mobility μ = eτ/m; higher τ (fewer collisions) → higher conductivity.",
+    "Numericals: I = neAv_d with n = 8.5×10²⁸ m⁻³ for copper — one substitution, then discuss the tiny result."
   ],
   "practiceQuestions": [
     "Q2. Solve problems related to Electric Current and Drift Velocity.",
@@ -41,7 +38,7 @@
     "Solve at least 5 problems on electric current and drift velocity from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Derive I = neAv_d.",
+    "Derive I = neAv_d: in time Δt every electron within volume A·v_dΔt crosses the section — charge Q = (nAv_dΔt)e, so I = Q/Δt = neAv_d; quote copper's numbers (n = 8.5 × 10²⁸, A = 1 mm², I = 1 A) to get v_d ≈ 7 × 10⁻⁵ m/s.",
     "one worked example for \"Electric current, drift velocity, and relaxation time\" — check units / edge cases.",
     "recall card: definition → formula → limit → one error to avoid."
   ],
@@ -147,7 +144,7 @@
     "Current is a scalar despite direction talk — it adds algebraically at junctions."
   ],
   "importantNotes": [
-    "I = neAv_d; v_d = eEτ/m.",
+    "The drift pair: I = neAv_d (current from carriers) and v_d = eEτ/m (drift from field and relaxation time τ) — copper's v_d for 1 A in 1 mm² is 7 × 10⁻⁵ m/s; the SIGNAL travels near c, the electrons crawl.",
     "Current: rate of charge flow (scalar)."
   ],
   "numericals": [

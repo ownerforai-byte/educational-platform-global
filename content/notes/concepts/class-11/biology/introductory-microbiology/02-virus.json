@@ -484,7 +484,7 @@
   "examNotes": [
     "Draw and label a T4 bacteriophage — very common.",
     "Describe the lytic life cycle in 5 steps.",
-    "Differentiate DNA and RNA viruses.",
+    "Differentiate DNA and RNA viruses: DNA viruses (adenovirus, T4 phage) usually replicate in the nucleus using host DNA polymerase; RNA viruses (TMV, influenza, HIV) replicate in the cytoplasm, and retroviruses add reverse transcriptase to write RNA into DNA.",
     "Explain why viruses are not living organisms.",
     "List the importance of viruses (diseases, gene therapy, research).",
     "Differentiate lytic from lysogenic cycle."
@@ -532,21 +532,21 @@
     }
   ],
   "importantConcepts": [
-    "Acellular nature",
-    "Capsid and envelope",
-    "DNA vs RNA viruses",
-    "T4 phage structure",
-    "Lytic cycle",
-    "Lysogenic cycle",
-    "Viral diseases",
-    "Gene therapy applications"
+    "Acellular nature — viruses have no cell membrane, no metabolism, no ribosomes and cannot reproduce alone; they are obligate intracellular parasites existing at the edge of life. Example: a virus crystal can be stored for years like a chemical — then infect a cell the moment it gets one; 'life' switches on only inside the host.",
+    "Capsid and envelope — the capsid is a protein coat of repeating capsomers (helical in TMV, polyhedral in adenovirus, head-tail in T4); some viruses add a host-derived lipoprotein envelope with spikes (influenza, HIV). Example: HIV's envelope spikes (gp120) are what antibodies target — the envelope is the virus's interface with its victim.",
+    "DNA vs RNA viruses — DNA viruses (adenovirus, poxvirus, bacteriophage T4) are usually double-stranded and replicate in the nucleus; RNA viruses (TMV, polio, influenza, HIV) are usually single-stranded and replicate in the cytoplasm; retroviruses convert RNA to DNA via reverse transcriptase. Example: HIV's reverse transcriptase makes it an RNA virus that writes itself into your genome — the molecular basis of its permanence.",
+    "T4 phage structure — an icosahedral head (DNA inside), collar, contractile tail sheath, base plate with tail fibres and pins; the head is icosahedral protein, the tail a syringe. Example: T4's tail sheath contracts like a hypodermic, injecting DNA through the bacterial wall — a molecular syringe 100 nm long.",
+    "Lytic cycle — attachment (tail fibres to bacterial wall) → penetration (DNA injection) → biosynthesis (viral DNA hijacks host machinery, phage proteins made) → maturation (heads assembled, DNA packaged) → lysis (~100 new phages released, host killed). Example: the lytic cycle completes in ~25 minutes — one infected cell becomes a burst of phage before the bacterium finishes a single binary fission.",
+    "Lysogenic cycle — phage DNA integrates into the bacterial chromosome as a PROPHAGE and replicates with the host for generations; stress (UV, chemicals) can induce it to enter the lytic cycle; lysogeny can confer new traits (lysogenic conversion). Example: the diphtheria toxin gene is carried by a prophage — only lysogenised Corynebacterium causes the disease.",
+    "Viral diseases — viral: influenza, polio, measles, chickenpox, AIDS, hepatitis, dengue; plant: tobacco mosaic; the absence of metabolism makes viruses resistant to antibiotics (antibiotics target bacterial metabolism). Example: 'antibiotics don't cure flu' is literally because flu has no ribosomes to poison — viral disease requires antivirals or vaccines.",
+    "Gene therapy applications — modified viruses (retroviruses, adenoviruses) serve as gene-delivery vectors because they naturally enter cells and deposit DNA; ADA-SCID was the first approved human gene therapy (1990). Example: a virus that once caused disease becomes the vehicle that delivers the corrected gene — the pathogen repurposed as medicine."
   ],
   "importantTasks": [
-    "Label T4 phage",
-    "Draw the lytic cycle (5 steps)",
-    "Differentiate DNA vs RNA viruses",
-    "Explain why viruses are not living",
-    "List 3 viral diseases"
+    "Label T4 phage — head (icosahedral, DNA), collar, tail sheath, base plate, tail fibres, pins; then state what each part does during infection.",
+    "Draw the lytic cycle in five steps — attachment, penetration, biosynthesis, maturation, lysis — with the fate of the host cell at the end.",
+    "Differentiate DNA vs RNA viruses — genome type, usual strand, replication site, one example each; add the retrovirus exception with reverse transcriptase.",
+    "Explain why viruses are not living — no metabolism, no independent reproduction, no cellular structure, crystallisable — four arguments, then note they DO evolve, keeping the debate open.",
+    "List 3 viral diseases with their virus — influenza (influenza virus), AIDS (HIV, a retrovirus), tobacco mosaic (TMV, a plant RNA virus) — one human and one plant example."
   ],
   "exercises": [
     {

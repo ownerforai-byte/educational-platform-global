@@ -20,7 +20,7 @@
     "The frequency does not depend on the initial charge.",
     "Maximum current and maximum charge do not happen together.",
     "Energy is not lost in the ideal LC circuit.",
-    "ω here is 1/√(LC), not √(LC)."
+    "ω here is 1/√(LC), not √(LC): the frequency is INVERSE to √(LC) — bigger L or C means SLOWER oscillation, like a heavier mass or softer spring; the reciprocal is the whole physics."
   ],
   "practice": [
     "Solve problems calculating the frequency of LC oscillations.",
@@ -40,7 +40,7 @@
   "motionGraphics": "alternating-current",
   "examples": [
     "Calculating the frequency of an LC circuit",
-    "Analyzing energy transfer stages",
+    "Energy transfer stages: t = 0, all ½q₀²/C in the capacitor; t = T/4, all ½LI₀² in the inductor; t = T/2, all back in the capacitor with reversed polarity — two full exchanges per cycle, the pendulum's schedule exactly.",
     "Damping effects in a practical LC circuit",
     "Comparison of LC circuit with Mass-Spring system",
     "Application in radio frequency selection",
@@ -57,19 +57,16 @@
     "solve / apply for \"LC oscillations and resonance\" and verify the answer is plausible."
   ],
   "formulas": [
-    "Angular Frequency ω = 1/√(LC)",
-    "Frequency f = 1 / (2π√(LC))",
-    "Energy in Capacitor U_E = q²/2C",
-    "Energy in Inductor U_B = ½Li²",
+    "Angular frequency: ω = 1/√(LC) — L = 2 mH, C = 2 μF gives ω = 1/√(4 × 10⁻⁹) = 1.58 × 10⁴ rad/s; the frequency the circuit rings at however you excite it.",
+    "Frequency: f = 1/2π√(LC) — the same ω divided by 2π: 1.58 × 10⁴/6.28 ≈ 2.5 kHz; quote kHz for radio, Hz for mains-scale tanks.",
+    "Electric energy: U_E = q²/2C — peaks when q = q₀ (current zero), vanishes when q = 0 (current maximum); the two energies trade, never coexist at maximum.",
+    "Magnetic energy: U_B = ½Li² — peaks when I = I₀ = ωq₀, exactly when the capacitor is empty; total U stays ½q₀²/C throughout, the conservation the oscillation performs.",
     "Total Energy U = U_E + U_B = constant",
     "Governing equation for \"LC oscillations and resonance\" — state with units, then use in one numerical."
   ],
   "keyPoints": [
-    "Conservation of Energy in ideal LC circuits",
-    "Energy oscillation between Electric and Magnetic fields",
-    "Analogy to mechanical simple harmonic motion",
-    "Natural frequency formula",
-    "Damping in practical circuits"
+    "Natural frequency formula: f = 1/2π√(LC) — set by L and C alone; exciting the circuit harder changes amplitude, never frequency.",
+    "Damping in practical circuits: R dissipates ½LI² + ½q²/C continuously, so the oscillation decays — the envelope falls as e^(−Rt/2L)."
   ],
   "summary": "LC oscillations involve the continuous exchange of energy between a capacitor's electric field and an inductor's magnetic field. This process is analogous to mechanical harmonic motion and produces oscillations at a natural frequency determined by L and C.",
   "specialNotes": [
@@ -81,11 +78,11 @@
     "The angular frequency of this exchange is ω = 1/√(LC). The frequency in hertz is f = 1/(2π√(LC)). It does not depend on the starting charge."
   ],
   "importantNotes": [
-    "LC oscillation f = 1/2π√(LC).",
+    "LC oscillation: f = 1/2π√(LC) — the natural frequency; driving the circuit at exactly f gives resonance (maximum energy transfer), which is how radios select stations.",
     "Transformer ratio and transmission economics."
   ],
   "examShortTricks": [
-    "Trick 1: Frequency f = 1/(2π√LC).",
+    "f = 1/(2π√LC): do the unit conversion INSIDE the root — L in henries, C in farads; μF → 10⁻⁶ F is the step that separates correct answers from factor-of-1,000 errors.",
     "Trick 2: Angular frequency ω = 1/√LC.",
     "Trick 3: Maximum Energy U = q_max²/2C = ½L I_max².",
     "Trick 4: Current is zero when charge is maximum.",
@@ -93,7 +90,7 @@
   ],
   "examNotes": [
     "Learn the energy conservation derivation.",
-    "Practice frequency calculations.",
+    "Practice frequency calculations: LC numericals die on the μF conversion — write C = 8 × 10⁻⁶ F explicitly before √(LC); the extra line is the marks.",
     "Understand the graphical representation of energy.",
     "LC circuit problems are frequent, practice thoroughly.",
     "Damping is a common theoretical question."
@@ -151,11 +148,11 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Energy Exchange",
-    "Concept 2: Natural Frequency",
-    "Concept 3: Mechanical Analogy",
-    "Concept 4: Damping",
-    "Concept 5: Differential Equation"
+    "Energy exchange — the capacitor's ½q²/C and the inductor's ½Li² trade places twice per cycle: all-electric at max charge, all-magnetic at max current. Example: at t = 0 all energy sits in C; a quarter-cycle later it has fully migrated to L — a pendulum's PE↔KE in electrical dress.",
+    "Natural frequency — ω = 1/√(LC), f = 1/2π√(LC): the circuit rings at its own frequency regardless of how it was excited. Example: L = 2 mH, C = 2 μF gives f ≈ 2.5 kHz — the tank circuit every radio tunes with.",
+    "Mechanical analogy — q ↔ displacement, I ↔ velocity, L ↔ mass, 1/C ↔ spring constant: the LC circuit IS a mass-spring system. Example: the differential equation L d²q/dt² + q/C = 0 is literally m d²x/dt² + kx = 0 with letters swapped — recognising the analogy converts one chapter's problems into the other's.",
+    "Damping — real circuits lose energy to R, so the oscillation decays exponentially: the envelope shrinks by e^(−Rt/2L). Example: a frequency meter's reading blurs as R grows — every practical LC tank needs periodic energy injection to keep ringing.",
+    "Differential equation — L d²q/dt² + q/C = 0: SHM in charge form, solved by q = q₀cos(ωt). Example: differentiating gives I = −ωq₀sin(ωt) — the current leads the charge by a quarter cycle, the energy-exchange schedule in one line."
   ],
   "importantTasks": [
     "Compute one LC frequency and one transformer ratio."

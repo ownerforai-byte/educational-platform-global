@@ -22,11 +22,8 @@
     "Review common mistakes related to Capacitance"
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Capacitance formula",
-    "Trick 2: Elimination technique for Capacitance MCQs",
-    "Trick 3: Dimensional analysis shortcut for Capacitance",
-    "Trick 4: Memory aid for Capacitance formulas",
-    "Trick 5: Time-saving approach for Capacitance problems"
+    "Capacitor combinations are the RESISTOR rules swapped: series → reciprocals add; parallel → direct add — flip your resistor reflex.",
+    "Battery connected: V fixed, Q and U rise with inserted dielectric; disconnected: Q fixed, V and U fall — case-split first."
   ],
   "practiceQuestions": [
     "Q2. Solve problems related to Capacitance.",
@@ -122,10 +119,7 @@
     }
   ],
   "keyPoints": [
-    "C = Q/V; parallel plate C = ε0A/d (with dielectric: Kε0A/d).",
-    "Parallel: capacitances add; same V across all.",
-    "Series: reciprocals add; same Q on all.",
-    "Stored energy U = ½CV² = Q²/2C."
+    "Stored energy U = ½CV² = Q²/2C: the V-form for a battery-connected capacitor, the Q-form for an isolated one — inserting a dielectric raises energy in the first case and lowers it in the second."
   ],
   "confusion": [
     "❌ Parallel resistance always increases. ✅ It decreases below the smallest branch — more paths for current."
@@ -148,7 +142,7 @@
   ],
   "importantNotes": [
     "Series/parallel reduction; current division.",
-    "Wheatstone balance: P/Q = R/S."
+    "Capacitor combinations: series 1/C = Σ1/Cᵢ (same charge, voltages add) and parallel C = ΣCᵢ (same voltage, charges add) — the resistor rules with the fractions swapped; two 2 μF in series give 1 μF."
   ],
   "numericals": [
     "Problem: Find the equivalent resistance of 6 Ω and 3 Ω in parallel, in series with 5 Ω, across 12 V — find all currents.",

@@ -25,15 +25,13 @@
     "Which way does |P − Q| point?"
   ],
   "formulas": [
-    "Same direction: R = P + Q",
-    "Opposite direction: R = |P − Q|"
+    "Same direction: R = P + Q (θ = 0°, cos θ = 1) — 5 N and 3 N east give 8 N east; the parallelogram formula degenerates to plain addition.",
+    "Opposite direction: R = |P − Q| (θ = 180°, cos θ = −1) — 5 N east and 3 N west give 2 N east; the resultant points with the larger vector."
   ],
   "keyPoints": [
-    "Connection of Addition of Vectors — Same and Opposite Directions to other topics",
-    "Vectors add head to tail.",
-    "Parallel and same sense: magnitudes add.",
-    "Parallel and opposite: magnitudes subtract.",
-    "The resultant points with the larger vector."
+    "Vectors add head to tail: draw, chain, close — the resultant runs from the very first tail to the very last head.",
+    "Convert units before substituting: if one force is in kgf and the other in newtons, convert first (1 kgf ≈ 9.8 N) or the resultant is meaningless.",
+    "Quote the unit with the result: 'R = 5 N at 53° north of east' — magnitude, unit and direction; the direction is the part scalars never need and vectors always do."
   ],
   "summary": "Addition of Vectors — Same and Opposite Directions covers essential principles and applications.",
   "specialNotes": [
@@ -52,7 +50,7 @@
   ],
   "examShortTricks": [
     "Recall the formula for Addition of Vectors — Same and Opposite Directions.",
-    "θ = 0: add. θ = 180: subtract.",
+    "θ = 0°: add magnitudes. θ = 180°: subtract them. Everything between uses R = √(P² + Q² + 2PQ cos θ) — the two special angles bracket every possible resultant.",
     "Equal and opposite: resultant zero."
   ],
   "examNotes": [
@@ -102,11 +100,10 @@
     }
   ],
   "importantConcepts": [
-    "Definition and significance of Addition of Vectors — Same and Opposite Directions.",
-    "Head-to-tail",
-    "Same direction",
-    "Opposite direction",
-    "Zero resultant"
+    "Head-to-tail addition — draw the first vector, start the second where the first ends; the closing side from start to finish is the resultant. Example: 3 N east then 4 N north closes with 5 N at 53° north of east — order of drawing is irrelevant.",
+    "Same-direction addition — parallel vectors add arithmetically: R = P + Q. Example: 5 N and 3 N both east give 8 N east; their magnitudes simply sum because cos 0° = 1.",
+    "Opposite-direction addition — anti-parallel vectors subtract: R = |P − Q|, pointing the way of the larger. Example: 5 N east and 3 N west give 2 N east; the smaller one partially cancels, never reverses, the larger.",
+    "Zero resultant — equal magnitudes at 180° cancel exactly: P = Q anti-parallel gives R = 0. Example: two 5 N forces pulling opposite ends of a rope in a tug-of-war leave the rope's centre motionless — equilibrium is a zero vector, not 'no forces'."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",
@@ -124,8 +121,8 @@
     "Finish with the number, the unit, and the direction when the quantity has one."
   ],
   "universalFacts": [
-    "Same direction: R = P + Q",
-    "Opposite direction: R = |P − Q|"
+    "Same direction: R = P + Q is the maximum possible resultant — no arrangement of the two vectors can ever exceed this.",
+    "Opposite direction: R = |P − Q| is the minimum possible resultant — the bounds |P − Q| ≤ R ≤ P + Q hold for every angle between."
   ],
   "animation3D": "physics",
   "motionGraphics": "physics",

@@ -27,7 +27,7 @@
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ ohm's law: v = ir; r = ρl/a (resistivity ρ depends on material)..",
     "Emf is not the terminal voltage under load.",
-    "Lost volts are I r, not I R.",
+    "Lost volts are Ir, not IR: the internal drop belongs to the cell's r; IR is the useful voltage across the LOAD — 3 A through r = 0.5 Ω loses 1.5 V inside while the 3.5 Ω load receives 10.5 V.",
     "Parallel identical cells do not double the emf.",
     "A short circuit is I = E/r, not zero."
   ],
@@ -58,9 +58,9 @@
     "What is the emf of two identical cells in parallel?"
   ],
   "formulas": [
-    "V = IR",
-    "P = IV = I²R = V²/R",
-    "V_term = E − Ir"
+    "V = IR: the load's law — what the external circuit sees and obeys.",
+    "P = IV = I²R = V²/R: the load dissipates; the battery's internal loss is separately I²r — a 3 A draw on r = 0.5 Ω wastes 4.5 W inside the cell.",
+    "V_term = E − Ir: the terminal voltage sags with current — 12 V emf, 0.5 Ω internal, 3 A drawn: 10.5 V at the terminals; open circuit (I = 0) restores the full 12 V."
   ],
   "numericals": [
     "A cell of emf 1.5 V and internal resistance 0.50 Ω is connected to a 2.5 Ω resistor. Find the current and the terminal voltage."
@@ -128,7 +128,7 @@
     "Series: add E and add r. Parallel identical: E stays, r halves."
   ],
   "specialNotes": [
-    "On open circuit, I = 0 and V = E.",
+    "On open circuit, I = 0 and V = E: the voltmeter across an unused battery reads the emf exactly, because no current means no internal drop — the standard way to measure E before any loading.",
     "Charging a cell reverses the current, and the terminal voltage becomes E + I r."
   ],
   "importantNotes": [
@@ -136,10 +136,10 @@
     "Do not add emfs of a parallel pair."
   ],
   "importantConcepts": [
-    "Emf",
-    "Internal resistance",
-    "Terminal voltage",
-    "Series and parallel cells"
+    "Emf — the open-circuit potential difference the cell's chemistry provides: E is the work per unit charge INSIDE the source. Example: a 12 V lead-acid cell's emf comes from the Pb/PbO₂/H₂SO₄ chemistry; the voltmeter on an unused battery reads it directly.",
+    "Internal resistance — the electrolyte and plates' own opposition r: the terminal voltage sags as V = E − Ir. Example: a 12.6 V car battery with r = 0.02 Ω delivering 100 A cranking current sags to 10.6 V — the dimming headlights are r made visible.",
+    "Terminal voltage — what the external circuit receives: V = E − Ir, equal to E only at I = 0. Example: charging a battery REVERSES the sign (V = E + Ir) — the charger must push above emf, which is why charging voltage exceeds rated voltage.",
+    "Series and parallel cells — n identical cells in series give nE and nr; in parallel give E and r/n. Example: six 2 V cells in series make the 12 V car battery (r = 6r_cell); two in parallel keep 2 V but halve the internal drop under load — capacity, not voltage, is parallel's gift."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

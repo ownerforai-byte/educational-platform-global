@@ -27,9 +27,9 @@
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ force on moving charge f = q(v×b); on a wire f = bil sinθ..",
     "n-type is not a negatively charged object.",
-    "Forward bias is p positive.",
+    "Forward bias is p positive: connecting + to the p-side shrinks the depletion layer and current flows exponentially; reverse bias widens it to a near-blocking state — the asymmetry IS the diode.",
     "Holes are vacant bonds, not protons.",
-    "β is I_c / I_b, not I_b / I_c."
+    "β is I_C/I_B, not I_B/I_C: collector over base, the gain ~100 — inverting it gives ~0.01, and every transistor numerical downstream inherits the flip; the emitter sits between: I_E = I_B + I_C."
   ],
   "bounds": [
     "Covers only: semiconductors — intrinsic, extrinsic, p-n junction, diode (within Modern Physics).",
@@ -58,19 +58,18 @@
     "Write the transistor current gain."
   ],
   "formulas": [
-    "F = qvB sinθ",
-    "ε = −N dΦ/dt",
-    "F = BIL",
-    "L = NΦ/I"
+    "Not this topic: F = qvB sin θ is magnetic force; semiconductors run on band gaps (1.1 eV for Si), doping concentrations and the diode equation I = I₀(e^(eV/kT) − 1).",
+    "Not this topic: ε = −N dΦ/dt is Faraday's law; the semiconductor chapter's formulas are np = n_i², the diode equation and β = I_C/I_B.",
+    "Not this topic: F = BIL is the current-wire force; semiconductor behaviour comes from carrier statistics and junction physics, not from magnetic forces.",
+    "Not this topic: L = NΦ/I is inductance; the transistor's key ratios are β = I_C/I_B and α = I_C/I_E — know which chapter each formula serves."
   ],
   "numericals": [
     "A transistor has β = 100 and a base current of 20 μA. Find the collector current."
   ],
   "keyPoints": [
-    "Intrinsic means pure.",
-    "n-type electrons, p-type holes.",
-    "Forward bias conducts.",
-    "A small base current controls a larger collector current."
+    "Intrinsic means pure: Si with no dopants, n = p = n_i ≈ 1.5 × 10¹⁶ /m³ at room temperature — carriers only from thermal breaking of bonds.",
+    "n-type electrons, p-type holes: Group 15 donors (P, As) add electrons; Group 13 acceptors (B, Al) add holes — the majority carrier's name labels the material.",
+    "Forward bias conducts: p-side to + terminal collapses the depletion layer — the diode's exponential I–V with ~0.7 V knee for silicon."
   ],
   "summary": "A pure semiconductor has equal electrons and holes. Doping makes n-type material, with electron majority carriers, or p-type material, with hole majority carriers. A junction conducts when the p-side is positive. In a transistor, β = I_c / I_b, so a small base current controls a larger collector current.",
   "mcqs": [
@@ -125,8 +124,8 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "Group 15: n. Group 13: p.",
-    "β = I_c / I_b."
+    "Group 15: n-type. Group 13: p-type — pentavalent donors (P) give electrons; trivalent acceptors (B) give holes; the dopant's valence electrons relative to silicon's four decides the majority carrier.",
+    "β = I_C/I_B: current gain ~50–200 for typical transistors — a 20 μA base current controls a 2 mA collector; the transistor is a current-controlled valve, and β is its gain setting."
   ],
   "specialNotes": [
     "Silicon's forward drop is about 0.7 V. Germanium's is about 0.3 V.",
@@ -137,10 +136,10 @@
     "Quote β with the two currents named."
   ],
   "importantConcepts": [
-    "Intrinsic semiconductor",
-    "Doping",
-    "Forward bias",
-    "Current gain"
+    "Intrinsic semiconductor — a pure crystal with n = p = n_i: silicon's n_i ≈ 1.5 × 10¹⁶ /m³ at room temperature, carriers only from thermal bond-breaking. Example: pure Si conducts poorly and equally with electrons and holes — the baseline doping improves upon.",
+    "Doping — adding controlled impurities: Group 15 donors (P, As) give n-type (electrons); Group 13 acceptors (B, Al) give p-type (holes). Example: one phosphorus atom per million silicon atoms raises n by a factor of ~10⁶ — doping is chemistry at the part-per-million that changes conductivity by orders of magnitude.",
+    "Forward bias — p-side positive shrinks the depletion layer: current flows exponentially above ~0.7 V (silicon knee). Example: the diode's I–V turns sharply on at 0.7 V — the one-way valve that rectifies AC into DC.",
+    "Current gain — β = I_C/I_B: the transistor's amplification, typically 50–200. Example: a 20 μA base current steers a 2 mA collector current (β = 100); with I_E = I_B + I_C, the emitter carries the sum — the transistor as a current-controlled valve."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

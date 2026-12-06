@@ -52,10 +52,10 @@
     "Derivation result for Prism Formula"
   ],
   "keyPoints": [
-    "μ = sin((A + δ_m)/2) / sin(A/2)",
-    "δ = i + e − A",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "μ = sin((A + δ_m)/2)/sin(A/2): refractive index from apex angle and minimum deviation — A = 60°, δ_m = 40° gives μ = sin 50°/sin 30° = 1.53.",
+    "δ = i + e − A: general deviation as the sum of exterior angles — it shrinks to δ_m when the ray runs symmetrically (i = e, r₁ = r₂ = A/2).",
+    "Convert units before substituting: A and δ_m in degrees into sin directly; the ratio is dimensionless and wavelength-dependent (violet's μ exceeds red's).",
+    "Quote the unit with the result: 'μ = 1.53 at δ_m = 40°' — refractive index unitless, angles in degrees; state the wavelength colour when dispersion is in play."
   ],
   "summary": "Prism Formula is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
@@ -68,14 +68,11 @@
   ],
   "importantNotes": [
     "n = sin((A+δ_m)/2)/sin(A/2); thin prism δ = (n−1)A.",
-    "Achromatism: ω₁A₁ + ω₂A₂ = 0."
+    "Achromatic combination: ω₁A₁ + ω₂A₂ = 0 with the second prism INVERTED — dispersions cancel (no colour fringes) while net deviation ω₁A₁(μ₁−1)/(μ₂−1)·... survives reduced; the direct-vision spectroscope is this equation built in brass."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Prism Formula formula",
-    "Trick 2: Elimination technique for Prism Formula MCQs",
-    "Trick 3: Dimensional analysis shortcut for Prism Formula",
-    "Trick 4: Memory aid for Prism Formula formulas",
-    "Trick 5: Time-saving approach for Prism Formula problems"
+    "Sketch δ vs i: it falls, flattens at δ_m, rises — the flat minimum is where the prism formula applies.",
+    "Deviation grows linearly with (n − 1)A for thin prisms — one formula covers lens-thin-prism combination questions too."
   ],
   "examNotes": [
     "For thin prisms use δ = (n−1)A directly; for the general case use the minimum-deviation formula — know when each applies.",
@@ -118,11 +115,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Prism Formula",
-    "Concept 2: Key theorem or principle in Prism Formula",
-    "Concept 3: Important application area of Prism Formula",
-    "Concept 4: Fundamental relationship in Prism Formula",
-    "Concept 5: Connection between Prism Formula and other topics"
+    "General deviation δ = (i₁ + i₂) − A; minimum deviation is its smallest value as incidence varies — the U-shaped δ vs i curve.",
+    "Dispersion: δ_violet > δ_red because n_violet > n_red; mean deviation uses the yellow (n) line."
   ],
   "importantTasks": [
     "Find n from minimum deviation and design one achromatic pair."

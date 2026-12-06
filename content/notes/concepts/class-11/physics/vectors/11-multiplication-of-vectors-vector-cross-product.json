@@ -62,14 +62,14 @@
   "motionGraphics": "vectors",
   "visualType": "vector-basics",
   "keyPoints": [
-    "• Resolution of vectors",
-    "• Unit vectors",
-    "Connection of Multiplication of Vectors — Vector (Cross) Product to other topics"
+    "Dot product A·B = AB cos θ is a scalar: work W = F·d, power P = F·v — it measures how much of one vector lies along the other.",
+    "Cross product A×B = AB sin θ n̂ is a vector perpendicular to both, direction by the right-hand rule: torque τ = r×F, magnetic force F = qv×B.",
+    "Component forms: A·B = AₓBₓ + A_yB_y + A_zB_z; the cross product's components come from the 3×3 determinant — î(aybz − azby) − ĵ(axbz − azbx) + k̂(axby − aybx)."
   ],
   "formulas": [
-    "a·b = a₁b₁+a₂b₂+a₃b₃",
-    "|a×b| = |a||b|sinθ",
-    "|a| = √(a²+b²+c²)"
+    "Dot in components: a·b = a₁b₁ + a₂b₂ + a₃b₃ — (2,3,1)·(1,0,4) = 2 + 0 + 4 = 6; zero result means perpendicular vectors.",
+    "Cross magnitude: |a×b| = ab sin θ — area of the parallelogram the two vectors span; a×a = 0 because sin 0° = 0 (no parallelogram, no area).",
+    "Magnitude check: |a| = √(a² + b² + c²) — needed before any unit vector or cross product; (2,3,6) has magnitude 7 exactly."
   ],
   "examples": [
     "Worked: identify given → pick sub-concept → apply standard form → check units / edges."
@@ -104,11 +104,8 @@
   ],
   "summary": "Multiplication of Vectors — Vector (Cross) Product covers essential principles and applications.",
   "importantStatements": [
-    "Statement 1: Definition of Multiplication of Vectors — Vector (Cross) Product",
-    "Statement 2: Theorem related to Multiplication of Vectors — Vector (Cross) Product",
-    "Statement 3: Condition for Multiplication of Vectors — Vector (Cross) Product to be valid",
-    "Statement 4: Principle governing Multiplication of Vectors — Vector (Cross) Product",
-    "Statement 5: Corollary or consequence of Multiplication of Vectors — Vector (Cross) Product"
+    "The vector product a×b has magnitude |a||b|sin θ and direction given by the right-hand rule, perpendicular to both factors.",
+    "The magnitude of a×b equals the area of the parallelogram formed by the two vectors, so the triangle area is half of it."
   ],
   "importantNotes": [
     "Multiplication of Vectors — Vector (Cross) Product is based on fundamental principles."

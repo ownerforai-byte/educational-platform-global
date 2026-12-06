@@ -490,19 +490,11 @@
     "The centre of gravity coincides with the centre of mass only in a uniform gravitational field.",
     "NEB equilibrium problems: always draw the FBD first, then choose the pivot to eliminate unknowns.",
     "Torque = force × perpendicular distance.",
-    "Equilibrium: ΣF = 0, Στ = 0."
+    "Equilibrium needs BOTH conditions: ΣF = 0 (no translation) and Στ = 0 about ANY axis (no rotation) — a metre rule balanced at its centre satisfies both; balanced at one end with one weight, it satisfies neither and rotates."
   ],
   "examShortTricks": [
-    "Pivot trick: place the pivot at the point of an unknown force — that force drops out of the torque equation.",
-    "Seesaw shortcut: $m_1 r_1 = m_2 r_2$ — the product of mass and distance must be equal on both sides.",
-    "Ladder shortcut: take torques about the ground contact point — the ground reaction (both N and f) drops out.",
-    "Couple shortcut: $\\tau = F \\times d$ — just multiply one force by the perpendicular distance between them.",
-    "CG shortcut: for a uniform rod, the weight acts at $L/2$ — no calculation needed.",
-    "Trick 1: Quick method to identify applicable Moment, torque and equilibrium formula",
-    "Trick 2: Elimination technique for Moment, torque and equilibrium MCQs",
-    "Trick 3: Dimensional analysis shortcut for Moment, torque and equilibrium",
-    "Trick 4: Memory aid for Moment, torque and equilibrium formulas",
-    "Trick 5: Time-saving approach for Moment, torque and equilibrium problems"
+    "Ladder/wall problems: take torques about the CONTACT POINT to eliminate the unknown there — choice of pivot is the entire solution strategy.",
+    "Centre of gravity: the point where the total weight may be taken to act; Στ = 0 about it for any orientation."
   ],
   "examNotes": [
     "The FBD is essential — draw ALL forces with their correct points of application.",
@@ -516,16 +508,8 @@
     "Review common mistakes related to Moment, torque and equilibrium"
   ],
   "importantConcepts": [
-    "Torque ($\\tau = rF \\sin \\theta$) is the rotational analogue of force — it causes angular acceleration.",
-    "A rigid body is in equilibrium only when both $\\sum F = 0$ and $\\sum \\tau = 0$ — both conditions are independent.",
-    "The principle of moments: in equilibrium, clockwise torques balance anticlockwise torques about any pivot.",
-    "A couple produces a pure torque $\\tau = Fd$ that is independent of the pivot position.",
-    "The centre of gravity is the single point where the total weight may be considered to act.",
-    "Concept 1: Core definition of Moment, torque and equilibrium",
-    "Concept 2: Key theorem or principle in Moment, torque and equilibrium",
-    "Concept 3: Important application area of Moment, torque and equilibrium",
-    "Concept 4: Fundamental relationship in Moment, torque and equilibrium",
-    "Concept 5: Connection between Moment, torque and equilibrium and other topics"
+    "Torque τ = r×F (magnitude rF sin θ) — moment of force about a point; couple = two equal-opposite forces giving pure rotation (τ = F×d, no net force).",
+    "Equilibrium conditions: ΣF = 0 (no translation) AND Στ = 0 (no rotation) — both needed; a body can satisfy one and fail the other (couple)."
   ],
   "importantTasks": [
     "Solve 5 torque-calculation problems for forces at different angles and distances from the pivot.",

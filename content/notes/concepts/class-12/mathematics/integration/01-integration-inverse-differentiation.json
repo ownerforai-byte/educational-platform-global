@@ -31,7 +31,8 @@
   "animation3D": "integration",
   "motionGraphics": "integration",
   "examples": [
-    "Example 5: Application in daily life involving Integration as Inverse of Differentiation"
+    "Example: ∫tan x dx = ∫(sin x/cos x)dx = −ln|cos x| + C = ln|sec x| + C — recognise f′/f with f = cos x.",
+    "Example: ∫₀¹ (3x² + 2x)dx = [x³ + x²]₀¹ = 2 — evaluate at the upper limit then subtract the lower."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Integration as Inverse of Differentiation with suitable example.",
@@ -46,22 +47,16 @@
     "∫1/x² = −1/x + C — the negative power rule with n = −2; never confuse with the ln case."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Integration as Inverse of Differentiation",
-    "Statement 2: Theorem related to Integration as Inverse of Differentiation",
-    "Statement 3: Condition for Integration as Inverse of Differentiation to be valid",
-    "Statement 4: Principle governing Integration as Inverse of Differentiation",
-    "Statement 5: Corollary or consequence of Integration as Inverse of Differentiation"
+    "Integration is the inverse process of differentiation: any function whose derivative is the integrand is an antiderivative, determined up to an additive constant.",
+    "The definite integral over [a, b] equals the change in any antiderivative between the endpoints."
   ],
   "importantNotes": [
     "Indefinite integral = antiderivative + C; the check is always differentiation.",
     "Power rule: ∫xⁿdx = x^(n+1)/(n+1) + C for n ≠ −1; n = −1 gives ln|x|."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Integration as Inverse of Differentiation formula",
-    "Trick 2: Elimination technique for Integration as Inverse of Differentiation MCQs",
-    "Trick 3: Dimensional analysis shortcut for Integration as Inverse of Differentiation",
-    "Trick 4: Memory aid for Integration as Inverse of Differentiation formulas",
-    "Trick 5: Time-saving approach for Integration as Inverse of Differentiation problems"
+    "Check every indefinite integral by differentiating the answer — 5 seconds of verification prevents sign and coefficient errors.",
+    "Definite integrals need no +C (it cancels); writing one loses a mark."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Integration as Inverse of Differentiation",
@@ -115,11 +110,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Integration as Inverse of Differentiation",
-    "Concept 2: Key theorem or principle in Integration as Inverse of Differentiation",
-    "Concept 3: Important application area of Integration as Inverse of Differentiation",
-    "Concept 4: Fundamental relationship in Integration as Inverse of Differentiation",
-    "Concept 5: Connection between Integration as Inverse of Differentiation and other topics"
+    "Integration is anti-differentiation up to a constant: the +C exists because derivatives kill constants — indefinite integrals are FAMILIES of curves.",
+    "The two recognition patterns that solve half of all integrals: f′/f → ln|f| and f′·fⁿ → power form — train your eye to spot derivative-inside integrand."
   ],
   "importantTasks": [
     "Integrate eight standard forms and verify half of them.",
@@ -204,5 +196,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "∫xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C",
+    "∫eˣ dx = eˣ + C; ∫aˣ dx = aˣ/ln a + C; ∫sin x dx = −cos x + C; ∫sec²x dx = tan x + C",
+    "∫f′(x)/f(x) dx = ln|f(x)| + C; ∫f′(x)·f(x)ⁿ dx = f(x)ⁿ⁺¹/(n+1) + C",
+    "Definite integral: ∫ₐᵇ f dx = F(b) − F(a) where F′ = f"
   ]
 }

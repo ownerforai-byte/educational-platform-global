@@ -47,8 +47,8 @@
     "❌ In-situ and ex-situ conservation are the same. ✅ In-situ = conservation in natural habitat (national parks); Ex-situ = conservation outside habitat (zoos, seed banks)."
   ],
   "examples": [
-    "Portland cement: Ca₃SiO₅, Ca₂SiO₄",
-    "Soda-lime glass: SiO₂, Na₂O, CaO"
+    "Solvay economics: the only inputs consumed are NaCl and CaCO₃ (CaCO₃ → CaO + CO₂ feeds the carbonation tower); every NH₃ loop closes, which is why the process displaced all earlier soda routes.",
+    "Soda ash outlets: Na₂CO₃ from Solvay feeds glass-making (with SiO₂ and CaO), soap, paper and water softening — one process, four industries."
   ],
   "formulas": [
     "$F = m \\cdot a$ (relevant formula for 03 solvay process)"
@@ -63,7 +63,7 @@
     "Task for studying 03 solvay process."
   ],
   "keyPoints": [
-    "Core point for 03 solvay process."
+    "The Solvay process makes Na₂CO₃ from brine and limestone: NH₃ + CO₂ + H₂O + NaCl → NaHCO₃ precipitate → heated to Na₂CO₃, with NH₃ recovered from the mother liquor — the ammonia is a catalyst-like recycler, not a raw material."
   ],
   "mcs": [
     {
@@ -231,5 +231,13 @@
   "visualType": "solvay-process",
   "numericals": [
     "Problem: Calculate the Na₂CO₃ obtained from 100 g NaHCO₃ by calcination."
+  ],
+  "importantConcepts": [
+    "Solvay core reaction: NH₃ + CO₂ + H₂O → NH₄HCO₃; NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl (NaHCO₃ precipitates because it is the least soluble); 2NaHCO₃ →(heat) Na₂CO₃ + CO₂ + H₂O.",
+    "The recycling genius: NH₃ is recovered from NH₄Cl + Ca(OH)₂ → 2NH₃ + CaCl₂ + 2H₂O and CO₂ comes from limestone calcination — ammonia is an assistant, not a raw material, which makes the process economical."
+  ],
+  "examShortTricks": [
+    "State the precipitation reason: NaHCO₃'s low solubility in cold brine drives it out of solution — that single line is the concept mark of the Solvay question.",
+    "By-product accounting: CaCl₂ (from ammonia recovery) and the CO₂ loop — questions reward naming BOTH recycle streams."
   ]
 }

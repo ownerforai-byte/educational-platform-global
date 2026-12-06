@@ -28,7 +28,8 @@
   "animation3D": "chemistry-element-12",
   "motionGraphics": "chemistry-element-12",
   "examples": [
-    "Example 5: Application in daily life involving Coordination Compounds"
+    "Example: [Fe(CN)₆]³⁻ is low-spin (CN⁻ strong field): one unpaired electron; [Fe(H₂O)₆]³⁺ is high-spin: five — magnetism reveals the ligand field strength.",
+    "Example: naming K₄[Fe(CN)₆] — potassium hexacyanoferrate(II): ligands first (cyanido), metal with -ate, oxidation state in brackets."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Coordination Compounds with suitable example.",
@@ -43,22 +44,16 @@
     "Crystal field vs valence bond: CFT explains colour via Δo; VBT explains geometry via hybridisation — name the theory you are using."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Coordination Compounds",
-    "Statement 2: Theorem related to Coordination Compounds",
-    "Statement 3: Condition for Coordination Compounds to be valid",
-    "Statement 4: Principle governing Coordination Compounds",
-    "Statement 5: Corollary or consequence of Coordination Compounds"
+    "Coordination compounds contain a central metal atom or ion bonded to surrounding ligands by coordinate bonds, with a fixed coordination number independent of the metal's usual valence.",
+    "The crystal field theory explains colour and magnetism of complexes as consequences of the splitting of d-orbital energies by the ligand electrostatic field."
   ],
   "importantNotes": [
     "Werner's two valencies: ionisable (primary) vs coordination (secondary) — AgCl counts proved it.",
     "EAN = Z − ox.no + 2×CN; CFSE in Δo units decides high-spin vs low-spin and much of the colour story."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Coordination Compounds formula",
-    "Trick 2: Elimination technique for Coordination Compounds MCQs",
-    "Trick 3: Dimensional analysis shortcut for Coordination Compounds",
-    "Trick 4: Memory aid for Coordination Compounds formulas",
-    "Trick 5: Time-saving approach for Coordination Compounds problems"
+    "Naming order: ligands (alphabetical) → metal → oxidation state; anionic complexes end in '-ate' (ferrate, cuprate) — memorise both endings.",
+    "Isomer counting: CN 4 square planar gives cis/trans; CN 6 with MA₄B₂ gives cis/trans; M(AA)₃ gives optical pair — three templates cover most questions."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Coordination Compounds",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Coordination Compounds",
-    "Concept 2: Key theorem or principle in Coordination Compounds",
-    "Concept 3: Important application area of Coordination Compounds",
-    "Concept 4: Fundamental relationship in Coordination Compounds",
-    "Concept 5: Connection between Coordination Compounds and other topics"
+    "Werner's theory: primary (ionisable) vs secondary (coordination) valence — AgNO₃ precipitates 3 Cl⁻ from [Co(NH₃)₆]Cl₃ but only 1 from [Co(NH₃)₅Cl]Cl₂, proving coordination number 6.",
+    "Chelate effect: bidentate en or oxalate forms rings that are entropically favoured — [Ni(en)₃]²⁺ is far more stable than [Ni(NH₃)₆]²⁺ despite similar bond strengths."
   ],
   "importantTasks": [
     "Name five complexes by IUPAC rules including one anionic complex.",
@@ -212,5 +204,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Coordination number and EAN: EAN = Z − oxidation state (e.g. [Fe(CN)₆]⁴⁻: 26 − 2 = 24... correction: EAN = Z − OS of metal + donated electrons = 26 − 2 + 12 = 36 = Kr)",
+    "Isomer count: [Co(NH₃)₄Cl₂]⁺ has 2 geometrical isomers (cis/violet, trans/green); [M(AA)₃] has Δ and Λ optical pair",
+    "Crystal field: Δo splits d into t₂g (3) and eg (2); strong-field CN⁻ → low spin, weak-field H₂O → high spin"
   ]
 }

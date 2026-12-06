@@ -53,24 +53,23 @@
     "The south pole of a magnet is pushed toward a coil. Name the pole on the near face and say where the energy of the induced current comes from."
   ],
   "practiceQuestions": [
-    "State Lenz's law.",
+    "State Lenz's law with the energy argument: the induced current opposes the CHANGE in flux producing it — because if it aided the change, the motion would accelerate itself, creating energy from nothing; Lenz's minus sign is conservation of energy in formula clothing.",
     "What face meets an approaching south pole?",
     "Where does the electrical energy come from?"
   ],
   "formulas": [
-    "W = F s cosθ",
-    "KE = ½mv²",
-    "PE = mgh",
-    "P = Fv"
+    "Work against induction: W = Fs cos θ — the force needed to move the magnet through the coil exceeds the no-coil case by exactly the electrical energy generated; the extra push is the bill.",
+    "Magnet falling through a pipe: KE = ½mv² grows slower than free fall because eddy currents drain energy — a magnet in a copper pipe descends at terminal-like speed, the demo that makes Lenz visible.",
+    "Energy ledger: PE = mgh at the top equals KE at the bottom PLUS the electrical energy dissipated — the missing kinetic energy is exactly the lamp's light; Lenz's law enforces the audit.",
+    "Generator power: P = Fv — the torque × angular speed a turbine supplies equals the electrical power out (plus losses); P = Fv is where Lenz's opposition meets the power station."
   ],
   "numericals": [
     "The south pole of a magnet is pushed toward a coil. Name the pole on the near face and say where the energy of the induced current comes from."
   ],
   "keyPoints": [
-    "Direction, not magnitude.",
-    "Oppose the change, not the field.",
-    "The agent must do work.",
-    "That work becomes electrical energy."
+    "Direction, not magnitude: Lenz's law tells WHERE the induced current points, never how big — the size comes from Faraday's rate law.",
+    "Oppose the change, not the field: approaching north pole → coil's near face becomes north (repels the approach); the coil opposes the APPROACH, not magnetism itself.",
+    "The agent must do work: pushing the magnet against the magnetic repulsion converts mechanical work to electrical energy — no free energy, ever; the push is the power plant."
   ],
   "summary": "Lenz's law chooses the induced current so that it opposes the change in flux. An approaching south pole is met by a south face. The agent must do work against that opposition, and that work is the energy of the induced current. A stationary magnet induces nothing.",
   "mcqs": [
@@ -126,7 +125,7 @@
   ],
   "examShortTricks": [
     "Approach south, face becomes south.",
-    "The push does the work."
+    "The push does the work: the induced current's opposition means the magnet's motion is resisted — the extra force × distance is the electrical energy; conservation of energy is not a consequence of Lenz's law, it IS Lenz's law."
   ],
   "specialNotes": [
     "Eddy-current brakes use this opposition.",
@@ -137,10 +136,10 @@
     "Connect the force to the energy, not only to the pole."
   ],
   "importantConcepts": [
-    "Oppose the change",
-    "South-pole approach",
-    "Work done by the agent",
-    "Eddy-current brake"
+    "Oppose the change — the induced current's direction opposes the flux CHANGE producing it: Lenz's law in one clause. Example: increasing flux through a coil induces a current whose own flux points against the increase.",
+    "South-pole approach — a magnet's south pole approaching the coil makes the coil's near face south (repulsion): the coil fights the approach. Example: withdrawing it makes the near face north (attraction), fighting the departure — both directions oppose the CHANGE.",
+    "Work done by the agent — pushing the magnet against the magnetic opposition converts mechanical work to electrical energy: no free energy. Example: the extra force × distance on the magnet equals the energy dissipated in the coil's resistance — Lenz's minus sign is the conservation ledger.",
+    "Eddy-current brake — bulk conductors moving through fields develop swirling induced currents that oppose the motion: Lenz's law on a solid. Example: a magnet falling through a copper pipe descends at a crawl; roller-coaster brakes and train eddy brakes are the same physics scaled up."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

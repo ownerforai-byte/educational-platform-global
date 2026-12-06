@@ -33,7 +33,8 @@
   "animation3D": "differentiation",
   "motionGraphics": "differentiation",
   "examples": [
-    "Example 5: Application in daily life involving Derivatives of Algebraic and Trig Functions"
+    "Example: d/dx (x³ sin x) = 3x² sin x + x³ cos x (product rule); d/dx tan(2x) = 2 sec²(2x) (chain rule).",
+    "Example: d/dx e^(−x²) = −2x e^(−x²) — chain the inner derivative −2x."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Derivatives of Algebraic and Trig Functions with suitable example.",
@@ -48,22 +49,16 @@
     "Inverse trig derivatives come in reciprocal pairs (sin⁻¹/cos⁻¹ differ by sign)."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Derivatives of Algebraic and Trig Functions",
-    "Statement 2: Theorem related to Derivatives of Algebraic and Trig Functions",
-    "Statement 3: Condition for Derivatives of Algebraic and Trig Functions to be valid",
-    "Statement 4: Principle governing Derivatives of Algebraic and Trig Functions",
-    "Statement 5: Corollary or consequence of Derivatives of Algebraic and Trig Functions"
+    "The derivative of a function at a point measures the instantaneous rate of change, computed as the limit of the average rate over a shrinking interval.",
+    "Differentiation rules for sums, products, quotients and compositions allow derivatives of all elementary functions to be computed mechanically."
   ],
   "importantNotes": [
     "Chain rule = outside′(inside) × inside′ — every composite derivative reduces to this.",
     "Memorise: (tan⁻¹x)′ = 1/(1+x²), (sin⁻¹x)′ = 1/√(1−x²), (ln x)′ = 1/x, (aˣ)′ = aˣ ln a."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Derivatives of Algebraic and Trig Functions formula",
-    "Trick 2: Elimination technique for Derivatives of Algebraic and Trig Functions MCQs",
-    "Trick 3: Dimensional analysis shortcut for Derivatives of Algebraic and Trig Functions",
-    "Trick 4: Memory aid for Derivatives of Algebraic and Trig Functions formulas",
-    "Trick 5: Time-saving approach for Derivatives of Algebraic and Trig Functions problems"
+    "Memorise the four inverse-trig derivatives with their 1−x² vs 1+x² denominators — they appear in every integration paper later.",
+    "For products of three functions, group two first: (uvw)′ = u′vw + uv′w + uvw′ — apply the two-rule twice."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Derivatives of Algebraic and Trig Functions",
@@ -117,11 +112,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Derivatives of Algebraic and Trig Functions",
-    "Concept 2: Key theorem or principle in Derivatives of Algebraic and Trig Functions",
-    "Concept 3: Important application area of Derivatives of Algebraic and Trig Functions",
-    "Concept 4: Fundamental relationship in Derivatives of Algebraic and Trig Functions",
-    "Concept 5: Connection between Derivatives of Algebraic and Trig Functions and other topics"
+    "The derivative is an instantaneous rate of change = slope of the tangent; negative derivatives mean decreasing functions — quote the meaning, not just the mechanics.",
+    "Inverse trig derivatives come with absolute values where needed (sec⁻¹) because the domains are restricted — forgetting |x| loses a mark."
   ],
   "importantTasks": [
     "Differentiate eight functions covering all five families.",
@@ -204,5 +196,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "d/dx xⁿ = n·xⁿ⁻¹; d/dx sin x = cos x; d/dx cos x = −sin x; d/dx tan x = sec²x",
+    "d/dx eˣ = eˣ; d/dx aˣ = aˣ ln a; d/dx ln x = 1/x; d/dx log_a x = 1/(x ln a)",
+    "d/dx sec x = sec x tan x; d/dx cosec x = −cosec x cot x; d/dx cot x = −cosec²x",
+    "d/dx sin⁻¹x = 1/√(1−x²); d/dx tan⁻¹x = 1/(1+x²); d/dx sec⁻¹x = 1/(|x|√(x²−1))"
   ]
 }

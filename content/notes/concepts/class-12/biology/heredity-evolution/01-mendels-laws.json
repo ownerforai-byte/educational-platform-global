@@ -19,7 +19,7 @@
     "Solve at least 5 problems on mendel's laws of inheritance from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Solve three crosses."
+    "Solve three crosses: Tt × tt (test cross), Tt × Tt (monohybrid), RrYy × RrYy (dihybrid) — give phenotype and genotype ratios for each and state which of Mendel's laws each demonstrates."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -29,7 +29,8 @@
   "animation3D": "heredity-evolution",
   "motionGraphics": "heredity-evolution",
   "examples": [
-    "Example 5: Application in daily life involving Mendel's Laws of Inheritance"
+    "Example: Tt × Tt → 1TT : 2Tt : 1tt — three tall : one dwarf; the 3 is a ratio of GENOTYPES 1:2, not three identical genotypes.",
+    "Example: dihybrid test cross TtRr × ttrr → 1:1:1:1 — proves the four gamete types are equally frequent (independent assortment)."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Mendel's Laws of Inheritance with suitable example.",
@@ -43,22 +44,16 @@
     "Linkage and epistasis are the standard 'when laws fail' follow-ups — mention them briefly."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Mendel's Laws of Inheritance",
-    "Statement 2: Theorem related to Mendel's Laws of Inheritance",
-    "Statement 3: Condition for Mendel's Laws of Inheritance to be valid",
-    "Statement 4: Principle governing Mendel's Laws of Inheritance",
-    "Statement 5: Corollary or consequence of Mendel's Laws of Inheritance"
+    "Mendel's law of segregation states that allele pairs separate during gamete formation and unite randomly at fertilisation.",
+    "The law of independent assortment applies to gene pairs located on different chromosomes, each pair segregating independently of the others."
   ],
   "importantNotes": [
     "Monohybrid 3:1; dihybrid 9:3:3:1; test cross diagnoses genotype.",
     "Chromosomal basis: meiosis I mechanics."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Mendel's Laws of Inheritance formula",
-    "Trick 2: Elimination technique for Mendel's Laws of Inheritance MCQs",
-    "Trick 3: Dimensional analysis shortcut for Mendel's Laws of Inheritance",
-    "Trick 4: Memory aid for Mendel's Laws of Inheritance formulas",
-    "Trick 5: Time-saving approach for Mendel's Laws of Inheritance problems"
+    "Recognise test crosses: any 1:1 (monohybrid) or 1:1:1:1 (dihybrid) ratio means an unknown was crossed with the recessive — ratio identifies the cross type.",
+    "For dihybrid phenotype probabilities, multiply independent monohybrid probabilities: P(tall AND round) = 3/4 × 3/4 = 9/16."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Mendel's Laws of Inheritance",
@@ -101,11 +96,9 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Mendel's Laws of Inheritance",
-    "Concept 2: Key theorem or principle in Mendel's Laws of Inheritance",
-    "Concept 3: Important application area of Mendel's Laws of Inheritance",
-    "Concept 4: Fundamental relationship in Mendel's Laws of Inheritance",
-    "Concept 5: Connection between Mendel's Laws of Inheritance and other topics"
+    "Law of dominance: in a heterozygote the dominant allele masks the recessive phenotypically but does not destroy it — the recessive reappears in F₂.",
+    "Law of segregation: the two alleles separate cleanly during gamete formation — every gamete carries ONE allele, which is why recessive traits skip generations.",
+    "Law of independent assortment: allele pairs for different characters segregate independently — valid only for genes on DIFFERENT chromosomes or far apart on the same one."
   ],
   "importantTasks": [
     "Solve three crosses (monohybrid, test, dihybrid) with full Punnett squares from memory."
@@ -159,5 +152,10 @@
   ],
   "numericals": [
     "Cross-drill: three crosses (monohybrid, test, dihybrid) with full squares and ratios."
+  ],
+  "formulas": [
+    "Monohybrid F₂ ratio 3:1; test cross with recessive gives 1:1 if heterozygous",
+    "Dihybrid F₂ ratio 9:3:3:1 — the product of two independent 3:1 ratios",
+    "Punnett bookkeeping: gametes YyRr → YR, Yr, yR, yr (four types, equal frequency)"
   ]
 }

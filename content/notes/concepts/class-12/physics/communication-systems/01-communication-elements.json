@@ -17,7 +17,7 @@
     "Carefully distinguish between similar-looking concepts in elements of communication.",
     "Pay attention to the conditions under which formulas and theorems apply.",
     "Practice with multiple examples to solidify your understanding.",
-    "The channel is not the message.",
+    "The channel is not the message: the message is the information (voice, data); the channel is the PATH (wire, fibre, free space) — a modulator prepares the message FOR the channel; confusing the two mixes the map with the road.",
     "Modulation is not the same as amplification.",
     "Noise is not a second message from the source.",
     "The receiver does not create the information. It recovers it."
@@ -36,7 +36,8 @@
   "animation3D": "communication-systems",
   "motionGraphics": "communication-systems",
   "examples": [
-    "Example 5: Application in daily life involving Elements of Communication"
+    "Example: FM broadcast band 88–108 MHz → λ ≈ 3 m → quarter-wave antennas ~0.75 m — car radio whips.",
+    "Example: AM radio channel spacing 10 kHz carries ~5 kHz audio; FM 200 kHz spacing carries 15 kHz stereo — why FM sounds better."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Elements of Communication with suitable example.",
@@ -56,14 +57,11 @@
   ],
   "importantNotes": [
     "Transmitter–channel–receiver chain.",
-    "Reasons for modulation."
+    "Reasons for modulation: (1) low-frequency audio will not radiate efficiently (antennas would need km-scale sizes); (2) baseband signals overlap and interfere — each station needs its own carrier band; (3) modulation lets multiplexing share one channel — three reasons, each sufficient alone."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Elements of Communication formula",
-    "Trick 2: Elimination technique for Elements of Communication MCQs",
-    "Trick 3: Dimensional analysis shortcut for Elements of Communication",
-    "Trick 4: Memory aid for Elements of Communication formulas",
-    "Trick 5: Time-saving approach for Elements of Communication problems"
+    "Antenna-size questions: λ/4 with λ = c/f — compute for the given frequency and compare to a building.",
+    "Bandwidth matching: identify the signal type (speech/music/video) and quote its bandwidth from the memorised trio."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Elements of Communication",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Elements of Communication",
-    "Concept 2: Key theorem or principle in Elements of Communication",
-    "Concept 3: Important application area of Elements of Communication",
-    "Concept 4: Fundamental relationship in Elements of Communication",
-    "Concept 5: Connection between Elements of Communication and other topics"
+    "Modulation solves two problems: antenna size (λ/4 shrinks from kilometres to metres at carrier frequency) and multiplexing (different stations on different carriers).",
+    "Line-of-sight limits ground-wave/space-wave propagation: range d = √(2Rh) — taller antennas reach farther, why transmitters sit on hills."
   ],
   "importantTasks": [
     "Justify modulation with the antenna-size calculation."
@@ -172,5 +167,10 @@
   ],
   "numericals": [
     "Conceptual: why can't a 1 kHz audio signal be radiated directly from an antenna? Compute the needed antenna size (λ = c/f)."
+  ],
+  "formulas": [
+    "Block chain: transmitter (transducer → modulator → antenna) → channel → receiver (antenna → demodulator → transducer)",
+    "Bandwidth needs: speech ~3 kHz (300–3100 Hz), music ~15 kHz, TV video ~6 MHz; antenna size ≈ λ/4",
+    "Modulation necessity: low-frequency audio cannot radiate efficiently — size λ/4 for 1 kHz is 75 km, for 1 MHz just 75 m"
   ]
 }

@@ -49,9 +49,9 @@
     "❌ Osmotic pressure is a colligative property. ✅ Yes — π = CRT depends on solute particle concentration."
   ],
   "examples": [
-    "H₂O: bent, 104.5°",
-    "CH₄: tetrahedral, 109.5°",
-    "NH₃: pyramidal, 107°"
+    "Water is bent at 104.5°: two O–H bond pairs plus two lone pairs — the lone pairs repel more, compressing the angle below the ideal 109.5°; the shape is why water is polar and dissolves salts.",
+    "Methane is a perfect tetrahedron: four identical C–H bond pairs, no lone pairs, angles exactly 109.5° — the geometry VSEPR predicts for AX₄.",
+    "Ammonia is pyramidal at 107°: three N–H bonds plus one lone pair squeeze the bond angles slightly below tetrahedral — the lone pair is also why NH₃ is a base."
   ],
   "formulas": [
     "$F = m \\cdot a$ (relevant formula for 01 ionic covalent bond)"
@@ -264,5 +264,13 @@
   },
   "numericals": [
     "Problem: Write the electron-transfer steps for MgO formation."
+  ],
+  "importantConcepts": [
+    "Bond-type continuum: no bond is 100% ionic or covalent — NaCl is ~79% ionic, HCl ~17% ionic (dipole 1.07 D); Fajans' rules (small highly charged cation, large anion) predict the covalent drift.",
+    "Lattice energy vs hydration energy decides solubility: NaCl dissolves because hydration (−784 kJ/mol for Na⁺, Cl⁻ together) outweighs lattice (+787); Ca₃(PO₄)₂ does not because its lattice (~10,000 kJ) is unbeatable."
+  ],
+  "examShortTricks": [
+    "Compare ionic character with electronegativity difference: ΔEN > 1.7 → mostly ionic; < 1.7 → mostly covalent — apply LiF (3.0, ionic) vs HF (1.9, polar covalent) as anchors.",
+    "Conductivity questions: solid ionic = no (ions fixed); molten/aqueous = yes; covalent = no (except graphite, acids in water)."
   ]
 }

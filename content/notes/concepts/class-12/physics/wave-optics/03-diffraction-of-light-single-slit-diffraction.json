@@ -27,7 +27,7 @@
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ young's double slit: fringe width β = λd/d; 1st minimum of single slit: a sinθ = mλ..",
     "A narrower slit gives a wider pattern.",
-    "The single-slit centre is bright.",
+    "The single-slit centre is bright: all secondary wavelets arrive IN PHASE at the centre (zero path difference) — the dark fringes are where the slit's wavelets cancel in pairs; the bright centre is the interference of the whole aperture with itself.",
     "Do not use β = λ D / d for one slit.",
     "The grating spacing d is not the slit width a."
   ],
@@ -58,19 +58,17 @@
     "Write the grating condition."
   ],
   "formulas": [
-    "β = λD/d",
-    "a sinθ = mλ",
-    "r_m = √(mRλ)"
+    "Wrong-slot formula: β = λD/d is Young's fringe width; single-slit diffraction uses minima at a sin θ = mλ with a the SLIT WIDTH — the two topics' symbols collide deliberately in exams.",
+    "Single-slit minima: a sin θ = mλ, m = ±1, ±2… — a = 0.2 mm slit, λ = 600 nm gives first minima at sin θ = 3 × 10⁻³, θ ≈ 0.17°; the central maximum spans twice this angle.",
+    "Newton's rings context: r_m = √(mRλ) belongs to thin-film interference; the single-slit topic plots intensity against a sin θ = mλ minima."
   ],
   "numericals": [
     "A single slit of width 0.10 mm is lit by wavelength 500 nm. Find sinθ for the first minimum."
   ],
   "keyPoints": [
-    "• Diffraction of light — single slit diffraction",
-    "One slit spreads the light.",
-    "The centre is bright and wide.",
-    "A narrower slit makes a wider pattern.",
-    "A grating makes sharp orders."
+    "One slit spreads the light: diffraction bends rays through an aperture comparable to λ — geometric optics' sharp shadow blurs at the edges.",
+    "The centre is bright and wide: the central maximum spans ±λ/a in angle — twice the width of every secondary maximum; the minima sit at a sin θ = mλ (m = ±1, ±2…).",
+    "A grating makes sharp orders: N slits concentrate the same energy into N-times-narrower maxima — the spectroscope's resolving power."
   ],
   "summary": "A single slit spreads light into a wide bright centre, with the first dark fringe at sinθ = λ/a. A narrower slit spreads the light more. A grating produces sharp maxima at d sinθ = m λ, and a single-slit minimum can wipe out a grating order.",
   "mcqs": [
@@ -125,22 +123,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "Small a, large θ.",
-    "Grating: d sinθ = m λ."
+    "Small a, large θ: the spread is inverse to the aperture — halving the slit width doubles the diffraction angle; the reason narrow doorways 'leak' sound but wide walls do not.",
+    "Grating: d sin θ = mλ with d the slit SPACING (here d means separation!) — 1,000 lines per mm gives d = 1 μm; first-order 600 nm light sits at sin θ = 0.6, θ = 37° — the grating equation, same shape as the single-slit minima but for MAXIMA."
   ],
   "specialNotes": [
     "The central maximum runs from −λ/a to +λ/a in sinθ.",
     "Missing orders sit where the single-slit factor is zero."
   ],
   "importantNotes": [
-    "a is the width of one slit.",
+    "a is the width of one slit: in a sin θ = mλ, a is the single aperture's width — NOT Young's d (separation); using d here computes a nonsense diffraction angle.",
     "d is the distance between grating lines."
   ],
   "importantConcepts": [
-    "Single-slit minimum",
-    "Central maximum",
-    "Narrow-slit spread",
-    "Grating order"
+    "Single-slit minimum — a sin θ = mλ (m = ±1, ±2…): the slit's own wavelets cancel in pairs at these angles. Example: a 0.2 mm slit with 600 nm light puts first minima at θ ≈ 0.17° — narrower slit, wider spread.",
+    "Central maximum — bright and twice as wide as every secondary maximum: all wavelets arrive in phase at the centre. Example: the central band spans ±λ/a in angle; the first dark edges frame it — the intensity pattern's dominant lobe.",
+    "Narrow-slit spread — the diffraction angle varies inversely with a: smaller apertures diffract more. Example: halving the slit width doubles the spread — sound through doorways (λ ~ 1 m) bends dramatically; light (λ ~ 500 nm) through the same doorway does not.",
+    "Grating order — N slits make maxima N times sharper at d sin θ = mλ: the resolving-power machine. Example: 1,000 lines/mm with 600 nm light puts first order at 37°; thousands of slits turn the broad single-slit maxima into needle-sharp spectral lines."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

@@ -50,13 +50,10 @@
     "Cartesian mirror equation: 1/f=1/v+1/u; magnification m=−v/u."
   ],
   "keyPoints": [
-    "Keep mirror signs consistent with the stated convention.",
-    "R is measured from pole to centre of curvature.",
-    "Aperture reduction suppresses marginal-ray aberration.",
-    "f = R/2 for a spherical mirror",
-    "A concave mirror has a real focus",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "f = R/2 for a spherical mirror: the focal point sits halfway between the pole and the centre of curvature — measurable directly on the bench by focusing a distant object.",
+    "A concave mirror has a real focus (rays actually converge in front); a convex mirror's focus is virtual (rays diverge as if from behind) — the sign of f encodes which.",
+    "Convert units before substituting: keep u, v, f in the same unit (usually cm) inside the mirror formula; convert to metres only for power-style comparisons.",
+    "Quote the unit with the result: 'v = 30 cm, m = −2 (real, inverted, magnified)' — position, ratio and image nature together make a complete optics answer."
   ],
   "summary": "Curved-mirror image formation follows reflection geometry. The paraxial focus lies halfway to the centre of curvature, and signed equations agree with ray constructions.",
   "specialNotes": [
@@ -80,21 +77,15 @@
   "examNotes": [
     "A concave mirror has R=40 cm. Find signed f in the stated convention.",
     "Describe two principal rays for a concave-mirror construction.",
-    "Why are paraxial rays assumed?"
+    "Why are paraxial rays assumed? Because sin θ ≈ θ only for small angles — the derivation that collapses the sphere to f = R/2 needs it, and wide-angle rays break the single-focus property (spherical aberration)."
   ],
   "importantConcepts": [
-    "Keep mirror signs consistent with the stated convention.",
-    "R is measured from pole to centre of curvature.",
-    "Aperture reduction suppresses marginal-ray aberration.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Spherical mirror geometry — concave (converging, real focus) vs convex (diverging, virtual focus); the focal length is f = R/2 for paraxial rays. Example: a shaving mirror (concave, f = 30 cm) magnifies the face when used inside f; a vehicle's convex mirror shrinks the field... expands the field, shrinks the images.",
+    "Mirror formula and magnification — 1/f = 1/v + 1/u with m = −v/u: object at 2f images at 2f inverted same-size. Example: object at 15 cm from f = 10 cm mirror: 1/10 = 1/v + 1/15 → v = 30 cm, m = −2 — doubled, inverted, real.",
+    "Paraxial assumption — the formula holds only for rays near the axis making small angles; wide-angle rays blur the focus (spherical aberration). Example: a shaving mirror curved too deeply shows a distorted image at the edges — the paraxial limit made visible."
   ],
   "importantTasks": [
-    "A concave mirror has R=40 cm. Find signed f in the stated convention.",
-    "Describe two principal rays for a concave-mirror construction.",
-    "Why are paraxial rays assumed?"
+    "Answer why paraxial rays are assumed: only near-axis rays reflect to a common focus; wide-angle rays from a spherical surface focus progressively closer (spherical aberration), so the mirror formula's single v exists only under the small-angle assumption."
   ],
   "specificConditions": [
     "**Mirror Equation Validity:** The mirror formula $1/f = 1/u + 1/v$ (or $1/f = 1/v - 1/u$ for lenses) assumes paraxial rays (small angles, close to principal axis). For large apertures, spherical aberration occurs and the simple formula breaks down.",

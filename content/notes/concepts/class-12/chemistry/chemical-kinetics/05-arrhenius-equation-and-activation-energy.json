@@ -52,7 +52,7 @@
     "solve / apply for \"Arrhenius equation and activation energy\" and verify the answer is plausible."
   ],
   "formulas": [
-    "first order t_½ = 0.693/k",
+    "Half-life meets Arrhenius: since k = Ae^(−Ea/RT), the first-order half-life t½ = 0.693/k SHORTENS exponentially with temperature — the same exponential that doubles rates per 10 K.",
     "Ea = 2.303R (t₂t₁/(t₂−t₁)) ln(k₂/k₁)"
   ],
   "numericals": [
@@ -60,8 +60,9 @@
     "Ea = 50 kJ/mol, T from 300→310 K: log(k₂/k₁) = 50000/(19.15) × 10/93000 ≈ 0.281 → k₂ ≈ 1.9 k₁."
   ],
   "keyPoints": [
-    "• Arrhenius equation",
-    "• Activation energy"
+    "Arrhenius equation: k = A·e^(−Ea/RT) — A is the frequency factor, Ea the activation energy; a plot of ln k vs 1/T is linear with slope −Ea/R, the standard way Ea is extracted.",
+    "The temperature sensitivity is exponential: raising T from 300 to 310 K roughly DOUBLES k for Ea ≈ 50 kJ/mol — a 3 % temperature rise, a 100 % rate rise; the exponent does it.",
+    "Catalyst's action in Arrhenius terms: it lowers Ea (and often A), so k rises at the SAME temperature — the reaction's thermodynamics (ΔH, K) never move."
   ],
   "summary": "Arrhenius equation and activation energy (Chemical Kinetics, Chemistry, class-12-notes) covers Arrhenius equation, activation energy. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
   "mcqs": [

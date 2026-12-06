@@ -31,21 +31,8 @@
     "Review common mistakes related to Conical pendulum"
   ],
   "examShortTricks": [
-    "Period shortcut: T = 2π√(L cos θ/g) — just plug in L cos θ and g.",
-    "Angular speed shortcut: ω = √(g/L cos θ) — the square root of g over L cos θ.",
-    "Tension shortcut: T = mg/cos θ — always greater than mg.",
-    "Radius shortcut: r = L sin θ — the horizontal component of the string length.",
-    "Mass independence: the period does not depend on m — mass cancels out in the derivation.",
-    "Period shortcut: $T = 2\\pi\\sqrt{\\frac{L \\cos\\theta}{g}}$ — just plug in $L \\cos\\theta$ and $g$.",
-    "Angular speed shortcut: $\\omega = \\sqrt{\\frac{g}{L \\cos\\theta}}$ — the square root of $g$ over $L \\cos\\theta$.",
-    "Tension shortcut: $T = \\frac{mg}{\\cos\\theta}$ — always greater than $mg$.",
-    "Radius shortcut: $r = L \\sin\\theta$ — the horizontal component of the string length.",
-    "Mass independence: the period does not depend on $m$ — mass cancels out in the derivation.",
-    "Trick 1: Quick method to identify applicable Conical pendulum formula",
-    "Trick 2: Elimination technique for Conical pendulum MCQs",
-    "Trick 3: Dimensional analysis shortcut for Conical pendulum",
-    "Trick 4: Memory aid for Conical pendulum formulas",
-    "Trick 5: Time-saving approach for Conical pendulum problems"
+    "Two-result trick: T cos θ = mg (vertical) and T sin θ = mv²/r (horizontal) — dividing cancels T and gives tan θ = v²/rg in one line; nearly every conical-pendulum question is this division.",
+    "Period shortcut: T = 2π√(l cos θ/g) — remember 'cos in the numerator', the opposite of the simple pendulum's effective length."
   ],
   "practiceQuestions": [
     "A 0.25 kg bob on a 1.8 m string rotates as a conical pendulum at θ = 35°. Find the angular speed, period, tension, and radius.",
@@ -235,8 +222,8 @@
     "Centripetal force is not a new force — it is the resultant of real forces; say so explicitly."
   ],
   "importantNotes": [
-    "F_c = mv²/r from real forces.",
-    "Conical pendulum: tanθ = v²/rg."
+    "F_c = mv²/r comes from REAL forces, never appears free: the horizontal component of string tension supplies it — T sin θ = mv²/r with T cos θ = mg, and dividing gives tan θ = v²/rg.",
+    "Conical pendulum: tan θ = v²/rg — steeper angle for faster whirl; with r = L sin θ, the period T = 2π√(L cos θ/g) follows, and the bob's mass cancels out of every equation."
   ],
   "numericals": [
     "Problem: A conical pendulum has a 1 m string with the bob in a circle of radius 0.5 m. Find the period (g = 10).",

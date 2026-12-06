@@ -18,7 +18,7 @@
     "❌ 'Telescopes always make objects look bigger.' ✅ They make objects look *closer* and *larger* in angular size, but their absolute size (linear magnification) is tiny.",
     "❌ 'A microscope is just a lens that makes things big.' ✅ It is a system to increase the *angular magnification* of tiny objects placed near the focal point of the objective lens.",
     "1 + D/f is the near-point magnifier. D/f is the relaxed magnifier.",
-    "The simple microscope is one lens.",
+    "The simple microscope is one lens: a magnifying glass (M = 1 + D/f near point, D/f relaxed); the COMPOUND microscope adds an objective — simple magnifies once, compound twice (m = (L/f₀)(D/f_e)); naming which instrument the question means is the first task.",
     "An erecting lens does not appear in f_o/f_e.",
     "The final image at infinity is virtual, not a real image on a screen."
   ],
@@ -36,7 +36,8 @@
   "animation3D": "ray-optics-12",
   "motionGraphics": "ray-optics-12",
   "examples": [
-    "Example 5: Application in daily life involving Optical Instruments"
+    "Example: microscope f₀ = 1 cm, f_e = 2.5 cm, L = 20 cm: M ≈ (20/1)(25/2.5) = 200 — the standard numerical.",
+    "Example: telescope f₀ = 150 cm, f_e = 5 cm → M = 30; tube length 155 cm."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Optical Instruments with suitable example.",
@@ -59,11 +60,8 @@
     "Telescope: M = f_o/f_e; resolving power ∝ aperture."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Optical Instruments formula",
-    "Trick 2: Elimination technique for Optical Instruments MCQs",
-    "Trick 3: Dimensional analysis shortcut for Optical Instruments",
-    "Trick 4: Memory aid for Optical Instruments formulas",
-    "Trick 5: Time-saving approach for Optical Instruments problems"
+    "Microscope formula M = (L/f₀)(D/f_e) — three given quantities, one product; check units are all in cm.",
+    "Telescope questions give f₀ and f_e — M is their ratio, tube length their sum; two answers from two numbers."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Optical Instruments",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Optical Instruments",
-    "Concept 2: Key theorem or principle in Optical Instruments",
-    "Concept 3: Important application area of Optical Instruments",
-    "Concept 4: Fundamental relationship in Optical Instruments",
-    "Concept 5: Connection between Optical Instruments and other topics"
+    "Microscope magnifies a NEAR object; telescope magnifies ANGLES of a distant object — their formulas share the eyepiece but differ in what is magnified.",
+    "Large telescope aperture collects more light AND resolves finer detail (resolving power ∝ D) — the reason observatories chase mirror size, not magnification."
   ],
   "importantTasks": [
     "Compute one microscope and one telescope magnification."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: A microscope has an objective of f = 1 cm and eyepiece of f = 5 cm, tube 15 cm. Estimate the magnification.",
     "Problem: A telescope with f_o = 100 cm, f_e = 5 cm — find the magnification at normal adjustment."
+  ],
+  "formulas": [
+    "Simple microscope: M = 1 + D/f (image at near point D = 25 cm) or M = D/f (relaxed eye)",
+    "Compound microscope: M = (v₀/u₀)(1 + D/f_e) ≈ (L/f₀)(D/f_e) — product of two magnifications",
+    "Telescope: M = f₀/f_e; length ≈ f₀ + f_e; resolving power ∝ D (aperture)"
   ]
 }

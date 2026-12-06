@@ -74,7 +74,7 @@
   ],
   "importantNotes": [
     "Always identify if Q or V is constant when evaluating work and energy changes: use U = Q²/(2C) when isolated (Q constant); use U = ½ CV² when connected (V constant).",
-    "Do not skip the unit conversion.",
+    "Do not skip the unit conversion: μF → F (×10⁻⁶) before U = ½CV² — 100 μF at 20 V is ½ × 10⁻⁴ × 400 = 0.02 J; skipping the conversion claims 40,000 J from a camera capacitor.",
     "Match the formula to the situation drawn, not to a neighbouring topic."
   ],
   "examShortTricks": [
@@ -130,13 +130,9 @@
     }
   ],
   "importantConcepts": [
-    "Integration derivation of electrostatic potential energy U = Q² / (2C) = ½ CV².",
-    "Partition of battery work: 50% stored, 50% dissipated as heat.",
-    "Derivation of electrostatic energy density u = ½ ε₀ E².",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Energy stored as the work of charging — U = ½CV²: charging moves charge against a rising voltage, so the average voltage is V/2, not V. Example: a 100 μF capacitor at 20 V stores ½ × 10⁻⁴ × 400 = 0.02 J — small, but released in microseconds it is a camera flash.",
+    "Three equivalent forms — U = ½CV² = ½QV = Q²/2C: pick by what is held constant. Example: a capacitor disconnected from its battery (Q fixed) loses energy when a dielectric is inserted — U = Q²/2C halves as C doubles; connected instead (V fixed), energy DOUBLES. Same slab, opposite outcomes, and the formula choice explains it.",
+    "Battery work vs stored energy — the battery does QV of work but stores only ½QV; the missing half is heat/radiation in the charging circuit. Example: charging the 100 μF cap costs the battery 0.04 J while the capacitor holds 0.02 J — the 50 % efficiency is a law, not a design flaw."
   ],
   "importantTasks": [
     "Derive U = ½ CV² using calculus dW = v dq.",

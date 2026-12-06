@@ -53,15 +53,16 @@
     "solve / apply for \"Nuclear radiation hazards\" and verify the answer is plausible."
   ],
   "formulas": [
-    "BE = Δm c²",
-    "N = N₀ e^(−λt)",
-    "t_½ = ln2 / λ"
+    "Binding energy: BE = Δm c² — the mass defect of bound nucleons appears as binding energy; helium-4's 0.03 u defect ≈ 28 MeV, which is why fusion and fission both release energy.",
+    "Radioactive decay law: N = N₀e^(−λt) — activity falls exponentially with time; after one half-life, half the nuclei remain.",
+    "Half-life: t½ = ln2/λ ≈ 0.693/λ — carbon-14's 5,730-year half-life is the clock of radiocarbon dating; iodine-131's 8 days is why it decays out of a contaminated zone quickly."
   ],
   "numericals": [
     "Protection-drill: state the three protection principles with one example each."
   ],
   "keyPoints": [
-    "• Nuclear radiation hazards"
+    "Nuclear radiation hazards: ionising alpha, beta and gamma emissions damage DNA, causing burns, leukaemia and other cancers, and heritable mutations — dose determines outcome.",
+    "Protection rests on time, distance and shielding — halving exposure time or doubling distance cuts the dose proportionally; lead and concrete stop gamma rays."
   ],
   "summary": "Nuclear radiation hazards (Environmental Issues, Biology, class-12-notes) covers Nuclear radiation hazards. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
   "mcqs": [

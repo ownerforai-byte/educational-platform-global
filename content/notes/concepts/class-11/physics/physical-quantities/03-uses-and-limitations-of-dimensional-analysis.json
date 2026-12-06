@@ -26,11 +26,8 @@
     "T = k sqrt(l/g), and k is not fixed by dimensions"
   ],
   "keyPoints": [
-    "Connection of Uses of Dimensional Analysis & Its Limitations to other topics",
-    "Find how a quantity depends on others.",
-    "Convert a unit by dimensions.",
-    "Check an equation.",
-    "Cannot find a dimensionless factor."
+    "Uses: check an equation's homogeneity (T = 2π√(l/g) passes, T = 2π√(l/g²) fails), convert units (1 N = 10⁵ dyne by MLT⁻²), and find how a quantity depends on variables (T ∝ √(l/g) for a pendulum).",
+    "Limitations: dimensional analysis cannot find dimensionless constants (the 2π in T = 2π√(l/g) is invisible), cannot distinguish sin θ from tan θ, and fails when too many variables share dimensions."
   ],
   "summary": "Uses of Dimensional Analysis & Its Limitations covers essential principles and applications.",
   "specialNotes": [
@@ -99,11 +96,10 @@
     }
   ],
   "importantConcepts": [
-    "Definition and significance of Uses of Dimensional Analysis & Its Limitations.",
-    "Checking equations",
-    "Finding a dependence",
-    "Dimensionless constant",
-    "Too many variables"
+    "Checking equations — homogeneity test: every term must share dimensions, or the equation is wrong. Example: T = 2π√(l/g) survives ([√(L/LT⁻²)] = T); T = 2π√(l/g²) fails immediately — a free mark per question.",
+    "Finding a dependence — assume Q ∝ xᵃyᵇ and solve for exponents dimensionally: the pendulum gives T ∝ √(l/g) with mass absent. Example: setting [T] = [l]ᵃ[g]ᵇ gives a = ½, b = −½; the constant 2π stays invisible, the dependence does not.",
+    "Dimensionless constant — the blind spot: numerical factors (½, 2π), additive constants and trig functions never appear in dimensions. Example: s = ut + ½at² and s = ut + at² are dimensionally identical — the experiment, not the dimensions, picks the ½.",
+    "Too many variables — when unknowns outnumber independent dimension equations, the method stalls: three exponents, two equations (M, L, T) leave one free. Example: drag force F ∝ ρᵃvᵇrᶜ has three unknowns in three dimensions but one equation degenerates — a full derivation needs the constant from experiment."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

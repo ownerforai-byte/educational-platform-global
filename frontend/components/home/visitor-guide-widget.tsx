@@ -58,13 +58,16 @@ export function VisitorGuideWidget() {
       setInput("");
       setError(null);
       setView("thread");
+      // Decide the greeting OUTSIDE the state updater: StrictMode invokes
+      // updaters twice, so reading/flipping the ref inside would drop it.
+      const shouldGreet = !greetedRef.current;
+      greetedRef.current = true;
       setLines((prev) => {
         const withUser: ChatLine[] = [...prev, { role: "user", content: text }];
-        return greetedRef.current
-          ? withUser
-          : [...withUser, { role: "assistant", content: GREETING }];
+        return shouldGreet
+          ? [...withUser, { role: "assistant", content: GREETING }]
+          : withUser;
       });
-      greetedRef.current = true;
       setSending(true);
       try {
         const { reply } = await postPlatformGuideMessage(text);

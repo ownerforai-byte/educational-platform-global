@@ -74,7 +74,8 @@
   "animation3D": "vectors",
   "motionGraphics": "vectors",
   "examples": [
-    "Example 5: Application in daily life involving Resolution of vectors; unit vectors"
+    "Example: 50 N at 37°: Fₓ = 40 N, F_y = 30 N (3-4-5 triangle in degrees ≈ 37°/53°) — recognise Pythagorean triples to skip trig.",
+    "Example: projectile initial velocity u at angle θ: horizontal u cos θ (constant), vertical u sin θ (accelerated) — resolution is the whole projectile chapter's first step."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Resolution of vectors; unit vectors with suitable example.",
@@ -97,11 +98,8 @@
     "Component method for equilibrium problems."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Resolution of vectors; unit vectors formula",
-    "Trick 2: Elimination technique for Resolution of vectors; unit vectors MCQs",
-    "Trick 3: Dimensional analysis shortcut for Resolution of vectors; unit vectors",
-    "Trick 4: Memory aid for Resolution of vectors; unit vectors formulas",
-    "Trick 5: Time-saving approach for Resolution of vectors; unit vectors problems"
+    "Recognise 3-4-5, 5-12-13, 8-15-17 triangles and 37°/53° angles — instant components without a calculator.",
+    "Check resolution: components must be smaller than the vector — a component exceeding |a| signals a swapped sin/cos."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Resolution of vectors; unit vectors",
@@ -144,11 +142,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Resolution of vectors; unit vectors",
-    "Concept 2: Key theorem or principle in Resolution of vectors; unit vectors",
-    "Concept 3: Important application area of Resolution of vectors; unit vectors",
-    "Concept 4: Fundamental relationship in Resolution of vectors; unit vectors",
-    "Concept 5: Connection between Resolution of vectors; unit vectors and other topics"
+    "Resolution splits a vector into perpendicular components that act independently — horizontal and vertical motions are separable, which is the foundation of 2D kinematics.",
+    "Components along a direction are projections: the dot product a·n̂ is the component along n̂ — connecting this chapter to dot products."
   ],
   "importantTasks": [
     "Solve one three-force equilibrium problem by components."
@@ -211,5 +206,10 @@
   "numericals": [
     "Problem: Resolve a 50 N force at 37° above horizontal into components.",
     "Problem: Three coplanar forces act on a body in equilibrium — find the unknown using components."
+  ],
+  "formulas": [
+    "Components: aₓ = a cos θ, a_y = a sin θ; a = aₓî + a_yĵ",
+    "Recombination: a = √(aₓ² + a_y²), tan θ = a_y/aₓ",
+    "Unit vectors: î ⊥ ĵ ⊥ k̂; any vector = sum of its components"
   ]
 }

@@ -19,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Download
 import com.ravikisan.platform.compose.ui.icons.Award
@@ -151,12 +152,15 @@ fun ProfileScreen(
                         overflow = TextOverflow.Ellipsis,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
-                    // Verified tick, colored by tier (Twitter-style): only a
-                    // paid/verified rung earns one - Member has none.
-                    TierVerifiedTick(tier)
+                    // Verified tick only for teachers assigned by the owner
+                    // (a teacher-category badge in profile_extras.assignedBadgeIds).
+                    TeacherVerifiedTick(
+                        assignedBadgeIds = user?.assignedBadgeIds.orEmpty(),
+                        isOwner = tier == com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel.OWNER,
+                    )
                 }
                 Text(
-                    (user?.email ?: "Sign in to continue") + " · " + tier.label,
+                    user?.email ?: "Sign in to continue",
                     style = MaterialTheme.typography.labelSmall,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -233,7 +237,48 @@ fun ProfileScreen(
             }
         }
 
-        if (user == null) {
+        if (user != null) {
+            // Sign out footer (screenshot: red-tinted row with icon tile + chevron).
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .border(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.3f), RoundedCornerShape(12.dp))
+                    .background(MaterialTheme.colorScheme.surface)
+                    .clickable(enabled = !state.signingOut, onClick = viewModel::signOut)
+                    .padding(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    Modifier
+                        .size(36.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(MaterialTheme.colorScheme.error.copy(alpha = 0.1f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.Logout,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                        tint = MaterialTheme.colorScheme.error,
+                    )
+                }
+                Text(
+                    if (state.signingOut) "Signing out…" else "Sign Out",
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.weight(1f),
+                )
+                Icon(
+                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                    tint = MaterialTheme.colorScheme.error,
+                )
+            }
+        } else {
             // Signed out — the web redirects to /login; the app offers the path.
             Row(
                 Modifier
@@ -307,27 +352,31 @@ private fun InfoLinkRow(icon: ImageVector, title: String, detail: String, onClic
     }
 }
 
-/** `InfoLinkGrid` — gap-px bordered grid of link rows. */
+/** `InfoLinkGrid` - gap-px bordered grid of link rows. */
 /**
- * Tier-colored verified tick shown beside the profile name (Twitter-style
- * blue tick, but the color states the rung): Plus = blue, Pro = violet,
- * Owner = amber. Member/Guest are not verified and get nothing.
+ * Verified tick (always blue): the platform owner always has it, plus any
+ * TEACHER the owner assigned (a teacher-category badge in
+ * profile_extras.assignedBadgeIds). Plain students and paid tiers get none.
  */
 @Composable
-private fun TierVerifiedTick(tier: com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel) {
-    val color = when (tier) {
-        com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel.OWNER -> RnAccent.amber
-        com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel.PRO -> RnAccent.violet
-        com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel.PLUS -> RnAccent.blue
-        else -> null
-    } ?: return
+private fun TeacherVerifiedTick(assignedBadgeIds: List<String>, isOwner: Boolean) {
+    val isTeacher = isOwner || assignedBadgeIds.any { it.trim().lowercase() in TEACHER_BADGE_IDS }
+    if (!isTeacher) return
     Icon(
         Icons.Filled.Verified,
-        contentDescription = "Verified ${tier.label}",
-        tint = color,
+        contentDescription = "Verified",
+        tint = RnAccent.blue,
         modifier = Modifier.padding(start = 4.dp).size(16.dp),
     )
 }
+
+/** packages/shared/src/badges/catalog-data.ts - the kind "teacher" badge ids. */
+private val TEACHER_BADGE_IDS = setOf(
+    "master-educator", "best-teacher", "knowledge-master", "mentor-of-the-year",
+    "creative-teacher", "top-educator", "content-creator", "student-supporter",
+    "consistent-teacher", "subject-specialist", "discussion-leader",
+    "student-growth-maker", "teacher-expert",
+)
 
 @Composable
 private fun InfoLinkGrid(links: List<InfoLinkItem>, onNavigatePath: (String) -> Unit) {

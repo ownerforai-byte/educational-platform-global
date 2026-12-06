@@ -53,7 +53,8 @@
   "animation3D": "thermal-expansion",
   "motionGraphics": "thermal-expansion",
   "examples": [
-    "Example 5: Application in daily life involving Cubical expansion, superficial expansion and their relation with linear expansion"
+    "Example: steel α = 12×10⁻⁶: a 2 m² plate at ΔT = 50 K gains ΔA = 2 × 24×10⁻⁶ × 50 = 2.4×10⁻³ m².",
+    "Example: mercury in glass: γ_Hg = 180×10⁻⁶, γ_glass = 27×10⁻⁶ → apparent γ = 153×10⁻⁶ — what the thermometer actually measures."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Cubical expansion, superficial expansion and their relation with linear expansion with suitable example.",
@@ -67,22 +68,16 @@
     "Gaps left in railway tracks and bridges accommodate expansion — the standard application."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Cubical expansion, superficial expansion and their relation with linear expansion",
-    "Statement 2: Theorem related to Cubical expansion, superficial expansion and their relation with linear expansion",
-    "Statement 3: Condition for Cubical expansion, superficial expansion and their relation with linear expansion to be valid",
-    "Statement 4: Principle governing Cubical expansion, superficial expansion and their relation with linear expansion",
-    "Statement 5: Corollary or consequence of Cubical expansion, superficial expansion and their relation with linear expansion"
+    "The superficial and cubical expansivities of an isotropic solid are respectively twice and thrice its linear expansivity.",
+    "The apparent expansion of a liquid in a container equals the difference between the liquid's real cubical expansion and that of the container."
   ],
   "importantNotes": [
-    "Δl = αl₀ΔT; β = 2α, γ = 3α.",
+    "Expansion coefficients chain: Δl = αl₀ΔT gives β = 2α (area) and γ = 3α (volume) — a brass sheet (α = 2 × 10⁻⁵/K) has γ = 6 × 10⁻⁵/K; the 1.2 mm-per-10 K rail grows 3.6 mm³ per metre per 10 K in volume terms.",
     "Applications: bimetallic strips, expansion gaps."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Cubical expansion, superficial expansion and their relation with linear expansion formula",
-    "Trick 2: Elimination technique for Cubical expansion, superficial expansion and their relation with linear expansion MCQs",
-    "Trick 3: Dimensional analysis shortcut for Cubical expansion, superficial expansion and their relation with linear expansion",
-    "Trick 4: Memory aid for Cubical expansion, superficial expansion and their relation with linear expansion formulas",
-    "Trick 5: Time-saving approach for Cubical expansion, superficial expansion and their relation with linear expansion problems"
+    "Coefficient ladder: γ = 3β... inverse — β = 2α, γ = 3α; give one and derive the other two mentally.",
+    "Liquid-in-vessel questions: subtract coefficients (γ_real = γ_app + γ_vessel) — apparent is what you see, real is the liquid's own."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Cubical expansion, superficial expansion and their relation with linear expansion",
@@ -125,11 +120,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Cubical expansion, superficial expansion and their relation with linear expansion",
-    "Concept 2: Key theorem or principle in Cubical expansion, superficial expansion and their relation with linear expansion",
-    "Concept 3: Important application area of Cubical expansion, superficial expansion and their relation with linear expansion",
-    "Concept 4: Fundamental relationship in Cubical expansion, superficial expansion and their relation with linear expansion",
-    "Concept 5: Connection between Cubical expansion, superficial expansion and their relation with linear expansion and other topics"
+    "The factors 2α and 3α come from squaring/cubing (1 + αΔT) — the derivation is a binomial expansion to first order.",
+    "Liquids can only show APPARENT expansion (container expands too); the real γ needs the container's γ subtracted."
   ],
   "importantTasks": [
     "Compute one linear, one superficial and one cubical expansion."
@@ -184,5 +176,10 @@
   "numericals": [
     "Problem: A 50 m steel bridge expands 3 cm in summer. Find α (ΔT = 30 K).",
     "Problem: A solid's α = 1.2×10⁻⁵ K⁻¹. Find β and γ."
+  ],
+  "formulas": [
+    "Area: A = A₀(1 + 2αΔT); Volume: V = V₀(1 + 3αΔT)",
+    "Relations: β = 2α (superficial), γ = 3α (cubical) — same material",
+    "Apparent expansion of liquid in container: γ_app = γ_liquid − γ_container"
   ]
 }

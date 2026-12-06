@@ -197,14 +197,11 @@
   ],
   "importantNotes": [
     "Vector addition: triangle and parallelogram laws.",
-    "R = √(A² + B² + 2AB cosθ)."
+    "Parallelogram law: R = √(A² + B² + 2AB cos θ) with the included angle — 3 N and 4 N at 90° give 5 N; the diagonal's direction is tan⁻¹(Q sin θ/(P + Q cos θ)) off the P axis."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Triangle, parallelogram and polygon laws of vectors formula",
-    "Trick 2: Elimination technique for Triangle, parallelogram and polygon laws of vectors MCQs",
-    "Trick 3: Dimensional analysis shortcut for Triangle, parallelogram and polygon laws of vectors",
-    "Trick 4: Memory aid for Triangle, parallelogram and polygon laws of vectors formulas",
-    "Trick 5: Time-saving approach for Triangle, parallelogram and polygon laws of vectors problems"
+    "Memorise the four special-angle results — most MCQs use 0°, 90°, 120° or 180°.",
+    "For the direction angle, tan α = (b sin θ)/(a + b cos θ) — quote it rather than deriving."
   ],
   "examNotes": [
     "Always draw the triangle/parallelogram sketch — the diagram carries method marks.",
@@ -247,21 +244,15 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Triangle, parallelogram and polygon laws of vectors",
-    "Concept 2: Key theorem or principle in Triangle, parallelogram and polygon laws of vectors",
-    "Concept 3: Important application area of Triangle, parallelogram and polygon laws of vectors",
-    "Concept 4: Fundamental relationship in Triangle, parallelogram and polygon laws of vectors",
-    "Concept 5: Connection between Triangle, parallelogram and polygon laws of vectors and other topics"
+    "All three laws are equivalent statements of vector addition — the parallelogram's two diagonals are R and (a − b); recognising which diagonal is asked saves confusion.",
+    "Special angles: θ = 0 → a+b; θ = 90° → √(a²+b²); θ = 180° → |a−b|; θ = 120° with a = b → R = a — the four anchor cases."
   ],
   "importantTasks": [
     "Find two resultants using the parallelogram law with sketches."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Triangle, parallelogram and polygon laws of vectors",
-    "Statement 2: Theorem related to Triangle, parallelogram and polygon laws of vectors",
-    "Statement 3: Condition for Triangle, parallelogram and polygon laws of vectors to be valid",
-    "Statement 4: Principle governing Triangle, parallelogram and polygon laws of vectors",
-    "Statement 5: Corollary or consequence of Triangle, parallelogram and polygon laws of vectors"
+    "The law of parallelogram of vectors states that the diagonal of the parallelogram formed on two vectors represents their resultant in magnitude and direction.",
+    "The polygon law generalises vector addition: consecutive sides represent vectors and the closing side represents their resultant."
   ],
   "exercises": [
     {
@@ -312,5 +303,10 @@
   "numericals": [
     "Problem: Two forces 3 N and 4 N act at 90°. Find the resultant magnitude and direction.",
     "Problem: Find R for A = 5 N, B = 12 N at θ = 60°."
+  ],
+  "formulas": [
+    "Triangle law: resultant = third side of head-to-tail triangle",
+    "Parallelogram law: R = √(a² + b² + 2ab cos θ), direction tan α = b sin θ/(a + b cos θ)",
+    "Polygon law: for many vectors, the closing side of the polygon is the resultant"
   ]
 }

@@ -75,22 +75,16 @@
     "Tree diagrams encode conditional probabilities on branches — multiply along paths."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Conditional Probability",
-    "Statement 2: Theorem related to Conditional Probability",
-    "Statement 3: Condition for Conditional Probability to be valid",
-    "Statement 4: Principle governing Conditional Probability",
-    "Statement 5: Corollary or consequence of Conditional Probability"
+    "The conditional probability of A given B is the proportion of B-outcomes in which A also occurs.",
+    "Bayes' theorem updates the probabilities of mutually exclusive causes after observing an effect, weighting each cause by its prior and likelihood."
   ],
   "importantNotes": [
     "P(A|B) = P(A∩B)/P(B); multiplication: P(A∩B) = P(A)P(B|A).",
     "Conditioning = new sample space; tree diagrams multiply along branches."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Conditional Probability formula",
-    "Trick 2: Elimination technique for Conditional Probability MCQs",
-    "Trick 3: Dimensional analysis shortcut for Conditional Probability",
-    "Trick 4: Memory aid for Conditional Probability formulas",
-    "Trick 5: Time-saving approach for Conditional Probability problems"
+    "Bayes structure: rows = causes (bags/machines), columns = prior × likelihood — the denominator is the column sum, the answer one cell over it.",
+    "Conditional probability re-weights the sample space to B: divide by P(B) and everything inside B renormalises."
   ],
   "examNotes": [
     "Without replacement = conditional probabilities chained — compute successive fractions explicitly.",
@@ -144,11 +138,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Conditional Probability",
-    "Concept 2: Key theorem or principle in Conditional Probability",
-    "Concept 3: Important application area of Conditional Probability",
-    "Concept 4: Fundamental relationship in Conditional Probability",
-    "Concept 5: Connection between Conditional Probability and other topics"
+    "Conditional probability re-weights the sample space: given B, only B-outcomes matter, so the denominator is P(B) — the intuition behind every formula.",
+    "Independence means knowledge of one event does not change the other's probability — mathematically the product rule with no conditioning."
   ],
   "importantTasks": [
     "Solve two without-replacement problems with tree diagrams.",

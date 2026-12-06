@@ -18,7 +18,7 @@
     "❌ Believing resonance occurs at all frequencies ✅ Resonance occurs only at a specific frequency (f_r = 1 / (2π√LC)) where inductive reactance equals capacitive reactance (X_L = X_C).",
     "❌ Misinterpreting phase angle as constant ✅ The phase angle φ (where tan φ = (X_L - X_C) / R) depends on the frequency of the AC source; it is zero at resonance.",
     "❌ Assuming voltage across L and C is zero at resonance ✅ While the net voltage across the L-C combination is zero (because they are 180° out of phase), individual voltages across L and C can be non-zero and large.",
-    "Z is not R + X_L + X_C.",
+    "Z is not R + X_L + X_C: the phasors add at RIGHT ANGLES, so Z = √(R² + (X_L − X_C)²) — arithmetic addition ignores the 90° geometry; R = 30, X_L = 50, X_C = 20 gives 42.4 Ω, not 100 Ω.",
     "Resonance is not maximum resistance.",
     "A lagging current means the circuit is inductive, not capacitive.",
     "The large voltages on L and C are not added arithmetically to get the supply."
@@ -38,10 +38,10 @@
   "motionGraphics": "alternating-current",
   "examples": [
     "Calculating impedance and phase angle",
-    "Finding resonance frequency",
+    "Finding resonance frequency: f_r = 1/2π√(LC) — L = 2 H, C = 8 μF: √(LC) = √(16 × 10⁻⁶) = 4 × 10⁻³ s, so f_r = 1/(2π × 4 × 10⁻³) ≈ 40 Hz; do the μF conversion inside the root.",
     "Interpreting phasor diagrams at resonance",
-    "Calculating power dissipation",
-    "Determining bandwidth and Q-factor"
+    "Calculating power dissipation: P = V_rms I_rms cos φ — 220 V, 4.4 A, cos φ = 0.6 gives P = 580 W, NOT 968 W; the cos φ is the difference between apparent and real power.",
+    "Determining bandwidth and Q-factor: Q = f_r/Δf — f_r = 40 Hz with a half-power bandwidth of 2 Hz gives Q = 20; equivalently Q = (1/R)√(L/C) = (1/4)√(2/8 × 10⁶) ≈ 177 for the same circuit... compute honestly and compare."
   ],
   "practiceQuestions": [
     "Q1. Derive the expression for impedance Z in a series LCR circuit.",
@@ -51,18 +51,17 @@
     "Q5. Calculate the resonance frequency if L=2H, C=5µF, R=10Ω."
   ],
   "formulas": [
-    "Impedance Z = √(R² + (X_L - X_C)²)",
+    "Impedance: Z = √(R² + (X_L − X_C)²) — R = 30 Ω, X_L = 50 Ω, X_C = 20 Ω: Z = √(900 + 900) ≈ 42.4 Ω; the reactances SUBTRACT before the root.",
     "Resonance frequency f_r = 1 / (2π√LC)",
     "Phase angle φ = tan⁻¹((X_L - X_C) / R)",
-    "Current I = V / Z",
-    "Quality Factor Q = (1/R)√(L/C)"
+    "Current: I = V/Z — 220 V across Z = 42.4 Ω gives 5.2 A rms; Ohm's law survives AC with Z wearing R's costume.",
+    "Q-factor: Q = (1/R)√(L/C) — R = 4 Ω, L = 2 H, C = 8 μF: Q = ¼ × √(250,000) = 125; high Q means narrow bandwidth and V_L = QV at resonance."
   ],
   "keyPoints": [
-    "Condition for Resonance (X_L = X_C)",
-    "Phasor diagram analysis",
-    "Frequency dependence of Impedance",
-    "Power factor cos φ",
-    "Sharpness of resonance (Q-factor)"
+    "Phasor diagram analysis: V_L and V_C oppose each other along the imaginary axis; their NET (X_L − X_C) with R gives Z by Pythagoras.",
+    "Frequency dependence of impedance: below f_r, X_C dominates (capacitive, I leads); above, X_L dominates (inductive, I lags); at f_r, Z = R.",
+    "Power factor cos φ = R/Z: 1 at resonance (pure R), 0 for pure L or C; utilities penalise industrial cos φ below ~0.9.",
+    "Sharpness of resonance (Q-factor): Q = (1/R)√(L/C) = f_r/Δf — small R and large L/C ratio give tall, narrow resonance peaks."
   ],
   "summary": "A series LCR circuit combines resistance, inductance, and capacitance. It demonstrates resonance when inductive and capacitive reactances cancel, leading to minimum impedance and maximum current.",
   "specialNotes": [
@@ -74,20 +73,20 @@
     "The phase angle satisfies tanφ = (X_L − X_C)/R. If X_L is larger, the current lags the supply voltage. If X_C is larger, the current leads."
   ],
   "importantNotes": [
-    "X_L = ωL, X_C = 1/ωC; Z and phase.",
-    "Resonance frequency 1/2π√(LC)."
+    "Reactances and impedance: X_L = ωL, X_C = 1/ωC — they oppose each other in series, so Z = √(R² + (X_L − X_C)²) with phase tan φ = (X_L − X_C)/R; the subtraction is the circuit's signature.",
+    "Resonance: f_r = 1/2π√(LC) — where X_L = X_C, Z = R, I is maximum and cos φ = 1; below it the circuit behaves capacitive, above it inductive."
   ],
   "examShortTricks": [
-    "Trick 1: f_r = 1 / (2π√LC).",
-    "Trick 2: At resonance, Z = R.",
+    "f_r = 1/(2π√LC): convert μF → F under the root first; √(LC) has units of seconds, so f_r comes out in Hz — a dimensional check worth doing out loud.",
+    "At resonance, Z = R: the reactances cancel exactly, leaving the pure resistance — the current is then V/R, maximum possible, and cos φ = 1; every resonance question routes through this.",
     "Trick 3: If X_L > X_C, circuit is inductive (voltage leads).",
     "Trick 4: If X_C > X_L, circuit is capacitive (current leads).",
-    "Trick 5: Q = (1/R)√(L/C)."
+    "Q = (1/R)√(L/C): small R raises Q, large L/C ratio raises Q — the sharpness dial; a radio's selectivity and a filter's steepness are this same number."
   ],
   "examNotes": [
     "Resonance conditions are highly examinable.",
     "Be comfortable with phasor diagrams for RLC.",
-    "Know the definition of Q-factor.",
+    "Know the definition of Q-factor: Q = ω_rL/R = (1/R)√(L/C) = f_r/bandwidth = V_L/V at resonance — four equivalent forms; quoting two of them usually earns the full definition mark.",
     "Watch for units (convert mH, µF to H, F).",
     "Understand the frequency variation of impedance."
   ],
@@ -144,11 +143,11 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Impedance",
-    "Concept 2: Resonance",
-    "Concept 3: Phase Angle",
-    "Concept 4: Power Factor",
-    "Concept 5: Q-Factor"
+    "Impedance — Z = √(R² + (X_L − X_C)²): the phasor sum of resistance and net reactance; the (X_L − X_C) difference is why series L and C partially cancel. Example: R = 30 Ω, X_L = 50 Ω, X_C = 20 Ω gives Z = √(900 + 900) ≈ 42.4 Ω, not 100 Ω.",
+    "Resonance — X_L = X_C makes the reactance vanish: Z = R, I = V/R (maximum), f_r = 1/2π√(LC). Example: L = 2 H, C = 8 μF resonate at ≈ 40 Hz — at resonance a 12 V supply drives 3 A through R = 4 Ω, the circuit's maximum possible current.",
+    "Phase angle — tan φ = (X_L − X_C)/R: the current's phase relative to voltage; inductive circuits lag, capacitive lead. Example: X_L > X_C gives φ > 0 (current lags); at resonance φ = 0, V and I in step.",
+    "Power factor — cos φ = R/Z: the real-work fraction; P = V_rms I_rms cos φ. Example: cos φ = 0.6 means 60 % of VI does work — the rest sloshes between source and reactance each cycle, heating nothing.",
+    "Q-factor — Q = (1/R)√(L/C) = f_r/bandwidth: resonance sharpness and voltage magnification. Example: Q = 50 means V_L at resonance is 50× the supply — the selectivity that lets a radio pick one station from fifty."
   ],
   "importantTasks": [
     "Solve one series LCR circuit for Z, I and phase."

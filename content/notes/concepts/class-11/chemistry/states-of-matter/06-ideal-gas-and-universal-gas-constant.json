@@ -48,9 +48,9 @@
     "$$PV=nRT,\\qquad PV=\\frac{m}{M}RT,\\qquad PM=dRT,\\qquad P=CRT$$",
     "$$R=8.314\\ \\text{J K}^{-1}\\text{mol}^{-1}=0.0821\\ \\text{L atm K}^{-1}\\text{mol}^{-1}=2\\ \\text{cal K}^{-1}\\text{mol}^{-1}$$",
     "$$k=\\frac{R}{N_{A}}=1.38\\times10^{-23}\\ \\text{J K}^{-1},\\quad KE_{\\text{molar}}=\\frac{3}{2}RT,\\quad C_{p}-C_{v}=R$$",
-    "PV = nRT",
-    "c_rms = √(3RT/M)",
-    "KE_mole = 3RT/2"
+    "Ideal gas law: PV = nRT — e.g. 1 mol at 273 K and 1 atm occupies 22.4 L; rearranged, it converts any two knowns into the third unknown.",
+    "RMS speed via R: c_rms = √(3RT/M) — the same R that sets molar volume also sets molecular speed; 300 K gives ~515 m/s for N₂.",
+    "Molar KE: 3RT/2 = 3.7 kJ/mol at 300 K for ANY ideal gas — identical for He and Xe, the cleanest statement of temperature's meaning."
   ],
   "universalFacts": [
     "1 mol of ideal gas occupies 22.4 L at STP (273 K, 1 atm) and 22.7 L at 273 K, 1 bar.",
@@ -71,10 +71,10 @@
   ],
   "visualType": "ideal-gas",
   "keyPoints": [
-    "• Ideal gas",
-    "• Ideal gas equation",
-    "• Universal gas constant",
-    "• Its significance"
+    "Ideal gas: a gas obeying PV = nRT at all temperatures and pressures — a fiction that real gases approach at low P and high T, where molecular volume and attractions stop mattering.",
+    "The ideal gas equation packs four laws: Boyle (P ∝ 1/V at constant T), Charles (V ∝ T at constant P), Avogadro (V ∝ n at constant T, P) — one equation, three experiments.",
+    "Universal gas constant R = 8.314 J/K·mol = 0.0821 L·atm/K·mol — the same constant in two unit systems; pick the one that matches your pressure and volume units or the answer fails dimensional checks.",
+    "R's significance: it is the work done per mole per kelvin (8.314 J) — connecting the mechanical (PV) and thermal (T) worlds, which is why it appears in kinetics, thermodynamics AND electrochemistry."
   ],
   "practiceQuestions": [
     "Derive PV = nRT by combining Boyle's, Charles' and Avogadro's laws in one line each.",

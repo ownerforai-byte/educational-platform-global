@@ -96,6 +96,16 @@ class AuthViewModel @Inject constructor(
         _state.value = _state.value.copy(error = null, info = null)
     }
 
+    /** Back from the sent/updated confirmation to the empty form. */
+    fun resetRecoveryState() {
+        _state.value = _state.value.copy(
+            error = null,
+            info = null,
+            resetEmailSent = false,
+            passwordUpdated = false,
+        )
+    }
+
     private fun submit(block: suspend () -> AuthRepository.Result) {
         if (_state.value.loading) return
         _state.value = _state.value.copy(loading = true, error = null, info = null)

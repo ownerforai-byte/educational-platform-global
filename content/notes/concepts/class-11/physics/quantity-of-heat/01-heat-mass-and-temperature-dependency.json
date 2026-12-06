@@ -57,11 +57,8 @@
     "Connection of Heat (H) — Mass and Temperature Dependency to other topics"
   ],
   "importantStatements": [
-    "Statement 1: Definition of Heat (H) — Mass and Temperature Dependency",
-    "Statement 2: Theorem related to Heat (H) — Mass and Temperature Dependency",
-    "Statement 3: Condition for Heat (H) — Mass and Temperature Dependency to be valid",
-    "Statement 4: Principle governing Heat (H) — Mass and Temperature Dependency",
-    "Statement 5: Corollary or consequence of Heat (H) — Mass and Temperature Dependency"
+    "The heat gained or lost by a body without change of state is proportional to its mass and its temperature change.",
+    "Water's high specific heat capacity makes it an effective coolant and heat reservoir in both machines and climate."
   ],
   "importantNotes": [
     "Heat (H) — Mass and Temperature Dependency is based on fundamental principles."
@@ -73,7 +70,7 @@
     "Definition and significance of Heat (H) — Mass and Temperature Dependency."
   ],
   "examples": [
-    "Application of Heat (H) — Mass and Temperature Dependency"
+    "H depends on mass and temperature rise: heating 2 kg of water 20 K takes 168 kJ while 1 kg takes 84 kJ — double either mass or rise and the heat doubles; the cup vs bathtub comparison is this proportionality in daily life."
   ],
   "practiceQuestions": [
     "Q1. Define Heat (H) — Mass and Temperature Dependency.",
@@ -153,5 +150,10 @@
   "numericals": [
     "Problem: How much heat raises 2 kg of water from 20 °C to 80 °C? (c = 4200 J/kgK)",
     "Problem: A 0.5 kg metal at 100 °C dropped into 0.4 kg water at 20 °C raises it to 25 °C — find the metal's c (neglect calorimeter)."
+  ],
+  "formulas": [
+    "Heat equation: Q = mcΔT (no state change); Q = mL (state change)",
+    "Specific heat of water: 4200 J/kg·K — the reference substance",
+    "Heat capacity (whole body): C' = mc; water equivalent W = mc/4200 kg"
   ]
 }

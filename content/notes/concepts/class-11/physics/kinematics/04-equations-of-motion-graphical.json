@@ -25,16 +25,14 @@
     "What is the acceleration at the highest point of a vertical throw?"
   ],
   "formulas": [
-    "v = u + at",
-    "s = ut + (1/2)at^2",
-    "v^2 = u^2 + 2as"
+    "v = u + at: final velocity from initial velocity, acceleration and time — a car from rest at 2 m/s² for 5 s reaches 10 m/s; the slope of the v–t graph IS this equation.",
+    "s = ut + ½at²: displacement as rectangle (ut) plus triangle (½at²) on the v–t graph — from rest, s = ½at²: 5 s at 2 m/s² covers 25 m.",
+    "v² = u² + 2as: the time-free equation — braking 20 m/s to rest over 25 m gives a = −400/50 = −8 m/s²; use it whenever t is neither given nor asked."
   ],
   "keyPoints": [
-    "Connection of Equations of Motion (Graphical Derivation) to other topics",
-    "These three equations need constant acceleration.",
-    "The v–t graph's slope is acceleration.",
-    "The area under a v–t graph is displacement.",
-    "Free fall uses a = g downward."
+    "Free fall uses a = g downward: thrown-up objects decelerate at +9.8 m/s² (taking up as positive), fall back accelerating — the sign convention must be stated once and kept.",
+    "Convert units before substituting: 72 km/h is 20 m/s — the equations assume SI; a km/h input silently multiplies every answer by 3.6.",
+    "Quote the unit with the result: 's = 25 m', 'a = −8 m/s²' — the minus sign means opposite to the chosen positive direction, and the unit must still ride along."
   ],
   "summary": "Equations of Motion (Graphical Derivation) covers essential principles and applications.",
   "specialNotes": [
@@ -103,11 +101,9 @@
     }
   ],
   "importantConcepts": [
-    "Definition and significance of Equations of Motion (Graphical Derivation).",
-    "Constant acceleration",
-    "v–t slope",
-    "v–t area",
-    "Free fall"
+    "Constant-acceleration equations — v = u + at, s = ut + ½at², v² = u² + 2as; each solves for a different unknown. Example: braking from 20 m/s over 25 m without timing: v² = u² + 2as → a = −8 m/s².",
+    "v–t graph geometry — slope is acceleration, area under the curve is displacement. Example: a trapezoid v–t graph (accelerate, cruise, brake) splits into triangle + rectangle + triangle, and the areas add to total distance.",
+    "Free fall — a = g = 9.8 m/s² downward, air resistance ignored; up is deceleration, down is acceleration, and v at the top of flight is zero while a is NOT zero. Example: a ball thrown up at 19.6 m/s rises for exactly 2 s and returns in another 2 s — symmetry the equations guarantee."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",
@@ -125,8 +121,8 @@
     "Finish with the number, the unit, and the direction when the quantity has one."
   ],
   "universalFacts": [
-    "v = u + at",
-    "s = ut + (1/2)at^2"
+    "v = u + at is the slope statement of the v–t graph: constant acceleration makes velocity change linearly — 2 m/s² for 5 s adds exactly 10 m/s.",
+    "s = ut + ½at² is the area statement of the v–t graph: rectangle plus triangle — the graph derives all three equations without algebra."
   ],
   "animation3D": "physics",
   "motionGraphics": "physics",

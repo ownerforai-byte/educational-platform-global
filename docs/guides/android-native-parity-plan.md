@@ -148,7 +148,7 @@ A website section counts as **native-live** only when ALL of these hold:
 3. The user flow matches the website: same entry points, same actions, same access-tier gates (`access-level.ts` rules).
 4. `native-parity-check` counts it as live, and Agent 5's spot-check passed.
 
-Explicitly **out of parity scope** (documented exceptions, owner-approved): owner/admin consoles, blog authoring, and marketing/legal edge pages — these stay web-only (Custom Tabs if ever needed), matching the migration plan §5 P4.
+Explicitly **out of parity scope** (documented exceptions, owner-approved): blog authoring and marketing/legal edge pages — these stay web-only (Custom Tabs if ever needed), matching the migration plan §5 P4. The owner console is now native (owner rail, approvals and premium screens behind `OwnerGate`), and `/ai/quad` + `/controller` stay registered native WebView routes; they remain exceptions only because the nav items are `ownerOnly` and the script requires every such item in this table.
 
 The table below is authoritative: `native-parity-check` treats only these paths (plus `ownerOnly` nav items, which must also be listed) as exceptions, and every `exception(...)` in `RnNavHost.kt` must be listed here.
 
@@ -156,8 +156,8 @@ The table below is authoritative: `native-parity-check` treats only these paths 
 | Web path | Category | Reason |
 |---|---|---|
 | `/ai/quad` | owner-only | Owner-only four-model comparison desk (navigation.ts, 2026-11-18); wired via native WebView route |
-| `/owner` | owner-only | Owner console (navigation.ts ownerOnly); wired via native WebView route |
-| `/owner/users` | owner-only | Owner user management (navigation.ts ownerOnly); wired via native WebView route |
+| `/owner` | owner-only | Owner console (navigation.ts ownerOnly); now the native owner rail + control home behind OwnerGate (was a WebView route) |
+| `/owner/users` | owner-only | Owner user management (navigation.ts ownerOnly); now the native approvals screen behind OwnerGate (was a WebView route) |
 | `/controller` | owner-only | Owner controller (navigation.ts ownerOnly); wired via native WebView route |
 <!-- parity-exceptions:end -->
 

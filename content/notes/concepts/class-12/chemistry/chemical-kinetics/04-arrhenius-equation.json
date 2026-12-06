@@ -28,7 +28,8 @@
   "animation3D": "chemical-kinetics",
   "motionGraphics": "chemical-kinetics",
   "examples": [
-    "Example 5: Application in daily life involving Arrhenius Equation"
+    "Example: rate doubles for a 10 K rise near room temperature → Ea ≈ 52 kJ/mol from the doubling rule (2 = e^(Ea·10/RT²)).",
+    "Example: with Ea = 50 kJ/mol, T from 300→310 K: log(k₂/k₁) = 50000/(2.303×8.314) × 10/(300×310) ≈ 0.28 → k₂ ≈ 1.9 k₁."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Arrhenius Equation with suitable example.",
@@ -43,22 +44,16 @@
     "Temperature coefficient (2× per 10 K) is a rule of thumb valid only for Ea ≈ 50 kJ/mol near room temperature."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Arrhenius Equation",
-    "Statement 2: Theorem related to Arrhenius Equation",
-    "Statement 3: Condition for Arrhenius Equation to be valid",
-    "Statement 4: Principle governing Arrhenius Equation",
-    "Statement 5: Corollary or consequence of Arrhenius Equation"
+    "The Arrhenius equation relates the rate constant to temperature through an activation-energy barrier, k = A e^(−Ea/RT), with A the collision-frequency factor.",
+    "A catalyst accelerates a reaction by lowering the activation energy of the alternative pathway without being consumed and without altering the reaction's enthalpy change."
   ],
   "importantNotes": [
     "k = A·e^(−Ea/RT); a catalyst raises k by lowering Ea, never by raising A.",
     "Two-temperature form: log(k₂/k₁) = (Ea/2.303R)(T₂−T₁)/(T₁T₂) — keep Ea in joules with R = 8.314."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Arrhenius Equation formula",
-    "Trick 2: Elimination technique for Arrhenius Equation MCQs",
-    "Trick 3: Dimensional analysis shortcut for Arrhenius Equation",
-    "Trick 4: Memory aid for Arrhenius Equation formulas",
-    "Trick 5: Time-saving approach for Arrhenius Equation problems"
+    "Use the two-point log form directly for 'rate at T₂' problems — rearranging from k = Ae^(−Ea/RT) wastes time and invites sign errors.",
+    "Catalyst MCQs: 'lowers Ea' is the answer; 'changes ΔH' and 'shifts equilibrium' are the planted wrong options."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Arrhenius Equation",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Arrhenius Equation",
-    "Concept 2: Key theorem or principle in Arrhenius Equation",
-    "Concept 3: Important application area of Arrhenius Equation",
-    "Concept 4: Fundamental relationship in Arrhenius Equation",
-    "Concept 5: Connection between Arrhenius Equation and other topics"
+    "Ea is the energy barrier between reactants and the activated complex; a catalyst works by providing an alternative path with LOWER Ea — it changes k and rate but never ΔH or the equilibrium position.",
+    "The exponential factor means small Ea changes or small T rises produce large rate changes — the reason reaction rates are so temperature-sensitive."
   ],
   "importantTasks": [
     "Derive the two-temperature equation from ln k = ln A − Ea/RT.",
@@ -202,5 +194,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Arrhenius equation: k = A e^(−Ea/RT); logarithmic form: log(k₂/k₁) = Ea/(2.303R) × (T₂−T₁)/(T₁T₂)",
+    "Slope of log k vs 1/T = −Ea/2.303R (a straight line whose slope gives activation energy)",
+    "Ea units: kJ/mol; R = 8.314 J K⁻¹ mol⁻¹; A = frequency (pre-exponential) factor"
   ]
 }

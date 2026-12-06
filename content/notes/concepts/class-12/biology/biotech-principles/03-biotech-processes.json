@@ -58,7 +58,7 @@
     "At a complete efficiency, each cycle doubles the number of target molecules."
   ],
   "formulas": [
-    "N = N0 × 2^n",
+    "PCR copies: N = N₀ × 2ⁿ — 25 cycles from 10 template molecules yield ~3.4 × 10⁸ copies; the exponential is what makes a single molecule detectable.",
     "2^10 = 1024, so 10 cycles multiply one molecule about a thousand-fold.",
     "Distance travelled in the gel decreases as fragment size increases."
   ],
@@ -131,11 +131,11 @@
     }
   ],
   "importantConcepts": [
-    "Three-step PCR cycle",
-    "Taq and Thermus aquaticus",
-    "Exponential copy number",
-    "Agarose separation by size",
-    "Reading a restriction pattern"
+    "Three-step PCR cycle — each cycle: denaturation at 94–95 °C separates strands; primer annealing at 50–60 °C seats short oligonucleotide primers flanking the target; extension at 72 °C lets Taq polymerase copy the strand; every cycle doubles the copies. Example: 30 cycles from one template give ~2³⁰ ≈ 10⁹ copies — from invisibility to gel-visible band in three hours.",
+    "Taq and Thermus aquaticus — PCR needs a polymerase that survives 95 °C denaturation every cycle; Taq polymerase, purified from the hot-spring bacterium Thermus aquaticus, is heat-stable and works at 72 °C. Example: before Taq, fresh enzyme had to be added each cycle; after Taq, the reaction ran itself — one hot-spring bacterium industrialised molecular biology.",
+    "Exponential copy number — copies follow N = N₀ × 2ⁿ; linear accumulation would make detection impossible, exponential accumulation makes a single molecule detectable within hours. Example: 10 template copies after 25 cycles are 10 × 2²⁵ ≈ 3.4 × 10⁸ — the arithmetic behind every forensic and diagnostic amplification.",
+    "Agarose separation by size — an electric field pulls DNA (negative phosphate backbone) through agarose gel pores toward the anode; small fragments weave through faster, so bands sort strictly by length; ethidium bromide or safer dyes make bands visible under UV. Example: a ladder of bands at 500, 400 and 300 bp reads like a ruler — restriction digests are measured on this ruler.",
+    "Reading a restriction pattern — comparing band sizes on a gel against expected fragment lengths identifies which enzyme cut where; missing or extra bands reveal mutations that create or destroy restriction sites. Example: sickle-cell β-globin loses an MstII site, so the digest shows one large band instead of two — a diagnosis read straight off the gel."
   ],
   "importantTasks": [
     "Compute 2^10 and 2^20 from one starting molecule.",

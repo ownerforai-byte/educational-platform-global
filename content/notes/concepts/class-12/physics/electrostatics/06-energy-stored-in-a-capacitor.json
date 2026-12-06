@@ -27,7 +27,7 @@
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ capacitance c = q/v; parallel-plate c = ε₀a/d (larger with dielectric: c = ε₀εᵣa/d)..",
     "The battery energy is not all stored.",
-    "The one-half is required.",
+    "The one-half is required: U = ½CV², never CV² — the capacitor's voltage RISES from 0 during charging, so the work is the average (V/2) times the charge; the ½ is the rising-voltage story compressed.",
     "Energy is in the field, not in the metal.",
     "Fixed Q and fixed V change the energy in opposite ways when C changes."
   ],
@@ -44,7 +44,7 @@
   ],
   "universalFacts": [
     "Capacitance C = Q/V; parallel-plate C = ε₀A/d (larger with dielectric: C = ε₀εᵣA/d).",
-    "Energy stored U = ½CV² = Q²/2C.",
+    "U = ½CV² = Q²/2C: three forms — fixed-V problems (battery connected) use the first, fixed-Q problems (battery removed) the last; the dielectric paradox in this topic is resolved by exactly this choice.",
     "Series: 1/C = Σ1/C (same Q); Parallel: C = ΣC (same V)."
   ],
   "examples": [
@@ -58,18 +58,16 @@
     "How much of the battery's energy is stored?"
   ],
   "formulas": [
-    "C = Q/V",
-    "C = ε₀A/d",
-    "U = ½CV²"
+    "C = Q/V: the definition feeding every energy form — 2 μF at 100 V holds 200 μC.",
+    "C = ε₀A/d: the parallel-plate value — 1 m² plates 1 mm apart give 8.85 nF, the geometry behind every practical capacitor.",
+    "U = ½CV²: 2 μF at 100 V stores ½ × 2 × 10⁻⁶ × 10⁴ = 0.01 J — small energies, short times, high powers."
   ],
   "numericals": [
     "A 5.0 μF capacitor is charged to 200 V by a battery. Find the stored energy and the energy supplied by the battery."
   ],
   "keyPoints": [
-    "Energy is the work of charging.",
-    "The factor 1/2 is the average voltage.",
-    "The battery supplies twice the stored energy.",
-    "The energy sits in the field."
+    "Energy is the work of charging: U = ½QV — the first coulomb enters free, the last against nearly full voltage; the average is half.",
+    "The energy sits in the field: energy density u = ½ε₀E² — the space between the plates carries it, not the plates; a vacuum can hold energy, which is the field's reality certificate."
   ],
   "summary": "The energy in a capacitor is (1/2) C V^2, which is also Q^2/(2C) and (1/2) Q V. The one half is the average of a voltage that grows from zero to V. The battery supplies twice this energy, and the other half becomes heat. The stored energy resides in the electric field.",
   "mcqs": [
@@ -124,22 +122,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "U = (1/2) C V^2.",
-    "Battery work is twice U."
+    "U = ½CV²: the ½ is compulsory — dropping it doubles the answer; the average voltage during charging is V/2 because the capacitor starts empty.",
+    "Battery work is twice U: the battery supplies QV = CV² while the capacitor stores ½CV² — the other half burns in the charging resistance; a 50 % efficiency that is a law, not a flaw."
   ],
   "specialNotes": [
     "Average voltage during charging is V/2.",
-    "Energy density is (1/2) ε0 E^2."
+    "Energy density: u = ½ε₀E² in J/m³ — 1 MV/m field stores 4.4 J/m³; the formula proves energy lives in the FIELD, since it references neither the plates nor the charge."
   ],
   "importantNotes": [
     "Say whether Q or V is held constant.",
     "The missing half is heat, not a second capacitor."
   ],
   "importantConcepts": [
-    "Stored energy",
-    "Average voltage",
-    "Battery work",
-    "Field energy"
+    "Stored energy — U = ½CV²: the work done charging against the rising voltage. Example: 2 μF at 100 V stores 0.01 J — modest energy, fast release, hence the flash.",
+    "Average voltage — during charging the capacitor's voltage rises 0 → V, so the average charging voltage is V/2: the origin of the ½. Example: the final coulomb costs V; the first costs nearly nothing — the integral averages to V/2.",
+    "Battery work — the source supplies QV = CV² while the capacitor stores ½CV²: exactly half is lost in the charging resistance. Example: the 0.02 J stored from a 0.04 J battery draw — a 50 % efficiency that is a theorem, not a design flaw.",
+    "Field energy — u = ½ε₀E²: the energy density of the field itself, independent of any plates. Example: a 1 MV/m field stores 4.4 J/m³; the formula referencing only ε₀ and E proves the energy lives in the field."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

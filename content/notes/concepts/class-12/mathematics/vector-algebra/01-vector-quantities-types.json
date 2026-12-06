@@ -33,7 +33,8 @@
   "animation3D": "vector-algebra",
   "motionGraphics": "vector-algebra",
   "examples": [
-    "Example 5: Application in daily life involving Vector Quantities and Types"
+    "Example: a = 2i − 3j + 6k → |a| = 7 → â = (2/7, −3/7, 6/7) — the unit vector in the same direction.",
+    "Example: midpoint of A(1,2,3), B(5,8,7): r = (a+b)/2 = (3,5,5)."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Vector Quantities and Types with suitable example.",
@@ -48,22 +49,16 @@
     "Direction cosines of a vector: components/|a| — the link to the 3D geometry unit."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Vector Quantities and Types",
-    "Statement 2: Theorem related to Vector Quantities and Types",
-    "Statement 3: Condition for Vector Quantities and Types to be valid",
-    "Statement 4: Principle governing Vector Quantities and Types",
-    "Statement 5: Corollary or consequence of Vector Quantities and Types"
+    "A vector quantity possesses both magnitude and direction, represented geometrically by a directed line segment.",
+    "A unit vector has magnitude one and preserves only the direction of the original vector."
   ],
   "importantNotes": [
     "Unit vector: a/|a|; section formula: (na+mb)/(m+n) internal.",
     "Collinear ⇔ proportional components; coplanar ⇔ zero scalar triple product."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Vector Quantities and Types formula",
-    "Trick 2: Elimination technique for Vector Quantities and Types MCQs",
-    "Trick 3: Dimensional analysis shortcut for Vector Quantities and Types",
-    "Trick 4: Memory aid for Vector Quantities and Types formulas",
-    "Trick 5: Time-saving approach for Vector Quantities and Types problems"
+    "Unit vector questions always divide by the modulus — compute |a| first, and never skip the square-root step.",
+    "Section-formula sign: internal (m b + n a)/(m+n); external (m b − n a)/(m−n) — mixing these is the classic error."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Vector Quantities and Types",
@@ -117,11 +112,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Vector Quantities and Types",
-    "Concept 2: Key theorem or principle in Vector Quantities and Types",
-    "Concept 3: Important application area of Vector Quantities and Types",
-    "Concept 4: Fundamental relationship in Vector Quantities and Types",
-    "Concept 5: Connection between Vector Quantities and Types and other topics"
+    "Vectors carry magnitude AND direction; equal vectors have both — position in space is irrelevant to vector equality.",
+    "Scalar multiple changes length (|ka| = |k||a|) and flips direction if k < 0 — collinear vectors are scalar multiples of each other."
   ],
   "importantTasks": [
     "Compute unit vectors for three given vectors.",
@@ -207,5 +199,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Magnitude: |a| = √(a₁² + a₂² + a₃²); unit vector â = a/|a|",
+    "Position vector of P(x,y,z) = xi + yj + zk; |OP| = distance from origin",
+    "Section formula (internal): r = (m b + n a)/(m+n) for division in ratio m:n"
   ]
 }

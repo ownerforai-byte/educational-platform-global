@@ -28,7 +28,8 @@
   "animation3D": "chemistry-everyday-life-12",
   "motionGraphics": "chemistry-everyday-life-12",
   "examples": [
-    "Example 5: Application in daily life involving Chemical Cleansers"
+    "Example: soap in hard water: the Ca²⁺ of dissolved Ca(HCO₃)₂ precipitates soap as calcium stearate — the grey ring in the bathtub is this salt.",
+    "Example: anionic detergents (sodium lauryl sulphate in toothpaste), cationic (cetyltrimethylammonium bromide — hair conditioner, germicide), non-ionic (ethoxylates — dish wash)."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Chemical Cleansers with suitable example.",
@@ -43,22 +44,16 @@
     "Phosphate builders in detergents cause eutrophication — the environmental criticism and the zeolite alternative."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Chemical Cleansers",
-    "Statement 2: Theorem related to Chemical Cleansers",
-    "Statement 3: Condition for Chemical Cleansers to be valid",
-    "Statement 4: Principle governing Chemical Cleansers",
-    "Statement 5: Corollary or consequence of Chemical Cleansers"
+    "Soaps are sodium or potassium salts of long-chain fatty acids that form micelles around grease, but are precipitated by the calcium and magnesium ions of hard water.",
+    "Synthetic detergents use sulphonate or sulphate heads whose calcium and magnesium salts remain soluble, allowing cleansing in hard water."
   ],
   "importantNotes": [
     "Soap cleans by micelles: tail in grease, head in water — agitation completes the emulsification.",
     "Hard water kills soap (Ca/Mg scum) but not sulphonate detergents — the structural difference is the answer."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Chemical Cleansers formula",
-    "Trick 2: Elimination technique for Chemical Cleansers MCQs",
-    "Trick 3: Dimensional analysis shortcut for Chemical Cleansers",
-    "Trick 4: Memory aid for Chemical Cleansers formulas",
-    "Trick 5: Time-saving approach for Chemical Cleansers problems"
+    "Soap-from-hard-water equation is the standard derivation: write the calcium stearate precipitate — it explains scum and why detergents were developed.",
+    "Classify detergents by charge: anionic (washing), cationic (conditioning/germicidal), non-ionic (low foam, dishwash) — three examples, one mark each."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Chemical Cleansers",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Chemical Cleansers",
-    "Concept 2: Key theorem or principle in Chemical Cleansers",
-    "Concept 3: Important application area of Chemical Cleansers",
-    "Concept 4: Fundamental relationship in Chemical Cleansers",
-    "Concept 5: Connection between Chemical Cleansers and other topics"
+    "Micelle cleaning mechanism: the hydrophobic tails bury in grease, hydrophilic heads face water; agitation lifts the micelle-encapsulated grease away — emulsification, not dissolution.",
+    "Why detergents beat soap in hard water: sulphonate salts of Ca²⁺/Mg²⁺ stay soluble; carboxylate salts precipitate."
   ],
   "importantTasks": [
     "Draw a soap micelle and label hydrophilic/hydrophobic ends.",
@@ -202,5 +194,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Soap structure: RCOO⁻Na⁺ with R = C₁₂–C₁₈ chain; CMC (critical micelle concentration) is where micelles form",
+    "Soap + hard water: 2C₁₇H₃₅COONa + Ca²⁺ → (C₁₇H₃₅COO)₂Ca↓ + 2Na⁺ (scum — the reason detergents were invented)",
+    "Detergent: alkyl benzene sulphonate R–C₆H₄–SO₃⁻Na⁺ — its Ca/Mg salts are soluble, so no scum"
   ]
 }

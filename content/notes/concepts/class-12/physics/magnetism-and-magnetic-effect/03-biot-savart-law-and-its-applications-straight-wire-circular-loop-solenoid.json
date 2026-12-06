@@ -42,8 +42,8 @@
   ],
   "universalFacts": [
     "answer pattern for \"Biot-Savart law and its applications (straight wire, circ…\": define → method → result. Structure earns the marks on 6–10 mark questions.",
-    "Long wire: B = μ0 I /(2π r)",
-    "Loop centre: B = μ0 N I /(2 R)"
+    "Long wire: B = μ₀I/2πr decays as 1/r — slower than a point charge's 1/r² because the wire is infinite; doubling the distance halves the field.",
+    "Loop centre: B = μ₀NI/2R — halving the radius doubles the field; tight coils concentrate flux, the reason electromagnet windings are compact."
   ],
   "examples": [
     "The Biot–Savart law gives the small field of a current element: it is proportional to I dl sinθ / r^2, and the direction is perpendicular to the element and to the line drawn to the point.",
@@ -57,8 +57,8 @@
   ],
   "formulas": [
     "Governing equation for \"Biot-Savart law and its applications (straight wire, circ…\" — state with units, then use in one numerical.",
-    "Long wire: B = μ0 I /(2π r)",
-    "Loop centre: B = μ0 N I /(2 R)"
+    "Long straight wire: B = μ₀I/2πr — 1 A at 1 cm gives B = 2 × 10⁻⁵ T (the μ₀/2π = 2 × 10⁻⁷ shortcut); the field circles the wire, right-hand rule for direction.",
+    "Loop centre: B = μ₀NI/2R — a 100-turn 10 cm-radius coil at 1 A gives B = 6.3 × 10⁻⁴ T; N turns multiply the single-turn field directly."
   ],
   "numericals": [
     "Set up the defining equation for \"Biot-Savart law and its applications (straight wire, circ…\", substitute simple values, and compute the result with units.",
@@ -66,10 +66,8 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "Each current element contributes.",
-    "A long wire gives circles of field.",
-    "A loop's centre field is along the axis.",
-    "A solenoid is the stack of loops."
+    "Each current element contributes: dB = (μ₀/4π)·Idl sin θ/r² — the field is the vector sum over the whole circuit; the law is Coulomb's law wearing magnetism.",
+    "A solenoid is the stack of loops: B = μ₀nI inside (n turns per metre) — a 1,000-turn-per-metre solenoid at 2 A gives B = 2.5 mT, uniform along the axis."
   ],
   "summary": "Biot–Savart builds magnetic field from current elements. A long wire gives μ0 I /(2π r) in circles, a coil gives μ0 N I /(2R) at its centre, and a long solenoid gives μ0 n I inside. The right-hand grip fixes the direction.",
   "mcqs": [
@@ -128,18 +126,18 @@
     "Grip the wire: fingers curl with B."
   ],
   "specialNotes": [
-    "μ0 / 2π = 2 × 10^−7.",
+    "μ₀/2π = 2 × 10⁻⁷ T·m/A: the wire-field shortcut — B = (2 × 10⁻⁷)(I/r); 1 A at 1 m gives exactly 2 × 10⁻⁷ T, the number the ampere's definition uses.",
     "On the axis of a loop, off centre, the field is weaker and still along the axis."
   ],
   "importantNotes": [
-    "Match the formula to the shape.",
-    "State circles or along the axis."
+    "Match the formula to the shape: wire (μ₀I/2πr), loop centre (μ₀NI/2R), solenoid (μ₀nI) — three geometries, three fields; quoting the wire formula for a solenoid is the planted error.",
+    "State circles or along the axis: the wire's field circles it, the solenoid's runs along its axis — direction is half the answer, and the right-hand rule supplies it."
   ],
   "importantConcepts": [
-    "Biot–Savart",
-    "Straight wire",
-    "Coil centre",
-    "Solenoid"
+    "Biot–Savart — dB = (μ₀/4π)Idl sin θ/r²: every current element contributes a field piece, vector-summed over the circuit. Example: the law is Coulomb's magnetic twin — element, distance, angle, inverse square.",
+    "Straight wire — B = μ₀I/2πr, circling the wire by the right-hand rule: 1/r decay. Example: 1 A at 1 cm gives 2 × 10⁻⁵ T; the μ₀/2π = 2 × 10⁻⁷ shortcut does the conversion inline.",
+    "Coil centre — B = μ₀NI/2R at the centre of an N-turn loop: turns add linearly. Example: 100 turns of 10 cm radius at 1 A give 6.3 × 10⁻⁴ T at the centre.",
+    "Solenoid — B = μ₀nI inside, uniform along the axis: the stack of loops' field adds to near-perfect uniformity. Example: n = 1,000 turns/m at 2 A gives B = 2.5 mT inside — the electromagnet's working geometry."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

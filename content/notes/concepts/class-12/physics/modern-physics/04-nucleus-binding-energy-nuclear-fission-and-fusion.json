@@ -29,7 +29,7 @@
     "A larger mass defect means more tightly bound, not heavier.",
     "Per nucleon is the stability comparison.",
     "Fusion is for light nuclei and fission is for heavy nuclei.",
-    "1 u is 931 MeV, not 931 J."
+    "1 u is 931 MeV, not 931 J: 1 u × c² = 1.66 × 10⁻²⁷ × 9 × 10¹⁶ ≈ 1.49 × 10⁻¹⁰ J = 931.5 MeV — the conversion is to MeV; using 931 J overstates the energy by 10¹²."
   ],
   "bounds": [
     "Covers only: nucleus — binding energy, nuclear fission, fusion (within Modern Physics).",
@@ -58,9 +58,9 @@
     "Why do both fission and fusion release energy?"
   ],
   "formulas": [
-    "BE = Δm c²",
-    "N = N₀ e^(−λt)",
-    "t_½ = ln2 / λ"
+    "Binding energy: BE = Δm·c² — the mass defect (constituents minus nucleus) converted at 1 u → 931.5 MeV; He-4's 0.0304 u defect gives 28.3 MeV, 7.07 MeV per nucleon.",
+    "Decay law context: N = N₀e^(−λt) with t½ = ln2/λ — the instability side of nuclear physics; binding energy says WHY the nucleus holds, decay says HOW some of them let go.",
+    "Half-life: t½ = ln2/λ ≈ 0.693/λ — carbon-14's 5,730 years sets the radiocarbon clock; the decay constant λ is the probability per nucleus per second."
   ],
   "numericals": [
     "A nucleus of mass number 56 has a mass defect of 0.500 u. Find the binding energy and the binding energy per nucleon. Use 931 MeV per u."
@@ -124,11 +124,11 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "MeV = 931 × defect in u.",
+    "MeV = 931 × defect in u: a 0.2 u fission defect releases ~186 MeV — count the masses before and after the reaction, subtract, multiply; the 931.5 does the unit conversion.",
     "Divide by A for the value per nucleon."
   ],
   "specialNotes": [
-    "Iron is near the top of the curve.",
+    "Iron is near the top of the curve: BE/A peaks at ~8.8 MeV for A ≈ 56 — fission (heavy → mid) and fusion (light → mid) both climb toward iron; the curve's shape IS why both processes release energy.",
     "Use measured masses, not the integer A, as the nuclear mass."
   ],
   "importantNotes": [
@@ -136,10 +136,10 @@
     "Name fission or fusion before the mass numbers."
   ],
   "importantConcepts": [
-    "Mass defect",
-    "Binding energy per nucleon",
-    "Fission",
-    "Fusion"
+    "Mass defect — Δm = (constituent masses) − (nuclear mass): the missing mass became binding energy. Example: He-4's 2p + 2n sum to 4.0330 u but the nucleus masses 4.0026 u — the 0.0304 u defect is the glue, worth 28.3 MeV.",
+    "Binding energy per nucleon — BE/A: the stability measure, peaking at ~8.8 MeV near iron (A ≈ 56). Example: U-235's 7.6 MeV/nucleon sits below iron's peak — splitting it toward the peak releases energy; H-2's 1.1 sits far below — fusing it releases more.",
+    "Fission — heavy nucleus splits into mid-weight fragments: U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV. Example: each fission releases 2-3 neutrons, enabling the chain reaction; the fragments are neutron-rich and radioactive.",
+    "Fusion — light nuclei merge into heavier ones: D + T → He-4 + n + 17.6 MeV. Example: per nucleon, fusion releases ~3.5 MeV versus fission's ~0.9 — the Sun's engine and the reason fusion research persists despite the temperature bill."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

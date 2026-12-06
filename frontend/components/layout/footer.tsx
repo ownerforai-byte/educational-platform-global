@@ -221,30 +221,12 @@ export function Footer({ user }: { user?: AiSparkUserLike | null }) {
           </>
         )}
         <div className="space-y-3 px-4 pb-6 pt-3 text-[11px] leading-relaxed text-muted-foreground">
-          
-          {/* Plans & Pricing — sealed under the "Not Good" lock (owner request),
-              mirrored from the website footer's Further group. */}
-          <div className="relative">
-            <span
-              aria-hidden="true"
-              className="inline-flex min-h-8 items-center gap-1.5 text-[11px] text-muted-foreground/60 blur-[3px] select-none"
-            >
-              Plans &amp; Pricing
-            </span>
-            <div className="absolute inset-0 flex items-center">
-              <span className="inline-flex items-center gap-1 rounded-md border border-border/70 bg-background/85 px-2 py-1 text-[9px] font-bold uppercase tracking-widest text-muted-foreground">
-                <Lock className="h-2.5 w-2.5" aria-hidden="true" />
-                Not Good
-              </span>
-            </div>
-            <span className="sr-only">Plans and pricing stay sealed — Not Good.</span>
-          </div>
           <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-2">
             {LEGAL_LINKS.map(([label, href]) => (
               <Link
                 key={href}
                 href={href}
-                className="inline-flex min-h-8 items-center hover:text-primary"
+                className="inline-flex min-h-8 items-center text-foreground/80 hover:text-yellow-600 hover:underline dark:hover:text-yellow-400"
               >
                 {label}
               </Link>
@@ -268,7 +250,7 @@ export function Footer({ user }: { user?: AiSparkUserLike | null }) {
         {/* Brand line — a bounded strip so the nav columns below read as the
             second zone of the footer, not one continuous wall. */}
         <div className="flex flex-col gap-1 rounded-2xl border-2 border-border/80 bg-card px-4 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-          <Link href="/home" className="shrink-0 text-sm font-semibold hover:text-primary">
+          <Link href="/home" className="shrink-0 text-sm font-semibold text-foreground/80 hover:text-yellow-600 hover:underline dark:hover:text-yellow-400">
             Ravikisan&apos;s Platform
           </Link>
           <p className="text-xs leading-relaxed text-muted-foreground sm:text-right">
@@ -320,7 +302,7 @@ export function Footer({ user }: { user?: AiSparkUserLike | null }) {
                       <li key={item.href}>
                         <Link
                           href={item.href}
-                          className="inline-flex min-h-8 items-center text-xs leading-tight break-words text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
+                          className="inline-flex min-h-8 items-center text-xs leading-tight break-words text-foreground/80 transition-colors hover:text-yellow-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:text-yellow-400 sm:text-sm"
                         >
                           {item.label}
                         </Link>
@@ -377,7 +359,7 @@ export function Footer({ user }: { user?: AiSparkUserLike | null }) {
               <Link
                 key={href}
                 href={href}
-                className="inline-flex min-h-8 items-center hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex min-h-8 items-center text-foreground/80 hover:text-yellow-600 hover:underline focus-visible:ring-2 focus-visible:ring-ring dark:hover:text-yellow-400"
               >
                 {label}
               </Link>

@@ -409,8 +409,8 @@
   "formulas": [
     "Poisson's ratio: σ = −(lateral strain)/(longitudinal strain)",
     "Relation with moduli: E = 2G(1 + σ); E = 3B(1 − 2σ)",
-    "σ from E and B: σ = (3B − E)/(6B)",
-    "σ from E and G: σ = E/(2G) − 1",
+    "Poisson ratio from E and B: σ = (3B − E)/(6B) — steel's E ≈ 2 × 10¹¹ and B ≈ 1.6 × 10¹¹ give σ ≈ 0.28, matching measured values; the moduli are not independent.",
+    "Poisson ratio from E and G: σ = E/(2G) − 1 — E = 3G for σ = 1/6 (the incompressible ideal is σ = 0.5, where E = 3G/2); knowing any two moduli gives the third.",
     "Fractional volume change: ΔV/V = ε(1 − 2σ)"
   ],
   "keyPoints": [
@@ -444,7 +444,7 @@
   "examShortTricks": [
     "σ is dimensionless — any answer with units is automatically wrong.",
     "From E and G: σ = E/(2G) − 1 — do this division first, then subtract 1.",
-    "From E and B: σ = (3B − E)/(6B).",
+    "From E and B: σ = (3B − E)/(6B) — sanity range 0 ≤ σ ≤ 0.5; an answer outside it means one of the moduli was misread, since no material stretches while thinning outward.",
     "Rubber = 0.5, steel = 0.3, cork = 0 — memorise these benchmark values.",
     "If σ = 0.5, volume never changes — instantly spot incompressibility questions."
   ],

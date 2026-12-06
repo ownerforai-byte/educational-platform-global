@@ -52,7 +52,7 @@
     "solve / apply for \"Rate law and order of reaction\" and verify the answer is plausible."
   ],
   "formulas": [
-    "first order t_½ = 0.693/k",
+    "First-order half-life: t½ = 0.693/k — independent of starting concentration, which is why radioactive decay never 'runs out early': 100 % → 50 % takes exactly as long as 50 % → 25 %.",
     "Ea = 2.303R (t₂t₁/(t₂−t₁)) ln(k₂/k₁)"
   ],
   "numericals": [
@@ -60,8 +60,9 @@
     "Units check: for rate = k[A][B]², k = rate/[A][B]² → M s⁻¹/M³ = M⁻² s⁻¹."
   ],
   "keyPoints": [
-    "• Rate law",
-    "• Order of reaction"
+    "Rate law is experimental: rate = k[A]^x[B]^y where x and y come from measurement, NOT from the balanced equation — (CH₃)₃CBr hydrolysis is first-order despite three methyls in the formula.",
+    "Order = sum of exponents; molecularity = particles in an elementary step — order can be zero, fractional or negative; molecularity is always a small positive integer, and only elementary steps have one.",
+    "Zero order means rate independent of concentration (rate = k, constant): photochemical H₂ + Cl₂ on surfaces and enzyme-saturated reactions behave this way — the concentration plot is a straight DOWNWARD line, the exam's identification trick."
   ],
   "summary": "Rate law and order of reaction (Chemical Kinetics, Chemistry, class-12-notes) covers Rate law, order of reaction. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
   "mcqs": [

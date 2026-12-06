@@ -46,17 +46,14 @@
     "Can a virtual image be projected onto a screen?"
   ],
   "formulas": [
-    "Thin lens: 1/f=1/v−1/u; m=v/u.",
-    "Lens power P=1/f with f in metres."
+    "Thin lens working set: 1/f = 1/v − 1/u and m = v/u — object at 2f gives image at 2f, same size inverted (m = −1); object inside f gives a virtual upright magnified image (the magnifier).",
+    "Lens power: P = 1/f with f in METRES — f = 25 cm is P = +4 D; a −2 D lens has f = −50 cm (diverging), and powers in contact add algebraically."
   ],
   "keyPoints": [
-    "Use one sign convention throughout.",
-    "Real rays meet; virtual rays only appear to meet.",
-    "A virtual image cannot be directly projected onto a screen.",
-    "1/v − 1/u = 1/f for a thin lens",
-    "A real object has negative u",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "1/v − 1/u = 1/f for a thin lens — the working equation of every lens numerical; the minus sign distinguishes it from the mirror formula.",
+    "A real object has negative u (light diverges from it toward the lens); a virtual object (converging in) carries positive u — the sign decides which case you are in.",
+    "Convert units before substituting: focal lengths quoted in cm enter the lens equation in cm and convert to metres ONLY for power — 10 cm is f = 0.10 m = +10 D.",
+    "Quote the unit with the result: 'v = 15 cm, m = −0.5 (inverted, half-size)' or 'P = +10 D' — dioptres for power, centimetres for positions, and the nature of the image stated in words."
   ],
   "summary": "Thin-lens equations and ray diagrams connect focal length to image position and magnification. Signed distances encode real/virtual and upright/inverted outcomes.",
   "specialNotes": [
@@ -74,8 +71,8 @@
     "A virtual image cannot be directly projected onto a screen."
   ],
   "examShortTricks": [
-    "Thin lens: 1/f=1/v−1/u; m=v/u.",
-    "Lens power P=1/f with f in metres."
+    "Thin lens pair: 1/f = 1/v − 1/u and m = v/u — solve the first for v, read the second for size and orientation; two equations answer every single-lens numerical.",
+    "Lens power P = 1/f with f in metres: convert cm → m before dividing — 50 cm gives +2 D, and forgetting the conversion multiplies the power by 100."
   ],
   "examNotes": [
     "An object is 24 cm from a converging lens with f=8 cm. Find v and m.",
@@ -83,13 +80,9 @@
     "Can a virtual image be projected onto a screen?"
   ],
   "importantConcepts": [
-    "Use one sign convention throughout.",
-    "Real rays meet; virtual rays only appear to meet.",
-    "A virtual image cannot be directly projected onto a screen.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Thin lens equation — 1/f = 1/v − 1/u with the real-is-positive convention: an object 30 cm left of a 10 cm convex lens images 15 cm right (real, inverted). Example: the same lens with object inside f (u = 5 cm) gives v = −10 cm — virtual, upright, magnified 2×, the magnifying-glass regime.",
+    "Magnification and power — m = v/u for lenses (positive = upright); P = 1/f in dioptres with f in metres. Example: the 10 cm lens has P = +10 D; combining it with a −6 D lens gives P = +4 D, f = 25 cm — powers add for lenses in contact.",
+    "Sign discipline — a real object has negative u in the 1/f = 1/v − 1/u convention; virtual objects (converging rays) have positive u. Example: two-lens problems pass the first lens's real image as the second's REAL object only if it forms before the second lens — otherwise it enters as virtual with positive u."
   ],
   "importantTasks": [
     "An object is 24 cm from a converging lens with f=8 cm. Find v and m.",

@@ -28,7 +28,8 @@
   "animation3D": "integration",
   "motionGraphics": "integration",
   "examples": [
-    "Example 5: Application in daily life involving Area Between Two Curves"
+    "Example: area between y = x and y = x² (they meet at 0 and 1): A = ∫₀¹ (x − x²)dx = 1/2 − 1/3 = 1/6 square units.",
+    "Example: area common to y² = 4x and x² = 4y: intersect at (0,0) and (4,4); A = ∫₀⁴ (2√x − x²/4)dx = 16/3 square units."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Area Between Two Curves with suitable example.",
@@ -43,22 +44,16 @@
     "Parametric areas: A = ∫y(dx/dt)dt — connect to the parametric differentiation unit."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Area Between Two Curves",
-    "Statement 2: Theorem related to Area Between Two Curves",
-    "Statement 3: Condition for Area Between Two Curves to be valid",
-    "Statement 4: Principle governing Area Between Two Curves",
-    "Statement 5: Corollary or consequence of Area Between Two Curves"
+    "The area between two curves over an interval is the integral of their difference, using whichever function is greater on each sub-interval.",
+    "When two curves intersect more than once the interval must be partitioned at the intersection points."
   ],
   "importantNotes": [
     "Area recipe: sketch → intersections → ∫(upper−lower) — never integrate before sketching.",
     "Circle/ellipse areas come from ∫√(a²−x²)dx — memorise the antiderivative."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Area Between Two Curves formula",
-    "Trick 2: Elimination technique for Area Between Two Curves MCQs",
-    "Trick 3: Dimensional analysis shortcut for Area Between Two Curves",
-    "Trick 4: Memory aid for Area Between Two Curves formulas",
-    "Trick 5: Time-saving approach for Area Between Two Curves problems"
+    "Between-curves area = single integral of (upper − lower) — never compute two areas against the axis and subtract unless the curves do not cross.",
+    "Check with a midpoint value: plug the middle of the interval into both curves; the bigger one is upper on that stretch."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Area Between Two Curves",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Area Between Two Curves",
-    "Concept 2: Key theorem or principle in Area Between Two Curves",
-    "Concept 3: Important application area of Area Between Two Curves",
-    "Concept 4: Fundamental relationship in Area Between Two Curves",
-    "Concept 5: Connection between Area Between Two Curves and other topics"
+    "Which curve is upper can CHANGE between intersections — test a point in each sub-interval before writing the integrand.",
+    "Curves given as x = g(y) (sideways parabolas) are often easier integrated along y — choose the axis that needs fewer branch functions."
   ],
   "importantTasks": [
     "Compute three areas with sketches: axis-bounded, two-curve, closed loop.",
@@ -200,5 +192,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "A = ∫ₐᵇ [f(x) − g(x)]dx where f is the upper curve on [a, b]",
+    "Split the interval at every crossing of the two curves and integrate each piece with the correct sign",
+    "Circle–line standard: area of circle cut by a chord, or area common to two circles"
   ]
 }

@@ -25,8 +25,8 @@
   "confusion": [
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
-    "Efficiency is not the turns ratio.",
-    "Step-up does not increase power.",
+    "Efficiency is not the turns ratio: N_s/N_p sets the VOLTAGE ratio; efficiency compares POWERS (P_out/P_in) — a step-up transformer raises voltage and LOWERS current proportionally; no energy is created.",
+    "Step-up does not increase power: raising V by 10× drops I by 10× — P = VI stays (minus losses); the transformer trades voltage for current, never manufactures energy.",
     "Core loss remains on no load. Copper loss does not.",
     "Laminations reduce eddy currents. They do not change the turns ratio."
   ],
@@ -43,7 +43,7 @@
   "universalFacts": [
     "answer pattern for \"Transformer — principle, types, and losses\": define → method → result. Structure earns the marks on 6–10 mark questions.",
     "Efficiency = output power / input power",
-    "V_s/V_p = N_s/N_p"
+    "V_s/V_p = N_s/N_p is Faraday's law divided: both coils share dΦ/dt, so the emf ratio equals the turns ratio — the transformer's whole design in one fraction."
   ],
   "examples": [
     "A transformer has a primary coil and a secondary coil on an iron core. Alternating current in the primary changes the flux, and that changing flux induces the secondary emf. Direct current does not keep the flux changing, so a transformer does not pass steady DC.",
@@ -58,7 +58,7 @@
   "formulas": [
     "Governing equation for \"Transformer — principle, types, and losses\" — state with units, then use in one numerical.",
     "Efficiency = output power / input power",
-    "V_s/V_p = N_s/N_p"
+    "Turns ratio: V_s/V_p = N_s/N_p — 100 primary turns to 1,000 secondary turns steps 220 V up to 2,200 V; the current transforms inversely (I_s/I_p = N_p/N_s), keeping power (ideally) constant."
   ],
   "numericals": [
     "Set up the defining equation for \"Transformer — principle, types, and losses\", substitute simple values, and compute the result with units.",
@@ -66,10 +66,7 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "Changing flux links the two coils.",
-    "Step-up and step-down refer to voltage.",
-    "Copper loss is I squared R in the windings.",
-    "Core loss is eddy current plus hysteresis."
+    "Changing flux links the two coils: ε_s/ε_p = N_s/N_p — a shared iron core channels the primary's flux through the secondary; no change, no transfer (transformers are AC-only devices)."
   ],
   "summary": "A transformer passes energy by changing flux, with the voltage ratio equal to the turns ratio. Copper loss heats the windings in proportion to the square of the current, and core loss heats the iron whenever the flux alternates. Efficiency is output power divided by input power.",
   "mcqs": [
@@ -125,7 +122,7 @@
   ],
   "examShortTricks": [
     "Copper loss follows the current. Core loss follows the flux.",
-    "Efficiency = P_out / P_in."
+    "Efficiency = P_out/P_in: real transformers run 95–99 % — the losses (copper I²R, eddy currents, hysteresis, flux leakage) are each minimised by a named design feature; quoting the ratio is the first mark."
   ],
   "specialNotes": [
     "An open secondary still has core loss.",
@@ -136,10 +133,10 @@
     "Quote efficiency as a ratio or a percentage, and say which."
   ],
   "importantConcepts": [
-    "Turns ratio",
-    "Copper loss",
-    "Core loss",
-    "Efficiency"
+    "Turns ratio — V_s/V_p = N_s/N_p: the voltage transforms with the turn count, current inversely. Example: 100:1,000 turns steps 220 V to 2,200 V while dividing the current by 10 — P = VI conserved (minus losses).",
+    "Copper loss — I²R heating in the windings: thick copper wire minimises it. Example: doubling the winding's cross-section halves its resistance and quarters the copper loss at the same current — the reason high-current transformer secondaries use bus bars.",
+    "Core loss — eddy currents (heating from induced circulating currents, cured by laminated cores) and hysteresis (magnetisation cycling, cured by soft iron). Example: laminating the core into 0.5 mm insulated sheets breaks each eddy's loop, cutting the loss roughly as the square of sheet thickness.",
+    "Efficiency — η = P_out/P_in, typically 95–99 % for power transformers. Example: a 100 kVA unit at 97 % wastes 3 kW as heat — the oil circulation exists to carry exactly this loss away."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

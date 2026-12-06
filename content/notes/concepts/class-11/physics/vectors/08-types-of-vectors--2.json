@@ -25,15 +25,13 @@
     "How does a position vector differ from a displacement?"
   ],
   "formulas": [
-    "Unit vector â = A / |A|",
+    "Unit vector: â = A/|A| — a 5 N force along 3î + 4ĵ direction is F = 5(0.6î + 0.8ĵ) = 3î + 4ĵ N; dividing by the magnitude costs nothing physical and buys pure direction.",
     "Equal vectors: same magnitude and direction."
   ],
   "keyPoints": [
-    "Connection of Types of Vectors to other topics",
-    "Zero, unit, equal, negative, collinear.",
-    "A unit vector has magnitude 1.",
-    "Position vector runs from the origin.",
-    "Free vectors may be slid if direction is kept."
+    "A unit vector has magnitude 1 and carries only direction: â = A/|A| — 10 N at 53° is 10 × (0.6î + 0.8ĵ); the hat notation strips the magnitude for pure direction.",
+    "Convert units before substituting: position vectors in cm and displacement in m must be reconciled before subtracting — (400, 300) cm is (4, 3) m.",
+    "Quote the unit with the result: unit vectors carry no unit (they are pure direction), but any vector built from them inherits the physical unit — F = 10(0.6î + 0.8ĵ) N."
   ],
   "summary": "Types of Vectors covers essential principles and applications.",
   "specialNotes": [
@@ -46,7 +44,7 @@
     "Equal vectors have the same magnitude and the same direction. They need not act at the same point. A negative of a vector has the same magnitude and the opposite direction. Multiplying by −1 produces it."
   ],
   "importantNotes": [
-    "Types of Vectors is based on fundamental principles.",
+    "Vector types rest on two fundamentals: magnitude (zero, unit, equal) and direction (parallel, anti-parallel, negative) — every 'type' is a statement about one or both, which is why the definitions overlap by design.",
     "State magnitude and direction when you name a type.",
     "Do not call a scalar component a vector unless a unit vector is attached."
   ],
@@ -102,11 +100,10 @@
     }
   ],
   "importantConcepts": [
-    "Definition and significance of Types of Vectors.",
-    "Zero vector",
-    "Unit vector",
-    "Equal and negative vectors",
-    "Position vector"
+    "Zero vector — magnitude zero, arbitrary direction: adding it changes nothing. Example: two 5 N forces at 180° sum to the zero vector; the object's acceleration is zero even though forces act.",
+    "Unit vector — magnitude 1, pure direction: â = A/|A|; î, ĵ, k̂ mark the axes. Example: writing F = 10(0.6î + 0.8ĵ) N separates 'how much' (10) from 'which way' (0.6, 0.8) — components and direction in one line.",
+    "Equal and negative vectors — equal vectors share magnitude AND direction (parallel, same sense); the negative vector reverses the sense only. Example: the reaction to a 10 N downward push is 10 N upward — equal magnitude, negative vector.",
+    "Position vector — from the origin to the point: r = xî + yĵ + zk̂; displacement is the DIFFERENCE of position vectors. Example: from (1, 2) to (4, 6) is Δr = 3î + 4ĵ, magnitude 5 — the path travelled may be longer, but the displacement is the straight 5."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",
@@ -124,7 +121,7 @@
     "Finish with the number, the unit, and the direction when the quantity has one."
   ],
   "universalFacts": [
-    "Unit vector â = A / |A|",
+    "â = A/|A| always has magnitude exactly 1: dividing a vector by its own length is the only normalisation that guarantees it — the identity behind every direction cosine.",
     "Equal vectors: same magnitude and direction."
   ],
   "animation3D": "physics",

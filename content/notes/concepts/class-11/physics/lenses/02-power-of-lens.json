@@ -46,17 +46,14 @@
     "Why is lens power not magnification?"
   ],
   "formulas": [
-    "P=1/f with f in metres; 1 D=1 m⁻¹.",
+    "Power: P = 1/f with f in metres, 1 D = 1 m⁻¹ — f = −40 cm gives P = −2.5 D; optometry prescriptions, lens combinations and camera specs all speak dioptres.",
     "Contact thin lenses: Peq=ΣPi and feq=1/Peq."
   ],
   "keyPoints": [
-    "Convert focal length to metres before calculating dioptres.",
-    "Add powers algebraically only for thin lenses in contact.",
-    "The sign distinguishes convergence from divergence.",
-    "P = 1/f with f in metres",
-    "Powers in contact add",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "P = 1/f with f in metres: 25 cm → +4 D; the dioptre is m⁻¹ and the sign is the lens's character.",
+    "Powers in contact add: P = P₁ + P₂ — a +4 D with a −2 D makes +2 D, f = +50 cm; the combined lens behaves as one.",
+    "Convert units before substituting: cm to metres before P = 1/f — 40 cm is 0.40 m, and P = 1/40 = 0.025 D is the classic unit slip.",
+    "Quote the unit with the result: 'P = −2.5 D' — dioptres with sign; a bare number cannot distinguish reading glasses from distance ones."
   ],
   "summary": "Lens power is signed reciprocal focal length in metres. Contact lens powers add, but magnification still depends on object position.",
   "specialNotes": [
@@ -74,27 +71,21 @@
     "The sign distinguishes convergence from divergence."
   ],
   "examShortTricks": [
-    "P=1/f with f in metres; 1 D=1 m⁻¹.",
+    "P = 1/f with f in METRES: 40 cm → 0.40 m → 2.5 D — converting cm to m is the single step every power numerical turns on; powers in contact then simply add.",
     "Contact thin lenses: Peq=ΣPi and feq=1/Peq."
   ],
   "examNotes": [
-    "Find power for f=−40 cm.",
+    "Find power for f = −40 cm: convert to metres (−0.40 m), then P = 1/(−0.40) = −2.5 D — quote the sign and the unit; the negative dioptre says diverging, which is the physics point of the question.",
     "Two thin lenses of +3 D and −5 D are in contact. Find feq.",
     "Why is lens power not magnification?"
   ],
   "importantConcepts": [
-    "Convert focal length to metres before calculating dioptres.",
-    "Add powers algebraically only for thin lenses in contact.",
-    "The sign distinguishes convergence from divergence.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Power definition — P = 1/f with f in metres, unit dioptre (D = m⁻¹): a measure of how strongly the lens bends light. Example: f = 25 cm → P = +4 D; f = −50 cm → P = −2 D; the sign carries converging/diverging.",
+    "Powers in contact add — P = P₁ + P₂ for thin lenses touching: +4 D and −2 D in contact give +2 D, f = 50 cm. Example: optometrists add prescriptions this way; a +1 D sphere with −0.25 D cylinder simplifies to one equivalent lens.",
+    "Worked case with sign — find power for f = −40 cm: P = 1/(−0.40) = −2.5 D, a diverging lens. Example: the negative power means the lens spreads rays — reading glasses for a myope carry exactly such negative dioptres."
   ],
   "importantTasks": [
-    "Find power for f=−40 cm.",
-    "Two thin lenses of +3 D and −5 D are in contact. Find feq.",
-    "Why is lens power not magnification?"
+    "Find power for f = −40 cm: P = 1/(−0.40 m) = −2.5 D — state the metre conversion in the working; the negative sign identifies a diverging (concave) lens."
   ],
   "specificConditions": [
     "**Lens Power Definition:** Power $P = 1/f$ (in meters) measured in diopters (D). A converging lens has $P > 0$, a diverging lens has $P < 0$. Power is additive for thin lenses in contact: $P_{total} = \\sum P_i$.",

@@ -77,7 +77,8 @@
   "animation3D": "vectors",
   "motionGraphics": "vectors",
   "examples": [
-    "Example 5: Application in daily life involving Resolution of vectors; unit vectors"
+    "Example: a = 3i + 4j → |a| = 5, â = (3/5, 4/5) — components give the unit vector directly.",
+    "Example: displacement 5 m east then 5 m north → resultant 5√2 m at 45° — vector addition in action."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Resolution of vectors; unit vectors with suitable example.",
@@ -97,14 +98,11 @@
   ],
   "importantNotes": [
     "Vector addition: triangle and parallelogram laws.",
-    "R = √(A² + B² + 2AB cosθ)."
+    "Parallelogram resultant: R = √(A² + B² + 2AB cos θ) — for unit vectors the formula reduces to 2 cos(θ/2), since |A| = |B| = 1."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Resolution of vectors; unit vectors formula",
-    "Trick 2: Elimination technique for Resolution of vectors; unit vectors MCQs",
-    "Trick 3: Dimensional analysis shortcut for Resolution of vectors; unit vectors",
-    "Trick 4: Memory aid for Resolution of vectors; unit vectors formulas",
-    "Trick 5: Time-saving approach for Resolution of vectors; unit vectors problems"
+    "Classify quantities by asking 'does direction matter?' — work and speed are scalars; momentum and velocity are vectors.",
+    "Component method beats law-of-parallelogram for non-special angles: resolve, add, recombine."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Resolution of vectors; unit vectors",
@@ -147,11 +145,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Resolution of vectors; unit vectors",
-    "Concept 2: Key theorem or principle in Resolution of vectors; unit vectors",
-    "Concept 3: Important application area of Resolution of vectors; unit vectors",
-    "Concept 4: Fundamental relationship in Resolution of vectors; unit vectors",
-    "Concept 5: Connection between Resolution of vectors; unit vectors and other topics"
+    "Scalars add arithmetically (mass, time, energy); vectors add geometrically (displacement, force, velocity) — the entire chapter is this distinction's consequences.",
+    "Angle between vectors is measured TAIL to TAIL — a common diagram error that flips sign answers."
   ],
   "importantTasks": [
     "Find two resultants using the parallelogram law with sketches."
@@ -214,5 +209,10 @@
   "numericals": [
     "Problem: Two forces 3 N and 4 N act at 90°. Find the resultant magnitude and direction.",
     "Problem: Find R for A = 5 N, B = 12 N at θ = 60°."
+  ],
+  "formulas": [
+    "Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction)",
+    "Null vector: a + (−a) = 0 — magnitude zero, arbitrary direction",
+    "Position vector: r = xi + yj + zk; |r| = √(x² + y² + z²)"
   ]
 }

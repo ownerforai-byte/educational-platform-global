@@ -14,26 +14,26 @@ describe("FooterQuote", () => {
     render(<FooterQuote />);
 
     expect(screen.getByRole("heading", { name: "Some words" })).toBeTruthy();
-    expect(screen.getByText(/To strive, to seek, to find, and not to yield\./)).toBeTruthy();
+    expect(screen.getByText(/And though much is taken, much abides\./)).toBeTruthy();
     expect(screen.getByRole("link", { name: "Source" }).getAttribute("href"))
       .toBe("https://en.wikisource.org/wiki/Ulysses_(Tennyson)");
 
     act(() => {
       vi.advanceTimersByTime(3999);
     });
-    expect(screen.getByText(/To strive, to seek, to find, and not to yield\./)).toBeTruthy();
+    expect(screen.getByText(/And though much is taken, much abides\./)).toBeTruthy();
 
     act(() => {
       vi.advanceTimersByTime(1);
     });
-    expect(screen.getByText(/Much have I seen and known\./)).toBeTruthy();
+    expect(screen.getByText(/That which we are, we are\./)).toBeTruthy();
 
     act(() => {
       vi.advanceTimersByTime(8000);
     });
-    expect(screen.getByText(/I am the master of my fate/)).toBeTruthy();
-    expect(screen.getByText(/William Ernest Henley/)).toBeTruthy();
+    expect(screen.getByText(/We are all in the gutter, but some of us are looking at the stars\./)).toBeTruthy();
+    expect(screen.getByText(/Oscar Wilde/)).toBeTruthy();
     expect(screen.getByRole("link", { name: "Source" }).getAttribute("href"))
-      .toBe("https://en.wikisource.org/wiki/Poems_(Henley)/Out_of_the_night_that_covers_me");
+      .toBe("https://en.wikisource.org/wiki/Lady_Windermere%27s_Fan");
   });
 });

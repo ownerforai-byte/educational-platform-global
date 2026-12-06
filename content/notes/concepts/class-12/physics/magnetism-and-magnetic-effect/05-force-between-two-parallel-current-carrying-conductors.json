@@ -27,8 +27,8 @@
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "Same direction attracts. It is not the same rule as like charges.",
     "The formula is force per unit length, not the force on a named length until you multiply.",
-    "The wires are not point charges.",
-    "Opposite currents repel."
+    "The wires are not point charges: the force follows 1/r (per metre), not 1/r² — each wire feels the other's extended field, not a Coulomb point interaction; the exponent difference is the topic's fingerprint.",
+    "Opposite currents repel — do not import the like-charges-repel intuition: magnetic attraction follows current DIRECTION (same = attract), and the field-reversal argument proves it."
   ],
   "bounds": [
     "Covers only: force between two parallel current-carrying conductors (within Magnetism and Magnetic Effect of Current).",
@@ -42,8 +42,8 @@
   ],
   "universalFacts": [
     "answer pattern for \"Force between two parallel current-carrying conductors\": define → method → result. Structure earns the marks on 6–10 mark questions.",
-    "F/L = μ0 I1 I2 /(2π r)",
-    "Same direction: attraction"
+    "F/L = μ₀I₁I₂/2πr is symmetric in I₁ and I₂: swapping the wires changes nothing — the force obeys Newton's third law, equal and opposite on the two wires.",
+    "Same direction: attraction, opposite: repulsion — the reverse of like charges; current DIRECTION, not sign, sets the magnetic interaction's sign."
   ],
   "examples": [
     "A long straight wire produces circles of magnetic field. A second wire, parallel to the first, carries current across that field and feels a force F = I L B sinθ. With the wires parallel, θ is 90°.",
@@ -51,14 +51,14 @@
     "Two long parallel wires carry 2.0 A and 3.0 A in the same direction. Their separation is 0.10 m. Find the force per unit length and say whether they attract. Use μ0 / 2π = 2.0 × 10^−7."
   ],
   "practiceQuestions": [
-    "Write F/L.",
+    "Write F/L: F/L = μ₀I₁I₂/2πr = 2 × 10⁻⁷·I₁I₂/r — two 1 A wires 1 m apart feel 2 × 10⁻⁷ N/m, the number that DEFINES the ampere in SI.",
     "Do parallel currents in the same direction attract or repel?",
     "What separation and currents define the old standard force?"
   ],
   "formulas": [
     "Governing equation for \"Force between two parallel current-carrying conductors\" — state with units, then use in one numerical.",
-    "F/L = μ0 I1 I2 /(2π r)",
-    "Same direction: attraction"
+    "Force per unit length: F/L = μ₀I₁I₂/2πr — 1 A and 5 A wires 2 cm apart feel 5 × 10⁻⁵ N/m; the formula is the wire-field (μ₀I/2πr) times the other wire's BIL.",
+    "Same direction: attraction — each wire's field circulates the other way at its partner's location, and the resulting F = BIL pulls them together; reverse one current and the force reverses."
   ],
   "numericals": [
     "Set up the defining equation for \"Force between two parallel current-carrying conductors\", substitute simple values, and compute the result with units.",
@@ -66,11 +66,7 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "• Force between two parallel current-carrying conductors",
-    "Each wire sits in the other's field.",
-    "Parallel currents in the same direction attract.",
-    "Opposite currents repel.",
-    "The force per unit length is the definition behind the ampere."
+    "Opposite currents repel: same-direction currents attract — each wire sits in the other's circling field and feels F = BIL; the force per metre is F/L = μ₀I₁I₂/2πr."
   ],
   "summary": "Parallel wires feel F/L = μ0 I1 I2 /(2π r) because each sits in the other's field. Currents in the same direction attract and opposite currents repel. The old definition of the ampere is this force at 1 m separation.",
   "mcqs": [
@@ -125,22 +121,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "Same way: attract.",
-    "F/L = 2 × 10^−7 I1 I2 / r."
+    "Same way: attract — the mnemonic plus the formula F/L = 2 × 10⁻⁷ I₁I₂/r; opposite currents repel, and reversing ONE wire reverses the force direction only.",
+    "F/L = 2 × 10⁻⁷ I₁I₂/r: the μ₀/2π shortcut — two 5 A wires 5 cm apart feel 10⁻⁴ N/m; plug I₁, I₂, r in SI and the force arrives without ever writing μ₀."
   ],
   "specialNotes": [
-    "μ0 / 2π = 2 × 10^−7.",
+    "μ₀/2π = 2 × 10⁻⁷ T·m/A: the constant that defines the ampere — two parallel 1 A wires 1 m apart feel exactly 2 × 10⁻⁷ N/m; the SI's mechanical definition of current.",
     "Multiply by length to get the force on a piece."
   ],
   "importantNotes": [
     "State the current directions before attraction or repulsion.",
-    "Keep F and F/L distinct."
+    "Keep F and F/L distinct: F = BIL is the total force on length L; F/L = μ₀I₁I₂/2πr is the per-metre force — quote the right one for the question asked; per-metre is the standard for long parallel wires."
   ],
   "importantConcepts": [
-    "Force per unit length",
-    "Attraction",
-    "Repulsion",
-    "Ampere definition"
+    "Force per unit length — F/L = μ₀I₁I₂/2πr: one wire sits in the other's field and feels BIL. Example: 1 A and 5 A wires 2 cm apart feel 5 × 10⁻⁵ N/m; the ampere's definition lives in this formula.",
+    "Attraction — same-direction currents attract: each wire's field circulates its partner into an attractive BIL. Example: the two wires pull together; reverse one current and the force flips to repulsion.",
+    "Repulsion — opposite currents repel: the field direction at the partner reverses, reversing the force. Example: household wiring's adjacent opposite-direction conductors spread slightly — measurable, and the reason high-current feeds are spaced.",
+    "Ampere definition — 1 A is the current making two parallel wires 1 m apart feel 2 × 10⁻⁷ N/m: the SI's mechanical definition of current. Example: F/L = 2 × 10⁻⁷ × (1)(1)/1 — the number that anchored the unit before the 2019 constant-based redefinition."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

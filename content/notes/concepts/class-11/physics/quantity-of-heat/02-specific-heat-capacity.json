@@ -112,15 +112,12 @@
     "Coastal climates are milder because of water's high c — a favourite application."
   ],
   "importantNotes": [
-    "Q = mcΔT; C = mc.",
-    "Water's c = 4200 J/kgK."
+    "Q = mcΔT with heat capacity C = mc: 2 kg water (c = 4200) has C = 8,400 J/K — the whole-object number calorimetry actually uses; heat capacity scales with mass, specific heat does not.",
+    "Water's c = 4200 J/kgK is anomalously high — it absorbs 5× the heat of iron (c = 450) per kg per kelvin; this is why water cools engines, moderates coastal climates and dominates calorimetry."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Specific Heat Capacity formula",
-    "Trick 2: Elimination technique for Specific Heat Capacity MCQs",
-    "Trick 3: Dimensional analysis shortcut for Specific Heat Capacity",
-    "Trick 4: Memory aid for Specific Heat Capacity formulas",
-    "Trick 5: Time-saving approach for Specific Heat Capacity problems"
+    "Unit conversions: 1 cal/g°C = 4186 J/kg·K — the factor 4186 appears in every cgs-to-SI switch; memorise it once.",
+    "In mixture problems, always put the hotter body's term with (T_hot − T) and colder with (T − T_cold) — sign errors vanish with this arrangement."
   ],
   "examNotes": [
     "Quote water's c = 4200 J/kgK in every solution — it is expected.",
@@ -163,22 +160,16 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Specific Heat Capacity",
-    "Concept 2: Key theorem or principle in Specific Heat Capacity",
-    "Concept 3: Important application area of Specific Heat Capacity",
-    "Concept 4: Fundamental relationship in Specific Heat Capacity",
-    "Concept 5: Connection between Specific Heat Capacity and other topics"
+    "Specific heat measures thermal inertia per kg: high-c materials resist temperature change — copper pans heat fast, water pots heat slowly.",
+    "Dulong–Petit: at room temperature most solids absorb ~25 J per mole per kelvin — atomic-scale evidence that temperature is average molecular energy."
   ],
   "importantTasks": [
     "Determine one unknown specific heat by the method of mixtures."
   ],
   "visualType": "specific-heat",
   "importantStatements": [
-    "Statement 1: Definition of Specific Heat Capacity (c) — Definition & Key Values",
-    "Statement 2: Theorem related to Specific Heat Capacity (c) — Definition & Key Values",
-    "Statement 3: Condition for Specific Heat Capacity (c) — Definition & Key Values to be valid",
-    "Statement 4: Principle governing Specific Heat Capacity (c) — Definition & Key Values",
-    "Statement 5: Corollary or consequence of Specific Heat Capacity (c) — Definition & Key Values"
+    "Specific heat capacity is the heat required to raise the temperature of unit mass of a substance by one kelvin.",
+    "In an isolated calorimeter the heat lost by hot bodies equals the heat gained by cold ones, which determines the final equilibrium temperature."
   ],
   "exercises": [
     {
@@ -220,5 +211,10 @@
   "numericals": [
     "Problem: How much heat raises 2 kg of water from 20 °C to 80 °C? (c = 4200 J/kgK)",
     "Problem: A 0.5 kg metal at 100 °C dropped into 0.4 kg water at 20 °C raises it to 25 °C — find the metal's c (neglect calorimeter)."
+  ],
+  "formulas": [
+    "c = Q/(mΔT); units J/kg·K or cal/g·°C (1 cal = 4.186 J)",
+    "Molar heat capacity of solids (Dulong–Petit): C ≈ 3R ≈ 25 J/mol·K",
+    "Calorimetry: m₁c₁(T₁ − T) = m₂c₂(T − T₂) — heat balance at final temperature T"
   ]
 }

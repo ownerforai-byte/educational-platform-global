@@ -28,7 +28,8 @@
   "animation3D": "probability-12",
   "motionGraphics": "probability-12",
   "examples": [
-    "Example 5: Application in daily life involving Mean, Variance of Random Variable"
+    "Example: X = sum of two dice: E(X) = 3.5 + 3.5 = 7 (linearity); Var = 2.92 + 2.92 ≈ 5.83 (independence).",
+    "Example: ticket game — win Rs 500 with p = 0.01, ticket costs Rs 10: E(gain) = 500(0.01) − 10(0.99) = 5 − 9.9 = −4.9 → unfair to buyer."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Mean, Variance of Random Variable with suitable example.",
@@ -43,22 +44,16 @@
     "SD units match X's units; variance units are squared — quote units in interpretation answers."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Mean, Variance of Random Variable",
-    "Statement 2: Theorem related to Mean, Variance of Random Variable",
-    "Statement 3: Condition for Mean, Variance of Random Variable to be valid",
-    "Statement 4: Principle governing Mean, Variance of Random Variable",
-    "Statement 5: Corollary or consequence of Mean, Variance of Random Variable"
+    "Expectation is linear: the mean of a sum equals the sum of the means regardless of dependence between the variables.",
+    "The variance of a random variable measures the average squared deviation from its mean and scales with the square of any linear scaling factor."
   ],
   "importantNotes": [
     "E(X) = Σxᵢpᵢ; Var(X) = E(X²) − μ²; σ = √Var.",
     "E is linear; Var(aX+b) = a²Var(X) — shifts don't spread."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Mean, Variance of Random Variable formula",
-    "Trick 2: Elimination technique for Mean, Variance of Random Variable MCQs",
-    "Trick 3: Dimensional analysis shortcut for Mean, Variance of Random Variable",
-    "Trick 4: Memory aid for Mean, Variance of Random Variable formulas",
-    "Trick 5: Time-saving approach for Mean, Variance of Random Variable problems"
+    "Game-fairness questions: E(gain) = 0 defines fair; compute the expectation of NET gain (winnings minus cost), not of winnings alone.",
+    "Decompose sums into per-die/per-coin expectations and add — never build the full distribution when linearity applies."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Mean, Variance of Random Variable",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Mean, Variance of Random Variable",
-    "Concept 2: Key theorem or principle in Mean, Variance of Random Variable",
-    "Concept 3: Important application area of Mean, Variance of Random Variable",
-    "Concept 4: Fundamental relationship in Mean, Variance of Random Variable",
-    "Concept 5: Connection between Mean, Variance of Random Variable and other topics"
+    "Linearity of expectation holds WITHOUT independence — that is why E(X+Y) needs no distribution of the sum.",
+    "Variance scales by a², not a: doubling a random variable quadruples its variance; shifting by b leaves variance unchanged (shift moves the centre, not the spread)."
   ],
   "importantTasks": [
     "Compute mean and variance for two distributions including the fair die.",
@@ -202,5 +194,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "E(X) = Σxᵢpᵢ; E(aX + b) = aE(X) + b (linearity)",
+    "Var(X) = E(X²) − μ²; Var(aX + b) = a²Var(X)",
+    "E(X + Y) = E(X) + E(Y) always; E(XY) = E(X)E(Y) only for independent X, Y"
   ]
 }

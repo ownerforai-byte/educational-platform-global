@@ -23,7 +23,7 @@
     "Solve at least 5 problems on electric current and drift velocity from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Derive I = neAv_d.",
+    "Derive I = neAv_d: electrons drifting at v_d cross area A in time Δt from a cylinder of volume Av_dΔt — charge Q = ne·Av_dΔt, so I = Q/Δt = neAv_d; copper's numbers (n = 8.5 × 10²⁸ /m³, A = 1 mm², I = 1 A) give v_d ≈ 7 × 10⁻⁵ m/s.",
     "one worked example for \"Electric current, drift velocity, and relaxation time\" — check units / edge cases.",
     "recall card: definition → formula → limit → one error to avoid."
   ],
@@ -55,15 +55,14 @@
   "formulas": [
     "Application formula for Electric Current and Drift Velocity",
     "Derivation result for Electric Current and Drift Velocity",
-    "V = IR",
-    "P = IV = I²R = V²/R",
-    "V_term = E − Ir"
+    "V = IR: 12 V across 4 Ω drives 3 A — the circuit-level law the drift picture underpins.",
+    "P = IV = I²R = V²/R: a 3 A current through 4 Ω dissipates 36 W — pick the form matching what the circuit holds constant.",
+    "Terminal voltage: V_term = E − Ir — a 12 V battery with r = 0.5 Ω delivering 3 A reads 10.5 V; the 'lost volts' heat the battery's innards."
   ],
   "keyPoints": [
-    "Current is charge per unit time.",
-    "Drift speed is very small.",
-    "The electric field sets the drift.",
-    "Electrons drift opposite the conventional current."
+    "Current is charge per unit time: I = Q/t — 1 A means 1 coulomb (6.24 × 10¹⁸ electrons) crossing per second.",
+    "Drift speed is very small: v_d ≈ 10⁻⁴ m/s in copper at 1 A — the electrons stroll while the field's signal moves at near light speed; flipping a switch is signal, not electron delivery.",
+    "The electric field sets the drift: v_d = eEτ/m — the field accelerates electrons between collisions, and the average over the relaxation time τ is the drift."
   ],
   "summary": "Electric Current and Drift Velocity is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
@@ -75,15 +74,12 @@
     "If n electrons per unit volume, each of charge e, drift at v_d through area A, the current is I = n e A v_d. A larger density, a wider wire or a faster drift means a larger current."
   ],
   "importantNotes": [
-    "I = neAv_d; v_d = eEτ/m.",
+    "Current from carriers: I = neAv_d with v_d = eEτ/m — 1 A in 1 mm² copper needs only 7 × 10⁻⁵ m/s of drift because n is astronomically large; the smallness of v_d is the exam's favourite surprise.",
     "Current: rate of charge flow (scalar)."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Electric Current and Drift Velocity formula",
-    "Trick 2: Elimination technique for Electric Current and Drift Velocity MCQs",
-    "Trick 3: Dimensional analysis shortcut for Electric Current and Drift Velocity",
-    "Trick 4: Memory aid for Electric Current and Drift Velocity formulas",
-    "Trick 5: Time-saving approach for Electric Current and Drift Velocity problems"
+    "Compute v_d and immediately compare to thermal speed (~10⁶ m/s) — the contrast is the discussion mark.",
+    "Relaxation time τ = mv_d/(eE) connects microscopic collisions to Ohm's law — quote the chain I = neAv_d = σEA."
   ],
   "examNotes": [
     "Quote the I = neAv_d derivation sketch — it is the standard derivation question.",
@@ -126,11 +122,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Electric Current and Drift Velocity",
-    "Concept 2: Key theorem or principle in Electric Current and Drift Velocity",
-    "Concept 3: Important application area of Electric Current and Drift Velocity",
-    "Concept 4: Fundamental relationship in Electric Current and Drift Velocity",
-    "Concept 5: Connection between Electric Current and Drift Velocity and other topics"
+    "Current is charge flow rate I = Q/t; drift velocity v_d = I/(neA) — tiny (~mm/s) because carrier density n is huge (~10²⁹ m⁻³ in copper).",
+    "The electric field travels at near light speed, not the electrons — lights respond instantly despite slow drift."
   ],
   "importantTasks": [
     "Derive I = neAv_d and compute one drift velocity."

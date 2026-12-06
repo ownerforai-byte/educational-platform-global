@@ -32,7 +32,7 @@
   ],
   "universalFacts": [
     "Linear magnification compares sizes; angular magnification compares visual angles.",
-    "Use consistent units for D and f.",
+    "D and f consistency: 1 D corresponds to f = 1 m exactly — a +2 D lens has f = 50 cm, and any magnification formula mixing them without conversion is wrong by 100×.",
     "The stated near point is conventional, not universal."
   ],
   "animation3D": "lenses",
@@ -54,13 +54,10 @@
     "Simple magnifier: M≈1+D/f at near point; M≈D/f for relaxed eye."
   ],
   "keyPoints": [
-    "Linear magnification compares sizes; angular magnification compares visual angles.",
-    "Use consistent units for D and f.",
-    "The stated near point is conventional, not universal.",
-    "Angular magnification of a simple magnifier ≈ D/f for a relaxed eye",
-    "D ≈ 25 cm",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "Use consistent units for D and f: f in metres when D = 1/f is in play — 5 cm is 0.05 m is 20 D; mixing units inflates angular magnification by 100.",
+    "D ≈ 25 cm: the near point where simple-microscope magnification M = 1 + D/f peaks; beyond it strain grows without adding magnification.",
+    "Convert units before substituting: cm to m for every focal length in magnification formulas — the conversion is one line and saves the whole answer.",
+    "Quote the unit with the result: 'M = 6' is dimensionless — state relaxed-eye or near-point use alongside it, since the same lens gives both values."
   ],
   "summary": "A lens magnifier increases the visual angle of a nearby object. Distinguish angular magnification from image-size magnification, and state the viewing convention used.",
   "specialNotes": [
@@ -69,12 +66,12 @@
   ],
   "importantStatements": [
     "Linear magnification compares sizes; angular magnification compares visual angles.",
-    "Use consistent units for D and f.",
+    "Angular magnification formulas are unit-sensitive: D (dioptres) and f (metres) must agree before M = 1 + D/f is evaluated — the near-point magnification of a +5 D lens is 6 only when the conversion is done.",
     "The stated near point is conventional, not universal."
   ],
   "importantNotes": [
     "Linear magnification compares sizes; angular magnification compares visual angles.",
-    "Use consistent units for D and f.",
+    "Use consistent units for D and f: M = 1 + D/f with D in dioptres demands f in metres — f = 5 cm must enter as 0.05 m; the formula's honest answer depends on this single conversion.",
     "The stated near point is conventional, not universal."
   ],
   "examShortTricks": [
@@ -87,13 +84,9 @@
     "What does negative linear magnification indicate?"
   ],
   "importantConcepts": [
-    "Linear magnification compares sizes; angular magnification compares visual angles.",
-    "Use consistent units for D and f.",
-    "The stated near point is conventional, not universal.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Angular magnification — the ratio of angle subtended WITH the instrument to the angle WITHOUT: M = θ/θ₀; the eye judges size by angle, which is why a small lens can 'magnify'. Example: a simple microscope holding an object at the near point gives M = 1 + D/f — a 5 D lens gives M = 6, the object six times larger in ANGLE.",
+    "Near point and relaxed eye — D ≈ 25 cm is the closest comfortable focus; the relaxed eye focuses at infinity, where the image forms with least strain. Example: simple microscope in relaxed-eye use gives M = D/f = 5 for the same 5 D lens — one dioptre less magnification for infinite less strain.",
+    "Unit consistency for D and f — M = 1 + D/f requires f in metres matching D in dioptres. Example: f = 5 cm must enter as 0.05 m: M = 1 + 1/0.05 = 21... for a +20 D lens — mixing cm into the formula inflates M by 100."
   ],
   "importantTasks": [
     "Estimate relaxed-eye magnification for f=4 cm and D=25 cm.",

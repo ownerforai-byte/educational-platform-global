@@ -53,19 +53,19 @@
     "solve / apply for \"Electrochemical cells — galvanic cell, cell potential, st…\" and verify the answer is plausible."
   ],
   "formulas": [
-    "F = qvB sinθ",
-    "ε = −N dΦ/dt",
-    "F = BIL",
-    "L = NΦ/I"
+    "Faraday as a unit: F = 96,485 C/mol e⁻ — the charge on one mole of electrons; multiplying n × F × E° converts volts into joules per mole (ΔG° = −nFE°cell).",
+    "Standard conditions fix E°: 1 M solutions, 1 atm gases, 25 °C, Pt/SHE reference — change any and you are no longer at E°, which is what the Nernst equation exists to correct.",
+    "EMF from tabulated halves: E°cell = E°right − E°left — for Zn|Zn²⁺||Cu²⁺|Cu, 0.34 − (−0.76) = +1.10 V; the subtraction direction is the whole trick.",
+    "SHE as zero point: hydrogen's electrode is DEFINED as 0.000 V — every other E° in the table is a measured voltage against it, an arbitrary zero like sea level for altitude."
   ],
   "numericals": [
     "Cell notation Fe|Fe²⁺||Ag⁺|Ag: E°cell = 0.80 − (−0.44) = 1.24 V; Fe is the anode.",
     "A cell delivers 0.46 V from E°(Ni²⁺/Ni) = −0.25 V and an unknown cathode: E°cathode = 0.46 + (−0.25) = +0.21 V."
   ],
   "keyPoints": [
-    "• Electrochemical cells — galvanic cell",
-    "• Cell potential",
-    "• Standard electrode potential"
+    "Cell notation reads left-anode, right-cathode: Zn|Zn²⁺||Cu²⁺|Cu, E°cell = E°cathode − E°anode = 0.34 − (−0.76) = +1.10 V.",
+    "Standard electrode potential is measured against SHE (E° = 0 by definition, H₂ at 1 atm, 1 M H⁺, Pt electrode); more negative E° = stronger reducing agent — Zn (−0.76) reduces Cu²⁺, never the reverse.",
+    "E°cell > 0 means spontaneity: ΔG° = −nFE°cell — the Daniell cell's +1.10 V with n = 2 gives ΔG° ≈ −212 kJ/mol, the electrical face of thermodynamic favourability."
   ],
   "summary": "Electrochemical cells — galvanic cell, cell potential, st… (Electrochemistry, Chemistry, class-12-notes) covers Electrochemical cells — galvanic cell, cell potential, standard electrode potential. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
   "mcqs": [

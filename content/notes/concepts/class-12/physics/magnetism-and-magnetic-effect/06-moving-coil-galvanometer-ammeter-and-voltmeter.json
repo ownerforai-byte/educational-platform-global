@@ -25,8 +25,8 @@
   "confusion": [
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
-    "The shunt is parallel.",
-    "The voltmeter resistor is series.",
+    "The shunt is parallel: it must divert current AROUND the coil — a series 'shunt' would force the full current through the coil and destroy it; parallel = ammeter, series = voltmeter, always.",
+    "The voltmeter resistor is series: the multiplier must DROP the excess voltage so the coil sees only its rated V_g — a 10 V range on a 1 mA, 100 Ω movement needs R = 10/0.001 − 100 = 9,900 Ω in series.",
     "A smaller shunt gives a larger current range.",
     "The radial field is what keeps the scale linear."
   ],
@@ -42,8 +42,8 @@
   ],
   "universalFacts": [
     "answer pattern for \"Moving coil galvanometer, ammeter, and voltmeter\": define → method → result. Structure earns the marks on 6–10 mark questions.",
-    "N I A B = k θ",
-    "Shunt S = I_g G / (I − I_g)"
+    "NIAB = kθ is linear in I: the radial field holds B ⊥ coil at all angles, making θ ∝ I exactly — the linearity that lets the dial be marked in equal divisions.",
+    "S = I_gG/(I − I_g) comes from equal voltage across the parallel pair: I_gG = (I − I_g)S — one line of parallel-circuit algebra turns a galvanometer into an ammeter."
   ],
   "examples": [
     "A moving-coil galvanometer carries a coil in a radial magnetic field. The torque is N I A B and does not change with angle, because the field is radial. A hairspring supplies a restoring torque k θ.",
@@ -57,8 +57,8 @@
   ],
   "formulas": [
     "Governing equation for \"Moving coil galvanometer, ammeter, and voltmeter\" — state with units, then use in one numerical.",
-    "N I A B = k θ",
-    "Shunt S = I_g G / (I − I_g)"
+    "Galvanometer equation: NIAB = kθ — 100 turns, 1 cm² coil, 0.1 T field and k = 10⁻⁵ N·m/rad give θ per mA; the radial field keeps the product NAB constant across the deflection, which is why the scale is linear.",
+    "Shunt: S = I_gG/(I − I_g) — a 1 mA, 100 Ω movement converted to 1 A full-scale needs S = (0.001 × 100)/(0.999) ≈ 0.1 Ω; the shunt takes 99.9 % of the current."
   ],
   "numericals": [
     "Set up the defining equation for \"Moving coil galvanometer, ammeter, and voltmeter\", substitute simple values, and compute the result with units.",
@@ -66,10 +66,8 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "Torque balances a spring.",
-    "The scale is linear in a radial field.",
-    "A shunt makes an ammeter.",
-    "A series resistor makes a voltmeter."
+    "Torque balances a spring: NIAB = kθ — the deflection θ is proportional to current, which is what makes the scale linear; the radial field keeps B perpendicular to the coil at every angle.",
+    "A shunt makes an ammeter: S = I_gG/(I − I_g) in parallel with the galvanometer — it bypasses most of the current; a 1 mA, 100 Ω galvanometer becomes a 1 A ammeter with S ≈ 0.1 Ω."
   ],
   "summary": "A coil in a radial field deflects in proportion to current because N I A B balances the spring. A parallel shunt turns the movement into an ammeter, and a series resistor turns it into a voltmeter. The coil current at full scale stays the small movement current.",
   "mcqs": [
@@ -125,21 +123,21 @@
   ],
   "examShortTricks": [
     "Shunt: parallel. Voltmeter: series.",
-    "S = I_g G / (I − I_g)."
+    "S = I_gG/(I − I_g): the shunt formula — a 50 μA, 1 kΩ galvanometer to 50 mA needs S = (5 × 10⁻⁵ × 1000)/(0.04995) ≈ 1 Ω; the numbers always come out small for ammeters, large for voltmeters."
   ],
   "specialNotes": [
     "A 1 mA movement is typical in these problems.",
     "Critical damping settles the needle in the shortest time without overshoot."
   ],
   "importantNotes": [
-    "Do not swap shunt and multiplier.",
+    "Do not swap shunt and multiplier: the ammeter's shunt is PARALLEL (low resistance, bypasses current); the voltmeter's multiplier is SERIES (high resistance, drops voltage) — swapping them gives a burned coil or a dead meter.",
     "The coil still carries only I_g at full scale."
   ],
   "importantConcepts": [
-    "Radial field",
-    "Spring balance",
-    "Ammeter shunt",
-    "Voltmeter multiplier"
+    "Radial field — the pole pieces curve the field so B stays perpendicular to the coil at every deflection angle: the linearity guarantee. Example: without the radial field, NIAB cos θ would fall as the coil turns and the scale would bunch — the radial magnet is what makes θ ∝ I exact.",
+    "Spring balance — the control spring's restoring torque kθ balances the magnetic torque NIAB: the deflection reads the current. Example: NIAB = kθ defines the scale; a stiffer spring (larger k) means less deflection per ampere — the sensitivity dial.",
+    "Ammeter shunt — a low resistance S = I_gG/(I − I_g) in parallel bypasses most of the current: the galvanometer becomes an ammeter. Example: 1 mA, 100 Ω movement to 1 A needs S ≈ 0.1 Ω; the shunt takes 99.9 % of the current.",
+    "Voltmeter multiplier — a high resistance R = V/I_g − G in series drops the excess voltage: the galvanometer becomes a voltmeter. Example: the same movement to 10 V needs R = 9,900 Ω in series; the coil sees only its rated 0.1 V."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

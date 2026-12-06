@@ -28,7 +28,8 @@
   "animation3D": "differential-equations",
   "motionGraphics": "differential-equations",
   "examples": [
-    "Example 5: Application in daily life involving Formation of Differential Equations"
+    "Example: y = Ax + B (2 constants): y′ = A, y″ = 0 → the DE is d²y/dx² = 0 (order 2).",
+    "Example: y = Ae^(3x): y′ = 3Ae^(3x) = 3y → dy/dx = 3y (order 1, degree 1)."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Formation of Differential Equations with suitable example.",
@@ -43,22 +44,16 @@
     "Degree is undefined when derivatives appear inside radicals or transcendentally (e.g. sin(y′)) — note the exception."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Formation of Differential Equations",
-    "Statement 2: Theorem related to Formation of Differential Equations",
-    "Statement 3: Condition for Formation of Differential Equations to be valid",
-    "Statement 4: Principle governing Formation of Differential Equations",
-    "Statement 5: Corollary or consequence of Formation of Differential Equations"
+    "A differential equation of a family of curves is obtained by differentiating the general equation once for each arbitrary constant and eliminating those constants.",
+    "The order of a differential equation is the order of its highest derivative and its degree is the power of that derivative after rationalisation."
   ],
   "importantNotes": [
     "Formation recipe: differentiate n times for n constants, eliminate the constants — the order follows automatically.",
     "Order counts the highest derivative; degree is the power of that derivative after clearing radicals."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Formation of Differential Equations formula",
-    "Trick 2: Elimination technique for Formation of Differential Equations MCQs",
-    "Trick 3: Dimensional analysis shortcut for Formation of Differential Equations",
-    "Trick 4: Memory aid for Formation of Differential Equations formulas",
-    "Trick 5: Time-saving approach for Formation of Differential Equations problems"
+    "Count arbitrary constants first — it tells you how many times to differentiate before you start.",
+    "Clear radicals and fractions in derivatives before reading off order and degree — degree questions are usually disguised root questions."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Formation of Differential Equations",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Formation of Differential Equations",
-    "Concept 2: Key theorem or principle in Formation of Differential Equations",
-    "Concept 3: Important application area of Formation of Differential Equations",
-    "Concept 4: Fundamental relationship in Formation of Differential Equations",
-    "Concept 5: Connection between Formation of Differential Equations and other topics"
+    "The order of the DE equals the number of arbitrary constants in the family — a counting rule that also checks your differentiation count.",
+    "Degree is defined only for polynomial-in-derivatives equations; (d²y/dx²)^(1/2) = x must be squared first, changing degree to 1."
   ],
   "importantTasks": [
     "Form DEs for three families: one polynomial, one exponential, one trigonometric.",
@@ -201,5 +193,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Formation: differentiate the family equation as many times as there are arbitrary constants, then eliminate the constants",
+    "n arbitrary constants → nth-order differential equation",
+    "Order = highest derivative present; degree = power of the highest derivative (after clearing radicals/fractions)"
   ]
 }

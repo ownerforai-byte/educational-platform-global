@@ -28,7 +28,8 @@
   "animation3D": "amines-12",
   "motionGraphics": "amines-12",
   "examples": [
-    "Example 5: Application in daily life involving Amines: Preparation and Properties"
+    "Example: aniline is 10⁶ times weaker a base than cyclohexylamine — the nitrogen lone pair delocalises into the benzene ring.",
+    "Example: ethylamine + CHCl₃ + KOH → ethyl isocyanide (nauseating smell) — the carbylamine test detects PRIMARY amines only."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Amines: Preparation and Properties with suitable example.",
@@ -43,22 +44,16 @@
     "C₆H₅N₂⁺Cl⁻ (diazonium) chemistry splits into Sandmeyer (CuX) and substitution (H₂O → phenol, H₃PO₂ → benzene) — map the products."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Amines: Preparation and Properties",
-    "Statement 2: Theorem related to Amines: Preparation and Properties",
-    "Statement 3: Condition for Amines: Preparation and Properties to be valid",
-    "Statement 4: Principle governing Amines: Preparation and Properties",
-    "Statement 5: Corollary or consequence of Amines: Preparation and Properties"
+    "Amines are stronger bases than ammonia because alkyl groups donate electron density to nitrogen, but their relative order in water also depends on solvation of the ammonium ion.",
+    "Primary amines respond to the carbylamine test, forming foul-smelling isocyanides with chloroform and alcoholic potassium hydroxide."
   ],
   "importantNotes": [
     "Aqueous basicity: 2° > 1° > 3° > NH₃ > aniline — solvation of the cation reorders the gas-phase trend.",
     "Gabriel synthesis: pure 1° aliphatic amines only; aryl halides and 2°/3° amines are out of scope."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Amines: Preparation and Properties formula",
-    "Trick 2: Elimination technique for Amines: Preparation and Properties MCQs",
-    "Trick 3: Dimensional analysis shortcut for Amines: Preparation and Properties",
-    "Trick 4: Memory aid for Amines: Preparation and Properties formulas",
-    "Trick 5: Time-saving approach for Amines: Preparation and Properties problems"
+    "Basicity questions: memorise the aqueous ladder top-to-bottom; the two questions ('gas phase?' and 'why aniline weak?') are answered by solvation and resonance respectively.",
+    "Test targeting: carbylamine → 1° only; Hinsberg → separates all three; nitrous acid → 1° gives N₂ gas, 2° gives nitrosamine (yellow oil), 3° no N₂."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Amines: Preparation and Properties",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Amines: Preparation and Properties",
-    "Concept 2: Key theorem or principle in Amines: Preparation and Properties",
-    "Concept 3: Important application area of Amines: Preparation and Properties",
-    "Concept 4: Fundamental relationship in Amines: Preparation and Properties",
-    "Concept 5: Connection between Amines: Preparation and Properties and other topics"
+    "Aqueous basicity anomaly: secondary amines top the ladder because +I donation (stability) and solvation of the cation (availability) balance best at 2°; in the GAS phase 3° > 2° > 1° — the solvent changes the order.",
+    "Separation of 1°/2°/3° mixture: Hinsberg (benzene sulphonyl chloride) fractionates all three by solubility behaviour of the sulphonamides."
   ],
   "importantTasks": [
     "Prepare ethylamine by three routes (Gabriel, alkylation, nitro reduction) with conditions.",
@@ -202,5 +194,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Preparation: RX + NH₃(excess) → RNH₂; R–X + KCN → RCN →(LiAlH₄) RCH₂NH₂ (one carbon UP); RCONH₂ + Br₂/KOH → RNH₂ (one carbon DOWN)",
+    "Basicity (aqueous): (C₂H₅)₂NH > (CH₃)₂NH > C₂H₅NH₂ > CH₃NH₂ > NH₃ > C₆H₅NH₂",
+    "Hinsberg test: 1° amine + C₆H₅SO₂Cl → precipitate SOLUBLE in KOH; 2° → precipitate INSOLUBLE; 3° → no reaction",
+    "Carbylamine (1° only): RNH₂ + CHCl₃ + 3KOH → RNC (foul smell) + 3KCl + 3H₂O"
   ]
 }

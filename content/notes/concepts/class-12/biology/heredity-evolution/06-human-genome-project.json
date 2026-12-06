@@ -19,7 +19,7 @@
     "Solve at least 5 problems on human genome project from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "List five HGP goals."
+    "List five HGP goals: identify all ~20,000–25,000 human genes; sequence the full 3 billion base pairs; store data in public databases; improve sequencing technology; address the ethical, legal and social implications (ELSI)."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -29,7 +29,8 @@
   "animation3D": "heredity-evolution",
   "motionGraphics": "heredity-evolution",
   "examples": [
-    "Example 5: Application in daily life involving Human Genome Project"
+    "Example: Sanger sequencing: ddNTPs terminate chains at specific bases; four-lane gel reads the sequence — automated capillary versions made the HGP feasible.",
+    "Example: bioinformatics payoff: BLAST searching new disease genes against the reference genome finds homologues in hours instead of years."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Human Genome Project with suitable example.",
@@ -43,22 +44,16 @@
     "ELSI (ethical, legal, social implications) was built into HGP — a distinctive feature worth one line."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Human Genome Project",
-    "Statement 2: Theorem related to Human Genome Project",
-    "Statement 3: Condition for Human Genome Project to be valid",
-    "Statement 4: Principle governing Human Genome Project",
-    "Statement 5: Corollary or consequence of Human Genome Project"
+    "The Human Genome Project determined the complete nucleotide sequence of the human genome and identified the location of all its genes.",
+    "Only a small fraction of the human genome encodes proteins; most consists of repetitive and regulatory sequences."
   ],
   "importantNotes": [
     "HGP: complete human sequence, gene catalogue, databases, ELSI.",
     "Genomic medicine and comparative genomics are its legacies."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Human Genome Project formula",
-    "Trick 2: Elimination technique for Human Genome Project MCQs",
-    "Trick 3: Dimensional analysis shortcut for Human Genome Project",
-    "Trick 4: Memory aid for Human Genome Project formulas",
-    "Trick 5: Time-saving approach for Human Genome Project problems"
+    "Memorise the headline numbers: 3 billion bp, ~25,000 genes, 13-year project (1990–2003), 1.4% difference from chimpanzee.",
+    "ELSI questions: insurance/employment discrimination, privacy of genetic data — name one concrete concern for the discussion mark."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Human Genome Project",
@@ -101,11 +96,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Human Genome Project",
-    "Concept 2: Key theorem or principle in Human Genome Project",
-    "Concept 3: Important application area of Human Genome Project",
-    "Concept 4: Fundamental relationship in Human Genome Project",
-    "Concept 5: Connection between Human Genome Project and other topics"
+    "HGP goals beyond sequencing: identify all genes, store data in databases, address ethical-legal-social issues (ELSI) — privacy of genetic information was a funded work package.",
+    "The gene count surprise (~25k, similar to rice) shows organism complexity comes from REGULATION and protein modification, not gene number."
   ],
   "importantTasks": [
     "List five HGP objectives and match each to one application."
@@ -149,5 +141,10 @@
   ],
   "numericals": [
     "Significance-drill: list five HGP outcomes with one application each."
+  ],
+  "formulas": [
+    "HGP scale: 3 × 10⁹ base pairs, ~20,000–25,000 genes (fewer than expected), completed 2003",
+    "Methods: clone-by-clone (BAC contigs) + shotgun sequencing; Sanger chain-termination reads 500–800 bp fragments assembled by overlaps",
+    "Findings: < 2% codes for proteins; repeat sequences (SNUs, microsatellites) > 50%; all humans 99.9% identical"
   ]
 }

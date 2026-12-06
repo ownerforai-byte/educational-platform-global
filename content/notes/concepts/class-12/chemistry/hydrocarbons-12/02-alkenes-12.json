@@ -28,7 +28,8 @@
   "animation3D": "hydrocarbons-12",
   "motionGraphics": "hydrocarbons-12",
   "examples": [
-    "Example 5: Application in daily life involving Alkenes"
+    "Example: ozonolysis of 2-methylbut-2-ene gives acetone + acetaldehyde; reconstructing the alkene from two carbonyl fragments is the standard reverse problem — join the two C=O carbons with a C=C.",
+    "Example: polymerisation: nCH₂=CH₂ →(high P, traces of O₂, 200 °C) −(CH₂–CH₂)ₙ− polyethene."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Alkenes with suitable example.",
@@ -43,22 +44,16 @@
     "Polymerisation of ethene (radical, high P/T) links this unit to polythene — quote nCH₂=CH₂ → polymer."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Alkenes",
-    "Statement 2: Theorem related to Alkenes",
-    "Statement 3: Condition for Alkenes to be valid",
-    "Statement 4: Principle governing Alkenes",
-    "Statement 5: Corollary or consequence of Alkenes"
+    "Electrophilic addition to alkenes proceeds through a carbocation intermediate, and the regioselectivity follows the stability of that intermediate (Markovnikov orientation).",
+    "Ozonolysis cleaves the double bond to carbonyl compounds and is used to locate the position of the double bond in an unknown alkene."
   ],
   "importantNotes": [
     "Markovnikov = through the more stable carbocation; peroxide effect reverses HBr only (radical path).",
     "Ozonolysis fragments reveal where the C=C sat — structure determination, not just a reaction."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Alkenes formula",
-    "Trick 2: Elimination technique for Alkenes MCQs",
-    "Trick 3: Dimensional analysis shortcut for Alkenes",
-    "Trick 4: Memory aid for Alkenes formulas",
-    "Trick 5: Time-saving approach for Alkenes problems"
+    "Reverse ozonolysis: join the two carbonyl carbons into a double bond — 10 seconds per reconstruction problem.",
+    "Stability order of alkenes (tetra > tri > di > mono-substituted) decides Saytzeff products — quote it for dehydration/dehydrohalogenation questions."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Alkenes",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Alkenes",
-    "Concept 2: Key theorem or principle in Alkenes",
-    "Concept 3: Important application area of Alkenes",
-    "Concept 4: Fundamental relationship in Alkenes",
-    "Concept 5: Connection between Alkenes and other topics"
+    "Electrophilic addition mechanism: π bond attacks H⁺ forming the more stable carbocation (Markovnikov regioselectivity); nucleophile then captures — intermediates explain every orientation question.",
+    "E–Z (cis–trans) nomenclature: restricted rotation about π bond gives configurational isomers with different physical properties (cis-but-2-ene b.p. 3.7 °C vs trans 0.9 °C)."
   ],
   "importantTasks": [
     "Draw the energy diagram of HBr addition to propene marking the two possible carbocations.",
@@ -212,5 +204,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "General formula CₙH₂ₙ; degree of unsaturation = one π bond",
+    "Markovnikov: HX adds with H to the carbon bearing more H; peroxide effect (HBr only) reverses it",
+    "Ozonolysis: C=C + O₃ → ozonide →(Zn/H₂O) two carbonyl compounds; KMnO₄ (hot, conc.) cleaves to acids/ketones",
+    "Baeyer's test: cold dilute KMnO₄ → cis-1,2-diol (purple → brown MnO₂)"
   ]
 }

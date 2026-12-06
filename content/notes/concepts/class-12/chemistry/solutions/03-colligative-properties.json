@@ -28,7 +28,8 @@
   "animation3D": "solutions",
   "motionGraphics": "solutions",
   "examples": [
-    "Example 5: Application in daily life involving Colligative Properties"
+    "Example: 1.8 g glucose (M = 180) in 100 g water → m = 0.1 mol/0.1 kg = 1 → ΔTf = 1.86 K → freezes at −1.86 °C.",
+    "Example: 0.1 M solution at 300 K → π = 0.1 × 0.0821 × 300 ≈ 2.46 atm — osmotic pressure of a tenth-molar solution."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Colligative Properties with suitable example.",
@@ -43,22 +44,16 @@
     "Isotonic, hypertonic, hypotonic language: compare π values, not concentrations loosely — define each with one cell-behaviour line."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Colligative Properties",
-    "Statement 2: Theorem related to Colligative Properties",
-    "Statement 3: Condition for Colligative Properties to be valid",
-    "Statement 4: Principle governing Colligative Properties",
-    "Statement 5: Corollary or consequence of Colligative Properties"
+    "Colligative properties (vapour-pressure lowering, boiling-point elevation, freezing-point depression, osmotic pressure) depend only on the number of dissolved solute particles.",
+    "The depression of freezing point is proportional to the molality of the solution through the cryoscopic constant Kf of the solvent."
   ],
   "importantNotes": [
     "Colligative = particle COUNT, not nature; i multiplies every one of the four formulas.",
     "π = CRT needs molarity and kelvin; ΔTb/ΔTf need molality — mixing the scales is the classic error."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Colligative Properties formula",
-    "Trick 2: Elimination technique for Colligative Properties MCQs",
-    "Trick 3: Dimensional analysis shortcut for Colligative Properties",
-    "Trick 4: Memory aid for Colligative Properties formulas",
-    "Trick 5: Time-saving approach for Colligative Properties problems"
+    "For molar-mass problems pick the property with the given data: ΔTf given → use Kf formula; π given → M = wRT/(πV) — matching formula to data avoids half the algebra.",
+    "Osmotic pressure is the best colligative property for polymers because it is measurable at tiny concentrations (π ∝ c even at 10⁻³ M)."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Colligative Properties",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Colligative Properties",
-    "Concept 2: Key theorem or principle in Colligative Properties",
-    "Concept 3: Important application area of Colligative Properties",
-    "Concept 4: Fundamental relationship in Colligative Properties",
-    "Concept 5: Connection between Colligative Properties and other topics"
+    "Colligative = 'tied to number': all four properties depend only on the NUMBER of solute particles, never their identity — which is why they measure molar mass.",
+    "Why salt melts ice: solute lowers the solvent's freezing point (entropy of mixing); the solution stays liquid below 0 °C — the same physics as antifreeze."
   ],
   "importantTasks": [
     "Solve one ΔTf numerical with i = 1 and one with i = 3 (e.g. FeCl₃) and compare results.",
@@ -214,5 +206,12 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Relative lowering of vapour pressure: ΔP/P° = x_solute",
+    "Elevation of boiling point: ΔTb = Kb · m (Kb water = 0.52 K kg mol⁻¹)",
+    "Depression of freezing point: ΔTf = Kf · m (Kf water = 1.86 K kg mol⁻¹)",
+    "Osmotic pressure: π = cRT (c in mol/L, R = 0.0821 L atm K⁻¹ mol⁻¹)",
+    "Molar mass from ΔTf: M = (Kf × w_solute × 1000)/(ΔTf × w_solvent)"
   ]
 }

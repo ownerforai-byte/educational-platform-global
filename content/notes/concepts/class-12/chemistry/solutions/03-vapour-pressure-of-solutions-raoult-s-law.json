@@ -51,16 +51,18 @@
     "solve / apply for \"Vapour pressure of solutions — Raoult's law\" and verify the answer is plausible."
   ],
   "formulas": [
-    "ΔT_b = K_b m",
-    "π = CRT",
-    "Δp/p = x₂ (Raoult)"
+    "ΔT_b = K_b·m follows from Raoult: lower vapour pressure means a hotter bath is needed to reach 1 atm — water's K_b = 0.52 K·kg/mol sets the scale.",
+    "Osmotic pressure π = CRT is Raoult's law written for a semipermeable membrane — same mole-fraction logic, different measurement.",
+    "Relative lowering: Δp/p₁° = x₂ — for 1 mol sugar in 9 mol water, x₂ = 0.1, so vapour pressure drops exactly 10 %."
   ],
   "numericals": [
     "p°(A) = 300 mm, p°(B) = 100 mm; equimolar vapour: p_total = 0.5(300) + 0.5(100) = 200 mm; y_A = 150/200 = 0.75.",
     "Liquids A and B in mole ratio 1:3 with p°A = 450, p°B = 150 mm → p_total = 0.25(450) + 0.75(150) = 225 mm."
   ],
   "keyPoints": [
-    "• Vapour pressure of solutions — Raoult's law"
+    "Raoult's law: p₁ = x₁·p₁° — each component's partial vapour pressure equals its mole fraction times its pure vapour pressure; ideal solutions obey it exactly (benzene + toluene).",
+    "Deviations tell the interaction story: ethanol + acetone shows positive deviation (A–B weaker than A–A, B–B — vapour pressure above Raoult), chloroform + acetone negative (H-bonding between them — below).",
+    "Consequences: a non-volatile solute lowers vapour pressure (the solute molecules 'block' the surface statistically), which cascades into boiling-point elevation and freezing-point depression — one law, three colligative effects."
   ],
   "summary": "Vapour pressure of solutions — Raoult's law (Solutions, Chemistry, class-12-notes) covers Vapour pressure of solutions — Raoult's law. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
   "mcqs": [

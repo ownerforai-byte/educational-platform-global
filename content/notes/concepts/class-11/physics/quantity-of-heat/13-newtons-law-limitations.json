@@ -224,11 +224,8 @@
     "Identical-cooling method for specific heats."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Newton's law of cooling formula",
-    "Trick 2: Elimination technique for Newton's law of cooling MCQs",
-    "Trick 3: Dimensional analysis shortcut for Newton's law of cooling",
-    "Trick 4: Memory aid for Newton's law of cooling formulas",
-    "Trick 5: Time-saving approach for Newton's law of cooling problems"
+    "Limitations to quote: (1) excess must be small, (2) surrounding temperature must stay constant, (3) convection must be the dominant mode — three conditions, three marks.",
+    "For large excess (red-hot bodies) use Stefan's law: rate ∝ (T⁴ − T_s⁴) — knowing WHEN each law applies is the tested skill."
   ],
   "examNotes": [
     "State the law's validity conditions (small ΔT, still air or forced convection) — often asked.",
@@ -271,11 +268,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Newton's law of cooling",
-    "Concept 2: Key theorem or principle in Newton's law of cooling",
-    "Concept 3: Important application area of Newton's law of cooling",
-    "Concept 4: Fundamental relationship in Newton's law of cooling",
-    "Concept 5: Connection between Newton's law of cooling and other topics"
+    "Newton's law is an approximation regime, not a fundamental law — it fails exactly where the fourth-power behaviour of radiation dominates.",
+    "Experimental cooling curves bend away from exponential at large excess — the deviation is itself evidence for the T⁴ law."
   ],
   "importantTasks": [
     "Sketch the exponential cooling curve and mark the excess temperature."
@@ -296,11 +290,8 @@
     }
   ],
   "importantStatements": [
-    "Statement 1: Definition of Newton's law of cooling",
-    "Statement 2: Theorem related to Newton's law of cooling",
-    "Statement 3: Condition for Newton's law of cooling to be valid",
-    "Statement 4: Principle governing Newton's law of cooling",
-    "Statement 5: Corollary or consequence of Newton's law of cooling"
+    "Newton's law of cooling holds only for small excess temperatures, where radiation's fourth-power dependence linearises into proportionality to the temperature difference.",
+    "For large temperature differences the cooling rate follows Stefan's law, proportional to (T⁴ − T_s⁴), and Newton's linear law fails visibly on the cooling curve."
   ],
   "visualType": "newtons-law-cooling-experiment",
   "source": "generated",

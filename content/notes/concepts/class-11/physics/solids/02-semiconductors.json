@@ -28,7 +28,7 @@
   ],
   "formulas": [
     "Intrinsic carrier concentration: $n_i = \\sqrt{N_c N_v} \\exp\\left(-\\frac{E_g}{2kT}\\right)$",
-    "Mass action law: $np = n_i^2$",
+    "Mass action law: np = n_i² — doping n-type raises n and FORCES p down proportionally; a phosphorus-doped Si with n = 10²² /m³ has p = (1.5 × 10¹⁶)²/10²² ≈ 2 × 10¹⁰ /m³ — a million-fold majority/minority imbalance.",
     "Conductivity: $\\sigma = e(n\\mu_e + p\\mu_h)$",
     "n-type (complete ionization): $n_n \\approx N_d$, $p_n = n_i^2 / N_d$",
     "p-type (complete ionization): $p_p \\approx N_a$, $n_p = n_i^2 / N_a$",
@@ -56,10 +56,10 @@
     "NEB frequently asks distinction between intrinsic/extrinsic, n-type/p-type, and explanation of mass action law."
   ],
   "examShortTricks": [
-    "Intrinsic: pure, n=p, mid-gap E_F.",
+    "Intrinsic: pure crystal, n = p = n_i, Fermi level mid-gap. Extrinsic: doped, majority carriers set by the dopant — quote np = n_i² as the law connecting them and the whole doping chapter is one equation.",
     "n-type: donor (group V), electrons major, E_F↑.",
     "p-type: acceptor (group III), holes major, E_F↓.",
-    "np = n_i² always at equilibrium.",
+    "np = n_i² always at equilibrium: multiply the majority and minority concentrations in ANY doped sample and you recover the intrinsic square — the identity that makes diode physics predictable.",
     "More doping → higher σ but lower μ at very high levels."
   ],
   "examNotes": [

@@ -49,8 +49,8 @@
     "❌ Osmotic pressure is a colligative property. ✅ Yes — π = CRT depends on solute particle concentration."
   ],
   "examples": [
-    "Group 1: alkali metals (Li, Na, K)",
-    "Group 17: halogens (F, Cl, Br)"
+    "Periodic law in action: Group 1 (Li, Na, K) all lose one electron to form +1 ions with low IE, while Group 17 (F, Cl, Br) all gain one — same outer configuration, same chemistry, which IS the periodic law.",
+    "A property that runs across a period: Na (metal, basic oxide), Al (amphoteric oxide), Cl (non-metal, acidic oxide) — metallic character fades left to right as nuclear charge pulls electrons in."
   ],
   "formulas": [
     "$F = m \\cdot a$ (relevant formula for 01 modern periodic law)"
@@ -290,5 +290,13 @@
   },
   "numericals": [
     "Problem: Classify ten elements into s, p, d, f blocks."
+  ],
+  "importantConcepts": [
+    "Moseley's correction (1913): X-ray frequencies gave √ν ∝ (Z − b), proving the atomic NUMBER (protons), not mass, is the true periodicity variable — this resolved the Te/I and Ar/K mass-order anomalies.",
+    "Block map: s-block (groups 1–2, ns¹⁻²), p-block (13–18, ns²np¹⁻⁶), d-block (3–12, filling (n−1)d), f-block (lanthanides/actinides, filling (n−2)f) — position predicts configuration and vice versa."
+  ],
+  "examShortTricks": [
+    "For 'predict the block/group of element X (Z = ...)', write the configuration, look at the last electron's subshell — s→group = ns electrons; p→group 10 + np electrons; d→(n−1)d + ns electrons.",
+    "Anomalous pairs (Te–I, Ar–K) are the standard evidence question for atomic-number ordering — quote both pairs."
   ]
 }

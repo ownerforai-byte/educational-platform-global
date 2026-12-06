@@ -25,10 +25,10 @@
     "Lens/Mirror Power: Power P = 1/f (meters) in diopters. Converging (convex lens, concave mirror): P > 0. Diverging (concave lens, convex mirror): P < 0. Powers add for thin lenses in contact: P_total = Σ P_i."
   ],
   "formulas": [
-    "Mirror formula: 1/f = 1/v + 1/u",
-    "Lens formula: 1/f = 1/v - 1/u",
-    "Magnification: m = -v/u = h_i/h_o",
-    "Focal length and radius: f = R/2",
+    "Mirror formula: 1/f = 1/v + 1/u — an object 30 cm from a concave mirror of f = 10 cm images at v = 15 cm (real, inverted, magnified ½×... check: 1/10 = 1/v + 1/30 → v = 15 cm).",
+    "Lens formula: 1/f = 1/v − 1/u — an object 30 cm from a convex lens of f = 10 cm images at v = 15 cm on the far side; the sign convention makes the difference from the mirror's plus.",
+    "Magnification: m = −v/u = hᵢ/h₀ — the mirror's minus says inverted for real images; v/u = 15/30 gives |m| = ½, a half-size image.",
+    "Focal length and radius: f = R/2 — a mirror with 40 cm radius of curvature focuses at 20 cm; the paraxial approximation makes the sphere's geometry this simple.",
     "Power of lens: P = 1/f (f in meters), unit: diopter",
     "Lenses in contact: P = P₁ + P₂ + ..."
   ],

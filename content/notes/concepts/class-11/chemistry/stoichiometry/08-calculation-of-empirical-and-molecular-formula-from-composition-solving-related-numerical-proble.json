@@ -70,8 +70,8 @@
   ],
   "formulas": [
     "%E = (mass of E per mole ÷ M_r) × 100",
-    "M_r = Σ A_r",
-    "M_r = 2 × vapour density (H₂ = 2)",
+    "Molecular mass = sum of atomic masses: C₆H₁₂O₆ = 6(12) + 12(1) + 6(16) = 180 u — the number that turns the empirical formula into the molecular one.",
+    "Molecular mass from vapour density: M = 2 × VD — a measured VD of 90 gives M = 180, which combined with the empirical formula CH₂O (30) yields n = 6 → C₆H₁₂O₆.",
     "n = M_r / E_r (empirical → molecular)",
     "%C = mass CO₂ × 12/44 × 100 / mass sample",
     "%H = mass H₂O × 2/18 × 100 / mass sample",
@@ -263,7 +263,7 @@
   ],
   "importantNotes": [
     "Empirical = simplest whole-number ratio.",
-    "Molecular = n × empirical."
+    "Molecular = n × empirical, where n = M ÷ empirical mass — empirical CH₂O (30) with M = 180 gives n = 6 (glucose); the SAME empirical formula with M = 30 would be formaldehyde, which is why the molecular step is never optional."
   ],
   "importantTasks": [
     "Solve three empirical→molecular formula problems end to end."

@@ -19,7 +19,7 @@
     "❌ 'The magnification formula is m = v/u.' ✅ For lenses, m = v/u; but for mirrors, m = -v/u. Sign conventions are crucial!",
     "Object distance for a real object is negative in the Cartesian convention.",
     "A concave mirror's f is negative there.",
-    "A positive lens is converging.",
+    "A positive lens is converging: P > 0 ⇔ f > 0 ⇔ convex (thicker middle) — parallel rays meet at a real focus; negative power means concave and virtual focus, and the signs must stay consistent through every calculation.",
     "Magnification's sign is inversion, and its size uses the modulus."
   ],
   "practice": [
@@ -36,7 +36,8 @@
   "animation3D": "ray-optics-12",
   "motionGraphics": "ray-optics-12",
   "examples": [
-    "Example 5: Application in daily life involving Mirrors and Lenses"
+    "Example: object 30 cm from a +10 D (f = 10 cm) lens: 1/v = 1/10 − 1/30... v = 15 cm, m = 1.5 (enlarged, real, inverted).",
+    "Example: concave mirror f = 20 cm, object at 30 cm: 1/v = 1/20 − 1/30... wait sign: 1/f = 1/v + 1/u with u = −30 → v = −60 cm → real image at 60 cm, m = −2."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Mirrors and Lenses with suitable example.",
@@ -56,14 +57,11 @@
   ],
   "importantNotes": [
     "Mirror/lens formulae with conventions.",
-    "Lens-maker's equation and power."
+    "Lens-maker's equation and power: 1/f = (μ − 1)(1/R₁ − 1/R₂) gives f, then P = 1/f in dioptres — μ = 1.5, equal 20 cm radii give f = 20 cm and P = +5 D; design, then rate."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Mirrors and Lenses formula",
-    "Trick 2: Elimination technique for Mirrors and Lenses MCQs",
-    "Trick 3: Dimensional analysis shortcut for Mirrors and Lenses",
-    "Trick 4: Memory aid for Mirrors and Lenses formulas",
-    "Trick 5: Time-saving approach for Mirrors and Lenses problems"
+    "u is almost always negative (object in front) — substituting u = −30 with signs straight prevents the classic sign chaos.",
+    "Magnification sign tells the image nature: negative = inverted/real (mirrors), positive = erect/virtual — one sign, full classification."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Mirrors and Lenses",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Mirrors and Lenses",
-    "Concept 2: Key theorem or principle in Mirrors and Lenses",
-    "Concept 3: Important application area of Mirrors and Lenses",
-    "Concept 4: Fundamental relationship in Mirrors and Lenses",
-    "Concept 5: Connection between Mirrors and Lenses and other topics"
+    "The mirror/lens equation pair differ by ONE sign because of reflection vs transmission — learn both with their magnification signs and half the ray-optics paper is done.",
+    "Real images can be caught on screen (light actually converges); virtual cannot (rays only appear to diverge) — plane mirrors always give virtual, erect, same-size images."
   ],
   "importantTasks": [
     "Solve two imaging problems with the correct conventions."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: An object 25 cm from a converging lens of f = 10 cm — find the image position, nature and magnification.",
     "Problem: A concave mirror forms a real image twice the object size — find the object distance (f = 20 cm)."
+  ],
+  "formulas": [
+    "Mirror: 1/f = 1/v + 1/u; lens: 1/f = 1/v − 1/u; magnification m = −v/u (mirror), m = v/u (lens)",
+    "Power P = 1/f(m); lens-maker: 1/f = (n−1)(1/R₁ − 1/R₂); two lenses in contact: P = P₁ + P₂",
+    "Sign convention: distances measured from pole, along incident light positive"
   ]
 }

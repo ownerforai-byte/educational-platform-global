@@ -395,7 +395,7 @@
   "examples": [
     "Two masses: 2 kg at 0 and 8 kg at 3 → COM at 2.4 m (closer to the 8 kg).",
     "Three masses: 1@(0,0), 2@(2,0), 3@(0,4) → COM at (0.67, 2).",
-    "Uniform rod: COM at length/2.",
+    "Uniform rod: COM at length/2 — a 2 m rod's balance point is exactly 1 m from either end; adding a 1 kg blob to one end shifts the COM toward that end in proportion to the added mass fraction.",
     "Uniform ring: COM at its centre (empty space).",
     "L-shaped rod: COM lies outside the bend, inside the right angle area."
   ],
@@ -416,7 +416,7 @@
     "Centre of mass (discrete): R_cm = Σmᵢrᵢ / Σmᵢ",
     "Centre of mass (continuous): R_cm = ∫r dm / ∫ dm",
     "Two masses: x_cm = (m₁x₁ + m₂x₂)/(m₁ + m₂)",
-    "Velocity of COM: V_cm = Σmᵢvᵢ / M",
+    "Velocity of centre of mass: V_cm = Σmᵢvᵢ/M — two 2 kg carts at +3 and −1 m/s give V_cm = (6 − 2)/4 = 1 m/s, unchanged by any collision between them.",
     "Acceleration of COM: a_cm = Σmᵢaᵢ / M = F_ext / M"
   ],
   "keyPoints": [
@@ -464,19 +464,12 @@
     "Know that the COM follows a parabola even for a spinning projectile."
   ],
   "importantConcepts": [
-    "$COM = \\frac{\\Sigma m_i r_i}{\\Sigma m_i}$; $CG = \\text{point where total weight acts}$.",
-    "COM and CG coincide in uniform g.",
-    "Uniform symmetric bodies have COM at the geometric centre.",
-    "The COM can lie outside the material of the body.",
-    "External forces alone determine COM motion.",
-    "COM = Σmᵢrᵢ/Σmᵢ; CG = point where total weight acts."
+    "Centre of mass — the mass-weighted average position: X_cm = Σmᵢxᵢ/M; for a uniform rod it sits at the midpoint. Example: a 2 kg mass at 0 and 6 kg at 3 m balance at X_cm = (0×2 + 3×6)/8 = 2.25 m — two-thirds of the way to the heavy end.",
+    "Centre of gravity — the point where the net gravitational torque vanishes; in a UNIFORM field it coincides with the centre of mass. Example: a tall building's CG and CM coincide for building-scale heights; for a satellite kilometres long, the two separate because g varies along it.",
+    "Velocity of centre of mass — V_cm = Σmᵢvᵢ/M, which conservation of momentum keeps constant for isolated systems. Example: an exploding shell's fragments fly every which way, but their mass-weighted average velocity stays exactly the shell's pre-explosion velocity — the COM continues on the original trajectory."
   ],
   "importantTasks": [
-    "Compute the COM for two and three point-mass systems.",
-    "Compute the COM of composite uniform bodies (L-shape, rod + mass).",
-    "Describe the experimental method to find the CG of a lamina.",
-    "Explain the COM = CG condition.",
-    "Show that internal forces cannot change the velocity of the COM."
+    "Explain the COM = CG condition: a uniform gravitational field gives every mass element the same g, so the weighted average of positions (COM) is also the point where gravity's torque vanishes (CG); near a planet, g variation splits them apart."
   ],
   "summary": "The centre of mass is the mass-weighted average position of a body or system: $R_{cm} = \\frac{\\Sigma m_i r_i}{M}$; the centre of gravity is the point where total weight acts. They coincide in a uniform gravitational field. The COM may lie outside the material and its motion is controlled only by external forces — the key to rigid-body and stability analysis. The centre of mass is the mass-weighted average position of a body or system: R_cm = Σmᵢrᵢ/M; the centre of gravity is the point where total weight acts. They coincide in a uniform gravitational field. The COM may lie outside the material and its motion is controlled only by external forces — the key to rigid-body and stability analysis.",
   "mcs": [

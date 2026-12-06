@@ -328,9 +328,7 @@
     "- f_max = μN; f_k = μ_k N\n- Angle of repose: μ = tan θ_r\n- Incline: N = mg cos θ; a = g(sin θ − μ cos θ)\n- Pull up at constant speed: F = mg(sin θ + μ cos θ)"
   ],
   "keyPoints": [
-    "Laws: opposes relative motion; f ∝ N; independent of contact area; kinetic friction independent of speed; μ_k < μ_s.",
-    "Angle of repose: μ = tan θ_r.",
-    "Incline: N = mg cos θ; sliding a = g(sin θ − μ cos θ); pull up at constant speed F = mg(sin θ + μ cos θ)."
+    "Angle of repose: the incline angle at which a block just slides, μ = tan θ_r — for μ = 0.5 the critical angle is 26.6°; tip a book slowly and the slide angle reads μ directly."
   ],
   "specialNotes": [
     "Static friction is NOT always μ_sN — it is a variable force that matches the applied force up to that maximum.",
@@ -347,7 +345,7 @@
     "Verified PYQs: starting force (2023, 3m); incline friction (2021, 3m); angle of repose (2024, 3m)."
   ],
   "examShortTricks": [
-    "\"Just slides → μ = tan θ.\""
+    "Just slides → μ = tan θ: at the sliding angle, mg sin θ = μmg cos θ, so the masses cancel — μ = tan θ independent of the block's weight; a heavier block slides at the SAME angle."
   ],
   "examNotes": [
     "Most-tested: the three incline/starting numericals (2021, 2023, 2024). Learn the laws + verifications for theory marks."

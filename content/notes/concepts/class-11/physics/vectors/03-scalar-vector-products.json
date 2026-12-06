@@ -61,9 +61,9 @@
     "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$",
     "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$",
     "Equal vectors: $R = 2P\\cos(\\theta/2)$; $R = P$ when $\\theta = 120°$",
-    "Bounds: $|P - Q| \\le R \\le P + Q$",
+    "Resultant bounds: |P − Q| ≤ R ≤ P + Q — 5 N and 3 N give 2 to 8 N; the bounds come straight from cos θ = ±1.",
     "Lami's theorem (equilibrium of 3 concurrent forces): $\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} = \\frac{F_3}{\\sin\\gamma}$",
-    "Equilibrant: $\\vec{E} = -\\vec{R}$"
+    "Equilibrant: E = −R — if two forces give 5 N at 53°, a third force of 5 N at 233° holds equilibrium; the equilibrant is the missing force."
   ],
   "keyPoints": [
     "Triangle, parallelogram and polygon laws are three views of the same addition rule — use whichever suits the number of vectors.",

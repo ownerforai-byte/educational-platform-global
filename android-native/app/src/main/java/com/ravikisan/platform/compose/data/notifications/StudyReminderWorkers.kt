@@ -48,12 +48,34 @@ class NotificationPrefs(context: Context) {
         get() = prefs.getInt(KEY_INDEX, 0)
         set(v) = prefs.edit().putInt(KEY_INDEX, v).apply()
 
+    /** Hour of the daily reminder (24 h clock, local time), outside quiet hours. */
+    var dailyReminderHour: Int
+        get() = effectiveHour(prefs.getInt(KEY_HOUR, DEFAULT_HOUR))
+        set(v) = prefs.edit().putInt(KEY_HOUR, effectiveHour(v)).apply()
+
     companion object {
         private const val PREFS = "rn_notification_prefs"
         private const val KEY_DAILY = "daily_reminder"
         private const val KEY_AWARENESS = "study_awareness"
         private const val KEY_STREAK = "streak_alerts"
         private const val KEY_INDEX = "awareness_index"
+        private const val KEY_HOUR = "daily_hour"
+
+        /** Default when the user has not picked a time. */
+        const val DEFAULT_HOUR = 9
+
+        /** Owner-set quiet hours: 23:00 – 03:30 Nepal. */
+        const val QUIET_START_HOUR = 23
+        const val QUIET_END_HOUR = 3
+        const val QUIET_END_MINUTE = 30
+
+        /**
+         * Clamps an hour inside the quiet window to the first waking hour
+         * (03:30): hours 23, 0, 1, 2, 3 map to 3. The reminder is hourly-
+         * granular, so the exact 03:30 minute is applied at scheduling.
+         */
+        fun effectiveHour(hour: Int): Int =
+            if (hour >= QUIET_START_HOUR || hour <= QUIET_END_HOUR) 3 else hour
     }
 }
 
@@ -180,11 +202,16 @@ object StudyReminderScheduler {
     }
 
     private fun scheduleDaily(context: Context) {
-        // First run at the next 19:00 local, then every 24 h.
+        // First run at the next chosen hour (Settings picker), then every 24 h.
+        // Quiet hours 23:00–03:30: a chosen hour inside it runs at 03:30 instead.
+        val prefs = NotificationPrefs(context)
+        val hour = prefs.dailyReminderHour
+        val minute =
+            if (hour == NotificationPrefs.QUIET_END_HOUR) NotificationPrefs.QUIET_END_MINUTE else 0
         val now = Calendar.getInstance()
         val next = (now.clone() as Calendar).apply {
-            set(Calendar.HOUR_OF_DAY, 19)
-            set(Calendar.MINUTE, 0)
+            set(Calendar.HOUR_OF_DAY, hour)
+            set(Calendar.MINUTE, minute)
             set(Calendar.SECOND, 0)
             if (before(now)) add(Calendar.DAY_OF_YEAR, 1)
         }

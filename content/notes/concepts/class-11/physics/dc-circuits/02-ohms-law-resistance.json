@@ -55,10 +55,10 @@
     "Derivation result for Ohm's Law and Resistance"
   ],
   "keyPoints": [
-    "V = I R at constant temperature",
-    "R = ρ L / A",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "V = IR at constant temperature: the proportionality that defines the ohm — 1 V across 1 Ω drives 1 A; filament lamps violate it because R grows with temperature.",
+    "R = ρL/A: resistance from geometry and material — copper's ρ = 1.7 × 10⁻⁸ Ω·m; double the length or halve the area and R doubles either way.",
+    "Convert units before substituting: mm² to m² (×10⁻⁶) in R = ρL/A — a 1 mm² copper wire per metre is 0.017 Ω, the number house-wiring maths starts from.",
+    "Quote the unit with the result: 'R = 0.017 Ω per metre' — ohms for resistance, Ω·m for resistivity; the two units are the classic confusion pair."
   ],
   "summary": "Ohm's Law and Resistance is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
@@ -70,15 +70,12 @@
     "A wire has ρ = 1.5 × 10^−6 Ω m, length 2.0 m and area 1.0 × 10^−6 m^2. Find R, then the current at 12 V if the temperature is constant. R = ρ L / A = 1.5 × 10^−6 × 2.0 / 1.0 × 10^−6. R = 3.0 Ω."
   ],
   "importantNotes": [
-    "I = neAv_d; V = IR.",
+    "Micro meets macro: I = neAv_d says current is drifting electrons; V = IR says the same current responds to voltage — the bridge between them is resistivity, the material's property that geometry turns into resistance.",
     "ρ = RA/l; stretching changes R via l and A."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Ohm's Law and Resistance formula",
-    "Trick 2: Elimination technique for Ohm's Law and Resistance MCQs",
-    "Trick 3: Dimensional analysis shortcut for Ohm's Law and Resistance",
-    "Trick 4: Memory aid for Ohm's Law and Resistance formulas",
-    "Trick 5: Time-saving approach for Ohm's Law and Resistance problems"
+    "Wire-drawing questions: stretching to n× length reduces area n× → R increases n² — quote the square law.",
+    "Series bulb question: identical bulbs in series each get V/n — dimmer; one bulb shorted brightens the rest — qualitative circuits are ratio arguments."
   ],
   "examNotes": [
     "Drift speed is surprisingly small (~mm/s) though lights turn on instantly — explain the field-propagation distinction.",
@@ -121,11 +118,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Ohm's Law and Resistance",
-    "Concept 2: Key theorem or principle in Ohm's Law and Resistance",
-    "Concept 3: Important application area of Ohm's Law and Resistance",
-    "Concept 4: Fundamental relationship in Ohm's Law and Resistance",
-    "Concept 5: Connection between Ohm's Law and Resistance and other topics"
+    "Resistance geometry vs material: R = ρl/A — doubling length doubles R, doubling diameter quarters it (area ∝ d²) — the geometry factors are the numerical workhorses.",
+    "Ohmic conductors show linear V–I at constant temperature; filaments and diodes do not — temperature coefficient α distinguishes conductors (+) from semiconductors (−)."
   ],
   "importantTasks": [
     "Compute one drift velocity and one stretched-wire resistance."

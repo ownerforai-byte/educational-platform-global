@@ -15,6 +15,7 @@ import com.ravikisan.platform.compose.data.auth.AndroidFirebaseAuthBridge
 import com.ravikisan.platform.compose.data.api.AuthRepository
 import com.ravikisan.platform.compose.data.api.ClusterEApi
 import com.ravikisan.platform.compose.data.api.CorpusApi
+import com.ravikisan.platform.compose.data.api.OwnerApi
 import com.ravikisan.platform.compose.data.api.RnApi
 import com.ravikisan.platform.compose.data.db.AppDatabase
 import com.ravikisan.platform.compose.data.db.FieldCipher
@@ -119,6 +120,10 @@ object AppModule {
     @Provides
     @Singleton
     fun provideClusterEApi(retrofit: Retrofit): ClusterEApi = retrofit.create(ClusterEApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideOwnerApi(retrofit: Retrofit): OwnerApi = retrofit.create(OwnerApi::class.java)
 
     @Provides
     @Singleton

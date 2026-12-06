@@ -78,8 +78,8 @@
   "animation3D": "chemistry",
   "motionGraphics": "chemistry",
   "examples": [
-    "Nitration: C₆H₆ + HNO₃ → C₆H₅NO₂",
-    "Toluene → TNT"
+    "Nitration of benzene: C₆H₆ + conc. HNO₃ —conc. H₂SO₄, 50 °C→ C₆H₅NO₂ + H₂O — the –NO₂ group enters by electrophilic substitution, never addition, because substitution preserves the aromatic ring's stability.",
+    "Toluene → TNT: exhaustive nitration of toluene gives 2,4,6-trinitrotoluene; the methyl group donates electron density, so each nitration proceeds faster than on benzene."
   ],
   "practiceQuestions": [
     "Write the EAS mechanism's first step for nitration.",
@@ -121,20 +121,20 @@
     "$F = m \\cdot a$ (relevant formula for 02 benzene)"
   ],
   "keyPoints": [
-    "Core point for 02 benzene."
+    "Benzene's six C–C bonds are all identical at 139 pm — halfway between a single (154 pm) and a double (134 pm) bond — proof that the π electrons are delocalised over the ring, not held in three localised double bonds."
   ],
   "summary": "Biomolecules and cell biology: Living organisms built from four macromolecule classes; cell theory unifies all life; membrane structure enables compartmentalization.\n\nCell division: Mitosis maintains chromosome number for growth/repair; meiosis halves it for gamete formation; crossing over creates genetic diversity.\n\nEcology: Ecosystems integrate biotic and abiotic components; energy flows unidirectionally with 10% transfer efficiency; nutrients cycle through biogeochemical pathways.\n\nEvolutionary biology: Darwin's natural selection explains adaptation; fossil, morphological, and molecular evidence support common ancestry; human evolution from hominid ancestors.\n\nFloral diversity: Plant evolution from simple algae to complex angiosperms; five-kingdom classification; double fertilization unique to flowering plants.\n\nFaunal diversity: Animal kingdom spans from unicellular protists to complex chordates; segmentation and body cavities key evolutionary innovations; earthworm and frog as model organisms.\n\nBiota and environment: Aquatic, terrestrial, and aerial adaptations reflect evolutionary pressures; pollution from human activities threatens ecosystem stability.\n\nConservation biology: Biodiversity exists at genetic, species, and ecosystem levels; Nepal's protected areas and community forestry demonstrate effective conservation strategies.\n\nIntroduction to biology: Biology studies life from molecules to ecosystems; scientific method drives discovery; interdisciplinary connections with physics, chemistry, and earth science.\n\nIntroductory microbiology: Bacteria (prokaryotes) and viruses (acellular) are foundational to life sciences; Gram stain differentiates bacteria; biotechnology applications transform medicine and industry.\n\nVegetation: Nepal's altitude-dependent vegetation zones reflect climate gradients; in-situ (protected areas) and ex-situ (seed banks) conservation preserve plant diversity.",
   "specialNotes": [
     "Benzene + Cl₂ under UV (addition) gives benzene hexachloride — the exception worth quoting."
   ],
   "importantStatements": [
-    "Key statement for 02 benzene."
+    "Benzene's extraordinary stability comes from aromaticity: six sp² carbons hold six π electrons in three delocalised molecular orbitals — 4n+2 (n=1) by Hückel's rule — so the ring survives reactions that would destroy an ordinary triene."
   ],
   "importantNotes": [
     "Important note regarding 02 benzene."
   ],
   "examShortTricks": [
-    "Recall the formula for Benzene."
+    "Benzene is C₆H₆ — one ring, six carbons, degree of unsaturation 4 (one ring + three 'double-bond equivalents'); its chemistry is substitution, not addition, and every NEB question about its reactions hinges on that."
   ],
   "examNotes": [
     "Nitration answer frame: HNO₃ + 2H₂SO₄ → NO₂⁺ + H₃O⁺ + 2HSO₄⁻; electrophile NO₂⁺ attacks → nitrobenzene at 50–60 °C.",
@@ -165,7 +165,7 @@
     }
   ],
   "importantTasks": [
-    "Task for studying 02 benzene."
+    "Explain the Kekulé-vs-resonance evidence — benzene's three C=C would decolourise bromine water and permanganate, but it does not; all six C–C bonds measure 139 pm (between single 154 and double 134 pm) — draw the hexagon with the delocalised π ring and state the heat of hydrogenation shortfall (−152 kJ expected vs −208 kJ observed for cyclohexatriene, so resonance stabilises benzene by ~150 kJ)."
   ],
   "duplicateType": 2,
   "tabGroup": "02-benzene",
@@ -243,5 +243,10 @@
   "visualType": "benzene-aromatic",
   "numericals": [
     "Problem: Write the product of benzene with fuming H₂SO₄ and name the reaction type."
+  ],
+  "importantConcepts": [
+    "Electrophilic substitution mechanism: the electrophile (e.g. NO₂⁺ from HNO₃/H₂SO₄) attacks the π cloud forming a resonance-stabilised arenium ion, then H⁺ is lost to restore aromaticity — the rate-determining step is the attack, not the deprotonation.",
+    "Benzene's unusual physical constants: b.p. 80 °C, density 0.88 g/mL (floats on water), immiscible with water because it is non-polar — but it is a good solvent for iodine, sulphur and waxes.",
+    "Benzene hexachloride (C₆H₆Cl₆, gammaxene) forms only under UV light — the one addition reaction benzene does undergo, because UV energy overcomes the aromatic stability."
   ]
 }

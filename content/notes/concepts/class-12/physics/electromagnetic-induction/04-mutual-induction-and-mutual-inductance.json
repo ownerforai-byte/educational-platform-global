@@ -28,7 +28,7 @@
     "Mutual inductance needs two circuits.",
     "A steady primary current gives no secondary emf.",
     "M is not always equal to √(L1 L2). That is the maximum, when all flux links.",
-    "The two directions share one M."
+    "The two directions share one M: exciting coil 1 induces in coil 2 with the SAME M that exciting coil 2 induces in coil 1 — 'M₁₂' and 'M₂₁' are labels for one number, not two properties."
   ],
   "bounds": [
     "Covers only: mutual induction, mutual inductance (within Electromagnetic Induction).",
@@ -42,8 +42,8 @@
   ],
   "universalFacts": [
     "answer pattern for \"Mutual induction and mutual inductance\": define → method → result. Structure earns the marks on 6–10 mark questions.",
-    "Emf in the secondary = −M dI_p/dt",
-    "M = M_21 = M_12"
+    "ε_s = −M dI_p/dt is mutual induction's Faraday law: the same dΦ/dt logic, with Φ₂₁ = MI₁ doing the linking — the transformer equation in its differential dress.",
+    "M = M₂₁ = M₁₂ follows from energy conservation: if the two differed, driving A→B then B→A around a loop would create or destroy energy — reciprocity is conservation wearing geometry."
   ],
   "examples": [
     "Mutual induction is the emf in one circuit caused by a changing current in a nearby circuit. The changing current changes the flux that links the second coil.",
@@ -57,8 +57,8 @@
   ],
   "formulas": [
     "Governing equation for \"Mutual induction and mutual inductance\" — state with units, then use in one numerical.",
-    "Emf in the secondary = −M dI_p/dt",
-    "M = M_21 = M_12"
+    "Secondary emf: ε_s = −M dI_p/dt — M = 0.5 H with the primary current falling at 4 A/s gives ε_s = 2 V; the minus sign says the induced current opposes the change, as Lenz demands.",
+    "Reciprocity: M₁₂ = M₂₁ = M — drive the primary and read the secondary, or drive the secondary and read the primary: same M either way; the symmetry saves half the measurements."
   ],
   "numericals": [
     "Set up the defining equation for \"Mutual induction and mutual inductance\", substitute simple values, and compute the result with units.",
@@ -66,10 +66,9 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "One coil's changing current induces emf in a second coil.",
-    "M is mutual inductance.",
-    "It is symmetric.",
-    "A transformer uses it."
+    "M is mutual inductance: flux linkage in coil 2 per unit current in coil 1, M = N₂Φ₂₁/I₁ — 1 henry of mutual inductance gives 1 V in the secondary per A/s in the primary.",
+    "It is symmetric: M₁₂ = M₂₁ — the same M whether coil 1 drives coil 2 or the reverse; the reciprocity is a theorem, not an accident.",
+    "A transformer uses it: the primary's changing current induces the secondary's emf ε_s = −M dI_p/dt — mutual induction industrialised."
   ],
   "summary": "A changing current in one coil induces an emf −M dI/dt in the other. M is the same in both directions and is large when the coils share flux. A steady primary current induces nothing, which is why a transformer needs alternating current.",
   "mcqs": [
@@ -125,21 +124,21 @@
   ],
   "examShortTricks": [
     "No change in primary current, no secondary emf.",
-    "Shared core, large M."
+    "Shared core, large M: an iron core channels flux between the coils, raising M from ~μH (air, loose) to ~H (iron, tight) — geometry and core decide M, the transformer's whole design problem."
   ],
   "specialNotes": [
     "k = M / √(L1 L2) is the coupling coefficient, at most 1.",
-    "Right-angled coils couple weakly."
+    "Right-angled coils couple weakly: M depends on flux overlap — perpendicular coils share almost no flux, M ≈ 0; coupling k = M/√(L₁L₂) runs from 0 (orthogonal) to 1 (perfect core)."
   ],
   "importantNotes": [
-    "Name which current is changing.",
-    "Use the same M both ways."
+    "Name which current is changing: ε_s = −M dI_p/dt keys on the PRIMARY's rate — the secondary's own current changes too, but it does not induce in itself here; label which coil drives and which responds.",
+    "Use the same M both ways: the reciprocity M₁₂ = M₂₁ means one measurement serves both directions — the transformer's design M is a single geometric property of the pair."
   ],
   "importantConcepts": [
-    "Mutual inductance",
-    "Flux linkage",
-    "Coupling",
-    "Transformer link"
+    "Mutual inductance — coil 2's flux linkage per unit current in coil 1: M = N₂Φ₂₁/I₁; the coupling measure. Example: two coils sharing an iron core reach M ~ 1 H; the same coils in air manage microhenries.",
+    "Flux linkage — Φ₂₁ = MI₁: the flux threading coil 2 because of coil 1's current; the bridge quantity between the circuits. Example: M = 0.5 H with 4 A in the primary links 2 Wb through the secondary.",
+    "Coupling — k = M/√(L₁L₂) runs from 0 (orthogonal coils) to 1 (shared core): the geometry's coupling grade. Example: right-angled coils couple almost nothing (k ≈ 0); coaxial coils on one iron core approach k ≈ 1.",
+    "Transformer link — ε_s = −M dI_p/dt: mutual induction industrialised; the turns ratio multiplies the per-turn emf. Example: the transformer is two coils engineered for maximal M and a chosen N_s/N_p — mutual induction with a design brief."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

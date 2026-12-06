@@ -28,7 +28,8 @@
   "animation3D": "linear-programming",
   "motionGraphics": "linear-programming",
   "examples": [
-    "Example 5: Application in daily life involving Maximization and Minimization"
+    "Example: minimise Z = 200x + 400y with 2x + y ≥ 10, x + 2y ≥ 12: corners (10,0), (8/3? compute), (0,6) — evaluate each and pick the least.",
+    "Example: diet problem answer check — the minimum cost must still meet BOTH nutrient constraints; verify by substituting back."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Maximization and Minimization with suitable example.",
@@ -43,22 +44,16 @@
     "Binding constraints (through the optimal vertex) identify which resources are exhausted — the managerial reading."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Maximization and Minimization",
-    "Statement 2: Theorem related to Maximization and Minimization",
-    "Statement 3: Condition for Maximization and Minimization to be valid",
-    "Statement 4: Principle governing Maximization and Minimization",
-    "Statement 5: Corollary or consequence of Maximization and Minimization"
+    "The maximum or minimum of the objective function over the feasible region is found by comparing its values at the corner points.",
+    "When two adjacent corner points give the same optimal value, every feasible point on the segment joining them is also optimal."
   ],
   "importantNotes": [
     "Same corner-point method for max and min; direction decides which vertex wins.",
     "Binding constraints pass through the optimal vertex — interpret them as exhausted resources."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Maximization and Minimization formula",
-    "Trick 2: Elimination technique for Maximization and Minimization MCQs",
-    "Trick 3: Dimensional analysis shortcut for Maximization and Minimization",
-    "Trick 4: Memory aid for Maximization and Minimization formulas",
-    "Trick 5: Time-saving approach for Maximization and Minimization problems"
+    "Verify the optimal corner satisfies every constraint — arithmetic slips in the corner coordinates are common; substitution catches them.",
+    "For minimum-cost questions, state 'minimum Z = ... at (x, y)' with both values — answers without the point lose the interpretation mark."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Maximization and Minimization",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Maximization and Minimization",
-    "Concept 2: Key theorem or principle in Maximization and Minimization",
-    "Concept 3: Important application area of Maximization and Minimization",
-    "Concept 4: Fundamental relationship in Maximization and Minimization",
-    "Concept 5: Connection between Maximization and Minimization and other topics"
+    "Minimisation problems usually use ≥ constraints (at least this much nutrition), so the feasible region is unbounded away from the origin — the optimum sits on a constraint edge.",
+    "Alternate optima mean many production plans cost the same — a real-world flexibility signal, and a favourite theory question."
   ],
   "importantTasks": [
     "Solve one maximisation and one minimisation LPP completely.",
@@ -202,5 +194,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Maximisation: evaluate Z = ax + by at all corners, take the largest",
+    "Minimisation with ≥ constraints: feasible region lies AWAY from origin; corners often on the constraint lines",
+    "Multiple optima: equal Z at two adjacent corners → every point on that edge is optimal (alternate optima)"
   ]
 }

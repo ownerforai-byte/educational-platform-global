@@ -91,11 +91,8 @@
     "Series adds EMF and r; parallel divides r."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable EMF and Internal Resistance formula",
-    "Trick 2: Elimination technique for EMF and Internal Resistance MCQs",
-    "Trick 3: Dimensional analysis shortcut for EMF and Internal Resistance",
-    "Trick 4: Memory aid for EMF and Internal Resistance formulas",
-    "Trick 5: Time-saving approach for EMF and Internal Resistance problems"
+    "Find r from two readings: r = (ε − V)/I — one voltmeter reading under load plus the EMF gives r directly.",
+    "Charging vs discharging: while charging, V = ε + Ir (terminal voltage EXCEEDS EMF) — the sign flip is the favourite trick question."
   ],
   "examNotes": [
     "V = ε − Ir only while current flows — quote the open-circuit case too.",
@@ -104,11 +101,8 @@
     "Review common mistakes related to EMF and Internal Resistance"
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of EMF and Internal Resistance",
-    "Concept 2: Key theorem or principle in EMF and Internal Resistance",
-    "Concept 3: Important application area of EMF and Internal Resistance",
-    "Concept 4: Fundamental relationship in EMF and Internal Resistance",
-    "Concept 5: Connection between EMF and Internal Resistance and other topics"
+    "EMF ε is the open-circuit terminal voltage (work per coulomb by the cell); terminal voltage V = ε − Ir drops when current flows — the difference IS the internal drop.",
+    "Maximum power transfer: load R = r delivers P_max = ε²/4r — efficiency then only 50%, explaining why real systems run above matched resistance."
   ],
   "importantTasks": [
     "Compute terminal voltage and current for one loaded cell."

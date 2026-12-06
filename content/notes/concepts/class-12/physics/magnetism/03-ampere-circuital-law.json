@@ -36,7 +36,8 @@
   "animation3D": "magnetism",
   "motionGraphics": "magnetism",
   "examples": [
-    "Example 5: Application in daily life involving Ampere's Circuital Law"
+    "Example: solenoid 1000 turns over 0.5 m carrying 2 A: n = 2000/m → B = 4π×10⁻⁷ × 2000 × 2 ≈ 5.0×10⁻³ T.",
+    "Example: field inside a wire of radius R carrying uniformly distributed I: B = μ₀Ir/(2πR²) — grows linearly with r inside, falls as 1/r outside."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Ampere's Circuital Law with suitable example.",
@@ -59,11 +60,8 @@
     "Ampère's law for symmetric currents."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Ampere's Circuital Law formula",
-    "Trick 2: Elimination technique for Ampere's Circuital Law MCQs",
-    "Trick 3: Dimensional analysis shortcut for Ampere's Circuital Law",
-    "Trick 4: Memory aid for Ampere's Circuital Law formulas",
-    "Trick 5: Time-saving approach for Ampere's Circuital Law problems"
+    "Choose the Amperian loop to match the symmetry: circle around a wire, rectangle threading a solenoid — loop shape IS the solution strategy.",
+    "Enclosed current means the current PIERCING the loop surface — turns outside contribute nothing."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Ampere's Circuital Law",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Ampere's Circuital Law",
-    "Concept 2: Key theorem or principle in Ampere's Circuital Law",
-    "Concept 3: Important application area of Ampere's Circuital Law",
-    "Concept 4: Fundamental relationship in Ampere's Circuital Law",
-    "Concept 5: Connection between Ampere's Circuital Law and other topics"
+    "Ampère's law works only when symmetry makes B constant along the loop — infinite wires, solenoids, toroids; arbitrary circuits need Biot–Savart.",
+    "Inside a solenoid the field is uniform and axial; outside it is nearly zero — the magnetic analogue of a parallel-plate capacitor's interior field."
   ],
   "importantTasks": [
     "Compute one wire field and one solenoid field."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: Find B at 5 cm from a long wire carrying 10 A.",
     "Problem: A solenoid of 1000 turns/m carries 2 A — find the field inside."
+  ],
+  "formulas": [
+    "Ampère's law: ∮B·dl = μ₀I_enc — a circular path r from a long wire gives B·2πr = μ₀I, so B = μ₀I/2πr; the symmetry chosen (circle around the wire) is what makes the integral solvable.",
+    "Infinite wire (circular Amperian loop): B(2πd) = μ₀I → B = μ₀I/2πd",
+    "Inside a long solenoid: B = μ₀nI (n turns per metre); toroid: B = μ₀NI/(2πr)"
   ]
 }

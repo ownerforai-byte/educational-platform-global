@@ -26,10 +26,10 @@
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ young's double slit: fringe width β = λd/d; 1st minimum of single slit: a sinθ = mλ..",
-    "The centre is bright.",
-    "β = λ D / d, not λ d / D.",
-    "Closer slits make wider fringes.",
-    "Two lamps are not coherent."
+    "The centre is bright: path difference zero → constructive — provided the reflections involved carry no extra π phase (Young's slits have none); a reflected-beam setup can INVERT this, which is why soap films show dark centres.",
+    "β = λD/d, not λd/D: the screen distance D sits in the NUMERATOR — a farther screen stretches the fringes; the inverted formula predicts fringes shrinking with distance, absurdly.",
+    "Closer slits make wider fringes: d in the denominator — halve the separation, double β; the counter-intuitive direction is why the formula must be quoted, not intuited.",
+    "Two lamps are not coherent: independent sources drift in phase randomly (~10⁻⁸ s), washing the fringes out — Young's genius was deriving both beams from ONE wavefront; lasers made this trivial, candles made it impossible."
   ],
   "bounds": [
     "Covers only: interference of light — young's double slit experiment (within Wave Optics).",
@@ -58,19 +58,17 @@
     "What does increasing d do?"
   ],
   "formulas": [
-    "β = λD/d",
-    "a sinθ = mλ",
-    "r_m = √(mRλ)"
+    "Fringe width: β = λD/d — λ = 600 nm, D = 2 m, d = 0.2 mm gives β = 6 mm; closer slits (smaller d) or a farther screen (bigger D) widen the fringes.",
+    "Wrong-slot formula: a sin θ = mλ is the single-slit DIFFRACTION condition; Young's interference uses d sin θ = mλ with d the slit SEPARATION — the two a's and d's are the topic's classic swap trap.",
+    "Newton's rings context: r_m = √(mRλ) is the ring radius for lens-on-plate interference; Young's double slit measures straight fringes with β = λD/d — different geometry, different formula."
   ],
   "numericals": [
     "Two slits are 1.0 mm apart and the screen is 2.0 m away. The wavelength is 500 nm. Find the fringe width."
   ],
   "keyPoints": [
-    "• Interference of light — Young's double slit experiment",
-    "One source feeds both slits.",
-    "The centre is bright.",
-    "Fringes are equally spaced.",
-    "A larger slit separation packs them closer."
+    "One source feeds both slits: coherence — the two slits sample the SAME wavefront, so their phases stay locked; two independent lamps drift randomly and show no fringes.",
+    "The centre is bright: path difference zero at the midline — constructive interference by symmetry; the zeroth order sits dead centre.",
+    "Fringes are equally spaced: β = λD/d — equal-β ladder of bright and dark bands; blue light fringes tighter than red (λ smaller)."
   ],
   "summary": "Two slits fed by one source interfere. Bright fringes sit at whole-number wavelengths of path difference, and the equal spacing is λ D / d. The centre is bright. A wider slit gap packs the fringes closer, and separate lamps do not keep the phase steady.",
   "mcqs": [
@@ -125,22 +123,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "Centre bright.",
-    "Bigger d, smaller β."
+    "Centre bright: zero path difference at the midline means constructive — the white-light fringe sits exactly there (all colours constructive at zero), the experimental landmark for setting up.",
+    "Bigger d, smaller β: β = λD/d — doubling the slit separation halves the fringe width; the inverse relation is why barely-separated slits make visible fringes and wide ones blur them out."
   ],
   "specialNotes": [
     "The small-angle form needs D much greater than d.",
-    "Order m = 0 is the centre."
+    "Order m = 0 is the centre: the zeroth bright fringe sits at the midline, m = ±1 the first pair, and so on — counting orders from the centre locates any fringe at y = mβ."
   ],
   "importantNotes": [
     "D is the screen distance and d is the slit gap.",
     "Coherence comes from splitting one wave."
   ],
   "importantConcepts": [
-    "Coherence",
-    "Path difference",
-    "Fringe width",
-    "White-light centre"
+    "Coherence — constant phase relationship between the two beams: derived from ONE wavefront split in two. Example: two independent lamps drift randomly and show nothing; Young's slits sample one wavefront twice — the trick that made interference visible before lasers.",
+    "Path difference — Δ = d sin θ determines bright (mλ) or dark ((m+½)λ): geometry decides the outcome. Example: a point where the farther slit's path exceeds the nearer by exactly λ arrives in phase — bright; by λ/2 — dark.",
+    "Fringe width — β = λD/d: the bright-to-bright spacing, equal for all orders. Example: 600 nm light, D = 2 m, d = 0.2 mm gives β = 6 mm — measurable with a ruler, which is why the demo works in a classroom.",
+    "White-light centre — the zeroth order is bright for ALL wavelengths (zero path difference): a white central fringe with coloured edges. Example: the first few fringes show blue inside/red outside splitting, then wash to white — the dispersion of interference orders."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

@@ -20,7 +20,7 @@
     "A stationary charge feels electric force but not magnetic force.",
     "The magnetic force does not speed the charge up.",
     "sinθ is not optional when the velocity is not perpendicular.",
-    "Negative charges reverse the rule."
+    "Negative charges reverse the rule: the right-hand rule gives the force on a POSITIVE charge; electrons feel the opposite — the same B field curves electrons and protons into opposite spirals, which is how bubble chambers read charge signs."
   ],
   "practice": [
     "Solve at least 5 problems on magnetic force on moving charges from your textbook.",
@@ -36,7 +36,8 @@
   "animation3D": "magnetism",
   "motionGraphics": "magnetism",
   "examples": [
-    "Example 5: Application in daily life involving Magnetic Force on Moving Charges"
+    "Example: proton (m = 1.67×10⁻²⁷ kg) at v = 10⁶ m/s in B = 0.5 T: r = mv/qB = (1.67×10⁻²⁷ × 10⁶)/(1.6×10⁻¹⁹ × 0.5) ≈ 2.1 cm.",
+    "Example: force is always ⊥ to v → does NO work; speed and kinetic energy stay constant while direction changes — circular motion at constant speed."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Magnetic Force on Moving Charges with suitable example.",
@@ -55,15 +56,12 @@
     "Because the force is always perpendicular to the velocity, it does no work and does not change the speed. It changes only the direction."
   ],
   "importantNotes": [
-    "F = qvB sinθ; r = mv/qB.",
+    "Magnetic force and radius: F = qvB sin θ with circular radius r = mv/qB — a 1 m/s, 1 C charge in a 1 T field feels 1 N; an electron at 10⁶ m/s in 0.5 T circles with r = 1.1 cm, the cyclotron principle in one line.",
     "Lorentz force combines E and B effects."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Magnetic Force on Moving Charges formula",
-    "Trick 2: Elimination technique for Magnetic Force on Moving Charges MCQs",
-    "Trick 3: Dimensional analysis shortcut for Magnetic Force on Moving Charges",
-    "Trick 4: Memory aid for Magnetic Force on Moving Charges formulas",
-    "Trick 5: Time-saving approach for Magnetic Force on Moving Charges problems"
+    "Radius ratio questions: r ∝ mv/(qB) — compare protons vs alpha particles by m/q ratio; alpha (4m, 2q) has double the radius of a proton at equal v.",
+    "FBI left-hand rule (or F = qv×B with right hand for positive charges): find direction from the cross product, flip for negative charges."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Magnetic Force on Moving Charges",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Magnetic Force on Moving Charges",
-    "Concept 2: Key theorem or principle in Magnetic Force on Moving Charges",
-    "Concept 3: Important application area of Magnetic Force on Moving Charges",
-    "Concept 4: Fundamental relationship in Magnetic Force on Moving Charges",
-    "Concept 5: Connection between Magnetic Force on Moving Charges and other topics"
+    "The magnetic force does no work (⊥ to velocity) — it bends paths (circles/helices) without changing energy; electric fields do work, magnetic fields do not.",
+    "Helical paths: velocity components — parallel to B drifts uniformly, perpendicular circles — the superposition is a helix (why cosmic rays spiral along field lines)."
   ],
   "importantTasks": [
     "Compute one radius of curvature and one velocity-selector condition."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: A proton moves at 10⁶ m/s perpendicular to a 0.5 T field. Find the force and the circle's radius.",
     "Problem: Explain the velocity-selector condition v = E/B."
+  ],
+  "formulas": [
+    "Force on charge: F = qv×B (magnitude qvB sin θ); force on wire: F = BIl sin θ",
+    "Circular motion: r = mv/(qB); frequency f = qB/(2πm) (independent of v)",
+    "Lorentz total force: F = q(E + v×B)"
   ]
 }

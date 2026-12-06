@@ -42,7 +42,7 @@
   ],
   "universalFacts": [
     "answer pattern for \"Optical instruments — microscope and telescope\": define → method → result. Structure earns the marks on 6–10 mark questions.",
-    "Microscope m ≈ (L/f_o)(D/f_e)",
+    "m ≈ (L/f₀)(D/f_e): the objective magnifies by tube length, the eyepiece by near point — both factors must exceed 1 for the instrument to net-magnify; the microscope's design keeps both f's small.",
     "Telescope m = f_o / f_e for the relaxed eye"
   ],
   "examples": [
@@ -57,7 +57,7 @@
   ],
   "formulas": [
     "Governing equation for \"Optical instruments — microscope and telescope\" — state with units, then use in one numerical.",
-    "Microscope m ≈ (L/f_o)(D/f_e)",
+    "Microscope magnification: m ≈ (L/f₀)(D/f_e) — f₀ = 5 mm, f_e = 25 mm, L = 160 mm, D = 250 mm gives m = 32 × 10 = 320; the two stages multiply, which is why the objective's tiny f dominates.",
     "Telescope m = f_o / f_e for the relaxed eye"
   ],
   "numericals": [
@@ -125,7 +125,7 @@
   ],
   "examShortTricks": [
     "Microscope: short objective. Telescope: long objective.",
-    "Telescope m = f_o/f_e."
+    "Telescope magnification: m = f₀/f_e in normal adjustment — f₀ = 1 m, f_e = 2 cm gives m = 50×; large objective diameter gathers light (resolving power), large f₀/f_e ratio magnifies — the two specifications answer different questions."
   ],
   "specialNotes": [
     "D = 25 cm unless the question says otherwise.",
@@ -136,10 +136,10 @@
     "f_o and f_e must be in the same unit."
   ],
   "importantConcepts": [
-    "Compound microscope",
-    "Astronomical telescope",
-    "Magnifying power",
-    "Relaxed eye"
+    "Compound microscope — objective (tiny f₀) forms a magnified real image inside the eyepiece's focal length; the eyepiece re-magnifies: m ≈ (L/f₀)(D/f_e). Example: f₀ = 5 mm, f_e = 25 mm, L = 160 mm, D = 250 mm gives m = 320× — the two stages multiply.",
+    "Astronomical telescope — long-focal objective and short-focal eyepiece in normal adjustment (final image at infinity): m = f₀/f_e. Example: f₀ = 1 m, f_e = 2 cm gives 50×; the objective's DIAMETER gathers light and sets resolution, a separate spec from magnification.",
+    "Magnifying power — the ratio of visual angles with and without the instrument: M = θ/θ₀. Example: the telescope's 50× means the Moon subtends 50× its naked-eye angle — angular, not areal, magnification.",
+    "Relaxed eye — final image at infinity for least strain: the telescope's normal adjustment and the microscope's relaxed setting trade a little magnification for comfort. Example: microscope M drops from 1 + D/f_e to D/f_e in relaxed use — one dioptre less magnification for infinite less strain."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

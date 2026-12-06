@@ -28,7 +28,8 @@
   "animation3D": "linear-programming",
   "motionGraphics": "linear-programming",
   "examples": [
-    "Example 5: Application in daily life involving LPP Formulation"
+    "Example: a diet problem — minimise 4x + 6y subject to x + 2y ≥ 8, 3x + 2y ≥ 12, x, y ≥ 0: formulate before any graphing.",
+    "Example: manufacturing mix — maximise 30x + 20y with 2x + y ≤ 10 (machine hours), x + y ≤ 6 (labour): two constraints bound the region."
   ],
   "practiceQuestions": [
     "Q1. Define and explain LPP Formulation with suitable example.",
@@ -43,22 +44,16 @@
     "Real modelling: read the units off the constraint sentences — mismatched units wreck the formulation."
   ],
   "importantStatements": [
-    "Statement 1: Definition of LPP Formulation",
-    "Statement 2: Theorem related to LPP Formulation",
-    "Statement 3: Condition for LPP Formulation to be valid",
-    "Statement 4: Principle governing LPP Formulation",
-    "Statement 5: Corollary or consequence of LPP Formulation"
+    "A linear programming problem consists of a linear objective function to be optimised subject to linear constraints and non-negativity conditions.",
+    "The optimal value of the objective function of an LPP, when it exists, is attained at a vertex of the feasible region."
   ],
   "importantNotes": [
     "LPP = objective (optimise) + linear constraints + x,y ≥ 0.",
     "Variables must be defined in words before any inequality is written."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable LPP Formulation formula",
-    "Trick 2: Elimination technique for LPP Formulation MCQs",
-    "Trick 3: Dimensional analysis shortcut for LPP Formulation",
-    "Trick 4: Memory aid for LPP Formulation formulas",
-    "Trick 5: Time-saving approach for LPP Formulation problems"
+    "Write variables, objective, constraints in three labelled lines before solving — formulation carries separate marks from solution.",
+    "Convert 'at least' to ≥ and 'at most' to ≤ mechanically; mis-flipping an inequality moves a boundary line to the wrong side."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from LPP Formulation",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of LPP Formulation",
-    "Concept 2: Key theorem or principle in LPP Formulation",
-    "Concept 3: Important application area of LPP Formulation",
-    "Concept 4: Fundamental relationship in LPP Formulation",
-    "Concept 5: Connection between LPP Formulation and other topics"
+    "Non-negativity constraints x, y ≥ 0 are part of the problem, not decoration — omitting them shifts the feasible region wrongly.",
+    "A linear objective over a convex polygon attains its maximum/minimum at a vertex; if two vertices tie, the whole edge between them is optimal."
   ],
   "importantTasks": [
     "Formulate two LPPs from word problems with complete variable definitions.",
@@ -202,5 +194,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "LPP anatomy: decision variables (x, y ≥ 0), objective function Z = ax + by, constraints (linear inequalities)",
+    "Feasible region = intersection of all half-planes; corner points are where constraint lines intersect",
+    "Optimal Z occurs at a corner point (Corner Point Theorem)"
   ]
 }

@@ -78,7 +78,8 @@
   "animation3D": "vectors",
   "motionGraphics": "vectors",
   "examples": [
-    "Example 5: Application in daily life involving Collinear and non-collinear vectors, coplanar and non-coplanar vectors"
+    "Example: a = 3i + 4j → |a| = 5, â = (3/5, 4/5) — components give the unit vector directly.",
+    "Example: displacement 5 m east then 5 m north → resultant 5√2 m at 45° — vector addition in action."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Collinear and non-collinear vectors, coplanar and non-coplanar vectors with suitable example.",
@@ -92,22 +93,16 @@
     "Resultant of two equal vectors at θ bisects the angle — a handy shortcut."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
-    "Statement 2: Theorem related to Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
-    "Statement 3: Condition for Collinear and non-collinear vectors, coplanar and non-coplanar vectors to be valid",
-    "Statement 4: Principle governing Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
-    "Statement 5: Corollary or consequence of Collinear and non-collinear vectors, coplanar and non-coplanar vectors"
+    "Scalars are specified by magnitude alone while vectors require magnitude and direction and obey vector addition.",
+    "Two vectors are equal only when they have the same magnitude and the same direction regardless of their points of application."
   ],
   "importantNotes": [
     "Vector addition: triangle and parallelogram laws.",
-    "R = √(A² + B² + 2AB cosθ)."
+    "Parallelogram resultant: R = √(A² + B² + 2AB cos θ) — 3 N and 4 N at 90° give exactly 5 N; at 0° they give 7 N and at 180° they give 1 N, the whole range the formula spans."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Collinear and non-collinear vectors, coplanar and non-coplanar vectors formula",
-    "Trick 2: Elimination technique for Collinear and non-collinear vectors, coplanar and non-coplanar vectors MCQs",
-    "Trick 3: Dimensional analysis shortcut for Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
-    "Trick 4: Memory aid for Collinear and non-collinear vectors, coplanar and non-coplanar vectors formulas",
-    "Trick 5: Time-saving approach for Collinear and non-collinear vectors, coplanar and non-coplanar vectors problems"
+    "Classify quantities by asking 'does direction matter?' — work and speed are scalars; momentum and velocity are vectors.",
+    "Component method beats law-of-parallelogram for non-special angles: resolve, add, recombine."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
@@ -150,11 +145,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
-    "Concept 2: Key theorem or principle in Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
-    "Concept 3: Important application area of Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
-    "Concept 4: Fundamental relationship in Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
-    "Concept 5: Connection between Collinear and non-collinear vectors, coplanar and non-coplanar vectors and other topics"
+    "Scalars add arithmetically (mass, time, energy); vectors add geometrically (displacement, force, velocity) — the entire chapter is this distinction's consequences.",
+    "Angle between vectors is measured TAIL to TAIL — a common diagram error that flips sign answers."
   ],
   "importantTasks": [
     "Find two resultants using the parallelogram law with sketches."
@@ -208,5 +200,10 @@
   "numericals": [
     "Problem: Two forces 3 N and 4 N act at 90°. Find the resultant magnitude and direction.",
     "Problem: Find R for A = 5 N, B = 12 N at θ = 60°."
+  ],
+  "formulas": [
+    "Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction)",
+    "Null vector: a + (−a) = 0 — magnitude zero, arbitrary direction",
+    "Position vector: r = xi + yj + zk; |r| = √(x² + y² + z²)"
   ]
 }

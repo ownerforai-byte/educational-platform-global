@@ -117,10 +117,10 @@
     "Why does a catalyst not shift equilibrium?"
   ],
   "formulas": [
-    "Kc = [Products]/[Reactants]",
-    "Kp = Kc(RT)^Δn",
-    "pH = -log[H⁺]",
-    "Ka × Kb = Kw"
+    "Kc is temperature's property alone: for N₂ + 3H₂ ⇌ 2NH₃, Kc = [NH₃]²/[N₂][H₂]³ — Le Chatelier shifts the position, but only changing T shifts the constant itself.",
+    "Kp = Kc(RT)^Δn — for the ammonia synthesis Δn = −2; compressing the mixture shifts equilibrium toward fewer moles (NH₃), the industrial reason for 200 atm.",
+    "pH = −log[H⁺]: adding acid to pure water at pH 7 pushes [H⁺] up and the reading falls — the scale is inverse, which surprises every first-time titration student.",
+    "Ka × Kb = Kw: adding common ion CH₃COO⁻ to acetic acid suppresses dissociation — the buffer's mathematical backbone, since Ka stays fixed while [H⁺] readjusts."
   ],
   "keyPoints": [
     "Core point for 03 le chateliers principle."
@@ -213,5 +213,9 @@
   "visualType": "le-chateliers-principle",
   "numericals": [
     "Problem: Apply Le Chatelier to N₂ + 3H₂ ⇌ 2NH₃ for (a) ↑P (b) ↑T (c) remove NH₃."
+  ],
+  "importantConcepts": [
+    "The principle predicts DIRECTION only, never magnitude: 'the system shifts to oppose the imposed change' — adding N₂ to the Haber equilibrium consumes part of it, but you cannot compute how much from the principle alone (need Kc).",
+    "Temperature is the only variable that changes K itself: for N₂ + 3H₂ ⇌ 2NH₃ (ΔH = −92 kJ), heating shifts left AND lowers K; pressure shifts position but leaves K untouched."
   ]
 }

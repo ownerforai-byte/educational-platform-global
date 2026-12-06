@@ -28,7 +28,8 @@
   "animation3D": "probability-12",
   "motionGraphics": "probability-12",
   "examples": [
-    "Example 5: Application in daily life involving Random Variable and Distribution"
+    "Example: two coins — X = number of heads: P(0)=1/4, P(1)=1/2, P(2)=1/4; E(X) = 0(1/4)+1(1/2)+2(1/4) = 1.",
+    "Example: die — X = number shown: E(X) = 21/6 = 3.5; Var = E(X²) − 3.5² = 91/6 − 12.25 ≈ 2.92."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Random Variable and Distribution with suitable example.",
@@ -43,22 +44,16 @@
     "Continuous RVs use density functions (area = probability) — contrast with point probabilities."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Random Variable and Distribution",
-    "Statement 2: Theorem related to Random Variable and Distribution",
-    "Statement 3: Condition for Random Variable and Distribution to be valid",
-    "Statement 4: Principle governing Random Variable and Distribution",
-    "Statement 5: Corollary or consequence of Random Variable and Distribution"
+    "A random variable assigns a real number to each outcome of a random experiment, and its probability distribution lists the probability of each value.",
+    "The expectation of a random variable is the probability-weighted average of its possible values."
   ],
   "importantNotes": [
     "Distribution table: values xᵢ with pᵢ ≥ 0 summing to 1.",
     "Random variable = numerical outcome function; discrete vs continuous by support."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Random Variable and Distribution formula",
-    "Trick 2: Elimination technique for Random Variable and Distribution MCQs",
-    "Trick 3: Dimensional analysis shortcut for Random Variable and Distribution",
-    "Trick 4: Memory aid for Random Variable and Distribution formulas",
-    "Trick 5: Time-saving approach for Random Variable and Distribution problems"
+    "Validate any given distribution: probabilities non-negative and summing to 1 — a quick sanity check examiners reward.",
+    "Compute E(X²) from the table directly (Σxᵢ²pᵢ) — never square E(X) to get it."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Random Variable and Distribution",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Random Variable and Distribution",
-    "Concept 2: Key theorem or principle in Random Variable and Distribution",
-    "Concept 3: Important application area of Random Variable and Distribution",
-    "Concept 4: Fundamental relationship in Random Variable and Distribution",
-    "Concept 5: Connection between Random Variable and Distribution and other topics"
+    "A probability distribution is a function, not an experiment: its 'sums to 1' property is the discrete analogue of total area under a density curve.",
+    "Variance measures spread around the mean; two distributions can share a mean and differ wildly in variance — mean alone is never enough."
   ],
   "importantTasks": [
     "Build the distribution for two dice (sum) and verify the sum.",
@@ -201,5 +193,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Discrete RV: X maps outcomes to numbers; P(X = xᵢ) with Σpᵢ = 1, each 0 ≤ pᵢ ≤ 1",
+    "Mean E(X) = Σ xᵢpᵢ; Variance = E(X²) − [E(X)]²; SD = √Var",
+    "CDF: F(x) = P(X ≤ x) — non-decreasing, right-continuous, from 0 to 1"
   ]
 }

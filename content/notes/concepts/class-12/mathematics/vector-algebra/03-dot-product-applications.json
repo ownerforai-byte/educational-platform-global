@@ -28,7 +28,8 @@
   "animation3D": "vector-algebra",
   "motionGraphics": "vector-algebra",
   "examples": [
-    "Example 5: Application in daily life involving Dot Product Applications"
+    "Example: a = (1,2,3), b = (4,−1,2): a·b = 4−2+6 = 8; |a| = √14, |b| = √21 → cos θ = 8/√294 ≈ 0.467 → θ ≈ 62°.",
+    "Example: force F = 2i + 3j N moving through d = 5i m: W = 10 J — dot product IS work."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Dot Product Applications with suitable example.",
@@ -43,22 +44,16 @@
     "Direction cosines are dot products with î, ĵ, k̂ — l = a·î/|a|."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Dot Product Applications",
-    "Statement 2: Theorem related to Dot Product Applications",
-    "Statement 3: Condition for Dot Product Applications to be valid",
-    "Statement 4: Principle governing Dot Product Applications",
-    "Statement 5: Corollary or consequence of Dot Product Applications"
+    "The scalar (dot) product of two vectors is the product of their magnitudes and the cosine of the angle between them.",
+    "Two non-zero vectors are perpendicular if and only if their dot product is zero."
   ],
   "importantNotes": [
     "a·b = |a||b|cosθ = a₁b₁+a₂b₂+a₃b₃.",
     "Uses: angle, perpendicularity (zero test), projection, work."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Dot Product Applications formula",
-    "Trick 2: Elimination technique for Dot Product Applications MCQs",
-    "Trick 3: Dimensional analysis shortcut for Dot Product Applications",
-    "Trick 4: Memory aid for Dot Product Applications formulas",
-    "Trick 5: Time-saving approach for Dot Product Applications problems"
+    "Perpendicularity checks are pure arithmetic (dot = 0) — verify before computing any angle.",
+    "Expand |a + b|² = |a|² + |b|² + 2a·b to find angles from resultant magnitudes — the reverse-direction question appears often."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Dot Product Applications",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Dot Product Applications",
-    "Concept 2: Key theorem or principle in Dot Product Applications",
-    "Concept 3: Important application area of Dot Product Applications",
-    "Concept 4: Fundamental relationship in Dot Product Applications",
-    "Concept 5: Connection between Dot Product Applications and other topics"
+    "The dot product measures alignment: 1 = parallel, 0 = perpendicular, negative = obtuse angle — a single number encoding the geometry.",
+    "a·a = |a|² — the fastest way to get magnitudes and the basis of |a ± b|² expansions."
   ],
   "importantTasks": [
     "Compute three angles via the dot product.",
@@ -201,5 +193,11 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "a·b = |a||b|cos θ = a₁b₁ + a₂b₂ + a₃b₃ (scalar)",
+    "Perpendicular ⇔ a·b = 0; angle: cos θ = a·b/(|a||b|)",
+    "Projection of a on b: (a·b)/|b|; vector projection: (a·b/|b|²)b",
+    "Work done: W = F·d"
   ]
 }

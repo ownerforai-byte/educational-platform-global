@@ -58,20 +58,19 @@
     "What is the cyclotron frequency?"
   ],
   "formulas": [
-    "F = qvB sinθ",
-    "ε = −N dΦ/dt",
-    "F = BIL",
-    "L = NΦ/I"
+    "Magnetic component: F = qvB sin θ — zero for motion along B, maximum for perpendicular; the cross product qv×B is the general form.",
+    "Wrong chapter's formula: ε = −N dΦ/dt is induction; the Lorentz-force topic runs on F = q(E + v×B) — the electric part qE and magnetic part qv×B in one expression.",
+    "Wire version: F = BIL sin θ — the aggregate of qvB over all drifting charges in length L of wire; it is how the ampere is defined (1 N per metre between parallel 1 A wires).",
+    "Inductance, not force: L = NΦ/I belongs to the EMI chapter — flagging which formulas belong to which chapter is part of this topic's discipline."
   ],
   "numericals": [
     "A velocity selector has E = 2.0 × 10^4 V/m and B = 0.20 T, crossed so the forces oppose. Find the speed that goes straight through."
   ],
   "keyPoints": [
-    "• Motion of charged particles in magnetic fields",
-    "Electric force is q E.",
-    "Magnetic force is q v B.",
-    "They can be set opposite.",
-    "The selected speed is E/B."
+    "Electric force is qE: it acts on rest or moving charges, along the field — push or pull regardless of motion.",
+    "Magnetic force is qvB: it needs motion and acts perpendicular to both v and B — no speed, no force.",
+    "They can be set opposite: E along −y and B into the page give opposing forces on a beam moving along x.",
+    "The selected speed is E/B: only charges with v = E/B pass undeflected — q cancels, so the selector sorts by SPEED, not charge; a velocity selector's × 10⁴ m/s setting passes every charge at that speed."
   ],
   "summary": "The Lorentz force is the electric force plus the magnetic force. In crossed fields the forces cancel at v = E/B, which is the speed a velocity selector passes. A later magnetic field bends that beam into a circle whose radius gives m/q.",
   "mcqs": [
@@ -126,7 +125,7 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "v = E/B.",
+    "v = E/B: the velocity selector's setting — 10⁵ V/m and 0.5 T select 2 × 10⁵ m/s charges; the charge's magnitude and sign cancel out, so the selector is blind to both.",
     "Straight through means the two forces match."
   ],
   "specialNotes": [
@@ -138,10 +137,10 @@
     "Do not use the selector formula when E and B are parallel."
   ],
   "importantConcepts": [
-    "Lorentz force",
-    "Velocity selector",
-    "Mass spectrometer",
-    "Cyclotron frequency"
+    "Lorentz force — F = q(E + v×B): electric and magnetic components in one expression. Example: the electric part pushes along E whether the charge moves or not; the magnetic part needs motion and acts sideways.",
+    "Velocity selector — crossed E and B pass only v = E/B: the forces cancel for that speed alone. Example: E = 10⁵ V/m with B = 0.5 T selects 2 × 10⁵ m/s — the charge's sign and size cancel, so the selector is speed-blind to everything else.",
+    "Mass spectrometer — after the selector, r = mv/qB separates ions by mass: heavier ions circle wider. Example: carbon-12 and carbon-14 at the same v and q land at radii differing by 14/12 — the isotope separation that dates artefacts.",
+    "Cyclotron frequency — f = qB/2πm: independent of SPEED, so all particles of one type orbit in step. Example: protons in 1 T circle at 15.2 MHz whatever their energy — the resonance that lets a modest RF voltage accelerate particles to high energy in spirals."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

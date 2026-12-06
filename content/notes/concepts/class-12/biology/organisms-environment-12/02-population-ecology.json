@@ -19,7 +19,7 @@
     "Solve at least 5 problems on population ecology from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Sketch both curves labelled."
+    "Sketch both growth curves labelled: J (exponential, dN/dt = rN) and S (logistic, dN/dt = rN(K − N)/K) — mark K and the inflection point of maximum sustainable yield."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -29,7 +29,8 @@
   "animation3D": "organisms-environment-12",
   "motionGraphics": "organisms-environment-12",
   "examples": [
-    "Example 5: Application in daily life involving Population Ecology"
+    "Example: reindeer introduced to St. Matthew Island overshot K and crashed — real-world J-curve followed by overshoot-and-collapse.",
+    "Example: logistic curve inflection at K/2 = maximum sustainable yield — fisheries quota theory."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Population Ecology with suitable example.",
@@ -43,22 +44,16 @@
     "r-selected vs K-selected species strategy table adds depth — one line."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Population Ecology",
-    "Statement 2: Theorem related to Population Ecology",
-    "Statement 3: Condition for Population Ecology to be valid",
-    "Statement 4: Principle governing Population Ecology",
-    "Statement 5: Corollary or consequence of Population Ecology"
+    "Exponential growth occurs when resources are unlimited, producing a J-shaped curve of population increase.",
+    "Logistic growth slows as the population approaches the carrying capacity, producing an S-shaped curve."
   ],
   "importantNotes": [
     "Growth: J vs S curves; K = carrying capacity.",
     "Regulation: density-dependent vs independent; five interaction types."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Population Ecology formula",
-    "Trick 2: Elimination technique for Population Ecology MCQs",
-    "Trick 3: Dimensional analysis shortcut for Population Ecology",
-    "Trick 4: Memory aid for Population Ecology formulas",
-    "Trick 5: Time-saving approach for Population Ecology problems"
+    "Growth-curve identification: J = unrestricted, S = resource-limited — sketch both and label K for instant marks.",
+    "Age-pyramid reading: broad base = growing, uniform = stable, narrow base = declining — three shapes, three states."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Population Ecology",
@@ -101,11 +96,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Population Ecology",
-    "Concept 2: Key theorem or principle in Population Ecology",
-    "Concept 3: Important application area of Population Ecology",
-    "Concept 4: Fundamental relationship in Population Ecology",
-    "Concept 5: Connection between Population Ecology and other topics"
+    "Carrying capacity K is set by the scarcest resource (Liebig's minimum idea applied to populations) — food, space, water whichever runs out first.",
+    "Exponential growth assumes unlimited resources; logistic growth adds the (K − N)/K brake — the fraction of unused capacity slows growth as N → K."
   ],
   "importantTasks": [
     "Sketch J and S growth curves and label carrying capacity."
@@ -149,5 +141,10 @@
   ],
   "numericals": [
     "Growth-drill: sketch J and S curves; label K and the inflection point."
+  ],
+  "formulas": [
+    "Growth: exponential dN/dt = rN (J-curve); logistic dN/dt = rN(K − N)/K (S-curve) with carrying capacity K",
+    "Population attributes: natality, mortality, immigration, emigration; density N = (natality + immigration) − (mortality + emigration)",
+    "r-strategists (many small offspring, no care, unstable habitats) vs K-strategists (few large, parental care, stable habitats)"
   ]
 }

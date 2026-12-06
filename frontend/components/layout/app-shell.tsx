@@ -10,6 +10,8 @@ import { useSectionTierOverrides } from "@/lib/hooks/use-section-tiers";
 import { minTierForHref, sectionById } from "@/lib/sections";
 import { Button } from "@/components/ui/button";
 import { MobileNav } from "./mobile-nav";
+import { HeaderClock } from "./header-clock";
+import { RevisionNoticePopup } from "./revision-notice-popup";
 import { BottomTabBar } from "./bottom-tab-bar";
 import { SidebarNavigation } from "./sidebar-navigation";
 import { BackButton } from "@/components/navigation/back-button";
@@ -160,6 +162,8 @@ export function AppShell({ children, breadcrumbs }: AppShellProps) {
 
           <div className="col-start-2 row-start-1 flex items-center justify-end gap-1.5 shrink-0 lg:col-start-3">
 
+            <HeaderClock />
+
             {/* State-driven badge (plan.md §14 5.2) — hides at zero, syncs
                 across tabs; the old static pulsing dot ignored real state. */}
             <NotificationBell />
@@ -255,6 +259,7 @@ export function AppShell({ children, breadcrumbs }: AppShellProps) {
       {!isChatRoom && !inNativeApp && <PlatformGuideWidget />}
       {!inNativeApp && <AIWidget />}
       {!inNativeApp && <QuickToolsLauncher />}
+      <RevisionNoticePopup />
     </div>
   );
 }

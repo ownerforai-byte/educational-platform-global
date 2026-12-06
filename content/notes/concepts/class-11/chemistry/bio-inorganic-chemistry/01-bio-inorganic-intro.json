@@ -83,8 +83,8 @@
   "animation3D": "chemistry",
   "motionGraphics": "chemistry",
   "examples": [
-    "Hemoglobin: heme group with Fe",
-    "Vitamin B₁₂: Co-containing"
+    "Haemoglobin: an Fe²⁺ held in the porphyrin heme ring binds O₂ reversibly — one Fe per subunit, four subunits per molecule; swap Fe for CO and the binding is 200× stronger, which is why carbon monoxide poisons.",
+    "Vitamin B₁₂ (cyanocobalamin): the only biomolecule with a cobalt–carbon bond; Co³⁺ sits in a corrin ring and the deficiency shows as pernicious anaemia."
   ],
   "practiceQuestions": [
     "Practice drawing Lewis structures for ionic and covalent compounds.",
@@ -239,5 +239,9 @@
   "visualType": "bioinorganic-chemistry",
   "numericals": [
     "Problem: Write the central metal and function of chlorophyll and vitamin B₁₂."
+  ],
+  "importantConcepts": [
+    "Metalloenzymes: carbonic anhydrase (Zn²⁺, CO₂ transport, ~10⁶ reactions/s), carboxypeptidase (Zn²⁺, protein digestion), vitamin B₁₂ coenzyme (Co, methyl transfers) — the metal is the actual catalytic site.",
+    "Na⁺/K⁺ gradient: cells keep ~140 mM K⁺ inside vs ~5 mM outside (opposite for Na⁺) using the Na⁺/K⁺ ATPase (3 Na⁺ out, 2 K⁺ in per ATP) — this gradient drives nerve impulses and glucose uptake."
   ]
 }

@@ -28,7 +28,8 @@
   "animation3D": "organic-fundamentals-12",
   "motionGraphics": "organic-fundamentals-12",
   "examples": [
-    "Example 5: Application in daily life involving Important Organic Reactions"
+    "Example: (CH₃)₃C–Br + OH⁻ → SN1 (3° cation stable) with racemised product; CH₃Br + OH⁻ → SN2 with inversion — substrate class decides the mechanism.",
+    "Example: 2-bromobutane + alc. KOH → but-2-ene (major, Saytzeff) + but-1-ene (minor)."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Important Organic Reactions with suitable example.",
@@ -43,22 +44,16 @@
     "Rearrangements accompany carbocations (1,2-shifts) — mention hydride shift when SN1 products look 'wrong'."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Important Organic Reactions",
-    "Statement 2: Theorem related to Important Organic Reactions",
-    "Statement 3: Condition for Important Organic Reactions to be valid",
-    "Statement 4: Principle governing Important Organic Reactions",
-    "Statement 5: Corollary or consequence of Important Organic Reactions"
+    "Bimolecular nucleophilic substitution proceeds by backside attack with simultaneous bond-making and bond-breaking, causing inversion of configuration.",
+    "Unimolecular substitution proceeds through a planar carbocation, giving racemisation when the reaction centre is chiral."
   ],
   "importantNotes": [
     "Four reaction classes: substitution, addition, elimination, rearrangement — classify before mechanism.",
     "Saytzeff gives the more substituted alkene with normal bases; bulky bases give the Hofmann product."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Important Organic Reactions formula",
-    "Trick 2: Elimination technique for Important Organic Reactions MCQs",
-    "Trick 3: Dimensional analysis shortcut for Important Organic Reactions",
-    "Trick 4: Memory aid for Important Organic Reactions formulas",
-    "Trick 5: Time-saving approach for Important Organic Reactions problems"
+    "Mechanism selection: 3° substrate + weak Nu → SN1; 1° + strong Nu → SN2; strong bulky base/heat → E2 — three decision rules cover nearly every problem.",
+    "Inversion proof: SN2 at a chiral centre inverts configuration (R→S) — the Walden-inversion observation is the classic evidence question."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Important Organic Reactions",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Important Organic Reactions",
-    "Concept 2: Key theorem or principle in Important Organic Reactions",
-    "Concept 3: Important application area of Important Organic Reactions",
-    "Concept 4: Fundamental relationship in Important Organic Reactions",
-    "Concept 5: Connection between Important Organic Reactions and other topics"
+    "Nucleophilicity order in protic solvents: I⁻ > Br⁻ > Cl⁻ > F⁻ (polarisability beats basicity); leaving-group ability follows the same order — iodide is both best nucleophile and best leaving group.",
+    "Electrophilic vs nucleophilic substitution: alkyl halides undergo Nu substitution; nitrobenzene undergoes NO₂⁺ E-substitution — the electron density of the substrate picks the attacking species."
   ],
   "importantTasks": [
     "Write the oxidation ladder: primary alcohol → aldehyde → acid with two reagent pairs.",
@@ -203,5 +195,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "SN1: rate = k[RX], carbocation intermediate, favoured 3°, polar protic solvent, racemisation",
+    "SN2: rate = k[RX][Nu⁻], one-step backside attack, favoured 1°, polar aprotic solvent, inversion (Walden)",
+    "E1/E2 elimination competes with substitution; Saytzeff product major; alc. KOH → alkene, aq. KOH → alcohol"
   ]
 }

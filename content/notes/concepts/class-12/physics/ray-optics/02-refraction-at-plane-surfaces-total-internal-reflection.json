@@ -28,7 +28,7 @@
     "❌ skip the key fact → ✅ lens maker: 1/f = (μ − 1)(1/r₁ − 1/r₂). power p = 1/f (dioptre, f in metres); lenses add powers in contact..",
     "TIR does not happen when light enters glass from air.",
     "At the critical angle the ray is along the boundary, not yet fully reflected as the only path in the 'greater than' sense.",
-    "Frequency does not fall in glass.",
+    "Frequency does not fall in glass: n = c/v changes SPEED (and λ = λ₀/n shrinks wavelength), but the frequency is set by the source and never changes — colour is frequency, and colour survives refraction.",
     "sin c = 1/n for glass to air, not n."
   ],
   "bounds": [
@@ -53,24 +53,21 @@
     "Glass has n = 1.50. Find sin c for a ray going from glass toward air, and state the approximate critical angle."
   ],
   "practiceQuestions": [
-    "Write Snell's law.",
+    "Write Snell's law with its meaning: n₁ sin i = n₂ sin r — angles from the normal; into a denser medium (n₂ > n₁) the ray bends toward the normal, and the law is reversible.",
     "Write sin c for glass to air.",
     "Why does a fibre keep the light in?"
   ],
   "formulas": [
-    "1/f = (μ−1)(1/R₁ − 1/R₂)",
-    "P = 1/f",
-    "n = sin((A+D)/2)/sin(A/2)"
+    "Not this topic: 1/f = (μ − 1)(1/R₁ − 1/R₂) is the lens-maker's formula; refraction at PLANE surfaces runs on Snell's law, n = c/v, sin C = 1/n and apparent depth = real depth/n.",
+    "Not this topic: P = 1/f is lens power in dioptres; the plane-surface toolkit is Snell's law, critical angle, lateral shift d = t sin(i − r)/cos r and apparent depth ratios.",
+    "Not this topic: the prism formula n = sin((A + D_m)/2)/sin(A/2) needs two refractions through angled faces; plane-surface refraction uses plain Snell's law — one boundary, one bending."
   ],
   "numericals": [
     "Glass has n = 1.50. Find sin c for a ray going from glass toward air, and state the approximate critical angle."
   ],
   "keyPoints": [
-    "• Refraction at plane surfaces — total internal reflection",
-    "Frequency stays the same.",
-    "The ray bends toward the normal when it slows.",
-    "TIR needs the larger index on the incident side.",
-    "The critical angle is the onset."
+    "Frequency stays the same: refraction changes SPEED and WAVELENGTH (λ = λ₀/n), never frequency — the source's clock does not care about the medium.",
+    "The critical angle is the onset: sin C = n₂/n₁ (dense-to-rare); at i = C the refracted ray grazes the surface at 90°, beyond it total internal reflection."
   ],
   "summary": "Snell's law bends a ray toward the normal when it enters a slower medium, and the frequency stays the same. Total internal reflection needs the light to be inside the denser medium and past the critical angle, where sin c = n2/n1. For glass of index 1.50 against air, that angle is about 42°.",
   "mcqs": [
@@ -125,22 +122,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "Into glass: toward the normal.",
-    "Out of glass, past c: TIR."
+    "Into glass: toward the normal — n₂ > n₁ means sin r < sin i; out of glass at more than C (≈ 42° for n = 1.5): total internal reflection, no refracted ray at all.",
+    "Out of glass, past c: TIR — sin C = 1/n gives C = 41.8° for n = 1.5; beyond it the interface is a perfect mirror, the optical fibre's and binocular prism's operating principle."
   ],
   "specialNotes": [
-    "For n = 1.50, c is about 42°.",
+    "For n = 1.50, C ≈ 42°: sin C = 1/1.5 = 0.667, C = 41.8° — memorise the pair; every TIR numerical either supplies n and asks for C or the reverse.",
     "The incident medium must be the denser one."
   ],
   "importantNotes": [
     "Name which side has the larger index.",
-    "Use angles from the normal."
+    "Use angles from the normal: i, r and C all measure from the perpendicular — a ray 30° above the surface strikes at 60° from the normal, and every formula here wants the 60°."
   ],
   "importantConcepts": [
-    "Snell's law",
-    "Critical angle",
-    "Total internal reflection",
-    "Optical fibre"
+    "Snell's law — n₁ sin i = n₂ sin r with angles from the normal: into a denser medium, toward the normal. Example: air to glass (1.5) at 45° bends to 28°; the law is reversible — exit at the entry angle through parallel faces.",
+    "Critical angle — sin C = n₂/n₁ (dense-to-rare): at C the refracted ray grazes at 90°. Example: glass-air C = 41.8°; water-air 48.6°; diamond-air 24.4° — the smallest C gives the most internal capture.",
+    "Total internal reflection — beyond C, from denser to rarer: 100 % reflection, no refracted ray at all. Example: rays inside a diamond strike most faces beyond 24.4° and reflect internally until they exit through the top — the sparkle is geometry.",
+    "Optical fibre — light guided by repeated TIR down a thin glass core: total internal reflection with essentially zero loss per bounce. Example: the internet's backbone runs on infrared pulses confined in hair-thin fibres; each bounce is perfectly efficient, and the bandwidth dwarfs copper."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

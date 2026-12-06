@@ -81,7 +81,7 @@
   "animation3D": "chemistry",
   "motionGraphics": "chemistry",
   "examples": [
-    "Zn|Zn²⁺||Cu²⁺|Cu: E°=+1.10V",
+    "Daniell cell quantified: Zn|Zn²⁺||Cu²⁺|Cu gives E°cell = 0.34 − (−0.76) = +1.10 V, and two electrons per zinc atom means 65.4 g of zinc dissolving delivers 2 F of charge — stoichiometry and voltage in one cell.",
     "Cu deposited by 2A for 30min: m≈1.19g"
   ],
   "practiceQuestions": [
@@ -121,9 +121,9 @@
     "Why is a diaphragm needed in the chlor-alkali cell?"
   ],
   "formulas": [
-    "E°cell = E°cathode - E°anode",
-    "Q = It",
-    "m = ZIt (Faraday's first law)"
+    "Cell potential: E°cell = E°cathode − E°anode — for Daniell, 0.34 − (−0.76) = +1.10 V; positive means the cell pushes electrons spontaneously.",
+    "Charge from current: Q = I·t — 0.5 A for 2 hours is 3,600 C, or 3,600/96,500 ≈ 0.037 F of electrons.",
+    "Faraday's first law: m = ZIt, where Z = M/nF — for copper (M = 63.5, n = 2), 1 F deposits 31.75 g; electroplating thickness is this equation with a stopwatch."
   ],
   "keyPoints": [
     "Core point for 04 electrolysis qualitative and quantitative aspect."
@@ -217,5 +217,10 @@
   "visualType": "electrolysis",
   "numericals": [
     "Problem: Predict all products of electrolysis of aqueous CuSO₄ with copper electrodes."
+  ],
+  "importantConcepts": [
+    "Electrode polarity rule: in electrolysis the cathode is NEGATIVE (cations attracted, reduction) and the anode POSITIVE (anions, oxidation) — exactly opposite to a galvanic cell.",
+    "Faraday's first law m = ZIt (Z = E/96500): 2 A for 30 min through CuSO₄ deposits m = (31.75/96500) × 2 × 1800 ≈ 1.19 g of copper — one worked number beats a page of theory.",
+    "Product prediction order: molten salts give the parent elements; aqueous salts compete with water — cations below H (Cu²⁺, Ag⁺) deposit, above H (Na⁺, K⁺) give H₂ instead."
   ]
 }

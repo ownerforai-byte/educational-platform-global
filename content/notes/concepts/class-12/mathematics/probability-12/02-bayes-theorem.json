@@ -28,7 +28,8 @@
   "animation3D": "probability-12",
   "motionGraphics": "probability-12",
   "examples": [
-    "Example 5: Application in daily life involving Bayes' Theorem"
+    "Example: machine M1 produces 60% of items with 2% defective; M2 produces 40% with 5% defective. A defective item is found: P(M2|defective) = (0.4×0.05)/[(0.6×0.02)+(0.4×0.05)] = 0.02/0.032 = 5/8.",
+    "Example: disease test — prevalence 1%, sensitivity 99%, false-positive 5%: P(disease|positive) = (0.01×0.99)/[(0.01×0.99)+(0.99×0.05)] ≈ 16.7% — counterintuitive but correct."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Bayes' Theorem with suitable example.",
@@ -43,22 +44,16 @@
     "Tree diagram layout: partitions as first branches, event as second — multiply along, then re-normalise."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Bayes' Theorem",
-    "Statement 2: Theorem related to Bayes' Theorem",
-    "Statement 3: Condition for Bayes' Theorem to be valid",
-    "Statement 4: Principle governing Bayes' Theorem",
-    "Statement 5: Corollary or consequence of Bayes' Theorem"
+    "Bayes' theorem expresses the posterior probability of a cause as its prior probability times the likelihood of the observation, normalised over all causes.",
+    "The theorem of total probability computes the probability of an event by partitioning the sample space and summing conditional contributions."
   ],
   "importantNotes": [
     "Total probability: P(A) = Σ P(Bᵢ)P(A|Bᵢ) over an exhaustive partition.",
     "Bayes: posterior = prior·likelihood ÷ total probability."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Bayes' Theorem formula",
-    "Trick 2: Elimination technique for Bayes' Theorem MCQs",
-    "Trick 3: Dimensional analysis shortcut for Bayes' Theorem",
-    "Trick 4: Memory aid for Bayes' Theorem formulas",
-    "Trick 5: Time-saving approach for Bayes' Theorem problems"
+    "Build a two-row table: rows = causes, columns = prior, likelihood, product — the denominator is the column sum; the answer is one cell over it.",
+    "Verify probabilities sum to 1 across causes before starting — an invalid prior poisons the whole computation."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Bayes' Theorem",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Bayes' Theorem",
-    "Concept 2: Key theorem or principle in Bayes' Theorem",
-    "Concept 3: Important application area of Bayes' Theorem",
-    "Concept 4: Fundamental relationship in Bayes' Theorem",
-    "Concept 5: Connection between Bayes' Theorem and other topics"
+    "Bayes flips the conditioning: you know P(A|Eᵢ) (test results given disease) but want P(Eᵢ|A) (disease given results) — the prior P(Eᵢ) does the heavy lifting.",
+    "Low-prevalence + mediocre-specificity tests yield low posterior probabilities — the medical-testing example is the standard discussion point."
   ],
   "importantTasks": [
     "Solve two Bayes problems (factory, test) with complete partitions.",
@@ -201,5 +193,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Bayes: P(Eᵢ|A) = P(Eᵢ)P(A|Eᵢ) / Σⱼ P(Eⱼ)P(A|Eⱼ)",
+    "Total probability: P(A) = Σ P(Eⱼ)P(A|Eⱼ) over the partition {Eⱼ}",
+    "Posterior ∝ prior × likelihood"
   ]
 }

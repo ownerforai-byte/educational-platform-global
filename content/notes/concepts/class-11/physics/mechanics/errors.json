@@ -46,17 +46,13 @@
     "A length is 4.00±0.04 cm. Find percentage uncertainty."
   ],
   "formulas": [
-    "Mean x̄=Σxi/N.",
+    "Mean and spread: x̄ = Σxᵢ/N, then Δx = mean of |xᵢ − x̄| — for 2.31, 2.33, 2.29 s: x̄ = 2.31 s, Δx ≈ 0.01 s, reported as (2.31 ± 0.01) s.",
     "Percentage error=(absolute error/reference magnitude)×100%."
   ],
   "keyPoints": [
-    "Repeats estimate scatter and reduce random uncertainty.",
-    "Calibration and zero checks address systematic error.",
-    "Report uncertainty with units and sensible significant figures.",
-    "Random errors are reduced by averaging",
-    "Systematic errors are not",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "Systematic errors are not removed by averaging — they shift every reading identically (zero error, calibration drift); identify and correct them before the arithmetic.",
+    "Convert units before substituting: 0.02 mm is 2 × 10⁻⁵ m — an error quoted in the wrong unit inflates or deflates the ratio silently.",
+    "Quote the unit with the result: report (2.31 ± 0.01) s, never (2.31 ± 0.01) — the error's unit is the measurement's unit."
   ],
   "summary": "Measurement uncertainty has random and systematic causes. Repetition improves random estimates; calibration and method checks are needed for systematic offsets.",
   "specialNotes": [
@@ -74,7 +70,7 @@
     "Report uncertainty with units and sensible significant figures."
   ],
   "examShortTricks": [
-    "Mean x̄=Σxi/N.",
+    "Mean x̄ = Σxᵢ/N then Δx from the deviations — and remember relative error Δx/x is what multiplies through products: quote percentage error with the answer.",
     "Percentage error=(absolute error/reference magnitude)×100%."
   ],
   "examNotes": [
@@ -83,13 +79,9 @@
     "A length is 4.00±0.04 cm. Find percentage uncertainty."
   ],
   "importantConcepts": [
-    "Repeats estimate scatter and reduce random uncertainty.",
-    "Calibration and zero checks address systematic error.",
-    "Report uncertainty with units and sensible significant figures.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Systematic vs random error — systematic shifts every reading the same way (zero error, calibration bias) and survives averaging; random scatter averages out. Example: a micrometer reading 0.02 mm with jaws closed biases every wire diameter by +0.02 mm — subtract it first; no amount of averaging removes it.",
+    "Mean and absolute error — x̄ = Σxᵢ/N, then Δx = mean of |xᵢ − x̄|. Example: readings 2.31, 2.33, 2.29 s give x̄ = 2.31 s and Δx ≈ 0.01 s; report T = (2.31 ± 0.01) s.",
+    "Relative and percentage error — Δx/x and (Δx/x)×100 %; products and quotients ADD relative errors. Example: density ρ = m/V with Δm/m = 1 % and ΔV/V = 2 % gives Δρ/ρ = 3 % — the largest error dominates the answer."
   ],
   "importantTasks": [
     "Distinguish accuracy from precision.",

@@ -42,8 +42,8 @@
   ],
   "universalFacts": [
     "answer pattern for \"Dielectric and dielectric constant\": define → method → result. Structure earns the marks on 6–10 mark questions.",
-    "C = K C_0",
-    "F_medium = F_vacuum / K"
+    "C = KC₀ holds for ANY geometry: sphere, plate, coaxial — the dielectric multiplies whatever the vacuum capacitance was; the geometry formulas stay, only ε₀ → Kε₀.",
+    "F_medium = F_vacuum/K: the dielectric screens the interaction — charges in water (K = 80) interact 80× more weakly, the electrostatic reason polar solvents dissolve salts."
   ],
   "examples": [
     "A dielectric is an insulating material. Its molecules polarise in an electric field, so a thin layer of bound charge appears on the surfaces.",
@@ -51,14 +51,14 @@
     "A vacuum capacitor has C_0 = 2.0 μF. A dielectric of K = 4 fills it. The capacitor is isolated with charge fixed. Find the new capacitance and say what happens to the potential difference."
   ],
   "practiceQuestions": [
-    "What is K?",
+    "What is K? — the dielectric constant: the ratio of the capacitance with the dielectric to the capacitance without it (C/C₀ = E₀/E); paper ≈ 3, water ≈ 80, vacuum = 1 by definition.",
     "What happens to V if Q is fixed and a dielectric is inserted?",
     "What happens to the force between charges in a medium?"
   ],
   "formulas": [
     "Governing equation for \"Dielectric and dielectric constant\" — state with units, then use in one numerical.",
-    "C = K C_0",
-    "F_medium = F_vacuum / K"
+    "C = KC₀: inserting a dielectric multiplies capacitance by K — a 2 μF air capacitor with paper (K = 3) becomes 6 μF; the plates' geometry never changed.",
+    "Force in a dielectric: F_medium = F_vacuum/K — two charges in water (K = 80) attract 80× less strongly; the polarised medium partially screens each charge from the other."
   ],
   "numericals": [
     "Set up the defining equation for \"Dielectric and dielectric constant\", substitute simple values, and compute the result with units.",
@@ -66,10 +66,9 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "A dielectric is an insulator.",
-    "K is greater than 1.",
-    "It increases capacitance.",
-    "It reduces the field inside, for a given free charge."
+    "A dielectric is an insulator that polarises: its molecules align (or stretch) against the field, weakening the field inside by factor K.",
+    "K is greater than 1 always: vacuum K = 1, air 1.0006, paper 3, water 80 — the larger K, the more the internal field is cancelled.",
+    "It increases capacitance: C = KC₀ — a paper dielectric triples the capacitance; that is what 'dielectric' does in every capacitor datasheet."
   ],
   "summary": "A dielectric polarises and has K greater than 1. It multiplies the capacitance by K. With free charge fixed, the potential difference falls. With the battery connected, the potential stays and the charge rises. The Coulomb force in the medium is the vacuum force divided by K.",
   "mcqs": [
@@ -124,22 +123,22 @@
     "A vector answer is incomplete without its direction."
   ],
   "examShortTricks": [
-    "C = K C_0.",
+    "C = KC₀: the one-line dielectric effect — multiply the capacitance, divide the internal field (E = E₀/K), divide the force (F/K); three consequences, one multiplier.",
     "Fixed Q: V falls. Fixed V: Q rises."
   ],
   "specialNotes": [
-    "K = 1 for vacuum.",
+    "K = 1 for vacuum by definition — the baseline every dielectric constant measures against; air at 1.0006 is nearly vacuum, which is why open-air capacitor problems skip K.",
     "The dielectric must fill the gap in the simple formula."
   ],
   "importantNotes": [
     "Say whether the battery stays connected.",
-    "K has no unit."
+    "K has no unit: it is a ratio of capacitances (or fields) — 1 for vacuum by definition, up to ~80 for water; quoting 'K = 3 farads' is instantly wrong."
   ],
   "importantConcepts": [
-    "Dielectric constant",
-    "Polarisation",
-    "Capacitance increase",
-    "Fixed Q or fixed V"
+    "Dielectric constant — K = C/C₀ = E₀/E: the ratio measuring how much a material weakens an internal field. Example: paper K ≈ 3, water K ≈ 80, vacuum K = 1 by definition.",
+    "Polarisation — the dielectric's molecules align (polar) or stretch (non-polar) against the field, creating bound surface charges that oppose the applied field. Example: water's permanent dipoles rotate to oppose the field; the induced dipole picture explains why K multiplies capacitance.",
+    "Capacitance increase — C = KC₀: inserting the dielectric multiplies capacitance by K at unchanged geometry. Example: the 2 μF air capacitor becomes 6 μF with paper — the datasheet's 'K' is exactly this multiplier.",
+    "Fixed Q or fixed V — the dielectric's effect depends on the electrical condition: fixed Q (battery removed) lowers V and U by K; fixed V (battery connected) raises Q and U by K. Example: the same slab inserted two ways gives opposite energy changes — the classic paradox resolved by stating the condition first."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

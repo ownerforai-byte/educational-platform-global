@@ -28,7 +28,8 @@
   "animation3D": "three-dimensional-geometry",
   "motionGraphics": "three-dimensional-geometry",
   "examples": [
-    "Example 5: Application in daily life involving Direction Cosines and Ratios"
+    "Example: line with ratios (2, −3, 6): √(4+9+36) = 7 → cosines (2/7, −3/7, 6/7); check squares sum to 1.",
+    "Example: perpendicular lines satisfy l₁l₂ + m₁m₂ + n₁n₂ = 0; parallel have proportional ratios."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Direction Cosines and Ratios with suitable example.",
@@ -43,22 +44,16 @@
     "Angle between lines from DCs: cosθ = l₁l₂+m₁m₂+n₁n₂ — the 3D dot product."
   ],
   "importantStatements": [
-    "Statement 1: Definition of Direction Cosines and Ratios",
-    "Statement 2: Theorem related to Direction Cosines and Ratios",
-    "Statement 3: Condition for Direction Cosines and Ratios to be valid",
-    "Statement 4: Principle governing Direction Cosines and Ratios",
-    "Statement 5: Corollary or consequence of Direction Cosines and Ratios"
+    "The direction cosines of a line are the cosines of the angles it makes with the positive coordinate axes and satisfy l² + m² + n² = 1.",
+    "The angle between two lines equals the angle between their direction vectors, computed by the dot product formula."
   ],
   "importantNotes": [
     "DC identity: l² + m² + n² = 1; DRs are proportional triples.",
     "Angle between lines: cosθ = sum of products of corresponding DCs."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Direction Cosines and Ratios formula",
-    "Trick 2: Elimination technique for Direction Cosines and Ratios MCQs",
-    "Trick 3: Dimensional analysis shortcut for Direction Cosines and Ratios",
-    "Trick 4: Memory aid for Direction Cosines and Ratios formulas",
-    "Trick 5: Time-saving approach for Direction Cosines and Ratios problems"
+    "Always normalise by dividing by the modulus before calling them cosines — a set whose squares do not sum to 1 is ratios, not cosines.",
+    "Perpendicularity/parallelism questions: dot product zero vs proportional components — two checks, no formula derivation needed."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Direction Cosines and Ratios",
@@ -112,11 +107,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Direction Cosines and Ratios",
-    "Concept 2: Key theorem or principle in Direction Cosines and Ratios",
-    "Concept 3: Important application area of Direction Cosines and Ratios",
-    "Concept 4: Fundamental relationship in Direction Cosines and Ratios",
-    "Concept 5: Connection between Direction Cosines and Ratios and other topics"
+    "Direction cosines are normalised direction ratios — the identity l² + m² + n² = 1 is the validity check and the fastest error-catcher.",
+    "Any scalar multiple (ka, kb, kc) gives the same line direction — direction ratios are not unique; cosines are."
   ],
   "importantTasks": [
     "Convert three DR triples to DCs and verify the identity.",
@@ -201,5 +193,10 @@
       ],
       "answer": "C"
     }
+  ],
+  "formulas": [
+    "Direction cosines: l, m, n with l² + m² + n² = 1; l = cos α etc. (α, β, γ = angles with axes)",
+    "Direction ratios a, b, c → l = a/√(a²+b²+c²) etc.",
+    "Angle between lines with cosines (l₁,m₁,n₁), (l₂,m₂,n₂): cos θ = l₁l₂ + m₁m₂ + n₁n₂"
   ]
 }

@@ -52,10 +52,10 @@
     "Derivation result for Cubical and Superficial Expansion"
   ],
   "keyPoints": [
-    "γ = 3α for an isotropic solid",
-    "Superficial expansion β = 2α",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "γ = 3α for an isotropic solid: the cube's side grows by α, so its volume grows thrice — (1 + αΔT)³ ≈ 1 + 3αΔT for small ΔT.",
+    "Superficial expansion β = 2α: the square's area grows twice as fast as its side — a 1 m² steel plate (α = 1.2 × 10⁻⁵) gains 24 × 10⁻⁶ m² per 10 K.",
+    "Convert units before substituting: ΔT in K equals ΔT in °C (differences agree), but l₀ must be in the unit you want Δl in — metres with α per kelvin give metres.",
+    "Quote the unit with the result: 'ΔV = 3.6 cm³' — coefficients carry K⁻¹, expansions carry the length unit cubed; state which."
   ],
   "summary": "Cubical and Superficial Expansion is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
@@ -67,15 +67,12 @@
     "A metal has α = 1.2 × 10^−5 per kelvin. Find β and γ. β = 2α = 2.4 × 10^−5 per kelvin. γ = 3α = 3.6 × 10^−5 per kelvin."
   ],
   "importantNotes": [
-    "Δl = αl₀ΔT; β = 2α, γ = 3α.",
+    "The α → β → γ chain: linear Δl = αl₀ΔT, area ΔA = βA₀ΔT with β = 2α, volume ΔV = γV₀ΔT with γ = 3α — three formulas, one coefficient; measure α and the other two come free.",
     "Applications: bimetallic strips, expansion gaps."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Cubical and Superficial Expansion formula",
-    "Trick 2: Elimination technique for Cubical and Superficial Expansion MCQs",
-    "Trick 3: Dimensional analysis shortcut for Cubical and Superficial Expansion",
-    "Trick 4: Memory aid for Cubical and Superficial Expansion formulas",
-    "Trick 5: Time-saving approach for Cubical and Superficial Expansion problems"
+    "Give α, derive β and γ mentally (×2, ×3) — coefficient-conversion questions are free marks.",
+    "Liquid-in-container numericals: subtract... add the vessel's γ to the measured apparent value; the direction ('real is bigger') prevents sign errors."
   ],
   "examNotes": [
     "State the small-expansion approximation when using β = 2α, γ = 3α.",
@@ -118,11 +115,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Cubical and Superficial Expansion",
-    "Concept 2: Key theorem or principle in Cubical and Superficial Expansion",
-    "Concept 3: Important application area of Cubical and Superficial Expansion",
-    "Concept 4: Fundamental relationship in Cubical and Superficial Expansion",
-    "Concept 5: Connection between Cubical and Superficial Expansion and other topics"
+    "The factor ladder β = 2α and γ = 3α comes from expanding (1 + αΔT)² and (1 + αΔT)³ to first order — geometry, not new physics.",
+    "Liquids show only APPARENT expansion in a vessel: γ_real = γ_apparent + γ_vessel — the container's own expansion hides part of the liquid's."
   ],
   "importantTasks": [
     "Compute one linear, one superficial and one cubical expansion."

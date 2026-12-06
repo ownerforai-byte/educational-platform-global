@@ -18,7 +18,7 @@
     "❌ Assuming transformer works on DC ✅ Transformer only operates on AC as it requires a *changing* magnetic flux to induce EMF (DC has constant flux).",
     "❌ Thinking voltage ratio is independent of current ratio ✅ According to the law of conservation of energy (P_in = P_out for an ideal transformer), voltage and current are inversely proportional: V_p/V_s = I_s/I_p.",
     "❌ Forgetting eddy currents exist in the core ✅ Eddy currents are circular induced currents in the core that cause energy loss as heat; they are minimized by using laminated iron cores.",
-    "A transformer does not change DC.",
+    "A transformer does not change DC: dΦ/dt = 0 for steady current means zero induced emf — only the switch-on/off transient registers; the transformer is fundamentally an AC machine.",
     "Step-up voltage does not step up current.",
     "The turns ratio is not the current ratio. The current ratio is inverted.",
     "Laminations are about eddy currents, not about the turns ratio."
@@ -66,11 +66,10 @@
     "Governing equation for \"Transformer — principle, types, and losses\" — state with units, then use in one numerical."
   ],
   "keyPoints": [
-    "Principle of Mutual Induction",
-    "Step-up vs Step-down transformers",
-    "Causes of Energy Loss (Hysteresis, Eddy currents, etc.)",
-    "Transformer Ratio (Voltage and Turns)",
-    "Efficiency"
+    "Principle of mutual induction: a changing primary current creates a changing shared flux, inducing the secondary emf — DC gives a momentary blip only, never steady transfer.",
+    "Step-up vs step-down transformers: N_s > N_p raises voltage and divides current; the product VI is (ideally) invariant.",
+    "Causes of energy loss (hysteresis, eddy currents, copper loss, flux leakage) — each has a named cure: soft iron, laminated cores, thick windings, tight coupling.",
+    "Efficiency η = P_out/P_in: real power transformers achieve 95–99 %; the losses are the four named mechanisms."
   ],
   "summary": "A transformer changes AC voltage based on mutual induction. It uses the turns ratio to step voltage up or down, while ideally conserving power. Energy losses are mitigated through core design and winding techniques.",
   "specialNotes": [
@@ -82,14 +81,14 @@
     "An ideal transformer wastes no power, so V_p I_p = V_s I_s. A step-up of voltage is a step-down of current. Energy is not created."
   ],
   "importantNotes": [
-    "LC oscillation f = 1/2π√(LC).",
+    "Transformer frequency note: the transformer transfers power at ANY frequency within its design band — the LC resonance f = 1/2π√(LC) belongs to tank circuits, not to transformers; mixing the two chapters' formulas is the planted error.",
     "Transformer ratio and transmission economics."
   ],
   "examShortTricks": [
     "Trick 1: Turns ratio = Voltage ratio.",
     "Trick 2: Step-up: N_s > N_p, V_s > V_p, I_s < I_p.",
     "Trick 3: Step-down: N_s < N_p, V_s < V_p, I_s > I_p.",
-    "Trick 4: P_in = P_out for ideal.",
+    "P_in = P_out for an ideal transformer: V_pI_p = V_sI_s — stepping 10× in voltage divides current 10×; quote the invariance and the 'no free energy' conclusion follows in one line.",
     "Trick 5: Eddy current = laminated core."
   ],
   "examNotes": [
@@ -152,11 +151,11 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Mutual Induction",
-    "Concept 2: Turns Ratio",
-    "Concept 3: Energy Loss",
-    "Concept 4: Efficiency",
-    "Concept 5: Step-up/down"
+    "Mutual induction principle — the primary's changing current creates a changing shared flux, inducing the secondary's emf: ε_s/ε_p = N_s/N_p. Example: 100:1,000 turns steps 220 V to 2,200 V; the same flux threads both coils, so the ratio is pure geometry.",
+    "Step-up vs step-down — N_s > N_p raises voltage (power stations to grid); N_s < N_p lowers it (grid to homes at 220 V). Example: the grid runs at 132 kV to cut I²R line losses (P = I²R, so small I wins); the local transformer steps it down for safety.",
+    "Causes of energy loss — copper loss (I²R in windings), eddy currents (core heating, cured by laminated cores), hysteresis (magnetisation cycling, cured by soft iron), flux leakage (imperfect coupling). Example: laminating the core into insulated sheets breaks the eddy-current loops — each layer's high resistance strangles its own circulation.",
+    "Efficiency — η = P_out/P_in, typically 95–99 % for power transformers. Example: a 100 kVA transformer at 97 % efficiency dissipates 3 kW as heat — the oil cooling exists for exactly this 3 %.",
+    "Turns ratio and current — I_s/I_p = N_p/N_s: voltage up means current down. Example: stepping 220 V to 11 kV divides the current by 50 — the thin grid wires carry 1/50th the current they otherwise would, which is the entire economic argument for high-voltage transmission."
   ],
   "importantTasks": [
     "Compute one LC frequency and one transformer ratio."

@@ -433,9 +433,9 @@
     "g at height h: $g' = g\\left(\\frac{R}{R+h}\\right)^2$",
     "Newton's law of gravitation: F = Gm₁m₂/r²",
     "Gravitational field strength: g = GM/r²",
-    "Orbital velocity: v = √(GM/r)",
-    "Orbital period: T = 2π√(r³/GM)",
-    "g at height h: g' = g(R/(R+h))²"
+    "Orbital velocity: v = √(GM/r) — for a low Earth orbit (r ≈ R), v = √(gR) ≈ 7.9 km/s; halving the orbital radius raises the speed only √2-fold, not twofold.",
+    "Orbital period: T = 2π√(r³/GM) — Kepler's third law in disguise: T² ∝ r³; the Moon's r is 60 Earth radii, so its period is 60^1.5 ≈ 465× our 84-minute low-orbit period.",
+    "g at altitude: g' = g(R/(R+h))² — at h = R (two radii from centre), g' = g/4 = 2.45 m/s²; the inverse-square law in its altitude form."
   ],
   "keyPoints": [
     "$F = \\frac{Gm_1m_2}{r^2}$ — force is always attractive, proportional to both masses, inverse-square in distance.",
@@ -480,7 +480,7 @@
     "Orbital speed around Earth: $v = \\sqrt{\\frac{GM}{r}} \\approx 7.9 \\text{ km/s}$ near the surface.",
     "For g at height: g' = g(R/(R+h))²; at h = R, g' = g/4.",
     "Memorise G = 6.67×10⁻¹¹ N·m²/kg² — it will not be provided in exams.",
-    "To find Earth's mass: M = gR²/G.",
+    "Earth's mass from surface gravity: M = gR²/G — plug g = 9.8, R = 6.4 × 10⁶ m, G = 6.67 × 10⁻¹¹ and out comes 6 × 10²⁴ kg; one measurement at the surface weighs the whole planet.",
     "Orbital speed around Earth: v = √(GM/r) ≈ 7.9 km/s near the surface."
   ],
   "examNotes": [

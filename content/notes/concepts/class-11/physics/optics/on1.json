@@ -50,13 +50,8 @@
     "Lens: 1/f=1/v−1/u, m=v/u (Cartesian convention)."
   ],
   "keyPoints": [
-    "Equations and ray sketches should agree.",
-    "Mirrors and lenses use different signed image equations.",
-    "Image size depends on object distance as well as focal length.",
-    "A ray through the centre of a spherical mirror reflects back on itself",
-    "A ray parallel to the axis of a convex lens passes through the far focus",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "Convert units before substituting: angles from the normal into sin directly; the refractive index ratio n₂/n₁ enters Snell's law as a pure number.",
+    "Quote the unit with the result: angles in degrees, refractive index unitless — 'n = 1.5' and 'C = 41.8°' are complete answers in this topic."
   ],
   "summary": "Mirrors and lenses share ray-construction logic but use different signed image equations. Apply the correct convention, then classify image position, orientation and size.",
   "specialNotes": [
@@ -83,13 +78,9 @@
     "Construct a ray diagram for an object between F and C of a concave mirror."
   ],
   "importantConcepts": [
-    "Equations and ray sketches should agree.",
-    "Mirrors and lenses use different signed image equations.",
-    "Image size depends on object distance as well as focal length.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Refraction and Snell's law — n₁ sin i = n₂ sin r governs every bending: into glass (n = 1.5) from air at 40° bends to 25.4°. Example: the straight-straw-appears-bent effect is Snell's law photographed in a glass of water.",
+    "Critical angle and TIR — from denser to rarer beyond C, light reflects totally: sin C = 1/n. Example: diamond's n = 2.42 gives C = 24.4° — almost every internal ray meets TIR, which is why diamonds hold light until it exits through the top facets.",
+    "Apparent depth — real depth/apparent depth = n: a pool 2 m deep looks 1.5 m deep through water (n = 1.33). Example: the 2-for-3 depth ratio is why spearfishing aims BELOW the seen fish — the refraction that lifts the image lifts it by exactly this factor."
   ],
   "importantTasks": [
     "For a convex lens f=+12 cm and u=−36 cm, find v and m.",

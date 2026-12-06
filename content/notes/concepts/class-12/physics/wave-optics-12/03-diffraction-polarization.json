@@ -36,7 +36,8 @@
   "animation3D": "wave-optics-12",
   "motionGraphics": "wave-optics-12",
   "examples": [
-    "Example 5: Application in daily life involving Diffraction and Polarization"
+    "Example: slit a = 0.2 mm, λ = 500 nm, D = 1 m: central fringe width = 2λD/a = 5 mm — diffraction is easily visible for this geometry.",
+    "Example: Brewster angle for glass (n = 1.5): θ_p = tan⁻¹(1.5) ≈ 56.3° — reflected light fully polarised there."
   ],
   "practiceQuestions": [
     "Q1. Define and explain Diffraction and Polarization with suitable example.",
@@ -55,15 +56,12 @@
     "The central band is twice as wide as the side bands. Most of the light is in that centre. This is not the equal spacing of Young's two-slit fringes."
   ],
   "importantNotes": [
-    "Single-slit minima: a sinθ = nλ.",
-    "Brewster: tanθ_p = n."
+    "Single-slit minima at a sin θ = nλ: a 0.2 mm slit and 600 nm light put the first dark edges at ±0.17° — the central bright band spans twice that; the width varies inversely with a.",
+    "Brewster: tan θ_p = n — glass (1.5) polarises at 57°, water (1.33) at 53°; the reflected ray at these angles is fully plane-polarised and perpendicular to the refracted ray."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Diffraction and Polarization formula",
-    "Trick 2: Elimination technique for Diffraction and Polarization MCQs",
-    "Trick 3: Dimensional analysis shortcut for Diffraction and Polarization",
-    "Trick 4: Memory aid for Diffraction and Polarization formulas",
-    "Trick 5: Time-saving approach for Diffraction and Polarization problems"
+    "Central diffraction maximum is TWICE the width of subsidiary maxima — the one number that answers most diffraction comparisons.",
+    "Brewster: reflected ⊥ refracted at θ_p, tan θ_p = n — quote the perpendicularity, it is the physical content."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Diffraction and Polarization",
@@ -106,11 +104,8 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Diffraction and Polarization",
-    "Concept 2: Key theorem or principle in Diffraction and Polarization",
-    "Concept 3: Important application area of Diffraction and Polarization",
-    "Concept 4: Fundamental relationship in Diffraction and Polarization",
-    "Concept 5: Connection between Diffraction and Polarization and other topics"
+    "Diffraction vs interference: diffraction fringes UNEQUAL width and rapidly falling intensity; YDSE fringes equal width — the visual difference is the exam discriminator.",
+    "Polarisation proves light is a TRANSVERSE wave — longitudinal waves (sound) cannot be polarised; this argument is the classic theory question."
   ],
   "importantTasks": [
     "Compute one diffraction minimum and one Brewster angle."
@@ -173,5 +168,10 @@
   "numericals": [
     "Problem: Light of 500 nm passes a slit of 0.2 mm — find the angular width of the central maximum.",
     "Problem: Find Brewster's angle for glass (n = 1.5)."
+  ],
+  "formulas": [
+    "Single slit: minima at a sin θ = nλ; central maximum width = 2λD/a (double the others)",
+    "Resolving limit (Rayleigh): θ_min = 1.22λ/D; Brewster's law: n = tan θ_p (polarising angle)",
+    "Malus' law: I = I₀cos²θ (transmitted through analyser at angle θ)"
   ]
 }

@@ -50,7 +50,7 @@
   "examShortTricks": [
     "Recall the formula for Precision, Accuracy & Significant Figures.",
     "Use scientific notation when trailing zeros are ambiguous.",
-    "Round once, at the end."
+    "Round once, at the end: carry full precision through the calculation and round only the final answer — rounding at each step (2.5 × 3.2 → 8 → 8.0) accumulates error the marker will penalise."
   ],
   "examNotes": [
     "Definition, then formula, then substitution.",
@@ -99,11 +99,10 @@
     }
   ],
   "importantConcepts": [
-    "Definition and significance of Precision, Accuracy & Significant Figures.",
-    "Accuracy",
-    "Precision",
-    "Significant figures",
-    "Rounding"
+    "Accuracy — closeness to the TRUE value: a balance calibrated wrong gives consistently wrong readings (precise, inaccurate). Example: three masses reading 101.2, 101.3, 101.1 g for a true 100 g are precise to 0.1 g but inaccurate by 1.2 g — the distinction the definitions encode.",
+    "Precision — closeness among REPEATED readings: small scatter means high precision, regardless of truth. Example: a stopwatch read to 0.01 s is more precise than one read to 0.1 s, even if its button lag biases every timing.",
+    "Significant figures — the digits that carry meaning: 2.50 has three (trailing zero after decimal counts), 0.025 has two, 250 is ambiguous (write 2.5 × 10²). Example: 1.20 × 10³ m has three s.f. — the exponent notation makes the precision explicit where '1200' hides it.",
+    "Rounding — half-up (or half-to-even, stated once) applied at the FINAL step: 8.764 × 2.1 = 18.4044 → 2 s.f. → 18. Example: rounding mid-calculation (8.764→8.8 first) can move the last digit; carry full precision, round once, state the rule used."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

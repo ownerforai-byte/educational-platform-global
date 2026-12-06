@@ -28,8 +28,8 @@
     "❌ skip the key fact → ✅ ohm's law: v = ir; r = ρl/a (resistivity ρ depends on material)..",
     "Ohm's law is not a law of every component.",
     "The temperature condition is part of the statement.",
-    "Slope of I against V is 1/R.",
-    "A diode has no single resistance."
+    "Slope of I against V is 1/R, not R: plotting I (y) vs V (x) gives slope 1/R — an I–V line of slope 2 means R = 0.5 Ω; reading the slope as R inverts every answer.",
+    "A diode has no single resistance: its I–V curve is exponential in forward and blocking in reverse — V/I changes at every point, so 'the resistance of a diode' is meaningless without specifying the operating point."
   ],
   "bounds": [
     "Covers only: ohm's law, its limitations (within Current Electricity).",
@@ -58,18 +58,15 @@
     "Name a device that is non-ohmic in both directions of the voltage."
   ],
   "formulas": [
-    "V = IR",
-    "P = IV = I²R = V²/R",
-    "V_term = E − Ir"
+    "V = IR at constant temperature: 12 V across 4 Ω gives 3 A — the law's domain is ohmic conductors at fixed temperature; the filament lamp is already an exception.",
+    "P = IV = I²R = V²/R: three power faces — a 12 V 3 A device dissipates 36 W whichever form you compute.",
+    "Terminal voltage: V_term = E − Ir — a 12 V battery with r = 0.5 Ω at 3 A delivers 10.5 V; the 1.5 V 'lost volts' warm the battery."
   ],
   "numericals": [
     "A metal resistor is at a steady temperature and has R = 3.0 Ω. The potential difference is 6.0 V. Find the current and the power."
   ],
   "keyPoints": [
-    "Proportionality needs constant temperature.",
-    "The I–V graph of an ohmic metal is a straight line.",
-    "A lamp curves as it heats.",
-    "A diode conducts differently each way."
+    "A lamp curves as it heats: its filament's R grows with temperature, so the I–V plot bends away from the line — Ohm's law is a constant-temperature statement, and the filament refuses the constant."
   ],
   "summary": "Ohm's law is V = I R for a metal at constant temperature, and the I–V graph is then a straight line. A filament leaves that line as it heats, and a diode does not have one resistance at all. The law is used inside the range where R is constant.",
   "mcqs": [
@@ -128,7 +125,7 @@
     "Lamp and diode: do not quote one R."
   ],
   "specialNotes": [
-    "The ohm is 1 V per ampere.",
+    "The ohm is 1 V per ampere: R = 1 Ω means 1 A flows under 1 V — the definition that ties the unit to the law it names.",
     "A constantan wire is chosen in the laboratory because its resistance changes little with temperature."
   ],
   "importantNotes": [
@@ -136,10 +133,10 @@
     "Do not apply one R to a glowing lamp."
   ],
   "importantConcepts": [
-    "Ohmic metal",
-    "Constant temperature",
-    "Filament curve",
-    "Diode"
+    "Ohmic metal — a conductor obeying V = IR at constant temperature: straight I–V line through the origin. Example: manganin wire holds R constant across the lab's voltage range — the calibration standard because its α ≈ 0.",
+    "Constant temperature — Ohm's law's hidden condition: resistance depends on temperature, so the law holds only while T stays fixed. Example: the same copper wire reads different R in ice water and boiling water — the law never said otherwise.",
+    "Filament curve — a lamp's I–V bends: R grows as the filament heats (α > 0), so the plot flattens at high V. Example: a '100 W, 220 V' bulb measures only ~10 Ω cold and 484 Ω hot — inrush current on switch-on is why bulbs fail at the moment of lighting.",
+    "Diode — the extreme non-ohmic case: conducts exponentially above ~0.7 V forward, blocks in reverse — V/I varies at every point, so a single R is meaningless. Example: the diode curve's one-sidedness is what turns AC into DC in every rectifier."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

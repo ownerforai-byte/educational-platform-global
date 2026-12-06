@@ -44,7 +44,7 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "Φ = EA cos θ; ∮E·dA = q_enc/ε₀."
+    "Φ = EA cos θ counts field lines through a surface; Gauss's law ∮E·dA = q_enc/ε₀ converts symmetry into field values — the sphere around a point charge gives 4πr²E = q/ε₀ → E = kq/r², Coulomb recovered."
   ],
   "summary": "**Electric flux** through area A in field E is $\\Phi = EA\\cos\\theta$ (N m²C⁻¹) — the field-line count through a surface. **Gauss's law** states that the total flux through any closed surface equals $q_{enclosed}/\\varepsilon_0$ (NEB 2023, 2024, 5m). Applied to an infinite plane sheet of charge with a cylindrical pillbox: flux $2EA$ = enclosed $\\sigma A/\\varepsilon_0$, giving the uniform field $E = \\sigma/2\\varepsilon_0$, independent of distance. The law works only cleanly when symmetry makes E constant over the Gaussian surface — spheres, lines, sheets — and it immediately explains the absence of field inside conductors.",
   "mcqs": [
@@ -148,7 +148,7 @@
     "Verified PYQs: Gauss's law + plane sheet (2023, 2024 — 5m each)."
   ],
   "examShortTricks": [
-    "\"Sheet: 2EA = σA/ε₀ → E = σ/2ε₀.\""
+    "Sheet: 2EA = σA/ε₀ → E = σ/2ε₀ — the pillbox straddling an infinite sheet counts TWO flat faces, hence the 2; the field is uniform (no 1/r²) because the sheet is infinite."
   ],
   "examNotes": [
     "Draw the pillbox and label both faces — diagram marks are real."

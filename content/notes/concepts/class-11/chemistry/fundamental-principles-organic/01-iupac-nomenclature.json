@@ -47,7 +47,7 @@
     "❌ In-situ and ex-situ conservation are the same. ✅ In-situ = conservation in natural habitat (national parks); Ex-situ = conservation outside habitat (zoos, seed banks)."
   ],
   "examples": [
-    "Benzene: resonance stabilization",
+    "IUPAC naming worked: CH₃–CH₂–OH is ethanol (ethan- + -ol, functional group suffix), CH₃–COOH is ethanoic acid, and CH₃–CH=CH₂ is propene — longest chain, lowest locants, suffix for the senior group.",
     "SN2 reaction: nucleophilic substitution"
   ],
   "formulas": [
@@ -241,5 +241,13 @@
   "visualType": "iupac-nomenclature",
   "numericals": [
     "Problem: Name five given structures up to C6 with branches."
+  ],
+  "importantConcepts": [
+    "Rule hierarchy: longest chain → lowest locants for the principal group → alphabetical prefixes (di/tri ignored in alphabetising) — apply in this order and names are unique.",
+    "Locant example: CH₃CH(OH)CH₂CH₃ is butan-2-ol, not 2-butanone of anything — the functional group suffix (-ol) takes the lowest locant over prefixes."
+  ],
+  "examShortTricks": [
+    "Number from BOTH ends, pick the direction giving the principal group the lowest locant first, then substituents — the two-end comparison is the entire technique.",
+    "Common traps: 2-methylpropane (not isobutane) in IUPAC answers; ethyl before methyl alphabetically in 3-ethyl-2-methylhexane."
   ]
 }

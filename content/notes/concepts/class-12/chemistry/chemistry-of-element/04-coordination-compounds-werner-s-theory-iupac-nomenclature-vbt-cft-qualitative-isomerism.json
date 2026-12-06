@@ -55,20 +55,20 @@
     "solve / apply for \"Coordination compounds: Werner's theory, IUPAC nomenclatu…\" and verify the answer is plausible."
   ],
   "formulas": [
-    "V_rms = V₀/√2",
-    "Z_L = ωL, Z_C = 1/(ωC)",
-    "ω₀ = 1/√(LC)"
+    "EAN rule (effective atomic number): EAN = Z − oxidation state + donated electrons — [Fe(CN)₆]⁴⁻ gives 26 − 2 + 12 = 36 (krypton), the old but still-quoted stability rule.",
+    "Magnetic moment: μ = √(n(n+2)) BM for n unpaired electrons — [Fe(CN)₆]³⁻ (1 unpaired) gives 1.73 BM vs [FeF₆]³⁻ (5) at 5.92 BM; the measurement decides low vs high spin.",
+    "Crystal field splitting: Δo = t₂g↔e_g gap — weak-field ligands give small Δo (high spin), strong-field give large Δo (low spin); colour itself measures Δo (absorbed light = Δo)."
   ],
   "numericals": [
     "EAN rule: EAN = Z − ox.no + 2×CN; for [Fe(CN)₆]⁴⁻: 26 − 2 + 12 = 36 (Kr) — stable.",
     "CFT: d-orbital splitting Δo for octahedral; d⁴ high-spin vs low-spin — t₂g³eg¹ vs t₂g⁴eg⁰, count CFSE (0.6Δo vs 1.6Δo)."
   ],
   "keyPoints": [
-    "• Coordination compounds",
-    "• Werner's theory",
-    "• IUPAC nomenclature",
-    "• Qualitative",
-    "• Isomerism"
+    "Werner's theory: metals show two valences — primary (ionisable, e.g. the 3 Cl⁻ outside) and secondary (coordination, e.g. the 6 NH₃ inside); AgNO₃ precipitates only 3 of 4 Cl⁻ in CoCl₃·4NH₃, the experiment that proved coordination spheres.",
+    "Nomenclature: ligands alphabetically before the metal (pentaamminechlorocobalt(III) chloride), anionic ligands end in -ido (chlorido, cyanido), oxidation state in Roman numerals, and the whole complex bracketed with counter-ions outside.",
+    "Valence bond theory: inner-orbital complexes use (n−1)d (low spin, e.g. [Fe(CN)₆]³⁻ d²sp³), outer-orbital use nd (high spin, e.g. [FeF₆]³⁻ sp³d²) — hybridisation decides geometry and magnetic moment together.",
+    "Crystal field theory: ligands split the d orbitals into t₂g and e_g sets (Δo); weak-field ligands (F⁻, H₂O) give high spin, strong-field (CN⁻, CO) give low spin — the spectrochemical series is the ranking.",
+    "Isomerism pairs: ionisation ([Co(NH₃)₅Br]SO₄ vs [Co(NH₃)₅SO₄]Br — different ions out), linkage (NO₂⁻ via N or O), coordination (counter-ion inside), and geometrical cis/trans for octahedral MA₄B₂."
   ],
   "summary": "Coordination compounds: Werner's theory, IUPAC nomenclatu… (Chemistry of Element, Chemistry, class-12-notes) covers Coordination compounds, Werner's theory, IUPAC nomenclature. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
   "mcqs": [
