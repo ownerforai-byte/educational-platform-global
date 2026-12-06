@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { HomePublic } from "@/components/home/home-public";
 import { useSession } from "@/features/auth/hooks/use-session";
 import { accessLevelFor, TIER_HOME_PATHS } from "@/lib/core/access-level";
+import { readTierCookie } from "@/lib/auth/tier-cookie";
 
 function TierSplash() {
   return (
@@ -20,7 +21,16 @@ export function TierHomeRouter({ redirectGuest = false }: { redirectGuest?: bool
   const tier = accessLevelFor(user);
 
   useEffect(() => {
-    if (isLoading) return;
+    if (isLoading) {
+      // The rn-tier cookie (set beside the session cookie on every sign-in)
+      // tells us the likely destination before the profile fetch resolves, so
+      // the tier home is prefetched and opens without a second round-trip.
+      // Never used for the redirect itself: a stale cookie must not bounce a
+      // signed-out visitor into a gated page.
+      const hinted = readTierCookie();
+      if (hinted !== "guest") router.prefetch(TIER_HOME_PATHS[hinted]);
+      return;
+    }
     if (tier === "guest") {
       if (redirectGuest) router.replace("/");
       return;

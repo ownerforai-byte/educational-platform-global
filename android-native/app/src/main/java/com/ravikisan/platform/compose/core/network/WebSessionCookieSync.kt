@@ -12,9 +12,23 @@ object WebSessionCookieSync {
     const val WEB_ORIGIN = "https://harindrasah.com.np"
     private const val WWW_WEB_ORIGIN = "https://www.harindrasah.com.np"
     private const val SESSION_COOKIE_NAME = "sb-access-token"
+    private const val TIER_COOKIE_NAME = "rn-tier"
     private const val SESSION_COOKIE_MAX_AGE_SEC = 3600
+    private const val TIER_COOKIE_MAX_AGE_SEC = 30 * 24 * 60 * 60
 
-    fun writeCookie(token: String?) {
+    /** Same ladder as the web `aiSparkTierFor`; a hint only, gates re-check the session. */
+    internal fun tierOf(role: String?, plan: String?, premiumStatus: Boolean?): String {
+        val r = role?.lowercase().orEmpty()
+        val p = plan?.lowercase().orEmpty()
+        return when {
+            r == "owner" -> "owner"
+            r == "pro" || p == "pro" || premiumStatus == true -> "pro"
+            r == "plus" || p == "plus" || p == "plus_20" -> "plus"
+            else -> "member"
+        }
+    }
+
+    fun writeCookie(token: String?, tier: String? = null) {
         runCatching {
             val cookieManager = CookieManager.getInstance()
             cookieManager.setAcceptCookie(true)
@@ -23,8 +37,15 @@ object WebSessionCookieSync {
             } else {
                 "$SESSION_COOKIE_NAME=; Path=/; Max-Age=0; Secure; SameSite=Lax"
             }
-            cookieManager.setCookie(WEB_ORIGIN, cookieValue)
-            cookieManager.setCookie(WWW_WEB_ORIGIN, cookieValue)
+            val tierValue = if (!token.isNullOrBlank() && tier != null) {
+                "$TIER_COOKIE_NAME=$tier; Path=/; Max-Age=$TIER_COOKIE_MAX_AGE_SEC; Secure; SameSite=Lax"
+            } else {
+                "$TIER_COOKIE_NAME=; Path=/; Max-Age=0; Secure; SameSite=Lax"
+            }
+            for (origin in listOf(WEB_ORIGIN, WWW_WEB_ORIGIN)) {
+                cookieManager.setCookie(origin, cookieValue)
+                cookieManager.setCookie(origin, tierValue)
+            }
             cookieManager.flush()
         }
     }

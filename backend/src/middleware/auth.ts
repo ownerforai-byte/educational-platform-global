@@ -29,6 +29,46 @@ export const SESSION_COOKIE = "sb-access-token";
 export const FIREBASE_SESSION_COOKIE = SESSION_COOKIE;
 
 /**
+ * Non-httpOnly tier hint cookie (`guest|member|plus|pro|owner`) set whenever a
+ * session is issued, so the page can route a signed-in visitor straight to
+ * their tier home without waiting for the profile fetch. Display hint only:
+ * every real gate still enforces the tier from the server-verified session.
+ */
+export const TIER_COOKIE = "rn-tier";
+
+/** Same ladder as the frontend `aiSparkTierFor` (frontend/features/ai/ai-spark-tiers.ts). */
+export function tierForUser(u: {
+  email?: string | null;
+  role?: string | null;
+  plan?: string | null;
+  premiumStatus?: boolean | null;
+}): "member" | "plus" | "pro" | "owner" {
+  const role = (u.role ?? "").toLowerCase();
+  const plan = (u.plan ?? "").toLowerCase();
+  if (role === "owner") return "owner";
+  if (role === "pro" || plan === "pro" || u.premiumStatus === true) return "pro";
+  if (role === "plus" || plan === "plus" || plan === "plus_20") return "plus";
+  return "member";
+}
+
+type TierCookieResponse = { cookie: (name: string, value: string, options: Record<string, unknown>) => unknown; clearCookie: (name: string, options: Record<string, unknown>) => unknown };
+
+/** Set the readable tier hint next to the httpOnly session cookie. */
+export function setTierCookie(res: TierCookieResponse, user: Parameters<typeof tierForUser>[0]): void {
+  res.cookie(TIER_COOKIE, tierForUser(user), {
+    httpOnly: false,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 30 * 24 * 60 * 60 * 1000,
+  });
+}
+
+export function clearTierCookie(res: TierCookieResponse): void {
+  res.clearCookie(TIER_COOKIE, { path: "/" });
+}
+
+/**
  * Structured auth operation for logging.
  */
 type AuthOperation = "token_verified" | "token_invalid" | "token_expired" | "token_revoked" | "auth_failed";

@@ -91,7 +91,14 @@ router.get("/me", requireAuth, async (req: Request, res: Response) => {
     }
 
     // Fallback to Postgres if Firestore read fails or returns null
-    let profile = firestoreProfile;
+    let profile: {
+      displayName: string | null;
+      email: string;
+      avatar?: string | null;
+      tier: string;
+      createdAt: Date;
+      updatedAt: Date;
+    } | null = firestoreProfile;
     if (!profile) {
       const { data: postgresProfile, error } = await getProfileById(
         user.id,

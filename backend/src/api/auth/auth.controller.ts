@@ -41,12 +41,16 @@ import {
   AuthProviderError,
 } from "../../auth/supabase";
 import { alignNonOwnerToMemberBaseline, ensureAuthProfile } from "../../services/auth-profile.js";
+import { initializeProfile } from "../../services/firestore-profile.service.js";
 import {
   sendConditionalNotification,
   sendNotification,
 } from "../../notifications/notification.service.js";
 import {
   SESSION_COOKIE,
+  setTierCookie,
+  clearTierCookie,
+  tierForUser,
   extractToken,
   getUserFromRequest,
   loadProfileRole,
@@ -202,6 +206,8 @@ type AppBridgeRecord = {
   next: string;
   expiresAt: number;
   used: boolean;
+  /** Tier hint for the rn-tier cookie, carried from the minting app session. */
+  tier?: string;
 };
 
 const APP_BRIDGE_COLLECTION = "app_bridge_codes";
@@ -438,6 +444,7 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
       identity.fullName,
     );
     setSessionCookie(res, parsed.data.accessToken);
+    setTierCookie(res, user);
     if (!useFirebaseAuth() && parsed.data.refreshToken) {
       setRefreshCookie(res, parsed.data.refreshToken);
     }
@@ -511,6 +518,8 @@ router.post("/login", async (req: Request, res: Response) => {
       return;
     }
     await ensureAuthProfile(verified.uid, { email: accountEmail, fullName: verified.displayName });
+    // Initialize Firestore profile on first login
+    await initializeProfile(verified.uid, accountEmail, verified.displayName || "");
     const accessStatus = await readAccessStatus(verified.uid);
     if (accessStatus === "REJECTED") {
       accessDenied(res, accessStatus, verified.uid);
@@ -520,6 +529,7 @@ router.post("/login", async (req: Request, res: Response) => {
     const user = await resolveSessionUser(verified.uid, accountEmail);
     const extended = await buildExtendedUser(user.id, user.email, user.role, verified.displayName);
     setSessionCookie(res, idToken);
+    setTierCookie(res, extended);
     if (process.env.NODE_ENV !== "test") {
       void sendNotification(verified.uid, {
         kind: "login_success",
@@ -570,6 +580,7 @@ router.post("/login", async (req: Request, res: Response) => {
   const extended = await buildExtendedUser(user.id, user.email, user.role);
 
   setSessionCookie(res, data.session.access_token, data.session.expires_in);
+  setTierCookie(res, extended);
   if (data.session.refresh_token) setRefreshCookie(res, data.session.refresh_token);
 
   const body: LoginResponse = { user: extended, accessToken: data.session.access_token };
@@ -694,6 +705,7 @@ router.post("/signup", async (req: Request, res: Response) => {
       return;
     }
     setSessionCookie(res, accessToken);
+    setTierCookie(res, extended);
     if (process.env.NODE_ENV !== "test") {
       void sendNotification(uid, {
         kind: "welcome",
@@ -802,6 +814,7 @@ router.post("/signup", async (req: Request, res: Response) => {
     );
 
     setSessionCookie(res, result.session.access_token, result.session.expires_in);
+    setTierCookie(res, extended);
     if (result.session.refresh_token) setRefreshCookie(res, result.session.refresh_token);
 
     const body: SignupResponse = { user: extended, accessToken: result.session.access_token };
@@ -866,6 +879,7 @@ router.post("/refresh", async (req: Request, res: Response) => {
     }
     const extended = await buildExtendedUser(user.id, user.email, user.role);
     setSessionCookie(res, token);
+    setTierCookie(res, extended);
     const body: RefreshResponse = { user: extended, accessToken: token };
     res.json(body);
     return;
@@ -895,6 +909,7 @@ router.post("/refresh", async (req: Request, res: Response) => {
         }
         const extended = await buildExtendedUser(user.id, user.email, user.role);
         setSessionCookie(res, session.access_token, session.expires_in);
+        setTierCookie(res, extended);
         // Supabase rotates refresh tokens on use — persist the new one.
         if (session.refresh_token) setRefreshCookie(res, session.refresh_token);
 
@@ -958,6 +973,7 @@ router.post("/logout", async (req: Request, res: Response) => {
     }
   }
   clearSessionCookie(res);
+  clearTierCookie(res);
   const body: LogoutResponse = { ok: true };
   res.json(body);
 });
@@ -1196,6 +1212,9 @@ router.post("/app-bridge-token", async (req: Request, res: Response) => {
   const next = sanitizeBridgeNextPath((req.body as { next?: unknown } | undefined)?.next);
   const code = randomBytes(32).toString("hex");
   const expiresAt = Date.now() + APP_BRIDGE_TTL_MS;
+  // Resolve the tier server-side from the profile, never from the client body.
+  const bridgeRole = await loadProfileRole(identity.id);
+  const bridgePlan = await loadProfilePlan(identity.id);
   const record = {
     uid: identity.id,
     email: identity.email,
@@ -1203,6 +1222,7 @@ router.post("/app-bridge-token", async (req: Request, res: Response) => {
     next,
     expiresAt,
     used: false,
+    tier: tierForUser({ role: bridgeRole, plan: bridgePlan.plan, premiumStatus: bridgePlan.premiumStatus }),
   };
 
   try {
@@ -1284,6 +1304,7 @@ router.get("/app-bridge", async (req: Request, res: Response) => {
   }
 
   setSessionCookie(res, record.token);
+  setTierCookie(res, { role: record.tier === "owner" ? "owner" : null, plan: record.tier });
   res.redirect(302, targetNext);
 });
 

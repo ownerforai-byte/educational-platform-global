@@ -5,7 +5,7 @@ import { logger } from "firebase-functions";
 const communityBotApiBase = defineString("COMMUNITY_BOT_API_BASE", { default: "" });
 const communityBotCronKey = defineString("COMMUNITY_BOT_CRON_KEY", { default: "" });
 
-async function postCommunityBotCron(path: "daily-public" | "profile-discovery"): Promise<void> {
+async function postCommunityBotCron(path: "daily-public" | "profile-discovery" | "reminders"): Promise<void> {
   const base = communityBotApiBase.value().replace(/\/+$/, "");
   const key = communityBotCronKey.value();
   if (!base || !key) {
@@ -40,6 +40,21 @@ export const communityBotDailyPost = onSchedule(
   },
   async () => {
     await postCommunityBotCron("daily-public");
+  },
+);
+
+/**
+ * Twice daily (08:00 + 18:00 Asia/Kathmandu) — study reminder in the evening,
+ * streak warning in the morning, honouring each user's /settings toggles.
+ */
+export const studyRemindersCron = onSchedule(
+  {
+    schedule: "0 8,18 * * *",
+    timeZone: "Asia/Kathmandu",
+    retryCount: 1,
+  },
+  async () => {
+    await postCommunityBotCron("reminders");
   },
 );
 

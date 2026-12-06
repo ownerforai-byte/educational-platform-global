@@ -4,6 +4,7 @@ import communityFeedRouter from "./community-feed.controller.js";
 import leaderboardRouter from "./leaderboard.controller.js";
 import chatHistoryRouter from "./chat-history.controller.js";
 import socialNotificationsRouter from "./social-notifications.controller.js";
+import remindersRouter from "../../notifications/reminders.controller.js";
 
 const router = Router();
 
@@ -12,6 +13,8 @@ const router = Router();
 router.use("/community", communityFeedRouter);
 router.use("/community", socialNotificationsRouter);
 router.use("/community", communityRouter);
+// Cron-only: daily study-reminder / streak pushes (shared community cron key).
+router.use("/community/cron", remindersRouter);
 router.use("/leaderboard", leaderboardRouter);
 router.use("/chat-history", chatHistoryRouter);
 

@@ -149,8 +149,11 @@ class AuthRepository(
         }
         session.setAccessToken(token)
         body.user?.let { session.setUser(it) }
+        val tier = body.user?.let {
+            WebSessionCookieSync.tierOf(it.role, it.plan, it.premiumStatus)
+        }
         WebSessionCookieSync.clearCookie()
-        WebSessionCookieSync.writeCookie(token)
+        WebSessionCookieSync.writeCookie(token, tier)
         return Result.Success(body.user, body.message)
     }
 

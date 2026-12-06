@@ -8,6 +8,7 @@ import {
   FirebaseMfaRequiredError,
 } from "@/lib/firebase/client-auth";
 import { clearStoredToken, getStoredToken, apiFetch, refreshSessionShared, setStoredToken } from "../api-client";
+import { clearTierCookie } from "../auth/tier-cookie";
 import { isNativeAccountSignedIn, requestNativeFreshToken } from "@/lib/native-android";
 import {
   clearCachedSession,
@@ -152,6 +153,7 @@ export async function refreshSession(): Promise<AuthRefreshResponse> {
 export async function logout(): Promise<AuthLogoutResponse> {
   clearStoredToken();
   clearCachedSession();
+  clearTierCookie();
   if (isFirebaseAuthEnabled()) {
     try {
       await firebaseClientLogout();
