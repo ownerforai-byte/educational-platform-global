@@ -171,5 +171,50 @@
   "numericals": [
     "Two-urn problem: ball drawn from a randomly chosen urn — reverse-assign with Bayes.",
     "Medical test: 99% sensitivity, 5% false positive, 1% prevalence → P(disease|positive) ≈ 0.166 — the base-rate lesson."
+  ],
+  "mcqs": [
+    {
+      "question": "Bayes' theorem computes:",
+      "options": [
+        "P(A∩B)",
+        "P(cause|effect)",
+        "P(A∪B)",
+        "P(A)P(B)"
+      ],
+      "answer": "B",
+      "explanation": "Posterior probability of the partition cell."
+    },
+    {
+      "question": "The denominator in Bayes is:",
+      "options": [
+        "1",
+        "P(A) by total probability",
+        "P(B|A)",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "Normalising total probability."
+    },
+    {
+      "question": "Total probability requires the partition to be:",
+      "options": [
+        "Independent",
+        "Exhaustive (and mutually exclusive)",
+        "Equal",
+        "Binary"
+      ],
+      "answer": "B",
+      "explanation": "Complete cover, no overlaps."
+    },
+    {
+      "question": "Which statement about Bayes' Theorem is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

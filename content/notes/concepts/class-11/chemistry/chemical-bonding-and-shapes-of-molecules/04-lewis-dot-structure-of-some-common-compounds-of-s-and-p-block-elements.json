@@ -47,7 +47,7 @@
   ],
   "summary": "A Lewis structure is an electron audit made visible. Count the valence electrons (adjusting for charge), pick the least electronegative central atom, spend electrons on bonds first and outer octets second, park the remainder on the centre, and promote lone pairs to double or triple bonds when the central octet falls short. The gallery every exam draws from: **H₂O** (2 bonds + 2 lone pairs, bent 104.5°), **NH₃** (3 + 1, pyramidal 107°), **CH₄** (4 + 0, tetrahedral 109.5°), **CO₂** (two C=O, linear 180° — NEB 2022 and 2024), **BF₃** (incomplete octet, 6 e⁻), **PCl₅** (10 e⁻) and **SF₆** (12 e⁻) as expanded-octet legal cases, **H₂S** (bent ≈92°). Formal charge (V − N − ½B) referees rival structures and sets up resonance. Lone pairs are never optional: they are the hinge between the dot picture and the VSEPR shape.",
   "specialNotes": [
-    "Specialized insight for 04 lewis dot structure of some common compounds of s and p block elements."
+    "Formal charge check validates competing Lewis structures — mention it for SO₂/O₃."
   ],
   "importantStatements": [
     "\"A Lewis structure represents valence electrons as dots, with shared pairs drawn as lines, such that each atom attains its octet (or a recognised exception).\""
@@ -63,14 +63,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 04 lewis dot structure of some common compounds of s and p block elements?",
+      "question": "The Lewis structure of NH₃ has ___ lone pairs.",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "0",
+        "1",
+        "2",
+        "3"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "One pair on N."
+    },
+    {
+      "question": "Lewis structures show:",
+      "options": [
+        "3D shape",
+        "Valence electrons as dots/bonds",
+        "Mass",
+        "Isotopes"
+      ],
+      "answer": "B",
+      "explanation": "Electron bookkeeping."
     }
   ],
   "importantConcepts": [
@@ -349,5 +361,8 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Draw the Lewis dot structure of PCl₅ and note the expanded octet."
+  ]
 }

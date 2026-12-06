@@ -172,5 +172,50 @@
   "numericals": [
     "Mean/variance check: n = 10, p = 0.3 → mean 3, variance 2.1 — variance < mean always (q < 1).",
     "P(at least one success) = 1 − qⁿ — the complement inside binomial."
+  ],
+  "mcqs": [
+    {
+      "question": "Binomial mean and variance are:",
+      "options": [
+        "np, np",
+        "np, npq",
+        "npq, np",
+        "p, pq"
+      ],
+      "answer": "B",
+      "explanation": "Mean np ≥ variance npq."
+    },
+    {
+      "question": "P(X = 0) in binomial equals:",
+      "options": [
+        "pⁿ",
+        "qⁿ",
+        "1",
+        "np"
+      ],
+      "answer": "B",
+      "explanation": "All failures."
+    },
+    {
+      "question": "Binomial trials must be:",
+      "options": [
+        "Dependent",
+        "Independent with constant p",
+        "Unlimited",
+        "Continuous"
+      ],
+      "answer": "B",
+      "explanation": "The two core conditions."
+    },
+    {
+      "question": "Which statement about Binomial Distribution is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

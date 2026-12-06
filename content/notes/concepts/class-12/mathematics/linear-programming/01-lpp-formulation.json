@@ -172,5 +172,50 @@
   "numericals": [
     "Manufacturer problem: two products, machine-hours and labour constraints → two inequalities; maximise profit — the standard frame.",
     "Convert 'at most 40 hours' to 2x + 3y ≤ 40 and 'at least' to ≥ — inequality direction vocabulary."
+  ],
+  "mcqs": [
+    {
+      "question": "The objective function in LPP is:",
+      "options": [
+        "A constraint",
+        "A linear function to optimise",
+        "Always minimised",
+        "Non-linear"
+      ],
+      "answer": "B",
+      "explanation": "Z = ax + by form."
+    },
+    {
+      "question": "The feasible region of an LPP is:",
+      "options": [
+        "A circle",
+        "A convex polygon",
+        "Any shape",
+        "A line"
+      ],
+      "answer": "B",
+      "explanation": "Intersection of half-planes."
+    },
+    {
+      "question": "Non-negativity constraints mean:",
+      "options": [
+        "x = y",
+        "x, y ≥ 0",
+        "x + y = 0",
+        "No constraints"
+      ],
+      "answer": "B",
+      "explanation": "Physical quantities cannot be negative."
+    },
+    {
+      "question": "Which statement about LPP Formulation is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

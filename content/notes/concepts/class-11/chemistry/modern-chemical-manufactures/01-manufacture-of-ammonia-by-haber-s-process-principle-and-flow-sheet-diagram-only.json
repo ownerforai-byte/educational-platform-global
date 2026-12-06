@@ -138,5 +138,51 @@
   ],
   "formulas": [
     "- N₂ + 3H₂ ⇌ 2NH₃, ΔH = −92 kJ/mol\n- CH₄ + H₂O → CO + 3H₂; CO + H₂O → CO₂ + H₂ (feed chemistry)"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the principle and conditions of the Haber process.",
+      "steps": [
+        "N₂ + 3H₂ ⇌ 2NH₃, ΔH = −92 kJ (moles decrease)",
+        "High P favours NH₃; low T favours yield but slows rate",
+        "Optimum: ~450 °C, 200 atm, Fe catalyst",
+        "Recycle unreacted gases"
+      ],
+      "answer": "Le Chatelier's compromise conditions give an economical ammonia yield."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The ammonia synthesis is favoured by:",
+      "options": [
+        "High T, low P",
+        "Low T, high P",
+        "High T, high P",
+        "Low T, low P"
+      ],
+      "answer": "B",
+      "explanation": "Thermodynamics vs kinetics compromise."
+    },
+    {
+      "question": "Hydrogen for the Haber process comes from:",
+      "options": [
+        "Electrolysis only",
+        "Natural gas/naphtha reforming",
+        "Rainwater",
+        "Air"
+      ],
+      "answer": "B",
+      "explanation": "Methane steam reforming."
+    }
+  ],
+  "specialNotes": [
+    "Iron catalyst with K₂O/Al₂O₃ promoters: promoter increases efficiency, not equilibrium."
+  ],
+  "importantTasks": [
+    "Sketch the Haber flow-sheet with converter, condenser and recycle loop."
+  ],
+  "numericals": [
+    "Problem: Predict the effect of removing NH₃ continuously on the equilibrium position."
   ]
 }

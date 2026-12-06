@@ -190,5 +190,29 @@
   "numericals": [
     "Solve by inverse method: x + y = 3, 2x − y = 0 → A = [[1,1],[2,−1]], det = −3, X = A⁻¹B gives x = 1, y = 2.",
     "2×2 adjoint: adj[[a,b],[c,d]] = [[d,−b],[−c,a]]; verify A·adj(A) = det(A)·I."
+  ],
+  "mcqs": [
+    {
+      "question": "For a 3 × 3 matrix, the cofactor C_23 equals",
+      "options": [
+        "M_23",
+        "−M_23",
+        "M_32",
+        "−M_32"
+      ],
+      "answer": "B",
+      "explanation": "(−1)^(2+3) = −1, and a cofactor uses the same indices' minor, not the transposed one."
+    },
+    {
+      "question": "If det A = 0 for a square matrix A, then",
+      "options": [
+        "A has an inverse",
+        "A is singular",
+        "adj A is zero",
+        "A is the identity"
+      ],
+      "answer": "B",
+      "explanation": "A zero determinant means A is singular and no inverse exists."
+    }
   ]
 }

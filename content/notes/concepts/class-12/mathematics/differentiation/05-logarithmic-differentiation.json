@@ -177,5 +177,50 @@
   "numericals": [
     "u^v forms ALWAYS need logarithmic differentiation — identify on sight (x^tan x, (ln x)^x).",
     "Products of many factors: log converts to a sum — differentiate term by term, multiply back."
+  ],
+  "mcqs": [
+    {
+      "question": "d/dx xˣ =",
+      "options": [
+        "x·x^(x−1)",
+        "xˣ(1 + ln x)",
+        "xˣ ln x",
+        "xˣ/x"
+      ],
+      "answer": "B",
+      "explanation": "Log-differentiation result."
+    },
+    {
+      "question": "Log differentiation is required for:",
+      "options": [
+        "x²",
+        "x^x",
+        "sin x",
+        "eˣ"
+      ],
+      "answer": "B",
+      "explanation": "Variable base and variable exponent."
+    },
+    {
+      "question": "ln of a product becomes:",
+      "options": [
+        "Product of logs",
+        "Sum of logs",
+        "Log of sum",
+        "Exponent"
+      ],
+      "answer": "B",
+      "explanation": "ln(ab) = ln a + ln b — the simplification power."
+    },
+    {
+      "question": "Which statement about Logarithmic Differentiation is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

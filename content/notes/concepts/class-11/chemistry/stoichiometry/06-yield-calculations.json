@@ -282,5 +282,36 @@
       "answer": "B",
       "explanation": "Low atom economy."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Compute theoretical, actual and percentage yield.",
+      "steps": [
+        "Theoretical yield from the limiting reactant",
+        "Actual yield from experiment",
+        "% yield = actual/theoretical × 100"
+      ],
+      "answer": "Three yield quantities connected by one percentage."
+    },
+    {
+      "id": "2",
+      "question": "Explain why actual yield is lower than theoretical.",
+      "steps": [
+        "Side reactions consume reactants",
+        "Mechanical losses in transfer/purification",
+        "Incomplete reactions and equilibria"
+      ],
+      "answer": "Side reactions, losses and incomplete conversion lower real yields."
+    }
+  ],
+  "specialNotes": [
+    "Percentage yield above 100% signals impure product — a good analytical remark."
+  ],
+  "numericals": [
+    "Problem: From 10 g CaCO₃, 4.4 g CO₂ is collected — compute the percentage yield."
+  ],
+  "importantTasks": [
+    "Compute theoretical, actual and percentage yield for two reactions."
   ]
 }

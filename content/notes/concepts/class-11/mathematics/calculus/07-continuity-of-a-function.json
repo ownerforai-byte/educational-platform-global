@@ -190,5 +190,40 @@
   "numericals": [
     "Find k so that f(x) = (x² − 16)/(x − 4), x ≠ 4; k, x = 4 is continuous: limit = 8 → k = 8.",
     "Sign function sgn(x) at 0: LHL = −1, RHL = +1, f(0) = 0 → jump discontinuity."
+  ],
+  "mcqs": [
+    {
+      "question": "Continuity at a point requires:",
+      "options": [
+        "Limit exists",
+        "f(a) exists",
+        "Limit = f(a)",
+        "All of these"
+      ],
+      "answer": "D",
+      "explanation": "Three-part definition."
+    },
+    {
+      "question": "A jump discontinuity has:",
+      "options": [
+        "LHL = RHL",
+        "LHL ≠ RHL",
+        "Infinite limit",
+        "A removable hole"
+      ],
+      "answer": "B",
+      "explanation": "The one-sided limits disagree."
+    },
+    {
+      "question": "Every polynomial is:",
+      "options": [
+        "Discontinuous at 0",
+        "Continuous everywhere",
+        "Continuous only on positives",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Polynomials are continuous on all of ℝ."
+    }
   ]
 }

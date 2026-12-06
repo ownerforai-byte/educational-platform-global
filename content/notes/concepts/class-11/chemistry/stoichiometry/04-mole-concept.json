@@ -83,9 +83,8 @@
     "Compare the number of atoms in 1 g of H₂ and 1 g of O₂ — which holds more, and why?"
   ],
   "numericals": [
-    "Use  n = m / M  — pick reasonable values, solve, and check the units.",
-    "Use  n = V / 22.4 (g at STP)  — pick reasonable values, solve, and check the units.",
-    "Use  % yield = (actual / theoretical) × 100  — pick reasonable values, solve, and check the units."
+    "Problem: Find the volume at STP of 8 g O₂ and the number of molecules.",
+    "Problem: How many grams of CaCO₃ contain 3 × 10²³ oxygen atoms?"
   ],
   "mcqs": [
     {
@@ -117,5 +116,51 @@
     "State the limit / condition where a formula or rule stops being valid before applying it.",
     "Limit to remember: 1 mole = 6.022×10²³ entities (avogadro constant, nₐ). molar mass (m) is g·mol⁻¹; for a compound m = σ(atomic masses)."
   ],
-  "summary": "Mole and its relation with mass, volume and number of par… (Stoichiometry, Chemistry, class-11-notes) covers Mole, its relation with mass, volume. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  "summary": "Mole and its relation with mass, volume and number of par… (Stoichiometry, Chemistry, class-11-notes) covers Mole, its relation with mass, volume. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Apply the mole concept to mass–volume–particle conversions.",
+      "steps": [
+        "n = given mass / molar mass",
+        "n × 22.4 L = volume at STP",
+        "n × 6.022×10²³ = particles",
+        "Chain conversions both ways"
+      ],
+      "answer": "The mole links grams, litres (STP) and particle counts."
+    }
+  ],
+  "examNotes": [
+    "Write units at every step — the conversion chain earns method marks."
+  ],
+  "specialNotes": [
+    "22.4 L applies only to gases at STP — the classic misuse error."
+  ],
+  "mcs": [
+    {
+      "question": "The number of molecules in 2 moles is:",
+      "options": [
+        "6.022×10²³",
+        "1.204×10²⁴",
+        "3.011×10²³",
+        "6.022×10²⁶"
+      ],
+      "answer": "B",
+      "explanation": "2 × Avogadro."
+    },
+    {
+      "question": "Mass of 0.5 mole CaCO₃ (M=100) is:",
+      "options": [
+        "100 g",
+        "50 g",
+        "25 g",
+        "200 g"
+      ],
+      "answer": "B",
+      "explanation": "n×M."
+    }
+  ],
+  "importantTasks": [
+    "Solve three mass↔mole↔volume↔particles conversion problems."
+  ]
 }

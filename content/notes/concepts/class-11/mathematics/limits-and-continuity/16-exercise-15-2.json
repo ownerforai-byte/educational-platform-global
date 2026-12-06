@@ -205,5 +205,40 @@
   "numericals": [
     "Degree rule: top < bottom → 0; equal → leading coefficient ratio; top > bottom → ±∞.",
     "lim(x→∞) (√(x²+x) − x) = 1/2 — conjugate plus degree reasoning combined."
+  ],
+  "mcqs": [
+    {
+      "question": "If numerator degree < denominator degree, the limit is:",
+      "options": [
+        "∞",
+        "0",
+        "1",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Denominator dominates."
+    },
+    {
+      "question": "Equal degrees give:",
+      "options": [
+        "0",
+        "Ratio of leading coefficients",
+        "∞",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "Leading terms decide."
+    },
+    {
+      "question": "lim(x→∞) (5x²+1)/(3x²+2) =",
+      "options": [
+        "5/3",
+        "3/5",
+        "1",
+        "0"
+      ],
+      "answer": "A",
+      "explanation": "Leading coefficients."
+    }
   ]
 }

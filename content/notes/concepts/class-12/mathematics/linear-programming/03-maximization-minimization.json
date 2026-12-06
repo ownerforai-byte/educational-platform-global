@@ -172,5 +172,50 @@
   "numericals": [
     "Minimisation Z = 2x + 3y with x + y ≥ 4, x ≥ 1, y ≥ 1: vertices (1,3), (3,1) → Z = 11, 9 → min 9.",
     "Transportation flavour: supply ≤ capacities, demand ≥ requirements — both ≥ and ≤ constraints mix."
+  ],
+  "mcqs": [
+    {
+      "question": "In a minimisation LPP the best vertex has:",
+      "options": [
+        "Largest Z",
+        "Smallest Z",
+        "Z = 0",
+        "No Z"
+      ],
+      "answer": "B",
+      "explanation": "Minimise = smallest objective value."
+    },
+    {
+      "question": "Multiple optimal solutions appear when:",
+      "options": [
+        "Region is a point",
+        "Objective is parallel to a binding edge",
+        "Z is negative",
+        "Constraints are equalities"
+      ],
+      "answer": "B",
+      "explanation": "Constant Z along that edge."
+    },
+    {
+      "question": "Diet problems typically:",
+      "options": [
+        "Maximise nutrients",
+        "Minimise cost",
+        "Maximise weight",
+        "Ignore constraints"
+      ],
+      "answer": "B",
+      "explanation": "Cheapest way to meet nutrition."
+    },
+    {
+      "question": "Which statement about Maximization and Minimization is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

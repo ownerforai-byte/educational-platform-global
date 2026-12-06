@@ -51,9 +51,7 @@
     "- HC≡CH + H₂O → CH₂=CHOH → CH₃CHO (H₂SO₄/HgSO₄)\n- HC≡CH + HCl (HgCl₂) → CH₂=CHCl\n- HC≡CH + 2Na → 2NaC≡CH... → HC≡CNa + ½H₂ (per Na)\n- HC≡CH + 2[Ag(NH₃)₂]⁺ → Ag₂C₂↓ (white) + 2NH₄⁺ + 2NH₃\n- HC≡CH + 2[Cu(NH₃)₂]⁺ → Cu₂C₂↓ (red)"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Problem: Give the product of hydration of propyne (HgSO₄/H₂SO₄) and explain the tautomerism."
   ],
   "keyPoints": [
     "Alkyne reactions: H2 — Lindlar stops at alkene, Ni excess gives alkane (2 eq). HX — HCCH + HCl (HgCl2) -> CH2=CHCl (vinyl chloride); +HBr -> CH2=CHBr -> CH3CHBr2 (Markovnikov twice). H2O — HCCH + H2O (H2SO4/HgSO4) -> enol CH2=CHOH -> tautomerises -> CH3CHO (acetaldehyde); internal alkynes -> ketones. Acidic nature: sp 50% s-character, pKa ~25 vs alkene 44, alkane 50; HCCH + 2Na -> 2HC=CNa + H2; NaNH2 -> sodium acetylide. Tests: ammoniacal AgNO3 -> white Ag2C2 ppt; ammoniacal Cu2Cl2 -> red Cu2C2 ppt; terminal alkynes only; dry heavy-metal acetylides explosive."
@@ -148,5 +146,57 @@
   ],
   "examNotes": [
     "The NEB 2024 answer needs the s-character reason AND a test equation — quote both the AgNO3 precipitate and its colour."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the acidity of terminal alkynes.",
+      "steps": [
+        "sp carbon holds 50% s-character → electrons closer to nucleus",
+        "C–H bond polarised; H can leave to strong base",
+        "Acetylide ion stabilised on sp carbon"
+      ],
+      "answer": "High s-character makes terminal alkyne hydrogens weakly acidic (pKa ≈ 25)."
+    },
+    {
+      "id": "2",
+      "question": "Distinguish ethene and ethyne in the lab.",
+      "steps": [
+        "Ammoniacal AgNO₃ — ethyne gives white precipitate",
+        "Ethene gives no precipitate",
+        "Both decolourise bromine water"
+      ],
+      "answer": "Only terminal alkynes precipitate with ammoniacal AgNO₃."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Ethyne + ammoniacal AgNO₃ gives a:",
+      "options": [
+        "Blue precipitate",
+        "White precipitate",
+        "Red precipitate",
+        "No change"
+      ],
+      "answer": "B",
+      "explanation": "Ag₂C₂."
+    },
+    {
+      "question": "The hybridisation of acetylene carbons is:",
+      "options": [
+        "sp³",
+        "sp²",
+        "sp",
+        "sd"
+      ],
+      "answer": "C",
+      "explanation": "Triple bond."
+    }
+  ],
+  "specialNotes": [
+    "Heavy-metal acetylides of ethyne are explosive when dry — a safety note examiners like."
+  ],
+  "importantTasks": [
+    "Write the reaction of ethyne with Na metal and with ammoniacal Cu₂Cl₂."
   ]
 }

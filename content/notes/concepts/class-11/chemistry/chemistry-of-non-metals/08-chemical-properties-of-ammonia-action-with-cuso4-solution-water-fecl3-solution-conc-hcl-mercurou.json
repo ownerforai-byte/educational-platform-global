@@ -51,9 +51,7 @@
     "- CuSO₄ + 2NH₄OH → Cu(OH)₂↓ + (NH₄)₂SO₄; Cu(OH)₂ + 4NH₃ → [Cu(NH₃)₄]SO₄\n- FeCl₃ + 3NH₄OH → Fe(OH)₃↓ + 3NH₄Cl\n- NH₃(g) + HCl(g) → NH₄Cl(s)\n- 4NH₃ + 3O₂ → 2N₂ + 6H₂O; 4NH₃ + 5O₂ →(Pt, 800 °C) 4NO + 6H₂O\n- 2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2H₂O + 2NH₃"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Problem: Write the catalytic oxidation of ammonia (Ostwald conditions) and name the industrial use."
   ],
   "keyPoints": [
     "Preparation: 2NH4Cl + Ca(OH)2 -> CaCl2 + 2H2O + 2NH3 (dry over CaO only); Haber: N2 + 3H2 = 2NH3 at 450 C/200 atm/Fe. Structure: pyramidal sp3, lone pair, angle 107, bp -33 C, latent heat 1370 kJ/kg. Reactions: CuSO4 + 2NH4OH -> Cu(OH)2 (pale blue ppt) + (NH4)2SO4, then Cu(OH)2 + 4NH3 -> [Cu(NH3)4]SO4 (deep blue, dissolves in excess); FeCl3 + 3NH4OH -> Fe(OH)3 (brown ppt, insoluble in excess) + 3NH4Cl; NH3 + HCl -> NH4Cl white fumes; blackens mercurous nitrate paper (Millon's base); NH3 + H2O = NH4OH = NH4+ + OH- (fountain experiment); burning: 4NH3 + 3O2 -> 2N2 + 6H2O (yellow-green flame); catalytic: 4NH3 + 5O2 -> 4NO + 6H2O (Pt, 800 C, Ostwald). Uses: fertilisers (~80%), refrigerant (no CFC), Ostwald HNO3, Solvay, nylon. Harms: toxic/irritant (2500+ ppm), flammable 15-28% in air, eutrophication, PM2.5."
@@ -306,5 +304,24 @@
       "answer": "B",
       "explanation": "The safety range for leaks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the chemical properties of ammonia with equations.",
+      "steps": [
+        "Basic nature — NH₃ + HCl → NH₄Cl (white fumes)",
+        "With metal salts: CuSO₄ complex/precipitate behaviour",
+        "Reducing action: 8NH₃ + 3CuO → 3Cu + N₂ + 6H₂O",
+        "With FeCl₃ brown ppt by hydrolysis"
+      ],
+      "answer": "Ammonia acts as base, ligand and mild reducing agent."
+    }
+  ],
+  "specialNotes": [
+    "White fumes of NH₄Cl with HCl gas is the standard ammonia test."
+  ],
+  "importantTasks": [
+    "Write four characteristic reactions of ammonia with equations."
   ]
 }

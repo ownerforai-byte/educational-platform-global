@@ -206,5 +206,40 @@
   "numericals": [
     "lim(x→2⁺) (x−2)/|x−2|: right side |x−2| = x−2 → limit 1.",
     "Greatest integer [x] at x = 1: RHL = 1 (values 1 for 1 ≤ x < 2)."
+  ],
+  "mcqs": [
+    {
+      "question": "lim(x→a⁺) means x approaches a:",
+      "options": [
+        "From the left",
+        "From the right",
+        "Both sides",
+        "Exactly at a"
+      ],
+      "answer": "B",
+      "explanation": "Values greater than a."
+    },
+    {
+      "question": "lim(x→0⁺) 1/x is:",
+      "options": [
+        "0",
+        "1",
+        "+∞",
+        "−∞"
+      ],
+      "answer": "C",
+      "explanation": "Positive small denominator → large positive."
+    },
+    {
+      "question": "RHL of [x] (floor) at integer n is:",
+      "options": [
+        "n−1",
+        "n",
+        "n+1",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "Just right of n the floor equals n."
+    }
   ]
 }

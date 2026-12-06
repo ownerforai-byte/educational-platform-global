@@ -92,14 +92,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 01 iupac nomenclature of organic compounds up to chain having 6 carbon atoms?",
+      "question": "CH₃CH₂CH₂CH₃ is named:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Propane",
+        "Butane",
+        "Pentane",
+        "Ethane"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Four carbons."
+    },
+    {
+      "question": "The locant in 2-methylpropane identifies:",
+      "options": [
+        "Chain length",
+        "Branch position",
+        "Mass",
+        "Charge"
+      ],
+      "answer": "B",
+      "explanation": "Numbering."
     }
   ],
   "practiceQuestions": [
@@ -109,7 +121,7 @@
     "**NEB-style (2m): State any three rules of IUPAC nomenclature.** — (i) Select the **longest continuous carbon chain** as the parent — it must include the principal functional group or multiple bond if present. (ii) **Number the chain from the end giving the lowest locants**, with the functional group taking priority, then multiple bonds, then substituents. (iii) Name substituents as **prefixes with their locants**, writing repeated groups as di-/tri- (ignored when alphabetising) and listing different prefixes in **alphabetical order** before the root and suffix."
   ],
   "specialNotes": [
-    "Specialized insight for 01 iupac nomenclature of organic compounds up to chain having 6 carbon atoms."
+    "Lowest-locant rule first, then alphabetical prefixes — the two tie-breakers."
   ],
   "duplicateType": 2,
   "tabGroup": "01-iupac-nomenclature-of-organic-compounds-up-to-chain-having-6-carbon-atoms",
@@ -121,14 +133,26 @@
   ],
   "mcqs": [
     {
-      "question": "Question about 01 iupac nomenclature of organic compounds up to chain having 6 carbon atoms?",
+      "question": "CH₃CH₂CH₂CH₃ is named:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Propane",
+        "Butane",
+        "Pentane",
+        "Ethane"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Four carbons."
+    },
+    {
+      "question": "The locant in 2-methylpropane identifies:",
+      "options": [
+        "Chain length",
+        "Branch position",
+        "Mass",
+        "Charge"
+      ],
+      "answer": "B",
+      "explanation": "Numbering."
     }
   ],
   "exercises": [
@@ -234,5 +258,8 @@
       "**NEB 2023 (verified PYQ): Give the IUPAC name of the compound CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH.** — Step 1 — parent chain: the longest chain **containing the –CH₂OH carbon** runs through six carbons → root **hex-**. Step 2 — numbering: from the **OH end** so the hydroxyl gets the lowest locant → **hexan-1-ol**. Step 3 — substituents: an **ethyl group on C-2** (the –CH₂CH₃ branch) and a **methyl group on C-5**. Step 4 — assembly: prefixes in alphabetical order (ethyl before methyl) → **2-ethyl-5-methylhexan-1-ol**.",
       "**NEB-style (2m): State any three rules of IUPAC nomenclature.** — (i) Select the **longest continuous carbon chain** as the parent — it must include the principal functional group or multiple bond if present. (ii) **Number the chain from the end giving the lowest locants**, with the functional group taking priority, then multiple bonds, then substituents. (iii) Name substituents as **prefixes with their locants**, writing repeated groups as di-/tri- (ignored when alphabetising) and listing different prefixes in **alphabetical order** before the root and suffix."
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Name five given structures up to C6 with branches."
+  ]
 }

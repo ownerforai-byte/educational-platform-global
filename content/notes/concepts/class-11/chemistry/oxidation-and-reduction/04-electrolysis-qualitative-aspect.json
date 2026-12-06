@@ -50,9 +50,8 @@
     "- Cathode: Na⁺ + e⁻ → Na; Cu²⁺ + 2e⁻ → Cu; 2H⁺ + 2e⁻ → H₂\n- Anode: 2Cl⁻ → Cl₂ + 2e⁻; 4OH⁻ → O₂ + 2H₂O + 4e⁻; Cu → Cu²⁺ + 2e⁻\n- Overall (molten NaCl): 2NaCl → 2Na + Cl₂\n- Water electrolysis: 2H₂O → 2H₂ + O₂ (2 : 1 by volume)"
   ],
   "numericals": [
-    "Use  ΔG = −nFE  — pick reasonable values, solve, and check the units.",
-    "Use  E = E° − (0.0592/n)log Q (25°C)  — pick reasonable values, solve, and check the units.",
-    "Use  m = (M/F)Q  — pick reasonable values, solve, and check the units."
+    "Problem: Write reactions at both electrodes for molten NaCl electrolysis.",
+    "Problem: Predict products when aqueous CuSO₄ is electrolysed with platinum electrodes."
   ],
   "keyPoints": [
     "Electrolysis: current decomposes molten/aqueous electrolyte; electrical → chemical. Cathode − (reduction, cations); anode + (oxidation, anions); AN OX/RED CAT with polarity opposite to galvanic. Preferential discharge: cathode order Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > K⁺; anode OH⁻ > I⁻ > Br⁻ > Cl⁻ > SO₄²⁻/F⁻. Classic cells: molten NaCl → Na + Cl₂; CuSO₄/Pt → Cu + O₂ (blue fades); CuSO₄/Cu → Cu plates, anode dissolves (refining/plating); dilute H₂SO₄ → H₂ : O₂ = 2 : 1."
@@ -309,5 +308,43 @@
       "answer": "B",
       "explanation": "Impure Cu dissolves; pure Cu plates the cathode."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Faraday's first law and its equation.",
+      "steps": [
+        "Mass deposited ∝ charge passed",
+        "Q = I × t",
+        "m = ZIt, Z = electrochemical equivalent"
+      ],
+      "answer": "m = ZIt."
+    },
+    {
+      "id": "2",
+      "question": "What mass of Ag is deposited by 0.5 A in 965 s? (Ag = 108, F = 96500)",
+      "steps": [
+        "Q = 0.5 × 965 = 482.5 C",
+        "F count = 482.5/96500 = 0.005 F",
+        "Ag⁺ + e⁻ → Ag: 1 F deposits 108 g"
+      ],
+      "answer": "0.005 × 108 = 0.54 g."
+    },
+    {
+      "id": "3",
+      "question": "State Faraday's second law.",
+      "steps": [
+        "Same charge through different electrolytes",
+        "Masses deposited ∝ chemical equivalents",
+        "m₁/m₂ = E₁/E₂"
+      ],
+      "answer": "Deposited masses are in the ratio of equivalent weights."
+    }
+  ],
+  "specialNotes": [
+    "Cathode = reduction, anode = oxidation in electrolysis (opposite to galvanic cells) — quote the memory aid."
+  ],
+  "importantTasks": [
+    "Predict electrode products for four electrolytes (molten and aqueous)."
   ]
 }

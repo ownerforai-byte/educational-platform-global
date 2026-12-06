@@ -186,5 +186,40 @@
   "numericals": [
     "Two equal forces P at angle 120°: R = √(P² + P² + 2P²cos120) = √(P²) = P — resultant equals each force.",
     "Resolve 10 N at 30° to horizontal: Fx = 10cos30 = 8.66 N, Fy = 5 N."
+  ],
+  "mcqs": [
+    {
+      "question": "Maximum resultant of P and Q occurs when they are:",
+      "options": [
+        "Opposite",
+        "Perpendicular",
+        "Parallel (same direction)",
+        "At 120°"
+      ],
+      "answer": "C",
+      "explanation": "R = P + Q when θ = 0."
+    },
+    {
+      "question": "Minimum resultant of two forces:",
+      "options": [
+        "P + Q",
+        "P − Q (|difference|)",
+        "0 always",
+        "√(PQ)"
+      ],
+      "answer": "B",
+      "explanation": "Opposite directions give |P − Q|."
+    },
+    {
+      "question": "A body in equilibrium has resultant:",
+      "options": [
+        "Maximum",
+        "Zero",
+        "Unity",
+        "Along motion"
+      ],
+      "answer": "B",
+      "explanation": "Zero net force (and torque) for equilibrium."
+    }
   ]
 }

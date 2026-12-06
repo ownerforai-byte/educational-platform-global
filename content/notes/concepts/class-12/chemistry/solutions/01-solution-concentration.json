@@ -182,5 +182,50 @@
   "numericals": [
     "58.5 g NaCl dissolved to make 1 L solution: molarity = 58.5/58.5 ÷ 1 = 1.0 M; if instead dissolved in 1 kg water, molality = 1.0 mol kg⁻¹.",
     "A 2 M solution is diluted from 250 mL to 1 L: M₁V₁ = M₂V₂ → M₂ = 2 × 250/1000 = 0.5 M."
+  ],
+  "mcqs": [
+    {
+      "question": "Which concentration unit is temperature-independent?",
+      "options": [
+        "Molarity",
+        "Molality",
+        "Normality",
+        "% v/v"
+      ],
+      "answer": "B",
+      "explanation": "Molality uses mass of solvent, which does not change with temperature."
+    },
+    {
+      "question": "Mole fraction of solute + mole fraction of solvent equals:",
+      "options": [
+        "100",
+        "1",
+        "Depends on temperature",
+        "Molar mass"
+      ],
+      "answer": "B",
+      "explanation": "x₁ + x₂ = 1 by definition."
+    },
+    {
+      "question": "An ideal solution is characterised by:",
+      "options": [
+        "ΔH_mix ≠ 0",
+        "ΔV_mix = 0 and Raoult's law obeyed",
+        "Positive deviation always",
+        "Minimum boiling azeotrope"
+      ],
+      "answer": "B",
+      "explanation": "No volume or enthalpy change; obeys Raoult's law at every composition."
+    },
+    {
+      "question": "Which statement about Types and Concentration of Solutions is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

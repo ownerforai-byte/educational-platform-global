@@ -50,7 +50,7 @@
   ],
   "summary": "When a low-ionisation-energy metal meets a high-electron-affinity non-metal, electrons transfer completely: Na gives its 3s electron to Cl, and the Na⁺/Cl⁻ pair assembles into a **three-dimensional lattice** whose electrostatic attraction is the ionic bond. That geometry explains everything: hardness yet brittleness (layer slip brings like charges together), high melting points (NaCl 801 °C, MgO 2852 °C — charge and size set the lattice energy), conduction only when molten or dissolved (mobile ions needed), and solubility in polar solvents (ion–dipole prize ions out). Fajan's rules then admit reality: small, highly charged cations distort anion clouds — **LiCl is measurably more covalent than NaCl** (smaller Li⁺, organic-solvent solubility). No bond is perfectly ionic; the ionic–covalent contrast is a continuum, and the exam's favourite probes are the NEB 2024 pair — the distinction table and Fajan's LiCl comparison.",
   "specialNotes": [
-    "Specialized insight for 02 ionic bond and its properties."
+    "Lattice energy ∝ (q₁q₂)/r — bigger charges, smaller ions → stronger lattice."
   ],
   "importantStatements": [
     "\"An ionic bond is the electrostatic force of attraction between oppositely charged ions produced by the complete transfer of one or more electrons.\""
@@ -66,14 +66,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 02 ionic bond and its properties?",
+      "question": "Ionic bonds form between:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Two nonmetals",
+        "Metals and nonmetals",
+        "Two metals",
+        "Noble gases"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Low IE + high EA."
+    },
+    {
+      "question": "Ionic compounds conduct electricity when:",
+      "options": [
+        "Solid",
+        "Molten or dissolved",
+        "Never",
+        "Frozen"
+      ],
+      "answer": "B",
+      "explanation": "Mobile ions needed."
     }
   ],
   "importantConcepts": [
@@ -349,5 +361,8 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Write the electron-transfer steps for MgO formation."
+  ]
 }

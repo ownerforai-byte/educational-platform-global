@@ -242,5 +242,40 @@
       ],
       "answer": "Tangent y = 2x − 1; normal y = (−x/2) + 3/2."
     }
+  ],
+  "mcqs": [
+    {
+      "question": "$f''(a)=0$ at a stationary point implies:",
+      "options": [
+        "a local maximum",
+        "a local minimum",
+        "an inflection point",
+        "nothing definite"
+      ],
+      "answer": "D",
+      "explanation": "The second-derivative test is inconclusive when $f''(a)=0$; $x^4$ gives a minimum and $x^3$ gives an inflection, so no conclusion follows."
+    },
+    {
+      "question": "For $f(x)=x^4$, the point $x=0$ is:",
+      "options": [
+        "a maximum",
+        "a minimum and an inflection",
+        "a minimum but not an inflection",
+        "an inflection but not a minimum"
+      ],
+      "answer": "C",
+      "explanation": "$f''=12x^2\\ge0$ on both sides, so there is no sign change and therefore no inflection, even though $0$ is a minimum."
+    },
+    {
+      "question": "A curve is concave up on an interval when:",
+      "options": [
+        "$f'>0$",
+        "$f''>0$",
+        "$f''=0$",
+        "$f'<0$"
+      ],
+      "answer": "B",
+      "explanation": "Concavity is governed by the second derivative; the first derivative governs increasing or decreasing, a different question."
+    }
   ]
 }

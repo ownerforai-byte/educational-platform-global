@@ -94,5 +94,44 @@
     "Tabulate the three subatomic particles with mass, charge and discoverer (e: Thomson, p: Goldstein, n: Chadwick)."
   ],
   "animation3D": "chemistry",
-  "motionGraphics": "chemistry"
+  "motionGraphics": "chemistry",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the discovery of anode rays (canal rays).",
+      "steps": [
+        "Goldstein's perforated cathode experiments",
+        "Positive rays travelled opposite to cathode rays",
+        "Characteristics: positive charge, mass depends on the gas"
+      ],
+      "answer": "Anode rays revealed the proton as the lightest positive particle (from hydrogen gas)."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Anode rays were discovered by:",
+      "options": [
+        "Thomson",
+        "Goldstein",
+        "Rutherford",
+        "Chadwick"
+      ],
+      "answer": "B",
+      "explanation": "Canal rays."
+    },
+    {
+      "question": "The mass of anode-ray particles:",
+      "options": [
+        "Is constant",
+        "Depends on the gas",
+        "Equals the electron",
+        "Is zero"
+      ],
+      "answer": "B",
+      "explanation": "Ions of the gas."
+    }
+  ],
+  "numericals": [
+    "Problem: Explain why the e/m ratio of anode rays varies with the gas but not for cathode rays."
+  ]
 }

@@ -51,7 +51,7 @@
     "- cis-CH₃CH=CHCH₃ / trans-CH₃CH=CHCH₃\n- Lactic acid: CH₃–CH(OH)–COOH (chiral C-2); d(+) / l(−)\n- Racemic: d + l (1:1) → rotation = 0\n- Dipole: cis-but-2-ene μ > 0; trans μ ≈ 0"
   ],
   "numericals": [
-    "Use  Isomers: same molecular formula, different structure/arrangement  — pick reasonable values, solve, and check the units."
+    "Problem: Decide which of butan-2-ol and butan-1-ol shows optical isomerism."
   ],
   "keyPoints": [
     "Geometrical (cis-trans) isomerism: restricted rotation about C=C (pi bond); requirement: each doubly-bonded carbon bears two DIFFERENT groups; cis = same side, trans = opposite; cis-but-2-ene polar (net dipole, higher bp) vs trans nearly non-polar; propene has no cis/trans (two H on one carbon); maleic vs fumaric acid. Optical isomerism: chiral carbon with four different groups -> non-superimposable mirror images (enantiomers); lactic acid CH3CH(OH)COOH (H, CH3, OH, COOH); rotate plane-polarised light measured by polarimeter; d(+) clockwise, l(-) anticlockwise; racemic 1:1 mixture optically inactive; d/l = rotation direction, NOT absolute configuration."
@@ -146,5 +146,47 @@
   ],
   "examNotes": [
     "State the requirement (two different groups on each carbon; four different groups on the chiral carbon) — naming the requirement is usually a dedicated mark."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain geometrical (cis-trans) and optical isomerism.",
+      "steps": [
+        "Geometrical: restricted rotation about C=C; identical groups on same side = cis, opposite = trans",
+        "Optical: chiral centre (four different groups) gives non-superimposable mirror images",
+        "Optical isomers rotate plane-polarised light in opposite directions"
+      ],
+      "answer": "Two stereo-chemistries: one from rigidity, one from chirality."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "cis- and trans-but-2-ene are:",
+      "options": [
+        "Chain isomers",
+        "Geometrical isomers",
+        "Identical",
+        "Optical isomers"
+      ],
+      "answer": "B",
+      "explanation": "Restricted rotation."
+    },
+    {
+      "question": "A carbon showing optical activity bears:",
+      "options": [
+        "Two identical groups",
+        "Four different groups",
+        "A double bond",
+        "A charge"
+      ],
+      "answer": "B",
+      "explanation": "Chiral centre."
+    }
+  ],
+  "specialNotes": [
+    "Optical activity needs a chiral (asymmetric) carbon — the four-different-groups rule."
+  ],
+  "importantTasks": [
+    "Draw cis/trans of but-2-ene and mark the chiral carbon in one given molecule."
   ]
 }

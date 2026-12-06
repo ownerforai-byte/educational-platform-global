@@ -121,7 +121,7 @@
     "- 2Au + 4CN⁻ + O₂ + 2H₂O → 2[Au(CN)₂]⁻ + 4OH⁻ (leaching)\n- 2[Au(CN)₂]⁻ + Zn → 2Au + [Zn(CN)₄]²⁻ (displacement)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂ (pyrometallurgy)\n- 2NaCl(l) —electrolysis→ 2Na + Cl₂ (electrometallurgy)"
   ],
   "specialNotes": [
-    "Specialized insight for 01 metals and metallurgical principles."
+    "Classify metallurgy into hydrometallurgy, pyrometallurgy, electrometallurgy — the definition trio."
   ],
   "importantStatements": [
     "\"Metals high in the activity series are extracted by electrolysis of their molten salts, middle metals by carbon reduction, and noble metals occur native or are won by hydrometallurgy.\""
@@ -227,5 +227,32 @@
       "**NEB-style (3m): What is metallurgy? Name its three types with one example of each.** — **Metallurgy** is the science of extracting metals from their ores and preparing the pure metal for use; it covers concentration of the ore, conversion to a reducible compound, reduction and refining. **Hydrometallurgy** — extraction through aqueous solution chemistry: gold ore is leached with dilute NaCN in the presence of air, 2Au + 4CN⁻ + O₂ + 2H₂O → 2[Au(CN)₂]⁻ + 4OH⁻, and gold is then displaced from the complex by zinc, 2[Au(CN)₂]⁻ + Zn → 2Au + [Zn(CN)₄]²⁻. **Pyrometallurgy** — extraction at high temperature with coke and flux: roasted haematite is reduced in the blast furnace, Fe₂O₃ + 3CO → 2Fe + 3CO₂. **Electrometallurgy** — extraction or refining by electrolysis: sodium is liberated from molten NaCl in the Downs cell, 2NaCl(l) → 2Na(cathode) + Cl₂(anode), because carbon cannot reduce so stable a chloride.",
       "**NEB-style (2m): Why is aluminium extracted by electrolysis although aluminium is a strong reducing agent in the thermite reaction?** — In the thermite reaction aluminium takes oxygen from iron(III) oxide, 2Al + Fe₂O₃ → Al₂O₃ + 2Fe, showing Al has greater affinity for oxygen than iron. But to reduce **its own** oxide Al₂O₃, carbon would have to compete with one of the most negative free energies of formation known, needing ~2000 °C, at which the product aluminium forms carbide Al₄C₃ and the process is uneconomic. Therefore the oxide is dissolved in molten cryolite (Na₃AlF₆, which lowers the melting point to ~950 °C) and aluminium is deposited at the cathode by electrolysis — the electrical work replaces the impossible chemical reduction."
     ]
-  }
+  },
+  "mcs": [
+    {
+      "question": "The first step in metallurgy is:",
+      "options": [
+        "Reduction",
+        "Concentration of ore",
+        "Refining",
+        "Uses"
+      ],
+      "answer": "B",
+      "explanation": "Remove gangue first."
+    },
+    {
+      "question": "Hydrometallurgy uses:",
+      "options": [
+        "Heat",
+        "Aqueous solutions",
+        "Electricity only",
+        "Vacuum"
+      ],
+      "answer": "B",
+      "explanation": "Leaching methods."
+    }
+  ],
+  "numericals": [
+    "Problem: Write the overall reaction sequence for extraction of zinc from calamine."
+  ]
 }

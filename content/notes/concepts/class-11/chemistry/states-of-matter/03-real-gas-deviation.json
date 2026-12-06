@@ -50,9 +50,8 @@
     "**NEB-style (2m): Ammonia liquefies under pressure at room temperature but nitrogen does not. Explain using van der Waals constants.** — Ammonia's attraction constant **a = 4.17 atm·L²/mol²** is among the largest for common gases because its polar N–H bonds and hydrogen bonding create strong intermolecular attraction; applying pressure alone brings the molecules close enough for this attraction to condense them. Nitrogen's **a = 1.39** is much smaller (nonpolar, weak London forces only), so at room temperature compression cannot overcome the molecules' thermal kinetic energy — N₂ must be cooled far down (to about 77 K at 1 atm) before liquefaction becomes possible. The contrast is a direct read-out of the a values."
   ],
   "numericals": [
-    "Use  PV = nRT  — pick reasonable values, solve, and check the units.",
-    "Use  c_rms = √(3RT/M)  — pick reasonable values, solve, and check the units.",
-    "Use  KE_mole = 3RT/2  — pick reasonable values, solve, and check the units."
+    "Problem: Explain why NH₃ deviates more from ideal behaviour than He at the same conditions.",
+    "Problem: Interpret a Z-vs-P curve for one real gas."
   ],
   "mcqs": [
     {
@@ -312,5 +311,24 @@
       "answer": "B",
       "explanation": "Z stays about 1 over a wide pressure range there."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain deviation of real gases from ideality and van der Waals' correction.",
+      "steps": [
+        "Ideal assumptions fail at high P (molecular volume) and low T (intermolecular attraction)",
+        "Compressibility factor Z = PV/nRT; ideal Z = 1",
+        "Z < 1 — attraction dominates; Z > 1 — repulsion/volume dominates",
+        "van der Waals equation: (P + an²/V²)(V − nb) = nRT"
+      ],
+      "answer": "Real gases deviate where molecular size and attractions matter; van der Waals' equation corrects both."
+    }
+  ],
+  "specialNotes": [
+    "Boyle temperature — where real gas behaves ideally over a pressure range; name it if asked about Z curves."
+  ],
+  "importantTasks": [
+    "Sketch the Z-vs-P curve for one real gas and mark the two deviation regimes."
   ]
 }

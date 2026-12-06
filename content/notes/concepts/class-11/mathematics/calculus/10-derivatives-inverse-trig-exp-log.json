@@ -191,5 +191,40 @@
       ],
       "answer": "cos x and eˣ."
     }
+  ],
+  "mcqs": [
+    {
+      "question": "$\\frac{d}{dx}\\arccos x$ is:",
+      "options": [
+        "$\\frac1{\\sqrt{1-x^2}}$",
+        "$-\\frac1{\\sqrt{1-x^2}}$",
+        "$\\frac1{1+x^2}$",
+        "$-\\frac1{1+x^2}$"
+      ],
+      "answer": "B",
+      "explanation": "Arccos is the one principal inverse trig function with a negative derivative."
+    },
+    {
+      "question": "$\\frac{d}{dx}2^x$ is:",
+      "options": [
+        "$2^x$",
+        "$2^x\\ln2$",
+        "$\\frac{2^x}{\\ln2}$",
+        "$x2^{x-1}$"
+      ],
+      "answer": "B",
+      "explanation": "Only the natural exponential is self-derivative; $a^x$ needs the $\\ln a$ factor."
+    },
+    {
+      "question": "If $y=\\ln(3x)$, then $y'$ simplifies to:",
+      "options": [
+        "$\\frac{1}{3x}$",
+        "$\\frac{3}{x}$",
+        "$\\frac{1}{x}$",
+        "$\\frac{x}{3}$"
+      ],
+      "answer": "C",
+      "explanation": "By the chain rule, $y'=\\frac{1}{3x}\\times 3 = \\frac{3}{3x} = \\frac{1}{x}$. The inner derivative 3 must be multiplied in, then cancelled against the 3 in the denominator."
+    }
   ]
 }

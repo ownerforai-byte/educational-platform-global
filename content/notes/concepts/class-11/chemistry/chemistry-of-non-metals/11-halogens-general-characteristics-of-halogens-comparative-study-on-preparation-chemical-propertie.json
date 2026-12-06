@@ -47,9 +47,7 @@
     "- MnO₂ + 4HCl(conc) → MnCl₂ + Cl₂ + 2H₂O\n- Cl₂ + H₂O ⇌ HCl + HOCl; HOCl → HCl + [O]\n- Cl₂ + 2NaOH(cold, dil) → NaCl + NaOCl + H₂O\n- 3Cl₂ + 6NaOH(hot, conc) → 5NaCl + NaClO₃ + 3H₂O\n- 8NH₃ + 3Cl₂ → 6NH₄Cl + N₂\n- Cl₂ + 2KBr → 2KCl + Br₂; Br₂ + 2KI → 2KBr + I₂\n- 2CuSO₄ + 4KI → 2CuI + I₂ + 2K₂SO₄"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Problem: Predict whether Br₂ displaces I⁻ from KI; justify."
   ],
   "keyPoints": [
     "Halogens F/Cl/Br/I: diatomic, 7 valence electrons, most electronegative family. Trends down the group: radius up, IE down, EN down (F 4.0 -> I 2.5), oxidising power down (F2 > Cl2 > Br2 > I2), colour deepens (pale yellow -> green-yellow -> red-brown -> violet-black), mp/bp rise, state gas-gas-liquid-solid. Displacement: heavier halides displaced by lighter halogens. Prep Cl2: MnO2 + 4HCl(conc); industrial brine electrolysis, Deacon (CuCl2, 450 C). Br2 from seawater MgBr2 + Cl2; I2 from kelp/brine or 2CuSO4 + 4KI -> 2CuI + I2. Water: Cl2 + H2O <=> HCl + HOCl (bleaching agent, oxidation, permanent, needs water); F2 decomposes water. Alkali: cold dil -> NaCl + NaOCl; hot conc -> 5NaCl + NaClO3 (disproportionation deepens with T). NH3: excess 8NH3 + 3Cl2 -> 6NH4Cl + N2 (white fumes test); limited -> NCl3 explosive. Verified PYQ NEB 2024: acid strength HClO < HClO2 < HClO3 < HClO4 (more O stabilises conjugate base). Uses: Cl2 sterilisation/bleaching powder/PVC; Br2 AgBr photo films; I2 tincture/iodised salt/AgI cloud seeding."
@@ -298,5 +296,23 @@
       "answer": "B",
       "explanation": "Air re-oxidises the reduced dye - colour returns."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the reactivity trend of halogens.",
+      "steps": [
+        "F₂ > Cl₂ > Br₂ > I₂ in oxidising power",
+        "Electron affinity and hydration energy fall down the group",
+        "A halogen displaces any lighter halogen from its halide"
+      ],
+      "answer": "Reactivity falls down Group 17; displacement proves the order."
+    }
+  ],
+  "specialNotes": [
+    "Fluorine's anomalies (no positive oxidation state, attacks water) deserve a line."
+  ],
+  "importantTasks": [
+    "Write two displacement reactions proving the reactivity order."
   ]
 }

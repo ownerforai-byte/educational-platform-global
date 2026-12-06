@@ -142,5 +142,50 @@
   ],
   "formulas": [
     "- ΔH(hydration): Be²⁺ ≈ −2494 → Ba²⁺ ≈ −1305 kJ/mol\n- Ksp(BaSO₄) ≈ 1×10⁻¹⁰; solubility 2.4 mg/L\n- Ba²⁺ + SO₄²⁻ → BaSO₄↓\n- Ca(OH)₂ ≈ 1.7 g/L; Ba(OH)₂ ≈ 56 g/L (20 °C)\n- Be(OH)₂ + 2NaOH → Na₂BeO₂ + 2H₂O (amphoteric)"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the solubility trends of alkaline-earth hydroxides, carbonates and sulphates.",
+      "steps": [
+        "Hydroxides: more soluble down the group",
+        "Carbonates and sulphates: less soluble down the group",
+        "Hydration energy vs lattice energy decides each"
+      ],
+      "answer": "Opposite trends in hydroxides vs sulphates/carbonates follow from hydration-energy decay."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The least soluble Group 2 sulphate is:",
+      "options": [
+        "MgSO₄",
+        "CaSO₄",
+        "SrSO₄",
+        "BaSO₄"
+      ],
+      "answer": "D",
+      "explanation": "Bottom of the group."
+    },
+    {
+      "question": "The most soluble Group 2 hydroxide is:",
+      "options": [
+        "Mg(OH)₂",
+        "Ca(OH)₂",
+        "Sr(OH)₂",
+        "Ba(OH)₂"
+      ],
+      "answer": "D",
+      "explanation": "Increases down."
+    }
+  ],
+  "specialNotes": [
+    "Use the hydration vs lattice energy argument — one sentence for each trend."
+  ],
+  "importantTasks": [
+    "Draw one solubility-trend table across the three anion families."
+  ],
+  "numericals": [
+    "Problem: Explain why BaSO₄ is used for X-ray imaging while BaCl₂ is poisonous."
   ]
 }

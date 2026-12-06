@@ -259,5 +259,40 @@
       ],
       "answer": "cos x and eˣ."
     }
+  ],
+  "mcqs": [
+    {
+      "question": "At $x=0$, $f(x)=|x|$:",
+      "options": [
+        "$f'(0)=0$",
+        "$f'(0)=1$",
+        "$f'(0)$ does not exist",
+        "$f'(0)=-1$"
+      ],
+      "answer": "C",
+      "explanation": "The left derivative is $-1$ and the right is $+1$; because they disagree, the derivative does not exist."
+    },
+    {
+      "question": "Differentiability implies:",
+      "options": [
+        "continuity",
+        "a continuous derivative",
+        "linearity",
+        "a bounded derivative"
+      ],
+      "answer": "A",
+      "explanation": "A discontinuity blocks the limit, so differentiability forces continuity of the function — but says nothing about continuity of the derivative."
+    },
+    {
+      "question": "For $f(x)=x^2$, first principles at $x=2$ gives:",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "$\\lim_{h\\to0}\\frac{(2+h)^2-4}{h}=\\lim(4+h)=4$."
+    }
   ]
 }

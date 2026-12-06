@@ -195,5 +195,40 @@
   "numericals": [
     "F = (2, 3, 0) N acting at r = (1, 0, 2) m: τ = r×F = (6, −4, −3) N·m.",
     "Work: F = (3, 4) N over d = (2, 0) m → W = 6 J."
+  ],
+  "mcqs": [
+    {
+      "question": "Work done is maximum when force and displacement are:",
+      "options": [
+        "Perpendicular",
+        "Parallel",
+        "At 45°",
+        "Opposite"
+      ],
+      "answer": "B",
+      "explanation": "cosθ = 1 for parallel."
+    },
+    {
+      "question": "Torque is zero when:",
+      "options": [
+        "r ⊥ F",
+        "r ∥ F",
+        "r = F",
+        "F is large"
+      ],
+      "answer": "B",
+      "explanation": "sinθ = 0 — force through the pivot."
+    },
+    {
+      "question": "Angular momentum is conserved when:",
+      "options": [
+        "Force = 0",
+        "Torque = 0",
+        "Mass = 0",
+        "Speed constant"
+      ],
+      "answer": "B",
+      "explanation": "dL/dt = τ — zero torque conserves L."
+    }
   ]
 }

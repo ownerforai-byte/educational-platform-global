@@ -42,5 +42,115 @@
   "source": "ravikishan",
   "duplicateType": 1,
   "tabGroup": "Bio-Inorganic-Learner-Notes",
-  "filename": "02-ion-pumps-and-metal-toxicity.json"
+  "filename": "02-ion-pumps-and-metal-toxicity.json",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the roles of Na⁺ and K⁺ in the body.",
+      "steps": [
+        "Na⁺ — extracellular fluid, osmotic balance",
+        "K⁺ — intracellular, nerve impulse and muscle function",
+        "Na⁺/K⁺ ATPase keeps the gradient (3 Na⁺ out, 2 K⁺ in)"
+      ],
+      "answer": "Fluid balance and nerve signalling, powered by the Na⁺/K⁺ pump."
+    },
+    {
+      "id": "2",
+      "question": "Explain the role of Fe in haemoglobin.",
+      "steps": [
+        "Fe²⁺ sits in the haem (porphyrin) ring",
+        "Binds O₂ reversibly at the 6th coordination site",
+        "Fe³⁺ (methaemoglobin) cannot carry O₂"
+      ],
+      "answer": "Reversible O₂ binding by Fe(II) in the haem group."
+    },
+    {
+      "id": "3",
+      "question": "Name one role each of Zn, Co and Cr.",
+      "steps": [
+        "Zn — cofactor of carbonic anhydrase; insulin storage",
+        "Co — central atom of vitamin B₁₂",
+        "Cr(III) — supports insulin action in glucose metabolism"
+      ],
+      "answer": "Zn enzymes; Co in B₁₂; Cr glucose tolerance."
+    },
+    {
+      "id": "4",
+      "question": "Why is Ca²⁺ called the signalling ion?",
+      "steps": [
+        "Sharp rise in cytosolic Ca²⁺ triggers contraction, secretion",
+        "Stored in the ER/mitochondria between signals",
+        "Pumps restore the low resting level"
+      ],
+      "answer": "Transient Ca²⁺ spikes switch on muscle contraction and secretion."
+    }
+  ],
+  "examNotes": [
+    "Ion-pump questions need the stoichiometry: 3 Na⁺ out : 2 K⁺ in per ATP — and that the Na⁺ gradient then drives the Na–glucose co-transporter.",
+    "Metal toxicity: state the biochemical target (–SH groups of enzymes) before naming symptoms — the mechanism earns the mark."
+  ],
+  "mcs": [
+    {
+      "question": "Which ion is essential for oxygen transport?",
+      "options": [
+        "Na⁺",
+        "Fe²⁺",
+        "Zn²⁺",
+        "K⁺"
+      ],
+      "answer": "B",
+      "explanation": "Haemoglobin."
+    },
+    {
+      "question": "Mg²⁺ is essential in:",
+      "options": [
+        "Bones only",
+        "Chlorophyll and enzymes",
+        "Nerve signal only",
+        "DNA only"
+      ],
+      "answer": "B",
+      "explanation": "Photosynthesis centre."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Which ion is essential for oxygen transport?",
+      "options": [
+        "Na⁺",
+        "Fe²⁺",
+        "Zn²⁺",
+        "K⁺"
+      ],
+      "answer": "B",
+      "explanation": "Haemoglobin."
+    },
+    {
+      "question": "Mg²⁺ is essential in:",
+      "options": [
+        "Bones only",
+        "Chlorophyll and enzymes",
+        "Nerve signal only",
+        "DNA only"
+      ],
+      "answer": "B",
+      "explanation": "Photosynthesis centre."
+    }
+  ],
+  "practiceQuestions": [
+    "List roles of Ca²⁺, Fe²⁺, Zn²⁺ in the body.",
+    "Name the metal in vitamin B₁₂ and its deficiency disease."
+  ],
+  "specialNotes": [
+    "Co (B₁₂), Zn (carbonic anhydrase), Fe (haem) — metalloenzyme examples cover the syllabus trio."
+  ],
+  "importantTasks": [
+    "Tabulate five metal ions with their biological role."
+  ],
+  "numericals": [
+    "Problem: Explain why anaemia responds to iron supplementation at the chemistry level."
+  ],
+  "importantNotes": [
+    "Fe²⁺ — haemoglobin O₂ transport; Mg²⁺ — chlorophyll; Zn²⁺ — enzymes; Ca²⁺ — bones, signalling; Co — vitamin B₁₂."
+  ]
 }

@@ -89,9 +89,7 @@
     "Relate average kinetic energy (3/2 kT) to why all gases at the same T share the same average energy."
   ],
   "numericals": [
-    "Use  PV = nRT  — pick reasonable values, solve, and check the units.",
-    "Use  c_rms = √(3RT/M)  — pick reasonable values, solve, and check the units.",
-    "Use  KE_mole = 3RT/2  — pick reasonable values, solve, and check the units."
+    "Problem: Explain Boyle's law using kinetic theory in three steps."
   ],
   "mcqs": [
     {
@@ -123,5 +121,51 @@
     "State the limit / condition where a formula or rule stops being valid before applying it.",
     "Limit to remember: ideal gas equation pv = nrt; from kinetic theory p = ⅓ (nm/m)⟨c²⟩, so pv = ⅓n m⟨c²⟩."
   ],
-  "summary": "Gaseous state: Kinetic theory of gas and its postulates (States of Matter, Chemistry, class-11-notes) covers Gaseous state, Kinetic theory of gas, its postulates. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  "summary": "Gaseous state: Kinetic theory of gas and its postulates (States of Matter, Chemistry, class-11-notes) covers Gaseous state, Kinetic theory of gas, its postulates. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the postulates of kinetic theory of gases.",
+      "steps": [
+        "Molecules in random motion, negligible volume",
+        "No intermolecular forces (ideal)",
+        "Collisions perfectly elastic",
+        "Pressure from molecular impacts; average KE ∝ T"
+      ],
+      "answer": "Four idealisations that generate the gas laws."
+    }
+  ],
+  "examNotes": [
+    "Link each postulate to a gas law it explains — postulate–law pairing."
+  ],
+  "specialNotes": [
+    "Average kinetic energy depends only on temperature, not gas identity."
+  ],
+  "mcs": [
+    {
+      "question": "Average kinetic energy of gas molecules is proportional to:",
+      "options": [
+        "Pressure",
+        "Absolute temperature",
+        "Volume",
+        "Molar mass"
+      ],
+      "answer": "B",
+      "explanation": "KE = (3/2)kT."
+    },
+    {
+      "question": "Collisions of ideal gas molecules are:",
+      "options": [
+        "Inelastic",
+        "Perfectly elastic",
+        "Sticky",
+        "Impossible"
+      ],
+      "answer": "B",
+      "explanation": "No energy loss."
+    }
+  ],
+  "importantTasks": [
+    "Derive Boyle's and Charles's laws from the kinetic postulates."
+  ]
 }

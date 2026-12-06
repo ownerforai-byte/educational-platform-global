@@ -172,5 +172,50 @@
   "numericals": [
     "Fair die: E(X) = 3.5, Var = 35/12 ≈ 2.92 — the canonical table computation.",
     "Linearity: E(aX + b) = aE(X) + b — expectation is linear, variance is not (Var(aX) = a²Var(X))."
+  ],
+  "mcqs": [
+    {
+      "question": "E(X) equals:",
+      "options": [
+        "Σpᵢ",
+        "Σxᵢpᵢ",
+        "x̄ of values only",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "Probability-weighted average."
+    },
+    {
+      "question": "Var(X) =",
+      "options": [
+        "E(X)²",
+        "E(X²) − E(X)²",
+        "E(X²)",
+        "σ"
+      ],
+      "answer": "B",
+      "explanation": "Second moment minus square of first."
+    },
+    {
+      "question": "Var(aX) =",
+      "options": [
+        "aVar(X)",
+        "a²Var(X)",
+        "Var(X)",
+        "a²Var(X) + b"
+      ],
+      "answer": "B",
+      "explanation": "Scaling squares; shifts do not affect variance."
+    },
+    {
+      "question": "Which statement about Mean, Variance of Random Variable is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

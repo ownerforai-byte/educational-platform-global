@@ -259,5 +259,40 @@
       ],
       "answer": "A = ∫(upper − lower) dx keeps area positive."
     }
+  ],
+  "mcqs": [
+    {
+      "question": "$\\int_{-1}^{1}x\\,dx$ equals:",
+      "options": [
+        "$\\frac23$",
+        "$0$",
+        "$2$",
+        "$1$"
+      ],
+      "answer": "B",
+      "explanation": "The integrand is odd and the interval symmetric, so the signed contributions cancel exactly."
+    },
+    {
+      "question": "$\\int_2^5 f$ compared with $\\int_5^2 f$ is:",
+      "options": [
+        "equal",
+        "the negative",
+        "twice",
+        "undefined"
+      ],
+      "answer": "B",
+      "explanation": "Reversing the limits negates the value, a direct consequence of the orientation of the limit of sums."
+    },
+    {
+      "question": "A definite integral always has:",
+      "options": [
+        "a constant of integration",
+        "a positive value",
+        "a fixed value once limits are given",
+        "an elementary antiderivative"
+      ],
+      "answer": "C",
+      "explanation": "Once the function and both limits are fixed the value is a specific number, and the constant of integration has cancelled."
+    }
   ]
 }

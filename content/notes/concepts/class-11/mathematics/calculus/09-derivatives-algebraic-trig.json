@@ -192,5 +192,40 @@
       ],
       "answer": "cos x and eˣ."
     }
+  ],
+  "mcqs": [
+    {
+      "question": "$\\frac{d}{dx}\\cos x$ is:",
+      "options": [
+        "$\\sin x$",
+        "$-\\sin x$",
+        "$\\sec x\\tan x$",
+        "$-\\cos x$"
+      ],
+      "answer": "B",
+      "explanation": "The sine and cosine derivatives swap and the cosine derivative takes a negative sign."
+    },
+    {
+      "question": "If $y=\\frac{u}{v}$, then $y'$ is:",
+      "options": [
+        "$\\frac{u'v'}{v^2}$",
+        "$\\frac{u'v+uv'}{v^2}$",
+        "$\\frac{u'v-uv'}{v^2}$",
+        "$\\frac{v'}{u'v}$"
+      ],
+      "answer": "C",
+      "explanation": "The quotient rule gives low-d-high minus high-d-low, all over low squared."
+    },
+    {
+      "question": "$\\frac{d}{dx}(\\sin x)^2$ is:",
+      "options": [
+        "$2\\cos x$",
+        "$2\\sin x\\cos x$",
+        "$\\cos^2x$",
+        "$2x\\cos x$"
+      ],
+      "answer": "B",
+      "explanation": "Chain rule with outer $u^2$ gives $2\\sin x\\cdot\\cos x$, which equals $\\sin 2x$."
+    }
   ]
 }

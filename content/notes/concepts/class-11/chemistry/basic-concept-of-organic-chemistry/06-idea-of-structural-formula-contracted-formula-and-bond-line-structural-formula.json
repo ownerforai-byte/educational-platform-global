@@ -105,14 +105,15 @@
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     },
     {
-      "question": "Question about 04 idea of structural formula contracted formula and bond line structural formula?",
+      "question": "A condensed formula shows:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Only carbons",
+        "Groups together with bonds implied",
+        "3D shape",
+        "Charges"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "e.g. CH₃CH₂OH."
     }
   ],
   "importantNotes": [
@@ -132,14 +133,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 04 idea of structural formula contracted formula and bond line structural formula?",
+      "question": "A condensed formula shows:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Only carbons",
+        "Groups together with bonds implied",
+        "3D shape",
+        "Charges"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "e.g. CH₃CH₂OH."
+    },
+    {
+      "question": "The bond-line formula of propane is a:",
+      "options": [
+        "Circle",
+        "Zig-zag of two line segments",
+        "Square",
+        "Triangle"
+      ],
+      "answer": "B",
+      "explanation": "Vertices are carbons."
     }
   ],
   "animation3D": "chemistry",
@@ -151,7 +164,7 @@
     "\"A condensed formula shows the arrangement of atoms by writing groups together, while a bond-line formula represents the carbon skeleton by lines with carbon and hydrogen implied.\""
   ],
   "specialNotes": [
-    "Specialized insight for 04 idea of structural formula contracted formula and bond line structural formula."
+    "Each line vertex/end in bond-line formulas is a carbon with implied hydrogens."
   ],
   "exercises": [
     {
@@ -243,5 +256,8 @@
       "**NEB-style (2m): State the conventions of bond-line (skeletal) formulas.** — (i) Every **line end or vertex stands for a carbon atom**; (ii) **hydrogens on carbon are not written** — they are implied to complete carbon's valency of four; (iii) **hetero atoms (O, N, S, halogens) are drawn explicitly, along with their hydrogens** (O–H, N–H); (iv) double and triple bonds appear as two or three parallel lines. A five-point zig-zag thus reads as pentane; the same skeleton terminating in –OH reads as pentan-1-ol.",
       "**NEB-style (2m): Write the molecular, condensed and bond-line representations of butane.** — **Molecular formula:** C₄H₁₀. **Condensed formula:** CH₃CH₂CH₂CH₃. **Bond-line formula:** a four-carbon zig-zag of three line segments with no atom labels — each end is a CH₃ group and each internal vertex a CH₂ group, the hydrogens being implied by carbon's valency."
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Draw the structural, condensed and bond-line formulas of butan-2-ol."
+  ]
 }

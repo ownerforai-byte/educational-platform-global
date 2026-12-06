@@ -356,5 +356,46 @@
         ]
       }
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the modern periodic law and write one anomaly it removes.",
+      "steps": [
+        "Properties are a periodic function of atomic number",
+        "Te (127.6) before I (126.9) in mass order is wrong chemically",
+        "Ordering by Z places I after Te correctly"
+      ],
+      "answer": "Modern law uses Z; the Te/I inversion disappears."
+    },
+    {
+      "id": "2",
+      "question": "Define a period and a group in the long-form table.",
+      "steps": [
+        "Period — horizontal row; same number of shells",
+        "Group — vertical column; same outer-shell electrons",
+        "7 periods, 18 groups in the modern table"
+      ],
+      "answer": "7 periods and 18 groups."
+    },
+    {
+      "id": "3",
+      "question": "Why is the 2nd period called the bridge (typical) period?",
+      "steps": [
+        "Li–F set the pattern of all chemistry below",
+        "No d orbitals — properties differ sharply from period 3",
+        "Diagonal relationships begin here"
+      ],
+      "answer": "Its elements define the properties their group members repeat."
+    }
+  ],
+  "specialNotes": [
+    "Moseley's atomic-number ordering resolved the anomalies of mass-based tables (Te/I, Ar/K)."
+  ],
+  "importantTasks": [
+    "Draw the block table with group ranges."
+  ],
+  "numericals": [
+    "Problem: Classify ten elements into s, p, d, f blocks."
+  ]
 }

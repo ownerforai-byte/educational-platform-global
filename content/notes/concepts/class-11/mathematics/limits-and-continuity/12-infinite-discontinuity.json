@@ -209,5 +209,40 @@
   "numericals": [
     "Locate the poles of (x+1)/(x²−3x+2): factor (x−1)(x+2) → poles at 1 and −2.",
     "tan x has infinite discontinuities at π/2 + nπ — the periodic pole family."
+  ],
+  "mcqs": [
+    {
+      "question": "An infinite discontinuity shows:",
+      "options": [
+        "A hole",
+        "A step",
+        "A vertical asymptote",
+        "A corner"
+      ],
+      "answer": "C",
+      "explanation": "Unbounded approach."
+    },
+    {
+      "question": "1/(x−a)² near a:",
+      "options": [
+        "LHL −∞, RHL +∞",
+        "Both +∞",
+        "Both −∞",
+        "Finite"
+      ],
+      "answer": "B",
+      "explanation": "Squared denominator stays positive."
+    },
+    {
+      "question": "Rational functions are discontinuous exactly at:",
+      "options": [
+        "All integers",
+        "Zeros of the denominator",
+        "Zeros of the numerator",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Poles where Q(x) = 0."
+    }
   ]
 }

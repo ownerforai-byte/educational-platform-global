@@ -171,5 +171,50 @@
   "numericals": [
     "Missing probability: values 1,2,3 with p = 0.2, 0.3, k → k = 0.5.",
     "Distribution from a two-dice sum: P(sum = 7) = 6/36 = 1/6 — build the full 11-row table."
+  ],
+  "mcqs": [
+    {
+      "question": "A random variable is:",
+      "options": [
+        "Always positive",
+        "A real function on outcomes",
+        "An event",
+        "A probability"
+      ],
+      "answer": "B",
+      "explanation": "Outcome → number mapping."
+    },
+    {
+      "question": "The probabilities in a distribution sum to:",
+      "options": [
+        "0",
+        "1",
+        "n",
+        "∞"
+      ],
+      "answer": "B",
+      "explanation": "Total certainty."
+    },
+    {
+      "question": "A discrete random variable takes:",
+      "options": [
+        "Any real value",
+        "Countable values",
+        "Only 0/1",
+        "Negative values only"
+      ],
+      "answer": "B",
+      "explanation": "Countable support."
+    },
+    {
+      "question": "Which statement about Random Variable and Distribution is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

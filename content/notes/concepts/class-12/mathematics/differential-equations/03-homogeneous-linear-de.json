@@ -172,5 +172,50 @@
   "numericals": [
     "Newton cooling: dT/dt = −k(T − 20); solution T = 20 + Ce^(−kt) — fit C, k from two readings.",
     "Linear DE dy/dx − 2y = eˣ: IF = e^(−2x) → (ye^(−2x))′ = e^(−x) → y = −eˣ + Ce^(2x)."
+  ],
+  "mcqs": [
+    {
+      "question": "dy/dx = f(x)g(y) is solved by:",
+      "options": [
+        "Integrating factor",
+        "Separating variables",
+        "Substitution y = vx",
+        "Exact form"
+      ],
+      "answer": "B",
+      "explanation": "Split: dy/g(y) = f(x)dx."
+    },
+    {
+      "question": "The integrating factor of dy/dx + P(x)y = Q(x) is:",
+      "options": [
+        "e^∫Q dx",
+        "e^∫P dx",
+        "P(x)eˣ",
+        "1/P"
+      ],
+      "answer": "B",
+      "explanation": "IF = e^(∫P dx)."
+    },
+    {
+      "question": "A homogeneous DE is solved with:",
+      "options": [
+        "y = vx",
+        "Integrating factor",
+        "Trial solution",
+        "Separation only"
+      ],
+      "answer": "A",
+      "explanation": "y = vx makes it separable."
+    },
+    {
+      "question": "Which statement about Homogeneous and Linear DEs is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

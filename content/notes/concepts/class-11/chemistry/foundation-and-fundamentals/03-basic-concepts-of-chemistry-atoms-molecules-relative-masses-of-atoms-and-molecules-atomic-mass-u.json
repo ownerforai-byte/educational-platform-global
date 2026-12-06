@@ -39,9 +39,9 @@
     "- 1 amu = 1.66×10⁻²⁷ kg = 1/12 × m(C-12)\n- n = m/A_r; N = n × 6.022×10²³\n- Mean = (x₁+x₂)/2; Δx = (x_max − x_min)/2\n- Molecular formula = n × empirical formula"
   ],
   "numericals": [
-    "Use  n = m / M  — pick reasonable values, solve, and check the units.",
-    "Use  n = V / 22.4 (g at STP)  — pick reasonable values, solve, and check the units.",
-    "Use  % yield = (actual / theoretical) × 100  — pick reasonable values, solve, and check the units.",
+    "Problem: Calculate the percentage of nitrogen in NH₄NO₃.",
+    "Problem: Find the empirical formula of an oxide containing 40% S and 60% O.",
+    "Problem: Calculate the percentage of nitrogen in NH₄NO₃.",
     "M_r: H₂SO₄ 98, urea 60, CaCO₃ 100.",
     "Cl average: 0.75×35+0.25×37 = 35.5.",
     "49 g H₂SO₄ = 0.5 mol = 3.011×10²³ molecules.",
@@ -315,5 +315,52 @@
   ],
   "examNotes": [
     "State the sig-fig rule explicitly — it earns the mark."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Calculate the molecular mass of CaCO₃ (Ca = 40, C = 12, O = 16).",
+      "steps": [
+        "Add the atomic masses of each atom in the formula",
+        "Ca = 40, C = 12, O = 16 × 3 = 48",
+        "40 + 12 + 48"
+      ],
+      "answer": "100 amu."
+    },
+    {
+      "id": "2",
+      "question": "A compound has 26.7% C, 2.2% H, 71.1% O. Find the empirical formula (C = 12, H = 1, O = 16).",
+      "steps": [
+        "Divide each % by atomic mass: C 2.22, H 2.2, O 4.44",
+        "Divide by smallest (2.22): 1 : 1 : 2",
+        "Empirical ratio C : H : O = 1 : 1 : 2"
+      ],
+      "answer": "CHO₂."
+    },
+    {
+      "id": "3",
+      "question": "How many grams are there in 0.25 mol of NaOH? (Na = 23, O = 16, H = 1)",
+      "steps": [
+        "Molar mass NaOH = 40 g/mol",
+        "mass = n × M = 0.25 × 40"
+      ],
+      "answer": "10 g."
+    },
+    {
+      "id": "4",
+      "question": "State the law of definite proportions.",
+      "steps": [
+        "A pure compound always contains the same elements",
+        "Combined in the same fixed proportion by mass",
+        "Independent of the sample's source"
+      ],
+      "answer": "Same compound → same fixed mass ratio (e.g. water is always H : O = 1 : 8)."
+    }
+  ],
+  "specialNotes": [
+    "One mole = 6.022 × 10²³ particles = gram formula mass; quote all three equivalences."
+  ],
+  "importantTasks": [
+    "Compute the molecular mass of five common compounds."
   ]
 }

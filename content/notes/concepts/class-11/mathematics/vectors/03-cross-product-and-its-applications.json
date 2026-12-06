@@ -188,5 +188,29 @@
   "numericals": [
     "Area of parallelogram from a, b: |a×b| — area of triangle = ½|a×b|.",
     "Parallel test: a×b = 0 ⇔ sinθ = 0 ⇔ parallel — contrast with dot-product perpendicular test."
+  ],
+  "mcqs": [
+    {
+      "question": "If a and b are parallel non-zero vectors, then a × b equals",
+      "options": [
+        "|a||b|",
+        "the zero vector",
+        "a unit normal",
+        "a · b"
+      ],
+      "answer": "B",
+      "explanation": "sin 0° = 0, so the magnitude is zero; the result is the zero vector, not the scalar 0."
+    },
+    {
+      "question": "For a = (1, 0, 0) and b = (0, 1, 0), a × b is",
+      "options": [
+        "(0, 0, −1)",
+        "(0, 0, 1)",
+        "(1, 0, 0)",
+        "(0, 1, 0)"
+      ],
+      "answer": "B",
+      "explanation": "i × j = k, i.e. (0, 0, 1), consistent with the right-hand rule."
+    }
   ]
 }

@@ -186,5 +186,50 @@
     "k = 0.03 s⁻¹ first order → t½ = 0.693/0.03 = 23.1 s.",
     "A first-order reaction is 90% complete: t = (2.303/k) log 10 = 2.303/k ≈ 3.3 t½.",
     "Zero order: [A]₀ = 1 M, k = 0.01 M s⁻¹ → t½ = [A]₀/2k = 50 s (depends on [A]₀)."
+  ],
+  "mcqs": [
+    {
+      "question": "The half-life of a first-order reaction is:",
+      "options": [
+        "Proportional to [A]₀",
+        "0.693/k",
+        "k/0.693",
+        "Infinite"
+      ],
+      "answer": "B",
+      "explanation": "t½ = 0.693/k — independent of concentration."
+    },
+    {
+      "question": "For a zero-order reaction, the plot of [A] vs t is:",
+      "options": [
+        "Exponential",
+        "Linear with negative slope",
+        "Parabolic",
+        "Logarithmic"
+      ],
+      "answer": "B",
+      "explanation": "[A] = [A]₀ − kt is a straight line."
+    },
+    {
+      "question": "A first-order reaction is 50% complete in 10 min. It is 87.5% complete in:",
+      "options": [
+        "20 min",
+        "30 min",
+        "40 min",
+        "15 min"
+      ],
+      "answer": "B",
+      "explanation": "87.5% = 3 half-lives → 30 min."
+    },
+    {
+      "question": "Which statement about Integrated Rate Equations is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

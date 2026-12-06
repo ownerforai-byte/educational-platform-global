@@ -185,5 +185,53 @@
     "State the limit / condition where a formula or rule stops being valid before applying it."
   ],
   "summary": "Orbitals and shape of s and p orbitals only (Atomic Structure, Chemistry, class-11-notes) covers Orbitals, shape of s, p orbitals only. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
-  "filename": "08-orbitals-shapes.json"
+  "filename": "08-orbitals-shapes.json",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Sketch s and p orbitals and relate them to quantum numbers.",
+      "steps": [
+        "s — spherical, one per shell",
+        "p — dumbbell, three orientations (px, py, pz)",
+        "Quantum numbers: n, l, m, s define each electron"
+      ],
+      "answer": "Orbital shapes follow from the quantum numbers that define them."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The number of p orbitals in a shell is:",
+      "options": [
+        "1",
+        "3",
+        "5",
+        "7"
+      ],
+      "answer": "B",
+      "explanation": "m = −1, 0, +1."
+    },
+    {
+      "question": "An orbital is a region of:",
+      "options": [
+        "Definite path",
+        "Maximum probability of finding the electron",
+        "Fixed speed",
+        "Zero energy"
+      ],
+      "answer": "B",
+      "explanation": "|ψ|²."
+    }
+  ],
+  "specialNotes": [
+    "Nodal plane through the nucleus is characteristic of p orbitals — note it."
+  ],
+  "importantTasks": [
+    "Draw s, px, py, pz shapes with axes labelled."
+  ],
+  "numericals": [
+    "Problem: List the quantum numbers of the two electrons in a 2s orbital."
+  ],
+  "examNotes": [
+    "Shape + orientation + quantum-number link for s and p orbitals — three marks."
+  ]
 }

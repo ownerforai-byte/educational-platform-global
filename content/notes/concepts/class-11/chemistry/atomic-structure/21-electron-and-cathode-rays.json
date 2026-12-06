@@ -97,5 +97,45 @@
     "Rehearse the derivation chain: Thomson's e/m → Millikan's e → electron mass m = e ÷ (e/m)."
   ],
   "animation3D": "chemistry",
-  "motionGraphics": "chemistry"
+  "motionGraphics": "chemistry",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the properties of cathode rays.",
+      "steps": [
+        "Travel straight, cast shadows",
+        "Deflected by fields toward the positive plate",
+        "Same e/m regardless of gas → universal electron",
+        "Produce fluorescence and X-rays on glass"
+      ],
+      "answer": "Cathode rays are streams of electrons with a fixed charge-to-mass ratio."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Cathode rays consist of:",
+      "options": [
+        "Protons",
+        "Electrons",
+        "Neutrons",
+        "Photons"
+      ],
+      "answer": "B",
+      "explanation": "Thomson's discovery."
+    },
+    {
+      "question": "Cathode ray e/m ratio:",
+      "options": [
+        "Varies with gas",
+        "Is constant",
+        "Is zero",
+        "Depends on voltage"
+      ],
+      "answer": "B",
+      "explanation": "Universal particle."
+    }
+  ],
+  "numericals": [
+    "Problem: State how cathode rays behave in an electric field and what that proves about their charge."
+  ]
 }

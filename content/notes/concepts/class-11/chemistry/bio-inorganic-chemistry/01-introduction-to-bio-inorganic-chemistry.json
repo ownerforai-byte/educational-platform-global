@@ -85,9 +85,7 @@
     "- Chlorophyll a: C₅₅H₇₂O₅N₄Mg\n- Hydroxyapatite (bone): Ca₁₀(PO₄)₆(OH)₂\n- Carbonic anhydrase: CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺ (Zn²⁺ active site)"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Problem: Write the central metal and function of chlorophyll and vitamin B₁₂."
   ],
   "keyPoints": [
     "Bio-inorganic chemistry = role of inorganic elements/metal ions in living systems. ~25 essential elements: bulk C,H,O,N (~99% mass); macro-minerals Ca,P,K,S,Na,Cl,Mg (grams/day); trace Fe,Zn,Cu,I,Co,Mn,Mo,Cr,Se,F (mg-mug/day). Metal jobs: transport (Fe2+ in Hb carries O2), structure (Ca2+ hydroxyapatite Ca10(PO4)6(OH)2), catalysis (metalloenzymes), light capture (Mg2+ chlorophyll), signalling (Ca2+). Metalloenzyme = enzyme with metal at active site; carbonic anhydrase (Zn2+): CO2+H2O <-> H2CO3. Chelation: porphyrin ring grips metal — chlorophyll a C55H72O5N4Mg, haem Fe2+, B12 Co."
@@ -119,7 +117,7 @@
   "animation3D": "chemistry",
   "motionGraphics": "chemistry",
   "specialNotes": [
-    "Specialized insight for 01 introduction to bio inorganic chemistry micro and macro nutrients importance of metal ions in biological systems."
+    "Chlorophyll (Mg) and haemoglobin (Fe) are the two anchor examples — always cite them."
   ],
   "importantStatements": [
     "\"Bio-inorganic chemistry is the study of the role of inorganic elements, particularly metal ions, in biological systems.\""
@@ -217,5 +215,29 @@
       "**NEB-style (2m): Name the metal ion and the biological molecule in each of the following: (i) oxygen transport in blood, (ii) photosynthesis, (iii) vitamin B₁₂.** — (i) **Fe²⁺** in **haemoglobin** (haem group) — reversibly binds O₂ for transport from lungs to tissues. (ii) **Mg²⁺** in **chlorophyll** — the light-absorbing centre of photosynthesis. (iii) **Co** in **vitamin B₁₂ (cyanocobalamin)** — essential for red blood cell formation.",
       "**NEB-style (2m): Why are trace elements essential even though the body needs only microgram quantities?** — Trace elements work as **catalysts and control elements, not building material**: a few grams of iron carry all the blood's oxygen, micrograms of iodine set the metabolic rate through thyroxine, and Zn²⁺ sits at the heart of enzymes like carbonic anhydrase. Because they act catalytically — used over and over, not consumed in bulk — tiny amounts suffice; but since the body cannot synthesise them, even these tiny amounts must come from the diet, and their absence produces deficiency diseases (anaemia, goitre, pernicious anaemia)."
     ]
-  }
+  },
+  "mcs": [
+    {
+      "question": "Bio-inorganic chemistry studies:",
+      "options": [
+        "Organic synthesis",
+        "Role of metals in biological systems",
+        "Rock weathering",
+        "Plastic recycling"
+      ],
+      "answer": "B",
+      "explanation": "Metal ions in life processes."
+    },
+    {
+      "question": "Which metal ion is central to haemoglobin?",
+      "options": [
+        "Mg",
+        "Fe",
+        "Zn",
+        "Ca"
+      ],
+      "answer": "B",
+      "explanation": "Fe²⁺ binds O₂."
+    }
+  ]
 }

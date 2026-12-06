@@ -144,5 +144,51 @@
   ],
   "formulas": [
     "- CO + NaOH → HCOONa (pressure, ~200 °C — sodium formate)\n- CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄\n- FeCl₃ + 3NaOH → Fe(OH)₃↓ + 3NaCl\n- Zn(OH)₂ + 2NaOH → Na₂ZnO₂ + 2H₂O\n- 2NaOH + CO₂ → Na₂CO₃ + H₂O; Na₂CO₃ + CO₂ + H₂O → 2NaHCO₃\n- 2NaOH + SO₂ → Na₂SO₃ + H₂O\n- 2NaCl + 2H₂O → 2NaOH + H₂↑ + Cl₂↑"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe properties and uses of sodium hydroxide.",
+      "steps": [
+        "White deliquescent solid, strongly alkaline",
+        "Precipitation reactions with metal salt solutions (Fe(OH)₃ brown, Cu(OH)₂ pale blue)",
+        "With CO under pressure → sodium formate",
+        "Uses: soap, paper, rayon, petroleum refining"
+      ],
+      "answer": "Caustic soda is a strong base whose precipitation reactions identify many metal ions."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "NaOH with excess CO forms:",
+      "options": [
+        "Na₂CO₃",
+        "Sodium formate",
+        "NaCl",
+        "CH₄"
+      ],
+      "answer": "B",
+      "explanation": "HCOONa under pressure."
+    },
+    {
+      "question": "NaOH + CuSO₄ gives a ___ precipitate.",
+      "options": [
+        "White",
+        "Pale blue",
+        "Brown",
+        "Green"
+      ],
+      "answer": "B",
+      "explanation": "Cu(OH)₂."
+    }
+  ],
+  "specialNotes": [
+    "Amphoteric hydroxides (Zn(OH)₂, Al(OH)₃) dissolve in excess NaOH — the distinguishing detail."
+  ],
+  "importantTasks": [
+    "Write NaOH precipitation equations for Fe³⁺, Cu²⁺ and Zn²⁺."
+  ],
+  "numericals": [
+    "Problem: Explain why Zn(OH)₂ dissolves in excess NaOH but Fe(OH)₃ does not."
   ]
 }

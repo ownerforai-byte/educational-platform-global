@@ -172,5 +172,50 @@
   "numericals": [
     "Tetrahedron volume: (1/6)|[a b c]| for coterminous edges — one computed example.",
     "Coplanarity of four points: [AB AC AD] = 0 — translate points to vectors first."
+  ],
+  "mcqs": [
+    {
+      "question": "[a b c] = 0 means:",
+      "options": [
+        "Orthogonal",
+        "Coplanar",
+        "Collinear",
+        "Unit"
+      ],
+      "answer": "B",
+      "explanation": "Flat parallelepiped."
+    },
+    {
+      "question": "The scalar triple product changes sign when:",
+      "options": [
+        "Cycled",
+        "Two vectors swapped",
+        "Squared",
+        "Dotted"
+      ],
+      "answer": "B",
+      "explanation": "Anti-symmetric under swaps."
+    },
+    {
+      "question": "a×(b×c) equals:",
+      "options": [
+        "(a·b)c − (a·c)b",
+        "(a·c)b − (a·b)c",
+        "b(a·c) only",
+        "[abc]"
+      ],
+      "answer": "B",
+      "explanation": "BAC–CAB ordering."
+    },
+    {
+      "question": "Which statement about Triple Products is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

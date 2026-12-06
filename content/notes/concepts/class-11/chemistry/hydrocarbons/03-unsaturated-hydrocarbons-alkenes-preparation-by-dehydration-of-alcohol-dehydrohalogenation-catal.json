@@ -142,5 +142,61 @@
   ],
   "formulas": [
     "- C₂H₅OH → CH₂=CH₂ + H₂O (conc. H₂SO₄, 170 °C)\n- CH₃CH₂Br + alc. KOH → CH₂=CH₂ + KBr + H₂O\n- HC≡CH + H₂ (Lindlar) → CH₂=CH₂\n- CH₂=CH₂ + H₂ (Ni, 200 °C) → CH₃–CH₃"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain Markovnikov's rule with an example.",
+      "steps": [
+        "HX adds to unsymmetrical alkene",
+        "H goes to the carbon with more hydrogens",
+        "More stable carbocation intermediate",
+        "Propene + HBr → 2-bromopropane (major)"
+      ],
+      "answer": "Hydrogen attaches where hydrogens are already more numerous, via the more stable carbocation."
+    },
+    {
+      "id": "2",
+      "question": "State the peroxide effect.",
+      "steps": [
+        "With HBr + peroxide, addition is anti-Markovnikov",
+        "Free-radical mechanism reverses regioselectivity",
+        "Works only for HBr"
+      ],
+      "answer": "Peroxides switch HBr addition to the anti-Markovnikov product by a radical chain."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Addition of water to propene (H₂SO₄) gives mainly:",
+      "options": [
+        "Propan-1-ol",
+        "Propan-2-ol",
+        "Propanal",
+        "Propane"
+      ],
+      "answer": "B",
+      "explanation": "Markovnikov OH placement."
+    },
+    {
+      "question": "The peroxide effect operates for:",
+      "options": [
+        "HF",
+        "HCl",
+        "HBr",
+        "HI"
+      ],
+      "answer": "C",
+      "explanation": "Chain energetics suit only HBr."
+    }
+  ],
+  "specialNotes": [
+    "Say 'carbocation stability 3° > 2° > 1°' when justifying Markovnikov orientation."
+  ],
+  "importantTasks": [
+    "Write both possible products for HBr + but-1-ene and label the major one."
+  ],
+  "numericals": [
+    "Problem: Draw the ozonolysis products of 2-methylbut-2-ene."
   ]
 }

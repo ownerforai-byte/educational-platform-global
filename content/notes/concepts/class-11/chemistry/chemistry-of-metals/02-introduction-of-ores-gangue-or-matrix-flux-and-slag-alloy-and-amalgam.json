@@ -51,9 +51,7 @@
     "- CaCO₃ → CaO + CO₂ (basic flux from limestone)\n- CaO + SiO₂ → CaSiO₃ (slag)\n- brass = Cu + Zn; bronze = Cu + Sn; stainless steel = Fe + Cr + Ni + C\n- Na–Hg + H₂O → NaOH + Hg + ½H₂ (amalgam decomposed by water)"
   ],
   "numericals": [
-    "Use  det([[a,b],[c,d]]) = ad − bc  — pick reasonable values, solve, and check the units.",
-    "Use  A⁻¹ = adj(A)/det(A)  — pick reasonable values, solve, and check the units.",
-    "Use  det(AB) = det A·det B  — pick reasonable values, solve, and check the units."
+    "Problem: Write the flux-gangue reaction in iron extraction."
   ],
   "keyPoints": [
     "Ore = mineral extracted profitably (bauxite yes, clay no). Gangue/matrix = worthless rock (silica, clay). Flux binds gangue into slag: acidic flux SiO2 removes basic gangue; basic flux CaCO3 -> CaO removes acidic gangue, iron furnace: CaCO3 -> CaO + CO2, CaO + SiO2 -> CaSiO3 slag. Slag: fusible, immiscible, lighter, floats, protects metal. Alloy = homogeneous metal mixture: brass Cu+Zn (instruments), bronze Cu+Sn (statues/bells), stainless steel Fe+Cr(>=10.5%)+Ni+C (passive Cr2O3 film, cutlery), solder Pb+Sn. Amalgam = alloy with mercury: Na-Hg (moderated reducer), dental Ag-Sn-Hg; iron forms no amalgam -> mercury stored in iron flasks."
@@ -148,5 +146,58 @@
   ],
   "examNotes": [
     "For alloy questions, NEB wants composition + one use of each — name alone scores half; quote percentages where known (bronze ~88/12)."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define ore, gangue, flux and slag with examples.",
+      "steps": [
+        "Ore — mineral from which metal is economically extracted (haematite)",
+        "Gangue — worthless rocky impurity",
+        "Flux — added substance combining with gangue (CaCO₃)",
+        "Slag — flux + gangue product (CaSiO₃)"
+      ],
+      "answer": "Four terms describing the purification chain of metal extraction."
+    },
+    {
+      "id": "2",
+      "question": "Classify ores as oxide, sulphide and carbonate.",
+      "steps": [
+        "Oxide: haematite (Fe₂O₃), bauxite (Al₂O₃)",
+        "Sulphide: galena (PbS), zinc blende (ZnS)",
+        "Carbonate: calamine (ZnCO₃), limestone (CaCO₃)"
+      ],
+      "answer": "Ore type dictates roasting vs calcination choice."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Haematite is:",
+      "options": [
+        "Fe₂O₃",
+        "Fe₃O₄",
+        "FeS₂",
+        "FeCO₃"
+      ],
+      "answer": "A",
+      "explanation": "Main iron ore."
+    },
+    {
+      "question": "Gangue is:",
+      "options": [
+        "The metal",
+        "Impurity in ore",
+        "The flux",
+        "The slag"
+      ],
+      "answer": "B",
+      "explanation": "Earthy matter."
+    }
+  ],
+  "specialNotes": [
+    "Choose flux by gangue type: acidic gangue (SiO₂) → basic flux (CaO); basic gangue → acidic flux."
+  ],
+  "importantTasks": [
+    "Tabulate six ores with formulas and metal extracted."
   ]
 }

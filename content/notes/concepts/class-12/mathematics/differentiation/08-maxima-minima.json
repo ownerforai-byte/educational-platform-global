@@ -171,5 +171,50 @@
   "numericals": [
     "Absolute vs local: check endpoints for closed intervals — the absolute max may sit at a boundary.",
     "Second-derivative test fails at inflection-stationary points (x⁴ at 0) — fall back on sign charts."
+  ],
+  "mcqs": [
+    {
+      "question": "The second-derivative test at a stationary point with f″ > 0 gives:",
+      "options": [
+        "Maximum",
+        "Minimum",
+        "Inflection",
+        "Nothing"
+      ],
+      "answer": "B",
+      "explanation": "Concave up → valley."
+    },
+    {
+      "question": "f″ = 0 at a stationary point means:",
+      "options": [
+        "Maximum",
+        "Minimum",
+        "Test fails — investigate further",
+        "No point"
+      ],
+      "answer": "C",
+      "explanation": "Use first-derivative signs or higher derivatives."
+    },
+    {
+      "question": "Absolute extrema on [a,b] can occur:",
+      "options": [
+        "Only at f′ = 0 points",
+        "At critical points AND endpoints",
+        "Only at endpoints",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Candidates: critical points + endpoints."
+    },
+    {
+      "question": "Which statement about Maxima and Minima is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

@@ -142,5 +142,51 @@
   ],
   "formulas": [
     "- Na⁺/K⁺ pump: 3 Na⁺ (out) + 2 K⁺ (in) per ATP hydrolysed\n- Resting membrane potential ≈ −70 mV (maintained by the pump)\n- Na⁺–glucose symport: Na⁺ (down gradient) + glucose (up gradient), same direction"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the sodium–potassium pump.",
+      "steps": [
+        "ATP-driven membrane protein",
+        "3 Na⁺ out / 2 K⁺ in per ATP",
+        "Maintains resting potential and osmotic balance",
+        "Na⁺–glucose pump links transport to this gradient"
+      ],
+      "answer": "The Na⁺/K⁺ ATPase maintains the cellular ion gradient at the cost of ATP."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The Na⁺/K⁺ pump transports:",
+      "options": [
+        "3Na in, 2K out",
+        "3Na out, 2K in",
+        "Equal both",
+        "Only Na⁺"
+      ],
+      "answer": "B",
+      "explanation": "Stoichiometry."
+    },
+    {
+      "question": "The pump's energy source is:",
+      "options": [
+        "Light",
+        "ATP",
+        "Glucose directly",
+        "NaCl"
+      ],
+      "answer": "B",
+      "explanation": "ATPase."
+    }
+  ],
+  "specialNotes": [
+    "Connect pump imbalance to nerve signalling — biology-chemistry link scores."
+  ],
+  "importantTasks": [
+    "Draw the Na⁺/K⁺ pump cycle with ion counts."
+  ],
+  "numericals": [
+    "Problem: Explain why continuous ATP supply is essential for ion balance."
   ]
 }

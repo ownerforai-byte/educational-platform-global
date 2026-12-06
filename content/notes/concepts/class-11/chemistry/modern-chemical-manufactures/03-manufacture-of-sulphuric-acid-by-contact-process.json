@@ -127,5 +127,51 @@
   ],
   "formulas": [
     "- S + O₂ → SO₂; 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450 °C, ΔH = −196 kJ/mol)\n- H₂SO₄ + SO₃ → H₂S₂O₇ (oleum); H₂S₂O₇ + H₂O → 2H₂SO₄"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the contact process for sulphuric acid.",
+      "steps": [
+        "SO₂ + O₂ ⇌ 2SO₃ (V₂O₅ catalyst, 450 °C, 1–2 atm)",
+        "SO₃ absorbed in conc. H₂SO₄ → oleum (H₂S₂O₇)",
+        "Oleum diluted → H₂SO₄",
+        "Direct water absorption avoided (acid fog)"
+      ],
+      "answer": "SO₂ oxidised over V₂O₅, absorbed as oleum, then diluted to H₂SO₄."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The catalyst in the contact process is:",
+      "options": [
+        "Fe",
+        "V₂O₅",
+        "Pt only",
+        "Ni"
+      ],
+      "answer": "B",
+      "explanation": "Vanadium pentoxide."
+    },
+    {
+      "question": "SO₃ is absorbed in ___ not water.",
+      "options": [
+        "Conc. H₂SO₄",
+        "Dilute H₂SO₄",
+        "NaOH",
+        "HCl"
+      ],
+      "answer": "A",
+      "explanation": "Avoids acid mist."
+    }
+  ],
+  "specialNotes": [
+    "Excess air and moderate pressure (1–2 atm) — justify both by Le Chatelier and cost."
+  ],
+  "importantTasks": [
+    "Draw the flow-sheet of the contact process with four labelled stages."
+  ],
+  "numericals": [
+    "Problem: Explain why the converter operates at 450 °C rather than lower despite the exothermic equilibrium."
   ]
 }

@@ -207,5 +207,40 @@
   "numericals": [
     "Post-office/step tariff functions are jump functions — bill jumps at weight thresholds.",
     "sgn(x) at 0: jump from −1 to +1 — size 2."
+  ],
+  "mcqs": [
+    {
+      "question": "At a jump discontinuity:",
+      "options": [
+        "Limit exists",
+        "One-sided limits exist but differ",
+        "Limit is infinite",
+        "Function undefined"
+      ],
+      "answer": "B",
+      "explanation": "Finite but unequal one-sided limits."
+    },
+    {
+      "question": "The greatest integer function is:",
+      "options": [
+        "Continuous",
+        "Jump discontinuous at integers",
+        "Removable",
+        "Infinite"
+      ],
+      "answer": "B",
+      "explanation": "Steps of size 1."
+    },
+    {
+      "question": "A jump can be removed by:",
+      "options": [
+        "Redefining one point",
+        "Nothing — it is not removable",
+        "Changing the domain",
+        "Squaring"
+      ],
+      "answer": "B",
+      "explanation": "No single value bridges both sides."
+    }
   ]
 }

@@ -171,5 +171,50 @@
   "numericals": [
     "Line-plane angle: sinθ = |DR·n|/(|DR||n|) — note the sine, not cosine, for line-to-plane.",
     "Perpendicular line-plane: DR ∥ normal — the dot product maximal case."
+  ],
+  "mcqs": [
+    {
+      "question": "Angle between two planes equals the angle between their:",
+      "options": [
+        "Traces",
+        "Normals",
+        "Intercepts",
+        "Distances"
+      ],
+      "answer": "B",
+      "explanation": "Normal directions encode orientation."
+    },
+    {
+      "question": "Line parallel to plane when:",
+      "options": [
+        "DR·normal = 0",
+        "DR ∥ normal",
+        "d = 0",
+        "Slopes equal"
+      ],
+      "answer": "A",
+      "explanation": "Direction lies in the plane."
+    },
+    {
+      "question": "cosθ between lines uses:",
+      "options": [
+        "Sine",
+        "Dot product of DRs normalised",
+        "Cross product only",
+        "Areas"
+      ],
+      "answer": "B",
+      "explanation": "cosθ = (d₁·d₂)/(|d₁||d₂|)."
+    },
+    {
+      "question": "Which statement about Angle Between Lines and Planes is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

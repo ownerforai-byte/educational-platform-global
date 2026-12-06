@@ -259,5 +259,40 @@
       ],
       "answer": "1/t (parametric rule)."
     }
+  ],
+  "mcqs": [
+    {
+      "question": "For $x=t^2$, $y=2t$, $\\frac{dy}{dx}$ is:",
+      "options": [
+        "$\\frac1t$",
+        "$t$",
+        "$2t$",
+        "$\\frac{t}{2}$"
+      ],
+      "answer": "A",
+      "explanation": "$\\frac{dy}{dt}=2$ and $\\frac{dx}{dt}=2t$, so the ratio is $\\frac1t$."
+    },
+    {
+      "question": "For $x^2+y^2=25$, $\\frac{dy}{dx}$ is:",
+      "options": [
+        "$\\frac{x}{y}$",
+        "$-\\frac{x}{y}$",
+        "$\\frac{y}{x}$",
+        "$-\\frac{y}{x}$"
+      ],
+      "answer": "B",
+      "explanation": "$2x+2y\\frac{dy}{dx}=0$ gives $\\frac{dy}{dx}=-\\frac{x}{y}$, zero at the top of the circle and vertical at the sides."
+    },
+    {
+      "question": "$\\frac{dx}{dt}=0$ at some $t$ means:",
+      "options": [
+        "the curve has ended",
+        "a vertical tangent",
+        "$y$ is constant",
+        "the curve is a circle"
+      ],
+      "answer": "B",
+      "explanation": "$\\frac{dy}{dx}$ becomes infinite, which is the signature of a vertical tangent."
+    }
   ]
 }

@@ -79,5 +79,57 @@
   "tabGroup": "Atomic-Structure-Learner-Notes",
   "source": "ravikishan",
   "duplicateType": 2,
-  "filename": "26-isobars-isotones-isodiaphers.json"
+  "filename": "26-isobars-isotones-isodiaphers.json",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain Dalton's atomic theory, atomic number and the isotope family (isobars, isotones, isodiaphers).",
+      "steps": [
+        "Dalton: indivisible atoms, fixed ratios — later refined by subatomic discovery",
+        "Atomic number Z = protons; mass number A = Z + N",
+        "Isotopes: same Z, different A; isobars: same A; isotones: same N; isodiaphers: same (N − Z)"
+      ],
+      "answer": "Modern atomic identity is set by Z; isotope families are classified by which of Z, A, N is shared."
+    }
+  ],
+  "examNotes": [
+    "The four 'iso' definitions must each carry a one-line criterion — memorise the quartet."
+  ],
+  "mcs": [
+    {
+      "question": "Isobars have the same:",
+      "options": [
+        "Z",
+        "A",
+        "N",
+        "Charge"
+      ],
+      "answer": "B",
+      "explanation": "Mass number equal."
+    },
+    {
+      "question": "Isotones share the same:",
+      "options": [
+        "Protons",
+        "Neutrons",
+        "Mass",
+        "Electrons"
+      ],
+      "answer": "B",
+      "explanation": "N equal."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: definitions + classification."
+  ],
+  "specialNotes": [
+    "Isodiaphers (same N − Z) is the less-common member — note it separately."
+  ],
+  "numericals": [
+    "Problem: Classify ¹⁴C and ¹⁴N; ¹H and ²H; ⁴⁰Ar and ⁴⁰Ca into isotope/isobar/isotone pairs.",
+    "Problem: An atom has 17 protons and 20 neutrons — give its Z, A and notation."
+  ],
+  "importantTasks": [
+    "Classify six nuclide pairs as isotopes, isobars, isotones or isodiaphers."
+  ]
 }

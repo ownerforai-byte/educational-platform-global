@@ -51,9 +51,7 @@
     "- CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃ (Markovnikov)\n- CH₃–CH=CH₂ + HBr (ROOR) → CH₃–CH₂–CH₂Br\n- CH₂=CH₂ + H₂O (H₂SO₄) → CH₃CH₂OH\n- CH₂=CH₂ + O₃ → ozonide → 2 HCHO (Zn/H₂O); CH₃CH=CHCH₃ → 2 CH₃CHO"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Problem: Predict the major product of HI addition to propene and explain why the peroxide effect fails for HI."
   ],
   "keyPoints": [
     "Alkene chemistry = electrophilic addition. HX: Markovnikov's rule — negative part (X-) goes to the carbon with FEWER H; via the more stable carbocation; CH3CH=CH2 + HBr -> CH3CHBrCH3 (2-bromopropane). Peroxide effect (Kharasch): with peroxides, HBr ONLY adds anti-Markovnikov by free-radical mechanism -> CH3CH2CH2Br (1-bromopropane); HF/HCl/HI do not show it. Hydration: CH2=CH2 + H2O (conc H2SO4) -> CH3CH2OH; H2SO4 addition -> CH3CH2OSO3H -> hydrolysis -> ethanol. Ozonolysis: O3 at ~195K -> ozonide; Zn/H2O cleavage -> carbonyls; CH2=CH2 -> 2HCHO; but-2-ene -> 2CH3CHO; locates the double bond."
@@ -148,5 +146,48 @@
   ],
   "examNotes": [
     "For Markovnikov questions, state the rule in the \"negative part\" form AND justify via the 2° carbocation — both sentences carry marks."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Markovnikov's rule and the peroxide exception.",
+      "steps": [
+        "HX adds: H to the H-richer carbon",
+        "Carbocation stability decides orientation",
+        "Peroxide + HBr → anti-Markovnikov (Kharasch effect)",
+        "Radical mechanism reverses the ionic path"
+      ],
+      "answer": "Markovnikov orientation is ionic; peroxides switch HBr addition to radical anti-Markovnikov."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Propene + HBr (no peroxide) gives mainly:",
+      "options": [
+        "1-bromopropane",
+        "2-bromopropane",
+        "Propane",
+        "Dibromide"
+      ],
+      "answer": "B",
+      "explanation": "Secondary carbocation."
+    },
+    {
+      "question": "The peroxide effect is called:",
+      "options": [
+        "Saytzeff rule",
+        "Kharasch effect",
+        "Huckel rule",
+        "Hund rule"
+      ],
+      "answer": "B",
+      "explanation": "Named effect."
+    }
+  ],
+  "specialNotes": [
+    "Draw both carbocation intermediates and rank their stability — mechanism marks."
+  ],
+  "importantTasks": [
+    "Write the two products for HBr + but-1-ene with and without peroxide."
   ]
 }

@@ -131,5 +131,50 @@
   ],
   "formulas": [
     "- Ozone: ⁻O–O⁺=O ↔ O=O⁺–O⁻\n- Benzene: Kekulé I ↔ Kekulé II; all C–C = 1.39 Å\n- Resonance energy of benzene ≈ 150 kJ/mol\n- +R: −OH, −OR, −NH₂, −NR₂, −X; −R: −NO₂, −CN, −CHO, −COOH"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the resonance effect (+R, −R) with examples.",
+      "steps": [
+        "+R: electron-donating groups with lone pairs (−OH, −NH₂)",
+        "−R: electron-withdrawing groups (−NO₂, −CHO, −CN)",
+        "Decides reactivity in aromatic substitution (o,p vs m directors)"
+      ],
+      "answer": "Resonance effects redistribute π electrons and control aromatic reactivity."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "−OH on benzene shows:",
+      "options": [
+        "−R",
+        "+R",
+        "Only −I",
+        "No effect"
+      ],
+      "answer": "B",
+      "explanation": "Lone pair donation."
+    },
+    {
+      "question": "−NO₂ is a ___ director.",
+      "options": [
+        "o,p",
+        "m",
+        "meta only by +R",
+        "No direction"
+      ],
+      "answer": "B",
+      "explanation": "−R, −I withdrawing."
+    }
+  ],
+  "specialNotes": [
+    "Halobenzenes: −I but +R → o,p-directing though deactivating — the special case."
+  ],
+  "importantTasks": [
+    "Classify six substituents as +R/−R and o,p/m-directing."
+  ],
+  "numericals": [
+    "Problem: Explain why phenol nitrates mainly at para position."
   ]
 }

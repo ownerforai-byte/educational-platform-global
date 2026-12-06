@@ -250,5 +250,41 @@
       "answer": "C",
       "explanation": "Orbital shapes come from wave mechanics, not Bohr's circles."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "List the defects of Bohr's model.",
+      "steps": [
+        "Fails for multi-electron atoms",
+        "No explanation of fine structure (doublets)",
+        "Violates Heisenberg's uncertainty principle",
+        "Cannot explain Zeeman and Stark effects"
+      ],
+      "answer": "Bohr's model works only for hydrogen — four named defects."
+    },
+    {
+      "id": "2",
+      "question": "What does the fine structure reveal?",
+      "steps": [
+        "High-resolution spectra show lines split into close pairs",
+        "Bohr predicted single lines",
+        "Needs sublevels (azimuthal quantum number)"
+      ],
+      "answer": "Spectral doublets demand subshell structure Bohr never had."
+    }
+  ],
+  "examNotes": [
+    "Name all four defects — candidates typically lose marks by giving two."
+  ],
+  "specialNotes": [
+    "Zeeman (magnetic) and Stark (electric) splitting are the exotic pair — quote them."
+  ],
+  "importantNotes": [
+    "Bohr fails: multi-electron, fine structure, uncertainty, Zeeman/Stark.",
+    "Bohr's success: hydrogen spectrum and Rydberg formula."
+  ],
+  "importantTasks": [
+    "List the four defects of Bohr's model with one line each."
   ]
 }

@@ -127,5 +127,51 @@
   ],
   "formulas": [
     "- Anode: 2Cl⁻ → Cl₂ + 2e⁻; Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻\n- Parasitic: Cl₂ + 2NaOH → NaCl + NaClO + H₂O"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe NaOH manufacture in the diaphragm cell.",
+      "steps": [
+        "Brine electrolysed; graphite anode, steel cathode",
+        "Anode: 2Cl⁻ → Cl₂ + 2e⁻; Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻",
+        "Diaphragm keeps Cl₂ apart from NaOH",
+        "Products: NaOH, Cl₂, H₂"
+      ],
+      "answer": "Brine electrolysis yields NaOH at the cathode side, chlorine at the anode."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "In brine electrolysis, chlorine is liberated at the:",
+      "options": [
+        "Cathode",
+        "Anode",
+        "Diaphragm",
+        "Bottom"
+      ],
+      "answer": "B",
+      "explanation": "Oxidation site."
+    },
+    {
+      "question": "The diaphragm prevents:",
+      "options": [
+        "Water flow",
+        "Cl₂ reacting with NaOH",
+        "Na⁺ movement",
+        "Heat loss"
+      ],
+      "answer": "B",
+      "explanation": "Would form bleach."
+    }
+  ],
+  "specialNotes": [
+    "The three co-products (NaOH, Cl₂, H₂) each have separate markets — mention chlor-alkali economics."
+  ],
+  "importantTasks": [
+    "Label a diaphragm-cell diagram with anode, cathode, diaphragm and three products."
+  ],
+  "numericals": [
+    "Problem: Write electrode reactions of the diaphragm cell and identify the migration direction of Na⁺."
   ]
 }

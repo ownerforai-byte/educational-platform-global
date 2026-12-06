@@ -142,5 +142,60 @@
   ],
   "formulas": [
     "- CaO + 3C → CaC₂ + CO (~2000 °C)\n- CaC₂ + 2H₂O → HC≡CH + Ca(OH)₂\n- BrCH₂CH₂Br + 2 alc. KOH → HC≡CH + 2KBr + 2H₂O\n- CHCl₃ + 2Ag → HC≡CH + 2AgCl; CHI₃ + 2Ag → HC≡CH + 2AgI"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the acidity of terminal alkynes.",
+      "steps": [
+        "sp carbon holds 50% s-character → electrons closer to nucleus",
+        "C–H bond polarised; H can leave to strong base",
+        "Acetylide ion stabilised on sp carbon"
+      ],
+      "answer": "High s-character makes terminal alkyne hydrogens weakly acidic (pKa ≈ 25)."
+    },
+    {
+      "id": "2",
+      "question": "Distinguish ethene and ethyne in the lab.",
+      "steps": [
+        "Ammoniacal AgNO₃ — ethyne gives white precipitate",
+        "Ethene gives no precipitate",
+        "Both decolourise bromine water"
+      ],
+      "answer": "Only terminal alkynes precipitate with ammoniacal AgNO₃."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Ethyne + ammoniacal AgNO₃ gives a:",
+      "options": [
+        "Blue precipitate",
+        "White precipitate",
+        "Red precipitate",
+        "No change"
+      ],
+      "answer": "B",
+      "explanation": "Ag₂C₂."
+    },
+    {
+      "question": "The hybridisation of acetylene carbons is:",
+      "options": [
+        "sp³",
+        "sp²",
+        "sp",
+        "sd"
+      ],
+      "answer": "C",
+      "explanation": "Triple bond."
+    }
+  ],
+  "specialNotes": [
+    "Heavy-metal acetylides of ethyne are explosive when dry — a safety note examiners like."
+  ],
+  "importantTasks": [
+    "Write the reaction of ethyne with Na metal and with ammoniacal Cu₂Cl₂."
+  ],
+  "numericals": [
+    "Problem: Give the product of hydration of propyne (HgSO₄/H₂SO₄) and explain the tautomerism."
   ]
 }

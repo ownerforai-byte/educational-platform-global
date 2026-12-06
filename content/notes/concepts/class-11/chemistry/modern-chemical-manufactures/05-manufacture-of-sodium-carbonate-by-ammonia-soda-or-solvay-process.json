@@ -127,5 +127,51 @@
   ],
   "formulas": [
     "- NH₃ + CO₂ + H₂O → NH₄HCO₃; NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl\n- 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂; 2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃ + 2H₂O\n- Net: 2NaCl + CaCO₃ → Na₂CO₃ + CaCl₂"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the Solvay (ammonia-soda) process.",
+      "steps": [
+        "NH₃ + CO₂ + H₂O → NH₄HCO₃; NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl",
+        "NaHCO₃ heated → Na₂CO₃ + CO₂ + H₂O",
+        "NH₃ recovered from NH₄Cl with Ca(OH)₂ — recycled",
+        "Raw materials: brine, limestone, ammonia (catalytic)"
+      ],
+      "answer": "Sodium bicarbonate precipitates from brine + CO₂ + NH₃ and calcines to soda ash; ammonia recycles."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The precipitate formed in the Solvay process is:",
+      "options": [
+        "NaCl",
+        "NaHCO₃",
+        "Na₂CO₃",
+        "NH₄Cl"
+      ],
+      "answer": "B",
+      "explanation": "Low solubility."
+    },
+    {
+      "question": "Ammonia in the Solvay process acts as:",
+      "options": [
+        "Raw material consumed",
+        "Recycled assistant (catalytic)",
+        "Product",
+        "Waste"
+      ],
+      "answer": "B",
+      "explanation": "Recovered and reused."
+    }
+  ],
+  "specialNotes": [
+    "NH₃ is only an assistant — the cycle loses none; that's the economic genius of Solvay."
+  ],
+  "importantTasks": [
+    "Draw the Solvay flow-sheet with the ammonia recovery loop."
+  ],
+  "numericals": [
+    "Problem: Write all four Solvay reactions and mark which species are recycled."
   ]
 }

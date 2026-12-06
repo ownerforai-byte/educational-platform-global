@@ -299,5 +299,28 @@
       "answer": "B",
       "explanation": "The definition - real gases only approximate it."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Derive and apply the ideal gas equation.",
+      "steps": [
+        "PV = nRT from Boyle + Charles + Avogadro",
+        "R = 8.314 J/molK (SI) or 0.0821 L·atm/molK",
+        "Special case: STP molar volume 22.4 L",
+        "Solve for the missing variable"
+      ],
+      "answer": "PV = nRT unifies the gas laws; R is the universal constant."
+    }
+  ],
+  "specialNotes": [
+    "Always convert °C→K and mass→moles before substitution."
+  ],
+  "numericals": [
+    "Problem: Find the volume of 4 g He at 27 °C and 2 atm.",
+    "Problem: A 10 L tank holds 2 mol gas at 300 K — find the pressure."
+  ],
+  "importantTasks": [
+    "Solve three PV = nRT problems selecting the correct R units."
   ]
 }

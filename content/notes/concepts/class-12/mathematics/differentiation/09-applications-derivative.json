@@ -176,5 +176,50 @@
   "numericals": [
     "Sphere volume error: δV/V = 3δR/R — the exponent becomes a multiplier in relative error.",
     "Marginal analysis: dC/dq is marginal cost — the derivative as rate in economics."
+  ],
+  "mcqs": [
+    {
+      "question": "Related-rates problems differentiate with respect to:",
+      "options": [
+        "x",
+        "y",
+        "Time t",
+        "The rate"
+      ],
+      "answer": "C",
+      "explanation": "Rates are time-derivatives."
+    },
+    {
+      "question": "The differential dy equals:",
+      "options": [
+        "f′(x)",
+        "f′(x)dx",
+        "f dx",
+        "Δx"
+      ],
+      "answer": "B",
+      "explanation": "Linear part of the change."
+    },
+    {
+      "question": "For y = x³, the relative error in y is:",
+      "options": [
+        "δx/x",
+        "3δx/x",
+        "δx³",
+        "δx/3"
+      ],
+      "answer": "B",
+      "explanation": "Exponent multiplies the relative error."
+    },
+    {
+      "question": "Which statement about Applications of Derivatives is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

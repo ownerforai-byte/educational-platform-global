@@ -193,5 +193,29 @@
   "numericals": [
     "f(x) = (x−1)/(x+2): domain x ≠ −2; solving y = (x−1)/(x+2) for x gives x = (y+1)/(1−y) → range y ≠ 1.",
     "Inverse check: f(x) = 3x − 4 → f⁻¹(x) = (x+4)/3; verify f(f⁻¹(x)) = x."
+  ],
+  "mcqs": [
+    {
+      "question": "The domain of f(x) = 1/√(x² − 4) is",
+      "options": [
+        "[−2, 2]",
+        "ℝ ∖ {−2, 2}",
+        "(−∞, −2) ∪ (2, ∞)",
+        "[−2, 2] ∖ {0}"
+      ],
+      "answer": "C",
+      "explanation": "The root requires x² − 4 ≥ 0, and the denominator excludes equality, so |x| > 2."
+    },
+    {
+      "question": "For f: ℝ → ℝ with f(x) = x², the range is",
+      "options": [
+        "ℝ",
+        "[0, ∞)",
+        "(0, ∞)",
+        "[−1, ∞)"
+      ],
+      "answer": "B",
+      "explanation": "Squares of real numbers are never negative and every non-negative number is attained."
+    }
   ]
 }

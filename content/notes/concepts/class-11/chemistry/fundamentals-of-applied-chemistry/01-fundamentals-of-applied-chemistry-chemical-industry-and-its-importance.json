@@ -81,9 +81,7 @@
     "- Value added = value of product − value of inputs (raw materials, energy)\n- Heavy chemicals: ~tonne scale, low unit price; fine chemicals: ~kg scale, high unit price"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Problem: Classify five Nepali products as chemical-industry outputs with reasoning."
   ],
   "keyPoints": [
     "Chemical industry: large-scale conversion of raw materials into higher-value products. Classes: heavy (bulk, cheap: H2SO4, NH3, NaOH), fine/specialty (small volume, high value: pharma, dyes), consumer (soaps, fertilisers). Importance: agriculture, textiles, construction, health, energy, employment, exports - the economy's multiplier. Sulphuric acid consumption is the industrial barometer. Heavy competes per tonne (continuous plants); fine competes per gram (batch plants) - economics, not chemistry, picks the plant."
@@ -115,7 +113,7 @@
   "animation3D": "chemistry",
   "motionGraphics": "chemistry",
   "specialNotes": [
-    "Specialized insight for 01 fundamentals of applied chemistry."
+    "Link raw material → process → product → economy in one flow for essay questions."
   ],
   "importantStatements": [
     "The same reaction can be a tonnage business or a gram business - the economics decides the plant type."
@@ -214,5 +212,29 @@
       "**NEB 2024 (3m): How is cement manufactured? What happens during the setting of cement?** — **Manufacture:** cement is made from **limestone (CaCO₃) and clay** — ground, blended, and **calcined in a rotary kiln at ~1400–1500 °C**, where the mixture partly fuses into clinker (principally calcium silicates, Ca₃SiO₅/Ca₂SiO₄, plus some aluminate); the clinker is cooled, ground with a small amount of **gypsum (2–3%)** — added to control the setting time — and the fine grey powder is Portland cement. **Setting chemistry:** when water is added, the silicates and aluminates **hydrate**: the calcium silicates react to form interlocking fibrous crystals of calcium silicate hydrate gel plus Ca(OH)₂, which grow through the mass and bind the aggregate — the paste hardens over days into a solid stone-like matrix. The reaction is exothermic and the gypsum's role is to slow the otherwise flash-setting aluminate phase (C₃A) so the concrete remains workable. **Deep point:** cement is the chemical industry's heavy-chemical exemplar in  miniature — cheap mineral inputs, a high-temperature calcination, and a product whose value lies in a controlled solid-state reaction (hydration) rather than a solution chemistry; the gypsum's 2–3% dose is a stoichiometrically tiny additive doing an outsized job."
     ]
   },
-  "summary": "The chemical industry is the economy's upstream multiplier: raw materials in, value-added products out, and every sector — agriculture, textiles, construction, health — downstream of at least one process. Heavy chemicals compete per tonne in continuous plants; fine chemicals compete per gram in batch plants — economics, not chemistry, assigns the class. Sulphuric acid's consumption is the industrial barometer because it is both everywhere and irreplaceable; and the multiplier's other face — energy use and environmental burden — is why importance and impact are taught as one lesson."
+  "summary": "The chemical industry is the economy's upstream multiplier: raw materials in, value-added products out, and every sector — agriculture, textiles, construction, health — downstream of at least one process. Heavy chemicals compete per tonne in continuous plants; fine chemicals compete per gram in batch plants — economics, not chemistry, assigns the class. Sulphuric acid's consumption is the industrial barometer because it is both everywhere and irreplaceable; and the multiplier's other face — energy use and environmental burden — is why importance and impact are taught as one lesson.",
+  "mcs": [
+    {
+      "question": "The chemical industry converts:",
+      "options": [
+        "Only gases",
+        "Raw materials into value-added products",
+        "Solids only",
+        "Nothing"
+      ],
+      "answer": "B",
+      "explanation": "Value addition."
+    },
+    {
+      "question": "Which is a chemical-industry product?",
+      "options": [
+        "Wheat",
+        "Urea fertiliser",
+        "Timber",
+        "Cotton"
+      ],
+      "answer": "B",
+      "explanation": "Manufactured chemical."
+    }
+  ]
 }

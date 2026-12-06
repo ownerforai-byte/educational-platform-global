@@ -47,9 +47,7 @@
     "- Cu + 4HNO₃(conc) → Cu(NO₃)₂ + 2NO₂ + 2H₂O\n- 3Cu + 8HNO₃(dil) → 3Cu(NO₃)₂ + 2NO + 4H₂O\n- 4Zn + 10HNO₃(very dil) → 4Zn(NO₃)₂ + NH₄NO₃ + 3H₂O\n- S + 6HNO₃(conc) → H₂SO₄ + 6NO₂ + 2H₂O\n- C + 4HNO₃(conc) → CO₂ + 4NO₂ + 2H₂O\n- SO₂ + 2HNO₃ → H₂SO₄ + 2NO₂\n- 6Fe²⁺ + 2NO₃⁻ + 8H⁺ → 6Fe³⁺ + 2NO + 4H₂O; Fe²⁺ + NO → [Fe(H₂O)₅NO]²⁺"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Problem: Explain the passivation of aluminium in concentrated nitric acid."
   ],
   "keyPoints": [
     "HNO3 dual personality: strong monobasic acid (neutralises bases, carbonates) AND graded oxidant. Concentration code: conc -> NO2 (Cu + 4HNO3), dil -> NO (3Cu + 8HNO3), very dil + Zn/Mg/Mn -> NH4NO3 (4Zn + 10HNO3) or N2O with Mg (4Mg + 10HNO3). Non-metals to highest oxyacids: S + 6HNO3 -> H2SO4 + 6NO2; C + 4HNO3 -> CO2 + 4NO2; P4 + 20HNO3 -> 4H3PO4 + 20NO2. Compounds: SO2 -> H2SO4; 3H2S + 2HNO3(dil) -> 2NO + 3S + 4H2O. Passivity of Fe/Al/Cr in conc (oxide film; Al tankers). Brown-ring test: nitrate + fresh FeSO4, conc H2SO4 layered -> brown ring of nitrosyl ferrous sulphate [Fe(H2O)5NO]2+ (6Fe2+ + 2NO3- + 8H+ -> 6Fe3+ + 2NO + 4H2O; Fe2+ + NO -> complex); fragile, do not shake."
@@ -298,5 +296,24 @@
       "answer": "B",
       "explanation": "The oxidising anion competes for the electrons."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Show HNO₃ as an acid and an oxidising agent.",
+      "steps": [
+        "Acid: HNO₃ + NaOH → NaNO₃ + H₂O",
+        "Oxidising with metals: dilute → NO, conc. → NO₂",
+        "Zn + 4HNO₃(conc) → Zn(NO₃)₂ + 2NO₂ + 2H₂O",
+        "Passivity of Al/Fe in conc. HNO₃"
+      ],
+      "answer": "Nitric acid both neutralises bases and oxidises metals, products depending on concentration."
+    }
+  ],
+  "specialNotes": [
+    "Concentrated HNO₃ → NO₂ (brown); dilute → NO — concentration decides the reduction product."
+  ],
+  "importantTasks": [
+    "Write HNO₃ reactions with Zn, Cu and Mg at two concentrations."
   ]
 }

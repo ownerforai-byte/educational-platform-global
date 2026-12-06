@@ -243,5 +243,40 @@
       ],
       "answer": "A = ∫(upper − lower) dx keeps area positive."
     }
+  ],
+  "mcqs": [
+    {
+      "question": "The area between $y=x-2$ and the axis on $[0,4]$ is:",
+      "options": [
+        "0",
+        "2",
+        "4",
+        "-2"
+      ],
+      "answer": "B",
+      "explanation": "The curve is below the axis on $[0,2]$, so the area is $-\\int_0^2(x-2)dx=2$ square units; the signed integral alone would be $-2$."
+    },
+    {
+      "question": "An area calculation includes $+C$:",
+      "options": [
+        "always",
+        "never",
+        "only for improper integrals",
+        "only above the axis"
+      ],
+      "answer": "B",
+      "explanation": "Area is a definite integral, so the constant of integration cancels and must not appear."
+    },
+    {
+      "question": "$\\int_0^\\infty e^{-x}dx$ is:",
+      "options": [
+        "infinite",
+        "1",
+        "0",
+        "undefined"
+      ],
+      "answer": "B",
+      "explanation": "$\\lim_{b\\to\\infty}[-e^{-x}]_0^b=0-(-1)=1$: the function is unbounded but the area converges."
+    }
   ]
 }

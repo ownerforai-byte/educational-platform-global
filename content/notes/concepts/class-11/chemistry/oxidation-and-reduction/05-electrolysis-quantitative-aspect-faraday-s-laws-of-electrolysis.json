@@ -50,9 +50,8 @@
     "- Q = I × t (t in seconds)\n- First law: m = ZIt, Z = E/96500\n- Second law: m₁/m₂ = E₁/E₂\n- Moles of electrons = Q/96500\n- Gas at STP: V = (22.4/n) × (Q/96500) L"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Problem: A current of 2 A flows for 30 minutes through CuSO₄ solution. Find the copper deposited (E_Cu = 31.75).",
+    "Problem: Same charge through AgNO₃ and CuSO₄ — find the mass ratio deposited."
   ],
   "keyPoints": [
     "First law: m ∝ Q, m = ZIt, Z = E/96500. Second law: same Q through series electrolytes → m₁/m₂ = E₁/E₂; 1 F deposits 1 equivalent. F = 96500 C = 1 mol electrons. E values: Ag 108, Cu 31.75, Al 9. Numericals: 2 A × 30 min Ag → 4.03 g; 5.4 g Ag ⇒ 1.59 g Cu in series; 0.2 F → 1.12 L O₂, 2.24 L H₂ at STP. Gas: 1 F gives 11.2 L H₂ or 5.6 L O₂."
@@ -309,5 +308,24 @@
       "answer": "C",
       "explanation": "3F per mole - 3 x 96500 C."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Faraday's laws of electrolysis and apply them.",
+      "steps": [
+        "First law: m ∝ Q (m = ZIt)",
+        "Second law: for same Q, m ∝ equivalent weight (E)",
+        "Z = E/F; F = 96500 C/mol",
+        "Applications — electroplating, metal purification"
+      ],
+      "answer": "Deposited mass is proportional to charge and to equivalent weight — quantified electrolysis."
+    }
+  ],
+  "specialNotes": [
+    "Electrochemical equivalent Z = E/F — define both quantities in Faraday answers."
+  ],
+  "importantTasks": [
+    "Derive m = ZIt from the first law and apply it to a copper deposition problem."
   ]
 }

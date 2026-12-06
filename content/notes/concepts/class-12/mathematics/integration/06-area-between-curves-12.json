@@ -170,5 +170,50 @@
   "numericals": [
     "Area below the x-axis: integrate |f| or negate the negative part — signed vs geometric area.",
     "Ellipse area: 4∫₀ᵃ (b/a)√(a²−x²) dx = πab — the scaled-circle result."
+  ],
+  "mcqs": [
+    {
+      "question": "Area between curves = ∫(upper − lower) requires knowing:",
+      "options": [
+        "Derivatives",
+        "Intersection points",
+        "Curvature",
+        "Slopes"
+      ],
+      "answer": "B",
+      "explanation": "Limits and stacking from the sketch."
+    },
+    {
+      "question": "∫₀² (2x − x²) dx equals:",
+      "options": [
+        "4/3",
+        "8/3",
+        "2",
+        "4"
+      ],
+      "answer": "A",
+      "explanation": "4 − 8/3 = 4/3."
+    },
+    {
+      "question": "Area under |f| vs f differs when f:",
+      "options": [
+        "Is positive",
+        "Crosses the x-axis",
+        "Is linear",
+        "Is even"
+      ],
+      "answer": "B",
+      "explanation": "Negative parts flip sign."
+    },
+    {
+      "question": "Which statement about Area Between Two Curves is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

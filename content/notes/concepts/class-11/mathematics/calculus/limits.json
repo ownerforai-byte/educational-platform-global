@@ -300,5 +300,106 @@
       ],
       "answer": "3/5."
     }
+  ],
+  "mcqs": [
+    {
+      "question": "The value $f(2)$ for $f(x)=\\frac{x^2-4}{x-2}$ is:",
+      "options": [
+        "Undefined",
+        "0",
+        "4",
+        "2"
+      ],
+      "answer": "A",
+      "explanation": "Substitution gives $0/0$, so $f(2)$ is undefined, yet $\\lim_{x\\to2}f(x)=x+3=4$."
+    },
+    {
+      "question": "If $\\lim_{x\\to a^-}f(x)=5$ and $\\lim_{x\\to a^+}f(x)=5$, then $\\lim_{x\\to a}f(x)$ is:",
+      "options": [
+        "0",
+        "5",
+        "10",
+        "Does not exist"
+      ],
+      "answer": "B",
+      "explanation": "The two-sided limit exists precisely because the one-sided limits agree."
+    },
+    {
+      "question": "$\\lim_{x\\to0}\\frac{\\sin x}{x}$ with $x$ in DEGREES equals:",
+      "options": [
+        "1",
+        "$\\frac{\\pi}{180}$",
+        "$\\frac{180}{\\pi}$",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "The standard limit equals 1 only in radians; in degrees it is $\\frac{\\pi}{180}\\approx0.01745$."
+    },
+    {
+      "question": "The quotient limit law requires:",
+      "options": [
+        "$L\\ne0$",
+        "$M\\ne0$",
+        "$L=M$",
+        "no condition"
+      ],
+      "answer": "B",
+      "explanation": "The law needs the DENOMINATOR's limit $M$ to be non-zero; the numerator may tend to 0."
+    },
+    {
+      "question": "$\\lim_{x\\to0}x\\sin\\frac1x$ is best evaluated using:",
+      "options": [
+        "L'Hôpital",
+        "the squeeze theorem",
+        "the quotient law",
+        "the product law"
+      ],
+      "answer": "B",
+      "explanation": "$\\sin\\frac1x$ has no limit, so the product law cannot apply. Bounding by $\\pm|x|\\to0$ settles it."
+    },
+    {
+      "question": "$\\lim_{x\\to0}\\cos(\\sin x)$ is found with the:",
+      "options": [
+        "sum law",
+        "product law",
+        "composition law",
+        "quotient law"
+      ],
+      "answer": "C",
+      "explanation": "$\\cos$ is continuous at $0$, so the composition law gives $\\cos(\\lim\\sin x)=\\cos0=1$."
+    },
+    {
+      "question": "At $x=0$, $f(x)=|x|$ is:",
+      "options": [
+        "continuous and differentiable",
+        "continuous but not differentiable",
+        "discontinuous",
+        "differentiable but not continuous"
+      ],
+      "answer": "B",
+      "explanation": "Both one-sided limits equal $f(0)=0$ so it is continuous; the left derivative $-1$ and right derivative $+1$ disagree, so no derivative exists."
+    },
+    {
+      "question": "$f(x)=\\frac{x^2-4}{x-2}$ at $x=2$ fails which continuity condition?",
+      "options": [
+        "the limit does not exist",
+        "$f(2)$ is undefined",
+        "the limit is infinite",
+        "none fails"
+      ],
+      "answer": "B",
+      "explanation": "The limit exists and equals 4; the failing condition is that $f(2)$ is not defined."
+    },
+    {
+      "question": "If $f$ is continuous on $[a,b]$, which must be true?",
+      "options": [
+        "it is differentiable",
+        "it is bounded",
+        "it is increasing",
+        "it is linear"
+      ],
+      "answer": "B",
+      "explanation": "The extreme value theorem guarantees it attains a maximum and minimum, hence boundedness. Differentiability does not follow."
+    }
   ]
 }

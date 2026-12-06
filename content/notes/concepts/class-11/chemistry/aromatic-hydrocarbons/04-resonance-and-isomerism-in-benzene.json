@@ -49,7 +49,7 @@
     "- Resonance energy = E(best contributor) − E(hybrid) ≈ 150 kJ/mol (benzene)\n- Bond order of each C–C in benzene ≈ 1.5"
   ],
   "numericals": [
-    "Use  Isomers: same molecular formula, different structure/arrangement  — pick reasonable values, solve, and check the units."
+    "Problem: The heat of hydrogenation of benzene is 208 kJ/mol vs predicted 360 — compute the resonance energy."
   ],
   "keyPoints": [
     "Resonance: one real hybrid superposed from valid contributing structures - not oscillation. Benzene: two equal Kekule forms (major) + charge-separated minor forms; all C-C bonds bond order ~1.5. Resonance energy ~150 kJ/mol = hydrogenation deficit 360 - 208. Contributors differ only in electron placement, never atom positions. Disubstitution isomerism: ortho (1,2), meta (1,3), para (1,4) - three patterns fixed by the sigma skeleton even as the pi cloud delocalises."
@@ -131,5 +131,57 @@
   ],
   "examNotes": [
     "Draw both Kekule forms AND the hybrid (circle) - the three-picture answer is the complete one."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the resonance structure of benzene.",
+      "steps": [
+        "Kekulé: alternating single/double bonds",
+        "Real benzene is a resonance hybrid — all C–C bonds equal (1.39 Å)",
+        "Resonance energy ≈ 150 kJ/mol"
+      ],
+      "answer": "Benzene is a resonance hybrid with equalised bonds and large resonance energy."
+    },
+    {
+      "id": "2",
+      "question": "What evidence proves equal C–C bond lengths?",
+      "steps": [
+        "X-ray diffraction shows all bonds 1.39 Å",
+        "Intermediate between single (1.54 Å) and double (1.34 Å)",
+        "ortho-disubstituted benzenes give one isomer, not two"
+      ],
+      "answer": "X-ray data and isomer counts both support the resonance hybrid."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "All C–C bonds in benzene measure:",
+      "options": [
+        "1.34 Å",
+        "1.39 Å",
+        "1.54 Å",
+        "1.20 Å"
+      ],
+      "answer": "B",
+      "explanation": "Hybrid value."
+    },
+    {
+      "question": "Resonance energy of benzene is about:",
+      "options": [
+        "15 kJ/mol",
+        "150 kJ/mol",
+        "1500 kJ/mol",
+        "Zero"
+      ],
+      "answer": "B",
+      "explanation": "Stabilisation."
+    }
+  ],
+  "specialNotes": [
+    "Never draw benzene reactions with fixed alternating double bonds — use the circle or note resonance."
+  ],
+  "importantTasks": [
+    "Draw both Kekulé structures and the resonance hybrid representation."
   ]
 }

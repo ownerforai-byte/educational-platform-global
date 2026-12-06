@@ -194,5 +194,40 @@
   "numericals": [
     "Solve 2sin²θ = 1 in [0, 2π): sinθ = ±1/√2 → θ = π/4, 3π/4, 5π/4, 7π/4.",
     "Solve sin 2θ = sin θ: 2sinθcosθ = sinθ → sinθ(2cosθ − 1) = 0 → θ = nπ or 2nπ ± π/3."
+  ],
+  "mcqs": [
+    {
+      "question": "The general solution of sin θ = 0 is:",
+      "options": [
+        "nπ",
+        "2nπ",
+        "nπ/2",
+        "(2n+1)π/2"
+      ],
+      "answer": "A",
+      "explanation": "Sine vanishes at every integer multiple of π."
+    },
+    {
+      "question": "The general solution of tan θ = tan α is:",
+      "options": [
+        "nπ + α",
+        "2nπ + α",
+        "nπ ± α",
+        "(2n+1)π − α"
+      ],
+      "answer": "A",
+      "explanation": "Tangent's period is π."
+    },
+    {
+      "question": "cos θ = cos α gives:",
+      "options": [
+        "nπ + α",
+        "2nπ ± α",
+        "nπ ± α",
+        "2nπ + α"
+      ],
+      "answer": "B",
+      "explanation": "Cosine's even symmetry — ± with period 2π."
+    }
   ]
 }

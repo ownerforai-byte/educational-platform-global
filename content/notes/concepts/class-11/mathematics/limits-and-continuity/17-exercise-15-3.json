@@ -207,5 +207,40 @@
   "numericals": [
     "cos x/x² → 0 as x → ∞ (bounded ÷ growing) — squeeze reasoning in one line.",
     "lim(x→0) x²·cos(1/x²) = 0 — the oscillation killer: bounded × vanishing."
+  ],
+  "mcqs": [
+    {
+      "question": "Bounded function × function tending to 0 gives:",
+      "options": [
+        "∞",
+        "0",
+        "1",
+        "Oscillation"
+      ],
+      "answer": "B",
+      "explanation": "Squeeze argument."
+    },
+    {
+      "question": "The squeeze theorem needs:",
+      "options": [
+        "One bound",
+        "Two bounds with equal limits",
+        "Continuity",
+        "Derivatives"
+      ],
+      "answer": "B",
+      "explanation": "Same-limit sandwich."
+    },
+    {
+      "question": "lim(x→∞) (cos x)/x =",
+      "options": [
+        "1",
+        "0",
+        "∞",
+        "Does not exist"
+      ],
+      "answer": "B",
+      "explanation": "Bounded numerator, growing denominator."
+    }
   ]
 }

@@ -127,5 +127,50 @@
   ],
   "formulas": [
     "- 4NH₃ + 5O₂ → 4NO + 6H₂O (Pt–Rh, 800–900 °C)\n- 2NO + O₂ → 2NO₂ (cool); 4NO₂ + O₂ + 2H₂O → 4HNO₃"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the Ostwald process for nitric acid.",
+      "steps": [
+        "4NH₃ + 5O₂ → 4NO + 6H₂O (Pt–Rh, 800 °C)",
+        "2NO + O₂ → 2NO₂",
+        "3NO₂ + H₂O → 2HNO₃ + NO (recycled)"
+      ],
+      "answer": "Ammonia is catalytically oxidised to NO, then to NO₂, then absorbed as HNO₃."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The Ostwald process catalyst is:",
+      "options": [
+        "Fe",
+        "Pt–Rh gauze",
+        "V₂O₅",
+        "Ni"
+      ],
+      "answer": "B",
+      "explanation": "Platinum-rhodium."
+    },
+    {
+      "question": "NO is recycled because:",
+      "options": [
+        "It is expensive",
+        "It is an intermediate of absorption",
+        "It poisons Pt",
+        "It is the product"
+      ],
+      "answer": "B",
+      "explanation": "3NO₂ + H₂O leaves NO."
+    }
+  ],
+  "specialNotes": [
+    "Brown NO₂ fumes mark the oxidation step — the visual exam detail."
+  ],
+  "importantTasks": [
+    "Draw the Ostwald flow-sheet with three reaction stages."
+  ],
+  "numericals": [
+    "Problem: Balance the three Ostwald reactions and identify the catalyst temperature."
   ]
 }

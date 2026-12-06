@@ -85,14 +85,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 01 introduction and characteristics of aromatic compounds?",
+      "question": "Aromatic compounds contain:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Open chains",
+        "Benzene-like rings",
+        "Only aliphatic groups",
+        "Ionic bonds"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Benzene ring core."
+    },
+    {
+      "question": "Aromatic character is confirmed by:",
+      "options": [
+        "Addition reactions",
+        "Substitution reactions with stability",
+        "Decolourising Br₂",
+        "Low b.p."
+      ],
+      "answer": "B",
+      "explanation": "Preference for substitution."
     }
   ],
   "practiceQuestions": [
@@ -102,7 +114,7 @@
     "**NEB-style (6m): Classify cyclobutadiene, benzene and cyclooctatetraene as aromatic, antiaromatic or non-aromatic, with reasons.** — **Cyclobutadiene (C₄H₄):** cyclic, planar, fully conjugated, 4 π electrons = 4n (n = 1) ⟹ fails 4n + 2 ⟹ **antiaromatic** — it cannot escape planarity (four-membered ring is rigidly flat) and pays the antiaromatic destabilisation; it exists only transiently at very low temperature. **Benzene:** 6 π = 4(1) + 2, planar, conjugated ⟹ **aromatic**. **Cyclooctatetraene (C₈H₈):** 8 π = 4n — the count fails, *but* the eight-membered ring is flexible: it puckers into a tub shape, breaking p-orbital overlap, becoming a normal conjugated-free polyene ⟹ **non-aromatic** (not antiaromatic — it escaped). **Deep point:** the classification has three outcomes, not two — \"antiaromatic\" is reserved for molecules forced to stay planar with a 4n count; a 4n molecule that puckers is simply non-aromatic, and the geometry check is what separates the two verdicts."
   ],
   "specialNotes": [
-    "Specialized insight for 01 introduction and characteristics of aromatic compounds."
+    "Benzene's extra stability shows in its heat of hydrogenation — lower than the cyclohexatriene prediction."
   ],
   "duplicateType": 2,
   "tabGroup": "01-introduction-and-characteristics-of-aromatic-compounds",
@@ -114,14 +126,26 @@
   ],
   "mcqs": [
     {
-      "question": "Question about 01 introduction and characteristics of aromatic compounds?",
+      "question": "Aromatic compounds contain:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Open chains",
+        "Benzene-like rings",
+        "Only aliphatic groups",
+        "Ionic bonds"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Benzene ring core."
+    },
+    {
+      "question": "Aromatic character is confirmed by:",
+      "options": [
+        "Addition reactions",
+        "Substitution reactions with stability",
+        "Decolourising Br₂",
+        "Low b.p."
+      ],
+      "answer": "B",
+      "explanation": "Preference for substitution."
     }
   ],
   "exercises": [
@@ -218,5 +242,8 @@
   },
   "universalFacts": [
     "Benzene is 92.3% carbon by mass - hence the luminous sooty flame that identifies aromatic burning."
+  ],
+  "numericals": [
+    "Problem: Count the π electrons in naphthalene and verify Huckel's rule."
   ]
 }

@@ -49,7 +49,7 @@
   ],
   "summary": "The metallic bond is the crystal-scale bargain: metal atoms, with low ionisation energies, surrender their valence electrons into a **delocalised sea** that electrostatically binds the fixed cation lattice — non-directional, collective, and forgiving. That forgiveness is the property engine: layers of cations slide under a hammer and the sea re-adjusts (**malleability**, where ionic crystals shatter); the same mobile electrons drift under a potential (**conductivity**, Ag > Cu > Au > Al) and carry heat; they absorb and re-emit all visible light (**lustre**); and their count and cation charge set the melting ladder Na 98 → Mg 650 → Al 660 °C. Band theory refines the picture: overlapping or partly filled bands conduct, a ≈1 eV gap makes silicon a semiconductor whose conductivity *rises* with temperature, and diamond's 5.5 eV gap insulates. Non-directionality also welcomes guests — substitutional brass, interstitial steel — turning soft metals into engineering alloys. One delocalised cloud, four properties and an industry.",
   "specialNotes": [
-    "Specialized insight for 11 metallic bonding and properties of metallic solids."
+    "The electron-sea model explains conductivity, lustre, malleability and thermal conduction in one stroke."
   ],
   "importantStatements": [
     "\"A metallic bond is the electrostatic force of attraction between the metal cations and the delocalised sea of valence electrons surrounding them.\""
@@ -65,14 +65,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 11 metallic bonding and properties of metallic solids?",
+      "question": "Metallic bonding is best described as:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Fixed ionic pairs",
+        "Lattice of ions in a sea of delocalised electrons",
+        "Shared pairs",
+        "Dipoles"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Electron-sea model."
+    },
+    {
+      "question": "Metals conduct electricity because:",
+      "options": [
+        "Ions move",
+        "Delocalised electrons move",
+        "Protons move",
+        "Nuclei move"
+      ],
+      "answer": "B",
+      "explanation": "Electron mobility."
     }
   ],
   "importantConcepts": [
@@ -329,5 +341,8 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Explain why sodium is soft but iron is hard using metallic bond strength."
+  ]
 }

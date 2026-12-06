@@ -171,5 +171,50 @@
   "numericals": [
     "Angles given → DCs: 60°, 45°, θ with axes: cos²θ = 1 − 1/4 − 1/2 = 1/4 → θ = 60°.",
     "Line through two points: DRs = difference of coordinates; normalise for DCs."
+  ],
+  "mcqs": [
+    {
+      "question": "Direction cosines satisfy:",
+      "options": [
+        "l+m+n = 1",
+        "l²+m²+n² = 1",
+        "lmn = 1",
+        "l = m = n"
+      ],
+      "answer": "B",
+      "explanation": "Unit-vector property."
+    },
+    {
+      "question": "Direction ratios are:",
+      "options": [
+        "Unique",
+        "Defined up to a scalar",
+        "Cosines",
+        "Angles"
+      ],
+      "answer": "B",
+      "explanation": "Any proportional triple works."
+    },
+    {
+      "question": "A line perpendicular to the z-axis has n =",
+      "options": [
+        "1",
+        "0",
+        "−1",
+        "1/2"
+      ],
+      "answer": "B",
+      "explanation": "No z-component."
+    },
+    {
+      "question": "Which statement about Direction Cosines and Ratios is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

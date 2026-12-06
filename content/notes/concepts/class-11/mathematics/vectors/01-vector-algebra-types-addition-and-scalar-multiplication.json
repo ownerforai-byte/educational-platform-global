@@ -181,5 +181,29 @@
   "numericals": [
     "Triangle law: a + b = resultant; for a perpendicular b, |a+b| = √(|a|² + |b|²).",
     "Section formula: point dividing AB in m:n has position (n·a + m·b)/(m+n) — internal division."
+  ],
+  "mcqs": [
+    {
+      "question": "If a = (1, 2, −2), then |a| is",
+      "options": [
+        "5",
+        "3",
+        "√5",
+        "9"
+      ],
+      "answer": "B",
+      "explanation": "√(1 + 4 + 4) = √9 = 3."
+    },
+    {
+      "question": "For any vectors a and b, |a + b| is always",
+      "options": [
+        "equal to |a| + |b|",
+        "less than or equal to |a| + |b|",
+        "greater than |a| + |b|",
+        "equal to |a| − |b|"
+      ],
+      "answer": "B",
+      "explanation": "This is the triangle inequality; equality holds only for parallel vectors in the same direction."
+    }
   ]
 }

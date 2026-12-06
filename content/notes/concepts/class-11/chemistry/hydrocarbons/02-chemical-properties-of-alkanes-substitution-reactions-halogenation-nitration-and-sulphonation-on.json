@@ -51,9 +51,7 @@
     "- Cl₂ → 2Cl· (hν); Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·\n- CH₄ + HNO₃ → CH₃NO₂ + H₂O (~400 °C)\n- C₆H₁₄ + H₂SO₄ → C₆H₁₃SO₃H + H₂O\n- CH₄ + 2O₂ → CO₂ + 2H₂O; CH₃CH₃ + O₂ → CH₃CHO + H₂O"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Problem: Predict the products when ethane reacts with Cl₂ in sunlight (first step only)."
   ],
   "keyPoints": [
     "Alkanes: only radical substitution + harsh-condition reactions. Halogenation: CH4 + Cl2 -> CH3Cl + HCl (UV); chain continues to CH2Cl2, CHCl3, CCl4 (mixture); mechanism initiation Cl2 -> 2Cl., propagation Cl. + CH4 -> CH3. + HCl then CH3. + Cl2 -> CH3Cl + Cl., termination radical combination; reactivity F2 > Cl2 > Br2 > I2 (iodination reversible). Nitration: CH4 + HNO3 (vapour, ~400C) -> CH3NO2 + H2O. Sulphonation: only long alkanes, fuming H2SO4 -> C6H13SO3H. Oxidation: complete CH4 + 2O2 -> CO2 + 2H2O (~890 kJ); controlled oxidation of ethane -> CH3CHO -> CH3COOH."
@@ -148,5 +146,47 @@
   ],
   "examNotes": [
     "The NEB 2020 answer needs all three chain stages with equations AND the over-chlorination explanation (CH₃Cl continues reacting) — the mixture account carries a full mark."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the substitution reactions of alkanes.",
+      "steps": [
+        "Halogenation: CH₄ + Cl₂ (sunlight) → CH₃Cl + HCl, onward to CCl₄",
+        "Nitration: vapour-phase with HNO₃ at 400 °C",
+        "Sulphonation: only long-chain alkanes with fuming H₂SO₄"
+      ],
+      "answer": "Alkanes react by substitution, replacing H with halogen/nitro/sulpho groups."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Monochlorination of methane gives:",
+      "options": [
+        "CH₃Cl only",
+        "CH₃Cl, CH₂Cl₂, CHCl₃, CCl₄ mixture",
+        "No reaction",
+        "Ethane"
+      ],
+      "answer": "B",
+      "explanation": "Successive substitution."
+    },
+    {
+      "question": "Alkanes undergo nitration in the ___ phase.",
+      "options": [
+        "Liquid",
+        "Vapour",
+        "Solid",
+        "Aqueous"
+      ],
+      "answer": "B",
+      "explanation": "High temperature vapour."
+    }
+  ],
+  "specialNotes": [
+    "Free-radical substitution stops only by controlling the Cl₂:CH₄ ratio — the industrial detail."
+  ],
+  "importantTasks": [
+    "Write the four steps of methane chlorination with conditions."
   ]
 }

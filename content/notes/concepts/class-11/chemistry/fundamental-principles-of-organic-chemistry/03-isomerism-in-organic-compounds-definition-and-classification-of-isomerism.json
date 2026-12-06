@@ -85,7 +85,7 @@
     "- C₄H₁₀: butane / 2-methylpropane (chain)\n- C₂H₆O: CH₃CH₂OH / CH₃OCH₃ (functional)\n- C₃H₈O: propan-1-ol / propan-2-ol (position)\n- C₄H₁₀O: C₂H₅OC₂H₅ / CH₃OC₃H₇ (metamerism)\n- C₄H₈: cis- / trans-but-2-ene (geometrical)\n- CH₃CH(OH)COOH: d / l (optical)"
   ],
   "numericals": [
-    "Use  Parent-chain + locant(s) + sub-prefix + suffix = IUPAC name  — pick reasonable values, solve, and check the units."
+    "Problem: Classify five given isomer pairs into their type."
   ],
   "keyPoints": [
     "Isomerism: same molecular formula, different properties. Two branches: structural (different connectivity) — chain (C4H10: butane/2-methylpropane), position (propan-1-ol/propan-2-ol), functional (C2H6O: ethanol/dimethyl ether), metamerism (C4H10O: ethoxyethane/methoxypropane), tautomerism (keto-enol, dynamic); stereoisomerism (same connectivity, different 3-D) — geometrical cis/trans (but-2-ene), optical d/l (lactic acid, chiral carbon). Structural interconversion needs bond-breaking; stereoisomer interconversion needs rotation/inversion."
@@ -102,14 +102,15 @@
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     },
     {
-      "question": "Question about 03 isomerism in organic compounds definition and classification of isomerism structural isomerism and its types?",
+      "question": "Butan-1-ol and butan-2-ol show:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Chain isomerism",
+        "Position isomerism",
+        "Functional isomerism",
+        "No isomerism"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "OH position differs."
     }
   ],
   "importantNotes": [
@@ -129,14 +130,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 03 isomerism in organic compounds definition and classification of isomerism structural isomerism and its types?",
+      "question": "Butan-1-ol and butan-2-ol show:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Chain isomerism",
+        "Position isomerism",
+        "Functional isomerism",
+        "No isomerism"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "OH position differs."
+    },
+    {
+      "question": "cis-trans isomerism requires:",
+      "options": [
+        "Single bond",
+        "Restricted rotation (double bond/ring)",
+        "Charges",
+        "Metals"
+      ],
+      "answer": "B",
+      "explanation": "Spatial rigidity."
     }
   ],
   "animation3D": "chemistry",
@@ -145,7 +158,7 @@
     "\"Isomers are compounds having the same molecular formula but different properties due to different arrangements of atoms; isomerism is classified into structural and stereoisomerism.\""
   ],
   "specialNotes": [
-    "Specialized insight for 03 isomerism in organic compounds definition and classification of isomerism structural isomerism and its types."
+    "Optical isomers need a chiral centre — mention the asymmetric carbon."
   ],
   "exercises": [
     {

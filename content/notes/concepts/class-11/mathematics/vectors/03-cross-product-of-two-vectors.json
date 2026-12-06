@@ -123,5 +123,40 @@
   "numericals": [
     "Area of parallelogram from a, b: |a×b| — area of triangle = ½|a×b|.",
     "Parallel test: a×b = 0 ⇔ sinθ = 0 ⇔ parallel — contrast with dot-product perpendicular test."
+  ],
+  "mcqs": [
+    {
+      "question": "a×b is:",
+      "options": [
+        "A scalar",
+        "A vector ⊥ to a and b",
+        "Zero always",
+        "Commutative"
+      ],
+      "answer": "B",
+      "explanation": "Right-hand-rule direction; anti-commutative."
+    },
+    {
+      "question": "|a×b| equals the area of:",
+      "options": [
+        "Triangle",
+        "Parallelogram on a and b",
+        "Circle",
+        "Rectangle"
+      ],
+      "answer": "B",
+      "explanation": "Base × height = |a||b|sinθ."
+    },
+    {
+      "question": "a×b = 0 (non-zero vectors) means:",
+      "options": [
+        "Perpendicular",
+        "Parallel",
+        "Unit",
+        "Equal"
+      ],
+      "answer": "B",
+      "explanation": "sinθ = 0 → collinear."
+    }
   ]
 }

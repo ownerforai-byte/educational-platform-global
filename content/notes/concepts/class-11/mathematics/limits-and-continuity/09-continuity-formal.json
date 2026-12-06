@@ -208,5 +208,40 @@
   "numericals": [
     "Continuity of f(x) = (x²−4)/(x−2) at x = 2 after defining f(2) = 4: limit 4 = value → continuous now.",
     "Piecewise with two unknowns: match both joints to get two equations — solve the small system."
+  ],
+  "mcqs": [
+    {
+      "question": "Continuity at a needs:",
+      "options": [
+        "Limit exists",
+        "f(a) exists",
+        "limit = f(a)",
+        "All three"
+      ],
+      "answer": "D",
+      "explanation": "The three-part definition."
+    },
+    {
+      "question": "Making a piecewise function continuous means:",
+      "options": [
+        "Matching slopes",
+        "Matching one-sided limits at joints",
+        "Equal values everywhere",
+        "Differentiability"
+      ],
+      "answer": "B",
+      "explanation": "LHL = RHL = shared value at each joint."
+    },
+    {
+      "question": "A function continuous on a closed interval [a,b]:",
+      "options": [
+        "May be unbounded",
+        "Attains max and min (Extreme Value Theorem)",
+        "Is constant",
+        "Is differentiable"
+      ],
+      "answer": "B",
+      "explanation": "EVT — bounded and achieves its extremes."
+    }
   ]
 }

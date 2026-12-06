@@ -259,5 +259,40 @@
       ],
       "answer": "x eˣ − eˣ + C."
     }
+  ],
+  "mcqs": [
+    {
+      "question": "$\\int\\frac{1}{x}\\,dx$ is:",
+      "options": [
+        "$\\frac{x^2}{2}+C$",
+        "$\\ln|x|+C$",
+        "$\\frac1{x^2}+C$",
+        "$\\ln x^2+C$"
+      ],
+      "answer": "B",
+      "explanation": "The power rule fails at $n=-1$ and the antiderivative is the natural logarithm of the absolute value."
+    },
+    {
+      "question": "$\\int_{-1}^{1}x\\,dx$ equals:",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "$\\frac12$"
+      ],
+      "answer": "B",
+      "explanation": "$x$ is odd and the interval is symmetric, so the signed contributions on the two halves cancel exactly."
+    },
+    {
+      "question": "$\\int\\sin x\\,dx$ is:",
+      "options": [
+        "$\\cos x+C$",
+        "$-\\cos x+C$",
+        "$\\sin x+C$",
+        "$-\\frac{\\cos x}{x}+C$"
+      ],
+      "answer": "B",
+      "explanation": "Reversing $\\frac{d}{dx}\\cos x=-\\sin x$ gives $-\\cos x$; the minus sign is the detail most often lost."
+    }
   ]
 }

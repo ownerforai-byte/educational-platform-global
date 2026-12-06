@@ -51,9 +51,7 @@
     "- Anode: CH₃COO⁻ → CH₃· + CO₂ + e⁻; 2CH₃· → C₂H₆\n- Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻\n- Overall: 2CH₃COONa + 2H₂O → C₂H₆ + 2CO₂ + H₂ + 2NaOH\n- Succinate: KOOC–CH₂–CH₂–COOK → HC≡CH (+ 2K₂CO₃ + 2H₂)"
   ],
   "numericals": [
-    "Use  ΔG = −nFE  — pick reasonable values, solve, and check the units.",
-    "Use  E = E° − (0.0592/n)log Q (25°C)  — pick reasonable values, solve, and check the units.",
-    "Use  m = (M/F)Q  — pick reasonable values, solve, and check the units."
+    "Problem: Predict the anode product from electrolysis of sodium propionate."
   ],
   "keyPoints": [
     "Kolbe electrolysis: anodic decarboxylative coupling. Sodium acetate (conc, Pt electrodes): anode CH3COO- -> CH3. + CO2 + e-; 2CH3. -> C2H6; cathode 2H2O + 2e- -> H2 + 2OH-; overall 2CH3COONa + 2H2O -> C2H6 + 2CO2 + H2 + 2NaOH (solution becomes NaOH). Rule: product carbons = 2 x (R carbons); propionate -> n-butane. Potassium succinate KOOC-CH2-CH2-COOK -> both ends decarboxylate -> .CH2-CH2. -> loses H2 -> HCCH (ethyne); overall -> HCCH + 2K2CO3 + 2H2. Alkene variants: modified dicarboxylate electrolysis -> ethene."
@@ -148,5 +146,48 @@
   ],
   "examNotes": [
     "Write the half-reactions at both electrodes plus the overall equation — the cathode half is worth a mark on its own."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain Kolbe's electrolysis for preparing hydrocarbons.",
+      "steps": [
+        "Electrolyse sodium salt of carboxylic acid (aq)",
+        "At anode: 2 RCOO⁻ − 2e⁻ → R–R + 2CO₂",
+        "Sodium acetate → ethane at anode; H₂ at cathode",
+        "Dicarboxylates give alkenes"
+      ],
+      "answer": "Electrolysis dimerises carboxylate radicals into higher hydrocarbons."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Kolbe electrolysis of sodium succinate gives:",
+      "options": [
+        "Ethane",
+        "Ethene",
+        "Ethyne",
+        "Methane"
+      ],
+      "answer": "B",
+      "explanation": "Dicarboxylate → alkene."
+    },
+    {
+      "question": "In Kolbe electrolysis, CO₂ is released at the:",
+      "options": [
+        "Cathode",
+        "Anode",
+        "Both",
+        "Neither"
+      ],
+      "answer": "B",
+      "explanation": "Oxidation of carboxylate."
+    }
+  ],
+  "specialNotes": [
+    "Succinate → ethene is the standard alkene preparation variant."
+  ],
+  "importantTasks": [
+    "Write the electrode reactions for sodium acetate electrolysis."
   ]
 }

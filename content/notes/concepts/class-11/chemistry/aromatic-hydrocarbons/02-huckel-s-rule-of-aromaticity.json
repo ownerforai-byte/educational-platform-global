@@ -127,5 +127,51 @@
   ],
   "formulas": [
     "- Aromatic ⟺ planar cyclic conjugated with π = 4n + 2\n- Benzene 6; C₅H₅⁻ 6; C₇H₇⁺ 6; pyridine 6; pyrrole 6; cyclobutadiene 4 (antiaromatic)"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State and apply Huckel's rule.",
+      "steps": [
+        "Aromatic if cyclic, planar, fully conjugated with (4n+2)π electrons",
+        "Benzene: 6π (n=1) aromatic",
+        "Cyclopentadienyl anion: 6π aromatic; tropylium cation: 6π aromatic",
+        "Cyclobutadiene: 4π anti-aromatic"
+      ],
+      "answer": "(4n+2) π electrons plus planarity decides aromaticity."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Cyclopentadienyl anion is aromatic because it has:",
+      "options": [
+        "4 π e⁻",
+        "6 π e⁻",
+        "8 π e⁻",
+        "No charge"
+      ],
+      "answer": "B",
+      "explanation": "4n+2 with n=1."
+    },
+    {
+      "question": "Cyclobutadiene is:",
+      "options": [
+        "Aromatic",
+        "Anti-aromatic",
+        "Aliphatic",
+        "Ionic"
+      ],
+      "answer": "B",
+      "explanation": "4π electrons."
+    }
+  ],
+  "specialNotes": [
+    "Ions count too — charged rings can be aromatic; quote the two ionic examples."
+  ],
+  "importantTasks": [
+    "Test four rings against Huckel's rule."
+  ],
+  "numericals": [
+    "Problem: Determine the aromatic character of tropylium cation."
   ]
 }

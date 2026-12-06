@@ -158,7 +158,7 @@
   "animation3D": "chemistry",
   "motionGraphics": "chemistry",
   "specialNotes": [
-    "Specialized insight for 03 balancing redox reactions."
+    "Split into half-reactions, balance O with H₂O and H with H⁺ (acidic) or OH⁻ (basic), then electrons."
   ],
   "importantStatements": [
     "\"In a balanced redox equation, the total increase in oxidation numbers equals the total decrease — equivalently, electrons lost equal electrons gained.\""
@@ -332,5 +332,9 @@
       "answer": "C",
       "explanation": "Hydrogen balance across 8 water molecules on the right."
     }
+  ],
+  "numericals": [
+    "Problem: Balance MnO₄⁻ + Fe²⁺ → Mn²⁺ + Fe³⁺ in acidic medium.",
+    "Problem: Balance Cr₂O₇²⁻ + SO₃²⁻ → Cr³⁺ + SO₄²⁻ by the ion-electron method."
   ]
 }

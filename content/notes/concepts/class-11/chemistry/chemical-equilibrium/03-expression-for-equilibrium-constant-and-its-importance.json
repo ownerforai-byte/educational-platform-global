@@ -85,7 +85,7 @@
   ],
   "summary": "Kc is a number that speaks. **Big Kc** (10⁵ and up) declares the reaction practically complete; **small Kc** (10⁻⁵ and down) declares it stillborn; **Kc near 1** declares a true contest. The same fraction evaluated off-equilibrium is the **reaction quotient Qc** — Qc < Kc drives forward, Qc > Kc drives back, Qc = Kc is the resting state — making the constant a compass as well as a scoreboard. Its practical importance reaches into thermodynamics (ΔG° = −RT ln K) and industry (Haber and contact processes tune pressure and temperature against a known Kc). Numerically, the skill is mechanical: write the mass-action fraction, substitute the known equilibrium concentrations with coefficients as exponents, and solve — as NEB 2024 required for ammonia synthesis, where Kc = 0.5, [N₂] = 1.0 M and [H₂] = 0.5 M gave [NH₃]² = 0.0625 and **[NH₃] = 0.25 M**. Powers as exponents, solids as absent, temperature as the only parent: three habits that make every equilibrium numerical routine.",
   "specialNotes": [
-    "Specialized insight for 03 expression for equilibrium constant and its importance."
+    "A catalyst changes the rate of approach, never K — say it explicitly."
   ],
   "importantStatements": [
     "\"The larger the value of the equilibrium constant, the greater the proportion of products at equilibrium.\""
@@ -101,14 +101,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 03 expression for equilibrium constant and its importance?",
+      "question": "Adding more solid reactant to an equilibrium changes:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "K",
+        "Nothing",
+        "Q only",
+        "Temperature"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Activity of pure solid = 1."
+    },
+    {
+      "question": "K changes only when ___ changes:",
+      "options": [
+        "Pressure",
+        "Concentration",
+        "Temperature",
+        "Catalyst"
+      ],
+      "answer": "C",
+      "explanation": "Thermodynamic constant."
     }
   ],
   "importantConcepts": [
@@ -281,5 +293,9 @@
       "**NEB-style (2m): State two uses of the equilibrium constant.** — **(1) Predicting the extent of reaction:** the magnitude of Kc tells how far the reaction proceeds before equilibrium — a very large Kc means the products overwhelmingly dominate the equilibrium mixture (the reaction is virtually complete), a very small Kc means the reactants remain dominant (negligible conversion), and Kc ≈ 1 means appreciable quantities of both. **(2) Predicting the direction of a reaction:** by computing the reaction quotient Qc from the concentrations present and comparing it with Kc — if Qc < Kc the forward reaction proceeds, if Qc > Kc the reverse reaction proceeds, and if Qc = Kc the system is already at equilibrium. (Additionally, Kc connects to energetics through ΔG° = −RT ln K and guides industrial condition-setting, e.g. the Haber process.)",
       "**NEB-style (2m): For N₂O₄(g) ⇌ 2NO₂(g), Kc = 4.0 at temperature T. A vessel contains [N₂O₄] = 0.5 M and [NO₂] = 1.0 M. Predict the direction of the net reaction.** — Compute the reaction quotient with the same expression as Kc: Qc = [NO₂]²/[N₂O₄] = (1.0)²/(0.5) = 2.0. Since Qc (2.0) is less than Kc (4.0), the ratio of products to reactants is below its equilibrium value — the vessel holds too little NO₂. The **forward reaction proceeds** (N₂O₄ → NO₂), consuming N₂O₄ and raising [NO₂] until Qc climbs to 4.0 and equilibrium is restored."
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Write Kc for N₂ + 3H₂ ⇌ 2NH₃ and state the effect of doubling the volume on Q.",
+    "Problem: Given equilibrium concentrations, compute Kc for H₂ + I₂ ⇌ 2HI."
+  ]
 }

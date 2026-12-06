@@ -171,5 +171,50 @@
   "numericals": [
     "Work: W = F·d — 5 N along (1,1,0) over (2,0,0) m → 10/√2·... compute: F = 5(i+j)/√2, W = 5√2 J.",
     "Cauchy–Schwarz: |a·b| ≤ |a||b| with equality iff parallel — the inequality behind angle bounds."
+  ],
+  "mcqs": [
+    {
+      "question": "a·b is maximum when the angle is:",
+      "options": [
+        "90°",
+        "0°",
+        "180°",
+        "45°"
+      ],
+      "answer": "B",
+      "explanation": "cos 0 = 1 — parallel."
+    },
+    {
+      "question": "a·b < 0 means the angle is:",
+      "options": [
+        "Acute",
+        "Obtuse",
+        "Right",
+        "Zero"
+      ],
+      "answer": "B",
+      "explanation": "Negative cosine."
+    },
+    {
+      "question": "Projection of a on b is:",
+      "options": [
+        "a·b",
+        "(a·b)/|b|",
+        "(a·b)/|a|",
+        "|a||b|"
+      ],
+      "answer": "B",
+      "explanation": "Scalar projection length."
+    },
+    {
+      "question": "Which statement about Dot Product Applications is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

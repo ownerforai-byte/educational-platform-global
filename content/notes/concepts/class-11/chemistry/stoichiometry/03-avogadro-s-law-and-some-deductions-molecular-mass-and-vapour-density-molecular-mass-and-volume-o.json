@@ -61,5 +61,62 @@
   "practiceQuestions": [
     "Q. Vapour density of a gas is 22. Find its molecular mass and the volume occupied by 4.4 g at STP. (3 marks) — M = 2 × 22 = 44 (CO2); moles = 4.4/44 = 0.1; V = 0.1 × 22.4 = 2.24 L.",
     "Q. 500 mL of a gas at STP weighs 0.72 g. Find the molecular mass. (2 marks) — 22.4 L would weigh (0.72/0.5) × 22.4 = 32.256 ≈ 32 g/mol (O2-like)."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Avogadro's law and its deductions.",
+      "steps": [
+        "Equal volumes of gases at same T, P contain equal molecules",
+        "Deductions: molecular mass from vapour density (M = 2 × VD)",
+        "Gram molecular volume = 22.4 L at STP",
+        "Explains Gay-Lussac's combining volumes"
+      ],
+      "answer": "Avogadro's hypothesis converts gas volumes into molecule counts — the bridge to molecular masses."
+    }
+  ],
+  "examNotes": [
+    "M = 2 × VD and the 22.4 L molar volume are the two deduction marks."
+  ],
+  "mcs": [
+    {
+      "question": "Molecular mass = 2 ×",
+      "options": [
+        "Density",
+        "Vapour density",
+        "Volume",
+        "Pressure"
+      ],
+      "answer": "B",
+      "explanation": "Relative to hydrogen."
+    },
+    {
+      "question": "Gram molecular volume at STP is:",
+      "options": [
+        "22.4 L",
+        "11.2 L",
+        "1 L",
+        "24 L"
+      ],
+      "answer": "A",
+      "explanation": "Molar volume."
+    }
+  ],
+  "specialNotes": [
+    "Avogadro distinguished atom and molecule — historically why it resolved the hydrogen dilemma."
+  ],
+  "importantNotes": [
+    "Equal volumes → equal molecules (same T, P).",
+    "M = 2VD; 22.4 L at STP."
+  ],
+  "numericals": [
+    "Problem: A gas has VD = 22. Find its molecular mass and vapour density relation.",
+    "Problem: One litre of a gas at STP weighs 1.25 g — find its molecular mass."
+  ],
+  "importantTasks": [
+    "Deduce M = 2 × VD from Avogadro's law and apply it once."
+  ],
+  "confusion": [
+    "❌ Equal volumes of gases contain equal atoms. ✅ Equal MOLECULES — the atom/molecule distinction is the historic point."
   ]
 }

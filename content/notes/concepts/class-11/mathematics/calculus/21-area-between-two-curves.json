@@ -251,5 +251,40 @@
       ],
       "answer": "A = ∫(upper − lower) dx keeps area positive."
     }
+  ],
+  "mcqs": [
+    {
+      "question": "The area between $y=x$ and $y=x^2$ on $[0,1]$ is:",
+      "options": [
+        "$\\frac16$",
+        "$\\frac13$",
+        "$\\frac12$",
+        "$1$"
+      ],
+      "answer": "A",
+      "explanation": "$\\int_0^1(x-x^2)dx=\\frac12-\\frac13=\\frac16$."
+    },
+    {
+      "question": "A computed area between curves comes out negative. This means:",
+      "options": [
+        "the region is unbounded",
+        "the curves were named in the wrong order",
+        "the integral diverges",
+        "nothing is wrong"
+      ],
+      "answer": "B",
+      "explanation": "Top minus bottom is non-negative over a bounded region, so a negative value means the subtraction was reversed."
+    },
+    {
+      "question": "The intersection points of two curves are needed to:",
+      "options": [
+        "find the antiderivatives",
+        "determine the bounds of integration",
+        "check for symmetry",
+        "decide the units"
+      ],
+      "answer": "B",
+      "explanation": "The region exists only between successive intersections, which supply the limits of integration."
+    }
   ]
 }

@@ -206,5 +206,40 @@
   "numericals": [
     "lim(x→−2) (x²+5x+6)/(x+2) = (x+2)(x+3)/(x+2) → x+3 → 1.",
     "lim(h→0) ((2+h)² − 4)/h = lim (4h + h²)/h = 4 — the derivative of x² at 2 in disguise."
+  ],
+  "mcqs": [
+    {
+      "question": "Direct substitution fails when it gives:",
+      "options": [
+        "A number",
+        "0/0",
+        "Negative value",
+        "Fraction"
+      ],
+      "answer": "B",
+      "explanation": "Indeterminate forms need algebra first."
+    },
+    {
+      "question": "lim(x→a) [f(x) ± g(x)] =",
+      "options": [
+        "lim f ∓ lim g",
+        "lim f ± lim g",
+        "f(a)g(a)",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Limit laws distribute over addition."
+    },
+    {
+      "question": "lim(x→a) f(x)g(x) =",
+      "options": [
+        "lim f + lim g",
+        "lim f · lim g",
+        "f′g",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "Product law of limits."
+    }
   ]
 }

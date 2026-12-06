@@ -206,5 +206,40 @@
   "numericals": [
     "lim(x→0) ln(1+x)/x = 1 — the companion standard limit (from e-limit inversion).",
     "Continuous compounding: P(1 + r/n)^(nt) → Pe^(rt) as n → ∞ — the applied e-limit."
+  ],
+  "mcqs": [
+    {
+      "question": "lim(x→0) (aˣ − 1)/x equals:",
+      "options": [
+        "a",
+        "ln a",
+        "1",
+        "eᵃ"
+      ],
+      "answer": "B",
+      "explanation": "The natural-log definitional limit."
+    },
+    {
+      "question": "lim(n→∞) (1 + k/n)ⁿ =",
+      "options": [
+        "1",
+        "e",
+        "eᵏ",
+        "k"
+      ],
+      "answer": "C",
+      "explanation": "Compound-growth limit."
+    },
+    {
+      "question": "lim(x→0) ln(1 + 5x)/x =",
+      "options": [
+        "1",
+        "5",
+        "ln 5",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "ln(1+u) ≈ u for small u."
+    }
   ]
 }

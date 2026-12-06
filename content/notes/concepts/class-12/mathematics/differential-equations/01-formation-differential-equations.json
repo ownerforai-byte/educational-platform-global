@@ -171,5 +171,50 @@
   "numericals": [
     "Family y = A cos x + B sin x → y″ + y = 0 (eliminate A, B via two differentiations).",
     "Order of a DE = number of arbitrary constants in the general solution — y = Ae^(kx) gives a first-order DE."
+  ],
+  "mcqs": [
+    {
+      "question": "The order of a differential equation is the:",
+      "options": [
+        "Highest power of x",
+        "Highest derivative present",
+        "Number of terms",
+        "Degree of y"
+      ],
+      "answer": "B",
+      "explanation": "Order counts differentiations."
+    },
+    {
+      "question": "y = Aeˣ + Be²ˣ gives a DE of order:",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "Two arbitrary constants → order 2."
+    },
+    {
+      "question": "Degree is defined after:",
+      "options": [
+        "Integrating",
+        "Clearing radicals/fractions in derivatives",
+        "Differentiating",
+        "Substituting"
+      ],
+      "answer": "B",
+      "explanation": "Polynomial form in derivatives first."
+    },
+    {
+      "question": "Which statement about Formation of Differential Equations is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

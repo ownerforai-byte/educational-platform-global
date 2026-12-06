@@ -82,9 +82,7 @@
     "- Homolysis: A–B → A· + B· (e.g. Cl₂ → 2Cl·)\n- Heterolysis: A–B → A⁺ + :B⁻ (e.g. (CH₃)₃C–Cl → (CH₃)₃C⁺ + Cl⁻)\n- Carbocation: 6 valence electrons, positive; carbanion: 8, negative; radical: 7, neutral"
   ],
   "numericals": [
-    "Use  BE = Δm c²  — pick reasonable values, solve, and check the units.",
-    "Use  N = N₀ e^(−λt)  — pick reasonable values, solve, and check the units.",
-    "Use  t_½ = ln2 / λ  — pick reasonable values, solve, and check the units."
+    "Problem: Classify five bond-breaking events as homolytic or heterolytic."
   ],
   "keyPoints": [
     "Mechanism: step-by-step bond breaking/making path; curly arrows — full head = electron pair, half head = single electron. Homolytic fission: pair splits equally -> free radicals (neutral, unpaired electron, 7e, paramagnetic); A-B -> A. + B.; favoured by non-polar bonds + heat/light; Cl2 -> 2Cl. (sunlight) initiates methane chlorination. Heterolytic fission: pair goes entirely to more electronegative atom -> cation + anion; A-B -> A+ + :B-; favoured by polar bonds + polar solvents; (CH3)3C-Cl -> (CH3)3C+ + Cl-; HCl -> H+ + Cl-. Intermediates: radical (neutral 7e), carbocation (positive 6e, electrophile), carbanion (negative, nucleophile)."
@@ -100,14 +98,15 @@
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     },
     {
-      "question": "Question about 05 preliminary idea of reaction mechanism homolytic and heterolytic fission electrophiles nucleophiles and free radicals?",
+      "question": "Homolytic fission produces:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Ions",
+        "Free radicals",
+        "Both",
+        "Nothing"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Equal electron split."
     }
   ],
   "importantNotes": [
@@ -127,14 +126,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 05 preliminary idea of reaction mechanism homolytic and heterolytic fission electrophiles nucleophiles and free radicals?",
+      "question": "Homolytic fission produces:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Ions",
+        "Free radicals",
+        "Both",
+        "Nothing"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Equal electron split."
+    },
+    {
+      "question": "Heterolytic fission of A–B (A more electronegative) gives:",
+      "options": [
+        "A• and B•",
+        "A⁻ and B⁺",
+        "A⁺ and B⁻",
+        "A=B"
+      ],
+      "answer": "B",
+      "explanation": "Electron goes to A."
     }
   ],
   "animation3D": "chemistry",
@@ -143,7 +154,7 @@
     "\"Homolytic fission divides the bonding pair equally to give free radicals; heterolytic fission transfers the pair to one atom, giving a cation and an anion.\""
   ],
   "specialNotes": [
-    "Specialized insight for 05 preliminary idea of reaction mechanism homolytic and heterolytic fission electrophiles nucleophiles and free radicals."
+    "Fission type decides the attacking species: radicals → substitution; ions → ionic paths."
   ],
   "exercises": [
     {

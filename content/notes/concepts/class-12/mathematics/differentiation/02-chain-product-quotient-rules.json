@@ -168,5 +168,50 @@
   "numericals": [
     "Nested chain: e^(sin²x) → e^(sin²x)·2 sin x cos x = e^(sin²x) sin 2x.",
     "Quotient simplification first: (x²−1)/(x+1) = x − 1 → derivative 1 (no quotient rule needed)."
+  ],
+  "mcqs": [
+    {
+      "question": "d/dx (x eˣ) =",
+      "options": [
+        "eˣ",
+        "eˣ(x+1)",
+        "xeˣ",
+        "x eˣ + 1"
+      ],
+      "answer": "B",
+      "explanation": "Product rule: eˣ + xeˣ."
+    },
+    {
+      "question": "d/dx (sin x / x) =",
+      "options": [
+        "cos x/x",
+        "(x cos x − sin x)/x²",
+        "(sin x − x cos x)/x²",
+        "cos x"
+      ],
+      "answer": "B",
+      "explanation": "Quotient rule order: u′v − uv′."
+    },
+    {
+      "question": "d/dx f(g(h(x))) has:",
+      "options": [
+        "One factor",
+        "Two factors",
+        "Three factors chained",
+        "No rule"
+      ],
+      "answer": "C",
+      "explanation": "Nested chains multiply all layers."
+    },
+    {
+      "question": "Which statement about Chain, Product and Quotient Rules is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

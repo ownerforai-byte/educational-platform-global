@@ -172,5 +172,50 @@
   "numericals": [
     "Unit normal to a plane through three points: (AB×AC)/|AB×AC| — the normal-finding recipe.",
     "Parallel test: a×b = 0 ⇔ collinear — contrast with the dot-product perpendicular test."
+  ],
+  "mcqs": [
+    {
+      "question": "a×b = 0 (non-zero vectors) means:",
+      "options": [
+        "⊥",
+        "Parallel",
+        "Unit",
+        "Equal magnitudes"
+      ],
+      "answer": "B",
+      "explanation": "sinθ = 0."
+    },
+    {
+      "question": "|a×b| equals:",
+      "options": [
+        "|a||b|",
+        "|a||b|cosθ",
+        "|a||b|sinθ",
+        "a·b"
+      ],
+      "answer": "C",
+      "explanation": "Sine — area of the parallelogram."
+    },
+    {
+      "question": "a×(b+c) =",
+      "options": [
+        "a×b + a×c",
+        "(a·b)c",
+        "b×a",
+        "0"
+      ],
+      "answer": "A",
+      "explanation": "Distributive over addition."
+    },
+    {
+      "question": "Which statement about Cross Product Applications is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

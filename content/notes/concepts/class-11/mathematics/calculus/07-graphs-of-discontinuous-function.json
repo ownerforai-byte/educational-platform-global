@@ -244,5 +244,40 @@
       ],
       "answer": "Removable, jump, infinite."
     }
+  ],
+  "mcqs": [
+    {
+      "question": "At $x=0$, $f(x)=|x|$ is:",
+      "options": [
+        "continuous and differentiable",
+        "continuous but not differentiable",
+        "discontinuous",
+        "differentiable but not continuous"
+      ],
+      "answer": "B",
+      "explanation": "Both one-sided limits equal $f(0)=0$ so it is continuous; the left derivative $-1$ and right derivative $+1$ disagree, so no derivative exists."
+    },
+    {
+      "question": "$f(x)=\\frac{x^2-4}{x-2}$ at $x=2$ fails which continuity condition?",
+      "options": [
+        "the limit does not exist",
+        "$f(2)$ is undefined",
+        "the limit is infinite",
+        "none fails"
+      ],
+      "answer": "B",
+      "explanation": "The limit exists and equals 4; the failing condition is that $f(2)$ is not defined."
+    },
+    {
+      "question": "If $f$ is continuous on $[a,b]$, which must be true?",
+      "options": [
+        "it is differentiable",
+        "it is bounded",
+        "it is increasing",
+        "it is linear"
+      ],
+      "answer": "B",
+      "explanation": "The extreme value theorem guarantees it attains a maximum and minimum, hence boundedness. Differentiability does not follow."
+    }
   ]
 }

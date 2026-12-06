@@ -194,5 +194,31 @@
       "answer": "B",
       "explanation": "2 mol Al need 3 mol Cl₂; only 2 mol Cl₂ available, so Cl₂ limits."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Identify the limiting reactant and compute yield.",
+      "steps": [
+        "Balance the equation",
+        "Convert reactants to moles",
+        "Divide by stoichiometric coefficients — smallest is limiting",
+        "Base all product calculations on the limiting reactant"
+      ],
+      "answer": "The reactant consumed first caps the yield."
+    }
+  ],
+  "examNotes": [
+    "Name the limiting reactant explicitly before computing — the method mark depends on it."
+  ],
+  "specialNotes": [
+    "Excess reactant remaining = initial − consumed; report it when asked."
+  ],
+  "importantNotes": [
+    "Limiting reactant sets maximum product.",
+    "Compare mole/coefficient ratios, not masses."
+  ],
+  "importantTasks": [
+    "Solve two limiting-reactant problems including leftover excess."
   ]
 }

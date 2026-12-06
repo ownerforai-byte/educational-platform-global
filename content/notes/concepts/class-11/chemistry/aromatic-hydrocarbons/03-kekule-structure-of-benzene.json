@@ -127,5 +127,51 @@
   ],
   "formulas": [
     "- C–C 154 pm; C=C 134 pm; benzene C–C 139 pm (all equal)\n- ΔH hydrogenation: benzene 208 vs 3 × 120 = 360 kJ/mol expected"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe Kekulé's structure of benzene and its objections.",
+      "steps": [
+        "Six-membered ring, alternating single/double bonds",
+        "Objection 1: no addition reactions expected of 3 double bonds",
+        "Objection 2: ortho-disubstitution should give two isomers but gives one",
+        "Objection 3: all C–C bonds equal (X-ray)"
+      ],
+      "answer": "Kekulé's ring was right, but the alternating-bond picture failed three experimental tests."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Ortho-disubstitution of benzene gives:",
+      "options": [
+        "Two isomers",
+        "One isomer",
+        "Three isomers",
+        "None"
+      ],
+      "answer": "B",
+      "explanation": "Resonance equalises positions."
+    },
+    {
+      "question": "Kekulé proposed his structure in:",
+      "options": [
+        "1825",
+        "1865",
+        "1905",
+        "1945"
+      ],
+      "answer": "B",
+      "explanation": "Historical date."
+    }
+  ],
+  "specialNotes": [
+    "Kekulé's dream story (snake biting its tail) is the memorable historical aside."
+  ],
+  "importantTasks": [
+    "List the three objections with the evidence for each."
+  ],
+  "numericals": [
+    "Problem: Show why the Kekulé structure predicts two ortho-dichlorobenzenes but experiment gives one."
   ]
 }

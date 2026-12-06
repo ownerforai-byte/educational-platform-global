@@ -172,5 +172,50 @@
   "numericals": [
     "Zn²⁺/Zn = −0.76 V, Cu²⁺/Cu = +0.34 V → E°cell = 0.34 − (−0.76) = +1.10 V (spontaneous).",
     "Electrode with E° = −0.44 V (Fe²⁺/Fe) vs SHE: cell E° = 0 − (−0.44) = +0.44 V with Fe as anode."
+  ],
+  "mcqs": [
+    {
+      "question": "In a galvanic cell, oxidation occurs at the:",
+      "options": [
+        "Cathode",
+        "Anode",
+        "Salt bridge",
+        "Voltmeter"
+      ],
+      "answer": "B",
+      "explanation": "Anode = oxidation even in a galvanic cell (− terminal)."
+    },
+    {
+      "question": "E°(Zn²⁺/Zn) = −0.76 V, E°(Cu²⁺/Cu) = +0.34 V. E°cell for the Daniell cell is:",
+      "options": [
+        "0.42 V",
+        "1.10 V",
+        "−1.10 V",
+        "0.76 V"
+      ],
+      "answer": "B",
+      "explanation": "0.34 − (−0.76) = 1.10 V."
+    },
+    {
+      "question": "The standard hydrogen electrode potential is:",
+      "options": [
+        "+1 V",
+        "−1 V",
+        "0.00 V",
+        "Undefined"
+      ],
+      "answer": "C",
+      "explanation": "SHE is the reference zero at all temperatures by convention."
+    },
+    {
+      "question": "Which statement about Electrode Reactions is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

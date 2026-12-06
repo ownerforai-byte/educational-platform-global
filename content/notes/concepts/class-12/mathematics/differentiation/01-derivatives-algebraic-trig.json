@@ -174,5 +174,50 @@
   "numericals": [
     "d/dx (xˣ) = xˣ(1 + ln x) — logarithmic differentiation preview.",
     "d/dx (sin⁻¹(2x)) = 2/√(1−4x²) — chain rule on inverse trig."
+  ],
+  "mcqs": [
+    {
+      "question": "d/dx (tan⁻¹x) =",
+      "options": [
+        "1/(1+x²)",
+        "−1/(1+x²)",
+        "1/√(1−x²)",
+        "tan x"
+      ],
+      "answer": "A",
+      "explanation": "Standard inverse-trig derivative."
+    },
+    {
+      "question": "d/dx (ln(sin x)) =",
+      "options": [
+        "cot x",
+        "tan x",
+        "1/sin x",
+        "cos x"
+      ],
+      "answer": "A",
+      "explanation": "Chain rule collapses to cot."
+    },
+    {
+      "question": "d/dx (aˣ) =",
+      "options": [
+        "xa^(x−1)",
+        "aˣ ln a",
+        "aˣ",
+        "ln a"
+      ],
+      "answer": "B",
+      "explanation": "Exponential with base a carries ln a."
+    },
+    {
+      "question": "Which statement about Derivatives of Algebraic and Trig Functions is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

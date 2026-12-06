@@ -208,5 +208,40 @@
   "numericals": [
     "f(x) = 2x + 1: solve f(x) = 7 → x = 3; f⁻¹(x) = (x−1)/2 — inverse from the rule.",
     "f(x) = x/(x−1): compute f(f(x)) = (x/(x−1))/((x/(x−1))−1) = x — self-inverse!"
+  ],
+  "mcqs": [
+    {
+      "question": "A function assigns to each input:",
+      "options": [
+        "Two outputs",
+        "Exactly one output",
+        "No output",
+        "Infinitely many outputs"
+      ],
+      "answer": "B",
+      "explanation": "Single-valuedness is the definition."
+    },
+    {
+      "question": "The domain of 1/(x−1) is:",
+      "options": [
+        "ℝ",
+        "ℝ − {1}",
+        "(1,∞)",
+        "x > 0"
+      ],
+      "answer": "B",
+      "explanation": "Exclude the pole."
+    },
+    {
+      "question": "f(x) = 5 is:",
+      "options": [
+        "Not a function",
+        "A constant function",
+        "A relation only",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "One output for every input — still a function."
+    }
   ]
 }

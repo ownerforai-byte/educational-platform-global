@@ -183,5 +183,50 @@
     "0.1 m NaCl shows ΔTf = 0.372 K (expected 0.186 K): i = 0.372/0.186 = 2.0.",
     "Benzoic acid in benzene shows half the expected ΔTf → i = 0.5 → degree of association: 2 molecules per dimer, α ≈ 1 (almost fully dimerised).",
     "2 g NaCl in 100 g water, ΔTf measured 0.64 K: expected m = (2/58.5)/0.1 = 0.342 → ΔTf(ideal) = 0.636 — i ≈ 1 (verify by numbers)."
+  ],
+  "mcqs": [
+    {
+      "question": "The van't Hoff factor for K₄[Fe(CN)₆] (complete dissociation) is:",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": "D",
+      "explanation": "4 K⁺ + [Fe(CN)₆]⁴⁻ = 5 particles."
+    },
+    {
+      "question": "i < 1 indicates:",
+      "options": [
+        "Dissociation",
+        "Association",
+        "Ideal behaviour",
+        "Ionisation"
+      ],
+      "answer": "B",
+      "explanation": "Fewer particles than formula units — molecules associate (dimers)."
+    },
+    {
+      "question": "Observed molar mass is greater than the true molar mass when the solute:",
+      "options": [
+        "Dissociates",
+        "Associates",
+        "Is ionic",
+        "Is volatile"
+      ],
+      "answer": "B",
+      "explanation": "Association halves particle count → measured mass doubles (i = 0.5)."
+    },
+    {
+      "question": "Which statement about Van't Hoff Factor is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

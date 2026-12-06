@@ -51,7 +51,7 @@
     "- Fusion: Na + C, N, S, X → NaCN, Na₂S, NaX\n- N: Fe²⁺ + CN⁻ → Na₄[Fe(CN)₆]; 4Fe³⁺ + 3[Fe(CN)₆]⁴⁻ → Fe₄[Fe(CN)₆]₃ (Prussian blue)\n- S: Na₂S + Pb(C₂H₃O₂)₂ → PbS↓ (black)\n- N+S: NaSCN + Fe³⁺ → Fe(SCN)₃ (blood red)\n- X: AgNO₃ → AgCl (white), AgBr (pale yellow), AgI (yellow)"
   ],
   "numericals": [
-    "Use  Parent-chain + locant(s) + sub-prefix + suffix = IUPAC name  — pick reasonable values, solve, and check the units."
+    "Problem: A compound gives Prussian blue and white ppt with AgNO₃ — identify its elements."
   ],
   "keyPoints": [
     "Lassaigne's test: fuse organic compound with Na metal red-hot -> drop in water, boil, filter = Lassaigne's extract (NaCN, Na2S, NaX). Nitrogen: extract + FeSO4 + NaOH, boil (Na4[Fe(CN)6]), acidify H2SO4 + Fe3+ -> Prussian blue Fe4[Fe(CN)6]3. Sulphur: (a) sodium nitroprusside -> violet; (b) acetic acid + lead acetate -> black PbS. Halogens: boil with dilute HNO3 (expel HCN/H2S), add AgNO3: AgCl white soluble in NH4OH; AgBr pale yellow partly soluble in conc NH4OH; AgI yellow insoluble. N+S together -> NaSCN -> blood red Fe(SCN)3 with Fe3+ (no Prussian blue). C and H need no fusion (CO2 limewater, H2O condensation)."
@@ -146,5 +146,67 @@
   ],
   "examNotes": [
     "Write the chemical equations (NaCN formation, Na4[Fe(CN)6], Fe4[Fe(CN)6]3, PbS, AgX) — observations alone score half."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the preparation of Lassaigne's extract.",
+      "steps": [
+        "Fuse a pinch of the compound with sodium metal",
+        "Drop the red-hot mass into water and boil",
+        "Filter — the filtrate is the extract (contains NaCN/Na₂S/NaX)"
+      ],
+      "answer": "Sodium fusion extract containing the converted elements as ions."
+    },
+    {
+      "id": "2",
+      "question": "How are halogens detected from the extract?",
+      "steps": [
+        "Acidify with dilute HNO₃ (removes CN⁻/S²⁻)",
+        "Add AgNO₃ solution",
+        "White AgCl, cream AgBr, yellow AgI"
+      ],
+      "answer": "AgNO₃ precipitate colour identifies Cl, Br, I."
+    },
+    {
+      "id": "3",
+      "question": "Why is Na fused with the organic compound first?",
+      "steps": [
+        "N, S, halogens are covalently bound in organics",
+        "Na fusion converts them to ionic NaCN, Na₂S, NaX",
+        "Ions respond to the water-based tests"
+      ],
+      "answer": "Fusion converts covalent elements into detectable ions."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "In Lassaigne's test, N is detected as:",
+      "options": [
+        "FeSCN",
+        "Prussian blue Fe₄[Fe(CN)₆]₃",
+        "NaCl",
+        "PbS"
+      ],
+      "answer": "B",
+      "explanation": "Nitrogen → CN⁻ → blue."
+    },
+    {
+      "question": "Lassaigne's extract is prepared by fusing the compound with:",
+      "options": [
+        "Na metal",
+        "Cu wire",
+        "Zn dust",
+        "Mg ribbon"
+      ],
+      "answer": "A",
+      "explanation": "Forms NaCN/Na₂S/NaX."
+    }
+  ],
+  "specialNotes": [
+    "S gives Na₂S → violet with sodium nitroprusside or black PbS; halogens give AgX colours."
+  ],
+  "importantTasks": [
+    "Write the three detection schemes (N, S, X) with reagents and colours."
   ]
 }

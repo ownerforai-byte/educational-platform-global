@@ -232,5 +232,62 @@
       ],
       "answer": "A = ∫(upper − lower) dx keeps area positive."
     }
+  ],
+  "mcqs": [
+    {
+      "question": "The value of the definite integral from 0 to pi of sin x dx is",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "-2"
+      ],
+      "answer": "A",
+      "explanation": "An antiderivative of sin x is -cos x, so the value is -cos(pi) - (-cos 0) = 1 - (-1) = 2. The value 0 is the trap of writing the answer as cos(b) - cos(a)."
+    },
+    {
+      "question": "The value of the definite integral from 1 to e of (1/x) dx is",
+      "options": [
+        "0",
+        "1",
+        "e - 1",
+        "1/e"
+      ],
+      "answer": "B",
+      "explanation": "An antiderivative of 1/x is ln|x|, so the value is ln(e) - ln(1) = 1 - 0 = 1."
+    },
+    {
+      "question": "The area of the region bounded by the curves y = x and y = x^2 is",
+      "options": [
+        "1/6",
+        "1/2",
+        "1/3",
+        "1/4"
+      ],
+      "answer": "A",
+      "explanation": "The curves meet where x = x^2, that is at x = 0 and x = 1, and x lies above x^2 in between, so the area is the integral of (x - x^2) from 0 to 1, which is 1/2 - 1/3 = 1/6."
+    },
+    {
+      "question": "For every integrable function f, the definite integral from a to a of f(x) dx equals",
+      "options": [
+        "f(a)",
+        "a",
+        "0",
+        "1"
+      ],
+      "answer": "C",
+      "explanation": "An interval of zero length encloses no area, so the integral is 0. This also follows from F(a) - F(a) = 0 by the Fundamental Theorem of Calculus."
+    },
+    {
+      "question": "If f(x) is negative on part of the interval [a, b], the total geometric area between the curve and the x-axis is given by",
+      "options": [
+        "the integral from a to b of f(x) dx",
+        "the integral from a to b of |f(x)| dx",
+        "the integral from b to a of f(x) dx",
+        "minus the integral from a to b of f(x) dx"
+      ],
+      "answer": "B",
+      "explanation": "The definite integral counts the region below the axis negatively, so it gives a net area. Taking the absolute value of the integrand turns every contribution positive and yields the total geometric area."
+    }
   ]
 }

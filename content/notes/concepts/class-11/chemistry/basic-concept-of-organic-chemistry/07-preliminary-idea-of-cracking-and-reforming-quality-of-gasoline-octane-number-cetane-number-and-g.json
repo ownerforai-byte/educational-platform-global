@@ -146,5 +146,50 @@
   ],
   "formulas": [
     "- Cracking: C₁₀H₂₂ → C₈H₁₈ + C₂H₄\n- Reforming: C₆H₁₄ (n-hexane) → C₆H₆ (benzene) + 4H₂\n- TEL: Pb(C₂H₅)₄\n- Octane scale: iso-octane (2,2,4-trimethylpentane) = 100; n-heptane = 0\n- Cetane scale: n-cetane (C₁₆H₃₄) = 100; α-methylnaphthalene = 0"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish cracking and reforming.",
+      "steps": [
+        "Cracking — large hydrocarbons split into smaller, heat/catalyst",
+        "Reforming — structure rearranged (straight → branched)",
+        "Both improve petrol quality; reforming raises octane number"
+      ],
+      "answer": "Cracking cuts molecules; reforming reshapes them."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Cracking of a long alkane gives:",
+      "options": [
+        "Longer chains",
+        "Smaller alkanes + alkenes",
+        "Only CO₂",
+        "Aromatics only"
+      ],
+      "answer": "B",
+      "explanation": "Split products."
+    },
+    {
+      "question": "Reforming improves:",
+      "options": [
+        "Colour",
+        "Octane number",
+        "Density",
+        "Odour"
+      ],
+      "answer": "B",
+      "explanation": "Branched isomers burn better."
+    }
+  ],
+  "specialNotes": [
+    "Octane number measures knock resistance; branched/aromatic chains score higher."
+  ],
+  "importantTasks": [
+    "Write one cracking equation for decane → octane + ethene."
+  ],
+  "numericals": [
+    "Problem: Explain why iso-octane is assigned octane number 100."
   ]
 }

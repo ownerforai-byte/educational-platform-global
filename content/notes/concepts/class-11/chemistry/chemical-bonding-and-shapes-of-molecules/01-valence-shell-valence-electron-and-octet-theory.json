@@ -50,7 +50,7 @@
   ],
   "summary": "Bonding exists to copy noble-gas stability. The **valence shell** (outermost shell) supplies the electrons; the **octet rule** of Kossel and Lewis says atoms reach ns²np⁶ either by transferring electrons (Kossel — ionic bonds, NaCl, MgO) or sharing pairs (Lewis — covalent bonds, Cl₂, CH₄), while hydrogen and lithium settle for the helium duet. The rule explains formulae brilliantly but fails five ways: incomplete octets (BeCl₂ with 4, BF₃ with 6 — which make them Lewis acids), expanded octets (PCl₅ 10, SF₆ 12 — period 3 onward only), odd-electron molecules (NO, NO₂), noble-gas compounds (XeF₂), and total silence on molecular shape. Octet decides how many electrons gather; VSEPR decides where they point.",
   "specialNotes": [
-    "Specialized insight for 01 valence shell valence electron and octet theory."
+    "Exceptions: incomplete octet (BeCl₂, BF₃), expanded octet (PCl₅, SF₆), odd electron (NO) — three categories."
   ],
   "importantStatements": [
     "\"Atoms tend to acquire eight electrons in their outermost shell by electron transfer or electron sharing, thereby attaining the nearest noble-gas configuration.\""
@@ -66,14 +66,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 01 valence shell valence electron and octet theory?",
+      "question": "The octet rule states atoms seek ___ electrons in the valence shell.",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "2",
+        "4",
+        "8",
+        "18"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "Noble-gas configuration."
+    },
+    {
+      "question": "Which violates the octet rule as an exception?",
+      "options": [
+        "CH₄",
+        "BF₃",
+        "NaCl",
+        "H₂O"
+      ],
+      "answer": "B",
+      "explanation": "6 electrons on B."
     }
   ],
   "importantConcepts": [
@@ -339,5 +351,8 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Classify BeCl₂, PCl₅ and NO against the octet rule."
+  ]
 }

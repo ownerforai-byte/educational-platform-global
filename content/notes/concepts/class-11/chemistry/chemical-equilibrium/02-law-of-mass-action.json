@@ -81,7 +81,7 @@
   ],
   "summary": "The law of mass action converts equilibrium's rate-tie into a fraction. **Active mass** is molar concentration — except for pure solids and liquids, whose constant active masses (unity) banish them from every expression. Stated, the law says rate ∝ product of active masses raised to their coefficients; applied to aA + bB ⇌ cC + dD, the tie k_f[A]^a[B]^b = k_r[C]^c[D]^d rearranges to **Kc = [C]^c[D]^d/[A]^a[B]^b = k_f/k_r** — a constant that answers to temperature alone. The bookkeeping rules follow: reverse the equation and Kc flips to 1/Kc, scale the coefficients and Kc takes the corresponding power, and units are (mol/L)^Δn (−2 for ammonia synthesis, zero for HI). The expression gallery — [NH₃]²/([N₂][H₂]³), [NO₂]²/[N₂O₄], bare [CO₂] for calcite — is the alphabet of topics 54 and 55, and the same fraction unbalancing under added reactant is the engine of Le Chatelier.",
   "specialNotes": [
-    "Specialized insight for 02 law of mass action."
+    "'Active mass' historically means molar concentration — define the term before using it."
   ],
   "importantStatements": [
     "\"At constant temperature, the rate of a chemical reaction is directly proportional to the product of the active masses of the reactants.\""
@@ -97,14 +97,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 02 law of mass action?",
+      "question": "The law of mass action relates rate to:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Volume",
+        "Active masses",
+        "Pressure only",
+        "Catalyst"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Rate ∝ product of concentrations."
+    },
+    {
+      "question": "Kc is independent of:",
+      "options": [
+        "Temperature",
+        "Initial concentrations",
+        "Pressure",
+        "Volume"
+      ],
+      "answer": "B",
+      "explanation": "Depends only on T."
     }
   ],
   "importantConcepts": [
@@ -277,5 +289,8 @@
       "**NEB-style (2m): Write the equilibrium constant expression and units for (a) N₂(g) + 3H₂(g) ⇌ 2NH₃(g) and (b) CaCO₃(s) ⇌ CaO(s) + CO₂(g).** — **(a)** Kc = [NH₃]² / ([N₂][H₂]³) — each coefficient becomes a power. Δn = (moles gaseous products) − (moles gaseous reactants) = 2 − 4 = −2, so the units are (mol/L)⁻², i.e. L²/mol². **(b)** Calcium carbonate and calcium oxide are pure solids: their active masses are constant and conventionally taken as unity, so they do not appear. Kc = **[CO₂]**, with Δn = 1 and units mol/L.",
       "**NEB-style (2m): The equilibrium constant for H₂(g) + I₂(g) ⇌ 2HI(g) is 49 at 450 °C. Calculate Kc for (a) 2HI ⇌ H₂ + I₂ and (b) ½H₂ + ½I₂ ⇌ HI at the same temperature.** — **(a)** Reversing an equation inverts its equilibrium constant: Kc = 1/49 ≈ **0.0204**. **(b)** Halving all coefficients takes the square root of the constant: Kc = √49 = **7**. Both values hold only at the same temperature (450 °C), since Kc is a function of temperature alone."
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Derive the Kc expression for PCl₅ ⇌ PCl₃ + Cl₂."
+  ]
 }

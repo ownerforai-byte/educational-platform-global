@@ -161,5 +161,60 @@
       "explanation": "Spiraling electron should emit all frequencies continuously, contradicting observed discrete lines."
     }
   ],
-  "source": "skeleton-v2"
+  "source": "skeleton-v2",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe Rutherford's α-scattering experiment and its conclusions.",
+      "steps": [
+        "Gold foil, α-particles; most passed straight through",
+        "A few deflected at large angles; ~1 in 8000 rebounded",
+        "Conclusions: tiny dense positive nucleus; atom mostly empty; electrons around it"
+      ],
+      "answer": "The atom has a minute, dense, positively charged nucleus with electrons orbiting outside."
+    },
+    {
+      "id": "2",
+      "question": "State the limitations of Rutherford's model.",
+      "steps": [
+        "Maxwell's EM theory — orbiting electrons should radiate energy continuously",
+        "Spiralling electrons → atom collapse (~10⁻⁸ s), contradicted by stable atoms",
+        "No explanation of line spectra"
+      ],
+      "answer": "Classical electrodynamics dooms the orbiting electron — the model cannot explain atomic stability or spectra."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Rutherford's model failed because orbiting electrons should:",
+      "options": [
+        "Attract the nucleus",
+        "Radiate energy and spiral in",
+        "Become neutral",
+        "Gain mass"
+      ],
+      "answer": "B",
+      "explanation": "Classical EM prediction."
+    },
+    {
+      "question": "Most α-particles passed straight through gold foil because the atom is:",
+      "options": [
+        "Dense throughout",
+        "Mostly empty space",
+        "Negatively charged",
+        "Solid"
+      ],
+      "answer": "B",
+      "explanation": "Nucleus is tiny."
+    }
+  ],
+  "specialNotes": [
+    "The 1-in-8000 large-angle deflection is the key quantitative clue to the nucleus's small size — quote it."
+  ],
+  "numericals": [
+    "Problem: In the α-scattering experiment, what fraction of α-particles passing through gold foil deflected by more than 90°, and what does this imply about nuclear size?"
+  ],
+  "importantTasks": [
+    "Tabulate the three α-scattering observations against their conclusions."
+  ]
 }

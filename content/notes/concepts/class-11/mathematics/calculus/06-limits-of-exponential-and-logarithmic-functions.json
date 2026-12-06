@@ -219,5 +219,40 @@
   "numericals": [
     "lim(x→0) (1 − cos x)/x² = 1/2 — from 1 − cos x = 2sin²(x/2) and the standard sine limit.",
     "lim(x→∞) (1 + 2/n)ⁿ = e² — the compound-interest limit (1 + k/n)ⁿ → eᵏ."
+  ],
+  "mcqs": [
+    {
+      "question": "lim(x→0) sin x / x equals:",
+      "options": [
+        "0",
+        "1",
+        "∞",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "The foundational standard limit (x in radians)."
+    },
+    {
+      "question": "A 0/0 form means:",
+      "options": [
+        "The limit is 0",
+        "Simplify first, then substitute",
+        "Limit does not exist",
+        "Limit is infinite"
+      ],
+      "answer": "B",
+      "explanation": "Indeterminate — factor/cancel or use standard limits."
+    },
+    {
+      "question": "Left and right limits must ______ for the limit to exist.",
+      "options": [
+        "Differ",
+        "Agree",
+        "Be zero",
+        "Be infinite"
+      ],
+      "answer": "B",
+      "explanation": "LHL = RHL is the existence condition."
+    }
   ]
 }

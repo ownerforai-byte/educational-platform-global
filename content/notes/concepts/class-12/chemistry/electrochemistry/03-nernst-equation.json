@@ -182,5 +182,50 @@
   "numericals": [
     "E° = 0.46 V, n = 2 → log K = 2 × 0.46/0.0591 = 15.6 → K ≈ 4 × 10¹⁵.",
     "Zn|Zn²⁺(0.01 M)||Cu²⁺(0.1 M)|Cu: E = 1.10 − 0.0296 log(0.01/0.1) = 1.10 + 0.0296 ≈ 1.13 V."
+  ],
+  "mcqs": [
+    {
+      "question": "At 298 K, the Nernst equation uses the factor:",
+      "options": [
+        "0.0591/n",
+        "0.0591·n",
+        "2.303RT/nF only at 25 °C",
+        "n/0.0591"
+      ],
+      "answer": "A",
+      "explanation": "2.303RT/F = 0.0591 V at 298 K, divided by n electrons."
+    },
+    {
+      "question": "When the cell reaches equilibrium, E equals:",
+      "options": [
+        "E°",
+        "0",
+        "∞",
+        "−E°"
+      ],
+      "answer": "B",
+      "explanation": "No driving force remains at equilibrium; E = 0 and Q = K."
+    },
+    {
+      "question": "If [Cu²⁺] is increased in the Daniell cell, E will:",
+      "options": [
+        "Fall",
+        "Rise",
+        "Stay same",
+        "Become negative"
+      ],
+      "answer": "B",
+      "explanation": "Q = [Zn²⁺]/[Cu²⁺] falls → −log Q rises → E rises."
+    },
+    {
+      "question": "Which statement about Nernst Equation is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

@@ -49,9 +49,7 @@
     "- Mass balance: Σ inputs = Σ outputs + accumulation (= 0 at steady state)\n- Energy balance: Σ heat in = Σ heat out + duty removed/added"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Problem: List the utilities a Nepali soft-drink plant would need."
   ],
   "keyPoints": [
     "Design sequence: flowsheet -> mass balance -> energy balance -> equipment sizing -> materials -> safety -> layout/siting. Unit operations (physical: distillation, filtration, absorption, drying) vs unit processes (chemical: nitration, hydrogenation). Most plant volume and cost is separations, not reaction. Safety hierarchy: inherent safety (less inventory, substitution, milder conditions) before engineered protections before alarms. Running = keeping the balance at steady state; the log-book is the plant's memory. Siting: materials, energy, water, transport, labour, waste, population distance."
@@ -133,5 +131,48 @@
   ],
   "examNotes": [
     "Quote the safety hierarchy in order (inherent -> engineered -> procedural -> alarms) - the order is the mark."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Outline the design of a chemical plant.",
+      "steps": [
+        "Site selection (raw materials, power, water, transport)",
+        "Process design: reactors, separators, utilities",
+        "Safety and waste-treatment units from the start",
+        "Economic evaluation: capital vs running cost"
+      ],
+      "answer": "Plant design integrates process, safety, environment and economics."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "A pilot plant is used to:",
+      "options": [
+        "Sell products",
+        "Test the process at small scale",
+        "Store waste",
+        "Train only"
+      ],
+      "answer": "B",
+      "explanation": "Scale-up validation."
+    },
+    {
+      "question": "Utilities in a plant include:",
+      "options": [
+        "Steam, water, power",
+        "Only machines",
+        "Only workers",
+        "Only chemicals"
+      ],
+      "answer": "A",
+      "explanation": "Support services."
+    }
+  ],
+  "specialNotes": [
+    "Pilot-plant scale-up before full construction — the standard engineering safeguard."
+  ],
+  "importantTasks": [
+    "Draw a simple plant layout with five labelled units."
   ]
 }

@@ -206,5 +206,40 @@
   "numericals": [
     "lim(x→1⁻) (x²−1)/(x−1) = (x+1) → 2 (same as RHL — continuous there).",
     "[x] at x = 2: LHL = 1, RHL = 2 → jump of size 1 at every integer."
+  ],
+  "mcqs": [
+    {
+      "question": "lim(x→a⁻) uses x values:",
+      "options": [
+        "> a",
+        "< a",
+        "= a",
+        "Any"
+      ],
+      "answer": "B",
+      "explanation": "Left neighbourhood."
+    },
+    {
+      "question": "lim(x→0⁻) 1/x is:",
+      "options": [
+        "+∞",
+        "−∞",
+        "0",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "Negative tiny denominator."
+    },
+    {
+      "question": "LHL of [x] at integer n is:",
+      "options": [
+        "n",
+        "n−1",
+        "n+1",
+        "∞"
+      ],
+      "answer": "B",
+      "explanation": "Just left of n the floor is n−1."
+    }
   ]
 }

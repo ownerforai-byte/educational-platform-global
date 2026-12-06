@@ -172,5 +172,50 @@
   "numericals": [
     "κ = 0.014 S cm⁻¹, cell constant 1.2 cm⁻¹ → G = κ/l = 0.014/1.2 = 0.0117 S... (verify: G = κ/cell constant).",
     "0.1 M KCl with κ = 0.0129 S cm⁻¹: Λm = 1000 × 0.0129/0.1 = 129 S cm² mol⁻¹."
+  ],
+  "mcqs": [
+    {
+      "question": "Molar conductance is defined as:",
+      "options": [
+        "κ × M",
+        "1000κ/M",
+        "M/κ",
+        "κ/M"
+      ],
+      "answer": "B",
+      "explanation": "Λm = 1000κ/M in S cm² mol⁻¹."
+    },
+    {
+      "question": "On dilution, specific conductance of an electrolyte:",
+      "options": [
+        "Increases",
+        "Decreases",
+        "Constant",
+        "Doubles"
+      ],
+      "answer": "B",
+      "explanation": "Fewer ions per unit volume → κ falls even though Λm rises."
+    },
+    {
+      "question": "Kohlrausch's law holds at:",
+      "options": [
+        "Any concentration",
+        "Infinite dilution",
+        "High temperature",
+        "Saturation"
+      ],
+      "answer": "B",
+      "explanation": "Ion independence requires negligible inter-ionic effects — infinite dilution."
+    },
+    {
+      "question": "Which statement about Conductance of Electrolytic Solutions is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

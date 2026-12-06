@@ -49,7 +49,7 @@
   ],
   "summary": "When one dot structure cannot tell the truth, chemistry draws several and averages them. **Resonance** lets π electrons and lone pairs — never atoms — take multiple positions: ozone's two forms give both O–O bonds bond order 1.5 (measured 128 pm), the carbonate's three forms equalise all C–O bonds at 129 pm with −⅔ charge on each oxygen, and benzene's two Kekulé forms build a six-membered π cloud with every C–C at 139 pm and a **resonance energy of ≈150 kJ mol⁻¹** — read straight off the hydrogenation shortfall. The hybrid, not any canonical form, is the real molecule: more stable than any single drawing, less eager to add across \"double bonds\", and identifiable in the lab by the fingerprint of equal, intermediate bond lengths. The double-headed arrow means \"simultaneously both\", never \"flipping between\".",
   "specialNotes": [
-    "Specialized insight for 05 resonance."
+    "More resonance structures → greater stabilisation; the hybrid is never drawn as switching."
   ],
   "importantStatements": [
     "\"When a molecule is represented by two or more Lewis structures that differ only in the distribution of electrons, the actual structure is a resonance hybrid intermediate between them.\""
@@ -65,14 +65,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 05 resonance?",
+      "question": "Resonance structures differ only in:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Atom positions",
+        "Electron positions",
+        "Molecular formula",
+        "Charge total"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Same σ skeleton."
+    },
+    {
+      "question": "The resonance hybrid is:",
+      "options": [
+        "One structure",
+        "Weighted average of structures",
+        "The least stable",
+        "Ionic"
+      ],
+      "answer": "B",
+      "explanation": "More stable than any single form."
     }
   ],
   "importantConcepts": [
@@ -329,5 +341,8 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Draw three resonance forms of the carbonate ion and explain equal bond lengths."
+  ]
 }

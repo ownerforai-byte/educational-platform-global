@@ -250,5 +250,40 @@
       ],
       "answer": "Tangent y = 2x − 1; normal y = (−x/2) + 3/2."
     }
+  ],
+  "mcqs": [
+    {
+      "question": "A stationary point of $f$ is necessarily:",
+      "options": [
+        "a local maximum",
+        "a local minimum",
+        "a turning point",
+        "only a candidate extremum"
+      ],
+      "answer": "D",
+      "explanation": "$f'(c)=0$ is necessary but not sufficient; $y=x^3$ at 0 is stationary with no extremum."
+    },
+    {
+      "question": "For the absolute maximum of a continuous $f$ on $[a,b]$, consider:",
+      "options": [
+        "only critical points",
+        "only the endpoints",
+        "critical points AND both endpoints",
+        "the midpoint"
+      ],
+      "answer": "C",
+      "explanation": "A maximum can sit at an endpoint, so critical values must be compared with $f(a)$ and $f(b)$."
+    },
+    {
+      "question": "If $f'(x)<0$ throughout $(a,b)$ then $f$ is:",
+      "options": [
+        "increasing",
+        "decreasing",
+        "concave",
+        "constant"
+      ],
+      "answer": "B",
+      "explanation": "A negative derivative over the whole interval means strictly decreasing there."
+    }
   ]
 }

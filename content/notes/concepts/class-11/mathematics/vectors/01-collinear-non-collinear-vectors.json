@@ -148,5 +148,29 @@
   "numericals": [
     "Collinearity via determinant: |a₁ a₂; b₁ b₂| = 0 ⇔ dependent — test (2,3) and (4,6): det = 12−12 = 0 → collinear with origin.",
     "Coplanarity of three vectors in 3D: scalar triple product = 0 — the test to memorise."
+  ],
+  "mcqs": [
+    {
+      "question": "Vectors (2, −3) and (−4, 6) are",
+      "options": [
+        "perpendicular",
+        "parallel and opposite",
+        "parallel and same direction",
+        "non-collinear"
+      ],
+      "answer": "B",
+      "explanation": "(−4, 6) = −2(2, −3); the negative scalar reverses the direction."
+    },
+    {
+      "question": "Three points A, B, C are collinear when",
+      "options": [
+        "AB · AC = 0",
+        "AB × AC = 0",
+        "|AB| = |AC|",
+        "AB + AC = 0"
+      ],
+      "answer": "B",
+      "explanation": "A zero cross product means the two displacement vectors are parallel, so the triangle has zero area."
+    }
   ]
 }

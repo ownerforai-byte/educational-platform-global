@@ -182,5 +182,40 @@
   "numericals": [
     "Bisector equations of 3x−4y+5=0 and 12x+5y−2=0: (3x−4y+5)/5 = ±(12x+5y−2)/13 — expand both.",
     "Point equidistant from two lines lies on a bisector — verify (1,1) for a given pair by computing the two distances."
+  ],
+  "mcqs": [
+    {
+      "question": "The bisectors of angles between two lines pass through:",
+      "options": [
+        "The origin",
+        "Their point of intersection",
+        "Midpoint of intercepts",
+        "None"
+      ],
+      "answer": "B",
+      "explanation": "Angle bisectors meet where the lines meet."
+    },
+    {
+      "question": "Bisector selection rule (same-sign method) uses:",
+      "options": [
+        "Slopes only",
+        "Signs of c₁c₂ after making them same sign",
+        "Distances from origin",
+        "Intercepts"
+      ],
+      "answer": "B",
+      "explanation": "Align constants' signs, then the + branch bisects the angle containing the origin."
+    },
+    {
+      "question": "A point on an angle bisector is:",
+      "options": [
+        "Equidistant from the two lines",
+        "Midway between intercepts",
+        "On the shorter line",
+        "At the origin"
+      ],
+      "answer": "A",
+      "explanation": "Defining property of angle bisectors."
+    }
   ]
 }

@@ -198,5 +198,40 @@
   "numericals": [
     "Work done: W = F·d = |F||d|cosθ — 10 N force, 5 m displacement at 60° → 25 J.",
     "Projection of a on b = (a·b)/|b| — compute for a = (1,2,2), b = (2,0,1): (2+0+2)/√5 = 4/√5."
+  ],
+  "mcqs": [
+    {
+      "question": "a·b = 0 with both non-zero means:",
+      "options": [
+        "Parallel",
+        "Perpendicular",
+        "Equal",
+        "Opposite"
+      ],
+      "answer": "B",
+      "explanation": "cos 90° = 0."
+    },
+    {
+      "question": "a·a equals:",
+      "options": [
+        "0",
+        "|a|",
+        "|a|²",
+        "1"
+      ],
+      "answer": "C",
+      "explanation": "cos 0 = 1 → a·a = |a|²."
+    },
+    {
+      "question": "The dot product is:",
+      "options": [
+        "A vector",
+        "A scalar",
+        "Always positive",
+        "Anti-commutative"
+      ],
+      "answer": "B",
+      "explanation": "Scalar output; a·b = b·a."
+    }
   ]
 }

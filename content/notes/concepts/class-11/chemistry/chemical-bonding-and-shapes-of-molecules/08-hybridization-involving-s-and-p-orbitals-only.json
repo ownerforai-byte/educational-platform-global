@@ -46,7 +46,7 @@
   ],
   "summary": "Hybridisation is the orbital answer to VSEPR's shape count: same-shell s and p orbitals blend into equivalent, strongly directed hybrids — four sp³ pointing to a tetrahedron (CH₄ at 109.5°), three sp² in a plane (C₂H₄, BF₃ at 120°, one p orbital left over for π), two sp in a line (C₂H₂, BeCl₂ at 180°, two p orbitals for two π bonds). The mechanism needs promotion (carbon's 2s²2p² → 2s¹2p³) — an investment repaid by stronger, shorter bonds, since hybrid lobes overlap better and extra s-character (sp 50% > sp² 33% > sp³ 25%) pulls electrons closer. Lone pairs occupy hybrids too — NH₃ and H₂O are sp³ with angles compressed to 107° and 104.5° by VSEPR repulsion. Beyond the s–p syllabus the same rule extends: SF₆ sp³d² octahedral, IF₇ sp³d³ pentagonal bipyramidal (NEB 2024). Domain count gives the hybrid type; the leftover p orbitals give the π bonds; the shape follows.",
   "specialNotes": [
-    "Specialized insight for 08 hybridization involving s and p orbitals only."
+    "Only σ bonds use hybrids; π bonds use unhybridised p orbitals — the crucial distinction."
   ],
   "importantStatements": [
     "\"Hybridisation is the process of intermixing of orbitals of slightly different energies so as to redistribute their energies, resulting in the formation of new set of orbitals of equivalent energies and shape.\""
@@ -62,14 +62,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 08 hybridization involving s and p orbitals only?",
+      "question": "In ethene, carbon is hybridised as:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "sp³",
+        "sp²",
+        "sp",
+        "sd³"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Three σ + one π."
+    },
+    {
+      "question": "The bond angle in acetylene is:",
+      "options": [
+        "109.5°",
+        "120°",
+        "180°",
+        "90°"
+      ],
+      "answer": "C",
+      "explanation": "Linear sp."
     }
   ],
   "importantConcepts": [
@@ -331,5 +343,8 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Determine the hybridisation and shape of NH₃ and H₂O including lone pairs."
+  ]
 }

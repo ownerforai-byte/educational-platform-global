@@ -209,5 +209,40 @@
   "numericals": [
     "Estimate lim(x→2) (x² − 4)/(x − 2) numerically: values at 1.9, 1.99, 2.01 → 3.9, 3.99, 4.01 → limit 4.",
     "lim(x→0) sin(x)/x table: 0.998, 0.9999, 1.0000… → limit 1 (radians)."
+  ],
+  "mcqs": [
+    {
+      "question": "The limit of f as x → a depends on:",
+      "options": [
+        "f(a)",
+        "Behaviour near a",
+        "f(a) only if continuous",
+        "The domain"
+      ],
+      "answer": "B",
+      "explanation": "Neighbourhood behaviour, not the point itself."
+    },
+    {
+      "question": "lim(x→a) c (constant) =",
+      "options": [
+        "0",
+        "c",
+        "a",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Constants never move."
+    },
+    {
+      "question": "lim(x→a) x equals:",
+      "options": [
+        "0",
+        "1",
+        "a",
+        "a²"
+      ],
+      "answer": "C",
+      "explanation": "Identity function approaches a."
+    }
   ]
 }

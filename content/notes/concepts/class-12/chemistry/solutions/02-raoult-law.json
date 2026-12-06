@@ -172,5 +172,50 @@
   "numericals": [
     "p°(A) = 300 mm, p°(B) = 100 mm; equimolar vapour: p_total = 0.5(300) + 0.5(100) = 200 mm; y_A = 150/200 = 0.75.",
     "Liquids A and B in mole ratio 1:3 with p°A = 450, p°B = 150 mm → p_total = 0.25(450) + 0.75(150) = 225 mm."
+  ],
+  "mcqs": [
+    {
+      "question": "For an ideal binary solution, total vapour pressure varies with composition:",
+      "options": [
+        "Exponentially",
+        "Linearly",
+        "Hyperbolically",
+        "Not at all"
+      ],
+      "answer": "B",
+      "explanation": "p_total = x₁p₁° + x₂p₂° is a straight line in x."
+    },
+    {
+      "question": "Chloroform + acetone shows:",
+      "options": [
+        "Positive deviation",
+        "Negative deviation",
+        "Ideal behaviour",
+        "No mixing"
+      ],
+      "answer": "B",
+      "explanation": "H-bonding between the two strengthens A–B → VP below Raoult line."
+    },
+    {
+      "question": "A minimum-boiling azeotrope corresponds to:",
+      "options": [
+        "Negative deviation",
+        "Positive deviation",
+        "Ideal solution",
+        "Solid solution"
+      ],
+      "answer": "B",
+      "explanation": "Maximum vapour pressure → minimum boiling point."
+    },
+    {
+      "question": "Which statement about Raoult's Law is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

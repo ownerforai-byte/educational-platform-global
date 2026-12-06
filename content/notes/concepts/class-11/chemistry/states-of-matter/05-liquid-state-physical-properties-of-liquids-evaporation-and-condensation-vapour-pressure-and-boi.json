@@ -57,5 +57,62 @@
   "practiceQuestions": [
     "Q. Why does water boil below 100 °C on Mount Everest? (1 mark) — lower atmospheric pressure; VP reaches it earlier.",
     "Q. Why does salt raise the boiling point of water? (2 marks) — solute lowers vapour pressure, so a higher temperature is needed to reach 1 atm."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the liquid state: evaporation, vapour pressure and boiling.",
+      "steps": [
+        "Evaporation — surface molecules escape; rate rises with temperature",
+        "Vapour pressure — equilibrium pressure of vapour above liquid; rises with T",
+        "Boiling point — when vapour pressure equals external pressure",
+        "Surface tension and viscosity as key properties"
+      ],
+      "answer": "Liquids sit between order and chaos: their vapour pressure and boiling points follow from escaping molecules."
+    }
+  ],
+  "examNotes": [
+    "Boiling vs evaporation distinction (bulk vs surface, temperature-dependent) is the core question."
+  ],
+  "mcs": [
+    {
+      "question": "A liquid boils when its vapour pressure equals:",
+      "options": [
+        "Zero",
+        "External (atmospheric) pressure",
+        "Half atmosphere",
+        "Its density"
+      ],
+      "answer": "B",
+      "explanation": "Bubbles can form."
+    },
+    {
+      "question": "Vapour pressure of a liquid:",
+      "options": [
+        "Falls with T",
+        "Rises with T",
+        "Constant",
+        "Depends on volume"
+      ],
+      "answer": "B",
+      "explanation": "More energetic molecules escape."
+    }
+  ],
+  "specialNotes": [
+    "Impurities lower vapour pressure (raise BP) — connect to the solutions unit."
+  ],
+  "importantNotes": [
+    "Vapour pressure rises with T; boiling when equal to external pressure.",
+    "Evaporation is endothermic — cooling effect."
+  ],
+  "numericals": [
+    "Problem: Explain why water boils at a lower temperature on Mount Everest.",
+    "Problem: Why does evaporation cool the remaining liquid?"
+  ],
+  "importantTasks": [
+    "Define vapour pressure, boiling point and surface tension with one example each."
+  ],
+  "confusion": [
+    "❌ Vapour pressure depends on liquid amount. ✅ At fixed T it depends only on the liquid's nature and temperature."
   ]
 }

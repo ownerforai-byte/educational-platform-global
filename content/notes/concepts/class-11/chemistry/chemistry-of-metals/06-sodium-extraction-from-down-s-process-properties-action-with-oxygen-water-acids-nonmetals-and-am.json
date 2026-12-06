@@ -142,5 +142,51 @@
   ],
   "formulas": [
     "- Cathode: Na⁺ + e⁻ → Na; Anode: 2Cl⁻ → Cl₂ + 2e⁻\n- 4Na + O₂ → 2Na₂O; 2Na + O₂ → Na₂O₂\n- 2Na + 2H₂O → 2NaOH + H₂↑\n- 2Na + H₂ → 2NaH\n- Na + NH₃(l) → NaNH₂ + ½H₂ (Fe catalyst)\n- Na₂O₂ + CO₂ → Na₂CO₃ + ½O₂"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the extraction of sodium by the Down's process.",
+      "steps": [
+        "Molten NaCl + CaCl₂ (lowers m.p. to ~600 °C) electrolysed",
+        "Steel cathode: Na⁺ + e⁻ → Na",
+        "Graphite anode: Cl₂ liberated",
+        "Iron gauze diaphragm separates products"
+      ],
+      "answer": "Fused-salt electrolysis with a CaCl₂ melting-point depressant yields sodium metal."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "CaCl₂ is added in the Down's cell to:",
+      "options": [
+        "Increase m.p.",
+        "Lower melting point",
+        "Add colour",
+        "Make Cl₂"
+      ],
+      "answer": "B",
+      "explanation": "Eutectic effect."
+    },
+    {
+      "question": "Sodium is liberated at the:",
+      "options": [
+        "Anode",
+        "Cathode",
+        "Diaphragm",
+        "Lid"
+      ],
+      "answer": "B",
+      "explanation": "Reduction site."
+    }
+  ],
+  "specialNotes": [
+    "Sodium floats on the molten salt (density < electrolyte) — the collection detail."
+  ],
+  "importantTasks": [
+    "Label a Down's cell diagram."
+  ],
+  "numericals": [
+    "Problem: Write both electrode reactions and explain why Ca is not deposited."
   ]
 }

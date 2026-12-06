@@ -297,5 +297,28 @@
       "answer": "B",
       "explanation": "Each wall impact transfers momentum 2mv."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Boyle's, Charles's, Avogadro's and Dalton's laws with formulas.",
+      "steps": [
+        "Boyle: PV = constant (T, n fixed)",
+        "Charles: V/T = constant (P, n fixed); V ∝ T in kelvin",
+        "Avogadro: equal volumes, equal molecules (same T, P)",
+        "Dalton: P_total = ΣP_i; Graham later for effusion"
+      ],
+      "answer": "Four gas laws each holding two variables fixed — they combine into the ideal gas equation."
+    }
+  ],
+  "specialNotes": [
+    "Graph shapes: Boyle — hyperbola (P–V), Charles — straight line through −273 °C — sketch both."
+  ],
+  "numericals": [
+    "Problem: A gas occupies 2 L at 1 atm. Find its volume at 4 atm (T constant).",
+    "Problem: A gas at 27 °C, 500 mL is heated to 127 °C at constant pressure — find the new volume."
+  ],
+  "importantTasks": [
+    "Derive the combined gas equation from Boyle's and Charles's laws."
   ]
 }

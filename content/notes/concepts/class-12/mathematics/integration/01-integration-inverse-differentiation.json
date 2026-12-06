@@ -174,5 +174,50 @@
   "numericals": [
     "∫(e^(2x) + 1/x²) dx = e^(2x)/2 − 1/x + C — verify by differentiating.",
     "Position from acceleration: v = ∫a dt + C₁, s = ∫v dt + C₂ — two constants from two initial conditions."
+  ],
+  "mcqs": [
+    {
+      "question": "∫f(x)dx = F(x) + C means:",
+      "options": [
+        "F = f′",
+        "F′ = f",
+        "F = f",
+        "F″ = f"
+      ],
+      "answer": "B",
+      "explanation": "Antiderivative relationship."
+    },
+    {
+      "question": "∫0 dx =",
+      "options": [
+        "0",
+        "C",
+        "x",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "Constant of integration only."
+    },
+    {
+      "question": "d/dx ∫f(x)dx =",
+      "options": [
+        "F(x)",
+        "f(x)",
+        "f′(x)",
+        "C"
+      ],
+      "answer": "B",
+      "explanation": "Differentiation undoes integration."
+    },
+    {
+      "question": "Which statement about Integration as Inverse of Differentiation is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

@@ -172,5 +172,50 @@
   "numericals": [
     "lim(x→0) (e^(5x) − 1)/(sin 2x) = 5/2 — pair the exp and sine standard limits.",
     "lim(x→∞) (1 + 3/x)^(2x) = e⁶ — rewrite to the compound form ((1+k/n)^(n/k))^k."
+  ],
+  "mcqs": [
+    {
+      "question": "lim(x→0) (tan 4x)/(sin 2x) =",
+      "options": [
+        "2",
+        "1/2",
+        "1",
+        "4"
+      ],
+      "answer": "A",
+      "explanation": "4x/2x = 2 in the small-angle limit."
+    },
+    {
+      "question": "lim(x→0) (1 − cos x)/(3x²) =",
+      "options": [
+        "1/2",
+        "1/6",
+        "3",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "(1/2)/3 = 1/6."
+    },
+    {
+      "question": "lim(x→0) (aˣ − bˣ)/x =",
+      "options": [
+        "a − b",
+        "ln a − ln b",
+        "ln(ab)",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "Split into (aˣ−1)/x − (bˣ−1)/x."
+    },
+    {
+      "question": "Which statement about Standard Limits and Evaluation is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

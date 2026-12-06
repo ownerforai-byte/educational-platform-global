@@ -241,5 +241,31 @@
       "answer": "B",
       "explanation": "The multiple n needs the molar mass."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Determine empirical and molecular formula from percentage composition.",
+      "steps": [
+        "Convert % to grams (assume 100 g)",
+        "Divide by atomic masses → mole ratio",
+        "Divide by smallest → empirical formula",
+        "n = M/empirical mass → molecular formula"
+      ],
+      "answer": "The four-step empirical-formula workflow."
+    }
+  ],
+  "examNotes": [
+    "Show the mole-ratio table — layout earns method marks."
+  ],
+  "specialNotes": [
+    "Ratios like 1:1.5 must be doubled to 2:3 — handle non-integer ratios carefully."
+  ],
+  "importantNotes": [
+    "Empirical = simplest whole-number ratio.",
+    "Molecular = n × empirical."
+  ],
+  "importantTasks": [
+    "Solve three empirical→molecular formula problems end to end."
   ]
 }

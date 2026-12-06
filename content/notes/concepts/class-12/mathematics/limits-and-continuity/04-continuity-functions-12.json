@@ -174,5 +174,50 @@
   "numericals": [
     "Continuity of sin x/x after defining f(0) = 1 — the repaired sinc function.",
     "Algebraic/trig/exp/log functions are continuous on their domains — state the general theorem."
+  ],
+  "mcqs": [
+    {
+      "question": "Continuity requires:",
+      "options": [
+        "Limit exists",
+        "Value exists",
+        "Limit = value",
+        "Differentiability"
+      ],
+      "answer": "C",
+      "explanation": "The third condition is the binding one."
+    },
+    {
+      "question": "Polynomials are continuous:",
+      "options": [
+        "On positives",
+        "Everywhere",
+        "At integers",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "All ℝ."
+    },
+    {
+      "question": "f(x) = |x| is:",
+      "options": [
+        "Discontinuous at 0",
+        "Continuous but not differentiable at 0",
+        "Differentiable",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Corner, not a break."
+    },
+    {
+      "question": "Which statement about Continuity of Functions is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

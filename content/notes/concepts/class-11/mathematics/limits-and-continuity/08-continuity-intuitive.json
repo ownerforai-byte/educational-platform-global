@@ -208,5 +208,40 @@
   "numericals": [
     "Rational functions P/Q are continuous wherever Q ≠ 0 — state the domain of (x+1)/(x²−1): x ≠ ±1.",
     "Composition of continuous functions is continuous — sin(x²) is continuous everywhere."
+  ],
+  "mcqs": [
+    {
+      "question": "A continuous function's graph:",
+      "options": [
+        "Has holes",
+        "Has jumps",
+        "Has no breaks",
+        "Is always a line"
+      ],
+      "answer": "C",
+      "explanation": "Unbroken curve."
+    },
+    {
+      "question": "If f and g are continuous, f∘g is:",
+      "options": [
+        "Discontinuous",
+        "Continuous",
+        "Undefined",
+        "Linear"
+      ],
+      "answer": "B",
+      "explanation": "Composition preserves continuity."
+    },
+    {
+      "question": "tan x is discontinuous at:",
+      "options": [
+        "0",
+        "π/2 + nπ",
+        "π",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "cos x = 0 — vertical asymptotes."
+    }
   ]
 }

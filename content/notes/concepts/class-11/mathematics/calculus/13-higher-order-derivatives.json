@@ -265,5 +265,40 @@
       ],
       "answer": "1/t (parametric rule)."
     }
+  ],
+  "mcqs": [
+    {
+      "question": "For $f(x)=x^4$, at $x=0$:",
+      "options": [
+        "there is an inflection",
+        "there is no inflection",
+        "$f$ is undefined",
+        "there are two inflections"
+      ],
+      "answer": "B",
+      "explanation": "$f''=12x^2\\ge0$ on both sides, so no sign change and no inflection, even though $f''(0)=0$."
+    },
+    {
+      "question": "The second derivative of a degree-5 polynomial has degree:",
+      "options": [
+        "5",
+        "3",
+        "2",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "Each differentiation lowers the degree by one, so two differentiations leave degree 3."
+    },
+    {
+      "question": "$f''>0$ on an interval means $f$ is:",
+      "options": [
+        "increasing",
+        "decreasing",
+        "concave up",
+        "linear"
+      ],
+      "answer": "C",
+      "explanation": "A positive second derivative means the slope is increasing — concavity upwards — and says nothing about whether $f$ itself rises."
+    }
   ]
 }

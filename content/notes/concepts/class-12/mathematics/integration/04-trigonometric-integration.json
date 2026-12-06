@@ -173,5 +173,50 @@
   "numericals": [
     "Product-to-power-down strategy: odd powers peel one factor; even powers use double-angle — the two-branch recipe.",
     "∫dx/(a² + x²) = (1/a)tan⁻¹(x/a) + C — the inverse-trig standard forms list."
+  ],
+  "mcqs": [
+    {
+      "question": "∫sin²x dx uses:",
+      "options": [
+        "Peel one factor",
+        "Double-angle identity",
+        "By parts",
+        "Substitution u = sin x"
+      ],
+      "answer": "B",
+      "explanation": "Even power → half-angle form."
+    },
+    {
+      "question": "∫dx/(a²+x²) =",
+      "options": [
+        "ln(a²+x²)",
+        "(1/a)tan⁻¹(x/a)",
+        "sin⁻¹(x/a)",
+        "2a tan x"
+      ],
+      "answer": "B",
+      "explanation": "Standard arctan form."
+    },
+    {
+      "question": "Odd power of sin integrates via:",
+      "options": [
+        "Double angle",
+        "Peel one sin, u = cos x",
+        "By parts",
+        "Partial fractions"
+      ],
+      "answer": "B",
+      "explanation": "sin²x = 1 − cos²x then substitute."
+    },
+    {
+      "question": "Which statement about Integration of Trigonometric Functions is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

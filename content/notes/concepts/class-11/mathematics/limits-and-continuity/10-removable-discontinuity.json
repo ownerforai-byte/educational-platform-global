@@ -208,5 +208,40 @@
   "numericals": [
     "f(x) = sin x/x at 0: limit 1 → define f(0) = 1 — the sinc function becomes continuous.",
     "Find the removable point of (x³ − 8)/(x − 2): limit = 12 (3a² rule) → define f(2) = 12."
+  ],
+  "mcqs": [
+    {
+      "question": "A removable discontinuity has:",
+      "options": [
+        "LHL ≠ RHL",
+        "Limit exists, f(a) missing/mismatched",
+        "Infinite limit",
+        "No limit at all"
+      ],
+      "answer": "B",
+      "explanation": "Hole — repairable by redefining the point."
+    },
+    {
+      "question": "Repairing a removable discontinuity means:",
+      "options": [
+        "Changing the whole function",
+        "Defining f(a) = limit",
+        "Shifting the graph",
+        "Restricting domain"
+      ],
+      "answer": "B",
+      "explanation": "One-point redefinition."
+    },
+    {
+      "question": "Which has a removable discontinuity at 0?",
+      "options": [
+        "1/x",
+        "|x|/x",
+        "sin x/x",
+        "x²"
+      ],
+      "answer": "C",
+      "explanation": "Limit 1 exists; value missing."
+    }
   ]
 }

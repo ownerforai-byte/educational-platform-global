@@ -204,5 +204,40 @@
   "numericals": [
     "lim(x→0) (sin x − x)/x³ = −1/6 (Taylor/squeeze extension).",
     "Squeeze proof sketch: cos x < sin x/x < 1 on (0, π/2) → both bounds → 1."
+  ],
+  "mcqs": [
+    {
+      "question": "lim(x→0) (sin kx)/(mx) =",
+      "options": [
+        "k/m",
+        "m/k",
+        "1",
+        "0"
+      ],
+      "answer": "A",
+      "explanation": "Scale both arguments to the standard form."
+    },
+    {
+      "question": "lim(x→0) (tan 2x)/(sin 3x) =",
+      "options": [
+        "2/3",
+        "3/2",
+        "1",
+        "0"
+      ],
+      "answer": "A",
+      "explanation": "Both → their arguments; ratio 2/3."
+    },
+    {
+      "question": "The squeeze theorem is used because:",
+      "options": [
+        "It is faster",
+        "It bounds sin x/x between two functions with the same limit",
+        "Limits fail",
+        "Of degrees"
+      ],
+      "answer": "B",
+      "explanation": "Geometric sandwich argument."
+    }
   ]
 }

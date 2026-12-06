@@ -92,5 +92,54 @@
     "Out of scope here: topics of neighbouring units in Chemistry — don't mix them.",
     "State the limit / condition where a formula or rule stops being valid before applying it."
   ],
-  "summary": "Introduction to unit crystal lattice and unit cell (States of Matter, Chemistry, class-11-notes) covers Introduction to unit crystal lattice, unit cell. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  "summary": "Introduction to unit crystal lattice and unit cell (States of Matter, Chemistry, class-11-notes) covers Introduction to unit crystal lattice, unit cell. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define crystal lattice and unit cell.",
+      "steps": [
+        "Lattice — 3D array of points showing the arrangement of particles",
+        "Unit cell — smallest repeating unit generating the lattice",
+        "Parameters: edge lengths a, b, c and angles α, β, γ",
+        "Types: primitive (particles only at corners) and centred"
+      ],
+      "answer": "The unit cell is the lattice's building block, defined by six parameters."
+    }
+  ],
+  "examNotes": [
+    "Lattice vs unit cell distinction + six parameters is the complete answer."
+  ],
+  "specialNotes": [
+    "Seven crystal systems (cubic, tetragonal, orthorhombic, hexagonal, monoclinic, triclinic, rhombohedral) — name them."
+  ],
+  "numericals": [
+    "Problem: Draw a cubic unit cell and mark the three angles and three edges."
+  ],
+  "mcs": [
+    {
+      "question": "The number of crystal systems is:",
+      "options": [
+        "5",
+        "7",
+        "14",
+        "4"
+      ],
+      "answer": "B",
+      "explanation": "Seven systems."
+    },
+    {
+      "question": "A primitive unit cell has lattice points:",
+      "options": [
+        "At faces",
+        "Only at corners",
+        "At body centre",
+        "Everywhere"
+      ],
+      "answer": "B",
+      "explanation": "Corners only."
+    }
+  ],
+  "importantTasks": [
+    "Name the seven crystal systems with their axial parameters."
+  ]
 }

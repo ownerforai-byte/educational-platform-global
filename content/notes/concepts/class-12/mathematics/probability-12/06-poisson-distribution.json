@@ -171,5 +171,50 @@
   "numericals": [
     "P(X ≥ 1) = 1 − e^(−λ) — the complement again.",
     "Binomial → Poisson: n = 100, p = 0.03 → λ = 3; compare P(X=2) values — the limiting relationship."
+  ],
+  "mcqs": [
+    {
+      "question": "Poisson mean and variance are:",
+      "options": [
+        "np, npq",
+        "λ, λ",
+        "λ, λ²",
+        "0, λ"
+      ],
+      "answer": "B",
+      "explanation": "Equal — the Poisson signature."
+    },
+    {
+      "question": "P(X = 0) in Poisson equals:",
+      "options": [
+        "λ",
+        "e^(−λ)",
+        "1",
+        "e^λ"
+      ],
+      "answer": "B",
+      "explanation": "Zeroth term of the series."
+    },
+    {
+      "question": "Poisson approximates binomial when:",
+      "options": [
+        "n large, p small",
+        "n small",
+        "p = 1/2",
+        "q = 0"
+      ],
+      "answer": "A",
+      "explanation": "Rare events, many trials."
+    },
+    {
+      "question": "Which statement about Poisson Distribution is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

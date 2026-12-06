@@ -104,9 +104,7 @@
     "Contrast 'measurement error' with Heisenberg's uncertainty — why are they not the same thing?"
   ],
   "numericals": [
-    "Use  P(A∪B) = P(A)+P(B)−P(A∩B)  — pick reasonable values, solve, and check the units.",
-    "Use  P(A∩B) = P(A)P(B|A)  — pick reasonable values, solve, and check the units.",
-    "Use  P(A') = 1 − P(A)  — pick reasonable values, solve, and check the units."
+    "Problem: Explain in three steps how uncertainty leads to the orbital picture."
   ],
   "mcqs": [
     {
@@ -138,5 +136,50 @@
     "Limit to remember: p(e) = favourable/total. additive law: p(a∪b) = p(a)+p(b)−p(a∩b). if mutually exclusive, p(a∪b)=p(a)+p(b)."
   ],
   "summary": "Heisenberg's Uncertainty Principle and concept of probabi… (Atomic Structure, Chemistry, class-11-notes) covers Heisenberg's Uncertainty Principle, concept of probability. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
-  "filename": "06-heisenberg-uncertainty.json"
+  "filename": "06-heisenberg-uncertainty.json",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Apply the uncertainty principle to macroscopic vs microscopic objects.",
+      "steps": [
+        "For a 1 g ball, Δx·Δp is immeasurably small",
+        "For an electron, the product is comparable to its scale",
+        "Hence definite trajectories only for macroscopic bodies"
+      ],
+      "answer": "Uncertainty matters only at atomic scales."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The uncertainty principle relates:",
+      "options": [
+        "Energy and time only",
+        "Position and momentum",
+        "Charge and mass",
+        "Volume and pressure"
+      ],
+      "answer": "B",
+      "explanation": "Canonical pair."
+    },
+    {
+      "question": "Orbitals represent:",
+      "options": [
+        "Fixed paths",
+        "Probability distributions",
+        "Solid shells",
+        "Orbits with numbers"
+      ],
+      "answer": "B",
+      "explanation": "|ψ|² regions."
+    }
+  ],
+  "specialNotes": [
+    "Probability concept is the bridge to quantum numbers and orbitals — connect them."
+  ],
+  "importantTasks": [
+    "Write the uncertainty relation and name the concept it introduces."
+  ],
+  "examNotes": [
+    "Formula + macro/micro contrast + orbital consequence — three answer parts."
+  ]
 }

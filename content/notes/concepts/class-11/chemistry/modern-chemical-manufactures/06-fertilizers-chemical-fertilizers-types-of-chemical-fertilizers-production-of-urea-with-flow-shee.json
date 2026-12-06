@@ -49,9 +49,7 @@
     "- 2NH₃ + CO₂ → NH₂COONH₄ → CO(NH₂)₂ + H₂O\n- Superphosphate: Ca₃(PO₄)₂ + 2H₂SO₄ → Ca(H₂PO₄)₂ + 2CaSO₄\n- Urea N% = 28/60 × 100 = 46.7%"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Problem: Compute the N% in urea and ammonium sulphate and compare."
   ],
   "keyPoints": [
     "Types: nitrogenous ((NH4)2SO4 21% N, NH4NO3 35%, urea 46% - highest), phosphatic (superphosphate: rock phosphate + H2SO4 -> soluble Ca(H2PO4)2 + CaSO4), potassic (KCl, K2SO4). NPK grade = N : P2O5 : K2O equivalents. Urea: 2NH3 + CO2 -> NH2COONH4 (carbamate, ~140-200 atm, 180-200 C) -> CO(NH2)2 + H2O; excess NH3 recycled; prilled. Urea wins on N density (46%), safety (non-explosive), handling, slow release via urease hydrolysis. Inputs = Haber NH3 + reformer CO2 - integrated complex. N: chlorosis, oldest leaves first; P: purple tint, roots; K: edge scorch, stems - all mobile, so deficiency reads on old leaves."
@@ -144,5 +142,59 @@
   ],
   "examNotes": [
     "Quote the P2O5/K2O equivalence when reading NPK grades - the qualifier is the distinction mark."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe urea manufacture and its role as fertiliser.",
+      "steps": [
+        "2NH₃ + CO₂ → NH₂COONH₄ (high pressure)",
+        "NH₂COONH₄ → NH₂CONH₂ + H₂O",
+        "Urea — 46% N, highest N content of solid fertilisers",
+        "Prilled/granulated for field use"
+      ],
+      "answer": "Ammonia + CO₂ under pressure → urea, the leading nitrogenous fertiliser."
+    },
+    {
+      "id": "2",
+      "question": "Classify chemical fertilisers.",
+      "steps": [
+        "Nitrogenous — urea, ammonium sulphate",
+        "Phosphatic — superphosphate",
+        "Potassic — KCl, K₂SO₄",
+        "NPK mixed fertilisers"
+      ],
+      "answer": "N, P, K singles plus NPK mixtures."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The nitrogen percentage in urea is:",
+      "options": [
+        "18%",
+        "26%",
+        "46%",
+        "82%"
+      ],
+      "answer": "C",
+      "explanation": "2×14/60."
+    },
+    {
+      "question": "Urea is made from:",
+      "options": [
+        "N₂ and H₂",
+        "NH₃ and CO₂",
+        "HNO₃ and NH₃",
+        "CO and H₂"
+      ],
+      "answer": "B",
+      "explanation": "Carbamate intermediate."
+    }
+  ],
+  "specialNotes": [
+    "Urea's high N content and non-acidifying nature make it the world's top fertiliser."
+  ],
+  "importantTasks": [
+    "Draw the urea flow-sheet: NH₃ + CO₂ → carbamate → urea."
   ]
 }

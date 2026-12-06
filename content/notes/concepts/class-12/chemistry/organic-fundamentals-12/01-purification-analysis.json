@@ -182,5 +182,50 @@
   "numericals": [
     "Dumas: 0.30 g compound gives 224 mL N₂ at STP → mass N = 0.224 L × 1.25 g/L = 0.28 g → %N = (0.28/0.30) × 100 ≈ 93%.",
     "Kjeldahl: 0.5 g compound needs 10 mL 0.5 M H₂SO₄ for NH₃ → %N = (1.4 × normality × volume of acid)/mass = (1.4 × 0.5 × 10)/0.5 = 14%."
+  ],
+  "mcqs": [
+    {
+      "question": "A liquid purified by steam distillation must be:",
+      "options": [
+        "Soluble in water",
+        "Steam-volatile and immiscible with water",
+        "Decomposing in steam",
+        "Non-volatile"
+      ],
+      "answer": "B",
+      "explanation": "It distils with steam below 100 °C only if immiscible and volatile in steam."
+    },
+    {
+      "question": "Prussian blue in Lassaigne's test confirms:",
+      "options": [
+        "Sulphur",
+        "Nitrogen",
+        "Halogens",
+        "Phosphorus"
+      ],
+      "answer": "B",
+      "explanation": "Fe₄[Fe(CN)₆]₃ from NaCN + Fe salts."
+    },
+    {
+      "question": "Kjeldahl's method fails for:",
+      "options": [
+        "Amines",
+        "Amides",
+        "Nitro compounds",
+        "Proteins"
+      ],
+      "answer": "C",
+      "explanation": "Nitro/azo N is not converted to NH₄⁺ under the conditions."
+    },
+    {
+      "question": "Which statement about Purification and Analysis is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

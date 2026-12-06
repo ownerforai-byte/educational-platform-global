@@ -172,5 +172,50 @@
   "numericals": [
     "k doubles from 300 K to 310 K: log 2 = Ea/(2.303×8.314) × 10/(300×310) → Ea ≈ 53.9 kJ/mol.",
     "Ea = 50 kJ/mol, T from 300→310 K: log(k₂/k₁) = 50000/(19.15) × 10/93000 ≈ 0.281 → k₂ ≈ 1.9 k₁."
+  ],
+  "mcqs": [
+    {
+      "question": "In k = A e^(−Ea/RT), A is:",
+      "options": [
+        "Activation energy",
+        "Frequency factor",
+        "Rate constant",
+        "Equilibrium constant"
+      ],
+      "answer": "B",
+      "explanation": "A is the pre-exponential/frequency factor."
+    },
+    {
+      "question": "A catalyst increases k by:",
+      "options": [
+        "Increasing A",
+        "Decreasing Ea",
+        "Increasing T",
+        "Increasing order"
+      ],
+      "answer": "B",
+      "explanation": "Lower barrier → larger exponential factor."
+    },
+    {
+      "question": "For Ea = 0, the rate constant would:",
+      "options": [
+        "Be zero",
+        "Equal A",
+        "Double",
+        "Vanish with T"
+      ],
+      "answer": "B",
+      "explanation": "e⁰ = 1 → k = A: every collision reacts."
+    },
+    {
+      "question": "Which statement about Arrhenius Equation is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

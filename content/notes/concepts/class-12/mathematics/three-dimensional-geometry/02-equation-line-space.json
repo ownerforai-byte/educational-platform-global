@@ -170,5 +170,50 @@
   "numericals": [
     "Convert symmetric form to vector: read point and DRs, assemble r = a + λd — and back.",
     "Perpendicular DRs check: (a₁,b₁,c₁)·(a₂,b₂,c₂) = 0 for perpendicular lines."
+  ],
+  "mcqs": [
+    {
+      "question": "r = a + λb is the:",
+      "options": [
+        "Plane equation",
+        "Vector line equation",
+        "Sphere",
+        "Distance"
+      ],
+      "answer": "B",
+      "explanation": "Point plus scaled direction."
+    },
+    {
+      "question": "In symmetric form, denominators are:",
+      "options": [
+        "Random",
+        "Direction ratios",
+        "Coordinates",
+        "Zero"
+      ],
+      "answer": "B",
+      "explanation": "(x−x₁)/a etc."
+    },
+    {
+      "question": "Two lines intersect when the system in λ, μ:",
+      "options": [
+        "Has no solution",
+        "Has a common solution",
+        "Is parallel",
+        "Is skew"
+      ],
+      "answer": "B",
+      "explanation": "Consistent parameters → common point."
+    },
+    {
+      "question": "Which statement about Equation of a Line in Space is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

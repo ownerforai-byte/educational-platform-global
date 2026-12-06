@@ -182,5 +182,40 @@
   "numericals": [
     "Distance between parallel lines 3x+4y+5=0 and 3x+4y−10=0: |c₂−c₁|/√(a²+b²) = 15/5 = 3.",
     "Image of (2,1) in the line x = 3: mirror across a vertical line → (4, 1)."
+  ],
+  "mcqs": [
+    {
+      "question": "Distance of (x₁,y₁) from ax+by+c=0 is:",
+      "options": [
+        "(ax₁+by₁+c)/√(a²+b²)",
+        "|ax₁+by₁+c|/√(a²+b²)",
+        "ax₁+by₁+c",
+        "√(a²+b²)"
+      ],
+      "answer": "B",
+      "explanation": "Absolute value makes the distance non-negative."
+    },
+    {
+      "question": "The two angle bisectors are:",
+      "options": [
+        "Parallel",
+        "Perpendicular to each other",
+        "Identical",
+        "Skew"
+      ],
+      "answer": "B",
+      "explanation": "Internal and external bisectors meet at 90°."
+    },
+    {
+      "question": "Lines a₁x+b₁y+c₁=0 and a₂x+b₂y+c₂=0 are perpendicular when:",
+      "options": [
+        "a₁a₂ + b₁b₂ = 0",
+        "a₁/a₂ = b₁/b₂",
+        "m₁ = m₂",
+        "c₁ = c₂"
+      ],
+      "answer": "A",
+      "explanation": "m₁m₂ = −1 translates to a₁a₂ + b₁b₂ = 0."
+    }
   ]
 }

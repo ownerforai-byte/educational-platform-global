@@ -207,5 +207,40 @@
   "numericals": [
     "f(x) = {x, x<1; 3, x≥1}: LHL=1, RHL=3 → limit does not exist at 1.",
     "Oscillation test: sin(1/x) near 0 oscillates between −1 and 1 — no one-sided limit at all."
+  ],
+  "mcqs": [
+    {
+      "question": "The two-sided limit exists when:",
+      "options": [
+        "LHL exists",
+        "RHL exists",
+        "LHL = RHL",
+        "f(a) exists"
+      ],
+      "answer": "C",
+      "explanation": "Agreement of the one-sided limits."
+    },
+    {
+      "question": "sin(1/x) as x → 0:",
+      "options": [
+        "→ 0",
+        "→ 1",
+        "Oscillates — no limit",
+        "→ ∞"
+      ],
+      "answer": "C",
+      "explanation": "Ever-faster oscillation between ±1."
+    },
+    {
+      "question": "A limit equal to ∞ is:",
+      "options": [
+        "A finite limit",
+        "Divergence",
+        "A jump",
+        "A hole"
+      ],
+      "answer": "B",
+      "explanation": "Infinite behaviour = no (finite) limit."
+    }
   ]
 }

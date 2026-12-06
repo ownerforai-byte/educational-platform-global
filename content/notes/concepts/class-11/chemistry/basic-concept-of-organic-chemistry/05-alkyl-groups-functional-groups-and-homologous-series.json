@@ -142,5 +142,60 @@
   ],
   "formulas": [
     "- Alkyl: CₙH₂ₙ₊₁ (R–)\n- Alkanols: CₙH₂ₙ₊₁OH — CH₃OH (65 °C), C₂H₅OH (78 °C), C₃H₇OH (97 °C)\n- Alkanes CₙH₂ₙ₊₂; alkanoic acids CₙH₂ₙ₊₁COOH"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define alkyl group, functional group and homologous series.",
+      "steps": [
+        "Alkyl group — alkane minus one H (CₙH₂ₙ₊₁)",
+        "Functional group — atom/group deciding chemical behaviour",
+        "Homologous series — successive CH₂ members with gradated properties"
+      ],
+      "answer": "Organic families are built from alkyl radicals carrying a common functional group."
+    },
+    {
+      "id": "2",
+      "question": "Why do homologues show gradation in physical properties?",
+      "steps": [
+        "Each member differs by CH₂ (14 mass units)",
+        "van der Waals forces grow with chain length",
+        "b.p./m.p. rise regularly; chemical behaviour stays similar"
+      ],
+      "answer": "Incremental mass increases intermolecular attraction, giving smooth property trends."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The ethyl group is:",
+      "options": [
+        "CH₃–",
+        "C₂H₅–",
+        "C₃H₇–",
+        "C₂H₃–"
+      ],
+      "answer": "B",
+      "explanation": "Alkane minus one H."
+    },
+    {
+      "question": "Successive homologues differ by:",
+      "options": [
+        "CH₃",
+        "CH₂",
+        "CH",
+        "H₂"
+      ],
+      "answer": "B",
+      "explanation": "14 mass units."
+    }
+  ],
+  "specialNotes": [
+    "The functional group, not the chain length, decides chemical character."
+  ],
+  "importantTasks": [
+    "List four functional groups with their general formulas and one example each."
+  ],
+  "numericals": [
+    "Problem: Write the molecular formula of the 8th member of the alcohol series."
   ]
 }

@@ -95,14 +95,15 @@
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     },
     {
-      "question": "Question about 03 tetra covalency and catenation properties of carbon classification of organic compounds?",
+      "question": "Carbon shows tetravalency because its excited state has:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "2 unpaired electrons",
+        "4 unpaired electrons",
+        "8 electrons",
+        "6 electrons"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "2s²2p² → 2s¹2p³."
     }
   ],
   "importantNotes": [
@@ -122,14 +123,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 03 tetra covalency and catenation properties of carbon classification of organic compounds?",
+      "question": "Carbon shows tetravalency because its excited state has:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "2 unpaired electrons",
+        "4 unpaired electrons",
+        "8 electrons",
+        "6 electrons"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "2s²2p² → 2s¹2p³."
+    },
+    {
+      "question": "Catenation is the ability to:",
+      "options": [
+        "Gain electrons",
+        "Form chains of same atoms",
+        "Lose electrons",
+        "Sublime"
+      ],
+      "answer": "B",
+      "explanation": "Strong C–C bonds."
     }
   ],
   "animation3D": "chemistry",
@@ -141,7 +154,7 @@
     "\"Carbon shows tetravalency through its excited state 2s1 2p3 and maximum catenation because of its small size and the high strength of the C-C bond.\""
   ],
   "specialNotes": [
-    "Specialized insight for 03 tetra covalency and catenation properties of carbon classification of organic compounds."
+    "Compare C–C (348 kJ) with Si–Si (~226 kJ) bond energies to explain why silicon chemistry is poorer."
   ],
   "exercises": [
     {
@@ -233,5 +246,8 @@
       "**NEB-style (3m): What is catenation? Why does carbon show maximum catenation in its group?** — **Catenation** is the property by which atoms of an element **link with one another** to form chains and rings. **Carbon shows the maximum catenation** because: (i) its **C–C single bond is very strong** (≈ 348 kJ/mol) — the strongest element–element single bonds among the common elements; (ii) carbon is **small**, so the bonding pairs are held close to the nuclei; (iii) carbon is **tetravalent**, so every chain atom still has spare valencies for hydrogen or functional groups. The result is stable **straight, branched and cyclic chains of unlimited length** — the foundation of the millions of organic compounds. Silicon, below carbon in Group IVA, has a much weaker Si–Si bond (≈ 226 kJ/mol) because of its larger atoms, so its catenated hydrides (silanes) stop at a few units and are reactive.",
       "**NEB-style (2m): Why is the number of organic compounds so large? Connect your answer to catenation and isomerism.** — Carbon **catenates** into chains and rings of unlimited length (strong C–C bonds, small atoms, tetravalency), and every carbon in the chain can carry a **functional group** (–OH, –CHO, –COOH, halogen, etc.). Additionally, the same molecular formula can be arranged into several different skeletons — **isomerism** (butane has 2 isomers, pentane 3, decane 75, and the numbers grow explosively). Unlimited chain lengths × many functional groups × many isomeric arrangements = the tens of millions of known organic compounds."
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Write the ground and excited configurations of carbon and identify the valency."
+  ]
 }

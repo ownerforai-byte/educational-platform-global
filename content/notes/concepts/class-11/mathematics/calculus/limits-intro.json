@@ -275,5 +275,40 @@
       ],
       "answer": "3/5."
     }
+  ],
+  "mcqs": [
+    {
+      "question": "The value $f(2)$ for $f(x)=\\frac{x^2-4}{x-2}$ is:",
+      "options": [
+        "Undefined",
+        "0",
+        "4",
+        "2"
+      ],
+      "answer": "A",
+      "explanation": "Substitution gives $0/0$, so $f(2)$ is undefined, yet $\\lim_{x\\to2}f(x)=x+3=4$."
+    },
+    {
+      "question": "If $\\lim_{x\\to a^-}f(x)=5$ and $\\lim_{x\\to a^+}f(x)=5$, then $\\lim_{x\\to a}f(x)$ is:",
+      "options": [
+        "0",
+        "5",
+        "10",
+        "Does not exist"
+      ],
+      "answer": "B",
+      "explanation": "The two-sided limit exists precisely because the one-sided limits agree."
+    },
+    {
+      "question": "$\\lim_{x\\to0}\\frac{\\sin x}{x}$ with $x$ in DEGREES equals:",
+      "options": [
+        "1",
+        "$\\frac{\\pi}{180}$",
+        "$\\frac{180}{\\pi}$",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "The standard limit equals 1 only in radians; in degrees it is $\\frac{\\pi}{180}\\approx0.01745$."
+    }
   ]
 }

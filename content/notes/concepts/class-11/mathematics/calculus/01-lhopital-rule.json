@@ -211,5 +211,50 @@
   "confusion": [
     "❌ If direct substitution gives a number, that number is the limit — always. ✅ True only at continuity points; at 0/0 or ∞/∞ the form must be resolved first.",
     "❌ Factoring is the only way to handle 0/0. ✅ Conjugate multiplication (roots), standard limits (trig/exp) and L'Hôpital are parallel tools — choose by the expression's shape."
+  ],
+  "mcqs": [
+    {
+      "question": "lim(x→0) sin x / x equals:",
+      "options": [
+        "0",
+        "1",
+        "∞",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "The foundational standard limit (x in radians)."
+    },
+    {
+      "question": "A 0/0 form means:",
+      "options": [
+        "The limit is 0",
+        "Simplify first, then substitute",
+        "Limit does not exist",
+        "Limit is infinite"
+      ],
+      "answer": "B",
+      "explanation": "Indeterminate — factor/cancel or use standard limits."
+    },
+    {
+      "question": "Left and right limits must ______ for the limit to exist.",
+      "options": [
+        "Differ",
+        "Agree",
+        "Be zero",
+        "Be infinite"
+      ],
+      "answer": "B",
+      "explanation": "LHL = RHL is the existence condition."
+    },
+    {
+      "question": "Which statement about Limits: definition, standard limits, evaluation of limits is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

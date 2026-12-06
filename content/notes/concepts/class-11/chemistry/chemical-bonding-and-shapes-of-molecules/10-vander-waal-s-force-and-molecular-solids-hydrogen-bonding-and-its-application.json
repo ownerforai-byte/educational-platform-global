@@ -49,7 +49,7 @@
   ],
   "summary": "Between molecules, the forces are a ladder: **London dispersion** (universal, growing with electron count — the reason I₂ is solid and Cl₂ gaseous), **Debye** and **Keesom** dipole terms, and above them the **hydrogen bond** — X–H ⋯ Y where X and Y are small, electronegative F, O or N, worth 5–40 kJ mol⁻¹. Molecular solids (I₂, dry ice, naphthalene) are soft, volatile insulators because only these weak forces bind them. Hydrogen bonding's fingerprints are the boiling-point anomalies: water's four-connected network lifts H₂O to 100 °C against H₂S's −60 °C (NEB 2024), HF to 19.5 °C against HCl's −85 °C, NH₃ to −33 °C against PH₃'s −87.7 °C (NEB 2024). The same network freezes into ice's open tetrahedral lattice — 0.92 g cm⁻³, floating, lake-insulating. And architecture matters as much as presence: o-nitrophenol spends its H-bond internally (steam-volatile) while para associates externally (high bp), and DNA stores its code in two-versus-three H-bond pairs. Weak forces, large consequences.",
   "specialNotes": [
-    "Specialized insight for 10 vander waal s force and molecular solids hydrogen bonding and its application."
+    "o-nitrophenol (intramolecular) vs p-nitrophenol (intermolecular) — the classic H-bond contrast."
   ],
   "importantStatements": [
     "\"Hydrogen bonding is the electrostatic attraction between a hydrogen atom bonded to a highly electronegative atom (F, O, N) and a lone pair of another electronegative atom.\""
@@ -65,14 +65,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 10 vander waal s force and molecular solids hydrogen bonding and its application?",
+      "question": "Hydrogen bonding is strongest in:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "HCl",
+        "H₂O",
+        "H₂S",
+        "CH₄"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "F/O/N + H."
+    },
+    {
+      "question": "Dipole moment units are:",
+      "options": [
+        "Debye",
+        "Newton",
+        "Joule",
+        "Tesla"
+      ],
+      "answer": "A",
+      "explanation": "D."
     }
   ],
   "importantConcepts": [
@@ -347,5 +359,8 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Explain why ice is less dense than water using hydrogen bonding."
+  ]
 }

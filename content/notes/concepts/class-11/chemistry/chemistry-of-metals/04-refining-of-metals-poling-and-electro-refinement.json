@@ -142,5 +142,60 @@
   ],
   "formulas": [
     "- Anode: Cu → Cu²⁺ + 2e⁻\n- Cathode: Cu²⁺ + 2e⁻ → Cu\n- Poling: 2Cu₂O + C → 4Cu + CO₂ (reduction by wood gases)\n- Zn bp 907 °C (distillation); Sn mp 232 °C (liquation)"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe poling and electro-refinement.",
+      "steps": [
+        "Poling — molten metal stirred with green wood; gases reduce oxide impurities (Cu)",
+        "Electro-refinement — impure anode dissolves, pure metal deposits on cathode",
+        "Electrolyte is a salt of the metal (CuSO₄)"
+      ],
+      "answer": "Poling is chemical fire-refining; electro-refinement gives the highest purity."
+    },
+    {
+      "id": "2",
+      "question": "Give two other refining methods.",
+      "steps": [
+        "Distillation — volatile metals (Zn, Hg)",
+        "Liquation — low-melting metals (Sn, Pb)",
+        "Zone refining — semiconductor-grade (Si, Ge)"
+      ],
+      "answer": "Distillation, liquation and zone refining complete the refining toolkit."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Electro-refinement of copper uses anode of:",
+      "options": [
+        "Pure Cu",
+        "Impure Cu",
+        "Carbon",
+        "Zn"
+      ],
+      "answer": "B",
+      "explanation": "Dissolves into electrolyte."
+    },
+    {
+      "question": "Zone refining is used for:",
+      "options": [
+        "Iron",
+        "Semiconductors (Si)",
+        "Sodium",
+        "Calcium"
+      ],
+      "answer": "B",
+      "explanation": "Ultra-purity need."
+    }
+  ],
+  "specialNotes": [
+    "Anode mud (Au, Ag) settles below the impure anode in Cu refining — the bonus detail."
+  ],
+  "importantTasks": [
+    "List four refining methods with one metal each."
+  ],
+  "numericals": [
+    "Problem: Explain why cathode copper is 99.99% pure after electro-refinement."
   ]
 }

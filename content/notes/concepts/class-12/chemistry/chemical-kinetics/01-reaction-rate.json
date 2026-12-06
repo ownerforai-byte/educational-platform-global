@@ -172,5 +172,50 @@
   "numericals": [
     "[A] falls 2.0 M → 1.6 M in 20 s: average rate = 0.4/20 = 0.02 mol L⁻¹ s⁻¹.",
     "For the N₂O₅ decomposition with d[O₂]/dt = 0.002 M s⁻¹ → d[NO₂]/dt = 0.008 M s⁻¹ (×4)."
+  ],
+  "mcqs": [
+    {
+      "question": "Instantaneous rate is obtained from:",
+      "options": [
+        "Total change/total time",
+        "The slope of the tangent to the concentration curve",
+        "The final concentration",
+        "The rate constant"
+      ],
+      "answer": "B",
+      "explanation": "dC/dt is the tangent slope at that instant."
+    },
+    {
+      "question": "For 2A → B, the rate of formation of B is:",
+      "options": [
+        "−d[A]/dt",
+        "½(−d[A]/dt)",
+        "2(−d[A]/dt)",
+        "d[A]/dt"
+      ],
+      "answer": "B",
+      "explanation": "Rate = −½d[A]/dt = +d[B]/dt."
+    },
+    {
+      "question": "Rate of reaction is measured in:",
+      "options": [
+        "mol L⁻¹",
+        "mol L⁻¹ s⁻¹",
+        "L mol⁻¹ s⁻¹",
+        "s⁻¹"
+      ],
+      "answer": "B",
+      "explanation": "Concentration change per unit time."
+    },
+    {
+      "question": "Which statement about Rate of Reaction is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

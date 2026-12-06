@@ -171,5 +171,50 @@
   "numericals": [
     "Newton's law of cooling: coffee 90 °C in a 20 °C room, 80 °C after 10 min → T = 20 + 70e^(−t·k), k = ln(70/60)/10 ≈ 0.0154/min.",
     "Decay: substance reduces to 25% in 8 days → two half-lives → T½ = 4 days."
+  ],
+  "mcqs": [
+    {
+      "question": "Exponential growth satisfies:",
+      "options": [
+        "dP/dt = kP",
+        "dP/dt = kt",
+        "d²P = 0",
+        "P = kt"
+      ],
+      "answer": "A",
+      "explanation": "Growth rate proportional to population."
+    },
+    {
+      "question": "Half-life relates to decay constant as:",
+      "options": [
+        "T = 1/λ",
+        "T = ln2/λ",
+        "T = λ/ln2",
+        "T = λ²"
+      ],
+      "answer": "B",
+      "explanation": "N₀/2 = N₀e^(−λT)."
+    },
+    {
+      "question": "Doubling time of e^(kt) growth is:",
+      "options": [
+        "ln2/k",
+        "k/ln2",
+        "2/k",
+        "k²"
+      ],
+      "answer": "A",
+      "explanation": "Same algebra as half-life with sign reversed."
+    },
+    {
+      "question": "Which statement about Growth and Decay Applications is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

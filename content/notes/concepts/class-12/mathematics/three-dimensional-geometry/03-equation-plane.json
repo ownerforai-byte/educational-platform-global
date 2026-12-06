@@ -171,5 +171,50 @@
   "numericals": [
     "Distance of (x₁,y₁,z₁) from ax+by+cz+d = 0: |ax₁+by₁+cz₁+d|/√(a²+b²+c²) — the 3D point-to-plane formula.",
     "Plane intercepts form: x/a + y/b + z/c = 1 — read intercepts directly."
+  ],
+  "mcqs": [
+    {
+      "question": "The coefficients (a,b,c) of ax+by+cz=d represent:",
+      "options": [
+        "A point on the plane",
+        "A normal vector",
+        "The intercepts",
+        "The direction of a line in it"
+      ],
+      "answer": "B",
+      "explanation": "Normal to the plane."
+    },
+    {
+      "question": "The normal form divides by:",
+      "options": [
+        "d",
+        "√(a²+b²+c²)",
+        "a+b+c",
+        "2"
+      ],
+      "answer": "B",
+      "explanation": "Makes n a unit vector; d becomes the distance."
+    },
+    {
+      "question": "Two planes are parallel when their normals are:",
+      "options": [
+        "Perpendicular",
+        "Parallel",
+        "Equal length",
+        "Zero"
+      ],
+      "answer": "B",
+      "explanation": "Same direction, different d."
+    },
+    {
+      "question": "Which statement about Equation of a Plane is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

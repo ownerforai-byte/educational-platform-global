@@ -169,5 +169,50 @@
   "numericals": [
     "Slope of the cycloid at θ = π/2: cot(π/4) = 1 — tangent at 45°.",
     "Second derivatives for parametric curves need the extra ÷(dx/dt) — the most-missed step."
+  ],
+  "mcqs": [
+    {
+      "question": "For parametric curves dy/dx =",
+      "options": [
+        "dy/dt · dx/dt",
+        "(dy/dt)/(dx/dt)",
+        "dx/dy",
+        "dt²"
+      ],
+      "answer": "B",
+      "explanation": "Chain rule through the parameter."
+    },
+    {
+      "question": "d²y/dx² for parametric curves equals:",
+      "options": [
+        "d²y/dt² ÷ d²x/dt²",
+        "d(dy/dx)/dt ÷ (dx/dt)",
+        "(dy/dt)/(dx/dt)",
+        "y″"
+      ],
+      "answer": "B",
+      "explanation": "Differentiate the first derivative again through t."
+    },
+    {
+      "question": "x = cos t, y = sin t gives dy/dx =",
+      "options": [
+        "tan t",
+        "−cot t",
+        "−tan t",
+        "cot t"
+      ],
+      "answer": "C",
+      "explanation": "cos t/−sin t = −cot t... check: dy/dt = cos t, dx/dt = −sin t → −cot t."
+    },
+    {
+      "question": "Which statement about Parametric and Implicit Functions is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

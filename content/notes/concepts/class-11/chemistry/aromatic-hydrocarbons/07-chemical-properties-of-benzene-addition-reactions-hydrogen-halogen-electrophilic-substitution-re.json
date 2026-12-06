@@ -51,9 +51,7 @@
     "- C₆H₆ + HNO₃ --(H₂SO₄, 50–60 °C)--> C₆H₅NO₂ + H₂O\n- C₆H₆ + Cl₂ --(FeCl₃)--> C₆H₅Cl + HCl\n- C₆H₆ + RCl --(AlCl₃)--> C₆H₅R + HCl; C₆H₆ + RCOCl --(AlCl₃)--> C₆H₅COR + HCl\n- C₆H₅CH₃ --(KMnO₄/H⁺)--> C₆H₅COOH"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Problem: Give the products of benzene with Cl₂/FeCl₃ and with CH₃Cl/AlCl₃."
   ],
   "keyPoints": [
     "Addition (forcing): H2/Ni 475 K -> cyclohexane; 3Cl2/UV -> BHC C6H6Cl6; O3 -> triozonide -> 3 glyoxal. Substitution (ready): nitration (NO2+ from HNO3+2H2SO4), sulphonation (SO3), halogenation (X2/FeX3), Friedel-Crafts alkylation (R-Cl/AlCl3) and acylation (RCOCl/AlCl3). Mechanism: E+ attack -> sigma-complex (arenium) -> deprotonation restores aromaticity; slow step is the attack. Directors: donors activate and direct o/p; withdrawers deactivate and direct meta; halogens = deactivating o/p (inductive pull, resonance donation). FC limitations: polyalkylation, rearrangement, deactivated rings refuse."
@@ -148,5 +146,48 @@
   ],
   "examNotes": [
     "Always pair the equation with its catalyst/condition: H2SO4 for nitration, FeCl3 for chlorination, AlCl3 for Friedel-Crafts, UV for addition."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Write benzene's electrophilic substitution reactions.",
+      "steps": [
+        "Nitration: HNO₃/H₂SO₄ (50 °C) → nitrobenzene",
+        "Halogenation: Cl₂/FeCl₃ → chlorobenzene",
+        "Sulphonation: fuming H₂SO₄ → benzenesulphonic acid",
+        "Friedel–Crafts: RCl/AlCl₃ alkylation/acylation"
+      ],
+      "answer": "Four classic EAS reactions via the arenium-ion mechanism."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The electrophile in benzene nitration is:",
+      "options": [
+        "NO₂⁻",
+        "NO₂⁺",
+        "HNO₃",
+        "NO₃⁻"
+      ],
+      "answer": "B",
+      "explanation": "Nitronium ion."
+    },
+    {
+      "question": "Friedel–Crafts uses ___ as catalyst.",
+      "options": [
+        "NaOH",
+        "AlCl₃",
+        "FeSO₄",
+        "Zn dust"
+      ],
+      "answer": "B",
+      "explanation": "Lewis acid."
+    }
+  ],
+  "specialNotes": [
+    "Benzene prefers substitution over addition because addition would destroy aromatic stability."
+  ],
+  "importantTasks": [
+    "Write the four EAS equations with conditions."
   ]
 }

@@ -138,5 +138,50 @@
   ],
   "formulas": [
     "- 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O + heat\n- C% = 92.3; H : C = 1 : 1"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Write the combustion equation of benzene.",
+      "steps": [
+        "C₆H₆ + O₂ → CO₂ + H₂O",
+        "Balance: 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O",
+        "Sooty flame due to high carbon content"
+      ],
+      "answer": "2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O, with a smoky flame."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Benzene burns with a:",
+      "options": [
+        "Blue non-sooty flame",
+        "Sooty flame",
+        "Green flame",
+        "No flame"
+      ],
+      "answer": "B",
+      "explanation": "High carbon percentage."
+    },
+    {
+      "question": "The heat of combustion of benzene confirms its:",
+      "options": [
+        "Instability",
+        "Resonance stability",
+        "Basicity",
+        "Volatility"
+      ],
+      "answer": "B",
+      "explanation": "Lower than calculated."
+    }
+  ],
+  "specialNotes": [
+    "Compare measured vs theoretical heat of combustion — the difference evidences resonance energy."
+  ],
+  "importantTasks": [
+    "Balance the combustion of toluene as practice."
+  ],
+  "numericals": [
+    "Problem: Calculate the volume of O₂ at STP needed to burn 15.6 g of benzene."
   ]
 }

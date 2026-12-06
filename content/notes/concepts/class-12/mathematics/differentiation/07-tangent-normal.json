@@ -171,5 +171,50 @@
   "numericals": [
     "Subtangent/subnormal definitions: lengths from the foot of the ordinate — quote y/y′ and y·y′.",
     "Tangent parallel to a given line: set y′ equal to that slope, solve for x, then find y."
+  ],
+  "mcqs": [
+    {
+      "question": "The normal slope at a point with tangent slope m is:",
+      "options": [
+        "m",
+        "−m",
+        "−1/m",
+        "1/m"
+      ],
+      "answer": "C",
+      "explanation": "Perpendicular lines: m₁m₂ = −1."
+    },
+    {
+      "question": "A horizontal tangent means:",
+      "options": [
+        "y′ = 0",
+        "y = 0",
+        "y″ = 0",
+        "x′ = 0"
+      ],
+      "answer": "A",
+      "explanation": "Zero slope — stationary point."
+    },
+    {
+      "question": "The angle between curves uses:",
+      "options": [
+        "Their areas",
+        "Their tangent slopes at the intersection",
+        "Their curvatures",
+        "Their lengths"
+      ],
+      "answer": "B",
+      "explanation": "tanθ = |(m₂−m₁)/(1+m₁m₂)|."
+    },
+    {
+      "question": "Which statement about Tangent and Normal is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

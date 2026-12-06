@@ -51,7 +51,7 @@
     "- Alkanes CₙH₂ₙ₊₂; alkenes CₙH₂ₙ; alkynes CₙH₂ₙ₋₂\n- Benzene C₆H₆; cyclohexane C₆H₁₂\n- Pyridine C₅H₅N; furan C₄H₄O; pyrrole C₄H₅N"
   ],
   "numericals": [
-    "Use  Parent-chain + locant(s) + sub-prefix + suffix = IUPAC name  — pick reasonable values, solve, and check the units."
+    "Problem: Assign ten given compounds to their functional class."
   ],
   "keyPoints": [
     "Classification: open-chain (acyclic/aliphatic) — saturated alkanes (CH4, C2H6), unsaturated alkenes (C=C, ethene CH2=CH2) and alkynes (C=C triple, ethyne); closed-chain (cyclic) — homocyclic (all-carbon ring): alicyclic (cyclopropane, cyclohexane) and aromatic (benzene C6H6, toluene, naphthalene — delocalised pi stability, substitution preferred); heterocyclic (ring has N/O/S): pyridine (N), furan (O), pyrrole (N). Functional groups cut across: -OH alcohols, -CHO aldehydes, C=O ketones, -COOH acids, -COOR esters, -NH2 amines, -X halides."
@@ -135,5 +135,47 @@
   ],
   "examNotes": [
     "The classification answer needs the full tree with one example per leaf — a partial tree (only aliphatic/aromatic) loses the heterocyclic marks."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Classify organic compounds by structure and function.",
+      "steps": [
+        "Structural: open chain, alicyclic, aromatic, heterocyclic",
+        "Functional: alcohol, aldehyde, ketone, acid, ester, amine",
+        "Functional groups decide chemical family"
+      ],
+      "answer": "Two independent classification axes: skeleton and functional group."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The functional group of an ester is:",
+      "options": [
+        "−OH",
+        "−COO−",
+        "−CHO",
+        "−NH₂"
+      ],
+      "answer": "B",
+      "explanation": "−COO−."
+    },
+    {
+      "question": "−CHO characterises:",
+      "options": [
+        "Ketones",
+        "Aldehydes",
+        "Acids",
+        "Ethers"
+      ],
+      "answer": "B",
+      "explanation": "Terminal carbonyl."
+    }
+  ],
+  "specialNotes": [
+    "Memorise the ten functional groups with formulas — the backbone of organic chemistry."
+  ],
+  "importantTasks": [
+    "Draw the functional-group table with general formula and one example."
   ]
 }

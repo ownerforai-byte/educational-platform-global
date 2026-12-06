@@ -208,5 +208,40 @@
   "numericals": [
     "lim(x→1) (x² − 3x + 2)/(x² − 1) = (x−1)(x−2)/((x−1)(x+1)) = (x−2)/(x+1) → −1/2.",
     "lim(x→0) (√(1+x) − 1)/x = 1/2 — the conjugate technique's signature result."
+  ],
+  "mcqs": [
+    {
+      "question": "The conjugate method suits limits with:",
+      "options": [
+        "Polynomials",
+        "Square roots",
+        "Trig only",
+        "Logs only"
+      ],
+      "answer": "B",
+      "explanation": "Rationalising clears the 0/0."
+    },
+    {
+      "question": "lim(x→a) (xⁿ − aⁿ)/(x − a) =",
+      "options": [
+        "1",
+        "n·aⁿ⁻¹",
+        "aⁿ",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "Factorisation generalised — the derivative link."
+    },
+    {
+      "question": "After cancelling, evaluation is:",
+      "options": [
+        "Skipped",
+        "Direct substitution",
+        "Another factoring",
+        "L'Hôpital"
+      ],
+      "answer": "B",
+      "explanation": "The function is now continuous at the point."
+    }
   ]
 }

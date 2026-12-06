@@ -243,5 +243,40 @@
       ],
       "answer": "Removable, jump, infinite."
     }
+  ],
+  "mcqs": [
+    {
+      "question": "$f(x)=\\frac{x}{|x|}$ at $x=0$ has a:",
+      "options": [
+        "removable",
+        "jump",
+        "infinite",
+        "no discontinuity"
+      ],
+      "answer": "B",
+      "explanation": "The one-sided limits $-1$ and $1$ are both finite but different — the definition of a jump."
+    },
+    {
+      "question": "$f(x)=\\tan x$ at $x=\\frac{\\pi}{2}$ has a:",
+      "options": [
+        "removable",
+        "jump",
+        "infinite",
+        "no discontinuity"
+      ],
+      "answer": "C",
+      "explanation": "The one-sided limits diverge to $\\pm\\infty$ because $\\cos x=0$ there, giving a vertical asymptote."
+    },
+    {
+      "question": "For a removable discontinuity at $a$:",
+      "options": [
+        "redefining $f(a)$ restores continuity",
+        "the limits are infinite",
+        "it is automatically differentiable",
+        "the one-sided limits differ"
+      ],
+      "answer": "A",
+      "explanation": "Setting $f(a)$ to the common limit repairs continuity; differentiability must still be checked separately."
+    }
   ]
 }

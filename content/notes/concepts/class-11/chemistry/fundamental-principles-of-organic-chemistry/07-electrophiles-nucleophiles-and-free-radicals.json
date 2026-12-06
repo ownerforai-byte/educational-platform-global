@@ -142,5 +142,50 @@
   ],
   "formulas": [
     "- Electrophiles: H⁺, NO₂⁺, CH₃⁺, Br⁺, BF₃, AlCl₃, SO₃\n- Nucleophiles: OH⁻, CN⁻, Cl⁻, CH₃O⁻, H₂O, NH₃, ROH\n- Radical chain: Cl₂ → 2Cl·; Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·; Cl· + Cl· → Cl₂"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define electrophiles, nucleophiles and free radicals with examples.",
+      "steps": [
+        "Electrophile — electron-loving, positive species (H⁺, NO₂⁺, CH₃⁺)",
+        "Nucleophile — nucleus-loving, electron-rich (OH⁻, CN⁻, NH₃)",
+        "Free radical — neutral species with unpaired electron (Cl•, CH₃•)"
+      ],
+      "answer": "Three reaction species classified by what they attack and their electron count."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "NO₂⁺ is an:",
+      "options": [
+        "Nucleophile",
+        "Electrophile",
+        "Free radical",
+        "Ion pair"
+      ],
+      "answer": "B",
+      "explanation": "Electron-poor."
+    },
+    {
+      "question": "CH₃• is a:",
+      "options": [
+        "Cation",
+        "Anion",
+        "Free radical",
+        "Electrophile only"
+      ],
+      "answer": "C",
+      "explanation": "Unpaired electron."
+    }
+  ],
+  "specialNotes": [
+    "Lewis acids are electrophiles; Lewis bases are nucleophiles — state the equivalence."
+  ],
+  "importantTasks": [
+    "Classify ten species as electrophile/nucleophile/radical."
+  ],
+  "numericals": [
+    "Problem: Identify the attacking species in halogenation, nitration and hydrolysis of RX."
   ]
 }

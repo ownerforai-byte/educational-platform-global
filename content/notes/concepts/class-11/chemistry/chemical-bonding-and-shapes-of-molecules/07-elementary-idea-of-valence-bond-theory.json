@@ -49,7 +49,7 @@
   ],
   "summary": "Valence bond theory turns the dot picture into physics: a covalent bond is the **overlap of half-filled orbitals** with opposite-spin pairing, energy minimum at the bond length where nuclear attraction to the shared cloud beats repulsion. **Head-on overlap builds the sigma bond** — density on the axis, the strongest link, free rotation, able to exist alone (H₂ s–s, HCl s–p, Cl₂ p–p). **Sideways overlap of parallel p orbitals builds the pi bond** — density above and below the axis, weaker, rotation-locked, and never found without its sigma partner (double = 1σ + 1π, triple = 1σ + 2π). Ethene is the showcase (NEB 2023): two sp² carbons, five in-plane sigma bonds, one sideways pi cloud, H–C–H ≈120°, and a planarity enforced by the π overlap — the same lock that creates cis/trans isomerism wherever a C=C carries substituents.",
   "specialNotes": [
-    "Specialized insight for 07 elementary idea of valence bond theory."
+    "VBT explains directionality via maximum overlap — contrast with MOT's delocalised picture."
   ],
   "importantStatements": [
     "\"A covalent bond is formed by the overlap of half-filled atomic orbitals of two atoms, with electron pairing in the region of overlap between the nuclei.\""
@@ -65,14 +65,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 07 elementary idea of valence bond theory?",
+      "question": "A covalent bond forms in VBT by:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Electron transfer",
+        "Overlap of half-filled orbitals with paired electrons",
+        "Dipole attraction",
+        "Ionisation"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Paired, shared electrons."
+    },
+    {
+      "question": "Greater orbital overlap gives:",
+      "options": [
+        "Weaker bond",
+        "Stronger bond",
+        "Longer bond",
+        "No bond"
+      ],
+      "answer": "B",
+      "explanation": "VBT core idea."
     }
   ],
   "importantConcepts": [
@@ -321,5 +333,8 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Describe the bond formation in H₂ by VBT in three steps."
+  ]
 }

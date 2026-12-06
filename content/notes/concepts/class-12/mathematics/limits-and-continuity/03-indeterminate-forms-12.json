@@ -175,5 +175,50 @@
   "numericals": [
     "lim(x→∞) (1 + a/x)ˣ = eᵃ — the 1^∞ template via logarithm.",
     "lim(x→π/2) (sec x − tan x) = 0 — the ∞−∞ form solved by rewriting with (1−sin x)/cos x."
+  ],
+  "mcqs": [
+    {
+      "question": "Which is NOT indeterminate?",
+      "options": [
+        "0/0",
+        "∞/∞",
+        "5/0",
+        "0·∞"
+      ],
+      "answer": "C",
+      "explanation": "5/0 → ±∞ definitively."
+    },
+    {
+      "question": "lim(x→0⁺) x ln x =",
+      "options": [
+        "1",
+        "0",
+        "∞",
+        "−1"
+      ],
+      "answer": "B",
+      "explanation": "Log grows slower than 1/x falls."
+    },
+    {
+      "question": "For 1^∞ forms, first take:",
+      "options": [
+        "The derivative",
+        "The logarithm",
+        "The reciprocal",
+        "The square"
+      ],
+      "answer": "B",
+      "explanation": "ln converts the power to a product."
+    },
+    {
+      "question": "Which statement about Indeterminate Forms is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

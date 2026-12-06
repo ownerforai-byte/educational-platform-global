@@ -175,5 +175,50 @@
   "numericals": [
     "Velocity from s = t²: v(3) = lim(h→0)[(3+h)² − 9]/h = 6 m/s — the derivative as a limit.",
     "lim(x→2) (x² − 3x + 2)/(x − 2) = (x−1) → 1 — factor and substitute."
+  ],
+  "mcqs": [
+    {
+      "question": "The derivative is defined as a:",
+      "options": [
+        "Product",
+        "Limit of a difference quotient",
+        "Integral",
+        "Series"
+      ],
+      "answer": "B",
+      "explanation": "lim [f(x+h) − f(x)]/h."
+    },
+    {
+      "question": "Direct substitution works when the function is:",
+      "options": [
+        "Any function",
+        "Continuous at the point",
+        "Linear only",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Continuity makes limit = value."
+    },
+    {
+      "question": "lim(h→0) ((2+h)³ − 8)/h =",
+      "options": [
+        "8",
+        "12",
+        "6",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "Derivative of x³ at x = 2 = 3·4 = 12."
+    },
+    {
+      "question": "Which statement about Concept of Limit is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

@@ -49,9 +49,7 @@
     "- Atom economy = (mass of desired product ÷ total mass of reactants) × 100%\n- SO₂ + 2NaOH → Na₂SO₃ + H₂O (alkaline scrubbing)\n- Yield = (actual ÷ theoretical) × 100% (limiting reactant basis)"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Problem: Explain why untreated organic effluent kills river fish (oxygen demand idea)."
   ],
   "keyPoints": [
     "Wastes: gas (SO2, NOx, CO2, VOCs), liquid (acids, heavy metals, organics - BOD, eutrophication), solid (slag, catalysts, plastics). Treatments: alkaline scrubbing (SO2 + 2NaOH -> Na2SO3 + H2O), catalytic converters, neutralisation, precipitation, biological treatment, encapsulated landfill. Green chemistry: prevention over treatment; atom economy = desired product mass / total reactant mass x 100; catalysis; safer solvents; recycling. Atom economy vs yield: limiting-reactant view vs total-mass view - independent measures. Impacts are flows with fates: acid rain transport, Hg bioaccumulation, CO2 accumulation. Life-cycle assessment prevents burden-shifting."
@@ -133,5 +131,59 @@
   ],
   "examNotes": [
     "Pair every waste with its treatment AND its residual problem - the three-part answer is the complete one."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Discuss the environmental impact of the chemical industry.",
+      "steps": [
+        "Air: SO₂, NOₓ, particulates",
+        "Water: effluents with acids, alkalis, heavy metals",
+        "Land: solid wastes, spills",
+        "Controls: treatment plants, scrubbers, EIA, green chemistry"
+      ],
+      "answer": "Air, water and land impacts are managed by treatment, regulation and cleaner design."
+    },
+    {
+      "id": "2",
+      "question": "Suggest mitigation strategies for a Nepali chemical plant.",
+      "steps": [
+        "Effluent treatment before discharge",
+        "Scrubbers for cement and lime kilns",
+        "Siting away from residential zones",
+        "Regular monitoring"
+      ],
+      "answer": "Treatment + siting + monitoring form the mitigation triad."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Acid rain is mainly due to:",
+      "options": [
+        "CO₂ only",
+        "SO₂ and NOₓ",
+        "O₂",
+        "N₂"
+      ],
+      "answer": "B",
+      "explanation": "Sulphuric/nitric acid formation."
+    },
+    {
+      "question": "A scrubber removes:",
+      "options": [
+        "Profit",
+        "Gaseous pollutants",
+        "Workers",
+        "Products"
+      ],
+      "answer": "B",
+      "explanation": "Absorption tower."
+    }
+  ],
+  "specialNotes": [
+    "Tie impacts to named Nepali rivers/industrial belts for local relevance."
+  ],
+  "importantTasks": [
+    "List three impacts and three controls in a two-column table."
   ]
 }

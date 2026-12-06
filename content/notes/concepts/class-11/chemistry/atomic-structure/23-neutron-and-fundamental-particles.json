@@ -142,5 +142,44 @@
     "State three uses of neutrons: nuclear fission initiation, isotope production, neutron diffraction studies."
   ],
   "animation3D": "chemistry",
-  "motionGraphics": "chemistry"
+  "motionGraphics": "chemistry",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the discovery and properties of the neutron.",
+      "steps": [
+        "Chadwick, 1932: Be + α → C + n",
+        "Neutral particle, mass ≈ proton",
+        "Found inside nucleus; no deflection in fields"
+      ],
+      "answer": "Chadwick's beryllium experiment revealed the neutral nucleon."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The neutron was discovered by:",
+      "options": [
+        "Rutherford",
+        "Chadwick",
+        "Thomson",
+        "Goldstein"
+      ],
+      "answer": "B",
+      "explanation": "1932."
+    },
+    {
+      "question": "Neutrons are deflected by electric fields:",
+      "options": [
+        "Strongly",
+        "Not at all",
+        "Toward anode",
+        "Toward cathode"
+      ],
+      "answer": "B",
+      "explanation": "Neutral."
+    }
+  ],
+  "numericals": [
+    "Problem: Complete the nuclear equation ⁹Be + ⁴He → ¹²C + ? and identify the particle."
+  ]
 }

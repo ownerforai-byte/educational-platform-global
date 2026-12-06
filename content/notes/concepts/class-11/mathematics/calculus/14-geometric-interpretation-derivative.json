@@ -242,5 +242,40 @@
       ],
       "answer": "Tangent y = 2x − 1; normal y = (−x/2) + 3/2."
     }
+  ],
+  "mcqs": [
+    {
+      "question": "The angle of inclination of the tangent to $y=x^2$ at $x=2$ satisfies:",
+      "options": [
+        "$\\tan\\theta=2$",
+        "$\\tan\\theta=4$",
+        "$\\theta=4$",
+        "$\\tan\\theta=8$"
+      ],
+      "answer": "B",
+      "explanation": "$f'(2)=2x\\big|_{x=2}=4$, and the angle of inclination satisfies $\\tan\\theta=f'(a)$."
+    },
+    {
+      "question": "A horizontal tangent at a point means:",
+      "options": [
+        "a maximum",
+        "a minimum",
+        "$f'=0$ there",
+        "$f''=0$ there"
+      ],
+      "answer": "C",
+      "explanation": "Horizontal tangent means zero slope, i.e. $f'=0$ there. Whether that is an extremum needs a further test."
+    },
+    {
+      "question": "The normal to $y=x^3$ at the origin is:",
+      "options": [
+        "$y=0$",
+        "$x=0$",
+        "$y=x$",
+        "$y=-x$"
+      ],
+      "answer": "B",
+      "explanation": "The tangent is horizontal, so the normal is vertical, i.e. $x=0$; the formula $-\\frac1{f'}=-\\frac10$ is undefined, which is exactly why."
+    }
   ]
 }

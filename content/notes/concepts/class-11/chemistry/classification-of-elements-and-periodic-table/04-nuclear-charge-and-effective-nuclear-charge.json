@@ -52,9 +52,7 @@
     "- Z_eff = Z − σ\n- Slater contributions: same shell 0.35 (1s: 0.30); (n−1) shell 0.85; deeper 1.00\n- Penetration order: s > p > d > f"
   ],
   "numericals": [
-    "Use  BE = Δm c²  — pick reasonable values, solve, and check the units.",
-    "Use  N = N₀ e^(−λt)  — pick reasonable values, solve, and check the units.",
-    "Use  t_½ = ln2 / λ  — pick reasonable values, solve, and check the units."
+    "Problem: Arrange Na⁺, Mg²⁺, Al³⁺ by radius and justify."
   ],
   "keyPoints": [
     "Z = proton count; shielding σ = inner electrons' cancelling effect; Z_eff = Z − σ. Across a period Z_eff rises (poor same-shell shielding) → radius ↓, IE ↑, electronegativity ↑, metallic character ↓. Down a group Z_eff ≈ constant (new shell shields fully) → radius ↑, IE ↓, metallic character ↑. Penetration order s > p > d > f underlies 4s-before-3d. Estimates: Na ≈ +1, Cl ≈ +7, Li +1, F ≈ +5."
@@ -373,5 +371,53 @@
         ]
       }
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the trend of atomic radius across period 3 (Na → Cl).",
+      "steps": [
+        "Same shell (n = 3) filled across the period",
+        "Z_eff = Z − σ rises as Z grows",
+        "Greater pull contracts the shell"
+      ],
+      "answer": "Radius falls from Na (186 pm) to Cl (99 pm)."
+    },
+    {
+      "id": "2",
+      "question": "Why does ionization energy fall down group 1?",
+      "steps": [
+        "Each step adds a shell",
+        "Outer electron farther from nucleus",
+        "Inner shells shield (σ rises) → easier removal"
+      ],
+      "answer": "Size and shielding increase; IE decreases Li > Na > K > Rb > Cs."
+    },
+    {
+      "id": "3",
+      "question": "Why is the electron affinity of Cl higher than F?",
+      "steps": [
+        "F's compact 2p shell forces the incoming electron next to existing pairs",
+        "Repulsion reduces the energy released",
+        "Cl's larger 3p shell relieves repulsion"
+      ],
+      "answer": "Inter-electronic repulsion in small F lowers its EA below Cl."
+    },
+    {
+      "id": "4",
+      "question": "Arrange Na, Mg, Al by metallic character and justify.",
+      "steps": [
+        "Metallic character = ease of losing electrons",
+        "IE₁ rises Na < Mg < Al",
+        "Loss becomes harder across the period"
+      ],
+      "answer": "Na > Mg > Al (decreasing metallic character)."
+    }
+  ],
+  "specialNotes": [
+    "Cl > F in electron affinity (small F interelectronic repulsion) is the classic anomaly."
+  ],
+  "importantTasks": [
+    "Draw the trend arrows on a blank periodic table for IE and radius."
+  ]
 }

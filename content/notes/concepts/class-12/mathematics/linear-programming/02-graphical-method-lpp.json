@@ -172,5 +172,50 @@
   "numericals": [
     "Max Z = 3x + 4y over vertices (0,0), (4,0), (0,3), (2,2) → Z values 0, 12, 12, 14 → max 14 at (2,2).",
     "Open region: Z = x + y with x + y ≥ 2, x,y ≥ 0 is unbounded — no maximum."
+  ],
+  "mcqs": [
+    {
+      "question": "The optimal LPP solution lies:",
+      "options": [
+        "Anywhere in the region",
+        "At a corner point",
+        "At the origin",
+        "On a curve"
+      ],
+      "answer": "B",
+      "explanation": "Corner-point theorem."
+    },
+    {
+      "question": "An unbounded feasible region may give:",
+      "options": [
+        "Always a max",
+        "No finite optimum",
+        "A circle",
+        "Two optima only"
+      ],
+      "answer": "B",
+      "explanation": "Objective can grow forever."
+    },
+    {
+      "question": "Infeasibility means:",
+      "options": [
+        "No vertices",
+        "No common feasible region",
+        "Z = 0",
+        "Multiple optima"
+      ],
+      "answer": "B",
+      "explanation": "Constraints contradict."
+    },
+    {
+      "question": "Which statement about Graphical Method is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

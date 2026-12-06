@@ -48,5 +48,62 @@
   "practiceQuestions": [
     "Q. Why do real gases deviate at high pressure? (2 marks) — molecules occupy a finite volume; the free volume is less than V, so PV/nRT > 1.",
     "Q. What is the compressibility factor for an ideal gas? (1 mark) — Z = 1."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain deviation of real gases from ideality and van der Waals' correction.",
+      "steps": [
+        "Ideal assumptions fail at high P (molecular volume) and low T (intermolecular attraction)",
+        "Compressibility factor Z = PV/nRT; ideal Z = 1",
+        "Z < 1 — attraction dominates; Z > 1 — repulsion/volume dominates",
+        "van der Waals equation: (P + an²/V²)(V − nb) = nRT"
+      ],
+      "answer": "Real gases deviate where molecular size and attractions matter; van der Waals' equation corrects both."
+    }
+  ],
+  "examNotes": [
+    "Inversion of the Z curve (attraction → repulsion as P rises) is the analytical highlight."
+  ],
+  "mcs": [
+    {
+      "question": "At high pressure, real gases show Z:",
+      "options": [
+        "< 1",
+        "> 1",
+        "= 1",
+        "Negative"
+      ],
+      "answer": "B",
+      "explanation": "Volume term dominates."
+    },
+    {
+      "question": "Easily liquefied gases deviate:",
+      "options": [
+        "Less",
+        "More",
+        "Not at all",
+        "Only at low P"
+      ],
+      "answer": "B",
+      "explanation": "Stronger attractions."
+    }
+  ],
+  "specialNotes": [
+    "Boyle temperature — where real gas behaves ideally over a pressure range; name it if asked about Z curves."
+  ],
+  "importantNotes": [
+    "Deviation causes: finite volume + attractions.",
+    "van der Waals constants a (attraction) and b (volume)."
+  ],
+  "numericals": [
+    "Problem: Explain why NH₃ deviates more from ideal behaviour than He at the same conditions.",
+    "Problem: Interpret a Z-vs-P curve for one real gas."
+  ],
+  "importantTasks": [
+    "Sketch the Z-vs-P curve for one real gas and mark the two deviation regimes."
+  ],
+  "confusion": [
+    "❌ Real gases are ideal at high pressure. ✅ They behave most ideally at LOW pressure and HIGH temperature."
   ]
 }

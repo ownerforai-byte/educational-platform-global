@@ -169,5 +169,50 @@
   "numericals": [
     "Sign check: distance formula uses the absolute value — the sign tells which side of the plane the point lies on.",
     "Distance point-to-line example: P(1,0,0), line through origin with direction (1,1,1): |(1,0,0)×(1,1,1)|/√3 = √2/√3."
+  ],
+  "mcqs": [
+    {
+      "question": "Distance from point to plane ax+by+cz+d=0 is:",
+      "options": [
+        "ax+by+cz+d",
+        "|ax₁+by₁+cz₁+d|/√(a²+b²+c²)",
+        "d",
+        "√(a²+b²+c²)"
+      ],
+      "answer": "B",
+      "explanation": "Normalised perpendicular distance."
+    },
+    {
+      "question": "Distance between parallel planes uses:",
+      "options": [
+        "Point distance only",
+        "|d₂−d₁|/|n| with same normal",
+        "Cross product",
+        "Origin"
+      ],
+      "answer": "B",
+      "explanation": "Constant-normal separation."
+    },
+    {
+      "question": "Point-to-line 3D distance uses:",
+      "options": [
+        "Dot product",
+        "Cross product magnitude",
+        "Plane equation",
+        "Symmetric form"
+      ],
+      "answer": "B",
+      "explanation": "|(P−A)×d̂|."
+    },
+    {
+      "question": "Which statement about Distance of Point from Plane is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

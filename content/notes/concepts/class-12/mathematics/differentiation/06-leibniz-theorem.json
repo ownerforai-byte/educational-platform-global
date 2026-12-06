@@ -172,5 +172,50 @@
   "numericals": [
     "nth derivative of x e^(−x): e^(−x)(−1)ⁿ(x − n) — two-term Leibniz sum.",
     "Leibniz mirrors the product rule: n = 1 gives (uv)′ = u₁v + uv₁ — consistency check."
+  ],
+  "mcqs": [
+    {
+      "question": "Leibniz's theorem gives the nth derivative of:",
+      "options": [
+        "A quotient",
+        "A product of two functions",
+        "A composition",
+        "An integral"
+      ],
+      "answer": "B",
+      "explanation": "Product rule generalised to order n."
+    },
+    {
+      "question": "Smart assignment: u should be the factor with:",
+      "options": [
+        "Higher degree",
+        "Simple higher derivatives",
+        "Larger values",
+        "Fractional powers"
+      ],
+      "answer": "B",
+      "explanation": "Terminating or periodic derivative patterns."
+    },
+    {
+      "question": "Leibniz with v = constant gives:",
+      "options": [
+        "Zero",
+        "The constant × uₙ",
+        "uv",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "All v-derivatives beyond the first vanish."
+    },
+    {
+      "question": "Which statement about Leibniz's Theorem is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

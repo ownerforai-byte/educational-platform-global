@@ -192,5 +192,40 @@
       ],
       "answer": "3/5."
     }
+  ],
+  "mcqs": [
+    {
+      "question": "$\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}$ (radians) is:",
+      "options": [
+        "$0$",
+        "$\\frac12$",
+        "$1$",
+        "$2$"
+      ],
+      "answer": "B",
+      "explanation": "Using $1-\\cos^2x=\\sin^2x$ and $\\lim\\frac{\\sin x}{x}=1$ with $\\cos0=1$ gives $\\frac12$."
+    },
+    {
+      "question": "The standard limit $\\lim_{x\\to0}\\frac{\\sin x}{x}=1$ holds when $x$ is measured in:",
+      "options": [
+        "degrees",
+        "radians",
+        "gradians",
+        "any unit"
+      ],
+      "answer": "B",
+      "explanation": "In degrees the value is $\\frac{\\pi}{180}$, because the radian is defined by this very limit."
+    },
+    {
+      "question": "$\\lim_{x\\to2}\\frac{3x^2+1}{x-2}$ is:",
+      "options": [
+        "$\\frac{13}{0}$",
+        "does not exist as a finite limit",
+        "$0$",
+        "$6.5$"
+      ],
+      "answer": "B",
+      "explanation": "The denominator vanishes at 2 while the numerator does not, giving a vertical asymptote rather than a finite limit."
+    }
   ]
 }

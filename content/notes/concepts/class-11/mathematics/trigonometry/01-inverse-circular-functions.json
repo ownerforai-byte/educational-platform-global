@@ -195,5 +195,40 @@
   "numericals": [
     "Prove tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy)) for xy < 1 — verify with x = 1/2, y = 1/3 → tan⁻¹(1).",
     "sin(2tan⁻¹x) = 2x/(1+x²) — derive via the right-triangle substitution."
+  ],
+  "mcqs": [
+    {
+      "question": "The principal range of sin⁻¹ is:",
+      "options": [
+        "[0, π]",
+        "[−π/2, π/2]",
+        "(−π/2, π/2)",
+        "ℝ"
+      ],
+      "answer": "B",
+      "explanation": "Includes both endpoints for the sine branch."
+    },
+    {
+      "question": "cos⁻¹x + sin⁻¹x equals:",
+      "options": [
+        "0",
+        "π/2",
+        "π",
+        "x"
+      ],
+      "answer": "B",
+      "explanation": "Complementary inverse relation, x ∈ [−1,1]."
+    },
+    {
+      "question": "tan⁻¹x + tan⁻¹(1/x) (x > 0) equals:",
+      "options": [
+        "π/2",
+        "π",
+        "0",
+        "tan⁻¹2x"
+      ],
+      "answer": "A",
+      "explanation": "Product xy = 1 → the pair is complementary."
+    }
   ]
 }

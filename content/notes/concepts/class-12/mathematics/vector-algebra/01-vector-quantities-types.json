@@ -177,5 +177,50 @@
   "numericals": [
     "Position vectors and distances: |OP| for P(2,−3,1) → √14.",
     "Check collinearity: A, B, C collinear ⇔ AB ∥ BC (proportional components)."
+  ],
+  "mcqs": [
+    {
+      "question": "A unit vector has magnitude:",
+      "options": [
+        "0",
+        "1",
+        "|a|",
+        "n"
+      ],
+      "answer": "B",
+      "explanation": "Direction indicator."
+    },
+    {
+      "question": "The position vector of the midpoint of a and b is:",
+      "options": [
+        "a − b",
+        "(a+b)/2",
+        "a×b",
+        "|a|+|b|"
+      ],
+      "answer": "B",
+      "explanation": "Average of endpoints."
+    },
+    {
+      "question": "Collinear vectors are:",
+      "options": [
+        "Coplanar only",
+        "Parallel to the same line",
+        "Perpendicular",
+        "Unit"
+      ],
+      "answer": "B",
+      "explanation": "Same-line parallelism."
+    },
+    {
+      "question": "Which statement about Vector Quantities and Types is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C"
+    }
   ]
 }

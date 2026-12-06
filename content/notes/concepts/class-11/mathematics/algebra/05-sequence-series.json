@@ -201,5 +201,40 @@
   "numericals": [
     "AM–GM check: AM of 4 and 16 = 10; GM = 8; AM > GM always (equal when a = b).",
     "Which term of the AP 5, 8, 11, … is 62? 62 = 5 + (n−1)3 → n = 20."
+  ],
+  "mcqs": [
+    {
+      "question": "The sum of the first n odd numbers is:",
+      "options": [
+        "n(n+1)",
+        "n²",
+        "2n − 1",
+        "n³"
+      ],
+      "answer": "B",
+      "explanation": "1 + 3 + 5 + … + (2n−1) = n²."
+    },
+    {
+      "question": "A GP converges only when:",
+      "options": [
+        "r > 1",
+        "|r| < 1",
+        "r = 1",
+        "a is small"
+      ],
+      "answer": "B",
+      "explanation": "S∞ = a/(1−r) needs |r| < 1."
+    },
+    {
+      "question": "The harmonic mean of 2 and 6 is:",
+      "options": [
+        "4",
+        "3",
+        "6",
+        "2"
+      ],
+      "answer": "B",
+      "explanation": "HM = 2ab/(a+b) = 24/8 = 3."
+    }
   ]
 }
