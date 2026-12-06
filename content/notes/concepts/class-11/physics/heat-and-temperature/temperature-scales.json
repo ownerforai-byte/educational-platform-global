@@ -163,5 +163,89 @@
     "Calculate the temperature of a gas using a constant-volume gas thermometer.",
     "Calculate the temperature using a platinum resistance thermometer."
   ],
-  "visualType": "temperature-scales"
+  "visualType": "temperature-scales",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Convert between Celsius, Fahrenheit and Kelvin scales.",
+      "steps": [
+        "C → F: F = (9/5)C + 32",
+        "C → K: K = C + 273.15",
+        "Absolute zero = −273.15 °C = 0 K"
+      ],
+      "answer": "Fixed conversion formulae link the three scales."
+    },
+    {
+      "id": "2",
+      "question": "Explain thermometer construction and the triple point.",
+      "steps": [
+        "Mercury thermometer — bulb, uniform bore, scale calibration at ice/steam points",
+        "Triple point of water — 273.16 K, where solid–liquid–vapour coexist",
+        "Absolute scale anchor"
+      ],
+      "answer": "Thermometers are calibrated at fixed points; the triple point anchors the Kelvin scale."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Absolute zero in Celsius is:",
+      "options": [
+        "0 °C",
+        "−273 °C",
+        "−100 °C",
+        "273 °C"
+      ],
+      "answer": "B",
+      "explanation": "0 K reference."
+    },
+    {
+      "question": "The triple point of water is:",
+      "options": [
+        "0 K",
+        "273.16 K",
+        "373 K",
+        "100 K"
+      ],
+      "answer": "B",
+      "explanation": "Fixed-point definition."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Absolute zero in Celsius is:",
+      "options": [
+        "0 °C",
+        "−273 °C",
+        "−100 °C",
+        "273 °C"
+      ],
+      "answer": "B",
+      "explanation": "0 K reference."
+    },
+    {
+      "question": "The triple point of water is:",
+      "options": [
+        "0 K",
+        "273.16 K",
+        "373 K",
+        "100 K"
+      ],
+      "answer": "B",
+      "explanation": "Fixed-point definition."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: conversions + fixed points."
+  ],
+  "specialNotes": [
+    "Kelvin has no degree symbol — write '300 K', not '300 °K'."
+  ],
+  "importantNotes": [
+    "Conversion: F = (9/5)C + 32; K = C + 273.15.",
+    "Triple point: 273.16 K anchors the scale."
+  ],
+  "numericals": [
+    "Problem: Convert 37 °C to Fahrenheit and Kelvin.",
+    "Problem: At what temperature do the Celsius and Fahrenheit readings coincide?"
+  ]
 }

@@ -37,11 +37,7 @@
     "**Numerical (3m): A monatomic ideal gas has Cv = 12.47 J/mol·K. Find Cp and γ.** — Cp = Cv + R = 20.78 J/mol·K; γ = 20.78/12.47 = 1.67."
   ],
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Heat capacities of gases and solids applies",
-    "Note 2: Heat capacities of gases and solids connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Heat capacities of gases and solids",
-    "Note 4: Remember the units and dimensions involved in Heat capacities of gases and solids",
-    "Note 5: Heat capacities of gases and solids frequently appears in examination questions"
+    "γ appears in adiabatic processes (PV^γ = constant) — connect it."
   ],
   "importantNotes": [
     "Verified PYQs: equipartition + monatomic DOF (2021, 2024 — 2m each)."
@@ -56,42 +52,30 @@
     "**Count degrees of freedom → read off Cv, Cp, γ** — the equipartition machine."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Heat capacities of gases and solids",
-    "Task 2: Derive the main formula for Heat capacities of gases and solids",
-    "Task 3: Create a concept map for Heat capacities of gases and solids",
-    "Task 4: Practice previous year exam questions on Heat capacities of gases and solids",
-    "Task 5: Explain Heat capacities of gases and solids to a peer or study group"
+    "Derive Mayer's relation and compute γ for two gases."
   ],
   "mcs": [
     {
-      "question": "The primary application of Heat capacities of gases and solids is in:",
+      "question": "For a monatomic ideal gas, γ =",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "1.4",
+        "1.67",
+        "1.3",
+        "1.0"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Cp/Cv = 5/3."
     },
     {
-      "question": "For Heat capacities of gases and solids, which condition is necessary?",
+      "question": "Cp > Cv because at constant pressure the gas:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Cooler",
+        "Does expansion work",
+        "Has more mass",
+        "Is compressed"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Heat capacities of gases and solids?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Extra energy for work."
     },
     {
       "question": "Which statement about Heat capacities of gases and solids is FALSE?",
@@ -250,5 +234,22 @@
       "answer": "C",
       "explanation": "Cp > Cv always."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish Cp and Cv for gases and explain γ.",
+      "steps": [
+        "Cv — constant volume heat capacity; Cv = (3/2)R per mole (monatomic)",
+        "Cp — constant pressure; Cp = Cv + R (Mayer's relation)",
+        "γ = Cp/Cv = 5/3 monatomic, 7/5 diatomic",
+        "Why Cp > Cv — expansion work"
+      ],
+      "answer": "Constant-pressure heating must also do expansion work, so Cp exceeds Cv by R."
+    }
+  ],
+  "numericals": [
+    "Problem: Compute Cv and Cp for one mole of a monatomic ideal gas.",
+    "Problem: Heat 2 moles of a diatomic gas through 20 K at constant pressure — find Q."
   ]
 }

@@ -56,7 +56,7 @@ object AppNotificationHelper {
             context = context,
             notificationId = 4101,
             kind = "login_success",
-            title = "Welcome aboard",
+            title = "Welcome to Verner",
             body = "Signed in$nameSuffix. Your study space is ready.",
         )
     }
@@ -99,7 +99,7 @@ object AppNotificationHelper {
             context = context,
             notificationId = 4102,
             kind = "welcome",
-            title = "Welcome aboard!",
+            title = "Welcome to Verner!",
             body = "Hi$nameSuffix, your account is ready. Explore NEB notes, PYQs, labs, and Veer AI.",
         )
     }

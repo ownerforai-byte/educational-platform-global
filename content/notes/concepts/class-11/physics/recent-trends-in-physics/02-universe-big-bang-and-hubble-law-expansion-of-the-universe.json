@@ -166,5 +166,52 @@
       "explanation": "Dark energy (~68% of energy density) drives acceleration per supernova observations."
     }
   ],
-  "source": "skeleton-v2"
+  "source": "skeleton-v2",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the Big Bang, Hubble's law and dark matter.",
+      "steps": [
+        "Big Bang — universe expansion from a hot dense state; CMB as evidence",
+        "Hubble's law v = H₀d — recession speed ∝ distance",
+        "Redshift as expansion evidence",
+        "Dark matter — unseen mass inferred from rotation curves; dark energy — accelerated expansion"
+      ],
+      "answer": "Expansion observations (redshift, CMB) support the Big Bang; dark matter and energy remain open puzzles."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Hubble's law relates recession velocity to:",
+      "options": [
+        "Mass",
+        "Distance",
+        "Temperature",
+        "Age"
+      ],
+      "answer": "B",
+      "explanation": "v = H₀d."
+    },
+    {
+      "question": "The cosmic microwave background is evidence for:",
+      "options": [
+        "Steady state",
+        "Big Bang",
+        "Black holes",
+        "Tides"
+      ],
+      "answer": "B",
+      "explanation": "Primordial radiation."
+    }
+  ],
+  "specialNotes": [
+    "Black holes — escape velocity exceeding light speed; gravitational waves detected 2015 — current-trends favourites."
+  ],
+  "numericals": [
+    "Problem: A galaxy at 10 Mpc recedes at 700 km/s. Estimate H₀.",
+    "Problem: Explain how redshift supports expansion."
+  ],
+  "importantTasks": [
+    "Estimate H₀ from one galaxy's data and list three Big Bang evidences."
+  ]
 }

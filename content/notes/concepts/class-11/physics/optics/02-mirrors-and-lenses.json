@@ -159,5 +159,52 @@
       "answer": "B",
       "explanation": "Negative magnification indicates the image is inverted relative to the object."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Apply the mirror formula and sign conventions.",
+      "steps": [
+        "1/f = 1/u + 1/v (mirror); magnification m = −v/u = h'/h",
+        "Sign convention: distances measured from pole; against incident light = negative",
+        "Real images form in front (converging); virtual behind",
+        "Cases for concave mirror object positions"
+      ],
+      "answer": "The mirror formula with consistent signs predicts image position and nature."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "A virtual image can be formed by:",
+      "options": [
+        "Concave mirror only",
+        "Convex mirror and plane mirror",
+        "Neither",
+        "Real objects only"
+      ],
+      "answer": "B",
+      "explanation": "Diverging reflection."
+    },
+    {
+      "question": "Focal length of a mirror equals:",
+      "options": [
+        "R",
+        "R/2",
+        "2R",
+        "R/4"
+      ],
+      "answer": "B",
+      "explanation": "Radius half."
+    }
+  ],
+  "specialNotes": [
+    "Convex mirrors always give virtual, diminished images — the reason for vehicle mirrors (wide field)."
+  ],
+  "numericals": [
+    "Problem: An object stands 20 cm from a concave mirror of focal length 15 cm. Find the image position and magnification.",
+    "Problem: A convex mirror of f = 20 cm views an object at 30 cm — find v and describe the image."
+  ],
+  "importantTasks": [
+    "Solve two mirror problems and validate one by ray diagram."
   ]
 }

@@ -26,7 +26,7 @@
     "Solve at least 5 problems on kirchhoff's laws from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Solve one parallel-cells problem."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
@@ -61,11 +61,7 @@
   ],
   "summary": "Kirchhoff's Laws is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Kirchhoff's Laws applies",
-    "Note 2: Kirchhoff's Laws connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Kirchhoff's Laws",
-    "Note 4: Remember the units and dimensions involved in Kirchhoff's Laws",
-    "Note 5: Kirchhoff's Laws frequently appears in examination questions"
+    "Maximum power transfer occurs when external R equals internal r — quote as an application."
   ],
   "importantStatements": [
     "Kirchhoff's first law, the junction rule, says that the sum of currents entering a junction equals the sum leaving it. Charge does not pile up at a steady junction, so Σ I = 0 if currents in are positive and currents out are negative.",
@@ -73,11 +69,8 @@
     "A resistor drop is −IR when you walk with the current and +IR when you walk against it. A battery rise is +E when you walk from the negative plate to the positive plate inside the cell."
   ],
   "importantNotes": [
-    "Note 1: Kirchhoff's Laws is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Kirchhoff's Laws",
-    "Note 3: Kirchhoff's Laws has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Kirchhoff's Laws",
-    "Note 5: Cross-check your answers using alternative methods for Kirchhoff's Laws"
+    "V = ε ± Ir by mode; cell combination rules.",
+    "Systematic loop equations."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Kirchhoff's Laws formula",
@@ -94,34 +87,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Kirchhoff's Laws is in:",
+      "question": "While charging a cell, terminal voltage is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "ε − Ir",
+        "ε + Ir",
+        "ε",
+        "Zero"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "External source pushes current in."
     },
     {
-      "question": "For Kirchhoff's Laws, which condition is necessary?",
+      "question": "Kirchhoff's loop rule expresses conservation of:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Charge",
+        "Energy",
+        "Momentum",
+        "Mass"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Kirchhoff's Laws?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Potential gains = drops."
     },
     {
       "question": "Which statement about Kirchhoff's Laws is FALSE?",
@@ -142,11 +127,7 @@
     "Concept 5: Connection between Kirchhoff's Laws and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Kirchhoff's Laws",
-    "Task 2: Derive the main formula for Kirchhoff's Laws",
-    "Task 3: Create a concept map for Kirchhoff's Laws",
-    "Task 4: Practice previous year exam questions on Kirchhoff's Laws",
-    "Task 5: Explain Kirchhoff's Laws to a peer or study group"
+    "Solve one two-loop circuit with Kirchhoff's rules."
   ],
   "mcqs": [
     {
@@ -202,5 +183,9 @@
       ],
       "answer": "2.0 A."
     }
+  ],
+  "numericals": [
+    "Problem: Two cells (2 V, 0.5 Ω) and (1.5 V, 0.3 Ω) in parallel drive a 2.7 Ω load — find the load current.",
+    "Problem: Apply loop analysis to a two-loop circuit and solve for the branch currents."
   ]
 }

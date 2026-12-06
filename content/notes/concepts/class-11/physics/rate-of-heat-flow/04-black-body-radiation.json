@@ -288,5 +288,28 @@
       "answer": "B",
       "explanation": "The universe's relic radiation."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain radiation, black body and Stefan–Boltzmann law.",
+      "steps": [
+        "Radiation — EM emission by all bodies above 0 K",
+        "Black body — perfect absorber and emitter; cavity model",
+        "E = σAT⁴ (σ = 5.67×10⁻⁸ W/m²K⁴)",
+        "Prevost's theory of heat exchange; Kirchhoff's good absorber = good emitter"
+      ],
+      "answer": "Radiation follows the T⁴ law; a black body is the ideal reference emitter."
+    }
+  ],
+  "specialNotes": [
+    "Wien's displacement law (λ_m T = constant) explains colour change with temperature — add it for depth."
+  ],
+  "numericals": [
+    "Problem: Find the power radiated by a 0.1 m² black body at 727 °C.",
+    "Problem: Compare radiated power when a body's absolute temperature doubles."
+  ],
+  "importantTasks": [
+    "Compute one σAT⁴ power and one temperature-doubling comparison."
   ]
 }

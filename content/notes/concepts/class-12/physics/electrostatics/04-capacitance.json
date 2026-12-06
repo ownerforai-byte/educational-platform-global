@@ -23,7 +23,7 @@
     "Solve at least 5 problems on capacitance from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type.",
+    "Solve one potential problem.",
     "one worked example for \"Capacitance and capacitors — parallel plate, series and p…\" — check units / edge cases.",
     "recall card: definition → formula → limit → one error to avoid."
   ],
@@ -67,11 +67,7 @@
   ],
   "summary": "Capacitance is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Capacitance applies",
-    "Note 2: Capacitance connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Capacitance",
-    "Note 4: Remember the units and dimensions involved in Capacitance",
-    "Note 5: Capacitance frequently appears in examination questions"
+    "Energy density of an electric field u = ½ε₀E² — a useful advanced link."
   ],
   "importantStatements": [
     "Capacitance is C = Q/V, the charge stored per unit potential difference. The unit is the farad. A 1 F capacitor would store 1 C at 1 V, which is far larger than a classroom capacitor. Microfarads and picofarads are the usual sizes.",
@@ -79,11 +75,8 @@
     "Filling the gap with a dielectric of constant K multiplies the capacitance by K, if the dielectric fills the space. The molecules of the dielectric polarise and reduce the field for a given free charge."
   ],
   "importantNotes": [
-    "Note 1: Capacitance is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Capacitance",
-    "Note 3: Capacitance has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Capacitance",
-    "Note 5: Cross-check your answers using alternative methods for Capacitance"
+    "V = kq/r; C = Q/V = ε₀A/d.",
+    "U = ½CV²; combination rules."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Capacitance formula",
@@ -93,41 +86,33 @@
     "Trick 5: Time-saving approach for Capacitance problems"
   ],
   "examNotes": [
-    "Focus on numerical problems from Capacitance",
+    "Scalar addition of potentials beats vector methods — mention why potential is easier than field.",
     "Practice previous year questions on Capacitance",
     "Learn the derivations for Capacitance thoroughly",
     "Review common mistakes related to Capacitance"
   ],
   "mcs": [
     {
-      "question": "The primary application of Capacitance is in:",
+      "question": "The farad equals:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "C/V",
+        "V/C",
+        "J/C",
+        "C·V"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "Charge per volt."
     },
     {
-      "question": "For Capacitance, which condition is necessary?",
+      "question": "Capacitors in series have the same:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Voltage",
+        "Charge",
+        "Energy",
+        "Field"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Capacitance?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Series charges equal."
     },
     {
       "question": "Which statement about Capacitance is FALSE?",
@@ -148,11 +133,7 @@
     "Concept 5: Connection between Capacitance and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Capacitance",
-    "Task 2: Derive the main formula for Capacitance",
-    "Task 3: Create a concept map for Capacitance",
-    "Task 4: Practice previous year exam questions on Capacitance",
-    "Task 5: Explain Capacitance to a peer or study group"
+    "Reduce one capacitor network both ways and compare."
   ],
   "numericals": [
     "A vacuum parallel-plate capacitor has area 0.020 m^2 and separation 1.0 mm. Take ε0 = 8.85 × 10^−12. Find C."

@@ -260,5 +260,39 @@
       "answer": "B",
       "explanation": "Common ΔT makes the subtraction valid."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish absolute and apparent expansion of liquids.",
+      "steps": [
+        "Liquid expands relative to its container — apparent expansion observed",
+        "Absolute = apparent + container's expansion",
+        "γ_apparent < γ_absolute",
+        "Dulong–Petit method for liquid expansivity"
+      ],
+      "answer": "Observed (apparent) expansion underestimates the liquid's true (absolute) expansion because the vessel also expands."
+    },
+    {
+      "id": "2",
+      "question": "Describe the Dulong–Petit method.",
+      "steps": [
+        "Liquid in a U-tube/siphon heated through ΔT",
+        "Column heights give apparent expansion",
+        "Container expansion corrected using solid's γ",
+        "Compute γ_liquid absolute"
+      ],
+      "answer": "The Dulong–Petit apparatus separates liquid expansion from container expansion."
+    }
+  ],
+  "specialNotes": [
+    "Aquatic life survives winter because 4 °C water sinks, insulating the lake bottom — the payoff of the anomaly."
+  ],
+  "numericals": [
+    "Problem: A liquid's apparent γ = 8×10⁻⁴ K⁻¹ in a glass vessel with γ_glass = 2.7×10⁻⁵ K⁻¹. Find the absolute γ.",
+    "Problem: Anomalous expansion of water — explain why lakes freeze from the top at 4 °C."
+  ],
+  "importantTasks": [
+    "Convert one apparent expansivity to absolute and explain the water anomaly."
   ]
 }

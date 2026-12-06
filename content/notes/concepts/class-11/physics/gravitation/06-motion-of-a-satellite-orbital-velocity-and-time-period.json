@@ -522,5 +522,46 @@
       ],
       "answer": "B"
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Derive orbital velocity, time period, escape velocity and geostationary conditions.",
+      "steps": [
+        "Orbital: mv²/r = GMm/r² → v = √(GM/r)",
+        "T² ∝ r³ (Kepler's third)",
+        "Escape: ½mv² = GMm/R → v_e = √(2GM/R) = √(2gR)",
+        "Geostationary: T = 24 h, equatorial plane, west→east, fixed height ≈ 36,000 km"
+      ],
+      "answer": "Satellite mechanics follows from gravity as the centripetal force; escape needs the binding energy."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Escape velocity from Earth is about:",
+      "options": [
+        "7.9 km/s",
+        "11.2 km/s",
+        "3 km/s",
+        "20 km/s"
+      ],
+      "answer": "B",
+      "explanation": "√(2gR)."
+    },
+    {
+      "question": "A geostationary satellite's period is:",
+      "options": [
+        "12 h",
+        "24 h",
+        "1 year",
+        "90 min"
+      ],
+      "answer": "B",
+      "explanation": "Earth-matching rotation."
+    }
+  ],
+  "numericals": [
+    "Problem: Find the orbital velocity and period of a satellite at r = 2R (R = 6400 km, g = 9.8).",
+    "Problem: Compute Earth's escape velocity (g = 9.8, R = 6400 km)."
   ]
 }

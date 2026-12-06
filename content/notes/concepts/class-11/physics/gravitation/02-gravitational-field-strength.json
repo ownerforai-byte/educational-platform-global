@@ -560,5 +560,21 @@
         ]
       }
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Newton's law of gravitation and define gravitational field strength.",
+      "steps": [
+        "F = Gm₁m₂/r²; G = 6.67×10⁻¹¹ N m²/kg²",
+        "Field strength g = F/m = GM/r² (N/kg = m/s²)",
+        "Superposition for multiple masses"
+      ],
+      "answer": "Gravitation is an inverse-square attraction; field strength is force per unit mass."
+    }
+  ],
+  "numericals": [
+    "Problem: Compute the force between two 100 kg spheres 1 m apart.",
+    "Problem: Find g at the height of one Earth radius above the surface."
+  ]
 }

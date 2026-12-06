@@ -26,7 +26,7 @@
     "Solve at least 5 problems on cubical and superficial expansion from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Solve one linear-expansion problem."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
@@ -59,11 +59,7 @@
   ],
   "summary": "Cubical and Superficial Expansion is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Cubical and Superficial Expansion applies",
-    "Note 2: Cubical and Superficial Expansion connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Cubical and Superficial Expansion",
-    "Note 4: Remember the units and dimensions involved in Cubical and Superficial Expansion",
-    "Note 5: Cubical and Superficial Expansion frequently appears in examination questions"
+    "Gaps left in railway tracks and bridges accommodate expansion — the standard application."
   ],
   "importantStatements": [
     "Linear expansion α is the fractional change in length per kelvin. An area, with two lengths, expands with β = 2α. A volume, with three lengths, expands with γ = 3α, if the solid is the same in every direction. A hole in a metal plate expands as if it were filled with the same metal.",
@@ -71,11 +67,8 @@
     "A metal has α = 1.2 × 10^−5 per kelvin. Find β and γ. β = 2α = 2.4 × 10^−5 per kelvin. γ = 3α = 3.6 × 10^−5 per kelvin."
   ],
   "importantNotes": [
-    "Note 1: Cubical and Superficial Expansion is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Cubical and Superficial Expansion",
-    "Note 3: Cubical and Superficial Expansion has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Cubical and Superficial Expansion",
-    "Note 5: Cross-check your answers using alternative methods for Cubical and Superficial Expansion"
+    "Δl = αl₀ΔT; β = 2α, γ = 3α.",
+    "Applications: bimetallic strips, expansion gaps."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Cubical and Superficial Expansion formula",
@@ -85,41 +78,33 @@
     "Trick 5: Time-saving approach for Cubical and Superficial Expansion problems"
   ],
   "examNotes": [
-    "Focus on numerical problems from Cubical and Superficial Expansion",
+    "State the small-expansion approximation when using β = 2α, γ = 3α.",
     "Practice previous year questions on Cubical and Superficial Expansion",
     "Learn the derivations for Cubical and Superficial Expansion thoroughly",
     "Review common mistakes related to Cubical and Superficial Expansion"
   ],
   "mcs": [
     {
-      "question": "The primary application of Cubical and Superficial Expansion is in:",
+      "question": "If α = 2×10⁻⁵ K⁻¹, then γ =",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "2×10⁻⁵",
+        "4×10⁻⁵",
+        "6×10⁻⁵",
+        "1×10⁻⁵"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "γ = 3α."
     },
     {
-      "question": "For Cubical and Superficial Expansion, which condition is necessary?",
+      "question": "A bimetallic strip bends because metals have different:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Colours",
+        "Expansivities",
+        "Densities",
+        "Masses"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Cubical and Superficial Expansion?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Differential expansion."
     },
     {
       "question": "Which statement about Cubical and Superficial Expansion is FALSE?",
@@ -140,11 +125,7 @@
     "Concept 5: Connection between Cubical and Superficial Expansion and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Cubical and Superficial Expansion",
-    "Task 2: Derive the main formula for Cubical and Superficial Expansion",
-    "Task 3: Create a concept map for Cubical and Superficial Expansion",
-    "Task 4: Practice previous year exam questions on Cubical and Superficial Expansion",
-    "Task 5: Explain Cubical and Superficial Expansion to a peer or study group"
+    "Compute one linear, one superficial and one cubical expansion."
   ],
   "mcqs": [
     {
@@ -200,5 +181,9 @@
       ],
       "answer": "β = 2.4 × 10^−5 /K and γ = 3.6 × 10^−5 /K."
     }
+  ],
+  "numericals": [
+    "Problem: A 50 m steel bridge expands 3 cm in summer. Find α (ΔT = 30 K).",
+    "Problem: A solid's α = 1.2×10⁻⁵ K⁻¹. Find β and γ."
   ]
 }

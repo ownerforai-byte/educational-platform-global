@@ -146,5 +146,35 @@
     "At resonance inductive and capacitive reactances cancel.",
     "Impedance is minimum (= R) and current maximum at resonance.",
     "Energy alternates between the capacitor's field and the inductor's field."
+  ],
+  "confusion": [
+    "❌ Transformers amplify power. ✅ They conserve power (ideally) — voltage rises only as current falls."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain LC oscillations and the transformer.",
+      "steps": [
+        "LC circuit: energy oscillates between capacitor (E-field) and inductor (B-field); f = 1/2π√(LC)",
+        "Transformer: ε_s/ε_p = N_s/N_p; step-up/step-down",
+        "Efficiency losses — copper, eddy, hysteresis, flux leakage",
+        "Transmission advantage — high voltage reduces I²R loss"
+      ],
+      "answer": "LC circuits oscillate at their natural frequency; transformers shift voltage levels with near-unity efficiency."
+    }
+  ],
+  "specialNotes": [
+    "Power conservation (ideal): I_s/I_p = N_p/N_s — voltage up means current down."
+  ],
+  "importantNotes": [
+    "LC oscillation f = 1/2π√(LC).",
+    "Transformer ratio and transmission economics."
+  ],
+  "numericals": [
+    "Problem: A transformer steps 220 V down to 22 V with 1000 primary turns. Find secondary turns.",
+    "Problem: Find the oscillation frequency of a 10 mH inductor with a 1 μF capacitor."
+  ],
+  "importantTasks": [
+    "Compute one LC frequency and one transformer ratio."
   ]
 }

@@ -73,11 +73,7 @@
   ],
   "summary": "LC oscillations involve the continuous exchange of energy between a capacitor's electric field and an inductor's magnetic field. This process is analogous to mechanical harmonic motion and produces oscillations at a natural frequency determined by L and C.",
   "specialNotes": [
-    "Note 1: Always check if the circuit is considered 'ideal' (no resistance).",
-    "Note 2: Remember the relationship between q, I, and energy at different stages.",
-    "Note 3: The total energy is constant in the ideal case.",
-    "Note 4: Frequency (f) is in Hz, angular frequency (ω) is in rad/s.",
-    "Note 5: Understand why real circuits have damped oscillations."
+    "Power conservation (ideal): I_s/I_p = N_p/N_s — voltage up means current down."
   ],
   "importantStatements": [
     "If a charged capacitor is connected to a pure inductor, the capacitor discharges through the coil, the current builds a magnetic field, and that field then pushes charge back onto the capacitor with the opposite sign.",
@@ -85,11 +81,8 @@
     "The angular frequency of this exchange is ω = 1/√(LC). The frequency in hertz is f = 1/(2π√(LC)). It does not depend on the starting charge."
   ],
   "importantNotes": [
-    "Note 1: Practice numerical calculations for frequency.",
-    "Note 2: Review the energy conservation graph carefully.",
-    "Note 3: Understand the impact of resistance (damping).",
-    "Note 4: The differential equation is crucial for formal derivation.",
-    "Note 5: Be comfortable with the conversion between C and I."
+    "LC oscillation f = 1/2π√(LC).",
+    "Transformer ratio and transmission economics."
   ],
   "examShortTricks": [
     "Trick 1: Frequency f = 1/(2π√LC).",
@@ -165,11 +158,7 @@
     "Concept 5: Differential Equation"
   ],
   "importantTasks": [
-    "Task 1: Calculate frequency for various L, C pairs.",
-    "Task 2: Sketch energy vs time plots.",
-    "Task 3: Derive natural frequency formula.",
-    "Task 4: Discuss damping mechanisms.",
-    "Task 5: Solve LC-oscillation exam problems."
+    "Compute one LC frequency and one transformer ratio."
   ],
   "numericals": [
     "Set up the defining equation for \"LC oscillations and resonance\", substitute simple values, and compute the result with units.",

@@ -16,7 +16,7 @@
     "**Logic gates — truth classified**\n\n| Gate | Output 1 when | Note |\n|---|---|---|\n| AND | All inputs 1 | Series |\n| OR | Any input 1 | Parallel |\n| NOT | Input 0 | Inverter |\n| NAND/NOR | Universal | Build all |"
   ],
   "examNotes": [
-    "Focus on numerical problems from Logic Gates",
+    "Truth tables must be complete (all 2ⁿ rows) — partial tables lose marks.",
     "Practice previous year questions on Logic Gates",
     "Learn the derivations for Logic Gates thoroughly",
     "Review common mistakes related to Logic Gates"
@@ -41,40 +41,32 @@
     "Solve at least 5 problems on logic gates from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type.",
+    "Write four truth tables.",
     "one worked example for \"Logic gates — AND, OR, NOT, NAND, NOR\" — check units / edge cases.",
     "recall card: definition → formula → limit → one error to avoid."
   ],
   "mcs": [
     {
-      "question": "The primary application of Logic Gates is in:",
+      "question": "The output of an AND gate is 1 only when:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Any input is 1",
+        "All inputs are 1",
+        "All inputs are 0",
+        "Inputs differ"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Logical product."
     },
     {
-      "question": "For Logic Gates, which condition is necessary?",
+      "question": "NAND output is 0 only when:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Any input 0",
+        "All inputs 1",
+        "All inputs 0",
+        "Never"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Logic Gates?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Inverted AND."
     },
     {
       "question": "Which statement about Logic Gates is FALSE?",
@@ -134,5 +126,35 @@
     "Output expressions: AND = A·B, OR = A + B, NAND = (A·B)', NOR = (A + B)'.",
     "De Morgan's theorems convert between NAND/NOR forms.",
     "XOR gives 1 for unequal inputs."
+  ],
+  "confusion": [
+    "❌ XOR and OR are the same. ✅ XOR excludes the both-1 case — its output is 0 when inputs match."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe logic gates and build truth tables.",
+      "steps": [
+        "Basic gates — AND, OR, NOT",
+        "Derived — NAND, NOR (universal), XOR",
+        "Truth tables for two inputs",
+        "Boolean symbols and combinations"
+      ],
+      "answer": "Gates implement Boolean logic; NAND and NOR alone can build any circuit."
+    }
+  ],
+  "specialNotes": [
+    "Series switches = AND; parallel = OR — the circuit analogies make gates intuitive."
+  ],
+  "importantNotes": [
+    "Basic and derived gates with truth tables.",
+    "NAND/NOR universality."
+  ],
+  "numericals": [
+    "Problem: Write the truth table for a NAND gate and show how to build NOT from NAND.",
+    "Problem: Two switches in series control a lamp — which gate models it?"
+  ],
+  "importantTasks": [
+    "Write four truth tables and build NOT from NAND."
   ]
 }

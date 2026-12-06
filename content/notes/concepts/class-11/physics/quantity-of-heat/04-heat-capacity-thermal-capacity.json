@@ -82,7 +82,78 @@
   ],
   "formulas": [],
   "summary": "Heat Capacity (Thermal Capacity, C′) covers essential principles and applications.",
-  "specialNotes": [],
-  "examNotes": [],
-  "importantTasks": []
+  "specialNotes": [
+    "Coastal climates are milder because of water's high c — a favourite application."
+  ],
+  "examNotes": [
+    "Quote water's c = 4200 J/kgK in every solution — it is expected."
+  ],
+  "importantTasks": [
+    "Determine one unknown specific heat by the method of mixtures."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define heat capacity, specific heat capacity and their relation.",
+      "steps": [
+        "Heat capacity C = Q/ΔT (J/K) — whole object",
+        "Specific heat c = C/m (J/kg·K) — per unit mass",
+        "Q = mcΔT",
+        "Water's high c — climate and cooling relevance"
+      ],
+      "answer": "Specific heat is the per-mass heat capacity; water's large value moderates climate and cooling."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The substance with the highest specific heat is:",
+      "options": [
+        "Iron",
+        "Water",
+        "Copper",
+        "Mercury"
+      ],
+      "answer": "B",
+      "explanation": "Climate moderator."
+    },
+    {
+      "question": "Heat capacity depends on:",
+      "options": [
+        "Material only",
+        "Mass and material",
+        "Temperature only",
+        "Shape"
+      ],
+      "answer": "B",
+      "explanation": "C = mc."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The substance with the highest specific heat is:",
+      "options": [
+        "Iron",
+        "Water",
+        "Copper",
+        "Mercury"
+      ],
+      "answer": "B",
+      "explanation": "Climate moderator."
+    },
+    {
+      "question": "Heat capacity depends on:",
+      "options": [
+        "Material only",
+        "Mass and material",
+        "Temperature only",
+        "Shape"
+      ],
+      "answer": "B",
+      "explanation": "C = mc."
+    }
+  ],
+  "numericals": [
+    "Problem: How much heat raises 2 kg of water from 20 °C to 80 °C? (c = 4200 J/kgK)",
+    "Problem: A 0.5 kg metal at 100 °C dropped into 0.4 kg water at 20 °C raises it to 25 °C — find the metal's c (neglect calorimeter)."
+  ]
 }

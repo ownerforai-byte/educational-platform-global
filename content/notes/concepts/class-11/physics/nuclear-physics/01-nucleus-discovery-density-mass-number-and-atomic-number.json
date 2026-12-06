@@ -102,18 +102,11 @@
     "Q5. What are the applications of Nucleus: discovery of nucleus; nuclear density; mass number; atomic number?"
   ],
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Nucleus: discovery of nucleus; nuclear density; mass number; atomic number applies",
-    "Note 2: Nucleus: discovery of nucleus; nuclear density; mass number; atomic number connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Nucleus: discovery of nucleus; nuclear density; mass number; atomic number",
-    "Note 4: Remember the units and dimensions involved in Nucleus: discovery of nucleus; nuclear density; mass number; atomic number",
-    "Note 5: Nucleus: discovery of nucleus; nuclear density; mass number; atomic number frequently appears in examination questions"
+    "Nuclear density being constant explains R ∝ A^(1/3) — connect the two facts."
   ],
   "importantNotes": [
-    "Note 1: Nucleus: discovery of nucleus; nuclear density; mass number; atomic number is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Nucleus: discovery of nucleus; nuclear density; mass number; atomic number",
-    "Note 3: Nucleus: discovery of nucleus; nuclear density; mass number; atomic number has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Nucleus: discovery of nucleus; nuclear density; mass number; atomic number",
-    "Note 5: Cross-check your answers using alternative methods for Nucleus: discovery of nucleus; nuclear density; mass number; atomic number"
+    "R = R₀A^(1/3); constant nuclear density.",
+    "BE = Δmc²; stability curve peak at Fe."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Nucleus: discovery of nucleus; nuclear density; mass number; atomic number formula",
@@ -123,7 +116,7 @@
     "Trick 5: Time-saving approach for Nucleus: discovery of nucleus; nuclear density; mass number; atomic number problems"
   ],
   "examNotes": [
-    "Focus on numerical problems from Nucleus: discovery of nucleus; nuclear density; mass number; atomic number",
+    "The BE/nucleon curve explains fission (heavy → mid) and fusion (light → mid) — draw it.",
     "Practice previous year questions on Nucleus: discovery of nucleus; nuclear density; mass number; atomic number",
     "Learn the derivations for Nucleus: discovery of nucleus; nuclear density; mass number; atomic number thoroughly",
     "Review common mistakes related to Nucleus: discovery of nucleus; nuclear density; mass number; atomic number"
@@ -136,42 +129,30 @@
     "Concept 5: Connection between Nucleus: discovery of nucleus; nuclear density; mass number; atomic number and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Nucleus: discovery of nucleus; nuclear density; mass number; atomic number",
-    "Task 2: Derive the main formula for Nucleus: discovery of nucleus; nuclear density; mass number; atomic number",
-    "Task 3: Create a concept map for Nucleus: discovery of nucleus; nuclear density; mass number; atomic number",
-    "Task 4: Practice previous year exam questions on Nucleus: discovery of nucleus; nuclear density; mass number; atomic number",
-    "Task 5: Explain Nucleus: discovery of nucleus; nuclear density; mass number; atomic number to a peer or study group"
+    "Compute one nuclear radius and one binding energy."
   ],
   "mcs": [
     {
-      "question": "The primary application of Nucleus: discovery of nucleus; nuclear density; mass number; atomic number is in:",
+      "question": "Nuclear radius scales as:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "A",
+        "A^(1/3)",
+        "A²",
+        "A^(1/2)"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Constant density."
     },
     {
-      "question": "For Nucleus: discovery of nucleus; nuclear density; mass number; atomic number, which condition is necessary?",
+      "question": "1 u of mass equals about:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "931.5 MeV",
+        "1.6×10⁻¹⁹ J",
+        "9×10⁹ J",
+        "3×10⁸ J"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Nucleus: discovery of nucleus; nuclear density; mass number; atomic number?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "Mass-energy conversion."
     },
     {
       "question": "Which statement about Nucleus: discovery of nucleus; nuclear density; mass number; atomic number is FALSE?",
@@ -184,5 +165,57 @@
       "answer": "C"
     }
   ],
-  "summary": "Nucleus: discovery of nucleus; nuclear density; mass number; atomic number is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  "summary": "Nucleus: discovery of nucleus; nuclear density; mass number; atomic number is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the nucleus, nuclear density and isotopes.",
+      "steps": [
+        "Rutherford's scattering → tiny dense nucleus; R = R₀A^(1/3)",
+        "Nuclear density ≈ 2.3×10¹⁷ kg/m³ — same for all nuclei",
+        "Isotopes — same Z, different A; isobars — same A",
+        "Mass number and atomic number notation"
+      ],
+      "answer": "The nucleus packs nearly all mass into a tiny radius; isotopes share chemistry but differ in nuclear properties."
+    },
+    {
+      "id": "2",
+      "question": "Explain Einstein's mass–energy relation, mass defect and binding energy.",
+      "steps": [
+        "E = mc² — mass-energy equivalence",
+        "Mass defect Δm = Zm_p + Nm_n − M_nucleus",
+        "BE = Δm·c²; BE/nucleon — stability curve peaks near Fe-56",
+        "Creation/annihilation — pair production and gamma annihilation"
+      ],
+      "answer": "Missing mass appears as binding energy; binding energy per nucleon measures nuclear stability."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Nuclear radius scales as:",
+      "options": [
+        "A",
+        "A^(1/3)",
+        "A²",
+        "A^(1/2)"
+      ],
+      "answer": "B",
+      "explanation": "Constant density."
+    },
+    {
+      "question": "1 u of mass equals about:",
+      "options": [
+        "931.5 MeV",
+        "1.6×10⁻¹⁹ J",
+        "9×10⁹ J",
+        "3×10⁸ J"
+      ],
+      "answer": "A",
+      "explanation": "Mass-energy conversion."
+    }
+  ],
+  "numericals": [
+    "Problem: Find the radius of an A = 125 nucleus (R₀ = 1.2 fm).",
+    "Problem: A mass defect of 0.2 u — find the binding energy in MeV (1 u = 931.5 MeV)."
+  ]
 }

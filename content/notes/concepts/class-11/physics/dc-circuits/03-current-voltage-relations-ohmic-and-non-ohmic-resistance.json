@@ -258,5 +258,28 @@
       "answer": "A",
       "explanation": "Zero V ⇒ zero I."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain drift velocity and its relation to current; state Ohm's law.",
+      "steps": [
+        "Drift velocity — slow net electron motion under field (mm/s)",
+        "I = neAv_d — microscopic origin of current",
+        "Ohm's law V = IR; limitations — non-ohmic devices, temperature",
+        "Resistivity ρ = RA/l; conductivity σ = 1/ρ"
+      ],
+      "answer": "Current is the organised drift of charge carriers; Ohm's law holds when resistance stays constant."
+    }
+  ],
+  "specialNotes": [
+    "Resistivity is material-specific; resistance depends on geometry — distinguish in definitions."
+  ],
+  "numericals": [
+    "Problem: A copper wire (n = 8.5×10²⁸ /m³, A = 1 mm²) carries 5 A. Find the drift velocity.",
+    "Problem: A wire of resistance 4 Ω is stretched to double its length. Find the new resistance."
+  ],
+  "importantTasks": [
+    "Compute one drift velocity and one stretched-wire resistance."
   ]
 }

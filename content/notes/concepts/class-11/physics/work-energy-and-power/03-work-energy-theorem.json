@@ -381,7 +381,7 @@
     "Solve at least 5 problems on work-energy theorem from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Solve one constant and one variable-force work problem."
   ],
   "universalFacts": [
     "Work is the dot product of force and displacement — a scalar quantity measured in joules.",
@@ -437,11 +437,7 @@
     "Zero work occurs when: (1) force ⊥ displacement, (2) no displacement, (3) no force.",
     "The work-energy theorem works for ALL forces — it is more general than energy conservation.",
     "NEB frequently asks: 'Find the work done by...' — identify the force, the displacement, and the angle between them.",
-    "Note 1: Pay attention to the conditions under which Work-Energy Theorem applies",
-    "Note 2: Work-Energy Theorem connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Work-Energy Theorem",
-    "Note 4: Remember the units and dimensions involved in Work-Energy Theorem",
-    "Note 5: Work-Energy Theorem frequently appears in examination questions"
+    "Sign of work: positive when force aids motion, negative when opposing — state it."
   ],
   "importantStatements": [
     "Work is the dot product of force and displacement: W = F·d·cos θ — a scalar quantity measured in joules.",
@@ -456,10 +452,8 @@
     "The work-energy theorem (W_net = ΔK) works for ALL forces — it is more general than energy conservation.",
     "Gravity is conservative — work depends only on vertical displacement, not on the path.",
     "NEB work problems: always identify the force, the displacement, and the angle between them.",
-    "Note 2: Remember the distinction between different types in Work-Energy Theorem",
-    "Note 3: Work-Energy Theorem has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Work-Energy Theorem",
-    "Note 5: Cross-check your answers using alternative methods for Work-Energy Theorem"
+    "W = Fd cosθ; P = Fv.",
+    "Variable force → area under F–x graph."
   ],
   "examShortTricks": [
     "Perpendicular shortcut: if force ⊥ displacement, W = 0 — no calculation needed.",
@@ -479,7 +473,7 @@
     "Spring work problems: W = ½kx² — know the formula and when to use it.",
     "Zero-work identification: force perpendicular to displacement, no displacement, no force.",
     "NEB asks both numerical problems and conceptual questions about work and energy.",
-    "Focus on numerical problems from Work-Energy Theorem",
+    "Mention θ = 90° → W = 0 cases (carrying a load horizontally) — standard conceptual marks.",
     "Practice previous year questions on Work-Energy Theorem",
     "Learn the derivations for Work-Energy Theorem thoroughly",
     "Review common mistakes related to Work-Energy Theorem"
@@ -502,11 +496,7 @@
     "Solve 5 spring-work problems (W = ½kx²) for different compressions.",
     "Solve 3 problems identifying zero-work situations.",
     "Solve 3 problems computing work done by gravity for different paths.",
-    "Task 1: Solve 10 numerical problems on Work-Energy Theorem",
-    "Task 2: Derive the main formula for Work-Energy Theorem",
-    "Task 3: Create a concept map for Work-Energy Theorem",
-    "Task 4: Practice previous year exam questions on Work-Energy Theorem",
-    "Task 5: Explain Work-Energy Theorem to a peer or study group"
+    "Compute one variable-force work from an F–x graph."
   ],
   "summary": "Work (W = Fd cos θ for constant force, W = ∫F dx for variable force) is the transfer of energy by a force. The work-energy theorem (W_net = ΔK) connects forces to motion. Gravity (conservative) and friction (non-conservative) are the two most important forces in work problems. Spring work (W = ½kx²) is a standard NEB topic. Work-Energy Theorem is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "mcs": [
@@ -561,34 +551,26 @@
       "answer": "C"
     },
     {
-      "question": "The primary application of Work-Energy Theorem is in:",
+      "question": "Work done by centripetal force in circular motion is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Maximum",
+        "Zero",
+        "Negative",
+        "mv²/r"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Force ⊥ displacement."
     },
     {
-      "question": "For Work-Energy Theorem, which condition is necessary?",
+      "question": "1 horsepower ≈:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "746 W",
+        "1000 W",
+        "550 W",
+        "100 W"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Work-Energy Theorem?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "Standard conversion."
     },
     {
       "question": "Which statement about Work-Energy Theorem is FALSE?",
@@ -668,5 +650,55 @@
         ]
       }
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define work, energy and power with units.",
+      "steps": [
+        "Work W = F·d cosθ — zero when perpendicular",
+        "Energy — capacity to do work (J)",
+        "Power P = W/t = F·v (W)"
+      ],
+      "answer": "Work transfers energy; power measures the rate of that transfer."
+    },
+    {
+      "id": "2",
+      "question": "Compute work done by a variable force.",
+      "steps": [
+        "W = ∫F dx — area under F–x graph",
+        "Spring: W = ½kx²",
+        "Graph method for piecewise forces"
+      ],
+      "answer": "Variable-force work is the area under the F–x curve."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Work done by centripetal force in circular motion is:",
+      "options": [
+        "Maximum",
+        "Zero",
+        "Negative",
+        "mv²/r"
+      ],
+      "answer": "B",
+      "explanation": "Force ⊥ displacement."
+    },
+    {
+      "question": "1 horsepower ≈:",
+      "options": [
+        "746 W",
+        "1000 W",
+        "550 W",
+        "100 W"
+      ],
+      "answer": "A",
+      "explanation": "Standard conversion."
+    }
+  ],
+  "numericals": [
+    "Problem: A 50 N force at 60° moves a body 5 m. Find the work done.",
+    "Problem: A 60 kg person climbs 5 m stairs in 10 s. Find the power (g = 10)."
+  ]
 }

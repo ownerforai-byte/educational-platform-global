@@ -474,11 +474,7 @@
     "For a uniform beam, the weight acts at the centre ($L/2$ from either end).",
     "A ladder against a smooth wall has only a horizontal reaction at the wall (no friction).",
     "NEB equilibrium problems always require all three equations: $\\sum F_x = 0$, $\\sum F_y = 0$, $\\sum \\tau = 0$.",
-    "Note 1: Pay attention to the conditions under which Moment, torque and equilibrium applies",
-    "Note 2: Moment, torque and equilibrium connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Moment, torque and equilibrium",
-    "Note 4: Remember the units and dimensions involved in Moment, torque and equilibrium",
-    "Note 5: Moment, torque and equilibrium frequently appears in examination questions"
+    "Couple: two equal opposite forces produce pure rotation — define with the steering-wheel example."
   ],
   "importantStatements": [
     "Torque is the rotational effect of a force: $\\tau = \\mathbf{r} \\times \\mathbf{F}$ (vector cross product), magnitude $rF \\sin \\theta$.",
@@ -493,10 +489,8 @@
     "A couple's torque is independent of the pivot — this is why a steering wheel feels the same no matter where you push.",
     "The centre of gravity coincides with the centre of mass only in a uniform gravitational field.",
     "NEB equilibrium problems: always draw the FBD first, then choose the pivot to eliminate unknowns.",
-    "Note 2: Remember the distinction between different types in Moment, torque and equilibrium",
-    "Note 3: Moment, torque and equilibrium has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Moment, torque and equilibrium",
-    "Note 5: Cross-check your answers using alternative methods for Moment, torque and equilibrium"
+    "Torque = force × perpendicular distance.",
+    "Equilibrium: ΣF = 0, Στ = 0."
   ],
   "examShortTricks": [
     "Pivot trick: place the pivot at the point of an unknown force — that force drops out of the torque equation.",
@@ -516,7 +510,7 @@
     "Ladder problems (smooth wall, rough ground) are standard — know the torque equation about the base.",
     "Seesaw and beam problems use the principle of moments: clockwise torques = anticlockwise torques.",
     "Couple problems: remember that the torque is the same about any point — pick the easiest one.",
-    "Focus on numerical problems from Moment, torque and equilibrium",
+    "State 'about any point' — choosing the pivot through an unknown kills that unknown.",
     "Practice previous year questions on Moment, torque and equilibrium",
     "Learn the derivations for Moment, torque and equilibrium thoroughly",
     "Review common mistakes related to Moment, torque and equilibrium"
@@ -539,11 +533,7 @@
     "Solve 3 ladder problems for reactions and the minimum angle before slipping.",
     "Find the centre of gravity of composite bodies by taking moments.",
     "Solve 3 couple problems showing that the torque is independent of the pivot.",
-    "Task 1: Solve 10 numerical problems on Moment, torque and equilibrium",
-    "Task 2: Derive the main formula for Moment, torque and equilibrium",
-    "Task 3: Create a concept map for Moment, torque and equilibrium",
-    "Task 4: Practice previous year exam questions on Moment, torque and equilibrium",
-    "Task 5: Explain Moment, torque and equilibrium to a peer or study group"
+    "Solve one beam-equilibrium problem choosing the pivot strategically."
   ],
   "summary": "Torque ($\\tau = rF \\sin \\theta$) is the rotational analogue of force. A rigid body is in equilibrium only when both $\\sum F = 0$ (no linear acceleration) and $\\sum \\tau = 0$ (no angular acceleration). The principle of moments, couples, and centre of gravity are the key tools for solving beam, ladder, and structure problems. Moment, torque and equilibrium is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "mcs": [
@@ -598,34 +588,26 @@
       "answer": "C"
     },
     {
-      "question": "The primary application of Moment, torque and equilibrium is in:",
+      "question": "Torque is maximum when force is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Parallel to r",
+        "Perpendicular to r",
+        "Zero",
+        "At the pivot"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "sinθ = 1."
     },
     {
-      "question": "For Moment, torque and equilibrium, which condition is necessary?",
+      "question": "A body in equilibrium has:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Zero velocity only",
+        "ΣF = 0 and Στ = 0",
+        "Zero acceleration only",
+        "Constant torque"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Moment, torque and equilibrium?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Both conditions."
     },
     {
       "question": "Which statement about Moment, torque and equilibrium is FALSE?",
@@ -638,5 +620,45 @@
       "answer": "C"
     }
   ],
-  "source": "skeleton-v2"
+  "source": "skeleton-v2",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define moment/torque and state the conditions of equilibrium.",
+      "steps": [
+        "Torque τ = r × F = force × perpendicular distance",
+        "Equilibrium: ΣF = 0 and Στ = 0",
+        "Choose a pivot wisely to eliminate unknown reaction",
+        "Solve beam/ladder problems"
+      ],
+      "answer": "Rotational equilibrium needs zero net force and zero net torque about any point."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Torque is maximum when force is:",
+      "options": [
+        "Parallel to r",
+        "Perpendicular to r",
+        "Zero",
+        "At the pivot"
+      ],
+      "answer": "B",
+      "explanation": "sinθ = 1."
+    },
+    {
+      "question": "A body in equilibrium has:",
+      "options": [
+        "Zero velocity only",
+        "ΣF = 0 and Στ = 0",
+        "Zero acceleration only",
+        "Constant torque"
+      ],
+      "answer": "B",
+      "explanation": "Both conditions."
+    }
+  ],
+  "numericals": [
+    "Problem: A uniform 4 m beam of 200 N rests on two supports 1 m from each end. Find the support reactions when a 300 N load sits at the centre."
+  ]
 }

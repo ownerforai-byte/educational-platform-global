@@ -44,5 +44,85 @@
   ],
   "duplicateType": 2,
   "tabGroup": "particles-and-antiparticles-quarks-and-leptons",
-  "visualType": "particle-physics"
+  "visualType": "particle-physics",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Outline particles, antiparticles, quarks and leptons.",
+      "steps": [
+        "Antiparticles — same mass, opposite charge; annihilation → photons",
+        "Quarks — six flavours; baryons (3 quarks), mesons (quark-antiquark)",
+        "Leptons — electron, muon, tau + neutrinos; fundamental",
+        "Four fundamental forces and mediators"
+      ],
+      "answer": "Matter is built from quarks and leptons interacting through four forces."
+    }
+  ],
+  "examNotes": [
+    "Baryon vs meson quark-count (3 vs q q̄) is the standard classification question."
+  ],
+  "mcs": [
+    {
+      "question": "A proton consists of:",
+      "options": [
+        "2 up + 1 down quarks",
+        "3 up quarks",
+        "1 quark",
+        "Leptons"
+      ],
+      "answer": "A",
+      "explanation": "uud — charge +1."
+    },
+    {
+      "question": "Neutrinos are:",
+      "options": [
+        "Charged",
+        "Nearly massless leptons",
+        "Baryons",
+        "Photons"
+      ],
+      "answer": "B",
+      "explanation": "Weakly interacting."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "A proton consists of:",
+      "options": [
+        "2 up + 1 down quarks",
+        "3 up quarks",
+        "1 quark",
+        "Leptons"
+      ],
+      "answer": "A",
+      "explanation": "uud — charge +1."
+    },
+    {
+      "question": "Neutrinos are:",
+      "options": [
+        "Charged",
+        "Nearly massless leptons",
+        "Baryons",
+        "Photons"
+      ],
+      "answer": "B",
+      "explanation": "Weakly interacting."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: particles + quarks + leptons."
+  ],
+  "specialNotes": [
+    "Annihilation converts full rest mass to energy — pair production is its reverse; both conserve charge."
+  ],
+  "importantNotes": [
+    "Matter–antimatter annihilation; quark composition of hadrons.",
+    "Leptons are fundamental; quarks build baryons/mesons."
+  ],
+  "numericals": [
+    "Conceptual: what happens when an electron meets a positron? Compute the photon energy total for two 0.511 MeV photons."
+  ],
+  "importantTasks": [
+    "Write the quark content of proton and neutron; compute one annihilation energy."
+  ]
 }

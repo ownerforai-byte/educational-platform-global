@@ -40,9 +40,8 @@
     "- mv_o²/r = GMm/r² → v_o = √(GM/r)\n- v_o = R√(g/(R+h))\n- T = 2π√(r³/GM); T² ∝ r³\n- v_e = √2 · v_o"
   ],
   "numericals": [
-    "Use  g = GM/r²  — pick reasonable values, solve, and check the units.",
-    "Use  v_orb = √(GM/r)  — pick reasonable values, solve, and check the units.",
-    "Use  v_esc = √(2GM/r)  — pick reasonable values, solve, and check the units."
+    "Problem: Find the orbital velocity and period of a satellite at r = 2R (R = 6400 km, g = 9.8).",
+    "Problem: Compute Earth's escape velocity (g = 9.8, R = 6400 km)."
   ],
   "keyPoints": [
     "$v_o = \\sqrt{GM/r}$ (mass-independent); $T = 2\\pi\\sqrt{r^3/GM}$; $T^2 \\propto r^3$.",
@@ -571,5 +570,18 @@
         ]
       }
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Derive orbital velocity, time period, escape velocity and geostationary conditions.",
+      "steps": [
+        "Orbital: mv²/r = GMm/r² → v = √(GM/r)",
+        "T² ∝ r³ (Kepler's third)",
+        "Escape: ½mv² = GMm/R → v_e = √(2GM/R) = √(2gR)",
+        "Geostationary: T = 24 h, equatorial plane, west→east, fixed height ≈ 36,000 km"
+      ],
+      "answer": "Satellite mechanics follows from gravity as the centripetal force; escape needs the binding energy."
+    }
+  ]
 }

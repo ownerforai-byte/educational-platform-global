@@ -345,5 +345,26 @@
         ]
       }
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish centre of mass and centre of gravity; explain GPS working.",
+      "steps": [
+        "Centre of mass — mass-weighted average position (pure mechanics)",
+        "Centre of gravity — torque-weighted point; coincides when g uniform",
+        "GPS — trilateration from ≥4 satellites; atomic-clock timing; relativistic corrections"
+      ],
+      "answer": "CoG coincides with CoM in uniform gravity; GPS locates receivers by timing satellite signals."
+    }
+  ],
+  "specialNotes": [
+    "Stability: an object tips when its CoG line falls outside the base — a nice application."
+  ],
+  "numericals": [
+    "Problem: Two 2 kg and 3 kg masses sit at 0 m and 2 m. Find the centre of mass position."
+  ],
+  "importantTasks": [
+    "Locate the centre of mass of a two-body system and explain one GPS step."
+  ]
 }

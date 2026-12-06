@@ -38,11 +38,7 @@
   ],
   "summary": "**Series** resistors share one current and add: R_s = R₁ + R₂ + ⋯ — larger than the largest. **Parallel** resistors share one voltage and add reciprocals: 1/R_p = Σ1/Rᵢ — smaller than the smallest. NEB 2021's trio (2, 3, 6 Ω across 12 V) collapses to 1 Ω drawing 12 A, verified branch by branch (6 + 4 + 2 A) — 4m. NEB 2024's pair (6 Ω, 3 Ω across 12 V) draws 2 A and 4 A with 6 A total (3m). The **Wheatstone bridge** — four resistors in a diamond — balances when P/Q = R/S and no current flows through the galvanometer (NEB 2024, 3m).",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Resistances in series and parallel applies",
-    "Note 2: Resistances in series and parallel connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Resistances in series and parallel",
-    "Note 4: Remember the units and dimensions involved in Resistances in series and parallel",
-    "Note 5: Resistances in series and parallel frequently appears in examination questions"
+    "EMF vs terminal voltage: V = ε − Ir (discharging) — the internal-resistance distinction."
   ],
   "importantStatements": [
     "\"In a parallel combination the reciprocal of the equivalent resistance equals the sum of the reciprocals of the individual resistances.\""
@@ -58,34 +54,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Resistances in series and parallel is in:",
+      "question": "In a series circuit, the quantity that stays the same is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Voltage",
+        "Current",
+        "Resistance",
+        "Power"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Single path."
     },
     {
-      "question": "For Resistances in series and parallel, which condition is necessary?",
+      "question": "Kirchhoff's junction rule expresses conservation of:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Energy",
+        "Charge",
+        "Mass",
+        "Momentum"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Resistances in series and parallel?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "No charge accumulation."
     },
     {
       "question": "Which statement about Resistances in series and parallel is FALSE?",
@@ -102,11 +90,7 @@
     "**The branch-current check validates every parallel answer** — currents must sum to the total."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Resistances in series and parallel",
-    "Task 2: Derive the main formula for Resistances in series and parallel",
-    "Task 3: Create a concept map for Resistances in series and parallel",
-    "Task 4: Practice previous year exam questions on Resistances in series and parallel",
-    "Task 5: Explain Resistances in series and parallel to a peer or study group"
+    "Solve one mixed series-parallel network completely."
   ],
   "source": "skeleton-v2",
   "enrichedContent": {
@@ -313,5 +297,33 @@
         ]
       }
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Analyse series-parallel circuits and potential dividers.",
+      "steps": [
+        "Series: R = ΣRᵢ, same current",
+        "Parallel: 1/R = Σ1/Rᵢ, same voltage",
+        "Potential divider: V_out = V·R₂/(R₁+R₂)",
+        "Kirchhoff's rules for complex networks"
+      ],
+      "answer": "Series shares current, parallel shares voltage; dividers tap a fraction of the source voltage."
+    },
+    {
+      "id": "2",
+      "question": "State Kirchhoff's laws and apply them.",
+      "steps": [
+        "Junction rule — ΣI in = ΣI out (charge conservation)",
+        "Loop rule — ΣΔV = 0 (energy conservation)",
+        "Sign conventions for EMF and drops",
+        "Solve simultaneous equations"
+      ],
+      "answer": "Kirchhoff's rules extend Ohm's law to any network via conservation laws."
+    }
+  ],
+  "numericals": [
+    "Problem: Two resistors 4 Ω and 6 Ω in series across 20 V — find current and each voltage drop.",
+    "Problem: Apply Kirchhoff's laws to a two-loop circuit and find the currents."
+  ]
 }

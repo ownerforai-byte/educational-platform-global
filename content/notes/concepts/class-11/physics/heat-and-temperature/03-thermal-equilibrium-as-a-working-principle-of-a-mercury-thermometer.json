@@ -253,5 +253,37 @@
       "answer": "B",
       "explanation": "100(56)/94 = 59.6."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish heat, thermal energy and temperature.",
+      "steps": [
+        "Thermal energy — total internal kinetic energy of particles",
+        "Temperature — average kinetic energy per particle",
+        "Heat — energy in transit due to temperature difference",
+        "Direction: hot → cold spontaneously"
+      ],
+      "answer": "Temperature measures particle agitation; heat is the transferred energy."
+    },
+    {
+      "id": "2",
+      "question": "State the Zeroth law of thermodynamics and its significance.",
+      "steps": [
+        "If A ~ C and B ~ C, then A ~ B (thermal equilibrium)",
+        "Significance — defines temperature as a measurable property",
+        "Basis of thermometry"
+      ],
+      "answer": "The Zeroth law makes temperature a well-defined, measurable quantity."
+    }
+  ],
+  "specialNotes": [
+    "Mercury thermometer works because thermal equilibrium transfers the body's temperature to the bulb — link Zeroth law to thermometry."
+  ],
+  "numericals": [
+    "Conceptual: two bodies at 50 °C and 30 °C touch — state the direction of heat flow and the final equilibrium condition."
+  ],
+  "importantTasks": [
+    "Explain one thermometer using the Zeroth law in five sentences."
   ]
 }

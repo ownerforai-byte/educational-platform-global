@@ -362,5 +362,22 @@
       "answer": "B",
       "explanation": "Free fall around Earth."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain centripetal force and analyse the conical pendulum.",
+      "steps": [
+        "Centripetal force = mv²/r — provided by tension, gravity, friction...",
+        "Conical pendulum: T sinθ = mv²/r, T cosθ = mg",
+        "tanθ = v²/rg; h = g/ω²",
+        "Time period t = 2π√(h/g)"
+      ],
+      "answer": "The bob's circle is sustained by the horizontal tension component; geometry gives the period."
+    }
+  ],
+  "numericals": [
+    "Problem: A conical pendulum has a 1 m string with the bob in a circle of radius 0.5 m. Find the period (g = 10).",
+    "Problem: Find the maximum speed of a car rounding a 50 m radius flat curve with μ = 0.6."
   ]
 }

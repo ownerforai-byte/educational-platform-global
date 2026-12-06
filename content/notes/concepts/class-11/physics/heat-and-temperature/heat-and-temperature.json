@@ -49,5 +49,95 @@
     "**Temperature vs Heat Distinction:** Temperature is an *intensive* property (average kinetic energy per particle, measured in K). Heat is *extensive* energy transferred due to temperature difference (measured in J). A bathtub of 30°C water has more heat energy than a cup of 80°C water despite lower temperature.",
     "**Absolute Temperature Requirement:** In kinetic theory and gas laws ($PV = nRT$, $\\langle KE \rangle = \frac{3}{2}kT$), temperature must be in Kelvin (absolute scale). The linear relationship $P \\propto T$ and $V \\propto T$ only holds with $T$ in Kelvin, where $T=0$ corresponds to zero kinetic energy.",
     "**Triple Point Defines Kelvin:** Since 2019, the Kelvin is defined by fixing Boltzmann's constant $k = 1.380649 \times 10^{-23}$ J/K exactly. The triple point of water (273.16 K) is a reproducible reference, not the definition."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish heat, thermal energy and temperature.",
+      "steps": [
+        "Thermal energy — total internal kinetic energy of particles",
+        "Temperature — average kinetic energy per particle",
+        "Heat — energy in transit due to temperature difference",
+        "Direction: hot → cold spontaneously"
+      ],
+      "answer": "Temperature measures particle agitation; heat is the transferred energy."
+    },
+    {
+      "id": "2",
+      "question": "State the Zeroth law of thermodynamics and its significance.",
+      "steps": [
+        "If A ~ C and B ~ C, then A ~ B (thermal equilibrium)",
+        "Significance — defines temperature as a measurable property",
+        "Basis of thermometry"
+      ],
+      "answer": "The Zeroth law makes temperature a well-defined, measurable quantity."
+    }
+  ],
+  "examNotes": [
+    "The three-way distinction (heat/thermal energy/temperature) is the standard short question — give all three."
+  ],
+  "mcs": [
+    {
+      "question": "Heat flows spontaneously from:",
+      "options": [
+        "Cold to hot",
+        "Hot to cold",
+        "Both ways equally",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Second-law direction."
+    },
+    {
+      "question": "Temperature measures:",
+      "options": [
+        "Total energy",
+        "Average KE of particles",
+        "Heat content",
+        "Mass"
+      ],
+      "answer": "B",
+      "explanation": "Per-particle agitation."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Heat flows spontaneously from:",
+      "options": [
+        "Cold to hot",
+        "Hot to cold",
+        "Both ways equally",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Second-law direction."
+    },
+    {
+      "question": "Temperature measures:",
+      "options": [
+        "Total energy",
+        "Average KE of particles",
+        "Heat content",
+        "Mass"
+      ],
+      "answer": "B",
+      "explanation": "Per-particle agitation."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: distinctions + Zeroth law."
+  ],
+  "specialNotes": [
+    "Mercury thermometer works because thermal equilibrium transfers the body's temperature to the bulb — link Zeroth law to thermometry."
+  ],
+  "importantNotes": [
+    "Heat = energy in transit; temperature = average KE.",
+    "Zeroth law underpins temperature measurement."
+  ],
+  "numericals": [
+    "Conceptual: two bodies at 50 °C and 30 °C touch — state the direction of heat flow and the final equilibrium condition."
+  ],
+  "importantTasks": [
+    "Explain one thermometer using the Zeroth law in five sentences."
   ]
 }

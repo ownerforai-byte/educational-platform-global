@@ -26,7 +26,7 @@
     "Solve at least 5 problems on diffraction and polarization from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Compute one diffraction angle."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
@@ -61,11 +61,7 @@
   ],
   "summary": "Diffraction and Polarization is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Diffraction and Polarization applies",
-    "Note 2: Diffraction and Polarization connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Diffraction and Polarization",
-    "Note 4: Remember the units and dimensions involved in Diffraction and Polarization",
-    "Note 5: Diffraction and Polarization frequently appears in examination questions"
+    "Polaroid sunglasses cut glare from horizontal surfaces (Brewster-reflected light) — a daily-life link."
   ],
   "importantStatements": [
     "Diffraction is the spreading of a wave when it passes an edge or a narrow opening. It is noticeable when the opening is comparable with the wavelength.",
@@ -73,11 +69,8 @@
     "The central band is twice as wide as the side bands. Most of the light is in that centre. This is not the equal spacing of Young's two-slit fringes."
   ],
   "importantNotes": [
-    "Note 1: Diffraction and Polarization is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Diffraction and Polarization",
-    "Note 3: Diffraction and Polarization has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Diffraction and Polarization",
-    "Note 5: Cross-check your answers using alternative methods for Diffraction and Polarization"
+    "Single-slit minima: a sinθ = nλ.",
+    "Brewster: tanθ_p = n."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Diffraction and Polarization formula",
@@ -94,34 +87,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Diffraction and Polarization is in:",
+      "question": "Diffraction is significant when the slit width is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Much larger than λ",
+        "Comparable to λ",
+        "Zero",
+        "Independent of λ"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Wave bending needs matching scales."
     },
     {
-      "question": "For Diffraction and Polarization, which condition is necessary?",
+      "question": "Brewster's angle for n = 1.5 is about:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "33°",
+        "45°",
+        "56°",
+        "60°"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Diffraction and Polarization?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "tan⁻¹ 1.5."
     },
     {
       "question": "Which statement about Diffraction and Polarization is FALSE?",
@@ -142,11 +127,7 @@
     "Concept 5: Connection between Diffraction and Polarization and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Diffraction and Polarization",
-    "Task 2: Derive the main formula for Diffraction and Polarization",
-    "Task 3: Create a concept map for Diffraction and Polarization",
-    "Task 4: Practice previous year exam questions on Diffraction and Polarization",
-    "Task 5: Explain Diffraction and Polarization to a peer or study group"
+    "Compute one diffraction minimum and one Brewster angle."
   ],
   "mcqs": [
     {
@@ -202,5 +183,9 @@
       ],
       "answer": "sinθ = 0.030, so θ ≈ 1.7°."
     }
+  ],
+  "numericals": [
+    "Problem: Light of 500 nm passes a slit of 0.2 mm — find the angular width of the central maximum.",
+    "Problem: Find Brewster's angle for glass (n = 1.5)."
   ]
 }

@@ -254,5 +254,27 @@
       "answer": "B",
       "explanation": "V = −GM/r → ⁰."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define gravitational potential and potential energy; explain variation of g.",
+      "steps": [
+        "V = −GM/r (negative, zero at infinity); PE = −GMm/r",
+        "g_h = g(1 − 2h/R) for h ≪ R; g_d = g(1 − d/R)",
+        "Consequence — g decreases with altitude and depth"
+      ],
+      "answer": "Potential is negative by convention; g falls with both altitude and depth."
+    }
+  ],
+  "specialNotes": [
+    "Negative potential means work is done BY gravity bringing masses together — explain the sign."
+  ],
+  "numericals": [
+    "Problem: Find g at h = 32 km (R = 6400 km, g = 9.8).",
+    "Problem: Find the percentage change in g at depth 100 km."
+  ],
+  "importantTasks": [
+    "Compute g at one altitude and one depth using the approximations."
   ]
 }

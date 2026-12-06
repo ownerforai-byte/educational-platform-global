@@ -163,5 +163,89 @@
     "Apply the formulas for thermal expansion to real-world scenarios.",
     "Calculate heat transfer for temperature changes using Q = m c ΔT."
   ],
-  "visualType": "thermodynamics"
+  "visualType": "thermodynamics",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish heat, thermal energy and temperature.",
+      "steps": [
+        "Thermal energy — total internal kinetic energy of particles",
+        "Temperature — average kinetic energy per particle",
+        "Heat — energy in transit due to temperature difference",
+        "Direction: hot → cold spontaneously"
+      ],
+      "answer": "Temperature measures particle agitation; heat is the transferred energy."
+    },
+    {
+      "id": "2",
+      "question": "State the Zeroth law of thermodynamics and its significance.",
+      "steps": [
+        "If A ~ C and B ~ C, then A ~ B (thermal equilibrium)",
+        "Significance — defines temperature as a measurable property",
+        "Basis of thermometry"
+      ],
+      "answer": "The Zeroth law makes temperature a well-defined, measurable quantity."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Heat flows spontaneously from:",
+      "options": [
+        "Cold to hot",
+        "Hot to cold",
+        "Both ways equally",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Second-law direction."
+    },
+    {
+      "question": "Temperature measures:",
+      "options": [
+        "Total energy",
+        "Average KE of particles",
+        "Heat content",
+        "Mass"
+      ],
+      "answer": "B",
+      "explanation": "Per-particle agitation."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Heat flows spontaneously from:",
+      "options": [
+        "Cold to hot",
+        "Hot to cold",
+        "Both ways equally",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Second-law direction."
+    },
+    {
+      "question": "Temperature measures:",
+      "options": [
+        "Total energy",
+        "Average KE of particles",
+        "Heat content",
+        "Mass"
+      ],
+      "answer": "B",
+      "explanation": "Per-particle agitation."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: distinctions + Zeroth law."
+  ],
+  "specialNotes": [
+    "Mercury thermometer works because thermal equilibrium transfers the body's temperature to the bulb — link Zeroth law to thermometry."
+  ],
+  "importantNotes": [
+    "Heat = energy in transit; temperature = average KE.",
+    "Zeroth law underpins temperature measurement."
+  ],
+  "numericals": [
+    "Conceptual: two bodies at 50 °C and 30 °C touch — state the direction of heat flow and the final equilibrium condition."
+  ]
 }

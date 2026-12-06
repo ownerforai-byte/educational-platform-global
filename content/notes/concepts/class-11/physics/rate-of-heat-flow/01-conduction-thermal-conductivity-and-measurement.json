@@ -160,5 +160,62 @@
   "motionGraphics": "thermal-resistance",
   "visualType": "conduction",
   "summary": "Thermal conduction transfers heat without material motion. Fourier's law: dQ/dt = kAΔT/d. Thermal resistance R = d/(kA); series resistances add. Metals conduct well (free electrons); insulators poorly. Steady-state, one-dimensional flow assumed.",
-  "source": "skeleton-v2"
+  "source": "skeleton-v2",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Compare conduction, convection and radiation.",
+      "steps": [
+        "Conduction — particle-to-particle energy transfer, no bulk motion (metals best)",
+        "Convection — bulk fluid motion; forced vs natural",
+        "Radiation — electromagnetic waves; needs no medium; ∝ T⁴"
+      ],
+      "answer": "Three mechanisms: contact, flow, and waves — differing in medium needs."
+    },
+    {
+      "id": "2",
+      "question": "Explain thermal conductivity and its measurement.",
+      "steps": [
+        "Q/t = kA(θ₁−θ₂)/d — Fourier's law",
+        "Good conductors vs insulators (k values)",
+        "Searle's apparatus idea for metals",
+        "Applications — building insulation, cookware"
+      ],
+      "answer": "Thermal conductivity k measures heat flow per gradient; the slab equation applies in steady state."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Heat transfer without a medium is:",
+      "options": [
+        "Conduction",
+        "Convection",
+        "Radiation",
+        "Diffusion"
+      ],
+      "answer": "C",
+      "explanation": "EM waves."
+    },
+    {
+      "question": "The best thermal conductors are usually good:",
+      "options": [
+        "Insulators",
+        "Electrical conductors",
+        "Radiators",
+        "Absorbers of nothing"
+      ],
+      "answer": "B",
+      "explanation": "Free electrons carry both."
+    }
+  ],
+  "specialNotes": [
+    "Thermal resistance R = d/kA adds like electrical resistors in series — a powerful analogy."
+  ],
+  "numericals": [
+    "Problem: A glass window 2 m², 4 mm thick, has faces at 20 °C and 5 °C (k = 0.8 W/mK). Find the heat flow rate.",
+    "Problem: Two rods in series — derive the equivalent thermal resistance."
+  ],
+  "importantTasks": [
+    "Compute one conduction rate through a slab and compare two modes."
+  ]
 }

@@ -338,11 +338,7 @@
     "Friction can act in the direction of motion — static friction pushes you forward when walking.",
     "The angle of repose depends only on μ_s, not on the mass of the body.",
     "NEB frequently asks: 'Does the body slide? If so, find the acceleration' — check tan θ vs μ_s first.",
-    "Note 1: Pay attention to the conditions under which Solid friction: laws of solid friction and their verifications applies",
-    "Note 2: Solid friction: laws of solid friction and their verifications connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Solid friction: laws of solid friction and their verifications",
-    "Note 4: Remember the units and dimensions involved in Solid friction: laws of solid friction and their verifications",
-    "Note 5: Solid friction: laws of solid friction and their verifications frequently appears in examination questions"
+    "Friction is self-adjusting up to the limiting value — explain with the f–N graph."
   ],
   "importantStatements": [
     "\"Friction always bills the motion.\""
@@ -365,11 +361,7 @@
     "Solve 3 angle-of-repose problems showing θ_r = tan⁻¹μ_s.",
     "Solve 3 problems comparing static and kinetic friction.",
     "Solve 2 problems where friction acts in the direction of motion.",
-    "Task 1: Solve 10 numerical problems on Solid friction: laws of solid friction and their verifications",
-    "Task 2: Derive the main formula for Solid friction: laws of solid friction and their verifications",
-    "Task 3: Create a concept map for Solid friction: laws of solid friction and their verifications",
-    "Task 4: Practice previous year exam questions on Solid friction: laws of solid friction and their verifications",
-    "Task 5: Explain Solid friction: laws of solid friction and their verifications to a peer or study group"
+    "Determine μ_s and μ_k for one block from pull measurements."
   ],
   "summary": "Friction opposes attempted or actual relative motion along surfaces. **Static friction self-adjusts** up to the limiting value μ_sN; kinetic friction runs at μ_kN, slightly smaller and nearly speed-independent. The laws: friction opposes relative motion, is proportional to normal reaction, and ignores contact area — verified by spring-balance pulls with added weights (straight-line f–N graph), face-swaps (same reading) and the **angle of repose**, where μ = tan θ_r. Incline numericals flow from $N = mg\\cos\\theta$: a 5 kg block with μ_s = 0.4 needs just over 20 N to start (NEB 2023); a 10 kg block on 30° with μ = 0.2 feels 17.3 N of friction and slides at 3.3 m/s² (NEB 2021); a block just sliding at 30° fixes μ = tan 30° ≈ 0.58 (NEB 2024).",
   "mcs": [
@@ -424,34 +416,26 @@
       "answer": "A"
     },
     {
-      "question": "The primary application of Solid friction: laws of solid friction and their verifications is in:",
+      "question": "Kinetic friction is usually:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "> static",
+        "< limiting static friction",
+        "Equal",
+        "Zero"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Once moving, less force needed."
     },
     {
-      "question": "For Solid friction: laws of solid friction and their verifications, which condition is necessary?",
+      "question": "Angle of repose equals:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "tan μ",
+        "tan⁻¹ μ",
+        "sin μ",
+        "μ/90"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Solid friction: laws of solid friction and their verifications?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "tanθ = μ_s."
     },
     {
       "question": "Which statement about Solid friction: laws of solid friction and their verifications is FALSE?",
@@ -633,5 +617,29 @@
         ]
       }
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the laws of solid friction and explain limiting friction.",
+      "steps": [
+        "Friction opposes relative motion; f_s ≤ μ_s N",
+        "Limiting friction — maximum static value; kinetic f_k = μ_k N < f_s",
+        "Laws: independent of area; proportional to normal force",
+        "Angle of repose tanθ = μ_s"
+      ],
+      "answer": "Friction is proportional to normal reaction, area-independent, with static > kinetic coefficients."
+    },
+    {
+      "id": "2",
+      "question": "Verify the laws of friction experimentally.",
+      "steps": [
+        "Horizontal pull method — measure limiting force at different loads",
+        "Plot f vs N — straight line through origin; slope = μ",
+        "Area variation — show independence",
+        "Incline method — angle of repose"
+      ],
+      "answer": "The f–N line's slope gives μ; area-independence is demonstrated by varying contact area."
+    }
+  ]
 }

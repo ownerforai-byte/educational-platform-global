@@ -505,5 +505,31 @@
       "answer": "B",
       "explanation": "Linear stress–strain region."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Hooke's law and define the force constant.",
+      "steps": [
+        "F = kx within the elastic limit",
+        "k — stiffness (N/m); slope of F–x graph",
+        "Elastic limit, yield point, breaking stress on the stress–strain curve"
+      ],
+      "answer": "Within the elastic limit, extension is proportional to load; k measures stiffness."
+    },
+    {
+      "id": "2",
+      "question": "Define stress, strain and the elastic moduli.",
+      "steps": [
+        "Stress = F/A (N/m²); strain — fractional deformation (dimensionless)",
+        "Young's modulus Y = stress/strain (linear)",
+        "Bulk modulus B = −P/(ΔV/V); shear modulus η"
+      ],
+      "answer": "Three moduli characterise resistance to linear, volume and shape change."
+    }
+  ],
+  "numericals": [
+    "Problem: A 2 kg load stretches a wire 1 mm. Find k and the energy stored.",
+    "Problem: A wire of length 2 m, area 1 mm² stretches 0.5 mm under 100 N. Find Young's modulus."
   ]
 }

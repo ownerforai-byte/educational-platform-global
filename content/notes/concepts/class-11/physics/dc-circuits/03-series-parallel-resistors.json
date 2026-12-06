@@ -51,5 +51,97 @@
     "**Parallel Connection Constraints:** In a parallel circuit, the *same voltage* appears across all resistors. The equivalent conductance is the sum of conductances: $1/R_{eq} = 1/R_1 + 1/R_2 + \\dots$. The current divides inversely to resistance: $I_i = V/R_i$.",
     "**Ideal Wire Assumption:** These formulas assume ideal wires with zero resistance connecting the components. Real wire resistance must be included as additional series resistors if significant."
   ],
-  "visualType": "resistor-combination"
+  "visualType": "resistor-combination",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Analyse series-parallel circuits and potential dividers.",
+      "steps": [
+        "Series: R = ΣRᵢ, same current",
+        "Parallel: 1/R = Σ1/Rᵢ, same voltage",
+        "Potential divider: V_out = V·R₂/(R₁+R₂)",
+        "Kirchhoff's rules for complex networks"
+      ],
+      "answer": "Series shares current, parallel shares voltage; dividers tap a fraction of the source voltage."
+    },
+    {
+      "id": "2",
+      "question": "State Kirchhoff's laws and apply them.",
+      "steps": [
+        "Junction rule — ΣI in = ΣI out (charge conservation)",
+        "Loop rule — ΣΔV = 0 (energy conservation)",
+        "Sign conventions for EMF and drops",
+        "Solve simultaneous equations"
+      ],
+      "answer": "Kirchhoff's rules extend Ohm's law to any network via conservation laws."
+    }
+  ],
+  "examNotes": [
+    "Mark current directions on the circuit diagram before writing loop equations — wrong assumed directions only flip signs, not results."
+  ],
+  "mcs": [
+    {
+      "question": "In a series circuit, the quantity that stays the same is:",
+      "options": [
+        "Voltage",
+        "Current",
+        "Resistance",
+        "Power"
+      ],
+      "answer": "B",
+      "explanation": "Single path."
+    },
+    {
+      "question": "Kirchhoff's junction rule expresses conservation of:",
+      "options": [
+        "Energy",
+        "Charge",
+        "Mass",
+        "Momentum"
+      ],
+      "answer": "B",
+      "explanation": "No charge accumulation."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "In a series circuit, the quantity that stays the same is:",
+      "options": [
+        "Voltage",
+        "Current",
+        "Resistance",
+        "Power"
+      ],
+      "answer": "B",
+      "explanation": "Single path."
+    },
+    {
+      "question": "Kirchhoff's junction rule expresses conservation of:",
+      "options": [
+        "Energy",
+        "Charge",
+        "Mass",
+        "Momentum"
+      ],
+      "answer": "B",
+      "explanation": "No charge accumulation."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: networks + Kirchhoff + dividers."
+  ],
+  "specialNotes": [
+    "EMF vs terminal voltage: V = ε − Ir (discharging) — the internal-resistance distinction."
+  ],
+  "importantNotes": [
+    "Series/parallel rules; potential divider.",
+    "Kirchhoff's junction and loop rules."
+  ],
+  "numericals": [
+    "Problem: Two resistors 4 Ω and 6 Ω in series across 20 V — find current and each voltage drop.",
+    "Problem: Apply Kirchhoff's laws to a two-loop circuit and find the currents."
+  ],
+  "importantTasks": [
+    "Solve one mixed series-parallel network completely."
+  ]
 }

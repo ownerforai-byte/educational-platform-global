@@ -318,5 +318,28 @@
         ]
       }
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Compare nuclear fission and fusion.",
+      "steps": [
+        "Fission — heavy nucleus splits (U-235 + n → Ba, Kr + neutrons); chain reaction",
+        "Fusion — light nuclei merge (D + T → He + n); needs huge temperature",
+        "Energy per event — fission ~200 MeV; fusion releases more per nucleon",
+        "Applications — reactors vs stars/thermonuclear"
+      ],
+      "answer": "Fission splits heavy nuclei (reactors); fusion merges light nuclei (stars) — both climb the BE curve."
+    }
+  ],
+  "specialNotes": [
+    "Fusion needs extreme temperature to overcome Coulomb repulsion — explain the barrier."
+  ],
+  "numericals": [
+    "Problem: Explain why both fission and fusion release energy using the BE/nucleon curve.",
+    "Problem: Estimate the energy from 1 g of U-235 fissioning (~2.6×10¹⁰ J) — outline the calculation."
+  ],
+  "importantTasks": [
+    "Explain both processes via the BE curve with one example each."
+  ]
 }

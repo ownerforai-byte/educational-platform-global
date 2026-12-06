@@ -125,5 +125,46 @@
     "Determine position and magnitude of a third charge for complete electrostatic equilibrium."
   ],
   "duplicateType": 1,
-  "visualType": "coulomb-law"
+  "visualType": "coulomb-law",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe charging by induction and state Coulomb's law.",
+      "steps": [
+        "Induction — bring charged rod near, ground the far side, remove ground then rod: opposite charge remains",
+        "Coulomb: F = kq₁q₂/r², k = 9×10⁹ N m²/C²",
+        "Vector nature — superposition of forces",
+        "Comparison with gravitation"
+      ],
+      "answer": "Induction charges without contact; Coulomb's inverse-square law quantifies electrostatic force."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Coulomb's force is:",
+      "options": [
+        "Always attractive",
+        "Attractive or repulsive",
+        "Never repulsive",
+        "Magnetic"
+      ],
+      "answer": "B",
+      "explanation": "Like repels, unlike attracts."
+    },
+    {
+      "question": "If distance between charges halves, force becomes:",
+      "options": [
+        "Half",
+        "Double",
+        "Four times",
+        "One-fourth"
+      ],
+      "answer": "C",
+      "explanation": "Inverse-square."
+    }
+  ],
+  "numericals": [
+    "Problem: Two charges of 2 μC and 3 μC are 0.3 m apart in air. Find the force between them.",
+    "Problem: Three charges at triangle vertices — find the net force on one charge by superposition."
+  ]
 }

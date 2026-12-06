@@ -16,7 +16,7 @@
     "**TIR — conditions classified**\n\n| Condition | Statement | Example |\n|---|---|---|\n| Medium | Denser to rarer | Water to air |\n| Angle | Beyond critical | sin C = 1/n |\n| Result | All light reflected | Fibre optics |"
   ],
   "examNotes": [
-    "Focus on numerical problems from Total Internal Reflection",
+    "TIR needs BOTH conditions stated — angle and direction of density change.",
     "Practice previous year questions on Total Internal Reflection",
     "Learn the derivations for Total Internal Reflection thoroughly",
     "Review common mistakes related to Total Internal Reflection"
@@ -38,7 +38,7 @@
     "Solve at least 5 problems on total internal reflection from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type.",
+    "Solve one Snell problem.",
     "Find the critical angle for light going from glass ($n = 1.52$) to water ($n = 1.33$). $\\sin\\theta_c = n_2/n_1 = 1.33/1.52 = 0.875$. $\\theta_c = \\arcsin(0.875) = 61.0°$. Light going from water to glass would not have a critical angle (it's going to a denser medium).",
     "A ray in water ($n = 1.33$) strikes the water-air interface at 40°. Does TIR occur? The critical angle is $\\theta_c = \\arcsin(1/1.33) = 48.8°$. Since $i = 40° < 48.8°$, TIR does NOT occur. The ray is partially reflected and partially refracted into the air.",
     "A ray in water ($n = 1.33$) strikes the water-air interface at 60°. Does TIR occur? Since $i = 60° > 48.8° = \\theta_c$, TIR DOES occur. All light is reflected back into the water. This is why underwater swimmers looking up see a mirror-like surface at steep angles.",
@@ -48,34 +48,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Total Internal Reflection is in:",
+      "question": "The critical angle for a medium of n = 2 is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "30°",
+        "45°",
+        "60°",
+        "90°"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "sin C = 1/2."
     },
     {
-      "question": "For Total Internal Reflection, which condition is necessary?",
+      "question": "Light travelling from glass to air above C undergoes:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Refraction",
+        "Absorption",
+        "Total internal reflection",
+        "Dispersion"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Total Internal Reflection?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "No refracted ray."
     },
     {
       "question": "Which statement about Total Internal Reflection is FALSE?",
@@ -87,5 +79,69 @@
       ],
       "answer": "C"
     }
+  ],
+  "confusion": [
+    "❌ Refraction occurs entering any medium. ✅ At normal incidence light slows but does NOT bend — angle change needs oblique incidence."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the laws of refraction and explain refractive index relations.",
+      "steps": [
+        "sin i/sin r = n₂₁ (Snell)",
+        "n₂₁ = n₂/n₁; n = c/v — optical density",
+        "Lateral shift through a glass slab: t sin(i−r)/cos r",
+        "Reversibility of light paths"
+      ],
+      "answer": "Refraction bends light per Snell's law; refractive index measures optical density."
+    },
+    {
+      "id": "2",
+      "question": "Explain total internal reflection and its applications.",
+      "steps": [
+        "Condition: dense → rare medium AND i > critical angle C",
+        "sin C = 1/n",
+        "Applications — optical fibres, prisms in binoculars, mirage/diamond brilliance"
+      ],
+      "answer": "Beyond the critical angle light reflects totally — the basis of fibre optics."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The critical angle for a medium of n = 2 is:",
+      "options": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answer": "A",
+      "explanation": "sin C = 1/2."
+    },
+    {
+      "question": "Light travelling from glass to air above C undergoes:",
+      "options": [
+        "Refraction",
+        "Absorption",
+        "Total internal reflection",
+        "Dispersion"
+      ],
+      "answer": "C",
+      "explanation": "No refracted ray."
+    }
+  ],
+  "specialNotes": [
+    "Optical fibres use continuous TIR at grazing incidence — explain the core-and-cladding design."
+  ],
+  "importantNotes": [
+    "Snell's law; n = c/v.",
+    "TIR: i > C where sin C = 1/n."
+  ],
+  "numericals": [
+    "Problem: Light passes from water (n = 1.33) to glass (n = 1.5) at 40° incidence — find the refraction angle.",
+    "Problem: Find the critical angle for glass–air (n = 1.5)."
+  ],
+  "importantTasks": [
+    "Compute one refraction angle and one critical angle."
   ]
 }

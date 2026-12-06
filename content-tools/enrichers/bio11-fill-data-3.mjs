@@ -164,6 +164,7 @@ export const TOPICS = {
       { question: "Frog fertilisation is:", options: ["Internal", "External in water", "Internal in soil", "None"], answer: "B", explanation: "Water-mediated." },
     ],
     specialNotes: ["Metamorphosis (egg → tadpole → frog) links reproduction to development — mention larval adaptations."],
+    importantTasks: ["Draw the female frog urogenital system labelled from memory."],
     importantNotes: ["Reproduction: paired gonads, external fertilisation during amplexus.", "Dimorphism: vocal sac and nuptial pad mark the male."],
     confusion: ["❌ Frogs fertilise internally. ✅ Eggs and sperm are shed in water — external fertilisation."],
     practice: ["Draw the female urogenital system.", "Order breeding-season events."],

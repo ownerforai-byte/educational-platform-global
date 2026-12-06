@@ -50,5 +50,86 @@
     "**Series/Parallel Cell Rules:** In series: $\\mathcal{E}_{total} = \\sum \\mathcal{E}_i$, $r_{total} = \\sum r_i$. In parallel (identical cells): $\\mathcal{E}_{total} = \\mathcal{E}$, $r_{total} = r/n$. These assume no circulating currents between mismatched cells.",
     "**Maximum Power Transfer Theorem:** Maximum power to load $R$ occurs at $R = r$, giving $P_{max} = \\mathcal{E}^2/(4r)$. At this point, efficiency is 50%. For efficiency $>50\\%$, need $R > r$; for $>90\\%$, need $R > 9r$."
   ],
-  "visualType": "emf-internal-resistance"
+  "visualType": "emf-internal-resistance",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define EMF, internal resistance and cell combinations.",
+      "steps": [
+        "EMF ε — open-circuit potential difference; V = ε − Ir under load",
+        "Internal resistance r — inside the cell",
+        "Series cells: ε_total = Σε, r_total = Σr",
+        "Parallel identical cells: ε same, r/n"
+      ],
+      "answer": "Terminal voltage differs from EMF by the internal drop; combinations follow battery rules."
+    }
+  ],
+  "examNotes": [
+    "V = ε − Ir only while current flows — quote the open-circuit case too."
+  ],
+  "mcs": [
+    {
+      "question": "Terminal voltage equals EMF when:",
+      "options": [
+        "Always",
+        "No current flows",
+        "r = ∞",
+        "Charging"
+      ],
+      "answer": "B",
+      "explanation": "No internal drop."
+    },
+    {
+      "question": "Identical cells in parallel give:",
+      "options": [
+        "nε, nr",
+        "ε, r/n",
+        "nε, r/n",
+        "ε, nr"
+      ],
+      "answer": "B",
+      "explanation": "Same EMF, shared current."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Terminal voltage equals EMF when:",
+      "options": [
+        "Always",
+        "No current flows",
+        "r = ∞",
+        "Charging"
+      ],
+      "answer": "B",
+      "explanation": "No internal drop."
+    },
+    {
+      "question": "Identical cells in parallel give:",
+      "options": [
+        "nε, nr",
+        "ε, r/n",
+        "nε, r/n",
+        "ε, nr"
+      ],
+      "answer": "B",
+      "explanation": "Same EMF, shared current."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: EMF + combinations."
+  ],
+  "specialNotes": [
+    "Maximum power transfer: external R = internal r — a favourite extension."
+  ],
+  "importantNotes": [
+    "V = ε − Ir; cell combination rules.",
+    "Series adds EMF and r; parallel divides r."
+  ],
+  "numericals": [
+    "Problem: A cell of EMF 2 V, internal resistance 0.5 Ω drives a 4.5 Ω resistor. Find current and terminal voltage.",
+    "Problem: Four 2 V cells with 0.2 Ω each in series — find total EMF, total r and current through 3.2 Ω."
+  ],
+  "importantTasks": [
+    "Compute terminal voltage and current for one loaded cell."
+  ]
 }

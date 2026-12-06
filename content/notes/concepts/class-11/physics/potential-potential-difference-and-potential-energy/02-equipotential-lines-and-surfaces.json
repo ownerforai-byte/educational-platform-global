@@ -235,5 +235,33 @@
       "answer": "B",
       "explanation": "E = 0 inside."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define potential, potential difference and the electron volt.",
+      "steps": [
+        "V = W/q₀ per unit charge (volts); potential due to point charge V = kq/r",
+        "Potential difference — work per charge between points",
+        "1 eV = 1.6×10⁻¹⁹ J — energy unit for particles",
+        "Potential gradient — E = −dV/dr"
+      ],
+      "answer": "Potential is potential energy per unit charge; the electron volt is the atomic-scale energy unit."
+    },
+    {
+      "id": "2",
+      "question": "Explain equipotential surfaces and their properties.",
+      "steps": [
+        "Surface of constant potential",
+        "E ⊥ surface everywhere; no work moving a charge along it",
+        "Spacing indicates field strength",
+        "Sphere around point charge; parallel planes for uniform field"
+      ],
+      "answer": "Equipotential surfaces are perpendicular to field lines; no work is done moving along them."
+    }
+  ],
+  "numericals": [
+    "Problem: Find the potential at 0.5 m from a 4 μC charge.",
+    "Problem: An electron accelerated through 100 V gains what energy in joules and eV?"
   ]
 }

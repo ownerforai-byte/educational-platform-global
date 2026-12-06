@@ -16,7 +16,7 @@
     "**Modulation — AM vs FM classified**\n\n| Aspect | AM | FM |\n|---|---|---|\n| Varied | Amplitude | Frequency |\n| Bandwidth | Narrow | Wide |\n| Noise | Prone | Resistant |"
   ],
   "examNotes": [
-    "Focus on numerical problems from Modulation",
+    "AM sidebands at f_c ± f_m — the frequency-domain picture earns marks.",
     "Practice previous year questions on Modulation",
     "Learn the derivations for Modulation thoroughly",
     "Review common mistakes related to Modulation"
@@ -41,40 +41,32 @@
     "Solve at least 5 problems on modulation from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type.",
+    "Compute one AM bandwidth.",
     "one worked example for \"Modulation — amplitude modulation and frequency modulation\" — check units / edge cases.",
     "recall card: definition → formula → limit → one error to avoid."
   ],
   "mcs": [
     {
-      "question": "The primary application of Modulation is in:",
+      "question": "FM is preferred for music because:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Cheaper",
+        "Less noise distortion",
+        "Narrower band",
+        "Lower frequency"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Amplitude noise ignored."
     },
     {
-      "question": "For Modulation, which condition is necessary?",
+      "question": "Sky-wave propagation uses:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Ground",
+        "Ionosphere reflection",
+        "Satellites",
+        "Cables"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Modulation?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "HF reflection."
     },
     {
       "question": "Which statement about Modulation is FALSE?",
@@ -128,5 +120,35 @@
       ],
       "answer": "B"
     }
+  ],
+  "confusion": [
+    "❌ AM carries no information in frequency. ✅ Correct — amplitude varies; in FM the frequency varies. Keep the carriers straight."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain AM and FM modulation and wave propagation modes.",
+      "steps": [
+        "AM — carrier amplitude varies with signal; simple, noise-prone; bandwidth 2f_m",
+        "FM — carrier frequency varies; better noise immunity; wider bandwidth",
+        "Propagation — ground wave (MW), sky wave (ionospheric HF), space wave (VHF line-of-sight)",
+        "Range relations for each mode"
+      ],
+      "answer": "Modulation embeds information on carriers; propagation mode depends on frequency."
+    }
+  ],
+  "specialNotes": [
+    "Line-of-sight range d = √(2Rh) — the TV-tower formula; memorise it."
+  ],
+  "importantNotes": [
+    "AM vs FM characteristics.",
+    "Three propagation modes and their ranges."
+  ],
+  "numericals": [
+    "Problem: A carrier 1000 kHz is amplitude-modulated by 5 kHz. Find the side frequencies and bandwidth.",
+    "Problem: Compute the line-of-sight range for a 100 m transmitting tower (earth radius 6400 km)."
+  ],
+  "importantTasks": [
+    "Compute one AM bandwidth and one line-of-sight range."
   ]
 }

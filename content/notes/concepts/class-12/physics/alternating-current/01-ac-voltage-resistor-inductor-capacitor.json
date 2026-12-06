@@ -26,7 +26,7 @@
     "Solve at least 5 problems on AC circuits (RL, RC, RLC) from your textbook.",
     "Draw phasor diagrams for different combinations of R, L, and C.",
     "Derive the resonance frequency formula for a series LCR circuit.",
-    "Practice identifying which formula (Z or resonance frequency) to apply in each problem."
+    "Solve one impedance problem."
   ],
   "universalFacts": [
     "Phasor diagrams are a standard tool in the NEB physics curriculum for visualizing AC circuit behavior.",
@@ -65,11 +65,7 @@
   ],
   "summary": "This topic covers the analysis of AC voltage applied to resistors, inductors, and capacitors. It focuses on understanding impedance, phase relationships through phasor diagrams, and the concept of resonance.",
   "specialNotes": [
-    "Note 1: Ensure you understand the difference between pure and practical components.",
-    "Note 2: Pay attention to the phase difference (φ) and its dependence on frequency.",
-    "Note 3: Practice numerical problems focusing on Z, φ, and resonance frequency.",
-    "Note 4: Units for reactance and impedance are Ohms (Ω).",
-    "Note 5: Resonance frequency problems are common in examinations."
+    "Power factor cosφ = R/Z — unity at resonance; define rms values (V_rms = V₀/√2) before power sums."
   ],
   "importantStatements": [
     "An alternating voltage can be written v = V_0 sin ωt. In a pure resistor the current is i = (V_0/R) sin ωt, so voltage and current reach their peaks together and the average power is I_rms^2 R.",
@@ -77,11 +73,8 @@
     "In a pure capacitor the current leads the voltage by 90°. The capacitive reactance is X_C = 1/(ωC), and it falls as the frequency rises. The average power over a cycle is again zero because energy is stored in the electric field and then returned."
   ],
   "importantNotes": [
-    "Note 1: Always check for series vs parallel combinations.",
-    "Note 2: Remember that X_L and X_C are 180° out of phase.",
-    "Note 3: Phasor diagrams are invaluable for solving LCR problems.",
-    "Note 4: Understand the impact of frequency on the circuit's behavior (inductive vs capacitive).",
-    "Note 5: Resonance is a frequency-selective property."
+    "X_L = ωL, X_C = 1/ωC; Z and phase.",
+    "Resonance frequency 1/2π√(LC)."
   ],
   "examShortTricks": [
     "Trick 1: Use the mnemonic 'ELI' (Voltage leads Current in Inductor) and 'ICE' (Current leads Voltage in Capacitor).",
@@ -157,11 +150,7 @@
     "Concept 5: Quality Factor"
   ],
   "importantTasks": [
-    "Task 1: Solve problems involving Z calculation.",
-    "Task 2: Determine resonance frequency for given L and C.",
-    "Task 3: Practice constructing phasor diagrams.",
-    "Task 4: Calculate power factor for various frequencies.",
-    "Task 5: Review derivations of impedance and resonance frequency."
+    "Solve one series LCR circuit for Z, I and phase."
   ],
   "mcqs": [
     {
@@ -217,5 +206,9 @@
       ],
       "answer": "31.4 Ω, with current lagging the voltage by 90°."
     }
+  ],
+  "numericals": [
+    "Problem: A series LCR circuit with R = 30 Ω, X_L = 40 Ω, X_C = 20 Ω across 100 V — find Z, I and the phase angle.",
+    "Problem: Find the resonant frequency of a 2 mH inductor with a 5 μF capacitor."
   ]
 }

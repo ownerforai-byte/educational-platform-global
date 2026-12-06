@@ -453,7 +453,7 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
       void sendNotification(identity.id, {
         kind: "login_success",
         category: "account",
-        title: "Welcome aboard",
+        title: "Welcome to Verner",
         body: "Signed in. Your study space is ready - notes, PYQs, labs and Veer AI are one tap away.",
         deepLink: "/home",
         actionLabel: "Open Home",
@@ -534,7 +534,7 @@ router.post("/login", async (req: Request, res: Response) => {
       void sendNotification(verified.uid, {
         kind: "login_success",
         category: "account",
-        title: "Welcome aboard",
+        title: "Welcome to Verner",
         body: "Signed in. Your study space is ready - notes, PYQs, labs and Veer AI are one tap away.",
         deepLink: "/home",
         actionLabel: "Open Home",

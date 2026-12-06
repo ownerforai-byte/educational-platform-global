@@ -158,5 +158,62 @@
       "answer": "B",
       "explanation": "Donors (group V) provide extra electrons, creating n-type material."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain energy bands and classify solids as conductors, insulators and semiconductors.",
+      "steps": [
+        "Band formation — atomic levels broaden in crystals",
+        "Conduction band, valence band, forbidden gap",
+        "Conductor — overlapping bands; insulator — large gap (~5 eV+); semiconductor — small gap (~1 eV)",
+        "Temperature behaviour differs"
+      ],
+      "answer": "Band gaps determine electrical classification; semiconductors have small, thermally bridgeable gaps."
+    },
+    {
+      "id": "2",
+      "question": "Distinguish intrinsic and extrinsic semiconductors.",
+      "steps": [
+        "Intrinsic — pure Si/Ge; electron–hole pairs equal",
+        "n-type — pentavalent doping (P, As): electrons majority",
+        "p-type — trivalent doping (B, Al): holes majority",
+        "Majority/minority carriers and neutrality"
+      ],
+      "answer": "Doping creates majority carriers: electrons in n-type, holes in p-type."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Silicon's band gap is about:",
+      "options": [
+        "0.01 eV",
+        "1.1 eV",
+        "5 eV",
+        "10 eV"
+      ],
+      "answer": "B",
+      "explanation": "Small-gap semiconductor."
+    },
+    {
+      "question": "Phosphorus doping in silicon gives:",
+      "options": [
+        "p-type",
+        "n-type",
+        "intrinsic",
+        "insulator"
+      ],
+      "answer": "B",
+      "explanation": "Pentavalent donor."
+    }
+  ],
+  "specialNotes": [
+    "Donors give electrons (n-type); acceptors give holes (p-type) — remember by charge of majority carrier."
+  ],
+  "numericals": [
+    "Conceptual: explain why a semiconductor's resistance falls with temperature while a metal's rises."
+  ],
+  "importantTasks": [
+    "Draw three band diagrams and explain n/p doping."
   ]
 }

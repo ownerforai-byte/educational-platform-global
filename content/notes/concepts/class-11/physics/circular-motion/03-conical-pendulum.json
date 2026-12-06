@@ -48,11 +48,7 @@
     "The faster the rotation, the larger the angle $\\theta$ (the cone becomes flatter).",
     "The tension is always greater than $mg$: $T = \\frac{mg}{\\cos\\theta}$ (since $\\cos\\theta < 1$).",
     "The minimum period ($\\theta \\to 0$) equals the period of a simple pendulum of the same length.",
-    "Note 1: Pay attention to the conditions under which Conical pendulum applies",
-    "Note 2: Conical pendulum connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Conical pendulum",
-    "Note 4: Remember the units and dimensions involved in Conical pendulum",
-    "Note 5: Conical pendulum frequently appears in examination questions"
+    "Centripetal force is not a new force — it is the resultant of real forces; say so explicitly."
   ],
   "importantStatements": [
     "\"The horizontal component of tension supplies the centripetal force.\""
@@ -148,34 +144,26 @@
       "answer": "B"
     },
     {
-      "question": "The primary application of Conical pendulum is in:",
+      "question": "Centripetal force on a car rounding a flat curve comes from:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Engine",
+        "Friction",
+        "Gravity",
+        "Air"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Tyre-road friction."
     },
     {
-      "question": "For Conical pendulum, which condition is necessary?",
+      "question": "The conical pendulum's period depends on:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Mass",
+        "String length only",
+        "Height h of the cone",
+        "Speed only"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Conical pendulum?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "t = 2π√(h/g)."
     },
     {
       "question": "Which statement about Conical pendulum is FALSE?",
@@ -199,11 +187,7 @@
     "Solve 2 problems involving the maximum angular speed before the string breaks.",
     "Derive the key equations: $T \\cos\\theta = mg$ and $T \\sin\\theta = m\\omega^2 L \\sin\\theta$.",
     "Solve 5 problems finding $\\omega$, $T$, $r$, or $\\theta$ given the other quantities.",
-    "Task 1: Solve 10 numerical problems on Conical pendulum",
-    "Task 2: Derive the main formula for Conical pendulum",
-    "Task 3: Create a concept map for Conical pendulum",
-    "Task 4: Practice previous year exam questions on Conical pendulum",
-    "Task 5: Explain Conical pendulum to a peer or study group"
+    "Analyse one conical pendulum completely (angle, speed, period)."
   ],
   "simulation": {
     "title": "Conical Pendulum Simulator",
@@ -456,5 +440,22 @@
       "answer": "B",
       "explanation": "tan θ = v²/rg grows with v."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain centripetal force and analyse the conical pendulum.",
+      "steps": [
+        "Centripetal force = mv²/r — provided by tension, gravity, friction...",
+        "Conical pendulum: T sinθ = mv²/r, T cosθ = mg",
+        "tanθ = v²/rg; h = g/ω²",
+        "Time period t = 2π√(h/g)"
+      ],
+      "answer": "The bob's circle is sustained by the horizontal tension component; geometry gives the period."
+    }
+  ],
+  "numericals": [
+    "Problem: A conical pendulum has a 1 m string with the bob in a circle of radius 0.5 m. Find the period (g = 10).",
+    "Problem: Find the maximum speed of a car rounding a 50 m radius flat curve with μ = 0.6."
   ]
 }

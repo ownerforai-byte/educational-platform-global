@@ -26,7 +26,7 @@
     "Solve at least 5 problems on nucleus and binding energy from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Compute one mass-defect energy."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
@@ -61,11 +61,7 @@
   ],
   "summary": "Nucleus and Binding Energy is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Nucleus and Binding Energy applies",
-    "Note 2: Nucleus and Binding Energy connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Nucleus and Binding Energy",
-    "Note 4: Remember the units and dimensions involved in Nucleus and Binding Energy",
-    "Note 5: Nucleus and Binding Energy frequently appears in examination questions"
+    "Critical mass and moderators (slowing neutrons) are reactor essentials — one line each."
   ],
   "importantStatements": [
     "The mass of a nucleus is less than the mass of its protons and neutrons weighed separately. The difference Δm is the mass defect.",
@@ -73,11 +69,8 @@
     "The binding energy is the energy you must supply to separate the nucleus into individual nucleons. It is not an energy the nucleus has sitting as kinetic energy."
   ],
   "importantNotes": [
-    "Note 1: Nucleus and Binding Energy is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Nucleus and Binding Energy",
-    "Note 3: Nucleus and Binding Energy has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Nucleus and Binding Energy",
-    "Note 5: Cross-check your answers using alternative methods for Nucleus and Binding Energy"
+    "BE curve: fission (heavy→mid), fusion (light→mid).",
+    "Reactor components: fuel, moderator, control rods, coolant."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Nucleus and Binding Energy formula",
@@ -94,34 +87,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Nucleus and Binding Energy is in:",
+      "question": "Binding energy per nucleon is maximum near:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "H-2",
+        "Fe-56",
+        "U-235",
+        "He-4"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Stability peak."
     },
     {
-      "question": "For Nucleus and Binding Energy, which condition is necessary?",
+      "question": "Control rods in reactors absorb:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Neutrons",
+        "Protons",
+        "Gamma rays",
+        "Heat"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Nucleus and Binding Energy?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "Rate regulation."
     },
     {
       "question": "Which statement about Nucleus and Binding Energy is FALSE?",
@@ -142,11 +127,7 @@
     "Concept 5: Connection between Nucleus and Binding Energy and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Nucleus and Binding Energy",
-    "Task 2: Derive the main formula for Nucleus and Binding Energy",
-    "Task 3: Create a concept map for Nucleus and Binding Energy",
-    "Task 4: Practice previous year exam questions on Nucleus and Binding Energy",
-    "Task 5: Explain Nucleus and Binding Energy to a peer or study group"
+    "Compute one mass-defect energy and explain the BE curve."
   ],
   "mcqs": [
     {
@@ -202,5 +183,9 @@
       ],
       "answer": "1.862 MeV."
     }
+  ],
+  "numericals": [
+    "Problem: A mass defect of 0.3 u in a reaction — find the energy released in MeV and joules.",
+    "Problem: Explain the role of moderators and control rods in a reactor."
   ]
 }

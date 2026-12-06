@@ -26,7 +26,7 @@
     "Solve at least 5 problems on bohr's atom from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Compute one spectral line."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
@@ -61,11 +61,7 @@
   ],
   "summary": "Bohr's Atom is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Bohr's Atom applies",
-    "Note 2: Bohr's Atom connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Bohr's Atom",
-    "Note 4: Remember the units and dimensions involved in Bohr's Atom",
-    "Note 5: Bohr's Atom frequently appears in examination questions"
+    "Bohr's model works only for hydrogen-like (one-electron) systems — state the limitation."
   ],
   "importantStatements": [
     "Bohr kept the nuclear atom and added a quantum rule: the electron's angular momentum is n h / (2π), with n = 1, 2, 3, and so on. Only those orbits are allowed.",
@@ -73,11 +69,8 @@
     "The energy of hydrogen is E_n = −13.6 / n^2 electronvolts. The negative sign means the electron is bound. n = 1 is the ground state, the most tightly bound."
   ],
   "importantNotes": [
-    "Note 1: Bohr's Atom is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Bohr's Atom",
-    "Note 3: Bohr's Atom has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Bohr's Atom",
-    "Note 5: Cross-check your answers using alternative methods for Bohr's Atom"
+    "E_n = −13.6/n² eV; radii ∝ n².",
+    "Spectral series and the Rydberg formula."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Bohr's Atom formula",
@@ -94,34 +87,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Bohr's Atom is in:",
+      "question": "The energy of the n-th Bohr orbit is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "−13.6 n² eV",
+        "−13.6/n² eV",
+        "+13.6/n² eV",
+        "−13.6/n eV"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Hydrogen levels."
     },
     {
-      "question": "For Bohr's Atom, which condition is necessary?",
+      "question": "Balmer series lines end at level:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "n = 1",
+        "n = 2",
+        "n = 3",
+        "n = ∞"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Bohr's Atom?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Visible transitions."
     },
     {
       "question": "Which statement about Bohr's Atom is FALSE?",
@@ -142,11 +127,7 @@
     "Concept 5: Connection between Bohr's Atom and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Bohr's Atom",
-    "Task 2: Derive the main formula for Bohr's Atom",
-    "Task 3: Create a concept map for Bohr's Atom",
-    "Task 4: Practice previous year exam questions on Bohr's Atom",
-    "Task 5: Explain Bohr's Atom to a peer or study group"
+    "Compute one Balmer wavelength from the Rydberg formula."
   ],
   "mcqs": [
     {
@@ -202,5 +183,9 @@
       ],
       "answer": "10.2 eV."
     }
+  ],
+  "numericals": [
+    "Problem: Find the wavelength of the Balmer α line (n = 3 → 2).",
+    "Problem: Find the ionisation energy of hydrogen from Bohr's model."
   ]
 }

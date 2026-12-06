@@ -241,5 +241,39 @@
       "answer": "C",
       "explanation": "Prism geometry identity."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Derive the prism relations for minimum deviation.",
+      "steps": [
+        "A = r₁ + r₂; δ = (i₁ + i₂) − A",
+        "At minimum deviation: i₁ = i₂, r₁ = r₂ = A/2",
+        "n = sin((A+δ_m)/2)/sin(A/2)",
+        "Deviation in a thin prism: δ = (n−1)A"
+      ],
+      "answer": "Minimum-deviation geometry yields the refractive index directly."
+    },
+    {
+      "id": "2",
+      "question": "Explain dispersion, dispersive power and achromatism.",
+      "steps": [
+        "Dispersion — n varies with wavelength (violet bends most)",
+        "Dispersive power ω = (n_v − n_r)/(n_y − 1)",
+        "Angular dispersion = (n_v − n_r)A",
+        "Achromatic combination: ω₁A₁ + ω₂A₂ = 0 — opposite prisms cancel dispersion"
+      ],
+      "answer": "Different wavelengths refract differently; achromatic pairs cancel the colour spread."
+    }
+  ],
+  "specialNotes": [
+    "Rainbow formation is dispersion + internal reflection in droplets — link it for application marks."
+  ],
+  "numericals": [
+    "Problem: A prism of A = 60° shows minimum deviation of 40°. Find n.",
+    "Problem: A crown glass prism of 4° is combined with flint glass — find the flint angle for achromatism (given dispersive powers)."
+  ],
+  "importantTasks": [
+    "Find n from minimum deviation and design one achromatic pair."
   ]
 }

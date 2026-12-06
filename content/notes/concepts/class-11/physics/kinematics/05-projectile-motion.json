@@ -44,10 +44,7 @@
   ],
   "summary": "A projectile runs two independent motions on one clock: uniform horizontal velocity $u\\cos\\theta$ and vertical free fall from $u\\sin\\theta$. For an angled launch on level ground, the time of flight is $T = 2u\\sin\\theta/g$ (exactly twice the time to the top — NEB 2019), the maximum height is $H = u^2\\sin^2\\theta/2g$, and the range is $R = u^2\\sin2\\theta/g$ — maximal at 45° and identical for complementary angles, so 30° and 60° ranges stand in ratio 1:1 (NEB 2022). Horizontal projection from a tower is the mirror case: $t = \\sqrt{2h/g}$ sets the clock (4 s for 80 m), range $R = ut$, and impact speed $\\sqrt{u^2 + 2gh}$ at 63.4° below horizontal (NEB 2022, 5m). NEB 2024's 20 m/s at 30° lands at H = 5 m, R = 34.6 m.",
   "specialNotes": [
-    "Note 1: In horizontal-launch problems, get the time from the VERTICAL fall first, then multiply by $v_x$.",
-    "Note 2: Memorise $\\sin 37° = 0.6$, $\\cos 37° = 0.8$ and $\\sin 2\\theta$ values for 30°/45°/60° — NEB numericals use them constantly.",
-    "Note 3: 'Same range' pairs: compare heights as $\\sin^2\\theta : \\sin^2(90°-\\theta)$ — the steeper shot rises 3× higher for the 30°/60° pair.",
-    "Note 4: State the assumptions (no air resistance, constant $g$, flat ground) in theory answers — they define the model."
+    "Horizontal velocity stays constant (no air resistance) — the core insight to state."
   ],
   "importantStatements": [
     "\"A projectile writes a parabola because one axis coasts while the other falls.\""
@@ -118,11 +115,7 @@
     "**Independence again:** the horizontal motion never knows about gravity; the vertical motion never knows about u cos θ — one clock, two independent problems."
   ],
   "importantTasks": [
-    "Task 1: Derive $T$, $H$, $R$ from components in writing, then specialise to $\\theta = 45°$.",
-    "Task 2: Solve ten numericals: horizontal launches, angled launches, and velocity-at-time/height cases.",
-    "Task 3: Verify the complementary-angle range equality numerically for 15°/75° with $u = 40$ m/s.",
-    "Task 4: Trace the full trajectory table ($x, y, v_x, v_y$ each 0.5 s) for $u = 20$ m/s at 30° and plot it.",
-    "Task 5: Explain in words why a horizontally thrown stone and a dropped stone hit the ground together."
+    "Compute T, H and R for one projectile and verify the complementary-angle property."
   ],
   "visualType": "projectile-motion",
   "specificConditions": [
@@ -272,5 +265,22 @@
       "answer": "B",
       "explanation": "R = 400 × sin60°/10 = 34.6 m (NEB 2024)."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Analyse projectile motion (trajectory, range, time of flight, max height).",
+      "steps": [
+        "Independence of horizontal and vertical motion",
+        "Horizontal: uniform velocity u cosθ; vertical: u sinθ − gt",
+        "T = 2u sinθ/g; H = u²sin²θ/2g; R = u²sin2θ/g",
+        "Max range at θ = 45°"
+      ],
+      "answer": "Projectile motion decomposes into uniform horizontal and accelerated vertical motion."
+    }
+  ],
+  "numericals": [
+    "Problem: A ball is thrown at 20 m/s at 30°. Find T, H and R (g = 10 m/s²).",
+    "Problem: Show that R is the same for 30° and 60° at the same speed."
   ]
 }

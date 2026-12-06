@@ -402,5 +402,46 @@
     "**String vs. Rod Constraint:**\n        - **String:** Can only pull (tension $T \\ge 0$). If $T \to 0$, the string goes slack and the particle follows a parabolic projectile path until the string tightens again.\n        - **Rigid Rod:** Can push or pull ($T$ can be negative/compressive). The particle completes the circle even if speed at top is zero (but $v_{top} \\ge 0$ is required).",
     "**Critical Speeds (String):** $v_{top} \\ge \\sqrt{gR}$ (taut string at top); $v_{bottom} \\ge \\sqrt{5gR}$ (minimum to complete circle). At the horizontal point ($\theta=90^\\circ$), minimum speed is $\\sqrt{2gR}$ for the string to remain taut."
   ],
-  "visualType": "vertical-circle"
+  "visualType": "vertical-circle",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Analyse motion in a vertical circle and banked tracks.",
+      "steps": [
+        "Vertical circle: tension max at bottom (T = mv²/r + mg), min at top (T = mv²/r − mg)",
+        "Minimum top speed for string contact: √(gr)",
+        "Banked track (frictionless): tanθ = v²/rg",
+        "With friction: v²max/rg = (μ + tanθ)/(1 − μ tanθ)"
+      ],
+      "answer": "Vertical-circle tensions differ top/bottom; banking supplies the centripetal component via the normal reaction."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Minimum speed at the top of a vertical circle (string) is:",
+      "options": [
+        "√(2gr)",
+        "√(gr)",
+        "2√(gr)",
+        "Zero"
+      ],
+      "answer": "B",
+      "explanation": "T = 0 condition."
+    },
+    {
+      "question": "For a frictionless banked track:",
+      "options": [
+        "tanθ = v²/rg",
+        "sinθ = v²/rg",
+        "θ = v/r",
+        "θ = 45° always"
+      ],
+      "answer": "A",
+      "explanation": "N components."
+    }
+  ],
+  "numericals": [
+    "Problem: A bucket of water is whirled in a vertical circle of radius 1 m. Find the minimum speed at the top to keep water in (g = 10).",
+    "Problem: A road bends at 20° for 20 m/s. Find the banking angle's requirement or verify (g = 10)."
+  ]
 }

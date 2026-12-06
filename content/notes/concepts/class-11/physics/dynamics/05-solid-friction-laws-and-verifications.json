@@ -517,5 +517,56 @@
       ],
       "answer": "A"
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the laws of solid friction and explain limiting friction.",
+      "steps": [
+        "Friction opposes relative motion; f_s ≤ μ_s N",
+        "Limiting friction — maximum static value; kinetic f_k = μ_k N < f_s",
+        "Laws: independent of area; proportional to normal force",
+        "Angle of repose tanθ = μ_s"
+      ],
+      "answer": "Friction is proportional to normal reaction, area-independent, with static > kinetic coefficients."
+    },
+    {
+      "id": "2",
+      "question": "Verify the laws of friction experimentally.",
+      "steps": [
+        "Horizontal pull method — measure limiting force at different loads",
+        "Plot f vs N — straight line through origin; slope = μ",
+        "Area variation — show independence",
+        "Incline method — angle of repose"
+      ],
+      "answer": "The f–N line's slope gives μ; area-independence is demonstrated by varying contact area."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Kinetic friction is usually:",
+      "options": [
+        "> static",
+        "< limiting static friction",
+        "Equal",
+        "Zero"
+      ],
+      "answer": "B",
+      "explanation": "Once moving, less force needed."
+    },
+    {
+      "question": "Angle of repose equals:",
+      "options": [
+        "tan μ",
+        "tan⁻¹ μ",
+        "sin μ",
+        "μ/90"
+      ],
+      "answer": "B",
+      "explanation": "tanθ = μ_s."
+    }
+  ],
+  "numericals": [
+    "Problem: A 5 kg block on a horizontal surface needs 20 N to start moving and 15 N to keep moving. Find μ_s and μ_k (g = 10)."
   ]
 }

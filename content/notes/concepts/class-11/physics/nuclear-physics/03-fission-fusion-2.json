@@ -70,11 +70,7 @@
   ],
   "summary": "Creation and annihilation; nuclear fission and fusion is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Creation and annihilation; nuclear fission and fusion applies",
-    "Note 2: Creation and annihilation; nuclear fission and fusion connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Creation and annihilation; nuclear fission and fusion",
-    "Note 4: Remember the units and dimensions involved in Creation and annihilation; nuclear fission and fusion",
-    "Note 5: Creation and annihilation; nuclear fission and fusion frequently appears in examination questions"
+    "Fusion needs extreme temperature to overcome Coulomb repulsion — explain the barrier."
   ],
   "importantStatements": [
     "Statement 1: Definition of Creation and annihilation; nuclear fission and fusion",
@@ -84,11 +80,8 @@
     "Statement 5: Corollary or consequence of Creation and annihilation; nuclear fission and fusion"
   ],
   "importantNotes": [
-    "Note 1: Creation and annihilation; nuclear fission and fusion is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Creation and annihilation; nuclear fission and fusion",
-    "Note 3: Creation and annihilation; nuclear fission and fusion has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Creation and annihilation; nuclear fission and fusion",
-    "Note 5: Cross-check your answers using alternative methods for Creation and annihilation; nuclear fission and fusion"
+    "Fission: neutron-induced splitting, chain reaction.",
+    "Fusion: light nuclei, extreme temperature, stellar energy."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Creation and annihilation; nuclear fission and fusion formula",
@@ -105,34 +98,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Creation and annihilation; nuclear fission and fusion is in:",
+      "question": "Chain reactions occur in:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Fusion",
+        "Fission",
+        "Both",
+        "Neither"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Neutrons trigger further fissions."
     },
     {
-      "question": "For Creation and annihilation; nuclear fission and fusion, which condition is necessary?",
+      "question": "The Sun's energy comes from:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Fission",
+        "Fusion",
+        "Chemical burning",
+        "Friction"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Creation and annihilation; nuclear fission and fusion?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "H → He fusion."
     },
     {
       "question": "Which statement about Creation and annihilation; nuclear fission and fusion is FALSE?",
@@ -153,11 +138,48 @@
     "Concept 5: Connection between Creation and annihilation; nuclear fission and fusion and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Creation and annihilation; nuclear fission and fusion",
-    "Task 2: Derive the main formula for Creation and annihilation; nuclear fission and fusion",
-    "Task 3: Create a concept map for Creation and annihilation; nuclear fission and fusion",
-    "Task 4: Practice previous year exam questions on Creation and annihilation; nuclear fission and fusion",
-    "Task 5: Explain Creation and annihilation; nuclear fission and fusion to a peer or study group"
+    "Explain both processes via the BE curve with one example each."
   ],
-  "tabGroup": "creation-and-annihilation-nuclear-fission-and-fusion"
+  "tabGroup": "creation-and-annihilation-nuclear-fission-and-fusion",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Compare nuclear fission and fusion.",
+      "steps": [
+        "Fission — heavy nucleus splits (U-235 + n → Ba, Kr + neutrons); chain reaction",
+        "Fusion — light nuclei merge (D + T → He + n); needs huge temperature",
+        "Energy per event — fission ~200 MeV; fusion releases more per nucleon",
+        "Applications — reactors vs stars/thermonuclear"
+      ],
+      "answer": "Fission splits heavy nuclei (reactors); fusion merges light nuclei (stars) — both climb the BE curve."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Chain reactions occur in:",
+      "options": [
+        "Fusion",
+        "Fission",
+        "Both",
+        "Neither"
+      ],
+      "answer": "B",
+      "explanation": "Neutrons trigger further fissions."
+    },
+    {
+      "question": "The Sun's energy comes from:",
+      "options": [
+        "Fission",
+        "Fusion",
+        "Chemical burning",
+        "Friction"
+      ],
+      "answer": "B",
+      "explanation": "H → He fusion."
+    }
+  ],
+  "numericals": [
+    "Problem: Explain why both fission and fusion release energy using the BE/nucleon curve.",
+    "Problem: Estimate the energy from 1 g of U-235 fissioning (~2.6×10¹⁰ J) — outline the calculation."
+  ]
 }

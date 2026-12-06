@@ -142,7 +142,89 @@
   ],
   "formulas": [],
   "summary": "Newton's Law of Cooling — Statement covers essential principles and applications.",
-  "specialNotes": [],
-  "examNotes": [],
-  "importantTasks": []
+  "specialNotes": [
+    "The exponential solution T = T_s + (T₀−T_s)e^(−kt) — sketch the curve for full marks."
+  ],
+  "examNotes": [
+    "State the law's validity conditions (small ΔT, still air or forced convection) — often asked."
+  ],
+  "importantTasks": [
+    "Sketch the exponential cooling curve and mark the excess temperature."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Newton's law of cooling and its applications.",
+      "steps": [
+        "dT/dt = −k(T − T_s) — rate ∝ temperature difference",
+        "Integrated: T − T_s = (T₀ − T_s)e^(−kt)",
+        "Valid for small temperature differences and forced convection",
+        "Applications — cooling curves, specific heat determination"
+      ],
+      "answer": "Cooling rate is proportional to the excess temperature; exponential decay follows."
+    },
+    {
+      "id": "2",
+      "question": "Explain the identical-cooling-conditions method for finding specific heat.",
+      "steps": [
+        "Two liquids cooled under identical conditions",
+        "Equal rates → equal heat loss rates",
+        "m₁c₁(T−T_s) rate relation gives c₁/c₂",
+        "Assumptions — same vessel, same surface, small ΔT"
+      ],
+      "answer": "Comparing cooling curves under identical conditions yields the unknown specific heat."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Newton's cooling law states the rate of cooling is proportional to:",
+      "options": [
+        "Temperature",
+        "Excess temperature over surroundings",
+        "Mass",
+        "Time"
+      ],
+      "answer": "B",
+      "explanation": "T − T_s."
+    },
+    {
+      "question": "Newton's law of cooling is valid for:",
+      "options": [
+        "All ΔT",
+        "Small temperature differences",
+        "Radiation only",
+        "Vacuum"
+      ],
+      "answer": "B",
+      "explanation": "Linear approximation."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Newton's cooling law states the rate of cooling is proportional to:",
+      "options": [
+        "Temperature",
+        "Excess temperature over surroundings",
+        "Mass",
+        "Time"
+      ],
+      "answer": "B",
+      "explanation": "T − T_s."
+    },
+    {
+      "question": "Newton's law of cooling is valid for:",
+      "options": [
+        "All ΔT",
+        "Small temperature differences",
+        "Radiation only",
+        "Vacuum"
+      ],
+      "answer": "B",
+      "explanation": "Linear approximation."
+    }
+  ],
+  "numericals": [
+    "Problem: A liquid cools from 70 °C to 60 °C in 5 min and from 60 °C to 50 °C in 8 min. Comment on the law's validity and estimate k behaviour.",
+    "Problem: Outline how two liquids with equal masses compare specific heats via cooling rates."
+  ]
 }

@@ -34,11 +34,7 @@
   ],
   "summary": "**Stefan–Boltzmann's law**: a black body radiates $E = \\sigma T^4$ per unit area, with $\\sigma = 5.67 \\times 10^{-8}$ W m⁻²K⁻⁴; real bodies emit $e\\sigma T^4$ with emissivity e. In surroundings at T_s the net loss is $e\\sigma A(T^4 - T_s^4)$ — the difference of fourth powers, with T always absolute. Doubling the absolute temperature multiplies radiated power by **16** (NEB 2024, 3m); a 5 cm black sphere at 1000 K in a 300 K room sheds ≈1.77 kW. The law is the area under the black-body spectrum, and its small-excess limit reduces to Newton's law of cooling — the T⁴ rule that governs stars, planets and climate.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Stefan-Boltzmann Law applies",
-    "Note 2: Stefan-Boltzmann Law connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Stefan-Boltzmann Law",
-    "Note 4: Remember the units and dimensions involved in Stefan-Boltzmann Law",
-    "Note 5: Stefan-Boltzmann Law frequently appears in examination questions"
+    "Wien's displacement law (λ_m T = constant) explains colour change with temperature — add it for depth."
   ],
   "importantNotes": [
     "Verified PYQ: Stefan's law + doubling factor (2024, 3m)."
@@ -51,34 +47,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Stefan-Boltzmann Law is in:",
+      "question": "Doubling absolute temperature multiplies radiated power by:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "2",
+        "4",
+        "8",
+        "16"
       ],
-      "answer": "A"
+      "answer": "D",
+      "explanation": "T⁴ law."
     },
     {
-      "question": "For Stefan-Boltzmann Law, which condition is necessary?",
+      "question": "A black body is:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Black coloured object",
+        "Perfect absorber and emitter",
+        "Mirror",
+        "Always cold"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Stefan-Boltzmann Law?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Ideal reference."
     },
     {
       "question": "Which statement about Stefan-Boltzmann Law is FALSE?",
@@ -95,11 +83,7 @@
     "**The fourth power is why small temperature changes have huge radiative consequences.**"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Stefan-Boltzmann Law",
-    "Task 2: Derive the main formula for Stefan-Boltzmann Law",
-    "Task 3: Create a concept map for Stefan-Boltzmann Law",
-    "Task 4: Practice previous year exam questions on Stefan-Boltzmann Law",
-    "Task 5: Explain Stefan-Boltzmann Law to a peer or study group"
+    "Compute one σAT⁴ power and one temperature-doubling comparison."
   ],
   "visualType": "stefan-boltzmann",
   "keyPoints": [
@@ -245,5 +229,22 @@
       "answer": "C",
       "explanation": "By definition."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain radiation, black body and Stefan–Boltzmann law.",
+      "steps": [
+        "Radiation — EM emission by all bodies above 0 K",
+        "Black body — perfect absorber and emitter; cavity model",
+        "E = σAT⁴ (σ = 5.67×10⁻⁸ W/m²K⁴)",
+        "Prevost's theory of heat exchange; Kirchhoff's good absorber = good emitter"
+      ],
+      "answer": "Radiation follows the T⁴ law; a black body is the ideal reference emitter."
+    }
+  ],
+  "numericals": [
+    "Problem: Find the power radiated by a 0.1 m² black body at 727 °C.",
+    "Problem: Compare radiated power when a body's absolute temperature doubles."
   ]
 }

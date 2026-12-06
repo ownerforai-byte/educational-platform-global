@@ -34,11 +34,7 @@
   ],
   "summary": "When light in a denser medium meets a rarer boundary, the refracted ray bends away; at the **critical angle** C it grazes the surface ($\\sin C = 1/n$), and beyond C the light is **totally internally reflected** — returned completely into the denser medium. Two conditions: travel **denser → rarer** and **i > C** (NEB 2022, 2024, 2m). For glass (n = 1.5) C ≈ 41.8° (NEB 2024, 2m); a measured C = 42° gives n ≈ 1.49 (NEB 2021, 2m). Because TIR is lossless it powers **totally reflecting prisms** (periscopes, binoculars — NEB 2024, 3m), optical fibres, diamond brilliance and mirages.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Total Internal Reflection applies",
-    "Note 2: Total Internal Reflection connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Total Internal Reflection",
-    "Note 4: Remember the units and dimensions involved in Total Internal Reflection",
-    "Note 5: Total Internal Reflection frequently appears in examination questions"
+    "Optical fibres use continuous TIR at grazing incidence — explain the core-and-cladding design."
   ],
   "importantNotes": [
     "Verified PYQs: TIR + conditions 2022 2m and 2024 2m; critical angle 1.5 2024 2m; critical angle 42° → n 2021 2m; reflecting prisms 2024 3m."
@@ -51,34 +47,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Total Internal Reflection is in:",
+      "question": "The critical angle for a medium of n = 2 is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "30°",
+        "45°",
+        "60°",
+        "90°"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "sin C = 1/2."
     },
     {
-      "question": "For Total Internal Reflection, which condition is necessary?",
+      "question": "Light travelling from glass to air above C undergoes:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Refraction",
+        "Absorption",
+        "Total internal reflection",
+        "Dispersion"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Total Internal Reflection?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "No refracted ray."
     },
     {
       "question": "Which statement about Total Internal Reflection is FALSE?",
@@ -95,11 +83,7 @@
     "**The critical angle is where refraction dies** — sin C = 1/n comes straight from Snell's law with r = 90°."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Total Internal Reflection",
-    "Task 2: Derive the main formula for Total Internal Reflection",
-    "Task 3: Create a concept map for Total Internal Reflection",
-    "Task 4: Practice previous year exam questions on Total Internal Reflection",
-    "Task 5: Explain Total Internal Reflection to a peer or study group"
+    "Compute one refraction angle and one critical angle."
   ],
   "visualType": "tir",
   "keyPoints": [
@@ -245,5 +229,32 @@
       "answer": "B",
       "explanation": "Light exits only through the top."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the laws of refraction and explain refractive index relations.",
+      "steps": [
+        "sin i/sin r = n₂₁ (Snell)",
+        "n₂₁ = n₂/n₁; n = c/v — optical density",
+        "Lateral shift through a glass slab: t sin(i−r)/cos r",
+        "Reversibility of light paths"
+      ],
+      "answer": "Refraction bends light per Snell's law; refractive index measures optical density."
+    },
+    {
+      "id": "2",
+      "question": "Explain total internal reflection and its applications.",
+      "steps": [
+        "Condition: dense → rare medium AND i > critical angle C",
+        "sin C = 1/n",
+        "Applications — optical fibres, prisms in binoculars, mirage/diamond brilliance"
+      ],
+      "answer": "Beyond the critical angle light reflects totally — the basis of fibre optics."
+    }
+  ],
+  "numericals": [
+    "Problem: Light passes from water (n = 1.33) to glass (n = 1.5) at 40° incidence — find the refraction angle.",
+    "Problem: Find the critical angle for glass–air (n = 1.5)."
   ]
 }

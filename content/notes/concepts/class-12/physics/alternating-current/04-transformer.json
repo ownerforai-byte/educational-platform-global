@@ -74,11 +74,7 @@
   ],
   "summary": "A transformer changes AC voltage based on mutual induction. It uses the turns ratio to step voltage up or down, while ideally conserving power. Energy losses are mitigated through core design and winding techniques.",
   "specialNotes": [
-    "Note 1: V_s/V_p = N_s/N_p. If N_s > N_p, it is a step-up transformer.",
-    "Note 2: Transformers operate only on AC.",
-    "Note 3: Eddy current loss is reduced by lamination.",
-    "Note 4: Hysteresis loss is reduced by using soft iron cores.",
-    "Note 5: Efficiency is always less than 100% in practical transformers."
+    "Power conservation (ideal): I_s/I_p = N_p/N_s — voltage up means current down."
   ],
   "importantStatements": [
     "A transformer has two coils on an iron core. An alternating current in the primary changes the flux, and that changing flux induces an emf in the secondary. A steady direct current does not keep inducing a secondary emf.",
@@ -86,11 +82,8 @@
     "An ideal transformer wastes no power, so V_p I_p = V_s I_s. A step-up of voltage is a step-down of current. Energy is not created."
   ],
   "importantNotes": [
-    "Note 1: Power output is always less than power input in practical cases.",
-    "Note 2: Use transformer ratio for turns, voltage, and current relationships.",
-    "Note 3: DC causes a transformer to burn out due to lack of back EMF/reactance.",
-    "Note 4: Study the construction of laminated cores.",
-    "Note 5: Flux linkage is assumed to be perfect in an ideal transformer."
+    "LC oscillation f = 1/2π√(LC).",
+    "Transformer ratio and transmission economics."
   ],
   "examShortTricks": [
     "Trick 1: Turns ratio = Voltage ratio.",
@@ -166,11 +159,7 @@
     "Concept 5: Step-up/down"
   ],
   "importantTasks": [
-    "Task 1: Perform transformer ratio calculations.",
-    "Task 2: Calculate efficiency.",
-    "Task 3: Identify energy loss mechanisms.",
-    "Task 4: Explain construction features (lamination).",
-    "Task 5: Compare step-up and step-down types."
+    "Compute one LC frequency and one transformer ratio."
   ],
   "numericals": [
     "Set up the defining equation for \"Transformer — principle, types, and losses\", substitute simple values, and compute the result with units.",

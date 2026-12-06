@@ -513,5 +513,45 @@
       ],
       "answer": "C"
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define moment/torque and state the conditions of equilibrium.",
+      "steps": [
+        "Torque τ = r × F = force × perpendicular distance",
+        "Equilibrium: ΣF = 0 and Στ = 0",
+        "Choose a pivot wisely to eliminate unknown reaction",
+        "Solve beam/ladder problems"
+      ],
+      "answer": "Rotational equilibrium needs zero net force and zero net torque about any point."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Torque is maximum when force is:",
+      "options": [
+        "Parallel to r",
+        "Perpendicular to r",
+        "Zero",
+        "At the pivot"
+      ],
+      "answer": "B",
+      "explanation": "sinθ = 1."
+    },
+    {
+      "question": "A body in equilibrium has:",
+      "options": [
+        "Zero velocity only",
+        "ΣF = 0 and Στ = 0",
+        "Zero acceleration only",
+        "Constant torque"
+      ],
+      "answer": "B",
+      "explanation": "Both conditions."
+    }
+  ],
+  "numericals": [
+    "Problem: A uniform 4 m beam of 200 N rests on two supports 1 m from each end. Find the support reactions when a 300 N load sits at the centre."
   ]
 }

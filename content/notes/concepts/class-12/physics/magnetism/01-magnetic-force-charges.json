@@ -26,7 +26,7 @@
     "Solve at least 5 problems on magnetic force on moving charges from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Compute one radius of curvature."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
@@ -61,11 +61,7 @@
   ],
   "summary": "Magnetic Force on Moving Charges is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Magnetic Force on Moving Charges applies",
-    "Note 2: Magnetic Force on Moving Charges connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Magnetic Force on Moving Charges",
-    "Note 4: Remember the units and dimensions involved in Magnetic Force on Moving Charges",
-    "Note 5: Magnetic Force on Moving Charges frequently appears in examination questions"
+    "Cyclotron frequency f = qB/2πm is speed-independent — the design principle of cyclotrons."
   ],
   "importantStatements": [
     "A charge moving in a magnetic field feels F = q v B sinθ, where θ is the angle between the velocity and the field. The force is zero if the charge is at rest or if it moves parallel to the field.",
@@ -73,11 +69,8 @@
     "Because the force is always perpendicular to the velocity, it does no work and does not change the speed. It changes only the direction."
   ],
   "importantNotes": [
-    "Note 1: Magnetic Force on Moving Charges is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Magnetic Force on Moving Charges",
-    "Note 3: Magnetic Force on Moving Charges has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Magnetic Force on Moving Charges",
-    "Note 5: Cross-check your answers using alternative methods for Magnetic Force on Moving Charges"
+    "F = qvB sinθ; r = mv/qB.",
+    "Lorentz force combines E and B effects."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Magnetic Force on Moving Charges formula",
@@ -94,34 +87,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Magnetic Force on Moving Charges is in:",
+      "question": "Magnetic force on a charge moving parallel to B is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "qvB",
+        "Zero",
+        "qvB/2",
+        "Maximum"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "sinθ = 0."
     },
     {
-      "question": "For Magnetic Force on Moving Charges, which condition is necessary?",
+      "question": "The radius of a charge's circular path is:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "qB/mv",
+        "mv/qB",
+        "qvB/m",
+        "mq/B"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Magnetic Force on Moving Charges?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Centripetal balance."
     },
     {
       "question": "Which statement about Magnetic Force on Moving Charges is FALSE?",
@@ -142,11 +127,7 @@
     "Concept 5: Connection between Magnetic Force on Moving Charges and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Magnetic Force on Moving Charges",
-    "Task 2: Derive the main formula for Magnetic Force on Moving Charges",
-    "Task 3: Create a concept map for Magnetic Force on Moving Charges",
-    "Task 4: Practice previous year exam questions on Magnetic Force on Moving Charges",
-    "Task 5: Explain Magnetic Force on Moving Charges to a peer or study group"
+    "Compute one radius of curvature and one velocity-selector condition."
   ],
   "mcqs": [
     {
@@ -202,5 +183,9 @@
       ],
       "answer": "0.010 N, perpendicular to the velocity."
     }
+  ],
+  "numericals": [
+    "Problem: A proton moves at 10⁶ m/s perpendicular to a 0.5 T field. Find the force and the circle's radius.",
+    "Problem: Explain the velocity-selector condition v = E/B."
   ]
 }

@@ -75,11 +75,7 @@
   ],
   "summary": "Prism formula — relation between A, δ_min and n is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Prism formula — relation between A, δ_min and n applies",
-    "Note 2: Prism formula — relation between A, δ_min and n connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Prism formula — relation between A, δ_min and n",
-    "Note 4: Remember the units and dimensions involved in Prism formula — relation between A, δ_min and n",
-    "Note 5: Prism formula — relation between A, δ_min and n frequently appears in examination questions"
+    "Optical fibres use continuous TIR at grazing incidence — explain the core-and-cladding design."
   ],
   "importantStatements": [
     "Statement 1: Definition of Prism formula — relation between A, δ_min and n",
@@ -89,11 +85,8 @@
     "Statement 5: Corollary or consequence of Prism formula — relation between A, δ_min and n"
   ],
   "importantNotes": [
-    "Note 1: Prism formula — relation between A, δ_min and n is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Prism formula — relation between A, δ_min and n",
-    "Note 3: Prism formula — relation between A, δ_min and n has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Prism formula — relation between A, δ_min and n",
-    "Note 5: Cross-check your answers using alternative methods for Prism formula — relation between A, δ_min and n"
+    "Snell's law; n = c/v.",
+    "TIR: i > C where sin C = 1/n."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Prism formula — relation between A, δ_min and n formula",
@@ -110,34 +103,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Prism formula — relation between A, δ_min and n is in:",
+      "question": "The critical angle for a medium of n = 2 is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "30°",
+        "45°",
+        "60°",
+        "90°"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "sin C = 1/2."
     },
     {
-      "question": "For Prism formula — relation between A, δ_min and n, which condition is necessary?",
+      "question": "Light travelling from glass to air above C undergoes:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Refraction",
+        "Absorption",
+        "Total internal reflection",
+        "Dispersion"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Prism formula — relation between A, δ_min and n?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "No refracted ray."
     },
     {
       "question": "Which statement about Prism formula — relation between A, δ_min and n is FALSE?",
@@ -158,10 +143,57 @@
     "Concept 5: Connection between Prism formula — relation between A, δ_min and n and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Prism formula — relation between A, δ_min and n",
-    "Task 2: Derive the main formula for Prism formula — relation between A, δ_min and n",
-    "Task 3: Create a concept map for Prism formula — relation between A, δ_min and n",
-    "Task 4: Practice previous year exam questions on Prism formula — relation between A, δ_min and n",
-    "Task 5: Explain Prism formula — relation between A, δ_min and n to a peer or study group"
+    "Compute one refraction angle and one critical angle."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the laws of refraction and explain refractive index relations.",
+      "steps": [
+        "sin i/sin r = n₂₁ (Snell)",
+        "n₂₁ = n₂/n₁; n = c/v — optical density",
+        "Lateral shift through a glass slab: t sin(i−r)/cos r",
+        "Reversibility of light paths"
+      ],
+      "answer": "Refraction bends light per Snell's law; refractive index measures optical density."
+    },
+    {
+      "id": "2",
+      "question": "Explain total internal reflection and its applications.",
+      "steps": [
+        "Condition: dense → rare medium AND i > critical angle C",
+        "sin C = 1/n",
+        "Applications — optical fibres, prisms in binoculars, mirage/diamond brilliance"
+      ],
+      "answer": "Beyond the critical angle light reflects totally — the basis of fibre optics."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The critical angle for a medium of n = 2 is:",
+      "options": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answer": "A",
+      "explanation": "sin C = 1/2."
+    },
+    {
+      "question": "Light travelling from glass to air above C undergoes:",
+      "options": [
+        "Refraction",
+        "Absorption",
+        "Total internal reflection",
+        "Dispersion"
+      ],
+      "answer": "C",
+      "explanation": "No refracted ray."
+    }
+  ],
+  "numericals": [
+    "Problem: Light passes from water (n = 1.33) to glass (n = 1.5) at 40° incidence — find the refraction angle.",
+    "Problem: Find the critical angle for glass–air (n = 1.5)."
   ]
 }

@@ -35,11 +35,7 @@
   ],
   "summary": "In a crystal, overlapping atomic orbitals split each atomic level into a near-continuous **band**; the highest filled one is the **valence band**, the next the **conduction band**, separated by the **forbidden gap** E_g. **Metals** (Cu, Ag) have overlapping or partly-filled bands — free conduction. **Insulators** (diamond, E_g ≈ 6 eV) have a wide gap (> 3 eV) blocking excitation. **Semiconductors** (Si 1.1 eV, Ge 0.7 eV) have a narrow gap — thermal energy creates electron–hole pairs. Hence heating raises a semiconductor's conductivity (more carriers) but lowers a metal's (more scattering) — NEB 2023 and 2024 both asked the 5m band-theory explanation.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Energy bands in solids (qualitative ideas) applies",
-    "Note 2: Energy bands in solids (qualitative ideas) connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Energy bands in solids (qualitative ideas)",
-    "Note 4: Remember the units and dimensions involved in Energy bands in solids (qualitative ideas)",
-    "Note 5: Energy bands in solids (qualitative ideas) frequently appears in examination questions"
+    "Donors give electrons (n-type); acceptors give holes (p-type) — remember by charge of majority carrier."
   ],
   "importantStatements": [
     "\"In solids, overlapping atomic orbitals split discrete levels into energy bands separated by forbidden gaps.\""
@@ -55,34 +51,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Energy bands in solids (qualitative ideas) is in:",
+      "question": "Silicon's band gap is about:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "0.01 eV",
+        "1.1 eV",
+        "5 eV",
+        "10 eV"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Small-gap semiconductor."
     },
     {
-      "question": "For Energy bands in solids (qualitative ideas), which condition is necessary?",
+      "question": "Phosphorus doping in silicon gives:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "p-type",
+        "n-type",
+        "intrinsic",
+        "insulator"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Energy bands in solids (qualitative ideas)?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Pentavalent donor."
     },
     {
       "question": "Which statement about Energy bands in solids (qualitative ideas) is FALSE?",
@@ -99,11 +87,7 @@
     "**Conduction needs electrons in partly-empty bands** — a full band carries no net current."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Energy bands in solids (qualitative ideas)",
-    "Task 2: Derive the main formula for Energy bands in solids (qualitative ideas)",
-    "Task 3: Create a concept map for Energy bands in solids (qualitative ideas)",
-    "Task 4: Practice previous year exam questions on Energy bands in solids (qualitative ideas)",
-    "Task 5: Explain Energy bands in solids (qualitative ideas) to a peer or study group"
+    "Draw three band diagrams and explain n/p doping."
   ],
   "tabGroup": "energy-bands-in-solids",
   "enrichedContent": {
@@ -241,5 +225,32 @@
       "answer": "C",
       "explanation": "2023 and 2024."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain energy bands and classify solids as conductors, insulators and semiconductors.",
+      "steps": [
+        "Band formation — atomic levels broaden in crystals",
+        "Conduction band, valence band, forbidden gap",
+        "Conductor — overlapping bands; insulator — large gap (~5 eV+); semiconductor — small gap (~1 eV)",
+        "Temperature behaviour differs"
+      ],
+      "answer": "Band gaps determine electrical classification; semiconductors have small, thermally bridgeable gaps."
+    },
+    {
+      "id": "2",
+      "question": "Distinguish intrinsic and extrinsic semiconductors.",
+      "steps": [
+        "Intrinsic — pure Si/Ge; electron–hole pairs equal",
+        "n-type — pentavalent doping (P, As): electrons majority",
+        "p-type — trivalent doping (B, Al): holes majority",
+        "Majority/minority carriers and neutrality"
+      ],
+      "answer": "Doping creates majority carriers: electrons in n-type, holes in p-type."
+    }
+  ],
+  "numericals": [
+    "Conceptual: explain why a semiconductor's resistance falls with temperature while a metal's rises."
   ]
 }

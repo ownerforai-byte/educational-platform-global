@@ -16,7 +16,7 @@
     "**Capacitors — combinations classified**\n\n| Connection | Equivalent | Shared |\n|---|---|---|\n| Parallel | Sum C | Voltage |\n| Series | 1/C sum | Charge |"
   ],
   "examNotes": [
-    "Focus on numerical problems from Capacitance",
+    "State the balance condition for the meter-bridge application: unknown S = R·(balance length/(100 − length)).",
     "Practice previous year questions on Capacitance",
     "Learn the derivations for Capacitance thoroughly",
     "Review common mistakes related to Capacitance"
@@ -41,40 +41,32 @@
     "Solve at least 5 problems on capacitance from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type.",
+    "Reduce one mixed network.",
     "one worked example for \"Capacitance and capacitors — parallel plate, series and p…\" — check units / edge cases.",
     "recall card: definition → formula → limit → one error to avoid."
   ],
   "mcs": [
     {
-      "question": "The primary application of Capacitance is in:",
+      "question": "Three equal resistors R in parallel give:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "3R",
+        "R/3",
+        "R",
+        "R²"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Three paths."
     },
     {
-      "question": "For Capacitance, which condition is necessary?",
+      "question": "A balanced Wheatstone bridge draws current through the galvanometer of:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Maximum",
+        "Zero",
+        "Half",
+        "Unknown"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Capacitance?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Equal potentials."
     },
     {
       "question": "Which statement about Capacitance is FALSE?",
@@ -134,5 +126,35 @@
     "Parallel: capacitances add; same V across all.",
     "Series: reciprocals add; same Q on all.",
     "Stored energy U = ½CV² = Q²/2C."
+  ],
+  "confusion": [
+    "❌ Parallel resistance always increases. ✅ It decreases below the smallest branch — more paths for current."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Analyse series-parallel resistor networks.",
+      "steps": [
+        "Series: R = ΣRᵢ (same I); parallel: 1/R = Σ1/Rᵢ (same V)",
+        "Reduce step by step; redraw the circuit",
+        "Current division: I₁ = I·R₂/(R₁+R₂)",
+        "Wheatstone bridge balance: P/Q = R/S — no current through galvanometer"
+      ],
+      "answer": "Networks reduce by series-parallel rules; balanced bridges detect resistance ratios."
+    }
+  ],
+  "specialNotes": [
+    "Meter bridge finds unknown resistance from the balance point — know the working sketch."
+  ],
+  "importantNotes": [
+    "Series/parallel reduction; current division.",
+    "Wheatstone balance: P/Q = R/S."
+  ],
+  "numericals": [
+    "Problem: Find the equivalent resistance of 6 Ω and 3 Ω in parallel, in series with 5 Ω, across 12 V — find all currents.",
+    "Problem: A Wheatstone bridge has P = 4, Q = 6, R = 8 — find S for balance."
+  ],
+  "importantTasks": [
+    "Reduce one network and balance one Wheatstone bridge."
   ]
 }

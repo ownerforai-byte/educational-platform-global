@@ -180,5 +180,90 @@
     "Use typical latent heat values to solve problems involving phase changes.",
     "Apply the concept of phase change to problems involving the triple point and critical point."
   ],
-  "visualType": "phase-diagrams"
+  "visualType": "phase-diagrams",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain change of phase and latent heat.",
+      "steps": [
+        "During phase change, temperature stays constant while heat is absorbed/released",
+        "Latent heat of fusion (ice → water, 334 kJ/kg) and vaporisation (2256 kJ/kg)",
+        "Q = mL",
+        "Cooling curve interpretation"
+      ],
+      "answer": "Latent heat changes phase without changing temperature."
+    },
+    {
+      "id": "2",
+      "question": "State the principle of calorimetry and apply it.",
+      "steps": [
+        "Heat lost by hot body = heat gained by cold body (isolated system)",
+        "Q = mcΔT for each component; include the calorimeter",
+        "Solve for the unknown (final temperature or specific heat)"
+      ],
+      "answer": "Energy bookkeeping in an isolated mixture determines the equilibrium temperature."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "During melting at 0 °C, water's temperature:",
+      "options": [
+        "Rises",
+        "Stays constant",
+        "Falls",
+        "Oscillates"
+      ],
+      "answer": "B",
+      "explanation": "Latent heat absorbed."
+    },
+    {
+      "question": "Calorimetry assumes:",
+      "options": [
+        "Heat gain ≠ loss",
+        "Heat lost = heat gained",
+        "No container",
+        "Changing mass"
+      ],
+      "answer": "B",
+      "explanation": "Isolated system."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "During melting at 0 °C, water's temperature:",
+      "options": [
+        "Rises",
+        "Stays constant",
+        "Falls",
+        "Oscillates"
+      ],
+      "answer": "B",
+      "explanation": "Latent heat absorbed."
+    },
+    {
+      "question": "Calorimetry assumes:",
+      "options": [
+        "Heat gain ≠ loss",
+        "Heat lost = heat gained",
+        "No container",
+        "Changing mass"
+      ],
+      "answer": "B",
+      "explanation": "Isolated system."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: latent heat + calorimetry."
+  ],
+  "specialNotes": [
+    "Steam burns are worse than boiling-water burns at the same mass because of latent heat — vivid example."
+  ],
+  "importantNotes": [
+    "Q = mL during phase change at constant temperature.",
+    "Calorimetry: heat lost = heat gained."
+  ],
+  "numericals": [
+    "Problem: 0.1 kg of ice at 0 °C is added to 0.5 kg of water at 30 °C. Find the final temperature (L_f = 334 kJ/kg, c = 4200 J/kgK).",
+    "Problem: A calorimeter method determines the specific heat of a metal — outline the calculation."
+  ]
 }

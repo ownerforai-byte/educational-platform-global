@@ -508,5 +508,55 @@
       "answer": "C"
     }
   ],
-  "visualType": "elastic-collisions"
+  "visualType": "elastic-collisions",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define work, energy and power with units.",
+      "steps": [
+        "Work W = F·d cosθ — zero when perpendicular",
+        "Energy — capacity to do work (J)",
+        "Power P = W/t = F·v (W)"
+      ],
+      "answer": "Work transfers energy; power measures the rate of that transfer."
+    },
+    {
+      "id": "2",
+      "question": "Compute work done by a variable force.",
+      "steps": [
+        "W = ∫F dx — area under F–x graph",
+        "Spring: W = ½kx²",
+        "Graph method for piecewise forces"
+      ],
+      "answer": "Variable-force work is the area under the F–x curve."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Work done by centripetal force in circular motion is:",
+      "options": [
+        "Maximum",
+        "Zero",
+        "Negative",
+        "mv²/r"
+      ],
+      "answer": "B",
+      "explanation": "Force ⊥ displacement."
+    },
+    {
+      "question": "1 horsepower ≈:",
+      "options": [
+        "746 W",
+        "1000 W",
+        "550 W",
+        "100 W"
+      ],
+      "answer": "A",
+      "explanation": "Standard conversion."
+    }
+  ],
+  "numericals": [
+    "Problem: A 50 N force at 60° moves a body 5 m. Find the work done.",
+    "Problem: A 60 kg person climbs 5 m stairs in 10 s. Find the power (g = 10)."
+  ]
 }

@@ -468,5 +468,22 @@
       "answer": "B",
       "explanation": "Identical force-resolution geometry."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Analyse motion in a vertical circle and banked tracks.",
+      "steps": [
+        "Vertical circle: tension max at bottom (T = mv²/r + mg), min at top (T = mv²/r − mg)",
+        "Minimum top speed for string contact: √(gr)",
+        "Banked track (frictionless): tanθ = v²/rg",
+        "With friction: v²max/rg = (μ + tanθ)/(1 − μ tanθ)"
+      ],
+      "answer": "Vertical-circle tensions differ top/bottom; banking supplies the centripetal component via the normal reaction."
+    }
+  ],
+  "numericals": [
+    "Problem: A bucket of water is whirled in a vertical circle of radius 1 m. Find the minimum speed at the top to keep water in (g = 10).",
+    "Problem: A road bends at 20° for 20 m/s. Find the banking angle's requirement or verify (g = 10)."
   ]
 }

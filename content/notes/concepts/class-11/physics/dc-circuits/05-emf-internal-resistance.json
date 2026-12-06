@@ -45,7 +45,7 @@
     "Solve at least 5 problems on emf and internal resistance from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Solve one cell-load problem."
   ],
   "universalFacts": [
     "The internal resistance of a typical AA alkaline cell is about 0.15 $\\\\\\Omega$ when fresh, but increases to 0.5 $\\\\\\Omega$ or more as it discharges.",
@@ -84,17 +84,11 @@
     "Q5. What are the applications of EMF and Internal Resistance?"
   ],
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which EMF and Internal Resistance applies",
-    "Note 2: EMF and Internal Resistance connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of EMF and Internal Resistance",
-    "Note 4: Remember the units and dimensions involved in EMF and Internal Resistance",
-    "Note 5: EMF and Internal Resistance frequently appears in examination questions"
+    "Maximum power transfer: external R = internal r — a favourite extension."
   ],
   "importantNotes": [
-    "Note 2: Remember the distinction between different types in EMF and Internal Resistance",
-    "Note 3: EMF and Internal Resistance has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for EMF and Internal Resistance",
-    "Note 5: Cross-check your answers using alternative methods for EMF and Internal Resistance"
+    "V = ε − Ir; cell combination rules.",
+    "Series adds EMF and r; parallel divides r."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable EMF and Internal Resistance formula",
@@ -104,7 +98,7 @@
     "Trick 5: Time-saving approach for EMF and Internal Resistance problems"
   ],
   "examNotes": [
-    "Focus on numerical problems from EMF and Internal Resistance",
+    "V = ε − Ir only while current flows — quote the open-circuit case too.",
     "Practice previous year questions on EMF and Internal Resistance",
     "Learn the derivations for EMF and Internal Resistance thoroughly",
     "Review common mistakes related to EMF and Internal Resistance"
@@ -117,42 +111,30 @@
     "Concept 5: Connection between EMF and Internal Resistance and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on EMF and Internal Resistance",
-    "Task 2: Derive the main formula for EMF and Internal Resistance",
-    "Task 3: Create a concept map for EMF and Internal Resistance",
-    "Task 4: Practice previous year exam questions on EMF and Internal Resistance",
-    "Task 5: Explain EMF and Internal Resistance to a peer or study group"
+    "Compute terminal voltage and current for one loaded cell."
   ],
   "mcs": [
     {
-      "question": "The primary application of EMF and Internal Resistance is in:",
+      "question": "Terminal voltage equals EMF when:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Always",
+        "No current flows",
+        "r = ∞",
+        "Charging"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "No internal drop."
     },
     {
-      "question": "For EMF and Internal Resistance, which condition is necessary?",
+      "question": "Identical cells in parallel give:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "nε, nr",
+        "ε, r/n",
+        "nε, r/n",
+        "ε, nr"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in EMF and Internal Resistance?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Same EMF, shared current."
     },
     {
       "question": "Which statement about EMF and Internal Resistance is FALSE?",
@@ -225,5 +207,46 @@
         ]
       }
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define EMF, internal resistance and cell combinations.",
+      "steps": [
+        "EMF ε — open-circuit potential difference; V = ε − Ir under load",
+        "Internal resistance r — inside the cell",
+        "Series cells: ε_total = Σε, r_total = Σr",
+        "Parallel identical cells: ε same, r/n"
+      ],
+      "answer": "Terminal voltage differs from EMF by the internal drop; combinations follow battery rules."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Terminal voltage equals EMF when:",
+      "options": [
+        "Always",
+        "No current flows",
+        "r = ∞",
+        "Charging"
+      ],
+      "answer": "B",
+      "explanation": "No internal drop."
+    },
+    {
+      "question": "Identical cells in parallel give:",
+      "options": [
+        "nε, nr",
+        "ε, r/n",
+        "nε, r/n",
+        "ε, nr"
+      ],
+      "answer": "B",
+      "explanation": "Same EMF, shared current."
+    }
+  ],
+  "numericals": [
+    "Problem: A cell of EMF 2 V, internal resistance 0.5 Ω drives a 4.5 Ω resistor. Find current and terminal voltage.",
+    "Problem: Four 2 V cells with 0.2 Ω each in series — find total EMF, total r and current through 3.2 Ω."
+  ]
 }

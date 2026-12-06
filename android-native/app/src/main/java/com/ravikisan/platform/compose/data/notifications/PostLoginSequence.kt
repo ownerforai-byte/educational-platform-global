@@ -3,7 +3,7 @@ package com.ravikisan.platform.compose.data.notifications
 /**
  * The timed post-login notification sequence shown to a signed-in member:
  *
- *   0 min   "Welcome aboard"            (tier-aware)
+ *   0 min   "Welcome to Verner"            (tier-aware)
  *   5 min   "Use the full potential…"    (tier-aware)
  *   10 min  "Upgrade your tier"          (ONLY for non-owner, non-pro, ONCE
  *                                        ever per account)
@@ -65,7 +65,7 @@ fun memberSequence(
         0 -> SequenceNotification(
             id = 5101,
             kind = "sequence_welcome",
-            title = "Welcome aboard",
+            title = "Welcome to Verner",
             body = "$tierLabel$hi - your study space is ready. NEB notes, PYQs, labs and Veer AI are one tap away.",
             navigateTo = "/home",
         )

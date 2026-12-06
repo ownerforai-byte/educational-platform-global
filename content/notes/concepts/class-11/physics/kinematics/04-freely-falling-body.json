@@ -74,10 +74,7 @@
   ],
   "summary": "Free fall is uniform acceleration $g$ with no air resistance: all bodies fall alike. With one consistent sign convention, the three equations of motion give every free-fall result — dropped bodies ($h = \\tfrac{1}{2}gt^2$, $v = \\sqrt{2gh}$), bodies thrown up ($h_{max} = u^2/2g$, $T = 2u/g$), and mixed cases. The up–down symmetry (equal times and speeds) is the key structural insight, and $v = 0$ with $a = g$ at the top is the classic conceptual test point. Motion of a Freely Falling Body covers essential principles and applications.",
   "specialNotes": [
-    "Note 1: Take $g = 9.8$ m/s² unless the question says 10 — and say which you used.",
-    "Note 2: For a body thrown up, do not put $t = T/2$ anywhere except the top; the position equation is valid for the whole flight.",
-    "Note 3: Impact-speed questions: $v = \\sqrt{2gh}$ works even when $t$ is unknown — fastest route.",
-    "Note 4: Two-body fall problems: write $y_1(t)$ and $y_2(t)$ with one origin; separation is their difference — accelerations add no relative change if both are $g$."
+    "Choose and state a sign convention first in every motion problem — it prevents sign errors."
   ],
   "importantStatements": [
     "Statement 1: In free fall, every body accelerates at $g$ regardless of its mass — gravity acts identically on all masses.",
@@ -91,10 +88,8 @@
     "Statement 5: Corollary or consequence of Motion of a Freely Falling Body"
   ],
   "importantNotes": [
-    "Note 1: Fix one positive direction per problem; the sign of $g$ follows from it (up positive ⇒ $a = -g$).",
-    "Note 2: $v = \\sqrt{2gh}$ gives impact speed without needing time — quickest route for drop problems.",
-    "Note 3: Inside a freely falling lift, objects appear weightless — relative acceleration between cabin and objects is zero.",
-    "Note 4: Real falls approach terminal velocity because air resistance grows with speed; the free-fall model ignores this.",
+    "Equations: v = u + at, s = ut + ½at², v² = u² + 2as.",
+    "Free fall: a = g throughout (ignoring air).",
     "Motion of a Freely Falling Body is based on fundamental principles."
   ],
   "examShortTricks": [
@@ -174,16 +169,63 @@
     "Definition and significance of Motion of a Freely Falling Body."
   ],
   "importantTasks": [
-    "Task 1: Solve five thrown-up problems: $h_{max}$, $t_{up}$, $T$, and return speed, all from $u$ and $g$.",
-    "Task 2: Prove ascent time = descent time twice — once by equations, once by the $v$–$t$ graph symmetry.",
-    "Task 3: Solve a mixed case: thrown DOWN from a height with initial speed (find $t$ and $v$ at ground).",
-    "Task 4: Solve a lift problem (coin dropped in an ascending/descending lift) in both frames.",
-    "Task 5: Derive $h = \\tfrac{1}{2}gt^2$ from the $v$–$t$ area for a dropped body and verify the 1:3:5 pattern for $n = 1, 2, 3$."
+    "Derive all three equations of motion from one v–t sketch."
   ],
   "visualType": "free-fall",
   "specificConditions": [
     "**Universality of Free Fall:** All bodies fall with the same acceleration $g \\approx 9.8 \text{ m/s}^2$ in vacuum (no air resistance). This is a consequence of the equivalence principle — inertial mass equals gravitational mass. The Apollo 15 hammer-feather drop on the Moon confirmed this.",
     "**Sign Convention Discipline:** Choose one positive direction (e.g., up = +) and use it consistently. For up-positive: $a = -g$, $v = u - gt$, $h = ut - \frac{1}{2}gt^2$. The sign of $g$ goes into the equation ONCE — never mix conventions.",
     "**Up-Down Symmetry (No Air Resistance):** Time up = time down = $u/g$. Velocity at equal heights going up and down are equal in magnitude, opposite in direction. At the top, $v=0$ but $a=g$ downward — zero velocity does NOT mean zero acceleration."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Derive the equations of motion graphically.",
+      "steps": [
+        "v–t graph: straight line slope a",
+        "v = u + at — slope",
+        "s = ut + ½at² — area under line (rectangle + triangle)",
+        "v² = u² + 2as — eliminate t"
+      ],
+      "answer": "Slopes and areas of the v–t line yield all three equations."
+    },
+    {
+      "id": "2",
+      "question": "Solve a freely-falling-body problem.",
+      "steps": [
+        "Take g = 9.8 m/s² downward; choose sign convention",
+        "Apply v = u + gt or s = ut + ½gt²",
+        "Check the answer's sign/direction"
+      ],
+      "answer": "Free fall is uniform acceleration — apply the equations with g."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The slope of a velocity–time graph gives:",
+      "options": [
+        "Displacement",
+        "Acceleration",
+        "Distance",
+        "Jerk"
+      ],
+      "answer": "B",
+      "explanation": "Δv/Δt."
+    },
+    {
+      "question": "A body dropped from rest falls 5 m in the first second (g = 10). In 2 s it falls:",
+      "options": [
+        "10 m",
+        "20 m",
+        "15 m",
+        "40 m"
+      ],
+      "answer": "B",
+      "explanation": "s = ½gt² = 20 m."
+    }
+  ],
+  "numericals": [
+    "Problem: A stone dropped from 45 m — find time to hit ground and impact speed (g = 10 m/s²).",
+    "Problem: A ball thrown up at 20 m/s — find maximum height and total flight time."
   ]
 }

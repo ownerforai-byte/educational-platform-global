@@ -132,5 +132,57 @@
   ],
   "duplicateType": 2,
   "visualType": "potential",
-  "tabGroup": "potential-difference-potential-due-to-point-charge-potential-energy-and-electron-volt"
+  "tabGroup": "potential-difference-potential-due-to-point-charge-potential-energy-and-electron-volt",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define potential, potential difference and the electron volt.",
+      "steps": [
+        "V = W/q₀ per unit charge (volts); potential due to point charge V = kq/r",
+        "Potential difference — work per charge between points",
+        "1 eV = 1.6×10⁻¹⁹ J — energy unit for particles",
+        "Potential gradient — E = −dV/dr"
+      ],
+      "answer": "Potential is potential energy per unit charge; the electron volt is the atomic-scale energy unit."
+    },
+    {
+      "id": "2",
+      "question": "Explain equipotential surfaces and their properties.",
+      "steps": [
+        "Surface of constant potential",
+        "E ⊥ surface everywhere; no work moving a charge along it",
+        "Spacing indicates field strength",
+        "Sphere around point charge; parallel planes for uniform field"
+      ],
+      "answer": "Equipotential surfaces are perpendicular to field lines; no work is done moving along them."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Work done moving a charge on an equipotential surface is:",
+      "options": [
+        "Maximum",
+        "Zero",
+        "qV",
+        "Negative"
+      ],
+      "answer": "B",
+      "explanation": "ΔV = 0."
+    },
+    {
+      "question": "1 eV equals:",
+      "options": [
+        "1.6×10⁻¹⁹ J",
+        "9×10⁹ J",
+        "6.02×10²³ J",
+        "1 J"
+      ],
+      "answer": "A",
+      "explanation": "Elementary charge × volt."
+    }
+  ],
+  "numericals": [
+    "Problem: Find the potential at 0.5 m from a 4 μC charge.",
+    "Problem: An electron accelerated through 100 V gains what energy in joules and eV?"
+  ]
 }

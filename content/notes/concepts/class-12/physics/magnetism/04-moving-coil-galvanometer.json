@@ -26,7 +26,7 @@
     "Solve at least 5 problems on moving coil galvanometer from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Solve one force-per-metre problem."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
@@ -61,11 +61,7 @@
   ],
   "summary": "Moving Coil Galvanometer is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Moving Coil Galvanometer applies",
-    "Note 2: Moving Coil Galvanometer connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Moving Coil Galvanometer",
-    "Note 4: Remember the units and dimensions involved in Moving Coil Galvanometer",
-    "Note 5: Moving Coil Galvanometer frequently appears in examination questions"
+    "Ammeters in series, voltmeters in parallel — the connection rule follows from their resistances."
   ],
   "importantStatements": [
     "A moving-coil galvanometer has a coil of N turns and area A in the radial magnetic field of a cylindrical pole piece. The field is radial so that the plane of the coil stays parallel to B in the useful sense and the torque is N I A B for any deflection.",
@@ -73,11 +69,8 @@
     "Current sensitivity is the deflection per unit current, N A B / k. Voltage sensitivity is the deflection per unit voltage. A large N, a large area, a strong field or a weak spring increases sensitivity."
   ],
   "importantNotes": [
-    "Note 1: Moving Coil Galvanometer is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Moving Coil Galvanometer",
-    "Note 3: Moving Coil Galvanometer has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Moving Coil Galvanometer",
-    "Note 5: Cross-check your answers using alternative methods for Moving Coil Galvanometer"
+    "F/l = μ₀I₁I₂/2πd; ampere definition.",
+    "Galvanometer conversion formulas."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Moving Coil Galvanometer formula",
@@ -94,34 +87,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Moving Coil Galvanometer is in:",
+      "question": "Parallel currents in the same direction:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Repel",
+        "Attract",
+        "No force",
+        "Rotate"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Field superposition."
     },
     {
-      "question": "For Moving Coil Galvanometer, which condition is necessary?",
+      "question": "An ammeter must have:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "High resistance",
+        "Very low resistance",
+        "Infinite resistance",
+        "Variable only"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Moving Coil Galvanometer?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Minimal circuit disturbance."
     },
     {
       "question": "Which statement about Moving Coil Galvanometer is FALSE?",
@@ -142,11 +127,7 @@
     "Concept 5: Connection between Moving Coil Galvanometer and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Moving Coil Galvanometer",
-    "Task 2: Derive the main formula for Moving Coil Galvanometer",
-    "Task 3: Create a concept map for Moving Coil Galvanometer",
-    "Task 4: Practice previous year exam questions on Moving Coil Galvanometer",
-    "Task 5: Explain Moving Coil Galvanometer to a peer or study group"
+    "Convert one galvanometer into an ammeter with a shunt."
   ],
   "mcqs": [
     {
@@ -202,5 +183,9 @@
       ],
       "answer": "0.10 mA."
     }
+  ],
+  "numericals": [
+    "Problem: Two parallel wires 10 cm apart carry 5 A each in the same direction. Find the force per metre.",
+    "Problem: A galvanometer of 50 Ω, full-scale 1 mA — find the shunt for a 1 A ammeter."
   ]
 }

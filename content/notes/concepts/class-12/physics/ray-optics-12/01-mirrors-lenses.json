@@ -26,7 +26,7 @@
     "Solve at least 5 problems on mirrors and lenses from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Solve two lens problems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
@@ -61,11 +61,7 @@
   ],
   "summary": "Mirrors and Lenses is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Mirrors and Lenses applies",
-    "Note 2: Mirrors and Lenses connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Mirrors and Lenses",
-    "Note 4: Remember the units and dimensions involved in Mirrors and Lenses",
-    "Note 5: Mirrors and Lenses frequently appears in examination questions"
+    "For lenses in contact use P = P₁ + P₂; for separated lenses handle images as objects in sequence."
   ],
   "importantStatements": [
     "In the Cartesian convention the incident-light direction is positive, so a real object has a negative object distance. The mirror formula is then 1/v + 1/u = 1/f. The thin-lens formula is 1/v − 1/u = 1/f. The two formulas are not interchangeable.",
@@ -73,11 +69,8 @@
     "A convex lens has positive f. A real image on the far side of the lens has positive v. Use the lens formula there, not the mirror formula."
   ],
   "importantNotes": [
-    "Note 1: Mirrors and Lenses is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Mirrors and Lenses",
-    "Note 3: Mirrors and Lenses has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Mirrors and Lenses",
-    "Note 5: Cross-check your answers using alternative methods for Mirrors and Lenses"
+    "Mirror/lens formulae with conventions.",
+    "Lens-maker's equation and power."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Mirrors and Lenses formula",
@@ -94,34 +87,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Mirrors and Lenses is in:",
+      "question": "A diverging lens always forms an image that is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Real, inverted",
+        "Virtual, diminished",
+        "Real, magnified",
+        "Virtual, magnified"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Diverging behaviour."
     },
     {
-      "question": "For Mirrors and Lenses, which condition is necessary?",
+      "question": "Power of two lenses in contact:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Subtracts",
+        "Adds",
+        "Multiplies",
+        "Averages"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Mirrors and Lenses?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "P = P₁ + P₂."
     },
     {
       "question": "Which statement about Mirrors and Lenses is FALSE?",
@@ -142,11 +127,7 @@
     "Concept 5: Connection between Mirrors and Lenses and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Mirrors and Lenses",
-    "Task 2: Derive the main formula for Mirrors and Lenses",
-    "Task 3: Create a concept map for Mirrors and Lenses",
-    "Task 4: Practice previous year exam questions on Mirrors and Lenses",
-    "Task 5: Explain Mirrors and Lenses to a peer or study group"
+    "Solve two imaging problems with the correct conventions."
   ],
   "mcqs": [
     {
@@ -202,5 +183,9 @@
       ],
       "answer": "v = −15 cm, a real image."
     }
+  ],
+  "numericals": [
+    "Problem: An object 25 cm from a converging lens of f = 10 cm — find the image position, nature and magnification.",
+    "Problem: A concave mirror forms a real image twice the object size — find the object distance (f = 20 cm)."
   ]
 }

@@ -66,11 +66,7 @@
   ],
   "summary": "A series LCR circuit combines resistance, inductance, and capacitance. It demonstrates resonance when inductive and capacitive reactances cancel, leading to minimum impedance and maximum current.",
   "specialNotes": [
-    "Note 1: Resonance occurs when X_L = X_C.",
-    "Note 2: At resonance, current is in phase with voltage (φ=0).",
-    "Note 3: Impedance is minimum and equal to R at resonance.",
-    "Note 4: X_L increases with frequency; X_C decreases with frequency.",
-    "Note 5: The Q-factor measures the sharpness of the resonance peak."
+    "Power factor cosφ = R/Z — unity at resonance; define rms values (V_rms = V₀/√2) before power sums."
   ],
   "importantStatements": [
     "A series LCR circuit has one current through R, L and C. The resistor voltage is in phase with the current, the inductor voltage leads by 90°, and the capacitor voltage lags by 90°.",
@@ -78,11 +74,8 @@
     "The phase angle satisfies tanφ = (X_L − X_C)/R. If X_L is larger, the current lags the supply voltage. If X_C is larger, the current leads."
   ],
   "importantNotes": [
-    "Note 1: Always sketch the phasor diagram.",
-    "Note 2: Understand the phase relationship at frequencies below and above resonance.",
-    "Note 3: Resonance is used for selectivity in communication systems.",
-    "Note 4: Practice calculations for impedance at frequencies other than resonance.",
-    "Note 5: Pay close attention to the formula for Q-factor."
+    "X_L = ωL, X_C = 1/ωC; Z and phase.",
+    "Resonance frequency 1/2π√(LC)."
   ],
   "examShortTricks": [
     "Trick 1: f_r = 1 / (2π√LC).",
@@ -158,11 +151,7 @@
     "Concept 5: Q-Factor"
   ],
   "importantTasks": [
-    "Task 1: Calculate impedance for different f.",
-    "Task 2: Find resonance frequency.",
-    "Task 3: Plot I vs f (Resonance curve).",
-    "Task 4: Calculate Q-factor.",
-    "Task 5: Construct phasor diagrams."
+    "Solve one series LCR circuit for Z, I and phase."
   ],
   "mcqs": [
     {
@@ -218,5 +207,9 @@
       ],
       "answer": "Z = 5.0 Ω, and the current lags the voltage."
     }
+  ],
+  "numericals": [
+    "Problem: A series LCR circuit with R = 30 Ω, X_L = 40 Ω, X_C = 20 Ω across 100 V — find Z, I and the phase angle.",
+    "Problem: Find the resonant frequency of a 2 mH inductor with a 5 μF capacitor."
   ]
 }

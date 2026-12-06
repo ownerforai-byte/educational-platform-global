@@ -26,7 +26,7 @@
     "Solve at least 5 problems on potentiometer from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Solve two potentiometer problems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
@@ -61,11 +61,7 @@
   ],
   "summary": "Potentiometer is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Potentiometer applies",
-    "Note 2: Potentiometer connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Potentiometer",
-    "Note 4: Remember the units and dimensions involved in Potentiometer",
-    "Note 5: Potentiometer frequently appears in examination questions"
+    "Gradient k = V/L (V/m) — compute it first in every potentiometer problem."
   ],
   "importantStatements": [
     "A potentiometer is a long uniform wire carrying a steady current from a driving battery. The potential drop along the wire is uniform, so a length l corresponds to a potential difference k l, where k is the drop per unit length.",
@@ -73,11 +69,8 @@
     "Because the test cell is on open circuit at balance, the potentiometer measures emf rather than a terminal voltage under load. A voltmeter that draws current measures a slightly smaller terminal voltage."
   ],
   "importantNotes": [
-    "Note 1: Potentiometer is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Potentiometer",
-    "Note 3: Potentiometer has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Potentiometer",
-    "Note 5: Cross-check your answers using alternative methods for Potentiometer"
+    "ε ratio = length ratio at null.",
+    "Internal resistance: r = R(l₁−l₂)/l₂."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Potentiometer formula",
@@ -94,34 +87,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Potentiometer is in:",
+      "question": "The potentiometer measures EMF accurately because:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "It is long",
+        "It draws no current at balance",
+        "It has high resistance",
+        "It is cheap"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Null condition."
     },
     {
-      "question": "For Potentiometer, which condition is necessary?",
+      "question": "Sensitivity of a potentiometer increases with:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Shorter wire",
+        "Longer wire",
+        "Higher current",
+        "Smaller drop per length"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Potentiometer?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Finer gradient."
     },
     {
       "question": "Which statement about Potentiometer is FALSE?",
@@ -142,11 +127,7 @@
     "Concept 5: Connection between Potentiometer and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Potentiometer",
-    "Task 2: Derive the main formula for Potentiometer",
-    "Task 3: Create a concept map for Potentiometer",
-    "Task 4: Practice previous year exam questions on Potentiometer",
-    "Task 5: Explain Potentiometer to a peer or study group"
+    "Compare two EMFs and one internal resistance by potentiometer."
   ],
   "mcqs": [
     {
@@ -202,5 +183,9 @@
       ],
       "answer": "1.5."
     }
+  ],
+  "numericals": [
+    "Problem: Two cells balance at 60 cm and 45 cm. Find the ratio of their EMFs.",
+    "Problem: A cell balances at 75 cm; with a 10 Ω shunt it balances at 65 cm. Find internal resistance."
   ]
 }

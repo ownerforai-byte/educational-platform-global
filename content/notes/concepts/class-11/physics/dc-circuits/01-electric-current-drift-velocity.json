@@ -29,7 +29,7 @@
     "Solve at least 5 problems on electric current and drift velocity from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Compute one drift velocity."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
@@ -62,11 +62,7 @@
   ],
   "summary": "Electric Current and Drift Velocity is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Electric Current and Drift Velocity applies",
-    "Note 2: Electric Current and Drift Velocity connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Electric Current and Drift Velocity",
-    "Note 4: Remember the units and dimensions involved in Electric Current and Drift Velocity",
-    "Note 5: Electric Current and Drift Velocity frequently appears in examination questions"
+    "Resistivity is material-specific; resistance depends on geometry — distinguish in definitions."
   ],
   "importantStatements": [
     "A current of one ampere in a typical metal wire needs only a tiny drift speed, often a fraction of a millimetre per second. The lamp still lights at once because the electric field, not the drifting electron, carries the signal along the wire.",
@@ -74,11 +70,8 @@
     "n = 8.0 × 10^28 per cubic metre, A = 2.0 × 10^−6 m^2 and I = 2.56 A. Take e = 1.6 × 10^−19 C. Find v_d. v_d = I / (n e A). n e = 8.0 × 10^28 × 1.6 × 10^−19 = 1.28 × 10^10."
   ],
   "importantNotes": [
-    "Note 1: Electric Current and Drift Velocity is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Electric Current and Drift Velocity",
-    "Note 3: Electric Current and Drift Velocity has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Electric Current and Drift Velocity",
-    "Note 5: Cross-check your answers using alternative methods for Electric Current and Drift Velocity"
+    "I = neAv_d; V = IR.",
+    "ρ = RA/l; stretching changes R via l and A."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Electric Current and Drift Velocity formula",
@@ -88,41 +81,33 @@
     "Trick 5: Time-saving approach for Electric Current and Drift Velocity problems"
   ],
   "examNotes": [
-    "Focus on numerical problems from Electric Current and Drift Velocity",
+    "Drift speed is surprisingly small (~mm/s) though lights turn on instantly — explain the field-propagation distinction.",
     "Practice previous year questions on Electric Current and Drift Velocity",
     "Learn the derivations for Electric Current and Drift Velocity thoroughly",
     "Review common mistakes related to Electric Current and Drift Velocity"
   ],
   "mcs": [
     {
-      "question": "The primary application of Electric Current and Drift Velocity is in:",
+      "question": "Drift velocity is proportional to:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "I",
+        "E (electric field)",
+        "A",
+        "n"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "v_d = eEτ/m."
     },
     {
-      "question": "For Electric Current and Drift Velocity, which condition is necessary?",
+      "question": "Stretching a wire to double length makes its resistance:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Same",
+        "2R",
+        "4R",
+        "R/2"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Electric Current and Drift Velocity?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "R ∝ l² (volume fixed)."
     },
     {
       "question": "Which statement about Electric Current and Drift Velocity is FALSE?",
@@ -143,11 +128,7 @@
     "Concept 5: Connection between Electric Current and Drift Velocity and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Electric Current and Drift Velocity",
-    "Task 2: Derive the main formula for Electric Current and Drift Velocity",
-    "Task 3: Create a concept map for Electric Current and Drift Velocity",
-    "Task 4: Practice previous year exam questions on Electric Current and Drift Velocity",
-    "Task 5: Explain Electric Current and Drift Velocity to a peer or study group"
+    "Compute one drift velocity and one stretched-wire resistance."
   ],
   "mcqs": [
     {
@@ -271,5 +252,9 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Problem: A copper wire (n = 8.5×10²⁸ /m³, A = 1 mm²) carries 5 A. Find the drift velocity.",
+    "Problem: A wire of resistance 4 Ω is stretched to double its length. Find the new resistance."
+  ]
 }

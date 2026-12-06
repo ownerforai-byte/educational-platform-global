@@ -158,5 +158,63 @@
       "answer": "C",
       "explanation": "⟨KE⟩ = (3/2)kT — function of absolute temperature alone."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the kinetic molecular model and derive gas pressure.",
+      "steps": [
+        "Assumptions — point molecules, elastic collisions, no forces except during impact",
+        "Pressure arises from molecular momentum change on wall collisions",
+        "Derivation: P = (1/3)ρc²̄ (rms)",
+        "Links micro to macro"
+      ],
+      "answer": "Gas pressure is the statistical result of molecular collisions with the walls."
+    },
+    {
+      "id": "2",
+      "question": "Explain rms speed, average translational KE and Boltzmann constant.",
+      "steps": [
+        "c_rms = √(3kT/m) = √(3RT/M)",
+        "KE_avg = (3/2)kT — depends only on T",
+        "Boltzmann constant k = 1.38×10⁻²³ J/K per molecule",
+        "Temperature as molecular energy scale"
+      ],
+      "answer": "Molecular speeds follow √(T/m); average translational KE is proportional to absolute temperature."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Average translational KE of gas molecules is proportional to:",
+      "options": [
+        "V",
+        "P",
+        "T",
+        "n"
+      ],
+      "answer": "C",
+      "explanation": "(3/2)kT."
+    },
+    {
+      "question": "At the same temperature, lighter gas molecules have:",
+      "options": [
+        "Lower rms speed",
+        "Higher rms speed",
+        "Same speed",
+        "Zero speed"
+      ],
+      "answer": "B",
+      "explanation": "c ∝ 1/√m."
+    }
+  ],
+  "specialNotes": [
+    "rms speed of hydrogen vs oxygen at the same T differs by √16 = 4 — vivid comparison."
+  ],
+  "numericals": [
+    "Problem: Find the rms speed of O₂ molecules at 300 K (M = 0.032 kg/mol).",
+    "Problem: Compute the average translational KE of a gas molecule at 300 K."
+  ],
+  "importantTasks": [
+    "Compute one rms speed and one average translational KE."
   ]
 }

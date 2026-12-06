@@ -42,11 +42,7 @@
   ],
   "summary": "The kinetic-theory pressure derivation proceeds in six steps: one wall collision reverses momentum $mu \\to -mu$ (transfer $2mu$); the round trip takes $2l/u$; one molecule delivers momentum at rate $mu^2/l$; summing over N molecules gives force $m\\sum u_i^2/l$; dividing by the wall area $l^2$ gives $P = Nm\\bar{u^2}/V$; and isotropy ($\\bar{u^2} = \\bar{c^2}/3$) yields the boxed result $P = \\frac{1}{3}\\rho\\bar{c^2}$. Equating with $PV = Nk_BT$ makes temperature molecular: $\\bar{KE} = \\frac{3}{2}k_BT$, and the **rms speed** $v_{rms} = \\sqrt{3RT/M}$ follows — 517 m/s for nitrogen, 1.9 km/s for hydrogen at 300 K.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Derivation of pressure exerted by gas applies",
-    "Note 2: Derivation of pressure exerted by gas connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Derivation of pressure exerted by gas",
-    "Note 4: Remember the units and dimensions involved in Derivation of pressure exerted by gas",
-    "Note 5: Derivation of pressure exerted by gas frequently appears in examination questions"
+    "rms speed of hydrogen vs oxygen at the same T differs by √16 = 4 — vivid comparison."
   ],
   "importantStatements": [
     "\"The pressure of an ideal gas is two-thirds of the translational kinetic energy per unit volume.\""
@@ -62,34 +58,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Derivation of pressure exerted by gas is in:",
+      "question": "Average translational KE of gas molecules is proportional to:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "V",
+        "P",
+        "T",
+        "n"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "(3/2)kT."
     },
     {
-      "question": "For Derivation of pressure exerted by gas, which condition is necessary?",
+      "question": "At the same temperature, lighter gas molecules have:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Lower rms speed",
+        "Higher rms speed",
+        "Same speed",
+        "Zero speed"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Derivation of pressure exerted by gas?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "c ∝ 1/√m."
     },
     {
       "question": "Which statement about Derivation of pressure exerted by gas is FALSE?",
@@ -106,11 +94,7 @@
     "**Momentum per collision = 2mu; time per round trip = 2l/u** — the two numbers that build the derivation."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Derivation of pressure exerted by gas",
-    "Task 2: Derive the main formula for Derivation of pressure exerted by gas",
-    "Task 3: Create a concept map for Derivation of pressure exerted by gas",
-    "Task 4: Practice previous year exam questions on Derivation of pressure exerted by gas",
-    "Task 5: Explain Derivation of pressure exerted by gas to a peer or study group"
+    "Compute one rms speed and one average translational KE."
   ],
   "source": "skeleton-v2",
   "enrichedContent": {
@@ -253,5 +237,33 @@
       "answer": "C",
       "explanation": "Light molecules move fastest."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the kinetic molecular model and derive gas pressure.",
+      "steps": [
+        "Assumptions — point molecules, elastic collisions, no forces except during impact",
+        "Pressure arises from molecular momentum change on wall collisions",
+        "Derivation: P = (1/3)ρc²̄ (rms)",
+        "Links micro to macro"
+      ],
+      "answer": "Gas pressure is the statistical result of molecular collisions with the walls."
+    },
+    {
+      "id": "2",
+      "question": "Explain rms speed, average translational KE and Boltzmann constant.",
+      "steps": [
+        "c_rms = √(3kT/m) = √(3RT/M)",
+        "KE_avg = (3/2)kT — depends only on T",
+        "Boltzmann constant k = 1.38×10⁻²³ J/K per molecule",
+        "Temperature as molecular energy scale"
+      ],
+      "answer": "Molecular speeds follow √(T/m); average translational KE is proportional to absolute temperature."
+    }
+  ],
+  "numericals": [
+    "Problem: Find the rms speed of O₂ molecules at 300 K (M = 0.032 kg/mol).",
+    "Problem: Compute the average translational KE of a gas molecule at 300 K."
   ]
 }

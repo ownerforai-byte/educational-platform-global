@@ -103,7 +103,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
     // ── Account welcome & login confirmations ───────────────────────────
 
     private fun showWelcomeNotification(message: RemoteMessage, data: Map<String, String>) {
-        val title = message.notification?.title ?: data["title"] ?: "Welcome aboard!"
+        val title = message.notification?.title ?: data["title"] ?: "Welcome to Verner!"
         val body = message.notification?.body ?: data["body"]
             ?: "Your account is ready. Explore NEB notes, PYQs, labs, and Veer AI."
         val intent = Intent(this, MainActivity::class.java).apply {
@@ -122,7 +122,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
     }
 
     private fun showLoginSuccessNotification(message: RemoteMessage, data: Map<String, String>) {
-        val title = message.notification?.title ?: data["title"] ?: "Welcome aboard"
+        val title = message.notification?.title ?: data["title"] ?: "Welcome to Verner"
         val body = message.notification?.body ?: data["body"]
             ?: "Signed in. Your study space is ready."
         val intent = Intent(this, MainActivity::class.java).apply {

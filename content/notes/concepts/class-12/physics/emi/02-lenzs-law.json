@@ -26,7 +26,7 @@
     "Solve at least 5 problems on lenz's law from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Solve one flux-change EMF."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
@@ -61,11 +61,7 @@
   ],
   "summary": "Lenz's Law is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Lenz's Law applies",
-    "Note 2: Lenz's Law connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Lenz's Law",
-    "Note 4: Remember the units and dimensions involved in Lenz's Law",
-    "Note 5: Lenz's Law frequently appears in examination questions"
+    "Eddy currents (solid conductors in changing flux) — applications in induction braking and their losses in transformers."
   ],
   "importantStatements": [
     "Lenz's law says that the induced current flows so as to oppose the change in flux that produces it. It is the meaning of the minus sign in Faraday's law.",
@@ -73,11 +69,8 @@
     "If the north pole is pulled away, the flux is decreasing, and the near face becomes a south pole to attract the magnet and oppose the removal."
   ],
   "importantNotes": [
-    "Note 1: Lenz's Law is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Lenz's Law",
-    "Note 3: Lenz's Law has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Lenz's Law",
-    "Note 5: Cross-check your answers using alternative methods for Lenz's Law"
+    "ε = −dΦ/dt; Lenz's opposition.",
+    "Motional EMF = Blv."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Lenz's Law formula",
@@ -94,34 +87,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Lenz's Law is in:",
+      "question": "Lenz's law is a consequence of:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Coulomb's law",
+        "Conservation of energy",
+        "Ampère's law",
+        "Ohm's law"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Opposition costs work."
     },
     {
-      "question": "For Lenz's Law, which condition is necessary?",
+      "question": "Motional EMF of a rod (length l, speed v, field B) is:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Blv",
+        "B/lv",
+        "Bv/l",
+        "lv/B"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Lenz's Law?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "Flux cutting rate."
     },
     {
       "question": "Which statement about Lenz's Law is FALSE?",
@@ -142,11 +127,7 @@
     "Concept 5: Connection between Lenz's Law and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Lenz's Law",
-    "Task 2: Derive the main formula for Lenz's Law",
-    "Task 3: Create a concept map for Lenz's Law",
-    "Task 4: Practice previous year exam questions on Lenz's Law",
-    "Task 5: Explain Lenz's Law to a peer or study group"
+    "Compute one changing-flux EMF and derive one motional EMF."
   ],
   "mcqs": [
     {
@@ -202,5 +183,9 @@
       ],
       "answer": "A south pole, to oppose the decrease of north-pole flux."
     }
+  ],
+  "numericals": [
+    "Problem: A coil of 100 turns, area 0.01 m², experiences B falling from 0.5 T to 0 in 0.1 s (field ⊥ coil). Find the induced EMF.",
+    "Problem: A rod of length l moves at v perpendicular to B — derive the motional EMF."
   ]
 }

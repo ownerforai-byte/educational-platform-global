@@ -42,10 +42,7 @@
   ],
   "summary": "Kinematics begins with three vectors: **position** (location from an origin), **velocity** (rate of change of position, $v = dr/dt$) and **acceleration** (rate of change of velocity, $a = dv/dt$). Average values span a finite interval; instantaneous values are their limits as the interval shrinks — the tangent slope on a position–time graph gives instantaneous velocity, the tangent slope on a velocity–time graph gives acceleration, and the area under v–t gives displacement. Speed is velocity without direction; a body can hold zero velocity with full acceleration (top of a vertical throw). Uniform-acceleration numericals flow from $a = (v-u)/t$ and $s = ut + \\frac{1}{2}at^2$ — the NEB 2014 car reaching 20 m/s in 10 s gains a = 2 m/s² and s = 100 m.",
   "specialNotes": [
-    "Note 1: Carry units through calculus: if $x$ is in metres and $t$ in seconds, $v$ is m/s and $a$ is m/s² automatically.",
-    "Note 2: NEB graph questions award marks for BOTH slope reasoning and area reasoning — label which you used.",
-    "Note 3: When integrating acceleration, always determine integration constants from given initial conditions.",
-    "Note 4: In 'is the particle speeding up?' questions, compare signs of $v$ and $a$ at that instant — not the sign of $a$ alone."
+    "Always draw the x–t or v–t sketch in kinematics answers — it organises the physics."
   ],
   "importantStatements": [
     "\"The speedometer reads instantaneous speed; the odometer averages.\""
@@ -115,11 +112,7 @@
     "**The limit is the idea:** instantaneous values are average values over an interval shrunk to zero — the derivative before calculus names it."
   ],
   "importantTasks": [
-    "Task 1: Differentiate five polynomial position functions, evaluating $v$ and $a$ at specified instants.",
-    "Task 2: Sketch $x$–$t$, $v$–$t$ and $a$–$t$ triplet graphs for: uniform motion, uniformly accelerated motion, and simple back-and-forth motion.",
-    "Task 3: Given $a(t) = 4t$ with $v(0) = 5$ m/s and $x(0) = 2$ m, find $v(t)$ and $x(t)$.",
-    "Task 4: Solve the NEB past question: particle at rest — find times, positions and accelerations at those times.",
-    "Task 5: Explain to a classmate why a speedometer shows instantaneous speed and why trip-average speed can differ, using the limit definition."
+    "Solve one average-speed vs average-velocity comparison problem."
   ],
   "specificConditions": [
     "**Limit Definition Universality:** Instantaneous velocity $v = dx/dt$ and acceleration $a = dv/dt$ are defined as limits ($\\Delta t \to 0$). They apply to *any* motion — uniform or non-uniform, constant or variable acceleration. The SUVAT equations ($v = u + at$, etc.) are special cases valid *only* for constant $a$.",
@@ -306,5 +299,30 @@
       "answer": "B",
       "explanation": "Speed is constant but direction changes continuously — velocity changes, so acceleration exists."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish distance/displacement and speed/velocity.",
+      "steps": [
+        "Distance — path length, scalar; displacement — change in position, vector",
+        "Speed — distance/time; velocity — displacement/time",
+        "Example: round trip — distance 2πr, displacement 0"
+      ],
+      "answer": "Direction separates the vector pair from the scalar pair."
+    },
+    {
+      "id": "2",
+      "question": "Define instantaneous velocity and acceleration.",
+      "steps": [
+        "Instantaneous velocity — limit of Δx/Δt as Δt→0 (slope of x–t graph)",
+        "Acceleration — rate of change of velocity (slope of v–t graph)",
+        "Graph reading: slopes and areas"
+      ],
+      "answer": "Graph slopes give instantaneous rates; areas under v–t give displacement."
+    }
+  ],
+  "numericals": [
+    "Problem: A car travels 60 km east in 1 h, then 40 km west in 0.5 h. Find average speed and average velocity."
   ]
 }

@@ -66,10 +66,7 @@
   ],
   "summary": "Instantaneous velocity and acceleration are defined as limits: $v = dx/dt$ and $a = dv/dt = d^2x/dt^2$. Graphically, $v$ is the tangent slope of the $x$–$t$ curve and $a$ the tangent slope of the $v$–$t$ curve, while areas under $v$–$t$ and $a$–$t$ curves give displacement and velocity change. These definitions work for all motion — uniform or not — making them more fundamental than the constant-acceleration equations. Key exam skills: differentiating given $x(t)$, locating rest/reversal instants, and reading slopes and areas correctly with attention to signs. Instantaneous Velocity & Instantaneous Acceleration covers essential principles and applications.",
   "specialNotes": [
-    "Note 1: Carry units through calculus: if $x$ is in metres and $t$ in seconds, $v$ is m/s and $a$ is m/s² automatically.",
-    "Note 2: NEB graph questions award marks for BOTH slope reasoning and area reasoning — label which you used.",
-    "Note 3: When integrating acceleration, always determine integration constants from given initial conditions.",
-    "Note 4: In 'is the particle speeding up?' questions, compare signs of $v$ and $a$ at that instant — not the sign of $a$ alone."
+    "Always draw the x–t or v–t sketch in kinematics answers — it organises the physics."
   ],
   "importantStatements": [
     "Statement 1: Instantaneous velocity is the limit of average velocity as the time interval tends to zero: $v = dx/dt$.",
@@ -83,10 +80,8 @@
     "Statement 5: Corollary or consequence of Instantaneous Velocity & Instantaneous Acceleration"
   ],
   "importantNotes": [
-    "Note 1: Zero instantaneous velocity does not imply zero acceleration (turning points).",
-    "Note 2: Instantaneous speed equals the magnitude of instantaneous velocity, but never carries a direction.",
-    "Note 3: For constant acceleration only, $v_{avg} = (u+v)/2$; this shortcut fails when $a$ varies.",
-    "Note 4: The calculus definitions apply to ALL motion; SUVAT equations are the special case of constant $a$.",
+    "Scalars vs vectors; instantaneous rates as graph slopes.",
+    "Average vs instantaneous quantities.",
     "Instantaneous Velocity & Instantaneous Acceleration is based on fundamental principles."
   ],
   "examShortTricks": [
@@ -164,11 +159,7 @@
     "Definition and significance of Instantaneous Velocity & Instantaneous Acceleration."
   ],
   "importantTasks": [
-    "Task 1: Differentiate five polynomial position functions, evaluating $v$ and $a$ at specified instants.",
-    "Task 2: Sketch $x$–$t$, $v$–$t$ and $a$–$t$ triplet graphs for: uniform motion, uniformly accelerated motion, and simple back-and-forth motion.",
-    "Task 3: Given $a(t) = 4t$ with $v(0) = 5$ m/s and $x(0) = 2$ m, find $v(t)$ and $x(t)$.",
-    "Task 4: Solve the NEB past question: particle at rest — find times, positions and accelerations at those times.",
-    "Task 5: Explain to a classmate why a speedometer shows instantaneous speed and why trip-average speed can differ, using the limit definition."
+    "Solve one average-speed vs average-velocity comparison problem."
   ],
   "visualType": "instantaneous-velocity",
   "specificConditions": [
@@ -182,5 +173,54 @@
     "Example 3: $v(t) = 8 - 4t$: the particle reverses at $t = 2$ s where $v = 0$ but $a = -4$ m/s² throughout — illustrating reversal with constant acceleration.",
     "Example 4: Two instants with equal speeds but different velocities: $v = +10$ m/s at $t_1$ and $v = -10$ m/s at $t_2$ — same speed, opposite direction of motion.",
     "Example 5: From $a = 6t$ and $v(0) = 2$ m/s: integrate to $v = 3t^2 + 2$ and, with $x(0) = 0$, $x = t^3 + 2t$ — showing how derivatives run downward ($x \\to v \\to a$) and integrals run upward."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish distance/displacement and speed/velocity.",
+      "steps": [
+        "Distance — path length, scalar; displacement — change in position, vector",
+        "Speed — distance/time; velocity — displacement/time",
+        "Example: round trip — distance 2πr, displacement 0"
+      ],
+      "answer": "Direction separates the vector pair from the scalar pair."
+    },
+    {
+      "id": "2",
+      "question": "Define instantaneous velocity and acceleration.",
+      "steps": [
+        "Instantaneous velocity — limit of Δx/Δt as Δt→0 (slope of x–t graph)",
+        "Acceleration — rate of change of velocity (slope of v–t graph)",
+        "Graph reading: slopes and areas"
+      ],
+      "answer": "Graph slopes give instantaneous rates; areas under v–t give displacement."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "For one complete circular lap, displacement is:",
+      "options": [
+        "2πr",
+        "Zero",
+        "πr",
+        "4r"
+      ],
+      "answer": "B",
+      "explanation": "Initial = final position."
+    },
+    {
+      "question": "Area under a v–t graph gives:",
+      "options": [
+        "Acceleration",
+        "Displacement",
+        "Force",
+        "Jerk"
+      ],
+      "answer": "B",
+      "explanation": "v·t integration."
+    }
+  ],
+  "numericals": [
+    "Problem: A car travels 60 km east in 1 h, then 40 km west in 0.5 h. Find average speed and average velocity."
   ]
 }

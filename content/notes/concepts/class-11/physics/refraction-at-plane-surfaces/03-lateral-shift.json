@@ -16,7 +16,7 @@
     "**Lateral shift — factors classified**\n\n| Factor | Effect | Note |\n|---|---|---|\n| Thickness t | Shift proportional t | Slab only |\n| Refractive index | Denser = more shift | Bigger bending |\n| Incidence angle | Grows from 0 | Zero at normal |"
   ],
   "examNotes": [
-    "Focus on numerical problems from Lateral Shift",
+    "TIR needs BOTH conditions stated — angle and direction of density change.",
     "Practice previous year questions on Lateral Shift",
     "Learn the derivations for Lateral Shift thoroughly",
     "Review common mistakes related to Lateral Shift"
@@ -38,7 +38,7 @@
     "Solve at least 5 problems on lateral shift from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type.",
+    "Solve one Snell problem.",
     "A glass slab of thickness 5 cm ($n = 1.5$) is struck by a ray at $i = 45°$. Find the lateral shift. $\\sin r = \\sin 45°/1.5 = 0.7071/1.5 = 0.4714$, so $r = 28.1°$. $d = 5 \\cdot \\frac{\\sin(45° - 28.1°)}{\\cos 28.1°} = 5 \\cdot \\frac{\\sin 16.9°}{0.883} = 5 \\cdot \\frac{0.291}{0.883} = 1.65$ cm.",
     "Show that for small angles of incidence, the lateral shift is approximately $d \\approx t \\cdot i \\cdot (1 - 1/n)$. For small $i$ and $r$: $\\sin(i-r) \\approx i - r$ and $\\cos r \\approx 1$. From Snell's law: $r \\approx i/n$. Therefore $d \\approx t(i - i/n) = t \\cdot i \\cdot (1 - 1/n)$. This linear approximation is useful for paraxial optics.",
     "A ray passes through a glass slab and emerges with a lateral shift of 2 cm. If the slab thickness is doubled to 10 cm (same material, same angle of incidence), what is the new lateral shift? Since $d \\propto t$, doubling the thickness doubles the shift: $d_{new} = 2 \\times 2 = 4$ cm.",
@@ -48,34 +48,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Lateral Shift is in:",
+      "question": "The critical angle for a medium of n = 2 is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "30°",
+        "45°",
+        "60°",
+        "90°"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "sin C = 1/2."
     },
     {
-      "question": "For Lateral Shift, which condition is necessary?",
+      "question": "Light travelling from glass to air above C undergoes:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Refraction",
+        "Absorption",
+        "Total internal reflection",
+        "Dispersion"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Lateral Shift?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "No refracted ray."
     },
     {
       "question": "Which statement about Lateral Shift is FALSE?",
@@ -87,5 +79,69 @@
       ],
       "answer": "C"
     }
+  ],
+  "confusion": [
+    "❌ Refraction occurs entering any medium. ✅ At normal incidence light slows but does NOT bend — angle change needs oblique incidence."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the laws of refraction and explain refractive index relations.",
+      "steps": [
+        "sin i/sin r = n₂₁ (Snell)",
+        "n₂₁ = n₂/n₁; n = c/v — optical density",
+        "Lateral shift through a glass slab: t sin(i−r)/cos r",
+        "Reversibility of light paths"
+      ],
+      "answer": "Refraction bends light per Snell's law; refractive index measures optical density."
+    },
+    {
+      "id": "2",
+      "question": "Explain total internal reflection and its applications.",
+      "steps": [
+        "Condition: dense → rare medium AND i > critical angle C",
+        "sin C = 1/n",
+        "Applications — optical fibres, prisms in binoculars, mirage/diamond brilliance"
+      ],
+      "answer": "Beyond the critical angle light reflects totally — the basis of fibre optics."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The critical angle for a medium of n = 2 is:",
+      "options": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answer": "A",
+      "explanation": "sin C = 1/2."
+    },
+    {
+      "question": "Light travelling from glass to air above C undergoes:",
+      "options": [
+        "Refraction",
+        "Absorption",
+        "Total internal reflection",
+        "Dispersion"
+      ],
+      "answer": "C",
+      "explanation": "No refracted ray."
+    }
+  ],
+  "specialNotes": [
+    "Optical fibres use continuous TIR at grazing incidence — explain the core-and-cladding design."
+  ],
+  "importantNotes": [
+    "Snell's law; n = c/v.",
+    "TIR: i > C where sin C = 1/n."
+  ],
+  "numericals": [
+    "Problem: Light passes from water (n = 1.33) to glass (n = 1.5) at 40° incidence — find the refraction angle.",
+    "Problem: Find the critical angle for glass–air (n = 1.5)."
+  ],
+  "importantTasks": [
+    "Compute one refraction angle and one critical angle."
   ]
 }

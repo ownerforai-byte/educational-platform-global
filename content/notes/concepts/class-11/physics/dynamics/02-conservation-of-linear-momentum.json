@@ -325,10 +325,7 @@
     "Embedding (perfectly inelastic): v = m_b u_b/(m_b + M)."
   ],
   "specialNotes": [
-    "Note 1: In rebound problems the velocity CHANGES SIGN — $\\Delta p = m(v_f + v_i)$, not the difference. The commonest numerical error.",
-    "Note 2: Quote impulse in N·s and momentum in kg·m/s — numerically identical, and examiners check units.",
-    "Note 3: For force–time graphs, rectangular pulses are $F\\Delta t$; triangular pulses are $\\frac{1}{2}F_{max}\\Delta t$.",
-    "Note 4: When a question says 'average force', it means $\\Delta p/\\Delta t$ — the constant force delivering the same impulse."
+    "Inertia examples (passengers lurching) open law-1 answers well — one line."
   ],
   "importantStatements": [
     "\"The universe keeps perfect momentum books.\""
@@ -346,11 +343,7 @@
     "**Third law + second law = conservation:** the equal-and-opposite force pair exchanges momentum internally, leaving the total untouched."
   ],
   "importantTasks": [
-    "Task 1: Compute impulses for stop, rebound and deflect cases with explicit signs.",
-    "Task 2: Extract final velocities from three force–time pulses (rectangle, triangle, trapezium).",
-    "Task 3: Explain airbags, crumple zones and helmet padding with one common argument and numbers.",
-    "Task 4: Solve recoil problems: rifle–bullet, boat–passenger, and rocket thrust per second.",
-    "Task 5: Derive $J = \\Delta p$ from $F = dp/dt$ by integration over a collision interval."
+    "Solve one two-body connected system with full free-body diagrams."
   ],
   "summary": "Conservation of linear momentum: in an isolated system (no net external force) the total momentum $m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2$ never changes. The derivation needs only Newton: the third law's equal-and-opposite contact forces, acting for the same time, deliver equal-and-opposite impulses; the momentum changes cancel, so $\\Delta(\\vec p_A + \\vec p_B) = 0$ (NEB 2018). Applications are ledger arithmetic: a 5 kg gun recoils at 0.8 m/s firing a 10 g bullet at 400 m/s (2024); a 0.02 kg bullet embedding in a 4.98 kg block leaves the pair at 2 m/s (2022). Momentum survives every collision; kinetic energy does not — the distinction that classifies collisions.",
   "mcs": [
@@ -495,5 +488,32 @@
       "answer": "A",
       "explanation": "v_g = m_b v_b/m_g — heavier guns recoil slower."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Newton's laws and apply them to connected bodies.",
+      "steps": [
+        "First — inertia; Second — F = ma; Third — action–reaction pairs",
+        "Free-body diagrams per body",
+        "Write ΣF = ma for each body; solve simultaneous equations",
+        "Tension and normal reactions appear as internal pairs"
+      ],
+      "answer": "Newton's laws applied via free-body diagrams and simultaneous equations."
+    },
+    {
+      "id": "2",
+      "question": "Explain impulse and conservation of linear momentum.",
+      "steps": [
+        "Impulse J = FΔt = Δp",
+        "Conservation: Σp before = Σp after (no external force)",
+        "Apply to collisions and recoils"
+      ],
+      "answer": "Impulse changes momentum; without external force, total momentum is conserved."
+    }
+  ],
+  "numericals": [
+    "Problem: A 2 kg and 3 kg block connected over a frictionless pulley — find acceleration and tension.",
+    "Problem: A 0.5 kg ball hits a wall at 10 m/s and rebounds at 6 m/s in 0.02 s. Find the average force."
   ]
 }

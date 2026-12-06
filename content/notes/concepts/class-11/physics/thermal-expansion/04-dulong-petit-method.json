@@ -26,7 +26,7 @@
     "Solve at least 5 problems on dulong and petit method from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Solve one apparent/absolute problem."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
@@ -59,11 +59,7 @@
   ],
   "summary": "Dulong and Petit Method is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Dulong and Petit Method applies",
-    "Note 2: Dulong and Petit Method connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Dulong and Petit Method",
-    "Note 4: Remember the units and dimensions involved in Dulong and Petit Method",
-    "Note 5: Dulong and Petit Method frequently appears in examination questions"
+    "Aquatic life survives winter because 4 °C water sinks, insulating the lake bottom — the payoff of the anomaly."
   ],
   "importantStatements": [
     "The Dulong and Petit method measures the linear expansion of a rod between two known temperatures, often steam and ice, and finds α from ΔL / (L ΔT). The length that enters is the original length. Using the expanded length instead is a second-order mistake at these small expansions.",
@@ -71,11 +67,8 @@
     "A rod is 1.00 m at 0°C and extends by 1.7 mm at 100°C. Find α. ΔL = 1.7 × 10^−3 m and L = 1.00 m. ΔT = 100 K."
   ],
   "importantNotes": [
-    "Note 1: Dulong and Petit Method is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Dulong and Petit Method",
-    "Note 3: Dulong and Petit Method has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Dulong and Petit Method",
-    "Note 5: Cross-check your answers using alternative methods for Dulong and Petit Method"
+    "γ_abs = γ_app + γ_container.",
+    "Water: maximum density at 4 °C."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Dulong and Petit Method formula",
@@ -85,41 +78,33 @@
     "Trick 5: Time-saving approach for Dulong and Petit Method problems"
   ],
   "examNotes": [
-    "Focus on numerical problems from Dulong and Petit Method",
+    "Water's anomalous expansion (maximum density at 4 °C) is the classic discussion point — explain the lake consequence.",
     "Practice previous year questions on Dulong and Petit Method",
     "Learn the derivations for Dulong and Petit Method thoroughly",
     "Review common mistakes related to Dulong and Petit Method"
   ],
   "mcs": [
     {
-      "question": "The primary application of Dulong and Petit Method is in:",
+      "question": "γ_absolute = γ_apparent +",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "γ_solid/3",
+        "γ_container",
+        "α_container",
+        "2γ_container"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Vessel expands too."
     },
     {
-      "question": "For Dulong and Petit Method, which condition is necessary?",
+      "question": "Water's density is maximum at:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "0 °C",
+        "4 °C",
+        "10 °C",
+        "100 °C"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Dulong and Petit Method?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Anomalous expansion."
     },
     {
       "question": "Which statement about Dulong and Petit Method is FALSE?",
@@ -140,11 +125,7 @@
     "Concept 5: Connection between Dulong and Petit Method and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Dulong and Petit Method",
-    "Task 2: Derive the main formula for Dulong and Petit Method",
-    "Task 3: Create a concept map for Dulong and Petit Method",
-    "Task 4: Practice previous year exam questions on Dulong and Petit Method",
-    "Task 5: Explain Dulong and Petit Method to a peer or study group"
+    "Convert one apparent expansivity to absolute and explain the water anomaly."
   ],
   "mcqs": [
     {
@@ -200,5 +181,9 @@
       ],
       "answer": "1.7 × 10^−5 per kelvin."
     }
+  ],
+  "numericals": [
+    "Problem: A liquid's apparent γ = 8×10⁻⁴ K⁻¹ in a glass vessel with γ_glass = 2.7×10⁻⁵ K⁻¹. Find the absolute γ.",
+    "Problem: Anomalous expansion of water — explain why lakes freeze from the top at 4 °C."
   ]
 }

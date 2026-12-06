@@ -23,7 +23,7 @@
     "Solve at least 5 problems on Coulomb's law from your textbook.",
     "Try to derive the electrostatic force for simple charge configurations.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Solve one superposition problem."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
@@ -58,11 +58,7 @@
   ],
   "summary": "Coulomb's Law is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Coulomb's Law applies",
-    "Note 2: Coulomb's Law connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Coulomb's Law",
-    "Note 4: Remember the units and dimensions involved in Coulomb's Law",
-    "Note 5: Coulomb's Law frequently appears in examination questions"
+    "Dipole moment p = q(2a) points from −q to +q — the definition is examined."
   ],
   "importantStatements": [
     "Coulomb's law gives the force between two point charges at rest: F = (1/(4πε0)) |q1 q2| / r^2. The direction is along the line joining them. Like charges repel and unlike charges attract.",
@@ -70,11 +66,8 @@
     "The force on q1 due to q2 is equal and opposite to the force on q2 due to q1. They are a Newton's third-law pair, even though the charges may be unequal."
   ],
   "importantNotes": [
-    "Note 1: Coulomb's Law is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Coulomb's Law",
-    "Note 3: Coulomb's Law has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Coulomb's Law",
-    "Note 5: Cross-check your answers using alternative methods for Coulomb's Law"
+    "Coulomb's law with ε₀; E = F/q.",
+    "Dipole: torque pE sinθ."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Coulomb's Law formula",
@@ -91,34 +84,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Coulomb's Law is in:",
+      "question": "Electric field intensity units:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "N/C or V/m",
+        "N·C",
+        "V·C",
+        "J"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "Force per charge."
     },
     {
-      "question": "For Coulomb's Law, which condition is necessary?",
+      "question": "A dipole in a uniform field experiences:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Net force",
+        "Torque only",
+        "Both",
+        "Nothing"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Coulomb's Law?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Equal-opposite forces."
     },
     {
       "question": "Which statement about Coulomb's Law is FALSE?",
@@ -139,11 +124,7 @@
     "Concept 5: Connection between Coulomb's Law and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Coulomb's Law",
-    "Task 2: Derive the main formula for Coulomb's Law",
-    "Task 3: Create a concept map for Coulomb's Law",
-    "Task 4: Practice previous year exam questions on Coulomb's Law",
-    "Task 5: Explain Coulomb's Law to a peer or study group"
+    "Compute one dipole field by superposition."
   ],
   "mcqs": [
     {
@@ -199,5 +180,9 @@
       ],
       "answer": "0.20 N, repulsive."
     }
+  ],
+  "numericals": [
+    "Problem: Two charges +4 μC and −4 μC are 10 cm apart (a dipole). Find E on the axis at 20 cm from the centre.",
+    "Problem: Find E at a point due to two perpendicular charges by superposition."
   ]
 }

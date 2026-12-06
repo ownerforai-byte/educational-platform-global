@@ -39,11 +39,7 @@
   ],
   "summary": "The **work–energy theorem** states that the net work done on a body equals its change in kinetic energy: $W_{net} = \\frac{1}{2}mv^2 - \\frac{1}{2}mu^2$. The constant-force proof is four lines: $F = ma$; the kinematic relation $v^2 = u^2 + 2as$; substitute to get $F = m(v^2-u^2)/2s$; multiply by s (NEB 2023, 2024 — 5m). Kinetic energy $\\frac{1}{2}mv^2$ prices motion — doubling speed quadruples it; gravitational potential energy $mgh$ and elastic $\\frac{1}{2}kx^2$ store work reversibly. A 4 kg body falling 10 m lands at 14 m/s carrying 392 J — exactly the mgh it started with (NEB 2023). Braking a 1000 kg car from 20 m/s extracts 2 × 10⁵ J of negative work.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Work-energy theorem; kinetic and potential energy applies",
-    "Note 2: Work-energy theorem; kinetic and potential energy connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Work-energy theorem; kinetic and potential energy",
-    "Note 4: Remember the units and dimensions involved in Work-energy theorem; kinetic and potential energy",
-    "Note 5: Work-energy theorem; kinetic and potential energy frequently appears in examination questions"
+    "Sign of work: positive when force aids motion, negative when opposing — state it."
   ],
   "importantStatements": [
     "\"Net work is the change in motion's energy — no exceptions.\""
@@ -59,34 +55,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Work-energy theorem; kinetic and potential energy is in:",
+      "question": "Work done by centripetal force in circular motion is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Maximum",
+        "Zero",
+        "Negative",
+        "mv²/r"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Force ⊥ displacement."
     },
     {
-      "question": "For Work-energy theorem; kinetic and potential energy, which condition is necessary?",
+      "question": "1 horsepower ≈:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "746 W",
+        "1000 W",
+        "550 W",
+        "100 W"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Work-energy theorem; kinetic and potential energy?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "Standard conversion."
     },
     {
       "question": "Which statement about Work-energy theorem; kinetic and potential energy is FALSE?",
@@ -103,11 +91,7 @@
     "**Work is the currency, KE is the balance:** net work deposits or withdraws kinetic energy exactly."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Work-energy theorem; kinetic and potential energy",
-    "Task 2: Derive the main formula for Work-energy theorem; kinetic and potential energy",
-    "Task 3: Create a concept map for Work-energy theorem; kinetic and potential energy",
-    "Task 4: Practice previous year exam questions on Work-energy theorem; kinetic and potential energy",
-    "Task 5: Explain Work-energy theorem; kinetic and potential energy to a peer or study group"
+    "Compute one variable-force work from an F–x graph."
   ],
   "source": "skeleton-v2",
   "enrichedContent": {
@@ -247,5 +231,31 @@
       "answer": "B",
       "explanation": "The zero of height is arbitrary; ΔPE is invariant."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define work, energy and power with units.",
+      "steps": [
+        "Work W = F·d cosθ — zero when perpendicular",
+        "Energy — capacity to do work (J)",
+        "Power P = W/t = F·v (W)"
+      ],
+      "answer": "Work transfers energy; power measures the rate of that transfer."
+    },
+    {
+      "id": "2",
+      "question": "Compute work done by a variable force.",
+      "steps": [
+        "W = ∫F dx — area under F–x graph",
+        "Spring: W = ½kx²",
+        "Graph method for piecewise forces"
+      ],
+      "answer": "Variable-force work is the area under the F–x curve."
+    }
+  ],
+  "numericals": [
+    "Problem: A 50 N force at 60° moves a body 5 m. Find the work done.",
+    "Problem: A 60 kg person climbs 5 m stairs in 10 s. Find the power (g = 10)."
   ]
 }

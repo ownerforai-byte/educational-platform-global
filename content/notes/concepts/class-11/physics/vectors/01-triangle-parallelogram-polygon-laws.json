@@ -139,10 +139,7 @@
   ],
   "summary": "The triangle, parallelogram and polygon laws are the graphical and analytical foundations of vector addition. All three lead to the master resultant formula $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$ with direction $\\alpha = \\tan^{-1}(Q\\sin\\theta/(P+Q\\cos\\theta))$. Special cases ($0°$, $90°$, $180°$, equal vectors, 120°) cover most NEB numericals, while equilibrium problems use the closed polygon and Lami's theorem. The equilibrant ($-\\vec{R}$) balances the system. These laws are the working tools behind statics, navigation, and force analysis throughout physics. Multiplication of Vectors — Scalar (Dot) Product covers essential principles and applications.",
   "specialNotes": [
-    "Note 1: Always draw the vectors tail-to-tail when using the parallelogram law — the wrong angle is the #1 exam error.",
-    "Note 2: Memorise the three equilibrium fingerprints: closed polygon, three equal forces at 120°, and Lami's theorem.",
-    "Note 3: The resultant of two vectors is maximum at 0° and minimum at 180°; no configuration gives $R$ outside $[|P-Q|, P+Q]$.",
-    "Note 4: In proofs, the step $\\sin^2\\theta + \\cos^2\\theta = 1$ must appear — NEB awards the derivation mark for it."
+    "Resultant of two equal vectors at θ bisects the angle — a handy shortcut."
   ],
   "importantStatements": [
     "Statement 1: Two vectors are added by the triangle law; the resultant runs from the free tail to the free head in the head-to-tail construction.",
@@ -186,10 +183,8 @@
     "Statement 5: Corollary or consequence of Cross Product — Component Form and Area of Parallelogram"
   ],
   "importantNotes": [
-    "Note 1: The triangle and parallelogram laws are equivalent — one derivation serves both.",
-    "Note 2: Vector addition is commutative and associative, so polygon order doesn't change the resultant.",
-    "Note 3: Lami's theorem requires three concurrent forces in equilibrium — not merely any three forces.",
-    "Note 4: For $P = Q$, the resultant $2P\\cos(\\theta/2)$ bisects the angle; at $120°$ it equals each vector.",
+    "Vector addition: triangle and parallelogram laws.",
+    "R = √(A² + B² + 2AB cosθ).",
     "Multiplication of Vectors — Scalar (Dot) Product is based on fundamental principles.",
     "Scalars and Vectors is based on fundamental principles.",
     "Polygon Law of Vectors is based on fundamental principles.",
@@ -285,17 +280,12 @@
     "Definition and significance of Cross Product — Component Form and Area of Parallelogram."
   ],
   "importantTasks": [
-    "Task 1: Derive the parallelogram law in writing (figure + perpendicular + Pythagoras + direction) without notes.",
-    "Task 2: Solve 10 numericals mixing the master formula with its special cases.",
-    "Task 3: Prove that three equal forces at 120° are in equilibrium, graphically and by components.",
-    "Task 4: Solve the classic two-string hanging-weight problem with Lami's theorem for angles 30°/60° and 45°/45°.",
-    "Task 5: Draw scale polygons for a given set of five forces and verify the resultant against the component method."
+    "Find two resultants using the parallelogram law with sketches."
   ],
   "visualType": "vsepr-theory",
   "numericals": [
-    "Use  a·b = a₁b₁+a₂b₂+a₃b₃  — pick reasonable values, solve, and check the units.",
-    "Use  |a×b| = |a||b|sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  |a| = √(a²+b²+c²)  — pick reasonable values, solve, and check the units."
+    "Problem: Two forces 3 N and 4 N act at 90°. Find the resultant magnitude and direction.",
+    "Problem: Find R for A = 5 N, B = 12 N at θ = 60°."
   ],
   "mcqs": [
     {
@@ -335,5 +325,27 @@
     "Out of scope here: topics of neighbouring units in Physics — don't mix them.",
     "State the limit / condition where a formula or rule stops being valid before applying it.",
     "Limit to remember: vectors have magnitude + direction; a = aî + bĵ + c k̂. |a| = √(a²+b²+c²)."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish scalars and vectors; state vector types.",
+      "steps": [
+        "Scalar — magnitude only (mass, speed)",
+        "Vector — magnitude + direction + triangle law (force, velocity)",
+        "Types: equal, negative, unit, null, position vectors"
+      ],
+      "answer": "Vectors add by the triangle law; unit vectors carry pure direction."
+    },
+    {
+      "id": "2",
+      "question": "State and apply the triangle and parallelogram laws.",
+      "steps": [
+        "Triangle law — head-to-tail placement; resultant = closing side",
+        "Parallelogram law — diagonal gives resultant",
+        "R = √(A² + B² + 2AB cosθ)"
+      ],
+      "answer": "Two equivalent geometrical constructions for vector addition."
+    }
   ]
 }
