@@ -1,0 +1,145 @@
+{
+  "title": "Addition, subtraction with regrouping",
+  "unitSlug": "arithmetic-operations",
+  "topicSlug": "addition-subtraction-with-regrouping",
+  "topicTitle": "Addition, subtraction with regrouping",
+  "relevance": 82,
+  "notes": [
+    "**Addition** combines numbers; **subtraction** finds the difference. Large numbers are handled place by place — ones, tens, hundreds, thousands — with regrouping when a column overflows.",
+    "**Carrying (in addition):** 3,856 + 2,978 — ones: 6+8=14, write 4 carry 1; tens: 5+7+1=13, write 3 carry 1; hundreds: 8+9+1=18, write 8 carry 1; thousands: 3+2+1=6. Answer: 6,834.",
+    "**Borrowing (in subtraction):** 5,000 − 1,234 — borrow across zeros: 4,999+... the standard method regroups 5000 as 4 thousands, 9 hundreds, 9 tens, 10 ones. Answer: 3,766.",
+    "**Check by inverse:** 6,834 − 2,978 should give 3,856; 3,766 + 1,234 should give 5,000. Estimation first (≈ 4000 − 1000 = 3000ish) catches misplaced digits.",
+    "**Real problem:** A farmer sells paddy for Rs 12,450 and maize for Rs 8,760, then buys fertiliser for Rs 5,285. Income − expense = 21,210 − 5,285 = Rs 15,925."
+  ],
+  "keyPoints": [
+    "Work column by column from ones place.",
+    "Carry when a sum exceeds 9; borrow when the top digit is smaller.",
+    "Check subtraction by adding back.",
+    "Estimate first to catch errors."
+  ],
+  "summary": "Column-wise addition and subtraction with carrying and borrowing handle any size of number, verified by inverse operations and guarded by estimation.",
+  "generatedAt": "2026-12-06T15:05:53.213Z",
+  "confusion": [
+    "Students add the carry to the wrong column — the carry always joins the NEXT left column, not the current one.",
+    "Borrowing across zeros (5000 − 1234) is skipped: 5000 must be regrouped as 4 thousands, 9 hundreds, 9 tens, 10 ones."
+  ],
+  "practice": [
+    "Compute five 4-digit additions with carrying and check each by subtraction.",
+    "Compute 5000 − 1234, 8005 − 2999 — two zero-heavy subtractions — and check by addition."
+  ],
+  "practiceQuestions": [
+    "Q: 3,856 + 2,978 = ? A: 6,834 (carries: 1, 1, 1 across ones–tens–hundreds).",
+    "Q: Check 6,834 − 2,978. A: Should return 3,856 — addition and subtraction undo each other."
+  ],
+  "exercises": [
+    "Compute: 4,567 + 3,885 and 9,002 − 4,678. Check both by inverse operations.",
+    "A farmer earns Rs 12,450 from paddy and Rs 8,760 from maize, then spends Rs 5,285 on fertiliser. Find the balance."
+  ],
+  "formulas": [
+    "Column algorithm: work ones → tens → hundreds → thousands; carry when a column exceeds 9; borrow from the next left column when the top digit is smaller.",
+    "Inverse check: sum − addend = other addend; difference + subtrahend = minuend."
+  ],
+  "universalFacts": [
+    "Estimation before computation catches digit-shifts: 3,856 + 2,978 must be near 7,000.",
+    "The word 'regroup' replaces the older 'carry/borrow' — both mean the same place-value exchange.",
+    "10 ones = 1 ten; 10 tens = 1 hundred — every carry/borrow is this exchange."
+  ],
+  "examples": [
+    "3,856 + 2,978: ones 6+8=14 → 4 carry 1; tens 5+7+1=13 → 3 carry 1; hundreds 8+9+1=18 → 8 carry 1; thousands 3+2+1=6 → 6,834.",
+    "Shopkeeper: income 21,210 − expense 5,285 = Rs 15,925 remaining."
+  ],
+  "examShortTricks": [
+    "Estimate first to the nearest thousand; a wild answer means a column slipped.",
+    "Always check subtraction by adding back — it takes ten seconds and saves full marks."
+  ],
+  "importantStatements": [
+    "Place value is the engine; regrouping is its gear change.",
+    "Every subtraction can be checked by one addition."
+  ],
+  "importantNotes": [
+    "Write carries small above the column — loose carries cause repeated errors in multi-step problems."
+  ],
+  "importantConcepts": [
+    "Regrouping: exchanging 10 of one place for 1 of the next.",
+    "Inverse operation: the check that undoes a computation."
+  ],
+  "importantTasks": [
+    "Audit a shop's daily book: five income and five expense entries; compute the closing balance with checks."
+  ],
+  "specialNotes": [
+    "Zeros in the minuend (5000) need chained borrowing — practise this pattern until automatic."
+  ],
+  "examNotes": [
+    "Word problems with regrouping expect the computation AND a sentence answer with units (Rs)."
+  ],
+  "mcs": [
+    {
+      "question": "3,856 + 2,978 =",
+      "options": [
+        "6,734",
+        "6,834",
+        "5,834",
+        "6,934"
+      ],
+      "answer": "B",
+      "explanation": "Column addition with three carries gives 6,834."
+    },
+    {
+      "question": "5000 − 1234 =",
+      "options": [
+        "3,766",
+        "3,866",
+        "3,776",
+        "4,766"
+      ],
+      "answer": "A",
+      "explanation": "Chained borrowing across zeros gives 3,766."
+    },
+    {
+      "question": "The quick way to catch a wrong column is:",
+      "options": [
+        "recompute twice",
+        "estimate first",
+        "use a calculator",
+        "add zeros"
+      ],
+      "answer": "B",
+      "explanation": "Estimation flags wild answers instantly."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "3,856 + 2,978 =",
+      "options": [
+        "6,734",
+        "6,834",
+        "5,834",
+        "6,934"
+      ],
+      "answer": "B",
+      "explanation": "Column addition with three carries gives 6,834."
+    },
+    {
+      "question": "5000 − 1234 =",
+      "options": [
+        "3,766",
+        "3,866",
+        "3,776",
+        "4,766"
+      ],
+      "answer": "A",
+      "explanation": "Chained borrowing across zeros gives 3,766."
+    },
+    {
+      "question": "The quick way to catch a wrong column is:",
+      "options": [
+        "recompute twice",
+        "estimate first",
+        "use a calculator",
+        "add zeros"
+      ],
+      "answer": "B",
+      "explanation": "Estimation flags wild answers instantly."
+    }
+  ]
+}

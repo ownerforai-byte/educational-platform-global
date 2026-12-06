@@ -1,0 +1,146 @@
+{
+  "title": "Operations with decimals",
+  "unitSlug": "fractions-decimals",
+  "topicSlug": "operations-with-decimals",
+  "topicTitle": "Operations with decimals",
+  "relevance": 82,
+  "notes": [
+    "**Addition and subtraction:** align the decimal points, fill zeros, then add as whole numbers. 12.5 + 3.75 = 16.25; 9 − 4.37 = 4.63.",
+    "**Multiplication:** multiply ignoring the point, then count decimal places in both factors. 2.4 × 3.6: 24 × 36 = 864, two decimal places → 8.64.",
+    "**Division:** make the divisor whole by shifting both points equally. 7.2 ÷ 0.9 = 72 ÷ 9 = 8. 5.76 ÷ 1.2 = 57.6 ÷ 12 = 4.8.",
+    "**Money application:** 3 notebooks at Rs 87.50 each cost 3 × 87.50 = Rs 262.50; paying Rs 500 returns 500 − 262.50 = Rs 237.50.",
+    "**Check size:** 2.4 × 3.6 must be near 2.5 × 3.5 ≈ 8.75 — 8.64 fits."
+  ],
+  "keyPoints": [
+    "Add/subtract: align decimal points.",
+    "Multiply: count total decimal places after multiplying.",
+    "Divide: shift the point to make the divisor whole.",
+    "Estimate to check the point's position."
+  ],
+  "summary": "Decimal operations align points for adding and subtracting, count decimal places for multiplying, and equal-shift the point for dividing — with money as the daily test case.",
+  "generatedAt": "2026-12-06T15:06:40.826Z",
+  "confusion": [
+    "Students multiply then forget to count decimal places: 2.4 × 3.6 is NOT 864 — two decimal places make it 8.64.",
+    "Division point-shifting is misapplied: 7.2 ÷ 0.9 needs BOTH points shifted equally (72 ÷ 9), not just the divisor's."
+  ],
+  "practice": [
+    "Compute six sums aligning points (12.5 + 3.75; 9 − 4.37; 0.06 + 1.2; ...).",
+    "Compute six products/quotients with place-counting and point-shifting."
+  ],
+  "practiceQuestions": [
+    "Q: 2.4 × 3.6 = ? A: 24 × 36 = 864; two decimal places → 8.64.",
+    "Q: 7.2 ÷ 0.9 = ? A: Shift both points one place: 72 ÷ 9 = 8."
+  ],
+  "exercises": [
+    "Money: 3 notebooks at Rs 87.50 each; pay Rs 500 — find change.",
+    "Divide: 5.76 ÷ 1.2 (shift both one place → 57.6 ÷ 12)."
+  ],
+  "formulas": [
+    "Add/subtract: align decimal points; fill missing places with zeros.",
+    "Multiply: multiply as whole numbers, then place the point counting total decimal places of both factors.",
+    "Divide: shift the point in BOTH numbers until the divisor is whole."
+  ],
+  "universalFacts": [
+    "Estimation guards the point: 2.4 × 3.6 ≈ 2.5 × 3.5 ≈ 8.75, so 864 or 0.864 are instantly wrong.",
+    "Shopping is decimal arithmetic: totals, change and unit prices all use it.",
+    "Length conversions (1.5 m = 150 cm) are point-shifts by powers of ten."
+  ],
+  "examples": [
+    "3 × 87.50 = 262.50; change from 500 = 237.50 — money arithmetic with aligned points.",
+    "9 − 4.37: write 9.00 − 4.37 = 4.63 — fill zeros before subtracting."
+  ],
+  "examShortTricks": [
+    "After multiplying, count decimal places across BOTH factors before placing the point.",
+    "In division, shift both points equally — say 'equal shift' aloud to avoid one-sided moves."
+  ],
+  "importantStatements": [
+    "Align points to add; count places to multiply; shift both to divide.",
+    "Estimate first — the point's position is a guess you can check."
+  ],
+  "importantNotes": [
+    "Keep money answers to exactly two decimal places with the Rs symbol."
+  ],
+  "importantConcepts": [
+    "Decimal place counting: the sum of decimal places in factors fixes the product's point.",
+    "Equal shift: multiplying dividend and divisor by the same power of ten."
+  ],
+  "importantTasks": [
+    "Plan a Rs 1,000 market trip: five priced items, compute the total, the change and the average price."
+  ],
+  "specialNotes": [
+    "Appending a zero to the DIVISOR changes its value — only equal shifts on both sides are legal."
+  ],
+  "examNotes": [
+    "Show the place-counting or point-shift step — the marked method is the shift, not just the answer."
+  ],
+  "mcs": [
+    {
+      "question": "2.4 × 3.6 =",
+      "options": [
+        "864",
+        "8.64",
+        "0.864",
+        "86.4"
+      ],
+      "answer": "B",
+      "explanation": "24 × 36 = 864; two decimal places → 8.64."
+    },
+    {
+      "question": "7.2 ÷ 0.9 =",
+      "options": [
+        "0.8",
+        "8",
+        "80",
+        "0.08"
+      ],
+      "answer": "B",
+      "explanation": "Equal shift: 72 ÷ 9 = 8."
+    },
+    {
+      "question": "Rs 500 − Rs 262.50 =",
+      "options": [
+        "Rs 247.50",
+        "Rs 237.50",
+        "Rs 238.50",
+        "Rs 248.50"
+      ],
+      "answer": "B",
+      "explanation": "500.00 − 262.50 = 237.50 with aligned points."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "2.4 × 3.6 =",
+      "options": [
+        "864",
+        "8.64",
+        "0.864",
+        "86.4"
+      ],
+      "answer": "B",
+      "explanation": "24 × 36 = 864; two decimal places → 8.64."
+    },
+    {
+      "question": "7.2 ÷ 0.9 =",
+      "options": [
+        "0.8",
+        "8",
+        "80",
+        "0.08"
+      ],
+      "answer": "B",
+      "explanation": "Equal shift: 72 ÷ 9 = 8."
+    },
+    {
+      "question": "Rs 500 − Rs 262.50 =",
+      "options": [
+        "Rs 247.50",
+        "Rs 237.50",
+        "Rs 238.50",
+        "Rs 248.50"
+      ],
+      "answer": "B",
+      "explanation": "500.00 − 262.50 = 237.50 with aligned points."
+    }
+  ]
+}

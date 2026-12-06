@@ -1,0 +1,146 @@
+{
+  "title": "Factors and multiples",
+  "unitSlug": "number-system",
+  "topicSlug": "factors-and-multiples",
+  "topicTitle": "Factors and multiples",
+  "relevance": 83,
+  "notes": [
+    "A **factor** divides a number exactly; a **multiple** is the number times something. For 12: factors = 1, 2, 3, 4, 6, 12 (finite); multiples = 12, 24, 36, 48, ... (infinite).",
+    "**Finding all factors:** pair them — 24 = 1×24 = 2×12 = 3×8 = 4×6, so factors are 1, 2, 3, 4, 6, 8, 12, 24. Start at 1 and stop at √n.",
+    "**Divisibility rules:** by 2 (last digit even), 3 (digit sum divisible by 3 — for 471: 4+7+1=12 ✓), 5 (ends 0 or 5), 9 (digit sum divisible by 9), 10 (ends 0).",
+    "**Connection ahead:** HCF uses common factors; LCM uses common multiples — both grow from this topic.",
+    "**Example:** list factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36 — nine factors, an odd count because 36 is a perfect square (6 × 6)."
+  ],
+  "keyPoints": [
+    "Factors: finite set; multiples: endless list.",
+    "Pair factors up to √n to catch them all.",
+    "Digit-sum rule tests division by 3 and 9.",
+    "Perfect squares have an odd number of factors."
+  ],
+  "summary": "Factors divide a number exactly while multiples extend it, factor-pairing up to √n finds them all, and divisibility rules for 2, 3, 5, 9 and 10 speed the search.",
+  "generatedAt": "2026-12-06T15:05:53.209Z",
+  "confusion": [
+    "Factors and multiples swap roles: factors of 12 are few and end at 12; multiples of 12 are endless and start at 12.",
+    "Students stop hunting factors before √n and miss pairs like 6 × 6 in 36."
+  ],
+  "practice": [
+    "Find all factors of 24, 36 and 48 by pairing up to √n.",
+    "List the first six multiples of 7 and of 9; circle the common ones."
+  ],
+  "practiceQuestions": [
+    "Q: How many factors does 36 have? A: Nine — 1, 2, 3, 4, 6, 9, 12, 18, 36 (odd count because 36 = 6²).",
+    "Q: Divisibility of 471 by 3? A: Digit sum 4+7+1 = 12, divisible by 3 → yes."
+  ],
+  "exercises": [
+    "Find all factors of 60 and write them as factor pairs.",
+    "Use divisibility rules to test 2,340 for 2, 3, 5, 9, 10."
+  ],
+  "formulas": [
+    "Factor pairing: a × b = n → both a and b are factors; hunt pairs with a ≤ √n.",
+    "Divisibility rules: 2 (last digit even), 3/9 (digit sum), 5 (ends 0/5), 10 (ends 0).",
+    "Perfect squares have an odd number of factors."
+  ],
+  "universalFacts": [
+    "Every number is its own largest factor and its own smallest (non-zero) multiple.",
+    "HCF (greatest common factor) and LCM (least common multiple) both grow from this topic.",
+    "A number with exactly two factors is prime — the factor list is the primality test."
+  ],
+  "examples": [
+    "Factors of 60: 1×60, 2×30, 3×20, 4×15, 5×12, 6×10 → twelve factors.",
+    "Digit-sum test: 2,340 → 2+3+4+0 = 9 → divisible by 3 and 9; ends in 0 → divisible by 2, 5, 10."
+  ],
+  "examShortTricks": [
+    "Stop the factor hunt at √n — pairs mirror after that point.",
+    "Digit-sum once tests 3 and 9 together: if the sum divides by 9, both pass."
+  ],
+  "importantStatements": [
+    "Factors close the door at √n; multiples never close it.",
+    "The digit sum is the mirror of division by 3 and 9."
+  ],
+  "importantNotes": [
+    "Write factors in pairs, smallest-first — the missing-pair error disappears."
+  ],
+  "importantConcepts": [
+    "Factor: a number that divides n exactly.",
+    "Multiple: the product of n and any whole number."
+  ],
+  "importantTasks": [
+    "Make a factor-multiple poster for your birth date's number: all factors, first ten multiples, prime or not."
+  ],
+  "specialNotes": [
+    "1 is a factor of every number; every number is a factor of itself — the two boundary facts."
+  ],
+  "examNotes": [
+    "Factor-list questions are marked on completeness — a missed pair costs more than a wrong extra."
+  ],
+  "mcs": [
+    {
+      "question": "How many factors does 36 have?",
+      "options": [
+        "6",
+        "8",
+        "9",
+        "12"
+      ],
+      "answer": "C",
+      "explanation": "1, 2, 3, 4, 6, 9, 12, 18, 36 — nine (36 = 6²)."
+    },
+    {
+      "question": "Which divides 471 exactly?",
+      "options": [
+        "2",
+        "3",
+        "5",
+        "10"
+      ],
+      "answer": "B",
+      "explanation": "Digit sum 12 is divisible by 3; 471 is odd and doesn't end in 0/5."
+    },
+    {
+      "question": "The smallest multiple of 7 greater than 30 is:",
+      "options": [
+        "35",
+        "28",
+        "42",
+        "49"
+      ],
+      "answer": "A",
+      "explanation": "7 × 5 = 35 is the first multiple above 30."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "How many factors does 36 have?",
+      "options": [
+        "6",
+        "8",
+        "9",
+        "12"
+      ],
+      "answer": "C",
+      "explanation": "1, 2, 3, 4, 6, 9, 12, 18, 36 — nine (36 = 6²)."
+    },
+    {
+      "question": "Which divides 471 exactly?",
+      "options": [
+        "2",
+        "3",
+        "5",
+        "10"
+      ],
+      "answer": "B",
+      "explanation": "Digit sum 12 is divisible by 3; 471 is odd and doesn't end in 0/5."
+    },
+    {
+      "question": "The smallest multiple of 7 greater than 30 is:",
+      "options": [
+        "35",
+        "28",
+        "42",
+        "49"
+      ],
+      "answer": "A",
+      "explanation": "7 × 5 = 35 is the first multiple above 30."
+    }
+  ]
+}

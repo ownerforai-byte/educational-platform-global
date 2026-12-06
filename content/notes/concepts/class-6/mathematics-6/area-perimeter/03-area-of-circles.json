@@ -1,0 +1,146 @@
+{
+  "title": "Area of circles (introduction)",
+  "unitSlug": "area-perimeter",
+  "topicSlug": "area-of-circles",
+  "topicTitle": "Area of circles (introduction)",
+  "relevance": 82,
+  "notes": [
+    "A circle's **area** is A = πr², where r is the radius and π ≈ 22/7 or 3.14. Square the radius FIRST, then multiply by π.",
+    "**Example:** r = 7 m. A = 22/7 × 7 × 7 = 154 m². r = 10 cm: A = 3.14 × 100 = 314 cm².",
+    "**From diameter:** if d = 14 cm, r = 7 cm, A = 154 cm². Always halve the diameter before squaring — the classic error is squaring d.",
+    "**Semi-circle:** half the area, A = ½πr², but its perimeter includes the straight edge: πr + 2r.",
+    "**Real use:** a round rangoli of radius 2.1 m covers 22/7 × 2.1 × 2.1 ≈ 13.86 m² of courtyard."
+  ],
+  "keyPoints": [
+    "A = πr² — square the radius, then multiply by π.",
+    "Halve the diameter before squaring.",
+    "Semi-circle area = ½πr².",
+    "Use 22/7 when r is a multiple of 7."
+  ],
+  "summary": "Circle area is πr² — radius squared times π — with diameters halved first, semi-circles halving the result, and 22/7 chosen when the radius is a multiple of 7.",
+  "generatedAt": "2026-12-06T15:07:36.934Z",
+  "confusion": [
+    "Students compute πd² instead of πr² — halve the diameter before squaring (d = 14 → r = 7).",
+    "Semi-circle perimeter omits the straight edge: it is πr + 2r, not just πr."
+  ],
+  "practice": [
+    "Compute areas: r = 7, 10, 14, 21, 2.1 m — choose 22/7 or 3.14 wisely.",
+    "Semi-circle r = 7: area and perimeter; quarter-circle r = 14: area."
+  ],
+  "practiceQuestions": [
+    "Q: Area for r = 10 cm? A: 3.14 × 100 = 314 cm².",
+    "Q: Semi-circle r = 7 — perimeter? A: πr + 2r = 22 + 14 = 36 cm."
+  ],
+  "exercises": [
+    "Find the area of a circular rangoli of radius 2.1 m.",
+    "A circular plate has diameter 28 cm — find its area (π = 22/7)."
+  ],
+  "formulas": [
+    "Circle: A = πr².",
+    "Semi-circle: A = ½πr²; perimeter = πr + 2r.",
+    "From diameter: r = d/2 BEFORE squaring."
+  ],
+  "universalFacts": [
+    "Squaring grows values fast: r 7 → 49; r 14 → 196 — four times the area for double the radius.",
+    "22/7 works cleanly when r is a multiple of 7 (7, 14, 21, 0.7, 2.1).",
+    "Circular fields and tanks ( Coroutine round structures) use the same formula in agriculture and construction."
+  ],
+  "examples": [
+    "Rangoli r = 2.1 m: A = 22/7 × 2.1 × 2.1 = 13.86 m².",
+    "Plate d = 28 → r = 14 → A = 22/7 × 196 = 616 cm²."
+  ],
+  "examShortTricks": [
+    "Underline the radius in the question; if only diameter is given, halve it in writing first.",
+    "Area grows with the SQUARE of radius — doubling r quadruples A; use it for estimate checks."
+  ],
+  "importantStatements": [
+    "πr² — the radius squared, not the diameter.",
+    "A semi-circle keeps half the area but adds a straight edge to its perimeter."
+  ],
+  "importantNotes": [
+    "Mixing π choices mid-solution (22/7 then 3.14) drifts answers — pick one and stay."
+  ],
+  "importantConcepts": [
+    "Radius-diameter link: r = d/2 before any squaring.",
+    "Curved vs straight perimeter: semi-circles pay both."
+  ],
+  "importantTasks": [
+    "Compute the area of three round objects at home from their measured diameters."
+  ],
+  "specialNotes": [
+    "Area units are squared (cm², m²) — writing cm for area is an automatic deduction."
+  ],
+  "examNotes": [
+    "Semi-circle perimeter questions expect πr + 2r — the 2r term is the marked subtlety."
+  ],
+  "mcs": [
+    {
+      "question": "Area for d = 28 cm (π = 22/7):",
+      "options": [
+        "88 cm²",
+        "616 cm²",
+        "176 cm²",
+        "1232 cm²"
+      ],
+      "answer": "B",
+      "explanation": "r = 14 → 22/7 × 196 = 616 cm²."
+    },
+    {
+      "question": "Semi-circle r = 7: perimeter =",
+      "options": [
+        "22 cm",
+        "36 cm",
+        "44 cm",
+        "29 cm"
+      ],
+      "answer": "B",
+      "explanation": "πr + 2r = 22 + 14 = 36 cm."
+    },
+    {
+      "question": "Doubling the radius makes the area:",
+      "options": [
+        "double",
+        "triple",
+        "four times",
+        "same"
+      ],
+      "answer": "C",
+      "explanation": "Area scales with r²: (2r)² = 4r²."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Area for d = 28 cm (π = 22/7):",
+      "options": [
+        "88 cm²",
+        "616 cm²",
+        "176 cm²",
+        "1232 cm²"
+      ],
+      "answer": "B",
+      "explanation": "r = 14 → 22/7 × 196 = 616 cm²."
+    },
+    {
+      "question": "Semi-circle r = 7: perimeter =",
+      "options": [
+        "22 cm",
+        "36 cm",
+        "44 cm",
+        "29 cm"
+      ],
+      "answer": "B",
+      "explanation": "πr + 2r = 22 + 14 = 36 cm."
+    },
+    {
+      "question": "Doubling the radius makes the area:",
+      "options": [
+        "double",
+        "triple",
+        "four times",
+        "same"
+      ],
+      "answer": "C",
+      "explanation": "Area scales with r²: (2r)² = 4r²."
+    }
+  ]
+}

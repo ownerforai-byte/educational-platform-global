@@ -21,6 +21,15 @@ data class ProfileUiState(
     val user: UserDto? = null,
     val unreadCount: Int? = null,
     val signingOut: Boolean = false,
+    /** Social counts from the profile hub (best-effort; null = not loaded). */
+    val followers: Int? = null,
+    val following: Int? = null,
+    val posts: Int? = null,
+    /** Study counters from the progress catalog. */
+    val streak: Int = 0,
+    val quizzes: Int = 0,
+    val chapters: Int = 0,
+    val rank: Int? = null,
 )
 
 @HiltViewModel
@@ -29,6 +38,7 @@ class ProfileViewModel @Inject constructor(
     private val api: com.ravikisan.platform.compose.data.api.RnApi,
     private val authRepository: com.ravikisan.platform.compose.data.api.AuthRepository,
     private val fcmRegistrar: com.ravikisan.platform.compose.data.fcm.FcmRegistrar,
+    private val progressRepository: com.ravikisan.platform.compose.data.repository.ProgressRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ProfileUiState())
@@ -38,7 +48,37 @@ class ProfileViewModel @Inject constructor(
     fun refresh() {
         val user = if (session.isSignedIn) session.getUser() else null
         _state.value = _state.value.copy(user = user, unreadCount = if (user == null) null else _state.value.unreadCount)
-        if (user != null) loadUnreadCount()
+        if (user != null) {
+            loadUnreadCount()
+            loadStats()
+        }
+    }
+
+    /** Social + study counters for the screenshot-style header (best-effort). */
+    private fun loadStats() {
+        viewModelScope.launch {
+            val hub = runCatching { api.profileMe() }.getOrNull()
+                ?.takeIf { it.isSuccessful }
+                ?.body()
+                ?.stats
+            val progress = runCatching { progressRepository.loadProgress() }.getOrNull()
+            val entries = when (progress) {
+                is com.ravikisan.platform.compose.data.repository.ProgressRepository.Result.Fresh ->
+                    (progress.payload as? com.ravikisan.platform.compose.data.repository.ProgressRepository.Payload.Progress)?.entries
+                is com.ravikisan.platform.compose.data.repository.ProgressRepository.Result.Cached ->
+                    (progress.payload as? com.ravikisan.platform.compose.data.repository.ProgressRepository.Payload.Progress)?.entries
+                else -> null
+            }.orEmpty()
+            val summary = com.ravikisan.platform.compose.data.repository.summarizeProgress(entries)
+            _state.value = _state.value.copy(
+                followers = hub?.followers,
+                following = hub?.following,
+                posts = hub?.posts,
+                chapters = summary.completed,
+                quizzes = entries.count { it.completedAt != null },
+                streak = 0,
+            )
+        }
     }
 
     private fun loadUnreadCount() {

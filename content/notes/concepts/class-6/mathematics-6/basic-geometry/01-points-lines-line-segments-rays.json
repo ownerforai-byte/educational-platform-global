@@ -1,0 +1,145 @@
+{
+  "title": "Points, lines, line segments, rays",
+  "unitSlug": "basic-geometry",
+  "topicSlug": "points-lines-line-segments-rays",
+  "topicTitle": "Points, lines, line segments, rays",
+  "relevance": 81,
+  "notes": [
+    "**Point** — a position with no size, marked by a dot and a capital letter: • A. **Line** — extends endlessly both ways, written AB or line l, with arrows on both ends.",
+    "**Line segment** — the part between two endpoints, the piece you can measure: segment AB has a definite length. **Ray** — starts at one point and runs forever one way: ray PQ starts at P through Q.",
+    "**Relations:** two points determine exactly one line. Two lines meet in at most one point — if they never meet, they are parallel; if they cross at right angles, perpendicular.",
+    "**Collinear points** sit on one line; non-collinear points need more than one line. Any three non-collinear points determine a triangle.",
+    "**Example:** In a rangoli grid, the chalk mark from corner peg A to corner peg B is a segment; the laser level's beam acting like a ray helps align."
+  ],
+  "keyPoints": [
+    "Point: position only; line: endless both ways.",
+    "Segment = measurable piece; ray = one endpoint, endless one way.",
+    "Two points fix one line.",
+    "Collinear = on the same line."
+  ],
+  "summary": "Geometry's undefined starting blocks are the point, line, segment and ray — differing in endpoints and extent, and combining into parallel, perpendicular and collinear relations.",
+  "generatedAt": "2026-12-06T15:07:36.869Z",
+  "confusion": [
+    "Students treat a line and a segment as the same — a segment has two endpoints and a length; a line runs forever both ways and has no length to measure.",
+    "Rays are named in the wrong order: ray PQ starts at P and passes through Q — the first letter is always the endpoint."
+  ],
+  "practice": [
+    "Draw and label: a point A, a line l, segment AB of 5 cm, ray PQ — using correct symbols (arrows for lines/rays).",
+    "Mark three collinear points and three non-collinear points; draw the lines each set determines."
+  ],
+  "practiceQuestions": [
+    "Q: How many lines pass through two fixed points? A: Exactly one — two points determine one line.",
+    "Q: What is the difference between segment AB and ray AB? A: Segment AB is measurable with two endpoints; ray AB starts at A and runs forever through B."
+  ],
+  "exercises": [
+    "Name each figure from a diagram: line, ray or segment — with correct notation.",
+    "Count the segments in a triangle and in a square (3 and 4 sides plus diagonals for squares)."
+  ],
+  "formulas": [
+    "Notation: line AB ↔ (arrows both ends); segment AB (endpoints); ray AB → (one arrow).",
+    "Two points determine exactly one line; three non-collinear points determine a triangle."
+  ],
+  "universalFacts": [
+    "Point, line and plane are geometry's undefined terms — everything else is defined from them.",
+    "A ray models a torch beam; a segment models a ruler edge; a line models an endless rail.",
+    "Two distinct lines meet in at most one point — or never (parallel)."
+  ],
+  "examples": [
+    "Chalk mark from peg A to peg B = segment AB; laser beam from a torch = ray.",
+    "Three pegs not in a row (non-collinear) fix one triangle; three in a row are collinear."
+  ],
+  "examShortTricks": [
+    "Check arrows: two arrows = line, one arrow = ray, none = segment.",
+    "In ray names, read the FIRST letter as the starting point — always."
+  ],
+  "importantStatements": [
+    "Two points fix one line; three collinear points fix none extra.",
+    "A segment you can measure; a line you cannot."
+  ],
+  "importantNotes": [
+    "Always draw the arrowheads when sketching lines and rays — missing arrows change the figure's meaning."
+  ],
+  "importantConcepts": [
+    "Collinear points: points on one straight line.",
+    "Endpoint: where a segment or ray begins/ends."
+  ],
+  "importantTasks": [
+    "Geometry scavenger hunt: photograph or sketch one real example each of point, segment, ray and line."
+  ],
+  "specialNotes": [
+    "Segment length is written AB = 5 cm; the figure itself is written with a bar over AB — notation matters in exams."
+  ],
+  "examNotes": [
+    "Naming questions lose marks for missing symbols — practise the over-line and arrow notations."
+  ],
+  "mcs": [
+    {
+      "question": "How many lines pass through two distinct points?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "many"
+      ],
+      "answer": "B",
+      "explanation": "Two points determine exactly one line."
+    },
+    {
+      "question": "In ray PQ, the endpoint is:",
+      "options": [
+        "P",
+        "Q",
+        "both",
+        "neither"
+      ],
+      "answer": "A",
+      "explanation": "The first letter names the ray's start."
+    },
+    {
+      "question": "Which figure has a measurable length?",
+      "options": [
+        "line",
+        "ray",
+        "segment",
+        "plane"
+      ],
+      "answer": "C",
+      "explanation": "Only segments have two endpoints to measure between."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "How many lines pass through two distinct points?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "many"
+      ],
+      "answer": "B",
+      "explanation": "Two points determine exactly one line."
+    },
+    {
+      "question": "In ray PQ, the endpoint is:",
+      "options": [
+        "P",
+        "Q",
+        "both",
+        "neither"
+      ],
+      "answer": "A",
+      "explanation": "The first letter names the ray's start."
+    },
+    {
+      "question": "Which figure has a measurable length?",
+      "options": [
+        "line",
+        "ray",
+        "segment",
+        "plane"
+      ],
+      "answer": "C",
+      "explanation": "Only segments have two endpoints to measure between."
+    }
+  ]
+}

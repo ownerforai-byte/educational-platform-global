@@ -55,6 +55,13 @@ data class AuthResponse(
 @Serializable
 data class MeResponse(val user: UserDto? = null, val error: String? = null)
 
+/** `GET /api/profile/me` — social counts shown on the profile header. */
+@Serializable
+data class ProfileHubMeResponse(
+    val stats: ProfileStatsDto? = null,
+    val error: String? = null,
+)
+
 @Serializable
 data class ForgotPasswordRequest(val email: String)
 

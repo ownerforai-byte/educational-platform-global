@@ -1,0 +1,146 @@
+{
+  "title": "Simple equations (one-step, two-step)",
+  "unitSlug": "intro-algebra",
+  "topicSlug": "simple-equations",
+  "topicTitle": "Simple equations (one-step, two-step)",
+  "relevance": 84,
+  "notes": [
+    "An **equation** is a balance: whatever is done to one side must be done to the other. The **solution (root)** is the value that makes both sides equal.",
+    "**One-step:** x + 7 = 15 → subtract 7 → x = 8. x − 4 = 9 → x = 13. 3x = 21 → divide by 3 → x = 7. x/5 = 6 → x = 30.",
+    "**Two-step:** 2x + 4 = 18 → subtract 4 → 2x = 14 → divide by 2 → x = 7. Undo in reverse order: addition/subtraction first, then multiplication/division.",
+    "**Verification is compulsory discipline:** put the root back. 2(7) + 4 = 18 ✓. An unchecked equation is only half-solved.",
+    "**Example:** x/3 − 2 = 5 → x/3 = 7 → x = 21. Check: 21/3 − 2 = 5 ✓."
+  ],
+  "keyPoints": [
+    "Equation = balance; do the same to both sides.",
+    "Undo +/− first, then ×/÷ (two-step).",
+    "Verify the root by substitution.",
+    "x/5 = 6 → multiply both sides by 5."
+  ],
+  "summary": "Equations are balances solved by inverse operations — one step or two — with every root verified by substituting it back.",
+  "generatedAt": "2026-12-06T15:08:19.832Z",
+  "confusion": [
+    "Students operate on one side only: x + 7 = 15 solved by writing x = 15 + 7 on the same line without doing it to both sides — the balance rule is the discipline.",
+    "Two-step order is flipped: 2x + 4 = 18 needs subtraction first, then division — dividing first breaks the balance."
+  ],
+  "practice": [
+    "Solve six one-step equations (x + 7 = 15; x − 4 = 9; 3x = 21; x/5 = 6) with the balance shown.",
+    "Solve five two-step equations (2x + 4 = 18; x/3 − 2 = 5; 3x − 7 = 11) with verification lines."
+  ],
+  "practiceQuestions": [
+    "Q: Solve 2x + 4 = 18. A: 2x = 14 → x = 7; check 2(7)+4 = 18 ✓.",
+    "Q: Solve x/3 − 2 = 5. A: x/3 = 7 → x = 21; check 7 − 2 = 5 ✓."
+  ],
+  "exercises": [
+    "Solve: x − 9 = 3; 5x = 45; x/4 = 3; 4x + 3 = 27.",
+    "Find the error: 3x = 12 → x = 36. Rewrite correctly."
+  ],
+  "formulas": [
+    "Balance rule: whatever is done to one side must be done to the other.",
+    "Undo order (two-step): addition/subtraction first, then multiplication/division.",
+    "Verification: substitute the root; both sides must match."
+  ],
+  "universalFacts": [
+    "An equation is a balance scale — the equals sign is the fulcrum.",
+    "Every equation solved without a check is half-solved.",
+    "Inverse operations undo each other: + ↔ −, × ↔ ÷."
+  ],
+  "examples": [
+    "x/5 = 6 → multiply both sides by 5 → x = 30; check 30/5 = 6 ✓.",
+    "4x + 3 = 27 → 4x = 24 → x = 6; check 24 + 3 = 27 ✓."
+  ],
+  "examShortTricks": [
+    "Undo in reverse order of building: what was done last gets undone first.",
+    "Write the check line for every solution — it converts a maybe into a mark."
+  ],
+  "importantStatements": [
+    "Touch both sides or touch nothing.",
+    "Undo the last operation first."
+  ],
+  "importantNotes": [
+    "Fractions in equations: multiply both sides by the denominator early — it clears the fraction in one move."
+  ],
+  "importantConcepts": [
+    "Root (solution): the value that makes the equation true.",
+    "Inverse operation: the undo move that isolates the variable."
+  ],
+  "importantTasks": [
+    "Equation relay: teams race to solve-and-verify five equations; verification errors lose the point."
+  ],
+  "specialNotes": [
+    "Negative solutions are legal: 2x + 9 = 3 → x = −3 — do not 'correct' them away."
+  ],
+  "examNotes": [
+    "Marks split into solve + verify — an unchecked root typically loses the verification mark."
+  ],
+  "mcs": [
+    {
+      "question": "2x + 4 = 18 gives x =",
+      "options": [
+        "11",
+        "7",
+        "8",
+        "10"
+      ],
+      "answer": "B",
+      "explanation": "2x = 14 → x = 7."
+    },
+    {
+      "question": "x/3 − 2 = 5 gives x =",
+      "options": [
+        "9",
+        "15",
+        "21",
+        "7"
+      ],
+      "answer": "C",
+      "explanation": "x/3 = 7 → x = 21."
+    },
+    {
+      "question": "After solving, you must:",
+      "options": [
+        "erase working",
+        "verify by substitution",
+        "multiply again",
+        "round"
+      ],
+      "answer": "B",
+      "explanation": "Substituting the root confirms the solution."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "2x + 4 = 18 gives x =",
+      "options": [
+        "11",
+        "7",
+        "8",
+        "10"
+      ],
+      "answer": "B",
+      "explanation": "2x = 14 → x = 7."
+    },
+    {
+      "question": "x/3 − 2 = 5 gives x =",
+      "options": [
+        "9",
+        "15",
+        "21",
+        "7"
+      ],
+      "answer": "C",
+      "explanation": "x/3 = 7 → x = 21."
+    },
+    {
+      "question": "After solving, you must:",
+      "options": [
+        "erase working",
+        "verify by substitution",
+        "multiply again",
+        "round"
+      ],
+      "answer": "B",
+      "explanation": "Substituting the root confirms the solution."
+    }
+  ]
+}

@@ -1012,6 +1012,7 @@ fun RnNavHost() {
                     onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
                     onOpenLogin = { navController.navigateSafely(Routes.AUTH_LOGIN) },
                     onOpenNotifications = { navController.navigateSafely(Routes.NOTIFICATIONS) },
+                    onBack = { navController.popBackSafely() },
                     onNavigatePath = openPath,
                 )
             }

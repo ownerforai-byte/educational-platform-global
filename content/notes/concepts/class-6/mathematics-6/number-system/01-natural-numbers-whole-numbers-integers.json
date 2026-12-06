@@ -1,0 +1,146 @@
+{
+  "title": "Natural numbers, whole numbers, integers",
+  "unitSlug": "number-system",
+  "topicSlug": "natural-numbers-whole-numbers-integers",
+  "topicTitle": "Natural numbers, whole numbers, integers",
+  "relevance": 82,
+  "notes": [
+    "**Natural numbers (N)** are the counting numbers: 1, 2, 3, 4, ... **Whole numbers (W)** add zero: 0, 1, 2, 3, ... So every natural number is a whole number, but 0 is only a whole number.",
+    "**Integers (Z)** add the negatives: ..., −3, −2, −1, 0, 1, 2, 3, ... They fill the number line on both sides of zero. Every whole number is an integer.",
+    "On the number line, numbers to the right are always greater: −2 < 0 < 3. Temperature below zero (−5°C in Jumla winter), and depth below sea level are natural uses of negative integers.",
+    "**Successor and predecessor:** the successor of 999 is 1000 (add 1); the predecessor of 1000 is 999 (subtract 1). For positive integers both always exist.",
+    "**Example:** sort −4, 0, 7, −1, 3 in increasing order: −4 < −1 < 0 < 3 < 7."
+  ],
+  "keyPoints": [
+    "N = {1, 2, 3, ...}; W = N + {0}; Z = W + negatives.",
+    "Number line: right side is greater.",
+    "Negatives measure cold, debt and depth.",
+    "Successor = +1, predecessor = −1."
+  ],
+  "summary": "Natural numbers, whole numbers and integers nest inside each other on the number line, where position decides order and negatives measure cold, debt and depth.",
+  "generatedAt": "2026-12-06T15:05:53.160Z",
+  "confusion": [
+    "Students think 0 is not a number — 0 is a whole number (but not a natural number); the two sets differ only by 0.",
+    "Negative numbers feel 'less real' — yet −5°C in Jumla and −40 m in a mine are everyday integers; the minus shows position below zero, not smallness."
+  ],
+  "practice": [
+    "Draw a number line from −5 to 5 and place: −4, 0, 3, −1, 2. Mark the greatest and least.",
+    "List five real-life uses of negative numbers (temperature, depth, debt, floors below ground, golf scores)."
+  ],
+  "practiceQuestions": [
+    "Q: Is 0 natural, whole or both? A: Whole only — natural numbers start at 1.",
+    "Q: Arrange −4, 0, 7, −1, 3 in increasing order. A: −4 < −1 < 0 < 3 < 7."
+  ],
+  "exercises": [
+    "Write the successor and predecessor of 999 and of −1.",
+    "Which is greater: −7 or −2? Explain using the number line."
+  ],
+  "formulas": [
+    "Set relations: N ⊂ W ⊂ Z (naturals inside wholes inside integers).",
+    "Number-line rule: a number is greater than another if it lies to its right: −2 > −5.",
+    "Successor = n + 1; predecessor = n − 1."
+  ],
+  "universalFacts": [
+    "Negative numbers were used in ancient India (Brahmagupta, 7th century) as 'debts' centuries before Europe accepted them.",
+    "The symbol 0 reached Europe through Arab scholars from Indian mathematics.",
+    "Altitude above sea level is positive; the Dead Sea shore lies below sea level — negative altitude."
+  ],
+  "examples": [
+    "Temperature: Kathmandu 18°C, Jumla −5°C — the difference is 18 − (−5) = 23°C.",
+    "Lift floors: B2 means two floors below ground — negative floor numbers."
+  ],
+  "examShortTricks": [
+    "For 'which is greater' with negatives, remember: closer to zero = greater.",
+    "Sketch the number line before answering ordering questions — visual beats memory."
+  ],
+  "importantStatements": [
+    "Every whole number is an integer; not every integer is a whole number.",
+    "On the number line, right side always wins."
+  ],
+  "importantNotes": [
+    "Z (integers) comes from the German 'Zahlen' (numbers) — the letter is convention, not logic."
+  ],
+  "importantConcepts": [
+    "Integer: any whole number with its sign — positive, zero or negative.",
+    "Number line: the visual model where position decides order."
+  ],
+  "importantTasks": [
+    "Record five days of maximum/minimum temperature of your district and mark both on a number line."
+  ],
+  "specialNotes": [
+    "Successor/predecessor of negative integers work the same way: successor of −3 is −2 (towards the right)."
+  ],
+  "examNotes": [
+    "Set-membership questions (N/W/Z) are answered with the three-set nesting — draw the boxes if unsure."
+  ],
+  "mcs": [
+    {
+      "question": "Which statement is true?",
+      "options": [
+        "0 is a natural number",
+        "Every natural number is a whole number",
+        "Whole numbers are bigger than naturals",
+        "Integers exclude negatives"
+      ],
+      "answer": "B",
+      "explanation": "N ⊂ W ⊂ Z — naturals sit inside wholes."
+    },
+    {
+      "question": "Which is greater?",
+      "options": [
+        "−7",
+        "−2",
+        "both equal",
+        "cannot compare"
+      ],
+      "answer": "B",
+      "explanation": "−2 lies to the right of −7 on the number line."
+    },
+    {
+      "question": "The predecessor of −1 is:",
+      "options": [
+        "0",
+        "−2",
+        "1",
+        "−1"
+      ],
+      "answer": "B",
+      "explanation": "Predecessor = one step left: −1 − 1 = −2."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Which statement is true?",
+      "options": [
+        "0 is a natural number",
+        "Every natural number is a whole number",
+        "Whole numbers are bigger than naturals",
+        "Integers exclude negatives"
+      ],
+      "answer": "B",
+      "explanation": "N ⊂ W ⊂ Z — naturals sit inside wholes."
+    },
+    {
+      "question": "Which is greater?",
+      "options": [
+        "−7",
+        "−2",
+        "both equal",
+        "cannot compare"
+      ],
+      "answer": "B",
+      "explanation": "−2 lies to the right of −7 on the number line."
+    },
+    {
+      "question": "The predecessor of −1 is:",
+      "options": [
+        "0",
+        "−2",
+        "1",
+        "−1"
+      ],
+      "answer": "B",
+      "explanation": "Predecessor = one step left: −1 − 1 = −2."
+    }
+  ]
+}

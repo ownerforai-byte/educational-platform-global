@@ -1,0 +1,146 @@
+{
+  "title": "Decimal representation",
+  "unitSlug": "fractions-decimals",
+  "topicSlug": "decimal-representation",
+  "topicTitle": "Decimal representation",
+  "relevance": 82,
+  "notes": [
+    "A **decimal** writes fractions with tens below: tenths, hundredths, thousandths. 0.7 = 7/10; 0.25 = 25/100; 0.308 = 308/1000.",
+    "**Place value after the point:** in 12.345, the 3 is tenths, 4 hundredths, 5 thousandths. Each step right divides by 10.",
+    "**Comparing decimals:** align the points, fill missing places with zeros: 0.5 = 0.50 = 0.500, so 0.508 > 0.48 (compare 5 vs 4 in tenths).",
+    "**Money link:** Rs 25.50 = 25 rupees 50 paisa — the everyday decimal of Nepal.",
+    "**Example:** order 0.7, 0.68, 0.702: 0.702 > 0.7 > 0.68."
+  ],
+  "keyPoints": [
+    "Decimal places = tenths, hundredths, thousandths.",
+    "Trailing zeros after the point don't change value.",
+    "Compare by aligning the decimal point.",
+    "Money is the natural decimal model."
+  ],
+  "summary": "Decimals extend place value past the point into tenths, hundredths and thousandths, compared by point alignment and met daily in rupees and paisa.",
+  "generatedAt": "2026-12-06T15:06:40.816Z",
+  "confusion": [
+    "Students think 0.5 and 0.50 differ — trailing zeros after the point change nothing (0.5 = 0.50 = 0.500).",
+    "Comparing decimals digit by digit from the left end fails — align the decimal POINTS first, then compare place by place."
+  ],
+  "practice": [
+    "Write five decimals in words and five words as decimals (tenths to thousandths).",
+    "Order six decimals: 0.7, 0.68, 0.702, 0.5, 0.75, 0.07 — after aligning points."
+  ],
+  "practiceQuestions": [
+    "Q: Compare 0.508 and 0.48. A: Align: 0.508 vs 0.480 → tenths 5 > 4 → 0.508 > 0.48.",
+    "Q: What is 0.308 in words? A: Three hundred eight thousandths."
+  ],
+  "exercises": [
+    "Write as decimals: 7/10, 25/100, 308/1000, 5/1000.",
+    "Rs 25.50 — name the rupees and the paisa as decimal parts."
+  ],
+  "formulas": [
+    "Place values after the point: tenths (1/10), hundredths (1/100), thousandths (1/1000).",
+    "Trailing-zero rule: appending zeros after the decimal point does not change value.",
+    "Comparison: align points, fill zeros, compare digit by digit from left."
+  ],
+  "universalFacts": [
+    "Money is the daily decimal: Rs 25.50 = 25 rupees + 50 paisa (50/100 rupee).",
+    "Each step right of the point divides by 10; each step left of the point multiplies by 10.",
+    "Measurement (1.75 m, 2.5 kg) and temperature readings are decimals in daily use."
+  ],
+  "examples": [
+    "0.7 = 7/10; 0.70 = 70/100 = 7/10 — same amount, different names.",
+    "Order check: 0.702 > 0.7 > 0.68 (fill zeros: 0.702, 0.700, 0.680)."
+  ],
+  "examShortTricks": [
+    "Draw the point-alignment before any comparison — never compare digit counts.",
+    "To read a decimal, name the last place (thousandths) and read all digits as one number."
+  ],
+  "importantStatements": [
+    "Trailing zeros are free; the point is the anchor.",
+    "Align the points, then the digits line up honestly."
+  ],
+  "importantNotes": [
+    "In money problems keep two decimal places — 25.5 rupees should be written Rs 25.50."
+  ],
+  "importantConcepts": [
+    "Decimal place value: the extending place-value system past the point.",
+    "Equivalent decimals: decimals equal in value with different zeros."
+  ],
+  "importantTasks": [
+    "Record five shop prices and five lengths this week; write each in words and as a decimal."
+  ],
+  "specialNotes": [
+    "0.07 has value 7 hundredths — the zero between point and 7 is a place-holder, not 'nothing'."
+  ],
+  "examNotes": [
+    "Ordering questions expect the aligned working shown — marks live in the alignment step."
+  ],
+  "mcs": [
+    {
+      "question": "0.50 is equal to:",
+      "options": [
+        "0.5",
+        "0.05",
+        "5.0",
+        "0.5001"
+      ],
+      "answer": "A",
+      "explanation": "Trailing zeros after the point don't change value."
+    },
+    {
+      "question": "Which is greatest: 0.68, 0.7, 0.702?",
+      "options": [
+        "0.68",
+        "0.7",
+        "0.702",
+        "all equal"
+      ],
+      "answer": "C",
+      "explanation": "Aligned: 0.702 > 0.700 > 0.680."
+    },
+    {
+      "question": "0.308 means:",
+      "options": [
+        "308 tenths",
+        "308 hundredths",
+        "308 thousandths",
+        "3.08"
+      ],
+      "answer": "C",
+      "explanation": "Three decimal places = thousandths."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "0.50 is equal to:",
+      "options": [
+        "0.5",
+        "0.05",
+        "5.0",
+        "0.5001"
+      ],
+      "answer": "A",
+      "explanation": "Trailing zeros after the point don't change value."
+    },
+    {
+      "question": "Which is greatest: 0.68, 0.7, 0.702?",
+      "options": [
+        "0.68",
+        "0.7",
+        "0.702",
+        "all equal"
+      ],
+      "answer": "C",
+      "explanation": "Aligned: 0.702 > 0.700 > 0.680."
+    },
+    {
+      "question": "0.308 means:",
+      "options": [
+        "308 tenths",
+        "308 hundredths",
+        "308 thousandths",
+        "3.08"
+      ],
+      "answer": "C",
+      "explanation": "Three decimal places = thousandths."
+    }
+  ]
+}

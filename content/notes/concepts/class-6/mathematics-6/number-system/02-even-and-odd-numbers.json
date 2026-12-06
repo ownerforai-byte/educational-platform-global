@@ -1,0 +1,145 @@
+{
+  "title": "Even and odd numbers",
+  "unitSlug": "number-system",
+  "topicSlug": "even-and-odd-numbers",
+  "topicTitle": "Even and odd numbers",
+  "relevance": 80,
+  "notes": [
+    "An **even number** is divisible by 2 — its last digit is 0, 2, 4, 6 or 8: 12, 48, 106. An **odd number** leaves remainder 1 when divided by 2 — last digit 1, 3, 5, 7 or 9: 27, 91, 345.",
+    "**Key patterns:** even + even = even (4 + 6 = 10); odd + odd = even (3 + 5 = 8); even + odd = odd. Multiplying: even × anything = even; odd × odd = odd.",
+    "Zero is even — it divides exactly by 2. Consecutive even numbers differ by 2: 2, 4, 6, 8 ...; consecutive odds: 1, 3, 5, 7 ...",
+    "**Example:** 47 + 38 = 85 (odd + even = odd — check!). Pairing explains oddness: 7 modi cannot pair fully — one always remains."
+  ],
+  "keyPoints": [
+    "Even: last digit 0, 2, 4, 6, 8; divisible by 2.",
+    "Odd: last digit 1, 3, 5, 7, 9; remainder 1 on ÷ 2.",
+    "even+even=even, odd+odd=even, even+odd=odd.",
+    "Zero is even."
+  ],
+  "summary": "Even numbers divide exactly by two and odd numbers do not, and their sums and products follow fixed parity patterns that give quick exam checks.",
+  "generatedAt": "2026-12-06T15:05:53.176Z",
+  "confusion": [
+    "Students think 0 is odd because 'it has nothing' — 0 is even: 0 ÷ 2 leaves no remainder.",
+    "Even + odd is assumed even — the sum of an even and an odd is always odd (4 + 3 = 7)."
+  ],
+  "practice": [
+    "Test the last digit of ten numbers around you (bus numbers, phone digits) and label each even/odd.",
+    "Verify the parity rules with five sums: even+even, odd+odd, even+odd — twice each."
+  ],
+  "practiceQuestions": [
+    "Q: Is 0 even or odd? A: Even — it divides exactly by 2 (0 = 2 × 0).",
+    "Q: Odd + odd = ? A: Always even (3 + 5 = 8)."
+  ],
+  "exercises": [
+    "Fill even or odd: 248 + 135 = ___ (predict, then check).",
+    "Write five consecutive odd numbers starting at 37."
+  ],
+  "formulas": [
+    "Parity sums: even+even = even; odd+odd = even; even+odd = odd.",
+    "Parity products: even × anything = even; odd × odd = odd.",
+    "Even test: last digit ∈ {0, 2, 4, 6, 8}; odd test: last digit ∈ {1, 3, 5, 7, 9}."
+  ],
+  "universalFacts": [
+    "Pairing proves parity: 7 items cannot fully pair — one always remains, so 7 is odd.",
+    "Consecutive even numbers differ by 2: 2, 4, 6, 8...",
+    "In binary (computer) numbers, the last bit decides parity — the same last-digit idea."
+  ],
+  "examples": [
+    "47 + 38 = 85 — odd + even = odd ✓ (check the units: 7 + 8 = 15, ends in 5).",
+    "Sharing: 10 modi pair into 5 pairs (even); 7 rotis leave one unpaired (odd)."
+  ],
+  "examShortTricks": [
+    "Only the last digit decides parity — ignore the rest of the number.",
+    "Use parity to sanity-check big sums before computing: two odds must give an even answer."
+  ],
+  "importantStatements": [
+    "The last digit is the parity judge.",
+    "Two odds always marry into an even."
+  ],
+  "importantNotes": [
+    "Parity checks catch copying errors in exams faster than recomputing — use them as a free second method."
+  ],
+  "importantConcepts": [
+    "Even number: divisible by 2 with no remainder.",
+    "Parity: the even/odd property of a number."
+  ],
+  "importantTasks": [
+    "Play the parity game: partner names any two numbers, you predict the parity of the sum before computing."
+  ],
+  "specialNotes": [
+    "Negative integers keep parity: −4 is even, −7 is odd — parity ignores sign."
+  ],
+  "examNotes": [
+    "Prediction questions (odd + odd = ?) expect the rule, not one example — state the rule, then verify."
+  ],
+  "mcs": [
+    {
+      "question": "0 is:",
+      "options": [
+        "odd",
+        "even",
+        "neither",
+        "both"
+      ],
+      "answer": "B",
+      "explanation": "0 ÷ 2 = 0 with no remainder — even."
+    },
+    {
+      "question": "Odd + odd =",
+      "options": [
+        "always odd",
+        "always even",
+        "sometimes odd",
+        "always zero"
+      ],
+      "answer": "B",
+      "explanation": "3 + 5 = 8; two odds pair into an even."
+    },
+    {
+      "question": "Which is odd?",
+      "options": [
+        "248",
+        "106",
+        "345",
+        "912"
+      ],
+      "answer": "C",
+      "explanation": "Only the last digit matters: 5 is odd."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "0 is:",
+      "options": [
+        "odd",
+        "even",
+        "neither",
+        "both"
+      ],
+      "answer": "B",
+      "explanation": "0 ÷ 2 = 0 with no remainder — even."
+    },
+    {
+      "question": "Odd + odd =",
+      "options": [
+        "always odd",
+        "always even",
+        "sometimes odd",
+        "always zero"
+      ],
+      "answer": "B",
+      "explanation": "3 + 5 = 8; two odds pair into an even."
+    },
+    {
+      "question": "Which is odd?",
+      "options": [
+        "248",
+        "106",
+        "345",
+        "912"
+      ],
+      "answer": "C",
+      "explanation": "Only the last digit matters: 5 is odd."
+    }
+  ]
+}

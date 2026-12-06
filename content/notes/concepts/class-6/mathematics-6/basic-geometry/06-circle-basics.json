@@ -1,0 +1,147 @@
+{
+  "title": "Circle basics",
+  "unitSlug": "basic-geometry",
+  "topicSlug": "circle-basics",
+  "topicTitle": "Circle basics",
+  "relevance": 81,
+  "notes": [
+    "A **circle** is the set of all points at the same distance from a fixed centre. **Radius (r)** = centre to any point on the circle. **Diameter (d)** = 2r, the longest chord, through the centre.",
+    "**Chord** joins two points on the circle; the diameter is a special chord. **Arc** is a piece of the circumference; **sector** is a pizza-slice piece bounded by two radii and an arc.",
+    "**Circumference** (perimeter) = 2πr = πd. **Area** = πr². Use π ≈ 22/7 (good when r is a multiple of 7) or 3.14.",
+    "**Drawing with compasses:** fix the compass at the radius, anchor the point at the centre, sweep a full turn.",
+    "**Example:** r = 7 cm → circumference = 2 × 22/7 × 7 = 44 cm; area = 22/7 × 49 = 154 cm²."
+  ],
+  "keyPoints": [
+    "Radius = centre to rim; diameter = 2 × radius.",
+    "Circumference = 2πr; area = πr².",
+    "π ≈ 22/7 or 3.14.",
+    "Diameter is the longest chord."
+  ],
+  "summary": "The circle is defined by its centre and radius, measured through circumference 2πr and area πr², with chord, arc and sector as its parts.",
+  "generatedAt": "2026-12-06T15:07:36.909Z",
+  "confusion": [
+    "Students square the diameter in area questions: A = πr² needs the RADIUS — halve the diameter first (d = 14 → r = 7).",
+    "Chord and radius mix: every radius is a chord, but only the diameter (through the centre) is the longest chord."
+  ],
+  "practice": [
+    "Draw a circle with compasses (r = 4 cm); label centre, radius, diameter, one chord, one arc and a sector.",
+    "Compute circumference and area for r = 7, 10, 14, 21 — using 22/7 where it helps."
+  ],
+  "practiceQuestions": [
+    "Q: Circumference for r = 7 cm? A: 2 × 22/7 × 7 = 44 cm.",
+    "Q: Area for d = 14 cm? A: r = 7 → A = 22/7 × 49 = 154 cm²."
+  ],
+  "exercises": [
+    "Find the circumference of a wheel of diameter 70 cm.",
+    "A semi-circle of r = 7 cm: find its area and perimeter (πr + 2r)."
+  ],
+  "formulas": [
+    "Circumference: C = 2πr = πd.",
+    "Area: A = πr².",
+    "Semi-circle: area = ½πr²; perimeter = πr + 2r (curved + straight edge).",
+    "π ≈ 22/7 (use when r is a multiple of 7) or 3.14."
+  ],
+  "universalFacts": [
+    "The wheel is humanity's circle application — every rotation covers one circumference.",
+    "π is irrational: its digits never repeat or end (3.14159265...).",
+    "All radii of a circle are equal — that single fact defines the shape."
+  ],
+  "examples": [
+    "Wheel d = 70 cm → C = 22/7 × 70 = 220 cm per revolution.",
+    "Round rangoli r = 2.1 m → A = 22/7 × 2.1 × 2.1 ≈ 13.86 m²."
+  ],
+  "examShortTricks": [
+    "Circle r in the formula before touching numbers — the d-to-r slip is the classic mark-loser.",
+    "Choose 22/7 when r is a multiple of 7 (7, 14, 21, 2.1...); else 3.14."
+  ],
+  "importantStatements": [
+    "Area is π r squared — radius first, always.",
+    "The diameter is the longest chord because it owns the centre."
+  ],
+  "importantNotes": [
+    "State units twice: circumference in cm, area in cm² — unit confusion is a silent mark-loser."
+  ],
+  "importantConcepts": [
+    "Circumference: the distance around the circle.",
+    "Sector: the pizza-slice region between two radii and an arc."
+  ],
+  "importantTasks": [
+    "Measure three round objects at home (plate, lid, bangle), compute circumference from diameter and compare with string."
+  ],
+  "specialNotes": [
+    "Twice the radius rolls one circumference — a wheel of r = 35 cm travels 220 cm per turn."
+  ],
+  "examNotes": [
+    "Area questions with a diameter must show the halving step — skipping it forfeits the method mark."
+  ],
+  "mcs": [
+    {
+      "question": "Circumference of r = 7 cm is:",
+      "options": [
+        "14 cm",
+        "44 cm",
+        "154 cm",
+        "22 cm"
+      ],
+      "answer": "B",
+      "explanation": "2 × 22/7 × 7 = 44 cm."
+    },
+    {
+      "question": "Area for d = 14 cm is:",
+      "options": [
+        "44 cm²",
+        "154 cm²",
+        "616 cm²",
+        "88 cm²"
+      ],
+      "answer": "B",
+      "explanation": "r = 7 → 22/7 × 49 = 154 cm²."
+    },
+    {
+      "question": "The longest chord of a circle is:",
+      "options": [
+        "any chord",
+        "the radius",
+        "the diameter",
+        "the arc"
+      ],
+      "answer": "C",
+      "explanation": "The diameter passes through the centre — longest possible."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Circumference of r = 7 cm is:",
+      "options": [
+        "14 cm",
+        "44 cm",
+        "154 cm",
+        "22 cm"
+      ],
+      "answer": "B",
+      "explanation": "2 × 22/7 × 7 = 44 cm."
+    },
+    {
+      "question": "Area for d = 14 cm is:",
+      "options": [
+        "44 cm²",
+        "154 cm²",
+        "616 cm²",
+        "88 cm²"
+      ],
+      "answer": "B",
+      "explanation": "r = 7 → 22/7 × 49 = 154 cm²."
+    },
+    {
+      "question": "The longest chord of a circle is:",
+      "options": [
+        "any chord",
+        "the radius",
+        "the diameter",
+        "the arc"
+      ],
+      "answer": "C",
+      "explanation": "The diameter passes through the centre — longest possible."
+    }
+  ]
+}

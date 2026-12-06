@@ -1,0 +1,146 @@
+{
+  "title": "Real-world applications",
+  "unitSlug": "area-perimeter",
+  "topicSlug": "real-world-applications",
+  "topicTitle": "Real-world applications",
+  "relevance": 79,
+  "notes": [
+    "Perimeter and area answer different real questions. **Perimeter questions:** fencing a field, framing a picture, ribbon around a gift, boundary wall of a school.",
+    "**Area questions:** tiling a floor, painting a wall, carpeting a room, planting a field, covering a table with cloth.",
+    "**Combined problems:** a rectangular park 60 m × 40 m with a 2 m path inside the boundary — path area = 60 × 40 − 56 × 36 = 2,400 − 2,016 = 384 m².",
+    "**Unit care:** convert before computing. A field 0.5 km × 200 m = 500 m × 200 m = 100,000 m². Mixed units are the top source of wrong answers.",
+    "**Example:** carpeting a 5 m × 4 m room at Rs 350/m² costs 20 × 350 = Rs 7,000; skirting the same room at Rs 90/m costs 2(5+4) × 90 = Rs 1,620."
+  ],
+  "keyPoints": [
+    "Fencing/framing → perimeter; tiling/painting → area.",
+    "Path problems: outer area − inner area.",
+    "Convert units before computing.",
+    "Cost = measure × rate."
+  ],
+  "summary": "Real applications choose perimeter for fencing and framing, area for tiling and painting, combine them in path problems, and insist on unit conversion first.",
+  "generatedAt": "2026-12-06T15:07:36.942Z",
+  "confusion": [
+    "Students pick area where perimeter belongs (fencing) and vice versa (tiling) — the action word decides: fence/border → perimeter; cover/paint/tile → area.",
+    "Path problems subtract in the wrong order — path area = outer area − inner area, computed with BOTH pairs of dimensions."
+  ],
+  "practice": [
+    "Sort ten real tasks into perimeter vs area (fencing, painting, skirting, tiling, ribbon, grass).",
+    "Solve a path problem: park 60 × 40 with a 2 m path inside — outer 60×40, inner 56×36."
+  ],
+  "practiceQuestions": [
+    "Q: Path area for 60 × 40 with 2 m inside path? A: 2400 − (56 × 36 = 2016) = 384 m².",
+    "Q: Skirting a 5 × 4 room at Rs 90/m? A: Skirting is perimeter: 2(9) = 18 m → Rs 1,620."
+  ],
+  "exercises": [
+    "A 0.5 km × 200 m field: convert and find the area in m².",
+    "Carpet a 5 × 4 room at Rs 350/m² and skirt it at Rs 90/m — compute both bills."
+  ],
+  "formulas": [
+    "Trigger map: fence/border/frame/ribbon → perimeter; paint/tile/carpet/grass/plough → area.",
+    "Path area: A_outer − A_inner (reduce each inner side by 2 × path width).",
+    "Unit discipline: convert all dimensions to one unit BEFORE computing."
+  ],
+  "universalFacts": [
+    "Rates differ by unit: Rs/m for borders, Rs/m² for surfaces — matching the rate to the measure is the check.",
+    "Nepali construction quotes paint and plaster per square metre; fencing per running metre.",
+    "Path problems appear in parks, photo frames and verandahs — same structure every time."
+  ],
+  "examples": [
+    "Frame problem: photo 30 × 20 with 5 cm frame → frame area = 40 × 30 − 30 × 20 = 1,200 − 600 = 600 cm².",
+    "Mixed bill: carpet Rs 7,000 + skirting Rs 1,620 = Rs 8,620 total for the room."
+  ],
+  "examShortTricks": [
+    "Underline the action verb in the question — fence vs paint picks the formula instantly.",
+    "In path problems, write outer and inner dimensions in two labelled rows before subtracting."
+  ],
+  "importantStatements": [
+    "Fence the boundary; fill the floor — perimeter and area never swap duties.",
+    "Path = outside minus inside."
+  ],
+  "importantNotes": [
+    "Convert km to m before multiplying — 0.5 km × 200 m must become 500 × 200."
+  ],
+  "importantConcepts": [
+    "Path/frame region: the ring between outer and inner rectangles.",
+    "Rate matching: per-metre rates pair with lengths; per-square-metre with areas."
+  ],
+  "importantTasks": [
+    "Estimate your classroom's paint cost and floor-tile cost from measured dimensions and local rates."
+  ],
+  "specialNotes": [
+    "Two bills in one question (carpet + skirting) test BOTH concepts — label each sub-answer."
+  ],
+  "examNotes": [
+    "Application questions are marked on concept choice + working + units — narrate all three."
+  ],
+  "mcs": [
+    {
+      "question": "Path area for 60 × 40 with 2 m inside path:",
+      "options": [
+        "384 m²",
+        "416 m²",
+        "352 m²",
+        "400 m²"
+      ],
+      "answer": "A",
+      "explanation": "2400 − 2016 = 384 m²."
+    },
+    {
+      "question": "Skirting 18 m at Rs 90/m costs:",
+      "options": [
+        "Rs 1,620",
+        "Rs 1,620 m²",
+        "Rs 162",
+        "Rs 810"
+      ],
+      "answer": "A",
+      "explanation": "Skirting is length × per-metre rate."
+    },
+    {
+      "question": "0.5 km × 200 m field area:",
+      "options": [
+        "100,000 m²",
+        "10,000 m²",
+        "1,000 m²",
+        "700 m²"
+      ],
+      "answer": "A",
+      "explanation": "500 × 200 after converting km → m."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Path area for 60 × 40 with 2 m inside path:",
+      "options": [
+        "384 m²",
+        "416 m²",
+        "352 m²",
+        "400 m²"
+      ],
+      "answer": "A",
+      "explanation": "2400 − 2016 = 384 m²."
+    },
+    {
+      "question": "Skirting 18 m at Rs 90/m costs:",
+      "options": [
+        "Rs 1,620",
+        "Rs 1,620 m²",
+        "Rs 162",
+        "Rs 810"
+      ],
+      "answer": "A",
+      "explanation": "Skirting is length × per-metre rate."
+    },
+    {
+      "question": "0.5 km × 200 m field area:",
+      "options": [
+        "100,000 m²",
+        "10,000 m²",
+        "1,000 m²",
+        "700 m²"
+      ],
+      "answer": "A",
+      "explanation": "500 × 200 after converting km → m."
+    }
+  ]
+}

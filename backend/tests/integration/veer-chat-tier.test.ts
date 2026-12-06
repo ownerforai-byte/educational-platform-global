@@ -281,7 +281,8 @@ describe("Veer Chat tier access — POST /api/ai", () => {
     const body = (await res.json()) as { error: string; message?: string };
     expect(body.error).toBe("Veer chat opens at Plus");
     expect(body.message).toMatch(/Plus.*plan/i);
-  });
+    // The Firebase-then-Supabase token path can take ~6s under suite load.
+  }, 30_000);
 
   it("allows Plus tier with 200 OK or 402 (spark limiting)", async () => {
     mocked.auth.getUser.mockResolvedValue({

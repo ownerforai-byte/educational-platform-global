@@ -1,0 +1,146 @@
+{
+  "title": "Mean, median, mode (simple)",
+  "unitSlug": "statistics-basics",
+  "topicSlug": "mean-median-mode",
+  "topicTitle": "Mean, median, mode (simple)",
+  "relevance": 83,
+  "notes": [
+    "Averages summarise a data set in one number. **Mean** = sum of values ÷ number of values. Marks 4, 6, 7, 9, 14: mean = 40 ÷ 5 = 8.",
+    "**Median** = the middle value after arranging in order. For 4, 6, 7, 9, 14 the median is 7. With an even count, take the mean of the two middle values: 4, 6, 8, 10 → (6+8)/2 = 7.",
+    "**Mode** = the most frequent value. In 3, 5, 5, 5, 8 the mode is 5. A set can have two modes or none.",
+    "**Choosing:** the mode suits favourite-colour data; the median resists one extreme value (one very tall student does not move it); the mean uses every value but swings with extremes.",
+    "**Example:** shop sales 12, 14, 14, 20, 60 (one big buyer): mean 24, median 14 — the median describes a typical day better."
+  ],
+  "keyPoints": [
+    "Mean = sum ÷ count.",
+    "Median = middle of the ordered list.",
+    "Mode = most frequent value.",
+    "Median resists extreme values; mode suits category data."
+  ],
+  "summary": "Mean divides the sum by the count, median takes the ordered middle, and mode reports the most frequent value — each average winning in different kinds of data.",
+  "generatedAt": "2026-12-06T15:08:19.809Z",
+  "confusion": [
+    "Students average unordered data for the median — the median needs the list ORDERED first.",
+    "Mean and median swap roles with extreme values: one huge value drags the mean but not the median."
+  ],
+  "practice": [
+    "Find mean, median and mode of: 4, 6, 7, 9, 14 and of 3, 5, 5, 5, 8.",
+    "Compute all three for sales 12, 14, 14, 20, 60 and decide which describes a typical day."
+  ],
+  "practiceQuestions": [
+    "Q: Mean of 4, 6, 7, 9, 14? A: Sum 40 ÷ 5 = 8.",
+    "Q: Median of 12, 14, 14, 20, 60? A: Ordered already → middle value 14 (the mean 24 misleads)."
+  ],
+  "exercises": [
+    "Find the median of 8, 3, 5, 10, 6 (order first!).",
+    "Find the mode of 2, 4, 4, 7, 9, 4, 2 — and say which value repeats most."
+  ],
+  "formulas": [
+    "Mean = sum of values ÷ number of values.",
+    "Median = middle of the ORDERED list; with even count, mean of the two middle values.",
+    "Mode = the most frequent value (may be none, one, or two)."
+  ],
+  "universalFacts": [
+    "The median resists outliers — one billionaire does not move the median income.",
+    "The mode is the only average that works for non-numeric data (favourite colour).",
+    "Even-count medians average the middle pair: 4, 6, 8, 10 → (6+8)/2 = 7."
+  ],
+  "examples": [
+    "Shop sales 12, 14, 14, 20, 60: mean 24, median 14, mode 14 — the median/mode describe a normal day.",
+    "Even set: 4, 6, 8, 10 → median 7."
+  ],
+  "examShortTricks": [
+    "Order before median — write the sorted list visibly in your working.",
+    "Match the average to the question: 'most common' → mode; 'typical middle' → median; 'total share' → mean."
+  ],
+  "importantStatements": [
+    "Three averages, three different questions.",
+    "The median keeps its head when extremes shout."
+  ],
+  "importantNotes": [
+    "In conclusions, justify your chosen average in one sentence — reasoning earns the communication mark."
+  ],
+  "importantConcepts": [
+    "Outlier: an extreme value far from the rest.",
+    "Central tendency: the general term for mean, median and mode."
+  ],
+  "importantTasks": [
+    "Average your weekly study hours three ways and write which average best describes your routine."
+  ],
+  "specialNotes": [
+    "A data set can have two modes (bimodal) or none — say so explicitly when asked."
+  ],
+  "examNotes": [
+    "Mean questions must show the sum line (40 ÷ 5) — the bare answer hides the method."
+  ],
+  "mcs": [
+    {
+      "question": "Mean of 4, 6, 7, 9, 14 is:",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "40"
+      ],
+      "answer": "B",
+      "explanation": "40 ÷ 5 = 8."
+    },
+    {
+      "question": "The median of 12, 14, 14, 20, 60 is:",
+      "options": [
+        "24",
+        "14",
+        "20",
+        "60"
+      ],
+      "answer": "B",
+      "explanation": "Middle of the ordered list = 14."
+    },
+    {
+      "question": "Which average suits 'favourite colour' data?",
+      "options": [
+        "mean",
+        "median",
+        "mode",
+        "range"
+      ],
+      "answer": "C",
+      "explanation": "Mode works for non-numeric categories."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Mean of 4, 6, 7, 9, 14 is:",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "40"
+      ],
+      "answer": "B",
+      "explanation": "40 ÷ 5 = 8."
+    },
+    {
+      "question": "The median of 12, 14, 14, 20, 60 is:",
+      "options": [
+        "24",
+        "14",
+        "20",
+        "60"
+      ],
+      "answer": "B",
+      "explanation": "Middle of the ordered list = 14."
+    },
+    {
+      "question": "Which average suits 'favourite colour' data?",
+      "options": [
+        "mean",
+        "median",
+        "mode",
+        "range"
+      ],
+      "answer": "C",
+      "explanation": "Mode works for non-numeric categories."
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "title": "BODMAS/PEMDAS order of operations",
+  "unitSlug": "arithmetic-operations",
+  "topicSlug": "bodmas-pemdas-order-of-operations",
+  "topicTitle": "BODMAS/PEMDAS order of operations",
+  "relevance": 84,
+  "notes": [
+    "When one expression mixes operations, the **order of operations** decides the answer. **BODMAS:** Brackets, Of/Orders (powers), Division, Multiplication, Addition, Subtraction. **PEMDAS** is the American name (Parentheses, Exponents, Multiply, Divide, Add, Subtract).",
+    "**Worked example:** 12 + 8 × 3 − 4 ÷ 2 = 12 + 24 − 2 = 34. Never compute left to right blindly — 12+8=20, ×3=60 would be wrong.",
+    "**Brackets first:** (12 + 8) × 3 − 4 ÷ 2 = 20 × 3 − 2 = 58. Brackets override everything.",
+    "**Division and multiplication have equal rank** — do them left to right: 16 ÷ 4 × 2 = 4 × 2 = 8 (not 16 ÷ 8 = 2). Same for addition and subtraction: 10 − 4 + 3 = 9.",
+    "**Example with 'of':** 20 of ½ means 20 × ½ = 10; in BODMAS 'Of' ranks with orders/powers."
+  ],
+  "keyPoints": [
+    "BODMAS: Brackets → Orders → Division/Multiplication → Addition/Subtraction.",
+    "Equal-rank operations go left to right.",
+    "Brackets always override the order.",
+    "'Of' (multiplication by a fraction) ranks with powers."
+  ],
+  "summary": "BODMAS/PEMDAS fixes the order of operations — brackets first, then powers, then division and multiplication left to right, then addition and subtraction — and every expression obeys it.",
+  "generatedAt": "2026-12-06T15:05:53.221Z",
+  "confusion": [
+    "Students compute strictly left to right: 12 + 8 × 3 read as (12+8)×3 = 60 — BODMAS fixes it: 12 + 24 = 36.",
+    "Equal-rank operations are given priority over each other: 16 ÷ 4 × 2 must go left to right = 8, not 16 ÷ 8 = 2."
+  ],
+  "practice": [
+    "Evaluate ten mixed expressions, writing B over M over A over S as you go.",
+    "Insert brackets to make three false equations true: 12 + 8 × 3 = 60 → (12 + 8) × 3."
+  ],
+  "practiceQuestions": [
+    "Q: 12 + 8 × 3 − 4 ÷ 2 = ? A: 12 + 24 − 2 = 34.",
+    "Q: 20 of ½ + 5 = ? A: 'of' = multiply → 10 + 5 = 15."
+  ],
+  "exercises": [
+    "Evaluate: 48 ÷ 6 × 2 + 3²  (treat 3² as an order) and (48 ÷ 6) × (2 + 3) — compare.",
+    "Insert brackets: 10 − 4 + 3 = 3."
+  ],
+  "formulas": [
+    "BODMAS: Brackets → Of/Orders → Division & Multiplication (left to right) → Addition & Subtraction (left to right).",
+    "PEMDAS is the same ladder with American names.",
+    "Bracket power: brackets override every other rule."
+  ],
+  "universalFacts": [
+    "The order of operations is a worldwide convention so every calculator and country agrees.",
+    "'Of' (fraction multiplication, e.g. 'half of 20') ranks with orders in the Nepali BODMAS form.",
+    "Nested brackets are worked from the innermost outward."
+  ],
+  "examples": [
+    "16 ÷ 4 × 2 = 4 × 2 = 8 (left to right within equal rank).",
+    "10 − 4 + 3 = 6 + 3 = 9 (subtraction and addition share rank)."
+  ],
+  "examShortTricks": [
+    "Write the BODMAS letters over the expression and tick each layer as done — visual discipline.",
+    "Equal-rank pairs go strictly left to right; say it aloud while computing."
+  ],
+  "importantStatements": [
+    "Multiplication before addition — always.",
+    "Brackets shout louder than any other rule."
+  ],
+  "importantNotes": [
+    "In word problems, translate the story into one expression and let BODMAS do the ordering — do not pre-add."
+  ],
+  "importantConcepts": [
+    "Order of operations: the agreed priority ladder of arithmetic.",
+    "Equal rank: operations processed left to right at the same tier."
+  ],
+  "importantTasks": [
+    "BODMAS relay: teams get one expression each; first correct answer with shown layers wins."
+  ],
+  "specialNotes": [
+    "Fraction 'of' questions (⅓ of 90) are BODMAS questions in disguise — multiply at the Orders tier."
+  ],
+  "examNotes": [
+    "Show each tier's result in steps — marks are given for correct ordering, not just the final number."
+  ],
+  "mcs": [
+    {
+      "question": "12 + 8 × 3 − 4 ÷ 2 =",
+      "options": [
+        "34",
+        "60",
+        "28",
+        "38"
+      ],
+      "answer": "A",
+      "explanation": "12 + 24 − 2 = 34 under BODMAS."
+    },
+    {
+      "question": "16 ÷ 4 × 2 =",
+      "options": [
+        "2",
+        "8",
+        "32",
+        "4"
+      ],
+      "answer": "B",
+      "explanation": "Equal rank: left to right → 4 × 2 = 8."
+    },
+    {
+      "question": "(12 + 8) × 3 − 4 =",
+      "options": [
+        "56",
+        "44",
+        "36",
+        "60"
+      ],
+      "answer": "A",
+      "explanation": "Brackets first: 20 × 3 − 4 = 56."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "12 + 8 × 3 − 4 ÷ 2 =",
+      "options": [
+        "34",
+        "60",
+        "28",
+        "38"
+      ],
+      "answer": "A",
+      "explanation": "12 + 24 − 2 = 34 under BODMAS."
+    },
+    {
+      "question": "16 ÷ 4 × 2 =",
+      "options": [
+        "2",
+        "8",
+        "32",
+        "4"
+      ],
+      "answer": "B",
+      "explanation": "Equal rank: left to right → 4 × 2 = 8."
+    },
+    {
+      "question": "(12 + 8) × 3 − 4 =",
+      "options": [
+        "56",
+        "44",
+        "36",
+        "60"
+      ],
+      "answer": "A",
+      "explanation": "Brackets first: 20 × 3 − 4 = 56."
+    }
+  ]
+}

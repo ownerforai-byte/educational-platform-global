@@ -1,0 +1,146 @@
+{
+  "title": "Adding and subtracting fractions",
+  "unitSlug": "fractions-decimals",
+  "topicSlug": "adding-and-subtracting-fractions",
+  "topicTitle": "Adding and subtracting fractions",
+  "relevance": 83,
+  "notes": [
+    "**Like denominators:** add or subtract numerators only. 3/7 + 2/7 = 5/7; 5/9 − 1/9 = 4/9.",
+    "**Unlike denominators:** make them equal first using the LCM. 1/4 + 1/6: LCM of 4 and 6 = 12 → 3/12 + 2/12 = 5/12.",
+    "**Mixed numbers:** add wholes and fractions separately, regrouping when fractions exceed 1: 2 1/2 + 1 3/4 = 2 2/4 + 1 3/4 = 3 5/4 = 4 1/4.",
+    "**Subtraction regrouping:** 3 1/4 − 1 3/4: borrow 1 = 4/4 → 2 5/4 − 1 3/4 = 1 2/4 = 1 1/2.",
+    "**Example:** Ram eats 2/5 of a sel-roti, Hari eats 1/3. Together: 2/5 + 1/3 = 6/15 + 5/15 = 11/15; remaining 4/15."
+  ],
+  "keyPoints": [
+    "Like denominators: operate on numerators.",
+    "Unlike: convert with the LCM first.",
+    "Mixed numbers: combine wholes and fractions, regroup if needed.",
+    "Always reduce the final answer."
+  ],
+  "summary": "Fraction addition and subtraction needs like denominators — built from the LCM — with separate handling of wholes in mixed numbers and regrouping in subtraction.",
+  "generatedAt": "2026-12-06T15:06:40.811Z",
+  "confusion": [
+    "Students add numerators AND denominators: 1/4 + 1/6 = 2/10 is wrong — denominators are unified (via LCM), not added.",
+    "Mixed-number subtraction skips regrouping: 3¼ − 1¾ needs borrowing 1 = 4/4."
+  ],
+  "practice": [
+    "Add and subtract six unlike-denominator pairs by LCM conversion (1/4+1/6, 2/3+1/5, 3/4−1/8, ...).",
+    "Add three mixed numbers with regrouping: 2½ + 1¾ + 1⅓."
+  ],
+  "practiceQuestions": [
+    "Q: 1/4 + 1/6 = ? A: LCM 12 → 3/12 + 2/12 = 5/12.",
+    "Q: 3¼ − 1¾ = ? A: Borrow: 2 5/4 − 1¾ = 1½."
+  ],
+  "exercises": [
+    "Compute: 2/5 + 1/3 and 5/9 − 1/6; reduce each answer.",
+    "Ram eats 2/5 of a sel-roti, Hari eats 1/3. How much is left?"
+  ],
+  "formulas": [
+    "Like denominators: add/subtract numerators only; denominator unchanged.",
+    "Unlike denominators: convert both with the LCM, then operate on numerators.",
+    "Mixed regrouping: borrow 1 = denominator/denominator (1 = 4/4)."
+  ],
+  "universalFacts": [
+    "The LCM of the denominators is the smallest common 'piece size' both fractions can speak.",
+    "Fraction answers must finish in simplest form — an unreduced answer is half-answered.",
+    "Adding denominators would change the piece size — that is why it is forbidden."
+  ],
+  "examples": [
+    "2/5 + 1/3: LCM 15 → 6/15 + 5/15 = 11/15; leftover 4/15.",
+    "2½ + 1¾ = 2 2/4 + 1 3/4 = 3 5/4 = 4¼ — regroup five quarters into one whole and a quarter."
+  ],
+  "examShortTricks": [
+    "Find the LCM of denominators before touching numerators — order saves half the errors.",
+    "Check every final answer for reducibility; 5/10 is not finished until 1/2."
+  ],
+  "importantStatements": [
+    "Denominators unify; numerators operate.",
+    "Borrowing 1 in fractions means denominator over denominator."
+  ],
+  "importantNotes": [
+    "In word problems, ask 'same size pieces?' before adding — different piece sizes (denominators) must be equalised first."
+  ],
+  "importantConcepts": [
+    "LCM conversion: rewriting fractions with the least common denominator.",
+    "Regrouping in fractions: exchanging a whole for denominator-many parts."
+  ],
+  "importantTasks": [
+    "Split a pizza: plan three toppings covering ½, ⅓ and ⅙; find the uncovered fraction."
+  ],
+  "specialNotes": [
+    "When one denominator divides the other (1/4 + 1/8), the LCM is simply the larger one — no full LCM work needed."
+  ],
+  "examNotes": [
+    "Show the LCM conversion step — skipping it hides your method and loses process marks."
+  ],
+  "mcs": [
+    {
+      "question": "1/4 + 1/6 =",
+      "options": [
+        "2/10",
+        "5/12",
+        "1/10",
+        "2/24"
+      ],
+      "answer": "B",
+      "explanation": "LCM 12: 3/12 + 2/12 = 5/12."
+    },
+    {
+      "question": "3¼ − 1¾ =",
+      "options": [
+        "2½",
+        "1½",
+        "1¼",
+        "2¼"
+      ],
+      "answer": "B",
+      "explanation": "Borrow 1 = 4/4 → 2 5/4 − 1¾ = 1½."
+    },
+    {
+      "question": "2/5 + 1/3 leaves how much of the whole?",
+      "options": [
+        "4/15",
+        "2/15",
+        "1/3",
+        "1/5"
+      ],
+      "answer": "A",
+      "explanation": "Sum = 11/15; whole − sum = 4/15."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "1/4 + 1/6 =",
+      "options": [
+        "2/10",
+        "5/12",
+        "1/10",
+        "2/24"
+      ],
+      "answer": "B",
+      "explanation": "LCM 12: 3/12 + 2/12 = 5/12."
+    },
+    {
+      "question": "3¼ − 1¾ =",
+      "options": [
+        "2½",
+        "1½",
+        "1¼",
+        "2¼"
+      ],
+      "answer": "B",
+      "explanation": "Borrow 1 = 4/4 → 2 5/4 − 1¾ = 1½."
+    },
+    {
+      "question": "2/5 + 1/3 leaves how much of the whole?",
+      "options": [
+        "4/15",
+        "2/15",
+        "1/3",
+        "1/5"
+      ],
+      "answer": "A",
+      "explanation": "Sum = 11/15; whole − sum = 4/15."
+    }
+  ]
+}

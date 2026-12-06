@@ -1,0 +1,146 @@
+{
+  "title": "Area of rectangles and triangles",
+  "unitSlug": "area-perimeter",
+  "topicSlug": "area-of-rectangles-and-triangles",
+  "topicTitle": "Area of rectangles and triangles",
+  "relevance": 83,
+  "notes": [
+    "**Area** measures the surface inside a figure, in square units (cm², m²). Tiling a floor buys area; fencing buys perimeter.",
+    "**Rectangle:** A = length × breadth. A room 8 m × 6 m = 48 m² of carpet. **Square:** A = s². A 7 m square = 49 m².",
+    "**Triangle:** A = ½ × base × height. A triangle on base 10 cm, height 6 cm: A = ½ × 10 × 6 = 30 cm². Any side may be the base if the height meets it at right angles.",
+    "**Cost problems:** painting a wall 10 m × 4 m at Rs 150 per m² costs 40 × 150 = Rs 6,000.",
+    "**Example:** two triangles fill a rectangle cut by a diagonal — each is exactly half the rectangle's area."
+  ],
+  "keyPoints": [
+    "Rectangle: A = l × b; square: A = s².",
+    "Triangle: A = ½ × b × h, height must be perpendicular.",
+    "Units: cm², m² (square units).",
+    "Cost = area × rate."
+  ],
+  "summary": "Area fills surfaces with square units — l × b for rectangles, ½bh for triangles — and cost problems multiply area by rate per square unit.",
+  "generatedAt": "2026-12-06T15:07:36.924Z",
+  "confusion": [
+    "Triangle area forgets the half: A = ½ × b × h — dropping ½ doubles the answer.",
+    "The height must meet the base at right angles — a slanted side is NOT the height."
+  ],
+  "practice": [
+    "Compute areas: rooms 8×6 and 12×9; triangles (b 10, h 6), (b 14, h 9), (b 7, h 12).",
+    "Painting cost: wall 10 × 4 m at Rs 150/m²; carpeting 5 × 4 m at Rs 350/m²."
+  ],
+  "practiceQuestions": [
+    "Q: Area of triangle b = 10, h = 6? A: ½ × 10 × 6 = 30 cm².",
+    "Q: Room 8 × 6 m carpet cost at Rs 350/m²? A: A = 48 m² → Rs 16,800."
+  ],
+  "exercises": [
+    "A wall 10 × 4 m is painted at Rs 150/m² — find the cost.",
+    "Find the missing height: triangle area 42 cm² with base 12 cm."
+  ],
+  "formulas": [
+    "Rectangle: A = l × b; Square: A = s².",
+    "Triangle: A = ½ × base × height (height ⊥ base).",
+    "Reverse triangle: h = 2A ÷ b; b = 2A ÷ h."
+  ],
+  "universalFacts": [
+    "A rectangle's diagonal cuts it into two equal triangles — the ½ in the formula's origin.",
+    "Area is in square units (cm², m²); two figures of equal perimeter can differ in area.",
+    "Cost = area × rate per square unit — the standard application chain."
+  ],
+  "examples": [
+    "Triangle on base 10, height 6 → 30 cm²; the rectangle 10 × 6 would be 60 — the triangle is exactly half.",
+    "Missing height: A = 42, b = 12 → h = 2 × 42 ÷ 12 = 7 cm."
+  ],
+  "examShortTricks": [
+    "For triangles, write the ½ FIRST — it is the dropped term in most scripts.",
+    "Reverse questions: double the area before dividing by the known side."
+  ],
+  "importantStatements": [
+    "A triangle is half its surrounding rectangle.",
+    "Height means perpendicular, not the slanted side."
+  ],
+  "importantNotes": [
+    "Any side may serve as the base if the height to it is known — flexibility wins harder questions."
+  ],
+  "importantConcepts": [
+    "Base-height pair: a side and its perpendicular height.",
+    "Cost application: area × rate per square unit."
+  ],
+  "importantTasks": [
+    "Measure your study table and one triangular bookmark/ramp; compute both areas."
+  ],
+  "specialNotes": [
+    "Square area s² grows fast: side 7 → 49; side 8 → 64 — useful estimation check."
+  ],
+  "examNotes": [
+    "Show the ½ substitution line in triangle work — the missing half is where marks leak."
+  ],
+  "mcs": [
+    {
+      "question": "Triangle area (b = 10, h = 6):",
+      "options": [
+        "60 cm²",
+        "30 cm²",
+        "16 cm²",
+        "32 cm²"
+      ],
+      "answer": "B",
+      "explanation": "½ × 10 × 6 = 30 cm²."
+    },
+    {
+      "question": "Carpeting 5 × 4 m at Rs 350/m² costs:",
+      "options": [
+        "Rs 7,000",
+        "Rs 1,620",
+        "Rs 700",
+        "Rs 3,500"
+      ],
+      "answer": "A",
+      "explanation": "20 m² × 350 = Rs 7,000."
+    },
+    {
+      "question": "Triangle A = 42, b = 12 → h =",
+      "options": [
+        "3.5 cm",
+        "7 cm",
+        "14 cm",
+        "6 cm"
+      ],
+      "answer": "B",
+      "explanation": "h = 2A/b = 84/12 = 7 cm."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Triangle area (b = 10, h = 6):",
+      "options": [
+        "60 cm²",
+        "30 cm²",
+        "16 cm²",
+        "32 cm²"
+      ],
+      "answer": "B",
+      "explanation": "½ × 10 × 6 = 30 cm²."
+    },
+    {
+      "question": "Carpeting 5 × 4 m at Rs 350/m² costs:",
+      "options": [
+        "Rs 7,000",
+        "Rs 1,620",
+        "Rs 700",
+        "Rs 3,500"
+      ],
+      "answer": "A",
+      "explanation": "20 m² × 350 = Rs 7,000."
+    },
+    {
+      "question": "Triangle A = 42, b = 12 → h =",
+      "options": [
+        "3.5 cm",
+        "7 cm",
+        "14 cm",
+        "6 cm"
+      ],
+      "answer": "B",
+      "explanation": "h = 2A/b = 84/12 = 7 cm."
+    }
+  ]
+}

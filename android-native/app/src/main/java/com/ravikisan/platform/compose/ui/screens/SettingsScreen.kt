@@ -21,9 +21,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AlarmOn
 import androidx.compose.material.icons.filled.Campaign
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Notifications
@@ -54,6 +56,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
@@ -98,6 +101,7 @@ fun SettingsScreen(
     onOpenAuth: () -> Unit = {},
     onOpenLogin: () -> Unit = {},
     onOpenNotifications: () -> Unit = {},
+    onBack: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
     onNavigatePath: (String) -> Unit = {},
 ) {
@@ -133,6 +137,11 @@ fun SettingsScreen(
     var reduceMotion by rememberSaveable { mutableStateOf(false) }
     var rated by rememberSaveable { mutableStateOf(false) }
     var qrOpen by rememberSaveable { mutableStateOf(false) }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    // Screenshot layout: a one-off header (back arrow + "Settings") and a search field.
+    val shows: (String) -> Boolean = { label ->
+        searchQuery.isBlank() || label.contains(searchQuery.trim(), ignoreCase = true)
+    }
 
     if (qrOpen) {
         ProfileQrDialog(
@@ -153,22 +162,53 @@ fun SettingsScreen(
             .padding(horizontal = 16.dp, vertical = 24.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(
-                "Settings",
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            Text(
-                "Saved on this device only.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        // Screenshot header: back arrow beside the page title.
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            IconButton(onClick = onBack) {
+                Icon(
+                    Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = "Back",
+                    tint = MaterialTheme.colorScheme.onSurface,
+                )
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    "Settings",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Text(
+                    "Saved on this device only.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
+
+        OutlinedTextField(
+            value = searchQuery,
+            onValueChange = { searchQuery = it },
+            placeholder = { Text("Search settings") },
+            leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+            trailingIcon = {
+                if (searchQuery.isNotEmpty()) {
+                    IconButton(onClick = { searchQuery = "" }) {
+                        Icon(Icons.Filled.Clear, contentDescription = "Clear search")
+                    }
+                }
+            },
+            singleLine = true,
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.fillMaxWidth(),
+        )
 
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // ── Appearance ─────────────────────────────────────────────
+            if (shows("Appearance") || shows("Theme") || shows("Text") || shows("Language"))
             GroupCard(Icons.Filled.Palette, RnAccent.violet, "Appearance") {
                 SettingsRow(Icons.Filled.Sun, RnAccent.amber, "Theme") {
                     DropdownValue(
@@ -275,21 +315,22 @@ fun SettingsScreen(
                 SettingsLink(Icons.Filled.Trash2, RnAccent.rose, "Request account deletion", "Verified by support before deletion") {
                     openUrl(context, "https://harindrasah.com.np/legal/delete-account")
                 }
-                // Native-only session rows (the web keeps these in the footer).
+                // Sign out lives ONLY on the Profile page (owner direction);
+                // Settings just shows who is signed in on this device.
                 val user = state.user
                 if (user != null) {
                     SettingsRow(
-                        Icons.AutoMirrored.Filled.Logout,
-                        RnAccent.rose,
-                        if (state.signingOut) "Signing out…" else "Sign out",
-                        state.message ?: user.email ?: "Deregisters notifications on this device",
+                        Icons.Filled.Person,
+                        RnAccent.emerald,
+                        user.fullName ?: "Signed in",
+                        user.email ?: "Account on this device",
                     ) {
                         Text(
-                            "Sign out",
+                            "Account",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.clickable(onClick = viewModel::signOut),
+                            modifier = Modifier.clickable { onNavigatePath("/profile") },
                         )
                     }
                 } else {
@@ -375,7 +416,7 @@ fun SettingsScreen(
                     Icons.Filled.Notifications,
                     RnAccent.amber,
                     "Enable push notifications",
-                    "Ask permission and register this device",
+                    "Opens this app's notification settings on your phone",
                 ) {
                     Text(
                         "Enable",
@@ -383,7 +424,12 @@ fun SettingsScreen(
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.clickable {
+                            // First ask in-app while the permission can still be prompted;
+                            // once denied/blocked, the system prompt is gone, so the
+                            // device's notification settings for this app is the only
+                            // place the user can switch notifications back on.
                             (context as? Activity)?.let(viewModel::enableNotifications)
+                            openNotificationSettings(context)
                         },
                     )
                 }
@@ -488,6 +534,20 @@ fun SettingsScreen(
             }
         }
     }
+}
+
+/** Open this app's notification settings on the device (per-app page when possible). */
+private fun openNotificationSettings(context: android.content.Context) {
+    val perApp = Intent("android.settings.APP_NOTIFICATION_SETTINGS").apply {
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        putExtra("android.provider.extra.APP_PACKAGE", context.packageName)
+    }
+    val fallback = Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        data = android.net.Uri.fromParts("package", context.packageName, null)
+    }
+    runCatching { context.startActivity(perApp) }
+        .onFailure { runCatching { context.startActivity(fallback) } }
 }
 
 private fun openUrl(context: android.content.Context, url: String) {

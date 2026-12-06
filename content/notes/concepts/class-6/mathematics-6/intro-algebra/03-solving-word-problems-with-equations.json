@@ -1,0 +1,145 @@
+{
+  "title": "Solving word problems with equations",
+  "unitSlug": "intro-algebra",
+  "topicSlug": "solving-word-problems-with-equations",
+  "topicTitle": "Solving word problems with equations",
+  "relevance": 82,
+  "notes": [
+    "Algebra turns stories into equations. **Steps:** 1) Read twice. 2) Choose the variable ('Let the son's age be x years'). 3) Write the equation from the conditions. 4) Solve. 5) Answer the question asked — in a sentence.",
+    "**Age example:** Mother is 3 times as old as her son. In 8 years she will be twice as old. Now: mother = 3x. In 8 years: 3x + 8 = 2(x + 8) → 3x + 8 = 2x + 16 → x = 8. Son is 8, mother 24. Check: in 8 years 16 and 32 ✓.",
+    "**Money example:** Sita has Rs 50 more than Ram; together Rs 350. x + (x + 50) = 350 → 2x = 300 → Ram Rs 150, Sita Rs 200.",
+    "**Number example:** A number increased by 15 gives 42: x + 15 = 42 → x = 27.",
+    "**Common trap:** answering the variable's value when the question asks something built from it (e.g., the mother's age, not the son's)."
+  ],
+  "keyPoints": [
+    "Define the variable with units.",
+    "Equation from conditions, then solve.",
+    "Always verify against the story.",
+    "Answer what is asked, not just x."
+  ],
+  "summary": "Word problems become equations by defining the variable, translating each condition, solving, verifying against the story, and answering exactly what was asked.",
+  "generatedAt": "2026-12-06T15:08:19.836Z",
+  "confusion": [
+    "Students answer with x when the question asks something built from x — 'the mother's age', not the son's.",
+    "The variable is defined without units — 'Let the son's age be x years' anchors every later sentence."
+  ],
+  "practice": [
+    "Solve four word problems with the five-step frame (read, define, equation, solve, answer-sentence).",
+    "Write two original word problems from daily life and exchange for solving."
+  ],
+  "practiceQuestions": [
+    "Q: Mother is 3× her son's age; in 8 years she'll be twice as old. Find both ages. A: 3x + 8 = 2(x + 8) → x = 8; son 8, mother 24.",
+    "Q: Sita has Rs 50 more than Ram; together Rs 350. A: x + (x + 50) = 350 → Ram Rs 150, Sita Rs 200."
+  ],
+  "exercises": [
+    "A number increased by 15 gives 42 — find the number.",
+    "Verify the age problem's answer in the story (in 8 years: 16 and 32 ✓)."
+  ],
+  "formulas": [
+    "Five steps: read twice → define the variable (with units) → form the equation → solve → answer the question asked.",
+    "Verification against the STORY, not just the equation."
+  ],
+  "universalFacts": [
+    "The equation is the story in algebraic costume — each condition maps to one clause.",
+    "Ages, money and sharing are the three standard Class 6 problem families.",
+    "Answering x when the question wants 3x is the classic final-step error."
+  ],
+  "examples": [
+    "Number problem: x + 15 = 42 → x = 27 — the number is 27.",
+    "Age check: today 8 and 24; in 8 years 16 and 32 — 32 is twice 16 ✓."
+  ],
+  "examShortTricks": [
+    "Re-read the question's last line before writing the answer — it names what is wanted.",
+    "Run the story check: substitute your answer into the original sentences, not just the equation."
+  ],
+  "importantStatements": [
+    "Define the variable with units or lose the thread.",
+    "The equation's root is not always the answer."
+  ],
+  "importantNotes": [
+    "When two quantities are compared, define the SMALLER one as x — expressions stay positive and simple."
+  ],
+  "importantConcepts": [
+    "Modelling: translating a story into an equation.",
+    "Story verification: checking the root against the original conditions."
+  ],
+  "importantTasks": [
+    "Problem-writing workshop: author three age/money problems with full solutions for the class bank."
+  ],
+  "specialNotes": [
+    "'In 8 years' applies to BOTH people — forgetting the elder's +8 is the classic age-problem slip."
+  ],
+  "examNotes": [
+    "Conclude with a full sentence naming both asked values with units — the sentence carries the answer mark."
+  ],
+  "mcs": [
+    {
+      "question": "Mother is 3× her son's age; in 8 years twice. The son is:",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "answer": "B",
+      "explanation": "3x + 8 = 2(x + 8) → x = 8."
+    },
+    {
+      "question": "Sita has Rs 50 more than Ram; total Rs 350. Ram has:",
+      "options": [
+        "Rs 150",
+        "Rs 200",
+        "Rs 175",
+        "Rs 100"
+      ],
+      "answer": "A",
+      "explanation": "2x + 50 = 350 → x = 150."
+    },
+    {
+      "question": "The last step of a word problem is:",
+      "options": [
+        "solve for x",
+        "verify the equation",
+        "answer the question asked",
+        "define x"
+      ],
+      "answer": "C",
+      "explanation": "The question, not x, defines the required answer."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Mother is 3× her son's age; in 8 years twice. The son is:",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "answer": "B",
+      "explanation": "3x + 8 = 2(x + 8) → x = 8."
+    },
+    {
+      "question": "Sita has Rs 50 more than Ram; total Rs 350. Ram has:",
+      "options": [
+        "Rs 150",
+        "Rs 200",
+        "Rs 175",
+        "Rs 100"
+      ],
+      "answer": "A",
+      "explanation": "2x + 50 = 350 → x = 150."
+    },
+    {
+      "question": "The last step of a word problem is:",
+      "options": [
+        "solve for x",
+        "verify the equation",
+        "answer the question asked",
+        "define x"
+      ],
+      "answer": "C",
+      "explanation": "The question, not x, defines the required answer."
+    }
+  ]
+}

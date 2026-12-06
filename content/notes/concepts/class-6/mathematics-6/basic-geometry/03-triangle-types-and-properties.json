@@ -1,0 +1,147 @@
+{
+  "title": "Triangle types and properties",
+  "unitSlug": "basic-geometry",
+  "topicSlug": "triangle-types-and-properties",
+  "topicTitle": "Triangle types and properties",
+  "relevance": 83,
+  "notes": [
+    "A **triangle** is a closed figure of three sides and three angles. **By sides:** equilateral (all equal), isosceles (two equal), scalene (none equal). **By angles:** acute, right-angled (one 90°), obtuse.",
+    "**Angle sum property:** the three interior angles always total 180°. If two angles are 65° and 45°, the third is 180° − 110° = 70°.",
+    "**Exterior angle property:** an exterior angle equals the sum of the two opposite interior angles: extend one side, the outside angle = the two far angles added.",
+    "**Inequality:** any side is shorter than the sum of the other two — sides 2, 3, 7 cannot form a triangle (2 + 3 < 7).",
+    "**Example:** a right triangle with legs 3 cm and 4 cm has the third side 5 cm (the famous 3-4-5 set a mason uses to check right angles)."
+  ],
+  "keyPoints": [
+    "Side types: equilateral, isosceles, scalene.",
+    "Angle types: acute, right, obtuse.",
+    "Angle sum = 180°; exterior angle = sum of opposite interiors.",
+    "Each side < sum of the other two."
+  ],
+  "summary": "Triangles classify by sides and angles, always keep their angles summing to 180°, obey the exterior-angle rule, and must satisfy the triangle inequality.",
+  "generatedAt": "2026-12-06T15:07:36.890Z",
+  "confusion": [
+    "Students assume any three lengths make a triangle — 2, 3, 7 fails because 2 + 3 < 7 (triangle inequality).",
+    "The angle sum is misapplied to exterior angles — interior angles total 180°; each exterior angle equals the two opposite interiors."
+  ],
+  "practice": [
+    "Test five side-length triples with the inequality; construct the valid ones.",
+    "Find the third angle given two (65°, 45° → 70°); find an exterior angle given two opposite interiors."
+  ],
+  "practiceQuestions": [
+    "Q: Two angles are 65° and 45°. Third angle? A: 180 − 110 = 70°.",
+    "Q: Can sides 2 cm, 3 cm, 7 cm form a triangle? A: No — 2 + 3 = 5 < 7 violates the inequality."
+  ],
+  "exercises": [
+    "Classify by sides: sides 5, 5, 5; 6, 6, 8; 4, 5, 6.",
+    "A right triangle has angles 90° and 35° — find the third and name the triangle type."
+  ],
+  "formulas": [
+    "Angle sum: ∠A + ∠B + ∠C = 180°.",
+    "Exterior angle = sum of the two opposite interior angles.",
+    "Triangle inequality: each side < sum of the other two.",
+    "Side classification: equilateral (3 equal), isosceles (2 equal), scalene (none)."
+  ],
+  "universalFacts": [
+    "The 3-4-5 right triangle is the mason's right-angle check on building sites.",
+    "An equilateral triangle's every angle is 60°.",
+    "Tearing a paper triangle's corners and joining them on a line shows the 180° sum physically."
+  ],
+  "examples": [
+    "Right triangle legs 3 and 4 → hypotenuse 5 (the classic set).",
+    "Exterior angle at C = ∠A + ∠B = 65 + 45 = 110°."
+  ],
+  "examShortTricks": [
+    "For third-angle questions, add the two givens and subtract from 180 — one line.",
+    "Inequality check: the LONGEST side must be less than the sum of the other two — test only that pair."
+  ],
+  "importantStatements": [
+    "Three angles of every triangle owe 180°.",
+    "The longest side must lose to the sum of its rivals — or no triangle exists."
+  ],
+  "importantNotes": [
+    "Classify triangles twice when asked (by sides AND by angles) — combined naming earns full marks."
+  ],
+  "importantConcepts": [
+    "Angle sum property: interior angles total 180°.",
+    "Triangle inequality: the existence test for three side lengths."
+  ],
+  "importantTasks": [
+    "Measure three triangles from your textbook diagrams; verify each angle sum with your protractor."
+  ],
+  "specialNotes": [
+    "Isosceles triangles have equal base angles — knowing this halves the algebra in many questions."
+  ],
+  "examNotes": [
+    "Show the inequality test for existence questions — the comparison line is the marked step."
+  ],
+  "mcs": [
+    {
+      "question": "The third angle for 65° and 45° is:",
+      "options": [
+        "80°",
+        "70°",
+        "60°",
+        "75°"
+      ],
+      "answer": "B",
+      "explanation": "180 − 110 = 70°."
+    },
+    {
+      "question": "Sides 2, 3, 7:",
+      "options": [
+        "form a triangle",
+        "do not form a triangle",
+        "form a right triangle",
+        "form two triangles"
+      ],
+      "answer": "B",
+      "explanation": "2 + 3 = 5 < 7 — inequality fails."
+    },
+    {
+      "question": "Every angle of an equilateral triangle is:",
+      "options": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answer": "C",
+      "explanation": "180 ÷ 3 = 60°."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The third angle for 65° and 45° is:",
+      "options": [
+        "80°",
+        "70°",
+        "60°",
+        "75°"
+      ],
+      "answer": "B",
+      "explanation": "180 − 110 = 70°."
+    },
+    {
+      "question": "Sides 2, 3, 7:",
+      "options": [
+        "form a triangle",
+        "do not form a triangle",
+        "form a right triangle",
+        "form two triangles"
+      ],
+      "answer": "B",
+      "explanation": "2 + 3 = 5 < 7 — inequality fails."
+    },
+    {
+      "question": "Every angle of an equilateral triangle is:",
+      "options": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answer": "C",
+      "explanation": "180 ÷ 3 = 60°."
+    }
+  ]
+}

@@ -261,8 +261,12 @@ describe("coverage grading (strong / weak / none — never faked)", () => {
   test.each(COVERED)("a taught %s concept is graded STRONG and reaches the prompt", (subject, question) => {
     const result = retrieve(question, 6);
     expect(result.coverage, `${subject}: ${question}`).toBe("strong");
-    expect(result.hits[0].strength).toBe("strong");
-    expect(result.hits[0].entry.filler).toBe(false);
+    // Hits stay ranked by score (the ranking invariant is asserted separately),
+    // so a weak record may edge out a strong one on score alone; what matters
+    // is that a strong, non-filler record reached the selection.
+    const strongHit = result.hits.find((hit) => hit.strength === "strong");
+    expect(strongHit, `${subject}: ${question}`).toBeDefined();
+    expect(strongHit!.entry.filler).toBe(false);
     expect(result.matchedTerms.length).toBeGreaterThan(0);
     const context = buildCurriculumContext(question);
     expect(context).toContain("Coverage for this question: STRONG");

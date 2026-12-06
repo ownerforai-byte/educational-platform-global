@@ -268,6 +268,25 @@ function accessDenied(res: Response, _status: AccessStatus, userId?: string): vo
   });
 }
 
+/** Run a non-essential login step; log and continue instead of failing the request. */
+async function bestEffort(label: string, block: () => Promise<unknown>): Promise<void> {
+  try {
+    await block();
+  } catch (err) {
+    console.warn(`[auth] ${label} failed (continuing):`, err instanceof Error ? err.message : err);
+  }
+}
+
+/** Like [bestEffort] but returns a value (or the fallback on failure). */
+async function bestEffortValue<T>(label: string, fallback: T, block: () => Promise<T>): Promise<T> {
+  try {
+    return await block();
+  } catch (err) {
+    console.warn(`[auth] ${label} failed (using fallback):`, err instanceof Error ? err.message : err);
+    return fallback;
+  }
+}
+
 async function resolveSessionUser(userId: string, email: string): Promise<SessionUser> {
   const role = await loadProfileRole(userId);
   return buildSessionUser(userId, email, role);
@@ -528,17 +547,40 @@ router.post("/login", async (req: Request, res: Response) => {
       });
       return;
     }
-    await ensureAuthProfile(verified.uid, { email: accountEmail, fullName: verified.displayName });
+    // Post-verification profile work must never 500 a valid sign-in: each
+    // step is best-effort and logged, not fatal (a Firestore/Supabase hiccup
+    // here previously surfaced as the generic "Something went wrong.").
+    await bestEffort("ensureAuthProfile", () =>
+      ensureAuthProfile(verified.uid, { email: accountEmail, fullName: verified.displayName }),
+    );
     // Initialize Firestore profile on first login
-    await initializeProfile(verified.uid, accountEmail, verified.displayName || "");
+    await bestEffort("initializeProfile", () =>
+      initializeProfile(verified.uid, accountEmail, verified.displayName || ""),
+    );
     const accessStatus = await readAccessStatus(verified.uid);
     if (accessStatus === "REJECTED") {
       accessDenied(res, accessStatus, verified.uid);
       return;
     }
-    await alignNonOwnerToMemberBaseline(verified.uid, accountEmail);
-    const user = await resolveSessionUser(verified.uid, accountEmail);
-    const extended = await buildExtendedUser(user.id, user.email, user.role, verified.displayName);
+    await bestEffort("alignNonOwnerToMemberBaseline", () =>
+      alignNonOwnerToMemberBaseline(verified.uid, accountEmail),
+    );
+    const user = await bestEffortValue(
+      "resolveSessionUser",
+      buildSessionUser(verified.uid, accountEmail, null),
+      () => resolveSessionUser(verified.uid, accountEmail),
+    );
+    const extended = (await bestEffortValue<ExtendedSessionUser | null>(
+      "buildExtendedUser",
+      null,
+      () => buildExtendedUser(user.id, user.email, user.role, verified.displayName),
+    )) ?? {
+      ...user,
+      credits: 0,
+      creditsLimit: 0,
+      premiumStatus: false,
+      premiumApprovedAt: null,
+    };
     setSessionCookie(res, idToken);
     setTierCookie(res, extended);
     if (process.env.NODE_ENV !== "test") {

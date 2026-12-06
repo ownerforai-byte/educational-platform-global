@@ -1,0 +1,146 @@
+{
+  "title": "Multiplication and division",
+  "unitSlug": "arithmetic-operations",
+  "topicSlug": "multiplication-and-division",
+  "topicTitle": "Multiplication and division",
+  "relevance": 83,
+  "notes": [
+    "**Multiplication** is repeated addition: 4 × 23 = 23 + 23 + 23 + 23 = 92. Multi-digit multiplication multiplies by ones, then tens, then hundreds, shifting each row one place left: 234 × 56 = 234×6 (1,404) + 234×50 (11,700) = 13,104.",
+    "**Division** splits into equal groups: 504 ÷ 8 = 63, since 8 × 63 = 504. Long division cycles **divide → multiply → subtract → bring down** until no digit remains.",
+    "**Terms:** dividend ÷ divisor = quotient, remainder r where r < divisor: 527 ÷ 9 gives 58 remainder 5 because 9 × 58 = 522.",
+    "**Checks:** division is checked by multiplication (divisor × quotient + remainder = dividend). Multiplication is checked by division or by reversing the factors (order doesn't matter: a × b = b × a).",
+    "**Example:** 37 × 24 = 37 × 20 + 37 × 4 = 740 + 148 = 888 — breaking apart is faster than column form for mental work."
+  ],
+  "keyPoints": [
+    "Multiplication = repeated addition; distributive split helps: a×(b+c) = a×b + a×c.",
+    "Long division: divide, multiply, subtract, bring down.",
+    "remainder < divisor always.",
+    "Check: divisor × quotient + remainder = dividend."
+  ],
+  "summary": "Multiplication repeats addition and splits factors by place value, while long division cycles divide–multiply–subtract–bring down, both verified by inverse operations.",
+  "generatedAt": "2026-12-06T15:05:53.218Z",
+  "confusion": [
+    "Students forget the place-shift in multi-digit multiplication: 234 × 56 needs 234×6 and 234×50, the second row shifted one place left.",
+    "Remainder confusion: the remainder must always be smaller than the divisor — 527 ÷ 9 gives remainder 5, not 9+."
+  ],
+  "practice": [
+    "Compute 234 × 56 by the split method (×6 and ×50) and by column form; compare.",
+    "Long-divide 527 ÷ 9 and 504 ÷ 8; verify each with divisor × quotient + remainder."
+  ],
+  "practiceQuestions": [
+    "Q: 37 × 24 = ? A: 888 (37×20 = 740; 37×4 = 148; sum 888).",
+    "Q: 527 ÷ 9 = ? A: 58 remainder 5 (9 × 58 = 522; 527 − 522 = 5)."
+  ],
+  "exercises": [
+    "Compute 456 × 25 using ×100 ÷ 4 and check by column form.",
+    "Divide 738 by 6 with long division and write the check equation."
+  ],
+  "formulas": [
+    "Distributive split: a × (b + c) = a×b + a×c — the engine of mental and column multiplication.",
+    "Division check: divisor × quotient + remainder = dividend.",
+    "Remainder law: 0 ≤ remainder < divisor."
+  ],
+  "universalFacts": [
+    "×25 = ×100 ÷ 4 — a workshop trick used by cashiers and carpenters.",
+    "Long division's cycle is divide → multiply → subtract → bring down, repeated per digit.",
+    "Division by 1 and by the number itself are the two boundary facts: n ÷ 1 = n; n ÷ n = 1."
+  ],
+  "examples": [
+    "234 × 56 = 234×6 (1,404) + 234×50 (11,700) = 13,104.",
+    "504 ÷ 8 = 63 because 8 × 63 = 504 — exact, no remainder."
+  ],
+  "examShortTricks": [
+    "×25 and ×50 shortcuts (×100 ÷ 4; ×100 ÷ 2) beat long columns in mental rounds.",
+    "After long division, run the check equation before moving on — it costs one multiplication."
+  ],
+  "importantStatements": [
+    "Multiplication repeats addition; division undoes it.",
+    "A remainder can never outgrow its divisor."
+  ],
+  "importantNotes": [
+    "In word problems, decide whether the remainder is ignored, rounded up or shared — the context decides (buses needed: round up)."
+  ],
+  "importantConcepts": [
+    "Distributive property: multiplying a sum by splitting it.",
+    "Quotient and remainder: the two outputs of division."
+  ],
+  "importantTasks": [
+    "Cost a class trip: 45 students × Rs 175 each, then divide the total by 5 share-holders to check."
+  ],
+  "specialNotes": [
+    "Zeros in quotients (408 ÷ 4 = 102) are the standard slip — hold the place with 0."
+  ],
+  "examNotes": [
+    "Division answers must include quotient AND remainder when asked — a bare quotient loses the remainder mark."
+  ],
+  "mcs": [
+    {
+      "question": "234 × 56 =",
+      "options": [
+        "12,104",
+        "13,104",
+        "13,144",
+        "12,944"
+      ],
+      "answer": "B",
+      "explanation": "234×6 + 234×50 = 1,404 + 11,700 = 13,104."
+    },
+    {
+      "question": "527 ÷ 9 =",
+      "options": [
+        "58 r 5",
+        "58 r 6",
+        "59 r 2",
+        "57 r 14"
+      ],
+      "answer": "A",
+      "explanation": "9 × 58 = 522; remainder 5 (< 9)."
+    },
+    {
+      "question": "456 × 25 is quickest as:",
+      "options": [
+        "456 × 25 column",
+        "456 × 100 ÷ 4",
+        "456 × 20 + 456 × 5 only",
+        "456 × 24 + 456"
+      ],
+      "answer": "B",
+      "explanation": "×25 = ×100 ÷ 4 = 45,600 ÷ 4 = 11,400."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "234 × 56 =",
+      "options": [
+        "12,104",
+        "13,104",
+        "13,144",
+        "12,944"
+      ],
+      "answer": "B",
+      "explanation": "234×6 + 234×50 = 1,404 + 11,700 = 13,104."
+    },
+    {
+      "question": "527 ÷ 9 =",
+      "options": [
+        "58 r 5",
+        "58 r 6",
+        "59 r 2",
+        "57 r 14"
+      ],
+      "answer": "A",
+      "explanation": "9 × 58 = 522; remainder 5 (< 9)."
+    },
+    {
+      "question": "456 × 25 is quickest as:",
+      "options": [
+        "456 × 25 column",
+        "456 × 100 ÷ 4",
+        "456 × 20 + 456 × 5 only",
+        "456 × 24 + 456"
+      ],
+      "answer": "B",
+      "explanation": "×25 = ×100 ÷ 4 = 45,600 ÷ 4 = 11,400."
+    }
+  ]
+}

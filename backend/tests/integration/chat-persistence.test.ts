@@ -23,9 +23,13 @@ vi.mock("../../src/db/supabase", () => {
   };
 });
 
-// Mock Firestore before importing app
+// Mock Firestore before importing app. The in-memory store is hoisted so the
+// beforeEach hook can clear it between tests.
+const { firestoreMessages } = vi.hoisted(() => ({
+  firestoreMessages: {} as Record<string, Record<string, Record<string, any>>>,
+}));
+
 vi.mock("../../src/services/firestore-client", () => {
-  const firestoreMessages: Record<string, Record<string, Record<string, any>>> = {};
 
   return {
     initializeListenerRegistry: vi.fn((requestId: string) => {
@@ -206,6 +210,10 @@ describe("[Integration] Chat Persistence API", () => {
     resetRateLimits();
     // Reset all mocks
     vi.clearAllMocks();
+    // The in-memory Firestore store is shared by the mock closures; clear it
+    // so each test starts from an empty "database" (read tests otherwise see
+    // messages written by earlier tests in this file).
+    for (const uid of Object.keys(firestoreMessages)) delete firestoreMessages[uid];
     
     // Setup default auth mock
     mockProfiles({
@@ -220,6 +228,10 @@ describe("[Integration] Chat Persistence API", () => {
           id: "test-user-123",
           email: "test@example.com",
           role: "authenticated",
+          // requireAuth rejects unconfirmed emails (auth.ts email_unverified).
+          email_confirmed_at: "2026-01-01T00:00:00Z",
+          app_metadata: { provider: "email" },
+          identities: [{ provider: "email" }],
         },
       },
       error: null,
@@ -321,14 +333,12 @@ describe("[Integration] Chat Persistence API", () => {
       const body = await response.json();
       expect(body.saved).toBe(1);
 
-      // Verify Firestore received messages with timestamps
-      expect(firestoreClient.batchWrite).toHaveBeenCalled();
-      const batchWriteCall = (firestoreClient.batchWrite as Mock).mock.calls[0];
-      const writes = batchWriteCall[0];
-      expect(writes.length).toBeGreaterThan(0);
-      
-      const firstWrite = writes[0];
-      const msgTime = firstWrite.data.createdAt.getTime();
+      // Verify Firestore received the message with a timestamp (the route
+      // saves each message via saveDocument; the write is fire-and-forget).
+      await vi.waitFor(() => expect(firestoreClient.saveDocument).toHaveBeenCalled());
+      const saved = (firestoreClient.saveDocument as Mock).mock.calls.at(-1)!;
+      const savedData = saved[2];
+      const msgTime = savedData.createdAt.getTime();
       expect(msgTime).toBeGreaterThanOrEqual(beforeTime);
       expect(msgTime).toBeLessThanOrEqual(afterTime);
     });
@@ -409,8 +419,10 @@ describe("[Integration] Chat Persistence API", () => {
       const body = await response.json();
       expect(body.saved).toBe(65);
 
-      // Verify batchWrite was called (should handle the 65 messages)
-      expect(firestoreClient.batchWrite).toHaveBeenCalled();
+      // Every message reaches Firestore via saveDocument (fire-and-forget).
+      await vi.waitFor(() =>
+        expect((firestoreClient.saveDocument as Mock).mock.calls.length).toBeGreaterThanOrEqual(65),
+      );
     });
   });
 
@@ -486,7 +498,7 @@ describe("[Integration] Chat Persistence API", () => {
       // The limit should be capped at 500 internally
       expect(firestoreClient.query).toHaveBeenCalled();
       const queryCall = (firestoreClient.query as Mock).mock.calls[0];
-      const limitArg = queryCall[1]; // Second arg is limit
+      const limitArg = queryCall[2]; // query(collection, filters, limit, requestId)
       expect(limitArg).toBeLessThanOrEqual(500);
     });
 
@@ -559,6 +571,9 @@ describe("[Integration] Chat Persistence API", () => {
             id: "user-b-456",
             email: "userb@example.com",
             role: "authenticated",
+            email_confirmed_at: "2026-01-01T00:00:00Z",
+            app_metadata: { provider: "email" },
+            identities: [{ provider: "email" }],
           },
         },
         error: null,
@@ -577,6 +592,7 @@ describe("[Integration] Chat Persistence API", () => {
       // Verify query was scoped to user B's uid
       expect(firestoreClient.query).toHaveBeenCalledWith(
         expect.stringContaining("user-b-456"),
+        expect.anything(),
         expect.anything(),
         expect.anything(),
       );
@@ -611,9 +627,12 @@ describe("[Integration] Chat Persistence API", () => {
       });
       expect(response2.status).toBe(201);
 
-      // Verify they were saved to different collections
-      const batchWriteCalls = (firestoreClient.batchWrite as Mock).mock.calls;
-      expect(batchWriteCalls.length).toBeGreaterThanOrEqual(1);
+      // Verify both conversations were written to their own collections.
+      await vi.waitFor(() =>
+        expect((firestoreClient.saveDocument as Mock).mock.calls.length).toBeGreaterThanOrEqual(2),
+      );
+      const collections = (firestoreClient.saveDocument as Mock).mock.calls.map((call) => call[0] as string);
+      expect(new Set(collections).size).toBeGreaterThanOrEqual(2);
     });
   });
 
@@ -688,11 +707,17 @@ describe("[Integration] Chat Persistence API", () => {
         migrated: true,
       });
 
-      const response = await fetch(`${baseUrl()}/api/chat-history?session=default`, {
-        headers: {
-          Authorization: "Bearer valid-token",
+      // The route returns the (possibly empty) Firestore page on a first page;
+      // only a follow-up page (startAfter) falls back when Firestore has
+      // nothing more, so exercise that path.
+      const response = await fetch(
+        `${baseUrl()}/api/chat-history?session=default&startAfter=${Date.now() - 60_000}`,
+        {
+          headers: {
+            Authorization: "Bearer valid-token",
+          },
         },
-      });
+      );
 
       expect(response.status).toBe(200);
       const body = await response.json();

@@ -14,6 +14,7 @@ import com.ravikisan.platform.compose.core.contract.MobileNotesResponse
 import com.ravikisan.platform.compose.core.contract.SocialNotificationsResponse
 import com.ravikisan.platform.compose.core.contract.MobilePracticeResponse
 import com.ravikisan.platform.compose.core.contract.MobileSyllabusResponse
+import com.ravikisan.platform.compose.core.contract.ProfileHubMeResponse
 import com.ravikisan.platform.compose.core.contract.RavikishanContentFile
 import com.ravikisan.platform.compose.core.contract.MobileUnitsResponse
 import com.ravikisan.platform.compose.core.contract.RNoteResponse
@@ -41,6 +42,10 @@ interface RnApi {
 
     @GET("api/auth/me")
     suspend fun me(@Header("Authorization") authorization: String?): Response<MeResponse>
+
+    /** `GET /api/profile/me` — own hub profile with social stats (auth). */
+    @GET("api/profile/me")
+    suspend fun profileMe(): Response<ProfileHubMeResponse>
 
     /** `POST /api/auth/forgot-password` — mails a reset link to an existing account. */
     @POST("api/auth/forgot-password")

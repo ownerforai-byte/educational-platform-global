@@ -1,0 +1,146 @@
+{
+  "title": "Direct and inverse proportion",
+  "unitSlug": "ratio-proportion",
+  "topicSlug": "direct-and-inverse-proportion",
+  "topicTitle": "Direct and inverse proportion",
+  "relevance": 81,
+  "notes": [
+    "**Direct proportion:** both quantities rise or fall together. More notebooks, more cost. 5 notebooks cost Rs 250 → 8 notebooks cost 250 × 8/5 = Rs 400. The ratio stays equal.",
+    "**Inverse proportion:** one rises as the other falls. More workers, fewer days: 6 workers finish in 10 days → 12 workers take 6 × 10/12 = 5 days. The product stays equal (6 × 10 = 12 × 5 = 60).",
+    "**Speed–time is inverse:** at 60 km/h a trip takes 2 h; at 40 km/h it takes 3 h — distance fixed (60 × 2 = 40 × 3 = 120 km).",
+    "**Test for the type:** double one quantity. Does the other double (direct) or halve (inverse)?",
+    "**Example:** 4 taps fill a tank in 9 hours; 6 taps fill it in 4 × 9 ÷ 6 = 6 hours (inverse)."
+  ],
+  "keyPoints": [
+    "Direct: quantities rise together; ratio constant.",
+    "Inverse: one rises, other falls; product constant.",
+    "Speed × time = distance is a classic inverse pair.",
+    "Test by doubling one quantity."
+  ],
+  "summary": "Direct proportion keeps ratios equal as quantities rise together, while inverse proportion keeps the product equal as one quantity rises and the other falls.",
+  "generatedAt": "2026-12-06T15:06:40.839Z",
+  "confusion": [
+    "Students apply cross-multiplication to inverse cases: more workers do NOT take more days — inverse problems keep the PRODUCT constant.",
+    "The type test is skipped: doubling one quantity and watching the other decide direct (doubles) or inverse (halves)."
+  ],
+  "practice": [
+    "Classify ten situations as direct or inverse, then solve five of each.",
+    "Speed–time set: 60 km/h takes 2 h; find time at 40 km/h and at 80 km/h (distance fixed)."
+  ],
+  "practiceQuestions": [
+    "Q: 5 workers finish in 12 days; 10 workers? A: Inverse: 5 × 12 = 10 × d → 6 days.",
+    "Q: 4 taps fill a tank in 9 h; 6 taps? A: 4 × 9 = 6 × t → t = 6 h."
+  ],
+  "exercises": [
+    "Direct: 5 notebooks cost Rs 250; find the cost of 8.",
+    "Inverse: 6 workers take 10 days; find the days for 12 workers and for 4 workers."
+  ],
+  "formulas": [
+    "Direct proportion: x₁/y₁ = x₂/y₂ (ratio constant) — more of one, more of the other.",
+    "Inverse proportion: x₁ × y₁ = x₂ × y₂ (product constant) — more of one, less of the other.",
+    "Speed–time: speed × time = distance (constant for a fixed journey)."
+  ],
+  "universalFacts": [
+    "The 10% energy rule in science is a proportion idea; proportion is everywhere across subjects.",
+    "Recipe scaling is direct proportion: double guests, double ingredients.",
+    "Work-rate problems (workers–days, taps–hours) are the classic inverse family."
+  ],
+  "examples": [
+    "Direct: Rs 250 for 5 notebooks → Rs 400 for 8 (rate Rs 50 each stays fixed).",
+    "Inverse: 6 workers × 10 days = 60 worker-days → 12 workers need 60 ÷ 12 = 5 days."
+  ],
+  "examShortTricks": [
+    "Run the double-test first: double one quantity — does the other double or halve?",
+    "Inverse problems: compute the total product (worker-days) once, then divide."
+  ],
+  "importantStatements": [
+    "Direct shares the ratio; inverse shares the product.",
+    "More hands, fewer days — the inverse signature."
+  ],
+  "importantNotes": [
+    "Draw arrows: same direction ↑↑ = direct; opposite ↑↓ = inverse — the arrow sketch prevents wrong formulas."
+  ],
+  "importantConcepts": [
+    "Direct proportion: quantities rise or fall together.",
+    "Inverse proportion: one rises as the other falls; product fixed."
+  ],
+  "importantTasks": [
+    "Plan a school-clean-up: if 8 students finish in 3 periods, how long for 6? for 12? Show both products."
+  ],
+  "specialNotes": [
+    "Speed–time is the most common inverse pair: halving speed doubles time for the same distance."
+  ],
+  "examNotes": [
+    "Name the proportion type in your answer — type identification itself carries a mark."
+  ],
+  "mcs": [
+    {
+      "question": "5 workers finish in 12 days. 10 workers take:",
+      "options": [
+        "24 days",
+        "12 days",
+        "6 days",
+        "3 days"
+      ],
+      "answer": "C",
+      "explanation": "Inverse: 60 worker-days ÷ 10 = 6 days."
+    },
+    {
+      "question": "5 notebooks cost Rs 250. 8 cost:",
+      "options": [
+        "Rs 300",
+        "Rs 400",
+        "Rs 450",
+        "Rs 500"
+      ],
+      "answer": "B",
+      "explanation": "Direct: Rs 50 each × 8 = Rs 400."
+    },
+    {
+      "question": "Doubling one quantity halves the other. This is:",
+      "options": [
+        "direct proportion",
+        "inverse proportion",
+        "no proportion",
+        "percentage"
+      ],
+      "answer": "B",
+      "explanation": "Opposite movement with constant product = inverse."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "5 workers finish in 12 days. 10 workers take:",
+      "options": [
+        "24 days",
+        "12 days",
+        "6 days",
+        "3 days"
+      ],
+      "answer": "C",
+      "explanation": "Inverse: 60 worker-days ÷ 10 = 6 days."
+    },
+    {
+      "question": "5 notebooks cost Rs 250. 8 cost:",
+      "options": [
+        "Rs 300",
+        "Rs 400",
+        "Rs 450",
+        "Rs 500"
+      ],
+      "answer": "B",
+      "explanation": "Direct: Rs 50 each × 8 = Rs 400."
+    },
+    {
+      "question": "Doubling one quantity halves the other. This is:",
+      "options": [
+        "direct proportion",
+        "inverse proportion",
+        "no proportion",
+        "percentage"
+      ],
+      "answer": "B",
+      "explanation": "Opposite movement with constant product = inverse."
+    }
+  ]
+}

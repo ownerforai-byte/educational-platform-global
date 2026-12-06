@@ -1,0 +1,146 @@
+{
+  "title": "Conversion between fractions and decimals",
+  "unitSlug": "fractions-decimals",
+  "topicSlug": "conversion-between-fractions-and-decimals",
+  "topicTitle": "Conversion between fractions and decimals",
+  "relevance": 81,
+  "notes": [
+    "**Fraction → decimal:** divide numerator by denominator. 3/8 = 0.375; 1/3 = 0.333... (recurring). Or make the denominator 10, 100, 1000: 3/5 = 6/10 = 0.6.",
+    "**Decimal → fraction:** read the place and reduce. 0.45 = 45/100 = 9/20; 0.125 = 125/1000 = 1/8.",
+    "**Memory table worth knowing:** 1/2 = 0.5, 1/4 = 0.25, 3/4 = 0.75, 1/5 = 0.2, 1/8 = 0.125, 1/10 = 0.1, 1/20 = 0.05.",
+    "**Terminating vs recurring:** denominators made of 2s and 5s terminate (7/8 = 0.875); other denominators repeat (1/7 = 0.142857...).",
+    "**Example:** 22/25 = 88/100 = 0.88 — scaling the denominator to 100 is often fastest."
+  ],
+  "keyPoints": [
+    "Fraction → decimal: divide, or scale denominator to 10/100/1000.",
+    "Decimal → fraction: read the place, then reduce.",
+    "Memorise 1/2, 1/4, 3/4, 1/5, 1/8 values.",
+    "Only 2s and 5s in the denominator terminate."
+  ],
+  "summary": "Fractions and decimals convert by division or by scaling the denominator to powers of ten, with denominators of only 2s and 5s giving terminating decimals.",
+  "generatedAt": "2026-12-06T15:06:40.821Z",
+  "confusion": [
+    "Students divide top by bottom incorrectly (3/8 → 3 ÷ 8 = 0.375 needs careful long division; many stop at 0.37).",
+    "Recurring decimals are written as if they terminate: 1/3 ≠ 0.3 — it is 0.333... (repeating)."
+  ],
+  "practice": [
+    "Convert eight fractions to decimals by division (3/8, 5/6, 7/20, 22/25, 1/3, 5/8, 9/40, 7/16).",
+    "Convert six decimals to fractions and reduce (0.45, 0.125, 0.6, 0.05, 0.875, 0.88)."
+  ],
+  "practiceQuestions": [
+    "Q: 22/25 as a decimal? A: Scale to hundredths: 88/100 = 0.88.",
+    "Q: 0.125 as a fraction? A: 125/1000 = 1/8 (divide by HCF 125)."
+  ],
+  "exercises": [
+    "Convert: 3/5, 7/8, 9/20 to decimals; 0.75, 0.04, 0.375 to fractions.",
+    "State which terminate: 1/4, 1/7, 5/8, 3/11 — and why."
+  ],
+  "formulas": [
+    "Fraction → decimal: divide numerator by denominator; or scale denominator to 10/100/1000.",
+    "Decimal → fraction: read the last place as denominator, then reduce by the HCF.",
+    "Termination rule: denominators made only of 2s and 5s terminate; others repeat."
+  ],
+  "universalFacts": [
+    "Memory table: 1/2 = 0.5, 1/4 = 0.25, 3/4 = 0.75, 1/5 = 0.2, 1/8 = 0.125, 1/10 = 0.1, 1/20 = 0.05.",
+    "Money makes hundredths natural: 25 paisa = Rs 0.25.",
+    "⅓ = 0.333... never ends — the bar or dots show the repetition."
+  ],
+  "examples": [
+    "3/5 = 6/10 = 0.6 — scaling beats division here.",
+    "7/8 = 0.875 (terminates: 8 = 2³); 1/7 = 0.142857... (repeats)."
+  ],
+  "examShortTricks": [
+    "Try scaling to 100 first (×4, ×5, ×20 multipliers) — division is the slower route.",
+    "Check the denominator's prime factors for 2s and 5s to predict termination instantly."
+  ],
+  "importantStatements": [
+    "Divide to go fraction → decimal; read the place to come back.",
+    "Only 2s and 5s in the denominator let a decimal stop."
+  ],
+  "importantNotes": [
+    "Reduce every decimal-converted fraction — 0.45 = 45/100 is unfinished until 9/20."
+  ],
+  "importantConcepts": [
+    "Terminating decimal: ends after finite places.",
+    "Recurring decimal: a digit pattern repeats forever."
+  ],
+  "importantTasks": [
+    "Make a fraction–decimal wall chart of the twelve most common values and test yourself weekly."
+  ],
+  "specialNotes": [
+    "0.05 = 1/20 — the hundredths reading with reduction is the pattern to rehearse."
+  ],
+  "examNotes": [
+    "Two-way conversion questions ask for both directions — label your answer 'decimal' and 'fraction' clearly."
+  ],
+  "mcs": [
+    {
+      "question": "22/25 =",
+      "options": [
+        "0.88",
+        "0.22",
+        "0.825",
+        "0.9"
+      ],
+      "answer": "A",
+      "explanation": "×4 → 88/100 = 0.88."
+    },
+    {
+      "question": "0.125 as a fraction is:",
+      "options": [
+        "1/8",
+        "1/6",
+        "1/5",
+        "1/12"
+      ],
+      "answer": "A",
+      "explanation": "125/1000 reduces by 125 to 1/8."
+    },
+    {
+      "question": "Which terminates?",
+      "options": [
+        "1/7",
+        "1/3",
+        "5/8",
+        "3/11"
+      ],
+      "answer": "C",
+      "explanation": "8 = 2³ — only 2s, so it terminates (0.625)."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "22/25 =",
+      "options": [
+        "0.88",
+        "0.22",
+        "0.825",
+        "0.9"
+      ],
+      "answer": "A",
+      "explanation": "×4 → 88/100 = 0.88."
+    },
+    {
+      "question": "0.125 as a fraction is:",
+      "options": [
+        "1/8",
+        "1/6",
+        "1/5",
+        "1/12"
+      ],
+      "answer": "A",
+      "explanation": "125/1000 reduces by 125 to 1/8."
+    },
+    {
+      "question": "Which terminates?",
+      "options": [
+        "1/7",
+        "1/3",
+        "5/8",
+        "3/11"
+      ],
+      "answer": "C",
+      "explanation": "8 = 2³ — only 2s, so it terminates (0.625)."
+    }
+  ]
+}

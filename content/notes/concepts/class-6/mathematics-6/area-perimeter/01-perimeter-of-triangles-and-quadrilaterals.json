@@ -1,0 +1,145 @@
+{
+  "title": "Perimeter of triangles and quadrilaterals",
+  "unitSlug": "area-perimeter",
+  "topicSlug": "perimeter-of-triangles-and-quadrilaterals",
+  "topicTitle": "Perimeter of triangles and quadrilaterals",
+  "relevance": 82,
+  "notes": [
+    "**Perimeter** = the total distance around a closed figure — add all sides. A farmer fencing a field buys rope for the perimeter, not the area.",
+    "**Rectangle:** P = 2(l + b). A field 25 m by 15 m needs 2 × 40 = 80 m of fence. **Square:** P = 4s; a 9 m square yard needs 36 m.",
+    "**Triangle:** P = a + b + c. An equilateral triangle of side 6 cm has P = 18 cm.",
+    "**Irregular figures:** count every outer side. A compound L-shape made of two rectangles still lists only its outside edges.",
+    "**Example:** a rectangular garden 12 m × 8 m with a 1 m gate: fencing = 2(12 + 8) − 1 = 39 m."
+  ],
+  "keyPoints": [
+    "Perimeter = sum of all outer sides.",
+    "Rectangle: 2(l + b); square: 4s.",
+    "Subtract gates and doors from fencing length.",
+    "Perimeter is a length — units in m, cm."
+  ],
+  "summary": "Perimeter adds every outer side — 2(l + b) for rectangles, 4s for squares — and real fencing problems subtract gates from the total.",
+  "generatedAt": "2026-12-06T15:07:36.919Z",
+  "confusion": [
+    "Students add a compound L-shape's inner edges — perimeter counts ONLY outer sides.",
+    "Perimeter and area swap: fencing is perimeter (m), tiling is area (m²) — the unit letter tells you which."
+  ],
+  "practice": [
+    "Find perimeters of: rectangle 12 × 8 (with a 1 m gate), square side 9, triangle 6-8-10, and an L-shape with all sides given.",
+    "Compute fencing cost: Rs 90 per metre for a 25 × 15 m field with a 2 m gate."
+  ],
+  "practiceQuestions": [
+    "Q: Perimeter of a 12 × 8 garden with a 1 m gate? A: 2(12+8) − 1 = 39 m.",
+    "Q: Square of side 9 m — fencing cost at Rs 90/m? A: P = 36 m → Rs 3,240."
+  ],
+  "exercises": [
+    "Find the perimeter of a triangle with sides 7 cm, 9 cm, 12 cm.",
+    "A rectangular park 60 × 40 m has a path along its boundary 1 m wide — find the outer perimeter."
+  ],
+  "formulas": [
+    "Rectangle: P = 2(l + b); Square: P = 4s; Triangle: P = a + b + c.",
+    "Gates/doors: subtract their width from the fencing total."
+  ],
+  "universalFacts": [
+    "Perimeter is a length — always in single units (m, cm), never squared.",
+    "A farmer buys fencing by perimeter and fertiliser by area — the two real-world triggers.",
+    "Irregular figures: list every outer side; a sketch with lengths prevents omissions."
+  ],
+  "examples": [
+    "Field 25 × 15 with 2 m gate: 2(25+15) − 2 = 78 m of fence.",
+    "L-shape: trace the boundary pencil-path once and sum each traced edge."
+  ],
+  "examShortTricks": [
+    "Say 'walk the boundary' — your finger's path length IS the perimeter.",
+    "Subtract gates once; subtracting twice is a common double-error."
+  ],
+  "importantStatements": [
+    "Perimeter is the boundary walk, measured in plain units.",
+    "Gates are holes in the bill."
+  ],
+  "importantNotes": [
+    "In cost problems, multiply AFTER finding the perimeter — order errors (per metre vs per m²) change everything."
+  ],
+  "importantConcepts": [
+    "Boundary length: the total outer distance around a figure.",
+    "Cost application: perimeter × rate per metre."
+  ],
+  "importantTasks": [
+    "Price the fencing of your imagined school garden: choose dimensions, subtract a gate, compute the bill."
+  ],
+  "specialNotes": [
+    "Same perimeter can hide different areas (12×3 vs 8×6 = 36 vs 48) — perimeter does not fix area."
+  ],
+  "examNotes": [
+    "Word problems expect the formula line, the substitution and the unit — all three carry marks."
+  ],
+  "mcs": [
+    {
+      "question": "Fencing for a 12 × 8 garden with a 1 m gate:",
+      "options": [
+        "40 m",
+        "39 m",
+        "38 m",
+        "41 m"
+      ],
+      "answer": "B",
+      "explanation": "2(20) − 1 = 39 m."
+    },
+    {
+      "question": "Perimeter of a 9 m square yard:",
+      "options": [
+        "81 m",
+        "36 m",
+        "18 m",
+        "27 m"
+      ],
+      "answer": "B",
+      "explanation": "4 × 9 = 36 m."
+    },
+    {
+      "question": "Fencing cost for 36 m at Rs 90/m:",
+      "options": [
+        "Rs 3,240",
+        "Rs 3,240 m²",
+        "Rs 324",
+        "Rs 360"
+      ],
+      "answer": "A",
+      "explanation": "36 × 90 = Rs 3,240 (plain units)."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Fencing for a 12 × 8 garden with a 1 m gate:",
+      "options": [
+        "40 m",
+        "39 m",
+        "38 m",
+        "41 m"
+      ],
+      "answer": "B",
+      "explanation": "2(20) − 1 = 39 m."
+    },
+    {
+      "question": "Perimeter of a 9 m square yard:",
+      "options": [
+        "81 m",
+        "36 m",
+        "18 m",
+        "27 m"
+      ],
+      "answer": "B",
+      "explanation": "4 × 9 = 36 m."
+    },
+    {
+      "question": "Fencing cost for 36 m at Rs 90/m:",
+      "options": [
+        "Rs 3,240",
+        "Rs 3,240 m²",
+        "Rs 324",
+        "Rs 360"
+      ],
+      "answer": "A",
+      "explanation": "36 × 90 = Rs 3,240 (plain units)."
+    }
+  ]
+}

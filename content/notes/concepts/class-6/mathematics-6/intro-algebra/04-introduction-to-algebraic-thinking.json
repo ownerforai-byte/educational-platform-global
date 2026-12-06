@@ -1,0 +1,146 @@
+{
+  "title": "Introduction to algebraic thinking",
+  "unitSlug": "intro-algebra",
+  "topicSlug": "introduction-to-algebraic-thinking",
+  "topicTitle": "Introduction to algebraic thinking",
+  "relevance": 80,
+  "notes": [
+    "Algebraic thinking is seeing **structure and generality**. Arithmetic says 5 + 3 = 8; algebra says a + b = b + a for ALL numbers — one line holds a million facts.",
+    "**Pattern spotting:** matchstick squares need 4, then 7, then 10 sticks — each new square adds 3. For n squares: 3n + 1. The formula predicts any case without counting.",
+    "**Guess–check–generalise** is the algebra learner's cycle: try numbers, see the rule, write it with a letter.",
+    "**Functions in disguise:** each input gives one output — 2 more than a number maps 1→3, 5→7, x→x+2. This input-output idea grows into functions later.",
+    "**Example:** the nth even number is 2n; the nth odd number is 2n − 1 — patterns written as formulas."
+  ],
+  "keyPoints": [
+    "Algebra states rules true for all numbers.",
+    "Patterns → general rule → formula with n.",
+    "Guess, check, then generalise.",
+    "Input → one output is the seed of functions."
+  ],
+  "summary": "Algebraic thinking turns spotted patterns into general formulas — from matchstick counts (3n + 1) to the nth even number (2n) — replacing guesswork with structure.",
+  "generatedAt": "2026-12-06T15:08:19.840Z",
+  "confusion": [
+    "Students see algebra as letter-arithmetic with no purpose — algebra states rules true for ALL numbers in one line.",
+    "Pattern formulas are memorised without derivation — 3n + 1 for matchstick squares comes from counting the shared sides."
+  ],
+  "practice": [
+    "Build the matchstick-square pattern (4, 7, 10...) with real sticks; derive 3n + 1 from the picture.",
+    "Guess-check-generalise: find the rule for 5, 9, 13, 17 and write it with n."
+  ],
+  "practiceQuestions": [
+    "Q: The nth even number? A: 2n (n = 1 gives 2).",
+    "Q: Matchstick squares: sticks for n squares? A: 3n + 1 — first square 4, each new one adds 3."
+  ],
+  "exercises": [
+    "Write the rule for the sequence 2, 5, 8, 11 and find the 10th term.",
+    "Express 'a number and its reverse differ by 9 times the digit difference' as a pattern observation."
+  ],
+  "formulas": [
+    "nth even = 2n; nth odd = 2n − 1.",
+    "Arithmetic pattern rule: term = first term + (n − 1) × common difference.",
+    "Input–output: one input → exactly one output (the seed of functions)."
+  ],
+  "universalFacts": [
+    "a + b = b + a compresses infinite arithmetic facts into one algebraic line.",
+    "Algebra began as rhetorical word-problems, then shorthand, then symbols (al-Khwarizmi's al-jabr).",
+    "Function thinking (input → output) underlies every spreadsheet and app."
+  ],
+  "examples": [
+    "Matchsticks: 1 square 4; 2 squares 7; n squares 3n + 1 — check n = 3: 10 ✓.",
+    "Sequence 2, 5, 8, 11: rule 3n − 1; 10th term 29."
+  ],
+  "examShortTricks": [
+    "Derive pattern rules from the PICTURE (shared sides), not from guesswork alone.",
+    "Verify any formula at n = 1 and n = 2 before trusting it."
+  ],
+  "importantStatements": [
+    "Algebra is arithmetic with the specific replaced by the general.",
+    "A formula checked twice is a formula you can trust."
+  ],
+  "importantNotes": [
+    "When generalising, test the formula on a value you already know — one mismatch exposes the error early."
+  ],
+  "importantConcepts": [
+    "Generalisation: writing a rule true for every case with a variable.",
+    "Pattern rule: the formula connecting position n to term value."
+  ],
+  "importantTasks": [
+    "Pattern museum: collect five real growing patterns (tiles, sticks, dots) and write each rule with n."
+  ],
+  "specialNotes": [
+    "Input–output tables with missing entries are function questions in disguise — fill by the rule, not by guessing."
+  ],
+  "examNotes": [
+    "Pattern questions want the rule AND a verification line — n = 1 and n = 2 checks secure the marks."
+  ],
+  "mcs": [
+    {
+      "question": "Matchstick squares (sharing sides) need:",
+      "options": [
+        "4n sticks",
+        "3n + 1 sticks",
+        "2n + 2 sticks",
+        "n + 3 sticks"
+      ],
+      "answer": "B",
+      "explanation": "First square 4; each new square adds 3."
+    },
+    {
+      "question": "The nth even number is:",
+      "options": [
+        "n + 2",
+        "2n",
+        "2n − 1",
+        "n²"
+      ],
+      "answer": "B",
+      "explanation": "n = 1 → 2; n = 2 → 4."
+    },
+    {
+      "question": "The rule for 2, 5, 8, 11 is:",
+      "options": [
+        "3n",
+        "3n − 1",
+        "n + 3",
+        "3n + 2"
+      ],
+      "answer": "B",
+      "explanation": "n = 1 → 2 ✓; n = 2 → 5 ✓."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Matchstick squares (sharing sides) need:",
+      "options": [
+        "4n sticks",
+        "3n + 1 sticks",
+        "2n + 2 sticks",
+        "n + 3 sticks"
+      ],
+      "answer": "B",
+      "explanation": "First square 4; each new square adds 3."
+    },
+    {
+      "question": "The nth even number is:",
+      "options": [
+        "n + 2",
+        "2n",
+        "2n − 1",
+        "n²"
+      ],
+      "answer": "B",
+      "explanation": "n = 1 → 2; n = 2 → 4."
+    },
+    {
+      "question": "The rule for 2, 5, 8, 11 is:",
+      "options": [
+        "3n",
+        "3n − 1",
+        "n + 3",
+        "3n + 2"
+      ],
+      "answer": "B",
+      "explanation": "n = 1 → 2 ✓; n = 2 → 5 ✓."
+    }
+  ]
+}

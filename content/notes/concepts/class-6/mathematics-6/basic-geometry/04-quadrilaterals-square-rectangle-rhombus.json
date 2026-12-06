@@ -1,0 +1,145 @@
+{
+  "title": "Quadrilaterals: square, rectangle, rhombus",
+  "unitSlug": "basic-geometry",
+  "topicSlug": "quadrilaterals-square-rectangle-rhombus",
+  "topicTitle": "Quadrilaterals: square, rectangle, rhombus",
+  "relevance": 82,
+  "notes": [
+    "A **quadrilateral** is a closed four-sided figure; its interior angles sum to 360°.",
+    "**Square:** four equal sides, four right angles, diagonals equal and perpendicular. **Rectangle:** opposite sides equal, four right angles, diagonals equal (not perpendicular). **Rhombus:** four equal sides, diagonals perpendicular but not equal. **Parallelogram:** opposite sides parallel and equal, opposite angles equal.",
+    "**Family logic:** a square is a special rectangle AND a special rhombus — every square is both, but not every rectangle is a square.",
+    "**Trapezium:** exactly one pair of parallel sides; **kite:** two pairs of adjacent equal sides.",
+    "**Example:** a gate frame is a rectangle; push it sideways and it becomes a parallelogram — the diagonal brace restores rigidity."
+  ],
+  "keyPoints": [
+    "Quadrilateral angles sum to 360°.",
+    "Square ⊂ rectangle and square ⊂ rhombus.",
+    "Rectangle: equal diagonals; rhombus: perpendicular diagonals.",
+    "Trapezium: one parallel pair; kite: adjacent equal pairs."
+  ],
+  "summary": "Quadrilaterals form a family — square, rectangle, rhombus, parallelogram, trapezium, kite — distinguished by side equality, right angles and diagonal behaviour.",
+  "generatedAt": "2026-12-06T15:07:36.901Z",
+  "confusion": [
+    "Students think a square is not a rectangle — every square IS a rectangle (four right angles) with the extra equal-sides condition.",
+    "Diagonal properties swap: rectangles have equal diagonals; rhombuses have perpendicular diagonals — only the square has both."
+  ],
+  "practice": [
+    "Draw square, rectangle, rhombus, parallelogram; mark equal sides, equal angles and draw both diagonals in each.",
+    "Complete a property table (rows: shapes; columns: equal sides, right angles, equal diagonals, perpendicular diagonals)."
+  ],
+  "practiceQuestions": [
+    "Q: Sum of interior angles of any quadrilateral? A: 360°.",
+    "Q: Which quadrilateral has perpendicular but unequal diagonals? A: Rhombus."
+  ],
+  "exercises": [
+    "Three angles of a quadrilateral are 90°, 85°, 100° — find the fourth.",
+    "Name all quadrilateral types that are parallelograms."
+  ],
+  "formulas": [
+    "Interior angle sum: (n − 2) × 180° → quadrilateral: 360°.",
+    "Family logic: square ⊂ rectangle ⊂ parallelogram; square ⊂ rhombus ⊂ parallelogram."
+  ],
+  "universalFacts": [
+    "A gate pushed sideways becomes a parallelogram — the diagonal brace restores the rectangle.",
+    "Trapezium (UK/Nepal usage): exactly one pair of parallel sides.",
+    "Kite: two pairs of adjacent equal sides, diagonals perpendicular."
+  ],
+  "examples": [
+    "Rectangle 8 × 5: opposite sides equal, diagonals equal (≈ 9.43) but not perpendicular.",
+    "Rhombus side 5 with one diagonal 6: diagonals bisect at right angles."
+  ],
+  "examShortTricks": [
+    "Property-table thinking: list the four property columns for every shape question.",
+    "For fourth-angle questions, add the three givens and subtract from 360."
+  ],
+  "importantStatements": [
+    "A square is a rectangle with a bonus — equal sides.",
+    "Quadrilateral angles always pay 360°."
+  ],
+  "importantNotes": [
+    "Venn-diagram the family (parallelogram → rectangle/rhombus → square) — inclusion questions test exactly this."
+  ],
+  "importantConcepts": [
+    "Diagonal: a segment joining two non-adjacent vertices.",
+    "Inclusion: a special case belonging to a broader family."
+  ],
+  "importantTasks": [
+    "Find five quadrilateral shapes around you and classify each with one property as evidence."
+  ],
+  "specialNotes": [
+    "A parallelogram's consecutive angles are supplementary (sum 180°) — a frequent hidden question."
+  ],
+  "examNotes": [
+    "'True/False: every rectangle is a square' type questions test inclusion direction — rectangles include squares, not the reverse."
+  ],
+  "mcs": [
+    {
+      "question": "Interior angles of a quadrilateral sum to:",
+      "options": [
+        "180°",
+        "270°",
+        "360°",
+        "540°"
+      ],
+      "answer": "C",
+      "explanation": "(4 − 2) × 180 = 360°."
+    },
+    {
+      "question": "Which shape has perpendicular diagonals but unequal sides' diagonals?",
+      "options": [
+        "rectangle",
+        "rhombus",
+        "trapezium",
+        "kite with equal diagonals"
+      ],
+      "answer": "B",
+      "explanation": "Rhombus diagonals are perpendicular, not equal."
+    },
+    {
+      "question": "Every square is a:",
+      "options": [
+        "trapezium only",
+        "rectangle and rhombus",
+        "kite only",
+        "none"
+      ],
+      "answer": "B",
+      "explanation": "A square satisfies both families' conditions."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Interior angles of a quadrilateral sum to:",
+      "options": [
+        "180°",
+        "270°",
+        "360°",
+        "540°"
+      ],
+      "answer": "C",
+      "explanation": "(4 − 2) × 180 = 360°."
+    },
+    {
+      "question": "Which shape has perpendicular diagonals but unequal sides' diagonals?",
+      "options": [
+        "rectangle",
+        "rhombus",
+        "trapezium",
+        "kite with equal diagonals"
+      ],
+      "answer": "B",
+      "explanation": "Rhombus diagonals are perpendicular, not equal."
+    },
+    {
+      "question": "Every square is a:",
+      "options": [
+        "trapezium only",
+        "rectangle and rhombus",
+        "kite only",
+        "none"
+      ],
+      "answer": "B",
+      "explanation": "A square satisfies both families' conditions."
+    }
+  ]
+}

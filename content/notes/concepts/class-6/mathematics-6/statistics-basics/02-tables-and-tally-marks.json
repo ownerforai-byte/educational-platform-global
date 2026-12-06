@@ -1,0 +1,145 @@
+{
+  "title": "Tables and tally marks",
+  "unitSlug": "statistics-basics",
+  "topicSlug": "tables-and-tally-marks",
+  "topicTitle": "Tables and tally marks",
+  "relevance": 82,
+  "notes": [
+    "A **frequency table** records how often each value appears. **Tally marks** count in bundles of five — four vertical strokes with a fifth crossing them ( créer the 'five gate').",
+    "**Reading tally:** ||||  means 4; ||||  crossed = 5; two bundles and two strokes = 12.",
+    "**Table parts:** first column lists the items or classes (marks 0–20, 21–40...), middle columns tally, last column frequency (count). The frequencies must sum to the total number of observations.",
+    "**Grouped tables** bundle values into class intervals when the data is wide: heights 120–129, 130–139, 140–149 cm each take one row.",
+    "**Example:** blood groups of 25 students — A: ||||  ||  (7), B: |||| (5), AB: ||||  (4)? plus O: ||||  ||||  (9) — totals must equal 25."
+  ],
+  "keyPoints": [
+    "Tally in fives: four strokes + one cross = 5.",
+    "Columns: item → tally → frequency.",
+    "Frequencies sum to the total observations.",
+    "Grouped tables use class intervals for wide data."
+  ],
+  "summary": "Tally-mark frequency tables organise data in bundles of five, with frequencies that must sum to the total and class intervals for wide-ranging values.",
+  "generatedAt": "2026-12-06T15:08:19.788Z",
+  "confusion": [
+    "Students write five strokes without the cross — the fifth stroke crosses the bundle of four, making 5 readable at a glance.",
+    "Frequencies are left unsummed — the tally table must total exactly the number of observations."
+  ],
+  "practice": [
+    "Build a frequency table for 25 students' blood groups with tally bundles of five; verify the total.",
+    "Group 30 heights into class intervals 120–129, 130–139, 140–149 and tally each."
+  ],
+  "practiceQuestions": [
+    "Q: What does ||||  with a cross mean? A: 5 — four strokes crossed by the fifth.",
+    "Q: Frequencies 7, 5, 4, 9 — what must they sum to? A: The total number of observations (25 here)."
+  ],
+  "exercises": [
+    "Tally these counts correctly: 3, 5, 8, 12, 17.",
+    "Find the error: a tally table of 30 students whose frequencies sum to 28 — what is missing?"
+  ],
+  "formulas": [
+    "Tally bundle: |||| = 4; crossed |||| = 5; n = bundles × 5 + loose strokes.",
+    "Table columns: item/class → tally → frequency; Σf = total observations."
+  ],
+  "universalFacts": [
+    "Bundles of five are readable at a glance — the cross is the original 'five-bar gate'.",
+    "Class intervals must not overlap and must cover every value — 120–129, 130–139 (not 129–130 twice).",
+    "Tally tables precede every bar graph — the graph is drawn FROM the table."
+  ],
+  "examples": [
+    "Blood groups of 25: A 7 (|||| ||), B 5 (cross), AB 4 (||||), O 9 (cross + ||||) — total 25 ✓.",
+    "17 items = three bundles (15) + two loose strokes."
+  ],
+  "examShortTricks": [
+    "Count tallies as bundles × 5 + loose strokes — never one stroke at a time.",
+    "Always add the frequency column and compare with the stated total — the mismatch IS the question."
+  ],
+  "importantStatements": [
+    "The cross turns counting into seeing.",
+    "Frequencies must repay the total."
+  ],
+  "importantNotes": [
+    "Write tally strokes in groups as you collect — regrouping after collection breeds errors."
+  ],
+  "importantConcepts": [
+    "Frequency: the number of times a value occurs.",
+    "Class interval: a band of values grouped in one row."
+  ],
+  "importantTasks": [
+    "Tally the class's transport modes (walk/bus/bicycle) for a week and build the full table."
+  ],
+  "specialNotes": [
+    "Ungrouped tables list exact values; grouped tables trade detail for compactness — choose by data spread."
+  ],
+  "examNotes": [
+    "Tally-drawing questions are marked on the crossing stroke — five straight lines score zero."
+  ],
+  "mcs": [
+    {
+      "question": "|||| crossed by one stroke means:",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "10"
+      ],
+      "answer": "B",
+      "explanation": "Four strokes plus the crossing fifth = 5."
+    },
+    {
+      "question": "Three bundles and two loose strokes =",
+      "options": [
+        "13",
+        "15",
+        "17",
+        "10"
+      ],
+      "answer": "C",
+      "explanation": "3 × 5 + 2 = 17."
+    },
+    {
+      "question": "A table of 30 observations must have Σf =",
+      "options": [
+        "25",
+        "30",
+        "any value",
+        "the largest frequency"
+      ],
+      "answer": "B",
+      "explanation": "Frequencies must sum to the total observations."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "|||| crossed by one stroke means:",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "10"
+      ],
+      "answer": "B",
+      "explanation": "Four strokes plus the crossing fifth = 5."
+    },
+    {
+      "question": "Three bundles and two loose strokes =",
+      "options": [
+        "13",
+        "15",
+        "17",
+        "10"
+      ],
+      "answer": "C",
+      "explanation": "3 × 5 + 2 = 17."
+    },
+    {
+      "question": "A table of 30 observations must have Σf =",
+      "options": [
+        "25",
+        "30",
+        "any value",
+        "the largest frequency"
+      ],
+      "answer": "B",
+      "explanation": "Frequencies must sum to the total observations."
+    }
+  ]
+}
