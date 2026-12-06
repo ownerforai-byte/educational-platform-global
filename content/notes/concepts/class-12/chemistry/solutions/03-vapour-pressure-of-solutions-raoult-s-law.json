@@ -164,5 +164,14 @@
   "importantNotes": [
     "p_total = x₁p₁° + x₂p₂° for ideal solutions; vapour composition y_i = p_i/p_total completes the calculation.",
     "Positive deviation → minimum-boiling azeotrope (ethanol–water); negative deviation → maximum-boiling (HNO₃–water)."
+  ],
+  "importantConcepts": [
+    "Raoult's law: p₁ = x₁·p₁° — the vapour pressure above a solution is the mole-fraction-weighted sum of components' pure vapour pressures. Example: 50:50 benzene-toluene (p°: 99 and 37 mmHg) gives p_total = 0.5 × 99 + 0.5 × 37 = 68 mmHg — ideal behaviour.",
+    "Ideal vs non-ideal: A–B interactions matching A–A and B–B give Raoult obedience; stronger A–B → negative deviation (lower p, e.g. ethanol–chloroform H-bonding); weaker → positive (ethanol–hexane). Example: azeotropes form at deviation extremes — 95 % ethanol boils constant at 78.2 °C.",
+    "Vapour-pressure lowering is a colligative property: Δp₁ = x₂·p₁° depends only on the solute's mole fraction, not its identity — count particles, not names. Example: 1 mol glucose and 1 mol urea lower water's vapour pressure identically."
+  ],
+  "importantStatements": [
+    "Raoult's law states that the partial vapour pressure of a component in a solution equals its mole fraction times its vapour pressure in the pure state.",
+    "The relative lowering of vapour pressure of a solution equals the mole fraction of the non-volatile solute."
   ]
 }

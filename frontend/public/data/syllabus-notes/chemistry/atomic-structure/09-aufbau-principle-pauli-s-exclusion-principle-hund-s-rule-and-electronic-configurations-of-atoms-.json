@@ -37,7 +37,11 @@
     "Out of scope: high-spin/low-spin in complexes, f-block details, relativistic effects — later units.",
     "State the limit/condition where a rule stops being valid before applying it."
   ],
-  "practice": [],
+  "practice": [
+    "Write configurations up to Z = 30 using the (n + l) rule, then check Cr and Cu anomalies.",
+    "Apply Hund's rule to fill the 2p³ and 3d⁵ sets with parallel spins first.",
+    "Show why Fe³⁺ = [Ar]3d⁵ is extra stable (half-filled set) when Fe loses 4s electrons first."
+  ],
   "universalFacts": [
     "Aufbau: 1s→2s→2p→3s→3p→4s→3d→4p (n+l rule).",
     "Pauli: max 2 per orbital, opposite spins (mₛ = +½, -½).",
@@ -204,5 +208,99 @@
       "explanation": "μ = √[3(3+2)] = √15 = 3.87 BM."
     }
   ],
-  "mcs": []
+  "mcs": [
+    {
+      "question": "The (n + l) rule says the orbital filled first is the one with:",
+      "options": [
+        "Larger n",
+        "Smaller n + l (and smaller n if tied)",
+        "Larger l",
+        "Largest n + l"
+      ],
+      "answer": "B",
+      "explanation": "Lower n + l means lower energy; ties go to smaller n."
+    },
+    {
+      "question": "Hund's rule demands:",
+      "options": [
+        "Pairing at once",
+        "Maximum multiplicity — single filling with parallel spins first",
+        "Random filling",
+        "Always filling s first"
+      ],
+      "answer": "B",
+      "explanation": "Degenerate orbitals take one electron each before pairing."
+    },
+    {
+      "question": "The configuration of Cr (Z = 24) is:",
+      "options": [
+        "[Ar]3d⁴4s²",
+        "[Ar]3d⁵4s¹",
+        "[Ar]3d⁶",
+        "[Ar]4s²4p⁴"
+      ],
+      "answer": "B",
+      "explanation": "Half-filled d⁵ plus single 4s is more stable."
+    },
+    {
+      "question": "Pauli's principle limits an orbital to:",
+      "options": [
+        "1 electron",
+        "2 electrons of opposite spin",
+        "4 electrons",
+        "8 electrons"
+      ],
+      "answer": "B",
+      "explanation": "No two electrons share all four quantum numbers."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the Aufbau principle, Pauli exclusion and Hund's rule.",
+      "steps": [
+        "Aufbau — fill lowest energy orbitals first (n+l rule)",
+        "Pauli — no two electrons share all four quantum numbers",
+        "Hund — fill degenerate orbitals singly with parallel spins before pairing"
+      ],
+      "answer": "The three rules together generate every ground-state configuration."
+    },
+    {
+      "id": "2",
+      "question": "Write the electronic configuration of Fe (Z = 26).",
+      "steps": [
+        "Order: 1s 2s 2p 3s 3p 4s 3d",
+        "Fe: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶",
+        "Note 4s fills before 3d"
+      ],
+      "answer": "1s²2s²2p⁶3s²3p⁶4s²3d⁶."
+    }
+  ],
+  "examNotes": [
+    "Justify 4s-before-3d with the (n+l) rule — the common theory mark."
+  ],
+  "specialNotes": [
+    "Exceptions Cr (3d⁵4s¹) and Cu (3d¹⁰4s¹) — half-filled and filled stability."
+  ],
+  "importantNotes": [
+    "Aufbau + Pauli + Hund = configuration rules.",
+    "Cr and Cu are the standard exceptions."
+  ],
+  "importantTasks": [
+    "Write ground-state configurations for ten atoms using the three rules."
+  ],
+  "importantConcepts": [
+    "Aufbau: fill orbitals in order of increasing (n + l) energy — 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p… Example: potassium is 1s²2s²2p⁶3s²3p⁶4s¹, not 3d¹ — 4s lies below 3d.",
+    "Pauli's exclusion: no two electrons in an atom share all four quantum numbers — an orbital holds at most two electrons of opposite spin. Example: the 1s orbital's pair has (n=1, l=0, m=0, +½) and (…, −½).",
+    "Hund's rule: degenerate orbitals fill singly first, with parallel spins, before pairing — half-filled stability. Example: nitrogen is 2p¹2p¹2p¹ (three unpaired), not 2p²2p¹ — which is why nitrogen is paramagnetic.",
+    "Writing configurations: use the aufbau order, verify electron count = atomic number, then check for exceptional stability (Cr: 3d⁵4s¹; Cu: 3d¹⁰4s¹). Example: chromium's half-filled d-shell beats the expected 3d⁴4s²."
+  ],
+  "examShortTricks": [
+    "Diagonal rule draws the fill order in ten seconds — memorise it, then every configuration is mechanical.",
+    "Check unpaired electrons for magnetism questions: count singly-occupied orbitals — Fe³⁺ (3d⁵) has five, hence strongly paramagnetic."
+  ],
+  "importantStatements": [
+    "Electrons fill orbitals in order of increasing energy, each orbital holding a maximum of two electrons of opposite spin.",
+    "Degenerate orbitals are occupied singly with parallel spins before pairing occurs."
+  ]
 }

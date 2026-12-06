@@ -228,5 +228,71 @@
       "**NEB-style (6m): Prove that differentiability implies continuity, and show the converse fails with a specific function.** — **Proof:** write f(x) − f(a) = [(f(x) − f(a))/(x − a)]·(x − a). As x → a: the bracket → f′(a) (exists by hypothesis) and (x − a) → 0 ⟹ by the product law, lim [f(x) − f(a)] = f′(a)·0 = **0**, i.e. lim f(x) = f(a) ∎. **Converse fails:** f(x) = |x| is continuous at 0 but f′(0) does not exist (one-sided slopes −1, +1). **Deeper:** x·sin(1/x) (f(0) = 0) is even differentiable at 0 with f′(0) = 0, yet its derivative is discontinuous — differentiability does not buy continuous differentiability. **Deep point:** three strictly nested classes — continuous, differentiable, C¹ — each separated by a named counterexample; the hierarchy is the map of the whole smoothness story.",
       "**NEB-style (6m): Using first principles, prove that d/dx (1/x) = −1/x² for x ≠ 0.** — **Quotient:** [1/(x+h) − 1/x]/h = [x − (x + h)]/[h·x(x + h)] = **−h/[h·x(x+h)]** = −1/[x(x + h)] for h ≠ 0. **Limit:** as h → 0, x + h → x (continuity) ⟹ denominator → x·x ⟹ **f′(x) = −1/x²** ∎. **Cross-check:** the power rule at n = −1 gives −1·x⁻² ✓. **Deep point:** the h-factor emerged from combining the fractions — algebra (common denominators) is the first-principles toolkit's quietest tool; and the answer's shape (−1/x²) shows the derivative inherits the hyperbola's symmetry: odd function, even derivative."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the derivative from first principles.",
+      "steps": [
+        "f′(x) = lim(h→0) [f(x+h) − f(x)]/h",
+        "Rate of change / slope of tangent",
+        "Exists only when the limit exists"
+      ],
+      "answer": "f′(x) = lim(h→0) Δf/Δx."
+    },
+    {
+      "id": "2",
+      "question": "Differentiate x² from first principles.",
+      "steps": [
+        "[(x+h)² − x²]/h = (2xh + h²)/h",
+        "= 2x + h",
+        "h → 0"
+      ],
+      "answer": "2x."
+    },
+    {
+      "id": "3",
+      "question": "Differentiate sin x and eˣ.",
+      "steps": [
+        "(sin x)′ = cos x (standard)",
+        "(eˣ)′ = eˣ — the fixed point of differentiation"
+      ],
+      "answer": "cos x and eˣ."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "At $x=0$, $f(x)=|x|$:",
+      "options": [
+        "$f'(0)=0$",
+        "$f'(0)=1$",
+        "$f'(0)$ does not exist",
+        "$f'(0)=-1$"
+      ],
+      "answer": "C",
+      "explanation": "The left derivative is $-1$ and the right is $+1$; because they disagree, the derivative does not exist."
+    },
+    {
+      "question": "Differentiability implies:",
+      "options": [
+        "continuity",
+        "a continuous derivative",
+        "linearity",
+        "a bounded derivative"
+      ],
+      "answer": "A",
+      "explanation": "A discontinuity blocks the limit, so differentiability forces continuity of the function — but says nothing about continuity of the derivative."
+    },
+    {
+      "question": "For $f(x)=x^2$, first principles at $x=2$ gives:",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "$\\lim_{h\\to0}\\frac{(2+h)^2-4}{h}=\\lim(4+h)=4$."
+    }
+  ]
 }

@@ -46,5 +46,103 @@
     "Fact (Scale): The Planck mass $m_P = \\\\\\sqrt{\\\\\\hbar c / G} \\\\\\approx 21.2\\\\\\,\\\\\\mu\\text{g}$ is the scale where quantum gravity dominates. All particles in the Standard Model have $m \\\\\\ll m_P$. The hierarchy problem - why $m_H \\\\\\ll m_P$ - is a major unsolved question in physics.",
     "Fact (Origin): The Standard Model's $3 \\times 3$ structure (three generations of quarks and leptons) is not predicted by the theory - it's an experimental input. Why three generations? Each generation mirrors the first with increasing mass: $(u,d,s,c,b,t)$ and $(e, \\nu_e, \\\\\\mu, \\nu_\\\\\\mu, \\tau, \\nu_\\tau)$."
   ],
-  "visualType": "quantum-numbers"
+  "visualType": "quantum-numbers",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Outline particles, antiparticles, quarks and leptons.",
+      "steps": [
+        "Antiparticles — same mass, opposite charge; annihilation → photons",
+        "Quarks — six flavours; baryons (3 quarks), mesons (quark-antiquark)",
+        "Leptons — electron, muon, tau + neutrinos; fundamental",
+        "Four fundamental forces and mediators"
+      ],
+      "answer": "Matter is built from quarks and leptons interacting through four forces."
+    }
+  ],
+  "examNotes": [
+    "Baryon vs meson quark-count (3 vs q q̄) is the standard classification question."
+  ],
+  "mcs": [
+    {
+      "question": "A proton consists of:",
+      "options": [
+        "2 up + 1 down quarks",
+        "3 up quarks",
+        "1 quark",
+        "Leptons"
+      ],
+      "answer": "A",
+      "explanation": "uud — charge +1."
+    },
+    {
+      "question": "Neutrinos are:",
+      "options": [
+        "Charged",
+        "Nearly massless leptons",
+        "Baryons",
+        "Photons"
+      ],
+      "answer": "B",
+      "explanation": "Weakly interacting."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "A proton consists of:",
+      "options": [
+        "2 up + 1 down quarks",
+        "3 up quarks",
+        "1 quark",
+        "Leptons"
+      ],
+      "answer": "A",
+      "explanation": "uud — charge +1."
+    },
+    {
+      "question": "Neutrinos are:",
+      "options": [
+        "Charged",
+        "Nearly massless leptons",
+        "Baryons",
+        "Photons"
+      ],
+      "answer": "B",
+      "explanation": "Weakly interacting."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: particles + quarks + leptons."
+  ],
+  "specialNotes": [
+    "Annihilation converts full rest mass to energy — pair production is its reverse; both conserve charge."
+  ],
+  "importantNotes": [
+    "Matter–antimatter annihilation; quark composition of hadrons.",
+    "Leptons are fundamental; quarks build baryons/mesons."
+  ],
+  "numericals": [
+    "Conceptual: what happens when an electron meets a positron? Compute the photon energy total for two 0.511 MeV photons."
+  ],
+  "importantTasks": [
+    "Write the quark content of proton and neutron; compute one annihilation energy."
+  ],
+  "formulas": [
+    "- q_u = +⅔e; q_d = −⅓e\n- Proton = uud (+e); Neutron = udd (0)\n- Pair threshold: 2mc²"
+  ],
+  "keyPoints": [
+    "u (+⅔e), d (−⅓e); proton uud, neutron udd; neutrinos weakly interacting."
+  ],
+  "importantConcepts": [
+    "**Every particle has an antiparticle** — same mass, opposite charge; the photon is its own antiparticle."
+  ],
+  "examples": [
+    "***Proton = uud*** — quark charges sum to +e; ***neutron = udd*** — sums to zero."
+  ],
+  "examShortTricks": [
+    "\"3 quarks = baryon; quark + antiquark = meson; elementary = lepton.\""
+  ],
+  "importantStatements": [
+    "\"Hadrons (baryons and mesons) feel the strong force; leptons do not.\""
+  ]
 }

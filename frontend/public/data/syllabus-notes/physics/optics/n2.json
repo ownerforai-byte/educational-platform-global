@@ -50,13 +50,8 @@
     "Mirror equation 1/f=1/u+1/v; magnification m=−v/u in real-positive convention."
   ],
   "keyPoints": [
-    "Object position determines concave-mirror image type.",
-    "A convex mirror trades image size for field of view.",
-    "The spherical-mirror focus is halfway to C for paraxial rays.",
-    "A plane-mirror image is as far behind the mirror as the object is in front",
-    "The image is virtual and the same size",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "Convert units before substituting: angles in degrees into sin directly; n values are ratios (glass 1.5, water 1.33, diamond 2.42) with no unit.",
+    "Quote the unit with the result: 'C = 41.8°' — the critical angle is an angle; the refractive index computed from it is dimensionless."
   ],
   "summary": "Spherical mirrors form images by reflection. Use the paraxial relation f=R/2 and a consistent mirror equation to determine image position and type.",
   "specialNotes": [
@@ -83,13 +78,9 @@
     "Give one advantage of a convex vehicle mirror."
   ],
   "importantConcepts": [
-    "Object position determines concave-mirror image type.",
-    "A convex mirror trades image size for field of view.",
-    "The spherical-mirror focus is halfway to C for paraxial rays.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Total internal reflection condition — only from denser to rarer medium, and only beyond the critical angle: sin C = n_rare/n_dense. Example: glass-to-air with n = 1.5 gives C = 41.8°; rays striking the surface at 45° reflect completely, no refraction at all.",
+    "Applications riding on TIR — optical fibres pipe light by repeated total internal reflection; prisms in binoculars replace mirrors (100 % reflection vs 96 %). Example: a 45°-45°-90° prism turns light by 90° with zero loss — silvered mirrors would absorb 4 % every bounce.",
+    "Critical angle measurement — the onset of TIR pins the refractive index: sin C = 1/n for glass-air. Example: measuring C = 42° gives n = 1/sin 42° = 1.49 — a refractive index from an angle, no timing needed."
   ],
   "importantTasks": [
     "A concave mirror has f=12 cm and u=36 cm. Find v and m.",
@@ -198,5 +189,8 @@
       ],
       "answer": "30 cm behind the mirror, 60 cm from the object."
     }
+  ],
+  "numericals": [
+    "Problem: An object 10 cm from a concave mirror (f = 6 cm) — find the image."
   ]
 }

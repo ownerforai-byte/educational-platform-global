@@ -34,51 +34,39 @@
   ],
   "summary": "A **prism** is a transparent element with two non-parallel refracting faces (triangular or right-angled types), whose **angle A** is the angle between them (NEB 2021). The deviation it produces, δ = i + e − A, traces a **U-shaped curve** with the angle of incidence, dipping to a single **minimum deviation δm** (NEB 2024, 2m). The minimum occurs when the ray passes **symmetrically**: i = e and r₁ = r₂ = A/2, so the internal ray runs parallel to the base of an isosceles prism — proved by reversibility of the light path (NEB 2020, 4m). δm grows with A and with n, and is smaller for red than violet (NEB 2024, 2m) — the gateway to the prism formula and dispersion.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Minimum Deviation Condition applies",
-    "Note 2: Minimum Deviation Condition connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Minimum Deviation Condition",
-    "Note 4: Remember the units and dimensions involved in Minimum Deviation Condition",
-    "Note 5: Minimum Deviation Condition frequently appears in examination questions"
+    "Rainbow formation is dispersion + internal reflection in droplets — link it for application marks."
   ],
   "importantNotes": [
     "Verified PYQs: symmetrical-ray MCQ 2023 1m; definition + parallel-to-base derivation 2020 4m; i–δ curve 2024 2m; δm + factors 2024 2m."
   ],
   "examShortTricks": [
-    "\"At δm: i = e, r₁ = r₂ = A/2.\""
+    "At δm: i = e and r₁ = r₂ = A/2 — the ray inside runs parallel to the base; for A = 60°, r = 30° each, and μ = sin((A + δm)/2)/sin(A/2) follows from one measured δm."
   ],
   "examNotes": [
     "The 2020 4m derivation is the classic — reversibility + symmetry + r₁ + r₂ = A."
   ],
   "mcs": [
     {
-      "question": "The primary application of Minimum Deviation Condition is in:",
+      "question": "Violet light deviates more than red because violet's n is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Smaller",
+        "Larger",
+        "Equal",
+        "Zero"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Stronger refraction."
     },
     {
-      "question": "For Minimum Deviation Condition, which condition is necessary?",
+      "question": "At minimum deviation, the ray inside the prism is:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Along the base",
+        "Parallel to the base",
+        "Perpendicular to base",
+        "Random"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Minimum Deviation Condition?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Symmetric passage."
     },
     {
       "question": "Which statement about Minimum Deviation Condition is FALSE?",
@@ -95,11 +83,7 @@
     "**Reversibility proves symmetry:** retracing the emergent ray must retrace the incident one, forcing i = e at the minimum."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Minimum Deviation Condition",
-    "Task 2: Derive the main formula for Minimum Deviation Condition",
-    "Task 3: Create a concept map for Minimum Deviation Condition",
-    "Task 4: Practice previous year exam questions on Minimum Deviation Condition",
-    "Task 5: Explain Minimum Deviation Condition to a peer or study group"
+    "Find n from minimum deviation and design one achromatic pair."
   ],
   "visualType": "min-deviation",
   "keyPoints": [
@@ -245,5 +229,33 @@
       "answer": "C",
       "explanation": "Symmetric ray."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Derive the prism relations for minimum deviation.",
+      "steps": [
+        "A = r₁ + r₂; δ = (i₁ + i₂) − A",
+        "At minimum deviation: i₁ = i₂, r₁ = r₂ = A/2",
+        "n = sin((A+δ_m)/2)/sin(A/2)",
+        "Deviation in a thin prism: δ = (n−1)A"
+      ],
+      "answer": "Minimum-deviation geometry yields the refractive index directly."
+    },
+    {
+      "id": "2",
+      "question": "Explain dispersion, dispersive power and achromatism.",
+      "steps": [
+        "Dispersion — n varies with wavelength (violet bends most)",
+        "Dispersive power ω = (n_v − n_r)/(n_y − 1)",
+        "Angular dispersion = (n_v − n_r)A",
+        "Achromatic combination: ω₁A₁ + ω₂A₂ = 0 — opposite prisms cancel dispersion"
+      ],
+      "answer": "Different wavelengths refract differently; achromatic pairs cancel the colour spread."
+    }
+  ],
+  "numericals": [
+    "Problem: A prism of A = 60° shows minimum deviation of 40°. Find n.",
+    "Problem: A crown glass prism of 4° is combined with flint glass — find the flint angle for achromatism (given dispersive powers)."
   ]
 }

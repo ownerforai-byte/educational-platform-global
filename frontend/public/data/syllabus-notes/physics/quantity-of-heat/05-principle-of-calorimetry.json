@@ -50,15 +50,104 @@
   "motionGraphics": "quantity-of-heat",
   "visualType": "calorimetry",
   "keyPoints": [],
-  "importantStatements": [],
+  "importantStatements": [
+    "The principle of calorimetry states that in an isolated system the total heat lost by hot bodies equals the total heat gained by cold ones.",
+    "Latent heat must be included in heat balances whenever a change of state occurs during the mixing."
+  ],
   "importantNotes": [],
   "examShortTricks": [],
   "importantConcepts": [],
-  "examples": [],
+  "examples": [
+    "Method of mixtures: hot metal into cool water — heat lost = heat gained: m₁c₁(T₁ − T) = m₂c₂(T − T₂) + calorimeter term; a 0.2 kg iron block at 100 °C into 0.3 kg water at 20 °C settles at ~23.5 °C, and the equation solves for any one unknown."
+  ],
   "practiceQuestions": [],
-  "formulas": [],
   "summary": "Principle of Calorimetry (Method of Mixtures) covers essential principles and applications.",
-  "specialNotes": [],
-  "examNotes": [],
-  "importantTasks": []
+  "specialNotes": [
+    "Steam burns are worse than boiling-water burns at the same mass because of latent heat — vivid example."
+  ],
+  "examNotes": [
+    "Check whether ice fully melts before assuming a single final phase — the classic trap."
+  ],
+  "importantTasks": [
+    "Solve one ice–water mixture with the phase check performed."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain change of phase and latent heat.",
+      "steps": [
+        "During phase change, temperature stays constant while heat is absorbed/released",
+        "Latent heat of fusion (ice → water, 334 kJ/kg) and vaporisation (2256 kJ/kg)",
+        "Q = mL",
+        "Cooling curve interpretation"
+      ],
+      "answer": "Latent heat changes phase without changing temperature."
+    },
+    {
+      "id": "2",
+      "question": "State the principle of calorimetry and apply it.",
+      "steps": [
+        "Heat lost by hot body = heat gained by cold body (isolated system)",
+        "Q = mcΔT for each component; include the calorimeter",
+        "Solve for the unknown (final temperature or specific heat)"
+      ],
+      "answer": "Energy bookkeeping in an isolated mixture determines the equilibrium temperature."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "During melting at 0 °C, water's temperature:",
+      "options": [
+        "Rises",
+        "Stays constant",
+        "Falls",
+        "Oscillates"
+      ],
+      "answer": "B",
+      "explanation": "Latent heat absorbed."
+    },
+    {
+      "question": "Calorimetry assumes:",
+      "options": [
+        "Heat gain ≠ loss",
+        "Heat lost = heat gained",
+        "No container",
+        "Changing mass"
+      ],
+      "answer": "B",
+      "explanation": "Isolated system."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "During melting at 0 °C, water's temperature:",
+      "options": [
+        "Rises",
+        "Stays constant",
+        "Falls",
+        "Oscillates"
+      ],
+      "answer": "B",
+      "explanation": "Latent heat absorbed."
+    },
+    {
+      "question": "Calorimetry assumes:",
+      "options": [
+        "Heat gain ≠ loss",
+        "Heat lost = heat gained",
+        "No container",
+        "Changing mass"
+      ],
+      "answer": "B",
+      "explanation": "Isolated system."
+    }
+  ],
+  "numericals": [
+    "Problem: 0.1 kg of ice at 0 °C is added to 0.5 kg of water at 30 °C. Find the final temperature (L_f = 334 kJ/kg, c = 4200 J/kgK).",
+    "Problem: A calorimeter method determines the specific heat of a metal — outline the calculation."
+  ],
+  "formulas": [
+    "Principle: heat lost = heat gained (isolated system); m₁c₁(T₁ − T) = m₂c₂(T − T₂) + W·(T − T₂)",
+    "Including state changes: latent heat terms mL added where phase changes occur"
+  ]
 }

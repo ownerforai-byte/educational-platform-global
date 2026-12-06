@@ -199,5 +199,9 @@
     "Leibniz: (uv)⁽ⁿ⁾ = Σ C(n,r) u⁽ⁿ⁻ʳ⁾ v⁽ʳ⁾ — the product rule generalised to n derivatives with binomial coefficients",
     "Worked pattern for (x·eˣ)⁽ⁿ⁾: take u = x (dies after 2nd derivative), v = eˣ → result = eˣ(x + n)",
     "For (x² eˣ)⁽ⁿ⁾: eˣ(x² + 2nx + n(n−1))"
+  ],
+  "keyPoints": [
+    "Pick u = the polynomial so the sum terminates: (x²eˣ)⁽ⁿ⁾ has only three surviving terms — x² + 2nx + n(n−1), all times eˣ.",
+    "Binomial coefficients C(n, r) weigh the terms exactly as in (a+b)ⁿ — Leibniz is the product rule raised to the nth power."
   ]
 }

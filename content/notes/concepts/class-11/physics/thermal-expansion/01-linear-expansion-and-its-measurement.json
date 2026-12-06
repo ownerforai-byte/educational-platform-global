@@ -158,5 +158,20 @@
   ],
   "importantTasks": [
     "Compute one linear, one superficial and one cubical expansion."
+  ],
+  "formulas": [
+    "Linear expansion: ΔL = αL₀ΔT — a 10 m steel rail (α = 1.2 × 10⁻⁵/K) lengthens 1.2 mm per 10 K rise.",
+    "Measurement: α = ΔL/(L₀ΔT) — the dilatometer compares the specimen's growth against a reference rod."
+  ],
+  "importantConcepts": [
+    "α is tiny but L multiplies it: bridges 100 m long grow centimetres — expansion joints exist because length amplifies a small coefficient. Example: the 1.2 mm per 10 K on a 10 m rail becomes 120 mm on a kilometre of track.",
+    "Expansion is symmetric in heating and cooling: the same α governs both — winter contraction tightens railway joints as much as summer heat loosens them."
+  ],
+  "examples": [
+    "Example: a steel metre rule at 30 °C is longer than at 10 °C by ΔL = 1.2 × 10⁻⁵ × 1 × 20 = 0.24 mm — small, but precision measurements must correct for it."
+  ],
+  "importantStatements": [
+    "The increase in length of a solid is proportional to its original length and to the rise in temperature: ΔL = αL₀ΔT.",
+    "The coefficient of linear expansion α measures the fractional change in length per kelvin."
   ]
 }

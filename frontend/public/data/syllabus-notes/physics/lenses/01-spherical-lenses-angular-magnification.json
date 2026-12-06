@@ -252,5 +252,28 @@
       "answer": "B",
       "explanation": "Angle ratio."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Apply the lens formula and lens-maker's equation.",
+      "steps": [
+        "1/f = 1/v − 1/u (real-is-positive convention); m = v/u",
+        "Lens maker: 1/f = (n−1)(1/R₁ − 1/R₂)",
+        "Power P = 1/f (dioptre, f in metres); combination P = P₁ + P₂",
+        "Angular magnification for simple magnifier: 1 + D/f"
+      ],
+      "answer": "Lens behaviour follows from the lens formula; power adds for contacting lenses."
+    }
+  ],
+  "specialNotes": [
+    "Concave lens always forms virtual diminished images; convex depends on object position — tabulate."
+  ],
+  "numericals": [
+    "Problem: A convex lens of f = 20 cm forms an image of an object at 30 cm — find v and m.",
+    "Problem: A biconvex lens (n = 1.5, R = 20 cm each) — find f and power."
+  ],
+  "importantTasks": [
+    "Solve one lens problem and one lens-maker's calculation."
   ]
 }

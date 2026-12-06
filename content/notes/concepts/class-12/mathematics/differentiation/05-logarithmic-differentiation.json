@@ -204,5 +204,9 @@
     "Method: take ln of both sides → ln y = f(x)·ln g(x) → differentiate → y′/y = f′·ln g + f·g′/g → y′ = y × (that)",
     "For y = u^v (both functions of x): y′ = u^v [v′ ln u + v·u′/u]",
     "Also useful for messy products/quotients: ln y = Σ ln factors turns products into sums"
+  ],
+  "keyPoints": [
+    "The method: take ln of both sides, simplify with log laws, differentiate implicitly, solve for y′ — built for y = f(x)^g(x) where neither power nor product rules apply. Example: y = xˣ gives ln y = x ln x, so y′/y = ln x + 1, hence y′ = xˣ(ln x + 1).",
+    "Log laws do the heavy lifting: products become sums, quotients become differences, powers come down as coefficients — a messy product of many factors differentiates term by term. Example: y = x²·√(x+1)/(x+3) differentiates to y′/y = 2/x + 1/(2(x+1)) − 1/(x+3)."
   ]
 }

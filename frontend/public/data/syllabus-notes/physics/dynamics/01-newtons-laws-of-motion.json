@@ -23,15 +23,15 @@
     "What is drawn on a free-body diagram?"
   ],
   "formulas": [
-    "F = ma",
-    "W = mg",
-    "a = F_net / m"
+    "F = ma: net force equals mass times acceleration — 2 kg under 6 N net accelerates at 3 m/s²; the 'net' is the whole point of the equation.",
+    "W = mg: weight is a force, not a mass — a 60 kg person weighs 60 × 9.8 = 588 N; on the Moon (g = 1.6) the same person weighs 96 N with unchanged mass.",
+    "a = F_net/m: acceleration is inversely proportional to mass for a fixed net force — double the load and the same engine gives half the acceleration."
   ],
   "keyPoints": [
-    "First law: zero net force means constant velocity.",
-    "Second law: F_net = ma.",
-    "Third law: equal and opposite forces on two bodies.",
-    "Draw forces on one body only."
+    "Second law: F_net = ma — the SUM of all forces, vector-summed, drives the acceleration; one force alone rarely does.",
+    "Draw forces on one body only: the free-body diagram excludes forces the body exerts on other objects — third-law partners belong to somebody else's diagram.",
+    "Convert units before substituting: mass in grams (500 g = 0.5 kg) and forces in kgf (1 kgf = 9.8 N) must reach SI before F = ma is applied.",
+    "Quote the unit with the result: 'a = 3 m/s² up the incline' — the direction statement is part of a vector answer, the unit is part of any answer."
   ],
   "summary": "Newton's Laws of Motion (Foundations of Dynamics) covers essential principles and applications.",
   "specialNotes": [
@@ -48,8 +48,8 @@
     "A net force of zero means the velocity is constant, which includes staying at rest."
   ],
   "examShortTricks": [
-    "F_net, not one force, equals ma.",
-    "Third-law pairs are on two bodies."
+    "F_net, not one force, equals ma: sum the free-body diagram first — 10 N forward minus 4 N friction is what accelerates, and forgetting the 4 N doubles the answer's error.",
+    "Third-law pairs act on two different bodies: they never appear together in one free-body diagram and can never cancel each other on a single object — the commonest conceptual trap in the chapter."
   ],
   "examNotes": [
     "Definition, then formula, then substitution.",
@@ -98,10 +98,10 @@
     }
   ],
   "importantConcepts": [
-    "Inertial frame",
-    "F = ma",
-    "Third-law pairs",
-    "Free-body diagram"
+    "Newton's first law (inertia) — a body stays at rest or in uniform motion unless a net force acts; it holds only in inertial frames. Example: passengers lurch forward when a bus brakes — their bodies obey inertia while the bus does not.",
+    "Newton's second law — F_net = ma, the net force of ALL forces on ONE body. Example: a 2 kg mass under 10 N forward and 4 N friction accelerates at (10 − 4)/2 = 3 m/s² — never 5 m/s², because F_net, not F, enters the law.",
+    "Newton's third law — action and reaction are equal, opposite and act on TWO DIFFERENT bodies, so they never cancel on one body. Example: the 700 N you exert on the floor is matched by 700 N up on you — the pair acts on different objects, which is why you can still accelerate.",
+    "Free-body diagram — draw ONE body, all forces ON it, nothing else; every dynamics solution starts here. Example: a block on an incline shows mg downward, N perpendicular to the surface, friction up the slope — three arrows, one body, and the equations write themselves."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",
@@ -119,8 +119,8 @@
     "Finish with the number, the unit, and the direction when the quantity has one."
   ],
   "universalFacts": [
-    "F = ma",
-    "W = mg"
+    "F = ma defines the unit: 1 N is the force that gives 1 kg an acceleration of 1 m/s² — the equation is also the newton's birth certificate.",
+    "W = mg makes weight frame-independent only in inertial frames: in a lift accelerating up at a, the floor pushes N = m(g + a) — the 'heavier' feeling is real N, unchanged g."
   ],
   "animation3D": "physics",
   "motionGraphics": "physics",
@@ -259,5 +259,9 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Problem: A 2 kg and 3 kg block connected over a frictionless pulley — find acceleration and tension.",
+    "Problem: A 0.5 kg ball hits a wall at 10 m/s and rebounds at 6 m/s in 0.02 s. Find the average force."
+  ]
 }

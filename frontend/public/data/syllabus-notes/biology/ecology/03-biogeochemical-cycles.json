@@ -488,7 +488,7 @@
     "Primary = bare rock; Secondary = existing soil; both → climax."
   ],
   "examNotes": [
-    "Draw and explain the carbon cycle.",
+    "Draw the carbon cycle with four labelled fluxes — photosynthesis fixing CO₂, respiration releasing it, decomposition returning soil carbon, combustion adding fossil carbon — then explain why combustion unbalances a cycle that respiration alone kept steady.",
     "Draw and explain the nitrogen cycle.",
     "Explain the role of bacteria in the nitrogen cycle.",
     "Differentiate primary from secondary succession.",
@@ -537,20 +537,17 @@
     }
   ],
   "importantConcepts": [
-    "Carbon cycle",
-    "Nitrogen cycle",
-    "Phosphorus cycle",
-    "Bacteria roles (fixation, nitrification, denitrification)",
-    "Succession (primary vs secondary)",
-    "Climax community",
-    "Biogeochemical cycles",
-    "Gaseous vs non-gaseous cycles"
+    "Carbon cycle — photosynthesis fixes CO₂ into organic matter; respiration, decomposition and combustion return it; the ocean and fossil carbon act as long-term reservoirs; the atmospheric reservoir is the smallest but the climate-critical one. Example: burning fossil fuel returns carbon buried 300 million years ago in a century — a rate the cycle never evolved to handle.",
+    "Nitrogen cycle — atmospheric N₂ (78%) must be fixed: biologically by Rhizobium (legume nodules), Azotobacter (free-living) and cyanobacteria, or by lightning; nitrifying bacteria (Nitrosomonas: NH₄⁺→NO₂⁻, Nitrobacter: NO₂⁻→NO₃⁻) convert ammonia to nitrate; denitrifying bacteria (Pseudomonas) return N₂. Example: a legume field fixes ~100–300 kg N/ha/year — the biological basis of crop rotation with mustard or maize.",
+    "Phosphorus cycle — weathering of rocks releases phosphate to soil; plants take it up; detritus returns it; NO gaseous phase exists, so the cycle is sedimentary and slow; the main reservoir is rock. Example: phosphate mined from ancient sea beds ends as fertiliser runoff → eutrophication — the cycle's slowness means mined P does not return to rock on human timescales.",
+    "Succession (primary vs secondary) — primary succession begins on bare substrate (rock, lava) with pioneer lichens building soil over centuries; secondary succession begins on disturbed soil that still holds seeds and organic matter and runs much faster. Example: a landslide scar in the Himalaya regreens in decades (secondary); bare rock needs millennia (primary).",
+    "Climax community — the stable end-stage of succession, determined by climate, with maximum biomass and stratification; it is self-perpetuating but not necessarily a single predictable species set. Example: the Schima-Castanopsis forest of the middle hills is a regional climax — stable until fire or clear-felling resets the clock.",
+    "Gaseous vs sedimentary cycles — gaseous cycles (carbon, nitrogen) have the atmosphere as their main reservoir and respond quickly; sedimentary cycles (phosphorus, sulphur) have rock/soil reservoirs and move slowly. Example: a phosphorus deficit takes geological time to correct while a CO₂ pulse disperses in years — reservoir location sets the tempo."
   ],
   "importantTasks": [
-    "Draw carbon cycle",
-    "Draw nitrogen cycle",
-    "Explain bacteria roles",
-    "Differentiate primary vs secondary succession"
+    "Draw the carbon cycle — include photosynthesis, respiration, decomposition, combustion and the ocean sink, and mark with arrows which fluxes humans have doubled (fossil combustion, land-use change).",
+    "Draw the nitrogen cycle — include fixation (Rhizobium), ammonification, the two nitrification steps with named bacteria, assimilation and denitrification; every arrow needs its organism.",
+    "Explain the bacteria roles — state which genus does what (Rhizobium fixes in nodules, Nitrosomonas oxidises ammonia, Nitrobacter oxidises nitrite, Pseudomonas denitrifies) and why losing any one step stalls the cycle."
   ],
   "exercises": [
     {
@@ -565,5 +562,8 @@
       ],
       "answer": "The plant uses nitrate to build proteins; nitrogen returns to the atmosphere via denitrifying bacteria (Pseudomonas) converting nitrate to N2"
     }
+  ],
+  "numericals": [
+    "Cycle-diagram drill: draw both cycles with five labelled arrows each."
   ]
 }

@@ -28,7 +28,7 @@
   ],
   "formulas": [
     "Intrinsic carrier concentration: $n_i = \\sqrt{N_c N_v} \\exp\\left(-\\frac{E_g}{2kT}\\right)$",
-    "Mass action law: $np = n_i^2$",
+    "Mass action law: np = n_i² — doping n-type raises n and FORCES p down proportionally; a phosphorus-doped Si with n = 10²² /m³ has p = (1.5 × 10¹⁶)²/10²² ≈ 2 × 10¹⁰ /m³ — a million-fold majority/minority imbalance.",
     "Conductivity: $\\sigma = e(n\\mu_e + p\\mu_h)$",
     "n-type (complete ionization): $n_n \\approx N_d$, $p_n = n_i^2 / N_d$",
     "p-type (complete ionization): $p_p \\approx N_a$, $n_p = n_i^2 / N_a$",
@@ -50,10 +50,10 @@
     "NEB frequently asks distinction between intrinsic/extrinsic, n-type/p-type, and explanation of mass action law."
   ],
   "examShortTricks": [
-    "Intrinsic: pure, n=p, mid-gap E_F.",
+    "Intrinsic: pure crystal, n = p = n_i, Fermi level mid-gap. Extrinsic: doped, majority carriers set by the dopant — quote np = n_i² as the law connecting them and the whole doping chapter is one equation.",
     "n-type: donor (group V), electrons major, E_F↑.",
     "p-type: acceptor (group III), holes major, E_F↓.",
-    "np = n_i² always at equilibrium.",
+    "np = n_i² always at equilibrium: multiply the majority and minority concentrations in ANY doped sample and you recover the intrinsic square — the identity that makes diode physics predictable.",
     "More doping → higher σ but lower μ at very high levels."
   ],
   "examNotes": [
@@ -152,5 +152,67 @@
       "answer": "B",
       "explanation": "Donors (group V) provide extra electrons, creating n-type material."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain energy bands and classify solids as conductors, insulators and semiconductors.",
+      "steps": [
+        "Band formation — atomic levels broaden in crystals",
+        "Conduction band, valence band, forbidden gap",
+        "Conductor — overlapping bands; insulator — large gap (~5 eV+); semiconductor — small gap (~1 eV)",
+        "Temperature behaviour differs"
+      ],
+      "answer": "Band gaps determine electrical classification; semiconductors have small, thermally bridgeable gaps."
+    },
+    {
+      "id": "2",
+      "question": "Distinguish intrinsic and extrinsic semiconductors.",
+      "steps": [
+        "Intrinsic — pure Si/Ge; electron–hole pairs equal",
+        "n-type — pentavalent doping (P, As): electrons majority",
+        "p-type — trivalent doping (B, Al): holes majority",
+        "Majority/minority carriers and neutrality"
+      ],
+      "answer": "Doping creates majority carriers: electrons in n-type, holes in p-type."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Silicon's band gap is about:",
+      "options": [
+        "0.01 eV",
+        "1.1 eV",
+        "5 eV",
+        "10 eV"
+      ],
+      "answer": "B",
+      "explanation": "Small-gap semiconductor."
+    },
+    {
+      "question": "Phosphorus doping in silicon gives:",
+      "options": [
+        "p-type",
+        "n-type",
+        "intrinsic",
+        "insulator"
+      ],
+      "answer": "B",
+      "explanation": "Pentavalent donor."
+    }
+  ],
+  "specialNotes": [
+    "Donors give electrons (n-type); acceptors give holes (p-type) — remember by charge of majority carrier."
+  ],
+  "numericals": [
+    "Conceptual: explain why a semiconductor's resistance falls with temperature while a metal's rises."
+  ],
+  "importantTasks": [
+    "Draw three band diagrams and explain n/p doping."
+  ],
+  "importantConcepts": [
+    "The band gap divides conductors from insulators: silicon's 1.1 eV gap lets thermal energy free some electrons; diamond's 5.5 eV gap keeps everything bound — the gap is the whole story. Example: silicon doubles its carrier count roughly every 10 K; diamond barely changes.",
+    "Doping is chemistry at parts per million: one phosphorus atom per million silicon atoms adds a mobile electron (n-type); boron adds a mobile hole (p-type). Example: the doped crystal conducts 10⁶ times better than pure silicon — impurity as amplifier.",
+    "The p-n junction is a one-way valve: forward bias collapses the depletion layer and current flows; reverse bias widens it to near-blocking. Example: the diode's exponential I–V turns AC into DC in every charger."
   ]
 }

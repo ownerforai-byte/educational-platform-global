@@ -162,5 +162,14 @@
   "importantNotes": [
     "(uv)ₙ = Σ ⁿCᵣ u_{n−r}vᵣ — binomial coefficients over shifted derivatives.",
     "u = exponential/trig (never dies), v = polynomial (dies fast) — the assignment rule."
+  ],
+  "importantConcepts": [
+    "Leibniz theorem: (uv)⁽ⁿ⁾ = Σ C(n,r) u⁽ⁿ⁻ʳ⁾ v⁽ʳ⁾ — the product rule generalised to n derivatives, with binomial coefficients weighing the terms. Example: for u = eˣ (all derivatives eˣ) the sum collapses: (eˣ·v)⁽ⁿ⁾ = eˣ Σ C(n,r) v⁽ʳ⁾.",
+    "Strategy: pick u = the polynomial factor (its derivatives die after finitely many steps) and v = the factor that repeats (sin, cos, eˣ). Example: (x² eˣ)⁽ⁿ⁾ = eˣ[x² + 2nx + n(n−1)] — only three surviving terms.",
+    "Standard nth derivatives: dⁿ/dxⁿ(sin ax) = aⁿ sin(ax + nπ/2), (cos ax) = aⁿ cos(ax + nπ/2), (e^ax) = aⁿe^ax, (1/(x+a)) = (−1)ⁿ n!/(x+a)ⁿ⁺¹. Example: the 10th derivative of sin 2x is 2¹⁰ sin(2x + 5π) = −1024 sin 2x."
+  ],
+  "importantStatements": [
+    "Leibniz's theorem expresses the nth derivative of a product as a binomial-weighted sum of products of lower-order derivatives of the factors.",
+    "Choosing the polynomial factor as u ensures the Leibniz sum terminates, because high derivatives of a polynomial vanish."
   ]
 }

@@ -54,9 +54,8 @@
     "∫u dv = uv − ∫v du (LIATE for u)"
   ],
   "numericals": [
-    "Use  f'(x) = lim [f(x+h)−f(x)]/h  — pick reasonable values, solve, and check the units.",
-    "Use  (fg)' = f'g + fg'  — pick reasonable values, solve, and check the units.",
-    "Use  d/dx xⁿ = nx^{n−1}  — pick reasonable values, solve, and check the units."
+    "∫₀¹ (3x²) dx = [x³]₀¹ = 1 — definite integral via antiderivative (FTC).",
+    "∫₁ᵉ (1/x) dx = [ln x]₁ᵉ = 1 — the natural-log integral."
   ],
   "keyPoints": [
     "Anti-derivative: F' = f; indefinite integral is the family F + C (two anti-derivatives differ by a constant). Basic table: x^(n+1)/(n+1) (n != -1), ln|x|, e^x, a^x/ln a, -cos x, sin x, tan x, tan^-1 x, sin^-1 x. Linearity: term by term. Substitution (chain rule reversed): u = g(x), du = g' dx; workhorses f(ax+b) => (1/a)F(ax+b), f'/f => ln|f|, f^n f' => f^(n+1)/(n+1). Parts (product rule reversed): integral u dv = uv - integral v du; LIATE picks u (Log, Inverse trig, Algebraic, Trig, Exponential); cyclic integrands (e^x sin x) need two passes plus linear solve."
@@ -156,5 +155,79 @@
   ],
   "examNotes": [
     "Verify your answer by differentiating it back - the check is fast and catches sign slips in parts computations."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate ∫(3x² + 2x + 1) dx.",
+      "steps": [
+        "Term-by-term power rule",
+        "x³ + x² + x + C",
+        "Always add C for indefinite integrals"
+      ],
+      "answer": "x³ + x² + x + C."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate ∫2x·(x² + 1)³ dx by substitution.",
+      "steps": [
+        "u = x² + 1 → du = 2x dx",
+        "∫u³ du = u⁴/4"
+      ],
+      "answer": "(x² + 1)⁴/4 + C."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate ∫x·eˣ dx.",
+      "steps": [
+        "By parts: ∫u dv = uv − ∫v du",
+        "u = x, dv = eˣ dx",
+        "x·eˣ − ∫eˣ dx"
+      ],
+      "answer": "x eˣ − eˣ + C."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "∫(1/x) dx =",
+      "options": [
+        "ln|x| + C",
+        "x⁻¹⁰/...",
+        "−1/x² + C",
+        "eˣ + C"
+      ],
+      "answer": "A",
+      "explanation": "The log integral — absolute value for negative x."
+    },
+    {
+      "question": "Integration by parts formula:",
+      "options": [
+        "uv − ∫v du",
+        "u′v − uv′",
+        "uv′ + u′v",
+        "∫u∫v"
+      ],
+      "answer": "A",
+      "explanation": "∫u dv = uv − ∫v du."
+    },
+    {
+      "question": "The constant C in indefinite integrals:",
+      "options": [
+        "Is optional",
+        "Represents a family of antiderivatives",
+        "Is always 0",
+        "Is the slope"
+      ],
+      "answer": "B",
+      "explanation": "Antiderivatives differ by a constant."
+    }
+  ],
+  "specialNotes": [
+    "Substitution choice: pick u = the inner function whose derivative also appears — match du with the rest of the integrand.",
+    "By-parts LIATE ordering (Log, Inverse trig, Algebraic, Trig, Exponential) picks u; the wrong choice loops forever."
+  ],
+  "importantTasks": [
+    "Integrate six functions: power, 1/x, substitution, by parts, trig, exponential.",
+    "State and verify the Fundamental Theorem of Calculus on one definite integral."
   ]
 }

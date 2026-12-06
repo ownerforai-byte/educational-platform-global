@@ -50,13 +50,8 @@
     "Density ρ=m/V; 1 g cm⁻³=1000 kg m⁻³."
   ],
   "keyPoints": [
-    "A measurement requires magnitude and unit.",
-    "Select a method matched to shape and material.",
-    "Track units through each calculation.",
-    "Record a measurement as a number and a unit",
-    "Least count is the smallest division the instrument reads",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "Convert units before substituting: 72 km/h = 20 m/s and 2.7 g/cm³ = 2,700 kg/m³ — do it in the working line, not in your head.",
+    "Quote the unit with the result: every numerical answer carries its unit; '12' alone is a number, not a physical quantity."
   ],
   "summary": "Reliable measurement requires an appropriate method, unit and justified precision. Derived area, volume and density values inherit uncertainty from measured dimensions and mass.",
   "specialNotes": [
@@ -79,22 +74,18 @@
   ],
   "examNotes": [
     "Describe a safe displacement method to find an irregular stone’s volume.",
-    "Convert 2.7 g cm⁻³ to kg m⁻³.",
+    "Convert 2.7 g cm⁻³ to kg m⁻³ in the working: (2.7 × 10⁻³ kg)/(10⁻⁶ m³) = 2,700 kg/m³ — then use SI in the formula; mixing g/cm³ with N and m silently costs a factor of a thousand.",
     "Why should repeated readings be averaged before reporting?"
   ],
   "importantConcepts": [
-    "A measurement requires magnitude and unit.",
-    "Select a method matched to shape and material.",
-    "Track units through each calculation.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "SI base units and derived units — seven bases (m, kg, s, A, K, mol, cd) build every derived unit: N = kg·m/s², J = N·m, W = J/s, Pa = N/m². Example: a '2-horsepower' motor is ~1,500 W, and quoting 1,500 J/s is the same thing in base units.",
+    "Supplementary and accepted units — radian (plane angle) and steradian (solid angle) are dimensionless supplements; litre, tonne and electron-volt are accepted non-SI units. Example: an electron-volt is 1.6 × 10⁻¹⁹ J — the energy unit atomic physics actually works in.",
+    "Accuracy and precision — accuracy is agreement with the true value; precision is agreement among repeats. Example: three readings 9.78, 9.81, 9.79 m/s² are precise; they are accurate only if g really is 9.8 there.",
+    "Quantity symbols and unit names — quantities are italic (m, t, F), units roman upright (kg, s, N) and never pluralised or capitalised wrongly (5 newtons, not 5 Newtons). Example: '5 N' and '5 newton' — the symbol capitalises, the name does not.",
+    "Numericals with unit conversion — convert to SI before substituting: 72 km/h → 20 m/s, 2.7 g/cm³ → 2,700 kg/m³. Example: density of aluminium quoted as 2.7 g/cm³ becomes 2,700 kg/m³ by multiplying by 1,000 twice — a ×10⁶ shift in one step."
   ],
   "importantTasks": [
-    "Describe a safe displacement method to find an irregular stone’s volume.",
-    "Convert 2.7 g cm⁻³ to kg m⁻³.",
-    "Why should repeated readings be averaged before reporting?"
+    "Convert 2.7 g cm⁻³ to kg m⁻³ — show the two-step: 2.7 g = 2.7 × 10⁻³ kg and 1 cm³ = 10⁻⁶ m³, so 2.7 × 10⁻³/10⁻⁶ = 2,700 kg/m³; state that g/cm³ → kg/m³ is ×1,000."
   ],
   "duplicateType": 1,
   "mcs": [
@@ -193,5 +184,8 @@
       ],
       "answer": "12.3 cm, because the least count is 0.1 cm."
     }
+  ],
+  "numericals": [
+    "Problem: Find the dimensions of Planck's constant from E = hν."
   ]
 }

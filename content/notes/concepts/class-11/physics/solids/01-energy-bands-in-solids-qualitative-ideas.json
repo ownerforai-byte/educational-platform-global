@@ -217,5 +217,10 @@
   ],
   "importantTasks": [
     "Draw three band diagrams and explain n/p doping."
+  ],
+  "importantConcepts": [
+    "Band formation — bringing N atoms together splits each atomic level into N closely-spaced levels forming continuous bands: valence band (filled, bonding states) and conduction band (empty, free-electron states). Example: silicon's 4 valence electrons fill its valence band completely, leaving the conduction band empty — the band picture behind every semiconductor statement.",
+    "Band gap Eg = Ec − Ev — the forbidden zone between bands; conductors have overlapping bands (no gap), semiconductors a small gap (Si 1.1 eV), insulators a large one (diamond 5.5 eV). Example: 1.1 eV is the photon energy threshold for silicon — visible light (1.6–3 eV) can excite carriers, infrared cannot, which is why silicon is opaque to visible and transparent to IR.",
+    "Classification by gap — conductor (bands overlap or partially filled), semiconductor (small gap, thermally excitable), insulator (large gap, thermally unreachable). Example: at room temperature kT ≈ 0.026 eV, far below silicon's 1.1 eV gap — yet ~10¹⁰ thermal carriers per cm³ still appear, enough to conduct measurably."
   ]
 }

@@ -201,5 +201,9 @@
     "Product-to-sum: ∫sin mx cos nx dx = −cos(m+n)x/(2(m+n)) − cos(m−n)x/(2(m−n)) + C",
     "∫dx/(a sin x + b cos x) → multiply top and bottom by (a cos x − b sin x) or use t = tan(x/2)",
     "∫sec³x dx = ½sec x tan x + ½ln|sec x + tan x| + C"
+  ],
+  "keyPoints": [
+    "Odd powers: peel one factor, convert the rest with sin² + cos² = 1, substitute — one line each for sin³x, cos⁵x.",
+    "Even powers: half-angle formulas halve the exponent — cos²x = (1 + cos 2x)/2 reduces any even power to a sum of cosines."
   ]
 }

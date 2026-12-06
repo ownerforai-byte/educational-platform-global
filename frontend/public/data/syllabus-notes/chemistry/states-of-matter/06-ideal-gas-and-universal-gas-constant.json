@@ -48,9 +48,9 @@
     "$$PV=nRT,\\qquad PV=\\frac{m}{M}RT,\\qquad PM=dRT,\\qquad P=CRT$$",
     "$$R=8.314\\ \\text{J K}^{-1}\\text{mol}^{-1}=0.0821\\ \\text{L atm K}^{-1}\\text{mol}^{-1}=2\\ \\text{cal K}^{-1}\\text{mol}^{-1}$$",
     "$$k=\\frac{R}{N_{A}}=1.38\\times10^{-23}\\ \\text{J K}^{-1},\\quad KE_{\\text{molar}}=\\frac{3}{2}RT,\\quad C_{p}-C_{v}=R$$",
-    "PV = nRT",
-    "c_rms = √(3RT/M)",
-    "KE_mole = 3RT/2"
+    "Ideal gas law: PV = nRT — e.g. 1 mol at 273 K and 1 atm occupies 22.4 L; rearranged, it converts any two knowns into the third unknown.",
+    "RMS speed via R: c_rms = √(3RT/M) — the same R that sets molar volume also sets molecular speed; 300 K gives ~515 m/s for N₂.",
+    "Molar KE: 3RT/2 = 3.7 kJ/mol at 300 K for ANY ideal gas — identical for He and Xe, the cleanest statement of temperature's meaning."
   ],
   "universalFacts": [
     "1 mol of ideal gas occupies 22.4 L at STP (273 K, 1 atm) and 22.7 L at 273 K, 1 bar.",
@@ -71,16 +71,19 @@
   ],
   "visualType": "ideal-gas",
   "keyPoints": [
-    "• Ideal gas",
-    "• Ideal gas equation",
-    "• Universal gas constant",
-    "• Its significance"
+    "Ideal gas: a gas obeying PV = nRT at all temperatures and pressures — a fiction that real gases approach at low P and high T, where molecular volume and attractions stop mattering.",
+    "The ideal gas equation packs four laws: Boyle (P ∝ 1/V at constant T), Charles (V ∝ T at constant P), Avogadro (V ∝ n at constant T, P) — one equation, three experiments.",
+    "Universal gas constant R = 8.314 J/K·mol = 0.0821 L·atm/K·mol — the same constant in two unit systems; pick the one that matches your pressure and volume units or the answer fails dimensional checks.",
+    "R's significance: it is the work done per mole per kelvin (8.314 J) — connecting the mechanical (PV) and thermal (T) worlds, which is why it appears in kinetics, thermodynamics AND electrochemistry."
   ],
-  "practiceQuestions": [],
+  "practiceQuestions": [
+    "Derive PV = nRT by combining Boyle's, Charles' and Avogadro's laws in one line each.",
+    "Calculate the molar mass of a gas: 0.5 g occupies 280 cm³ at STP.",
+    "State the two values of R with units and when each is used."
+  ],
   "numericals": [
-    "Use  PV = nRT  — pick reasonable values, solve, and check the units.",
-    "Use  c_rms = √(3RT/M)  — pick reasonable values, solve, and check the units.",
-    "Use  KE_mole = 3RT/2  — pick reasonable values, solve, and check the units."
+    "Problem: Find the volume of 4 g He at 27 °C and 2 atm.",
+    "Problem: A 10 L tank holds 2 mol gas at 300 K — find the pressure."
   ],
   "mcqs": [
     {
@@ -109,5 +112,60 @@
   "bounds": [
     "Limit to remember: ideal gas equation pv = nrt; from kinetic theory p = ⅓ (nm/m)⟨c²⟩, so pv = ⅓n m⟨c²⟩."
   ],
-  "summary": "Ideal gas and ideal gas equation; universal gas constant … (States of Matter, Chemistry, class-11-notes) covers Ideal gas, ideal gas equation, universal gas constant. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  "summary": "Ideal gas and ideal gas equation; universal gas constant … (States of Matter, Chemistry, class-11-notes) covers Ideal gas, ideal gas equation, universal gas constant. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Derive and apply the ideal gas equation.",
+      "steps": [
+        "PV = nRT from Boyle + Charles + Avogadro",
+        "R = 8.314 J/molK (SI) or 0.0821 L·atm/molK",
+        "Special case: STP molar volume 22.4 L",
+        "Solve for the missing variable"
+      ],
+      "answer": "PV = nRT unifies the gas laws; R is the universal constant."
+    }
+  ],
+  "examNotes": [
+    "State units of R in both SI and L·atm forms."
+  ],
+  "specialNotes": [
+    "Always convert °C→K and mass→moles before substitution."
+  ],
+  "mcs": [
+    {
+      "question": "The value of R in SI units is:",
+      "options": [
+        "0.0821",
+        "8.314",
+        "1.987",
+        "6.022"
+      ],
+      "answer": "B",
+      "explanation": "J/molK."
+    },
+    {
+      "question": "At STP one mole of gas occupies:",
+      "options": [
+        "22.4 L",
+        "11.2 L",
+        "24 L",
+        "2.24 L"
+      ],
+      "answer": "A",
+      "explanation": "Molar volume."
+    }
+  ],
+  "importantTasks": [
+    "Solve three PV = nRT problems selecting the correct R units."
+  ],
+  "importantConcepts": [
+    "R's universality is the experimental fact behind Avogadro's law: one constant for all gases means equal n gives equal V at the same P and T."
+  ],
+  "examShortTricks": [
+    "Derivation chain: \"Boyle + Charles + Avogadro → PV = nRT\". R table: 0.0821 (L·atm), 8.314 (J), 2 (cal). Density trick: d = PM/RT. Kelvin check before plugging."
+  ],
+  "importantStatements": [
+    "\"The ideal gas equation PV = nRT combines Boyle's law, Charles's law and Avogadro's law; the constant R has the same value for all gases.\""
+  ]
 }

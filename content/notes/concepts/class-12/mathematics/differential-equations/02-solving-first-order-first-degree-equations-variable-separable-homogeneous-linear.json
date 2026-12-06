@@ -176,5 +176,15 @@
   "importantNotes": [
     "Type decision tree: separable → separate; same degree in x,y → y = vx; linear form → integrating factor.",
     "Always add +C at the integration step, then apply initial conditions — the constant is where marks hide."
+  ],
+  "importantConcepts": [
+    "Variable separable: arrange as f(y)dy = g(x)dx and integrate both sides independently. Example: dy/dx = xy² separates to dy/y² = x dx, giving −1/y = x²/2 + C.",
+    "Homogeneous: dy/dx = F(y/x) falls to the substitution y = vx, turning it into separable in v and x. Example: dy/dx = (x+y)/x becomes v + x·dv/dx = 1 + v, so x·dv/dx = 1 — separable.",
+    "Linear first-order: dy/dx + Py = Q solved by the integrating factor IF = e^∫P dx; then y·IF = ∫Q·IF dx. Example: dy/dx + y/x = x² has IF = x, so d(x·y)/dx = x³ and y = x⁴/4 + C/x.",
+    "Recognising the type first saves everything: check separable → homogeneous (ratio of functions of x,y only) → linear (y′ + Py = Q shape). Example: dy/dx = (y/x) + tan(y/x) is homogeneous by inspection; forcing linearity wastes a page."
+  ],
+  "importantStatements": [
+    "A first-order differential equation is solved by reducing it, through substitution or an integrating factor, to a form where the variables separate.",
+    "For a linear equation dy/dx + Py = Q, multiplication by the integrating factor e^∫P dx renders the left side an exact derivative of y times that factor."
   ]
 }

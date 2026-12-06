@@ -140,5 +140,23 @@
   ],
   "importantTasks": [
     "Find n from minimum deviation and design one achromatic pair."
+  ],
+  "formulas": [
+    "- δ = (n − 1)A\n- i ≈ n r₁; e ≈ n r₂ (small angles)\n- r₁ + r₂ = A"
+  ],
+  "keyPoints": [
+    "δ = (n − 1)A for small-angle prisms."
+  ],
+  "importantConcepts": [
+    "**Deviating power = (n − 1)A** — the product that rates a thin prism."
+  ],
+  "examples": [
+    "Thin prism worked: A = 4°, n = 1.5 → δ = (n − 1)A = 0.5 × 4° = 2° — the small-angle formula δ = (μ − 1)A replaces the full sine machinery whenever A is a few degrees."
+  ],
+  "examShortTricks": [
+    "\"δ = 0.5 × A for crown glass (n = 1.5).\""
+  ],
+  "importantStatements": [
+    "\"For a small-angled prism the deviation is independent of the angle of incidence and equals (n − 1)A.\""
   ]
 }

@@ -180,5 +180,15 @@
   "importantNotes": [
     "ax²+2hxy+by² = 0 → two lines through O; discriminant h²−ab compares with 0.",
     "Perpendicular pair: a + b = 0; coincident: h² = ab."
+  ],
+  "importantConcepts": [
+    "General second-degree equation: ax² + 2hxy + by² + 2gx + 2fy + c = 0 represents a pair of lines when its discriminant condition abc + 2fgh − af² − bg² − ch² = 0 holds. Example: x² − y² = 0 factors as (x+y)(x−y) — two lines through the origin.",
+    "Factoring test: a homogeneous second-degree equation ax² + 2hxy + by² = 0 always factors into two lines through the origin — solve for the slope ratio. Example: x² − 3xy + 2y² = 0 gives (x − y)(x − 2y) = 0: slopes 1 and 2.",
+    "Angle between the pair: tan θ = 2√(h² − ab)/(a + b) — the angle lives in the quadratic's coefficients; perpendicularity needs a + b = 0. Example: x² − y² = 0 has a + b = 0, so the lines are perpendicular.",
+    "Point of intersection: for a non-homogeneous pair, solve the two factor lines simultaneously; for the homogeneous case it is always the origin. Example: x² − y² + x + y = 0 factors (x+y)(x−y) + (x+y) = (x+y)(x−y+1) — lines meet at (−½, ½)."
+  ],
+  "importantStatements": [
+    "The general second-degree equation in x and y represents a pair of straight lines when the expression factors into two linear factors in x and y.",
+    "For a homogeneous equation of second degree, the two component lines always pass through the origin."
   ]
 }

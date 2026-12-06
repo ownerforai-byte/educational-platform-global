@@ -21,7 +21,9 @@
     "## 9. Deep Conceptual — The Mantra's Deep Meaning: Coefficient Conservation\n\n- \"The coefficient survives, the argument dies\" works because near 0, sin(ax) ≈ ax — the function **is** its argument's line to first order. The coefficient a is the slope of that line; the argument's details (frequency, nesting) vanish at first order.\n- **Coefficient bookkeeping across compositions:** sin(tan 2x) ~ tan 2x ~ 2x — each layer contributes its coefficient multiplicatively (here 1 × 2). Nested stars multiply their steering constants; the final answer is the product of the chain's coefficients.\n- **When coefficients compete:** in quotients of same-order stars the surviving ratio is the quotient of coefficients (sin 3x/sin 5x → 3/5); in products, their product (sin 2x·tan 3x/x² → 6). Every drill answer is coefficient arithmetic once the orders match.",
     "## 10. Deep Conceptual — The 1^∞ Bridge as the Gallery's Crown Pattern\n\n- Any (1 + small)^{large} form surrenders to the identity A^B = e^{B ln A} plus the log star ln(1+u) ~ u: write A = 1 + u with u → 0, then B·ln(1+u) ~ B·u, and the limit is e^{lim B·u}. The whole technology is two stars and one exponent law.\n- **Reading the answer's shape:** lim (1 + k/x)^{x} = eᵏ — the exponent's coefficient against the base's displacement. General form: if B·u → c, the limit is e^c. The bridge converts a power race into a single constant c.\n- **Why the bridge is trustworthy:** exp and ln are continuous inverses, so taking ln commutes with the limit — the limit of the power equals the exponential of the limit of the log. This commutation is the deep licence; the algebra is just its bookkeeping."
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ ∞/∞ always equals 1. ✅ Compare degrees: ratio of leading coefficients, or 0, or ∞ — three outcomes."
+  ],
   "practice": [
     "Evaluate lim_{x→0} (tan 3x − sin 3x)/x³.",
     "Evaluate lim_{x→0} (e^{2x} − 1)/ln(1 + 4x).",
@@ -54,7 +56,10 @@
     "Exercise 15.2 reduction patterns: (1) coefficient extraction - sin(ax)/x -> a, tan(ax)/x -> a, sin(ax)/sin(bx) -> a/b; (2) half-angle - (1 - cos ax)/x^2 -> a^2/2; (3) exp/log - (e^(ax) - 1)/x -> a, ln(1+ax)/x -> a; (4) 1^inf powers via the bridge e^(lim uv). Mantra: the coefficient a survives, the argument dies. Split only when every factor's limit exists (limit product theorem). u-substitution: inner argument -> 0 licenses the star in u (composite limit theorem). Signature compound: (tan 3x - sin 3x)/x^3 -> 27/2 via three stars."
   ],
   "summary": "Exercise 15.2 is the **standard-limits drill** — every item is a star in costume. **Pattern 1:** coefficient extraction, sin(ax)/x → a, tan(ax)/x → a, sin(ax)/sin(bx) → a/b — insert ax/ax. **Pattern 2:** the half-angle route, (1 − cos ax)/x² → **a²/2**. **Pattern 3:** exponential and logarithm stars, (e^{ax} − 1)/x → a, ln(1+ax)/x → a — and the **x-bridge** turns mixed ratios into star quotients ((e^{2x} − 1)/ln(1+4x) → 2/4 = 1/2). **Pattern 4:** 1^∞ powers through the bridge e^{lim uv}. **Split legally** — only when every factor's limit exists — then multiply (tan 3x − sin 3x over x³ chains three stars into 27/2). **Substitution** steers composite arguments into the star (sin(x²)/x = star × x → 0). The mantra carries the topic: *the coefficient a survives, the argument dies*.",
-  "specialNotes": [],
+  "specialNotes": [
+    "The divide-by-highest-power technique makes degree comparison automatic — show the division in working.",
+    "Watch hidden degree: √(x²+x) behaves like x (degree 1), not degree ½ — roots shift parity."
+  ],
   "importantStatements": [
     "\"sin(ax)/x -> a; (1 - cos ax)/x^2 -> a^2/2; (e^(ax) - 1)/x -> a; ln(1+ax)/x -> a; (1+u)^v -> e^(lim uv).\""
   ],
@@ -67,11 +72,48 @@
   "examNotes": [
     "Write the insertion step for each star - examiners look for the kx/kx factors as evidence of method, not memorised answers."
   ],
-  "mcs": [],
+  "mcs": [
+    {
+      "question": "If numerator degree < denominator degree, the limit is:",
+      "options": [
+        "∞",
+        "0",
+        "1",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Denominator dominates."
+    },
+    {
+      "question": "Equal degrees give:",
+      "options": [
+        "0",
+        "Ratio of leading coefficients",
+        "∞",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "Leading terms decide."
+    },
+    {
+      "question": "lim(x→∞) (5x²+1)/(3x²+2) =",
+      "options": [
+        "5/3",
+        "3/5",
+        "1",
+        "0"
+      ],
+      "answer": "A",
+      "explanation": "Leading coefficients."
+    }
+  ],
   "importantConcepts": [
     "15.2 is pure reduction: every exercise is one or more standard stars glued by products, quotients and substitutions - split legally, multiply confidently."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Evaluate six ∞-type limits covering all three degree cases.",
+    "Solve one root-subtraction limit (√(x²+px) − x)."
+  ],
   "enrichedContent": {
     "notes": [
       "## 1. Topic Introduction — Drill Gallery 15.2\n\nExercise 15.2 is the **standard-limits drill**: every exercise reduces to sin u/u, (1 − cos u)/u², (eᵘ − 1)/u, ln(1+u)/u, or the e-powers. This canonical packages the reduction patterns with worked exemplars.",
@@ -130,5 +172,73 @@
       "**NEB-style (6m): Evaluate lim_{x→∞} (1 + 5/x)^{2x} using the exponential bridge, and generalise to lim_{x→∞} (1 + k/x)^{mx}.** — **Recognise the form:** base → 1, exponent → ∞ ⟹ **1^∞**. **Bridge:** (1 + 5/x)^{2x} = e^{2x·ln(1 + 5/x)}. **Steer the log star:** ln(1 + 5/x) ~ 5/x (u = 5/x → 0) ⟹ 2x·ln(1+5/x) ~ 2x·(5/x) = **10**. **Limit: e¹⁰.** **Generalisation:** (1 + k/x)^{mx} = e^{mx·ln(1+k/x)} ~ e^{mx·(k/x)} = **e^{mk}** — the exponent's coefficient m times the base's displacement k. **Deep point:** the bridge reduces every 1^∞ form to one constant c = lim(exponent × displacement), and the answer is always e^c — here the coefficient bookkeeping (2 × 5 = 10) *is* the entire computation once the stars are trusted.",
       "**NEB-style (6m): Evaluate lim_{x→0} (tan 3x − sin 3x)/x³ and verify with the identity tan x − sin x = sin x(1 − cos x)/cos x.** — **Identity reshape:** (tan 3x − sin 3x)/x³ = [sin 3x(1 − cos 3x)]/[x³ cos 3x] = [(sin 3x)/(3x)]·[(1 − cos 3x)/(3x)²]·[(3x)³/(x³)]·[1/cos 3x]. **Star values:** (sin 3x)/(3x) → **1**; (1 − cos 3x)/(3x)² → **1/2**; (3x)³/x³ = **27**; 1/cos 3x → **1** (continuity of cos at 0). **Product: 1 · 1/2 · 27 · 1 = **27/2**. **Order check:** tan 3x − sin 3x ~ 3x·(9x²/2) = 27x³/2 ⟹ over x³ ⟹ 27/2 ✓. **Deep point:** the difference of two order-1 functions (tan, sin) is an order-3 quantity — the first orders *cancel*, which is why the answer lives at x³ and why direct star-matching fails without the identity that factors out the common sin 3x; cancellation of leading orders is the general mechanism behind every higher-order drill."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→∞) (2x² + 3x)/(x² + 5).",
+      "steps": [
+        "Divide by x²",
+        "(2 + 3/x)/(1 + 5/x²)"
+      ],
+      "answer": "2."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→∞) (3x + 1)/(x² + 2).",
+      "steps": [
+        "Divide by x²",
+        "(3/x + 1/x²)/(1 + 2/x²) → 0/1"
+      ],
+      "answer": "0."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→∞) (x³ + 1)/(2x² + 3).",
+      "steps": [
+        "Numerator degree higher",
+        "Grows like x/2"
+      ],
+      "answer": "∞ (diverges)."
+    }
+  ],
+  "numericals": [
+    "Degree rule: top < bottom → 0; equal → leading coefficient ratio; top > bottom → ±∞.",
+    "lim(x→∞) (√(x²+x) − x) = 1/2 — conjugate plus degree reasoning combined."
+  ],
+  "mcqs": [
+    {
+      "question": "If numerator degree < denominator degree, the limit is:",
+      "options": [
+        "∞",
+        "0",
+        "1",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Denominator dominates."
+    },
+    {
+      "question": "Equal degrees give:",
+      "options": [
+        "0",
+        "Ratio of leading coefficients",
+        "∞",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "Leading terms decide."
+    },
+    {
+      "question": "lim(x→∞) (5x²+1)/(3x²+2) =",
+      "options": [
+        "5/3",
+        "3/5",
+        "1",
+        "0"
+      ],
+      "answer": "A",
+      "explanation": "Leading coefficients."
+    }
+  ]
 }

@@ -313,5 +313,30 @@
       "answer": "B",
       "explanation": "Bragg's law gives interplanar spacing."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define crystal lattice and unit cell.",
+      "steps": [
+        "Lattice — 3D array of points showing the arrangement of particles",
+        "Unit cell — smallest repeating unit generating the lattice",
+        "Parameters: edge lengths a, b, c and angles α, β, γ",
+        "Types: primitive (particles only at corners) and centred"
+      ],
+      "answer": "The unit cell is the lattice's building block, defined by six parameters."
+    }
+  ],
+  "specialNotes": [
+    "Seven crystal systems (cubic, tetragonal, orthorhombic, hexagonal, monoclinic, triclinic, rhombohedral) — name them."
+  ],
+  "numericals": [
+    "Problem: Draw a cubic unit cell and mark the three angles and three edges."
+  ],
+  "confusion": [
+    "❌ Unit cell = crystal. ✅ The unit cell is the smallest REPEATING unit; the crystal is its 3D multiplication."
+  ],
+  "importantTasks": [
+    "Name the seven crystal systems with their axial parameters."
   ]
 }

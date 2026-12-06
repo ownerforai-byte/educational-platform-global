@@ -49,5 +49,119 @@
     "**Temperature vs Heat Distinction:** Temperature is an *intensive* property (average kinetic energy per particle, measured in K). Heat is *extensive* energy transferred due to temperature difference (measured in J). A bathtub of 30°C water has more heat energy than a cup of 80°C water despite lower temperature.",
     "**Absolute Temperature Requirement:** In kinetic theory and gas laws ($PV = nRT$, $\\langle KE \rangle = \frac{3}{2}kT$), temperature must be in Kelvin (absolute scale). The linear relationship $P \\propto T$ and $V \\propto T$ only holds with $T$ in Kelvin, where $T=0$ corresponds to zero kinetic energy.",
     "**Triple Point Defines Kelvin:** Since 2019, the Kelvin is defined by fixing Boltzmann's constant $k = 1.380649 \times 10^{-23}$ J/K exactly. The triple point of water (273.16 K) is a reproducible reference, not the definition."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish heat, thermal energy and temperature.",
+      "steps": [
+        "Thermal energy — total internal kinetic energy of particles",
+        "Temperature — average kinetic energy per particle",
+        "Heat — energy in transit due to temperature difference",
+        "Direction: hot → cold spontaneously"
+      ],
+      "answer": "Temperature measures particle agitation; heat is the transferred energy."
+    },
+    {
+      "id": "2",
+      "question": "State the Zeroth law of thermodynamics and its significance.",
+      "steps": [
+        "If A ~ C and B ~ C, then A ~ B (thermal equilibrium)",
+        "Significance — defines temperature as a measurable property",
+        "Basis of thermometry"
+      ],
+      "answer": "The Zeroth law makes temperature a well-defined, measurable quantity."
+    }
+  ],
+  "examNotes": [
+    "The three-way distinction (heat/thermal energy/temperature) is the standard short question — give all three."
+  ],
+  "mcs": [
+    {
+      "question": "Heat flows spontaneously from:",
+      "options": [
+        "Cold to hot",
+        "Hot to cold",
+        "Both ways equally",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Second-law direction."
+    },
+    {
+      "question": "Temperature measures:",
+      "options": [
+        "Total energy",
+        "Average KE of particles",
+        "Heat content",
+        "Mass"
+      ],
+      "answer": "B",
+      "explanation": "Per-particle agitation."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Heat flows spontaneously from:",
+      "options": [
+        "Cold to hot",
+        "Hot to cold",
+        "Both ways equally",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Second-law direction."
+    },
+    {
+      "question": "Temperature measures:",
+      "options": [
+        "Total energy",
+        "Average KE of particles",
+        "Heat content",
+        "Mass"
+      ],
+      "answer": "B",
+      "explanation": "Per-particle agitation."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: distinctions + Zeroth law."
+  ],
+  "specialNotes": [
+    "Mercury thermometer works because thermal equilibrium transfers the body's temperature to the bulb — link Zeroth law to thermometry."
+  ],
+  "importantNotes": [
+    "Heat = energy in transit; temperature = average KE.",
+    "Zeroth law underpins temperature measurement."
+  ],
+  "numericals": [
+    "Conceptual: two bodies at 50 °C and 30 °C touch — state the direction of heat flow and the final equilibrium condition."
+  ],
+  "importantTasks": [
+    "Explain one thermometer using the Zeroth law in five sentences."
+  ],
+  "formulas": [
+    "Heat: Q = mcΔθ — 0.5 kg water raised 20 K takes Q = 0.5 × 4200 × 20 = 42,000 J; the specific heat does the unit work.",
+    "Temperature conversions: K = °C + 273.15; °F = (9/5)°C + 32 — 37 °C body = 310.15 K = 98.6 °F."
+  ],
+  "keyPoints": [
+    "Heat flows from hot to cold; temperature measures the tendency to flow — direction comes from temperature, quantity from heat.",
+    "Thermal equilibrium is the no-net-flow condition: equal temperatures, zero heat transfer."
+  ],
+  "importantConcepts": [
+    "The zeroth law makes thermometers possible: if A is in equilibrium with C and B with C, A and B are in equilibrium — C (the thermometer) certifies the match. Example: the thermometer reads 37 °C for your body AND for the calibration bath — the law behind every reading.",
+    "Specific heat as thermal inertia: water's 4200 J/kg·K dwarfs iron's 450 — the same heat raises water's temperature nine times less. Example: coastal climates stay mild because water's huge c buffers the day-night swing."
+  ],
+  "examples": [
+    "Example: mixing 0.2 kg water at 80 °C with 0.3 kg at 20 °C: equilibrium θ = (0.2×80 + 0.3×20)/0.5 = 44 °C — the calorimetry balance in one line.",
+    "Example: a 2 kg iron pan (c = 450) absorbs the same heat as 0.21 kg of water — why the handle heats faster than the contents."
+  ],
+  "examShortTricks": [
+    "For mixing problems, write heat lost = heat gained with the SAME Δθ sign convention — one equation, one unknown.",
+    "Quote units with every heat answer: Q in joules, c in J/kg·K — unit slips are half the lost marks."
+  ],
+  "importantStatements": [
+    "Heat is energy transferred due to temperature difference; temperature measures the degree of hotness.",
+    "Two bodies in thermal equilibrium have the same temperature, by the zeroth law of thermodynamics."
   ]
 }

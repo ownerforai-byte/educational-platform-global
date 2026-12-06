@@ -153,5 +153,35 @@
   ],
   "importantTasks": [
     "Derive I = neAv_d and compute one drift velocity."
+  ],
+  "formulas": [
+    "Application formula for Electric Current and Drift Velocity",
+    "Derivation result for Electric Current and Drift Velocity",
+    "V = IR: 12 V across 4 Ω drives 3 A — the circuit-level law the drift picture underpins.",
+    "P = IV = I²R = V²/R: a 3 A current through 4 Ω dissipates 36 W — pick the form matching what the circuit holds constant.",
+    "Terminal voltage: V_term = E − Ir — a 12 V battery with r = 0.5 Ω delivering 3 A reads 10.5 V; the 'lost volts' heat the battery's innards."
+  ],
+  "importantConcepts": [
+    "Current is charge flow rate I = Q/t; drift velocity v_d = I/(neA) — tiny (~mm/s) because carrier density n is huge (~10²⁹ m⁻³ in copper).",
+    "The electric field travels at near light speed, not the electrons — lights respond instantly despite slow drift."
+  ],
+  "examples": [
+    "Practical demonstration of Electric Current and Drift Velocity concepts",
+    "Diagram-based question on Electric Current and Drift Velocity",
+    "Application in daily life involving Electric Current and Drift Velocity",
+    "Worked: identify given → pick sub-concept → apply standard form → check units / edges."
+  ],
+  "universalFacts": [
+    "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
+    "Understanding electric current and drift velocity builds the foundation for more advanced topics in mathematics.",
+    "Real-world applications of electric current and drift velocity span engineering, physics, economics, and computer science.",
+    "Ohm's law: V = IR; R = ρL/A (resistivity ρ depends on material).",
+    "Series: R = ΣR; same I, voltages add. Parallel: 1/R = Σ1/R; same V, currents add.",
+    "Power P = VI = I²R = V²/R; internal resistance makes terminal V = E − Ir."
+  ],
+  "importantStatements": [
+    "Electric current is the rate at which charge passes a point. One ampere is one coulomb per second. In a metal the moving charges are electrons, but the conventional current is drawn in the direction positive charge would move.",
+    "Free electrons move fast in random directions. An electric field adds a small average velocity along the wire, the drift velocity. The random speed is kilometres per second. The drift speed is often a fraction of a millimetre per second.",
+    "If n electrons per unit volume, each of charge e, drift at v_d through area A, the current is I = n e A v_d. A larger density, a wider wire or a faster drift means a larger current."
   ]
 }

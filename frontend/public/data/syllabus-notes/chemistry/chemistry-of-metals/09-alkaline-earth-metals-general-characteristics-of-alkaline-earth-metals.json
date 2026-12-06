@@ -20,7 +20,11 @@
     "**NEB-style (2m): Arrange the sulphates of Group IIA in order of solubility and explain the trend.** — **MgSO₄ (soluble) > CaSO₄ (sparingly) > SrSO₄ (very sparingly) > BaSO₄ (practically insoluble).** Down the group the sulphate lattice energy decreases only slightly (the large SO₄²⁻ dominates), while the hydration energy of the shrinking… rather, growing M²⁺ ion decreases rapidly; the free-energy balance shifts against dissolution, so solubility falls. The near-insolubility of BaSO₄ makes BaCl₂ the test reagent for sulphate ions and BaSO₄ safe as the X-ray \"barium meal\".",
     "```svg Group 2 sulphate solubility trend — BeSO4 to BaSO4\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g stroke=\"#9ca3af\" stroke-width=\"1.5\"><line x1=\"70\" y1=\"190\" x2=\"600\" y2=\"190\"/><line x1=\"70\" y1=\"190\" x2=\"70\" y2=\"50\"/></g><g fill=\"#1d4ed8\"><rect x=\"110\" y=\"70\" width=\"60\" height=\"120\"/><rect x=\"230\" y=\"130\" width=\"60\" height=\"60\"/><rect x=\"350\" y=\"155\" width=\"60\" height=\"35\"/><rect x=\"470\" y=\"175\" width=\"60\" height=\"15\"/></g><g font-size=\"12\" fill=\"#6b7280\" text-anchor=\"middle\"><text x=\"140\" y=\"215\">BeSO&#8324;</text><text x=\"260\" y=\"215\">MgSO&#8324;</text><text x=\"380\" y=\"215\">CaSO&#8324;</text><text x=\"500\" y=\"215\">BaSO&#8324;</text></g><text x=\"320\" y=\"60\" text-anchor=\"middle\" fill=\"#374151\">sulphate solubility decreases down Group 2</text><text x=\"320\" y=\"90\" text-anchor=\"middle\" fill=\"#1d4ed8\">BeSO&#8324; soluble &#183; BaSO&#8324; insoluble (X-ray contrast agent)</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Alkaline earth metals are as reactive as alkali metals. ✅ The +2 ion needs two electrons removed (higher IE); they react more slowly — Mg needs hot water, Be almost none.",
+    "❌ Group 2 carbonates dissolve in water like group 1. ✅ They are nearly insoluble; solubility actually rises slightly down the group but stays low.",
+    "❌ Be behaves like a typical alkaline earth metal. ✅ Be is the anomaly — small, high charge density, amphoteric oxide, covalent compounds (diagonal with Al)."
+  ],
   "bounds": [],
   "practice": [
     "Compare the reactions of Be, Mg, Ca and Ba with cold water and steam, with equations.",
@@ -123,5 +127,60 @@
   ],
   "formulas": [
     "- M + 2H₂O → M(OH)₂ + H₂↑ (Ca, Sr, Ba)\n- Mg + H₂O(steam) → MgO + H₂\n- 3M + N₂ → M₃N₂\n- M + H₂ → MH₂ (CaH₂ = hydrolith)\n- IE₁: Be 899, Mg 738, Ca 590, Sr 550, Ba 503 kJ/mol\n- Ba²⁺ + SO₄²⁻ → BaSO₄↓ (white)"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Why are alkaline earth metals less reactive than alkali metals?",
+      "steps": [
+        "Higher ionization energies (two electrons to remove)",
+        "Smaller atomic radii in the same period",
+        "More metallic lattice energy"
+      ],
+      "answer": "Removal of two electrons costs more energy, so Group 2 metals react less violently."
+    },
+    {
+      "id": "2",
+      "question": "Explain the solubility trends of Group 2 hydroxides and sulphates.",
+      "steps": [
+        "Hydroxides: solubility increases down the group",
+        "Sulphates: solubility decreases down the group",
+        "Lattice vs hydration energy balance"
+      ],
+      "answer": "Opposite trends follow from hydration energy falling faster than lattice energy for OH⁻ but not for SO₄²⁻."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The most soluble Group 2 sulphate is:",
+      "options": [
+        "MgSO₄",
+        "CaSO₄",
+        "SrSO₄",
+        "BaSO₄"
+      ],
+      "answer": "A",
+      "explanation": "Solubility falls down the group."
+    },
+    {
+      "question": "Which metal burns with a brick-red flame?",
+      "options": [
+        "Be",
+        "Mg",
+        "Ca",
+        "Ba"
+      ],
+      "answer": "C",
+      "explanation": "Calcium's flame colour."
+    }
+  ],
+  "specialNotes": [
+    "BaSO₄'s insolubility is why it is safe as a barium meal in X-ray imaging."
+  ],
+  "importantTasks": [
+    "Draw the solubility-trend arrows for hydroxides, carbonates and sulphates in one table."
+  ],
+  "numericals": [
+    "Problem: Arrange BeCO₃, MgCO₃, CaCO₃, BaCO₃ by increasing thermal stability and justify."
   ]
 }

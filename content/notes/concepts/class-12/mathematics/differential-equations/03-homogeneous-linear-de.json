@@ -199,5 +199,9 @@
     "Homogeneous DE: dy/dx = F(y/x) → substitute y = vx → dy/dx = v + x(dv/dx) → separable in v and x",
     "Linear first-order: dy/dx + Py = Q → integrating factor IF = e^(∫P dx) → solution: y·IF = ∫Q·IF dx + C",
     "Check linearity: y and dy/dx appear to power 1 and are not inside other functions"
+  ],
+  "keyPoints": [
+    "Homogeneous means dy/dx depends only on the ratio y/x: the substitution y = vx converts it to a separable equation in v and x.",
+    "Remember the product rule in the substitution: dy/dx = v + x·dv/dx — forgetting the x·dv/dx term is the standard error."
   ]
 }

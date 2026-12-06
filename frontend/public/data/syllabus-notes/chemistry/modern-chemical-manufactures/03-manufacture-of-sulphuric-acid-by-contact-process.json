@@ -17,7 +17,11 @@
     "## 6. Common Confusions\n\n**\"SO3 is dissolved in water to make acid\":** the textbook shorthand — in the plant it is absorbed in acid to oleum, then diluted. **\"Higher pressure always helps\":** it helps the equilibrium but the 99% conversion already achieved makes it a wasted expense.",
     "```svg Contact process — oleum absorption avoids the acid-mist problem\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><rect x=\"50\" y=\"95\" width=\"120\" height=\"65\" rx=\"10\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"110\" y=\"122\" text-anchor=\"middle\" fill=\"#a16207\">S burner</text><text x=\"110\" y=\"142\" text-anchor=\"middle\" fill=\"#374151\">SO&#8322;</text><rect x=\"240\" y=\"95\" width=\"140\" height=\"65\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"310\" y=\"122\" text-anchor=\"middle\" fill=\"#991b1b\">V&#8322;O&#8325; converter</text><text x=\"310\" y=\"142\" text-anchor=\"middle\" fill=\"#374151\">450&#176;C, SO&#8323;</text><rect x=\"450\" y=\"95\" width=\"140\" height=\"65\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"520\" y=\"122\" text-anchor=\"middle\" fill=\"#1d4ed8\">98% H&#8322;SO&#8324;</text><text x=\"520\" y=\"142\" text-anchor=\"middle\" fill=\"#374151\">oleum out</text><path d=\"M175 127 L 235 127\" stroke=\"#374151\" stroke-width=\"2.5\"/><path d=\"M385 127 L 445 127\" stroke=\"#374151\" stroke-width=\"2.5\"/><path d=\"M520 165 L 520 215 L 380 215 L 380 250\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"450\" y=\"240\" text-anchor=\"middle\" fill=\"#1d4ed8\">dilute &#8594; H&#8322;SO&#8324;</text><text x=\"230\" y=\"250\" text-anchor=\"middle\" fill=\"#991b1b\" font-size=\"12\">water absorber &#8594; acid mist (bad)</text><text x=\"320\" y=\"285\" text-anchor=\"middle\" fill=\"#6b7280\">double absorption &#8594; &gt;99.5% conversion</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ SO₃ is dissolved directly in water to make H₂SO₄. ✅ Direct absorption gives acid mist; SO₃ is absorbed in 98% H₂SO₄ to form oleum (H₂S₂O₇), then diluted.",
+    "❌ V₂O₅ raises the yield of SO₃. ✅ Like all catalysts it only speeds equilibrium; the yield is set by T, P and the 2:1 mole contraction.",
+    "❌ The process runs at atmospheric pressure for best yield. ✅ Higher pressure favours SO₃ (fewer moles), but 1–2 atm suffices because conversion is already ~97% at optimum temperature."
+  ],
   "bounds": [],
   "practice": [
     "Describe the Contact process with a flow sheet and conditions.",
@@ -119,5 +123,51 @@
   ],
   "formulas": [
     "- S + O₂ → SO₂; 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450 °C, ΔH = −196 kJ/mol)\n- H₂SO₄ + SO₃ → H₂S₂O₇ (oleum); H₂S₂O₇ + H₂O → 2H₂SO₄"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the contact process for sulphuric acid.",
+      "steps": [
+        "SO₂ + O₂ ⇌ 2SO₃ (V₂O₅ catalyst, 450 °C, 1–2 atm)",
+        "SO₃ absorbed in conc. H₂SO₄ → oleum (H₂S₂O₇)",
+        "Oleum diluted → H₂SO₄",
+        "Direct water absorption avoided (acid fog)"
+      ],
+      "answer": "SO₂ oxidised over V₂O₅, absorbed as oleum, then diluted to H₂SO₄."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The catalyst in the contact process is:",
+      "options": [
+        "Fe",
+        "V₂O₅",
+        "Pt only",
+        "Ni"
+      ],
+      "answer": "B",
+      "explanation": "Vanadium pentoxide."
+    },
+    {
+      "question": "SO₃ is absorbed in ___ not water.",
+      "options": [
+        "Conc. H₂SO₄",
+        "Dilute H₂SO₄",
+        "NaOH",
+        "HCl"
+      ],
+      "answer": "A",
+      "explanation": "Avoids acid mist."
+    }
+  ],
+  "specialNotes": [
+    "Excess air and moderate pressure (1–2 atm) — justify both by Le Chatelier and cost."
+  ],
+  "importantTasks": [
+    "Draw the flow-sheet of the contact process with four labelled stages."
+  ],
+  "numericals": [
+    "Problem: Explain why the converter operates at 450 °C rather than lower despite the exothermic equilibrium."
   ]
 }

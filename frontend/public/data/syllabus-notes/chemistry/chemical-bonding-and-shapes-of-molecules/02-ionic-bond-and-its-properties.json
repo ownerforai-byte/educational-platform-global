@@ -49,7 +49,9 @@
     "Ionic bond = electrostatic attraction between ions formed by electron transfer (metal low IE + non-metal high EA + high lattice energy). Properties: hard brittle crystals, high mp/bp, conduct only when molten/aqueous, soluble in polar solvents, fast ionic reactions. Fajan's rules: covalent character ↑ with small cation, large anion, high charges, 18-e⁻ cation — LiCl more covalent than NaCl."
   ],
   "summary": "When a low-ionisation-energy metal meets a high-electron-affinity non-metal, electrons transfer completely: Na gives its 3s electron to Cl, and the Na⁺/Cl⁻ pair assembles into a **three-dimensional lattice** whose electrostatic attraction is the ionic bond. That geometry explains everything: hardness yet brittleness (layer slip brings like charges together), high melting points (NaCl 801 °C, MgO 2852 °C — charge and size set the lattice energy), conduction only when molten or dissolved (mobile ions needed), and solubility in polar solvents (ion–dipole prize ions out). Fajan's rules then admit reality: small, highly charged cations distort anion clouds — **LiCl is measurably more covalent than NaCl** (smaller Li⁺, organic-solvent solubility). No bond is perfectly ionic; the ionic–covalent contrast is a continuum, and the exam's favourite probes are the NEB 2024 pair — the distinction table and Fajan's LiCl comparison.",
-  "specialNotes": [],
+  "specialNotes": [
+    "Lattice energy ∝ (q₁q₂)/r — bigger charges, smaller ions → stronger lattice."
+  ],
   "importantStatements": [
     "\"An ionic bond is the electrostatic force of attraction between oppositely charged ions produced by the complete transfer of one or more electrons.\""
   ],
@@ -64,14 +66,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 02 ionic bond and its properties?",
+      "question": "Ionic bonds form between:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Two nonmetals",
+        "Metals and nonmetals",
+        "Two metals",
+        "Noble gases"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Low IE + high EA."
+    },
+    {
+      "question": "Ionic compounds conduct electricity when:",
+      "options": [
+        "Solid",
+        "Molten or dissolved",
+        "Never",
+        "Frozen"
+      ],
+      "answer": "B",
+      "explanation": "Mobile ions needed."
     }
   ],
   "importantConcepts": [
@@ -172,7 +186,48 @@
       "explanation": "76 pm vs 102 pm - higher charge density."
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Show the formation of MgO by electron transfer.",
+      "steps": [
+        "Mg (2,8,2) → Mg²⁺ + 2e⁻",
+        "O (2,6) + 2e⁻ → O²⁻",
+        "Electrostatic attraction Mg²⁺ O²⁻"
+      ],
+      "answer": "Mg²⁺O²⁻ — an ionic (electrovalent) lattice."
+    },
+    {
+      "id": "2",
+      "question": "Give three properties of ionic compounds with reasons.",
+      "steps": [
+        "High m.p./b.p. — strong electrostatic lattice forces",
+        "Conduct in melt/solution — free mobile ions",
+        "Soluble in polar solvents — ion–dipole hydration"
+      ],
+      "answer": "High melting point; conducting when molten/dissolved; soluble in water."
+    },
+    {
+      "id": "3",
+      "question": "Why are ionic compounds brittle?",
+      "steps": [
+        "Displacement of one layer along the lattice",
+        "Like charges face each other",
+        "Repulsion splits the crystal"
+      ],
+      "answer": "Layer shift brings like charges together and the crystal shatters."
+    },
+    {
+      "id": "4",
+      "question": "Why does NaCl not conduct electricity as a solid?",
+      "steps": [
+        "Ions are fixed in the lattice",
+        "No free charge carriers can move",
+        "Only melting or dissolving frees them"
+      ],
+      "answer": "Ions are locked in place — conduction needs mobile ions."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "VSEPRModeler",
@@ -306,5 +361,8 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Write the electron-transfer steps for MgO formation."
+  ]
 }

@@ -175,5 +175,15 @@
   "importantNotes": [
     "Addition: component-wise; subtraction: q − p gives the vector from p to q.",
     "|a+b|² = |a|² + |b|² + 2a·b — the cosine rule."
+  ],
+  "importantConcepts": [
+    "Triangle law: place a's tail at b's head; the sum runs from the first tail to the last head. Example: 3 km east + 4 km north = 5 km at 53° — the resultant's magnitude by Pythagoras.",
+    "Parallelogram law: from a common tail, the diagonal of the parallelogram formed by a and b is a + b — same result, different construction. Example: forces 3 N and 4 N at 90° give 5 N along the diagonal.",
+    "Subtraction as addition of the negative: a − b = a + (−b) — the vector from b's head to a's head when drawn tail-to-tail. Example: displacement minus wind drift gives ground track.",
+    "Scalar multiplication: ka scales the magnitude and keeps or reverses direction (k < 0) — collinearity's algebraic test. Example: 2(i + j) doubles the vector; −½(i + j) halves and reverses it, all three collinear."
+  ],
+  "importantStatements": [
+    "Vector addition obeys the triangle and parallelogram laws and is commutative and associative.",
+    "Multiplying a vector by a negative scalar reverses its direction while scaling its magnitude."
   ]
 }

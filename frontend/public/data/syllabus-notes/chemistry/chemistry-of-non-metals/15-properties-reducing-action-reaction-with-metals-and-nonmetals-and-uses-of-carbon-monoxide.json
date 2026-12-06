@@ -16,7 +16,11 @@
     "## 7. Exam Application\n\n- Blast-furnace reduction equation + carboxyhaemoglobin affinity = the standard 2+2 marks.\n- Mond process: formation at 50 °C, decomposition at 230 °C — temperatures are the marks.\n- Phosgene formation conditions (light/charcoal) and its WWI notoriety.",
     "```svg CO in the blast furnace — reducing Fe2O3 to iron stepwise\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><polygon points=\"250,40 420,40 460,240 210,240\" fill=\"#f3f4f6\" stroke=\"#6b7280\"/><text x=\"335\" y=\"65\" text-anchor=\"middle\" fill=\"#374151\">blast furnace</text><text x=\"335\" y=\"90\" text-anchor=\"middle\" fill=\"#111827\">Fe&#8322;O&#8323; + 3CO &#8594; 2Fe + 3CO&#8322;</text><text x=\"335\" y=\"115\" text-anchor=\"middle\" fill=\"#374151\">Fe&#8323;O&#8324; + CO &#8594; 3FeO + CO&#8322;</text><text x=\"335\" y=\"140\" text-anchor=\"middle\" fill=\"#374151\">FeO + CO &#8594; Fe + CO&#8322;</text><path d=\"M120 150 L 205 150\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><path d=\"M205 150 L 190 138 L 190 162 Z\" fill=\"#991b1b\"/><text x=\"120\" y=\"130\" text-anchor=\"middle\" fill=\"#991b1b\">CO in</text><path d=\"M460 150 L 545 150\" stroke=\"#6b7280\" stroke-width=\"2.5\"/><path d=\"M545 150 L 530 138 L 530 162 Z\" fill=\"#6b7280\"/><text x=\"560\" y=\"130\" text-anchor=\"middle\" fill=\"#6b7280\">CO&#8322; out</text><text x=\"335\" y=\"270\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">CO is the reducing agent; Fe&#8322;O&#8323; &#8594; Fe&#8323;O&#8324; &#8594; FeO &#8594; Fe down the stack</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ CO₂ and CO are equally toxic. ✅ CO₂ is a simple asphyxiant; CO is a chemical poison that locks O₂ off haemoglobin.",
+    "❌ CO is an acidic oxide like CO₂. ✅ CO is a neutral oxide — it does not react with water, acids or bases to form salts.",
+    "❌ CO cannot be a reducing agent because carbon is not in a high state. ✅ CO's reducing power comes from rising to the stable +4 state (CO₂) — the basis of blast-furnace chemistry."
+  ],
   "bounds": [],
   "practice": [
     "Describe the laboratory preparation of CO from formic acid.",
@@ -284,5 +288,27 @@
       "answer": "B",
       "explanation": "The liberated iodine signals CO."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the preparation and reducing action of CO.",
+      "steps": [
+        "Lab: HCOOH + conc. H₂SO₄ → CO + H₂O",
+        "Industrial: CO₂ + C → 2CO",
+        "Reducing: Fe₂O₃ + 3CO → 2Fe + 3CO₂",
+        "Toxic: binds haemoglobin stronger than O₂"
+      ],
+      "answer": "CO is prepared by dehydration of formic acid and acts as a key metallurgical reductant."
+    }
+  ],
+  "specialNotes": [
+    "CO toxicity mechanism (carboxyhaemoglobin) is the standard extra mark."
+  ],
+  "importantTasks": [
+    "Write three equations showing CO's reducing nature."
+  ],
+  "numericals": [
+    "Problem: Why does CO form a stable complex with haemoglobin? Give the affinity comparison."
   ]
 }

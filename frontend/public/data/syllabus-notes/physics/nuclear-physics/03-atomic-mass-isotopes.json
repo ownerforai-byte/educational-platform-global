@@ -39,5 +39,94 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "confusion": [
+    "❌ Isotopes have different chemical properties. ✅ Chemistry depends on electrons (Z); isotopes differ only in nuclear mass/stability."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the nucleus, nuclear density and isotopes.",
+      "steps": [
+        "Rutherford's scattering → tiny dense nucleus; R = R₀A^(1/3)",
+        "Nuclear density ≈ 2.3×10¹⁷ kg/m³ — same for all nuclei",
+        "Isotopes — same Z, different A; isobars — same A",
+        "Mass number and atomic number notation"
+      ],
+      "answer": "The nucleus packs nearly all mass into a tiny radius; isotopes share chemistry but differ in nuclear properties."
+    },
+    {
+      "id": "2",
+      "question": "Explain Einstein's mass–energy relation, mass defect and binding energy.",
+      "steps": [
+        "E = mc² — mass-energy equivalence",
+        "Mass defect Δm = Zm_p + Nm_n − M_nucleus",
+        "BE = Δm·c²; BE/nucleon — stability curve peaks near Fe-56",
+        "Creation/annihilation — pair production and gamma annihilation"
+      ],
+      "answer": "Missing mass appears as binding energy; binding energy per nucleon measures nuclear stability."
+    }
+  ],
+  "examNotes": [
+    "The BE/nucleon curve explains fission (heavy → mid) and fusion (light → mid) — draw it."
+  ],
+  "mcs": [
+    {
+      "question": "Nuclear radius scales as:",
+      "options": [
+        "A",
+        "A^(1/3)",
+        "A²",
+        "A^(1/2)"
+      ],
+      "answer": "B",
+      "explanation": "Constant density."
+    },
+    {
+      "question": "1 u of mass equals about:",
+      "options": [
+        "931.5 MeV",
+        "1.6×10⁻¹⁹ J",
+        "9×10⁹ J",
+        "3×10⁸ J"
+      ],
+      "answer": "A",
+      "explanation": "Mass-energy conversion."
+    }
+  ],
+  "specialNotes": [
+    "Nuclear density being constant explains R ∝ A^(1/3) — connect the two facts."
+  ],
+  "importantNotes": [
+    "R = R₀A^(1/3); constant nuclear density.",
+    "BE = Δmc²; stability curve peak at Fe."
+  ],
+  "numericals": [
+    "Problem: Find the radius of an A = 125 nucleus (R₀ = 1.2 fm).",
+    "Problem: A mass defect of 0.2 u — find the binding energy in MeV (1 u = 931.5 MeV)."
+  ],
+  "importantTasks": [
+    "Compute one nuclear radius and one binding energy."
+  ],
+  "formulas": [
+    "- N = N₀e^(−λt)\n- T₁/₂ = 0.693/λ; τ = 1/λ\n- Fraction after n half-lives: (1/2)ⁿ\n- 1 u = 1.66×10⁻²⁷ kg"
+  ],
+  "keyPoints": [
+    "1 u = 1.66×10⁻²⁷ kg; T₁/₂ = 0.693/λ; fraction left after n half-lives = (1/2)ⁿ."
+  ],
+  "importantConcepts": [
+    "**Activity decays by the same factor as the atom count** — both ∝ N."
+  ],
+  "examples": [
+    "***NEB 2023*** — 8-day half-life: after 24 days, 1/8 remains; 800 Bq → 100 Bq."
+  ],
+  "examShortTricks": [
+    "\"n = t/T₁/₂; fraction = (1/2)ⁿ; multiply the initial activity by the same fraction.\""
+  ],
+  "universalFacts": [
+    "Carbon-14's half-life of 5730 years dates organic remains up to ~50,000 years old."
+  ],
+  "importantStatements": [
+    "\"The decay constant is the probability per unit time that a nucleus will decay.\""
   ]
 }

@@ -160,5 +160,72 @@
       "**NEB-style (6m): Evaluate lim_{x→∞} (ln(2x + 1))/(e^{3x} − 1)... interpreted as lim_{x→∞} ln(2x+1)/(e^{3x} − 1).** — **Identify the race:** log (bottom rung) vs exponential (top rung) — the ladder says the exponential dominates overwhelmingly. **Formalise:** both → ∞ ⟹ ∞/∞; the ladder predicts **0**. **Verification by rates:** ln(2x+1) ~ ln x grows by diminishing increments; e^{3x} − 1 multiplies by e³ per unit step — the ratio of a logarithmic creep to an exponential explosion → **0**. **Deep point:** mixed-family limits at infinity are decided by rung, not by coefficients — no amount of polynomial detail in the log's argument rescues it against an exponential; this is the ladder's starkest verdict.",
       "**NEB-style (6m): Evaluate lim_{x→0} (2^x − 1)/(√(1 + x) − 1).** — **Form:** (1 − 1)/(1 − 1) = **0/0** ✓. **Numerator (general-base star):** 2ˣ − 1 ~ x·ln 2 ⟹ (2ˣ − 1)/x → **ln 2**. **Denominator (radical star):** √(1+x) − 1 ~ x/2 ⟹ (√(1+x) − 1)/x → **1/2** (conjugate: (√(1+x) − 1)(√(1+x) + 1) = x). **Ratio:** [x ln 2]/[x/2] = **2 ln 2 = ln 4**. **Deep point:** each family contributes its own linearisation — 2ˣ has slope ln 2 at 0, √(1+x) has slope 1/2 at 0 — and the limit is the ratio of slopes; the general-base tax ln a is the exponential family's signature."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→2) (x² − 4)/(x − 2).",
+      "steps": [
+        "0/0 form — factor the numerator",
+        "(x−2)(x+2)/(x−2) → x+2",
+        "Substitute x = 2"
+      ],
+      "answer": "4."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) (sin 3x)/x.",
+      "steps": [
+        "Standard limit (sin u)/u → 1",
+        "Write as 3·(sin 3x)/(3x)",
+        "u = 3x → 0"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→∞) (3x² + 2x)/(5x² − 1).",
+      "steps": [
+        "Divide by x² (highest power)",
+        "(3 + 2/x)/(5 − 1/x²)",
+        "x → ∞ kills the 1/x terms"
+      ],
+      "answer": "3/5."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "$\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}$ (radians) is:",
+      "options": [
+        "$0$",
+        "$\\frac12$",
+        "$1$",
+        "$2$"
+      ],
+      "answer": "B",
+      "explanation": "Using $1-\\cos^2x=\\sin^2x$ and $\\lim\\frac{\\sin x}{x}=1$ with $\\cos0=1$ gives $\\frac12$."
+    },
+    {
+      "question": "The standard limit $\\lim_{x\\to0}\\frac{\\sin x}{x}=1$ holds when $x$ is measured in:",
+      "options": [
+        "degrees",
+        "radians",
+        "gradians",
+        "any unit"
+      ],
+      "answer": "B",
+      "explanation": "In degrees the value is $\\frac{\\pi}{180}$, because the radian is defined by this very limit."
+    },
+    {
+      "question": "$\\lim_{x\\to2}\\frac{3x^2+1}{x-2}$ is:",
+      "options": [
+        "$\\frac{13}{0}$",
+        "does not exist as a finite limit",
+        "$0$",
+        "$6.5$"
+      ],
+      "answer": "B",
+      "explanation": "The denominator vanishes at 2 while the numerator does not, giving a vertical asymptote rather than a finite limit."
+    }
+  ]
 }

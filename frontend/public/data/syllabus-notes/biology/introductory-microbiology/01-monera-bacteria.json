@@ -439,7 +439,7 @@
   "formulas": [
     "Binary fission: 1 cell → 2 identical daughter cells (asexual)",
     "Growth curve: N(t) = N₀ × 2ⁿ (n = number of generations in log phase)",
-    "Lag → Log → Stationary → Death",
+    "Bacterial growth phases: Lag (adaptation, no division) → Log (exponential, ~20-minute doubling in E. coli) → Stationary (nutrients exhausted, waste accumulated) → Death (viable count falls) — label all four on the curve.",
     "Gram +ve: thick peptidoglycan → retains crystal violet (purple); Gram -ve: thin + LPS → pink (safranin)"
   ],
   "keyPoints": [
@@ -528,21 +528,21 @@
     }
   ],
   "importantConcepts": [
-    "Prokaryotic cell structure",
-    "Bacterial shapes",
-    "Nutrition modes",
-    "Growth curve",
-    "Binary fission",
-    "Genetic exchange",
-    "Cyanobacteria",
-    "Gram staining"
+    "Prokaryotic cell structure — no nuclear envelope, circular naked DNA in a nucleoid, 70S ribosomes, plasma membrane with mesosomes, peptidoglycan wall, capsule, pili and flagella (rotor-like, 40,000 rpm); everything in ~2 μm. Example: the bacterial flagellum is a true rotary motor driven by proton flow — the only known wheel in biology.",
+    "Bacterial shapes — cocci (spherical: single, diplo-, strepto-, staphylo- arrangements), bacilli (rods), spirilla (spiral), vibrio (comma); arrangement prefixes multiply the shapes into a naming system. Example: Streptococcus = chain of spheres, Staphylococcus = cluster of spheres — same shape, different arrangement, different genus.",
+    "Nutrition modes — autotrophic (photoautotrophs: cyanobacteria; chemoautotrophs: nitrifying bacteria oxidising NH₃/NO₂⁻ for energy) and heterotrophic (saprophytic decomposers, parasitic pathogens, symbiotic Rhizobium). Example: Nitrosomonas builds its body from CO₂ and its energy from ammonia oxidation — a chemolithotroph feeding the nitrogen cycle.",
+    "Growth curve — four phases in batch culture: lag (adaptation, no division), log/exponential (doubling every ~20 min for E. coli), stationary (nutrients exhausted, waste accumulated), decline/death. Example: E. coli can theoretically become the mass of Earth in 2 days at log-phase rate — the stationary phase is what saves the planet.",
+    "Binary fission — asexual reproduction: chromosome replication → septum formation → two identical cells in ~20 minutes; no mitosis, no spindle — the nucleoid simply segregates. Example: one E. coli becomes 1 billion overnight in a flask — exponential fission is why infections escalate so fast.",
+    "Genetic exchange — three mechanisms without reproduction: transformation (uptake of naked DNA), conjugation (F-plasmid bridge transferring DNA), transduction (bacteriophage carrying bacterial genes). Example: antibiotic-resistance genes spread between species by conjugation on R-plasmids — resistance travels without breeding.",
+    "Cyanobacteria — oxygenic photosynthesisers with chlorophyll a and phycobilins; Nostoc and Anabaena fix nitrogen in heterocysts (thick-walled, O₂-excluding cells); they oxygenated the early Earth. Example: rice paddies grow Azolla with Anabaena in its cavities — a living nitrogen fertiliser symbiosis.",
+    "Gram staining — crystal violet → iodine → alcohol decolourisation → safranin: Gram-positive (thick peptidoglycan) stays purple, Gram-negative (thin wall + outer membrane) turns pink; the stain predicts antibiotic response. Example: penicillin works better on Gram-positive walls it can reach; Gram-negatives hide behind their outer membrane — stain colour is clinical information."
   ],
   "importantTasks": [
-    "Label a bacterium",
-    "Draw the growth curve",
-    "Explain Gram staining",
-    "Tabulate shapes and arrangements",
-    "List ecological importance"
+    "Label a bacterium — nucleoid, ribosomes, plasma membrane, wall, capsule, pili, flagellum, mesosome; annotate what is ABSENT (nucleus, ER, mitochondria) to make the prokaryote point.",
+    "Draw the growth curve — four labelled phases with the log phase annotated as exponential (20-min doubling) and the stationary phase explained by nutrient exhaustion.",
+    "Explain Gram staining — the four reagent steps, the wall-thickness mechanism behind purple vs pink, and one clinical consequence of the colour.",
+    "Tabulate shapes and arrangements — coccus/bacillus/spirillum/vibrio with strepto-, staphylo-, diplo- arrangements and one named organism per row.",
+    "List ecological importance — decomposers, nitrogen fixation (Rhizobium, cyanobacteria), gut flora vitamin K, antibiotic producers, bioremediation — five roles with one organism each."
   ],
   "exercises": [
     {
@@ -555,5 +555,8 @@
       ],
       "answer": "800 cells"
     }
+  ],
+  "numericals": [
+    "Gram-staining drill: classify ten bacteria as Gram+ or Gram− with wall-type reasons."
   ]
 }

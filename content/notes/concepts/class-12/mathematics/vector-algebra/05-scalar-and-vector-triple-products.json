@@ -163,5 +163,15 @@
   "importantNotes": [
     "[a b c] = determinant; zero ⇔ coplanar; |·| = parallelepiped volume.",
     "Vector triple: a×(b×c) = (a·c)b − (a·b)c — brackets matter."
+  ],
+  "importantConcepts": [
+    "Scalar triple product: [a b c] = a·(b × c) — a scalar equal to the signed volume of the parallelepiped with edges a, b, c. Example: unit orthogonal edges i, j, k give [i j k] = 1, the unit cube's volume.",
+    "Coplanarity test: [a b c] = 0 ⇔ the three vectors lie in one plane — volume zero means flat. Example: (1,0,0), (0,1,0), (2,3,0) all have z = 0, so their triple product is 0 — coplanar.",
+    "Determinant form: [a b c] = the 3×3 determinant of the components — one expansion replaces two products. Example: det[[1,2,3],[0,1,4],[1,0,5]] = 1(5−0) − 2(0−4) + 3(0−1) = 5 + 8 − 3 = 10.",
+    "Vector triple product: a × (b × c) = (a·c)b − (a·b)c — the 'BAC-CAB' rule; note it is NOT associative, so the brackets matter. Example: a × (b × c) ≠ (a × b) × c in general — the two results point in different planes."
+  ],
+  "importantStatements": [
+    "The scalar triple product a·(b × c) gives the volume of the parallelepiped whose coterminous edges are a, b and c, and vanishes exactly when the three vectors are coplanar.",
+    "The vector triple product satisfies a × (b × c) = (a·c)b − (a·b)c and is not associative."
   ]
 }

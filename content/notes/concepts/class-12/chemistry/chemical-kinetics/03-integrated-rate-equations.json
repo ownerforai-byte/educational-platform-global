@@ -214,5 +214,11 @@
     "Zero order: [A] = [A]₀ − kt; t½ = [A]₀/2k (depends on initial concentration)",
     "First-order plot: log[A] vs t is a straight line with slope −k/2.303",
     "75% completion time = 2 × t½; 87.5% = 3 × t½ (successive half-lives)"
+  ],
+  "keyPoints": [
+    "Zero order integrates to [A] = [A]₀ − kt: concentration falls linearly with time, and t½ = [A]₀/2k DEPENDS on starting concentration — the mirror image of first-order behaviour.",
+    "First order integrates to ln[A]₀/[A] = kt (or [A] = [A]₀e^(−kt)): a plot of ln[A] vs t is linear with slope −k — this graph identifies first order in one line.",
+    "Half-life discriminates: zero-order t½ ∝ [A]₀ (each half takes longer than... no — each half is EQUAL in time? No: each successive half takes HALF as long), while first-order t½ is constant — test with data, then commit.",
+    "Pseudo-first order: ester hydrolysis with water in huge excess behaves first-order in ester — the excess reactant's concentration is effectively constant, folding its order into k."
   ]
 }

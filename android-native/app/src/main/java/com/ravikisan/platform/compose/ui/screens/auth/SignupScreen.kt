@@ -2,7 +2,9 @@ package com.ravikisan.platform.compose.ui.screens.auth
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -37,6 +39,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -49,6 +52,9 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.data.auth.GoogleSignInManager
 import com.ravikisan.platform.compose.data.auth.GoogleSignInResult
+import com.ravikisan.platform.compose.ui.components.auth.AuthCard
+import com.ravikisan.platform.compose.ui.components.auth.AuthFeedback
+import com.ravikisan.platform.compose.ui.components.auth.AuthFeedbackTone
 import com.ravikisan.platform.compose.ui.components.auth.GoogleSignInButton
 import com.ravikisan.platform.compose.ui.components.auth.PasswordStrength
 import kotlinx.coroutines.launch
@@ -208,6 +214,7 @@ fun SignupScreen(
         )
         Spacer(Modifier.height(20.dp))
 
+        AuthCard {
         GoogleSignInButton(
             onClick = startGoogleSignIn,
             enabled = !busy,
@@ -215,21 +222,17 @@ fun SignupScreen(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        (googleError ?: if (lastAuthViaGoogle) state.error else null)?.let { err ->
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = err,
-                color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodySmall,
-            )
-        }
+        AuthFeedback(message = googleError ?: if (lastAuthViaGoogle) state.error else null)
 
-        Spacer(Modifier.height(16.dp))
-        HorizontalDivider(
+        Row(
             modifier = Modifier.fillMaxWidth(),
-            color = MaterialTheme.colorScheme.outlineVariant,
-        )
-        Spacer(Modifier.height(16.dp))
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            HorizontalDivider(modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.outlineVariant)
+            Text("or", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            HorizontalDivider(modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.outlineVariant)
+        }
 
         OutlinedTextField(
             value = fullName,
@@ -293,14 +296,8 @@ fun SignupScreen(
         PasswordStrength(password)
         Spacer(Modifier.height(16.dp))
 
-        state.error?.let {
-            Text(it, color = MaterialTheme.colorScheme.error)
-            Spacer(Modifier.height(8.dp))
-        }
-        state.info?.let {
-            Text(it, color = MaterialTheme.colorScheme.primary)
-            Spacer(Modifier.height(8.dp))
-        }
+        AuthFeedback(message = state.error)
+        AuthFeedback(message = state.info, tone = AuthFeedbackTone.SUCCESS)
 
         Button(
             onClick = {
@@ -319,9 +316,9 @@ fun SignupScreen(
                 Text("Create account")
             }
         }
-        Spacer(Modifier.height(8.dp))
         TextButton(onClick = onLogin, modifier = Modifier.fillMaxWidth()) {
             Text("Already have an account? Log in")
+        }
         }
 
         Spacer(Modifier.height(16.dp))

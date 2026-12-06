@@ -65,11 +65,11 @@
     "Carbon forms CO and CO₂. Show that the data obey the law of multiple proportions."
   ],
   "keyPoints": [
-    "• Matter is made of atoms; chemical reactions only rearrange atoms.",
-    "• Atoms of the same element are identical (modified by isotopes); atoms of different elements differ.",
-    "• Atoms combine in fixed simple whole-number ratios — explains multiple proportions.",
-    "• Atoms are neither created nor destroyed in chemical reactions — basis of conservation of mass.",
-    "• Limitations: subatomic particles, isotopes, isobars, nuclear transmutation, mass–energy equivalence."
+    "Dalton's postulates in modern form: elements are made of atoms; atoms of one element are identical in mass; compounds form from atoms in fixed whole-number ratios; atoms are rearranged, never created or destroyed, in reactions.",
+    "Postulate 3 is the law of definite proportions operationalised: water is always H:O = 2:1 by atoms (11.1 % : 88.9 % by mass) from any source — a testable claim Dalton made falsifiable.",
+    "Postulate 4 is the law of conservation of mass: 2 g H₂ + 16 g O₂ → 18 g H₂O, balances close to milligrams — the postulate that still anchors every stoichiometry problem.",
+    "Two postulates died: atoms ARE divisible (electrons, protons, neutrons) and identical atoms are NOT all identical (isotopes, e.g. Cl-35 and Cl-37) — a theory surviving by amendment, which is how science works.",
+    "Dalton's symbols (circles with dots for oxygen, hydrogen) were replaced by Berzelius's letters — a reminder that notation itself evolves when it fails to scale."
   ],
   "summary": "Dalton's atomic theory and its postulates (Stoichiometry, Chemistry, class-11) covers the six postulates of Dalton's atomic theory, the laws of chemical combination they explain (conservation of mass, definite proportions, multiple proportions), successes, and limitations (subatomic particles, isotopes, isobars, nuclear transmutation, mass–energy equivalence). Core idea — matter is atomic and reactions only rearrange atoms — remains valid.",
   "mcqs": [
@@ -96,5 +96,87 @@
       "explanation": "Isotopes such as ³⁵Cl and ³⁷Cl are atoms of the same element with different masses."
     }
   ],
-  "mcs": []
+  "mcs": [
+    {
+      "question": "Dalton's theory could NOT explain:",
+      "options": [
+        "Law of multiple proportions",
+        "Law of conservation of mass",
+        "Why atoms combine at all (bonding)",
+        "Fixed composition of compounds"
+      ],
+      "answer": "C",
+      "explanation": "Bonding and atomic structure came later; Dalton treated atoms as solid indivisible spheres."
+    },
+    {
+      "question": "Which postulate of Dalton was later modified?",
+      "options": [
+        "Atoms of the same element are identical in all respects",
+        "Elements contain atoms",
+        "Compounds form from whole-number combinations",
+        "Atoms are indivisible"
+      ],
+      "answer": "A",
+      "explanation": "Isotopes of the same element differ in mass."
+    },
+    {
+      "question": "Dalton's law of multiple proportions is explained by:",
+      "options": [
+        "Isotopy",
+        "Whole-number atom ratios in different compounds of the same elements",
+        "Electron sharing",
+        "Radioactivity"
+      ],
+      "answer": "B",
+      "explanation": "CO and CO₂ combine C with O in ratio 2 : 1 — whole numbers."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Dalton's atomic theory and its postulates.",
+      "steps": [
+        "Matter consists of indivisible atoms",
+        "Atoms of an element are identical in mass and properties",
+        "Compounds form by fixed simple ratios",
+        "Atoms rearrange (not created/destroyed) in reactions"
+      ],
+      "answer": "Five classic postulates, later refined by subatomic discoveries."
+    },
+    {
+      "id": "2",
+      "question": "Which postulates failed after discovery of subatomic particles?",
+      "steps": [
+        "Indivisibility — electrons, protons, neutrons found",
+        "Identical atoms — isotopes differ in mass",
+        "Rest of the theory survives with amendments"
+      ],
+      "answer": "Indivisibility and identical-atoms postulates were revised."
+    }
+  ],
+  "examNotes": [
+    "Postulate list + one limitation each — the two-part answer format."
+  ],
+  "specialNotes": [
+    "Dalton's circular symbols are historically interesting but not exam-critical."
+  ],
+  "importantNotes": [
+    "Atoms combine in simple whole-number ratios.",
+    "Isotopes disproved the identical-mass postulate: Cl-35 and Cl-37 share chemistry but differ in weight — average atomic mass 35.5 is the isotope-weighted compromise, and the postulate survives only as 'identical chemical properties'."
+  ],
+  "importantTasks": [
+    "List Dalton's five postulates and mark which two were later revised."
+  ],
+  "importantConcepts": [
+    "Dalton's postulates as explanations: indivisible atoms → conservation of mass; identical atoms → definite proportions; whole-number unions → multiple proportions — each law is a postulate in disguise. Example: CO and CO₂ (carbon to oxygen 1:2 by ratio for fixed carbon) are multiple proportions made visible.",
+    "The theory's fixes: subatomic particles broke indivisibility, isotopes broke identity, but combination-by-atoms survived — modern chemistry is Dalton minus two postulates."
+  ],
+  "examShortTricks": [
+    "Answer 'state the postulates' with five numbered lines; answer 'evaluate' with a postulate-status table — different question shapes need different formats.",
+    "Attach one law to one postulate when evaluating: the mapping is the analytical content examiners seek."
+  ],
+  "importantStatements": [
+    "Dalton's atomic theory holds that elements consist of identical indivisible atoms which combine in fixed whole-number ratios.",
+    "Discoveries of subatomic particles and isotopes modified but did not destroy the atomic hypothesis."
+  ]
 }

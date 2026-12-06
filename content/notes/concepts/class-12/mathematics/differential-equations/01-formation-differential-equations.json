@@ -198,5 +198,9 @@
     "Formation: differentiate the family equation as many times as there are arbitrary constants, then eliminate the constants",
     "n arbitrary constants → nth-order differential equation",
     "Order = highest derivative present; degree = power of the highest derivative (after clearing radicals/fractions)"
+  ],
+  "keyPoints": [
+    "Order = number of arbitrary constants: differentiate the family's equation once per constant, then eliminate — y = Ae^(3x) + Be^(−3x) needs two differentiations to reach y″ = 9y.",
+    "Degree is read after clearing fractional powers of DERIVATIVES: (√(y′))³ = x has degree 3, while y′² + y = 0 has order 1 and degree 2 — read the highest-order derivative's power."
   ]
 }

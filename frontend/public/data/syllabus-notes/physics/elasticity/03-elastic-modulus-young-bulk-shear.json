@@ -410,8 +410,8 @@
   ],
   "formulas": [
     "Young's modulus: E = (F/A)/(Δl/l) = Fl/(AΔl)",
-    "Bulk modulus: B = −P/(ΔV/V)",
-    "Shear modulus: G = (F/A)/θ = τ/θ",
+    "Bulk modulus: B = −P/(ΔV/V) — resistance to uniform compression; water's B ≈ 2.2 × 10⁹ Pa means 1 atm pressure shrinks water by only ~0.005 %, why hydraulics work.",
+    "Shear modulus: G = τ/θ — resistance to shape change at constant volume; a book pushed sideways on a table shears by angle θ = τ/G, and G < B always (solids resist compression better than sliding).",
     "Relation: E = 2G(1 + σ) = 3B(1 − 2σ)",
     "Combined: E = 9BG/(3B + G); compressibility k = 1/B"
   ],
@@ -523,5 +523,55 @@
       ],
       "answer": "B"
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Hooke's law and define the force constant.",
+      "steps": [
+        "F = kx within the elastic limit",
+        "k — stiffness (N/m); slope of F–x graph",
+        "Elastic limit, yield point, breaking stress on the stress–strain curve"
+      ],
+      "answer": "Within the elastic limit, extension is proportional to load; k measures stiffness."
+    },
+    {
+      "id": "2",
+      "question": "Define stress, strain and the elastic moduli.",
+      "steps": [
+        "Stress = F/A (N/m²); strain — fractional deformation (dimensionless)",
+        "Young's modulus Y = stress/strain (linear)",
+        "Bulk modulus B = −P/(ΔV/V); shear modulus η"
+      ],
+      "answer": "Three moduli characterise resistance to linear, volume and shape change."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The unit of the force constant is:",
+      "options": [
+        "N",
+        "N/m",
+        "N·m",
+        "N/m²"
+      ],
+      "answer": "B",
+      "explanation": "F/x."
+    },
+    {
+      "question": "Strain has:",
+      "options": [
+        "N/m² units",
+        "No units",
+        "N units",
+        "m units"
+      ],
+      "answer": "B",
+      "explanation": "Ratio of like quantities."
+    }
+  ],
+  "numericals": [
+    "Problem: A 2 kg load stretches a wire 1 mm. Find k and the energy stored.",
+    "Problem: A wire of length 2 m, area 1 mm² stretches 0.5 mm under 100 N. Find Young's modulus."
   ]
 }

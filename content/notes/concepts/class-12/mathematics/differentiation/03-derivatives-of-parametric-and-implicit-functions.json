@@ -154,5 +154,19 @@
   "importantNotes": [
     "dy/dx = (dy/dt)/(dx/dt); d²y/dx² = [d(dy/dx)/dt]/(dx/dt) — the division by dx/dt is the exam trap.",
     "Cycloid/astroid standard results are worth memorising with their slopes."
+  ],
+  "importantConcepts": [
+    "Parametric differentiation: dy/dx = (dy/dt)/(dx/dt) — divide the two parametric derivatives. Example: x = at², y = 2at gives dy/dx = 2a/2at = 1/t, the parabola's slope parameterised.",
+    "Second derivatives parametrically: d²y/dx² = d(dy/dx)/dt ÷ dx/dt — differentiate the FIRST derivative, then divide again. Example: for the parabola above, d²y/dx² = (−1/t²)/(2at) = −1/(2at³).",
+    "Implicit differentiation: differentiate both sides with respect to x, treating y as y(x) so every y-term contributes a dy/dx factor by the chain rule. Example: x² + y² = 25 gives 2x + 2y·y′ = 0, so y′ = −x/y.",
+    "When to use implicit: when y cannot be isolated (x³ + y³ = 3xy, the folium) implicit is the only route — solve for y′ algebraically after differentiating. Example: the folium gives 3x² + 3y²y′ = 3y + 3xy′, hence y′ = (y − x²)/(y² − x)."
+  ],
+  "examShortTricks": [
+    "Implicit slope at a point: substitute the point's coordinates AFTER solving for y′ — never before; the derivative depends on where on the curve you stand.",
+    "Parametric tangent: dy/dx = (dy/dt)/(dx/dt) evaluated at the parameter — quote t with the slope, since the same curve has many slopes."
+  ],
+  "importantStatements": [
+    "For a curve given parametrically, the derivative dy/dx is the ratio of the velocity components dy/dt and dx/dt.",
+    "Implicit differentiation applies the chain rule to every occurrence of y, producing an equation that is then solved for dy/dx."
   ]
 }

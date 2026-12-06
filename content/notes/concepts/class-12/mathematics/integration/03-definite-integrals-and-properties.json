@@ -147,5 +147,34 @@
   "confusion": [
     "❌ Definite integrals need +C. ✅ Substituting the limits cancels any constant — writing C in a definite integral is a marked error.",
     "❌ ∫ₐᵇ f(x)dx is always the area. ✅ It is signed area — parts below the axis contribute negatively; use |f| for geometric area."
+  ],
+  "formulas": [
+    "Fundamental theorem: ∫ₐᵇ f(x)dx = F(b) − F(a) where F′ = f — evaluate the antiderivative at the endpoints; no constant appears.",
+    "Reversal: ∫ₐᵇ f dx = −∫_bᵃ f dx — swapping the limits negates the integral.",
+    "Splitting: ∫ₐᵇ f dx = ∫ₐᶜ f dx + ∫_ᶜᵇ f dx for any c between a and b — additivity over intervals.",
+    "Same-limits and even/odd: ∫ₐᵃ f dx = 0; for symmetric limits ∫₋ₐᵃ f dx = 2∫₀ᵃ f if f is even, and 0 if f is odd. Example: ∫₋₁¹ x³ dx = 0 (odd), ∫₋₁¹ x² dx = 2/3 (even).",
+    "King's property: ∫₀ᵃ f(x)dx = ∫₀ᵃ f(a−x)dx — substituting x → a−x often halves the work. Example: ∫₀^(π/2) sin x/(sin x + cos x) dx = ∫₀^(π/2) cos x/(sin x + cos x) dx, and adding gives π/4."
+  ],
+  "keyPoints": [
+    "The definite integral is a number, not a family: ∫₁³(2x)dx = [x²]₁³ = 8 — the antiderivative is only a tool, the endpoints give the value.",
+    "Signed area: regions below the axis contribute negatively — ∫₀^(2π) sin x dx = 0 because the two lobes cancel, not because there is no area.",
+    "Even/odd symmetry is the fastest evaluation: check parity before any antiderivative — ∫₋π^π x cos x dx = 0 instantly (odd integrand)."
+  ],
+  "importantConcepts": [
+    "Definite integral as signed area: ∫ₐᵇ f dx sums f(x)Δx rectangles, positive above the axis, negative below. Example: ∫₀^(2π) sin x dx = 0 — the hump and the dip cancel exactly.",
+    "The fundamental theorem: evaluation needs only antiderivative values at endpoints — ∫₁³ (2x)dx = [x²]₁³ = 9 − 1 = 8. Example: the constant C never appears in a definite integral.",
+    "Properties as labour-savers: reversal changes sign, splitting adds, even/odd symmetry kills work, King's property converts stubborn integrands. Example: ∫₋₁¹ x³ dx = 0 by oddness alone."
+  ],
+  "examples": [
+    "Example: ∫₀¹ x² dx = [x³/3]₀¹ = 1/3 — the area under y = x² from 0 to 1 is exactly one third of the unit square.",
+    "Example: King's property in action — I = ∫₀^(π/2) sin x/(sin x + cos x) dx; applying x → π/2 − x gives I = ∫₀^(π/2) cos x/(sin x + cos x) dx; adding, 2I = ∫₀^(π/2) 1 dx = π/2, so I = π/4 with no antiderivative at all."
+  ],
+  "universalFacts": [
+    "The FTC connects two worlds: accumulation (area) and rates (derivative) — ∫ₐᵇ f dx = F(b) − F(a) is the theorem that makes calculus one subject.",
+    "Discontinuities matter: the definite integral exists for piecewise-continuous integrands; split at the breaks and add the pieces."
+  ],
+  "importantStatements": [
+    "The definite integral of a continuous function from a to b equals the difference of any antiderivative evaluated at b and at a.",
+    "If f is odd and the interval is symmetric about zero, its definite integral over that interval is zero."
   ]
 }

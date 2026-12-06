@@ -199,5 +199,9 @@
     "B(n, p): P(X = r) = C(n,r) pʳ qⁿ⁻ʳ, q = 1 − p",
     "Mean = np; Variance = npq (SD = √npq); mean > variance always",
     "Conditions: fixed n trials, two outcomes, constant p, independent trials"
+  ],
+  "keyPoints": [
+    "Binomial checklist: fixed n, independent trials, constant p, counting successes — fail one and the model does not apply.",
+    "μ = np and σ² = npq: n = 10, p = 0.7 gives mean 7, variance 2.1 — quote both with the distribution."
   ]
 }

@@ -56,8 +56,8 @@
     "forms: 0/0, ∞/∞, 0·∞, ∞−∞, 1^∞, 0⁰, ∞⁰"
   ],
   "numericals": [
-    "Use  lim sin x/x = 1 (x→0, rad)  — pick reasonable values, solve, and check the units.",
-    "Use  (1+x)^{1/x} → e as x→0  — pick reasonable values, solve, and check the units."
+    "lim(x→0) (1 − cos x)/x² = 1/2 — from 1 − cos x = 2sin²(x/2) and the standard sine limit.",
+    "lim(x→∞) (1 + 2/n)ⁿ = e² — the compound-interest limit (1 + k/n)ⁿ → eᵏ."
   ],
   "keyPoints": [
     "Limit definition: neighbourhood approach, point excluded. Seven indeterminate forms: 0/0, inf/inf, 0*inf, inf - inf, 1^inf, 0^0, inf^0 - shapes needing transformation, not values. Determinate: c/0 => +-inf (sign by side), 0/inf => 0, inf/c => inf. Algebraic properties (both limits finite): sum L+M, product LM, quotient L/M (M != 0), constant multiple cL, power L^n, root n-th root of L. Squeeze theorem: g <= f <= h with common limit L => lim f = L. Composition theorem: f continuous at inner limit => lim f(g(x)) = f(lim g(x)). Method ladder: substitute -> factor/conjugate -> degree comparison -> standard limits -> squeeze."
@@ -159,5 +159,80 @@
   ],
   "examNotes": [
     "Name the indeterminate form explicitly before transforming - the classification is the recognition mark the marker seeks."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→2) (x² − 4)/(x − 2).",
+      "steps": [
+        "0/0 form — factor the numerator",
+        "(x−2)(x+2)/(x−2) → x+2",
+        "Substitute x = 2"
+      ],
+      "answer": "4."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) (sin 3x)/x.",
+      "steps": [
+        "Standard limit (sin u)/u → 1",
+        "Write as 3·(sin 3x)/(3x)",
+        "u = 3x → 0"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→∞) (3x² + 2x)/(5x² − 1).",
+      "steps": [
+        "Divide by x² (highest power)",
+        "(3 + 2/x)/(5 − 1/x²)",
+        "x → ∞ kills the 1/x terms"
+      ],
+      "answer": "3/5."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "lim(x→0) sin x / x equals:",
+      "options": [
+        "0",
+        "1",
+        "∞",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "The foundational standard limit (x in radians)."
+    },
+    {
+      "question": "A 0/0 form means:",
+      "options": [
+        "The limit is 0",
+        "Simplify first, then substitute",
+        "Limit does not exist",
+        "Limit is infinite"
+      ],
+      "answer": "B",
+      "explanation": "Indeterminate — factor/cancel or use standard limits."
+    },
+    {
+      "question": "Left and right limits must ______ for the limit to exist.",
+      "options": [
+        "Differ",
+        "Agree",
+        "Be zero",
+        "Be infinite"
+      ],
+      "answer": "B",
+      "explanation": "LHL = RHL is the existence condition."
+    }
+  ],
+  "specialNotes": [
+    "Always try direct substitution first; only 0/0, ∞/∞ etc. need factoring or standard limits.",
+    "Radian measure is compulsory in (sin x)/x — degree inputs give a different value."
+  ],
+  "importantTasks": [
+    "Evaluate five limits mixing factoring, standard forms and ∞ behaviour.",
+    "Graph one function to see the jump where LHL ≠ RHL."
   ]
 }

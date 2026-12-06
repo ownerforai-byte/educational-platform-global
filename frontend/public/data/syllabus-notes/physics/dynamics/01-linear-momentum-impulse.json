@@ -243,5 +243,38 @@
       "answer": "B",
       "explanation": "p = mv inherits velocity's direction."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Newton's laws and apply them to connected bodies.",
+      "steps": [
+        "First — inertia; Second — F = ma; Third — action–reaction pairs",
+        "Free-body diagrams per body",
+        "Write ΣF = ma for each body; solve simultaneous equations",
+        "Tension and normal reactions appear as internal pairs"
+      ],
+      "answer": "Newton's laws applied via free-body diagrams and simultaneous equations."
+    },
+    {
+      "id": "2",
+      "question": "Explain impulse and conservation of linear momentum.",
+      "steps": [
+        "Impulse J = FΔt = Δp",
+        "Conservation: Σp before = Σp after (no external force)",
+        "Apply to collisions and recoils"
+      ],
+      "answer": "Impulse changes momentum; without external force, total momentum is conserved."
+    }
+  ],
+  "specialNotes": [
+    "Inertia examples (passengers lurching) open law-1 answers well — one line."
+  ],
+  "numericals": [
+    "Problem: A 2 kg and 3 kg block connected over a frictionless pulley — find acceleration and tension.",
+    "Problem: A 0.5 kg ball hits a wall at 10 m/s and rebounds at 6 m/s in 0.02 s. Find the average force."
+  ],
+  "importantTasks": [
+    "Solve one two-body connected system with full free-body diagrams."
   ]
 }

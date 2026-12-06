@@ -34,9 +34,9 @@
     "Hubble Constant Tension: Local distance ladder (Cepheids + SNe Ia) gives H₀ ≈ 73 km/s/Mpc; CMB (Planck satellite) gives H₀ ≈ 67.4 km/s/Mpc. Discrepancy unresolved — possible new physics or systematic errors."
   ],
   "formulas": [
-    "Hubble's Law: $v = H_0 d$",
+    "Hubble's law: v = H₀d with H₀ ≈ 70 km/s/Mpc — a galaxy 100 Mpc away recedes at 7,000 km/s; redshift measurements of distant galaxies plotted against distance give the straight line that defines cosmic expansion.",
     "Redshift: $z = \\frac{\\lambda_{obs} - \\lambda_{emit}}{\\lambda_{emit}} = \\frac{a(t_{now})}{a(t_{emit})} - 1$",
-    "Hubble time: $t_H = \\frac{1}{H_0}$",
+    "Hubble time: t_H = 1/H₀ ≈ 14 billion years — the age the universe would have if expansion had always run at today's rate; the measured cosmic age (13.8 Gyr) hovers near it.",
     "Scale factor relation: $1 + z = \\frac{a(t_0)}{a(t)}$",
     "Friedmann equation: $H^2 = \\frac{8\\pi G}{3}\\rho - \\frac{kc^2}{a^2} + \\frac{\\Lambda c^2}{3}$",
     "Critical density: $\\rho_c = \\frac{3H_0^2}{8\\pi G}$"
@@ -160,5 +160,56 @@
       "explanation": "Dark energy (~68% of energy density) drives acceleration per supernova observations."
     }
   ],
-  "source": "skeleton-v2"
+  "source": "skeleton-v2",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the Big Bang, Hubble's law and dark matter.",
+      "steps": [
+        "Big Bang — universe expansion from a hot dense state; CMB as evidence",
+        "Hubble's law v = H₀d — recession speed ∝ distance",
+        "Redshift as expansion evidence",
+        "Dark matter — unseen mass inferred from rotation curves; dark energy — accelerated expansion"
+      ],
+      "answer": "Expansion observations (redshift, CMB) support the Big Bang; dark matter and energy remain open puzzles."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Hubble's law relates recession velocity to:",
+      "options": [
+        "Mass",
+        "Distance",
+        "Temperature",
+        "Age"
+      ],
+      "answer": "B",
+      "explanation": "v = H₀d."
+    },
+    {
+      "question": "The cosmic microwave background is evidence for:",
+      "options": [
+        "Steady state",
+        "Big Bang",
+        "Black holes",
+        "Tides"
+      ],
+      "answer": "B",
+      "explanation": "Primordial radiation."
+    }
+  ],
+  "specialNotes": [
+    "Black holes — escape velocity exceeding light speed; gravitational waves detected 2015 — current-trends favourites."
+  ],
+  "numericals": [
+    "Problem: A galaxy at 10 Mpc recedes at 700 km/s. Estimate H₀.",
+    "Problem: Explain how redshift supports expansion."
+  ],
+  "importantTasks": [
+    "Estimate H₀ from one galaxy's data and list three Big Bang evidences."
+  ],
+  "importantConcepts": [
+    "Redshift of distant galaxies (recession ∝ distance) is direct evidence of expansion — not galaxies flying through space but SPACE ITSELF stretching.",
+    "The Big Bang timeline: inflation → nucleosynthesis (H/He) → recombination (CMB release) → galaxy formation — each era leaves an observable signature."
+  ]
 }

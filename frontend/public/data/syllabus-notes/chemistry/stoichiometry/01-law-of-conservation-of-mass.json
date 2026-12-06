@@ -65,5 +65,74 @@
   "tabGroup": "Stoichiometry-Learner-Notes",
   "source": "ravikishan",
   "duplicateType": 2,
-  "filename": "01-law-of-conservation-of-mass.json"
+  "filename": "01-law-of-conservation-of-mass.json",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the laws of stoichiometry (conservation, definite, multiple, reciprocal proportions).",
+      "steps": [
+        "Conservation of mass — total mass unchanged in reactions (Lavoisier)",
+        "Definite proportions — a compound has fixed mass ratios (Proust)",
+        "Multiple proportions — two elements form several compounds with simple whole-number ratios (Dalton)",
+        "Reciprocal proportions — combining ratios are related simply"
+      ],
+      "answer": "Four mass-relationship laws underpin all stoichiometric calculation."
+    }
+  ],
+  "examNotes": [
+    "Each law needs a statement + a named example — the pair is the answer."
+  ],
+  "mcs": [
+    {
+      "question": "CO and CO₂ demonstrate:",
+      "options": [
+        "Definite proportions",
+        "Multiple proportions",
+        "Reciprocal",
+        "Conservation"
+      ],
+      "answer": "B",
+      "explanation": "Fixed oxygen ratio 1:2."
+    },
+    {
+      "question": "The law of definite proportions was given by:",
+      "options": [
+        "Dalton",
+        "Proust",
+        "Lavoisier",
+        "Avogadro"
+      ],
+      "answer": "B",
+      "explanation": "Constant composition."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: four laws + examples."
+  ],
+  "specialNotes": [
+    "Cite water's H:O = 1:8 everywhere for definite proportions — the standard example."
+  ],
+  "numericals": [
+    "Problem: CO and CO₂ illustrate which law? Show the ratio.",
+    "Problem: 10 g of CaCO₃ gives 5.6 g CaO — verify the law of conservation of mass with CO₂ mass."
+  ],
+  "importantTasks": [
+    "Match the four laws of stoichiometry to named examples."
+  ],
+  "keyPoints": [
+    "Mass is bookkeeping in chemistry: atoms rearrange but never vanish — 2 g H₂ + 16 g O₂ → 18 g H₂O, exactly; the balance's zero drift is experimental error, not created or lost mass.",
+    "The law's laboratory proof: sealed-flask precipitation reactions weigh identically before and after — Landolt's classic sealed-glass experiments closed the question to 10⁻⁶ g."
+  ],
+  "importantConcepts": [
+    "Conservation underpins every stoichiometric calculation: the balanced equation IS the mass ledger. Example: burning 12 g of charcoal in 32 g O₂ yields 44 g CO₂ — the ledger closes because atoms are conserved.",
+    "Scope limits: the law holds for ordinary chemical reactions; nuclear reactions convert mass to energy (E = mc²) — chemistry's bookkeeping stops at the nucleus."
+  ],
+  "examShortTricks": [
+    "Balance the equation first, then argue — an unbalanced equation cannot support any conservation claim.",
+    "Gas-evolution questions: weigh in a closed system or the escaping gas breaks the ledger — the classic experimental-design trap."
+  ],
+  "importantStatements": [
+    "In every chemical reaction the total mass of the reactants equals the total mass of the products.",
+    "The law of conservation of mass follows from the indestructibility of atoms in chemical change."
+  ]
 }

@@ -198,5 +198,9 @@
     "P(X = r) = e^(−m) mʳ/r!; single parameter m (mean)",
     "Mean = m; Variance = m (equal — the defining signature)",
     "Binomial limit: n → ∞, p → 0, np = m fixed (rare events)"
+  ],
+  "keyPoints": [
+    "One parameter runs everything: P(X = r) = e^(−λ)λʳ/r! with E(X) = Var(X) = λ — mean equals variance is the fingerprint.",
+    "Poisson is the rare-event binomial limit: large n, small p, λ = np — typos per page, calls per minute, defects per metre."
   ]
 }

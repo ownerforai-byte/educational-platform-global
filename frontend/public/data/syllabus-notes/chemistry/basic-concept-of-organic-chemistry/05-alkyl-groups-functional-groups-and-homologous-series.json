@@ -20,7 +20,11 @@
     "**NEB-style (2m): Why do the boiling points of the members of a homologous series rise steadily?** — Successive members differ by one **–CH₂– (14 u)**: molecular mass and the number of electrons increase, so **van der Waals (London) forces** between molecules strengthen along the series, and more energy is needed to separate the molecules — boiling point rises steadily (methanol 65 °C → ethanol 78 °C → propan-1-ol 97 °C).",
     "```svg Homologous series — each member adds one CH2 (14 u, bp rises)\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g font-size=\"13\" fill=\"#111827\"><text x=\"60\" y=\"70\">CH&#8324; methane, bp &#8722;162&#176;C</text><text x=\"60\" y=\"100\">C&#8322;H&#8326; ethane, bp &#8722;89&#176;C</text><text x=\"60\" y=\"130\">C&#8323;H&#8328; propane, bp &#8722;42&#176;C</text><text x=\"60\" y=\"160\">C&#8324;H&#8321;&#8320; butane, bp &#8722;0.5&#176;C</text></g><text x=\"320\" y=\"225\" text-anchor=\"middle\" fill=\"#6b7280\">same general formula CnH2n+2, same functional group, gradation in properties</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Alkyl group and alkane are the same thing. ✅ Alkane CnH2n+2 is a complete molecule; the alkyl group CnH2n+1 is a fragment missing one H (–CH₃, not CH₄).",
+    "❌ A functional group changes with chain length. ✅ The chain length changes physical properties; the functional group stays constant and fixes the chemistry — that is why homologues react alike.",
+    "❌ Members of a homologous series have identical melting points. ✅ Only chemical type is common; m.p./b.p. rise gradually with molecular size."
+  ],
   "bounds": [],
   "practice": [
     "List five characteristics of a homologous series and illustrate the gradation with alkanol boiling points.",
@@ -132,5 +136,60 @@
   ],
   "formulas": [
     "- Alkyl: CₙH₂ₙ₊₁ (R–)\n- Alkanols: CₙH₂ₙ₊₁OH — CH₃OH (65 °C), C₂H₅OH (78 °C), C₃H₇OH (97 °C)\n- Alkanes CₙH₂ₙ₊₂; alkanoic acids CₙH₂ₙ₊₁COOH"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define alkyl group, functional group and homologous series.",
+      "steps": [
+        "Alkyl group — alkane minus one H (CₙH₂ₙ₊₁)",
+        "Functional group — atom/group deciding chemical behaviour",
+        "Homologous series — successive CH₂ members with gradated properties"
+      ],
+      "answer": "Organic families are built from alkyl radicals carrying a common functional group."
+    },
+    {
+      "id": "2",
+      "question": "Why do homologues show gradation in physical properties?",
+      "steps": [
+        "Each member differs by CH₂ (14 mass units)",
+        "van der Waals forces grow with chain length",
+        "b.p./m.p. rise regularly; chemical behaviour stays similar"
+      ],
+      "answer": "Incremental mass increases intermolecular attraction, giving smooth property trends."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The ethyl group is:",
+      "options": [
+        "CH₃–",
+        "C₂H₅–",
+        "C₃H₇–",
+        "C₂H₃–"
+      ],
+      "answer": "B",
+      "explanation": "Alkane minus one H."
+    },
+    {
+      "question": "Successive homologues differ by:",
+      "options": [
+        "CH₃",
+        "CH₂",
+        "CH",
+        "H₂"
+      ],
+      "answer": "B",
+      "explanation": "14 mass units."
+    }
+  ],
+  "specialNotes": [
+    "The functional group, not the chain length, decides chemical character."
+  ],
+  "importantTasks": [
+    "List four functional groups with their general formulas and one example each."
+  ],
+  "numericals": [
+    "Problem: Write the molecular formula of the 8th member of the alcohol series."
   ]
 }

@@ -206,5 +206,10 @@
   ],
   "importantTasks": [
     "Solve two mirror problems and validate one by ray diagram."
+  ],
+  "importantConcepts": [
+    "Mirrors reflect, lenses refract: the mirror's 1/f = 1/v + 1/u with f = R/2; the lens's 1/f = 1/v − 1/u with f from the maker's formula — same equation shape, different physics.",
+    "Sign conventions decide the answer: declare real-is-positive (or Cartesian) once and apply consistently — the algebra keeps the physics honest. Example: object 30 cm from a 10 cm convex lens: 1/v = 1/10 − 1/30 → v = 15 cm real inverted.",
+    "The magnification chain: m = −v/u (mirrors) or v/u (lenses with sign care) — magnification is the image's scale, its sign the orientation. Example: the shaving mirror's upright magnified image comes from u < f."
   ]
 }

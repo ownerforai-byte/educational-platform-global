@@ -53,9 +53,6 @@
     "Zn + Cu²⁺ → Zn²⁺ + Cu: Zn oxidized (reducing agent); Cu²⁺ reduced (oxidizing agent)"
   ],
   "formulas": [],
-  "importantConcepts": [
-    "Key concept 1 for 01 redox concepts."
-  ],
   "importantNotes": [
     "Important note regarding 01 redox concepts."
   ],
@@ -63,27 +60,38 @@
   "importantTasks": [
     "Task for studying 01 redox concepts."
   ],
-  "keyPoints": [],
+  "keyPoints": [
+    "Redox is electron bookkeeping: oxidation is loss (OIL), reduction is gain (RIG); the oxidising agent itself gets reduced — in Zn + Cu²⁺ → Zn²⁺ + Cu, Cu²⁺ is the oxidising agent even though zinc is the metal being 'oxidised'."
+  ],
   "mcs": [
     {
-      "question": "Question about 01 redox concepts?",
+      "question": "Oxidation involves:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Gain of electrons",
+        "Loss of electrons",
+        "Gain of protons",
+        "No change"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "OIL RIG."
+    },
+    {
+      "question": "In Zn + CuSO₄ → ZnSO₄ + Cu, the oxidising agent is:",
+      "options": [
+        "Zn",
+        "CuSO₄",
+        "ZnSO₄",
+        "Cu"
+      ],
+      "answer": "B",
+      "explanation": "Cu²⁺ reduced."
     }
   ],
   "practice": [
     "Practice drawing Lewis structures for ionic and covalent compounds.",
     "Practice using the mole concept to convert between mass, moles, and particles.",
-    "Practice identifying limiting reagents in stoichiometric calculations.",
     "Practice calculating percent yield from experimental data.",
     "Practice converting between molarity and molality.",
-    "Practice writing equilibrium expressions (Kc and Kp) from balanced equations.",
-    "Practice applying Le Chatelier's principle to predict equilibrium shifts.",
     "Practice calculating pH of strong acid and strong base solutions.",
     "Practice using pH, pOH, Ka, and Kb relationships.",
     "Practice calculating ΔH using Hess's law and standard enthalpies of formation.",
@@ -92,36 +100,27 @@
     "Practice balancing redox reactions by ion-electron method.",
     "Practice calculating cell potential using standard electrode potentials.",
     "Practice using Faraday's laws to calculate mass deposited during electrolysis.",
-    "Practice applying ideal gas law to find P, V, T, or n.",
     "Practice calculating rms speed and average kinetic energy of gases.",
     "Practice distinguishing ideal from real gas behavior using compressibility factor.",
     "Practice calculating molarity and molality from given data.",
-    "Practice applying Raoult's law to ideal solutions.",
     "Practice calculating colligative properties (ΔTb, ΔTf, π).",
     "Practice predicting molecular geometry using VSEPR theory.",
-    "Practice identifying hybridization from molecular geometry.",
     "Practice drawing resonance structures for common molecules.",
     "Practice naming alkanes, alkenes, and alkynes using IUPAC rules.",
-    "Practice identifying functional groups in organic molecules.",
-    "Practice writing mechanisms for free radical substitution of alkanes.",
-    "Practice writing mechanisms for electrophilic addition to alkenes.",
     "Practice predicting products of electrophilic substitution on benzene.",
     "Practice calculating empirical and molecular formulas from composition data.",
-    "Practice solving gas law problems combining multiple variables.",
     "Practice calculating bond energy from reaction enthalpies.",
     "Practice using Born-Haber cycles to calculate lattice energy.",
-    "Practice identifying types of solid-state structures (ionic, molecular, covalent, metallic).",
     "Practice balancing redox equations in acidic and basic media.",
     "Practice calculating standard cell potential and ΔG°."
   ],
   "practiceQuestions": [
     "Practice drawing Lewis structures for ionic and covalent compounds.",
     "Practice using the mole concept to convert between mass, moles, and particles.",
-    "Practice identifying limiting reagents in stoichiometric calculations.",
+    "Assign oxidation numbers in K₂Cr₂O₇ and MnO₄⁻.",
     "Practice calculating percent yield from experimental data.",
     "Practice converting between molarity and molality.",
-    "Practice writing equilibrium expressions (Kc and Kp) from balanced equations.",
-    "Practice applying Le Chatelier's principle to predict equilibrium shifts.",
+    "Assign oxidation numbers in K₂Cr₂O₇ and MnO₄⁻.",
     "Practice calculating pH of strong acid and strong base solutions.",
     "Practice using pH, pOH, Ka, and Kb relationships.",
     "Practice calculating ΔH using Hess's law and standard enthalpies of formation.",
@@ -130,56 +129,117 @@
     "Practice balancing redox reactions by ion-electron method.",
     "Practice calculating cell potential using standard electrode potentials.",
     "Practice using Faraday's laws to calculate mass deposited during electrolysis.",
-    "Practice applying ideal gas law to find P, V, T, or n.",
     "Practice calculating rms speed and average kinetic energy of gases.",
     "Practice distinguishing ideal from real gas behavior using compressibility factor.",
     "Practice calculating molarity and molality from given data.",
-    "Practice applying Raoult's law to ideal solutions.",
+    "Assign oxidation numbers in K₂Cr₂O₇ and MnO₄⁻.",
     "Practice calculating colligative properties (ΔTb, ΔTf, π).",
     "Practice predicting molecular geometry using VSEPR theory.",
-    "Practice identifying hybridization from molecular geometry.",
     "Practice drawing resonance structures for common molecules.",
     "Practice naming alkanes, alkenes, and alkynes using IUPAC rules.",
-    "Practice identifying functional groups in organic molecules.",
-    "Practice writing mechanisms for free radical substitution of alkanes.",
-    "Practice writing mechanisms for electrophilic addition to alkenes.",
+    "Assign oxidation numbers in K₂Cr₂O₇ and MnO₄⁻.",
+    "Assign oxidation numbers in K₂Cr₂O₇ and MnO₄⁻.",
     "Practice predicting products of electrophilic substitution on benzene.",
     "Practice calculating empirical and molecular formulas from composition data.",
-    "Practice solving gas law problems combining multiple variables.",
     "Practice calculating bond energy from reaction enthalpies.",
     "Practice using Born-Haber cycles to calculate lattice energy.",
-    "Practice identifying types of solid-state structures (ionic, molecular, covalent, metallic).",
+    "Assign oxidation numbers in K₂Cr₂O₇ and MnO₄⁻.",
     "Practice balancing redox equations in acidic and basic media."
   ],
-  "specialNotes": [],
+  "specialNotes": [
+    "Oxidising agent is itself reduced — the reversed-terminology trap."
+  ],
   "summary": "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.\n\nOIL RIG mnemonic: Oxidation Is Loss, Reduction Is Gain.\n\nStandard hydrogen electrode is reference (E° = 0.00 V).",
   "animation3D": "chemistry",
   "motionGraphics": "chemistry",
   "duplicateType": 2,
   "tabGroup": "redox-concepts",
-  "examShortTricks": [
-    "Trick 1"
-  ],
-  "examNotes": [
-    "Exam note 1."
-  ],
+  "examNotes": [],
   "mcqs": [
     {
-      "question": "Question about 01 redox concepts?",
+      "question": "Oxidation involves:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Gain of electrons",
+        "Loss of electrons",
+        "Gain of protons",
+        "No change"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "OIL RIG."
+    },
+    {
+      "question": "In Zn + CuSO₄ → ZnSO₄ + Cu, the oxidising agent is:",
+      "options": [
+        "Zn",
+        "CuSO₄",
+        "ZnSO₄",
+        "Cu"
+      ],
+      "answer": "B",
+      "explanation": "Cu²⁺ reduced."
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define oxidation and reduction in the electronic concept.",
+      "steps": [
+        "Oxidation — loss of electrons",
+        "Reduction — gain of electrons",
+        "Both occur together (redox couple)"
+      ],
+      "answer": "Ox: M → Mⁿ⁺ + ne⁻; Red: X + ne⁻ → Xⁿ⁻."
+    },
+    {
+      "id": "2",
+      "question": "Assign oxidation numbers: Mn in MnO₂, S in Na₂S₂O₃.",
+      "steps": [
+        "MnO₂: Mn + 2(−2) = 0 → Mn = +4",
+        "Na₂S₂O₃: 2(+1) + 2S + 3(−2) = 0 → 2S = +4 → S = +2",
+        "Average ON for equivalent atoms"
+      ],
+      "answer": "Mn = +4; S = +2 (average)."
+    },
+    {
+      "id": "3",
+      "question": "Identify oxidant and reductant: 2KI + Cl₂ → 2KCl + I₂.",
+      "steps": [
+        "I⁻ (−1) → I₂ (0): oxidised → KI is reductant",
+        "Cl₂ (0) → Cl⁻ (−1): reduced → Cl₂ is oxidant"
+      ],
+      "answer": "Oxidant Cl₂; reductant KI."
+    },
+    {
+      "id": "4",
+      "question": "What is disproportionation? Give one example.",
+      "steps": [
+        "Same element simultaneously oxidised and reduced",
+        "Cl₂ + H₂O → HCl + HOCl",
+        "Cl goes to −1 and +1 from 0"
+      ],
+      "answer": "Cl₂ in water (or 3ClO⁻ → ClO₃⁻ + 2Cl⁻)."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "ElectrochemistrySim",
     "desc": "Electrochemical cell simulation"
   },
-  "visualType": "redox-reactions"
+  "visualType": "redox-reactions",
+  "numericals": [
+    "Problem: Compute the oxidation number of S in H₂SO₄, S₈ and Na₂S₂O₃."
+  ],
+  "importantConcepts": [
+    "Four historical definitions in one line each: oxygen gain / hydrogen loss / electron loss / oxidation-number increase — the ON definition is the only universal one.",
+    "Agent inversion: the oxidising agent is itself REDUCED (MnO₄⁻ → Mn²⁺); the reducing agent is itself oxidised — MCQs bank on confusing this."
+  ],
+  "examShortTricks": [
+    "Assign ON by the fixed ladder: free element 0, O −2 (except peroxides −1), H +1 (except metal hydrides −1), F always −1, then sum = charge — five rules cover every compound.",
+    "For 'identify the reducing agent', find the species whose ON INCREASES — it is donating electrons."
+  ],
+  "universalFacts": [
+    "OXIDATION IS LOSS (of electrons/hydrogen), REDUCTION IS GAIN — OIL RIG; the memory hook survives because it tracks all four historical definitions (oxygen, hydrogen, electrons, oxidation number).",
+    "Redox is always paired: the oxidising agent is itself reduced — Fe²⁺ loses an electron to Ce⁴⁺ and the cerium takes it; there is no naked electron transfer without both partners.",
+    "Oxidation numbers resolve ambiguous cases: in H₂O₂ oxygen averages −1 (between −2 and 0); in Fe₃O₄ iron averages +8/3 — fractional values signal mixed valence states."
+  ]
 }

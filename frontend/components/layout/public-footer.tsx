@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, Leaf, LogIn } from "lucide-react";
+import { ArrowRight, Facebook, Globe, Instagram, Leaf, LogIn, Send } from "lucide-react";
 import { LEGAL_LINKS } from "@/lib/core/legal-links";
 import { NAV_SECTIONS, navMinLevel } from "@/lib/core/navigation";
 import {
   PLATFORM_DISPLAY_NAME,
   PLATFORM_TAGLINE,
 } from "@/lib/core/platform-brand";
+import { SOCIAL_LINKS } from "@/lib/core/social-links";
 
 /**
  * The one public footer: the NEB Study Platform footer, reused by the CEE and
@@ -15,6 +16,13 @@ import {
 
 const legalHrefs = new Set(LEGAL_LINKS.map(([, href]) => href));
 const hiddenNavHrefs = new Set(["/school", "/teachers"]);
+
+/** Social brand glyphs; TikTok has no lucide icon so it falls back to Globe. */
+const SOCIAL_ICONS: Record<string, typeof Globe> = {
+  facebook: Facebook,
+  instagram: Instagram,
+  telegram: Send,
+};
 
 const publicGroups = NAV_SECTIONS.flatMap((section) => {
   const items = section.items.filter(
@@ -61,11 +69,17 @@ export function PublicBrand({ compact = false }: { compact?: boolean }) {
 export function PublicFooter({
   exam,
   examBlurb,
+  links,
 }: {
   /** e.g. "CEE" - adds that authority to the non-affiliation note. */
   exam?: string;
   /** Optional one-line description of the exam preparation under the brand. */
   examBlurb?: string;
+  /**
+   * Landing-page mode: render exactly these two platform links (the other two
+   * of NEB Study Platform / CEE / IOE) instead of the full site directory.
+   */
+  links?: Array<{ label: string; href: string }>;
 }) {
   return (
     <footer className="border-t border-border bg-muted/20">
@@ -86,7 +100,41 @@ export function PublicFooter({
                 Sign in
               </Link>
             </div>
+
+            {/* Identify us on our social accounts. */}
+            <div className="mt-6">
+              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-foreground">Find us on</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {SOCIAL_LINKS.map((social) => {
+                  const Icon = SOCIAL_ICONS[social.id] ?? Globe;
+                  return (
+                    <a
+                      key={social.id}
+                      href={social.href}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      aria-label={`${PLATFORM_DISPLAY_NAME} on ${social.label}`}
+                      title={social.label}
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
           </div>
+          {links ? (
+            <nav aria-label="Platform links" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
+              {links.map((link) => (
+                <div key={link.href}>
+                  <Link href={link.href} className="inline-flex min-h-8 items-center text-sm font-semibold text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                    {link.label}
+                  </Link>
+                </div>
+              ))}
+            </nav>
+          ) : (
           <nav aria-label="Public site directory" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
             {footerGroups.map((group) => (
               <div key={group.label}>
@@ -103,6 +151,7 @@ export function PublicFooter({
               </div>
             ))}
           </nav>
+          )}
         </div>
         <div className="mt-10 border-t border-border/80 pt-6">
           <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-3">

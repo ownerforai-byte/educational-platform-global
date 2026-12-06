@@ -181,5 +181,15 @@
   "importantNotes": [
     "Three equations: v = u+at; s = ut+½at²; v² = u²+2as (uniform a only).",
     "v–t graph slope = acceleration; area under it = displacement."
+  ],
+  "importantConcepts": [
+    "The four equations of uniform acceleration: v = u + at, s = ut + ½at², v² = u² + 2as, s = (u+v)t/2 — pick the one omitting the quantity you neither know nor need. Example: braking from 20 m/s over 50 m: v² = u² + 2as gives a = −4 m/s².",
+    "Displacement vs distance: displacement is net change (signed), distance is path length — for reversing motion they differ. Example: a ball thrown up at 20 m/s returns in 4 s: displacement 0, distance 40 m.",
+    "Free fall: a = g = 9.8 m/s² downward, independent of mass — Galileo's result embedded in the same equations. Example: dropped from rest, 3 s of fall covers ½(9.8)(9) = 44.1 m.",
+    "Velocity–time graph: slope is acceleration, area is displacement — the graph solves problems the algebra obscures. Example: a trapezium v–t profile (accelerate, cruise, brake) has displacement equal to its area."
+  ],
+  "importantStatements": [
+    "For motion with uniform acceleration, the velocity changes linearly with time and the displacement changes quadratically.",
+    "The area under a velocity–time graph represents the displacement of the particle."
   ]
 }

@@ -173,5 +173,11 @@
     "E = F/q₀ (test charge) — vector, units N/C or V/m",
     "Point charge: E = kq/r², radially outward for +q; dipole on axis: E = 2kp/r³, equatorial: E = kp/r³ (opposite to dipole moment)",
     "Uniform field between plates: E = V/d; force on charge: F = qE; torque on dipole: τ = pE sin θ"
+  ],
+  "keyPoints": [
+    "A point charge's field falls as 1/r²: E = kq/r² — triple the distance, ninth the field; field lines radiate and thin out.",
+    "A long line charge's field falls as 1/r: E = λ/2πε₀r — slower decay because each added distance ring still contributes; field lines radiate horizontally from the wire.",
+    "An infinite sheet's field is uniform: E = σ/2ε₀, no distance dependence at all — the field lines are parallel and equally spaced, the geometry capacitors rely on.",
+    "A conductor's surface field is σ/ε₀ (twice the sheet's) and zero inside — charges reside on the surface, the electrostatic shielding fact behind Faraday cages."
   ]
 }

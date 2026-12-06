@@ -58,5 +58,93 @@
   "practiceQuestions": [
     "Q. Differentiate crystalline and amorphous solids (two points). (2 marks) — order/sharp m.p. vs disorder/melting range.",
     "Q. Why is diamond extremely hard? (1 mark) — 3-D covalent network of sp3 carbon; every atom is bonded to four others."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Classify solids as amorphous and crystalline; introduce the unit cell.",
+      "steps": [
+        "Crystalline — long-range order, sharp melting point, anisotropic",
+        "Amorphous — short-range order only, softens gradually, isotropic (glass, plastic)",
+        "Unit cell — smallest repeating unit of the crystal lattice",
+        "Types of unit cells (primitive, bcc, fcc) briefly"
+      ],
+      "answer": "Order distinguishes crystalline from amorphous solids; the unit cell is the crystal's building block."
+    },
+    {
+      "id": "2",
+      "question": "Explain efflorescent, deliquescent and hygroscopic solids; water of crystallisation.",
+      "steps": [
+        "Efflorescent — lose water to air (washing soda)",
+        "Deliquescent — absorb water until they dissolve (CaCl₂)",
+        "Hygroscopic — absorb moisture without dissolving (silica gel)",
+        "Water of crystallisation — structured water in crystals (CuSO₄·5H₂O)"
+      ],
+      "answer": "Three moisture-interaction classes plus bound water of crystallisation."
+    }
+  ],
+  "examNotes": [
+    "The three moisture terms are a classic table question — define + example each."
+  ],
+  "mcs": [
+    {
+      "question": "Glass is:",
+      "options": [
+        "Crystalline",
+        "Amorphous",
+        "Liquid crystal",
+        "A solution"
+      ],
+      "answer": "B",
+      "explanation": "No long-range order."
+    },
+    {
+      "question": "Deliquescent substances:",
+      "options": [
+        "Lose water",
+        "Absorb water and dissolve",
+        "Repel water",
+        "Sublime"
+      ],
+      "answer": "B",
+      "explanation": "Full dissolution."
+    }
+  ],
+  "specialNotes": [
+    "Anisotropy (direction-dependent properties) is the sharpest crystalline/amorphous discriminator."
+  ],
+  "importantNotes": [
+    "Crystalline vs amorphous: order, melting, anisotropy.",
+    "Efflorescent/deliquescent/hygroscopic trio."
+  ],
+  "numericals": [
+    "Problem: Classify ten solids as crystalline or amorphous with one reason each.",
+    "Problem: Classify CaCl₂, silica gel and washing soda by moisture behaviour."
+  ],
+  "importantTasks": [
+    "Classify ten solids as crystalline or amorphous with one reason each."
+  ],
+  "confusion": [
+    "❌ All solids are crystalline. ✅ Glass, rubber and plastics are amorphous — no repeating lattice."
+  ],
+  "formulas": [
+    "Unit-cell geometry: simple cubic has 1 atom/cell (8 × ⅛), bcc 2 (8 × ⅛ + 1), fcc 4 (8 × ⅛ + 6 × ½ + 1) — count shares, not appearances."
+  ],
+  "importantConcepts": [
+    "Crystalline vs amorphous: order long-range (sharp melting point, anisotropy) versus order short-range only (softening over a range, isotropy) — glass vs quartz, same composition, different order. Example: glass breaks into curved shards (no cleavage planes); NaCl cleaves along flat cubes.",
+    "Four bonding families of crystals: ionic (NaCl — high m.p., brittle), covalent network (diamond, SiO₂ — hardest, nonconducting), molecular (ice, I₂ — soft, low m.p.), metallic (Cu — conducting, malleable). Example: diamond and graphite, both pure carbon, differ in bonding geometry — 3D network vs 2D layers.",
+    "Isotropy test: amorphous solids give identical properties in all directions; crystals differ along different axes — the X-ray or optical test for order."
+  ],
+  "examples": [
+    "Example: NaCl's fcc lattice of ions with coordination number 6 — each Na⁺ touches six Cl⁻; the rock-salt structure's geometry.",
+    "Example: amorphous silicon in solar panels — disorder tuned for photovoltaics, an industrial use of non-crystallinity."
+  ],
+  "universalFacts": [
+    "Glass is a supercooled liquid: medieval cathedral windows are often (slightly) thicker at the bottom — the amorphous state creeps over centuries.",
+    "X-ray diffraction (1912, von Laue) is the definitive crystal test: sharp diffraction spots demand long-range order — the technique that founded crystallography."
+  ],
+  "importantStatements": [
+    "Crystalline solids possess long-range periodic order and sharp melting points; amorphous solids lack long-range order and soften over a temperature range.",
+    "Solids are classified by bonding type — ionic, covalent, molecular and metallic — each with characteristic properties."
   ]
 }

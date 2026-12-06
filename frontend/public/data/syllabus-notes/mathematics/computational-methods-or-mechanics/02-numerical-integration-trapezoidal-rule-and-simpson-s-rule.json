@@ -54,9 +54,8 @@
     "∫_a^b f = F(b) − F(a)"
   ],
   "numericals": [
-    "Use  ∫xⁿ dx = x^{n+1}/(n+1)+C  — pick reasonable values, solve, and check the units.",
-    "Use  ∫u dv = uv − ∫v du  — pick reasonable values, solve, and check the units.",
-    "Use  ∫_a^b f = F(b) − F(a)  — pick reasonable values, solve, and check the units."
+    "Same integral with Simpson (2 intervals, n even): S = (0.5/3)[0 + 4(0.25) + 1] = 1/3 — exact for quadratics!",
+    "Error order: trapezoidal O(h²), Simpson O(h⁴) — halving h quarters vs 16th-reduces the error."
   ],
   "keyPoints": [
     "• Numerical integration",
@@ -91,5 +90,98 @@
     "Trick 2: Simpson's 1/3 rule needs an EVEN number of intervals: h/3 [y0 + yn + 4(odd-indexed) + 2(even-indexed)] — the 4-2-4 pattern is the whole trick.",
     "Trick 3: Simpson is exact for cubics (error O(h^4)), trapezoidal exact for linears (O(h²)) — the comparison 1-marker.",
     "Trick 4: h = (b − a)/n; compute h FIRST, tabulate y values, then apply — tabulated working earns method marks even if arithmetic slips."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the trapezoidal rule for n subintervals.",
+      "steps": [
+        "∫ ≈ (h/2)[y₀ + 2(y₁+…+y_{n−1}) + yₙ]",
+        "h = (b−a)/n",
+        "Chords replace the curve"
+      ],
+      "answer": "T = (h/2)[y₀ + 2Σy_i + yₙ]."
+    },
+    {
+      "id": "2",
+      "question": "State Simpson's 1/3 rule (n even).",
+      "steps": [
+        "S = (h/3)[y₀ + 4(odd y) + 2(even y) + yₙ]",
+        "Parabolas replace chords",
+        "More accurate than trapezoidal"
+      ],
+      "answer": "S = (h/3)[y₀ + 4Σodd + 2Σeven + yₙ]."
+    },
+    {
+      "id": "3",
+      "question": "Approximate ∫₀¹ x² dx with 2 trapezoids.",
+      "steps": [
+        "h = 0.5; y₀=0, y₁=0.25, y₂=1",
+        "T = 0.25[0 + 2(0.25) + 1] = 0.375",
+        "Exact = 1/3 ≈ 0.333 — overestimate (convex)"
+      ],
+      "answer": "0.375 (exact 0.333)."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Simpson's 1/3 rule requires the number of intervals to be:",
+      "options": [
+        "Odd",
+        "Even",
+        "Prime",
+        "Any"
+      ],
+      "answer": "B",
+      "explanation": "Pairs of intervals for each parabola."
+    },
+    {
+      "question": "Trapezoidal rule overestimates when the curve is:",
+      "options": [
+        "Concave down",
+        "Convex (concave up)",
+        "Linear",
+        "Constant"
+      ],
+      "answer": "B",
+      "explanation": "Chords lie above a convex curve."
+    },
+    {
+      "question": "Simpson's rule is exact for polynomials up to degree:",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": "C",
+      "explanation": "Cubic accuracy from parabolic fits — a famous bonus."
+    }
+  ],
+  "specialNotes": [
+    "Both rules need a tabulated function — they are the tools when antidifferentiation is impossible (e.g. e^(−x²)).",
+    "Check n parity before Simpson; switch to trapezoidal for odd n."
+  ],
+  "importantTasks": [
+    "Approximate one integral with both rules (4 intervals) and compare with the exact value.",
+    "Halve h once and verify the error-reduction prediction for each rule."
+  ],
+  "examNotes": [
+    "Trapezoidal: (h/2)[y₀ + 2Σmiddle + yₙ]; Simpson (n even): (h/3)[y₀ + 4Σodd + 2Σeven + yₙ] — write the coefficient pattern.",
+    "Simpson is exact for cubics; trapezoidal overestimates convex curves — the two commentary lines."
+  ],
+  "importantNotes": [
+    "Trapezoidal error O(h²); Simpson error O(h⁴) — halving h cuts error 4× vs 16×.",
+    "Both need tabulated values; Simpson needs an even number of intervals."
+  ],
+  "importantConcepts": [
+    "Trapezoidal rule: approximate each strip by a trapezium — ∫ ≈ h/2 [y₀ + 2(y₁ + … + y_{n−1}) + y_n], error O(h²). Example: ∫₀¹x²dx with h = 0.5: 0.25/2[0 + 2(0.25) + 1] = 0.375 against the true 1/3.",
+    "Simpson's rule: fit parabolas through pairs of strips — ∫ ≈ h/3 [y₀ + 4(odd y's) + 2(even interior y's) + y_n], error O(h⁴). Example: same integral, h = 0.25 with n = 4: (0.25/3)[0 + 4(0.0625 + 0.5625) + 2(0.25) + 1] = 0.3333 — exact for quadratics.",
+    "When to choose which: Simpson needs an EVEN number of strips and smooth integrands; trapezoidal works for any n and any continuous f. Example: tabulated data at 5 points (4 strips) suits Simpson; 6 points suit trapezoidal only... no — 6 points = 5 strips, odd, so trapezoidal.",
+    "Error intuition: trapezoidal overestimates convex functions (chords cut above the curve); Simpson is exact for cubics — the accuracy jump is the parabola's gain. Example: ∫x³ from 0 to 1: Simpson gives exactly 0.25 despite fitting parabolas."
+  ],
+  "importantStatements": [
+    "The trapezoidal rule approximates the area under a curve by summing the areas of trapezia formed on equal subintervals.",
+    "Simpson's rule approximates the integrand by parabolic arcs and is exact for polynomials of degree at most three."
   ]
 }

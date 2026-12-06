@@ -199,5 +199,10 @@
     "Arrhenius equation: k = A e^(−Ea/RT); logarithmic form: log(k₂/k₁) = Ea/(2.303R) × (T₂−T₁)/(T₁T₂)",
     "Slope of log k vs 1/T = −Ea/2.303R (a straight line whose slope gives activation energy)",
     "Ea units: kJ/mol; R = 8.314 J K⁻¹ mol⁻¹; A = frequency (pre-exponential) factor"
+  ],
+  "keyPoints": [
+    "Arrhenius equation: k = A·e^(−Ea/RT) — A is the frequency factor, Ea the activation energy; a plot of ln k vs 1/T is linear with slope −Ea/R, the standard way Ea is extracted.",
+    "The temperature sensitivity is exponential: raising T from 300 to 310 K roughly DOUBLES k for Ea ≈ 50 kJ/mol — a 3 % temperature rise, a 100 % rate rise; the exponent does it.",
+    "Catalyst's action in Arrhenius terms: it lowers Ea (and often A), so k rises at the SAME temperature — the reaction's thermodynamics (ΔH, K) never move."
   ]
 }

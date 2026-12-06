@@ -50,5 +50,104 @@
     "**Dynamic vs. Static Resistance:** For non-ohmic devices, the static resistance $R_s = V/I$ depends on the operating point, while the dynamic (small-signal) resistance $r_d = dV/dI$ describes the response to small AC signals superimposed on the DC bias.",
     "**Temperature as Hidden Variable:** In filament lamps and thermistors, the non-ohmic behavior arises because the current heats the device, changing its resistivity. The $I$-$V$ curve actually represents a parametric plot where temperature varies with current."
   ],
-  "visualType": "iv-characteristics"
+  "visualType": "iv-characteristics",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain drift velocity and its relation to current; state Ohm's law.",
+      "steps": [
+        "Drift velocity — slow net electron motion under field (mm/s)",
+        "I = neAv_d — microscopic origin of current",
+        "Ohm's law V = IR; limitations — non-ohmic devices, temperature",
+        "Resistivity ρ = RA/l; conductivity σ = 1/ρ"
+      ],
+      "answer": "Current is the organised drift of charge carriers; Ohm's law holds when resistance stays constant."
+    }
+  ],
+  "examNotes": [
+    "Drift speed is surprisingly small (~mm/s) though lights turn on instantly — explain the field-propagation distinction."
+  ],
+  "mcs": [
+    {
+      "question": "Drift velocity is proportional to:",
+      "options": [
+        "I",
+        "E (electric field)",
+        "A",
+        "n"
+      ],
+      "answer": "B",
+      "explanation": "v_d = eEτ/m."
+    },
+    {
+      "question": "Stretching a wire to double length makes its resistance:",
+      "options": [
+        "Same",
+        "2R",
+        "4R",
+        "R/2"
+      ],
+      "answer": "C",
+      "explanation": "R ∝ l² (volume fixed)."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Drift velocity is proportional to:",
+      "options": [
+        "I",
+        "E (electric field)",
+        "A",
+        "n"
+      ],
+      "answer": "B",
+      "explanation": "v_d = eEτ/m."
+    },
+    {
+      "question": "Stretching a wire to double length makes its resistance:",
+      "options": [
+        "Same",
+        "2R",
+        "4R",
+        "R/2"
+      ],
+      "answer": "C",
+      "explanation": "R ∝ l² (volume fixed)."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: drift + Ohm + resistivity."
+  ],
+  "specialNotes": [
+    "Resistivity is material-specific; resistance depends on geometry — distinguish in definitions."
+  ],
+  "importantNotes": [
+    "Ohmic vs non-ohmic: a metal at constant temperature gives the straight I–V line (V = IR with fixed R); a filament's line curves (R grows as it heats) and a diode's is one-sided — I = neAv_d still holds microscopically, but V = IR with constant R does not.",
+    "ρ = RA/l; stretching changes R via l and A."
+  ],
+  "numericals": [
+    "Problem: A copper wire (n = 8.5×10²⁸ /m³, A = 1 mm²) carries 5 A. Find the drift velocity.",
+    "Problem: A wire of resistance 4 Ω is stretched to double its length. Find the new resistance."
+  ],
+  "importantTasks": [
+    "Compute one drift velocity and one stretched-wire resistance."
+  ],
+  "formulas": [
+    "- Ohmic: I = V/R (R constant)\n- Dynamic resistance: r = dV/dI\n- Filament: R ∝ T (roughly)"
+  ],
+  "keyPoints": [
+    "Ohmic: I–V straight line, R constant. Non-ohmic: lamp, diode, thermistor."
+  ],
+  "importantConcepts": [
+    "**Self-heating is the usual culprit** — current changes temperature changes resistance."
+  ],
+  "examples": [
+    "***Diode*** — forward knee ~0.7 V; reverse blocking: the extreme non-ohmic device."
+  ],
+  "examShortTricks": [
+    "\"Draw both graphs side by side; label the diode knee.\""
+  ],
+  "importantStatements": [
+    "\"Conductors whose I–V graph is a straight line through the origin obey Ohm's law; others are non-ohmic.\""
+  ]
 }

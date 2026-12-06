@@ -103,14 +103,47 @@
   "formulas": [
     "- Volume ∝ L³; surface ∝ L² ⟹ heat generation/removal ratio grows ∝ L on scale-up\n- Cost ladder: idea < research < development < pilot plant < full plant (each ~10×)"
   ],
-  "specialNotes": [],
+  "specialNotes": [
+    "Stage order: idea → research → pilot → design → build → operate — memorise the chain."
+  ],
   "importantStatements": [
     "A feasibility study that never kills a project is not doing its job."
   ],
   "examNotes": [
     "Include the feedback loop in the diagram - a straight-line answer misses the iteration mark."
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Why is a pilot plant built before full-scale production?",
+      "steps": [
+        "Tests scale-up effects — heat/mass transfer, corrosion",
+        "Finds control and safety problems cheaply",
+        "Confirms yields before millions are invested"
+      ],
+      "answer": "To prove the process works at scale before committing capital."
+    },
+    {
+      "id": "2",
+      "question": "What happens between laboratory synthesis and pilot plant?",
+      "steps": [
+        "Optimise yield, purity and conditions",
+        "Toxicity, stability and patent checks",
+        "Estimate raw-material and energy costs"
+      ],
+      "answer": "Process optimisation and feasibility costing."
+    },
+    {
+      "id": "3",
+      "question": "State the role of quality control in the production stage.",
+      "steps": [
+        "Checks raw materials, in-process streams, final product",
+        "Compares against specifications",
+        "Off-spec batches are rejected or reworked"
+      ],
+      "answer": "Keeps every batch within specification before sale."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "IndustrySim",
@@ -168,5 +201,32 @@
       "**NEB-style (6m): Arrange the stages of new-product production in order of increasing cost, and explain why the feasibility study is placed where it is.** — **Cost order:** idea (nearly free) → laboratory research (thousands — glassware, chemists' time) → feasibility study (thousands to tens of thousands — analysis, market survey) → development/process design (hundreds of thousands — engineers, pilot equipment design) → pilot plant (millions — construction, operation) → full-scale plant (tens to hundreds of millions). **Why feasibility sits third:** it is the last cheap stage — positioned immediately before the expensive engineering stages, its function is to evaluate technical × economic viability and *stop* the project if either fails. **The option logic:** each stage buys the right to proceed to the next; feasibility is the checkpoint where the option is exercised or abandoned — after it, every further stage is committed capital. **Deep point:** the placement is the economics: a \"no\" at feasibility costs weeks; the same \"no\" discovered after the pilot plant costs the pilot plant. The stage order is risk management expressed as a timeline."
     ]
   },
-  "summary": "A new chemical product climbs a fixed ladder — idea, research, feasibility, development, pilot plant, full production, marketing — with feedback closing the loop. The ladder's economics is option-buying: each stage costs ~10× the last, and the feasibility study exists to kill weak projects while they are still cheap. The pilot plant is the hinge: scale-up is not arithmetic (volume ∝ L³, cooling ∝ L²), and the pilot's product is the design data that makes the full plant calculable — bought at pilot prices instead of plant prices."
+  "summary": "A new chemical product climbs a fixed ladder — idea, research, feasibility, development, pilot plant, full production, marketing — with feedback closing the loop. The ladder's economics is option-buying: each stage costs ~10× the last, and the feasibility study exists to kill weak projects while they are still cheap. The pilot plant is the hinge: scale-up is not arithmetic (volume ∝ L³, cooling ∝ L²), and the pilot's product is the design data that makes the full plant calculable — bought at pilot prices instead of plant prices.",
+  "mcs": [
+    {
+      "question": "The first stage in producing a new product is:",
+      "options": [
+        "Marketing",
+        "Idea/research identification",
+        "Plant building",
+        "Selling"
+      ],
+      "answer": "B",
+      "explanation": "Feasibility first."
+    },
+    {
+      "question": "A feasibility study checks:",
+      "options": [
+        "Only colour",
+        "Technical + economic viability",
+        "Only chemistry",
+        "Only staff"
+      ],
+      "answer": "B",
+      "explanation": "Both dimensions."
+    }
+  ],
+  "numericals": [
+    "Problem: Map one Nepali product (e.g. noodles seasoning) through the production stages."
+  ]
 }

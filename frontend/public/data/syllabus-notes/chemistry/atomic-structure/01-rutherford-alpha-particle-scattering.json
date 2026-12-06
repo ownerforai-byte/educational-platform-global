@@ -81,5 +81,82 @@
   "tabGroup": "Atomic-Structure-Learner-Notes",
   "source": "ravikishan",
   "duplicateType": 2,
-  "filename": "01-rutherford-alpha-particle-scattering.json"
+  "filename": "01-rutherford-alpha-particle-scattering.json",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe Rutherford's α-scattering experiment and its conclusions.",
+      "steps": [
+        "Gold foil, α-particles; most passed straight through",
+        "A few deflected at large angles; ~1 in 8000 rebounded",
+        "Conclusions: tiny dense positive nucleus; atom mostly empty; electrons around it"
+      ],
+      "answer": "The atom has a minute, dense, positively charged nucleus with electrons orbiting outside."
+    },
+    {
+      "id": "2",
+      "question": "State the limitations of Rutherford's model.",
+      "steps": [
+        "Maxwell's EM theory — orbiting electrons should radiate energy continuously",
+        "Spiralling electrons → atom collapse (~10⁻⁸ s), contradicted by stable atoms",
+        "No explanation of line spectra"
+      ],
+      "answer": "Classical electrodynamics dooms the orbiting electron — the model cannot explain atomic stability or spectra."
+    }
+  ],
+  "examNotes": [
+    "Link each observation (most pass, few deflect, rare rebound) to its conclusion — observation–conclusion pairs earn full marks."
+  ],
+  "mcs": [
+    {
+      "question": "Rutherford's model failed because orbiting electrons should:",
+      "options": [
+        "Attract the nucleus",
+        "Radiate energy and spiral in",
+        "Become neutral",
+        "Gain mass"
+      ],
+      "answer": "B",
+      "explanation": "Classical EM prediction."
+    },
+    {
+      "question": "Most α-particles passed straight through gold foil because the atom is:",
+      "options": [
+        "Dense throughout",
+        "Mostly empty space",
+        "Negatively charged",
+        "Solid"
+      ],
+      "answer": "B",
+      "explanation": "Nucleus is tiny."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: experiment + conclusions + limitations."
+  ],
+  "specialNotes": [
+    "The 1-in-8000 large-angle deflection is the key quantitative clue to the nucleus's small size — quote it."
+  ],
+  "numericals": [
+    "Problem: In the α-scattering experiment, what fraction of α-particles passing through gold foil deflected by more than 90°, and what does this imply about nuclear size?"
+  ],
+  "importantTasks": [
+    "Tabulate the three α-scattering observations against their conclusions."
+  ],
+  "keyPoints": [
+    "The gold-foil experiment's numbers tell the story: most α-particles passed straight through (atom mostly empty), about 1 in 8000 deflected beyond 90° (a dense positive core), and ~1 in 10⁴ bounced back.",
+    "The nucleus holds 99.9 % of the atom's mass in ~10⁻¹⁵ m — the atom is 10⁵ times wider than its core, the emptiness that lets α-particles sail through electron clouds."
+  ],
+  "importantConcepts": [
+    "Rutherford's planetary model: electrons orbit a tiny positive nucleus like planets around the sun — electrostatic attraction replacing gravity. Example: the model predicted atomic size ~10⁻¹⁰ m correctly but could not explain why orbiting electrons do not radiate away their energy.",
+    "Deflection geometry fixes nuclear size: the rare back-scattering of 5.5 MeV α-particles sets an upper bound of ~10⁻¹⁴ m on the nucleus — far smaller than the atom's 10⁻¹⁰ m. Example: the closer the α-particle's aim to the centre, the larger the deflection, following a 1/sin⁴(θ/2) law that Rutherford's analysis confirmed."
+  ],
+  "examShortTricks": [
+    "Quote the three observations in order (mostly straight through, some large deflections, rare bounce-backs) and pair each with its conclusion — the observation-conclusion pairing is the whole answer.",
+    "Size comparison memory hook: nucleus : atom = cricket ball : the stadium it sits in — the ratio carries the model's meaning."
+  ],
+  "importantStatements": [
+    "Rutherford's scattering experiment established that an atom's positive charge and nearly all its mass are concentrated in a tiny central nucleus.",
+    "Most of the atom is empty space, which is why the great majority of α-particles pass through the gold foil undeflected."
+  ]
 }

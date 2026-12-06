@@ -174,5 +174,15 @@
   "importantNotes": [
     "Chain rule = outside′(inside) × inside′ — every composite derivative reduces to this.",
     "Memorise: (tan⁻¹x)′ = 1/(1+x²), (sin⁻¹x)′ = 1/√(1−x²), (ln x)′ = 1/x, (aˣ)′ = aˣ ln a."
+  ],
+  "importantConcepts": [
+    "The standard table is the toolbox: d/dx xⁿ = nxⁿ⁻¹, sin → cos, cos → −sin, tan → sec², eˣ → eˣ, ln x → 1/x, and the inverse-trig set (sin⁻¹ → 1/√(1−x²), tan⁻¹ → 1/(1+x²)). Example: d/dx x⁵ = 5x⁴; d/dx tan⁻¹ x = 1/(1+x²).",
+    "Inverse-trig derivatives come in reciprocal pairs: d/dx sin⁻¹x = 1/√(1−x²) while d/dx cos⁻¹x is its NEGATIVE — the sign difference is the classic slip. Example: both are defined only for |x| < 1.",
+    "Exponential with any base: d/dx aˣ = aˣ ln a — eˣ is the special case ln e = 1, which is why e is the natural base. Example: d/dx 2ˣ = 2ˣ × 0.693.",
+    "The derivative measures instantaneous rate: for s(t) position, s′(t) is velocity; for V(r) volume, V′ is the rate of change of volume per unit radius. Example: V = (4/3)πr³ gives dV/dr = 4πr² — the sphere's surface area."
+  ],
+  "importantStatements": [
+    "The derivative of a function at a point is the limit of the average rate of change over a shrinking interval around that point.",
+    "Every standard derivative follows from the first-principles limit; the table is a shortcut, not a definition."
   ]
 }

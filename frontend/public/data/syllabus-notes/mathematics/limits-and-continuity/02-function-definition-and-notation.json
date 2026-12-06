@@ -21,7 +21,10 @@
     "## 9. Deep Conceptual — Domain as the First Question\n\n- Before any limit or continuity claim, ask **where the rule is defined**: denominators ≠ 0, even roots need radicand ≥ 0, logs need argument > 0, and piecewise rules carry their own boundaries. The domain is the set of inputs the machine accepts.\n- **Natural vs assigned domain:** a formula implies a natural domain (1/(x−2) excludes 2); a definition can extend it (declaring f(2) = 5 adds a point). Continuity questions live exactly at these seams — the formula's edge and the assigned value must agree.\n- **Domain reading decides limit strategy:** points *inside* the domain's open regions allow substitution; points on the boundary or excluded demand transformation or one-sided analysis. Triage begins with the domain, not with algebra.",
     "## 10. Deep Conceptual — Piecewise Functions as Conditional Machines\n\n- A piecewise definition is a **routing table**: the condition column decides which formula runs. Evaluating f(2.5) means checking which condition captures 2.5, not averaging formulas or guessing.\n- **The joints are where mathematics happens:** at a boundary point c shared by two pieces, the function's behaviour (limit, continuity, later differentiability) is decided by comparing the pieces' one-sided behaviour. A piecewise function is really several functions glued at seams.\n- **Consistency check as a design tool:** to make a piecewise function continuous at a joint, set the pieces' limits equal and solve for the unknown constant — the same three-part test run in reverse, from \"is it continuous\" to \"what value would make it so.\""
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ f(x) means f times x. ✅ f(x) is the function's output at input x — a name, not a product.",
+    "❌ f(x+1) = f(x) + 1 always. ✅ Only linear functions with slope 1 behave that way; generally substitute x+1 into the rule."
+  ],
   "practice": [
     "For f(x) = x² − 3x + 2, find f(0), f(2) and simplify [f(x+h) − f(x)]/h.",
     "Find the natural domain of (x + 1)/(x² − 4) and evaluate f(3).",
@@ -53,7 +56,10 @@
     "f: A -> B assigns exactly one image to each input; range = set of images, may be smaller than codomain. Equality of functions: same domain AND same values. Evaluation: substitute the whole input, including inside roots and piecewise branches. Difference quotient [f(x+h) - f(x)]/h: expand f(x+h) fully, factor out h, cancel (h != 0 licensed) - the derivative's seed. Natural domain: the usual bans. Piecewise: pick the branch whose interval contains the input; boundary ownership is declared by the definition."
   ],
   "summary": "Before limits, the vocabulary: a **function** f: A → B assigns exactly one image to each input, with **range** = the images actually achieved (possibly smaller than the codomain) and equality of functions requiring matching domains *and* values. **Evaluation** is wholesale substitution — including inside roots and piecewise branches, where the branch whose interval contains the input decides (boundary ownership is declared, not guessed). The **difference quotient** [f(x+h) − f(x)]/h is the topic's real protagonist: expanding f(x+h) fully (x² − 3x + 2 gives h(2x + h − 3)/h = 2x + h − 3) and cancelling h — licensed by h ≠ 0 — is the exact muscle the derivative will demand. The **natural domain** follows the standing bans; piecewise joints preview one-sided limits. Functions are expressions plus contracts: domain declared, branch chosen, h cancelled.",
-  "specialNotes": [],
+  "specialNotes": [
+    "Function notation f: X → Y names domain and codomain; range = actual outputs — distinguish codomain vs range.",
+    "Piecewise functions: evaluate using the piece whose condition catches the input."
+  ],
   "importantStatements": [
     "\"f: A -> B assigns exactly one image per input; [f(x+h) - f(x)]/h is the difference quotient; piecewise evaluation selects the branch containing the input.\""
   ],
@@ -66,11 +72,48 @@
   "examNotes": [
     "Show the expansion of f(x + h) line by line - compressed jumps hide sign errors and lose method marks."
   ],
-  "mcs": [],
+  "mcs": [
+    {
+      "question": "A function assigns to each input:",
+      "options": [
+        "Two outputs",
+        "Exactly one output",
+        "No output",
+        "Infinitely many outputs"
+      ],
+      "answer": "B",
+      "explanation": "Single-valuedness is the definition."
+    },
+    {
+      "question": "The domain of 1/(x−1) is:",
+      "options": [
+        "ℝ",
+        "ℝ − {1}",
+        "(1,∞)",
+        "x > 0"
+      ],
+      "answer": "B",
+      "explanation": "Exclude the pole."
+    },
+    {
+      "question": "f(x) = 5 is:",
+      "options": [
+        "Not a function",
+        "A constant function",
+        "A relation only",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "One output for every input — still a function."
+    }
+  ],
   "importantConcepts": [
     "Evaluation discipline is the hidden prerequisite of calculus: f(x + h) expanded correctly today is the difference quotient tomorrow."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Evaluate three functions at given points including a piecewise one.",
+    "Find domain and range for one radical and one rational function."
+  ],
   "duplicateType": 1,
   "enrichedContent": {
     "notes": [
@@ -130,5 +173,75 @@
       "**NEB-style (4m): Given f(x) = √(x − 2), state the domain and evaluate lim_{x→2⁺} f(x), explaining why the two-sided limit at 2 is not asked.** — **Domain:** even root needs radicand ≥ 0 ⟹ x − 2 ≥ 0 ⟹ **x ≥ 2**, i.e. [2, ∞). **Right-hand limit:** as x → 2 from inside the domain, √(x−2) → √0 = **0**. **Why one-sided only:** the left side x < 2 is outside the domain — the function has no values there to approach through, so a left-hand limit is not merely different, it is **undefined**; the two-sided limit at 2 does not exist because one side has no data. **Deep point:** the domain's boundary converts a limit question into a one-sided question automatically — endpoints of domains always truncate the existence theorem to the side that exists, which is why continuity on a closed interval is defined with one-sided tests at the endpoints.",
       "**NEB-style (5m): For f(x) = x² and g(x) = 2x + 1, compute (f∘g)(x) and (g∘f)(x), and evaluate lim_{x→1} (f∘g)(x) using the composition theorem.** — **(f∘g)(x) = f(g(x)) = (2x + 1)² = 4x² + 4x + 1.** **(g∘f)(x) = g(f(x)) = 2x² + 1** — different results, confirming composition is not commutative: the machines run in the order written, inside-out. **Limit via the composition theorem:** g is a polynomial, continuous everywhere; f is a polynomial, continuous everywhere. The theorem: if g is continuous at a and f is continuous at g(a), then lim_{x→a} f(g(x)) = f(lim_{x→a} g(x)). **Apply:** lim_{x→1} g(x) = 3 (substitution), then f(3) = 9 ⟹ **lim = 9**. **Direct check:** (f∘g)(x) = 4x² + 4x + 1 at x = 1 gives 4 + 4 + 1 = 9 ✓. **Deep point:** the composition theorem is the licence to push a limit *through* a continuous machine — evaluate the inner limit first, then feed the result to the outer function; it fails exactly when the outer function is discontinuous at the inner limit, which is the seam where continuity genuinely does work."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "If f(x) = x² − 3x, find f(2), f(−1), f(a+1).",
+      "steps": [
+        "f(2) = 4 − 6 = −2",
+        "f(−1) = 1 + 3 = 4",
+        "f(a+1) = (a+1)² − 3(a+1) = a² − a − 2"
+      ],
+      "answer": "−2, 4, a² − a − 2."
+    },
+    {
+      "id": "2",
+      "question": "State the difference between a relation and a function.",
+      "steps": [
+        "Relation — any set of ordered pairs",
+        "Function — every first component maps to exactly one second",
+        "Vertical-line test on the graph"
+      ],
+      "answer": "Function = single-valued relation."
+    },
+    {
+      "id": "3",
+      "question": "Find the domain of f(x) = √(4 − x²).",
+      "steps": [
+        "4 − x² ≥ 0",
+        "x² ≤ 4"
+      ],
+      "answer": "[−2, 2]."
+    }
+  ],
+  "numericals": [
+    "f(x) = 2x + 1: solve f(x) = 7 → x = 3; f⁻¹(x) = (x−1)/2 — inverse from the rule.",
+    "f(x) = x/(x−1): compute f(f(x)) = (x/(x−1))/((x/(x−1))−1) = x — self-inverse!"
+  ],
+  "mcqs": [
+    {
+      "question": "A function assigns to each input:",
+      "options": [
+        "Two outputs",
+        "Exactly one output",
+        "No output",
+        "Infinitely many outputs"
+      ],
+      "answer": "B",
+      "explanation": "Single-valuedness is the definition."
+    },
+    {
+      "question": "The domain of 1/(x−1) is:",
+      "options": [
+        "ℝ",
+        "ℝ − {1}",
+        "(1,∞)",
+        "x > 0"
+      ],
+      "answer": "B",
+      "explanation": "Exclude the pole."
+    },
+    {
+      "question": "f(x) = 5 is:",
+      "options": [
+        "Not a function",
+        "A constant function",
+        "A relation only",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "One output for every input — still a function."
+    }
+  ]
 }

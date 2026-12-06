@@ -198,5 +198,9 @@
     "Discrete RV: X maps outcomes to numbers; P(X = xᵢ) with Σpᵢ = 1, each 0 ≤ pᵢ ≤ 1",
     "Mean E(X) = Σ xᵢpᵢ; Variance = E(X²) − [E(X)]²; SD = √Var",
     "CDF: F(x) = P(X ≤ x) — non-decreasing, right-continuous, from 0 to 1"
+  ],
+  "keyPoints": [
+    "A random variable maps outcomes to numbers: X = heads in two coins takes 0, 1, 2 with probabilities ¼, ½, ¼.",
+    "Every distribution table must pass two checks: all probabilities ≥ 0 and the sum = 1."
   ]
 }

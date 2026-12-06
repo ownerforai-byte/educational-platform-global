@@ -20,18 +20,16 @@
     "When does the linear law fail?"
   ],
   "formulas": [
-    "dθ/dt = −k (θ − θ0)",
-    "k = K /(mc)"
+    "Cooling equation: dθ/dt = −k(θ − θ₀) — tea 55 K above the room loses temperature at k × 55; as the excess shrinks to 5 K, the rate shrinks elevenfold, the curve flattening by law.",
+    "Cooling constant: k = K/(mc) — the surface coefficient K divided by the thermal capacity mc; doubling the water mass halves k, stretching every cooling time proportionally."
   ],
   "keyPoints": [
-    "The rate of cooling is proportional to the excess temperature.",
-    "The law is for a small excess.",
-    "k depends on surface and on mc.",
-    "The surrounding temperature θ0 is constant."
+    "The law is for a small excess: dθ/dt = −k(θ − θ₀) holds when convection dominates and θ − θ₀ is modest (~up to 30–40 K); large excesses need Stefan's T⁴ instead.",
+    "k depends on surface and on mc: k = K/(mc) — a larger surface area raises K (faster cooling); a larger thermal capacity mc lowers k (slower cooling)."
   ],
   "summary": "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature covers essential principles and applications.",
   "specialNotes": [
-    "K grows with surface area.",
+    "K grows with surface area: K = hA for heat-transfer coefficient h — a wide shallow dish cools faster than a tall narrow one at the same content; surface area is the radiator's design variable.",
     "A fan adds forced convection and takes the situation outside the simple law."
   ],
   "importantStatements": [
@@ -94,10 +92,10 @@
     }
   ],
   "importantConcepts": [
-    "Newton's law of cooling",
-    "Excess temperature",
-    "Rate of fall",
-    "Role of mc"
+    "Newton's law of cooling — the rate of temperature fall is proportional to the excess over the surroundings: dθ/dt = −k(θ − θ₀), valid for small excesses (forced convection conditions). Example: tea at 80 °C in a 25 °C room cools at a rate proportional to its 55 K excess; as the excess halves, so does the cooling rate.",
+    "Excess temperature — θ − θ₀ is the quantity that decays, not θ itself: the body approaches room temperature asymptotically, never reaching it. Example: the excess halves in equal time intervals (exponential), so the tea gets within 1 K of the room but never exactly there.",
+    "Rate of fall and its measure — dθ/dt read from the tangent of the θ–t curve, or measured between two close times. Example: falling 60→55 K in 100 s gives an average rate of 0.05 K/s at ~57.5 K excess — the ratio defines the cooling constant k ≈ 8.7 × 10⁻⁴ s⁻¹.",
+    "Role of mc — the thermal capacity mc buffers the cooling: k = K/(mc), where K is the surface heat-transfer coefficient. Example: a full kettle (large mc) cools slower than a half-full one in the same room — the water equivalent is inside the constant."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",
@@ -115,8 +113,8 @@
     "Finish with the number, the unit, and the direction when the quantity has one."
   ],
   "universalFacts": [
-    "dθ/dt = −k (θ − θ0)",
-    "k = K /(mc)"
+    "dθ/dt = −k(θ − θ₀) is exponential decay's differential form: the solution θ − θ₀ = (θ₁ − θ₀)e^(−kt) follows by separation of variables — the excess halves every ln2/k seconds.",
+    "k = K/(mc) separates the environment (K) from the body (mc): the same cup of tea cools at different rates on a windy versus still day (K changes) or when half-drunk (mc changes)."
   ],
   "animation3D": "physics",
   "motionGraphics": "physics",
@@ -179,5 +177,9 @@
   "relevance": 94,
   "unitSlug": "quantity-of-heat",
   "topicSlug": "07-newtons-law-rate-of-fall-of-temperature",
-  "topicTitle": "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature"
+  "topicTitle": "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature",
+  "numericals": [
+    "Problem: A liquid cools from 70 °C to 60 °C in 5 min and from 60 °C to 50 °C in 8 min. Comment on the law's validity and estimate k behaviour.",
+    "Problem: Outline how two liquids with equal masses compare specific heats via cooling rates."
+  ]
 }

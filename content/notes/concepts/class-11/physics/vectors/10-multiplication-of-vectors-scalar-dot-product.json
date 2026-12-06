@@ -220,5 +220,15 @@
   "numericals": [
     "Problem: A = 2î + 3ĵ, B = 4î − ĵ. Compute A·B and the angle between them.",
     "Problem: Compute |A×B| for A = 3 N east, B = 4 N north, and state the direction."
+  ],
+  "formulas": [
+    "Dot in components: a·b = a₁b₁ + a₂b₂ + a₃b₃ — (2,3,1)·(1,0,4) = 2 + 0 + 4 = 6; zero result means perpendicular vectors.",
+    "Cross magnitude: |a×b| = ab sin θ — area of the parallelogram the two vectors span; a×a = 0 because sin 0° = 0 (no parallelogram, no area).",
+    "Magnitude check: |a| = √(a² + b² + c²) — needed before any unit vector or cross product; (2,3,6) has magnitude 7 exactly."
+  ],
+  "keyPoints": [
+    "Dot product A·B = AB cos θ is a scalar: work W = F·d, power P = F·v — it measures how much of one vector lies along the other.",
+    "Cross product A×B = AB sin θ n̂ is a vector perpendicular to both, direction by the right-hand rule: torque τ = r×F, magnetic force F = qv×B.",
+    "Component forms: A·B = AₓBₓ + A_yB_y + A_zB_z; the cross product's components come from the 3×3 determinant — î(aybz − azby) − ĵ(axbz − azbx) + k̂(axby − aybx)."
   ]
 }

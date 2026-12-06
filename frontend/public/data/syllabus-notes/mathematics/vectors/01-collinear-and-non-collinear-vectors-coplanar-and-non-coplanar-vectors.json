@@ -49,9 +49,8 @@
     "Points collinear: (b − a) × (c − a) = 0; four points coplanar: [AB AC AD] = 0"
   ],
   "numericals": [
-    "Use  a·b = a₁b₁+a₂b₂+a₃b₃  — pick reasonable values, solve, and check the units.",
-    "Use  |a×b| = |a||b|sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  |a| = √(a²+b²+c²)  — pick reasonable values, solve, and check the units."
+    "Collinearity via determinant: |a₁ a₂; b₁ b₂| = 0 ⇔ dependent — test (2,3) and (4,6): det = 12−12 = 0 → collinear with origin.",
+    "Coplanarity of three vectors in 3D: scalar triple product = 0 — the test to memorise."
   ],
   "keyPoints": [
     "Collinear vectors: parallel to one line; b = la for scalar l; test a x b = 0; component ratios a1/b1 = a2/b2 = a3/b3 (non-zero components). Coplanar vectors: parallel to one plane; test [a b c] = a.(b x c) = 0; equivalently c = la + mb. Points A, B, C collinear iff AB || AC i.e. (b-a) x (c-a) = 0. Four points coplanar iff [AB AC AD] = 0. Two vectors are always coplanar; collinearity is the two-vector condition, coplanarity the three-vector condition."
@@ -146,5 +145,78 @@
   ],
   "examNotes": [
     "State which test you are using and why it applies — the marker looks for the geometric reason, not just the arithmetic."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Express d = (5, 7) as a linear combination of a = (1, 2) and b = (2, 1).",
+      "steps": [
+        "d = xa + yb → 5 = x + 2y, 7 = 2x + y",
+        "Solve: x = 3, y = 1"
+      ],
+      "answer": "d = 3a + b."
+    },
+    {
+      "id": "2",
+      "question": "Define linearly dependent and independent vectors.",
+      "steps": [
+        "Dependent — one is a scalar combination of the others (c₁a + c₂b + c₃c = 0 with non-trivial c)",
+        "Independent — only the trivial combination gives 0",
+        "Two non-zero vectors: dependent ⇔ parallel"
+      ],
+      "answer": "Dependence = non-trivial zero combination exists."
+    },
+    {
+      "id": "3",
+      "question": "Are a = (1, 2) and b = (2, 4) independent?",
+      "steps": [
+        "b = 2a — scalar multiple",
+        "Dependent"
+      ],
+      "answer": "Dependent (parallel)."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Two non-zero vectors are linearly dependent iff they are:",
+      "options": [
+        "Perpendicular",
+        "Parallel",
+        "Unit",
+        "Equal"
+      ],
+      "answer": "B",
+      "explanation": "One is a scalar multiple of the other."
+    },
+    {
+      "question": "Three vectors are coplanar when their scalar triple product is:",
+      "options": [
+        "1",
+        "0",
+        "Max",
+        "Negative"
+      ],
+      "answer": "B",
+      "explanation": "Zero volume of the parallelepiped."
+    },
+    {
+      "question": "In ℝ², any three vectors are:",
+      "options": [
+        "Independent",
+        "Dependent",
+        "Unit",
+        "Orthogonal"
+      ],
+      "answer": "B",
+      "explanation": "More vectors than the dimension → dependent."
+    }
+  ],
+  "specialNotes": [
+    "Dependence test for 2D: determinant of components; for 3D: scalar triple product — mechanical checks.",
+    "Basis = spanning + independent; î, ĵ, k̂ is the standard basis of ℝ³."
+  ],
+  "importantTasks": [
+    "Express two vectors as combinations of two given ones and note when it is impossible.",
+    "Decide dependence for four vector sets with the determinant/triple-product tests."
   ]
 }

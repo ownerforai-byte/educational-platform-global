@@ -53,18 +53,17 @@
     "What stays constant during boiling?"
   ],
   "formulas": [
-    "Q = mcΔT",
-    "Q = mL",
+    "Sensible heat before/after the phase change: Q = mcΔT — ice warming from −20 to 0 °C takes 0.2 × 2100 × 20 = 8.4 kJ BEFORE any melting starts.",
+    "Latent heat: Q = mL — then 0.2 kg ice melts for 0.2 × 334,000 = 66.8 kJ at constant 0 °C; the plateau consumes forty times the preceding warming.",
     "cp = 1.5×cv + R (Mayer, for ideal gas)"
   ],
   "numericals": [
     "How much heat melts 0.20 kg of ice at 0°C and then warms the water to 20°C? Take L_f = 3.34 × 10^5 J/kg and c = 4200 J kg^-1 K^-1."
   ],
   "keyPoints": [
-    "Latent heat changes the state at constant temperature.",
-    "Fusion is solid to liquid.",
-    "Vaporization is liquid to gas.",
-    "L is heat per unit mass."
+    "Fusion is solid to liquid: Q = mL_f with L_f = 334 kJ/kg — the bond-loosening cost, absorbed on melting and released identically on freezing.",
+    "Vaporisation is liquid to gas: Q = mL_v with L_v = 2,260 kJ/kg — the bond-breaking cost, ~7× fusion; steam burns are this number applied to skin.",
+    "L is heat per unit mass (J/kg), measured at constant temperature — the plateau on the heating curve; convert grams to kg before multiplying."
   ],
   "summary": "Specific latent heat is the heat per unit mass for a change of state at constant temperature, Q = m L. Fusion covers melting and freezing. Vaporization covers boiling and condensation. A path that both changes state and changes temperature needs an m L term and an mc Δθ term.",
   "mcqs": [
@@ -120,7 +119,7 @@
   ],
   "examShortTricks": [
     "Change of state: m L. Change of temperature: mc Δθ.",
-    "Do the journey in order."
+    "Do the journey in order: −20 °C ice → 0 °C ice (sensible) → water at 0 °C (fusion) → 100 °C water (sensible) → steam (vaporisation) → 110 °C steam (sensible) — five Q terms, summed in sequence; skipping a segment is the standard lost mark."
   ],
   "specialNotes": [
     "Values of L depend on the pressure. The quoted values are for standard atmospheric pressure.",
@@ -131,10 +130,9 @@
     "Keep ice at 0°C and steam at 100°C unless the question moves them further."
   ],
   "importantConcepts": [
-    "Latent heat of fusion",
-    "Latent heat of vaporization",
-    "Q = m L",
-    "Constant temperature"
+    "Latent heat of fusion — energy to melt without temperature change: L_f = 334 kJ/kg for ice; the crystal loosens, molecular speeds stay. Example: 0.2 kg ice at 0 °C absorbing 66.8 kJ becomes water STILL at 0 °C.",
+    "Latent heat of vaporisation — energy to vaporise: L_v = 2,260 kJ/kg for water, ~7× L_f because ALL intermolecular bonds must break, not just loosen. Example: 0.2 kg steam condensing releases 452 kJ — more than twice what the same mass of boiling water releases cooling to 0 °C (84 kJ).",
+    "Q = mL at constant temperature — the heating curve's plateau: melting and boiling both hold temperature while energy flows. Example: heating ice from −20 to +110 °C needs five terms: sensible(ice) + fusion + sensible(water) + vaporisation + sensible(steam), added in journey order."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",

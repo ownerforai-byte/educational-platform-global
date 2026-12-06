@@ -195,5 +195,9 @@
     "Product: (uv)′ = u′v + uv′; Quotient: (u/v)′ = (u′v − uv′)/v²",
     "Chain: dy/dx = dy/du · du/dx (differentiate outside-in, multiply along the way)",
     "Combined example: d/dx [u(x)]ⁿ = n·uⁿ⁻¹·u′ (power rule + chain)"
+  ],
+  "keyPoints": [
+    "Product rule keeps both factors: (uv)′ = u′v + uv′ — never u′v′; verify with x·x² → 3x².",
+    "Chain rule reads inside-out: differentiate the outer function with the inner intact, then multiply by the inner's derivative — sin(x²) → cos(x²)·2x."
   ]
 }

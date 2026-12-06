@@ -170,5 +170,19 @@
   "importantNotes": [
     "dP/dt = kP → P = P₀e^(kt) — one equation covers bacteria, radioactive decay (k < 0) and cooling (on the excess).",
     "Half-life/doubling time = ln2/|k| — compute k from data first."
+  ],
+  "importantConcepts": [
+    "Exponential growth/decay: dN/dt = kN solves to N = N₀e^(kt) — rate proportional to amount. Example: bacteria doubling every 3 h have k = ln2/3 ≈ 0.231/h; N(t) = N₀·2^(t/3).",
+    "Half-life and doubling time: the constant t½ = ln2/|k| is independent of the starting amount — the exponential's signature. Example: carbon-14 (t½ = 5,730 y) at 25 % of living level dates to 2 × 5,730 = 11,460 years.",
+    "Newton's cooling: dθ/dt = −k(θ − θ₀) gives θ − θ₀ = (θ₁ − θ₀)e^(−kt) — the EXCESS decays exponentially. Example: tea 55 K above the room halves its excess every ln2/k seconds.",
+    "Population dynamics: logistic dP/dt = rP(1 − P/K) models growth that saturates at carrying capacity K. Example: early-phase logistic looks exponential; near K the growth stalls — the difference between bacteria in a broth and bacteria in a jar."
+  ],
+  "examShortTricks": [
+    "Read k from any two data points: k = ln(N₂/N₁)/(t₂ − t₁) — one division gives the rate constant; then N(t) = N₁e^(k(t−t₁)) reproduces everything else.",
+    "Half-life arithmetic: after n half-lives, N = N₀/2ⁿ — 3 half-lives leave one-eighth; no exponentials needed for whole multiples."
+  ],
+  "importantStatements": [
+    "When a quantity changes at a rate proportional to itself, it follows an exponential law, and equal time intervals multiply the quantity by a fixed factor.",
+    "In Newton's law of cooling it is the difference between the body's temperature and the surroundings' temperature that decays exponentially."
   ]
 }

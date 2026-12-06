@@ -168,5 +168,15 @@
   "importantNotes": [
     "Spot ∫f′/f first (→ ln|f|); then substitution; then parts; partial fractions last — the triage order.",
     "By-parts: u by LIATE (Log, Inverse trig, Algebraic, Trig, Exponential)."
+  ],
+  "importantConcepts": [
+    "Substitution (u-substitution): choose u = an inner function whose du appears in the integrand — the chain rule reversed. Example: ∫2x·(x²+1)⁵ dx with u = x²+1 becomes ∫u⁵du = (x²+1)⁶/6 + C.",
+    "Integration by parts: ∫u dv = uv − ∫v du, reversing the product rule; choose u by LIATE (Log, Inverse trig, Algebraic, Trig, Exponential — first-listed becomes u). Example: ∫x eˣdx = xeˣ − ∫eˣdx = xeˣ − eˣ + C.",
+    "Partial fractions: for rational functions with factorable denominators, split into simpler fractions and integrate termwise. Example: 1/(x²−1) = ½[1/(x−1) − 1/(x+1)] integrates to ½ln|(x−1)/(x+1)| + C.",
+    "Method choice: substitution for composites, parts for products of unlike types, partial fractions for rationals — classify the integrand before touching algebra. Example: ∫x sin x dx is a product → parts; ∫sin³x cos x dx is a composite → substitution."
+  ],
+  "importantStatements": [
+    "Integration by parts trades one integral for another: ∫u dv = uv − ∫v du, and the choice of u should make the new integral simpler.",
+    "Any rational function with a factorable denominator can be written as a sum of partial fractions, each of which integrates to a logarithm or an arctangent."
   ]
 }

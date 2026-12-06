@@ -196,5 +196,9 @@
     "Parametric: dy/dx = (dy/dt)/(dx/dt); second derivative d²y/dx² = d(dy/dx)/dt ÷ dx/dt",
     "Implicit: differentiate both sides w.r.t. x treating y as y(x) — every y-term produces a dy/dx factor; then solve algebraically",
     "Example structure: x² + y² = 25 → 2x + 2y(dy/dx) = 0 → dy/dx = −x/y"
+  ],
+  "keyPoints": [
+    "Parametric slope: dy/dx = (dy/dt)/(dx/dt) — divide the velocity components; second derivatives need the quotient form, not a ratio of second derivatives.",
+    "Implicit: every y-term contributes a chain-rule y′ factor; solve the resulting linear equation for y′ — x² + y² = 25 gives y′ = −x/y."
   ]
 }

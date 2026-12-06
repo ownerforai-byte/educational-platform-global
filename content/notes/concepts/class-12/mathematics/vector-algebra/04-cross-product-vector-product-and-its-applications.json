@@ -169,5 +169,19 @@
   "importantNotes": [
     "a×b: |a||b|sinθ n̂, anti-commutative, distributive.",
     "|a×b| = parallelogram area; ½ of it = triangle area."
+  ],
+  "importantConcepts": [
+    "Definition: a × b is a VECTOR of magnitude |a||b|sin θ, perpendicular to both, oriented by the right-hand rule — order matters: b × a = −(a × b). Example: i × j = k, j × i = −k.",
+    "Component formula: a × b = determinant |i j k; a₁ a₂ a₃; b₁ b₂ b₃| — expand along the top row. Example: (1,2,3) × (4,5,6) = (2·6−3·5, 3·4−1·6, 1·5−2·4) = (−3, 6, −3).",
+    "Area applications: |a × b| = area of the parallelogram with sides a, b (half of it for the triangle) — geometry from algebra. Example: sides (1,0,0) and (0,2,0): |i × 2j| = 2, the rectangle's area.",
+    "Torque and moment: τ = r × F — the turning effect about a pivot; the lever arm lives in the cross product. Example: 10 N at the end of a 0.5 m wrench at 90°: τ = 5 N·m along the bolt's axis."
+  ],
+  "examShortTricks": [
+    "Parallel test: a × b = 0 ⇔ sin θ = 0 ⇔ collinear vectors — the cross product's zero is the collinearity certificate, just as the dot product's zero certifies perpendicularity.",
+    "Determinant expansion: i-component = a₂b₃ − a₃b₂, j = a₃b₁ − a₁b₃, k = a₁b₂ − a₂b₁ — memorise the three 2×2 minors; sign slips on the j-component are the classic error."
+  ],
+  "importantStatements": [
+    "The vector product of two vectors is a vector perpendicular to both, with magnitude equal to the product of the magnitudes and the sine of the angle between them.",
+    "The magnitude of the vector product of two vectors equals the area of the parallelogram whose adjacent sides are those vectors."
   ]
 }

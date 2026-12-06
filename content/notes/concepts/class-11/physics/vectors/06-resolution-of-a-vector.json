@@ -211,5 +211,10 @@
     "Components: aₓ = a cos θ, a_y = a sin θ; a = aₓî + a_yĵ",
     "Recombination: a = √(aₓ² + a_y²), tan θ = a_y/aₓ",
     "Unit vectors: î ⊥ ĵ ⊥ k̂; any vector = sum of its components"
+  ],
+  "keyPoints": [
+    "cos for the adjacent axis, sin for the other: θ measured from x gives Fₓ = F cos θ and F_y = F sin θ — mispairing them swaps the components and every downstream answer.",
+    "Convert units before substituting: degrees vs radians matters only in calculators, but newtons vs kgf matters everywhere — settle the unit first.",
+    "Quote the unit with the result: 'Fₓ = 40 N, F_y = 30 N' — both components carry the unit; the vector's own unit transfers to each component."
   ]
 }

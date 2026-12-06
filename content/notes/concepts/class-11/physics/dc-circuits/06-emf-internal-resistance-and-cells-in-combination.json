@@ -131,5 +131,29 @@
   ],
   "importantTasks": [
     "Compute terminal voltage and current for one loaded cell."
+  ],
+  "formulas": [
+    "Application formula for EMF and Internal Resistance",
+    "Derivation result for EMF and Internal Resistance"
+  ],
+  "keyPoints": [
+    "V = E − Ir; I = E/(R + r); KCL junctions, KVL loops."
+  ],
+  "importantConcepts": [
+    "EMF ε is the open-circuit terminal voltage (work per coulomb by the cell); terminal voltage V = ε − Ir drops when current flows — the difference IS the internal drop.",
+    "Maximum power transfer: load R = r delivers P_max = ε²/4r — efficiency then only 50%, explaining why real systems run above matched resistance."
+  ],
+  "examples": [
+    "Real-world application of EMF and Internal Resistance",
+    "Practical demonstration of EMF and Internal Resistance concepts",
+    "Diagram-based question on EMF and Internal Resistance",
+    "Application in daily life involving EMF and Internal Resistance"
+  ],
+  "examShortTricks": [
+    "Find r from two readings: r = (ε − V)/I — one voltmeter reading under load plus the EMF gives r directly.",
+    "Charging vs discharging: while charging, V = ε + Ir (terminal voltage EXCEEDS EMF) — the sign flip is the favourite trick question."
+  ],
+  "importantStatements": [
+    "\"Kirchhoff's voltage law: the algebraic sum of the emfs in a closed loop equals the algebraic sum of the potential drops.\""
   ]
 }

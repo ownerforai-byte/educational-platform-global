@@ -175,5 +175,15 @@
   "importantNotes": [
     "P(X=r) = ⁿCᵣpʳq^(n−r); mean np, variance npq.",
     "Conditions: fixed n, two outcomes, constant p, independent trials."
+  ],
+  "importantConcepts": [
+    "Binomial conditions: n independent trials, each with the same success probability p, counting X = number of successes — the four-part checklist. Example: 10 free throws at 70 %: binomial with n = 10, p = 0.7.",
+    "Probability formula: P(X = r) = C(n,r)pʳqⁿ⁻ʳ with q = 1 − p — the binomial coefficients weight the success/failure patterns. Example: exactly 7 of 10: C(10,7)(0.7)⁷(0.3)³ ≈ 0.267.",
+    "Mean and variance: μ = np, σ² = npq — mean and spread in one substitution. Example: n = 10, p = 0.7: μ = 7, σ² = 2.1, σ ≈ 1.45.",
+    "Shape: p < ½ skews right, p > ½ skews left, p = ½ is symmetric — the distribution's skew mirrors the success probability. Example: coin flips (p = ½) peak at n/2 with perfect symmetry."
+  ],
+  "importantStatements": [
+    "In a binomial distribution with parameters n and p, the mean is np and the variance is npq, where q = 1 − p.",
+    "The binomial distribution gives the probability of exactly r successes in n independent trials, each with the same success probability."
   ]
 }

@@ -26,7 +26,7 @@
     "Solve at least 5 problems on laws of refraction from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Solve one Snell problem."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
@@ -48,18 +48,14 @@
   ],
   "formulas": [],
   "keyPoints": [
-    "n1 sin i = n2 sin r",
-    "n = c / v",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "n₁ sin i = n₂ sin r: angles from the normal; into a denser medium the ray bends toward it — air (1.00) to water (1.33) at 45° gives r = 32°.",
+    "n = c/v: refractive index as the speed ratio — water's 1.33 means light travels 2.25 × 10⁸ m/s there; the faster the medium, the smaller n, the less the bend.",
+    "Convert units before substituting: angles in degrees into sin directly; n values are ratios, wavelength-dependent (blue bends more than red in the same glass).",
+    "Quote the unit with the result: 'r = 32°' for angles; 'n = 1.33' for indices — neither carries a unit, and pretending otherwise confuses the marker."
   ],
   "summary": "Laws of Refraction is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Laws of Refraction applies",
-    "Note 2: Laws of Refraction connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Laws of Refraction",
-    "Note 4: Remember the units and dimensions involved in Laws of Refraction",
-    "Note 5: Laws of Refraction frequently appears in examination questions"
+    "Optical fibres use continuous TIR at grazing incidence — explain the core-and-cladding design."
   ],
   "importantStatements": [
     "Refraction bends a ray toward the normal when it enters a slower medium. The index is the vacuum speed divided by the speed in the medium, and Snell's law uses that index. Frequency stays the same, so a higher index means a shorter wavelength.",
@@ -67,54 +63,41 @@
     "A ray in air meets glass of index 1.50 at 45° to the normal. Find sin r. n1 sin i = n2 sin r, with n1 = 1. sin 45° = 0.707."
   ],
   "importantNotes": [
-    "Note 2: Remember the distinction between different types in Laws of Refraction",
-    "Note 3: Laws of Refraction has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Laws of Refraction",
-    "Note 5: Cross-check your answers using alternative methods for Laws of Refraction"
+    "Snell's law with n = c/v: the SAME quantity enters as a speed ratio and as a bending law — n_water = 1.33 means light at 2.25 × 10⁸ m/s and sin r = sin i/1.33.",
+    "TIR condition: i > C with sin C = 1/n (dense-to-rare only) — water-to-air C = 48.6°; an underwater lamp shining up at 50° from vertical reflects back into the pool entirely."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Laws of Refraction formula",
-    "Trick 2: Elimination technique for Laws of Refraction MCQs",
-    "Trick 3: Dimensional analysis shortcut for Laws of Refraction",
-    "Trick 4: Memory aid for Laws of Refraction formulas",
-    "Trick 5: Time-saving approach for Laws of Refraction problems"
+    "Slab lateral shift d = t sin(i − r)/cos r — substitute and compute; at i = 0 the shift is zero.",
+    "Multiple media chains: multiply refractive indices pairwise (n₁₃ = n₁₂ × n₂₃) — relative indices chain like ratios."
   ],
   "examNotes": [
-    "Focus on numerical problems from Laws of Refraction",
+    "TIR needs BOTH conditions stated — angle and direction of density change.",
     "Practice previous year questions on Laws of Refraction",
     "Learn the derivations for Laws of Refraction thoroughly",
     "Review common mistakes related to Laws of Refraction"
   ],
   "mcs": [
     {
-      "question": "The primary application of Laws of Refraction is in:",
+      "question": "The critical angle for a medium of n = 2 is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "30°",
+        "45°",
+        "60°",
+        "90°"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "sin C = 1/2."
     },
     {
-      "question": "For Laws of Refraction, which condition is necessary?",
+      "question": "Light travelling from glass to air above C undergoes:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Refraction",
+        "Absorption",
+        "Total internal reflection",
+        "Dispersion"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Laws of Refraction?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "No refracted ray."
     },
     {
       "question": "Which statement about Laws of Refraction is FALSE?",
@@ -128,18 +111,11 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Laws of Refraction",
-    "Concept 2: Key theorem or principle in Laws of Refraction",
-    "Concept 3: Important application area of Laws of Refraction",
-    "Concept 4: Fundamental relationship in Laws of Refraction",
-    "Concept 5: Connection between Laws of Refraction and other topics"
+    "Refractive index measures optical density via speed ratio n = c/v; it also equals real/apparent depth — two independent definitions, one number.",
+    "Lateral shift through a slab grows with thickness and incidence angle but vanishes at normal incidence — the slab displaces without deviating."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Laws of Refraction",
-    "Task 2: Derive the main formula for Laws of Refraction",
-    "Task 3: Create a concept map for Laws of Refraction",
-    "Task 4: Practice previous year exam questions on Laws of Refraction",
-    "Task 5: Explain Laws of Refraction to a peer or study group"
+    "Compute one refraction angle and one critical angle."
   ],
   "mcqs": [
     {
@@ -195,5 +171,9 @@
       ],
       "answer": "sin r = 0.471, so r is about 28°."
     }
+  ],
+  "numericals": [
+    "Problem: Light passes from water (n = 1.33) to glass (n = 1.5) at 40° incidence — find the refraction angle.",
+    "Problem: Find the critical angle for glass–air (n = 1.5)."
   ]
 }

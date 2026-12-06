@@ -237,5 +237,15 @@
   "importantNotes": [
     "d = |ax₁+by₁+c|/√(a²+b²+c²)... (a²+b²) — normalised distance to a line.",
     "Bisectors: L₁/√(a₁²+b₁²) = ±L₂/√(a₂²+b₂²); same-sign c's pick the origin side."
+  ],
+  "importantConcepts": [
+    "Perpendicular distance: d = |ax₁ + by₁ + c|/√(a² + b²) — substitute the point into the normalised line equation. Example: distance from (3, 4) to 3x + 4y + 5 = 0: |9 + 16 + 5|/5 = 6 units.",
+    "Distance sign tells the side: without the absolute value, positive and negative values mark the two half-planes — the algebra behind half-plane tests. Example: origin gives +5/5 = +1, so (3,4) and origin... verify by substitution: 3(0)+4(0)+5 = +5 > 0 — same side.",
+    "Angle bisectors: the two lines equidistant from ax + by + c = 0 and a′x + b′y + c′ = 0 are (ax+by+c)/√(a²+b²) = ±(a′x+b′y+c′)/√(a′²+b′²) — one sign for each bisector. Example: the two signs give the internal and external bisectors.",
+    "Choosing the bisector: substitute a test point (like the origin) to see which equation carries the interior — the bisector through the region where the signed distances agree is the internal one. Example: with both constants positive near the interior, the '+' equation is the internal bisector."
+  ],
+  "importantStatements": [
+    "The length of the perpendicular from a point to a line is the absolute value of the line equation evaluated at the point, divided by the square root of the sum of the squares of the coefficients of x and y.",
+    "The equations of the bisectors of the angles between two lines are obtained by equating the perpendicular distances from a point to the two lines, with equal and opposite signs."
   ]
 }

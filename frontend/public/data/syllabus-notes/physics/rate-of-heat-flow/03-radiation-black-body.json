@@ -26,7 +26,7 @@
     "Solve at least 5 problems on radiation and black-body radiation from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Solve one σAT⁴ problem."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
@@ -48,18 +48,11 @@
   ],
   "formulas": [],
   "keyPoints": [
-    "A black body radiates power proportional to T^4",
-    "A good absorber is a good emitter",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "A good absorber is a good emitter (Kirchhoff): blackened surfaces both absorb and radiate best — the thermos flask silvered inside exploits the converse (poor absorber = poor emitter)."
   ],
   "summary": "Radiation and Black-body Radiation is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Radiation and Black-body Radiation applies",
-    "Note 2: Radiation and Black-body Radiation connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Radiation and Black-body Radiation",
-    "Note 4: Remember the units and dimensions involved in Radiation and Black-body Radiation",
-    "Note 5: Radiation and Black-body Radiation frequently appears in examination questions"
+    "Wien's displacement law (λ_m T = constant) explains colour change with temperature — add it for depth."
   ],
   "importantStatements": [
     "A black body absorbs every wavelength that falls on it and, when warm, emits a spectrum that depends only on its temperature. The power radiated per unit area is σ T^4, with T in kelvin. Doubling the absolute temperature multiplies the radiated power by 16.",
@@ -67,54 +60,41 @@
     "Compare the power radiated by a black surface at 600 K with the same surface at 300 K. Power is proportional to T^4. 600/300 = 2."
   ],
   "importantNotes": [
-    "Note 2: Remember the distinction between different types in Radiation and Black-body Radiation",
-    "Note 3: Radiation and Black-body Radiation has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Radiation and Black-body Radiation",
-    "Note 5: Cross-check your answers using alternative methods for Radiation and Black-body Radiation"
+    "Stefan–Boltzmann: E = σAT⁴ with σ = 5.67 × 10⁻⁸ W/m²K⁴ — a person at 300 K radiates ~900 W net to a 293 K room; the T⁴ law is why doubling temperature multiplies radiation sixteenfold.",
+    "Black body: perfect absorber = perfect emitter."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Radiation and Black-body Radiation formula",
-    "Trick 2: Elimination technique for Radiation and Black-body Radiation MCQs",
-    "Trick 3: Dimensional analysis shortcut for Radiation and Black-body Radiation",
-    "Trick 4: Memory aid for Radiation and Black-body Radiation formulas",
-    "Trick 5: Time-saving approach for Radiation and Black-body Radiation problems"
+    "Wien numericals: divide 2.9×10⁻³ by the temperature in kelvin — Sun (5800 K) → 500 nm; human body (310 K) → 9.4 μm (infrared imaging).",
+    "Prevost's theory: ALL bodies radiate AND absorb continuously; net exchange decides heating or cooling."
   ],
   "examNotes": [
-    "Focus on numerical problems from Radiation and Black-body Radiation",
+    "Convert °C to K BEFORE using T⁴ — the most common calculation slip.",
     "Practice previous year questions on Radiation and Black-body Radiation",
     "Learn the derivations for Radiation and Black-body Radiation thoroughly",
     "Review common mistakes related to Radiation and Black-body Radiation"
   ],
   "mcs": [
     {
-      "question": "The primary application of Radiation and Black-body Radiation is in:",
+      "question": "Doubling absolute temperature multiplies radiated power by:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "2",
+        "4",
+        "8",
+        "16"
       ],
-      "answer": "A"
+      "answer": "D",
+      "explanation": "T⁴ law."
     },
     {
-      "question": "For Radiation and Black-body Radiation, which condition is necessary?",
+      "question": "A black body is:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Black coloured object",
+        "Perfect absorber and emitter",
+        "Mirror",
+        "Always cold"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Radiation and Black-body Radiation?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Ideal reference."
     },
     {
       "question": "Which statement about Radiation and Black-body Radiation is FALSE?",
@@ -128,18 +108,11 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Radiation and Black-body Radiation",
-    "Concept 2: Key theorem or principle in Radiation and Black-body Radiation",
-    "Concept 3: Important application area of Radiation and Black-body Radiation",
-    "Concept 4: Fundamental relationship in Radiation and Black-body Radiation",
-    "Concept 5: Connection between Radiation and Black-body Radiation and other topics"
+    "A black body absorbs ALL incident radiation and is the perfect emitter; its spectrum depends only on temperature — the cavity-with-small-hole is the practical realisation.",
+    "Wien's law: λ_max T = 2.9×10⁻³ m·K — the Sun's λ_max ≈ 500 nm (yellow) vs a 1000 K body at 2.9 μm (infrared); colour is a thermometer."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Radiation and Black-body Radiation",
-    "Task 2: Derive the main formula for Radiation and Black-body Radiation",
-    "Task 3: Create a concept map for Radiation and Black-body Radiation",
-    "Task 4: Practice previous year exam questions on Radiation and Black-body Radiation",
-    "Task 5: Explain Radiation and Black-body Radiation to a peer or study group"
+    "Compute one σAT⁴ power and one temperature-doubling comparison."
   ],
   "mcqs": [
     {
@@ -195,5 +168,9 @@
       ],
       "answer": "16 times."
     }
+  ],
+  "numericals": [
+    "Problem: Find the power radiated by a 0.1 m² black body at 727 °C.",
+    "Problem: Compare radiated power when a body's absolute temperature doubles."
   ]
 }

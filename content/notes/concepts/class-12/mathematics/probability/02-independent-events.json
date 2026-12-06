@@ -151,5 +151,15 @@
   "importantNotes": [
     "Independent: P(A∩B) = P(A)P(B) ⇔ P(A|B) = P(A).",
     "Exclusive ≠ independent — exclusive events cannot co-occur, independent events can."
+  ],
+  "importantConcepts": [
+    "Independence defined: A and B are independent when P(A∩B) = P(A)·P(B) — the equivalent statement P(B|A) = P(B). Example: two coins: P(HH) = ½·½ = ¼.",
+    "Independence is NOT mutual exclusivity: mutually exclusive events with positive probabilities are DEPENDENT — one occurring excludes the other. Example: a card cannot be both a king and a queen, so knowing 'king' destroys P(queen): dependence.",
+    "Independence propagates through complements: if A, B independent, so are A & B′, A′ & B, A′ & B′. Example: P(neither works) = P(A′)P(B′) — alarm systems and backup fuses multiply survival odds.",
+    "Three-way independence needs care: pairwise independence does not imply mutual independence — the classic three-coin counterexample has all pairs independent but P(ABC) ≠ P(A)P(B)P(C). Example: check the triple condition explicitly when it matters."
+  ],
+  "importantStatements": [
+    "Two events are independent when the probability of their intersection equals the product of their individual probabilities.",
+    "Mutually exclusive events with nonzero probabilities can never be independent."
   ]
 }

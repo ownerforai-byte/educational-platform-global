@@ -47,5 +47,101 @@
   "practiceQuestions": [
     "Q. How many groups and periods does the IUPAC periodic table have? (1 mark) — 18 groups, 7 periods.",
     "Q. Where are lanthanides placed and why? (2 marks) — separately below the main table (period 6, group 3) to keep the table compact."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the modern periodic law and write one anomaly it removes.",
+      "steps": [
+        "Properties are a periodic function of atomic number",
+        "Te (127.6) before I (126.9) in mass order is wrong chemically",
+        "Ordering by Z places I after Te correctly"
+      ],
+      "answer": "Modern law uses Z; the Te/I inversion disappears."
+    },
+    {
+      "id": "2",
+      "question": "Define a period and a group in the long-form table.",
+      "steps": [
+        "Period — horizontal row; same number of shells",
+        "Group — vertical column; same outer-shell electrons",
+        "7 periods, 18 groups in the modern table"
+      ],
+      "answer": "7 periods and 18 groups."
+    },
+    {
+      "id": "3",
+      "question": "Why is the 2nd period called the bridge (typical) period?",
+      "steps": [
+        "Li–F set the pattern of all chemistry below",
+        "No d orbitals — properties differ sharply from period 3",
+        "Diagonal relationships begin here"
+      ],
+      "answer": "Its elements define the properties their group members repeat."
+    }
+  ],
+  "examNotes": [
+    "Modern periodic law (properties are periodic functions of atomic number) + group/period/block classification."
+  ],
+  "mcs": [
+    {
+      "question": "The modern periodic table is based on:",
+      "options": [
+        "Atomic mass",
+        "Atomic number",
+        "Density",
+        "Valence electrons only"
+      ],
+      "answer": "B",
+      "explanation": "Moseley's work."
+    },
+    {
+      "question": "Elements in a group have the same:",
+      "options": [
+        "Atomic mass",
+        "Valence electron count",
+        "Number of shells",
+        "Density"
+      ],
+      "answer": "B",
+      "explanation": "Similar configurations."
+    }
+  ],
+  "specialNotes": [
+    "Moseley's atomic-number ordering resolved the anomalies of mass-based tables (Te/I, Ar/K)."
+  ],
+  "importantTasks": [
+    "Draw the block table with group ranges."
+  ],
+  "importantNotes": [
+    "Groups = vertical, valence electrons; periods = horizontal, shells.",
+    "IUPAC group numbering 1–18 runs across the whole table including the d-block — e.g. Fe is Group 8, not 'VIII B'; the modern numbering removes the old A/B ambiguity."
+  ],
+  "numericals": [
+    "Problem: Classify ten elements into s, p, d, f blocks."
+  ],
+  "confusion": [
+    "❌ Periodic properties repeat with atomic mass. ✅ They repeat with atomic NUMBER — Moseley's correction."
+  ],
+  "formulas": [
+    "IUPAC period naming: periods 1–7 with elements 119 → 'Uue' (un-un-enium), 120 → 'Ubn' — the temporary-name rule: digit roots un(1), bi(2), tri(3), quad(4), pent(5), hex(6), sept(7), oct(8), enn(9) + '-ium'.",
+    "Block classification: s-block (groups 1–2), p-block (13–18), d-block (3–12), f-block (lanthanoids/actinoids) — read the block from the last-filled orbital's letter."
+  ],
+  "importantConcepts": [
+    "The modern periodic law: properties are periodic functions of atomic number Z, not mass — Moseley's X-ray ordering resolved the mass-anomaly pairs. Example: Te (127.6) before I (126.9) sits correctly by Z.",
+    "s, p, d, f blocks map to chemistry: s = reactive metals, p = metals + nonmetals + noble gases, d = transition metals, f = inner transition — the block predicts the character. Example: d-block's variable oxidation states come from d-electron availability.",
+    "Groups and periods as electron bookkeeping: group number ≈ valence electrons (s/p blocks); period number = highest principal shell. Example: chlorine (period 3, group 17) — 7 valence electrons in n = 3."
+  ],
+  "examples": [
+    "Example: element 115 (Moscovium, Mc) sits in period 7, group 15, p-block — predicted properties from its position, confirmed after synthesis.",
+    "Example: hydrogen's lonely placement — one electron but nonmetal behaviour; its position atop group 1 is a convention, not a family resemblance."
+  ],
+  "universalFacts": [
+    "The IUPAC recognises 118 elements; elements 113–118 (Nh, Fl, Mc, Lv, Ts, Og) were named in 2016, completing period 7.",
+    "The f-block's 14-member rows reflect the seven f orbitals' 14-electron capacity — the table's shape is orbital geometry made visible."
+  ],
+  "importantStatements": [
+    "The modern periodic table arranges elements by increasing atomic number, with properties recurring periodically because of repeating valence-shell configurations.",
+    "Elements are classified into s, p, d and f blocks according to the orbital into which the distinguishing electron enters."
   ]
 }

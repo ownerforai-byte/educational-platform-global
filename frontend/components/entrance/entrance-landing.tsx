@@ -80,12 +80,22 @@ function WordsWall() {
   );
 }
 
+/** The three landing platforms; each page's footer shows the other two. */
+const PLATFORM_LANDINGS = [
+  { id: "neb", label: "NEB Study Platform", href: "/home" },
+  { id: "cee", label: "CEE", href: "/cee-entrance" },
+  { id: "ioe", label: "IOE", href: "/ioe-entrance" },
+] as const;
+
 function EntranceFooter({ exam }: { exam: string }) {
-  // Same footer as the NEB Study Platform landing; only the exam-authority
-  // non-affiliation note changes per portal.
+  // Same footer on all three landings; only the two sibling platform links
+  // change per page (NEB home shows CEE + IOE, CEE shows NEB + IOE, IOE shows
+  // NEB + CEE).
+  const current = exam.toLowerCase()
   return (
     <PublicFooter
       exam={exam}
+      links={PLATFORM_LANDINGS.filter((entry) => entry.id !== current).map(({ label, href }) => ({ label, href }))}
       examBlurb={`${exam} preparation built on the Class 11 and 12 NEB curriculum. An independent study platform; check the official examination authority for syllabus, dates and seats.`}
     />
   );

@@ -146,5 +146,22 @@
   "importantNotes": [
     "Divide concentration changes by stoichiometric coefficients to get THE reaction rate.",
     "Rate falls as reactants are consumed; the rate constant k stays constant."
+  ],
+  "formulas": [
+    "Average rate: Δ[R]/Δt over an interval — 0.5 mol/L consumed in 100 s → rate = 5 × 10⁻³ mol L⁻¹ s⁻¹.",
+    "Instantaneous rate: d[R]/dt from the tangent at time t — the slope of the concentration curve at the point of interest.",
+    "Stoichiometric scaling: for aA + bB → products, rate = −(1/a)d[A]/dt = −(1/b)d[B]/dt = (1/c)d[C]/dt — the 1/coefficient normalisation."
+  ],
+  "importantConcepts": [
+    "Rate falls as reaction proceeds: concentrations drop, so the instantaneous rate declines — the tangent steepens backward. Example: H₂O₂ decomposition's curve is steep at t = 0, flat by t = ∞.",
+    "Rate is always positive: the minus sign in −d[R]/dt converts a falling concentration into a positive rate — the sign convention's whole purpose."
+  ],
+  "examShortTricks": [
+    "Plot–tangent–slope is the three-word recipe for instantaneous rate; label axes with units before reading the slope.",
+    "Convert between species rates via coefficients: rate of H₂ consumption = rate of NH₃ formation (×2/3) in N₂ + 3H₂ → 2NH₃."
+  ],
+  "importantStatements": [
+    "The rate of a reaction is the change in concentration of reactants or products per unit time.",
+    "Instantaneous rate is obtained from the slope of the tangent to the concentration–time curve."
   ]
 }

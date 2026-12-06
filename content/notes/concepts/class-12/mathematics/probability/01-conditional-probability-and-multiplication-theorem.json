@@ -154,5 +154,28 @@
   "confusion": [
     "❌ P(A|B) = P(A) always. ✅ Conditioning changes the probability unless A and B are independent — the whole point of conditional probability.",
     "❌ P(A|B) and P(B|A) are equal. ✅ They are generally different — Bayes' theorem exists precisely to convert one into the other."
+  ],
+  "formulas": [
+    "Conditional probability: P(A|B) = P(A∩B)/P(B), defined when P(B) > 0 — probability of A within the shrunken sample space B.",
+    "Multiplication theorem: P(A∩B) = P(B)·P(A|B) = P(A)·P(B|A) — the joint probability as a product of a prior and a conditional.",
+    "Chain extension: P(A∩B∩C) = P(A)·P(B|A)·P(C|A∩B) — draw without replacement is the natural example.",
+    "Partition: P(B) = P(A)P(B|A) + P(A′)P(B|A′) — total probability over an event and its complement."
+  ],
+  "importantConcepts": [
+    "Conditional probability shrinks the sample space: P(A|B) re-asks the question inside B alone. Example: P(king | face card) = 3/12 = 1/4 — among face cards only, a quarter are kings.",
+    "Multiplication theorem chains stages: P(A∩B) = P(A)·P(B|A) — first event's probability times the second's updated probability. Example: drawing two aces without replacement: 4/52 × 3/51.",
+    "With vs without replacement changes the conditionals: with replacement the draws are independent; without, each draw conditions the next. Example: two kings with replacement: (1/13)² = 1/169; without: 1/221 — the difference IS dependence."
+  ],
+  "examples": [
+    "Example: two cards drawn without replacement — P(both kings) = (4/52)·(3/51) = 1/221; the second factor is conditional on the first king being gone.",
+    "Example: die rolled twice — P(sum is 8 | first is 5) = P(2nd is 3) = 1/6; knowing the first die changes the sample space but not the second die's independence here."
+  ],
+  "universalFacts": [
+    "P(A|B) lives in the shrunken world: divide by P(B) to renormalise — conditioning re-weights the sample space, it does not change the outcomes.",
+    "The multiplication theorem is the definition of conditional probability rearranged — both statements carry the same information."
+  ],
+  "importantStatements": [
+    "The conditional probability of A given B is the ratio of the probability of A and B together to the probability of B.",
+    "The probability that both of two events occur equals the probability of the first multiplied by the conditional probability of the second given the first."
   ]
 }

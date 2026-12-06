@@ -47,7 +47,9 @@
     "Nine rules: free 0; ion = charge; F −1 always; O −2 (−1 peroxide, −½ superoxide, +2 in OF₂); H +1 (−1 in metal hydrides); sum = charge; max positive = group number; EN atom negative; fractional averages allowed. Values: Mn/KMnO₄ +7, Cr/K₂Cr₂O₇ +6, S/H₂SO₄ +6, N/HNO₃ +5, Cl/HClO₄ +7, C: CH₄ −4, CO₂ +4. Fractional: Fe₃O₄ +8/3, Na₂S₄O₆ +2.5. n-factor: KMnO₄ acid 5, K₂Cr₂O₇ 6, I₂ 2."
   ],
   "summary": "The oxidation number is chemistry's universal charge ledger: a formal value assigned by nine rules — free elements 0, ions their charge, fluorine locked at −1, oxygen −2 (with the peroxide −1, superoxide −½ and OF₂ +2 exceptions), hydrogen +1 (−1 in metal hydrides), and the sum always equal to the species' charge. Applied, it produces the exam gallery: Mn at **+7** in KMnO₄, Cr at **+6** in K₂Cr₂O₇, S +6 in H₂SO₄, N +5 in HNO₃, C from −4 in methane to +4 in CO₂ — and tolerates honest fractions like Fe₃O₄'s +8/3 and tetrathionate's +2.5, which are averages over mixed sites. Its three jobs: **detect** redox (whichever number moves), **quantify** it (n-factor — 5 for acid permanganate, 6 for dichromate — feeding equivalent masses of 31.6 and 49), and **name** compounds (iron(II) versus iron(III)). Master the sum-rule algebra and the exception table, and every balancing question downstream becomes arithmetic.",
-  "specialNotes": [],
+  "specialNotes": [
+    "Oxidising agent is itself reduced — the reversed-terminology trap."
+  ],
   "importantStatements": [
     "\"The oxidation number of an atom is the formal charge it would carry if the bonds were entirely ionic — the sum of oxidation numbers equals the charge of the species.\""
   ],
@@ -62,14 +64,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 02 oxidation number and rules for assigning oxidation number?",
+      "question": "Oxidation involves:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Gain of electrons",
+        "Loss of electrons",
+        "Gain of protons",
+        "No change"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "OIL RIG."
+    },
+    {
+      "question": "In Zn + CuSO₄ → ZnSO₄ + Cu, the oxidising agent is:",
+      "options": [
+        "Zn",
+        "CuSO₄",
+        "ZnSO₄",
+        "Cu"
+      ],
+      "answer": "B",
+      "explanation": "Cu²⁺ reduced."
     }
   ],
   "importantConcepts": [
@@ -246,5 +260,8 @@
       "**NEB-style (2m): Calculate the oxidation numbers of sulphur in Na₂S₄O₆ and iron in Fe₃O₄, commenting on any fractional values.** — **Na₂S₄O₆ (tetrathionate):** 2(+1) + 4S + 6(−2) = 0 → 4S = +10 → **S = +2.5**. The fraction is an average: the two inner sulphur atoms (S–S linked) are at 0 while the two terminal ones bonded to oxygen are at +5. **Fe₃O₄ (magnetite):** 3Fe + 4(−2) = 0 → **Fe = +8/3 ≈ +2.67** — magnetite is a mixed oxide, FeO·Fe₂O₃, containing one Fe²⁺ and two Fe³⁺ per formula unit; the fractional number is the statistical average, not a real charge on any single ion.",
       "**NEB-style (2m): Using oxidation numbers, identify what is oxidised and what is reduced in 2KI + Cl₂ → 2KCl + I₂.** — Iodine moves from **−1** (in KI) to **0** (in I₂): its oxidation number increases, so iodide is **oxidised** and acts as the reducing agent. Chlorine moves from **0** (Cl₂) to **−1** (in KCl): its number decreases, so chlorine is **reduced** and acts as the oxidising agent. Potassium stays at +1 throughout — a spectator. The reaction is a single-displacement redox driven by chlorine's position above iodine in the electrochemical series of halogens."
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Compute the oxidation number of S in H₂SO₄, S₈ and Na₂S₂O₃."
+  ]
 }

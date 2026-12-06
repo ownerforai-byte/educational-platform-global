@@ -198,5 +198,9 @@
     "Line–plane angle: sin θ = |b·n|/(|b||n|) — note the SINE, because the line's angle with the plane complements its angle with the normal",
     "Plane–plane angle: cos θ = |n₁·n₂|/(|n₁||n₂|)",
     "Line ∥ plane ⇔ b·n = 0; line ⊥ plane ⇔ b ∥ n"
+  ],
+  "keyPoints": [
+    "Lines use directions (cos θ), planes use normals (cos θ), but line-to-plane uses SIN θ — the complement is the formula's whole difference.",
+    "Perpendicularity shortcuts: dot products zero (lines, planes); direction parallel to normal (line ⟂ plane)."
   ]
 }

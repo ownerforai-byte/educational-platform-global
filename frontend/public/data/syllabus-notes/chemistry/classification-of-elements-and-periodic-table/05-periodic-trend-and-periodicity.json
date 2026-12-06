@@ -65,14 +65,18 @@
   ],
   "visualType": "periodic-trends",
   "keyPoints": [
-    "• Periodic trend",
-    "• Periodicity: atomic radii",
-    "• Ionic radii",
-    "• Ionization energy",
-    "• Electron affinity",
-    "• Electronegativity"
+    "Atomic radius falls left→right across a period (Z_eff rises, shells unchanged: Na 186 → Cl 99 pm) and rises down a group (new shells added: Li 152 → Cs 262 pm).",
+    "Ionic radius: cations shrink below the parent atom (Na 186 → Na⁺ 102 pm) because a shell is lost; anions expand (Cl 99 → Cl⁻ 181 pm) from added repulsion.",
+    "Ionisation energy rises across a period (harder to strip a tightly-held electron) and falls down a group (outer electron farther out) — with Be→B and N→O dips from subshell structure.",
+    "Electron affinity is most negative for halogens (Cl −349 kJ/mol) and rises across a period; Group 18 shows near-zero values because their octets are already full.",
+    "Electronegativity rises across and falls down (F 3.98 highest, Cs 0.79 lowest) — it decides bond polarity: ΔEN > 1.7 is ionic territory.",
+    "Metallic character falls left→right and rises down: Cs gives up electrons to any oxidant, F takes from any reductant — the two extremes of the same trend."
   ],
-  "practiceQuestions": [],
+  "practiceQuestions": [
+    "Explain the small increases and dips in ionization energy across period 2 (B < Be, O < N) using subshell stability.",
+    "Compare the ionic radii of the isoelectronic series O²⁻, F⁻, Na⁺, Mg²⁺ and justify the order.",
+    "Relate electronegativity difference to bond type: pick Na–Cl, H–Cl, Cl–Cl and classify each bond."
+  ],
   "mcqs": [
     {
       "question": "Which of the following is a distinct sub-topic under \"Periodic trend and periodicity: atomic radii, ionic radii…\"?",
@@ -98,5 +102,62 @@
   "source": "generated",
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "bounds": [],
-  "summary": "Periodic trend and periodicity: atomic radii, ionic radii… (Classification of Elements and Periodic Table, Chemistry, class-11-notes) covers Periodic trend, periodicity: atomic radii, ionic radii. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  "summary": "Periodic trend and periodicity: atomic radii, ionic radii… (Classification of Elements and Periodic Table, Chemistry, class-11-notes) covers Periodic trend, periodicity: atomic radii, ionic radii. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Practice periodic-trend reasoning across a period and down a group.",
+      "steps": [
+        "Across a period: Zeff↑, radius↓, IE↑, EA↑ (mostly)",
+        "Down a group: radius↑, IE↓, metallic character↑",
+        "Exceptions: Be>B, N>O for IE"
+      ],
+      "answer": "Systematic Zeff/shielding reasoning reproduces every trend."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Which has the largest atomic radius: Na, Mg, Al or Cl?",
+      "options": [
+        "Na",
+        "Mg",
+        "Al",
+        "Cl"
+      ],
+      "answer": "A",
+      "explanation": "Radius falls across period."
+    },
+    {
+      "question": "The ionization energy of N is ___ than O.",
+      "options": [
+        "Lower",
+        "Higher",
+        "Equal",
+        "Zero"
+      ],
+      "answer": "B",
+      "explanation": "Half-filled stability."
+    }
+  ],
+  "specialNotes": [
+    "Be>B and N>O are the two standard IE exceptions — cite them with the subshell reason."
+  ],
+  "importantTasks": [
+    "Tabulate four properties across period 3."
+  ],
+  "numericals": [
+    "Problem: Arrange S, Cl, Ar, P by increasing ionization energy."
+  ],
+  "examNotes": [
+    "State each trend's direction across a period and down a group with the Zeff/shielding reason."
+  ],
+  "importantConcepts": [
+    "**Irregularities are the exam:** Mg > Al (3s² filled vs 3p¹) and Na > Cl radius (Z_eff on the same shell) — NEB 2022's pair; add Be→B and N→O for the complete IE picture."
+  ],
+  "examShortTricks": [
+    "\"Across: small, tight, greedy, non-metallic. Down: big, loose, generous, metallic.\" IE dips: \"Be-B = s vs p; N-O = half-filled vs pair.\" Isoelectronic: more protons, smaller ion."
+  ],
+  "importantStatements": [
+    "\"Atomic radius decreases across a period because the increasing effective nuclear charge pulls the same shell inward.\""
+  ]
 }

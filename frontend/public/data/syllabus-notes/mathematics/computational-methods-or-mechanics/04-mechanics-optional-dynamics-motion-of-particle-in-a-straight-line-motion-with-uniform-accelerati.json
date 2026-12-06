@@ -54,9 +54,8 @@
     "p = mv"
   ],
   "numericals": [
-    "Use  F = ma  — pick reasonable values, solve, and check the units.",
-    "Use  J = F·Δt = m·Δv  — pick reasonable values, solve, and check the units.",
-    "Use  p = mv  — pick reasonable values, solve, and check the units."
+    "Braking: 20 m/s to rest in 4 s → a = −5 m/s², s = 40 m (v² = u² + 2as).",
+    "Drop from 45 m: t = √(2s/g) = √9 = 3 s, impact v = 29.4 m/s (g = 9.8)."
   ],
   "keyPoints": [
     "• Mechanics",
@@ -94,5 +93,96 @@
     "Trick 2: Sign discipline: take one direction positive; deceleration is negative a; 'comes to rest' means v = 0 — most mistakes are sign errors, not formulas.",
     "Trick 3: Distance in the nth second: s_n = u + a(2n − 1)/2 — the favourite 2-mark formula.",
     "Trick 4: Gravity problems: g = 9.8 m/s² downward; time of flight 2u/g, max height u²/2g for vertical projection — quote the pair."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Derive v = u + at for uniform acceleration.",
+      "steps": [
+        "a = (v − u)/t by definition",
+        "Rearrange"
+      ],
+      "answer": "v = u + at."
+    },
+    {
+      "id": "2",
+      "question": "A body starts from rest with a = 2 m/s². Find v and s after 5 s.",
+      "steps": [
+        "v = u + at = 10 m/s",
+        "s = ut + ½at² = 25 m"
+      ],
+      "answer": "v = 10 m/s, s = 25 m."
+    },
+    {
+      "id": "3",
+      "question": "State the three equations of motion.",
+      "steps": [
+        "v = u + at",
+        "s = ut + ½at²",
+        "v² = u² + 2as"
+      ],
+      "answer": "The three standard kinematic equations (uniform a)."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "For uniform acceleration, the v–t graph is:",
+      "options": [
+        "Horizontal",
+        "Straight line",
+        "Parabola",
+        "Hyperbola"
+      ],
+      "answer": "B",
+      "explanation": "v changes linearly with t."
+    },
+    {
+      "question": "The area under a v–t graph gives:",
+      "options": [
+        "Acceleration",
+        "Displacement",
+        "Force",
+        "Jerk"
+      ],
+      "answer": "B",
+      "explanation": "∫v dt = displacement."
+    },
+    {
+      "question": "A body thrown up has velocity zero:",
+      "options": [
+        "Always",
+        "At maximum height",
+        "At launch",
+        "Never"
+      ],
+      "answer": "B",
+      "explanation": "v = 0 momentarily at the top; a = g still acts."
+    }
+  ],
+  "specialNotes": [
+    "Choose the equation by what is unknown: no s → v = u + at; no v → s = ut + ½at²; no t → v² = u² + 2as.",
+    "Sign discipline: take one direction positive; g is −9.8 m/s² if up is positive."
+  ],
+  "importantTasks": [
+    "Solve two problems each with a different equation of motion.",
+    "Sketch v–t and s–t graphs for uniform acceleration and read slopes/areas."
+  ],
+  "examNotes": [
+    "Choose the equation of motion by the unknown: v = u+at (no s), s = ut+½at² (no v), v² = u²+2as (no t).",
+    "Sign convention first: pick a positive direction; g acts opposite to upward motion."
+  ],
+  "importantNotes": [
+    "Three equations: v = u+at; s = ut+½at²; v² = u²+2as (uniform a only).",
+    "v–t graph slope = acceleration; area under it = displacement."
+  ],
+  "importantConcepts": [
+    "The four equations of uniform acceleration: v = u + at, s = ut + ½at², v² = u² + 2as, s = (u+v)t/2 — pick the one omitting the quantity you neither know nor need. Example: braking from 20 m/s over 50 m: v² = u² + 2as gives a = −4 m/s².",
+    "Displacement vs distance: displacement is net change (signed), distance is path length — for reversing motion they differ. Example: a ball thrown up at 20 m/s returns in 4 s: displacement 0, distance 40 m.",
+    "Free fall: a = g = 9.8 m/s² downward, independent of mass — Galileo's result embedded in the same equations. Example: dropped from rest, 3 s of fall covers ½(9.8)(9) = 44.1 m.",
+    "Velocity–time graph: slope is acceleration, area is displacement — the graph solves problems the algebra obscures. Example: a trapezium v–t profile (accelerate, cruise, brake) has displacement equal to its area."
+  ],
+  "importantStatements": [
+    "For motion with uniform acceleration, the velocity changes linearly with time and the displacement changes quadratically.",
+    "The area under a velocity–time graph represents the displacement of the particle."
   ]
 }

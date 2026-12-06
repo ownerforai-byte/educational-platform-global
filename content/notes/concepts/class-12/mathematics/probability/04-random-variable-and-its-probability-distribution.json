@@ -162,5 +162,15 @@
   "importantNotes": [
     "Distribution table: values xᵢ with pᵢ ≥ 0 summing to 1.",
     "Random variable = numerical outcome function; discrete vs continuous by support."
+  ],
+  "importantConcepts": [
+    "Random variable: a function from outcomes to numbers — X maps the experiment's results to the number line. Example: two coins, X = number of heads: X takes 0, 1, 2 with probabilities ¼, ½, ¼.",
+    "Probability distribution: the list of X's values with P(X = xᵢ), satisfying each ≥ 0 and Σ = 1 — the random variable's identity card. Example: the heads table sums to 1: ¼ + ½ + ¼.",
+    "Discrete vs continuous: a discrete X counts (0, 1, 2…); a continuous X measures on an interval with probabilities as areas under a density. Example: X = waiting time in minutes is continuous; P(X = exactly 3.000…) = 0, only intervals carry probability.",
+    "Distribution from the experiment: build the table by enumerating outcomes and grouping — the mapping does the work, not intuition. Example: two dice, X = sum: 36 outcomes group into sums 2…12 with probabilities 1/36, 2/36, …, 1/36, symmetric about 7."
+  ],
+  "importantStatements": [
+    "A random variable assigns a real number to each outcome of a random experiment, and its probability distribution lists the probability of each value.",
+    "The probabilities in any distribution are non-negative and sum to one."
   ]
 }

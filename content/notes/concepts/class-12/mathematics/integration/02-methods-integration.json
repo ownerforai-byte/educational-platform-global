@@ -203,5 +203,9 @@
     "By parts: ∫u·v dx = u∫v dx − ∫(u′·∫v dx)dx; ILATE priority (Inverse, Log, Algebraic, Trig, Exponential) picks u",
     "Partial fractions: proper rational → sum of A/(x−a), B/(x−b)², (Cx+D)/(quadratic) pieces",
     "∫eˣ[f(x) + f′(x)]dx = eˣ f(x) + C (the 'eˣ special')"
+  ],
+  "keyPoints": [
+    "Match method to shape: composite → substitution; product of unlike types → parts with LIATE choosing u; rational with factorable denominator → partial fractions.",
+    "By parts, choose u so the NEW integral is easier: ∫x eˣdx = xeˣ − eˣ + C works because eˣ integrates unchanged."
   ]
 }

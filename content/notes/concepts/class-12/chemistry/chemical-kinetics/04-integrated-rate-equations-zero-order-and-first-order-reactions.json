@@ -178,5 +178,13 @@
   "importantNotes": [
     "First order: t½ = 0.693/k, concentration-independent; zero order: t½ = [A]₀/2k.",
     "Order-identification plots: [A] vs t, ln[A] vs t, 1/[A] vs t — whichever is linear names the order."
+  ],
+  "importantConcepts": [
+    "The half-life test identifies order from data: constant t½ → first order; t½ ∝ 1/[A]₀ → zero order; t½ ∝ 1/[A]₀ → second order (doubling).",
+    "Graphical identification: [A] linear in t → zero order; log[A] linear → first; 1/[A] linear → second."
+  ],
+  "importantStatements": [
+    "Integrating the differential rate law gives concentration–time relations: [A]₀/[A] = e^(kt) for first-order processes, the basis of all radioactive-decay and drug-elimination calculations.",
+    "The first-order half-life depends only on the rate constant, which is why half-life is the standard measure for first-order processes."
   ]
 }

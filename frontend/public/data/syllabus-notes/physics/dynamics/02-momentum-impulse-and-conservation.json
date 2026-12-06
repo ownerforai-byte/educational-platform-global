@@ -23,15 +23,15 @@
     "How does an inelastic collision differ from momentum conservation?"
   ],
   "formulas": [
-    "p = mv",
-    "Impulse = F Δt = Δp",
-    "m1 u1 + m2 u2 = m1 v1 + m2 v2"
+    "p = mv: momentum is mass times velocity, a vector — 0.2 kg at 10 m/s gives 2 kg·m/s; the same magnitude moving the other way is a different momentum.",
+    "Impulse J = FΔt = Δp: force times its duration equals momentum change — 50 N for 0.2 s changes momentum by 10 kg·m/s, however the force was distributed in time.",
+    "Conservation of momentum: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂ — a 2 kg trolley at 3 m/s hitting a stationary 1 kg trolley and locking: 6 = 3v → v = 2 m/s; energy dropped, momentum did not."
   ],
   "keyPoints": [
-    "Momentum is mass times velocity.",
-    "Impulse equals the change of momentum.",
-    "Total momentum is conserved when the net external force is zero.",
-    "Direction decides the sign."
+    "Momentum is mass times velocity, a vector: p = mv with the sign from the direction — +4.8 kg·m/s east is not −4.8 kg·m/s west even though the magnitudes match.",
+    "Direction decides the sign: head-on collisions need a sign convention stated up front — rightward positive is the usual choice, then every velocity enters with its sign.",
+    "Convert units before substituting: grams to kilograms (200 g ball = 0.2 kg) and km/h to m/s (36 km/h = 10 m/s) before p = mv or the conservation sum is wrong by orders of magnitude.",
+    "Quote the unit with the result: 'p = 4.8 kg·m/s eastward' — momentum's unit is kg·m/s, and the direction rides with it in every collision answer."
   ],
   "summary": "Linear Momentum, Impulse & Conservation of Linear Momentum covers essential principles and applications.",
   "specialNotes": [
@@ -98,10 +98,10 @@
     }
   ],
   "importantConcepts": [
-    "Momentum",
-    "Impulse",
-    "Isolated system",
-    "Inelastic collision"
+    "Momentum p = mv — mass in motion, a vector; direction decides the sign. Example: a 0.16 kg cricket ball at 30 m/s carries 4.8 kg·m/s; a 1,200 kg car at 20 m/s carries 24,000 — momentum compares 'how hard to stop', not speed.",
+    "Impulse J = FΔt = Δp — force multiplied by its duration equals the momentum change. Example: a cricketer pulling the hands back extends Δt from 0.01 s to 0.05 s, cutting the average force fivefold for the same Δp — padding is impulse management.",
+    "Conservation of momentum — in an isolated system (no net external force), total momentum stays constant: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂. Example: a 60 kg skater at 2 m/s throws a 2 kg ball forward at 8 m/s: 120 = 2×8 + 58v → v = 1.8 m/s backwards; the system's total never changed.",
+    "Inelastic collision — kinetic energy is NOT conserved (some becomes heat, sound, deformation), but momentum still is. Example: two 2 kg lumps at 3 and −1 m/s sticking together: 4 = 4v → v = 1 m/s, while KE falls from 10 J to 2 J — 8 J lost, momentum intact."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",
@@ -119,8 +119,8 @@
     "Finish with the number, the unit, and the direction when the quantity has one."
   ],
   "universalFacts": [
-    "p = mv",
-    "Impulse = F Δt = Δp"
+    "p = mv is the quantity Newton's second law actually regulates: F = dp/dt — the familiar F = ma is its constant-mass special case.",
+    "Impulse J = ∫F dt = Δp is the area under the force–time graph — a sharp spike and a long plateau with equal areas give identical momentum changes."
   ],
   "animation3D": "physics",
   "motionGraphics": "physics",
@@ -251,5 +251,9 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Problem: A 2 kg and 3 kg block connected over a frictionless pulley — find acceleration and tension.",
+    "Problem: A 0.5 kg ball hits a wall at 10 m/s and rebounds at 6 m/s in 0.02 s. Find the average force."
+  ]
 }

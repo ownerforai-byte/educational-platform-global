@@ -164,5 +164,18 @@
   "importantNotes": [
     "Lead-acid discharge: Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O; acid density tracks state of charge.",
     "Fuel cells convert fuel flow directly to electricity (~70% efficient), product water only."
+  ],
+  "formulas": [
+    "Lead-acid cell reaction: Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O (E° ≈ 2.0 V per cell); discharged when both plates are PbSO₄",
+    "Ni–Cd: Cd + 2NiO(OH) + 2H₂O → Cd(OH)₂ + 2Ni(OH)₂ (≈1.4 V, rechargeable)",
+    "H₂–O₂ fuel cell: H₂ → 2H⁺ + 2e⁻ (anode); O₂ + 4H⁺ + 4e⁻ → 2H₂O (cathode); net 2H₂ + O₂ → 2H₂O, E ≈ 1.23 V"
+  ],
+  "importantConcepts": [
+    "Primary vs secondary: dry cells (Zn–MnO₂) cannot be recharged (products not reversible); lead-acid and Li-ion can, because both electrode reactions reverse cleanly.",
+    "Fuel cell advantage: electrodes are not consumed — fuel (H₂) is fed continuously, efficiency ~70% (double combustion engines), only water as emission."
+  ],
+  "importantStatements": [
+    "A secondary (rechargeable) battery is one whose discharge reactions can be reversed by applying an external current, restoring the original electrode materials.",
+    "In a hydrogen–oxygen fuel cell the combustion reaction of hydrogen is carried out electrochemically, converting chemical energy directly into electricity with water as the only product."
   ]
 }

@@ -126,11 +126,15 @@
   ],
   "visualType": "orbitals",
   "keyPoints": [
-    "• Orbitals",
-    "• Shape of s",
-    "• P orbitals only"
+    "Orbitals are |ψ|² probability maps: the region where the electron is likely to be found — not fixed paths; each orbital holds up to two electrons of opposite spin.",
+    "Shape of s orbitals: spherical at every n (1s, 2s, 3s…) with n−1 radial nodes inside — a 3s orbital carries two internal spherical surfaces where probability is zero.",
+    "p orbitals: dumbbell-shaped along one axis, three of them (pₓ, p_y, p_z) mutually perpendicular, each with one nodal plane through the nucleus — the geometry that hybridisation later uses to build sp³, sp² and sp bonds."
   ],
-  "practiceQuestions": [],
+  "practiceQuestions": [
+    "How do the shapes of s and p orbitals explain directional versus non-directional bonding?",
+    "For n = 2, list all orbitals with their l and m values and draw their shapes.",
+    "Why is a nodal plane essential to the shape of a p orbital?"
+  ],
   "mcqs": [
     {
       "question": "Which of the following is a distinct sub-topic under \"Orbitals and shape of s and p orbitals only\"?",
@@ -177,5 +181,67 @@
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "bounds": [],
   "summary": "Orbitals and shape of s and p orbitals only (Atomic Structure, Chemistry, class-11-notes) covers Orbitals, shape of s, p orbitals only. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
-  "filename": "08-orbitals-shapes.json"
+  "filename": "08-orbitals-shapes.json",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Sketch s and p orbitals and relate them to quantum numbers.",
+      "steps": [
+        "s — spherical, one per shell",
+        "p — dumbbell, three orientations (px, py, pz)",
+        "Quantum numbers: n, l, m, s define each electron"
+      ],
+      "answer": "Orbital shapes follow from the quantum numbers that define them."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The number of p orbitals in a shell is:",
+      "options": [
+        "1",
+        "3",
+        "5",
+        "7"
+      ],
+      "answer": "B",
+      "explanation": "m = −1, 0, +1."
+    },
+    {
+      "question": "An orbital is a region of:",
+      "options": [
+        "Definite path",
+        "Maximum probability of finding the electron",
+        "Fixed speed",
+        "Zero energy"
+      ],
+      "answer": "B",
+      "explanation": "|ψ|²."
+    }
+  ],
+  "specialNotes": [
+    "Nodal plane through the nucleus is characteristic of p orbitals — note it."
+  ],
+  "importantTasks": [
+    "Draw s, px, py, pz shapes with axes labelled."
+  ],
+  "numericals": [
+    "Problem: List the quantum numbers of the two electrons in a 2s orbital."
+  ],
+  "examNotes": [
+    "Shape + orientation + quantum-number link for s and p orbitals — three marks."
+  ],
+  "importantConcepts": [
+    "s orbitals are spherical: probability density depends only on distance from the nucleus — the same in every direction. Example: 1s is a simple sphere; 2s adds an inner node (a zero-probability shell).",
+    "p orbitals are dumbbell-shaped along the axes: three of them (pₓ, p_y, p_z) at right angles, each with a nodal plane through the nucleus. Example: p_z has zero probability in the xy-plane — the node is the shape's boundary.",
+    "d orbitals begin with n = 3: five shapes — four cloverleafs and one (d_z²) with a doughnut ring — the beginning of transition-metal chemistry. Example: the d_xy lobes lie between the axes, the geometry behind ligand-field splitting.",
+    "Nodes encode quantum numbers: an orbital has n − 1 total nodes, l of them angular — 2s has one radial node, 2p has one angular node. Example: count nodes to identify the orbital from its probability map."
+  ],
+  "examShortTricks": [
+    "Shape-memory set: s = sphere, p = dumbbell (3 orientations), d = cloverleaf (5 orientations) — quote the count and the shape in one line each.",
+    "Nodal arithmetic: total nodes = n − 1, angular = l, radial = n − l − 1 — verify any orbital's picture in one line."
+  ],
+  "importantStatements": [
+    "Orbital shapes represent surfaces of constant probability density, not paths of the electron.",
+    "The number and orientation of orbitals increase with shell: one s, three p, five d, seven f."
+  ]
 }

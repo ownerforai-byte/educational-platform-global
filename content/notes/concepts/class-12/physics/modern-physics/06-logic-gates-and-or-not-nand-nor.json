@@ -150,5 +150,23 @@
   ],
   "importantTasks": [
     "Write four truth tables and build NOT from NAND."
+  ],
+  "formulas": [
+    "Truth-table identities: A + A·B = A (absorption); A + Ā·B = A + B — Boolean algebra shrinks circuits before fabrication.",
+    "NAND constructions: NOT = NAND(A, A); AND = NOT(NAND(A, B)); OR = NAND(NOT A, NOT B) — one primitive builds every gate."
+  ],
+  "importantConcepts": [
+    "Gate behaviours: AND (both 1), OR (either 1), NOT (inverts), NAND (AND then NOT), NOR (OR then NOT), XOR (unequal inputs) — six truth tables, one digital world. Example: XOR is the 'difference detector' — the arithmetic adder's heart.",
+    "NAND/NOR universality: any logic function can be built from NAND alone (or NOR alone) — chip fabrication standardises on one gate type. Example: a processor's millions of gates are overwhelmingly NAND variants."
+  ],
+  "examples": [
+    "Example: a safety interlock 'motor runs only if guard closed AND button pressed' — one AND gate implements the safety rule in hardware."
+  ],
+  "universalFacts": [
+    "De Morgan's theorems bridge AND/OR: (A·B)‾ = Ā + Ā... precisely, (A·B)' = A' + B' and (A + B)' = A'·B' — the identity that lets designers flip gate types."
+  ],
+  "importantStatements": [
+    "Logic gates implement Boolean functions in hardware, mapping input combinations to defined outputs.",
+    "NAND and NOR are universal gates from which all other logic functions can be constructed."
   ]
 }

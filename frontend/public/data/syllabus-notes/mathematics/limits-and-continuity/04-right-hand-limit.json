@@ -21,7 +21,9 @@
     "## 9. Deep Conceptual — RHL and Behaviour at Infinity's Mirror\n\n- x → a⁺ means x slides down toward a from above: values like a + 0.1, a + 0.01, a + 0.001. The notation encodes **direction of travel**, not size — a⁺ is *just above* a, however close.\n- **RHL at a vertical asymptote:** for c/(x − a) with c > 0, the RHL is +∞ — the wall's right face. Knowing each face's sign (RHL vs LHL) is what classifies the wall as splitting (odd power) or unifying (even power).\n- **Notation transfer:** the same superscript convention reappears in derivatives (f′₊) and one-sided continuity (continuous from the right) — learning x → a⁺ once equips every one-sided question in calculus.",
     "## 10. Deep Conceptual — Why the Right Side Can Lie While the Left Tells Truth\n\n- A function can behave perfectly on one side and pathologically on the other: f(x) = x for x ≥ 0, sin(1/x) for x < 0 has RHL 0 at 0 but no LHL. One-sided limits exist precisely so such **asymmetric pathology** can be described at all.\n- **Engineering the asymmetry:** exam questions hide pathology on one side only — the side with the clean formula gives a clean limit, lulling you into skipping the other side. The existence theorem is the defence: never certify a two-sided limit without both sides.\n- **RHL in definitions of record:** right-continuity at endpoints, floor/ceiling behaviour, and step functions all live on the right side by convention — the convention exists because open/closed interval edges need a definite side to test."
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ RHL means the value at points right of a anywhere. ✅ It is the limit as x approaches a from values greater than a — arbitrarily close, only from the right."
+  ],
   "practice": [
     "Evaluate lim_{x→2⁺} 1/(x − 2).",
     "For the piecewise f above, evaluate lim_{x→2⁺} f(x).",
@@ -53,7 +55,10 @@
     "Right-hand limit lim_{x->a+} f(x) = L: f(x) -> L as x -> a through values greater than a; read the graph moving leftward toward a. Domain edges (sqrt x at 0) are one-sided by nature. Piecewise: the branch owning the right neighbourhood decides. Blow-up sign: denominator's sign for x > a (+inf or -inf). Existence theorem: two-sided limit exists iff both one-sided limits exist and are equal; an infinite one-sided limit also kills the two-sided limit."
   ],
   "summary": "The **right-hand limit** lim_{x→a⁺} f(x) tracks f as x approaches a **from above** — reading the graph right-to-left. It is the whole story at **domain edges** (√x at 0 → 0, with no left approach defined at all), the branch-picker at **piecewise boundaries** (x² branch gives 4 while x + 1 gives 3 — a jump of size 1), and the sign-reader at **blow-ups** (1/(x−2) → +∞ from the right, −∞ from the left). Computation is branch selection plus substitution — or denominator-sign bookkeeping for c/0 forms. The **existence theorem** binds the atoms: a two-sided limit exists only when both one-sided limits exist **and agree** (finitely); one infinite side already kills it. One side at a time, then merge — the disciplined order that every piecewise and asymptote question demands.",
-  "specialNotes": [],
+  "specialNotes": [
+    "One-sided limits are the tools for piecewise and integer-valued functions — compute each side separately.",
+    "∞ as a 'limit' means the function grows without bound — say 'diverges', never 'equals infinity'."
+  ],
   "importantStatements": [
     "\"lim_{x->a+} f(x) uses x > a; the two-sided limit exists iff both one-sided limits agree.\""
   ],
@@ -66,11 +71,48 @@
   "examNotes": [
     "Write the branch-selection sentence before substituting - it shows the one-sided reasoning, not just the arithmetic."
   ],
-  "mcs": [],
+  "mcs": [
+    {
+      "question": "lim(x→a⁺) means x approaches a:",
+      "options": [
+        "From the left",
+        "From the right",
+        "Both sides",
+        "Exactly at a"
+      ],
+      "answer": "B",
+      "explanation": "Values greater than a."
+    },
+    {
+      "question": "lim(x→0⁺) 1/x is:",
+      "options": [
+        "0",
+        "1",
+        "+∞",
+        "−∞"
+      ],
+      "answer": "C",
+      "explanation": "Positive small denominator → large positive."
+    },
+    {
+      "question": "RHL of [x] (floor) at integer n is:",
+      "options": [
+        "n−1",
+        "n",
+        "n+1",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "Just right of n the floor equals n."
+    }
+  ],
   "importantConcepts": [
     "One-sided limits are the atoms: piecewise branches, domain edges and blow-up signs each tell their own story before the existence theorem merges or separates them."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Compute three right-hand limits including one piecewise function.",
+    "Sketch f(x) = [x] and mark RHL/LHL at the integers."
+  ],
   "duplicateType": 1,
   "enrichedContent": {
     "notes": [
@@ -130,5 +172,74 @@
       "**NEB-style (5m): Evaluate lim_{x→2⁺} (x − 2)/(x − 2)·(x + 5) — that is, lim_{x→2⁺} (x + 5) after cancellation — and lim_{x→2⁺} 3/(x − 2), contrasting the two failure modes.** — **First limit:** (x − 2)/(x − 2) = 1 for x ≠ 2, so the expression is x + 5 for x ≠ 2 ⟹ RHL = 2 + 5 = **7**. The 0/0 form hid a **hole**: cancellation removed the break and the limit survives. **Second limit:** 3/(x − 2) as x → 2⁺: the denominator is a small *positive* number, the numerator is fixed positive 3 ⟹ the quotient grows without bound ⟹ RHL = **+∞** — a **wall**, not a hole. **Contrast:** both fail substitution at x = 2, but the first failure (0/0) is repairable by transformation while the second (c/0⁺) is a genuine unbounded blow-up whose one-sided sign is read from the sign of c and the side. **Deep point:** diagnosing *which* substitution failure you have — quiet 0/0 or loud c/0 — is the triage step that selects the technique.",
       "**NEB-style (6m): For f(x) = x² for x ≥ 0 and f(x) = undefined (not part of the rule) for x < 0, a student claims lim_{x→0} f(x) = 0. Assess the claim fully.** — **What the student has:** the RHL — for x → 0⁺, x² → **0** by substitution (polynomial, continuous). **What the claim overreaches:** the student wrote a *two-sided* limit. For x < 0 the function has no values (outside its domain), so the **LHL does not exist**. **Existence theorem:** a two-sided limit requires both one-sided limits to exist and agree; with the LHL missing, **lim_{x→0} f(x) does not exist** — the correct statement is lim_{x→0⁺} f(x) = 0. **Continuity reading:** f is continuous on (0, ∞) and right-continuous at 0 (f(0) = 0 = RHL if f(0) = 0 is defined); continuity *at* 0 in the two-sided sense is not applicable on a domain edge. **Deep point:** the existence theorem has two gates — both sides must exist, then agree — and a domain edge fails the first gate; confusing \"the limit I computed\" with \"the limit\" is the exact error the two-gate structure exists to catch."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the right-hand limit with notation.",
+      "steps": [
+        "lim(x→a⁺) f(x)",
+        "x = a + h, h → 0⁺",
+        "Value approached from above a"
+      ],
+      "answer": "lim(x→a⁺) f(x) using x > a."
+    },
+    {
+      "id": "2",
+      "question": "Find lim(x→0⁺) 1/x.",
+      "steps": [
+        "x positive tiny",
+        "1/x → +∞"
+      ],
+      "answer": "+∞ (diverges to infinity)."
+    },
+    {
+      "id": "3",
+      "question": "For f(x) = {x+1, x < 2; x², x ≥ 2}, find lim(x→2⁺) f(x).",
+      "steps": [
+        "Right side uses x²",
+        "2² = 4"
+      ],
+      "answer": "4."
+    }
+  ],
+  "numericals": [
+    "lim(x→2⁺) (x−2)/|x−2|: right side |x−2| = x−2 → limit 1.",
+    "Greatest integer [x] at x = 1: RHL = 1 (values 1 for 1 ≤ x < 2)."
+  ],
+  "mcqs": [
+    {
+      "question": "lim(x→a⁺) means x approaches a:",
+      "options": [
+        "From the left",
+        "From the right",
+        "Both sides",
+        "Exactly at a"
+      ],
+      "answer": "B",
+      "explanation": "Values greater than a."
+    },
+    {
+      "question": "lim(x→0⁺) 1/x is:",
+      "options": [
+        "0",
+        "1",
+        "+∞",
+        "−∞"
+      ],
+      "answer": "C",
+      "explanation": "Positive small denominator → large positive."
+    },
+    {
+      "question": "RHL of [x] (floor) at integer n is:",
+      "options": [
+        "n−1",
+        "n",
+        "n+1",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "Just right of n the floor equals n."
+    }
+  ]
 }

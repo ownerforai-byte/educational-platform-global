@@ -199,5 +199,9 @@
     "Scalar triple product [a b c] = a·(b×c) = determinant of the three component rows = volume of the parallelepiped",
     "Coplanar ⇔ [a b c] = 0; volume of tetrahedron = (1/6)|[a b c]|",
     "Vector triple product: a×(b×c) = (a·c)b − (a·b)c (the 'bac-cab' rule) — NOT associative"
+  ],
+  "keyPoints": [
+    "[a b c] = a·(b × c) is the signed volume: zero ⇔ coplanar — test and volume are the same number.",
+    "Vector triple product obeys BAC-CAB: a × (b × c) = (a·c)b − (a·b)c — the brackets are NOT removable."
   ]
 }

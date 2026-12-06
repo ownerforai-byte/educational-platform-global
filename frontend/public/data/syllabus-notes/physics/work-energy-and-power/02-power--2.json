@@ -24,9 +24,8 @@
     "**Numerical (3m): A pump lifts 200 kg of water per minute to a height of 10 m. Calculate the power of the pump (g = 10 m/s²).** — Work per minute = mgh = 200 × 10 × 10 = 20,000 J; P = 20,000/60 ≈ 333 W (NEB 2024)."
   ],
   "keyPoints": [
-    "P = W/t = Fv cos θ; watt = J/s.",
-    "1 kWh = 3.6 × 10⁶ J (NEB 2024).",
-    "Motor lifting: t = mgh/P. Human climbing: P = mgh/t. Vehicle: P = F_resistance × v."
+    "P = W/t = Fv cos θ with the watt as J/s: a 600 N climbing force at 5 m/s along the slope delivers 3,000 W.",
+    "1 kWh = 3.6 × 10⁶ J (NEB 2024 asked it): a 2 kW heater for 3 hours consumes 6 kWh = 2.16 × 10⁷ J — the billing unit and the SI unit differ by six orders of magnitude."
   ],
   "summary": "Power is the rate of energy delivery: $P = W/t$, or instantaneously $P = \\vec F\\cdot\\vec v$ — for a vehicle at uniform speed the engine force just balances resistance, so $P = F_{res}v$ (a 1000 kg car at 20 m/s against 500 N needs 10 kW — NEB 2024). Lifting numericals divide the work by the power: a 2 kW motor raises 500 kg through 20 m (10⁵ J) in 50 s (NEB 2022 & 2024); a 60 kg climber ascending 8 m in 20 s develops 235 W (NEB 2022). The commercial energy unit is the **kilowatt-hour**: 1 kWh = 3.6 × 10⁶ J (NEB 2024). Power prices speed of delivery, not the size of the job.",
   "specificConditions": [
@@ -348,5 +347,9 @@
       ],
       "answer": "600 W."
     }
+  ],
+  "numericals": [
+    "Problem: A 50 N force at 60° moves a body 5 m. Find the work done.",
+    "Problem: A 60 kg person climbs 5 m stairs in 10 s. Find the power (g = 10)."
   ]
 }

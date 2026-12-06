@@ -62,13 +62,14 @@
   "motionGraphics": "vectors",
   "visualType": "vector-basics",
   "keyPoints": [
-    "• Resolution of vectors",
-    "• Unit vectors"
+    "Dot product A·B = AB cos θ is a scalar: work W = F·d, power P = F·v — it measures how much of one vector lies along the other.",
+    "Cross product A×B = AB sin θ n̂ is a vector perpendicular to both, direction by the right-hand rule: torque τ = r×F, magnetic force F = qv×B.",
+    "Component forms: A·B = AₓBₓ + A_yB_y + A_zB_z; the cross product's components come from the 3×3 determinant — î(aybz − azby) − ĵ(axbz − azbx) + k̂(axby − aybx)."
   ],
   "formulas": [
-    "a·b = a₁b₁+a₂b₂+a₃b₃",
-    "|a×b| = |a||b|sinθ",
-    "|a| = √(a²+b²+c²)"
+    "Dot in components: a·b = a₁b₁ + a₂b₂ + a₃b₃ — (2,3,1)·(1,0,4) = 2 + 0 + 4 = 6; zero result means perpendicular vectors.",
+    "Cross magnitude: |a×b| = ab sin θ — area of the parallelogram the two vectors span; a×a = 0 because sin 0° = 0 (no parallelogram, no area).",
+    "Magnitude check: |a| = √(a² + b² + c²) — needed before any unit vector or cross product; (2,3,6) has magnitude 7 exactly."
   ],
   "examples": [
     "Worked: identify given → pick sub-concept → apply standard form → check units / edges."
@@ -79,9 +80,8 @@
     "solve / apply for \"Resolution of vectors; unit vectors\" and verify the answer is plausible."
   ],
   "numericals": [
-    "Use  a·b = a₁b₁+a₂b₂+a₃b₃  — pick reasonable values, solve, and check the units.",
-    "Use  |a×b| = |a||b|sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  |a| = √(a²+b²+c²)  — pick reasonable values, solve, and check the units."
+    "Problem: A = 2î + 3ĵ, B = 4î − ĵ. Compute A·B and the angle between them.",
+    "Problem: Compute |A×B| for A = 3 N east, B = 4 N north, and state the direction."
   ],
   "mcqs": [
     {
@@ -100,11 +100,56 @@
     "Limit to remember: vectors have magnitude + direction; a = aî + bĵ + c k̂. |a| = √(a²+b²+c²)."
   ],
   "summary": "Multiplication of Vectors — Vector (Cross) Product covers essential principles and applications.",
-  "importantStatements": [],
+  "importantStatements": [
+    "The vector product a×b has magnitude |a||b|sin θ and direction given by the right-hand rule, perpendicular to both factors.",
+    "The magnitude of a×b equals the area of the parallelogram formed by the two vectors, so the triangle area is half of it."
+  ],
   "importantNotes": [],
   "examShortTricks": [],
   "importantConcepts": [],
-  "specialNotes": [],
-  "examNotes": [],
-  "importantTasks": []
+  "specialNotes": [
+    "Right-hand rule for cross-product direction — describe it in words in exam answers."
+  ],
+  "examNotes": [
+    "State both magnitude and direction for cross products — direction is half the answer."
+  ],
+  "importantTasks": [
+    "Compute one dot and one cross product with directions stated."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish scalar (dot) and vector (cross) products.",
+      "steps": [
+        "Dot: A·B = AB cosθ — scalar, work = F·d",
+        "Cross: A×B = AB sinθ n̂ — vector, perpendicular by right-hand rule; torque = r×F",
+        "Properties: A·A = A²; A×A = 0; anticommutativity of cross"
+      ],
+      "answer": "Dot products measure parallelism; cross products measure perpendicularity with direction."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "A×A equals:",
+      "options": [
+        "A²",
+        "0",
+        "A",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "sin0 = 0."
+    },
+    {
+      "question": "Work is an example of:",
+      "options": [
+        "Cross product",
+        "Dot product",
+        "Tensor",
+        "Gradient"
+      ],
+      "answer": "B",
+      "explanation": "F·d scalar."
+    }
+  ]
 }

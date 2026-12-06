@@ -154,5 +154,15 @@
   "importantNotes": [
     "Graphical method: plot → intersect → vertices → evaluate Z — four steps, always.",
     "Bounded region ⇒ optimum exists at a vertex; unbounded needs a direction check."
+  ],
+  "importantConcepts": [
+    "Feasible region: the intersection of all constraint half-planes — shade the rejected sides, keep the common region. Example: 5x + 3y ≤ 120 keeps the side of the line containing the origin; stacking all constraints leaves a polygon.",
+    "Corner-point theorem: the optimum of a linear objective over a bounded feasible region occurs at a vertex — evaluate Z at every corner. Example: corners (0,0), (24,0), (12,20), (0,20) with Z = 500x + 300y give 0, 12000, 12000, 6000 — two optima tie.",
+    "Bounded vs unbounded: an unbounded region may have no maximum (Z grows forever) but can still have a minimum; bounded regions always have both. Example: 'at least' constraints only (x + y ≥ 10) leave an unbounded region — Z = 3x + 3y minimises on the line, never maximises.",
+    "Multiple optima: when Z is constant along an edge of the region, every point of that edge is optimal — the tie is information, not an error. Example: the tie at (24,0) and (12,20) means any mix on that edge earns Rs 12,000."
+  ],
+  "importantStatements": [
+    "The optimal value of a linear objective function over a feasible region, when it exists, is attained at a vertex of the region.",
+    "If the feasible region is bounded, the objective function attains both a maximum and a minimum on it."
   ]
 }

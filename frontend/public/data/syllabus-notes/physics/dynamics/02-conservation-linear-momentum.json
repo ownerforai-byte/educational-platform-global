@@ -211,7 +211,7 @@
     "Solve at least 5 problems on conservation of linear momentum from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Solve one pulley problem with FBDs."
   ],
   "universalFacts": [
     "The law of conservation of momentum is one of the fundamental laws of physics, derived from the homogeneity of space (Noether's theorem).",
@@ -254,14 +254,7 @@
     "Recoil and explosions are momentum conservation problems."
   ],
   "specialNotes": [
-    "Note 1: Always define the system clearly.",
-    "Note 2: Use vector notation for 2D problems.",
-    "Note 3: In inelastic collisions, KE is lost to heat/sound.",
-    "Note 1: Pay attention to the conditions under which Conservation of Linear Momentum applies",
-    "Note 2: Conservation of Linear Momentum connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Conservation of Linear Momentum",
-    "Note 4: Remember the units and dimensions involved in Conservation of Linear Momentum",
-    "Note 5: Conservation of Linear Momentum frequently appears in examination questions"
+    "Inertia examples (passengers lurching) open law-1 answers well — one line."
   ],
   "importantStatements": [
     "The total linear momentum of an isolated system (zero net external force) remains constant in both magnitude and direction.",
@@ -271,8 +264,8 @@
     "The law applies universally — from subatomic particles to galaxies — as long as the system is properly defined and isolated."
   ],
   "importantNotes": [
-    "Note 1: Isolated system is key.",
-    "Note 2: Elastic vs Inelastic distinction.",
+    "Newton's three laws with F = ma as the workhorse.",
+    "Impulse–momentum theorem and conservation.",
     "Always define your system first — conservation applies to the chosen system, not to individual bodies within it.",
     "Internal forces (collisions, explosions, attractions) can redistribute momentum among parts but never change the total.",
     "External forces (gravity, friction, applied pushes) change the total momentum — account for them before applying conservation.",
@@ -281,7 +274,7 @@
   ],
   "examShortTricks": [
     "Trick 1: If objects stick, use $m_1 u_1 + m_2 u_2 = (m_1 + m_2) v$.",
-    "Trick 2: Recoil: $V = -mv/M$.",
+    "Recoil: V = −mv/M — a 5 kg rifle firing a 0.02 kg bullet at 300 m/s kicks back at −1.2 m/s; the minus sign is the physics (opposite direction), not a typo.",
     "Trick 3: Explosion: $m_1 v_1 = -m_2 v_2$.",
     "Recoil shortcut: system starts at rest → m₁v₁ = m₂v₂ → speeds are inversely proportional to masses.",
     "Sign convention: pick +x direction first; velocities in the opposite direction carry a negative sign — this is the most common error.",
@@ -366,5 +359,56 @@
       ],
       "answer": "B"
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Newton's laws and apply them to connected bodies.",
+      "steps": [
+        "First — inertia; Second — F = ma; Third — action–reaction pairs",
+        "Free-body diagrams per body",
+        "Write ΣF = ma for each body; solve simultaneous equations",
+        "Tension and normal reactions appear as internal pairs"
+      ],
+      "answer": "Newton's laws applied via free-body diagrams and simultaneous equations."
+    },
+    {
+      "id": "2",
+      "question": "Explain impulse and conservation of linear momentum.",
+      "steps": [
+        "Impulse J = FΔt = Δp",
+        "Conservation: Σp before = Σp after (no external force)",
+        "Apply to collisions and recoils"
+      ],
+      "answer": "Impulse changes momentum; without external force, total momentum is conserved."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Action and reaction:",
+      "options": [
+        "Cancel on the same body",
+        "Act on different bodies",
+        "Are unequal",
+        "Are vertical only"
+      ],
+      "answer": "B",
+      "explanation": "Third-law pairs on different bodies."
+    },
+    {
+      "question": "Impulse equals:",
+      "options": [
+        "F·d",
+        "FΔt = Δp",
+        "ma",
+        "mv²/2"
+      ],
+      "answer": "B",
+      "explanation": "Force × time."
+    }
+  ],
+  "numericals": [
+    "Problem: A 2 kg and 3 kg block connected over a frictionless pulley — find acceleration and tension.",
+    "Problem: A 0.5 kg ball hits a wall at 10 m/s and rebounds at 6 m/s in 0.02 s. Find the average force."
   ]
 }

@@ -20,7 +20,11 @@
     "**NEB-style (2m): Predict the Kolbe product of sodium propionate.** — Sodium propionate, **CH₃CH₂COONa**: anodic oxidation gives **ethyl radicals (C₂H₅·)** which couple: **2C₂H₅· → C₄H₁₀ (n-butane)**. Overall **2CH₃CH₂COONa + 2H₂O → C₄H₁₀ + 2CO₂ + H₂ + 2NaOH**. The rule: **product carbons = 2 × (carbons in R)** — propionate's R has 2 carbons, so the alkane has 4.",
     "```svg Kolbe electrolysis — acetate to ethane at the anode\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">anode: 2CH&#8323;COO&#8315; &#8594; 2CH&#8323;&#183; + 2CO&#8322;</text><text x=\"60\" y=\"100\">2CH&#8323;&#183; &#8594; CH&#8323;&#8211;CH&#8323; (ethane)</text><text x=\"60\" y=\"130\">cathode: 2H&#8322;O + 2e&#8315; &#8594; H&#8322;&#8593; + 2OH&#8315;</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">Kolbe: alkane from sodium acetate; propionate gives butane (symmetrical coupling)</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Kolbe's electrolysis works with dilute solutions. ✅ Concentrated sodium carboxylate is needed; dilute solution wastes current on water electrolysis.",
+    "❌ The reaction happens at the cathode. ✅ The carboxylate radicals form and dimerise at the anode; H₂ evolves at the cathode.",
+    "❌ Kolbe's method gives alkenes from acetate. ✅ Acetate gives ethane (alkane); succinate gives ethyne — each salt decides the product."
+  ],
   "bounds": [
     "Limit to remember: electrochemical cell e = e_cathode − e_anode; δg = −nfe. standard: 25 °c, 1 m, 1 atm."
   ],
@@ -44,9 +48,7 @@
     "- Anode: CH₃COO⁻ → CH₃· + CO₂ + e⁻; 2CH₃· → C₂H₆\n- Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻\n- Overall: 2CH₃COONa + 2H₂O → C₂H₆ + 2CO₂ + H₂ + 2NaOH\n- Succinate: KOOC–CH₂–CH₂–COOK → HC≡CH (+ 2K₂CO₃ + 2H₂)"
   ],
   "numericals": [
-    "Use  ΔG = −nFE  — pick reasonable values, solve, and check the units.",
-    "Use  E = E° − (0.0592/n)log Q (25°C)  — pick reasonable values, solve, and check the units.",
-    "Use  m = (M/F)Q  — pick reasonable values, solve, and check the units."
+    "Problem: Predict the anode product from electrolysis of sodium propionate."
   ],
   "keyPoints": [
     "Kolbe electrolysis: anodic decarboxylative coupling. Sodium acetate (conc, Pt electrodes): anode CH3COO- -> CH3. + CO2 + e-; 2CH3. -> C2H6; cathode 2H2O + 2e- -> H2 + 2OH-; overall 2CH3COONa + 2H2O -> C2H6 + 2CO2 + H2 + 2NaOH (solution becomes NaOH). Rule: product carbons = 2 x (R carbons); propionate -> n-butane. Potassium succinate KOOC-CH2-CH2-COOK -> both ends decarboxylate -> .CH2-CH2. -> loses H2 -> HCCH (ethyne); overall -> HCCH + 2K2CO3 + 2H2. Alkene variants: modified dicarboxylate electrolysis -> ethene."
@@ -141,5 +143,48 @@
   ],
   "examNotes": [
     "Write the half-reactions at both electrodes plus the overall equation — the cathode half is worth a mark on its own."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain Kolbe's electrolysis for preparing hydrocarbons.",
+      "steps": [
+        "Electrolyse sodium salt of carboxylic acid (aq)",
+        "At anode: 2 RCOO⁻ − 2e⁻ → R–R + 2CO₂",
+        "Sodium acetate → ethane at anode; H₂ at cathode",
+        "Dicarboxylates give alkenes"
+      ],
+      "answer": "Electrolysis dimerises carboxylate radicals into higher hydrocarbons."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Kolbe electrolysis of sodium succinate gives:",
+      "options": [
+        "Ethane",
+        "Ethene",
+        "Ethyne",
+        "Methane"
+      ],
+      "answer": "B",
+      "explanation": "Dicarboxylate → alkene."
+    },
+    {
+      "question": "In Kolbe electrolysis, CO₂ is released at the:",
+      "options": [
+        "Cathode",
+        "Anode",
+        "Both",
+        "Neither"
+      ],
+      "answer": "B",
+      "explanation": "Oxidation of carboxylate."
+    }
+  ],
+  "specialNotes": [
+    "Succinate → ethene is the standard alkene preparation variant."
+  ],
+  "importantTasks": [
+    "Write the electrode reactions for sodium acetate electrolysis."
   ]
 }

@@ -67,5 +67,85 @@
   "tabGroup": "Atomic-Structure-Learner-Notes",
   "source": "ravikishan",
   "duplicateType": 2,
-  "filename": "rutherford-s-atomic-model.json"
+  "filename": "rutherford-s-atomic-model.json",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe Rutherford's α-scattering experiment and its conclusions.",
+      "steps": [
+        "Gold foil, α-particles; most passed straight through",
+        "A few deflected at large angles; ~1 in 8000 rebounded",
+        "Conclusions: tiny dense positive nucleus; atom mostly empty; electrons around it"
+      ],
+      "answer": "The atom has a minute, dense, positively charged nucleus with electrons orbiting outside."
+    },
+    {
+      "id": "2",
+      "question": "State the limitations of Rutherford's model.",
+      "steps": [
+        "Maxwell's EM theory — orbiting electrons should radiate energy continuously",
+        "Spiralling electrons → atom collapse (~10⁻⁸ s), contradicted by stable atoms",
+        "No explanation of line spectra"
+      ],
+      "answer": "Classical electrodynamics dooms the orbiting electron — the model cannot explain atomic stability or spectra."
+    }
+  ],
+  "examNotes": [
+    "Link each observation (most pass, few deflect, rare rebound) to its conclusion — observation–conclusion pairs earn full marks."
+  ],
+  "mcs": [
+    {
+      "question": "Rutherford's model failed because orbiting electrons should:",
+      "options": [
+        "Attract the nucleus",
+        "Radiate energy and spiral in",
+        "Become neutral",
+        "Gain mass"
+      ],
+      "answer": "B",
+      "explanation": "Classical EM prediction."
+    },
+    {
+      "question": "Most α-particles passed straight through gold foil because the atom is:",
+      "options": [
+        "Dense throughout",
+        "Mostly empty space",
+        "Negatively charged",
+        "Solid"
+      ],
+      "answer": "B",
+      "explanation": "Nucleus is tiny."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: experiment + conclusions + limitations."
+  ],
+  "specialNotes": [
+    "The 1-in-8000 large-angle deflection is the key quantitative clue to the nucleus's small size — quote it."
+  ],
+  "numericals": [
+    "Problem: In the α-scattering experiment, what fraction of α-particles passing through gold foil deflected by more than 90°, and what does this imply about nuclear size?"
+  ],
+  "importantTasks": [
+    "Tabulate the three α-scattering observations against their conclusions."
+  ],
+  "keyPoints": [
+    "Most alpha particles passed through → atom is mostly empty space.",
+    "Few bounced back → tiny, dense, positively charged nucleus.",
+    "Nuclear radius ~10⁻¹⁵ m; atomic radius ~10⁻¹⁰ m (factor of 10⁵).",
+    "Model explains scattering but fails on stability and spectra.",
+    "Electron orbital motion should cause energy loss → collapse (doesn't happen).",
+    "Discrete spectra require quantized energy levels (Bohr's fix)."
+  ],
+  "examShortTricks": [
+    "Most passed → empty space. Few deflected → concentrated charge. Very few back → massive nucleus.",
+    "Stability problem: orbiting e⁻ should radiate → spiral in → atom collapses (doesn't happen).",
+    "Spectra problem: predicts continuous, observes discrete lines.",
+    "d ∝ 1/K: higher energy alpha gets closer to nucleus.",
+    "R = R₀A^(1/3): nuclear size grows slowly with mass number."
+  ],
+  "importantStatements": [],
+  "importantConcepts": [
+    "**Observation → conclusion mapping** — each observation earns its conclusion; NEB marks the pairs, not the story."
+  ]
 }

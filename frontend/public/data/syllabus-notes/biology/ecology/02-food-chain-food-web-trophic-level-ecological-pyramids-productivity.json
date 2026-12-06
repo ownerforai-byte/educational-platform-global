@@ -70,14 +70,15 @@
   ],
   "mcs": [
     {
-      "question": "Question about 02 food chain food web trophic level ecological pyramids productivity?",
+      "question": "The 10% law was proposed by:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Odum",
+        "Lindeman",
+        "Tansley",
+        "Darwin"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Lindeman's trophic-dynamics."
     },
     {
       "question": "Which ecological pyramid is ALWAYS upright?",
@@ -124,15 +125,10 @@
     "**Energy flows, matter cycles:** energy enters once and leaves as heat (one-way); nutrients cycle indefinitely — the fundamental asymmetry that makes ecosystems depend on constant solar input."
   ],
   "importantTasks": [
-    "Task for studying 02 food chain food web trophic level ecological pyramids productivity.",
-    "Draw a food chain",
-    "Draw a food web",
-    "Explain 3 pyramids",
-    "Calculate NPP",
-    "Explain why energy pyramid is upright",
-    "Study the definitions and key terms.",
-    "Create a summary of Food Chain and Food Web.",
-    "Practice with previous exam questions."
+    "Draw a food chain with four levels and energy values — grass (10,000 J) → grasshopper (1,000) → frog (100) → snake (10), annotating the 90% loss at each arrow.",
+    "Draw a food web with at least six organisms and three interlocking chains — then delete one species on paper and show which alternative paths keep energy flowing to the top predator.",
+    "Explain the three pyramids — draw number, biomass and energy pyramids for a pond, mark which can invert and why (numbers and biomass reflect standing counts; energy reflects flow rate and cannot invert).",
+    "Calculate NPP — given GPP = 2,000 g/m²/yr and plant respiration = 800, compute NPP = 1,200 g/m²/yr and state what fraction is available to herbivores."
   ],
   "mcqs": [
     {
@@ -537,5 +533,8 @@
       ],
       "answer": "NPP = 1200 gC/m²/yr"
     }
+  ],
+  "numericals": [
+    "Energy-flow drill: if producers fix 10,000 kJ, compute energy at T2, T3, T4."
   ]
 }

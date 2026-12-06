@@ -53,13 +53,7 @@
     "For a thin lens in air: 1/f=(n−1)(1/R1−1/R2); n depends on wavelength."
   ],
   "keyPoints": [
-    "Chromatic error depends on wavelength; spherical error depends on ray height.",
-    "Achromats correct two selected colours; aperture stops reject marginal rays.",
-    "Aperture reduction also reduces image brightness.",
-    "Longitudinal chromatic aberration ≈ ω f",
-    "Different colours have different focal lengths",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "Chromatic aberration is dispersion wearing lenses: violet focuses nearest (highest n), red farthest — a spread of ~1.5 % in f across the visible for crown glass."
   ],
   "summary": "Chromatic aberration comes from wavelength-dependent focal length; spherical aberration comes from paraxial–marginal focus separation. Their corrections differ.",
   "specialNotes": [
@@ -86,13 +80,9 @@
     "Can a monochromatic image suffer spherical aberration?"
   ],
   "importantConcepts": [
-    "Chromatic error depends on wavelength; spherical error depends on ray height.",
-    "Achromats correct two selected colours; aperture stops reject marginal rays.",
-    "Aperture reduction also reduces image brightness.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Chromatic aberration cause — n varies with wavelength (violet bends more than red), so a single lens focuses violet closer than red: the image fringes with colour. Example: a simple magnifier shows purple fringes at the edges of white print — each colour's focal length differs by ~1–2 %.",
+    "Longitudinal and lateral chromatic aberration — focal length spread (violet focus nearest the lens) and off-axis colour fringing. Example: a camera shot against a bright edge shows purple-green borders on cheap lenses — the longitudinal spread plus the aperture's off-axis geometry.",
+    "Achromatic cure — a crown convex with a flint concave in contact cancels dispersion (ω₁A₁ + ω₂A₂ = 0) while retaining net power. Example: the achromatic doublet in every camera lens: +6° crown dispersion cancelled by −6° flint, leaving the 2° mean deviation intact and colours converged to one focus."
   ],
   "importantTasks": [
     "Distinguish chromatic from spherical aberration by cause and remedy.",
@@ -203,5 +193,9 @@
       ],
       "answer": "0.80 cm, with violet nearer the lens."
     }
+  ],
+  "numericals": [
+    "Problem: A prism of A = 60° shows minimum deviation of 40°. Find n.",
+    "Problem: A crown glass prism of 4° is combined with flint glass — find the flint angle for achromatism (given dispersive powers)."
   ]
 }

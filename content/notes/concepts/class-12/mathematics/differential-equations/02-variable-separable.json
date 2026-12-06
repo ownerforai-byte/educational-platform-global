@@ -199,5 +199,9 @@
     "Form: dy/dx = f(x)g(y) → separate: dy/g(y) = f(x)dx → integrate both sides",
     "Standard separable results: ∫dy/(y) = ln|y|; growth/decay: dy/dt = ky → y = Ae^(kt)",
     "Check by differentiating the solution — it must reproduce the DE"
+  ],
+  "keyPoints": [
+    "Separable means rearrangeable to f(y)dy = g(x)dx: integrate each side independently and keep ONE constant — dy/y² = x dx gives −1/y = x²/2 + C.",
+    "Not every equation separates: check the type first (homogeneous, linear) before forcing algebra that leads nowhere."
   ]
 }

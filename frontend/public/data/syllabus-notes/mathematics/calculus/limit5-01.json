@@ -155,5 +155,72 @@
       "**NEB-style (6m): Diagnose the form and evaluate lim_{x→0⁺} x^{1/x}.** — **Form:** base → 0⁺, exponent 1/x → +∞ ⟹ **0^∞** — actually *determinate*: a small positive base raised to a huge power collapses to 0. **Log bridge confirms:** x^{1/x} = e^{(ln x)/x}; as x → 0⁺, ln x → −∞ and 1/x → +∞ ⟹ (ln x)/x → **−∞** (negative divided by small positive) ⟹ e^{−∞} = **0**. **Contrast:** xˣ at 0⁺ gave 1 (0⁰, indeterminate) — the exponent's direction flips the verdict. **Deep point:** 0^∞ is *not* on the indeterminate list — the drill's discipline is checking the list before working: determinate forms answer outright, and here the answer is 0 with the log bridge as the formal certificate.",
       "**NEB-style (6m): Diagnose the form and evaluate lim_{x→1} (1/(x − 1) − 1/ln x).** — **Form:** both terms → ∞ (1/(x−1) blows up; 1/ln x → ∞ since ln x → 0) ⟹ **∞ − ∞**. **Merge:** = [ln x − (x − 1)]/[(x − 1)ln x]. **Form re-check:** numerator → 0 − 0 = 0; denominator → 0·0 = 0 ⟹ **0/0** ✓. **L'Hôpital:** numerator′ = 1/x − 1; denominator′ = ln x + (x−1)/x. At x = 1: (1 − 1)/(0 + 1) = **0** — still 0/0? Numerator′(1) = 0, denominator′(1) = 1 ⟹ the ratio → 0/1 = **0**. **Second pass confirms:** numerator′′ = −1/x², denominator′′ = 1/x + 1/x² ⟹ at 1: −1/2 ⟹... the first pass already resolved (0/1). **Answer: 0.** **Deep point:** the merge converted ∞ − ∞ into a working quotient, and the re-check after merging (0/0) licensed L'Hôpital — forms are properties of the *current* expression; the drill's rule is to re-diagnose after every rewrite."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→2) (x² − 4)/(x − 2).",
+      "steps": [
+        "0/0 form — factor the numerator",
+        "(x−2)(x+2)/(x−2) → x+2",
+        "Substitute x = 2"
+      ],
+      "answer": "4."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) (sin 3x)/x.",
+      "steps": [
+        "Standard limit (sin u)/u → 1",
+        "Write as 3·(sin 3x)/(3x)",
+        "u = 3x → 0"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→∞) (3x² + 2x)/(5x² − 1).",
+      "steps": [
+        "Divide by x² (highest power)",
+        "(3 + 2/x)/(5 − 1/x²)",
+        "x → ∞ kills the 1/x terms"
+      ],
+      "answer": "3/5."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "$\\lim_{x\\to0}\\frac{\\sin x}{x^2}$ is $0/0$. After one L'Hôpital step the quotient:",
+      "options": [
+        "equals 1",
+        "diverges",
+        "equals 0",
+        "stays indeterminate"
+      ],
+      "answer": "B",
+      "explanation": "Differentiating gives $\\frac{\\cos x}{2x}$, which diverges. L'Hôpital is uninformative and the squeeze theorem gives the true limit $0$."
+    },
+    {
+      "question": "Which of these is NOT an indeterminate form?",
+      "options": [
+        "$0/0$",
+        "$0\\cdot\\infty$",
+        "$\\infty/0$",
+        "$1^\\infty$"
+      ],
+      "answer": "C",
+      "explanation": "A non-zero number over zero gives $\\infty$ (or $-\\infty$), a determinate divergence."
+    },
+    {
+      "question": "$\\lim_{n\\to\\infty}(1+\\frac3n)^n$ equals:",
+      "options": [
+        "1",
+        "3",
+        "$e^3$",
+        "$e$"
+      ],
+      "answer": "C",
+      "explanation": "The general form is $e^k$ with $k=3$."
+    }
+  ]
 }

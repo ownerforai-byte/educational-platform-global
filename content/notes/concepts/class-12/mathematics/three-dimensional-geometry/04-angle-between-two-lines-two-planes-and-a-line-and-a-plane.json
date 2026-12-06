@@ -167,5 +167,15 @@
   "importantNotes": [
     "Line-line: cosθ = d₁·d₂/(|d₁||d₂|); plane-plane: normals; line-plane: sinθ = |d·n|/(|d||n|).",
     "Dot product zero tests: perpendicularity of lines, parallelism of line-plane."
+  ],
+  "importantConcepts": [
+    "Lines via direction cosines: cos θ = |b₁·b₂|/(|b₁||b₂|) — the acute angle between direction vectors. Example: directions (1,1,1) and (1,−1,0): cos θ = 0/√3·√2 = 0, so θ = 90° — perpendicular.",
+    "Planes via normals: cos θ = |n₁·n₂|/(|n₁||n₂|) — the angle between normals equals the angle between planes (or its supplement). Example: planes x + y + z = 1 and x = 0: cos θ = 1/√3, θ ≈ 54.7°.",
+    "Line and plane: sin θ = |b·n|/(|b||n|) — the SINE appears because the line's angle to the plane complements its angle to the normal. Example: line along (1,1,1), plane x + y + z = 3: sin θ = 3/(√3·√3) = 1, θ = 90° — the line is perpendicular to the plane.",
+    "Parallel and perpendicular: lines parallel ⇔ direction vectors proportional; line ⟂ plane ⇔ b parallel n; planes parallel ⇔ normals proportional. Example: plane 2x + 4y + 6z = 7 parallels x + 2y + 3z = 5 (normals proportional)."
+  ],
+  "importantStatements": [
+    "The angle between two lines is the angle between their direction vectors, taken as acute.",
+    "The angle between a line and a plane is the complement of the angle between the line and the plane's normal."
   ]
 }

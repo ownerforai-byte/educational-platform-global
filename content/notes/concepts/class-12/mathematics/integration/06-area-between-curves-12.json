@@ -197,5 +197,9 @@
     "A = ∫ₐᵇ [f(x) − g(x)]dx where f is the upper curve on [a, b]",
     "Split the interval at every crossing of the two curves and integrate each piece with the correct sign",
     "Circle–line standard: area of circle cut by a chord, or area common to two circles"
+  ],
+  "keyPoints": [
+    "Between curves: A = ∫(upper − lower)dx between the crossing points — sketch first so 'upper' is never guessed.",
+    "When upper and lower swap mid-interval, split the integral at each crossing — one setup per region."
   ]
 }

@@ -35,7 +35,11 @@
     "Out of scope: detailed Schrödinger equation solutions, relativistic wave equations, QFT — later topics.",
     "State the limit/condition where a rule stops being valid before applying it."
   ],
-  "practice": [],
+  "practice": [
+    "State de Broglie's relation λ = h/mv and compute λ for an electron accelerated through 100 V.",
+    "Show why wave character is observable for electrons but negligible for cricket balls.",
+    "Explain how the wave equation leads to orbitals as probability distributions, not paths."
+  ],
   "universalFacts": [
     "de Broglie: λ = h/p = h/mv (non-relativistic); symmetry with photon λ = h/p.",
     "Standing wave: nλ = 2πr → mvr = nħ (Bohr's quantisation explained).",
@@ -45,7 +49,7 @@
     "Wave function ψ: probability amplitude; |ψ|² = probability density (Born rule)."
   ],
   "examples": [
-    "Electron at 100 V: λ = 0.123 nm.",
+    "Electron accelerated through 100 V: λ = h/√(2meV) = 6.63×10⁻³⁴/√(2×9.1×10⁻³¹×1.6×10⁻¹⁷×100²) ≈ 0.123 nm — the same order as atomic spacings, so electron diffraction probes crystal structure; a cricket ball at 40 m/s has λ ≈ 10⁻³⁴ m, utterly unobservable.",
     "Davisson-Germer: 54 V, Ni(111), peak at 50° → λ = 0.167 nm (matches).",
     "Cricket ball: λ = 1.47×10⁻³⁴ m (45 orders smaller than atom).",
     "TEM 200 keV: λ = 0.0025 nm → atomic resolution.",
@@ -89,7 +93,7 @@
     "ψ = probability amplitude (complex)",
     "|ψ|² = probability density (Born rule)",
     "Group velocity: v_g = dω/dk = dE/dp = v",
-    "Phase velocity: v_p = ω/k = E/p",
+    "Matter-wave relations: E = hν and p = h/λ link particle properties to wave properties; a 100 V electron's λ ≈ 0.123 nm is measurable by diffraction, which is the experimental proof of de Broglie's postulate.",
     "Schrödinger (1D, time-independent): -ħ²/2m d²ψ/dx² + V(x)ψ = Eψ"
   ],
   "numericals": [
@@ -221,5 +225,78 @@
       "explanation": "λ = h/mv = 6.626×10⁻³⁴/(0.15×30) = 1.47×10⁻³⁴ m (unobservable)."
     }
   ],
-  "mcs": []
+  "mcs": [
+    {
+      "question": "de Broglie wavelength is given by:",
+      "options": [
+        "λ = hv",
+        "λ = h/mv",
+        "λ = mc²",
+        "λ = mv/h"
+      ],
+      "answer": "B",
+      "explanation": "λ = h/p = h/mv."
+    },
+    {
+      "question": "Wave nature is significant for:",
+      "options": [
+        "Cricket ball",
+        "Moving electron",
+        "Stationary bodies",
+        "Planets"
+      ],
+      "answer": "B",
+      "explanation": "Only very small masses give measurable wavelengths."
+    },
+    {
+      "question": "The quantum mechanical model replaces Bohr's orbit with:",
+      "options": [
+        "A larger circle",
+        "An orbital — a probability cloud",
+        "A straight line",
+        "A fixed shell list"
+      ],
+      "answer": "B",
+      "explanation": "Ψ² gives probability density, not a path."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Outline the quantum mechanical model of the atom.",
+      "steps": [
+        "Schrödinger equation → wave function ψ",
+        "|ψ|² gives probability density",
+        "Orbital replaces orbit",
+        "Quantum numbers (n, l, m, s) label states"
+      ],
+      "answer": "The model replaces trajectories with probability orbitals described by four quantum numbers."
+    }
+  ],
+  "examNotes": [
+    "Contrast with Bohr in two points (probability vs path, sublevels vs single orbit)."
+  ],
+  "specialNotes": [
+    "Orbitals have no physical boundary — surfaces enclose ~90% probability."
+  ],
+  "importantNotes": [
+    "|ψ|² is the probability density: the chance of finding the electron in a small volume is |ψ|²·dV — the orbital is not a path but a probability map.",
+    "Four quantum numbers label each electron: n (shell), l (subshell shape), m_l (orientation), m_s (±½ spin) — no two electrons in one atom share all four (Pauli exclusion)."
+  ],
+  "importantTasks": [
+    "Contrast Bohr's orbit with the quantum orbital in a two-column table."
+  ],
+  "importantConcepts": [
+    "The quantum mechanical model replaces orbits with orbitals: regions of maximum probability of finding the electron — |ψ|² as a probability cloud. Example: the 1s orbital is a sphere of 90 % probability at 1.4 Å for hydrogen, not a tracked path.",
+    "The wave equation's meaning: ψ itself has no direct physical meaning, but ψ² gives probability density — Born's interpretation that made the wave function operational.",
+    "Quantum numbers emerge from the mathematics: n (size/energy), l (shape), m (orientation), s (spin) — four numbers specify an electron's state completely. Example: 2pₓ is n = 2, l = 1, m = −1, spin ½."
+  ],
+  "examShortTricks": [
+    "Orbit vs orbital in one line: orbit = Bohr's fixed path (now abandoned); orbital = probability region — the vocabulary distinction examiners probe.",
+    "Quote de Broglie's bridge: λ = h/mv gives the electron at 100 V a wavelength of 1.23 Å — atomic-scale waves make wave mechanics plausible."
+  ],
+  "importantStatements": [
+    "The quantum mechanical model describes the electron by a wave function whose square gives the probability density of finding it at a point.",
+    "Atomic orbitals are regions of space where the probability of finding the electron is maximum."
+  ]
 }

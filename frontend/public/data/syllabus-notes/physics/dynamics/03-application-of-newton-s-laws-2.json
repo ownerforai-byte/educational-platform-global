@@ -347,11 +347,7 @@
     "Check units: forces in newtons, masses in kg, accelerations in m/s².",
     "Static equilibrium (a = 0) is just ΣF = ma with a = 0 → ΣF = 0 — the same framework.",
     "NEB frequently asks: 'Draw the free body diagram and find the acceleration' — the FBD itself carries marks.",
-    "Note 1: Pay attention to the conditions under which Application of Newton's laws applies",
-    "Note 2: Application of Newton's laws connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Application of Newton's laws",
-    "Note 4: Remember the units and dimensions involved in Application of Newton's laws",
-    "Note 5: Application of Newton's laws frequently appears in examination questions"
+    "Inertia examples (passengers lurching) open law-1 answers well — one line."
   ],
   "importantStatements": [
     "\"Forces come in pairs; single forces are bookkeeping errors.\""
@@ -375,11 +371,7 @@
     "Solve 5 inclined-plane problems (smooth and rough) for acceleration and critical angle.",
     "Solve 5 connected-body problems finding both acceleration and internal contact forces.",
     "Analyze a 3-block system connected by strings on a horizontal surface with a pulling force.",
-    "Task 1: Solve 10 numerical problems on Application of Newton's laws",
-    "Task 2: Derive the main formula for Application of Newton's laws",
-    "Task 3: Create a concept map for Application of Newton's laws",
-    "Task 4: Practice previous year exam questions on Application of Newton's laws",
-    "Task 5: Explain Application of Newton's laws to a peer or study group"
+    "Solve one two-body connected system with full free-body diagrams."
   ],
   "summary": "Newton's three laws run mechanics. **Inertia:** without net external force a body keeps its state — the lurching bus passenger. **Second law:** force is the rate of change of momentum, $\\vec F = d\\vec p/dt$, defining the newton (1 kg·m/s²) and, at constant mass, $F = ma$. **Third law:** action and reaction are equal, opposite and on different bodies — rocket recoil, walking, gun kick. Applications follow mechanically: mass (kg, invariant) versus weight ($W = mg$, varies with g); lifts changing apparent weight by $m(g \\pm a)$; smooth and rough inclines ($g\\sin\\theta$, $g(\\sin\\theta - \\mu\\cos\\theta)$); pulley systems; and terminal velocity when drag balances weight. NEB has asked the three laws in 2021, 2022 and 2024 — a guaranteed three marks for precise statements with examples.",
   "mcs": [
@@ -434,34 +426,26 @@
       "answer": "B"
     },
     {
-      "question": "The primary application of Application of Newton's laws is in:",
+      "question": "Action and reaction:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Cancel on the same body",
+        "Act on different bodies",
+        "Are unequal",
+        "Are vertical only"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Third-law pairs on different bodies."
     },
     {
-      "question": "For Application of Newton's laws, which condition is necessary?",
+      "question": "Impulse equals:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "F·d",
+        "FΔt = Δp",
+        "ma",
+        "mv²/2"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Application of Newton's laws?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Force × time."
     },
     {
       "question": "Which statement about Application of Newton's laws is FALSE?",
@@ -564,5 +548,32 @@
       "answer": "B",
       "explanation": "F = ma = 5 × 2 = 10 N (NEB 2023)."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Newton's laws and apply them to connected bodies.",
+      "steps": [
+        "First — inertia; Second — F = ma; Third — action–reaction pairs",
+        "Free-body diagrams per body",
+        "Write ΣF = ma for each body; solve simultaneous equations",
+        "Tension and normal reactions appear as internal pairs"
+      ],
+      "answer": "Newton's laws applied via free-body diagrams and simultaneous equations."
+    },
+    {
+      "id": "2",
+      "question": "Explain impulse and conservation of linear momentum.",
+      "steps": [
+        "Impulse J = FΔt = Δp",
+        "Conservation: Σp before = Σp after (no external force)",
+        "Apply to collisions and recoils"
+      ],
+      "answer": "Impulse changes momentum; without external force, total momentum is conserved."
+    }
+  ],
+  "numericals": [
+    "Problem: A 2 kg and 3 kg block connected over a frictionless pulley — find acceleration and tension.",
+    "Problem: A 0.5 kg ball hits a wall at 10 m/s and rebounds at 6 m/s in 0.02 s. Find the average force."
   ]
 }

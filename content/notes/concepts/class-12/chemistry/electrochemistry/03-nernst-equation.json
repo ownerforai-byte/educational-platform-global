@@ -209,5 +209,10 @@
     "Nernst equation (298 K): E = E° − (0.0591/n) log([products]/[reactants])",
     "For Zn|Zn²⁺‖Cu²⁺|Cu: E = 1.10 − (0.0591/2) log([Zn²⁺]/[Cu²⁺])",
     "At equilibrium: E = 0 and log K = nE°/0.0591 (298 K)"
+  ],
+  "keyPoints": [
+    "Nernst corrects for non-standard conditions: E = E° − (0.0592/n)·log Q at 25 °C — Q = [Zn²⁺]/[Cu²⁺] for the Daniell cell; when Q = 1, E = E°; when Q = K, E = 0 (equilibrium).",
+    "Application to concentration cells: identical electrodes in different concentrations generate voltage purely from the concentration ratio — E = (0.0592/n)·log(C₂/C₁), the principle inside pH meters.",
+    "Equilibrium link: at E = 0, log K = nE°/0.0592 — the Daniell cell's K comes out ~10³⁷, which is why the reaction is effectively one-way."
   ]
 }

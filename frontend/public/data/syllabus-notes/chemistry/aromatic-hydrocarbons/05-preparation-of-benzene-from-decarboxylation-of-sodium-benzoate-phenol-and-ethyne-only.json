@@ -17,7 +17,11 @@
     "## 5. Worked Example Types\n\n- **Type A — write the preparation:** equation + condition, for each of the three routes.\n- **Type B — condition justification:** why soda lime, why zinc dust, why red heat.\n- **Type C — route selection:** given a starting material, choose and justify the route.\n- **Type D — generalisation:** apply decarboxylation to substituted benzoates.",
     "## 6. Common Confusions\n\n**\"NaOH alone decarboxylates\":** the soda-lime mixture (NaOH + CaO) is required — CaO's role is fusion-temperature and water absorption. **\"Ethyne trimerisation needs a catalyst like Ni\":** the syllabus condition is the red-hot iron tube (~873 K); quoting organometallic catalysts imports outside chemistry."
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Benzene is prepared by reducing benzoic acid with LiAlH₄. ✅ The NEB route is soda-lime decarboxylation of sodium benzoate; LiAlH₄ would give benzyl alcohol, not benzene.",
+    "❌ Three ethyne molecules trimerise at room temperature. ✅ Cyclisation needs a red-hot copper/iron tube (~500 °C) or a Ni catalyst.",
+    "❌ Zn-dust reduction of phenol gives cyclohexane. ✅ It removes only the –OH as ZnO, giving benzene; full saturation needs H₂/Ni."
+  ],
   "bounds": [],
   "practice": [
     "Write all three laboratory preparations of benzene with conditions.",
@@ -130,5 +134,50 @@
   ],
   "formulas": [
     "- C₆H₅COONa + NaOH --(CaO, Δ)--> C₆H₆ + Na₂CO₃\n- C₆H₅OH + Zn --(Δ)--> C₆H₆ + ZnO\n- 3C₂H₂ --(red-hot Fe tube, 873 K)--> C₆H₆"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the laboratory preparation of benzene.",
+      "steps": [
+        "Decarboxylation: sodium benzoate + soda lime → benzene + Na₂CO₃",
+        "Trimerisation: 3 ethyne through red-hot Cu tube → benzene",
+        "Both give pure benzene on distillation"
+      ],
+      "answer": "Benzene comes from decarboxylation of sodium benzoate or trimerisation of ethyne."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Sodium benzoate + soda lime gives:",
+      "options": [
+        "Toluene",
+        "Benzene",
+        "Phenol",
+        "Benzoic acid"
+      ],
+      "answer": "B",
+      "explanation": "−COONa replaced by H."
+    },
+    {
+      "question": "3C₂H₂ → C₆H₆ requires:",
+      "options": [
+        "Fe catalyst",
+        "Red-hot Cu tube",
+        "UV light",
+        "H₂SO₄"
+      ],
+      "answer": "B",
+      "explanation": "Thermal trimerisation."
+    }
+  ],
+  "specialNotes": [
+    "Both named preparations are one-line equations — memorise exactly."
+  ],
+  "importantTasks": [
+    "Write both preparation equations with conditions."
+  ],
+  "numericals": [
+    "Problem: What volume of ethyne at STP yields 7.8 g benzene by trimerisation?"
   ]
 }

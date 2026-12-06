@@ -17,7 +17,11 @@
     "## 6. Common Confusions\n\n**\"NPK means equal parts of elements\":** the numbers are N : P₂O₅ : K₂O *equivalents* — not elemental P and K. **\"Urea is ammonium\":** it is an organic amide; the soil's urease converts it to ammonium before roots absorb it.",
     "```svg Nutrient → role → deficiency — reading the leaf\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g font-size=\"14\" text-anchor=\"middle\"><rect x=\"60\" y=\"60\" width=\"150\" height=\"50\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"135\" y=\"85\" fill=\"#166534\">N — urea</text><text x=\"135\" y=\"102\" fill=\"#6b7280\" font-size=\"12\">leaf: yellow, older first</text><rect x=\"245\" y=\"60\" width=\"150\" height=\"50\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"320\" y=\"85\" fill=\"#1d4ed8\">P — SSP/DAP</text><text x=\"320\" y=\"102\" fill=\"#6b7280\" font-size=\"12\">leaf: purple; roots stunted</text><rect x=\"430\" y=\"60\" width=\"150\" height=\"50\" rx=\"10\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"505\" y=\"85\" fill=\"#a16207\">K — KCl</text><text x=\"505\" y=\"102\" fill=\"#6b7280\" font-size=\"12\">leaf: brown margins</text></g><text x=\"320\" y=\"170\" text-anchor=\"middle\" fill=\"#374151\">grade N-P-K (e.g. 10-26-26) = % N, % P&#8322;O&#8325;, % K&#8322;O</text><text x=\"320\" y=\"215\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">urea wins on N per rupee; incorporate into soil or N volatilises as NH&#8323;</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Urea is made directly from ammonia and urea stock. ✅ NH₃ + CO₂ under pressure form ammonium carbamate, which dehydrates to urea — two steps, one flow sheet.",
+    "❌ All chemical fertilisers supply nitrogen. ✅ They class as N, P and K fertilisers — urea (N), superphosphate (P), muriate of potash (K).",
+    "❌ More fertiliser always means more crop. ✅ Overuse burns plants, pollutes groundwater (nitrate) and eutrophies rivers — dose matters."
+  ],
   "bounds": [
     "Limit to remember: force on moving charge f = q(v×b); on a wire f = bil sinθ."
   ],
@@ -42,9 +46,7 @@
     "- 2NH₃ + CO₂ → NH₂COONH₄ → CO(NH₂)₂ + H₂O\n- Superphosphate: Ca₃(PO₄)₂ + 2H₂SO₄ → Ca(H₂PO₄)₂ + 2CaSO₄\n- Urea N% = 28/60 × 100 = 46.7%"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Problem: Compute the N% in urea and ammonium sulphate and compare."
   ],
   "keyPoints": [
     "Types: nitrogenous ((NH4)2SO4 21% N, NH4NO3 35%, urea 46% - highest), phosphatic (superphosphate: rock phosphate + H2SO4 -> soluble Ca(H2PO4)2 + CaSO4), potassic (KCl, K2SO4). NPK grade = N : P2O5 : K2O equivalents. Urea: 2NH3 + CO2 -> NH2COONH4 (carbamate, ~140-200 atm, 180-200 C) -> CO(NH2)2 + H2O; excess NH3 recycled; prilled. Urea wins on N density (46%), safety (non-explosive), handling, slow release via urease hydrolysis. Inputs = Haber NH3 + reformer CO2 - integrated complex. N: chlorosis, oldest leaves first; P: purple tint, roots; K: edge scorch, stems - all mobile, so deficiency reads on old leaves."
@@ -137,5 +139,59 @@
   ],
   "examNotes": [
     "Quote the P2O5/K2O equivalence when reading NPK grades - the qualifier is the distinction mark."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe urea manufacture and its role as fertiliser.",
+      "steps": [
+        "2NH₃ + CO₂ → NH₂COONH₄ (high pressure)",
+        "NH₂COONH₄ → NH₂CONH₂ + H₂O",
+        "Urea — 46% N, highest N content of solid fertilisers",
+        "Prilled/granulated for field use"
+      ],
+      "answer": "Ammonia + CO₂ under pressure → urea, the leading nitrogenous fertiliser."
+    },
+    {
+      "id": "2",
+      "question": "Classify chemical fertilisers.",
+      "steps": [
+        "Nitrogenous — urea, ammonium sulphate",
+        "Phosphatic — superphosphate",
+        "Potassic — KCl, K₂SO₄",
+        "NPK mixed fertilisers"
+      ],
+      "answer": "N, P, K singles plus NPK mixtures."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The nitrogen percentage in urea is:",
+      "options": [
+        "18%",
+        "26%",
+        "46%",
+        "82%"
+      ],
+      "answer": "C",
+      "explanation": "2×14/60."
+    },
+    {
+      "question": "Urea is made from:",
+      "options": [
+        "N₂ and H₂",
+        "NH₃ and CO₂",
+        "HNO₃ and NH₃",
+        "CO and H₂"
+      ],
+      "answer": "B",
+      "explanation": "Carbamate intermediate."
+    }
+  ],
+  "specialNotes": [
+    "Urea's high N content and non-acidifying nature make it the world's top fertiliser."
+  ],
+  "importantTasks": [
+    "Draw the urea flow-sheet: NH₃ + CO₂ → carbamate → urea."
   ]
 }

@@ -17,7 +17,11 @@
     "## 6. Common Confusions\n\n**\"Ammonia is a raw material\":** it is a *recycled carrier* — consumed in no net amount; calling it a raw material misses the process's whole point. **\"Na2CO3 precipitates\":** it is NaHCO₃ that precipitates; the carbonate appears only on calcination.",
     "```svg The ammonia cycle — a carrier, not a reactant\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><rect x=\"70\" y=\"60\" width=\"150\" height=\"55\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"145\" y=\"85\" text-anchor=\"middle\" fill=\"#1d4ed8\">brine + NH&#8323;</text><text x=\"145\" y=\"103\" text-anchor=\"middle\" fill=\"#374151\">absorber</text><rect x=\"300\" y=\"60\" width=\"150\" height=\"55\" rx=\"10\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"375\" y=\"85\" text-anchor=\"middle\" fill=\"#a16207\">carbonator</text><text x=\"375\" y=\"103\" text-anchor=\"middle\" fill=\"#374151\">NaHCO&#8323;&#8595;</text><rect x=\"490\" y=\"60\" width=\"110\" height=\"55\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"545\" y=\"85\" text-anchor=\"middle\" fill=\"#166534\">calciner</text><text x=\"545\" y=\"103\" text-anchor=\"middle\" fill=\"#374151\">Na&#8322;CO&#8323;</text><rect x=\"300\" y=\"200\" width=\"150\" height=\"55\" rx=\"10\" fill=\"#fdf2f8\" stroke=\"#be185d\"/><text x=\"375\" y=\"225\" text-anchor=\"middle\" fill=\"#be185d\">ammonia still</text><text x=\"375\" y=\"243\" text-anchor=\"middle\" fill=\"#374151\">NH&#8323; recovered</text><path d=\"M225 88 L 295 88\" stroke=\"#374151\" stroke-width=\"2.5\"/><path d=\"M455 88 L 485 88\" stroke=\"#374151\" stroke-width=\"2.5\"/><path d=\"M545 120 C 545 175, 500 200, 455 215\" fill=\"none\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M295 228 L 225 228\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M225 228 L 238 221 L 238 235 Z\" fill=\"#166534\"/><text x=\"255\" y=\"218\" text-anchor=\"middle\" fill=\"#166534\">NH&#8323; returns</text><text x=\"320\" y=\"285\" text-anchor=\"middle\" fill=\"#6b7280\">NH&#8323; circulates; only NaCl, CaCO&#8323; and water are consumed</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ The Solvay process produces NaOH. ✅ It produces sodium carbonate (Na₂CO₃); NaOH comes from the diaphragm cell or lime-soda process.",
+    "❌ Ammonia is a raw material consumed in the process. ✅ NH₃ is recycled — CO₂ + NH₃ + H₂O make the bicarbonate, and NH₃ is recovered from the mother liquor with lime.",
+    "❌ NaHCO₃ is the final commercial product. ✅ NaHCO₃ is the intermediate; heating (calcination) gives light soda ash Na₂CO₃."
+  ],
   "bounds": [],
   "practice": [
     "Write the four Solvay steps and derive the net reaction.",
@@ -119,5 +123,51 @@
   ],
   "formulas": [
     "- NH₃ + CO₂ + H₂O → NH₄HCO₃; NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl\n- 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂; 2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃ + 2H₂O\n- Net: 2NaCl + CaCO₃ → Na₂CO₃ + CaCl₂"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the Solvay (ammonia-soda) process.",
+      "steps": [
+        "NH₃ + CO₂ + H₂O → NH₄HCO₃; NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl",
+        "NaHCO₃ heated → Na₂CO₃ + CO₂ + H₂O",
+        "NH₃ recovered from NH₄Cl with Ca(OH)₂ — recycled",
+        "Raw materials: brine, limestone, ammonia (catalytic)"
+      ],
+      "answer": "Sodium bicarbonate precipitates from brine + CO₂ + NH₃ and calcines to soda ash; ammonia recycles."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The precipitate formed in the Solvay process is:",
+      "options": [
+        "NaCl",
+        "NaHCO₃",
+        "Na₂CO₃",
+        "NH₄Cl"
+      ],
+      "answer": "B",
+      "explanation": "Low solubility."
+    },
+    {
+      "question": "Ammonia in the Solvay process acts as:",
+      "options": [
+        "Raw material consumed",
+        "Recycled assistant (catalytic)",
+        "Product",
+        "Waste"
+      ],
+      "answer": "B",
+      "explanation": "Recovered and reused."
+    }
+  ],
+  "specialNotes": [
+    "NH₃ is only an assistant — the cycle loses none; that's the economic genius of Solvay."
+  ],
+  "importantTasks": [
+    "Draw the Solvay flow-sheet with the ammonia recovery loop."
+  ],
+  "numericals": [
+    "Problem: Write all four Solvay reactions and mark which species are recycled."
   ]
 }

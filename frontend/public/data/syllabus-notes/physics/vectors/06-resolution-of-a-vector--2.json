@@ -23,15 +23,14 @@
     "Why are projectile axes separated?"
   ],
   "formulas": [
-    "F_x = F cosθ",
-    "F_y = F sinθ",
-    "F = sqrt(F_x^2 + F_y^2)"
+    "Fₓ = F cos θ: the component along the axis the angle is measured FROM — 50 N at 37° from horizontal gives 40 N horizontal.",
+    "F_y = F sin θ: the component perpendicular to the reference axis — 50 N at 37° gives 30 N vertical; 3-4-5 triangle geometry hides in every resolution.",
+    "Reconstruction: F = √(Fₓ² + F_y²) — √(40² + 30²) = 50 N; if the check fails, a component was computed with the wrong trig function."
   ],
   "keyPoints": [
-    "Resolve into perpendicular components.",
-    "cos for the adjacent axis.",
-    "sin for the other axis.",
-    "The two components replace the original vector."
+    "cos for the adjacent axis, sin for the other: θ measured from x gives Fₓ = F cos θ and F_y = F sin θ — mispairing them swaps the components and every downstream answer.",
+    "Convert units before substituting: degrees vs radians matters only in calculators, but newtons vs kgf matters everywhere — settle the unit first.",
+    "Quote the unit with the result: 'Fₓ = 40 N, F_y = 30 N' — both components carry the unit; the vector's own unit transfers to each component."
   ],
   "summary": "Resolution of a Vector covers essential principles and applications.",
   "specialNotes": [
@@ -44,12 +43,12 @@
     "A component is zero when the vector is perpendicular to that axis, because cos 90° = 0 or sin 0° = 0. A component is negative when it points along the negative axis."
   ],
   "importantNotes": [
-    "Say which axis θ is measured from.",
+    "Say which axis θ is measured from: '50 N at 37°' is ambiguous until you write 'from the horizontal' — the same 37° from vertical gives completely different components.",
     "Replace the vector. Do not keep it as well."
   ],
   "examShortTricks": [
-    "Adjacent: cos. Opposite: sin.",
-    "Signs come from the quadrant."
+    "Adjacent: cos. Opposite: sin. — the trig functions attach to GEOMETRY, not to x or y; measure the angle from a vertical wall and the roles swap.",
+    "Signs come from the quadrant: a vector pointing up-left has Fₓ < 0 and F_y > 0 — resolve magnitudes first, attach signs second, and the resultant recombination works itself out."
   ],
   "examNotes": [
     "Definition, then formula, then substitution.",
@@ -98,10 +97,9 @@
     }
   ],
   "importantConcepts": [
-    "Component",
-    "Perpendicular axes",
-    "Quadrant",
-    "Replacement, not an extra force"
+    "Resolution into perpendicular components — Fₓ = F cos θ, F_y = F sin θ, with θ measured from the x-axis; the components REPLAC the vector, they are not added to it. Example: 10 N at 30° is 8.66 N horizontal + 5 N vertical — two scalars that together behave exactly like the one vector.",
+    "Component along the adjacent axis uses cos — the projection onto the axis the angle is measured FROM. Example: 10 N at 60° from the y-axis has y-component 10 cos 60° = 5 N; using sin here is the classic half-marks error.",
+    "Reconstruction and quadrant signs — F = √(Fₓ² + F_y²), and the SIGNS of the components locate the quadrant. Example: (−8.66, +5) is a vector in the second quadrant at 150°, not 30°; negative x means 'west', and the angle must reflect it."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",
@@ -119,8 +117,8 @@
     "Finish with the number, the unit, and the direction when the quantity has one."
   ],
   "universalFacts": [
-    "F_x = F cosθ",
-    "F_y = F sinθ"
+    "Fₓ = F cos θ is a projection: the shadow the vector casts on the axis — cos 90° = 0 means a perpendicular vector casts no component at all.",
+    "F_y = F sin θ is the complementary projection: sin 0° = 0 means a vector along the x-axis has no y-part — the two projections together always reconstruct the vector."
   ],
   "animation3D": "physics",
   "motionGraphics": "physics",
@@ -182,5 +180,9 @@
   "relevance": 94,
   "unitSlug": "vectors",
   "topicSlug": "06-resolution-of-a-vector",
-  "topicTitle": "Resolution of a Vector"
+  "topicTitle": "Resolution of a Vector",
+  "numericals": [
+    "Problem: Resolve a 50 N force at 37° above horizontal into components.",
+    "Problem: Three coplanar forces act on a body in equilibrium — find the unknown using components."
+  ]
 }

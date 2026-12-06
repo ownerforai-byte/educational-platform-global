@@ -199,5 +199,9 @@
     "Graph each constraint as a line; shade the half-plane containing a test point (usually origin) that satisfies it",
     "Feasible region = common shaded area; find corner points by solving constraint pairs simultaneously",
     "Evaluate Z at every corner; pick max/min"
+  ],
+  "keyPoints": [
+    "Feasible region = intersection of all constraint half-planes: shade the rejected sides, keep the common polygon.",
+    "Corner-point theorem: the optimum sits at a vertex — evaluate Z at each and compare; bounded regions always have both extremes."
   ]
 }

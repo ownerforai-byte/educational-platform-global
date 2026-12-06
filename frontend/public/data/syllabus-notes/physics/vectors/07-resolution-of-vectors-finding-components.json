@@ -73,22 +73,19 @@
   ],
   "animation3D": "vectors",
   "motionGraphics": "vectors",
-  "examples": [],
+  "examples": [
+    "Example: 50 N at 37°: Fₓ = 40 N, F_y = 30 N (3-4-5 triangle in degrees ≈ 37°/53°) — recognise Pythagorean triples to skip trig.",
+    "Example: projectile initial velocity u at angle θ: horizontal u cos θ (constant), vertical u sin θ (accelerated) — resolution is the whole projectile chapter's first step."
+  ],
   "practiceQuestions": [
     "Q2. Solve problems related to Resolution of vectors; unit vectors.",
     "Q3. Differentiate between various aspects of Resolution of vectors; unit vectors.",
     "Q4. Derive the key formula related to Resolution of vectors; unit vectors.",
     "Q5. What are the applications of Resolution of vectors; unit vectors?"
   ],
-  "formulas": [],
-  "keyPoints": [],
   "summary": "Resolution of vectors; unit vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Resolution of vectors; unit vectors applies",
-    "Note 2: Resolution of vectors; unit vectors connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Resolution of vectors; unit vectors",
-    "Note 4: Remember the units and dimensions involved in Resolution of vectors; unit vectors",
-    "Note 5: Resolution of vectors; unit vectors frequently appears in examination questions"
+    "Choosing smart axes (along incline) simplifies problems — mention axis choice in solutions."
   ],
   "importantStatements": [
     "When several vectors lie in one plane, resolve each one into x and y components, then add the components separately. Components along the same line add as ordinary signed numbers.",
@@ -96,17 +93,12 @@
     "The resultant magnitude is sqrt(R_x^2 + R_y^2). The angle with the +x-axis satisfies tanα = |R_y / R_x|, and the quadrant follows the signs of R_x and R_y."
   ],
   "importantNotes": [
-    "Note 2: Remember the distinction between different types in Resolution of vectors; unit vectors",
-    "Note 3: Resolution of vectors; unit vectors has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Resolution of vectors; unit vectors",
-    "Note 5: Cross-check your answers using alternative methods for Resolution of vectors; unit vectors"
+    "Resolution: A cosθ and A sinθ components.",
+    "Component method for equilibrium problems."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Resolution of vectors; unit vectors formula",
-    "Trick 2: Elimination technique for Resolution of vectors; unit vectors MCQs",
-    "Trick 3: Dimensional analysis shortcut for Resolution of vectors; unit vectors",
-    "Trick 4: Memory aid for Resolution of vectors; unit vectors formulas",
-    "Trick 5: Time-saving approach for Resolution of vectors; unit vectors problems"
+    "Recognise 3-4-5, 5-12-13, 8-15-17 triangles and 37°/53° angles — instant components without a calculator.",
+    "Check resolution: components must be smaller than the vector — a component exceeding |a| signals a swapped sin/cos."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Resolution of vectors; unit vectors",
@@ -116,34 +108,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Resolution of vectors; unit vectors is in:",
+      "question": "The y-component of A at angle θ to x-axis is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "A cosθ",
+        "A sinθ",
+        "A tanθ",
+        "A/θ"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Opposite side."
     },
     {
-      "question": "For Resolution of vectors; unit vectors, which condition is necessary?",
+      "question": "Maximum component of a vector is along:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "45°",
+        "Its own direction",
+        "90° to it",
+        "Any direction"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Resolution of vectors; unit vectors?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "cos0 = 1."
     },
     {
       "question": "Which statement about Resolution of vectors; unit vectors is FALSE?",
@@ -157,18 +141,11 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Resolution of vectors; unit vectors",
-    "Concept 2: Key theorem or principle in Resolution of vectors; unit vectors",
-    "Concept 3: Important application area of Resolution of vectors; unit vectors",
-    "Concept 4: Fundamental relationship in Resolution of vectors; unit vectors",
-    "Concept 5: Connection between Resolution of vectors; unit vectors and other topics"
+    "Resolution splits a vector into perpendicular components that act independently — horizontal and vertical motions are separable, which is the foundation of 2D kinematics.",
+    "Components along a direction are projections: the dot product a·n̂ is the component along n̂ — connecting this chapter to dot products."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Resolution of vectors; unit vectors",
-    "Task 2: Derive the main formula for Resolution of vectors; unit vectors",
-    "Task 3: Create a concept map for Resolution of vectors; unit vectors",
-    "Task 4: Practice previous year exam questions on Resolution of vectors; unit vectors",
-    "Task 5: Explain Resolution of vectors; unit vectors to a peer or study group"
+    "Solve one three-force equilibrium problem by components."
   ],
   "mcqs": [
     {
@@ -224,5 +201,19 @@
       ],
       "answer": "10 N at about 37° above the +x-axis."
     }
+  ],
+  "numericals": [
+    "Problem: Resolve a 50 N force at 37° above horizontal into components.",
+    "Problem: Three coplanar forces act on a body in equilibrium — find the unknown using components."
+  ],
+  "formulas": [
+    "Components: aₓ = a cos θ, a_y = a sin θ; a = aₓî + a_yĵ",
+    "Recombination: a = √(aₓ² + a_y²), tan θ = a_y/aₓ",
+    "Unit vectors: î ⊥ ĵ ⊥ k̂; any vector = sum of its components"
+  ],
+  "keyPoints": [
+    "Resolve every vector before adding: mixing a 30° vector's full magnitude with another's component is the commonest route to a wrong resultant.",
+    "Add the x-components and the y-components separately — opposite directions cancel through the signs, never through extra reasoning.",
+    "Then find R and the angle: R = √(Rₓ² + R_y²) and θ = tan⁻¹(R_y/Rₓ), corrected into the quadrant the signs demand."
   ]
 }

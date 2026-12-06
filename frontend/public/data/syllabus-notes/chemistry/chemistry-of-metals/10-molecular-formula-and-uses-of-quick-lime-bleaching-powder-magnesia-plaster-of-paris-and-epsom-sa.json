@@ -22,7 +22,11 @@
     "**NEB-style (2m): Write the molecular formulae and one use each of magnesia and Epsom salt.** — **Magnesia: MgO** (magnesium oxide), prepared from magnesite, MgCO₃ → MgO + CO₂, or by precipitating Mg(OH)₂ from MgCl₂ solution with lime and heating it; use — **refractory furnace lining** (mp ~2850 °C, basic refractory for steelmaking) and as the antacid in milk of magnesia (the suspension of Mg(OH)₂). **Epsom salt: MgSO₄·7H₂O** (magnesium sulphate heptahydrate), colourless efflorescent needles; use — **purgative in medicine** and as a magnesium-plus-sulphur **fertiliser**.",
     "```svg Quicklime, bleaching powder, plaster of Paris — formula triangle\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"90\" y=\"60\" width=\"180\" height=\"70\" rx=\"10\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"180\" y=\"90\" fill=\"#a16207\">CaO quicklime</text><text x=\"180\" y=\"115\" fill=\"#374151\" font-size=\"12\">CaCO&#8323; &#8594; CaO + CO&#8322;</text><rect x=\"370\" y=\"60\" width=\"180\" height=\"70\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"460\" y=\"90\" fill=\"#166534\">Ca(OCl)Cl bleaching</text><text x=\"460\" y=\"115\" fill=\"#374151\" font-size=\"12\">Ca(OH)&#8322; + Cl&#8322;</text><rect x=\"230\" y=\"170\" width=\"180\" height=\"70\" rx=\"10\" fill=\"#fdf2f8\" stroke=\"#be185d\"/><text x=\"320\" y=\"200\" fill=\"#be185d\">CaSO&#8324;&#183;&#189;H&#8322;O plaster</text><text x=\"320\" y=\"225\" fill=\"#374151\" font-size=\"12\">2(CaSO&#8324;&#183;2H&#8322;O) &#8594; plaster + steam</text></g></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Quick lime and slaked lime are the same compound. ✅ CaO (quick lime) reacts with water to give Ca(OH)₂ (slaked lime) — different formulae, different behaviour.",
+    "❌ Bleaching powder is CaCl₂ with colour. ✅ It is Ca(OCl)Cl — available chlorine does the bleaching, not chloride.",
+    "❌ Plaster of paris is fully hydrated gypsum. ✅ PoP is the hemihydrate CaSO₄·½H₂O; gypsum (dihydrate) is what it sets into."
+  ],
   "bounds": [
     "Limit to remember: 1 mole = 6.022×10²³ entities (avogadro constant, nₐ). molar mass (m) is g·mol⁻¹; for a compound m = σ(atomic masses)."
   ],
@@ -46,9 +50,7 @@
     "- CaCO₃ → CaO + CO₂↑ (lime kiln)\n- CaO + H₂O → Ca(OH)₂ (slaking)\n- CaO + 3C → CaC₂ + CO↑ (electric furnace)\n- Ca(OH)₂ + Cl₂ → Ca(OCl)Cl + H₂O\n- Ca(OCl)Cl + H₂SO₄ → CaSO₄ + H₂O + Cl₂↑\n- Cl₂ + H₂O → HCl + HOCl; HOCl → HCl + [O]\n- CaSO₄·2H₂O → CaSO₄·½H₂O + 1½H₂O (120 °C)\n- CaSO₄·½H₂O + 1½H₂O → CaSO₄·2H₂O (setting)\n- MgCO₃ → MgO + CO₂ (magnesite)\n- MgCl₂ + Ca(OH)₂ → Mg(OH)₂↓ + CaCl₂; Mg(OH)₂ → MgO + H₂O\n- MgSO₄·7H₂O (Epsom salt)"
   ],
   "numericals": [
-    "Use  n = m / M  — pick reasonable values, solve, and check the units.",
-    "Use  n = V / 22.4 (g at STP)  — pick reasonable values, solve, and check the units.",
-    "Use  % yield = (actual / theoretical) × 100  — pick reasonable values, solve, and check the units."
+    "Problem: Write the setting equation of plaster of Paris."
   ],
   "keyPoints": [
     "Quick lime CaO: limestone calcination ~1000 C (CaCO3 -> CaO + CO2, reversible, sweep CO2); violent slaking CaO + H2O -> Ca(OH)2 + heat; with SiO2 -> CaSiO3 (flux); with coke 2000 C -> CaC2 + CO; drying agent (not for NH3); uses cement/flux/carbide. Bleaching powder Ca(OCl)Cl (CaOCl2): dry Cl2 over slaked lime (Hasenclever rotating drums), Ca(OH)2 + Cl2 -> Ca(OCl)Cl + H2O; available chlorine 35-38%; dilute H2SO4 -> CaSO4 + H2O + Cl2; bleaches via HOCl -> HCl + [O]; damages protein fibres (wool/silk); decomposes with air CO2; uses bleaching/disinfection/Cl2 source. Plaster of Paris CaSO4.1/2H2O: gypsum at ~120 C (not >200 C -> dead-burnt anhydrite); setting CaSO4.1/2H2O + 1.5H2O -> CaSO4.2H2O, expands slightly, 10-15 min; uses casts/moulds/dentistry. Magnesia MgO: MgCO3 -> MgO + CO2 or MgCl2 + Ca(OH)2 -> Mg(OH)2 -> MgO; mp ~2850 C basic refractory, milk of magnesia antacid (Mg(OH)2 suspension), Sorel cement. Epsom salt MgSO4.7H2O: efflorescent needles, very soluble, bitter; purgative, Mg+S fertiliser, bath soak."
@@ -145,5 +147,48 @@
   ],
   "examNotes": [
     "Write the setting equation of plaster of Paris both directions (prep and setting) — NEB has asked it as \"why does plaster set\" and \"how is it prepared\" with the same chemistry."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Give formulas and uses of quick lime, bleaching powder, magnesia, plaster of Paris and Epsom salt.",
+      "steps": [
+        "Quick lime CaO — cement, soil treatment",
+        "Bleaching powder Ca(OCl)Cl — disinfectant",
+        "Magnesia MgO — refractory, antacid",
+        "Plaster of Paris CaSO₄·½H₂O — casts; Epsom salt MgSO₄·7H₂O — purgative"
+      ],
+      "answer": "Five formulas with one use each."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Epsom salt is:",
+      "options": [
+        "CaSO₄·2H₂O",
+        "MgSO₄·7H₂O",
+        "CaO",
+        "MgCO₃"
+      ],
+      "answer": "B",
+      "explanation": "Heptahydrate."
+    },
+    {
+      "question": "Plaster of Paris sets by:",
+      "options": [
+        "Melting",
+        "Hydration to gypsum",
+        "Sublimation",
+        "Oxidation"
+      ],
+      "answer": "B",
+      "explanation": "Exothermic setting."
+    }
+  ],
+  "specialNotes": [
+    "POP hydration is exothermic — the setting chemistry detail."
+  ],
+  "importantTasks": [
+    "Memorise the five formulas — the direct recall question."
   ]
 }

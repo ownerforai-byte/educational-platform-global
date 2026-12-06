@@ -54,15 +54,95 @@
     "**Specific Heat Capacity Definition:** $c = H/(m\\Delta\\theta)$ is the proportionality constant. It is an *intensive* property (independent of mass). The SI unit is J/kg·K. Specific heat varies slightly with temperature for real materials; the constant-$c$ approximation is valid for small $\\Delta\\theta$."
   ],
   "keyPoints": [],
-  "importantStatements": [],
+  "importantStatements": [
+    "The heat gained or lost by a body without change of state is proportional to its mass and its temperature change.",
+    "Water's high specific heat capacity makes it an effective coolant and heat reservoir in both machines and climate."
+  ],
   "importantNotes": [],
   "examShortTricks": [],
   "importantConcepts": [],
-  "examples": [],
+  "examples": [
+    "H depends on mass and temperature rise: heating 2 kg of water 20 K takes 168 kJ while 1 kg takes 84 kJ — double either mass or rise and the heat doubles; the cup vs bathtub comparison is this proportionality in daily life."
+  ],
   "practiceQuestions": [],
-  "formulas": [],
   "summary": "Heat (H) — Mass and Temperature Dependency covers essential principles and applications.",
-  "specialNotes": [],
-  "examNotes": [],
-  "importantTasks": []
+  "specialNotes": [
+    "Coastal climates are milder because of water's high c — a favourite application."
+  ],
+  "examNotes": [
+    "Quote water's c = 4200 J/kgK in every solution — it is expected."
+  ],
+  "importantTasks": [
+    "Determine one unknown specific heat by the method of mixtures."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define heat capacity, specific heat capacity and their relation.",
+      "steps": [
+        "Heat capacity C = Q/ΔT (J/K) — whole object",
+        "Specific heat c = C/m (J/kg·K) — per unit mass",
+        "Q = mcΔT",
+        "Water's high c — climate and cooling relevance"
+      ],
+      "answer": "Specific heat is the per-mass heat capacity; water's large value moderates climate and cooling."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The substance with the highest specific heat is:",
+      "options": [
+        "Iron",
+        "Water",
+        "Copper",
+        "Mercury"
+      ],
+      "answer": "B",
+      "explanation": "Climate moderator."
+    },
+    {
+      "question": "Heat capacity depends on:",
+      "options": [
+        "Material only",
+        "Mass and material",
+        "Temperature only",
+        "Shape"
+      ],
+      "answer": "B",
+      "explanation": "C = mc."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The substance with the highest specific heat is:",
+      "options": [
+        "Iron",
+        "Water",
+        "Copper",
+        "Mercury"
+      ],
+      "answer": "B",
+      "explanation": "Climate moderator."
+    },
+    {
+      "question": "Heat capacity depends on:",
+      "options": [
+        "Material only",
+        "Mass and material",
+        "Temperature only",
+        "Shape"
+      ],
+      "answer": "B",
+      "explanation": "C = mc."
+    }
+  ],
+  "numericals": [
+    "Problem: How much heat raises 2 kg of water from 20 °C to 80 °C? (c = 4200 J/kgK)",
+    "Problem: A 0.5 kg metal at 100 °C dropped into 0.4 kg water at 20 °C raises it to 25 °C — find the metal's c (neglect calorimeter)."
+  ],
+  "formulas": [
+    "Heat equation: Q = mcΔT (no state change); Q = mL (state change)",
+    "Specific heat of water: 4200 J/kg·K — the reference substance",
+    "Heat capacity (whole body): C' = mc; water equivalent W = mc/4200 kg"
+  ]
 }

@@ -45,7 +45,9 @@
     "Hybridisation: same-shell s+p orbitals mix → equivalent directed hybrids; number conserved; large lobes overlap better. sp³ (4, tetrahedral 109.5°): CH₄, NH₃, H₂O. sp² (3, trigonal planar 120° + 1 p ⟂): C₂H₄, BF₃, SO₂. sp (2, linear 180° + 2 p ⟂): C₂H₂, BeCl₂, CO₂. s-character ladder sp > sp² > sp³ in bond strength. Extensions: SF₆ sp³d² octahedral; IF₇ sp³d³ pentagonal bipyramidal (NEB 2024)."
   ],
   "summary": "Hybridisation is the orbital answer to VSEPR's shape count: same-shell s and p orbitals blend into equivalent, strongly directed hybrids — four sp³ pointing to a tetrahedron (CH₄ at 109.5°), three sp² in a plane (C₂H₄, BF₃ at 120°, one p orbital left over for π), two sp in a line (C₂H₂, BeCl₂ at 180°, two p orbitals for two π bonds). The mechanism needs promotion (carbon's 2s²2p² → 2s¹2p³) — an investment repaid by stronger, shorter bonds, since hybrid lobes overlap better and extra s-character (sp 50% > sp² 33% > sp³ 25%) pulls electrons closer. Lone pairs occupy hybrids too — NH₃ and H₂O are sp³ with angles compressed to 107° and 104.5° by VSEPR repulsion. Beyond the s–p syllabus the same rule extends: SF₆ sp³d² octahedral, IF₇ sp³d³ pentagonal bipyramidal (NEB 2024). Domain count gives the hybrid type; the leftover p orbitals give the π bonds; the shape follows.",
-  "specialNotes": [],
+  "specialNotes": [
+    "Only σ bonds use hybrids; π bonds use unhybridised p orbitals — the crucial distinction."
+  ],
   "importantStatements": [
     "\"Hybridisation is the process of intermixing of orbitals of slightly different energies so as to redistribute their energies, resulting in the formation of new set of orbitals of equivalent energies and shape.\""
   ],
@@ -60,14 +62,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 08 hybridization involving s and p orbitals only?",
+      "question": "In ethene, carbon is hybridised as:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "sp³",
+        "sp²",
+        "sp",
+        "sd³"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Three σ + one π."
+    },
+    {
+      "question": "The bond angle in acetylene is:",
+      "options": [
+        "109.5°",
+        "120°",
+        "180°",
+        "90°"
+      ],
+      "answer": "C",
+      "explanation": "Linear sp."
     }
   ],
   "importantConcepts": [
@@ -168,7 +182,48 @@
       "explanation": "Perpendicular p orbitals overlap sideways - the pi bond."
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe sp² hybridization with an example.",
+      "steps": [
+        "One s + two p orbitals mix → three sp² orbitals",
+        "Trigonal planar, 120° apart",
+        "BF₃: three sp²–p σ bonds; one unhybridized p stays free"
+      ],
+      "answer": "BF₃ — sp², trigonal planar 120°."
+    },
+    {
+      "id": "2",
+      "question": "Show that C in ethene is sp² hybridized.",
+      "steps": [
+        "Each C bonds two H + one C → 3 regions",
+        "Three sp² orbitals form σ bonds",
+        "Unhybridized p orbitals overlap side-on → π bond"
+      ],
+      "answer": "Planar C₂H₄ with one C=C σ + π pair."
+    },
+    {
+      "id": "3",
+      "question": "Why does sp³ hybridization give 109.5°?",
+      "steps": [
+        "Four equivalent orbitals repel equally",
+        "Tetrahedral directions minimise repulsion",
+        "CH₄ bond angle measured 109.5°"
+      ],
+      "answer": "Equal repulsion among four equivalent orbitals → tetrahedron."
+    },
+    {
+      "id": "4",
+      "question": "Relate hybridization to bond angle: sp, sp², sp³.",
+      "steps": [
+        "sp — 180° (BeCl₂, C₂H₂)",
+        "sp² — 120° (BF₃, C₂H₄)",
+        "sp³ — 109.5° (CH₄)"
+      ],
+      "answer": "More s-character → larger angle: 180° > 120° > 109.5°."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "VSEPRModeler",
@@ -288,5 +343,8 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Determine the hybridisation and shape of NH₃ and H₂O including lone pairs."
+  ]
 }

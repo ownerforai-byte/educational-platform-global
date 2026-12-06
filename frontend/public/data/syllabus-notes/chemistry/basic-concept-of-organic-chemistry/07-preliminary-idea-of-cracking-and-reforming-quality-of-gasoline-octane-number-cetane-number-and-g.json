@@ -21,7 +21,11 @@
     "**NEB-style (2m): Distinguish between octane number and cetane number.** — The **octane number** rates **petrol's knock resistance**: iso-octane = 100, n-heptane = 0; **branched/aromatic** fuels score high. The **cetane number** rates **diesel's ignition readiness** (compression ignition): n-cetane (straight C₁₆) = 100, α-methylnaphthalene = 0; **straight-chain** alkanes score high. The two scales are opposites — a structure that improves one rating worsens the other.",
     "```svg Octane number vs cetane number — petrol vs diesel quality\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"60\" y=\"70\" width=\"240\" height=\"110\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"180\" y=\"100\" fill=\"#1d4ed8\">octane number (petrol)</text><text x=\"180\" y=\"125\" fill=\"#374151\">resistance to knocking</text><text x=\"180\" y=\"150\" fill=\"#374151\">iso-octane = 100, n-heptane = 0</text><rect x=\"340\" y=\"70\" width=\"240\" height=\"110\" rx=\"10\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"460\" y=\"100\" fill=\"#a16207\">cetane number (diesel)</text><text x=\"460\" y=\"125\" fill=\"#374151\">ease of ignition</text><text x=\"460\" y=\"150\" fill=\"#374151\">n-cetane = 100, &#945;-methylnaphthalene = 0</text></g><text x=\"320\" y=\"225\" text-anchor=\"middle\" fill=\"#6b7280\">higher octane wanted in petrol engines; higher cetane in diesel engines</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Cracking and reforming both break molecules. ✅ Cracking splits big molecules into smaller ones; reforming only restructures (dehydrocyclises) without changing size.",
+    "❌ Octane number measures the octane content of petrol. ✅ It measures knock resistance on the iso-octane/n-heptane scale — a fuel with no octane at all can have a high octane number.",
+    "❌ Cetane number rates petrol like octane number. ✅ Cetane rates diesel ignition quality — high cetane means easy compression ignition, the opposite demand to petrol."
+  ],
   "bounds": [],
   "practice": [
     "Explain why TEL was phased out and what replaced it."
@@ -134,5 +138,50 @@
   ],
   "formulas": [
     "- Cracking: C₁₀H₂₂ → C₈H₁₈ + C₂H₄\n- Reforming: C₆H₁₄ (n-hexane) → C₆H₆ (benzene) + 4H₂\n- TEL: Pb(C₂H₅)₄\n- Octane scale: iso-octane (2,2,4-trimethylpentane) = 100; n-heptane = 0\n- Cetane scale: n-cetane (C₁₆H₃₄) = 100; α-methylnaphthalene = 0"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish cracking and reforming.",
+      "steps": [
+        "Cracking — large hydrocarbons split into smaller, heat/catalyst",
+        "Reforming — structure rearranged (straight → branched)",
+        "Both improve petrol quality; reforming raises octane number"
+      ],
+      "answer": "Cracking cuts molecules; reforming reshapes them."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Cracking of a long alkane gives:",
+      "options": [
+        "Longer chains",
+        "Smaller alkanes + alkenes",
+        "Only CO₂",
+        "Aromatics only"
+      ],
+      "answer": "B",
+      "explanation": "Split products."
+    },
+    {
+      "question": "Reforming improves:",
+      "options": [
+        "Colour",
+        "Octane number",
+        "Density",
+        "Odour"
+      ],
+      "answer": "B",
+      "explanation": "Branched isomers burn better."
+    }
+  ],
+  "specialNotes": [
+    "Octane number measures knock resistance; branched/aromatic chains score higher."
+  ],
+  "importantTasks": [
+    "Write one cracking equation for decane → octane + ethene."
+  ],
+  "numericals": [
+    "Problem: Explain why iso-octane is assigned octane number 100."
   ]
 }

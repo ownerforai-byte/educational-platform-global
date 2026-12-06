@@ -57,9 +57,7 @@
     "**Sign convention first, algebra second** — the formula is universal, the signs carry the physics."
   ],
   "importantTasks": [
-    "A concave mirror has R=40 cm. Find signed f in the stated convention.",
-    "Describe two principal rays for a concave-mirror construction.",
-    "Why are paraxial rays assumed?"
+    "Answer why paraxial rays are assumed: small-angle rays satisfy sin θ ≈ θ, making the reflected bundle converge to ONE point (f = R/2); wide-angle rays violate this and focus closer to the mirror — spherical aberration, the reason telescope mirrors are parabolised."
   ],
   "duplicateType": 1,
   "visualType": "mirror-equation",
@@ -255,5 +253,9 @@
     "practiceQuestions": [
       "**Numerical (3m): A concave mirror of f = 20 cm forms a real image twice the object size. Find u.** — m = −2 = −v/u → v = 2u. With u negative and v negative: 1/(2u) + 1/u = 1/f → 3/(2u) = 1/(−20) → u = −30 cm; object 30 cm in front, image 60 cm in front."
     ]
-  }
+  },
+  "numericals": [
+    "Problem: An object stands 20 cm from a concave mirror of focal length 15 cm. Find the image position and magnification.",
+    "Problem: A convex mirror of f = 20 cm views an object at 30 cm — find v and describe the image."
+  ]
 }

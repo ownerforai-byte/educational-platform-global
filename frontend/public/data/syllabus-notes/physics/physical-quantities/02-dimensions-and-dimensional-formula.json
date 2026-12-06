@@ -20,15 +20,13 @@
     "What may be the argument of a trigonometric function?"
   ],
   "formulas": [
-    "[v] = [L T^-1]",
-    "[F] = [M L T^-2]",
-    "[Energy] = [M L^2 T^-2]"
+    "[v] = LT⁻¹: v = d/t reads distance over time straight into dimensions; the same logic gives [a] = LT⁻² and [Force] = MLT⁻².",
+    "[F] = MLT⁻²: from F = ma, mass times acceleration — check it against the newton's base-unit breakdown (kg·m/s²) and they agree.",
+    "[Energy] = ML²T⁻²: from W = F·d, (MLT⁻²)(L) = ML²T⁻² — the same dimensions as ½mv² and mgh, which is why KE and PE add in one equation."
   ],
   "keyPoints": [
-    "Dimensions track base quantities, not the size of the unit.",
-    "Use M, L and T for mechanics.",
-    "Both sides of an equation must match.",
-    "A pure number has dimension 1."
+    "Dimensional formulas in M, L, T: [v] = LT⁻¹, [F] = MLT⁻², [Energy] = ML²T⁻² — read them off the defining equation, e.g. W = Fd gives [W] = MLT⁻²·L = ML²T⁻².",
+    "Homogeneity: only quantities of like dimensions may be added or equated — x = vt + ½at² passes because both terms carry L; sin θ or e^x must have dimensionless arguments."
   ],
   "summary": "Dimensions & Dimensional Formula covers essential principles and applications.",
   "specialNotes": [
@@ -95,10 +93,10 @@
     }
   ],
   "importantConcepts": [
-    "Dimensional formula",
-    "Homogeneity",
-    "Dimensionless argument",
-    "M, L, T"
+    "Dimensional formula — the quantity expressed in powers of base dimensions M, L, T (and A, K for electricity/heat): [v] = LT⁻¹, [F] = MLT⁻², [Energy] = ML²T⁻². Example: pressure P = F/A gives ML⁻¹T⁻² — the pascal's anatomy in three symbols.",
+    "Homogeneity — every term of a valid equation carries identical dimensions: only like can add or equate. Example: x = vt + ½at² passes (both terms L); v = u + at² fails instantly (L/T against L) — the check that kills wrong formulas in one line.",
+    "Dimensionless argument — trigonometric, exponential and logarithmic functions must take pure numbers: sin θ, e^x, ln t demand dimensionless inputs. Example: v = v₀e^(−t/RC) works because t/RC is dimensionless; v = v₀e^(−t) is dimensionally meaningless.",
+    "M, L, T conventions — mass, length and time are the mechanics trio: every mechanical quantity reduces to them. Example: [Power] = ML²T⁻³ (from W/t), [Pressure] = ML⁻¹T⁻² — two lines from the trio and the whole mechanics table follows."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",
@@ -116,8 +114,8 @@
     "Finish with the number, the unit, and the direction when the quantity has one."
   ],
   "universalFacts": [
-    "[v] = [L T^-1]",
-    "[F] = [M L T^-2]"
+    "[v] = LT⁻¹ and [F] = MLT⁻²: two memorised formulas from which velocity, acceleration, force, energy and power all derive — the minimal memorisation set of dimensional analysis.",
+    "[F] = MLT⁻² unpacks to mass × acceleration: force is what pushes kg at m/s² — reading the defining equation aloud is the whole method of building any dimensional formula."
   ],
   "animation3D": "physics",
   "motionGraphics": "physics",
@@ -180,5 +178,9 @@
   "relevance": 94,
   "unitSlug": "physical-quantities",
   "topicSlug": "02-dimensions-and-dimensional-formula",
-  "topicTitle": "Dimensions & Dimensional Formula"
+  "topicTitle": "Dimensions & Dimensional Formula",
+  "numericals": [
+    "Problem: Check whether the equation v = u + at is dimensionally homogeneous.",
+    "Problem: Convert 1 joule into ergs using dimensional analysis."
+  ]
 }

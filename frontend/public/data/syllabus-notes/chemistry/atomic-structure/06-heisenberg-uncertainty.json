@@ -64,9 +64,9 @@
     "$$\\Delta x\\cdot\\Delta p\\ge\\frac{h}{4\\pi},\\qquad \\Delta x\\cdot\\Delta v\\ge\\frac{h}{4\\pi m}$$",
     "$$\\Delta E\\cdot\\Delta t\\ge\\frac{h}{4\\pi},\\qquad \\Delta L\\cdot\\Delta\\theta\\ge\\frac{h}{4\\pi}$$",
     "$$\\Delta p=m\\Delta v,\\qquad KE=\\frac{(\\Delta p)^{2}}{2m}$$",
-    "P(A∪B) = P(A)+P(B)−P(A∩B)",
-    "P(A∩B) = P(A)P(B|A)",
-    "P(A') = 1 − P(A)",
+    "Position–momentum uncertainty: Δx·Δp ≥ h/4π — confining an electron to a 0.1 nm atom forces Δp ≈ 10⁻²⁴ kg·m/s; the orbit picture dies and the probability picture begins.",
+    "Energy–time uncertainty: ΔE·Δt ≥ h/4π — excited states lasting 10⁻⁸ s spread their energy by ~10⁻⁷ eV, which is why spectral lines have natural width.",
+    "Probability density: the chance of finding the electron in volume dV is |ψ|²·dV — integrating |ψ|² over all space must give exactly 1 (the electron exists somewhere).",
     "$$\\Delta x\\,\\Delta p\\ge\\frac{h}{4\\pi};\\quad \\Delta E\\,\\Delta t\\ge\\frac{h}{4\\pi};\\quad \\Delta L\\,\\Delta\\theta\\ge\\frac{h}{4\\pi}$$",
     "$$KE\\approx\\frac{(\\Delta p)^{2}}{2m}$$"
   ],
@@ -95,14 +95,16 @@
   ],
   "visualType": "heisenberg-uncertainty",
   "keyPoints": [
-    "• Heisenberg's Uncertainty Principle",
-    "• Concept of probability"
+    "Heisenberg's uncertainty principle: Δx·Δp ≥ h/4π — exact position and exact momentum cannot coexist, so Bohr's precisely defined orbits are impossible in principle.",
+    "Concept of probability: because position is uncertain, quantum mechanics gives |ψ|², the probability density of finding the electron — the orbital is a probability map, not a path."
   ],
-  "practiceQuestions": [],
+  "practiceQuestions": [
+    "Why can we never know both the exact position and velocity of an electron? Answer with the inequality and one sentence.",
+    "An electron is confined to 10⁻¹⁰ m. Estimate the minimum uncertainty in its momentum.",
+    "Contrast 'measurement error' with Heisenberg's uncertainty — why are they not the same thing?"
+  ],
   "numericals": [
-    "Use  P(A∪B) = P(A)+P(B)−P(A∩B)  — pick reasonable values, solve, and check the units.",
-    "Use  P(A∩B) = P(A)P(B|A)  — pick reasonable values, solve, and check the units.",
-    "Use  P(A') = 1 − P(A)  — pick reasonable values, solve, and check the units."
+    "Problem: Explain in three steps how uncertainty leads to the orbital picture."
   ],
   "mcqs": [
     {
@@ -131,5 +133,62 @@
     "Limit to remember: p(e) = favourable/total. additive law: p(a∪b) = p(a)+p(b)−p(a∩b). if mutually exclusive, p(a∪b)=p(a)+p(b)."
   ],
   "summary": "Heisenberg's Uncertainty Principle and concept of probabi… (Atomic Structure, Chemistry, class-11-notes) covers Heisenberg's Uncertainty Principle, concept of probability. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
-  "filename": "06-heisenberg-uncertainty.json"
+  "filename": "06-heisenberg-uncertainty.json",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Apply the uncertainty principle to macroscopic vs microscopic objects.",
+      "steps": [
+        "For a 1 g ball, Δx·Δp is immeasurably small",
+        "For an electron, the product is comparable to its scale",
+        "Hence definite trajectories only for macroscopic bodies"
+      ],
+      "answer": "Uncertainty matters only at atomic scales."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The uncertainty principle relates:",
+      "options": [
+        "Energy and time only",
+        "Position and momentum",
+        "Charge and mass",
+        "Volume and pressure"
+      ],
+      "answer": "B",
+      "explanation": "Canonical pair."
+    },
+    {
+      "question": "Orbitals represent:",
+      "options": [
+        "Fixed paths",
+        "Probability distributions",
+        "Solid shells",
+        "Orbits with numbers"
+      ],
+      "answer": "B",
+      "explanation": "|ψ|² regions."
+    }
+  ],
+  "specialNotes": [
+    "Probability concept is the bridge to quantum numbers and orbitals — connect them."
+  ],
+  "importantTasks": [
+    "Write the uncertainty relation and name the concept it introduces."
+  ],
+  "examNotes": [
+    "Formula + macro/micro contrast + orbital consequence — three answer parts."
+  ],
+  "importantConcepts": [
+    "Δx·Δp ≥ h/4π is nature's own rule: sharper position forces blurrier momentum — an electron confined to the nucleus-sized Δx ~ 10⁻¹⁵ m would need impossible relativistic energies.",
+    "Uncertainty kills the orbit: a definite Bohr path means exact position AND momentum, which the principle forbids — hence orbitals as probability clouds. Example: hydrogen's 1s cloud, densest at 0.529 Å."
+  ],
+  "examShortTricks": [
+    "Compute one example and quote the conclusion: electron confined to 10⁻¹⁰ m ⇒ Δp ≥ 1.05 × 10⁻²⁴ kg·m/s — momentum uncertainty comparable to its orbit momentum, so paths are meaningless.",
+    "Contrast macro and micro: the same Δx for a cricket ball gives Δp ~ 10⁻³⁴ — unobservable; uncertainty is quantum-only."
+  ],
+  "importantStatements": [
+    "It is impossible to determine simultaneously the exact position and exact momentum of a microscopic particle.",
+    "Uncertainty is intrinsic to quantum systems, not a defect of measurement technique."
+  ]
 }

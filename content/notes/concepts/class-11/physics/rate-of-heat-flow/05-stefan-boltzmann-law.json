@@ -130,5 +130,23 @@
   ],
   "importantTasks": [
     "Compute one σAT⁴ power and one temperature-doubling comparison."
+  ],
+  "formulas": [
+    "- E = σT⁴; dQ/dt = eσAT⁴\n- Net: dQ/dt = eσA(T⁴ − T_s⁴)\n- σ = 5.67×10⁻⁸ W m⁻²K⁻⁴"
+  ],
+  "keyPoints": [
+    "T → 2T multiplies radiated power by 16 (2⁴ from the fourth power) — a filament at 3,000 K radiates 81× what it would at 1,000 K; the exponent is why white-hot is so much brighter than red-hot."
+  ],
+  "importantConcepts": [
+    "**The fourth power is why small temperature changes have huge radiative consequences.**"
+  ],
+  "examples": [
+    "***NEB 2024*** — doubling T: power ×16."
+  ],
+  "universalFacts": [
+    "Earth's equilibrium: absorbing ~239 W/m² of averaged sunlight ⇒ radiating at T ≈ 255 K — the greenhouse effect raises the surface to ~288 K."
+  ],
+  "importantStatements": [
+    "\"The total radiant energy emitted per second per unit area of a black body is proportional to the fourth power of its absolute temperature.\""
   ]
 }

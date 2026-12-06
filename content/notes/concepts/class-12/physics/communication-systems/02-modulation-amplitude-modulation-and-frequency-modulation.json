@@ -147,5 +147,29 @@
   ],
   "importantTasks": [
     "Compute one AM bandwidth and one line-of-sight range."
+  ],
+  "formulas": [
+    "AM wave: V_c(1 + m sin ω_m t) with modulation index m = A_m/A_c ≤ 1 — m = 0.5 means the carrier amplitude swings ±50 % at the audio rate.",
+    "AM spectrum: carrier ω_c plus sidebands ω_c ± ω_m — the message occupies a band of width 2f_m (10 kHz for 5 kHz audio); FM needs ~200 kHz per channel."
+  ],
+  "keyPoints": [
+    "AM varies amplitude (envelope carries the message, noise-prone — noise adds amplitude too); FM varies frequency (noise-resistant, constant amplitude) — the broadcast bands split on this trade.",
+    "Antennas need λ/4: a 5 kHz audio wave would need a 15 km antenna — modulation hoists the message onto a high-frequency carrier that radiates from practical sizes."
+  ],
+  "importantConcepts": [
+    "Modulation's three reasons: (1) low-frequency signals radiate poorly (antenna size ∝ wavelength); (2) baseband signals overlap — each station needs its own carrier band; (3) multiplexing shares one channel across many messages. Example: hundreds of AM stations coexist because each rides its own 10 kHz slice of spectrum.",
+    "Demodulation recovers the message: a diode envelope-detector's RC circuit follows the AM envelope and ignores the carrier. Example: the crystal radio's earphone reproduces the audio directly from the broadcast tower's wave."
+  ],
+  "examples": [
+    "Example: an AM station at 1 MHz carrying 5 kHz audio — sidebands at 995 kHz and 1005 kHz; the receiver's bandpass filter selects the carrier's neighbourhood.",
+    "Example: FM's constant-amplitude immunity — static (amplitude noise) is clipped away by the limiter before frequency discrimination, which is why FM sounds clean in a car."
+  ],
+  "universalFacts": [
+    "The AM broadcast band (540–1700 kHz) hosts ~116 stations at 10 kHz spacing; the FM band (88–108 MHz) hosts ~100 at 200 kHz — bandwidth is the shared resource.",
+    "Modulation index m > 1 causes overmodulation distortion — the envelope no longer mirrors the message; broadcast practice keeps m ≤ 1."
+  ],
+  "importantStatements": [
+    "Modulation superimposes a low-frequency message on a high-frequency carrier so that the signal can be radiated efficiently and separated from other signals.",
+    "In amplitude modulation the carrier's amplitude varies with the message while its frequency remains constant."
   ]
 }

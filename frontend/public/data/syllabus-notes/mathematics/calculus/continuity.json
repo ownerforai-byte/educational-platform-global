@@ -234,5 +234,72 @@
       "**NEB-style (6m): Find k so that f is continuous everywhere: f(x) = x + k for x ≤ 2, f(x) = 3x − 1 for x > 2.** — **The suspect:** the joint x = 2 (both formulas are polynomials — continuous on their own patches). **LHL (x → 2⁻):** 2 + k. **RHL (x → 2⁺):** 3(2) − 1 = 5. **Value:** f(2) = 2 + k (the first formula's patch). **Weld equation:** LHL = value = RHL ⟹ 2 + k = 5 ⟹ **k = 3**. **Check:** with k = 3, f(2) = 5 = RHL ✓ — continuous at 2, hence everywhere. **Deep point:** the weld turned the audit into one linear equation — the parameter is the unknown in \"LHL = value = RHL\"; piecewise continuity problems are always this equation with richer algebra on either side.",
       "**NEB-style (6m): For f(x) = (x³ − 8)/(x − 2) for x ≠ 2 and f(2) = 9, run the full audit at x = 2 and classify.** — **Limit:** 0/0 ⟹ x³ − 8 = (x − 2)(x² + 2x + 4) ⟹ simplified form x² + 2x + 4 ⟹ lim = 4 + 4 + 4 = **12** (both sides agree — the simplified form is continuous). **Value:** f(2) = 9 (assigned). **Match?** 12 ≠ 9 ⟹ **discontinuous — removable (mismatch)**: a detached dot at (2, 9) hovering over the hole at (2, 12). **Repair:** re-define f(2) = 12. **Deep point:** the assigned value made the audit three-step instead of two — the limit existed (repair possible), the value existed but mismatched; the classification \"removable\" covers both the missing-anchor and wrong-anchor cases, and the repair is the same single re-definition."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define continuity of f at x = a.",
+      "steps": [
+        "f(a) defined",
+        "lim(x→a) f(x) exists (LHL = RHL)",
+        "Limit equals f(a)"
+      ],
+      "answer": "All three conditions together."
+    },
+    {
+      "id": "2",
+      "question": "Is f(x) = (x²−9)/(x−3) continuous at x = 3?",
+      "steps": [
+        "f(3) undefined → not continuous as given",
+        "But the limit exists: x+3 → 6",
+        "Removable discontinuity — redefine f(3) = 6"
+      ],
+      "answer": "Removable discontinuity at x = 3."
+    },
+    {
+      "id": "3",
+      "question": "Name the three types of discontinuity with one example each.",
+      "steps": [
+        "Removable — hole: (x²−1)/(x−1)",
+        "Jump — LHL ≠ RHL: greatest integer / sign function",
+        "Infinite — vertical asymptote: 1/x at 0"
+      ],
+      "answer": "Removable, jump, infinite."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "At $x=0$, $f(x)=|x|$ is:",
+      "options": [
+        "continuous and differentiable",
+        "continuous but not differentiable",
+        "discontinuous",
+        "differentiable but not continuous"
+      ],
+      "answer": "B",
+      "explanation": "Both one-sided limits equal $f(0)=0$ so it is continuous; the left derivative $-1$ and right derivative $+1$ disagree, so no derivative exists."
+    },
+    {
+      "question": "$f(x)=\\frac{x^2-4}{x-2}$ at $x=2$ fails which continuity condition?",
+      "options": [
+        "the limit does not exist",
+        "$f(2)$ is undefined",
+        "the limit is infinite",
+        "none fails"
+      ],
+      "answer": "B",
+      "explanation": "The limit exists and equals 4; the failing condition is that $f(2)$ is not defined."
+    },
+    {
+      "question": "If $f$ is continuous on $[a,b]$, which must be true?",
+      "options": [
+        "it is differentiable",
+        "it is bounded",
+        "it is increasing",
+        "it is linear"
+      ],
+      "answer": "B",
+      "explanation": "The extreme value theorem guarantees it attains a maximum and minimum, hence boundedness. Differentiability does not follow."
+    }
+  ]
 }

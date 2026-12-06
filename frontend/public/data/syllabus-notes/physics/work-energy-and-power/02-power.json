@@ -57,13 +57,9 @@
     "Translation P=F⃗·v⃗; rotation P=τ⃗·ω⃗; efficiency η=Pout/Pin."
   ],
   "keyPoints": [
-    "Use the force component parallel to velocity.",
-    "At constant speed net power is zero though a motor may deliver positive power.",
-    "State whether input or output power is requested.",
-    "P = W/t",
-    "P = F v when force and velocity are parallel",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "P = W/t: power is work per unit time — a 100 W motor delivers 100 J each second, whatever the mechanism.",
+    "Convert units before substituting: horsepower to watts (1 hp = 746 W) and minutes to seconds before P = W/t — the kWh confusion starts here.",
+    "Quote the unit with the result: 'P = 3,000 W = 3 kW' — watts for physics, kilowatt-hours for bills, and never the two confused."
   ],
   "summary": "Power measures energy-transfer rate. For translation it is the force–velocity dot product; practical machines distinguish useful output from losses.",
   "specialNotes": [
@@ -90,13 +86,9 @@
     "An 80% efficient motor takes 2 kW. Find useful output."
   ],
   "importantConcepts": [
-    "Use the force component parallel to velocity.",
-    "At constant speed net power is zero though a motor may deliver positive power.",
-    "State whether input or output power is requested.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Power is the time rate of doing work: P = W/t (average) or P = dW/dt = F·v (instantaneous). Example: a 60 W bulb consumes 60 J every second; a 1,000 W kettle boils a litre in minutes because P × t is the energy delivered.",
+    "Units and the commercial unit — watt = J/s; the kilowatt-hour is the electricity board's unit: 1 kWh = 3.6 × 10⁶ J. Example: a 2 kW heater for 3 hours uses 6 kWh — the 'units' on a Nepali electricity bill are literally kilowatt-hours.",
+    "Power in machines — P = Fv: a 600 N climbing force at 5 m/s needs 3,000 W. Example: the same engine climbing a hill at low speed delivers the same force with less power demand — gears trade speed for force at constant power."
   ],
   "importantTasks": [
     "A 1200 kg car moves at 20 m s⁻¹ against 600 N drag. Find power to maintain speed.",
@@ -202,5 +194,9 @@
       "answer": "600 W."
     }
   ],
-  "source": "skeleton-v2"
+  "source": "skeleton-v2",
+  "numericals": [
+    "Problem: A 50 N force at 60° moves a body 5 m. Find the work done.",
+    "Problem: A 60 kg person climbs 5 m stairs in 10 s. Find the power (g = 10)."
+  ]
 }

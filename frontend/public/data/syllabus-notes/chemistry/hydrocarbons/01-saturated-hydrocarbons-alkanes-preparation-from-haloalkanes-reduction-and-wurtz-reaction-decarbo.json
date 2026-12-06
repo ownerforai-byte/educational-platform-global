@@ -20,7 +20,11 @@
     "**NEB-style (2m): Give one limitation of the Wurtz reaction.** — With a **mixture of two different haloalkanes** (RX + R′X), three coupling products form — **R–R, R–R′ and R′–R′** — in unpredictable ratios, so the Wurtz reaction gives poor yields of any **unsymmetrical alkane**; it is reliable only for symmetrical products. (Also: tertiary halides tend to eliminate instead of coupling.)",
     "```svg Wurtz reaction — two alkyl radicals couple on sodium\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><text x=\"130\" y=\"105\" fill=\"#111827\">CH&#8323;Br + 2Na + BrCH&#8323;</text><path d=\"M240 140 L 400 140\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M400 140 L 385 133 L 385 147 Z\" fill=\"#1d4ed8\"/><text x=\"490\" y=\"145\" fill=\"#166534\">CH&#8323;&#8211;CH&#8323; + 2NaBr</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">dry ether &#183; free alkane symmetrical coupling; fails for mixed alkyl halides (mixture)</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Alkanes react with halogens in the dark. ✅ Halogenation needs UV/heat to start the radical chain — in the dark the reaction barely proceeds.",
+    "❌ Wurtz reaction gives a single clean product for any mixture. ✅ Two different haloalkanes give three products (R–R, R–R′, R′–R′) — useless for unsymmetrical alkanes.",
+    "❌ Decarboxylation of sodium acetate gives ethane. ✅ It gives methane — the –COONa carbon is lost as Na₂CO₃, so the alkane has one carbon less than the acid."
+  ],
   "bounds": [],
   "practice": [
     "Describe the preparation of ethane by the Wurtz reaction with equation and medium.",
@@ -134,5 +138,60 @@
   ],
   "formulas": [
     "- Reduction: RX + 2[H] → RH + HX\n- Wurtz: 2RX + 2Na → R–R + 2NaX (dry ether)\n- Decarboxylation: RCOONa + NaOH → RH + Na₂CO₃ (CaO, Δ)\n- Hydrogenation: CₙH₂ₙ + H₂ → CₙH₂ₙ₊₂; CₙH₂ₙ₋₂ + 2H₂ → CₙH₂ₙ₊₂"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain why alkanes are called paraffins.",
+      "steps": [
+        "Latin parum affinis — little affinity",
+        "C–C and C–H σ bonds are strong, non-polar",
+        "Inert to acids, bases and oxidants under normal conditions"
+      ],
+      "answer": "Alkanes are chemically inert at room temperature — hence 'paraffins'."
+    },
+    {
+      "id": "2",
+      "question": "State the Wurtz reaction with an example.",
+      "steps": [
+        "2 R–X + 2 Na (dry ether) → R–R + 2 NaX",
+        "Example: 2 CH₃Br + 2Na → C₂H₆ + 2NaBr",
+        "Useful for symmetrical alkanes"
+      ],
+      "answer": "Wurtz coupling builds C–C bonds from alkyl halides with sodium in dry ether."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The general formula of alkanes is:",
+      "options": [
+        "CₙH₂ₙ",
+        "CₙH₂ₙ₊₂",
+        "CₙH₂ₙ₋₂",
+        "CₙHₙ"
+      ],
+      "answer": "B",
+      "explanation": "Saturated acyclic."
+    },
+    {
+      "question": "Chlorination of methane in sunlight proceeds by:",
+      "options": [
+        "Addition",
+        "Free-radical substitution",
+        "Elimination",
+        "Rearrangement"
+      ],
+      "answer": "B",
+      "explanation": "Homolytic fission of Cl₂."
+    }
+  ],
+  "specialNotes": [
+    "Wurtz reaction fails for unsymmetrical alkanes (gives mixtures) — note the limitation."
+  ],
+  "importantTasks": [
+    "Write all products of monochlorination of propane."
+  ],
+  "numericals": [
+    "Problem: An alkane has 11.2 L vapour at STP weighing 22 g — find its formula."
   ]
 }

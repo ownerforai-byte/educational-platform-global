@@ -35,7 +35,7 @@
   "animation3D": "nuclear-physics",
   "motionGraphics": "nuclear-physics",
   "examples": [
-    "For ²³⁵₉₂U, N=235−92=143.",
+    "Neutron count worked: for ²³⁵₉₂U, N = 235 − 92 = 143 — the isotope that fissions with slow neutrons; its ²³⁸ sibling with N = 146 does not, and the difference runs the nuclear industry.",
     "The nuclear radius scale is roughly 10⁵ times smaller than atomic radius.",
     "Rutherford's foil experiment showed that the atom is mostly empty. Nearly every alpha particle went straight on, and a small number were turned through large angles. That is possible only if the positive charge and most of the mass sit in a nucleus far smaller than the atom.",
     "The working relations are Most alpha particles go almost straight through the foil and A few bounce back from a tiny positive nucleus. Name each symbol, convert the data into SI units, and only then substitute.",
@@ -47,17 +47,12 @@
     "Why did a small fraction of alpha particles scatter through large angles?"
   ],
   "formulas": [
-    "N=A−Z; nuclear charge=+Ze.",
+    "Nucleus bookkeeping: N = A − Z neutrons and nuclear charge +Ze — ²³⁸₉₂U: N = 146, charge +92e; the two numbers label every nuclide on the chart.",
     "Head-on closest approach: rmin=(1/4πε₀)(2Ze²/Eα) for an alpha particle."
   ],
   "keyPoints": [
-    "Most particles passing through implies mostly empty atomic volume.",
-    "Rare large deflections imply concentrated positive charge.",
-    "Isotopes share proton number but differ in neutron number.",
-    "Most alpha particles go almost straight through the foil",
-    "A few bounce back from a tiny positive nucleus",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "Convert units before substituting: nuclear radii in fermi (1 fm = 10⁻¹⁵ m) and masses in u (1 u = 1.66 × 10⁻²⁷ kg) — atomic-scale units are the native currency here.",
+    "Quote the unit with the result: 'N = 146 neutrons' and 'R = 7.4 fm for A = 238' — the fermi and the count are the units of this topic; metres would be absurd."
   ],
   "summary": "Rutherford scattering revealed a compact, positively charged nucleus and mostly empty atomic volume. Nuclear notation records proton, neutron and nucleon counts.",
   "specialNotes": [
@@ -75,27 +70,22 @@
     "Isotopes share proton number but differ in neutron number."
   ],
   "examShortTricks": [
-    "N=A−Z; nuclear charge=+Ze.",
+    "N = A − Z and charge +Ze: for any nuclide ʸₓX, subtract to get neutrons and read Z for the charge — two subtractions that answer half the nuclear-structure questions.",
     "Head-on closest approach: rmin=(1/4πε₀)(2Ze²/Eα) for an alpha particle."
   ],
   "examNotes": [
     "Give two observations and corresponding inferences from Rutherford scattering.",
-    "Find neutron number for ²³⁸₉₂U.",
+    "Find neutron number for ²³⁸₉₂U: N = A − Z = 238 − 92 = 146 — and note the trend: heavy nuclei need N > Z (~1.5×) for stability, the neutron excess that makes fission fragments radioactive.",
     "Why did a small fraction of alpha particles scatter through large angles?"
   ],
   "importantConcepts": [
-    "Most particles passing through implies mostly empty atomic volume.",
-    "Rare large deflections imply concentrated positive charge.",
-    "Isotopes share proton number but differ in neutron number.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Rutherford's nuclear discovery — alpha particles through gold foil: most passed straight, ~1 in 8,000 bounced back; the atom is mostly empty space with a tiny dense positive core. Example: the large-angle rebounds were 'as if you fired a shell at tissue paper and it came back' — the scattering that created the nuclear model.",
+    "Nuclear size and density — nucleus radius R = R₀A^(1/3) (R₀ = 1.2 fm), density constant ~2 × 10¹⁷ kg/m³. Example: nuclear density is ~10¹³× water's — a teaspoon of nuclear matter would mass a billion tonnes; the a^(1/3) law says density is independent of nucleus size.",
+    "Composition — Z protons and N = A − Z neutrons: nuclear charge +Ze, mass number A the nucleon count. Example: carbon-12 has Z = 6, N = 6; uranium-238 has Z = 92, N = 146 — the neutron count grows faster than the proton count, the stability story in numbers.",
+    "Isotopes and isobars — same Z different A (isotopes), same A different Z (isobars). Example: C-12, C-13, C-14 are isotopes (chemistry identical, nuclear behaviour not); C-14 and N-14 are isobars — the labels that organise every nuclear chart."
   ],
   "importantTasks": [
-    "Give two observations and corresponding inferences from Rutherford scattering.",
-    "Find neutron number for ²³⁸₉₂U.",
-    "Why did a small fraction of alpha particles scatter through large angles?"
+    "Find the neutron number for ²³⁸₉₂U: N = A − Z = 238 − 92 = 146 neutrons — then state the nuclear charge (+92e) and note that N > Z here because large nuclei need neutrons for stability."
   ],
   "duplicateType": 2,
   "tabGroup": "nucleus-discovery-density-mass-number-and-atomic-number",
@@ -201,5 +191,9 @@
       ],
       "answer": "10^−15."
     }
+  ],
+  "numericals": [
+    "Problem: Find the radius of an A = 125 nucleus (R₀ = 1.2 fm).",
+    "Problem: A mass defect of 0.2 u — find the binding energy in MeV (1 u = 931.5 MeV)."
   ]
 }

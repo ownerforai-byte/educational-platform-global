@@ -153,5 +153,15 @@
   "importantNotes": [
     "Line: r = a + λd ↔ (x−x₁)/a = (y−y₁)/b = (z−z₁)/c.",
     "Two-point form: DRs = coordinate differences; anchor either point."
+  ],
+  "importantConcepts": [
+    "Vector form: r = a + λb — position a point on the line by stepping from a fixed point a along direction b. Example: through (1, 2, 3) along (2, −1, 4): r = i + 2j + 3k + λ(2i − j + 4k).",
+    "Cartesian form: (x − x₁)/a = (y − y₁)/b = (z − z₁)/c — each coordinate's offset divided by its direction component equals the same parameter. Example: (x−1)/2 = (y−2)/(−1) = (z−3)/4.",
+    "Line through two points: direction b = P₂ − P₁, anchor P₁ — subtract, then write the standard form. Example: through (1,2,3) and (3,1,7): direction (2,−1,4), same line as above.",
+    "General form: two plane equations simultaneously — a line is the intersection of two non-parallel planes. Example: x + y = 3 and y + z = 5 intersect in a line; converting to standard form needs a point and a cross-product direction."
+  ],
+  "importantStatements": [
+    "The vector equation of a line passing through a point with position vector a and parallel to vector b is r = a + λb, where λ is a scalar parameter.",
+    "In Cartesian form each coordinate of a point on the line is an affine function of the same parameter."
   ]
 }

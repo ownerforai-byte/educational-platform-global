@@ -28,7 +28,7 @@
   ],
   "universalFacts": [
     "Derive dimensions from defining relations.",
-    "Only like dimensions may be added.",
+    "Only like dimensions may be added: [v] = LT⁻¹ and [F] = MLT⁻² cannot share a sum — the homogeneity principle that makes dimensional checking a valid test of any equation.",
     "Dimensional correctness is necessary, not sufficient."
   ],
   "animation3D": "mechanics",
@@ -46,17 +46,13 @@
     "Can dimensional analysis find the numerical factor 2?"
   ],
   "formulas": [
-    "[v]=LT⁻¹; [a]=LT⁻²; [F]=MLT⁻².",
+    "Core dimensional formulas: [v] = LT⁻¹, [a] = LT⁻², [F] = MLT⁻² — derive each from its defining equation (v = d/t, a = v/t, F = ma) rather than memorising.",
     "[W]=ML²T⁻²; [P]=ML²T⁻³; [pressure]=ML⁻¹T⁻²."
   ],
   "keyPoints": [
-    "Derive dimensions from defining relations.",
-    "Only like dimensions may be added.",
-    "Dimensional correctness is necessary, not sufficient.",
-    "[v] = L T^−1 and [F] = M L T^−2",
-    "Only like dimensions may be added",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "Only like dimensions may be added or equated — [v] = LT⁻¹ and [F] = MLT⁻² cannot enter the same sum; the rule that makes dimensional checking possible.",
+    "Convert units before substituting: 72 km/h is 20 m/s — a factor of 3.6 the equation will not forgive; state the conversion in the working.",
+    "Quote the unit with the result: 'F = 12 N' is an answer, 'F = 12' is not — the unit belongs to the physics, not the decoration."
   ],
   "summary": "Dimensional analysis checks the powers of base units in equations and catches inconsistent terms, but cannot supply all constants or prove a physical law.",
   "specialNotes": [
@@ -65,36 +61,31 @@
   ],
   "importantStatements": [
     "Derive dimensions from defining relations.",
-    "Only like dimensions may be added.",
+    "Physical equations are dimensionally homogeneous statements: adding meters to seconds is not a mistake in arithmetic but a mistake in physics — the equation is wrong before the numbers are tried.",
     "Dimensional correctness is necessary, not sufficient."
   ],
   "importantNotes": [
     "Derive dimensions from defining relations.",
-    "Only like dimensions may be added.",
+    "Only like dimensions may be added: convert every term to the same dimensions before summing — 5 m + 3 s is meaningless, and so is 5 m/s + 3 m/s² in any equation that claims to balance.",
     "Dimensional correctness is necessary, not sufficient."
   ],
   "examShortTricks": [
-    "[v]=LT⁻¹; [a]=LT⁻²; [F]=MLT⁻².",
+    "Memorise three and derive the rest: [v] = LT⁻¹, [a] = LT⁻², [F] = MLT⁻² — energy (ML²T⁻²), pressure (ML⁻¹T⁻²) and power (ML²T⁻³) all follow in one line each.",
     "[W]=ML²T⁻²; [P]=ML²T⁻³; [pressure]=ML⁻¹T⁻²."
   ],
   "examNotes": [
     "Find dimensions of pressure and gravitational constant G.",
-    "Check x=vt+(1/2)at² dimensionally.",
+    "Check x = vt + ½at² dimensionally: [vt] = LT⁻¹·T = L and [at²] = LT⁻²·T² = L — both terms match [x]; the ½ is dimensionless and beyond the test's reach.",
     "Can dimensional analysis find the numerical factor 2?"
   ],
   "importantConcepts": [
-    "Derive dimensions from defining relations.",
-    "Only like dimensions may be added.",
-    "Dimensional correctness is necessary, not sufficient.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Dimensional homogeneity — every term added or equated must carry the same dimensions: x = vt + ½at² works because vt (LT⁻¹·T = L) and at² (LT⁻²·T² = L) both give length. Example: the equation T = 2π√(l/g) is dimensionally consistent, T = 2π√(l/g²) is not, and the check takes one line.",
+    "Dimensional formula of a quantity — powers of M, L, T read from the defining equation: [v] = LT⁻¹, [F] = MLT⁻², [Energy] = ML²T⁻². Example: pressure P = F/A gives MLT⁻²/L² = ML⁻¹T⁻², which is also the pascal's base-unit form.",
+    "Uses of dimensions — testing equations, converting units and deriving dependences: from T ∝ lᵃgᵇmᶜ for a pendulum, solving dimensions gives a = ½, b = −½, c = 0 (mass cannot enter). Example: the derivation lands on T = k√(l/g) with k undetermined — the 2π needs experiment, the dependence needs only dimensions.",
+    "Limitations — dimensionless constants, additive constants and trig/log arguments stay invisible: s = ut + ½at² and s = ut + at² are dimensionally identical but only one is right. Example: ½ is dimensionless, so dimensional analysis can never find it."
   ],
   "importantTasks": [
-    "Find dimensions of pressure and gravitational constant G.",
-    "Check x=vt+(1/2)at² dimensionally.",
-    "Can dimensional analysis find the numerical factor 2?"
+    "Check x = vt + ½at² dimensionally — show [vt] = LT⁻¹·T = L and [at²] = LT⁻²·T² = L, both equal to [x], then note the ½ is dimensionless and thus untestable."
   ],
   "duplicateType": 1,
   "mcs": [
@@ -193,5 +184,8 @@
       ],
       "answer": "Dimensionally possible. The factor 2 is not tested."
     }
+  ],
+  "numericals": [
+    "Problem: Find the dimensions of Planck's constant from E = hν."
   ]
 }

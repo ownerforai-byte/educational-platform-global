@@ -28,7 +28,7 @@
   ],
   "universalFacts": [
     "TIR requires high-to-low refractive index and i>c.",
-    "Angles are from the normal.",
+    "Angles are from the normal — the convention that makes the law of reflection (i = r) and Snell's law (n₁ sin i = n₂ sin r) hold in every medium pair.",
     "Wave effects matter at wavelength-sized openings."
   ],
   "animation3D": "optics",
@@ -50,13 +50,9 @@
     "Critical angle sin c=n2/n1 for n1>n2."
   ],
   "keyPoints": [
-    "TIR requires high-to-low refractive index and i>c.",
-    "Angles are from the normal.",
-    "Wave effects matter at wavelength-sized openings.",
-    "Ray optics works when openings are much larger than the wavelength",
-    "A wave treatment is needed when the opening is comparable with λ",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "Angles are from the normal: i, r, and every prism angle in the formulas measure from the perpendicular — drawing the normal first is half the problem solved.",
+    "Convert units before substituting: degrees into sin consistently; refractive indices (air 1.0003, water 1.33, glass 1.5) are unitless ratios.",
+    "Quote the unit with the result: 'i = 60°, r = 35°' — angles in degrees; the refractive index answer carries no unit and should not pretend to."
   ],
   "summary": "Ray optics combines reflection, refraction and total internal reflection to explain common paths; wave optics is needed at wavelength scales.",
   "specialNotes": [
@@ -65,12 +61,12 @@
   ],
   "importantStatements": [
     "TIR requires high-to-low refractive index and i>c.",
-    "Angles are from the normal.",
+    "All optical angles are measured from the normal, not the surface — the single convention that keeps reflection, refraction, TIR and prism geometry mutually consistent.",
     "Wave effects matter at wavelength-sized openings."
   ],
   "importantNotes": [
     "TIR requires high-to-low refractive index and i>c.",
-    "Angles are from the normal.",
+    "Angles are from the normal: Snell's law, the critical angle and reflection's equality all use the perpendicular — a ray 30° from the SURFACE is 60° from the normal, and every formula in the chapter wants the 60°.",
     "Wave effects matter at wavelength-sized openings."
   ],
   "examShortTricks": [
@@ -83,13 +79,9 @@
     "Why does a narrow slit require a wave model?"
   ],
   "importantConcepts": [
-    "TIR requires high-to-low refractive index and i>c.",
-    "Angles are from the normal.",
-    "Wave effects matter at wavelength-sized openings.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Angles are measured from the normal — the perpendicular to the surface at the point of incidence; angles from the surface itself give sin/cos confusion and wrong answers. Example: a ray 30° above the GLASS strikes at 60° from the normal — Snell's law wants the 60°, and using 30° inflates every bending calculation.",
+    "Snell's law and reversibility — n₁ sin i = n₂ sin r retraces perfectly: exit at the entry angle. Example: light entering glass at 30° exits at 30° through parallel faces — lateral shift without angular change, the slab's signature behaviour.",
+    "Measurement discipline — draw the normal first, label i and r from it, then apply the law. Example: prism problems fail most often at this step: apex angle A, incident i and refractions r₁, r₂ all measured from their own normals, with A = r₁ + r₂ falling out of the geometry."
   ],
   "importantTasks": [
     "Find critical angle from water n=1.33 to air.",
@@ -198,5 +190,8 @@
       ],
       "answer": "100 wavelengths. Diffraction is not negligible. The spread is about 0.01 rad."
     }
+  ],
+  "numericals": [
+    "Problem: An object 10 cm from a concave mirror (f = 6 cm) — find the image."
   ]
 }

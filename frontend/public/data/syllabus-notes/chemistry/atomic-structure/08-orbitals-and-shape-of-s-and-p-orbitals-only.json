@@ -35,7 +35,11 @@
     "Out of scope: d/f orbital shapes, detailed hybridization, MO theory — later units.",
     "State the limit/condition where a rule stops being valid before applying it."
   ],
-  "practice": [],
+  "practice": [
+    "Sketch the boundary surfaces of 1s, 2s, 2pₓ, 2p_y, 2p_z with their nodal planes.",
+    "Relate each quantum number to its role: n → size/energy, l → shape, m → orientation, s → spin.",
+    "Show why there is one s orbital but three p orbitals in each shell (m values)."
+  ],
   "universalFacts": [
     "s orbital: spherical, 1 per shell, 2 e⁻, radial nodes = n-1, angular = 0.",
     "p orbital: dumbbell, 3 per shell (px, py, pz), 6 e⁻, 1 angular node (nodal plane).",
@@ -75,16 +79,16 @@
     "LONG (5 marks): Why do s orbitals give non-directional bonds?"
   ],
   "formulas": [
-    "Radial nodes = n - l - 1",
-    "Angular nodes = l",
-    "Total nodes = n - 1",
+    "Radial (spherical) nodes = n − l − 1: a 3p orbital (n=3, l=1) has one radial node — a spherical surface where the probability density falls to zero.",
+    "Angular (planar/conical) nodes = l: a p orbital's one angular node is the nodal plane through the nucleus where |ψ|² = 0.",
+    "Total nodes = radial + angular = (n − l − 1) + l = n − 1: a 3s orbital (n=3) carries two radial nodes even though it is spherical.",
     "P(r) = 4πr²|R(r)|² dr (radial probability)",
     "r_mp = n²a₀/Z (most probable radius for hydrogen-like)",
-    "Penetration order: s > p > d > f",
+    "Penetration order s > p > d > f: an s electron's probability cloud reaches the nucleus, so it feels the full nuclear charge and is held lower in energy — the origin of the 4s-before-3d filling order.",
     "Energy order (same n): E(s) < E(p) < E(d) < E(f)",
     "Box diagram: max 2 e⁻ per box (Pauli); singly first, parallel (Hund); n+l rule (Aufbau)",
     "Paramagnetic: unpaired e⁻ (u > 0); μ = √[u(u+2)] BM",
-    "Diamagnetic: all paired (u = 0)"
+    "Diamagnetism: all electrons paired gives zero net magnetic moment (Ne: 1s²2s²2p⁶); any unpaired electron (O: two in 2p) makes the substance paramagnetic and attracted into a field."
   ],
   "numericals": [
     "3p: radial nodes = 1, angular nodes = 1, total = 2.",
@@ -207,5 +211,73 @@
       "explanation": "s orbital is spherical (non-directional); forms only σ bonds."
     }
   ],
-  "mcs": []
+  "mcs": [
+    {
+      "question": "The shape of a p orbital is:",
+      "options": [
+        "Spherical",
+        "Dumbbell",
+        "Tetrahedral",
+        "Ring"
+      ],
+      "answer": "B",
+      "explanation": "p orbitals are dumbbell-shaped along one axis with a nodal plane."
+    },
+    {
+      "question": "The number of p orbitals in a shell (n ≥ 2) is:",
+      "options": [
+        "1",
+        "3",
+        "5",
+        "7"
+      ],
+      "answer": "B",
+      "explanation": "m = −1, 0, +1 for l = 1 → three orientations."
+    },
+    {
+      "question": "An s orbital is:",
+      "options": [
+        "Directional",
+        "Spherical and non-directional",
+        "Planar",
+        "Always empty"
+      ],
+      "answer": "B",
+      "explanation": "s orbitals have l = 0 and spherical symmetry."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the shapes of s and p orbitals.",
+      "steps": [
+        "s orbital: spherical, non-directional, size grows with n",
+        "p orbitals: dumbbell-shaped along three axes",
+        "Nodal plane passes through the nucleus in p orbitals"
+      ],
+      "answer": "Spherical s and directional dumbbell p orbitals."
+    }
+  ],
+  "examNotes": [
+    "Name the axes for the three p orbitals and state the nodal plane — two diagram marks."
+  ],
+  "specialNotes": [
+    "d orbitals exist (5 shapes) but the syllabus restricts detail to s and p."
+  ],
+  "importantNotes": [
+    "Shapes: every s orbital is a sphere; every p orbital is a dumbbell along one axis, and the three p orbitals (pₓ, p_y, p_z) lie mutually perpendicular — the geometry that later becomes sp³, sp² and sp hybridisation.",
+    "Nodes divide positive and negative phases."
+  ],
+  "importantTasks": [
+    "Draw the s orbital and the three p orbitals with axes and nodes."
+  ],
+  "importantConcepts": [
+    "Hybridisation and VSEPR agree by construction: the domain count from VSEPR equals the hybrid count from VBT — use VSEPR for shape, hybridisation for the orbital explanation behind it."
+  ],
+  "examShortTricks": [
+    "Count domains → hybrid: 2 sp, 3 sp², 4 sp³, 5 sp³d, 6 sp³d², 7 sp³d³. s-character: \"sp 50, sp² 33, sp³ 25 — more s, stronger, shorter, wider angle.\""
+  ],
+  "importantStatements": [
+    "\"Hybridisation is the process of intermixing of orbitals of slightly different energies so as to redistribute their energies, resulting in the formation of new set of orbitals of equivalent energies and shape.\""
+  ]
 }

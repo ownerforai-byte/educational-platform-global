@@ -173,5 +173,9 @@
     "Deflection torque: τ = NIAB (radial field keeps B ⊥ coil); equilibrium: NIAB = kθ",
     "Current sensitivity: θ/I = NAB/k (rad per amp); voltage sensitivity: θ/V = NAB/(kR_g)",
     "Conversion: ammeter shunt S = I_g·R_g/(I − I_g); voltmeter multiplier R = V/I_g − R_g"
+  ],
+  "keyPoints": [
+    "Torque balances a spring: NIAB = kθ — the deflection θ is proportional to current, which is what makes the scale linear; the radial field keeps B perpendicular to the coil at every angle.",
+    "A shunt makes an ammeter: S = I_gG/(I − I_g) in parallel with the galvanometer — it bypasses most of the current; a 1 mA, 100 Ω galvanometer becomes a 1 A ammeter with S ≈ 0.1 Ω."
   ]
 }

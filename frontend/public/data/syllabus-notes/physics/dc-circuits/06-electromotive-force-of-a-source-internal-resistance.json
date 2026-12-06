@@ -252,5 +252,28 @@
       "answer": "B",
       "explanation": "Starter current."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define EMF, internal resistance and cell combinations.",
+      "steps": [
+        "EMF ε — open-circuit potential difference; V = ε − Ir under load",
+        "Internal resistance r — inside the cell",
+        "Series cells: ε_total = Σε, r_total = Σr",
+        "Parallel identical cells: ε same, r/n"
+      ],
+      "answer": "Terminal voltage differs from EMF by the internal drop; combinations follow battery rules."
+    }
+  ],
+  "specialNotes": [
+    "Maximum power transfer: external R = internal r — a favourite extension."
+  ],
+  "numericals": [
+    "Problem: A cell of EMF 2 V, internal resistance 0.5 Ω drives a 4.5 Ω resistor. Find current and terminal voltage.",
+    "Problem: Four 2 V cells with 0.2 Ω each in series — find total EMF, total r and current through 3.2 Ω."
+  ],
+  "importantTasks": [
+    "Compute terminal voltage and current for one loaded cell."
   ]
 }

@@ -92,14 +92,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 01 introduction to organic chemistry and organic compounds?",
+      "question": "Organic compounds all contain:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Oxygen",
+        "Carbon",
+        "Nitrogen",
+        "Metals"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Carbon backbone."
+    },
+    {
+      "question": "Which is treated as inorganic despite containing carbon?",
+      "options": [
+        "CH₄",
+        "CO₂/carbonates",
+        "C₂H₅OH",
+        "CHCl₃"
+      ],
+      "answer": "B",
+      "explanation": "Oxides/carbonates excluded."
     }
   ],
   "practiceQuestions": [
@@ -107,7 +119,9 @@
     "**NEB-style (3m): Describe Wöhler's synthesis of urea and state its historical significance.** — In 1828 **Friedrich Wöhler** heated the inorganic salt **ammonium cyanate (NH₄OCN)** and obtained **urea (NH₂CONH₂)**, the organic compound of urine: **NH₄OCN → NH₂CONH₂**. **Significance:** (i) it refuted **Berzelius's vital force theory**, which held that organic compounds could be produced only by living organisms through a special \"vital force\"; (ii) it showed that the same chemical laws apply inside and outside living cells; (iii) it launched synthetic organic chemistry — most organic compounds today are synthesised, not extracted. Since NH₄OCN and urea share the molecular formula CH₄N₂O but differ in structure, the experiment also introduced **isomerism** to chemistry.",
     "**NEB-style (2m): State four characteristic properties of organic compounds.** — (i) They are **covalent, molecular compounds** — hence low melting and boiling points compared with ionic solids. (ii) They are **flammable**, burning in air to CO₂ and H₂O. (iii) They are **non-conductors of electricity** and are generally **insoluble in water but soluble in organic solvents** (like dissolves like). (iv) They commonly show **isomerism** — the same molecular formula giving several distinct compounds — and their reactions are comparatively **slow**, frequently requiring catalysts."
   ],
-  "specialNotes": [],
+  "specialNotes": [
+    "Tetra-covalency + catenation explain carbon's millions of compounds — the two-word answer."
+  ],
   "examShortTricks": [
     "Definition = carbon compounds (minus carbonates/carbides/cyanides/CO-CO2). Wohler 1828: NH4OCN -> urea, killed vital force theory. Property list: covalent, low mp/bp, flammable, non-conductor, organic-solvent soluble, isomerism, slow."
   ],
@@ -116,17 +130,70 @@
   ],
   "mcqs": [
     {
-      "question": "Question about 01 introduction to organic chemistry and organic compounds?",
+      "question": "Organic compounds all contain:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Oxygen",
+        "Carbon",
+        "Nitrogen",
+        "Metals"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Carbon backbone."
+    },
+    {
+      "question": "Which is treated as inorganic despite containing carbon?",
+      "options": [
+        "CH₄",
+        "CO₂/carbonates",
+        "C₂H₅OH",
+        "CHCl₃"
+      ],
+      "answer": "B",
+      "explanation": "Oxides/carbonates excluded."
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define organic chemistry and give the modern definition of organic compounds.",
+      "steps": [
+        "Organic chemistry — chemistry of carbon compounds",
+        "Modern: hydrocarbons and their derivatives",
+        "Excludes oxides, carbonates, carbides (studied as inorganic)"
+      ],
+      "answer": "The chemistry of hydrocarbons and their derivatives."
+    },
+    {
+      "id": "2",
+      "question": "Contrast organic and inorganic compounds in three properties.",
+      "steps": [
+        "Organic — covalent, volatile, flammable, poor conductors",
+        "Inorganic — ionic/other, non-volatile, often water-soluble",
+        "Melting points: low (organic) vs high (inorganic)"
+      ],
+      "answer": "Organic: CH₄ — low m.p., flammable; inorganic: NaCl — high m.p., non-flammable."
+    },
+    {
+      "id": "3",
+      "question": "Why are organic compounds studied separately?",
+      "steps": [
+        "Carbon compounds outnumber all others (millions)",
+        "Unique behaviour: catenation, isomerism, functional groups",
+        "Distinct methods of preparation, purification, analysis"
+      ],
+      "answer": "Their number and unique bonding behaviour need their own principles."
+    },
+    {
+      "id": "4",
+      "question": "What did Wöhler's urea synthesis establish?",
+      "steps": [
+        "NH₄OCN (inorganic) → NH₂CONH₂ (urea), 1828",
+        "First organic compound made in the lab",
+        "Killed the 'vital force' theory"
+      ],
+      "answer": "Organic compounds obey ordinary chemistry — no vital force needed."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "OrganicMoleculeViewer",
@@ -185,5 +252,8 @@
       "**NEB-style (3m): Describe Wöhler's synthesis of urea and state its historical significance.** — In 1828 **Friedrich Wöhler** heated the inorganic salt **ammonium cyanate (NH₄OCN)** and obtained **urea (NH₂CONH₂)**, the organic compound of urine: **NH₄OCN → NH₂CONH₂**. **Significance:** (i) it refuted **Berzelius's vital force theory**, which held that organic compounds could be produced only by living organisms through a special \"vital force\"; (ii) it showed that the same chemical laws apply inside and outside living cells; (iii) it launched synthetic organic chemistry — most organic compounds today are synthesised, not extracted. Since NH₄OCN and urea share the molecular formula CH₄N₂O but differ in structure, the experiment also introduced **isomerism** to chemistry.",
       "**NEB-style (2m): State four characteristic properties of organic compounds.** — (i) They are **covalent, molecular compounds** — hence low melting and boiling points compared with ionic solids. (ii) They are **flammable**, burning in air to CO₂ and H₂O. (iii) They are **non-conductors of electricity** and are generally **insoluble in water but soluble in organic solvents** (like dissolves like). (iv) They commonly show **isomerism** — the same molecular formula giving several distinct compounds — and their reactions are comparatively **slow**, frequently requiring catalysts."
     ]
-  }
+  },
+  "numericals": [
+    "Problem: List four organic and four inorganic compounds from daily life."
+  ]
 }

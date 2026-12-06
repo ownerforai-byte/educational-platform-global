@@ -551,21 +551,16 @@
     }
   ],
   "importantConcepts": [
-    "Air pollution (SO2, NOx, CO, PM2.5, O3, CFCs)",
-    "Water pollution (domestic, industrial, agricultural)",
-    "Soil pollution (heavy metals, pesticides, plastics)",
-    "Pesticides (types, effects, biomagnification, resistance)",
-    "Acid rain",
-    "Eutrophication",
-    "Kathmandu PM2.5",
-    "Control measures"
+    "Acid rain — SO₂ and NOx from fossil burning dissolve to sulphuric and nitric acid (pH < 5.6); they acidify lakes, leach soil nutrients and corrode marble. Example: the Taj Mahal's marble is eroded by Agra's SO₂ — 'marble cancer' is acid rain in one image.",
+    "Eutrophication — nutrient runoff (N, P from fertiliser and sewage) triggers algal blooms; the bloom dies, bacteria decompose it, dissolved oxygen collapses and fish die — the DO crash is the actual killer. Example: Lake Erie's 1960s 'dead zones' reversed only after phosphate detergent bans — proof that eutrophication is reversible.",
+    "Kathmandu PM2.5 — Kathmandu's PM2.5 regularly exceeds WHO guidelines 5–8-fold, from vehicle exhaust, brick kilns and road dust; PM2.5 penetrates alveoli and enters blood, driving respiratory and cardiac disease. Example: winter inversion traps valley pollution — air quality worsens not because emissions rise but because the atmosphere stops flushing.",
+    "Control measures — source control (catalytic converters, LPG), particulate capture (electrostatic precipitators, scrubbers), wastewater treatment (primary settling, secondary biological, tertiary nutrient removal) and legislation ( emission standards, Environment Protection Act). Example: catalytic converters cut CO and NOx by >90% without changing the engine — the most cost-effective single air-pollution device."
   ],
   "importantTasks": [
-    "List air pollutants and effects",
-    "Explain water pollution",
-    "Describe soil pollution effects",
-    "Explain pesticides (biomagnification, resistance)",
-    "List control measures"
+    "List air pollutants with effects — CO (binds haemoglobin), SO₂ (acid rain, bronchoconstriction), NOx (smog precursor), PM2.5 (alveolar penetration), O₃ (ground-level oxidant) — one mechanism per pollutant.",
+    "Explain water pollution and eutrophication in sequence — source → nutrient enrichment → algal bloom → decomposition → oxygen crash → fish kill; the causal chain IS the answer.",
+    "Describe soil pollution effects — heavy metals (As, Cd, Pb) entering crops, pesticide residues persisting in soil, salinity from over-irrigation — and state one human-health consequence of each.",
+    "List control measures by pollution type — air (converters, scrubbers), water (STPs, phosphorus bans), soil (crop rotation, biosorption, phytoremediation) — one device per category."
   ],
   "exercises": [
     {
@@ -579,5 +574,8 @@
       ],
       "answer": "Eutrophication: excess nutrients → algal bloom → O2 depletion → fish death"
     }
+  ],
+  "numericals": [
+    "Source–effect–control drill: complete a three-column table for air, water, soil."
   ]
 }

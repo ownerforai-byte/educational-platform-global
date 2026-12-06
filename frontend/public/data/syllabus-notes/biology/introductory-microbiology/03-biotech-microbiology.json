@@ -632,24 +632,22 @@
     }
   ],
   "importantConcepts": [
-    "rDNA 7 steps",
-    "Restriction enzymes + ligase",
-    "Plasmid vectors (ori, marker, MCS)",
-    "Host cells (E. coli, yeast, mammalian)",
-    "Insulin production",
-    "Gene therapy",
-    "CRISPR-Cas9",
-    "Bt crops",
-    "Monoclonal antibodies",
-    "Ethical issues of GMOs"
+    "rDNA 7 steps — isolate DNA (donor + plasmid) → cut with restriction enzyme → insert gene into plasmid with ligase → transfer into host (transformation) → select with marker → culture → harvest product; each step has a named enzyme or technique. Example: recombinant human insulin follows exactly these seven steps from human pancreas mRNA to fermented vats — a medicine that is industrial microbiology.",
+    "Restriction enzymes + ligase — restriction endonucleases cut at specific palindromic sites (EcoRI at GAATTC) producing sticky ends; DNA ligase seals the phosphodiester backbone between vector and insert. Example: EcoRI's staggered cut leaves AATT overhangs that anneal with any other EcoRI end — molecular Velcro.",
+    "Plasmid vectors — a good vector has an origin of replication (ori), a selectable marker (antibiotic resistance), a multiple cloning site and high copy number; size limit ~10 kb inserts. Example: pBR322, the classic vector, carries both ampR and tetR — insertional inactivation of one marker selects recombinants.",
+    "Insulin production — human proinsulin gene expressed in E. coli (or yeast); chains produced, purified, combined (Humulin, 1982 — first recombinant medicine); diabetics worldwide now use bacteria-made insulin. Example: pre-1982 insulin came from pig pancreas; recombinant production removed both the supply limit and the allergic impurities.",
+    "Gene therapy — delivery of a functional gene to replace a defective one; ADA-SCID (1990) was first: patient lymphocytes transduced with a normal ADA gene, grown and re-infused. Example: bubble-boy disease got its first molecular cure from a retrovirus vector — gene therapy's founding case.",
+    "CRISPR-Cas9 — bacterial immune system repurposed: guide RNA directs Cas9 nuclease to a matching DNA sequence for a precise cut; used for gene knockout, correction and regulation. Example: CRISPR edited the CCR5 receptor in human embryos (2018) — the technology's power and its ethical cliff in one experiment.",
+    "Bt crops — Bacillus thuringiensis cry genes inserted into cotton/maize produce Cry protein crystals that dissolve in insect midgut alkali and puncture gut cells; resistance management needs refuges. Example: Bt cotton cut Nepal-adjacent Indian pesticide sprays dramatically — then pink bollworm resistance emerged where refuges were skipped.",
+    "Monoclonal antibodies — identical antibodies from a hybridoma (myeloma × B cell) targeting one epitope; used in pregnancy tests, diagnostics and cancer therapy (trastuzumab). Example: the pregnancy-test line is literally monoclonal antibody binding hCG — the technology in every pharmacy.",
+    "Ethical issues of GMOs — environmental gene flow, corporate seed monopoly, allergenicity testing, labelling rights, and animal welfare; regulation varies by country. Example: terminator-seed technology was voluntarily shelved after global protest — public ethics shaping industrial practice."
   ],
   "importantTasks": [
-    "Describe rDNA 7 steps",
-    "Explain plasmid vector structure",
-    "Explain insulin production",
-    "Differentiate gene therapy vs CRISPR",
-    "Explain Bt crops",
-    "Discuss GMO ethics"
+    "Describe the rDNA 7 steps — name the enzyme or tool at each step (restriction enzyme, ligase, host transformation, marker selection) and end with a real product (insulin).",
+    "Explain plasmid vector structure — ori, selectable marker, MCS, copy number — and state what happens when the insert lands inside a marker gene.",
+    "Explain insulin production — proinsulin in E. coli, chain purification, 1982 approval, why bacterial insulin replaced animal extraction.",
+    "Explain Bt crops — the cry gene, alkaline midgut activation, Cry protein pore formation, and the refuge strategy that slows resistance.",
+    "Discuss GMO ethics — pick two concerns (gene flow, seed monopoly) and state one regulatory response for each; a discussion without a regulation is incomplete."
   ],
   "exercises": [
     {
@@ -666,5 +664,8 @@
       ],
       "answer": "Isolate (PCR) → Cut (EcoRI/BamHI) → Ligate (DNA ligase) → Transform (CaCl2 + heat) → Select (ampicillin) → Express (E. coli) → Harvest (purification)"
     }
+  ],
+  "numericals": [
+    "Product–microbe matching drill: ten pairs written from memory."
   ]
 }

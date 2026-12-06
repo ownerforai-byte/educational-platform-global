@@ -160,5 +160,72 @@
       "**NEB-style (6m): Evaluate lim_{x→−∞} (√(4x² + 1) + 2x).** — **Extract the |x|:** √(4x² + 1) = |2x|·√(1 + 1/(4x²)). **At −∞:** |2x| = −2x ⟹ the expression = −2x·√(1 + 1/(4x²)) + 2x = 2x[1 − √(1 + 1/(4x²))]. **Expand the root:** √(1 + u) ≈ 1 + u/2 with u = 1/(4x²) → 0 ⟹ 1 − √(1+u) ≈ −u/2 ⟹ the expression ≈ 2x·(−1/(8x²)) = −1/(4x) → **0**. **Contrast at +∞:** |2x| = 2x ⟹ expression = 2x[√(1+1/(4x²)) − 1] ≈ 2x·(1/(8x²)) = 1/(4x) → 0 as well — both directions give 0, but by opposite sign routes. **Deep point:** the |x| step is where two-sided radical questions are won or lost — writing √(4x²+1) = 2x (valid only for x > 0) is the classic error; the root always returns the *absolute* value, and the sign flip at −∞ is the whole computation.",
       "**NEB-style (6m): Evaluate lim_{x→∞} (2·3ˣ + x¹⁰⁰)/(5·3ˣ − x³) and justify the rung reasoning.** — **Identify the rungs:** 3ˣ (exponential, top rung) vs x¹⁰⁰ and x³ (powers) — the exponential dominates both, despite x¹⁰⁰'s enormous degree. **Divide by 3ˣ:** (2 + x¹⁰⁰/3ˣ)/(5 − x³/3ˣ). **Ladder:** x¹⁰⁰/3ˣ → **0** and x³/3ˣ → **0** (exponential beats any fixed power). **Limit: 2/5.** **Journey note:** x¹⁰⁰ leads 3ˣ until x ≈ 210 — the limit reads the destination, not the journey. **Deep point:** the division by the *dominant* term (3ˣ, not x¹⁰⁰) is the drill's key move — dividing by the wrong leader would leave the ladder's verdict invisible; dominance, not degree, picks the divisor."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→2) (x² − 4)/(x − 2).",
+      "steps": [
+        "0/0 form — factor the numerator",
+        "(x−2)(x+2)/(x−2) → x+2",
+        "Substitute x = 2"
+      ],
+      "answer": "4."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) (sin 3x)/x.",
+      "steps": [
+        "Standard limit (sin u)/u → 1",
+        "Write as 3·(sin 3x)/(3x)",
+        "u = 3x → 0"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→∞) (3x² + 2x)/(5x² − 1).",
+      "steps": [
+        "Divide by x² (highest power)",
+        "(3 + 2/x)/(5 − 1/x²)",
+        "x → ∞ kills the 1/x terms"
+      ],
+      "answer": "3/5."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The quotient limit law requires:",
+      "options": [
+        "$L\\ne0$",
+        "$M\\ne0$",
+        "$L=M$",
+        "no condition"
+      ],
+      "answer": "B",
+      "explanation": "The law needs the DENOMINATOR's limit $M$ to be non-zero; the numerator may tend to 0."
+    },
+    {
+      "question": "$\\lim_{x\\to0}x\\sin\\frac1x$ is best evaluated using:",
+      "options": [
+        "L'Hôpital",
+        "the squeeze theorem",
+        "the quotient law",
+        "the product law"
+      ],
+      "answer": "B",
+      "explanation": "$\\sin\\frac1x$ has no limit, so the product law cannot apply. Bounding by $\\pm|x|\\to0$ settles it."
+    },
+    {
+      "question": "$\\lim_{x\\to0}\\cos(\\sin x)$ is found with the:",
+      "options": [
+        "sum law",
+        "product law",
+        "composition law",
+        "quotient law"
+      ],
+      "answer": "C",
+      "explanation": "$\\cos$ is continuous at $0$, so the composition law gives $\\cos(\\lim\\sin x)=\\cos0=1$."
+    }
+  ]
 }

@@ -41,7 +41,7 @@
     "Solve at least 5 problems on thermal energy, heat and temperature from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Write the three definitions."
   ],
   "universalFacts": [
     "Temperature is a measure of the average kinetic energy of particles: ⟨KE⟩ = (3/2)kT, where k = 1.38 × 10⁻²³ J/K is Boltzmann's constant. This is why temperature must be in Kelvin - kinetic energy cannot be negative.",
@@ -72,75 +72,51 @@
     "Q5. What are the applications of Thermal Energy, Heat and Temperature?"
   ],
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Thermal Energy, Heat and Temperature applies",
-    "Note 2: Thermal Energy, Heat and Temperature connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Thermal Energy, Heat and Temperature",
-    "Note 4: Remember the units and dimensions involved in Thermal Energy, Heat and Temperature",
-    "Note 5: Thermal Energy, Heat and Temperature frequently appears in examination questions"
+    "Mercury thermometer works because thermal equilibrium transfers the body's temperature to the bulb — link Zeroth law to thermometry."
   ],
   "importantNotes": [
-    "Note 2: Remember the distinction between different types in Thermal Energy, Heat and Temperature",
-    "Note 3: Thermal Energy, Heat and Temperature has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Thermal Energy, Heat and Temperature",
-    "Note 5: Cross-check your answers using alternative methods for Thermal Energy, Heat and Temperature"
+    "Heat = energy in transit; temperature = average KE.",
+    "Zeroth law underpins temperature measurement."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Thermal Energy, Heat and Temperature formula",
-    "Trick 2: Elimination technique for Thermal Energy, Heat and Temperature MCQs",
-    "Trick 3: Dimensional analysis shortcut for Thermal Energy, Heat and Temperature",
-    "Trick 4: Memory aid for Thermal Energy, Heat and Temperature formulas",
-    "Trick 5: Time-saving approach for Thermal Energy, Heat and Temperature problems"
+    "Calorie vs joule: 1 cal = 4.186 J — conversions appear in every numerical; keep SI throughout and convert once.",
+    "'Heat flows from hot to cold' is about energy transfer, not 'coldness flowing' — precise language earns theory marks."
   ],
   "examNotes": [
-    "Focus on numerical problems from Thermal Energy, Heat and Temperature",
+    "The three-way distinction (heat/thermal energy/temperature) is the standard short question — give all three.",
     "Practice previous year questions on Thermal Energy, Heat and Temperature",
     "Learn the derivations for Thermal Energy, Heat and Temperature thoroughly",
     "Review common mistakes related to Thermal Energy, Heat and Temperature"
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Thermal Energy, Heat and Temperature",
-    "Concept 2: Key theorem or principle in Thermal Energy, Heat and Temperature",
-    "Concept 3: Important application area of Thermal Energy, Heat and Temperature",
-    "Concept 4: Fundamental relationship in Thermal Energy, Heat and Temperature",
-    "Concept 5: Connection between Thermal Energy, Heat and Temperature and other topics"
+    "Heat is energy in transit due to temperature difference (joules); temperature measures the average kinetic energy of molecules (kelvin) — different quantities, different units.",
+    "Thermal equilibrium defines temperature (zeroth law): two bodies each in equilibrium with a third are in equilibrium with each other — the reason thermometers work."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Thermal Energy, Heat and Temperature",
-    "Task 2: Derive the main formula for Thermal Energy, Heat and Temperature",
-    "Task 3: Create a concept map for Thermal Energy, Heat and Temperature",
-    "Task 4: Practice previous year exam questions on Thermal Energy, Heat and Temperature",
-    "Task 5: Explain Thermal Energy, Heat and Temperature to a peer or study group"
+    "Explain one thermometer using the Zeroth law in five sentences."
   ],
   "mcs": [
     {
-      "question": "The primary application of Thermal Energy, Heat and Temperature is in:",
+      "question": "Heat flows spontaneously from:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Cold to hot",
+        "Hot to cold",
+        "Both ways equally",
+        "Nowhere"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Second-law direction."
     },
     {
-      "question": "For Thermal Energy, Heat and Temperature, which condition is necessary?",
+      "question": "Temperature measures:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Total energy",
+        "Average KE of particles",
+        "Heat content",
+        "Mass"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Thermal Energy, Heat and Temperature?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Per-particle agitation."
     },
     {
       "question": "Which statement about Thermal Energy, Heat and Temperature is FALSE?",
@@ -153,5 +129,63 @@
       "answer": "C"
     }
   ],
-  "summary": "Thermal Energy, Heat and Temperature is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  "summary": "Thermal Energy, Heat and Temperature is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish heat, thermal energy and temperature.",
+      "steps": [
+        "Thermal energy — total internal kinetic energy of particles",
+        "Temperature — average kinetic energy per particle",
+        "Heat — energy in transit due to temperature difference",
+        "Direction: hot → cold spontaneously"
+      ],
+      "answer": "Temperature measures particle agitation; heat is the transferred energy."
+    },
+    {
+      "id": "2",
+      "question": "State the Zeroth law of thermodynamics and its significance.",
+      "steps": [
+        "If A ~ C and B ~ C, then A ~ B (thermal equilibrium)",
+        "Significance — defines temperature as a measurable property",
+        "Basis of thermometry"
+      ],
+      "answer": "The Zeroth law makes temperature a well-defined, measurable quantity."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Heat flows spontaneously from:",
+      "options": [
+        "Cold to hot",
+        "Hot to cold",
+        "Both ways equally",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Second-law direction."
+    },
+    {
+      "question": "Temperature measures:",
+      "options": [
+        "Total energy",
+        "Average KE of particles",
+        "Heat content",
+        "Mass"
+      ],
+      "answer": "B",
+      "explanation": "Per-particle agitation."
+    }
+  ],
+  "numericals": [
+    "Conceptual: two bodies at 50 °C and 30 °C touch — state the direction of heat flow and the final equilibrium condition."
+  ],
+  "keyPoints": [
+    "Heat is energy in transit, temperature is the intensity measure: 1 J flowing is heat; the 30 °C reading is temperature — the cup of tea and the swimming pool can share temperature but not heat content.",
+    "Thermal equilibrium means no net heat flow: two bodies at the same temperature exchange energy equally in both directions — zero NET transfer, not zero exchange."
+  ],
+  "importantStatements": [
+    "Heat is the energy transferred between bodies because of a temperature difference, flowing spontaneously from higher to lower temperature.",
+    "Temperature is the property that determines the direction of heat flow and becomes equal at thermal equilibrium."
+  ]
 }

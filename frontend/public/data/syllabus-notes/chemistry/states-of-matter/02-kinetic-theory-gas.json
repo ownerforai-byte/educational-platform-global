@@ -56,10 +56,10 @@
   "formulas": [
     "$$PV=\\frac{1}{3}mn\\bar{c}^{2},\\qquad KE=\\frac{3}{2}kT\\ (\\text{molecule})=\\frac{3}{2}RT\\ (\\text{mole})$$",
     "$$v_{rms}=\\sqrt{\\frac{3RT}{M}},\\quad \\bar{c}=\\sqrt{\\frac{8RT}{\\pi M}},\\quad v_{mp}=\\sqrt{\\frac{2RT}{M}}$$",
-    "$$M=\\frac{3RT}{v_{rms}^{2}}$$",
-    "PV = nRT",
-    "c_rms = √(3RT/M)",
-    "KE_mole = 3RT/2"
+    "Molar mass from speed: M = 3RT/v²rms — measuring how fast a gas streams (effusion) gives its molecular mass; the maths behind the porous-pot experiment.",
+    "Ideal gas equation: PV = nRT with R = 8.314 J/K·mol — at STP it predicts 22.4 L per mole for any ideal gas, the number the whole mole concept leans on.",
+    "Root-mean-square speed: c_rms = √(3RT/M) — O₂ at 25 °C moves at ~482 m/s; halve the molar mass (N₂) and the speed rises only √2×, not 2×.",
+    "Molar kinetic energy: KE = 3RT/2 for any ideal gas — at 300 K that is 3.7 kJ/mol for hydrogen and for oxygen alike; KE depends only on temperature, a core postulate."
   ],
   "universalFacts": [
     "Maxwell–Boltzmann curve: the fraction of molecules at a given speed falls exponentially at high speed; heating shifts the peak to higher speed.",
@@ -79,15 +79,17 @@
   ],
   "visualType": "kinetic-theory-gas-derive",
   "keyPoints": [
-    "• Gaseous state",
-    "• Kinetic theory of gas",
-    "• Its postulates"
+    "Kinetic theory postulates: gas molecules are point masses in constant random motion, colliding elastically; pressure is molecular bombardment, and average KE ∝ T — temperature is a measure of molecular motion, nothing else.",
+    "Postulates to consequences: equal KE for equal T explains Graham's law (lighter molecules move faster at the same T), and elastic collisions explain why gases expand to fill containers without cooling.",
+    "The model's failures define real gases: molecules DO attract (van der Waals 'a') and DO occupy volume ('b') — corrections that matter most at high pressure and low temperature, exactly where ideal behaviour breaks."
   ],
-  "practiceQuestions": [],
+  "practiceQuestions": [
+    "State three postulates of the kinetic theory and derive qualitatively why pressure rises with temperature.",
+    "Show why real gases deviate from kinetic-theory predictions at high pressure and low temperature.",
+    "Relate average kinetic energy (3/2 kT) to why all gases at the same T share the same average energy."
+  ],
   "numericals": [
-    "Use  PV = nRT  — pick reasonable values, solve, and check the units.",
-    "Use  c_rms = √(3RT/M)  — pick reasonable values, solve, and check the units.",
-    "Use  KE_mole = 3RT/2  — pick reasonable values, solve, and check the units."
+    "Problem: Explain Boyle's law using kinetic theory in three steps."
   ],
   "mcqs": [
     {
@@ -116,5 +118,60 @@
   "bounds": [
     "Limit to remember: ideal gas equation pv = nrt; from kinetic theory p = ⅓ (nm/m)⟨c²⟩, so pv = ⅓n m⟨c²⟩."
   ],
-  "summary": "Gaseous state: Kinetic theory of gas and its postulates (States of Matter, Chemistry, class-11-notes) covers Gaseous state, Kinetic theory of gas, its postulates. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  "summary": "Gaseous state: Kinetic theory of gas and its postulates (States of Matter, Chemistry, class-11-notes) covers Gaseous state, Kinetic theory of gas, its postulates. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the postulates of kinetic theory of gases.",
+      "steps": [
+        "Molecules in random motion, negligible volume",
+        "No intermolecular forces (ideal)",
+        "Collisions perfectly elastic",
+        "Pressure from molecular impacts; average KE ∝ T"
+      ],
+      "answer": "Four idealisations that generate the gas laws."
+    }
+  ],
+  "examNotes": [
+    "Link each postulate to a gas law it explains — postulate–law pairing."
+  ],
+  "specialNotes": [
+    "Average kinetic energy depends only on temperature, not gas identity."
+  ],
+  "mcs": [
+    {
+      "question": "Average kinetic energy of gas molecules is proportional to:",
+      "options": [
+        "Pressure",
+        "Absolute temperature",
+        "Volume",
+        "Molar mass"
+      ],
+      "answer": "B",
+      "explanation": "KE = (3/2)kT."
+    },
+    {
+      "question": "Collisions of ideal gas molecules are:",
+      "options": [
+        "Inelastic",
+        "Perfectly elastic",
+        "Sticky",
+        "Impossible"
+      ],
+      "answer": "B",
+      "explanation": "No energy loss."
+    }
+  ],
+  "importantTasks": [
+    "Derive Boyle's and Charles's laws from the kinetic postulates."
+  ],
+  "importantConcepts": [
+    "The kinetic model is the bridge between the gas laws (topics 44–45) and real-gas deviation (topic 46): every deviation is one of the five idealisations failing."
+  ],
+  "examShortTricks": [
+    "Postulate mnemonic: \"Tiny, Random, Free, Elastic, KE–T\". Speed ladder: \"most probable < average < RMS\". Ratio u(rms) gases = √(M₂/M₁)."
+  ],
+  "importantStatements": [
+    "\"The average kinetic energy of gas molecules is directly proportional to the absolute temperature and is independent of the nature of the gas.\""
+  ]
 }

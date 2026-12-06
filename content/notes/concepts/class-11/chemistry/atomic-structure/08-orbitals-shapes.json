@@ -233,5 +233,19 @@
   ],
   "examNotes": [
     "Shape + orientation + quantum-number link for s and p orbitals — three marks."
+  ],
+  "importantConcepts": [
+    "s orbitals are spherical: probability density depends only on distance from the nucleus — the same in every direction. Example: 1s is a simple sphere; 2s adds an inner node (a zero-probability shell).",
+    "p orbitals are dumbbell-shaped along the axes: three of them (pₓ, p_y, p_z) at right angles, each with a nodal plane through the nucleus. Example: p_z has zero probability in the xy-plane — the node is the shape's boundary.",
+    "d orbitals begin with n = 3: five shapes — four cloverleafs and one (d_z²) with a doughnut ring — the beginning of transition-metal chemistry. Example: the d_xy lobes lie between the axes, the geometry behind ligand-field splitting.",
+    "Nodes encode quantum numbers: an orbital has n − 1 total nodes, l of them angular — 2s has one radial node, 2p has one angular node. Example: count nodes to identify the orbital from its probability map."
+  ],
+  "examShortTricks": [
+    "Shape-memory set: s = sphere, p = dumbbell (3 orientations), d = cloverleaf (5 orientations) — quote the count and the shape in one line each.",
+    "Nodal arithmetic: total nodes = n − 1, angular = l, radial = n − l − 1 — verify any orbital's picture in one line."
+  ],
+  "importantStatements": [
+    "Orbital shapes represent surfaces of constant probability density, not paths of the electron.",
+    "The number and orientation of orbitals increase with shell: one s, three p, five d, seven f."
   ]
 }

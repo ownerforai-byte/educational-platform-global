@@ -34,11 +34,7 @@
   ],
   "summary": "A ray passing through a **parallel-sided slab** refracts towards the normal at the first face and away at the second; because the faces are parallel the internal angles match, so the emergent angle equals the incident angle (i = e) and the emergent ray is **parallel** to the incident one. The path is, however, displaced sideways by the **lateral shift** $x = \\dfrac{t\\sin(i-r)}{\\cos r}$, which grows with the **thickness** of the slab, the **angle of incidence** and the **refractive index** of the glass (NEB 2024, 2m), and vanishes at normal incidence. Prisms break this cancellation by using non-parallel faces — the seed of dispersion.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Lateral Shift applies",
-    "Note 2: Lateral Shift connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Lateral Shift",
-    "Note 4: Remember the units and dimensions involved in Lateral Shift",
-    "Note 5: Lateral Shift frequently appears in examination questions"
+    "Optical fibres use continuous TIR at grazing incidence — explain the core-and-cladding design."
   ],
   "importantNotes": [
     "Verified PYQ: factors of lateral shift (2024, 2m)."
@@ -51,34 +47,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Lateral Shift is in:",
+      "question": "The critical angle for a medium of n = 2 is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "30°",
+        "45°",
+        "60°",
+        "90°"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "sin C = 1/2."
     },
     {
-      "question": "For Lateral Shift, which condition is necessary?",
+      "question": "Light travelling from glass to air above C undergoes:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Refraction",
+        "Absorption",
+        "Total internal reflection",
+        "Dispersion"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Lateral Shift?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "No refracted ray."
     },
     {
       "question": "Which statement about Lateral Shift is FALSE?",
@@ -95,11 +83,7 @@
     "**Parallel faces cancel the bending but not the displacement** — the essence of slab refraction."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Lateral Shift",
-    "Task 2: Derive the main formula for Lateral Shift",
-    "Task 3: Create a concept map for Lateral Shift",
-    "Task 4: Practice previous year exam questions on Lateral Shift",
-    "Task 5: Explain Lateral Shift to a peer or study group"
+    "Compute one refraction angle and one critical angle."
   ],
   "visualType": "lateral-shift",
   "keyPoints": [
@@ -243,5 +227,32 @@
       "answer": "B",
       "explanation": "That is a prism."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the laws of refraction and explain refractive index relations.",
+      "steps": [
+        "sin i/sin r = n₂₁ (Snell)",
+        "n₂₁ = n₂/n₁; n = c/v — optical density",
+        "Lateral shift through a glass slab: t sin(i−r)/cos r",
+        "Reversibility of light paths"
+      ],
+      "answer": "Refraction bends light per Snell's law; refractive index measures optical density."
+    },
+    {
+      "id": "2",
+      "question": "Explain total internal reflection and its applications.",
+      "steps": [
+        "Condition: dense → rare medium AND i > critical angle C",
+        "sin C = 1/n",
+        "Applications — optical fibres, prisms in binoculars, mirage/diamond brilliance"
+      ],
+      "answer": "Beyond the critical angle light reflects totally — the basis of fibre optics."
+    }
+  ],
+  "numericals": [
+    "Problem: Light passes from water (n = 1.33) to glass (n = 1.5) at 40° incidence — find the refraction angle.",
+    "Problem: Find the critical angle for glass–air (n = 1.5)."
   ]
 }

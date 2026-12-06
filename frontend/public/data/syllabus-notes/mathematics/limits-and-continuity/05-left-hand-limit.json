@@ -21,7 +21,9 @@
     "## 9. Deep Conceptual — One-Sided Limits Compose With Everything\n\n- One-sided limits respect the algebraic properties: LHL of a sum is the sum of LHLs, of a product the product — because each side is just an ordinary limit on a restricted domain (a punctured interval from the left).\n- **Composition works too:** if LHL of g at a is M and f is continuous at M, then LHL of f(g(x)) at a is f(M). This licenses the substitution-within-a-side moves used in trig and log limit work.\n- **The hierarchy of verdicts:** LHL alone gives a one-sided answer; LHL + RHL agreeing gives the two-sided limit; LHL + RHL disagreeing gives a jump classification. Each additional piece of information upgrades the conclusion — which is why exam solutions compute both sides before naming any limit.",
     "## 10. Deep Conceptual — Left Limits and the Definition of the Derivative's Mirror\n\n- The left-hand derivative f′₋(a) = lim_{h→0⁻} [f(a+h) − f(a)]/h is the LHL idea applied to slopes — and |x| at 0 (LHD −1, RHD +1) is the canonical case where the sides disagree.\n- **Left-continuity:** f is left-continuous at a iff f(a) = LHL. Closed intervals' left endpoints are tested with right-continuity and right endpoints with left-continuity — the side is determined by which side is *inside* the interval.\n- **Deep unity:** one-sidedness is not a special topic but a **lens** — every limit notion (value, continuity, slope) has a left and right version, and the two-sided concept is always their agreement. Master the lens once and it applies everywhere."
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ LHL uses x < a far away. ✅ It uses x arbitrarily close to a but smaller — the approach, not the region."
+  ],
   "practice": [
     "Evaluate lim_{x→2⁻} 1/(x − 2).",
     "For the piecewise f above, evaluate lim_{x→2⁻} f(x).",
@@ -53,7 +55,10 @@
     "Left-hand limit lim_{x->a-} f(x) = L: f(x) -> L as x -> a through values less than a; trace the graph rightward toward a. Piecewise: the branch owning the left neighbourhood decides; boundary ownership affects f(a), not the limits. Blow-up sign from the left: x - a < 0, so odd-power denominators give -inf, even powers +inf. Existence theorem: two-sided limit iff LHL = RHL = L (finite). Jump size = RHL - LHL. Taxonomy: finite disagreement = jump; infinite side = infinite discontinuity; both sides infinite opposite = split asymptote."
   ],
   "summary": "The **left-hand limit** lim_{x→a⁻} f(x) tracks f as x approaches a **from below** — completing the one-sided pair. Its computation follows the branch owning the left neighbourhood (x + 1 gives 3 at the sample joint) and, at blow-ups, the denominator's sign for x < a: **odd-power zeros split the asymptote** (1/(x−2) → −∞ from the left vs +∞ from the right), even powers unify it. The pair's **agreement** is the existence theorem: LHL = RHL = L ⟺ the two-sided limit exists; finite disagreement sizes a **jump** (4 − 3 = 1), infinite disagreement a split asymptote, and matched sides with a mismatched value a **removable** break (x² vs 2−x both → 1 while f(1) = 3). Boundary ownership shapes f(a) but never the limits — limits ignore the point. Both sides, then the verdict: the one-sided pair is the diagnostic instrument of elementary calculus.",
-  "specialNotes": [],
+  "specialNotes": [
+    "Write x = a − h with h → 0⁺ to convert LHL problems into h-limits — the standard substitution.",
+    "At jump points LHL and RHL both exist but differ — the function is still discontinuous there."
+  ],
   "importantStatements": [
     "\"lim_{x->a} f(x) exists iff LHL = RHL = L; jump size = RHL - LHL.\""
   ],
@@ -66,11 +71,48 @@
   "examNotes": [
     "Compute both one-sided limits even when only one is asked - the comparison is the diagnosis and often the next sub-question."
   ],
-  "mcs": [],
+  "mcs": [
+    {
+      "question": "lim(x→a⁻) uses x values:",
+      "options": [
+        "> a",
+        "< a",
+        "= a",
+        "Any"
+      ],
+      "answer": "B",
+      "explanation": "Left neighbourhood."
+    },
+    {
+      "question": "lim(x→0⁻) 1/x is:",
+      "options": [
+        "+∞",
+        "−∞",
+        "0",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "Negative tiny denominator."
+    },
+    {
+      "question": "LHL of [x] at integer n is:",
+      "options": [
+        "n",
+        "n−1",
+        "n+1",
+        "∞"
+      ],
+      "answer": "B",
+      "explanation": "Just left of n the floor is n−1."
+    }
+  ],
   "importantConcepts": [
     "The one-sided pair is the diagnostic instrument: agreement means existence, finite disagreement means a jump, infinite disagreement means a split asymptote."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Compute three left-hand limits and pair them with their right-hand partners.",
+    "Identify jump sizes for the floor function at two integers."
+  ],
   "duplicateType": 1,
   "enrichedContent": {
     "notes": [
@@ -130,5 +172,74 @@
       "**NEB-style (6m): For the piecewise function f(x) = x² for x ≤ 1, f(x) = 2x − 1 for x > 1: compute the LHL and RHL at 1, the limit if it exists, f(1), and the continuity verdict.** — **LHL (x → 1⁻, first piece — note ≤ includes 1):** lim x² = **1**. **RHL (x → 1⁺, second piece):** lim (2x − 1) = 2 − 1 = **1**. **Limit:** LHL = RHL = 1 ⟹ **lim_{x→1} f(x) = 1**. **Value:** f(1) = 1² = **1** (the ≤ condition puts 1 in the first piece). **Continuity:** value 1 = limit 1, both parts exist ⟹ **f is continuous at 1** — the joint is seamless. **Deep point:** which piece owns the boundary point is decided by the *condition column* (≤ vs <), and here the ownership mattered for f(1) but not for the limit, because the pieces' limits happened to agree — the seam is invisible exactly when the weld is good.",
       "**NEB-style (5m): A student computes lim_{x→0⁻} sin(1/x) by substituting x = 0 and reports the limit is 0. Diagnose the error and give the correct analysis.** — **The error:** substitution at x = 0 is invalid twice over — sin(1/0) is undefined (1/0 is not a number), and more deeply, the function has **no limiting behaviour** to substitute into. **Correct analysis:** as x → 0⁻, 1/x → −∞, so sin(1/x) oscillates through every value in [−1, 1] infinitely often, faster and faster — values like sin(−100) and sin(−1000.5) land anywhere in the band with no settling trend. **Verdict:** **lim_{x→0⁻} sin(1/x) does not exist** (oscillatory failure — the sides never approach any single value). **Contrast:** multiplying by x fixes it — lim_{x→0} x·sin(1/x) = 0 by squeeze, because the amplitude x collapses even though the oscillation persists. **Deep point:** substitution is licensed only where the function is continuous (or the limit provably exists); oscillatory pathology is the third failure mode beyond 0/0 and c/0, and it defeats transformation too — only damping (amplitude collapse) or the squeeze theorem tames it."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the left-hand limit.",
+      "steps": [
+        "lim(x→a⁻) f(x)",
+        "x = a − h, h → 0⁺",
+        "Approach from below a"
+      ],
+      "answer": "lim(x→a⁻) f(x) using x < a."
+    },
+    {
+      "id": "2",
+      "question": "Find lim(x→0⁻) 1/x.",
+      "steps": [
+        "x negative tiny",
+        "1/x → −∞"
+      ],
+      "answer": "−∞."
+    },
+    {
+      "id": "3",
+      "question": "For the sign function sgn(x), find lim(x→0⁻) sgn(x).",
+      "steps": [
+        "Left of 0, sgn = −1",
+        "Constant → −1"
+      ],
+      "answer": "−1."
+    }
+  ],
+  "numericals": [
+    "lim(x→1⁻) (x²−1)/(x−1) = (x+1) → 2 (same as RHL — continuous there).",
+    "[x] at x = 2: LHL = 1, RHL = 2 → jump of size 1 at every integer."
+  ],
+  "mcqs": [
+    {
+      "question": "lim(x→a⁻) uses x values:",
+      "options": [
+        "> a",
+        "< a",
+        "= a",
+        "Any"
+      ],
+      "answer": "B",
+      "explanation": "Left neighbourhood."
+    },
+    {
+      "question": "lim(x→0⁻) 1/x is:",
+      "options": [
+        "+∞",
+        "−∞",
+        "0",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "Negative tiny denominator."
+    },
+    {
+      "question": "LHL of [x] at integer n is:",
+      "options": [
+        "n",
+        "n−1",
+        "n+1",
+        "∞"
+      ],
+      "answer": "B",
+      "explanation": "Just left of n the floor is n−1."
+    }
+  ]
 }

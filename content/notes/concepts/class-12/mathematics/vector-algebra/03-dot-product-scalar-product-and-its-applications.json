@@ -160,5 +160,19 @@
   "importantNotes": [
     "a·b = |a||b|cosθ = a₁b₁+a₂b₂+a₃b₃.",
     "Uses: angle, perpendicularity (zero test), projection, work."
+  ],
+  "importantConcepts": [
+    "Definition: a·b = |a||b|cos θ — a scalar, positive for acute angles, zero for perpendicular, negative for obtuse. Example: (1,0)·(1,1) = 1·1·cos45° = 1/√2 ≈ 0.707.",
+    "Component form: a·b = a₁b₁ + a₂b₂ + a₃b₃ — multiply pairwise, add; the angle follows from cos θ = a·b/(|a||b|). Example: (1,2,3)·(−1,0,2) = −1 + 0 + 6 = 5.",
+    "Work done: W = F·d — the force's component ALONG the displacement times the displacement. Example: 10 N at 60° to a 2 m displacement: W = 10·2·cos60° = 10 J; perpendicular forces do no work.",
+    "Projection: the scalar component of a along b is (a·b)/|b| — how much of a points along b. Example: (1,2,3) projected on (0,0,1) is 3 — the z-component, as the formula confirms."
+  ],
+  "examShortTricks": [
+    "Perpendicularity test: a·b = 0 — one multiplication checks orthogonality faster than any angle computation; the zero-vector case needs a separate glance.",
+    "Angle from dot product: cos θ = (a·b)/(|a||b|) — compute both magnitudes once, then one division; quote θ in degrees with the acute convention."
+  ],
+  "importantStatements": [
+    "The scalar product of two vectors equals the product of their magnitudes and the cosine of the angle between them.",
+    "Two nonzero vectors are perpendicular exactly when their scalar product is zero."
   ]
 }

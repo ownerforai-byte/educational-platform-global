@@ -198,5 +198,9 @@
     "Bayes: P(Eᵢ|A) = P(Eᵢ)P(A|Eᵢ) / Σⱼ P(Eⱼ)P(A|Eⱼ)",
     "Total probability: P(A) = Σ P(Eⱼ)P(A|Eⱼ) over the partition {Eⱼ}",
     "Posterior ∝ prior × likelihood"
+  ],
+  "keyPoints": [
+    "Bayes reverses conditioning: P(cause | evidence) = prior × likelihood ÷ total probability of the evidence.",
+    "Base rates dominate rare events: a 99 % accurate test on a 0.1 % condition gives only ≈ 9 % posterior — compute, never trust intuition."
   ]
 }

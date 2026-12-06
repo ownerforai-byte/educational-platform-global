@@ -120,5 +120,23 @@
   ],
   "importantTasks": [
     "Derive the combined gas equation from Boyle's and Charles's laws."
+  ],
+  "keyPoints": [
+    "Boyle's law: V ∝ 1/P at constant T.",
+    "Charles' law: V ∝ T at constant P; −273 °C is the extrapolated zero volume.",
+    "Dalton's law of partial pressures: total pressure = sum of partial pressures.",
+    "Graham's law: rate of diffusion ∝ 1/√M."
+  ],
+  "examShortTricks": [
+    "Trick 1: Boyle: P1V1 = P2V2 (T constant); Charles: V1/T1 = V2/T2 (P constant); combined: P1V1/T1 = P2V2/T2 — write the one matching the 'constant' word in the question.",
+    "Trick 2: Temperatures MUST be in kelvin — convert T °C + 273 before substituting; this is the most common numerical trap.",
+    "Trick 3: Dalton: P_total = p1 + p2 + …; partial pressure = mole fraction × total pressure (p_i = x_i P).",
+    "Trick 4: Aqueous tension: collected-gas problems subtract the water vapour pressure: P_dry = P_total − aq. tension."
+  ],
+  "importantConcepts": [
+    "All four partial laws are special cases of PV = nRT (topic 45); recognising which variables are constant in a problem selects the right law instantly."
+  ],
+  "importantStatements": [
+    "\"The total pressure exerted by a mixture of non-reacting gases is equal to the sum of the partial pressures which each gas would exert if it alone occupied the whole volume.\""
   ]
 }

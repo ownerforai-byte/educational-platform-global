@@ -169,5 +169,19 @@
   "importantNotes": [
     "Unit vector: a/|a|; section formula: (na+mb)/(m+n) internal.",
     "Collinear ⇔ proportional components; coplanar ⇔ zero scalar triple product."
+  ],
+  "importantConcepts": [
+    "Scalar vs vector: scalars carry magnitude only (mass 5 kg, time 3 s); vectors carry magnitude and direction (velocity 5 m/s north). Example: speed is a scalar, velocity a vector — the direction is the whole difference.",
+    "Types by relation: equal vectors (same magnitude AND direction), negative vectors (same magnitude, opposite), collinear (parallel to one line), coplanar (in one plane). Example: i + j and 2i + 2j are collinear but not equal.",
+    "Unit vector: magnitude 1 marking pure direction, written â = a/|a| — every vector is magnitude times direction. Example: (3, 4) → â = (3/5, 4/5), |â| = 1.",
+    "Zero vector: magnitude 0, arbitrary direction — the only vector equal to its negative and the additive identity. Example: displacing 0 m leaves position unchanged regardless of 'direction'."
+  ],
+  "examShortTricks": [
+    "Unit vector = vector over its magnitude: â = a/|a| — compute |a| first (√(sum of squares)), then divide each component; never quote a direction with a nonzero-magnitude vector.",
+    "Position vector ≠ the point: r = OP is the vector FROM the origin — the point (3, −1, 2) has position vector 3i − j + 2k, and |r| = √14 is its distance from the origin."
+  ],
+  "importantStatements": [
+    "A vector quantity possesses both magnitude and direction, while a scalar quantity possesses magnitude only.",
+    "A unit vector has unit magnitude and specifies direction alone; any vector equals the product of its magnitude and its unit vector."
   ]
 }

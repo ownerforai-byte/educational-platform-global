@@ -154,5 +154,15 @@
   "importantNotes": [
     "Tangent: y − y₁ = y′(x − x₁); normal: slope −1/y′ — the pair always comes together.",
     "Angle between curves = angle between their tangents at the common point."
+  ],
+  "importantConcepts": [
+    "Tangent slope: m_t = dy/dx at the point — the derivative IS the tangent's gradient. Example: y = x² at (1,1) has slope 2, tangent y = 2x − 1.",
+    "Normal slope: m_n = −1/m_t (product −1 for perpendicular lines), undefined when the tangent is horizontal. Example: at (1,1) the normal has slope −½, line y = −x/2 + 3/2.",
+    "Tangent line equation: y − y₁ = m(x − x₁) with m from the derivative — one substitution finishes it. Example: the parabola's tangent at (2,4) is y = 4x − 4.",
+    "Angle between curves: tan θ = |(m₁ − m₂)/(1 + m₁m₂)| — curves are orthogonal when m₁m₂ = −1. Example: y = x² and x = y² intersect orthogonally at (1,1): slopes 2 and ½... verify — product 1, so the angle is tan⁻¹(3/4), not 90°; orthogonality needs the product −1."
+  ],
+  "importantStatements": [
+    "The tangent to a curve at a point is the straight line through that point with slope equal to the derivative there.",
+    "The normal at a point is perpendicular to the tangent, so its slope is the negative reciprocal of the tangent's slope."
   ]
 }

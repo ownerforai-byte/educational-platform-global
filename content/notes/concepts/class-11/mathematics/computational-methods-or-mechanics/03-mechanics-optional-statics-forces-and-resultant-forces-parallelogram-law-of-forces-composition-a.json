@@ -173,5 +173,15 @@
   "importantNotes": [
     "R = √(P²+Q²+2PQcosθ); limits |P−Q| ≤ R ≤ P+Q.",
     "Equilibrium of concurrent forces: two perpendicular component sums vanish."
+  ],
+  "importantConcepts": [
+    "Parallelogram law: two forces from a common point have a resultant along the diagonal, magnitude R = √(P² + Q² + 2PQ cos θ). Example: 3 N and 4 N at 90°: R = 5 N; at 60°: R = √(9 + 16 + 12) = √37 ≈ 6.08 N.",
+    "Equilibrium: three concurrent forces in equilibrium satisfy Lami's theorem P/sin α = Q/sin β = R/sin γ — each force over the sine of the angle between the other two. Example: a 100 N lamp on two strings at 120° to each other carries 100 N in each string... verify: symmetric case gives each T = W/(2cos30°) ≈ 57.7 N.",
+    "Resolution: split any force into perpendicular components F cos θ and F sin θ — components add independently. Example: 50 N at 37°: (40, 30) N — the 3-4-5 triangle in force form.",
+    "Moment of a force: M = F × perpendicular distance — the turning tendency; a force through the pivot has zero moment. Example: 20 N at the edge of a 0.5 m door: M = 10 N·m about the hinge."
+  ],
+  "importantStatements": [
+    "If two forces acting at a point are represented in magnitude and direction by the adjacent sides of a parallelogram, their resultant is represented by the diagonal through that point.",
+    "When three concurrent forces keep a particle in equilibrium, each force is proportional to the sine of the angle between the other two."
   ]
 }

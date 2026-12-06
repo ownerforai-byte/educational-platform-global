@@ -148,5 +148,19 @@
   "importantNotes": [
     "LPP = objective (optimise) + linear constraints + x,y ≥ 0.",
     "Variables must be defined in words before any inequality is written."
+  ],
+  "importantConcepts": [
+    "Decision variables: the unknowns the problem controls — x and y for two products, defined with units and meaning. Example: 'x = number of tables, y = number of chairs' — writing the units prevents nonsense constraints later.",
+    "Objective function: the linear quantity to maximise or minimise, Z = ax + by. Example: profit Z = 500x + 300y — each table nets Rs 500, each chair Rs 300.",
+    "Constraints: linear inequalities from resources — labour hours, material, demand caps, and the implicit non-negativity x, y ≥ 0. Example: 5x + 3y ≤ 120 (carpenter-hours), x + 2y ≤ 40 (finisher-hours).",
+    "Formulation checklist: define variables, write Z, write every constraint with consistent units — a mis-stated constraint (hours vs days) invalidates the whole solution. Example: mixing 'per day' with 'per week' rates is the classic formulation error."
+  ],
+  "examShortTricks": [
+    "Always add x ≥ 0, y ≥ 0: examiners deduct for missing non-negativity even when the feasible region is drawn correctly.",
+    "Translate words to inequalities with units in the margin: 'each table takes 5 h, 120 h available' → 5x ≤ 120·(days) — the unit line catches factor-of-7 and factor-of-24 slips."
+  ],
+  "importantStatements": [
+    "A linear programming problem consists of a linear objective function to be optimised subject to linear constraints on non-negative variables.",
+    "The feasible region is the set of all points satisfying every constraint simultaneously, including non-negativity."
   ]
 }

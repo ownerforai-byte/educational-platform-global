@@ -202,5 +202,9 @@
     "∫eˣ dx = eˣ + C; ∫aˣ dx = aˣ/ln a + C; ∫sin x dx = −cos x + C; ∫sec²x dx = tan x + C",
     "∫f′(x)/f(x) dx = ln|f(x)| + C; ∫f′(x)·f(x)ⁿ dx = f(x)ⁿ⁺¹/(n+1) + C",
     "Definite integral: ∫ₐᵇ f dx = F(b) − F(a) where F′ = f"
+  ],
+  "keyPoints": [
+    "Every integral rule is a derivative rule reversed — verify any answer by differentiating it back to the integrand.",
+    "The n = −1 exception: ∫x⁻¹dx = ln|x| — the power rule's blind spot and the most-tested special case."
   ]
 }

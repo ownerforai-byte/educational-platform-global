@@ -19,7 +19,10 @@
     "**NEB 2024 (verified PYQ): Find the angle between a = î + ĵ and b = ĵ + k̂. (2m)** — a·b = (1)(0) + (1)(1) + (0)(1) = 1; |a| = √2, |b| = √2. cos θ = 1/(√2·√2) = 1/2 ⟹ **θ = 60° (π/3)**.",
     "```svg Dot product = projection of one vector on the other\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M140 160 L 420 160\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M140 160 L 300 60\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M300 60 L 300 160\" stroke=\"#a16207\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"430\" y=\"165\" fill=\"#1d4ed8\">b</text><text x=\"290\" y=\"50\" fill=\"#166534\">a</text><text x=\"360\" y=\"120\" fill=\"#a16207\">a&#183;b = |a||b|cos&#952;</text></g></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ The dot product of two vectors is a vector. ✅ It is a scalar — magnitude only, no direction.",
+    "❌ a·b = 0 means one vector is zero. ✅ Non-zero vectors with a·b = 0 are perpendicular — cos 90° = 0."
+  ],
   "practice": [
     "Compute a·b for a = 2î + 3ĵ − k̂, b = î − ĵ + 2k̂ and interpret the sign.",
     "Find the scalar projection of a = (2, −1, 4) on b = (1, 2, −2).",
@@ -47,7 +50,10 @@
     "Dot product: a.b = |a||b| cos th = a1b1 + a2b2 + a3b3. a.a = |a|^2. Laws: commutative, distributive, scalar associative; NO cancellation. Perpendicularity theorem: a perp b (non-zero) iff a.b = 0. Angle theorem: cos th = a.b/(|a||b|). Scalar projection of a on b: a.b/|b| (signed); vector projection: (a.b/|b|^2) b. i, j, k orthonormal: self products 1, cross products 0. Sign atlas: acute positive, right zero, obtuse negative."
   ],
   "summary": "The **dot product** a·b = |a||b|cos θ = a₁b₁ + a₂b₂ + a₃b₃ turns two vectors into one number — an **agreement meter**: +|a||b| when aligned, 0 when perpendicular, negative when opposed. Its algebra is commutative and distributive but has **no cancellation**; its geometry gives the theorems: **a ⊥ b ⟺ a·b = 0**, **cos θ = a·b/(|a||b|)**, and the **projection** family — scalar projection a·b/|b| (signed shadow) and vector projection (a·b/|b|²)b. Verified PYQs: a·b = **−3** for (2î+3ĵ−k̂)·(î−ĵ+2k̂) (NEB 2024, obtuse angle signalled); scalar projection **4/√5** of 2î+ĵ on î+2ĵ (NEB 2024) and **−8/3** of (2,−1,4) on (1,2,−2) (NEB 2023); angle **60°** between î+ĵ and ĵ+k̂ (NEB 2024). One formula, three jobs: perpendicularity, angles, projections.",
-  "specialNotes": [],
+  "specialNotes": [
+    "Dot product tests perpendicularity instantly — the go-to tool for right angles in 3D.",
+    "cosθ = a·b/(|a||b|) gives the angle between vectors AND between lines (via direction vectors)."
+  ],
   "importantStatements": [
     "\"a perp b iff a.b = 0 (non-zero vectors); cos th = a.b/(|a||b|); scalar projection of a on b = a.b/|b|.\""
   ],
@@ -60,11 +66,48 @@
   "examNotes": [
     "For angle questions, finish with the degree/radian value — cos th = 1/2 alone is half the answer."
   ],
-  "mcs": [],
+  "mcs": [
+    {
+      "question": "a·b = 0 with both non-zero means:",
+      "options": [
+        "Parallel",
+        "Perpendicular",
+        "Equal",
+        "Opposite"
+      ],
+      "answer": "B",
+      "explanation": "cos 90° = 0."
+    },
+    {
+      "question": "a·a equals:",
+      "options": [
+        "0",
+        "|a|",
+        "|a|²",
+        "1"
+      ],
+      "answer": "C",
+      "explanation": "cos 0 = 1 → a·a = |a|²."
+    },
+    {
+      "question": "The dot product is:",
+      "options": [
+        "A vector",
+        "A scalar",
+        "Always positive",
+        "Anti-commutative"
+      ],
+      "answer": "B",
+      "explanation": "Scalar output; a·b = b·a."
+    }
+  ],
   "importantConcepts": [
     "The dot product is an agreement meter: cos th rewards alignment, punishes opposition, and stays silent at right angles."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Compute five dot products and the corresponding angles.",
+    "Prove the Cauchy–Schwarz inequality |a·b| ≤ |a||b| from cos²θ ≤ 1."
+  ],
   "duplicateType": 1,
   "visualType": "dot-product-vectors",
   "enrichedContent": {
@@ -120,5 +163,75 @@
       "**NEB 2023 (verified PYQ): The scalar projection of the vector a = (2, −1, 4) on the vector b = (1, 2, −2) is: (1m)** — **Dot product:** a·b = (2)(1) + (−1)(2) + (4)(−2) = 2 − 2 − 8 = −8. **Magnitude of b:** |b| = √(1² + 2² + (−2)²) = √9 = 3. **Scalar projection:** a·b/|b| = **−8/3 — option (a)**. The negative sign is meaningful: the angle between a and b is obtuse, so a's component along b points against b.",
       "**NEB 2024 (verified PYQ): Find the angle between a = î + ĵ and b = ĵ + k̂. (2m)** — **Dot product:** a·b = (1)(0) + (1)(1) + (0)(1) = 1. **Magnitudes:** |a| = √(1 + 1) = √2; |b| = √(1 + 1) = √2. **Angle theorem:** cos θ = a·b/(|a||b|) = 1/(√2·√2) = 1/2. Hence **θ = 60° (π/3)** — a standard cosine match, no calculator needed."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the scalar (dot) product and its geometric meaning.",
+      "steps": [
+        "a·b = |a||b|cosθ",
+        "Projection of a on b times |b|",
+        "Scalar result — commutative"
+      ],
+      "answer": "a·b = |a||b|cosθ (θ = angle between them)."
+    },
+    {
+      "id": "2",
+      "question": "If a = 2i + 3j − k and b = i − 2j + 2k, find a·b and the angle between them.",
+      "steps": [
+        "a·b = 2 − 6 − 2 = −6",
+        "|a| = √14, |b| = 3",
+        "cosθ = −6/(3√14)"
+      ],
+      "answer": "a·b = −6; cosθ = −2/√14 → θ ≈ 122°."
+    },
+    {
+      "id": "3",
+      "question": "State the perpendicularity condition and find λ if (i + λj − k) ⊥ (2i − j + 2k).",
+      "steps": [
+        "a ⊥ b ⇔ a·b = 0",
+        "2 − λ − 2 = 0 → −λ = 0"
+      ],
+      "answer": "λ = 0."
+    }
+  ],
+  "numericals": [
+    "Work done: W = F·d = |F||d|cosθ — 10 N force, 5 m displacement at 60° → 25 J.",
+    "Projection of a on b = (a·b)/|b| — compute for a = (1,2,2), b = (2,0,1): (2+0+2)/√5 = 4/√5."
+  ],
+  "mcqs": [
+    {
+      "question": "a·b = 0 with both non-zero means:",
+      "options": [
+        "Parallel",
+        "Perpendicular",
+        "Equal",
+        "Opposite"
+      ],
+      "answer": "B",
+      "explanation": "cos 90° = 0."
+    },
+    {
+      "question": "a·a equals:",
+      "options": [
+        "0",
+        "|a|",
+        "|a|²",
+        "1"
+      ],
+      "answer": "C",
+      "explanation": "cos 0 = 1 → a·a = |a|²."
+    },
+    {
+      "question": "The dot product is:",
+      "options": [
+        "A vector",
+        "A scalar",
+        "Always positive",
+        "Anti-commutative"
+      ],
+      "answer": "B",
+      "explanation": "Scalar output; a·b = b·a."
+    }
+  ]
 }

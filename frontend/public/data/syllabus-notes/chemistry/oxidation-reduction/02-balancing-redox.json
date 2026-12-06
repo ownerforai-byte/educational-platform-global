@@ -53,9 +53,6 @@
     "Zn+Cu²⁺→Zn²⁺+Cu (electrochemical cell)"
   ],
   "formulas": [],
-  "importantConcepts": [
-    "Key concept 1 for 02 balancing redox."
-  ],
   "importantNotes": [
     "Important note regarding 02 balancing redox."
   ],
@@ -63,27 +60,38 @@
   "importantTasks": [
     "Task for studying 02 balancing redox."
   ],
-  "keyPoints": [],
+  "keyPoints": [
+    "Balancing by ion-electron method: split into half-reactions, balance O with H₂O and H with H⁺, balance charge with electrons, then add so electrons cancel — in MnO₄⁻ + Fe²⁺, one MnO₄⁻ consumes exactly 5 Fe²⁺ (Mn +7 → +2 takes 5 electrons)."
+  ],
   "mcs": [
     {
-      "question": "Question about 02 balancing redox?",
+      "question": "In MnO₄⁻ + Fe²⁺ reaction, the change in oxidation number of Mn is:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "+7 to +2",
+        "+7 to +4",
+        "+4 to +2",
+        "+2 to +7"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "5-electron reduction."
+    },
+    {
+      "question": "Balancing redox in basic medium uses ___ to balance H.",
+      "options": [
+        "H⁺",
+        "OH⁻",
+        "H₂ only",
+        "Na⁺"
+      ],
+      "answer": "B",
+      "explanation": "Then neutralise H⁺."
     }
   ],
   "practice": [
     "Practice drawing Lewis structures for ionic and covalent compounds.",
     "Practice using the mole concept to convert between mass, moles, and particles.",
-    "Practice identifying limiting reagents in stoichiometric calculations.",
     "Practice calculating percent yield from experimental data.",
     "Practice converting between molarity and molality.",
-    "Practice writing equilibrium expressions (Kc and Kp) from balanced equations.",
-    "Practice applying Le Chatelier's principle to predict equilibrium shifts.",
     "Practice calculating pH of strong acid and strong base solutions.",
     "Practice using pH, pOH, Ka, and Kb relationships.",
     "Practice calculating ΔH using Hess's law and standard enthalpies of formation.",
@@ -92,36 +100,28 @@
     "Practice balancing redox reactions by ion-electron method.",
     "Practice calculating cell potential using standard electrode potentials.",
     "Practice using Faraday's laws to calculate mass deposited during electrolysis.",
-    "Practice applying ideal gas law to find P, V, T, or n.",
     "Practice calculating rms speed and average kinetic energy of gases.",
     "Practice distinguishing ideal from real gas behavior using compressibility factor.",
     "Practice calculating molarity and molality from given data.",
-    "Practice applying Raoult's law to ideal solutions.",
     "Practice calculating colligative properties (ΔTb, ΔTf, π).",
     "Practice predicting molecular geometry using VSEPR theory.",
-    "Practice identifying hybridization from molecular geometry.",
     "Practice drawing resonance structures for common molecules.",
     "Practice naming alkanes, alkenes, and alkynes using IUPAC rules.",
-    "Practice identifying functional groups in organic molecules.",
-    "Practice writing mechanisms for free radical substitution of alkanes.",
-    "Practice writing mechanisms for electrophilic addition to alkenes.",
     "Practice predicting products of electrophilic substitution on benzene.",
     "Practice calculating empirical and molecular formulas from composition data.",
-    "Practice solving gas law problems combining multiple variables.",
     "Practice calculating bond energy from reaction enthalpies.",
     "Practice using Born-Haber cycles to calculate lattice energy.",
-    "Practice identifying types of solid-state structures (ionic, molecular, covalent, metallic).",
     "Practice balancing redox equations in acidic and basic media.",
     "Practice calculating standard cell potential and ΔG°."
   ],
   "practiceQuestions": [
     "Practice drawing Lewis structures for ionic and covalent compounds.",
     "Practice using the mole concept to convert between mass, moles, and particles.",
-    "Practice identifying limiting reagents in stoichiometric calculations.",
+    "Balance Cu + HNO₃ (dilute) by the oxidation-number method.",
     "Practice calculating percent yield from experimental data.",
     "Practice converting between molarity and molality.",
-    "Practice writing equilibrium expressions (Kc and Kp) from balanced equations.",
-    "Practice applying Le Chatelier's principle to predict equilibrium shifts.",
+    "Why must electron gain equal electron loss?",
+    "Balance Cu + HNO₃ (dilute) by the oxidation-number method.",
     "Practice calculating pH of strong acid and strong base solutions.",
     "Practice using pH, pOH, Ka, and Kb relationships.",
     "Practice calculating ΔH using Hess's law and standard enthalpies of formation.",
@@ -130,57 +130,111 @@
     "Practice balancing redox reactions by ion-electron method.",
     "Practice calculating cell potential using standard electrode potentials.",
     "Practice using Faraday's laws to calculate mass deposited during electrolysis.",
-    "Practice applying ideal gas law to find P, V, T, or n.",
+    "Why must electron gain equal electron loss?",
     "Practice calculating rms speed and average kinetic energy of gases.",
     "Practice distinguishing ideal from real gas behavior using compressibility factor.",
     "Practice calculating molarity and molality from given data.",
-    "Practice applying Raoult's law to ideal solutions.",
+    "Balance Cu + HNO₃ (dilute) by the oxidation-number method.",
     "Practice calculating colligative properties (ΔTb, ΔTf, π).",
     "Practice predicting molecular geometry using VSEPR theory.",
-    "Practice identifying hybridization from molecular geometry.",
+    "Why must electron gain equal electron loss?",
     "Practice drawing resonance structures for common molecules.",
     "Practice naming alkanes, alkenes, and alkynes using IUPAC rules.",
-    "Practice identifying functional groups in organic molecules.",
-    "Practice writing mechanisms for free radical substitution of alkanes.",
-    "Practice writing mechanisms for electrophilic addition to alkenes.",
+    "Balance Cu + HNO₃ (dilute) by the oxidation-number method.",
+    "Why must electron gain equal electron loss?",
+    "Balance Cu + HNO₃ (dilute) by the oxidation-number method.",
     "Practice predicting products of electrophilic substitution on benzene.",
     "Practice calculating empirical and molecular formulas from composition data.",
-    "Practice solving gas law problems combining multiple variables.",
+    "Why must electron gain equal electron loss?",
     "Practice calculating bond energy from reaction enthalpies.",
     "Practice using Born-Haber cycles to calculate lattice energy.",
-    "Practice identifying types of solid-state structures (ionic, molecular, covalent, metallic).",
+    "Balance Cu + HNO₃ (dilute) by the oxidation-number method.",
     "Practice balancing redox equations in acidic and basic media."
   ],
-  "specialNotes": [],
+  "specialNotes": [
+    "Split into half-reactions, balance O with H₂O and H with H⁺ (acidic) or OH⁻ (basic), then electrons."
+  ],
   "summary": "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.\n\nOIL RIG mnemonic: Oxidation Is Loss, Reduction Is Gain.\n\nStandard hydrogen electrode is reference (E° = 0.00 V).",
   "universalFacts": [],
   "animation3D": "chemistry",
   "motionGraphics": "chemistry",
   "duplicateType": 2,
   "tabGroup": "balancing-redox",
-  "examShortTricks": [
-    "Trick 1"
-  ],
   "examNotes": [
-    "Exam note 1."
+    "The ion-electron (half-reaction) method is expected — show electron exchange clearly."
   ],
   "mcqs": [
     {
-      "question": "Question about 02 balancing redox?",
+      "question": "In MnO₄⁻ + Fe²⁺ reaction, the change in oxidation number of Mn is:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "+7 to +2",
+        "+7 to +4",
+        "+4 to +2",
+        "+2 to +7"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "5-electron reduction."
+    },
+    {
+      "question": "Balancing redox in basic medium uses ___ to balance H.",
+      "options": [
+        "H⁺",
+        "OH⁻",
+        "H₂ only",
+        "Na⁺"
+      ],
+      "answer": "B",
+      "explanation": "Then neutralise H⁺."
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Balance by the ion-electron method (acidic): MnO₄⁻ + C₂O₄²⁻ → Mn²⁺ + CO₂.",
+      "steps": [
+        "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O",
+        "C₂O₄²⁻ → 2CO₂ + 2e⁻ (×5)",
+        "Add and cancel electrons"
+      ],
+      "answer": "2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂ + 8H₂O."
+    },
+    {
+      "id": "2",
+      "question": "Balance by oxidation number: Fe₂O₃ + CO → Fe + CO₂.",
+      "steps": [
+        "Fe +3 → 0: gain 3 per Fe, 6 per Fe₂O₃",
+        "C +2 → +4: lose 2 per CO → ×3",
+        "Fe₂O₃ + 3CO → 2Fe + 3CO₂"
+      ],
+      "answer": "Fe₂O₃ + 3CO → 2Fe + 3CO₂."
+    },
+    {
+      "id": "3",
+      "question": "Balance in basic medium: MnO₄⁻ + I⁻ → MnO₂ + I₂.",
+      "steps": [
+        "MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂ + 4OH⁻",
+        "2I⁻ → I₂ + 2e⁻ (×3)",
+        "Electrons cancel: 6e⁻ each side"
+      ],
+      "answer": "2MnO₄⁻ + 6I⁻ + 4H₂O → 2MnO₂ + 3I₂ + 8OH⁻."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "ElectrochemistrySim",
     "desc": "Electrochemical cell simulation"
   },
-  "visualType": "balancing-equations"
+  "visualType": "balancing-equations",
+  "numericals": [
+    "Problem: Balance MnO₄⁻ + Fe²⁺ → Mn²⁺ + Fe³⁺ in acidic medium.",
+    "Problem: Balance Cr₂O₇²⁻ + SO₃²⁻ → Cr³⁺ + SO₄²⁻ by the ion-electron method."
+  ],
+  "importantConcepts": [
+    "Ion-electron method recipe: split into half-reactions → balance atoms (O with H₂O, H with H⁺) → balance charge with electrons → equalise electrons and add → convert to basic medium by adding OH⁻ to both sides if needed.",
+    "Worked example: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O and Fe²⁺ → Fe³⁺ + e⁻ combine to MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O."
+  ],
+  "examShortTricks": [
+    "Check balance by BOTH atoms and charge — a balanced-atom equation with unbalanced charge is the most common redox error.",
+    "In basic medium, add one OH⁻ per H⁺ to both sides, then merge H⁺ + OH⁻ → H₂O — mechanical, error-free."
+  ]
 }

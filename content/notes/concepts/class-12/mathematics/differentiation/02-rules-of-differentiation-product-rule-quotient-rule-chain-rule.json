@@ -165,5 +165,19 @@
   "importantNotes": [
     "Product: (uv)′ = u′v + uv′; Quotient: (u′v − uv′)/v²; Chain: outside′ × inside′.",
     "Simplify first, differentiate second — the cheapest marks in the paper."
+  ],
+  "importantConcepts": [
+    "Product rule: (uv)′ = u′v + uv′ — both factors contribute. Example: d/dx (x² sin x) = 2x sin x + x² cos x.",
+    "Quotient rule: (u/v)′ = (u′v − uv′)/v² — numerator's derivative first, minus numerator times denominator's derivative. Example: d/dx (sin x/x) = (x cos x − sin x)/x².",
+    "Chain rule: dy/dx = dy/du · du/dx — differentiate the outer function at the inner, then multiply by the inner's derivative. Example: d/dx sin(x²) = cos(x²) · 2x.",
+    "Combination order: peel the structure from the outside in — quotient of a product of composites uses all three rules in one expression. Example: d/dx [sin(x²)/(x+1)] = [(2x cos(x²))(x+1) − sin(x²)]/(x+1)²."
+  ],
+  "examShortTricks": [
+    "Chain-rule shortcut for powers: d/dx [u(x)]ⁿ = n[u(x)]ⁿ⁻¹ · u′(x) — 'pull the power down, reduce it, multiply by the inner derivative'.",
+    "For products of THREE factors, apply the product rule twice or use the logarithmic pattern: (uvw)′ = u′vw + uv′w + uvw′ — each factor differentiates in turn."
+  ],
+  "importantStatements": [
+    "The derivative of a product is not the product of the derivatives; each factor must be differentiated in turn while the other is held.",
+    "The chain rule states that the derivative of a composite function is the product of the outer derivative evaluated at the inner function and the inner derivative."
   ]
 }

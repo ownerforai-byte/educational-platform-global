@@ -147,5 +147,19 @@
   "importantNotes": [
     "Point-plane: |ax₁+by₁+cz₁+d|/|n|; parallel planes: Δd/|n|.",
     "Point-line (3D): |(P−A)×d̂| — cross product does the geometry."
+  ],
+  "importantConcepts": [
+    "Point-to-plane: d = |ax₁ + by₁ + cz₁ + d|/√(a² + b² + c²) — substitute the point, divide by the normal's length. Example: distance from (1, 2, 3) to 2x + 3y − z + 4 = 0: |2 + 6 − 3 + 4|/√14 = 9/√14 ≈ 2.4.",
+    "Point-to-line (vector): d = |(r₀ − a) × b|/|b| — the cross product's magnitude IS the perpendicular offset. Example: point (1,0,0), line through origin along (1,1,1): d = |i × (i+j+k)|/√3 = |j − k|/√3 = √2/√3 ≈ 0.82.",
+    "Signed distance: without the absolute value, the expression's sign tells which side of the plane the point lies — useful for half-plane tests. Example: 2(1) + 3(2) − (3) + 4 = 9 > 0 puts the point on the positive side.",
+    "Origin distance shortcut: |d|/√(a² + b² + c²) for the plane ax + by + cz + d = 0 with the point being the origin. Example: x + 2y + 2z − 9 = 0 sits 9/3 = 3 units from the origin."
+  ],
+  "examShortTricks": [
+    "Point-to-plane is ONE substitution divided by one square root — write |ax₁+by₁+cz₁+d|/√(a²+b²+c²) before computing anything; the formula does the work.",
+    "Point-to-line needs the cross product, never the dot product: |(r₀ − a) × b|/|b| — a dot product would measure the ALONG-line component instead."
+  ],
+  "importantStatements": [
+    "The distance from a point to a plane is the length of the perpendicular from the point to the plane, obtained by substituting the point into the normalised plane equation.",
+    "The distance from a point to a line in space equals the magnitude of the cross product of the line's direction with the vector from a line point to the given point, divided by the magnitude of the direction vector."
   ]
 }

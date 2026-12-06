@@ -69,10 +69,13 @@
   ],
   "visualType": "liquid-crystals",
   "keyPoints": [
-    "• Liquid crystals",
-    "• Their applications"
+    "Liquid crystals flow like liquids but order like crystals between a melting point T₁ and a clearing point T₂; the ordered phase responds to electric fields and temperature — nematic (rods aligned), smectic (layered), cholesteric (twisted planes).",
+    "Applications ride on the optical switch: LCDs twist polarised light ON/OFF under voltage (watches, screens), and cholesteric colour change makes thermometers and fever strips that read skin temperature."
   ],
-  "practiceQuestions": [],
+  "practiceQuestions": [
+    "Why do liquid crystals flow like liquids yet scatter light like crystals?",
+    "State two applications: LCD displays and thermographic (cholesteric) temperature sensing."
+  ],
   "mcqs": [
     {
       "question": "A common examiner point on \"Liquid crystals and their applications\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
@@ -87,5 +90,63 @@
   "source": "generated",
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "bounds": [],
-  "summary": "Liquid crystals and their applications (States of Matter, Chemistry, class-11-notes) covers Liquid crystals, their applications. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  "summary": "Liquid crystals and their applications (States of Matter, Chemistry, class-11-notes) covers Liquid crystals, their applications. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain liquid crystals and their applications.",
+      "steps": [
+        "Mesomorphic state between solid and liquid",
+        "Nematic and smectic types",
+        "Responsive to temperature and electric fields",
+        "Uses: LCD displays, thermometers, medical imaging"
+      ],
+      "answer": "Liquid crystals flow like liquids yet keep orientational order, enabling display technology."
+    }
+  ],
+  "examNotes": [
+    "Definition + two types + two applications is the complete answer frame."
+  ],
+  "specialNotes": [
+    "Nematic = parallel alignment only; smectic = layered — the two named types."
+  ],
+  "numericals": [
+    "Problem: Explain how an LCD pixel switches with applied voltage."
+  ],
+  "mcs": [
+    {
+      "question": "Liquid crystals are used in:",
+      "options": [
+        "Cement",
+        "LCD displays",
+        "Fertilisers",
+        "Batteries"
+      ],
+      "answer": "B",
+      "explanation": "Field-responsive order."
+    },
+    {
+      "question": "The nematic phase has:",
+      "options": [
+        "Layered order",
+        "Parallel orientational order only",
+        "No order",
+        "Ionic order"
+      ],
+      "answer": "B",
+      "explanation": "Alignment without layers."
+    }
+  ],
+  "importantTasks": [
+    "List four applications of liquid crystals with the property each exploits."
+  ],
+  "importantConcepts": [
+    "The order ladder — crystal → smectic → nematic → liquid — is entropy's staircase: each step trades a little order for a little mobility, and applications pick the step they need."
+  ],
+  "examShortTricks": [
+    "Order ladder: \"smectic layers, nematic lines, cholesteric spiral\". Thermotropic = temperature; lyotropic = soap. LCD = nematic + voltage; thermometry = cholesteric."
+  ],
+  "importantStatements": [
+    "\"Liquid crystals possess some of the order of a crystal and some of the mobility of a liquid — a state intermediate between the two.\""
+  ]
 }

@@ -85,14 +85,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 01 introduction and characteristics of aromatic compounds?",
+      "question": "Aromatic compounds contain:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Open chains",
+        "Benzene-like rings",
+        "Only aliphatic groups",
+        "Ionic bonds"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Benzene ring core."
+    },
+    {
+      "question": "Aromatic character is confirmed by:",
+      "options": [
+        "Addition reactions",
+        "Substitution reactions with stability",
+        "Decolourising Br₂",
+        "Low b.p."
+      ],
+      "answer": "B",
+      "explanation": "Preference for substitution."
     }
   ],
   "practiceQuestions": [
@@ -101,7 +113,9 @@
     "**NEB-style (5m): Explain why benzene burns with a smoky flame while cyclohexane burns with a cleaner flame.** — **Carbon fraction:** benzene C₆H₆ is 92.3% carbon (72/78); cyclohexane C₆H₁₂ is 85.7% (72/84). **Mechanism:** the higher the C : H ratio, the more incomplete the combustion in the flame's interior — unburnt carbon particles glow luminous yellow and escape as soot. **Reaction:** 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O. **Deep point:** the same argument ranks the whole family — benzene smokier than cyclohexene, smokier than cyclohexane; the flame is a rough C% meter, and examiners award the reasoning chain (composition ⟹ incomplete combustion ⟹ soot), not the observation alone.",
     "**NEB-style (6m): Classify cyclobutadiene, benzene and cyclooctatetraene as aromatic, antiaromatic or non-aromatic, with reasons.** — **Cyclobutadiene (C₄H₄):** cyclic, planar, fully conjugated, 4 π electrons = 4n (n = 1) ⟹ fails 4n + 2 ⟹ **antiaromatic** — it cannot escape planarity (four-membered ring is rigidly flat) and pays the antiaromatic destabilisation; it exists only transiently at very low temperature. **Benzene:** 6 π = 4(1) + 2, planar, conjugated ⟹ **aromatic**. **Cyclooctatetraene (C₈H₈):** 8 π = 4n — the count fails, *but* the eight-membered ring is flexible: it puckers into a tub shape, breaking p-orbital overlap, becoming a normal conjugated-free polyene ⟹ **non-aromatic** (not antiaromatic — it escaped). **Deep point:** the classification has three outcomes, not two — \"antiaromatic\" is reserved for molecules forced to stay planar with a 4n count; a 4n molecule that puckers is simply non-aromatic, and the geometry check is what separates the two verdicts."
   ],
-  "specialNotes": [],
+  "specialNotes": [
+    "Benzene's extra stability shows in its heat of hydrogenation — lower than the cyclohexatriene prediction."
+  ],
   "duplicateType": 2,
   "tabGroup": "01-introduction-and-characteristics-of-aromatic-compounds",
   "examShortTricks": [
@@ -112,17 +126,60 @@
   ],
   "mcqs": [
     {
-      "question": "Question about 01 introduction and characteristics of aromatic compounds?",
+      "question": "Aromatic compounds contain:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Open chains",
+        "Benzene-like rings",
+        "Only aliphatic groups",
+        "Ionic bonds"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Benzene ring core."
+    },
+    {
+      "question": "Aromatic character is confirmed by:",
+      "options": [
+        "Addition reactions",
+        "Substitution reactions with stability",
+        "Decolourising Br₂",
+        "Low b.p."
+      ],
+      "answer": "B",
+      "explanation": "Preference for substitution."
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the characteristics of aromatic compounds.",
+      "steps": [
+        "Cyclic, planar, conjugated π system",
+        "(4n + 2) π electrons (Hückel)",
+        "Substitute rather than add; high resonance stability"
+      ],
+      "answer": "Planar cyclic conjugated systems with (4n+2) π electrons that substitute preferentially."
+    },
+    {
+      "id": "2",
+      "question": "Apply Hückel's rule to benzene and cyclooctatetraene.",
+      "steps": [
+        "Benzene — 6 π e⁻ = 4(1)+2 → aromatic",
+        "COT — 8 π e⁻ = 4n → antiaromatic if planar; it puckers to avoid it",
+        "Non-planar COT is simply non-aromatic"
+      ],
+      "answer": "Benzene aromatic (n = 1); cyclooctatetraene non-aromatic (buckles)."
+    },
+    {
+      "id": "3",
+      "question": "Why does benzene give one o-disubstituted product, not two?",
+      "steps": [
+        "Kekulé's alternating bonds predict two isomers",
+        "All C–C bonds are equal (139 pm) in the hybrid",
+        "Positions 1-2 and 2-3 are equivalent"
+      ],
+      "answer": "The symmetrical resonance hybrid makes all adjacent positions equivalent."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "AromaticReactSim",
@@ -185,5 +242,8 @@
   },
   "universalFacts": [
     "Benzene is 92.3% carbon by mass - hence the luminous sooty flame that identifies aromatic burning."
+  ],
+  "numericals": [
+    "Problem: Count the π electrons in naphthalene and verify Huckel's rule."
   ]
 }

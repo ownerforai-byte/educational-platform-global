@@ -201,5 +201,9 @@
     "Continuity at a: lim(x→a⁻) f = f(a) = lim(x→a⁺) f — three values must exist and agree",
     "Polynomials, sin x, cos x, eˣ continuous everywhere; rational functions continuous except where the denominator is 0",
     "f·g and f+g continuous where both are; f/g continuous where g ≠ 0"
+  ],
+  "keyPoints": [
+    "Three-part test at a: f(a) exists, the limit exists, they are equal — check suspect points (denominator zeros, joins, domain edges).",
+    "Defaults: polynomials everywhere; rationals off denominator zeros; sin/cos everywhere; tan off odd π/2; ln on (0, ∞)."
   ]
 }

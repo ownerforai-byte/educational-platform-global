@@ -38,18 +38,16 @@
     "**Short answer (2m):** What is a climax community?\n\n**Answer.** The **stable, self-perpetuating final community** of ecological succession, in equilibrium with the regional climate. It has maximum biomass and biodiversity and changes little unless the climate or substrate itself changes (e.g. the mixed forest that ends a xerosere)."
   ],
   "formulas": [
-    "F = qvB sinθ",
-    "ε = −N dΦ/dt",
-    "F = BIL",
-    "L = NΦ/I",
+    "Energy transfer (10% law, Lindeman): E(n+1) ≈ 0.1 × E(n) — 10,000 kJ of grass supports ~1,000 kJ of herbivores and ~100 kJ of carnivores.",
+    "Decomposition kinetics: litter mass decays exponentially, M(t) = M₀e^(−kt); warm, moist, oxygenated conditions raise k, waterlogged or cold ones lower it.",
+    "Population growth: exponential dN/dt = rN (J-curve) versus logistic dN/dt = rN(K − N)/K (S-curve) — the two models every ecology answer must contrast.",
+    "Succession: community change runs in predictable stages — pioneer → seral → climax — toward maximum biomass and nutrient cycling; the direction, not just the species list, is the answer.",
     "Carbon cycle: CO2 ↔ organic C (photosynthesis/respiration/decomposition); fossil fuel combustion → CO2",
     "Nitrogen cycle: N2 → (fixation) NH3 → (nitrification) NO2- → NO3- → (assimilation) plants → (ammonification) NH3 → (denitrification) N2",
     "Succession: primary (bare rock) / secondary (existing soil) → climax community"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Cycle-diagram drill: draw both cycles with five labelled arrows each."
   ],
   "keyPoints": [
     "Carbon cycle: photosynthesis ↔ respiration; fossil-fuel combustion and deforestation raise CO₂ → greenhouse effect; ocean and limestone are sinks.",
@@ -157,7 +155,7 @@
     "Connect this topic to other biological concepts."
   ],
   "importantStatements": [
-    "\"Matter circles; energy marches.\""
+    "Matter circles while energy marches: nutrients recycle within the ecosystem, but energy enters once as sunlight and leaves as heat — one-way flow through a cycling system."
   ],
   "importantNotes": [
     "The succession+xerosere question repeated in 2022 and 2024 — memorise the five xerosere stages in order."
@@ -172,25 +170,21 @@
     "**Facilitation:** each seral stage modifies the environment so the next stage can establish — succession is ecosystem engineering by life itself."
   ],
   "importantTasks": [
-    "Task for studying 03 biogeochemical cycles carbon and nitrogen cycles concept of succession.",
-    "Draw carbon cycle",
-    "Draw nitrogen cycle",
-    "Explain bacteria roles",
-    "Differentiate primary vs secondary succession",
-    "Study the definitions and key terms.",
-    "Create a summary of Biogeochemical Cycles.",
-    "Practice with previous exam questions."
+    "Draw the carbon cycle — include photosynthesis, respiration, decomposition, combustion and the ocean sink, and mark with arrows which fluxes humans have doubled (fossil combustion, land-use change).",
+    "Draw the nitrogen cycle — include fixation (Rhizobium), ammonification, the two nitrification steps with named bacteria, assimilation and denitrification; every arrow needs its organism.",
+    "Explain the bacteria roles — state which genus does what (Rhizobium fixes in nodules, Nitrosomonas oxidises ammonia, Nitrobacter oxidises nitrite, Pseudomonas denitrifies) and why losing any one step stalls the cycle."
   ],
   "mcs": [
     {
-      "question": "Question about 03 biogeochemical cycles carbon and nitrogen cycles concept of succession?",
+      "question": "Nitrogen fixation converts N2 to:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Nitrates directly",
+        "Ammonia",
+        "Protein",
+        "N2O"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "NH3 first step."
     },
     {
       "question": "The bacteria that fix atmospheric nitrogen in legume root nodules are:",

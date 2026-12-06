@@ -65,5 +65,74 @@
   "tabGroup": "Stoichiometry-Learner-Notes",
   "source": "ravikishan",
   "duplicateType": 2,
-  "filename": "05-verifying-whole-number-ratios.json"
+  "filename": "05-verifying-whole-number-ratios.json",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the laws of stoichiometry (conservation, definite, multiple, reciprocal proportions).",
+      "steps": [
+        "Conservation of mass — total mass unchanged in reactions (Lavoisier)",
+        "Definite proportions — a compound has fixed mass ratios (Proust)",
+        "Multiple proportions — two elements form several compounds with simple whole-number ratios (Dalton)",
+        "Reciprocal proportions — combining ratios are related simply"
+      ],
+      "answer": "Four mass-relationship laws underpin all stoichiometric calculation."
+    }
+  ],
+  "examNotes": [
+    "Each law needs a statement + a named example — the pair is the answer."
+  ],
+  "mcs": [
+    {
+      "question": "CO and CO₂ demonstrate:",
+      "options": [
+        "Definite proportions",
+        "Multiple proportions",
+        "Reciprocal",
+        "Conservation"
+      ],
+      "answer": "B",
+      "explanation": "Fixed oxygen ratio 1:2."
+    },
+    {
+      "question": "The law of definite proportions was given by:",
+      "options": [
+        "Dalton",
+        "Proust",
+        "Lavoisier",
+        "Avogadro"
+      ],
+      "answer": "B",
+      "explanation": "Constant composition."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: four laws + examples."
+  ],
+  "specialNotes": [
+    "Cite water's H:O = 1:8 everywhere for definite proportions — the standard example."
+  ],
+  "numericals": [
+    "Problem: CO and CO₂ illustrate which law? Show the ratio.",
+    "Problem: 10 g of CaCO₃ gives 5.6 g CaO — verify the law of conservation of mass with CO₂ mass."
+  ],
+  "importantTasks": [
+    "Match the four laws of stoichiometry to named examples."
+  ],
+  "keyPoints": [
+    "Empirical formula from percentages: assume 100 g → masses = percentages → divide by atomic masses → divide by the smallest → whole numbers. Example: 40 % Ca, 12 % C, 48 % O → 1 : 1 : 3 → CaCO₃.",
+    "Whole-number forcing: ratios like 1 : 1.33 multiply by 3 (1 : 4); 1 : 1.5 by 2 (2 : 3) — the multiplier is the smallest number that clears the fractions."
+  ],
+  "importantConcepts": [
+    "Empirical vs molecular: the empirical formula is the simplest ratio; the molecular formula is a whole-number multiple (n = M/empirical mass). Example: CH₂O (empirical, mass 30) × 2 = C₂H₄O₂ (molecular, M = 60 — acetic acid).",
+    "The whole-number step is experimental noise's correction: real analysis gives 1 : 1.97, not 1 : 2 — round sensibly, not blindly. Example: 1 : 2.02 rounds to 1 : 2; 1 : 1.33 must multiply by 3."
+  ],
+  "examShortTricks": [
+    "Tabulate: element | % | ÷ atomic mass | ÷ smallest | ratio — five columns, one formula; speed comes from the table.",
+    "Always finish by stating both formulas when the molar mass is given — half the marks sit in the molecular formula."
+  ],
+  "importantStatements": [
+    "The empirical formula of a compound gives the simplest whole-number ratio of atoms of each element.",
+    "The molecular formula is an integral multiple of the empirical formula, the multiplier being the ratio of molar mass to empirical formula mass."
+  ]
 }

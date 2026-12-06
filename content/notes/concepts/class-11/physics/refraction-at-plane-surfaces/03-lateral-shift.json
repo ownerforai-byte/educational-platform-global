@@ -140,5 +140,23 @@
   ],
   "importantTasks": [
     "Compute one refraction angle and one critical angle."
+  ],
+  "formulas": [
+    "- x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces"
+  ],
+  "keyPoints": [
+    "x = t sin(i − r)/cos r; emergent ray ∥ incident ray."
+  ],
+  "importantConcepts": [
+    "**Parallel faces cancel the bending but not the displacement** — the essence of slab refraction."
+  ],
+  "examples": [
+    "***Thick window pane*** — objects seen through it sit slightly off-line."
+  ],
+  "universalFacts": [
+    "At normal incidence (i = 0), sin(i − r) = 0 and the shift vanishes — the ray passes straight through."
+  ],
+  "importantStatements": [
+    "\"The lateral shift produced by a parallel-sided slab increases with thickness, angle of incidence and refractive index.\""
   ]
 }

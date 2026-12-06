@@ -131,5 +131,23 @@
   ],
   "importantTasks": [
     "Compute one drift velocity and one stretched-wire resistance."
+  ],
+  "formulas": [
+    "- Ohmic: I = V/R (R constant)\n- Dynamic resistance: r = dV/dI\n- Filament: R ∝ T (roughly)"
+  ],
+  "keyPoints": [
+    "Ohmic: I–V straight line, R constant. Non-ohmic: lamp, diode, thermistor."
+  ],
+  "importantConcepts": [
+    "**Self-heating is the usual culprit** — current changes temperature changes resistance."
+  ],
+  "examples": [
+    "***Diode*** — forward knee ~0.7 V; reverse blocking: the extreme non-ohmic device."
+  ],
+  "examShortTricks": [
+    "\"Draw both graphs side by side; label the diode knee.\""
+  ],
+  "importantStatements": [
+    "\"Conductors whose I–V graph is a straight line through the origin obey Ohm's law; others are non-ohmic.\""
   ]
 }

@@ -50,13 +50,8 @@
     "For z=xⁿ, Δz/|z|≈|n|Δx/|x|; for products/quotients, relative errors add."
   ],
   "keyPoints": [
-    "Keep absolute and relative errors distinct.",
-    "A squared quantity doubles percentage uncertainty to first order.",
-    "Round the value consistently with its uncertainty.",
-    "Mean absolute error is the average of |x_i − mean|",
-    "A probable error used in some school notes is 0.6745 times that mean absolute error",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "Convert units before substituting: put Δx and x in the same unit before forming the ratio — 0.02 mm against 2.31 m is 8.7 × 10⁻⁶, not a percentage.",
+    "Quote the unit with the result: (2.31 ± 0.01) s and (3 %) — the report is incomplete without both."
   ],
   "summary": "Error propagation depends on how measured quantities combine: add absolute errors for sums and relative errors for products and powers.",
   "specialNotes": [
@@ -83,13 +78,9 @@
     "Why do relative uncertainties add for a product?"
   ],
   "importantConcepts": [
-    "Keep absolute and relative errors distinct.",
-    "A squared quantity doubles percentage uncertainty to first order.",
-    "Round the value consistently with its uncertainty.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Mean, absolute error and reporting — x̄ = Σxᵢ/N and Δx = mean of |xᵢ − x̄|; report (x̄ ± Δx) with unit. Example: three period timings 2.03, 2.05, 2.04 s give (2.04 ± 0.01) s — the ± is the honest range, not decoration.",
+    "Propagation in products and quotients — relative errors ADD: for ρ = m/V, Δρ/ρ = Δm/m + ΔV/V. Example: 1 % mass error and 2 % volume error give 3 % density error — the dominant measurement sets the quality ceiling.",
+    "Propagation in powers — relative error MULTIPLIES by the exponent: for T² ∝ l, Δ(T²)/T² = Δl/l; for V = r³, ΔV/V = 3Δr/r. Example: a 1 % error in a sphere's radius becomes 3 % in its volume — powers punish small errors."
   ],
   "importantTasks": [
     "Find relative uncertainty in V=πr²h if r has 2% and h 1% uncertainty.",
@@ -194,5 +185,9 @@
       ],
       "answer": "0.2."
     }
+  ],
+  "numericals": [
+    "Problem: Report (12.4 × 3.02)/0.61 with correct significant figures.",
+    "Problem: A measurement of 0.00340 m has how many significant figures?"
   ]
 }

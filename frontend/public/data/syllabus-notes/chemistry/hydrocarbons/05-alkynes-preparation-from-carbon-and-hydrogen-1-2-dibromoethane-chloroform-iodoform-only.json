@@ -20,7 +20,11 @@
     "**NEB-style (2m): How does chloroform give ethyne?** — **Chloroform is dehalogenated by heated silver powder**: **CHCl₃ + 2Ag → HC≡CH + 2AgCl**. Silver abstracts the three chlorines' partners stepwise — formally removing two equivalents of HCl equivalents — leaving the **C≡C triple bond**; the same chemistry works for **iodoform (CHI₃ + 2Ag → HC≡CH + 2AgI)**.",
     "```svg Acidic terminal alkyne — silver and sodium acetylides\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">HC&#8801;CH + 2[Ag(NH&#8323;)&#8322;]&#8314; &#8594; AgC&#8801;CAg&#8595; (white)</text><text x=\"60\" y=\"100\">HC&#8801;CH + 2NaNH&#8322; &#8594; NaC&#8801;CNa + 2NH&#8323;</text><text x=\"60\" y=\"130\">C&#8322;H&#8325; + Ag(NH&#8323;)&#8322;&#8314; &#8594; no reaction (no terminal H)</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">terminal alkyne acidity (pKa &#8776; 25) — distinguishes terminal from internal alkynes</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Ethyne is as acidic as acetic acid. ✅ It is far weaker (pKₐ ≈ 25 vs 4.8) — only metals and very strong bases remove the H, not water.",
+    "❌ The white precipitate with ammoniacal AgNO₃ proves any alkyne. ✅ Only terminal (1-) alkynes react — internal alkynes have no acidic H and give no acetylide.",
+    "❌ Hydration of ethyne gives ethanol. ✅ Markovnikov hydration with HgSO₄/H₂SO₄ gives the enol, which tautomerises to acetaldehyde (Kucherov reaction)."
+  ],
   "bounds": [],
   "practice": [
     "Prepare ethyne from calcium carbide with both equations.",
@@ -134,5 +138,60 @@
   ],
   "formulas": [
     "- CaO + 3C → CaC₂ + CO (~2000 °C)\n- CaC₂ + 2H₂O → HC≡CH + Ca(OH)₂\n- BrCH₂CH₂Br + 2 alc. KOH → HC≡CH + 2KBr + 2H₂O\n- CHCl₃ + 2Ag → HC≡CH + 2AgCl; CHI₃ + 2Ag → HC≡CH + 2AgI"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the acidity of terminal alkynes.",
+      "steps": [
+        "sp carbon holds 50% s-character → electrons closer to nucleus",
+        "C–H bond polarised; H can leave to strong base",
+        "Acetylide ion stabilised on sp carbon"
+      ],
+      "answer": "High s-character makes terminal alkyne hydrogens weakly acidic (pKa ≈ 25)."
+    },
+    {
+      "id": "2",
+      "question": "Distinguish ethene and ethyne in the lab.",
+      "steps": [
+        "Ammoniacal AgNO₃ — ethyne gives white precipitate",
+        "Ethene gives no precipitate",
+        "Both decolourise bromine water"
+      ],
+      "answer": "Only terminal alkynes precipitate with ammoniacal AgNO₃."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Ethyne + ammoniacal AgNO₃ gives a:",
+      "options": [
+        "Blue precipitate",
+        "White precipitate",
+        "Red precipitate",
+        "No change"
+      ],
+      "answer": "B",
+      "explanation": "Ag₂C₂."
+    },
+    {
+      "question": "The hybridisation of acetylene carbons is:",
+      "options": [
+        "sp³",
+        "sp²",
+        "sp",
+        "sd"
+      ],
+      "answer": "C",
+      "explanation": "Triple bond."
+    }
+  ],
+  "specialNotes": [
+    "Heavy-metal acetylides of ethyne are explosive when dry — a safety note examiners like."
+  ],
+  "importantTasks": [
+    "Write the reaction of ethyne with Na metal and with ammoniacal Cu₂Cl₂."
+  ],
+  "numericals": [
+    "Problem: Give the product of hydration of propyne (HgSO₄/H₂SO₄) and explain the tautomerism."
   ]
 }

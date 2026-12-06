@@ -164,5 +164,13 @@
   "importantNotes": [
     "k = A·e^(−Ea/RT); a catalyst raises k by lowering Ea, never by raising A.",
     "Two-temperature form: log(k₂/k₁) = (Ea/2.303R)(T₂−T₁)/(T₁T₂) — keep Ea in joules with R = 8.314."
+  ],
+  "importantConcepts": [
+    "Ea is the energy barrier between reactants and the activated complex; a catalyst works by providing an alternative path with LOWER Ea — it changes k and rate but never ΔH or the equilibrium position.",
+    "The exponential factor means small Ea changes or small T rises produce large rate changes — the reason reaction rates are so temperature-sensitive."
+  ],
+  "importantStatements": [
+    "The Arrhenius equation relates the rate constant to temperature through an activation-energy barrier, k = A e^(−Ea/RT), with A the collision-frequency factor.",
+    "A catalyst accelerates a reaction by lowering the activation energy of the alternative pathway without being consumed and without altering the reaction's enthalpy change."
   ]
 }

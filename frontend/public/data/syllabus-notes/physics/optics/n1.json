@@ -50,13 +50,9 @@
     "Critical angle for n1>n2: sin c=n2/n1; wave relation v=fλ."
   ],
   "keyPoints": [
-    "Draw the normal before measuring optical angles.",
-    "Higher-index entry bends toward the normal.",
-    "TIR requires high-to-low index and i>c.",
-    "n1 sin i = n2 sin r",
-    "sin c = 1/n for a ray leaving a denser medium into air",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "n₁ sin i = n₂ sin r with angles from the normal: into a denser medium the ray bends toward the normal; the law is reversible, which is why light retraces its path.",
+    "Convert units before substituting: angles go into sin as degrees or radians consistently, and refractive indices are ratios — unitless but wavelength-dependent.",
+    "Quote the unit with the result: 'r = 32°' — degrees for geometry answers; refractive index itself carries no unit (it is a ratio of speeds)."
   ],
   "summary": "Reflection, refraction and total internal reflection predict many optical paths. Angles are measured from the normal, and the ray model fails at wavelength-scale apertures.",
   "specialNotes": [
@@ -80,21 +76,15 @@
   "examNotes": [
     "A ray enters water (n=1.33) from air at 45°. Find r.",
     "State conditions for total internal reflection.",
-    "When is a ray model inadequate?"
+    "When is a ray model inadequate? When the geometry approaches the wavelength: slit widths of a few λ diffract, thin films interfere — the ray model's sharp shadows break and wave optics takes over."
   ],
   "importantConcepts": [
-    "Draw the normal before measuring optical angles.",
-    "Higher-index entry bends toward the normal.",
-    "TIR requires high-to-low index and i>c.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Refraction basics — light bends crossing a boundary because its speed changes: n = c/v measures the slowdown; glass slows light to c/1.5. Example: a coin in a water glass appears raised — the sight line bends at the surface, and the brain back-projects straight, lifting the image.",
+    "Snell's law in components — n₁ sin i = n₂ sin r: entering water (n = 1.33) at 45° gives sin r = sin 45°/1.33, r ≈ 32°, toward the normal. Example: the same ray leaving water back to air at 32° returns to exactly 45° — reversibility is Snell's law read backwards.",
+    "When the ray model fails — diffraction and interference need the wave model when apertures approach the wavelength. Example: sound bends around doorways (λ ~ 1 m comparable to the opening) while light does not (λ ~ 500 nm, far smaller) — the same wave physics at different scales."
   ],
   "importantTasks": [
-    "A ray enters water (n=1.33) from air at 45°. Find r.",
-    "State conditions for total internal reflection.",
-    "When is a ray model inadequate?"
+    "Answer when a ray model is inadequate: when aperture or obstacle size approaches the wavelength (diffraction spreads the beam) or when two coherent beams overlap (interference fringes) — ray optics predicts sharp shadows and finds neither."
   ],
   "specificConditions": [
     "**Optical Principles:** The behavior of light is governed by the laws of reflection (angle of incidence = angle of reflection) and refraction (Snell's law: n₁sinθ₁ = n₂sinθ₂). These laws derive from Fermat's principle of least time.",
@@ -198,5 +188,8 @@
       ],
       "answer": "sin c = 0.75, so c is about 49°."
     }
+  ],
+  "numericals": [
+    "Problem: An object 10 cm from a concave mirror (f = 6 cm) — find the image."
   ]
 }

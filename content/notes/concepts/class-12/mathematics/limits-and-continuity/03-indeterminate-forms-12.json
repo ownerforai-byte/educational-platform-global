@@ -202,5 +202,9 @@
     "Seven indeterminate forms: 0/0, ∞/∞, 0·∞, ∞−∞, 0⁰, ∞⁰, 1^∞",
     "L'Hôpital: for 0/0 or ∞/∞, lim f/g = lim f′/g′ (if the latter exists)",
     "1^∞ handling: lim f^g = e^(lim g·(f−1)) when f → 1 and g → ∞"
+  ],
+  "keyPoints": [
+    "Substitute first to identify the form: 0/0 or ∞/∞ invites factoring or L'Hôpital; a determinate number is already the answer.",
+    "Power forms (1^∞, 0⁰, ∞⁰) fall to logarithms: take ln, evaluate the 0·∞ quotient, exponentiate."
   ]
 }

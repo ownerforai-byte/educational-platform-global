@@ -54,9 +54,8 @@
     "l²+m²+n² = 1"
   ],
   "numericals": [
-    "Use  d = |ax₁+by₁+c|/√(a²+b²)  — pick reasonable values, solve, and check the units.",
-    "Use  h² ≥ ab ⟺ real pair  — pick reasonable values, solve, and check the units.",
-    "Use  l²+m²+n² = 1  — pick reasonable values, solve, and check the units."
+    "Point of intersection of pair 6x² − xy − y² = 0: solve the two factored lines 3x+y=0, 2x−y=0 → intersection (0,0) through origin.",
+    "Homogeneous pair passes through origin — state why (no constant/linear terms)."
   ],
   "keyPoints": [
     "• Pair of straight lines: general equation of second degree in x",
@@ -93,5 +92,96 @@
     "Trick 2: General second-degree represents a pair of lines when abc + 2fgh − af² − bg² − ch² = 0 — memorise as 'abc + 2fgh − af² − bg² − ch²'.",
     "Trick 3: Angle between the lines: tan θ = 2√(h² − ab)/(a + b); perpendicular when a + b = 0; parallel when h² = ab.",
     "Trick 4: For ax² + 2hxy + by² = 0: perpendicular ⇔ a + b = 0 — the fastest 1-mark test."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the separate equations of the lines represented by x² − 5xy + 6y² = 0.",
+      "steps": [
+        "Factor: (x − 2y)(x − 3y) = 0",
+        "Lines: x − 2y = 0 and x − 3y = 0"
+      ],
+      "answer": "x − 2y = 0 and x − 3y = 0."
+    },
+    {
+      "id": "2",
+      "question": "Find the angle between the lines of 2x² − 5xy + 2y² = 0.",
+      "steps": [
+        "tanθ = 2√(h²−ab)/|a+b| with a=2, h=−5/2, b=2",
+        "h²−ab = 25/4 − 4 = 9/4 → √ = 3/2",
+        "tanθ = 2(3/2)/4 = 3/4"
+      ],
+      "answer": "tanθ = 3/4 (θ ≈ 36.9°)."
+    },
+    {
+      "id": "3",
+      "question": "Find the condition that ax² + 2hxy + by² = 0 represents perpendicular lines.",
+      "steps": [
+        "Perpendicular ⇔ angle 90° ⇔ a + b = 0",
+        "Coefficient of x² plus coefficient of y² vanish"
+      ],
+      "answer": "a + b = 0."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "ax² + 2hxy + by² = 0 always represents:",
+      "options": [
+        "A circle",
+        "Two straight lines through the origin",
+        "A parabola",
+        "A point"
+      ],
+      "answer": "B",
+      "explanation": "Homogeneous second-degree equation factors into two lines through O."
+    },
+    {
+      "question": "Lines are perpendicular when:",
+      "options": [
+        "h² = ab",
+        "a + b = 0",
+        "a − b = 0",
+        "h = 0"
+      ],
+      "answer": "B",
+      "explanation": "Sum of x² and y² coefficients zero."
+    },
+    {
+      "question": "Lines are coincident when:",
+      "options": [
+        "h² − ab = 0",
+        "h² − ab > 0",
+        "h² − ab < 0",
+        "a = b"
+      ],
+      "answer": "A",
+      "explanation": "Zero discriminant → single (double) line."
+    }
+  ],
+  "specialNotes": [
+    "h² − ab compares with zero: > 0 real distinct, = 0 coincident, < 0 imaginary — quote all three cases.",
+    "The pair-of-lines formulas extend: bisectors of the pair come from x² − y²/(a−b) = xy/h — for advanced questions."
+  ],
+  "importantTasks": [
+    "Factor three homogeneous pairs into their line equations.",
+    "Derive tanθ = 2√(h²−ab)/(a+b) from the individual slopes."
+  ],
+  "examNotes": [
+    "Pair of lines through origin: factor the homogeneous quadratic — h²−ab decides real/coincident/imaginary.",
+    "Angle between the lines: tanθ = 2√(h²−ab)/|a+b|; perpendicular ⇔ a+b = 0."
+  ],
+  "importantNotes": [
+    "ax²+2hxy+by² = 0 → two lines through O; discriminant h²−ab compares with 0.",
+    "Perpendicular pair: a + b = 0; coincident: h² = ab."
+  ],
+  "importantConcepts": [
+    "General second-degree equation: ax² + 2hxy + by² + 2gx + 2fy + c = 0 represents a pair of lines when its discriminant condition abc + 2fgh − af² − bg² − ch² = 0 holds. Example: x² − y² = 0 factors as (x+y)(x−y) — two lines through the origin.",
+    "Factoring test: a homogeneous second-degree equation ax² + 2hxy + by² = 0 always factors into two lines through the origin — solve for the slope ratio. Example: x² − 3xy + 2y² = 0 gives (x − y)(x − 2y) = 0: slopes 1 and 2.",
+    "Angle between the pair: tan θ = 2√(h² − ab)/(a + b) — the angle lives in the quadratic's coefficients; perpendicularity needs a + b = 0. Example: x² − y² = 0 has a + b = 0, so the lines are perpendicular.",
+    "Point of intersection: for a non-homogeneous pair, solve the two factor lines simultaneously; for the homogeneous case it is always the origin. Example: x² − y² + x + y = 0 factors (x+y)(x−y) + (x+y) = (x+y)(x−y+1) — lines meet at (−½, ½)."
+  ],
+  "importantStatements": [
+    "The general second-degree equation in x and y represents a pair of straight lines when the expression factors into two linear factors in x and y.",
+    "For a homogeneous equation of second degree, the two component lines always pass through the origin."
   ]
 }

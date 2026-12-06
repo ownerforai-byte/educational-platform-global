@@ -408,10 +408,10 @@
     "Compare the speed, period and energy of a LEO satellite with a geostationary one."
   ],
   "formulas": [
-    "Orbital velocity: v₀ = √(GM/r)",
+    "Orbital velocity: v₀ = √(GM/r) — set gravity equal to the required centripetal force (GMm/r² = mv²/r) and v falls out; 7.9 km/s for a grazing Earth orbit.",
     "Near-surface orbital speed: v₀ = √(gR)",
     "Time period: T = 2πr/v₀ = 2π√(r³/GM)",
-    "Kinetic energy: K = GMm/2r",
+    "Orbital kinetic energy: K = GMm/2r — half the magnitude of the potential energy; total E = K + U = −GMm/2r, negative for any bound orbit.",
     "Total energy: E = −GMm/2r (E = U/2, K = −U/2)"
   ],
   "keyPoints": [
@@ -457,11 +457,9 @@
     "Geostationary orbit numbers (35,800 km, 3.08 km/s) are exam favourites."
   ],
   "importantConcepts": [
-    "Orbital velocity v₀ = √(GM/r) follows from gravity = centripetal force.",
-    "Period T = 2π√(r³/GM) — Kepler's third law.",
-    "Orbital speed is independent of satellite mass.",
-    "Energy: K = GMm/2r, U = −GMm/r, E = −GMm/2r.",
-    "Weightlessness = free fall."
+    "Weightlessness = free fall — an orbiting satellite accelerates toward Earth at exactly g', so everything inside falls together and presses on nothing; there is no gravity-free zone up there. Example: the ISS at 400 km feels g' ≈ 8.7 m/s² — astronauts float because they AND the station fall at the same rate, not because g is zero.",
+    "Orbital velocity — v₀ = √(GM/r): the speed at which gravity exactly supplies the centripetal force. Example: at r = R (grazing orbit), v₀ = √(gR) ≈ 7.9 km/s; launching slower means falling back, faster means an elliptical or escape path.",
+    "Kinetic and total energy — K = GMm/2r and E = −GMm/2r (half the potential): the negative total energy is the 'binding' that keeps the satellite owned by the planet. Example: doubling r halves the kinetic energy and makes the total energy less negative — larger orbits are slower and less tightly bound."
   ],
   "importantTasks": [
     "Derive v₀ = √(GM/r) and T = 2π√(r³/GM).",
@@ -522,5 +520,46 @@
       ],
       "answer": "B"
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Derive orbital velocity, time period, escape velocity and geostationary conditions.",
+      "steps": [
+        "Orbital: mv²/r = GMm/r² → v = √(GM/r)",
+        "T² ∝ r³ (Kepler's third)",
+        "Escape: ½mv² = GMm/R → v_e = √(2GM/R) = √(2gR)",
+        "Geostationary: T = 24 h, equatorial plane, west→east, fixed height ≈ 36,000 km"
+      ],
+      "answer": "Satellite mechanics follows from gravity as the centripetal force; escape needs the binding energy."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Escape velocity from Earth is about:",
+      "options": [
+        "7.9 km/s",
+        "11.2 km/s",
+        "3 km/s",
+        "20 km/s"
+      ],
+      "answer": "B",
+      "explanation": "√(2gR)."
+    },
+    {
+      "question": "A geostationary satellite's period is:",
+      "options": [
+        "12 h",
+        "24 h",
+        "1 year",
+        "90 min"
+      ],
+      "answer": "B",
+      "explanation": "Earth-matching rotation."
+    }
+  ],
+  "numericals": [
+    "Problem: Find the orbital velocity and period of a satellite at r = 2R (R = 6400 km, g = 9.8).",
+    "Problem: Compute Earth's escape velocity (g = 9.8, R = 6400 km)."
   ]
 }

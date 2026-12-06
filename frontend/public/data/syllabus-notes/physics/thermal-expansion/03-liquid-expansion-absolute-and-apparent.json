@@ -35,16 +35,7 @@
   ],
   "summary": "A heated liquid's true growth is its **absolute (real) expansion** $\\Delta V_r = \\gamma_r V_0 \\Delta T$, but a vessel observer sees only the **apparent expansion** $\\Delta V_a = \\gamma_a V_0 \\Delta T$, because the vessel's cavity expands too: $\\gamma_r = \\gamma_a + \\gamma_g$ (γ_g = 3α of the vessel material). Density falls as $\\rho_T = \\rho_0/(1+\\gamma_r\\Delta T)$. **Water is anomalous**: between 0 °C and 4 °C it *contracts* on heating, reaching maximum density at 4 °C — so winter lakes stratify with 4 °C water at the bottom, ice forms and floats on top as an insulating blanket, and aquatic life survives (NEB 2024, 3m).",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Liquid expansion: absolute and apparent applies",
-    "Note 2: Liquid expansion: absolute and apparent connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Liquid expansion: absolute and apparent",
-    "Note 4: Remember the units and dimensions involved in Liquid expansion: absolute and apparent",
-    "Note 5: Liquid expansion: absolute and apparent frequently appears in examination questions",
-    "Note 1: Pay attention to the conditions under which Liquid Expansion applies",
-    "Note 2: Liquid Expansion connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Liquid Expansion",
-    "Note 4: Remember the units and dimensions involved in Liquid Expansion",
-    "Note 5: Liquid Expansion frequently appears in examination questions"
+    "Aquatic life survives winter because 4 °C water sinks, insulating the lake bottom — the payoff of the anomaly."
   ],
   "importantNotes": [
     "Verified PYQ: anomalous expansion + aquatic life (2024, 3m)."
@@ -57,34 +48,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Liquid expansion: absolute and apparent is in:",
+      "question": "γ_absolute = γ_apparent +",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "γ_solid/3",
+        "γ_container",
+        "α_container",
+        "2γ_container"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Vessel expands too."
     },
     {
-      "question": "For Liquid expansion: absolute and apparent, which condition is necessary?",
+      "question": "Water's density is maximum at:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "0 °C",
+        "4 °C",
+        "10 °C",
+        "100 °C"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Liquid expansion: absolute and apparent?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Anomalous expansion."
     },
     {
       "question": "Which statement about Liquid expansion: absolute and apparent is FALSE?",
@@ -95,36 +78,6 @@
         "True statement D"
       ],
       "answer": "C"
-    },
-    {
-      "question": "The primary application of Liquid Expansion is in:",
-      "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
-      ],
-      "answer": "A"
-    },
-    {
-      "question": "For Liquid Expansion, which condition is necessary?",
-      "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
-      ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Liquid Expansion?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
     },
     {
       "question": "Which statement about Liquid Expansion is FALSE?",
@@ -141,16 +94,7 @@
     "**The 4 °C refuge:** the anomaly stratifies winter lakes with dense 4 °C water at the bottom."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Liquid expansion: absolute and apparent",
-    "Task 2: Derive the main formula for Liquid expansion: absolute and apparent",
-    "Task 3: Create a concept map for Liquid expansion: absolute and apparent",
-    "Task 4: Practice previous year exam questions on Liquid expansion: absolute and apparent",
-    "Task 5: Explain Liquid expansion: absolute and apparent to a peer or study group",
-    "Task 1: Solve 10 numerical problems on Liquid Expansion",
-    "Task 2: Derive the main formula for Liquid Expansion",
-    "Task 3: Create a concept map for Liquid Expansion",
-    "Task 4: Practice previous year exam questions on Liquid Expansion",
-    "Task 5: Explain Liquid Expansion to a peer or study group"
+    "Convert one apparent expansivity to absolute and explain the water anomaly."
   ],
   "keyPoints": [
     "γ_r = γ_a + γ_g; water's maximum density at 4 °C.",
@@ -297,5 +241,33 @@
       "answer": "C",
       "explanation": "Solid vessel: γ = 3α."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish absolute and apparent expansion of liquids.",
+      "steps": [
+        "Liquid expands relative to its container — apparent expansion observed",
+        "Absolute = apparent + container's expansion",
+        "γ_apparent < γ_absolute",
+        "Dulong–Petit method for liquid expansivity"
+      ],
+      "answer": "Observed (apparent) expansion underestimates the liquid's true (absolute) expansion because the vessel also expands."
+    },
+    {
+      "id": "2",
+      "question": "Describe the Dulong–Petit method.",
+      "steps": [
+        "Liquid in a U-tube/siphon heated through ΔT",
+        "Column heights give apparent expansion",
+        "Container expansion corrected using solid's γ",
+        "Compute γ_liquid absolute"
+      ],
+      "answer": "The Dulong–Petit apparatus separates liquid expansion from container expansion."
+    }
+  ],
+  "numericals": [
+    "Problem: A liquid's apparent γ = 8×10⁻⁴ K⁻¹ in a glass vessel with γ_glass = 2.7×10⁻⁵ K⁻¹. Find the absolute γ.",
+    "Problem: Anomalous expansion of water — explain why lakes freeze from the top at 4 °C."
   ]
 }

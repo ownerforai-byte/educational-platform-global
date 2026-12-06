@@ -61,5 +61,83 @@
   "practiceQuestions": [
     "Q. Vapour density of a gas is 22. Find its molecular mass and the volume occupied by 4.4 g at STP. (3 marks) — M = 2 × 22 = 44 (CO2); moles = 4.4/44 = 0.1; V = 0.1 × 22.4 = 2.24 L.",
     "Q. 500 mL of a gas at STP weighs 0.72 g. Find the molecular mass. (2 marks) — 22.4 L would weigh (0.72/0.5) × 22.4 = 32.256 ≈ 32 g/mol (O2-like)."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Avogadro's law and its deductions.",
+      "steps": [
+        "Equal volumes of gases at same T, P contain equal molecules",
+        "Deductions: molecular mass from vapour density (M = 2 × VD)",
+        "Gram molecular volume = 22.4 L at STP",
+        "Explains Gay-Lussac's combining volumes"
+      ],
+      "answer": "Avogadro's hypothesis converts gas volumes into molecule counts — the bridge to molecular masses."
+    }
+  ],
+  "examNotes": [
+    "M = 2 × VD and the 22.4 L molar volume are the two deduction marks."
+  ],
+  "mcs": [
+    {
+      "question": "Molecular mass = 2 ×",
+      "options": [
+        "Density",
+        "Vapour density",
+        "Volume",
+        "Pressure"
+      ],
+      "answer": "B",
+      "explanation": "Relative to hydrogen."
+    },
+    {
+      "question": "Gram molecular volume at STP is:",
+      "options": [
+        "22.4 L",
+        "11.2 L",
+        "1 L",
+        "24 L"
+      ],
+      "answer": "A",
+      "explanation": "Molar volume."
+    }
+  ],
+  "specialNotes": [
+    "Avogadro distinguished atom and molecule — historically why it resolved the hydrogen dilemma."
+  ],
+  "importantNotes": [
+    "Equal volumes → equal molecules (same T, P).",
+    "Avogadro's deductions: molecular mass = 2 × vapour density (vs H₂), and 1 mol of any ideal gas = 22.4 L at STP — e.g. a gas with VD 22 has M = 44, matching CO₂ or C₃H₈ before any chemical test."
+  ],
+  "numericals": [
+    "Problem: A gas has VD = 22. Find its molecular mass and vapour density relation.",
+    "Problem: One litre of a gas at STP weighs 1.25 g — find its molecular mass."
+  ],
+  "importantTasks": [
+    "Deduce M = 2 × VD from Avogadro's law and apply it once."
+  ],
+  "confusion": [
+    "❌ Equal volumes of gases contain equal atoms. ✅ Equal MOLECULES — the atom/molecule distinction is the historic point."
+  ],
+  "formulas": [
+    "Avogadro's law: V ∝ n at fixed T, P — equal volumes of all gases at the same T, P hold equal molecule numbers; molar volume 22.4 L at STP.",
+    "Vapour density relation: molecular mass = 2 × vapour density (relative to H₂) — V.D. 22 ⇒ M = 44 (CO₂).",
+    "Molar volume arithmetic: n = V/22.4 at STP — 5.6 L of any gas = 0.25 mol."
+  ],
+  "importantConcepts": [
+    "Avogadro's hypothesis unified Gay-Lussac's volumes: H₂ + Cl₂ → 2HCl needs diatomic H₂ and Cl₂ — the hypothesis forced the diatomic conclusion. Example: one volume of H₂ + one of Cl₂ giving two of HCl is only explicable if each molecule is a pair.",
+    "Vapour density as a weighing method: Regnault's/Dumas' method measures gas density, doubles it for molar mass — how Victorians weighed molecules without mass spectrometers."
+  ],
+  "examples": [
+    "Example: 0.56 L of a gas at STP weighs 1.1 g → M = 1.1/(0.56/22.4) = 44 g/mol — the classic density-to-molar-mass chain.",
+    "Example: a hydrocarbon's vapour density 36 → M = 72; with 83.3 % C by mass → C₅H₁₂ — identity from two numbers."
+  ],
+  "universalFacts": [
+    "Avogadro's number 6.022 × 10²³ links the invisible mole to countable molecules — the same number governs eggs (a mole of anything).",
+    "Molar volume varies with convention: 22.4 L (1 atm STP) vs 22.7 L (100 kPa STP) — quote the exam's convention."
+  ],
+  "importantStatements": [
+    "Equal volumes of all gases at the same temperature and pressure contain equal numbers of molecules.",
+    "The molecular mass of a gas equals twice its vapour density when vapour density is defined relative to hydrogen."
   ]
 }

@@ -52,36 +52,30 @@
   ],
   "animation3D": "thermal-expansion",
   "motionGraphics": "thermal-expansion",
-  "examples": [],
+  "examples": [
+    "Example: measured apparent γ = 150×10⁻⁶ with glass bulb γ = 27×10⁻⁶ → real γ = 177×10⁻⁶ (typical of a liquid like olive oil)."
+  ],
   "practiceQuestions": [
     "Q2. Solve problems related to Dulong and Petit method of determining expansivity of liquid.",
     "Q3. Differentiate between various aspects of Dulong and Petit method of determining expansivity of liquid.",
     "Q4. Derive the key formula related to Dulong and Petit method of determining expansivity of liquid.",
     "Q5. What are the applications of Dulong and Petit method of determining expansivity of liquid?"
   ],
-  "formulas": [],
-  "keyPoints": [],
   "summary": "Dulong and Petit method of determining expansivity of liquid is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Dulong and Petit method of determining expansivity of liquid applies",
-    "Note 2: Dulong and Petit method of determining expansivity of liquid connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Dulong and Petit method of determining expansivity of liquid",
-    "Note 4: Remember the units and dimensions involved in Dulong and Petit method of determining expansivity of liquid",
-    "Note 5: Dulong and Petit method of determining expansivity of liquid frequently appears in examination questions"
+    "Aquatic life survives winter because 4 °C water sinks, insulating the lake bottom — the payoff of the anomaly."
   ],
-  "importantStatements": [],
+  "importantStatements": [
+    "The Dulong and Petit method determines the real expansivity of a liquid by measuring its apparent expansion and correcting for the expansion of the containing vessel.",
+    "The real cubical expansivity of a liquid is the sum of its apparent expansivity in a given vessel and the cubical expansivity of that vessel."
+  ],
   "importantNotes": [
-    "Note 2: Remember the distinction between different types in Dulong and Petit method of determining expansivity of liquid",
-    "Note 3: Dulong and Petit method of determining expansivity of liquid has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Dulong and Petit method of determining expansivity of liquid",
-    "Note 5: Cross-check your answers using alternative methods for Dulong and Petit method of determining expansivity of liquid"
+    "Dulong–Petit logic: weigh the liquid's overflow for a known temperature rise; γ_app = overflow/(V·ΔT), and the true γ_abs = γ_app + γ_vessel — the container's expansion must be added back, which is the method's whole point.",
+    "Water's 4 °C anomaly in context: below 4 °C water EXPANDS on cooling — pipes burst from the freezing end, lakes stratify — the exception that proves expansion coefficients are usually positive."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Dulong and Petit method of determining expansivity of liquid formula",
-    "Trick 2: Elimination technique for Dulong and Petit method of determining expansivity of liquid MCQs",
-    "Trick 3: Dimensional analysis shortcut for Dulong and Petit method of determining expansivity of liquid",
-    "Trick 4: Memory aid for Dulong and Petit method of determining expansivity of liquid formulas",
-    "Trick 5: Time-saving approach for Dulong and Petit method of determining expansivity of liquid problems"
+    "Always add the container's γ to the measured apparent value — real = apparent + vessel.",
+    "Describe the apparatus in one sentence (U-tube, two baths, level difference) for the diagram mark."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Dulong and Petit method of determining expansivity of liquid",
@@ -91,34 +85,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Dulong and Petit method of determining expansivity of liquid is in:",
+      "question": "γ_absolute = γ_apparent +",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "γ_solid/3",
+        "γ_container",
+        "α_container",
+        "2γ_container"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Vessel expands too."
     },
     {
-      "question": "For Dulong and Petit method of determining expansivity of liquid, which condition is necessary?",
+      "question": "Water's density is maximum at:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "0 °C",
+        "4 °C",
+        "10 °C",
+        "100 °C"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Dulong and Petit method of determining expansivity of liquid?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Anomalous expansion."
     },
     {
       "question": "Which statement about Dulong and Petit method of determining expansivity of liquid is FALSE?",
@@ -132,17 +118,70 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Dulong and Petit method of determining expansivity of liquid",
-    "Concept 2: Key theorem or principle in Dulong and Petit method of determining expansivity of liquid",
-    "Concept 3: Important application area of Dulong and Petit method of determining expansivity of liquid",
-    "Concept 4: Fundamental relationship in Dulong and Petit method of determining expansivity of liquid",
-    "Concept 5: Connection between Dulong and Petit method of determining expansivity of liquid and other topics"
+    "Any liquid-expansion measurement through a vessel sees APPARENT expansion; the vessel's own expansion must be added back.",
+    "The Dulong–Petit method uses a U-tube with the bulb immersed in baths at two temperatures — the liquid level difference gives the expansion directly."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Dulong and Petit method of determining expansivity of liquid",
-    "Task 2: Derive the main formula for Dulong and Petit method of determining expansivity of liquid",
-    "Task 3: Create a concept map for Dulong and Petit method of determining expansivity of liquid",
-    "Task 4: Practice previous year exam questions on Dulong and Petit method of determining expansivity of liquid",
-    "Task 5: Explain Dulong and Petit method of determining expansivity of liquid to a peer or study group"
+    "Convert one apparent expansivity to absolute and explain the water anomaly."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish absolute and apparent expansion of liquids.",
+      "steps": [
+        "Liquid expands relative to its container — apparent expansion observed",
+        "Absolute = apparent + container's expansion",
+        "γ_apparent < γ_absolute",
+        "Dulong–Petit method for liquid expansivity"
+      ],
+      "answer": "Observed (apparent) expansion underestimates the liquid's true (absolute) expansion because the vessel also expands."
+    },
+    {
+      "id": "2",
+      "question": "Describe the Dulong–Petit method.",
+      "steps": [
+        "Liquid in a U-tube/siphon heated through ΔT",
+        "Column heights give apparent expansion",
+        "Container expansion corrected using solid's γ",
+        "Compute γ_liquid absolute"
+      ],
+      "answer": "The Dulong–Petit apparatus separates liquid expansion from container expansion."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "γ_absolute = γ_apparent +",
+      "options": [
+        "γ_solid/3",
+        "γ_container",
+        "α_container",
+        "2γ_container"
+      ],
+      "answer": "B",
+      "explanation": "Vessel expands too."
+    },
+    {
+      "question": "Water's density is maximum at:",
+      "options": [
+        "0 °C",
+        "4 °C",
+        "10 °C",
+        "100 °C"
+      ],
+      "answer": "B",
+      "explanation": "Anomalous expansion."
+    }
+  ],
+  "numericals": [
+    "Problem: A liquid's apparent γ = 8×10⁻⁴ K⁻¹ in a glass vessel with γ_glass = 2.7×10⁻⁵ K⁻¹. Find the absolute γ.",
+    "Problem: Anomalous expansion of water — explain why lakes freeze from the top at 4 °C."
+  ],
+  "formulas": [
+    "Dulong–Petit apparatus: γ_liquid = γ_app + γ_vessel (measuring apparent, correcting for the bulb)",
+    "Balance-column method: the liquid column height compensates expansion — γ from the column shift"
+  ],
+  "keyPoints": [
+    "γ_a = γ_r − γ_g; two vessels ⇒ γ₂ − γ₁ = γ_{a1} − γ_{a2}.",
+    "Apparatus: two bulbs (different materials) + U-tube, heated uniformly."
   ]
 }

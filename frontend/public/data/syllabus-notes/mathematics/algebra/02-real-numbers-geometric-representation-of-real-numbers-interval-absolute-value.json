@@ -90,11 +90,17 @@
     "|xy| = |x||y|; |x+y| ≤ |x|+|y| (equality iff xy ≥ 0); |x−y| ≥ ||x|−|y||",
     "|x| < a ⟺ −a < x < a; |x| > a ⟺ x < −a ∪ x > a; |x−a| < δ ⟺ a−δ < x < a+δ"
   ],
-  "specialNotes": [],
+  "specialNotes": [
+    "Absolute-value equations split into two cases connected by OR; inequalities flip when multiplying by a negative.",
+    "Interval notation convention: round bracket excludes, square bracket includes — mixing them loses the mark."
+  ],
   "examNotes": [
     "State the equivalence rule you are using before solving - the rule name is the method mark; always test candidate roots in the original equation."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Solve one 'greater-than' and one 'less-than' absolute-value inequality with number-line sketches.",
+    "Classify ten numbers as rational/irrational including 0.101001000… and 22/7."
+  ],
   "enrichedContent": {
     "notes": [
       "## 1. Topic Introduction — The Number Line and Its Distances\n\nReal numbers fill the line without gaps; **intervals** name its pieces; **absolute value** measures distance, deaf to direction. The theorems: interval unions/intersections, the triangle inequality, and the |x − a| < δ \"distance window\" that later powers limits.",
@@ -147,5 +153,79 @@
       "**NEB-style (2m): Solve |x + 1| = |2x − 1|.** — **Rule:** |u| = |v| ⟺ u² = v² ⟺ u = ±v (squaring is safe here because both sides are non-negative). **Case 1 (u = v):** x + 1 = 2x − 1 ⟹ x = **2**. **Case 2 (u = −v):** x + 1 = −2x + 1 ⟹ 3x = 0 ⟹ x = **0**. **Verification:** x = 2: |3| = |3| ✓; x = 0: |1| = |−1| ✓. **Solutions: {0, 2}** — geometrically, the two points equidistant from −1 and 1/2 on the line.",
       "**NEB-style (2m): Prove the triangle inequality |x + y| ≤ |x| + |y| for real numbers, and state when equality holds.** — **Proof:** both sides are non-negative, so it suffices to compare squares. |x + y|² = (x + y)² = x² + 2xy + y². Since **xy ≤ |xy|** for all reals, x² + 2xy + y² ≤ x² + 2|xy| + y² = |x|² + 2|x||y| + |y|² = (|x| + |y|)². Taking square roots of the non-negative sides preserves order: |x + y| ≤ |x| + |y|. ∎ **Equality analysis:** the chain tightened only at 2xy ≤ 2|xy|, which is equality exactly when xy ≥ 0 — same sign (or one is zero). So equality holds iff x and y have the same sign (or either is 0): the \"detour\" |x| + |y| is wasted only when the two legs point the same way."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Represent [−2, 3) on the number line and state whether endpoints are included.",
+      "steps": [
+        "[−2 — closed end: included",
+        "3) — open end: excluded",
+        "Hollow dot at 3, solid at −2"
+      ],
+      "answer": "−2 included, 3 excluded."
+    },
+    {
+      "id": "2",
+      "question": "Solve |x − 2| < 3 and write the solution set.",
+      "steps": [
+        "|x−2| < 3 ⇒ −3 < x−2 < 3",
+        "Add 2: −1 < x < 5"
+      ],
+      "answer": "(−1, 5)."
+    },
+    {
+      "id": "3",
+      "question": "Solve |2x + 1| ≥ 5.",
+      "steps": [
+        "2x+1 ≥ 5 or 2x+1 ≤ −5",
+        "x ≥ 2 or x ≤ −3"
+      ],
+      "answer": "(−∞, −3] ∪ [2, ∞)."
+    },
+    {
+      "id": "4",
+      "question": "Distinguish rational and irrational numbers with two examples each.",
+      "steps": [
+        "Rational — p/q form, terminating/repeating decimals: 3/4, 0.333…",
+        "Irrational — non-terminating non-repeating: √2, π"
+      ],
+      "answer": "3/4, 0.3̄ rational; √2, π irrational."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The solution of |x| ≤ 4 is:",
+      "options": [
+        "(−4, 4)",
+        "[−4, 4]",
+        "(−∞,−4]∪[4,∞)",
+        "{4,−4}"
+      ],
+      "answer": "B",
+      "explanation": "≤ keeps both endpoints."
+    },
+    {
+      "question": "√2 is:",
+      "options": [
+        "Rational",
+        "Irrational",
+        "An integer",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Non-terminating, non-repeating decimal — classic irrational."
+    },
+    {
+      "question": "(a, b] denotes:",
+      "options": [
+        "Both open",
+        "a open, b closed",
+        "a closed, b open",
+        "Both closed"
+      ],
+      "answer": "B",
+      "explanation": "Round = excluded, square = included."
+    }
+  ]
 }

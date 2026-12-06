@@ -49,13 +49,10 @@
     "❌ Osmotic pressure is a colligative property. ✅ Yes — π = CRT depends on solute particle concentration."
   ],
   "examples": [
-    "Group 1: alkali metals (Li, Na, K)",
-    "Group 17: halogens (F, Cl, Br)"
+    "Radius trend measured: Li 152 pm → Na 186 pm → K 227 pm down the group, but Na 186 pm → Mg 160 pm → Al 143 pm across the period — down grows, across shrinks.",
+    "IE trend measured: first ionisation energies rise across period 2 (Li 520 → Ne 2,080 kJ/mol) with dips at Be→B and N→O — the dips are the exam-favourite exceptions."
   ],
   "formulas": [],
-  "importantConcepts": [
-    "Key concept 1 for 02 periodic trends."
-  ],
   "importantNotes": [
     "Important note regarding 02 periodic trends."
   ],
@@ -63,27 +60,38 @@
   "importantTasks": [
     "Task for studying 02 periodic trends."
   ],
-  "keyPoints": [],
+  "keyPoints": [
+    "Periodic trends in one line each: atomic radius falls left→right (rising Z_eff) and rises down a group (new shells); IE and electronegativity mirror the radius; metallic character runs opposite to both."
+  ],
   "mcs": [
     {
-      "question": "Question about 02 periodic trends?",
+      "question": "Electron gain enthalpy is most negative for:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "F",
+        "Cl",
+        "Br",
+        "I"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Chlorine anomaly."
+    },
+    {
+      "question": "Metallic character increases:",
+      "options": [
+        "Across a period",
+        "Down a group",
+        "Left to right",
+        "Never"
+      ],
+      "answer": "B",
+      "explanation": "Falling IE."
     }
   ],
   "practice": [
     "Practice drawing Lewis structures for ionic and covalent compounds.",
     "Practice using the mole concept to convert between mass, moles, and particles.",
-    "Practice identifying limiting reagents in stoichiometric calculations.",
     "Practice calculating percent yield from experimental data.",
     "Practice converting between molarity and molality.",
-    "Practice writing equilibrium expressions (Kc and Kp) from balanced equations.",
-    "Practice applying Le Chatelier's principle to predict equilibrium shifts.",
     "Practice calculating pH of strong acid and strong base solutions.",
     "Practice using pH, pOH, Ka, and Kb relationships.",
     "Practice calculating ΔH using Hess's law and standard enthalpies of formation.",
@@ -92,34 +100,25 @@
     "Practice balancing redox reactions by ion-electron method.",
     "Practice calculating cell potential using standard electrode potentials.",
     "Practice using Faraday's laws to calculate mass deposited during electrolysis.",
-    "Practice applying ideal gas law to find P, V, T, or n.",
     "Practice calculating rms speed and average kinetic energy of gases.",
     "Practice distinguishing ideal from real gas behavior using compressibility factor.",
     "Practice calculating molarity and molality from given data.",
-    "Practice applying Raoult's law to ideal solutions.",
     "Practice calculating colligative properties (ΔTb, ΔTf, π).",
     "Practice predicting molecular geometry using VSEPR theory.",
-    "Practice identifying hybridization from molecular geometry.",
     "Practice drawing resonance structures for common molecules.",
     "Practice naming alkanes, alkenes, and alkynes using IUPAC rules.",
-    "Practice identifying functional groups in organic molecules.",
-    "Practice writing mechanisms for free radical substitution of alkanes.",
-    "Practice writing mechanisms for electrophilic addition to alkenes.",
     "Practice predicting products of electrophilic substitution on benzene.",
     "Practice calculating empirical and molecular formulas from composition data.",
-    "Practice solving gas law problems combining multiple variables.",
     "Practice calculating bond energy from reaction enthalpies.",
-    "Practice using Born-Haber cycles to calculate lattice energy.",
-    "Practice identifying types of solid-state structures (ionic, molecular, covalent, metallic)."
+    "Practice using Born-Haber cycles to calculate lattice energy."
   ],
   "practiceQuestions": [
     "Practice drawing Lewis structures for ionic and covalent compounds.",
     "Practice using the mole concept to convert between mass, moles, and particles.",
-    "Practice identifying limiting reagents in stoichiometric calculations.",
+    "Explain why Cl has higher EA magnitude than F.",
     "Practice calculating percent yield from experimental data.",
     "Practice converting between molarity and molality.",
-    "Practice writing equilibrium expressions (Kc and Kp) from balanced equations.",
-    "Practice applying Le Chatelier's principle to predict equilibrium shifts.",
+    "Explain why Cl has higher EA magnitude than F.",
     "Practice calculating pH of strong acid and strong base solutions.",
     "Practice using pH, pOH, Ka, and Kb relationships.",
     "Practice calculating ΔH using Hess's law and standard enthalpies of formation.",
@@ -128,51 +127,99 @@
     "Practice balancing redox reactions by ion-electron method.",
     "Practice calculating cell potential using standard electrode potentials.",
     "Practice using Faraday's laws to calculate mass deposited during electrolysis.",
-    "Practice applying ideal gas law to find P, V, T, or n.",
     "Practice calculating rms speed and average kinetic energy of gases.",
     "Practice distinguishing ideal from real gas behavior using compressibility factor.",
     "Practice calculating molarity and molality from given data.",
-    "Practice applying Raoult's law to ideal solutions.",
+    "Explain why Cl has higher EA magnitude than F.",
     "Practice calculating colligative properties (ΔTb, ΔTf, π).",
     "Practice predicting molecular geometry using VSEPR theory.",
-    "Practice identifying hybridization from molecular geometry.",
     "Practice drawing resonance structures for common molecules.",
     "Practice naming alkanes, alkenes, and alkynes using IUPAC rules.",
-    "Practice identifying functional groups in organic molecules.",
-    "Practice writing mechanisms for free radical substitution of alkanes.",
-    "Practice writing mechanisms for electrophilic addition to alkenes.",
+    "Explain why Cl has higher EA magnitude than F.",
+    "Explain why Cl has higher EA magnitude than F.",
     "Practice predicting products of electrophilic substitution on benzene.",
     "Practice calculating empirical and molecular formulas from composition data.",
-    "Practice solving gas law problems combining multiple variables.",
     "Practice calculating bond energy from reaction enthalpies.",
     "Practice using Born-Haber cycles to calculate lattice energy.",
-    "Practice identifying types of solid-state structures (ionic, molecular, covalent, metallic)."
+    "Explain why Cl has higher EA magnitude than F."
   ],
-  "specialNotes": [],
+  "specialNotes": [
+    "Cl > F in electron affinity (small F interelectronic repulsion) is the classic anomaly."
+  ],
   "summary": "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.",
   "animation3D": "chemistry",
   "motionGraphics": "chemistry",
   "duplicateType": 2,
   "tabGroup": "periodic-trends",
-  "examShortTricks": [
-    "Trick 1"
-  ],
   "examNotes": [
-    "Exam note 1."
+    "Five trends: atomic radius, ionic radius, IE, EA, electronegativity — direction + reason for each."
   ],
   "mcqs": [
     {
-      "question": "Question about 02 periodic trends?",
+      "question": "Electron gain enthalpy is most negative for:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "F",
+        "Cl",
+        "Br",
+        "I"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Chlorine anomaly."
+    },
+    {
+      "question": "Metallic character increases:",
+      "options": [
+        "Across a period",
+        "Down a group",
+        "Left to right",
+        "Never"
+      ],
+      "answer": "B",
+      "explanation": "Falling IE."
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the trend of atomic radius across period 3 (Na → Cl).",
+      "steps": [
+        "Same shell (n = 3) filled across the period",
+        "Z_eff = Z − σ rises as Z grows",
+        "Greater pull contracts the shell"
+      ],
+      "answer": "Radius falls from Na (186 pm) to Cl (99 pm)."
+    },
+    {
+      "id": "2",
+      "question": "Why does ionization energy fall down group 1?",
+      "steps": [
+        "Each step adds a shell",
+        "Outer electron farther from nucleus",
+        "Inner shells shield (σ rises) → easier removal"
+      ],
+      "answer": "Size and shielding increase; IE decreases Li > Na > K > Rb > Cs."
+    },
+    {
+      "id": "3",
+      "question": "Why is the electron affinity of Cl higher than F?",
+      "steps": [
+        "F's compact 2p shell forces the incoming electron next to existing pairs",
+        "Repulsion reduces the energy released",
+        "Cl's larger 3p shell relieves repulsion"
+      ],
+      "answer": "Inter-electronic repulsion in small F lowers its EA below Cl."
+    },
+    {
+      "id": "4",
+      "question": "Arrange Na, Mg, Al by metallic character and justify.",
+      "steps": [
+        "Metallic character = ease of losing electrons",
+        "IE₁ rises Na < Mg < Al",
+        "Loss becomes harder across the period"
+      ],
+      "answer": "Na > Mg > Al (decreasing metallic character)."
+    }
+  ],
   "visualization": {
     "type": "map",
     "component": "PeriodicTableView",
@@ -246,5 +293,20 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Arrange Na⁺, Mg²⁺, Al³⁺ by radius and justify."
+  ],
+  "importantConcepts": [
+    "Effective nuclear charge drives everything: across a period Zeff rises (same shell, more protons) → radius ↓, IE ↑, EA more negative, electronegativity ↑; down a group shells increase → radius ↑, IE ↓, metallic character ↑.",
+    "The two IE anomalies and their reasons: Be > B (Be's 2s² is a filled, penetrating subshell; B removes from higher-energy 2p¹) and N > O (N's 2p³ is half-filled and symmetric; O's first removal creates a paired, repelled 2p⁴).",
+    "Electron-affinity anomaly: Cl (−349 kJ/mol) beats F (−328) despite F's higher electronegativity, because F's tiny 2p shell suffers severe interelectronic repulsion when the extra electron arrives."
+  ],
+  "examShortTricks": [
+    "Every trend MCQ reduces to: count shells (down) vs Zeff (across) — decide which the option changes and the answer follows.",
+    "For IE comparisons involving Be/B or N/O, name the subshell argument explicitly ('half-filled stability' / 'penetration') — the reason carries the mark, not the order."
+  ],
+  "universalFacts": [
+    "Oganesson (Og, Z = 118) honours Yuri Oganessian — only the second element named after a living scientist (after Seaborgium)."
+  ]
 }

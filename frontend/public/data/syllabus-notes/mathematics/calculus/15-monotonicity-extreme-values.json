@@ -220,5 +220,70 @@
       "**NEB-style (6m): Find the absolute maximum and minimum of f(x) = x³ − 3x on [−2, 2].** — **Candidates:** critical points from the previous analysis: x = −1, 1; **plus endpoints** x = −2, 2 (the EVT guarantees absolute extrema exist on the closed interval, and they may sit at the ends). **Compare values:** f(−2) = −8 + 6 = −2; f(−1) = −1 + 3 = **2**; f(1) = 1 − 3 = −2; f(2) = 8 − 6 = **2**. **Verdict:** absolute **maximum 2** attained at both x = −1 and x = 2; absolute **minimum −2** attained at both x = 1 and x = −2. **Deep point:** the tie (local max value = endpoint value) shows absolute and local classifications are independent — x = 2 is an endpoint, not a critical point, yet it shares the absolute maximum; comparing *all* candidates is the only safe protocol.",
       "**NEB-style (6m): A rectangle has perimeter 40 cm. Find the dimensions that maximise its area, justifying the maximum.** — **Translate:** sides x and y with 2x + 2y = 40 ⟹ y = 20 − x, 0 < x < 20. **Objective:** A(x) = x(20 − x) = 20x − x². **Critical point:** A′ = 20 − 2x = 0 ⟹ **x = 10**. **Classify:** A″ = −4 < 0 ⟹ concave down everywhere ⟹ the critical point is the **absolute maximum** (a concave-down parabola's vertex is its global top). **Answer:** x = 10, y = 10 — the **square of side 10 cm**, area 100 cm². **Context sentence:** among all rectangles with perimeter 40, the square encloses the most area. **Deep point:** the optimisation grammar — constraint eliminates a variable, the derivative finds the critical point, the second derivative (or sign change) justifies, and the answer returns to the problem's units; the justification sentence is worth as much as the computation."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the intervals of increase of f(x) = x² − 4x + 3.",
+      "steps": [
+        "f′(x) = 2x − 4 > 0",
+        "x > 2"
+      ],
+      "answer": "Increasing on (2, ∞), decreasing on (−∞, 2)."
+    },
+    {
+      "id": "2",
+      "question": "Find the extreme values of f(x) = x³ − 3x.",
+      "steps": [
+        "f′ = 3x² − 3 = 0 → x = ±1",
+        "f″ = 6x: at x=1 f″>0 (min, f=−2); x=−1 f″<0 (max, f=2)"
+      ],
+      "answer": "Local max 2 at x = −1; local min −2 at x = 1."
+    },
+    {
+      "id": "3",
+      "question": "State the tangent and normal to y = x² at x = 1.",
+      "steps": [
+        "Slope m = 2x = 2",
+        "Tangent: y − 1 = 2(x − 1) → y = 2x − 1",
+        "Normal slope = −1/2"
+      ],
+      "answer": "Tangent y = 2x − 1; normal y = (−x/2) + 3/2."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "A stationary point of $f$ is necessarily:",
+      "options": [
+        "a local maximum",
+        "a local minimum",
+        "a turning point",
+        "only a candidate extremum"
+      ],
+      "answer": "D",
+      "explanation": "$f'(c)=0$ is necessary but not sufficient; $y=x^3$ at 0 is stationary with no extremum."
+    },
+    {
+      "question": "For the absolute maximum of a continuous $f$ on $[a,b]$, consider:",
+      "options": [
+        "only critical points",
+        "only the endpoints",
+        "critical points AND both endpoints",
+        "the midpoint"
+      ],
+      "answer": "C",
+      "explanation": "A maximum can sit at an endpoint, so critical values must be compared with $f(a)$ and $f(b)$."
+    },
+    {
+      "question": "If $f'(x)<0$ throughout $(a,b)$ then $f$ is:",
+      "options": [
+        "increasing",
+        "decreasing",
+        "concave",
+        "constant"
+      ],
+      "answer": "B",
+      "explanation": "A negative derivative over the whole interval means strictly decreasing there."
+    }
+  ]
 }

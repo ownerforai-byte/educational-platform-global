@@ -57,9 +57,8 @@
     "log-diff: y = u^v ⟹ y′ = y(v′ ln u + vu′/u)"
   ],
   "numericals": [
-    "Use  f'(x) = lim [f(x+h)−f(x)]/h  — pick reasonable values, solve, and check the units.",
-    "Use  (fg)' = f'g + fg'  — pick reasonable values, solve, and check the units.",
-    "Use  d/dx xⁿ = nx^{n−1}  — pick reasonable values, solve, and check the units."
+    "Implicit: x² + y² = 25 → 2x + 2y·y′ = 0 → y′ = −x/y (slope of the circle at a point).",
+    "Second derivative of x³ − 3x²: 6x − 6; use for concavity at x = 1 (−ve → concave)."
   ],
   "keyPoints": [
     "Product rule: (fg)' = f'g + fg'. Quotient rule: (f/g)' = (f'g - fg')/g^2. Chain rule: (f o g)' = f'(g(x)) g'(x), i.e. dy/dx = dy/du du/dx - the master rule. Parametric: x = x(t), y = y(t) => dy/dx = (dy/dt)/(dx/dt); d^2y/dx^2 = [d/dt(dy/dx)]/(dx/dt) - divide by dx/dt again. Implicit: differentiate F(x, y) = 0 in x with y = y(x), solve for dy/dx. Logarithmic differentiation for u(x)^v(x): ln y = v ln u => y' = y(v' ln u + vu'/u) - handles x^x, (sin x)^cos x, (1+x)^(1/x). Higher orders: f'', f'''...; Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k)."
@@ -161,5 +160,87 @@
   ],
   "examNotes": [
     "For \"show that\" derivative questions, keep y in the final answer when the target form does - substituting it out loses the match."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Differentiate y = x²·sin x.",
+      "steps": [
+        "Product rule: (uv)′ = u′v + uv′",
+        "u = x², v = sin x",
+        "2x·sin x + x²·cos x"
+      ],
+      "answer": "2x sin x + x² cos x."
+    },
+    {
+      "id": "2",
+      "question": "Differentiate y = sin(x²) — state the rule used.",
+      "steps": [
+        "Chain rule: outer′ × inner′",
+        "cos(x²) · 2x"
+      ],
+      "answer": "2x cos(x²)."
+    },
+    {
+      "id": "3",
+      "question": "Differentiate y = x/(x+1).",
+      "steps": [
+        "Quotient rule: (u′v − uv′)/v²",
+        "[1·(x+1) − x·1]/(x+1)²"
+      ],
+      "answer": "1/(x+1)²."
+    },
+    {
+      "id": "4",
+      "question": "If x = t², y = 2t, find dy/dx.",
+      "steps": [
+        "dy/dt = 2, dx/dt = 2t",
+        "dy/dx = (dy/dt)/(dx/dt) = 2/(2t) = 1/t"
+      ],
+      "answer": "1/t (parametric rule)."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The chain rule gives d/dx f(g(x)) =",
+      "options": [
+        "f′(x)g′(x)",
+        "f′(g(x))·g′(x)",
+        "f(g′(x))",
+        "g′(f(x))"
+      ],
+      "answer": "B",
+      "explanation": "Differentiate the outer at the inner value, times the inner derivative."
+    },
+    {
+      "question": "d/dx (u/v) is:",
+      "options": [
+        "u′/v",
+        "(u′v − uv′)/v²",
+        "(uv′ − u′v)/v²",
+        "u′v′"
+      ],
+      "answer": "B",
+      "explanation": "Quotient rule — order matters in the numerator."
+    },
+    {
+      "question": "For parametric curves, dy/dx =",
+      "options": [
+        "dy/dt × dx/dt",
+        "(dy/dt)/(dx/dt)",
+        "dx/dy",
+        "dt/dx"
+      ],
+      "answer": "B",
+      "explanation": "Chain through the parameter."
+    }
+  ],
+  "specialNotes": [
+    "Product/quotient/chain order of application: simplify first — rewriting x/(x+1) as 1 − 1/(x+1) makes differentiation trivial.",
+    "Implicit differentiation: differentiate every term, attaching y′ to y-terms, then solve for y′."
+  ],
+  "importantTasks": [
+    "Differentiate five functions covering product, quotient, chain, parametric and implicit cases.",
+    "Find the second derivative of one function and interpret its sign (concavity)."
   ]
 }

@@ -33,7 +33,11 @@
   "bounds": [
     "Out of scope: topics of neighbouring units in Chemistry — don't mix them."
   ],
-  "practice": [],
+  "practice": [
+    "Convert percentage (or mass) composition to mole ratios and reduce to whole numbers.",
+    "Scale the empirical formula by n = molar mass ÷ empirical formula mass.",
+    "Cross-check: the empirical mass of the molecular formula must reproduce the given molar mass."
+  ],
   "universalFacts": [
     "%E = (mass of E per mole ÷ M_r) × 100; Σ%E = 100.",
     "Urea CO(NH₂)₂, M_r 60: %N = 28/60×100 = 46.67% — the \"46-0-0\" bag derived.",
@@ -62,8 +66,8 @@
   ],
   "formulas": [
     "%E = (mass of E per mole ÷ M_r) × 100",
-    "M_r = Σ A_r",
-    "M_r = 2 × vapour density (H₂ = 2)",
+    "Molecular mass = sum of atomic masses: C₆H₁₂O₆ = 6(12) + 12(1) + 6(16) = 180 u — the number that turns the empirical formula into the molecular one.",
+    "Molecular mass from vapour density: M = 2 × VD — a measured VD of 90 gives M = 180, which combined with the empirical formula CH₂O (30) yields n = 6 → C₆H₁₂O₆.",
     "n = M_r / E_r (empirical → molecular)",
     "%C = mass CO₂ × 12/44 × 100 / mass sample",
     "%H = mass H₂O × 2/18 × 100 / mass sample",
@@ -199,5 +203,77 @@
       "explanation": "Ionic lattices have simplest ratios only."
     }
   ],
-  "mcs": []
+  "mcs": [
+    {
+      "question": "A compound is 85.7% C and 14.3% H (C = 12, H = 1). Empirical formula:",
+      "options": [
+        "CH",
+        "CH₂",
+        "CH₄",
+        "C₂H₆"
+      ],
+      "answer": "B",
+      "explanation": "C 7.14, H 14.3 → ratio 1 : 2."
+    },
+    {
+      "question": "If the empirical formula is CH₂O (mass 30) and molar mass is 90, the molecular formula is:",
+      "options": [
+        "CHO₃",
+        "C₃H₆O₃",
+        "C₂H₄O₂",
+        "C₆H₁₂O₆"
+      ],
+      "answer": "B",
+      "explanation": "n = 90/30 = 3 → C₃H₆O₃."
+    },
+    {
+      "question": "Which data pair can give the molecular formula?",
+      "options": [
+        "% composition alone",
+        "Empirical formula + molar mass",
+        "Colour and smell",
+        "Melting point alone"
+      ],
+      "answer": "B",
+      "explanation": "The multiple n needs the molar mass."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Determine empirical and molecular formula from percentage composition.",
+      "steps": [
+        "Convert % to grams (assume 100 g)",
+        "Divide by atomic masses → mole ratio",
+        "Divide by smallest → empirical formula",
+        "n = M/empirical mass → molecular formula"
+      ],
+      "answer": "The four-step empirical-formula workflow."
+    }
+  ],
+  "examNotes": [
+    "Show the mole-ratio table — layout earns method marks."
+  ],
+  "specialNotes": [
+    "Ratios like 1:1.5 must be doubled to 2:3 — handle non-integer ratios carefully."
+  ],
+  "importantNotes": [
+    "Empirical = simplest whole-number ratio.",
+    "Molecular = n × empirical, where n = M ÷ empirical mass — empirical CH₂O (30) with M = 180 gives n = 6 (glucose); the SAME empirical formula with M = 30 would be formaldehyde, which is why the molecular step is never optional."
+  ],
+  "importantTasks": [
+    "Solve three empirical→molecular formula problems end to end."
+  ],
+  "importantConcepts": [
+    "The two-formula chain: percentages → empirical ratio → empirical formula → molecular formula via n = M/empirical-mass. Example: 85.7 % C, 14.3 % H → CH₂ (14) → with M = 42 → C₃H₆ (propene).",
+    "Combustion analysis as data source: burn a known mass, catch CO₂ and H₂O, convert to %C and %H — the carbon goes to CO₂ (12/44 of its mass), hydrogen to H₂O (2/18). Example: 0.30 g organic compound gives 0.44 g CO₂ → C mass = 0.12 g → 40 % C."
+  ],
+  "examShortTricks": [
+    "Memorise the conversion factors: %C = 12 × mass(CO₂)/(44 × sample); %H = 2 × mass(H₂O)/(18 × sample) — two fractions solve all combustion problems.",
+    "Check oxygen by subtraction: O % = 100 − (C + H + …) — the balance closes the analysis."
+  ],
+  "importantStatements": [
+    "Empirical and molecular formulas are determined from percentage composition and molar mass.",
+    "In combustion analysis the carbon and hydrogen of an organic compound are recovered as CO₂ and H₂O and converted to percentage composition."
+  ]
 }

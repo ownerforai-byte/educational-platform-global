@@ -13,24 +13,175 @@
     "**Exam caution.** The dot product of three vectors such as (a · b) · c is meaningless; use parentheses only where the scalar is multiplied by a vector.",
     "**Dot product — the classified readings**\n\n| Reading | Formula | Use |\n|---|---|---|\n| Geometric | a . b = |a||b| cos(theta) | Angle between vectors |\n| Component | a . b = a1b1 + a2b2 + a3b3 | Fast computation |\n| Projection | a . b-hat = length of a along b | Work done, shadow length |\n| Orthogonality test | a . b = 0 | Perpendicularity without angles |\n| Sign diagnostic | positive acute, negative obtuse | Quick angle sense |"
   ],
-  "confusion": [],
-  "practice": [],
-  "universalFacts": [],
+  "confusion": [
+    "❌ The dot product of two vectors is a vector. ✅ It is a scalar — magnitude only, no direction.",
+    "❌ a·b = 0 means one vector is zero. ✅ Non-zero vectors with a·b = 0 are perpendicular — cos 90° = 0."
+  ],
+  "practice": [
+    "Compute five dot products with angles and classify acute/right/obtuse.",
+    "Solve three unknown-component perpendicularity problems."
+  ],
   "animation3D": "vectors",
   "motionGraphics": "vectors",
-  "examples": [],
-  "practiceQuestions": [],
-  "formulas": [],
-  "keyPoints": [],
+  "practiceQuestions": [
+    "Find the angle between (1,2,2) and (2,−1,2) — expect cosθ = 2/9.",
+    "For which λ is (2,λ,1) ⊥ (1,−2,3)?",
+    "Compute the projection of (3,4,0) on (1,0,0) and interpret it."
+  ],
   "summary": "In components a·b = Σaᵢbᵢ; the product is commutative, distributes over addition, and a·a = |a|².",
-  "specialNotes": [],
-  "importantStatements": [],
-  "importantNotes": [],
-  "examShortTricks": [],
-  "examNotes": [],
-  "mcs": [],
-  "importantConcepts": [],
-  "importantTasks": [],
+  "specialNotes": [
+    "Dot product tests perpendicularity instantly — the go-to tool for right angles in 3D.",
+    "cosθ = a·b/(|a||b|) gives the angle between vectors AND between lines (via direction vectors)."
+  ],
+  "importantStatements": [
+    "The dot product of two vectors equals the product of their magnitudes and the cosine of the angle between them.",
+    "Two non-zero vectors are perpendicular if and only if their dot product is zero."
+  ],
+  "importantNotes": [
+    "a·b = |a||b|cosθ = a₁b₁+a₂b₂+a₃b₃ — geometric and component forms.",
+    "Key uses: angle, ⊥ test, projection (a·b)/|b|, work W = F·d."
+  ],
+  "examNotes": [
+    "Angle between vectors: cosθ = a·b/(|a||b|) — quote before substituting; take the inverse cosine at the end.",
+    "Perpendicularity: a·b = 0 is the fastest test in 3D — use it before any angle computation."
+  ],
+  "mcs": [
+    {
+      "question": "a·b = 0 with both non-zero means:",
+      "options": [
+        "Parallel",
+        "Perpendicular",
+        "Equal",
+        "Opposite"
+      ],
+      "answer": "B",
+      "explanation": "cos 90° = 0."
+    },
+    {
+      "question": "a·a equals:",
+      "options": [
+        "0",
+        "|a|",
+        "|a|²",
+        "1"
+      ],
+      "answer": "C",
+      "explanation": "cos 0 = 1 → a·a = |a|²."
+    },
+    {
+      "question": "The dot product is:",
+      "options": [
+        "A vector",
+        "A scalar",
+        "Always positive",
+        "Anti-commutative"
+      ],
+      "answer": "B",
+      "explanation": "Scalar output; a·b = b·a."
+    }
+  ],
+  "importantTasks": [
+    "Compute five dot products and the corresponding angles.",
+    "Prove the Cauchy–Schwarz inequality |a·b| ≤ |a||b| from cos²θ ≤ 1."
+  ],
   "duplicateType": 1,
-  "visualType": "dot-product-vectors"
+  "visualType": "dot-product-vectors",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the scalar (dot) product and its geometric meaning.",
+      "steps": [
+        "a·b = |a||b|cosθ",
+        "Projection of a on b times |b|",
+        "Scalar result — commutative"
+      ],
+      "answer": "a·b = |a||b|cosθ (θ = angle between them)."
+    },
+    {
+      "id": "2",
+      "question": "If a = 2i + 3j − k and b = i − 2j + 2k, find a·b and the angle between them.",
+      "steps": [
+        "a·b = 2 − 6 − 2 = −6",
+        "|a| = √14, |b| = 3",
+        "cosθ = −6/(3√14)"
+      ],
+      "answer": "a·b = −6; cosθ = −2/√14 → θ ≈ 122°."
+    },
+    {
+      "id": "3",
+      "question": "State the perpendicularity condition and find λ if (i + λj − k) ⊥ (2i − j + 2k).",
+      "steps": [
+        "a ⊥ b ⇔ a·b = 0",
+        "2 − λ − 2 = 0 → −λ = 0"
+      ],
+      "answer": "λ = 0."
+    }
+  ],
+  "numericals": [
+    "Work done: W = F·d = |F||d|cosθ — 10 N force, 5 m displacement at 60° → 25 J.",
+    "Projection of a on b = (a·b)/|b| — compute for a = (1,2,2), b = (2,0,1): (2+0+2)/√5 = 4/√5."
+  ],
+  "mcqs": [
+    {
+      "question": "a·b = 0 with both non-zero means:",
+      "options": [
+        "Parallel",
+        "Perpendicular",
+        "Equal",
+        "Opposite"
+      ],
+      "answer": "B",
+      "explanation": "cos 90° = 0."
+    },
+    {
+      "question": "a·a equals:",
+      "options": [
+        "0",
+        "|a|",
+        "|a|²",
+        "1"
+      ],
+      "answer": "C",
+      "explanation": "cos 0 = 1 → a·a = |a|²."
+    },
+    {
+      "question": "The dot product is:",
+      "options": [
+        "A vector",
+        "A scalar",
+        "Always positive",
+        "Anti-commutative"
+      ],
+      "answer": "B",
+      "explanation": "Scalar output; a·b = b·a."
+    }
+  ],
+  "formulas": [
+    "a·b = |a||b|cos θ = a₁b₁ + a₂b₂ + a₃b₃ (a scalar)",
+    "Perpendicular ⇔ a·b = 0; cos θ = a·b/(|a||b|)",
+    "Work: W = F·d; |a ± b|² = |a|² + |b|² ± 2a·b"
+  ],
+  "keyPoints": [
+    "Dot product is commutative and distributive over addition but yields a SCALAR, not a vector.",
+    "a·a = |a|², the fastest magnitude route.",
+    "Sign of a·b tells the angle class: positive acute, zero right, negative obtuse."
+  ],
+  "examples": [
+    "Example: a = (2,3,1), b = (1,−2,4): a·b = 2−6+4 = 0 → perpendicular, no angle computation needed.",
+    "Example: |a| = 5, |b| = 3, θ = 60°: a·b = 15 × 0.5 = 7.5."
+  ],
+  "examShortTricks": [
+    "Test perpendicularity by the component dot before computing any angle — many 'find θ' questions secretly have cos θ = 0.",
+    "Expand |a+b|² = |a|²+|b|²+2a·b to recover a·b from resultant magnitudes — the reverse-question trick."
+  ],
+  "universalFacts": [
+    "The work done by a constant force is the dot product of force and displacement — physics reads this chapter directly.",
+    "Projection of a on b has magnitude a·b/|b| — dot products measure shadows."
+  ],
+  "importantConcepts": [
+    "Definition and reading: a·b = |a||b|cos θ is a SCALAR — positive when the angle is acute, zero when perpendicular, negative when obtuse; the sign alone classifies the angle. Example: (1,2)·(2,−1) = 0 — perpendicular at a glance.",
+    "Component formula: a·b = a₁b₁ + a₂b₂ — multiply pairwise, add; the definition and the formula are equivalent. Example: (3,4)·(1,−2) = 3 − 8 = −5, an obtuse angle since negative.",
+    "Geometric meaning: a·b = |a| × (projection of b on a) — the product of one magnitude and the other's shadow. Example: |(3,4)| = 5 and b's projection = −1, so a·b = −5.",
+    "Applications: work W = F·d, perpendicularity tests, and cos θ = a·b/(|a||b|) for angles — one product, three uses. Example: cos θ between (1,0) and (1,1): 1/(1·√2) = 1/√2, θ = 45°."
+  ]
 }

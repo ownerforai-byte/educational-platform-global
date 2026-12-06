@@ -33,7 +33,11 @@
     "Out of scope: detailed quantum mechanical model, spin-orbit coupling, multi-electron atoms — later topics.",
     "State the limit/condition where a rule stops being valid before applying it."
   ],
-  "practice": [],
+  "practice": [
+    "Sketch the energy-level diagram of hydrogen and label n = 1…∞ with E = −13.6/n² eV.",
+    "Derive rₙ = 0.529 n² Å and Eₙ = −13.6/n² eV by combining Coulomb attraction with quantised angular momentum.",
+    "Use ΔE = hν to compute the wavelength of the first Balmer line (n = 3 → 2)."
+  ],
   "universalFacts": [
     "Bohr's postulates: stationary states; mvr = nħ; hν = Eᵢ - E_f; correspondence n→∞.",
     "Radius: rₙ = n²a₀/Z; Velocity: vₙ = Zv₁/n; Energy: Eₙ = -13.6Z²/n² eV.",
@@ -66,7 +70,7 @@
     "mvr = n·h/2π (quantized angular momentum)",
     "rₙ = n²a₀/Z where a₀ = 4πε₀ħ²/me² = 0.529 Å",
     "vₙ = Z·e²/2ε₀nh = Z·v₁/n where v₁ = 2.18×10⁶ m/s",
-    "Eₙ = -13.6·Z²/n² eV (total energy)",
+    "Bohr energy: Eₙ = −13.6·Z²/n² eV — negative because the electron is bound; e.g. H in n = 2 sits at −3.4 eV, so ionising it from there needs only 3.4 eV.",
     "1/λ = R·Z²(1/n_f² - 1/nᵢ²) where R = 1.097×10⁷ m⁻¹",
     "IE = 13.6·Z² eV (ionization energy)",
     "KE = -E; PE = 2E (virial theorem for 1/r potential)",
@@ -82,11 +86,7 @@
     "He⁺ 2→1: ΔE = 40.8 eV; λ = 30.4 nm (Lyman-α for Z=2)."
   ],
   "keyPoints": [
-    "Bohr's 4 postulates: stationary states; mvr = nħ; hν = Eᵢ - E_f; correspondence n→∞.",
-    "Formulas: rₙ = n²a₀/Z, vₙ = Zv₁/n, Eₙ = -13.6Z²/n² eV.",
-    "Rydberg: 1/λ = RZ²(1/n_f² - 1/nᵢ²); Lyman (UV), Balmer (vis), Paschen (IR).",
-    "Works for H, He⁺, Li²⁺...; fails for multi-e⁻ atoms, fine structure, Zeeman/Stark.",
-    "KE = -E, PE = 2E; IE = 13.6Z² eV."
+    "In a Bohr orbit the electron's kinetic energy is −E and potential energy is 2E (so PE = −2KE), and the ionisation energy from level n is 13.6·Z²/n² eV — for hydrogen's ground state, exactly 13.6 eV."
   ],
   "summary": "Bohr's model (1913) introduced quantized orbits (mvr = nħ) where electrons don't radiate. Derived formulas: rₙ = n²a₀/Z, vₙ = Zv₁/n, Eₙ = -13.6Z²/n² eV. Explains hydrogen spectrum via 1/λ = RZ²(1/n_f² - 1/nᵢ²). Works for H-like ions only; fails for multi-electron atoms, fine structure, Zeeman/Stark. Correspondence principle: n→∞ recovers classical physics. Figures: Bohr orbits, energy level diagram, spectral series regions.",
   "mcqs": [
@@ -190,5 +190,89 @@
       "explanation": "v₁(He⁺) = Z·v₁(H) = 2 × 2.18×10⁶ = 4.36×10⁶ m/s."
     }
   ],
-  "mcs": []
+  "mcs": [
+    {
+      "question": "In Bohr's model, the angular momentum of the electron is:",
+      "options": [
+        "nh/2π",
+        "h/2π",
+        "n²h",
+        "nh"
+      ],
+      "answer": "A",
+      "explanation": "mvr = nh/2π is the quantisation postulate."
+    },
+    {
+      "question": "The energy of an electron in the n-th orbit of hydrogen is:",
+      "options": [
+        "−13.6 n² eV",
+        "−13.6/n² eV",
+        "13.6/n eV",
+        "+13.6/n² eV"
+      ],
+      "answer": "B",
+      "explanation": "Energy is negative (bound) and falls as 1/n²."
+    },
+    {
+      "question": "Bohr's model explains quantitatively:",
+      "options": [
+        "Multi-electron spectra",
+        "The hydrogen line spectrum",
+        "Zeeman effect",
+        "Chemical bonding"
+      ],
+      "answer": "B",
+      "explanation": "It is exact only for one-electron systems."
+    },
+    {
+      "question": "When an electron jumps from n = 4 to n = 2, the line belongs to:",
+      "options": [
+        "Lyman series",
+        "Balmer series",
+        "Paschen series",
+        "Brackett series"
+      ],
+      "answer": "B",
+      "explanation": "Series are named by the final level n = 2 → Balmer (visible)."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Bohr's postulates and their application to hydrogen.",
+      "steps": [
+        "Electrons revolve in fixed orbits without radiating",
+        "Angular momentum mvr = nh/2π — quantisation",
+        "Energy radiated only in jumps: hν = E₂ − E₁",
+        "Explains hydrogen line spectrum"
+      ],
+      "answer": "Quantised orbits and jump-emission reproduce the hydrogen spectrum."
+    }
+  ],
+  "examNotes": [
+    "Link the third postulate to the Balmer series explicitly — that is the application mark."
+  ],
+  "specialNotes": [
+    "Radius rₙ ∝ n² and energy Eₙ = −13.6/n² eV — the two derived results to memorise."
+  ],
+  "importantNotes": [
+    "Angular momentum is quantised: mvr = nh/2π (n = 1, 2, 3…) — Bohr's ad hoc postulate, later derived from de Broglie's standing-wave condition 2πr = nλ.",
+    "hν = E₂ − E₁ explains line spectra."
+  ],
+  "importantTasks": [
+    "Derive the energy expression Eₙ = −13.6/n² eV from the postulates."
+  ],
+  "examShortTricks": [
+    "Most passed → empty space. Few deflected → concentrated charge. Very few back → massive nucleus.",
+    "Stability problem: orbiting e⁻ should radiate → spiral in → atom collapses (doesn't happen).",
+    "Spectra problem: predicts continuous, observes discrete lines.",
+    "d ∝ 1/K: higher energy alpha gets closer to nucleus.",
+    "R = R₀A^(1/3): nuclear size grows slowly with mass number."
+  ],
+  "importantStatements": [],
+  "importantConcepts": [
+    "Bohr's postulates in compact form: (1) electrons move in fixed circular orbits with quantised angular momentum mvr = nh/2π; (2) no radiation while in an orbit; (3) radiation occurs only on jumping between orbits, hν = E₂ − E₁.",
+    "The model's numerical victories: hydrogen's radius rₙ = 0.529n² Å and energy Eₙ = −13.6/n² eV fall straight out of the postulates. Example: r₂ = 2.12 Å, E₂ = −3.4 eV — the level diagram of every hydrogen question.",
+    "Bohr's model explains atomic spectra as level differences: the Balmer, Lyman and Paschen series are transitions to n = 2, 1, 3 respectively. Example: 3→2 gives 656 nm red, the first line an exam asks for."
+  ]
 }

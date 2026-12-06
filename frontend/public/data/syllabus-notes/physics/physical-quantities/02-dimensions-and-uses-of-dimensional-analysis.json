@@ -40,10 +40,7 @@
   ],
   "summary": "Dimensions are the grammar of physics: every quantity reduces to powers of M, L, T — force $MLT^{-2}$, work $ML^2T^{-2}$, power $ML^2T^{-3}$, pressure $ML^{-1}T^{-2}$. The **principle of homogeneity** demands the same dimensions in every term of a correct equation, which powers the four uses of dimensional analysis: verifying equations ($s = ut + \\frac{1}{2}at^2$ and $v^2 = u^2 + 2as$ both check out), deriving relations ($T = k\\sqrt{l/g}$ for the pendulum), converting units ($n_2 = n_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$, e.g. 5 kg = 5000 g), and finding the units of constants. Its limits: dimensionless constants stay hidden, added terms of different dimensions and transcendental functions cannot be handled, and identical dimensions (work vs torque) are indistinguishable.",
   "specialNotes": [
-    "Note 1: Memorise the standard table — NEB asks dimensional formulas of force, momentum, power, pressure, G, h, viscosity and surface tension nearly every year.",
-    "Note 2: In derivation questions, ALWAYS begin by writing the assumed product-of-powers form and end by interpreting the exponents.",
-    "Note 3: When converting units, keep the dimensional exponents of the QUANTITY (not of the units) — the commonest source of sign errors.",
-    "Note 4: Dimensionless groups (Reynolds number, Mach number) are the basis of scale-model testing in engineering — same dimensions in, same physics out."
+    "Energy dimensions [ML²T⁻²] and power [ML²T⁻³] appear constantly — memorise them."
   ],
   "importantStatements": [
     "\"Nature's equations are dimensionally literate — a wrong equation cannot spell its own units.\""
@@ -190,11 +187,7 @@
     "**Homogeneity is a necessary, not sufficient, condition:** it can reject wrong equations but cannot prove right ones."
   ],
   "importantTasks": [
-    "Task 1: Prepare a memorised table of 15 standard dimensional formulas (force → luminous flux).",
-    "Task 2: Derive $T = 2\\pi\\sqrt{l/g}$, $v = \\sqrt{F/\\mu}$ and $F = 6\\pi\\eta rv$ fully by the powers method.",
-    "Task 3: Convert 1 atmosphere (10⁵ Pa) into CGS units and verify with the definition 1 barye = 1 dyn/cm².",
-    "Task 4: Solve the NEB past question on finding the dimensions of a and b in a given equation, and the ratio a/b.",
-    "Task 5: Write three physics equations you know and verify each dimensionally — one where it passes, then invent one that fails."
+    "Derive one physical relation dimensionally and check two equations for homogeneity."
   ],
   "specificConditions": [
     "**Homogeneity Constraint:** Only quantities with the same dimensional formula can be added, subtracted, or equated in an equation. Term-by-term analysis is mandatory.",
@@ -388,6 +381,29 @@
       ],
       "answer": "A",
       "explanation": "Refractive index is a ratio of two speeds — dimensionless."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain dimensional formulae and their uses.",
+      "steps": [
+        "Write quantities in [M], [L], [T] powers",
+        "Uses: checking equations, deriving relations, unit conversion",
+        "Limitations: dimensionless constants (sin θ, π), no vector information"
+      ],
+      "answer": "Dimensional analysis checks homogeneity and suggests relations but cannot fix dimensionless constants."
+    },
+    {
+      "id": "2",
+      "question": "Derive the time period of a simple pendulum dimensionally.",
+      "steps": [
+        "Assume T ∝ l^a g^b",
+        "Dimensions: [l]^a = L^a, [g]^b = L^b T^-2b",
+        "Homogeneity: a + b = 0, −2b = 1 → b = −1/2, a = 1/2",
+        "T = k √(l/g); k = 2π from experiment"
+      ],
+      "answer": "T = 2π√(l/g) — dimensions fix the powers, experiment fixes the constant."
     }
   ]
 }

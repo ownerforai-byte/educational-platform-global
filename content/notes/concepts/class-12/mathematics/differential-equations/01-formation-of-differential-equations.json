@@ -147,5 +147,19 @@
   "importantNotes": [
     "Formation recipe: differentiate n times for n constants, eliminate the constants — the order follows automatically.",
     "Order counts the highest derivative; degree is the power of that derivative after clearing radicals."
+  ],
+  "importantConcepts": [
+    "Formation by elimination: differentiate the family's equation as many times as there are arbitrary constants, then eliminate the constants — order equals the number of constants. Example: y = Ax² differentiates to y′ = 2Ax; dividing, y′ = 2y/x, so x·y′ = 2y — order 1 for one constant.",
+    "Order vs degree: order is the highest derivative's order; degree is the power of that highest derivative AFTER clearing radicals/fractions in derivatives. Example: (√(y″))² = 1 + y′ has order 2, degree 1 once squared.",
+    "From physics: every rate statement is a differential equation — dN/dt = −λN (decay), dP/dt = kP (growth), m·d²x/dt² = −kx (SHM). Example: the SHM equation's solution x = A sin(ωt + φ) carries exactly two constants, matching its order 2.",
+    "Verification: a proposed solution is checked by substituting it and its derivatives into the equation — the identity must hold for all parameter values. Example: y = Ce^(2x) in y′ = 2y: y′ = 2Ce^(2x) = 2y holds for every C."
+  ],
+  "examShortTricks": [
+    "Count constants to predict order before differentiating: a family with n arbitrary constants needs n differentiations — write the plan before the algebra.",
+    "Degree is read after clearing fractional powers OF DERIVATIVES only: (√y′)² has degree 1, but y″ + (y′)² = 0 has degree 1 too — the power is on the highest derivative that matters."
+  ],
+  "importantStatements": [
+    "The order of a differential equation equals the number of independent arbitrary constants in the family of curves it represents.",
+    "Forming a differential equation from a family of curves requires differentiating until every arbitrary constant can be eliminated."
   ]
 }

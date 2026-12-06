@@ -50,5 +50,116 @@
   "motionGraphics": "thermal-expansion",
   "duplicateType": 2,
   "tabGroup": "linear-expansion-and-its-measurement",
-  "visualType": "combined-gas-law"
+  "visualType": "combined-gas-law",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish absolute and apparent expansion of liquids.",
+      "steps": [
+        "Liquid expands relative to its container — apparent expansion observed",
+        "Absolute = apparent + container's expansion",
+        "γ_apparent < γ_absolute",
+        "Dulong–Petit method for liquid expansivity"
+      ],
+      "answer": "Observed (apparent) expansion underestimates the liquid's true (absolute) expansion because the vessel also expands."
+    },
+    {
+      "id": "2",
+      "question": "Describe the Dulong–Petit method.",
+      "steps": [
+        "Liquid in a U-tube/siphon heated through ΔT",
+        "Column heights give apparent expansion",
+        "Container expansion corrected using solid's γ",
+        "Compute γ_liquid absolute"
+      ],
+      "answer": "The Dulong–Petit apparatus separates liquid expansion from container expansion."
+    }
+  ],
+  "examNotes": [
+    "Water's anomalous expansion (maximum density at 4 °C) is the classic discussion point — explain the lake consequence."
+  ],
+  "mcs": [
+    {
+      "question": "γ_absolute = γ_apparent +",
+      "options": [
+        "γ_solid/3",
+        "γ_container",
+        "α_container",
+        "2γ_container"
+      ],
+      "answer": "B",
+      "explanation": "Vessel expands too."
+    },
+    {
+      "question": "Water's density is maximum at:",
+      "options": [
+        "0 °C",
+        "4 °C",
+        "10 °C",
+        "100 °C"
+      ],
+      "answer": "B",
+      "explanation": "Anomalous expansion."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "γ_absolute = γ_apparent +",
+      "options": [
+        "γ_solid/3",
+        "γ_container",
+        "α_container",
+        "2γ_container"
+      ],
+      "answer": "B",
+      "explanation": "Vessel expands too."
+    },
+    {
+      "question": "Water's density is maximum at:",
+      "options": [
+        "0 °C",
+        "4 °C",
+        "10 °C",
+        "100 °C"
+      ],
+      "answer": "B",
+      "explanation": "Anomalous expansion."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: liquid expansion + Dulong–Petit."
+  ],
+  "specialNotes": [
+    "Aquatic life survives winter because 4 °C water sinks, insulating the lake bottom — the payoff of the anomaly."
+  ],
+  "importantNotes": [
+    "Liquid expansion needs two coefficients: γ_abs = γ_app + γ_container — mercury's apparent rise in glass understates its true expansion by the glass's own growth; the thermometer calibration bakes this in.",
+    "Water's anomaly: maximum density at 4 °C, so lakes freeze from the TOP — the 4 °C layer sinks, insulating aquatic life under the ice; the one substance in the syllabus whose γ flips sign."
+  ],
+  "numericals": [
+    "Problem: A liquid's apparent γ = 8×10⁻⁴ K⁻¹ in a glass vessel with γ_glass = 2.7×10⁻⁵ K⁻¹. Find the absolute γ.",
+    "Problem: Anomalous expansion of water — explain why lakes freeze from the top at 4 °C."
+  ],
+  "importantTasks": [
+    "Convert one apparent expansivity to absolute and explain the water anomaly."
+  ],
+  "formulas": [
+    "- γ_r = γ_a + γ_g\n- ρ_T = ρ₀/(1 + γ_rΔT)\n- Water: max density at 4 °C"
+  ],
+  "keyPoints": [
+    "γ_r = γ_a + γ_g; water's maximum density at 4 °C.",
+    "Anomaly → ice floats → lakes freeze top-down → aquatic life survives at ~4 °C."
+  ],
+  "importantConcepts": [
+    "**The 4 °C refuge:** the anomaly stratifies winter lakes with dense 4 °C water at the bottom."
+  ],
+  "examples": [
+    "***NEB 2024*** — anomaly + aquatic life: ice insulates; fish live in the unfrozen 4 °C layer."
+  ],
+  "examShortTricks": [
+    "\"Anomaly answer: 0–4 °C contracts → max density 4 °C → ice floats → insulated lake → life survives.\""
+  ],
+  "importantStatements": [
+    "\"Water has maximum density at 4 °C; between 0 °C and 4 °C it contracts on heating.\""
+  ]
 }

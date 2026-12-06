@@ -16,7 +16,11 @@
     "## 7. Exam Application\n\n- Draw/label Kipp's apparatus (three bulbs, acid path, pressure valve logic).\n- Write two redox equations (FeCl₃ and KMnO₄) with the yellow S observation.\n- Group II vs Group IV medium distinction with one example each.",
     "```svg Kipp's apparatus for H2S — three bulbs, tap-controlled gas\n<svg viewBox=\"0 0 640 320\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"320\" fill=\"#ffffff\"/><g><ellipse cx=\"200\" cy=\"240\" rx=\"70\" ry=\"30\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"200\" y=\"245\" text-anchor=\"middle\" fill=\"#1d4ed8\">reservoir (FeS + HCl)</text><path d=\"M200 210 L 200 160 C 200 140, 220 130, 240 130\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><ellipse cx=\"260\" cy=\"120\" rx=\"55\" ry=\"30\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"260\" y=\"95\" text-anchor=\"middle\" fill=\"#166534\">middle bulb: solid FeS on shelf</text><path d=\"M260 90 L 260 60 L 430 60\" fill=\"none\" stroke=\"#166534\" stroke-width=\"2\"/><text x=\"470\" y=\"65\" text-anchor=\"middle\" fill=\"#166534\">tap</text><text x=\"520\" y=\"65\" text-anchor=\"middle\" fill=\"#374151\">H&#8322;S&#8593;</text><path d=\"M200 270 L 200 275\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"200\" y=\"295\" text-anchor=\"middle\" fill=\"#1d4ed8\">bottom bulb: acid reservoir</text></g><text x=\"470\" y=\"120\" text-anchor=\"middle\" fill=\"#374151\">tap open: acid rises onto FeS &#8594; H&#8322;S&#8593;</text><text x=\"470\" y=\"140\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">tap closed: gas pressure pushes acid back down</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ H₂S is a stronger acid than HCl because sulphur is heavier. ✅ H₂S is a weak diprotic acid; HCl is a strong acid — acid strength follows the H–X bond, not the size of the non-metal alone.",
+    "❌ H₂S is only a lab gas with no analytical use. ✅ It is the classic qualitative-analysis reagent — group separation by coloured sulphide precipitates.",
+    "❌ H₂S can be smelled safely to confirm it. ✅ It paralyzes the sense of smell at hazardous concentrations — confirm by lead acetate paper (black PbS), never by nose."
+  ],
   "bounds": [
     "Limit to remember: line: point–slope y − y₁ = m(x − x₁); perpendicular distance from (x₁,y₁) to ax+by+c=0 is |ax₁+by₁+c|/√(a²+b²)."
   ],
@@ -40,9 +44,7 @@
     "- FeS + H₂SO₄(dil) → FeSO₄ + H₂S↑\n- Sb₂S₃ + 6HCl → 2SbCl₃ + 3H₂S\n- 2FeCl₃ + H₂S → 2FeCl₂ + 2HCl + S↓\n- H₂S + I₂ → 2HI + S↓\n- SO₂ + 2H₂S → 3S + 2H₂O\n- 5H₂S + 2KMnO₄ + 3H₂SO₄ → K₂SO₄ + 2MnSO₄ + 5S + 8H₂O\n- 2H₂S + O₂(limited) → 2S + 2H₂O; 2H₂S + 3O₂ → 2SO₂ + 2H₂O"
   ],
   "numericals": [
-    "Use  d = |ax₁+by₁+c|/√(a²+b²)  — pick reasonable values, solve, and check the units.",
-    "Use  h² ≥ ab ⟺ real pair  — pick reasonable values, solve, and check the units.",
-    "Use  l²+m²+n² = 1  — pick reasonable values, solve, and check the units."
+    "Problem: Explain why H₂S turns lead acetate paper black with the equation."
   ],
   "keyPoints": [
     "H2S prep: FeS + dil H2SO4 -> FeSO4 + H2S in KIPP'S APPARATUS (3 bulbs: acid reservoir top, FeS middle, gas collects bottom; closing stopcock pushes acid back up - self-regulating). Pure/dry: Sb2S3 + 6HCl -> 2SbCl3 + 3H2S; dry over P2O5 (NOT conc H2SO4 - oxidises H2S). Properties: colourless, rotten-egg smell, very poisonous (paralyses smell nerve), dibasic WEAK acid (NaHS/Na2S), Fe + H2S -> FeS + H2. Reducing: 2FeCl3 + H2S -> 2FeCl2 + 2HCl + S; H2S + I2 -> 2HI + S; SO2 + 2H2S -> 3S + 2H2O; 5H2S + 2KMnO4 + 3H2SO4 -> 2MnSO4 + K2SO4 + 5S + 8H2O. Combustion: excess air -> SO2; limited air -> S deposit. Analytical: acid medium precipitates Group II sulphides (CuS, CdS, HgS, As2S3 - low Ksp); alkaline (NH4OH) medium also Group IV (ZnS, MnS, NiS, CoS, FeS) - S2- concentration controlled by pH."
@@ -291,5 +293,25 @@
       "answer": "B",
       "explanation": "Victims stop smelling the warning."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe H₂S preparation (Kipp's apparatus) and properties.",
+      "steps": [
+        "FeS + dil. H₂SO₄ → H₂S (Kipp's apparatus, controlled gas supply)",
+        "Smells of rotten eggs, highly poisonous",
+        "Acidic in water (weak diprotic)",
+        "Reducing agent: oxidised to S by halogens, KMnO₄",
+        "Analytical reagent: group II and IV sulphide precipitates"
+      ],
+      "answer": "H₂S is a reducing, acidic hydride whose metal sulphides underpin qualitative analysis."
+    }
+  ],
+  "specialNotes": [
+    "Black ppt of PbS is the standard H₂S test with lead acetate paper."
+  ],
+  "importantTasks": [
+    "Write three equations showing H₂S as a reducing agent."
   ]
 }

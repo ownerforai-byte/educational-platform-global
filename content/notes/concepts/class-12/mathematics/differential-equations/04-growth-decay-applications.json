@@ -198,5 +198,9 @@
     "Model: dN/dt = kN → N = N₀e^(kt) (k > 0 growth, k < 0 decay)",
     "Half-life: t½ = ln2/|k| ≈ 0.693/|k|; N(t) = N₀(1/2)^(t/t½)",
     "Newton's cooling: dT/dt = −k(T − Ts) → T = Ts + (T₀ − Ts)e^(−kt)"
+  ],
+  "keyPoints": [
+    "dN/dt = kN integrates to N = N₀e^(kt): population growth, radioactive decay and continuous interest share this one model.",
+    "Half-life t½ = ln2/|k| is process property, not sample property: every gram of carbon-14 decays on the same 5,730-year clock."
   ]
 }

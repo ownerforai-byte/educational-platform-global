@@ -291,5 +291,19 @@
   ],
   "importantTasks": [
     "Write ground-state configurations for ten atoms using the three rules."
+  ],
+  "importantConcepts": [
+    "Aufbau: fill orbitals in order of increasing (n + l) energy — 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p… Example: potassium is 1s²2s²2p⁶3s²3p⁶4s¹, not 3d¹ — 4s lies below 3d.",
+    "Pauli's exclusion: no two electrons in an atom share all four quantum numbers — an orbital holds at most two electrons of opposite spin. Example: the 1s orbital's pair has (n=1, l=0, m=0, +½) and (…, −½).",
+    "Hund's rule: degenerate orbitals fill singly first, with parallel spins, before pairing — half-filled stability. Example: nitrogen is 2p¹2p¹2p¹ (three unpaired), not 2p²2p¹ — which is why nitrogen is paramagnetic.",
+    "Writing configurations: use the aufbau order, verify electron count = atomic number, then check for exceptional stability (Cr: 3d⁵4s¹; Cu: 3d¹⁰4s¹). Example: chromium's half-filled d-shell beats the expected 3d⁴4s²."
+  ],
+  "examShortTricks": [
+    "Diagonal rule draws the fill order in ten seconds — memorise it, then every configuration is mechanical.",
+    "Check unpaired electrons for magnetism questions: count singly-occupied orbitals — Fe³⁺ (3d⁵) has five, hence strongly paramagnetic."
+  ],
+  "importantStatements": [
+    "Electrons fill orbitals in order of increasing energy, each orbital holding a maximum of two electrons of opposite spin.",
+    "Degenerate orbitals are occupied singly with parallel spins before pairing occurs."
   ]
 }

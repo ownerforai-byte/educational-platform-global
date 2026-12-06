@@ -130,10 +130,7 @@ fun ForgotPasswordScreen(
         )
         Spacer(Modifier.height(12.dp))
 
-        state.error?.let {
-            Text(it, color = MaterialTheme.colorScheme.error)
-            Spacer(Modifier.height(8.dp))
-        }
+        com.ravikisan.platform.compose.ui.components.auth.AuthFeedback(message = state.error)
 
         Button(
             onClick = { viewModel.requestPasswordReset(email) },

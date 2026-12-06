@@ -64,14 +64,18 @@
   ],
   "visualType": "crystallization",
   "keyPoints": [
-    "• Efflorescent",
-    "• Deliquescent",
-    "• Hygroscopic solids",
-    "• Crystallization",
-    "• Crystal growth",
-    "• Water of crystallization"
+    "Efflorescent solids LOSE water to air: Na₂CO₃·10H₂O crumbles to a monohydrate powder in open air — the washing-soda crystals you leave out do not survive the week.",
+    "Deliquescent solids PULL water until they dissolve: CaCl₂ and NaOH turn to solution in humid air — why NaOH pellets must be weighed fast and CaCl₂ works as a drying agent.",
+    "Hygroscopic solids absorb moisture without dissolving: conc. H₂SO₄ and silica gel take up water vapour but stay solid/liquid — desiccators run on this distinction.",
+    "Water of crystallisation is structural: CuSO₄·5H₂O's four waters coordinate the Cu²⁺ and one hydrogen-bonds — heating to 250 °C drives them off and the blue crystal turns white powder.",
+    "Crystallisation separates pure from impure: dissolve, filter hot, cool slowly — the pure crystal lattice rejects foreign molecules, the basis of every recrystallisation purification.",
+    "Crystal growth is layer-by-layer at the lattice sites: slow cooling gives large crystals (few nucleation sites), fast cooling gives many small ones — the same rule that makes rock candy versus sugar frost."
   ],
-  "practiceQuestions": [],
+  "practiceQuestions": [
+    "Classify silica gel, CaCl₂ and washing soda as hygroscopic, deliquescent or efflorescent, with reasons.",
+    "Why does NaOH become wet and eventually a solution when left open?",
+    "How does water of crystallisation differ from hygroscopic moisture?"
+  ],
   "mcqs": [
     {
       "question": "Which of the following is a distinct sub-topic under \"Efflorescent, deliquescent and hygroscopic solids; crysta…\"?",
@@ -97,5 +101,72 @@
   "source": "generated",
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "bounds": [],
-  "summary": "Efflorescent, deliquescent and hygroscopic solids; crysta… (States of Matter, Chemistry, class-11-notes) covers Efflorescent, deliquescent, hygroscopic solids. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  "summary": "Efflorescent, deliquescent and hygroscopic solids; crysta… (States of Matter, Chemistry, class-11-notes) covers Efflorescent, deliquescent, hygroscopic solids. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish efflorescent, deliquescent and hygroscopic substances.",
+      "steps": [
+        "Efflorescent — lose water of crystallisation to air (washing soda)",
+        "Deliquescent — absorb water until solution forms (CaCl₂)",
+        "Hygroscopic — absorb moisture without dissolving (silica gel)"
+      ],
+      "answer": "The three terms describe losing water, absorbing to dissolution, and absorbing without dissolution."
+    },
+    {
+      "id": "2",
+      "question": "Explain water of crystallisation with an example.",
+      "steps": [
+        "CuSO₄·5H₂O — blue crystals",
+        "Heating removes water → white anhydrous CuSO₄",
+        "Rehydration restores colour"
+      ],
+      "answer": "Structured water molecules are part of the crystal; heating expels them reversibly."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "CaCl₂ is:",
+      "options": [
+        "Efflorescent",
+        "Deliquescent",
+        "Hygroscopic only",
+        "Anhydrous always"
+      ],
+      "answer": "B",
+      "explanation": "Dissolves in absorbed water."
+    },
+    {
+      "question": "Washing soda exposed to air:",
+      "options": [
+        "Gains water",
+        "Loses water (effloresces)",
+        "Melts",
+        "Sublimes"
+      ],
+      "answer": "B",
+      "explanation": "Loses 9 H₂O."
+    }
+  ],
+  "specialNotes": [
+    "Vapour pressure comparison (solid vs air) decides the direction of water transfer."
+  ],
+  "importantTasks": [
+    "Build the three-term table with definition, example and direction of water movement."
+  ],
+  "numericals": [
+    "Problem: Give the equation for heating CuSO₄·5H₂O and the colour change."
+  ],
+  "examNotes": [
+    "Definition + example + direction of water movement for each of the three terms."
+  ],
+  "importantConcepts": [
+    "One vapour-pressure gradient explains all three behaviours — the same rule that drives evaporation (topic 47) drives every drying agent and every crumbling hydrate."
+  ],
+  "examShortTricks": [
+    "Direction mnemonic: \"efflorescent = exhalation (loses); deliquescent = drinks and dissolves; hygroscopic = humects (damp only)\". Waters: blue vitriol 5, green 7, washing soda 10, gypsum 2. Blue→white→blue = CuSO₄ water test."
+  ],
+  "importantStatements": [
+    "\"Efflorescent substances lose their water of crystallisation to the atmosphere; deliquescent substances absorb moisture from the atmosphere and dissolve in it.\""
+  ]
 }

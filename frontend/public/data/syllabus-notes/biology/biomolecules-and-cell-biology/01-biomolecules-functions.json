@@ -449,7 +449,7 @@
   "formulas": [
     "General carbohydrate ratio: C : H : O = 1 : 2 : 1, i.e. (CH2O)n",
     "Endergonic polymerisation (condensation): monomer + monomer → dimer + H2O",
-    "Peptide unit: -C(=O)-NH-",
+    "Peptide bond — –CO–NH– joins amino acids by condensation, releasing H₂O; e.g. glycine + glycine → glycylglycine + H₂O. The planar amide link is the protein backbone's repeating unit.",
     "DNA base pairing: A=T (2 H-bonds), G≡C (3 H-bonds)"
   ],
   "keyPoints": [
@@ -534,20 +534,19 @@
     }
   ],
   "importantConcepts": [
-    "Macromolecule monomers",
-    "Peptide bond",
-    "Denaturation",
-    "DNA vs RNA",
-    "Enzyme kinetics",
-    "Essential vs non-essential amino acids",
-    "Lipid types"
+    "Macromolecule monomers — the four classes of biological macromolecules are polymers built from specific monomer units: carbohydrates from monosaccharides (glucose), proteins from amino acids (20 types), nucleic acids from nucleotides (sugar + phosphate + base), while lipids are the exception with no true monomers (fatty acids + glycerol for triglycerides). Example: starch in rice grain is a polymer of thousands of glucose units joined by glycosidic bonds.",
+    "Peptide bond — the covalent amide linkage (−CO−NH−) formed between the carboxyl group of one amino acid and the amino group of the next with loss of one water molecule (condensation reaction). Example: in the dipeptide glycyl-alanine, the C–N bond between glycine's carboxyl carbon and alanine's nitrogen is the peptide bond that ribosomes forge hundreds of times per second.",
+    "Denaturation — loss of a protein's secondary and tertiary structure (hydrogen bonds, ionic interactions) by heat, pH extremes or heavy metals, destroying function while the primary amino-acid sequence stays intact. Example: boiling an egg turns transparent albumen opaque white because soluble ovalbumin unfolds and coagulates — yet its amino-acid sequence is unchanged.",
+    "DNA vs RNA — DNA is double-stranded, uses deoxyribose sugar and thymine, and stores hereditary information; RNA is single-stranded, uses ribose and uracil, and serves as messenger (mRNA), adapter (tRNA) and scaffold (rRNA) in protein synthesis. Example: HIV stores its genes in RNA and must reverse-transcribe it into DNA inside human cells — proof that the two molecules can play interchangeable roles.",
+    "Enzyme kinetics — enzyme-catalysed reactions proceed via enzyme–substrate complex formation; rate rises with substrate concentration until all active sites are saturated (Vmax), after which substrate concentration no longer increases the rate. Example: catalase decomposes up to 10⁷ H₂O₂ molecules per second — beyond a certain H₂O₂ concentration, adding more cannot speed it up because every active site is already occupied.",
+    "Essential vs non-essential amino acids — essential amino acids (8 in adults, histidine, isoleucine, leucine, lysine, methionine, phenylalanine, threonine, tryptophan, valine) cannot be synthesised by the body and must come from diet; non-essential ones can be made from intermediates. Example: cereals lack lysine and pulses lack methionine, so the traditional dal-bhat combination supplies all essential amino acids — nutritional complementarity.",
+    "Lipid types — triglycerides (glycerol + 3 fatty acids, energy storage), phospholipids (glycerol + 2 fatty acids + phosphate head, membrane structure), steroids (four fused rings, hormones like testosterone and cholesterol), and waxes (protective coatings). Example: the myelin sheath insulating neurons is rich in sphingolipids, which is why fat-rich diets matter for nerve function."
   ],
   "importantTasks": [
-    "Draw a phospholipid bilayer",
-    "Table of 4 macromolecules: monomer, bond, function",
-    "Explain induced-fit enzyme model",
-    "Compare DNA and RNA in 5 points",
-    "List three mineral-deficiency diseases"
+    "Draw a phospholipid bilayer — show two layers with hydrophilic phosphate heads facing the watery interior and exterior, hydrophobic fatty-acid tails sandwiched inside, a few integral proteins spanning it, and label why small non-polar molecules cross freely while ions cannot — the drawing must demonstrate selective permeability, not just shape.",
+    "Explain the induced-fit enzyme model — describe how the active site is flexible and moulds around the substrate on binding (unlike the rigid lock-and-key idea), use hexokinase closing around glucose as the example, and state why this explains enzyme specificity AND catalytic power.",
+    "Compare DNA and RNA in five points — tabulate sugar (deoxyribose vs ribose), bases (thymine vs uracil), strands (double vs single), function (genetic storage vs message/adapter/machinery) and location (nucleus mainly vs nucleus + cytoplasm/ribosome), and close with one sentence on why RNA's extra −OH makes it less stable but more versatile.",
+    "Build the monomer–polymer–function table for all four biomolecule classes — columns for class, monomer unit, bond type, one function and one named example (glucose→starch→energy store; amino acid→protein→enzyme; nucleotide→DNA→heredity; glycerol+fatty acid→triglyceride→insulation) so the table itself proves the monomer–polymer logic."
   ],
   "exercises": [
     {
@@ -700,5 +699,8 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Test-tube drill: match five biochemical tests (Benedict, iodine, Biuret…) to the molecule they detect."
+  ]
 }

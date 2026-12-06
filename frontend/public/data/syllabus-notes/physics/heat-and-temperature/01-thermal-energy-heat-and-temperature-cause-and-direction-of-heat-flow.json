@@ -43,13 +43,13 @@
     "**Diathermic and Adiabatic Walls:** Diathermic walls allow heat to pass through, while adiabatic walls do not. Systems separated by adiabatic walls cannot exchange heat."
   ],
   "formulas": [
-    "Heat transfer: Q = m c ΔT",
-    "Thermal expansion: ΔL = L₀ α ΔT",
+    "Sensible heat: Q = mcΔT — 2 kg of water warming 20 K absorbs 2 × 4200 × 20 = 168 kJ; the same heat would raise 2 kg of copper (c = 385) by ~218 K.",
+    "Linear expansion: ΔL = L₀αΔT — a 100 m steel bridge (α = 1.2 × 10⁻⁵/K) grows 12 mm over a 10 K swing; expansion joints exist for this arithmetic.",
     "Thermal expansion (area): ΔA = A₀ β ΔT",
     "Thermal expansion (volume): ΔV = V₀ γ ΔT",
-    "Conduction: Q = -k A (dT/dx)",
-    "Convection: Q = h A ΔT",
-    "Radiation: Q = ε σ A (T⁴ - T_s⁴)",
+    "Conduction: Q/t = kAΔT/d — a 4 mm glass window (k = 0.8) of 1 m² loses 2,000 W for a 10 K inside-outside difference; double glazing halves d... no, doubles d, halving the loss.",
+    "Convection: Q/t = hAΔT — hot-air heating, sea breezes and the boiling pot's roll all transport heat by bulk fluid motion; h depends on flow speed, which is why wind chill is a convection effect.",
+    "Radiation: Q/t = εσA(T⁴ − T_s⁴) with σ = 5.67 × 10⁻⁸ — a person (A ≈ 1.7 m², ε ≈ 0.97) radiates ~900 W to a 20 °C room; the fourth power is why the Sun's surface temperature dominates the energy budget.",
     "Specific heat capacity: c = Q / (m ΔT)",
     "Molar heat capacity: C_m = Q / (n ΔT)",
     "Thermal conductivity: k = -Q d / (A ΔT)",
@@ -144,14 +144,9 @@
     "Understand the significance of thermal equilibrium in the design and analysis of thermal systems."
   ],
   "importantConcepts": [
-    "Cause and direction of heat flow",
-    "Thermal equilibrium and the Zeroth Law of Thermodynamics",
-    "Thermal expansion and its applications",
-    "Heat transfer mechanisms: conduction, convection, and radiation",
-    "Thermal contact and diathermic/adiabatic walls",
-    "Applications of heat transfer in real-world scenarios",
-    "Thermal energy and internal energy",
-    "Temperature gradient and its role in heat transfer"
+    "Cause and direction of heat flow — heat is energy in transit driven ONLY by temperature difference, always hot → cold. Example: tea at 80 °C in a 25 °C room cools; ice at 0 °C in the same room absorbs heat — the room is 'cooler than tea' and 'warmer than ice' simultaneously, and heat flows in opposite directions in the two cases.",
+    "Thermal energy vs internal energy — thermal energy is the random kinetic energy of molecular motion; internal energy adds potential energy of intermolecular forces. Example: melting ice absorbs 334 kJ/kg with NO temperature rise — the energy goes into internal potential energy (breaking bonds), not into thermal motion.",
+    "Heat vs temperature — heat is energy (joules), temperature is the measure of molecular KE (kelvin); a bathtub at 30 °C holds far more thermal energy than a cup at 90 °C. Example: the tub can melt more ice than the cup despite being 'colder' — energy content and temperature are different quantities."
   ],
   "importantTasks": [
     "Determine the direction of heat flow in different scenarios.",
@@ -163,5 +158,89 @@
     "Apply the formulas for thermal expansion to real-world scenarios.",
     "Calculate heat transfer for temperature changes using Q = m c ΔT."
   ],
-  "visualType": "thermodynamics"
+  "visualType": "thermodynamics",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish heat, thermal energy and temperature.",
+      "steps": [
+        "Thermal energy — total internal kinetic energy of particles",
+        "Temperature — average kinetic energy per particle",
+        "Heat — energy in transit due to temperature difference",
+        "Direction: hot → cold spontaneously"
+      ],
+      "answer": "Temperature measures particle agitation; heat is the transferred energy."
+    },
+    {
+      "id": "2",
+      "question": "State the Zeroth law of thermodynamics and its significance.",
+      "steps": [
+        "If A ~ C and B ~ C, then A ~ B (thermal equilibrium)",
+        "Significance — defines temperature as a measurable property",
+        "Basis of thermometry"
+      ],
+      "answer": "The Zeroth law makes temperature a well-defined, measurable quantity."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Heat flows spontaneously from:",
+      "options": [
+        "Cold to hot",
+        "Hot to cold",
+        "Both ways equally",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Second-law direction."
+    },
+    {
+      "question": "Temperature measures:",
+      "options": [
+        "Total energy",
+        "Average KE of particles",
+        "Heat content",
+        "Mass"
+      ],
+      "answer": "B",
+      "explanation": "Per-particle agitation."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Heat flows spontaneously from:",
+      "options": [
+        "Cold to hot",
+        "Hot to cold",
+        "Both ways equally",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Second-law direction."
+    },
+    {
+      "question": "Temperature measures:",
+      "options": [
+        "Total energy",
+        "Average KE of particles",
+        "Heat content",
+        "Mass"
+      ],
+      "answer": "B",
+      "explanation": "Per-particle agitation."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: distinctions + Zeroth law."
+  ],
+  "specialNotes": [
+    "Mercury thermometer works because thermal equilibrium transfers the body's temperature to the bulb — link Zeroth law to thermometry."
+  ],
+  "importantNotes": [
+    "Heat = energy in transit; temperature = average KE.",
+    "Zeroth law underpins temperature measurement."
+  ],
+  "numericals": [
+    "Conceptual: two bodies at 50 °C and 30 °C touch — state the direction of heat flow and the final equilibrium condition."
+  ]
 }

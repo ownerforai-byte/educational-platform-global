@@ -52,9 +52,7 @@
     "**NEB-style (3m): Contrast the Bohr model with the quantum mechanical model on four points.** — Orbit (fixed path) vs orbital (probability); one quantum number vs four; fails for multi-electron atoms vs works; quantisation postulated vs derived from the wave equation. Both share quantised levels and hν = ΔE."
   ],
   "numericals": [
-    "Use  En(H) = −13.6 Z²/n² eV  — pick reasonable values, solve, and check the units.",
-    "Use  hν = ΔE  — pick reasonable values, solve, and check the units.",
-    "Use  λ = h/(mv) (de Broglie)  — pick reasonable values, solve, and check the units."
+    "Problem: Explain why Bohr's model cannot describe the helium atom even qualitatively."
   ],
   "mcqs": [
     {
@@ -314,5 +312,34 @@
       "answer": "A",
       "explanation": "Ellipses partially explained fine structure."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "List the defects of Bohr's model.",
+      "steps": [
+        "Fails for multi-electron atoms",
+        "No explanation of fine structure (doublets)",
+        "Violates Heisenberg's uncertainty principle",
+        "Cannot explain Zeeman and Stark effects"
+      ],
+      "answer": "Bohr's model works only for hydrogen — four named defects."
+    },
+    {
+      "id": "2",
+      "question": "What does the fine structure reveal?",
+      "steps": [
+        "High-resolution spectra show lines split into close pairs",
+        "Bohr predicted single lines",
+        "Needs sublevels (azimuthal quantum number)"
+      ],
+      "answer": "Spectral doublets demand subshell structure Bohr never had."
+    }
+  ],
+  "specialNotes": [
+    "Zeeman (magnetic) and Stark (electric) splitting are the exotic pair — quote them."
+  ],
+  "importantTasks": [
+    "List the four defects of Bohr's model with one line each."
   ]
 }

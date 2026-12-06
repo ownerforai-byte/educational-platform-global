@@ -55,10 +55,11 @@ class SyllabusSearchIndexSource(
                         is SyllabusRepository.Result.Unavailable -> null
                     } ?: continue
                     for (unit in units) {
+                        val unitId = "${klass.slug}:${subject.slug}:${unit.slug}"
                         add(
                             SearchEntry(
                                 kind = ResultKind.UNIT,
-                                unitId = "${klass.slug}:${subject.slug}:${unit.slug}",
+                                unitId = unitId,
                                 className = klass.name,
                                 subjectName = subject.name,
                                 unitTitle = unit.title,
@@ -66,9 +67,87 @@ class SyllabusSearchIndexSource(
                                 snippet = "${klass.name} · ${subject.name} · ${unit.topicCount} topics",
                             ),
                         )
+                        add(
+                            SearchEntry(
+                                kind = ResultKind.CHAPTER,
+                                unitId = unitId,
+                                className = klass.name,
+                                subjectName = subject.name,
+                                unitTitle = unit.title,
+                                matchText = unit.title,
+                                snippet = "Chapter · ${subject.name} · ${klass.name}",
+                            ),
+                        )
+                        addNoteSections(
+                            unitId = unitId,
+                            klassName = klass.name,
+                            subjectName = subject.name,
+                            unitTitle = unit.title,
+                            repository = repository,
+                        )
                     }
                 }
             }
         }
+    }
+
+    /**
+     * Index one unit's note content by its `<h1>` section headings: a section
+     * whose heading says Concept / Example / Practical is indexed under that
+     * kind, every other heading is a Topic. The note body is fetched through
+     * [SyllabusRepository.loadNoteContent] so it shares the Room cache and
+     * stays offline-tolerant; a failed fetch just skips that note.
+     */
+    private suspend fun MutableList<SearchEntry>.addNoteSections(
+        unitId: String,
+        klassName: String,
+        subjectName: String,
+        unitTitle: String,
+        repository: SyllabusRepository,
+    ) {
+        val notes = when (val catalog = repository.loadNotes(subject = null, chapter = unitTitle)) {
+            is SyllabusRepository.Result.Fresh ->
+                (catalog.payload as? SyllabusRepository.Payload.NoteCatalog)?.items
+            is SyllabusRepository.Result.Cached ->
+                (catalog.payload as? SyllabusRepository.Payload.NoteCatalog)?.items
+            is SyllabusRepository.Result.Unavailable -> null
+        } ?: return
+
+        for (note in notes) {
+            val content = when (val result = repository.loadNoteContent(note.id)) {
+                is SyllabusRepository.Result.Fresh -> result.payload as? SyllabusRepository.Payload.NoteContent
+                is SyllabusRepository.Result.Cached -> result.payload as? SyllabusRepository.Payload.NoteContent
+                is SyllabusRepository.Result.Unavailable -> null
+            } ?: continue
+            val headings = H1_PATTERN.findAll(content.note.notes.joinToString("\n"))
+                .map { it.groupValues[1].replace(TAG_PATTERN, "").trim() }
+                .filter { it.isNotEmpty() }
+                .distinct()
+            for (heading in headings) {
+                val lower = heading.lowercase()
+                val kind = when {
+                    lower.contains("example") || lower.contains("solved") -> ResultKind.EXAMPLE
+                    lower.contains("practical") || lower.contains("activity") || lower.contains("experiment") -> ResultKind.PRACTICAL
+                    lower.contains("concept") -> ResultKind.CONCEPT
+                    else -> ResultKind.TOPIC
+                }
+                add(
+                    SearchEntry(
+                        kind = kind,
+                        unitId = unitId,
+                        className = klassName,
+                        subjectName = subjectName,
+                        unitTitle = unitTitle,
+                        matchText = heading,
+                        snippet = "$unitTitle · ${note.title}",
+                    ),
+                )
+            }
+        }
+    }
+
+    private companion object {
+        val H1_PATTERN = Regex("<h1[^>]*>(.*?)</h1>", RegexOption.IGNORE_CASE)
+        val TAG_PATTERN = Regex("<[^>]+>")
     }
 }

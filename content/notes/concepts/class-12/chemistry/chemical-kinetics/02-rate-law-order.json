@@ -209,5 +209,10 @@
     "Rate law: rate = k[A]^m[B]^n where m, n are EXPERIMENTAL orders (not necessarily the coefficients)",
     "Overall order = m + n; units of k for order n: mol^(1−n) L^(n−1) s⁻¹",
     "Zero order: rate = k, units mol L⁻¹ s⁻¹; First order: rate = k[A], units s⁻¹; Second order: rate = k[A]², units mol⁻¹ L s⁻¹"
+  ],
+  "keyPoints": [
+    "Rate law is experimental: rate = k[A]^x[B]^y where x and y come from measurement, NOT from the balanced equation — (CH₃)₃CBr hydrolysis is first-order despite three methyls in the formula.",
+    "Order = sum of exponents; molecularity = particles in an elementary step — order can be zero, fractional or negative; molecularity is always a small positive integer, and only elementary steps have one.",
+    "Zero order means rate independent of concentration (rate = k, constant): photochemical H₂ + Cl₂ on surfaces and enzyme-saturated reactions behave this way — the concentration plot is a straight DOWNWARD line, the exam's identification trick."
   ]
 }

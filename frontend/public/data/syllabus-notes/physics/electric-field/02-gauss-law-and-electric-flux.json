@@ -118,5 +118,57 @@
     "Relate Gauss's law in integral form to differential form ∇ · E = ρ / ε₀."
   ],
   "duplicateType": 1,
-  "visualType": "gauss-law"
+  "visualType": "gauss-law",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define electric field, field lines and state Gauss's law.",
+      "steps": [
+        "E = F/q₀ (N/C or V/m); field lines start on +, end on −",
+        "Line properties — never cross, density ∝ strength",
+        "Gauss's law: Φ_E = Σq/ε₀ — flux through closed surface",
+        "Symmetry-based applications"
+      ],
+      "answer": "Electric field is force per unit test charge; Gauss's law links flux to enclosed charge."
+    },
+    {
+      "id": "2",
+      "question": "Apply Gauss's law to a sphere, line charge and plane conductor.",
+      "steps": [
+        "Point/sphere outside: E = kQ/r²; inside conductor: 0",
+        "Line charge: E = λ/2πε₀r",
+        "Infinite sheet: E = σ/2ε₀ — independent of distance",
+        "Conductor surface: E = σ/ε₀"
+      ],
+      "answer": "Symmetry reduces field calculations to Gaussian-surface geometry."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The field inside a charged hollow conductor is:",
+      "options": [
+        "kQ/r²",
+        "Zero",
+        "Maximum",
+        "σ/2ε₀"
+      ],
+      "answer": "B",
+      "explanation": "Electrostatic shielding."
+    },
+    {
+      "question": "Field lines can:",
+      "options": [
+        "Cross",
+        "Never cross",
+        "Start on negatives",
+        "End on positives"
+      ],
+      "answer": "B",
+      "explanation": "Unique direction per point."
+    }
+  ],
+  "numericals": [
+    "Problem: Find E at 0.2 m from a 5 μC point charge.",
+    "Problem: Find the field near a large charged sheet with σ = 2 μC/m²."
+  ]
 }

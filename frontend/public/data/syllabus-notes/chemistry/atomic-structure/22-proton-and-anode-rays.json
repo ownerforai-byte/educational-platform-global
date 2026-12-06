@@ -60,14 +60,65 @@
   "source": "ravikishan",
   "filename": "22-proton-and-anode-rays.json",
   "keyPoints": [],
-  "importantStatements": [],
+  "importantStatements": [
+    "Goldstein's canal rays showed the positive particle's mass varies with the gas in the tube — the lightest anode ray, from hydrogen, is the proton with mass 1.672 × 10⁻²⁷ kg and charge +1.602 × 10⁻¹⁹ C.",
+    "Unlike cathode rays, anode-ray e/m depends on the gas, because the rays are ionised atoms/molecules of that gas rather than a universal particle."
+  ],
   "examShortTricks": [],
   "importantConcepts": [],
   "practiceQuestions": [],
   "summary": "The Proton — Discovery & Properties of Anode Rays covers essential principles and applications.",
-  "specialNotes": [],
-  "examNotes": [],
-  "importantTasks": [],
+  "specialNotes": [
+    "Anode rays are not 'positive electrons' — they are ions of the residual gas; their nature changes with the gas filled.",
+    "Goldstein discovered them in 1886, before the electron's e/m was measured (1897) — chronology earns marks."
+  ],
+  "examNotes": [
+    "Canal (anode) rays confirm the proton: e/m depends on the gas used, unlike cathode rays — quote this contrast.",
+    "Proton charge = +1.602 × 10⁻¹⁹ C, mass = 1.67 × 10⁻²⁷ kg ≈ 1836 × electron mass — memorise both numbers."
+  ],
+  "importantTasks": [
+    "Explain why the perforated cathode is essential to observe canal rays passing through it.",
+    "Tabulate the three subatomic particles with mass, charge and discoverer (e: Thomson, p: Goldstein, n: Chadwick)."
+  ],
   "animation3D": "chemistry",
-  "motionGraphics": "chemistry"
+  "motionGraphics": "chemistry",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the discovery of anode rays (canal rays).",
+      "steps": [
+        "Goldstein's perforated cathode experiments",
+        "Positive rays travelled opposite to cathode rays",
+        "Characteristics: positive charge, mass depends on the gas"
+      ],
+      "answer": "Anode rays revealed the proton as the lightest positive particle (from hydrogen gas)."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Anode rays were discovered by:",
+      "options": [
+        "Thomson",
+        "Goldstein",
+        "Rutherford",
+        "Chadwick"
+      ],
+      "answer": "B",
+      "explanation": "Canal rays."
+    },
+    {
+      "question": "The mass of anode-ray particles:",
+      "options": [
+        "Is constant",
+        "Depends on the gas",
+        "Equals the electron",
+        "Is zero"
+      ],
+      "answer": "B",
+      "explanation": "Ions of the gas."
+    }
+  ],
+  "numericals": [
+    "Problem: Explain why the e/m ratio of anode rays varies with the gas but not for cathode rays."
+  ]
 }

@@ -34,7 +34,7 @@
     "- 1/f = (n − 1)(1/R₁ − 1/R₂)\n- Single surface: n₂/v − n₁/u = (n₂ − n₁)/R"
   ],
   "keyPoints": [
-    "1/f = (n − 1)(1/R₁ − 1/R₂)."
+    "1/f = (n − 1)(1/R₁ − 1/R₂): with n = 1.5, R₁ = +20 cm, R₂ = −20 cm → f = +20 cm (converging); flip both radii and f goes negative (diverging) — the signs do the physics."
   ],
   "summary": "The **lens maker's formula** for a thin lens in air is $\\frac{1}{f} = (n-1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$: focal length is fixed by the material's refractive index and the two surface radii. The derivation (NEB 2022, 2024, 5m) applies single-surface refraction $\\frac{n_2}{v} - \\frac{n_1}{u} = \\frac{n_2-n_1}{R}$ at each surface and adds the equations, cancelling the intermediate image distance. NEB 2024's numerical (R₁ = 20 cm, R₂ = −20 cm, n = 1.5) gives 1/f = 0.5 × 0.1 = 0.05 → f = 20 cm (3m). The formula explains why lenses weaken in water and why the eye needs goggles underwater.",
   "specialNotes": [
@@ -57,9 +57,7 @@
     "**Two refractions in series** — the intermediate image at the first surface is the object for the second."
   ],
   "importantTasks": [
-    "Find f for n=1.60, R1=+30 cm, R2=−30 cm.",
-    "Why do radii carry signs?",
-    "How does immersion in a higher-index liquid change lens power?"
+    "Answer why radii carry signs: the term (1/R₁ − 1/R₂) changes sign between a biconvex and biconcave lens even with equal |R| — the signs are how the formula knows converging from diverging; for a meniscus, the larger-magnitude radius decides."
   ],
   "specificConditions": [
     "**Thin Lens Approximation:** The lens maker's formula $\\frac{1}{f} = (n-1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$ assumes a *thin* lens (thickness $\\ll$ radii of curvature). For thick lenses, the full Gullstrand formula with principal planes must be used.",
@@ -259,5 +257,9 @@
     "practiceQuestions": [
       "**Numerical (3m): A plano-convex lens (R₁ = 15 cm, R₂ = ∞) has n = 1.5. Find f.** — 1/f = 0.5 × (1/15 − 0) = 1/30 → f = 30 cm."
     ]
-  }
+  },
+  "numericals": [
+    "Problem: A convex lens of f = 20 cm forms an image of an object at 30 cm — find v and m.",
+    "Problem: A biconvex lens (n = 1.5, R = 20 cm each) — find f and power."
+  ]
 }

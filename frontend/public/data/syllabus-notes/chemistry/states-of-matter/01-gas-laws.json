@@ -53,9 +53,8 @@
     "**NEB 2024 (3m): State Dalton's law of partial pressures. Why is aqueous tension subtracted when a gas is collected over water?** — **Dalton's law:** the total pressure exerted by a mixture of non-reacting gases is the sum of the partial pressures each gas would exert if it alone occupied the container at the same temperature: P(total) = p₁ + p₂ + p₃ + … **Aqueous tension:** a gas collected over water becomes saturated with water vapour, so the measured pressure is a mixture pressure — the dry gas plus the water vapour. By Dalton's law each component contributes its own partial pressure, and the water vapour's contribution at the collection temperature is the **aqueous tension**. The dry gas's true pressure is therefore P(dry) = P(wet) − aqueous tension; omitting the correction would credit the water vapour's pressure to the gas and inflate all calculations (e.g. molar masses from vapour-density data)."
   ],
   "numericals": [
-    "Use  PV = nRT  — pick reasonable values, solve, and check the units.",
-    "Use  c_rms = √(3RT/M)  — pick reasonable values, solve, and check the units.",
-    "Use  KE_mole = 3RT/2  — pick reasonable values, solve, and check the units."
+    "Problem: A gas occupies 2 L at 1 atm. Find its volume at 4 atm (T constant).",
+    "Problem: A gas at 27 °C, 500 mL is heated to 127 °C at constant pressure — find the new volume."
   ],
   "mcqs": [
     {
@@ -315,5 +314,24 @@
       "answer": "C",
       "explanation": "The combined gas equation for full state changes."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Boyle's, Charles's, Avogadro's and Dalton's laws with formulas.",
+      "steps": [
+        "Boyle: PV = constant (T, n fixed)",
+        "Charles: V/T = constant (P, n fixed); V ∝ T in kelvin",
+        "Avogadro: equal volumes, equal molecules (same T, P)",
+        "Dalton: P_total = ΣP_i; Graham later for effusion"
+      ],
+      "answer": "Four gas laws each holding two variables fixed — they combine into the ideal gas equation."
+    }
+  ],
+  "specialNotes": [
+    "Graph shapes: Boyle — hyperbola (P–V), Charles — straight line through −273 °C — sketch both."
+  ],
+  "importantTasks": [
+    "Derive the combined gas equation from Boyle's and Charles's laws."
   ]
 }

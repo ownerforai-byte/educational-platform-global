@@ -118,64 +118,46 @@
     "Q4. Derive the key formula related to Scalar and vector products.",
     "Q5. What are the applications of Scalar and vector products?"
   ],
-  "formulas": [],
   "summary": "Scalar and vector products is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Scalar and vector products applies",
-    "Note 2: Scalar and vector products connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Scalar and vector products",
-    "Note 4: Remember the units and dimensions involved in Scalar and vector products",
-    "Note 5: Scalar and vector products frequently appears in examination questions"
+    "Right-hand rule for cross-product direction — describe it in words in exam answers."
   ],
   "importantNotes": [
-    "Note 2: Remember the distinction between different types in Scalar and vector products",
-    "Note 3: Scalar and vector products has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Scalar and vector products",
-    "Note 5: Cross-check your answers using alternative methods for Scalar and vector products"
+    "Dot: AB cosθ (scalar); cross: AB sinθ n̂ (vector).",
+    "Applications: work (dot), torque (cross)."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Scalar and vector products formula",
-    "Trick 2: Elimination technique for Scalar and vector products MCQs",
-    "Trick 3: Dimensional analysis shortcut for Scalar and vector products",
-    "Trick 4: Memory aid for Scalar and vector products formulas",
-    "Trick 5: Time-saving approach for Scalar and vector products problems"
+    "Perpendicularity tests are component arithmetic (a·b = 0) — check this before computing any angle; hidden perpendicularity is a favourite MCQ.",
+    "For |a+b| given, recover a·b via |a+b|² = |a|² + |b|² + 2a·b — the reverse-use of the expansion."
   ],
   "examNotes": [
-    "Focus on numerical problems from Scalar and vector products",
+    "State both magnitude and direction for cross products — direction is half the answer.",
     "Practice previous year questions on Scalar and vector products",
     "Learn the derivations for Scalar and vector products thoroughly",
     "Review common mistakes related to Scalar and vector products"
   ],
   "mcs": [
     {
-      "question": "The primary application of Scalar and vector products is in:",
+      "question": "A×A equals:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "A²",
+        "0",
+        "A",
+        "1"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "sin0 = 0."
     },
     {
-      "question": "For Scalar and vector products, which condition is necessary?",
+      "question": "Work is an example of:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Cross product",
+        "Dot product",
+        "Tensor",
+        "Gradient"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Scalar and vector products?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "F·d scalar."
     },
     {
       "question": "Which statement about Scalar and vector products is FALSE?",
@@ -189,19 +171,64 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Scalar and vector products",
-    "Concept 2: Key theorem or principle in Scalar and vector products",
-    "Concept 3: Important application area of Scalar and vector products",
-    "Concept 4: Fundamental relationship in Scalar and vector products",
-    "Concept 5: Connection between Scalar and vector products and other topics"
+    "Two products, two geometries: the dot product (scalar, cos θ) measures ALIGNMENT; the cross product (vector, sin θ) measures PERPENDICULARITY — choosing between them is the first step of any problem.",
+    "The dot product's sign classifies the angle instantly: positive acute, zero perpendicular, negative obtuse — no arccos needed for classification questions."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Scalar and vector products",
-    "Task 2: Derive the main formula for Scalar and vector products",
-    "Task 3: Create a concept map for Scalar and vector products",
-    "Task 4: Practice previous year exam questions on Scalar and vector products",
-    "Task 5: Explain Scalar and vector products to a peer or study group"
+    "Compute one dot and one cross product with directions stated."
   ],
-  "keyPoints": [],
-  "importantStatements": []
+  "importantStatements": [
+    "The scalar product of two vectors is the product of their magnitudes and the cosine of the angle between them.",
+    "The dot product is commutative and distributive, and its square equals the square of the vector's magnitude when taken with itself."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish scalar (dot) and vector (cross) products.",
+      "steps": [
+        "Dot: A·B = AB cosθ — scalar, work = F·d",
+        "Cross: A×B = AB sinθ n̂ — vector, perpendicular by right-hand rule; torque = r×F",
+        "Properties: A·A = A²; A×A = 0; anticommutativity of cross"
+      ],
+      "answer": "Dot products measure parallelism; cross products measure perpendicularity with direction."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "A×A equals:",
+      "options": [
+        "A²",
+        "0",
+        "A",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "sin0 = 0."
+    },
+    {
+      "question": "Work is an example of:",
+      "options": [
+        "Cross product",
+        "Dot product",
+        "Tensor",
+        "Gradient"
+      ],
+      "answer": "B",
+      "explanation": "F·d scalar."
+    }
+  ],
+  "numericals": [
+    "Problem: A = 2î + 3ĵ, B = 4î − ĵ. Compute A·B and the angle between them.",
+    "Problem: Compute |A×B| for A = 3 N east, B = 4 N north, and state the direction."
+  ],
+  "formulas": [
+    "Dot in components: a·b = a₁b₁ + a₂b₂ + a₃b₃ — (2,3,1)·(1,0,4) = 2 + 0 + 4 = 6; zero result means perpendicular vectors.",
+    "Cross magnitude: |a×b| = ab sin θ — area of the parallelogram the two vectors span; a×a = 0 because sin 0° = 0 (no parallelogram, no area).",
+    "Magnitude check: |a| = √(a² + b² + c²) — needed before any unit vector or cross product; (2,3,6) has magnitude 7 exactly."
+  ],
+  "keyPoints": [
+    "Dot product A·B = AB cos θ is a scalar: work W = F·d, power P = F·v — it measures how much of one vector lies along the other.",
+    "Cross product A×B = AB sin θ n̂ is a vector perpendicular to both, direction by the right-hand rule: torque τ = r×F, magnetic force F = qv×B.",
+    "Component forms: A·B = AₓBₓ + A_yB_y + A_zB_z; the cross product's components come from the 3×3 determinant — î(aybz − azby) − ĵ(axbz − azbx) + k̂(axby − aybx)."
+  ]
 }

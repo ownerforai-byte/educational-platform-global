@@ -531,21 +531,21 @@
     }
   ],
   "importantConcepts": [
-    "Biotic vs abiotic factors",
-    "Species interactions (5 types)",
-    "Ecosystem definition",
-    "Structural aspects",
-    "Functional aspects",
-    "Energy flow (unidirectional)",
-    "Nutrient cycling",
-    "Pond/forest ecosystems"
+    "Biotic vs abiotic factors — abiotic factors are the non-living conditions (light, temperature, water, soil pH, minerals) that set the physiological envelope; biotic factors are the living interactions (competition, predation, symbiosis) that shape who survives within it. Example: the treeline in Nepal is abiotic (temperature limits tree growth), while rhododendron replacing oak with altitude is biotic (competition along the gradient).",
+    "Species interactions (5 types) — mutualism (+/+), commensalism (+/0), predation (+/−), parasitism (+/− with close association), competition (−/−); each pair of signs defines the category. Example: mycorrhizae (fungus + plant root, +/+) versus tapeworm (parasitism) versus cattle egret and buffalo (commensalism, the egret feeds on disturbed insects, buffalo unaffected).",
+    "Ecosystem definition — the functional unit of nature comprising organisms (biotic community) plus the physical environment (abiotic components), through which energy flows and matter cycles; the pond and the forest are the two NEB model systems. Example: a pond ecosystem includes water, mud, light (abiotic) and phytoplankton→fish hierarchy (biotic) — remove any component and the energy circuit stalls.",
+    "Structural aspects — species composition, stratification (canopy, understorey, floor in forest; littoral, limnetic, profundal in pond) and standing crop; structure answers 'who is where'. Example: a forest's stratification lets shade-tolerant ferns occupy the floor while canopy trees monopolise light — layers multiply the habitat.",
+    "Functional aspects — energy flow (unidirectional, sun → producers → consumers → heat), nutrient cycling (circular, decomposers return matter), decomposition and productivity; function answers 'how does it run'. Example: a fallen leaf feeds detritivores whose minerals return to the tree's roots — the matter loop closes while the energy it carried is gone as heat forever.",
+    "Energy flow (unidirectional) — energy enters as sunlight, is fixed by photosynthesis, transfers with ~10% efficiency up trophic levels, and leaves as heat that cannot be recycled; this one-way flow is why ecosystems need constant solar input. Example: no ecosystem can run on recycled energy — the second law of thermodynamics forbids it.",
+    "Nutrient cycling — carbon, nitrogen and phosphorus move between biotic and abiotic reservoirs via producers, consumers and decomposers; gaseous cycles (C, N) are fast, sedimentary cycles (P) slow. Example: leaf litter → soil ammonium → root uptake → new leaves is the nitrogen loop every forest runs annually.",
+    "Pond/forest ecosystems — pond: producers are phytoplankton and floating plants, consumers graded from zooplankton to large fish, decomposers in bottom mud; forest: producers are trees, consumers from insects to tigers, decomposers in litter. Example: in a pond, the profundal zone's decomposers run on sinking detritus — the lake's own compost pit."
   ],
   "importantTasks": [
-    "Differentiate biotic/abiotic",
-    "Explain 5 interactions",
-    "Describe structural aspects",
-    "Describe functional aspects",
-    "Explain energy flow"
+    "Differentiate biotic and abiotic factors — two columns with three factors each and one example of their interaction (temperature limiting tree growth × competition determining which tree wins), since factors always act jointly.",
+    "Explain the five species interactions with sign pairs — write (+/+) mutualism, (+/0) commensalism, (+/−) predation and parasitism, (−/−) competition, each with one named organism pair.",
+    "Describe the structural aspects of a pond — label littoral, limnetic and profundal zones, name the producers of each, and state which fish occupy which zone.",
+    "Describe the functional aspects — write the energy-flow arrow chain with the 10% figure, and one complete nutrient loop (leaf → soil → root → leaf) to show flow versus cycling.",
+    "Explain energy flow — draw a four-level pyramid with joule values (10,000 → 1,000 → 100 → 10) and state why the pyramid cannot be inverted (thermodynamics)."
   ],
   "exercises": [
     {
@@ -558,5 +558,8 @@
       ],
       "answer": "Algae (TL1 producer), mosquito larva (TL2 primary consumer), dragonfly larva (TL3 secondary consumer)"
     }
+  ],
+  "numericals": [
+    "Component drill: build a pond ecosystem's trophic table (producer → tertiary consumer)."
   ]
 }

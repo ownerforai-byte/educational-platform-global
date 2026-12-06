@@ -173,5 +173,15 @@
   "importantNotes": [
     "Continuity = limit exists AND equals the value — test all three legs.",
     "Elementary functions are continuous wherever defined; look only at poles/joints."
+  ],
+  "importantConcepts": [
+    "Continuity at a point needs three things: f(a) exists, lim(x→a) f(x) exists, and the two are equal — fail any one and the point is discontinuous. Example: f(x) = (x²−4)/(x−2) fails the first at x = 2 (undefined) although the limit is 4.",
+    "Polynomials are continuous everywhere; rational functions are continuous wherever the denominator is nonzero — the default assumptions of every continuity question. Example: (x+1)/(x²−1) is continuous except at x = ±1.",
+    "Trigonometric functions are continuous on their domains: sin and cos everywhere, tan everywhere except odd multiples of π/2. Example: tan x blows up at x = π/2, so continuity resumes only on (π/2, 3π/2).",
+    "Exponential and logarithmic: eˣ is continuous everywhere; ln x is continuous on (0, ∞) — its only discontinuity is the domain edge at 0. Example: piecewise functions are tested at the JOIN: match the one-sided limits there."
+  ],
+  "importantStatements": [
+    "A function is continuous at a point when its value there equals the limit of its values approaching that point from both sides.",
+    "Every polynomial is continuous on the whole real line, and every rational function is continuous at every point where its denominator is nonzero."
   ]
 }

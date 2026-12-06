@@ -79,17 +79,12 @@
   ],
   "summary": "All three equations of motion follow from the straight-line $v$–$t$ graph of uniform acceleration: the slope gives $v = u + at$; the area (rectangle + triangle, or the trapezoid mean-height $\\frac{u+v}{2}t$) gives $s = ut + \\tfrac{1}{2}at^2$; eliminating $t$ yields $v^2 = u^2 + 2as$. The $a$–$t$ graph (area = change in velocity) and the $x$–$t$ parabola complete the graphical picture. These derivations are standard NEB questions, and the equations themselves — with careful sign conventions — solve braking, free-fall and multi-stage motion numericals.",
   "specialNotes": [
-    "Note 1: Always draw and label the $v$–$t$ graph in derivation questions — the diagram itself carries marks.",
-    "Note 2: For two-stage journeys (accelerate then brake), apply the equations to EACH stage and add the areas.",
-    "Note 3: Convert km/h to m/s before substituting (divide by 3.6) — the most common numerical slip.",
-    "Note 4: If the body reverses direction, compute each leg separately and add magnitudes for distance, not displacement."
+    "Choose and state a sign convention first in every motion problem — it prevents sign errors."
   ],
   "importantStatements": [],
   "importantNotes": [
-    "Note 1: $v^2 = u^2 + 2as$ contains no time — use it whenever $t$ is unknown or irrelevant.",
-    "Note 2: The mean-velocity form $s = \\frac{u+v}{2}t$ is valid only for constant acceleration (it is the trapezoid's average height).",
-    "Note 3: Take downward as negative or positive consistently — free-fall and upward-throw problems share the same equations with different signs.",
-    "Note 4: For the $n$-th second distance, subtract $s(n-1)$ from $s(n)$ — never substitute $t = n$ alone."
+    "Equations: v = u + at, s = ut + ½at², v² = u² + 2as.",
+    "Free fall: a = g throughout (ignoring air)."
   ],
   "examShortTricks": [
     "Trick 1: Given/asked table — list u, v, a, t, s; the equation missing BOTH the unknown and the unwanted quantity is your equation.",
@@ -165,11 +160,7 @@
     "Concept 5: Validity condition — constant acceleration; otherwise graphical areas or calculus."
   ],
   "importantTasks": [
-    "Task 1: Perform all three graphical derivations with a single labelled figure, from memory.",
-    "Task 2: Solve ten numericals classifying them by which equation fits (u/v/a/t/s given-asked table).",
-    "Task 3: Verify $s_n = u + \\frac{a}{2}(2n-1)$ by computing $s(n) - s(n-1)$ explicitly.",
-    "Task 4: Solve a two-stage train problem (accelerate, cruise, brake) via the $v$–$t$ area method.",
-    "Task 5: Explain why doubling speed quadruples braking distance, using $v^2 = u^2 + 2as$ with $v = 0$."
+    "Derive all three equations of motion from one v–t sketch."
   ],
   "specificConditions": [
     "**Constant Acceleration Requirement:** The three equations $v = u + at$, $s = ut + \\frac{1}{2}at^2$, $v^2 = u^2 + 2as$ are valid *only* when acceleration is constant. If $a$ varies with time, position, or velocity, these algebraic equations fail — one must use the graphical area method or calculus ($v = \\int a dt$, $s = \\int v dt$).",
@@ -223,5 +214,56 @@
         ]
       }
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Derive the equations of motion graphically.",
+      "steps": [
+        "v–t graph: straight line slope a",
+        "v = u + at — slope",
+        "s = ut + ½at² — area under line (rectangle + triangle)",
+        "v² = u² + 2as — eliminate t"
+      ],
+      "answer": "Slopes and areas of the v–t line yield all three equations."
+    },
+    {
+      "id": "2",
+      "question": "Solve a freely-falling-body problem.",
+      "steps": [
+        "Take g = 9.8 m/s² downward; choose sign convention",
+        "Apply v = u + gt or s = ut + ½gt²",
+        "Check the answer's sign/direction"
+      ],
+      "answer": "Free fall is uniform acceleration — apply the equations with g."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The slope of a velocity–time graph gives:",
+      "options": [
+        "Displacement",
+        "Acceleration",
+        "Distance",
+        "Jerk"
+      ],
+      "answer": "B",
+      "explanation": "Δv/Δt."
+    },
+    {
+      "question": "A body dropped from rest falls 5 m in the first second (g = 10). In 2 s it falls:",
+      "options": [
+        "10 m",
+        "20 m",
+        "15 m",
+        "40 m"
+      ],
+      "answer": "B",
+      "explanation": "s = ½gt² = 20 m."
+    }
+  ],
+  "numericals": [
+    "Problem: A stone dropped from 45 m — find time to hit ground and impact speed (g = 10 m/s²).",
+    "Problem: A ball thrown up at 20 m/s — find maximum height and total flight time."
+  ]
 }

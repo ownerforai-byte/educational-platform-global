@@ -67,5 +67,73 @@
   "tabGroup": "Stoichiometry-Learner-Notes",
   "source": "ravikishan",
   "duplicateType": 2,
-  "filename": "04-law-of-reciprocal-proportions.json"
+  "filename": "04-law-of-reciprocal-proportions.json",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the laws of stoichiometry (conservation, definite, multiple, reciprocal proportions).",
+      "steps": [
+        "Conservation of mass — total mass unchanged in reactions (Lavoisier)",
+        "Definite proportions — a compound has fixed mass ratios (Proust)",
+        "Multiple proportions — two elements form several compounds with simple whole-number ratios (Dalton)",
+        "Reciprocal proportions — combining ratios are related simply"
+      ],
+      "answer": "Four mass-relationship laws underpin all stoichiometric calculation."
+    }
+  ],
+  "examNotes": [
+    "Each law needs a statement + a named example — the pair is the answer."
+  ],
+  "mcs": [
+    {
+      "question": "CO and CO₂ demonstrate:",
+      "options": [
+        "Definite proportions",
+        "Multiple proportions",
+        "Reciprocal",
+        "Conservation"
+      ],
+      "answer": "B",
+      "explanation": "Fixed oxygen ratio 1:2."
+    },
+    {
+      "question": "The law of definite proportions was given by:",
+      "options": [
+        "Dalton",
+        "Proust",
+        "Lavoisier",
+        "Avogadro"
+      ],
+      "answer": "B",
+      "explanation": "Constant composition."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: four laws + examples."
+  ],
+  "specialNotes": [
+    "Cite water's H:O = 1:8 everywhere for definite proportions — the standard example."
+  ],
+  "numericals": [
+    "Problem: CO and CO₂ illustrate which law? Show the ratio.",
+    "Problem: 10 g of CaCO₃ gives 5.6 g CaO — verify the law of conservation of mass with CO₂ mass."
+  ],
+  "importantTasks": [
+    "Match the four laws of stoichiometry to named examples."
+  ],
+  "keyPoints": [
+    "Two elements each combining with a third combine with each other in ratios that are simple multiples: C–H is 3:1 (CH₄), C–O is 3:4 (CO₂); predicted C:O = (3/1) : (4/1) → 3:4 — matching CO₂'s actual 3:4."
+  ],
+  "importantConcepts": [
+    "The law extends definite proportions across a chain: it is the mass-based version of equivalent weights — every element's combining mass is its equivalent. Example: H = 1, O = 8, C = 3 (in CH₄ context) as equivalent-scale anchors.",
+    "Equivalent weights from the law: once two elements' equivalents are known via a common third, all stoichiometry becomes ratio arithmetic — pre-mole chemistry's working tool."
+  ],
+  "examShortTricks": [
+    "Set up the equivalent table: element ↔ mass combined with the reference (H = 1) — then the cross-ratio verifies the law in one line.",
+    "Quote the CH₄/CO₂/CO triangle: three compounds, one law — the compact proof."
+  ],
+  "importantStatements": [
+    "When two elements combine separately with a fixed mass of a third, the ratio in which they do so is the same as, or a simple multiple of, the ratio in which they combine with each other.",
+    "The law underlies the concept of equivalent weights."
+  ]
 }

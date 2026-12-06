@@ -20,9 +20,9 @@
     "What is an order of magnitude?"
   ],
   "formulas": [
-    "Absolute error Δx",
-    "Relative error = Δx / x",
-    "Percentage error = (Δx / x) × 100%"
+    "Absolute error: Δx = mean of |xᵢ − x̄| — e.g. readings 2.31, 2.33, 2.29 s give x̄ = 2.31 s and Δx = 0.013 s ≈ 0.01 s.",
+    "Relative error: Δx/x — 0.01 s on 2.31 s is 0.4 %; the same 0.01 s on 0.1 s would be 10 %, which is why relative error, not absolute error, judges quality.",
+    "Percentage error: (Δx/x) × 100 % — quote it with the result: 'T = 2.31 ± 0.01 s (0.4 %)'; multiplication adds the percentage errors of every factor."
   ],
   "keyPoints": [
     "Systematic errors shift every reading.",
@@ -42,11 +42,11 @@
   ],
   "importantNotes": [
     "Quote the error to one significant figure in ordinary lab work, and match the mean to that decimal place.",
-    "Use the same unit in Δx and x."
+    "Use the same unit in Δx and x: 0.01 s against 2.31 s is fine, but 1 cm against 2.31 m must first become 0.01 m — mixing units in an error ratio is a silent factor-of-100 error."
   ],
   "examShortTricks": [
     "For a square, double the relative error.",
-    "Fix a zero error before averaging."
+    "Fix a zero error before averaging: a micrometer reading 0.02 mm at closed jaws shifts every measurement by that amount — subtract it first; averaging cannot remove a systematic error."
   ],
   "examNotes": [
     "Definition, then formula, then substitution.",
@@ -95,10 +95,10 @@
     }
   ],
   "importantConcepts": [
-    "Systematic error",
-    "Random error",
-    "Relative error",
-    "Order of magnitude"
+    "Systematic error — a constant shift affecting every reading identically: zero error, calibration bias, reaction-time bias. Example: a micrometer closing on 0.02 mm biases every wire diameter by +0.02 mm — subtract it first; averaging cannot touch it.",
+    "Random error — unpredictable scatter in both directions: parallax jitter, fluctuating friction, thermal noise. Example: three timings 2.31, 2.33, 2.29 s scatter ±0.02 s around 2.31 — averaging halves the random error but leaves systematic error untouched.",
+    "Relative error — Δx/x, the error scaled by the value: the fair comparator. Example: 0.01 s on 2.31 s is 0.4 %; the same 0.01 s on 0.1 s is 10 % — absolute error alone cannot rank the measurements.",
+    "Order of magnitude — the nearest power of ten: 3 × 10⁻³ m is order 10⁻³; 6.4 × 10⁶ m is order 10⁷. Example: a computed atomic radius of 10⁻³ m is wrong by eight orders — the sanity check that catches calculator slips before the marker does."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",
@@ -116,8 +116,8 @@
     "Finish with the number, the unit, and the direction when the quantity has one."
   ],
   "universalFacts": [
-    "Absolute error Δx",
-    "Relative error = Δx / x"
+    "Absolute error Δx = mean of |xᵢ − x̄|, and relative error = Δx/x — the first is in units, the second is dimensionless; products and quotients ADD the relative errors.",
+    "Relative error Δx/x propagates: for y = x², Δy/y = 2Δx/x — a 1 % radius error becomes 2 % in area and 3 % in volume; powers multiply relative error by the exponent."
   ],
   "animation3D": "physics",
   "motionGraphics": "physics",
@@ -180,5 +180,9 @@
   "relevance": 94,
   "unitSlug": "physical-quantities",
   "topicSlug": "05-errors-measurement-scientific-notation-order-of-magnitude",
-  "topicTitle": "Errors in Measurement, Scientific Notation & Order of Magnitude"
+  "topicTitle": "Errors in Measurement, Scientific Notation & Order of Magnitude",
+  "numericals": [
+    "Problem: l = 5.0 ± 0.1 cm, t = 2.0 ± 0.1 s. Find percentage error in (l/t²).",
+    "Problem: Significant figures — round 3.14159 to 3 significant figures."
+  ]
 }

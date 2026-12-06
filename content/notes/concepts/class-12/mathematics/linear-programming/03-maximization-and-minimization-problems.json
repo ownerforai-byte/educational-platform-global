@@ -149,5 +149,18 @@
   "importantNotes": [
     "Same corner-point method for max and min; direction decides which vertex wins.",
     "Binding constraints pass through the optimal vertex — interpret them as exhausted resources."
+  ],
+  "importantConcepts": [
+    "Maximisation over a bounded region: evaluate Z at every vertex; the largest is the answer, and the vertex names the plan. Example: Z = 5x + 4y over (0,0), (8,0), (5,6), (0,9) gives 0, 40, 49, 36 — optimum 49 at (5,6).",
+    "Minimisation: the same corner test picks the smallest Z — cost and diet problems minimise; unbounded regions still attain a minimum at a vertex even when no maximum exists.",
+    "Complete answers name Z and the point: 'maximum profit Rs 49 at x = 5, y = 6' — the coordinates are the decision the manager implements; the number alone is half the answer."
+  ],
+  "examShortTricks": [
+    "Slide-the-line: draw one Z-constant line and translate it across the region — the last vertex touched gives the optimum; faster than tabulating every corner.",
+    "Integer check: if units must be whole, test integer points near a fractional optimal vertex — (4.5, 7) optima need (4,7), (5,7), (4,8) compared."
+  ],
+  "importantStatements": [
+    "The optimal value of a linear objective over a bounded feasible polygon is attained at a corner point of the polygon.",
+    "When the objective function takes the same optimal value at two corners, every point on the edge joining them is also optimal."
   ]
 }

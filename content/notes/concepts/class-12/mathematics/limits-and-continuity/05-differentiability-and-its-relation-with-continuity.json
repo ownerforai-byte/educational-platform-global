@@ -152,5 +152,28 @@
   "confusion": [
     "❌ Continuous functions are differentiable. ✅ |x| is continuous everywhere but has no derivative at 0 — the corner kills it.",
     "❌ If both one-sided derivatives exist, the derivative exists. ✅ They must be EQUAL — unequal one-sided slopes mean no derivative."
+  ],
+  "formulas": [
+    "Differentiability at a: f′(a) = lim(h→0) [f(a+h) − f(a)]/h, requiring the two one-sided difference quotients to agree.",
+    "Differentiability implies continuity: if f′(a) exists, then lim(x→a) f(x) = f(a) — write f(x) − f(a) = (x−a)·(difference quotient) and take the limit.",
+    "The converse fails: |x| is continuous at 0 but f′(0) does not exist — left slope −1, right slope +1.",
+    "One-sided derivatives: f′₋(a) = lim(h→0⁻)[f(a+h)−f(a)]/h and f′₊(a) similarly; differentiability ⇔ both exist and are equal."
+  ],
+  "importantConcepts": [
+    "Differentiability is stricter than continuity: a differentiable function is smooth (no corners, no jumps); a continuous function may fold sharply. Example: |x| folds at 0 — continuous, not differentiable.",
+    "The derivative as a limit of slopes: f′(a) = lim(h→0)[f(a+h) − f(a)]/h exists exactly when the secant slopes settle to one number from both sides. Example: y = x² at a = 1 settles to 2 from both sides.",
+    "Failure modes: corners (|x|), cusps (x^(2/3) at 0), vertical tangents (x^(1/3) at 0) and discontinuities each break the limit differently — identify which by examining one-sided quotients."
+  ],
+  "examples": [
+    "Example: f(x) = |x| at a = 0 — the left quotient gives −1, the right gives +1, so the derivative fails while the function is perfectly continuous: the standard counterexample to the converse.",
+    "Example: f(x) = x sin(1/x) for x ≠ 0, f(0) = 0 — continuous at 0 (|f(x)| ≤ |x|) but not differentiable there (the difference quotient sin(1/x) oscillates): continuity with a wiggle too fast to slope."
+  ],
+  "universalFacts": [
+    "Differentiability ⇒ continuity, always; continuity ⇏ differentiability — |x| is the permanent counterexample.",
+    "A corner, a cusp, a vertical tangent or a jump each kill differentiability in its own way — corners give unequal one-sided slopes; cusps give infinite ones."
+  ],
+  "importantStatements": [
+    "If a function is differentiable at a point, then it is continuous at that point; the converse is false.",
+    "A function is differentiable at a point precisely when its left and right derivatives exist and are equal."
   ]
 }

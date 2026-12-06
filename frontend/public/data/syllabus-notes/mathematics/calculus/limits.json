@@ -249,5 +249,141 @@
     "**4. [Idea: the derivative test resolves $0/0$ at any point where the numerator also vanishes]** Classify the discontinuity of $g(x)=\\dfrac{\\sin(\\pi x)}{x(x-1)}$ at $x=0$ and at $x=1$.\\newline\\newline**Solution:** The form is $\\frac00$ at both, so apply the ratio-of-derivatives test.$^{\\bullet}$ **At 0:** $\\lim_{x\\to0}\\dfrac{\\pi\\cos(\\pi x)}{2x-1} = \\dfrac{\\pi}{1} = \\pi$. Finite ⇒ **removable**, $g(0)=\\pi$.$^{\\bullet}$ **At 1:** $\\lim_{x\\to1}\\dfrac{\\pi\\cos(\\pi x)}{2x-1} = \\dfrac{-\\pi}{1} = -\\pi$. Finite ⇒ **removable**, $g(1)=-\\pi$.\\newline\\newline**Answer:** removable at both, repaired values $\\pi$ and $-\\pi$. **Note:** the test succeeds at both points only because $\\sin(\\pi x)$ vanishes at BOTH $0$ and $1$; had it vanished at 0 but not 1, $x=1$ would have been an infinite discontinuity.",
     "**5. [Idea: compose the two limit statements, and notice where the hypothesis is used]** $f$ is continuous on $[a,b]$, $g$ is continuous on $[c,d]$, and $f([a,b])\\subseteq[c,d]$. Prove $g\\circ f$ is continuous on $[a,b]$.\\newline\\newline**Solution:** Fix $x_0\\in[a,b]$.$^{\\bullet}$ $f$ continuous at $x_0$: $\\lim_{x\\to x_0}f(x)=f(x_0)$.$^{\\bullet}$ $f(x_0)\\in[c,d]$ and $g$ continuous there: $\\lim_{u\\to f(x_0)}g(u)=g(f(x_0))$.\\newline\\newline$^{\\bullet}$ As $x\\to x_0$, $f(x)\\to f(x_0)$, so substituting $u=f(x)$ in the second statement gives$\\newline\\lim_{x\\to x_0}g(f(x)) = g(f(x_0))$.\\newline\\newlineThat is precisely continuity of $g\\circ f$ at $x_0$, and $x_0$ was arbitrary.\\newline\\newline**Answer:** $g\\circ f$ continuous on $[a,b]$. **Where the hypothesis matters:** the inclusion $f([a,b])\\subseteq[c,d]$ ensures the second limit is taken where $g$ is actually continuous — otherwise $f(x_0)$ could land on a hole in $g$."
   ],
-  "practice": []
+  "practice": [
+    "Evaluate ten mixed limits: substitution, factoring, conjugates, standard forms and ∞-behaviour.",
+    "Match each limit to the method used and note why direct substitution failed."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→2) (x² − 4)/(x − 2).",
+      "steps": [
+        "0/0 form — factor the numerator",
+        "(x−2)(x+2)/(x−2) → x+2",
+        "Substitute x = 2"
+      ],
+      "answer": "4."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) (sin 3x)/x.",
+      "steps": [
+        "Standard limit (sin u)/u → 1",
+        "Write as 3·(sin 3x)/(3x)",
+        "u = 3x → 0"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→∞) (3x² + 2x)/(5x² − 1).",
+      "steps": [
+        "Divide by x² (highest power)",
+        "(3 + 2/x)/(5 − 1/x²)",
+        "x → ∞ kills the 1/x terms"
+      ],
+      "answer": "3/5."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The value $f(2)$ for $f(x)=\\frac{x^2-4}{x-2}$ is:",
+      "options": [
+        "Undefined",
+        "0",
+        "4",
+        "2"
+      ],
+      "answer": "A",
+      "explanation": "Substitution gives $0/0$, so $f(2)$ is undefined, yet $\\lim_{x\\to2}f(x)=x+3=4$."
+    },
+    {
+      "question": "If $\\lim_{x\\to a^-}f(x)=5$ and $\\lim_{x\\to a^+}f(x)=5$, then $\\lim_{x\\to a}f(x)$ is:",
+      "options": [
+        "0",
+        "5",
+        "10",
+        "Does not exist"
+      ],
+      "answer": "B",
+      "explanation": "The two-sided limit exists precisely because the one-sided limits agree."
+    },
+    {
+      "question": "$\\lim_{x\\to0}\\frac{\\sin x}{x}$ with $x$ in DEGREES equals:",
+      "options": [
+        "1",
+        "$\\frac{\\pi}{180}$",
+        "$\\frac{180}{\\pi}$",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "The standard limit equals 1 only in radians; in degrees it is $\\frac{\\pi}{180}\\approx0.01745$."
+    },
+    {
+      "question": "The quotient limit law requires:",
+      "options": [
+        "$L\\ne0$",
+        "$M\\ne0$",
+        "$L=M$",
+        "no condition"
+      ],
+      "answer": "B",
+      "explanation": "The law needs the DENOMINATOR's limit $M$ to be non-zero; the numerator may tend to 0."
+    },
+    {
+      "question": "$\\lim_{x\\to0}x\\sin\\frac1x$ is best evaluated using:",
+      "options": [
+        "L'Hôpital",
+        "the squeeze theorem",
+        "the quotient law",
+        "the product law"
+      ],
+      "answer": "B",
+      "explanation": "$\\sin\\frac1x$ has no limit, so the product law cannot apply. Bounding by $\\pm|x|\\to0$ settles it."
+    },
+    {
+      "question": "$\\lim_{x\\to0}\\cos(\\sin x)$ is found with the:",
+      "options": [
+        "sum law",
+        "product law",
+        "composition law",
+        "quotient law"
+      ],
+      "answer": "C",
+      "explanation": "$\\cos$ is continuous at $0$, so the composition law gives $\\cos(\\lim\\sin x)=\\cos0=1$."
+    },
+    {
+      "question": "At $x=0$, $f(x)=|x|$ is:",
+      "options": [
+        "continuous and differentiable",
+        "continuous but not differentiable",
+        "discontinuous",
+        "differentiable but not continuous"
+      ],
+      "answer": "B",
+      "explanation": "Both one-sided limits equal $f(0)=0$ so it is continuous; the left derivative $-1$ and right derivative $+1$ disagree, so no derivative exists."
+    },
+    {
+      "question": "$f(x)=\\frac{x^2-4}{x-2}$ at $x=2$ fails which continuity condition?",
+      "options": [
+        "the limit does not exist",
+        "$f(2)$ is undefined",
+        "the limit is infinite",
+        "none fails"
+      ],
+      "answer": "B",
+      "explanation": "The limit exists and equals 4; the failing condition is that $f(2)$ is not defined."
+    },
+    {
+      "question": "If $f$ is continuous on $[a,b]$, which must be true?",
+      "options": [
+        "it is differentiable",
+        "it is bounded",
+        "it is increasing",
+        "it is linear"
+      ],
+      "answer": "B",
+      "explanation": "The extreme value theorem guarantees it attains a maximum and minimum, hence boundedness. Differentiability does not follow."
+    }
+  ]
 }

@@ -50,8 +50,8 @@
     "Σi² = n(n+1)(2n+1)/6; variance of first n naturals = (n²−1)/12"
   ],
   "numericals": [
-    "Use  ω = (μv − μr)/(μd − 1)  — pick reasonable values, solve, and check the units.",
-    "Use  Power of achromatic combination → 0 net dispersion  — pick reasonable values, solve, and check the units."
+    "Series A: mean 50, SD 10 → CV 20%; Series B: mean 40, SD 8 → CV 20% — equal consistency despite different SDs.",
+    "Mean 40, median 42, σ = 6 → Sk = 3(40−42)/6 = −1 → left-skewed."
   ],
   "keyPoints": [
     "Range = max - min. Mean deviation = (1/n) sum |xi - xbar|; minimised about the median. Variance: sigma^2 = (1/n) sum (xi - xbar)^2 = (1/n) sum xi^2 - xbar^2 (computational identity). Standard deviation sigma = sqrt(variance), same units as data. Shift invariance: adding constant c leaves sigma unchanged; scaling by c multiplies sigma by |c|. Coefficient of variation: CV = (sigma/xbar) x 100%; lower CV = more consistent. Karl Pearson skewness: (mean - mode)/sigma or 3(mean - median)/sigma; positive = right skew (mean > mode). Sum of squares of first n naturals: n(n+1)(2n+1)/6."
@@ -146,5 +146,80 @@
   ],
   "examNotes": [
     "Show both routes in SD questions (deviation table and identity) when time allows - the identity is the check that catches arithmetic slips."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the variance of 2, 4, 6, 8, 10.",
+      "steps": [
+        "Mean = 6",
+        "Deviations²: 16, 4, 0, 4, 16 → sum 40",
+        "σ² = 40/5 = 8"
+      ],
+      "answer": "Variance 8, SD = 2√2 ≈ 2.83."
+    },
+    {
+      "id": "2",
+      "question": "Define the coefficient of variation.",
+      "steps": [
+        "CV = (σ/mean) × 100%",
+        "Unit-free comparison of spread",
+        "Lower CV → more consistent"
+      ],
+      "answer": "CV = (σ/x̄)·100%."
+    },
+    {
+      "id": "3",
+      "question": "State Karl Pearson's coefficient of skewness.",
+      "steps": [
+        "Sk = 3(mean − median)/σ",
+        "Sk > 0 → right-skewed",
+        "Sk = 0 → symmetric"
+      ],
+      "answer": "Sk = 3(x̄ − median)/σ."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Standard deviation is the:",
+      "options": [
+        "Mean of deviations",
+        "Square root of variance",
+        "Range/2",
+        "Median error"
+      ],
+      "answer": "B",
+      "explanation": "σ = √variance."
+    },
+    {
+      "question": "A lower coefficient of variation means:",
+      "options": [
+        "More spread",
+        "More consistent data",
+        "Higher mean",
+        "More skew"
+      ],
+      "answer": "B",
+      "explanation": "Relative variability is smaller."
+    },
+    {
+      "question": "Skewness > 0 means the tail is:",
+      "options": [
+        "Left",
+        "Right",
+        "Both",
+        "None"
+      ],
+      "answer": "B",
+      "explanation": "Positive skew — mean pulled right of median."
+    }
+  ],
+  "specialNotes": [
+    "SD uses squared deviations — always non-negative and sensitive to outliers; state this vs mean deviation.",
+    "CV makes series with different units/means comparable — the reason it exists."
+  ],
+  "importantTasks": [
+    "Compute mean, variance, SD and CV for one data set of 6 values.",
+    "Interpret one skewness coefficient in a sentence."
   ]
 }

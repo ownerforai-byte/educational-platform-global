@@ -12,7 +12,7 @@ export default function IoeLandingPage() {
   return (
     <EntranceLandingPage
       exam="IOE"
-      title="IOE Engineering Entrance, built like a blueprint."
+      title="NEB Study Platform"
       eyebrow="Engineering entrance · Public guide"
       intro="Precision is a habit: master the mathematics, connect the physics, then practise against the clock."
       description="The Institute of Engineering entrance rewards clean fundamentals under pressure. This page maps the free study hubs, model questions, formula sheets and timed practice built on the NEB Class 11 and 12 curriculum."

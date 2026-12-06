@@ -34,11 +34,7 @@
   ],
   "summary": "Solids expand on heating according to $\\Delta L = \\alpha L \\Delta T$, where the **coefficient of linear expansion** α (K⁻¹) is the fractional length increase per degree (NEB 2019, 2022 definitions). It is measured by fixing one end of a rod and reading the tiny extension at the other with a micrometer screw or optical lever while the temperature rises by ΔT. NEB's numericals: α = 1.7×10⁻⁵ K⁻¹ from a 1 m rod growing 1.7 mm per 100 °C (2019); a 1 m rod over 80 °C gains 0.96 mm (2021); a 2 m steel rod over 100 °C gains 2.4 mm (2024). Consequences are everywhere — and a pendulum clock **loses time in summer** because $T = 2\\pi\\sqrt{L/g}$ lengthens with the rod (NEB 2024).",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Linear Expansion applies",
-    "Note 2: Linear Expansion connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Linear Expansion",
-    "Note 4: Remember the units and dimensions involved in Linear Expansion",
-    "Note 5: Linear Expansion frequently appears in examination questions"
+    "Gaps left in railway tracks and bridges accommodate expansion — the standard application."
   ],
   "importantNotes": [
     "Verified PYQs: definition 2019+2022 2m; rod numericals 2021 3m, 2024 2m; pendulum clock 2024 2m."
@@ -51,34 +47,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Linear Expansion is in:",
+      "question": "If α = 2×10⁻⁵ K⁻¹, then γ =",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "2×10⁻⁵",
+        "4×10⁻⁵",
+        "6×10⁻⁵",
+        "1×10⁻⁵"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "γ = 3α."
     },
     {
-      "question": "For Linear Expansion, which condition is necessary?",
+      "question": "A bimetallic strip bends because metals have different:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Colours",
+        "Expansivities",
+        "Densities",
+        "Masses"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Linear Expansion?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Differential expansion."
     },
     {
       "question": "Which statement about Linear Expansion is FALSE?",
@@ -95,11 +83,7 @@
     "**One coefficient, three expansions:** α (linear), β = 2α (superficial), γ = 3α (cubical)."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Linear Expansion",
-    "Task 2: Derive the main formula for Linear Expansion",
-    "Task 3: Create a concept map for Linear Expansion",
-    "Task 4: Practice previous year exam questions on Linear Expansion",
-    "Task 5: Explain Linear Expansion to a peer or study group"
+    "Compute one linear, one superficial and one cubical expansion."
   ],
   "visualType": "thermal-expansion",
   "keyPoints": [
@@ -245,5 +229,32 @@
       "answer": "B",
       "explanation": "Thermal expansion needs room."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain linear expansion and its measurement.",
+      "steps": [
+        "Δl = α l₀ ΔT; α — linear expansivity (K⁻¹)",
+        "Compensated pendulum, bimetallic strip applications",
+        "Measurement — optical lever/micrometer methods"
+      ],
+      "answer": "Length change is proportional to original length and temperature rise."
+    },
+    {
+      "id": "2",
+      "question": "Derive relations between α, β (superficial) and γ (cubical).",
+      "steps": [
+        "Area: A = l² → β ≈ 2α",
+        "Volume: V = l³ → γ ≈ 3α",
+        "β = 2α, γ = 3α for isotropic solids",
+        "Apparent vs absolute liquid expansion"
+      ],
+      "answer": "Expansivities follow geometric dimension counting: β = 2α, γ = 3α."
+    }
+  ],
+  "numericals": [
+    "Problem: A 50 m steel bridge expands 3 cm in summer. Find α (ΔT = 30 K).",
+    "Problem: A solid's α = 1.2×10⁻⁵ K⁻¹. Find β and γ."
   ]
 }

@@ -211,5 +211,72 @@
       "**NEB-style (5m): For f(x) = x for x < 2, f(x) = 7 − 2x for x ≥ 2: classify the behaviour at x = 2 fully.** — **LHL:** lim_{x→2⁻} x = **2**. **RHL:** lim_{x→2⁺} (7 − 2x) = 7 − 4 = **3**. **Value:** f(2) = 3 (≥ owns the point). **Tree:** sides exist, finite, **unequal** ⟹ **jump discontinuity**, size |3 − 2| = 1. **One-sided continuity:** f(2) = 3 = RHL ⟹ right-continuous (filled dot on the right branch's end). **Deep point:** the jump size 1 is the measurable content of the break — and no redefinition of f(2) can merge sides that disagree; the break is structural.",
       "**NEB-style (6m): For f(x) = (x³ − 1)/(x² − 1) for x ≠ 1 with f(1) = k: find k for continuity and classify what happens at x = −1.** — **Factor:** x³ − 1 = (x−1)(x² + x + 1); x² − 1 = (x−1)(x+1) ⟹ f(x) = (x² + x + 1)/(x + 1) for x ≠ 1. **At x = 1:** cancelled root ⟹ limit = 3/2 ⟹ **k = 3/2** for continuity (removable otherwise). **At x = −1:** surviving denominator root; numerator at −1: 1 − 1 + 1 = 1 ≠ 0 ⟹ wall: x → −1⁺ ⟹ denominator small positive ⟹ → **+∞**; x → −1⁻ ⟹ → **−∞** ⟹ **infinite, non-removable**. **Deep point:** one factorisation served two classifications — the cancelled root asked for a value (k = 3/2), the surviving root asked for signs; the audit is always: cancel, then read what remains."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define continuity of f at x = a.",
+      "steps": [
+        "f(a) defined",
+        "lim(x→a) f(x) exists (LHL = RHL)",
+        "Limit equals f(a)"
+      ],
+      "answer": "All three conditions together."
+    },
+    {
+      "id": "2",
+      "question": "Is f(x) = (x²−9)/(x−3) continuous at x = 3?",
+      "steps": [
+        "f(3) undefined → not continuous as given",
+        "But the limit exists: x+3 → 6",
+        "Removable discontinuity — redefine f(3) = 6"
+      ],
+      "answer": "Removable discontinuity at x = 3."
+    },
+    {
+      "id": "3",
+      "question": "Name the three types of discontinuity with one example each.",
+      "steps": [
+        "Removable — hole: (x²−1)/(x−1)",
+        "Jump — LHL ≠ RHL: greatest integer / sign function",
+        "Infinite — vertical asymptote: 1/x at 0"
+      ],
+      "answer": "Removable, jump, infinite."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "$f(x)=\\frac{x}{|x|}$ at $x=0$ has a:",
+      "options": [
+        "removable",
+        "jump",
+        "infinite",
+        "no discontinuity"
+      ],
+      "answer": "B",
+      "explanation": "The one-sided limits $-1$ and $1$ are both finite but different — the definition of a jump."
+    },
+    {
+      "question": "$f(x)=\\tan x$ at $x=\\frac{\\pi}{2}$ has a:",
+      "options": [
+        "removable",
+        "jump",
+        "infinite",
+        "no discontinuity"
+      ],
+      "answer": "C",
+      "explanation": "The one-sided limits diverge to $\\pm\\infty$ because $\\cos x=0$ there, giving a vertical asymptote."
+    },
+    {
+      "question": "For a removable discontinuity at $a$:",
+      "options": [
+        "redefining $f(a)$ restores continuity",
+        "the limits are infinite",
+        "it is automatically differentiable",
+        "the one-sided limits differ"
+      ],
+      "answer": "A",
+      "explanation": "Setting $f(a)$ to the common limit repairs continuity; differentiability must still be checked separately."
+    }
+  ]
 }

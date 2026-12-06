@@ -50,9 +50,8 @@
     "|z₁z₂| = |z₁||z₂|; |z₁+z₂| ≤ |z₁|+|z₂|; D < 0 ⟹ x = (−b ± i√|D|)/2a"
   ],
   "numericals": [
-    "Use  Y = FL/(A ΔL)  — pick reasonable values, solve, and check the units.",
-    "Use  K = −P/(ΔV/V)  — pick reasonable values, solve, and check the units.",
-    "Use  U = ½kx²  — pick reasonable values, solve, and check the units."
+    "Divide (3+2i)/(1−i): multiply by conjugate → (3+2i)(1+i)/2 = (1+5i)/2 = 0.5 + 2.5i.",
+    "Cube roots of unity: 1, ω, ω² with 1 + ω + ω² = 0 and ω³ = 1 — verify (ω)³."
   ],
   "keyPoints": [
     "i^2 = -1; z = x + iy with Re z = x, Im z = y; equality is componentwise. Multiplication: (x + iy)(u + iv) = (xu - yv) + i(xv + yu). Division: multiply by the conjugate over |z2|^2. Powers of i cycle mod 4: i, -1, -i, 1. Conjugate theorems: z + z-bar = 2x; z - z-bar = 2iy; z z-bar = |z|^2; conjugation distributes over +, x, /; z real iff z = z-bar. Modulus |z| = sqrt(x^2 + y^2) = sqrt(z z-bar); |z1 z2| = |z1||z2|; triangle inequality |z1 + z2| <= |z1| + |z2|. Argand: z is the point (x, y); |z - z0| = r is a circle; conjugation reflects in the real axis; multiplication multiplies moduli and adds angles. Quadratic with D < 0: roots (-b +- i sqrt|D|)/2a."
@@ -148,5 +147,87 @@
   ],
   "examNotes": [
     "State answers strictly in x + iy form; a half-simplified quotient loses the final mark even when the algebra is right."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Express (3 + 4i)(2 − i) in a + bi form.",
+      "steps": [
+        "6 − 3i + 8i − 4i²",
+        "= 6 + 5i + 4",
+        "i² = −1"
+      ],
+      "answer": "10 + 5i."
+    },
+    {
+      "id": "2",
+      "question": "Find the modulus and argument of z = 1 + i√3.",
+      "steps": [
+        "|z| = √(1+3) = 2",
+        "tanθ = √3/1 → θ = 60°"
+      ],
+      "answer": "|z| = 2, arg = 60° (π/3)."
+    },
+    {
+      "id": "3",
+      "question": "Find the conjugate of z = 2 − 5i and compute z·z̄.",
+      "steps": [
+        "z̄ = 2 + 5i",
+        "z·z̄ = 4 + 25 = 29 = |z|²"
+      ],
+      "answer": "z̄ = 2 + 5i; z·z̄ = 29."
+    },
+    {
+      "id": "4",
+      "question": "Solve x² + 4 = 0 over ℂ.",
+      "steps": [
+        "x² = −4",
+        "x = ±√(−4) = ±2i"
+      ],
+      "answer": "x = ±2i."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "i⁴ⁿ equals:",
+      "options": [
+        "i",
+        "−1",
+        "1",
+        "−i"
+      ],
+      "answer": "C",
+      "explanation": "i⁴ = 1; powers cycle in fours."
+    },
+    {
+      "question": "|z|² equals:",
+      "options": [
+        "z²",
+        "z·z̄",
+        "z̄²",
+        "Re(z)"
+      ],
+      "answer": "B",
+      "explanation": "Modulus squared = z times its conjugate."
+    },
+    {
+      "question": "The conjugate of 3 − 4i is:",
+      "options": [
+        "3 + 4i",
+        "−3 + 4i",
+        "−3 − 4i",
+        "4 − 3i"
+      ],
+      "answer": "A",
+      "explanation": "Flip the sign of the imaginary part only."
+    }
+  ],
+  "specialNotes": [
+    "Every complex operation reduces to a + bi form by using i² = −1 — conjugate multiplication clears denominators.",
+    "Polar form z = r(cosθ + i sinθ) makes multiplication (add angles) and powers (De Moivre) easy."
+  ],
+  "importantTasks": [
+    "Plot 3 complex numbers on the Argand plane with moduli and arguments labelled.",
+    "Prove |z₁z₂| = |z₁||z₂| using conjugates."
   ]
 }

@@ -17,7 +17,9 @@
     "**NEB-style (3m): Show that the vectors a = î + ĵ + k̂, b = 2î + 3ĵ − k̂... coplanarity via [a b c] = 0 (template).** — Assemble the component determinant and expand; zero ⟹ coplanar (one vector is a combination of the other two), non-zero ⟹ they span space with volume |[a b c]|.",
     "**NEB-style (2m): Verify BAC–CAB for a = î, b = ĵ, c = ĵ.** — Left: a × (b × c) = î × (ĵ × ĵ) = î × 0 = **0**. Right: (a·c)b − (a·b)c = (î·ĵ)ĵ − (î·ĵ)ĵ = 0 − 0 = **0** ✓. Both sides agree; the identity holds even in degenerate cases."
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ a×(b×c) = (a×b)×c. ✅ The vector triple product is NOT associative — BAC–CAB: a×(b×c) = (a·c)b − (a·b)c."
+  ],
   "practice": [
     "Prove the cyclic invariance of [a b c].",
     "State and verify the BAC–CAB rule with a = î, b = ĵ, c = k̂."
@@ -45,7 +47,10 @@
     "Scalar triple product: [a b c] = a.(b x c) = determinant of components = (a x b).c. Volume theorem: |[a b c]| = parallelepiped volume; tetrahedron = (1/6)|[a b c]|. Coplanarity: [a b c] = 0. Cyclic invariance: [a b c] = [b c a] = [c a b]; any swap flips sign. Dot and cross interchangeable: a.(b x c) = (a x b).c. Vector triple product: a x (b x c) = (a.c)b - (a.b)c (BAC-CAB); (a x b) x c = (a.c)b - (b.c)a; NOT associative - bracketing changes the plane."
   ],
   "summary": "The **scalar triple product** [a b c] = a·(b × c) — the component determinant — measures **signed volume**: |[a b c]| is the parallelepiped's volume (NEB 2024's definition-and-significance answer), ⅙ of it the tetrahedron's, and **zero exactly for coplanar** vectors. It is **cyclically invariant** ([a b c] = [b c a] = [c a b]) and **sign-flipping** under any single swap. The **vector triple product** a × (b × c) is a vector lying in the plane of b and c, expanded by **BAC–CAB**: (a·c)b − (a·b)c — and its non-associativity is structural: the two bracketings land in different planes. Volume with a sign; plane membership for free; BAC–CAB for the vector case — the triple products close the vector-algebra toolkit.",
-  "specialNotes": [],
+  "specialNotes": [
+    "Cyclic permutations preserve the scalar triple product: [a b c] = [b c a] = [c a b]; swapping two flips the sign.",
+    "Dot and cross in a triple product may interchange: a·(b×c) = (a×b)·c — the interchange theorem."
+  ],
   "importantStatements": [
     "\"[a b c] = a.(b x c); |[a b c]| is the parallelepiped volume; a x (b x c) = (a.c)b - (a.b)c.\""
   ],
@@ -58,11 +63,48 @@
   "examNotes": [
     "For the definition question, give the formula AND the volume interpretation - the significance sentence is a full mark."
   ],
-  "mcs": [],
+  "mcs": [
+    {
+      "question": "[a b c] = 0 means the vectors are:",
+      "options": [
+        "Orthogonal",
+        "Coplanar",
+        "Unit",
+        "Collinear"
+      ],
+      "answer": "B",
+      "explanation": "Degenerate (zero-volume) box."
+    },
+    {
+      "question": "The vector triple product is:",
+      "options": [
+        "Associative",
+        "Not associative — BAC-CAB",
+        "Commutative",
+        "Scalar"
+      ],
+      "answer": "B",
+      "explanation": "Bracket position changes the result."
+    },
+    {
+      "question": "Volume of a tetrahedron on three edges is:",
+      "options": [
+        "|[a b c]|",
+        "(1/6)|[a b c]|",
+        "(1/3)|[a b c]|",
+        "(1/2)|[a b c]|"
+      ],
+      "answer": "B",
+      "explanation": "Tetrahedron = 1/6 of the parallelepiped."
+    }
+  ],
   "importantConcepts": [
     "The scalar triple product is base-times-height in one symbol: cross for the base area, dot for the height - volume with a sign."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Compute three scalar triple products and classify coplanar/non-coplanar.",
+    "Derive the BAC–CAB rule by expanding with components."
+  ],
   "duplicateType": 1,
   "enrichedContent": {
     "notes": [
@@ -114,5 +156,76 @@
       "**NEB-style (3m): Prove the cyclic invariance [a b c] = [b c a] = [c a b] and that interchanging two vectors reverses the sign.** — **Determinant route:** [a b c] is the determinant of the matrix with rows a, b, c. **Cyclic rotation** of the rows (a,b,c → b,c,a) is achieved by **two** row interchanges: (a,b,c) → (b,a,c) → (b,c,a). Each interchange multiplies the determinant by −1, so two of them multiply by (−1)² = +1: [a b c] = [b c a], and similarly [c a b]. **Single interchange** (a,b,c → b,a,c) is one swap: the determinant changes sign, so [b a c] = −[a b c]. ∎ **Geometric reading:** rotating which vector is called \"first\" does not change the box or its handedness; swapping two vectors mirrors the box, flipping the orientation sign while leaving the volume.",
       "**NEB-style (2m): Verify the BAC–CAB rule for a = î, b = ĵ, c = k̂.** — **Left side:** b × c = ĵ × k̂ = î, so a × (b × c) = î × î = **0**. **Right side:** (a·c)b − (a·b)c = (î·k̂)ĵ − (î·ĵ)k̂ = (0)ĵ − (0)k̂ = **0**. Both sides agree ✓. (A non-degenerate check: a = î, b = ĵ, c = k̂ replaced by c = î + k̂ gives left = î × (ĵ × (î + k̂)) = î × (ĵ × î + ĵ × k̂) = î × (−k̂ + î) = −(î × k̂) + 0 = ĵ; right = (î·(î+k̂))ĵ − (î·ĵ)(î+k̂) = ĵ ✓ — the identity survives.)"
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the scalar triple product and its geometric meaning.",
+      "steps": [
+        "[a b c] = a·(b×c)",
+        "Volume of the parallelepiped on the three vectors",
+        "Zero ⇔ coplanar"
+      ],
+      "answer": "V = |[a b c]| (signed volume)."
+    },
+    {
+      "id": "2",
+      "question": "Compute [a b c] for a = (1,2,1), b = (2,1,3), c = (1,1,2).",
+      "steps": [
+        "Determinant of rows a, b, c",
+        "= 1(2−3) − 2(4−3) + 1(2−1)",
+        "= −1 − 2 + 1 = −2"
+      ],
+      "answer": "[a b c] = −2 (volume 2)."
+    },
+    {
+      "id": "3",
+      "question": "State the vector triple product expansion.",
+      "steps": [
+        "a×(b×c) = (a·c)b − (a·b)c",
+        "The 'BAC–CAB' rule",
+        "NOT associative — brackets matter"
+      ],
+      "answer": "a×(b×c) = (a·c)b − (a·b)c."
+    }
+  ],
+  "numericals": [
+    "Coplanarity test: [a b c] = 0 — verify for a=(1,2,3), b=(2,4,6), c=(1,1,1): rows proportional → 0.",
+    "Volume of tetrahedron = (1/6)|[a b c]| with coterminous edges — one computed example."
+  ],
+  "mcqs": [
+    {
+      "question": "[a b c] = 0 means the vectors are:",
+      "options": [
+        "Orthogonal",
+        "Coplanar",
+        "Unit",
+        "Collinear"
+      ],
+      "answer": "B",
+      "explanation": "Degenerate (zero-volume) box."
+    },
+    {
+      "question": "The vector triple product is:",
+      "options": [
+        "Associative",
+        "Not associative — BAC-CAB",
+        "Commutative",
+        "Scalar"
+      ],
+      "answer": "B",
+      "explanation": "Bracket position changes the result."
+    },
+    {
+      "question": "Volume of a tetrahedron on three edges is:",
+      "options": [
+        "|[a b c]|",
+        "(1/6)|[a b c]|",
+        "(1/3)|[a b c]|",
+        "(1/2)|[a b c]|"
+      ],
+      "answer": "B",
+      "explanation": "Tetrahedron = 1/6 of the parallelepiped."
+    }
+  ]
 }

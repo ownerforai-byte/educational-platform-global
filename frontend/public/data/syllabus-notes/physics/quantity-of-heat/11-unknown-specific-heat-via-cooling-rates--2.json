@@ -21,13 +21,12 @@
   ],
   "formulas": [
     "m1 c1 / t1 = m2 c2 / t2 when K and the interval match",
-    "c2 = m1 c1 t2 / (m2 t1)"
+    "Cooling comparison: c₂ = m₁c₁t₂/(m₂t₁) — water (m₁ = 0.2 kg, t₁ = 300 s) and unknown (m₂ = 0.2 kg, t₂ = 150 s): c₂ = 4,200 × 150/300 = 2,100 J/kg·K; the time ratio IS the specific-heat ratio for equal masses."
   ],
   "keyPoints": [
-    "Use a known liquid, usually water.",
-    "Same calorimeter and same interval.",
-    "Times are measured, not assumed.",
-    "Solve for the unknown c."
+    "Use a known liquid, usually water: c₁ = 4,200 J/kg·K is the reference the unknown is measured against.",
+    "Times are measured, not assumed: t₁ and t₂ for the SAME temperature interval carry the whole answer — stopwatch work, not estimate work.",
+    "Solve for the unknown c: c₂ = m₁c₁t₂/(m₂t₁) — the cooling comparison rearranged; mass ratio and time ratio do the rest."
   ],
   "summary": "Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates covers essential principles and applications.",
   "specialNotes": [
@@ -40,7 +39,7 @@
     "If the question says the calorimeter has negligible heat capacity, this collapses to m_u c_u / t_u = m_w c_w / t_w."
   ],
   "importantNotes": [
-    "Write whether W was included.",
+    "Write whether W was included: state 'water equivalent of calorimeter = 0.05 kg (included in both runs)' — the marker looks for the correction; an unstated W is an assumed-uncontrolled error.",
     "Convert minutes to seconds only if you also want a value of K. The ratio of times does not need that."
   ],
   "examShortTricks": [
@@ -94,10 +93,10 @@
     }
   ],
   "importantConcepts": [
-    "Cooling comparison",
-    "Known specific heat of water",
-    "Water equivalent",
-    "Same interval"
+    "Cooling comparison method — cool the unknown liquid and a reference (water) in the SAME calorimeter under the SAME conditions: the shared K cancels. Example: equal volumes at equal initial excess, both cooled through the same interval — the times carry the specific-heat information.",
+    "Known specific heat of water — c₁ = 4,200 J/kg·K is the reference standard: the unknown is measured AGAINST water, not against an absolute scale. Example: the unknown cooling twice as fast as water (same masses, same interval) has half the thermal capacity — c₂ ≈ 2,100 J/kg·K.",
+    "Water equivalent — the calorimeter's contribution W (in kg of water) adds to both runs and cancels in the ratio IF the same vessel is used: mc_eff = mc + Wc_w. Example: using the same calorimeter for both liquids makes W's effect common and the ratio clean — switching vessels reintroduces the error.",
+    "Same interval — both liquids must cool through the SAME temperature range: the law's proportionality is local. Example: water 60→50 K-excess and oil 60→50 K-excess are comparable; mismatched intervals sample different rates and corrupt the ratio."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",
@@ -116,7 +115,7 @@
   ],
   "universalFacts": [
     "m1 c1 / t1 = m2 c2 / t2 when K and the interval match",
-    "c2 = m1 c1 t2 / (m2 t1)"
+    "c₂ = m₁c₁t₂/(m₂t₁) comes from equating the two cooling rates: m₁c₁/t₁ = m₂c₂/t₂ under identical K — the formula is the comparison's algebra, and the identical-conditions premise is its validity."
   ],
   "animation3D": "physics",
   "motionGraphics": "physics",
@@ -178,5 +177,9 @@
   "relevance": 94,
   "unitSlug": "quantity-of-heat",
   "topicSlug": "11-unknown-specific-heat-via-cooling-rates",
-  "topicTitle": "Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates"
+  "topicTitle": "Finding an Unknown Specific Heat Capacity by Comparing Cooling Rates",
+  "numericals": [
+    "Problem: How much heat raises 2 kg of water from 20 °C to 80 °C? (c = 4200 J/kgK)",
+    "Problem: A 0.5 kg metal at 100 °C dropped into 0.4 kg water at 20 °C raises it to 25 °C — find the metal's c (neglect calorimeter)."
+  ]
 }

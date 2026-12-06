@@ -148,5 +148,19 @@
   "importantNotes": [
     "DC identity: l² + m² + n² = 1; DRs are proportional triples.",
     "Angle between lines: cosθ = sum of products of corresponding DCs."
+  ],
+  "importantConcepts": [
+    "Direction cosines: l, m, n are the cosines of the angles the line makes with the x, y, z axes — three angles, three numbers. Example: a line equally inclined to all axes (body diagonal) has l = m = n = 1/√3, each angle 54.7°.",
+    "The identity l² + m² + n² = 1: direction cosines live on the unit sphere — any two determine the third up to sign. Example: l = 1/2, m = 1/2 gives n = ±√(1 − ½) = ±1/√2.",
+    "Direction ratios are proportional, not equal: (a, b, c) as ratios convert to cosines by dividing by √(a² + b² + c²). Example: (2, 3, 6) gives l = 2/7, m = 3/7, n = 6/7 since √(4+9+36) = 7.",
+    "A line has TWO direction conventions: (l, m, n) and (−l, −m, −n) describe the same line — orientation is a choice, the line is not. Example: the angles 60°, 60°, 45°-line is equally described by their supplements' cosines negated."
+  ],
+  "examShortTricks": [
+    "Convert ratios to cosines in one step: divide each by √(a² + b² + c²) — verify with l² + m² + n² = 1; a mismatch means the arithmetic slipped.",
+    "Parallel lines share direction cosines; perpendicular lines satisfy l₁l₂ + m₁m₂ + n₁n₂ = 0 — the dot product in cosine clothing."
+  ],
+  "importantStatements": [
+    "The direction cosines of a line are the cosines of the angles it makes with the positive directions of the coordinate axes, and they satisfy l² + m² + n² = 1.",
+    "Direction ratios are any triple of numbers proportional to the direction cosines."
   ]
 }

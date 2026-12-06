@@ -111,5 +111,119 @@
     "**NEB-style (6m): For f(x) = x² for x < 1, f(x) = mx + 2 for x ≥ 1: find m for continuity at 1 and verify the three parts.** — **LHL:** lim x² = **1**. **RHL:** lim (mx + 2) = **m + 2**. **Value:** f(1) = m + 2 (≥ owns the point). **Continuity:** m + 2 = 1 ⟹ **m = −1**. **Verify:** Part 1 — f(1) = 1 exists ✓; Part 2 — LHL = RHL = 1 ⟹ limit 1 ✓; Part 3 — 1 = 1 ✓ ⟹ continuous at 1. **Deep point:** one seam ⟹ one linear equation ⟹ one unknown resolved; continuity conditions are always linear in the parameters, which is why welding questions are algebra systems in disguise.",
     "**NEB-style (6m): Use the IVT to show that x³ + x − 5 = 0 has a root in (1, 2), and explain continuity's role.** — **Setup:** f(x) = x³ + x − 5, continuous everywhere (polynomial — closure theorem). **Endpoints:** f(1) = 1 + 1 − 5 = **−3** < 0; f(2) = 8 + 2 − 5 = **5** > 0. **IVT:** 0 lies between −3 and 5 ⟹ ∃c ∈ (1, 2) with f(c) = 0. **Continuity's role:** without it the conclusion fails — a discontinuous function can step over 0 between its endpoint values; continuity forces the graph to pass through every intermediate height. **Deep point:** the certificate cost two evaluations; continuity (certified free by closure) supplied the guarantee — the audit economy applies to existence theorems too."
   ],
-  "summary": "Continuity at a point is the three-part coincidence — value exists, limit exists, they match — and continuity on an interval is that test at every interior point plus one-sided tests at included endpoints. Closure theorems make the test cheap: certify whole intervals by family membership and spend effort only on the finite suspect list of zeros, edges and joints. The prize is substantial: the IVT's existence certificates and the EVT's attained extrema are continuity's dividends, and every substitution in limit work is its composition licence."
+  "summary": "Continuity at a point is the three-part coincidence — value exists, limit exists, they match — and continuity on an interval is that test at every interior point plus one-sided tests at included endpoints. Closure theorems make the test cheap: certify whole intervals by family membership and spend effort only on the finite suspect list of zeros, edges and joints. The prize is substantial: the IVT's existence certificates and the EVT's attained extrema are continuity's dividends, and every substitution in limit work is its composition licence.",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define continuity of f at x = a.",
+      "steps": [
+        "f(a) defined",
+        "lim(x→a) f(x) exists (LHL = RHL)",
+        "Limit equals f(a)"
+      ],
+      "answer": "All three conditions together."
+    },
+    {
+      "id": "2",
+      "question": "Is f(x) = (x²−9)/(x−3) continuous at x = 3?",
+      "steps": [
+        "f(3) undefined → not continuous as given",
+        "But the limit exists: x+3 → 6",
+        "Removable discontinuity — redefine f(3) = 6"
+      ],
+      "answer": "Removable discontinuity at x = 3."
+    },
+    {
+      "id": "3",
+      "question": "Name the three types of discontinuity with one example each.",
+      "steps": [
+        "Removable — hole: (x²−1)/(x−1)",
+        "Jump — LHL ≠ RHL: greatest integer / sign function",
+        "Infinite — vertical asymptote: 1/x at 0"
+      ],
+      "answer": "Removable, jump, infinite."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Continuity at a point requires:",
+      "options": [
+        "Limit exists",
+        "f(a) exists",
+        "Limit = f(a)",
+        "All of these"
+      ],
+      "answer": "D",
+      "explanation": "Three-part definition."
+    },
+    {
+      "question": "A jump discontinuity has:",
+      "options": [
+        "LHL = RHL",
+        "LHL ≠ RHL",
+        "Infinite limit",
+        "A removable hole"
+      ],
+      "answer": "B",
+      "explanation": "The one-sided limits disagree."
+    },
+    {
+      "question": "Every polynomial is:",
+      "options": [
+        "Discontinuous at 0",
+        "Continuous everywhere",
+        "Continuous only on positives",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Polynomials are continuous on all of ℝ."
+    }
+  ],
+  "specialNotes": [
+    "Removable = fixable by redefining one point; jump and infinite are not fixable — classify before 'repairing'.",
+    "Continuity checks on piecewise functions happen at the joints — equate the pieces' limits there."
+  ],
+  "importantTasks": [
+    "Classify the discontinuity of five given functions with one-line reasons.",
+    "Find the unknown constant making one piecewise function continuous."
+  ],
+  "numericals": [
+    "Find k so that f(x) = (x² − 16)/(x − 4), x ≠ 4; k, x = 4 is continuous: limit = 8 → k = 8.",
+    "Sign function sgn(x) at 0: LHL = −1, RHL = +1, f(0) = 0 → jump discontinuity."
+  ],
+  "mcqs": [
+    {
+      "question": "Continuity at a point requires:",
+      "options": [
+        "Limit exists",
+        "f(a) exists",
+        "Limit = f(a)",
+        "All of these"
+      ],
+      "answer": "D",
+      "explanation": "Three-part definition."
+    },
+    {
+      "question": "A jump discontinuity has:",
+      "options": [
+        "LHL = RHL",
+        "LHL ≠ RHL",
+        "Infinite limit",
+        "A removable hole"
+      ],
+      "answer": "B",
+      "explanation": "The one-sided limits disagree."
+    },
+    {
+      "question": "Every polynomial is:",
+      "options": [
+        "Discontinuous at 0",
+        "Continuous everywhere",
+        "Continuous only on positives",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Polynomials are continuous on all of ℝ."
+    }
+  ]
 }

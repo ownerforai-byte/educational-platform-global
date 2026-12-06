@@ -37,6 +37,8 @@ data class AppShellUiState(
     val unreadCount: Int = 0,
     val credits: Int? = null,
     val creditsHidden: Boolean = true,
+    /** Cold-start identification (/me) in flight — the splash holds until done. */
+    val identifying: Boolean = false,
 )
 
 @HiltViewModel
@@ -55,7 +57,30 @@ class AppShellViewModel @Inject constructor(
     private var lastProfileSyncAtMs: Long = 0L
 
     init {
-        refresh()
+        identify()
+    }
+
+    /**
+     * Identify the account BEFORE the interface settles: on a signed-in cold
+     * start the stored session is re-validated against /api/auth/me (which also
+     * carries the refreshed tier), so the shell renders for the real gained
+     * tier rather than a stale cached one. Bounded by [IDENTIFY_TIMEOUT_MS] so
+     * an offline launch still opens with the cached session.
+     */
+    private fun identify() {
+        if (!session.isSignedIn) {
+            refresh()
+            return
+        }
+        _state.value = _state.value.copy(identifying = true)
+        viewModelScope.launch {
+            kotlinx.coroutines.withTimeoutOrNull(IDENTIFY_TIMEOUT_MS) {
+                runCatching { auth.refreshMe() }
+            }
+            lastProfileSyncAtMs = System.currentTimeMillis()
+            refresh()
+            _state.value = _state.value.copy(identifying = false)
+        }
     }
 
     /** Re-read session + badges; called on every top-level destination change. */
@@ -119,5 +144,8 @@ class AppShellViewModel @Inject constructor(
 
     private companion object {
         const val PROFILE_SYNC_INTERVAL_MS = 60_000L
+
+        /** Cold-start identity check bound; cached session opens past it. */
+        const val IDENTIFY_TIMEOUT_MS = 4_000L
     }
 }

@@ -48,7 +48,9 @@
     "VBT: covalent bond = overlap of half-filled orbitals, opposite spins, energy minimum at bond length. σ: head-on (s–s, s–p, p–p axial), density on axis, stronger, free rotation, can exist alone. π: sideways p–p, density above/below axis, weaker, no rotation, never alone. Ethene (NEB 2023): sp² carbons, 5 σ (sp²–sp², sp²–s) + 1 π (p–p sideways), H–C–H ≈120°, planar."
   ],
   "summary": "Valence bond theory turns the dot picture into physics: a covalent bond is the **overlap of half-filled orbitals** with opposite-spin pairing, energy minimum at the bond length where nuclear attraction to the shared cloud beats repulsion. **Head-on overlap builds the sigma bond** — density on the axis, the strongest link, free rotation, able to exist alone (H₂ s–s, HCl s–p, Cl₂ p–p). **Sideways overlap of parallel p orbitals builds the pi bond** — density above and below the axis, weaker, rotation-locked, and never found without its sigma partner (double = 1σ + 1π, triple = 1σ + 2π). Ethene is the showcase (NEB 2023): two sp² carbons, five in-plane sigma bonds, one sideways pi cloud, H–C–H ≈120°, and a planarity enforced by the π overlap — the same lock that creates cis/trans isomerism wherever a C=C carries substituents.",
-  "specialNotes": [],
+  "specialNotes": [
+    "VBT explains directionality via maximum overlap — contrast with MOT's delocalised picture."
+  ],
   "importantStatements": [
     "\"A covalent bond is formed by the overlap of half-filled atomic orbitals of two atoms, with electron pairing in the region of overlap between the nuclei.\""
   ],
@@ -63,14 +65,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 07 elementary idea of valence bond theory?",
+      "question": "A covalent bond forms in VBT by:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Electron transfer",
+        "Overlap of half-filled orbitals with paired electrons",
+        "Dipole attraction",
+        "Ionisation"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Paired, shared electrons."
+    },
+    {
+      "question": "Greater orbital overlap gives:",
+      "options": [
+        "Weaker bond",
+        "Stronger bond",
+        "Longer bond",
+        "No bond"
+      ],
+      "answer": "B",
+      "explanation": "VBT core idea."
     }
   ],
   "importantConcepts": [
@@ -171,7 +185,38 @@
       "explanation": "The first bond between any pair is always sigma."
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the main idea of Valence Bond Theory.",
+      "steps": [
+        "A covalent bond forms by overlap of half-filled atomic orbitals",
+        "Electrons pair with opposite spins in the overlap region",
+        "Greater overlap → stronger bond"
+      ],
+      "answer": "Bond = overlap of half-filled orbitals with spin pairing."
+    },
+    {
+      "id": "2",
+      "question": "Why is the H₂ bond weaker than the N₂ triple bond?",
+      "steps": [
+        "H₂ — one σ overlap, bond energy 436 kJ/mol",
+        "N₂ — σ + two π overlaps, bond energy 945 kJ/mol",
+        "More shared electron density → stronger attraction"
+      ],
+      "answer": "N₂ has three overlapping pairs; H₂ has one."
+    },
+    {
+      "id": "3",
+      "question": "Distinguish σ and π overlap.",
+      "steps": [
+        "σ — head-on overlap along the internuclear axis",
+        "π — sideway overlap above and below the axis",
+        "σ overlap is stronger than π"
+      ],
+      "answer": "Axial overlap (σ) vs lateral overlap (π)."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "VSEPRModeler",
@@ -288,5 +333,8 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Describe the bond formation in H₂ by VBT in three steps."
+  ]
 }

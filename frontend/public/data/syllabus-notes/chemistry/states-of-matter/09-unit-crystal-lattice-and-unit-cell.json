@@ -66,10 +66,13 @@
   ],
   "visualType": "unit-cell",
   "keyPoints": [
-    "• Introduction to unit crystal lattice",
-    "• Unit cell"
+    "Crystal lattice = infinite array of points where each point has identical surroundings; the unit cell is the smallest repeating block — stack enough unit cells and you rebuild the whole crystal.",
+    "Unit-cell efficiency by packing: simple cubic shares 8 corners (1 atom/cell), body-centred adds 1 centre (2 atoms), face-centred adds 6 faces (4 atoms) — packing efficiency rises 52 % → 68 % → 74 % in the same order."
   ],
-  "practiceQuestions": [],
+  "practiceQuestions": [
+    "State the difference between crystal lattice and unit cell with the NaCl example.",
+    "Sketch (describe) a simple cubic unit cell and count the atoms belonging to it."
+  ],
   "mcqs": [
     {
       "question": "A common examiner point on \"Introduction to unit crystal lattice and unit cell\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
@@ -84,5 +87,63 @@
   "source": "generated",
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "bounds": [],
-  "summary": "Introduction to unit crystal lattice and unit cell (States of Matter, Chemistry, class-11-notes) covers Introduction to unit crystal lattice, unit cell. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  "summary": "Introduction to unit crystal lattice and unit cell (States of Matter, Chemistry, class-11-notes) covers Introduction to unit crystal lattice, unit cell. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define crystal lattice and unit cell.",
+      "steps": [
+        "Lattice — 3D array of points showing the arrangement of particles",
+        "Unit cell — smallest repeating unit generating the lattice",
+        "Parameters: edge lengths a, b, c and angles α, β, γ",
+        "Types: primitive (particles only at corners) and centred"
+      ],
+      "answer": "The unit cell is the lattice's building block, defined by six parameters."
+    }
+  ],
+  "examNotes": [
+    "Lattice vs unit cell distinction + six parameters is the complete answer."
+  ],
+  "specialNotes": [
+    "Seven crystal systems (cubic, tetragonal, orthorhombic, hexagonal, monoclinic, triclinic, rhombohedral) — name them."
+  ],
+  "numericals": [
+    "Problem: Draw a cubic unit cell and mark the three angles and three edges."
+  ],
+  "mcs": [
+    {
+      "question": "The number of crystal systems is:",
+      "options": [
+        "5",
+        "7",
+        "14",
+        "4"
+      ],
+      "answer": "B",
+      "explanation": "Seven systems."
+    },
+    {
+      "question": "A primitive unit cell has lattice points:",
+      "options": [
+        "At faces",
+        "Only at corners",
+        "At body centre",
+        "Everywhere"
+      ],
+      "answer": "B",
+      "explanation": "Corners only."
+    }
+  ],
+  "importantTasks": [
+    "Name the seven crystal systems with their axial parameters."
+  ],
+  "importantConcepts": [
+    "The unit cell is the crystal's DNA: one box carries the complete symmetry information of an infinite structure, which is why X-ray crystallography can describe a mountain of quartz from a measurement on a grain."
+  ],
+  "examShortTricks": [
+    "Count particles: corners 1/8, faces 1/2, body 1 — simple 1, bcc 2, fcc 4. Radius drill: edge a/2, body diagonal root3a/4, face diagonal a/(2root2). Seven systems mnemonic: \"Cubic Tetra Ortho Mono Hexa Rhombo Tri\". Sharp melting point = crystalline; softening range = amorphous."
+  ],
+  "importantStatements": [
+    "\"A unit cell is the smallest portion of the crystal lattice which, when repeated in three dimensions, generates the entire lattice.\""
+  ]
 }

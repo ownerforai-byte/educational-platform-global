@@ -16,7 +16,11 @@
     "## 7. Exam Application\n\n- Quote equations with the acid concentration written over the arrow — markers look for (conc)/(dil) labels.\n- Brown-ring test: describe layering, name the complex, warn against shaking.\n- Passivity: name the metals (Fe, Al, Cr), the film (oxide), and the application (Al containers).",
     "```svg HNO3's three personalities — acid, oxidizer, nitrator\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"60\" y=\"70\" width=\"160\" height=\"90\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"140\" y=\"100\" fill=\"#1d4ed8\">as acid</text><text x=\"140\" y=\"125\" fill=\"#374151\" font-size=\"12\">MgO + 2HNO&#8323; &#8594;</text><text x=\"140\" y=\"143\" fill=\"#374151\" font-size=\"12\">Mg(NO&#8323;)&#8322; + H&#8322;O</text><rect x=\"240\" y=\"70\" width=\"160\" height=\"90\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"320\" y=\"100\" fill=\"#991b1b\">as oxidant</text><text x=\"320\" y=\"125\" fill=\"#374151\" font-size=\"12\">Cu + 4HNO&#8323;(conc) &#8594;</text><text x=\"320\" y=\"143\" fill=\"#374151\" font-size=\"12\">Cu(NO&#8323;)&#8322; + 2NO&#8322; + 2H&#8322;O</text><rect x=\"420\" y=\"70\" width=\"160\" height=\"90\" rx=\"10\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"500\" y=\"100\" fill=\"#a16207\">as nitrator</text><text x=\"500\" y=\"125\" fill=\"#374151\" font-size=\"12\">+ H&#8322;SO&#8324; &#8594; NO&#8322;&#8314;</text><text x=\"500\" y=\"143\" fill=\"#374151\" font-size=\"12\">nitration of organics</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#374151\">dilute + active metal &#8594; N&#8322;O / NH&#8324;NO&#8323;; conc &#8594; NO&#8322;</text><text x=\"320\" y=\"235\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">passivation: Al, Fe, Cr, Ni, Co resist conc HNO&#8323; (oxide film) — ship it in Al drums</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ HNO₃ reacts with metals like a normal acid, giving H₂. ✅ Because N is already +5, HNO₃ is reduced instead — metals give NO₂/NO/N₂O, never H₂ (except Mg with very dilute acid).",
+    "❌ Iron dissolves freely in concentrated HNO₃. ✅ Cold concentrated HNO₃ passivates Fe, Al and Cr by an oxide film — dissolution needs dilute acid or warming.",
+    "❌ The brown fumes with Cu are HNO₃ vapour. ✅ The brown gas is NO₂, the reduction product of the acid acting as oxidant."
+  ],
   "bounds": [
     "Limit to remember: force on moving charge f = q(v×b); on a wire f = bil sinθ."
   ],
@@ -40,9 +44,7 @@
     "- Cu + 4HNO₃(conc) → Cu(NO₃)₂ + 2NO₂ + 2H₂O\n- 3Cu + 8HNO₃(dil) → 3Cu(NO₃)₂ + 2NO + 4H₂O\n- 4Zn + 10HNO₃(very dil) → 4Zn(NO₃)₂ + NH₄NO₃ + 3H₂O\n- S + 6HNO₃(conc) → H₂SO₄ + 6NO₂ + 2H₂O\n- C + 4HNO₃(conc) → CO₂ + 4NO₂ + 2H₂O\n- SO₂ + 2HNO₃ → H₂SO₄ + 2NO₂\n- 6Fe²⁺ + 2NO₃⁻ + 8H⁺ → 6Fe³⁺ + 2NO + 4H₂O; Fe²⁺ + NO → [Fe(H₂O)₅NO]²⁺"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Problem: Explain the passivation of aluminium in concentrated nitric acid."
   ],
   "keyPoints": [
     "HNO3 dual personality: strong monobasic acid (neutralises bases, carbonates) AND graded oxidant. Concentration code: conc -> NO2 (Cu + 4HNO3), dil -> NO (3Cu + 8HNO3), very dil + Zn/Mg/Mn -> NH4NO3 (4Zn + 10HNO3) or N2O with Mg (4Mg + 10HNO3). Non-metals to highest oxyacids: S + 6HNO3 -> H2SO4 + 6NO2; C + 4HNO3 -> CO2 + 4NO2; P4 + 20HNO3 -> 4H3PO4 + 20NO2. Compounds: SO2 -> H2SO4; 3H2S + 2HNO3(dil) -> 2NO + 3S + 4H2O. Passivity of Fe/Al/Cr in conc (oxide film; Al tankers). Brown-ring test: nitrate + fresh FeSO4, conc H2SO4 layered -> brown ring of nitrosyl ferrous sulphate [Fe(H2O)5NO]2+ (6Fe2+ + 2NO3- + 8H+ -> 6Fe3+ + 2NO + 4H2O; Fe2+ + NO -> complex); fragile, do not shake."
@@ -291,5 +293,24 @@
       "answer": "B",
       "explanation": "The oxidising anion competes for the electrons."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Show HNO₃ as an acid and an oxidising agent.",
+      "steps": [
+        "Acid: HNO₃ + NaOH → NaNO₃ + H₂O",
+        "Oxidising with metals: dilute → NO, conc. → NO₂",
+        "Zn + 4HNO₃(conc) → Zn(NO₃)₂ + 2NO₂ + 2H₂O",
+        "Passivity of Al/Fe in conc. HNO₃"
+      ],
+      "answer": "Nitric acid both neutralises bases and oxidises metals, products depending on concentration."
+    }
+  ],
+  "specialNotes": [
+    "Concentrated HNO₃ → NO₂ (brown); dilute → NO — concentration decides the reduction product."
+  ],
+  "importantTasks": [
+    "Write HNO₃ reactions with Zn, Cu and Mg at two concentrations."
   ]
 }

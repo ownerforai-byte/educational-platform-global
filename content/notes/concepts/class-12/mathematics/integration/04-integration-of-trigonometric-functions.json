@@ -155,5 +155,19 @@
   "importantNotes": [
     "Even power → double-angle; odd power → peel one factor and substitute.",
     "Standard forms: ∫dx/(a²+x²) = (1/a)tan⁻¹(x/a); ∫dx/√(a²−x²) = sin⁻¹(x/a); ∫dx/(x²−a²) = (1/2a)ln|(x−a)/(x+a)|."
+  ],
+  "importantConcepts": [
+    "Basic trig integrals: ∫sin x dx = −cos x + C, ∫cos x dx = sin x + C, ∫sec²x dx = tan x + C — read the derivative table backwards, watching the sign on sine. Example: ∫sec²(3x)dx = tan(3x)/3 + C (chain correction).",
+    "Power reduction: for odd powers peel one factor and substitute; for even powers use half-angle identities. Example: ∫sin³x dx = ∫(1−cos²x)sin x dx = −cos x + cos³x/3 + C with u = cos x.",
+    "Product-to-sum: convert sin mx · cos nx into half-angle sums before integrating. Example: ∫sin 3x cos x dx = ½∫(sin 4x + sin 2x)dx = −cos 4x/8 − cos 2x/4 + C.",
+    "The universal substitution t = tan(x/2) turns any rational function of sin x and cos x into a rational function of t — the method of last resort. Example: ∫dx/(1 + sin x) falls to t = tan(x/2) with sin x = 2t/(1+t²), dx = 2dt/(1+t²)."
+  ],
+  "examShortTricks": [
+    "Odd power of sine or cosine: peel one factor, convert the rest with Pythagorean identity, substitute — sin³x, sin⁵x all fall in one line.",
+    "Even powers: use the half-angle formulas cos²x = (1+cos 2x)/2 and sin²x = (1−cos 2x)/2 — repeatedly if needed; the powers halve each round."
+  ],
+  "importantStatements": [
+    "Every integral of a rational combination of sines and cosines can be reduced to an integral of a rational function by the half-angle substitution.",
+    "Products of sines and cosines of different frequencies are integrated by converting them to sums with the product-to-sum identities."
   ]
 }

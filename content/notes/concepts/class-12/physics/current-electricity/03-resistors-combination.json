@@ -173,5 +173,9 @@
     "Series: R_eq = R₁ + R₂ + ... (same current, voltages add)",
     "Parallel: 1/R_eq = 1/R₁ + 1/R₂ + ... (same voltage, currents add); two-resistor shortcut R_eq = R₁R₂/(R₁+R₂)",
     "Current divider (two branches): I₁ = I·R₂/(R₁+R₂); voltage divider: V₁ = V·R₁/(R₁+R₂)"
+  ],
+  "keyPoints": [
+    "Draw the current splits: at every junction, decide which branches share current (parallel) and which pass it whole (series) — the topology decision precedes any arithmetic.",
+    "Then parallel: reduce parallel groups to one equivalent resistor, redraw, repeat — the staircase method turns any network into a single R in three or four redraws."
   ]
 }

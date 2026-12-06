@@ -285,5 +285,34 @@
       "answer": "B",
       "explanation": "Needs bulk motion of matter."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Compare conduction, convection and radiation.",
+      "steps": [
+        "Conduction — particle-to-particle energy transfer, no bulk motion (metals best)",
+        "Convection — bulk fluid motion; forced vs natural",
+        "Radiation — electromagnetic waves; needs no medium; ∝ T⁴"
+      ],
+      "answer": "Three mechanisms: contact, flow, and waves — differing in medium needs."
+    },
+    {
+      "id": "2",
+      "question": "Explain thermal conductivity and its measurement.",
+      "steps": [
+        "Q/t = kA(θ₁−θ₂)/d — Fourier's law",
+        "Good conductors vs insulators (k values)",
+        "Searle's apparatus idea for metals",
+        "Applications — building insulation, cookware"
+      ],
+      "answer": "Thermal conductivity k measures heat flow per gradient; the slab equation applies in steady state."
+    }
+  ],
+  "specialNotes": [
+    "Thermal resistance R = d/kA adds like electrical resistors in series — a powerful analogy."
+  ],
+  "importantTasks": [
+    "Compute one conduction rate through a slab and compare two modes."
   ]
 }

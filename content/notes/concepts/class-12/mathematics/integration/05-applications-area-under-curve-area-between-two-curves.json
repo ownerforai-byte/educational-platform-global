@@ -159,5 +159,19 @@
   "importantNotes": [
     "Area recipe: sketch → intersections → ∫(upper−lower) — never integrate before sketching.",
     "Circle/ellipse areas come from ∫√(a²−x²)dx — memorise the antiderivative."
+  ],
+  "importantConcepts": [
+    "Area under a curve: A = ∫ₐᵇ f(x)dx when f ≥ 0 — the Riemann sum limit realised. Example: under y = x² from 0 to 3: [x³/3]₀³ = 9 square units.",
+    "Area between curves: A = ∫ₐᵇ (upper − lower) dx — integrate the VERTICAL gap. Example: between y = x and y = x² from 0 to 1: ∫₀¹(x − x²)dx = 1/2 − 1/3 = 1/6.",
+    "Find the intersections first: the limits of integration are the curves' crossing points — solve f(x) = g(x) before setting up. Example: y = x² and y = 2x meet at x = 0 and x = 2; between them the line is upper.",
+    "Sign discipline: if the curve dips below the axis, integrate |f| by splitting at the zeros — area is never negative. Example: ∫₀^(3π/2)|sin x| dx needs splitting at π: (2) + (1) = 3, not 1."
+  ],
+  "examShortTricks": [
+    "Sketch first, integrate second: one rough graph settles which curve is upper, where they cross, and whether a split is needed — five seconds of drawing prevents the classic sign error.",
+    "Symmetry check before integrating: odd functions over symmetric limits give zero area under the CURVE but not geometric area — the |·| split doubles the positive half instead."
+  ],
+  "importantStatements": [
+    "The area between two curves over an interval is the integral of the difference between the upper and the lower function.",
+    "Geometric area requires integrating the absolute value of the function, splitting the interval at its zeros when the function changes sign."
   ]
 }

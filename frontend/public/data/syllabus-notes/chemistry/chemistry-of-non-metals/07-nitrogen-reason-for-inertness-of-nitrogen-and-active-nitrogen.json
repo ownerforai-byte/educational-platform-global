@@ -20,7 +20,11 @@
     "**NEB-style (2m): How do nitrogen-fixing bacteria manage to fix nitrogen at ordinary conditions while industry needs 450 °C and 200 atm?** — Nitrogen-fixing bacteria (e.g. *Rhizobium* in legume root nodules) possess the enzyme complex **nitrogenase**, which binds N₂ at an iron–molybdenum cofactor and reduces it stepwise to ammonia using electrons and ATP from the plant's respiration — all at ambient temperature and pressure. The enzyme's active site weakens and progressively hydrogenates the triple bond without ever requiring its full 941 kJ/mol to be supplied at once. Industry, lacking such catalysis, must force the same overall reaction (N₂ + 3H₂ ⇌ 2NH₃) with high temperature, high pressure and an iron catalyst — and even then the equilibrium is only moderately favourable.",
     "```svg Why N2 is inert — the triple bond energy ladder\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"240\" cy=\"110\" r=\"16\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><circle cx=\"330\" cy=\"110\" r=\"16\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><line x1=\"256\" y1=\"110\" x2=\"314\" y2=\"110\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"256\" y1=\"104\" x2=\"314\" y2=\"104\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"256\" y1=\"116\" x2=\"314\" y2=\"116\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"285\" y=\"160\" fill=\"#111827\">N&#8801;N: 941 kJ/mol</text></g><g font-size=\"13\" text-anchor=\"middle\"><text x=\"500\" y=\"80\" fill=\"#6b7280\">O=O 498</text><text x=\"500\" y=\"105\" fill=\"#6b7280\">H&#8211;H 436</text><text x=\"500\" y=\"130\" fill=\"#6b7280\">Cl&#8211;Cl 243</text><text x=\"500\" y=\"155\" fill=\"#991b1b\">N&#8801;N 941</text></g><text x=\"320\" y=\"220\" text-anchor=\"middle\" fill=\"#374151\">nothing at room temperature supplies 941 kJ/mol &#8594; N&#8322; is inert</text><text x=\"320\" y=\"250\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">active nitrogen (discharge-split atoms) reacts violently; Haber pays the energy with T, P, catalyst</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Nitrogen is unreactive because it is a 'noble-like' gas. ✅ N₂ is a reactive non-metal kinetically blocked by its 945 kJ/mol triple bond — thermodynamically it wants to react (ammonia forms exothermically).",
+    "❌ Active nitrogen is a compound of nitrogen. ✅ Active nitrogen is atomic N produced in an electric discharge — the same element, stripped of the stabilising bond.",
+    "❌ Ammonia is neutral to litmus. ✅ NH₃ is the only common basic gas — it turns moist red litmus blue and fumes with HCl."
+  ],
   "bounds": [],
   "practice": [
     "Give four reasons for nitrogen's inertness with one reaction showing an exception.",
@@ -292,5 +296,26 @@
       "answer": "C",
       "explanation": "Symmetric molecule - weak intermolecular pull."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the inertness of nitrogen and the concept of active nitrogen.",
+      "steps": [
+        "N≡N triple bond — very high dissociation energy",
+        "Little reactivity at ordinary conditions",
+        "Active nitrogen: electric discharge splits N₂ → reactive N atoms"
+      ],
+      "answer": "The triple bond makes N₂ inert; discharge-generated atoms are 'active nitrogen'."
+    }
+  ],
+  "specialNotes": [
+    "Glow of active nitrogen (yellow afterglow) is the observable evidence."
+  ],
+  "importantTasks": [
+    "Write the discharge equation and one reaction of active nitrogen."
+  ],
+  "numericals": [
+    "Problem: Explain why nitrogen does not react with Na at room temperature but Li does."
   ]
 }

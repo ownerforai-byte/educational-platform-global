@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.ravikisan.platform.compose.ui.components.auth.AuthCard
 import com.ravikisan.platform.compose.ui.theme.RnShapes
 
 /**
@@ -76,13 +77,24 @@ fun WelcomeScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
-        Spacer(Modifier.height(32.dp))
-        Button(onClick = onLogin, modifier = Modifier.fillMaxWidth()) {
-            Text("Log in")
-        }
-        Spacer(Modifier.height(12.dp))
-        OutlinedButton(onClick = onSignup, modifier = Modifier.fillMaxWidth()) {
-            Text("Create an account")
+        Spacer(Modifier.height(28.dp))
+        AuthCard {
+            Text(
+                "Welcome back",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                "Sign in to track progress, save bookmarks and manage credits.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Button(onClick = onLogin, modifier = Modifier.fillMaxWidth()) {
+                Text("Sign in")
+            }
+            OutlinedButton(onClick = onSignup, modifier = Modifier.fillMaxWidth()) {
+                Text("Create an account")
+            }
         }
         Spacer(Modifier.height(20.dp))
         AuthTrustFooter()

@@ -122,5 +122,18 @@
   ],
   "importantTasks": [
     "Arrange three genes from recombination data and draw the map."
+  ],
+  "formulas": [
+    "Recombination frequency = (recombinants / total offspring) × 100%; 1 map unit (centimorgan) = 1% recombination",
+    "Testcross with linked genes gives parent-rich ratios (e.g. 8:1:1:8 instead of 1:1:1:1)",
+    "Map distance order: genes farther apart recombine more; maximum observable ≈ 50% (independent assortment limit)"
+  ],
+  "importantConcepts": [
+    "Linkage keeps parental combinations together; crossing over during pachytene swaps segments between nonsister chromatids — the balance decides the ratio.",
+    "Recombination frequency is a DISTANCE measure: genes 50 cM apart assort independently; closer genes show parent-heavy testcross ratios."
+  ],
+  "importantStatements": [
+    "Linked genes tend to be inherited together because they reside on the same chromosome, but crossing over between them generates recombinant gametes.",
+    "The frequency of recombination between two genes is proportional to the map distance separating them."
   ]
 }

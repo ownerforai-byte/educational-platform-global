@@ -173,5 +173,9 @@
     "Biot–Savart: dB = (μ₀/4π)(I dl sin θ)/r²; μ₀ = 4π×10⁻⁷ T·m/A",
     "Straight wire: B = μ₀I( sin θ₁ + sin θ₂)/(4πd); infinite wire: B = μ₀I/(2πd)",
     "Circular loop centre: B = μ₀NI/(2r); on axis: B = μ₀NIr²/(2(r² + x²)^(3/2))"
+  ],
+  "keyPoints": [
+    "Each current element contributes: dB = (μ₀/4π)·Idl sin θ/r² — the field is the vector sum over the whole circuit; the law is Coulomb's law wearing magnetism.",
+    "A solenoid is the stack of loops: B = μ₀nI inside (n turns per metre) — a 1,000-turn-per-metre solenoid at 2 A gives B = 2.5 mT, uniform along the axis."
   ]
 }

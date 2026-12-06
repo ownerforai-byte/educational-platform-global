@@ -154,5 +154,15 @@
   "importantNotes": [
     "Total probability: P(A) = Σ P(Bᵢ)P(A|Bᵢ) over an exhaustive partition.",
     "Bayes: posterior = prior·likelihood ÷ total probability."
+  ],
+  "importantConcepts": [
+    "Bayes reverses conditioning: P(Aᵢ|B) = P(Aᵢ)P(B|Aᵢ)/ΣP(Aⱼ)P(B|Aⱼ) — from 'test result given disease' back to 'disease given test result'. Example: a 99 %-accurate test on a 1-in-1000 disease still yields P(disease|positive) ≈ 9 % — the base rate dominates.",
+    "Prior and posterior: P(Aᵢ) is the belief BEFORE evidence, P(Aᵢ|B) after — Bayes is the update rule. Example: the 0.001 prior becomes a 0.09 posterior after one positive test; a second positive lifts it further.",
+    "Total probability in the denominator: ΣP(Aⱼ)P(B|Aⱼ) is P(B) computed by partitioning the causes — every route to B is summed. Example: a defective screw may come from either machine; P(defective) = Σ machine share × defect rate.",
+    "Classic applications: medical screening, factory quality (which machine produced the defective part), and eyewitness/test reliability — any 'result back to cause' question. Example: machine I makes 60 % of screws with 1 % defect rate, machine II 40 % with 2 %: P(source = I | defective) = 0.006/0.014 = 3/7."
+  ],
+  "importantStatements": [
+    "Bayes' theorem expresses the posterior probability of a cause as the product of its prior probability and the likelihood of the evidence, divided by the total probability of the evidence.",
+    "The denominator of Bayes' theorem is the total probability of the observed event, obtained by summing over all mutually exclusive causes."
   ]
 }

@@ -110,39 +110,30 @@
     "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$",
     "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$",
     "Equal vectors: $R = 2P\\cos(\\theta/2)$; $R = P$ when $\\theta = 120°$",
-    "Bounds: $|P - Q| \\le R \\le P + Q$",
+    "Resultant bounds: |P − Q| ≤ R ≤ P + Q — two 5 N forces give anything from 0 to 10 N depending on the angle; any claimed resultant outside this range is wrong before calculation.",
     "Lami's theorem (equilibrium of 3 concurrent forces): $\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} = \\frac{F_3}{\\sin\\gamma}$",
-    "Equilibrant: $\\vec{E} = -\\vec{R}$",
-    "a·b = a₁b₁+a₂b₂+a₃b₃",
-    "|a×b| = |a||b|sinθ",
-    "|a| = √(a²+b²+c²)"
+    "Equilibrant: E = −R, equal and opposite to the resultant — 5 N at 53° north of east is balanced by 5 N at 53° south of west; the equilibrant is what a third force must supply to hold equilibrium.",
+    "Dot product in components: a·b = a₁b₁ + a₂b₂ + a₃b₃ — for â·b̂ it equals cos θ directly, the fastest way to get the angle between two vectors.",
+    "Cross product magnitude: |a×b| = ab sin θ — maximum for perpendicular vectors (torque with force perpendicular to the arm) and zero for parallel ones (force along the arm does no turning).",
+    "Vector magnitude: |a| = √(a² + b² + c²) — a 3-4-5 component set gives magnitude 5; check components and magnitude agree before squaring anything bigger."
   ],
   "keyPoints": [
-    "Triangle, parallelogram and polygon laws are three views of the same addition rule — use whichever suits the number of vectors.",
-    "The cross-term $2PQ\\cos\\theta$ is what makes vector addition different from ordinary addition.",
-    "A closed polygon of vectors ⇒ zero resultant ⇒ equilibrium.",
-    "Lami's theorem works only for three concurrent forces in equilibrium.",
-    "The equilibrant equals the resultant in magnitude but points the opposite way.",
-    "For three or more vectors, the component method is usually faster than the graphical polygon.",
-    "• Triangle",
-    "• Parallelogram",
-    "• Polygon laws of vectors",
-    "• Scalar",
-    "• Vector products"
+    "Triangle law: two vectors drawn head-to-tail give the resultant as the closing side — 3 N east then 4 N north closes with 5 N at 53°; the order of drawing does not matter.",
+    "Parallelogram law: two vectors from one point form adjacent sides; the diagonal is R = √(A² + B² + 2AB cos θ), spanning 7 N (θ = 0°) to 1 N (θ = 180°) for 3 and 4 N.",
+    "Polygon law: for many vectors, head-to-tail chains close with the resultant — or, if the polygon CLOSES itself, the resultant is zero and the body is in equilibrium.",
+    "Scalar product A·B = AB cos θ gives a scalar (work = F·d); vector product A×B = AB sin θ n̂ gives a vector perpendicular to both (torque, magnetic force) with direction by the right-hand rule."
   ],
   "summary": "The triangle, parallelogram and polygon laws are the graphical and analytical foundations of vector addition. All three lead to the master resultant formula $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$ with direction $\\alpha = \\tan^{-1}(Q\\sin\\theta/(P+Q\\cos\\theta))$. Special cases ($0°$, $90°$, $180°$, equal vectors, 120°) cover most NEB numericals, while equilibrium problems use the closed polygon and Lami's theorem. The equilibrant ($-\\vec{R}$) balances the system. These laws are the working tools behind statics, navigation, and force analysis throughout physics. Multiplication of Vectors — Scalar (Dot) Product covers essential principles and applications.",
   "specialNotes": [
-    "Note 1: Always draw the vectors tail-to-tail when using the parallelogram law — the wrong angle is the #1 exam error.",
-    "Note 2: Memorise the three equilibrium fingerprints: closed polygon, three equal forces at 120°, and Lami's theorem.",
-    "Note 3: The resultant of two vectors is maximum at 0° and minimum at 180°; no configuration gives $R$ outside $[|P-Q|, P+Q]$.",
-    "Note 4: In proofs, the step $\\sin^2\\theta + \\cos^2\\theta = 1$ must appear — NEB awards the derivation mark for it."
+    "Resultant of two equal vectors at θ bisects the angle — a handy shortcut."
   ],
-  "importantStatements": [],
+  "importantStatements": [
+    "The triangle law: when two vectors are represented head-to-tail, the line from the first tail to the second head gives their resultant.",
+    "The polygon law extends addition to any number of vectors, the closing side of the polygon representing the resultant in the opposite sense."
+  ],
   "importantNotes": [
-    "Note 1: The triangle and parallelogram laws are equivalent — one derivation serves both.",
-    "Note 2: Vector addition is commutative and associative, so polygon order doesn't change the resultant.",
-    "Note 3: Lami's theorem requires three concurrent forces in equilibrium — not merely any three forces.",
-    "Note 4: For $P = Q$, the resultant $2P\\cos(\\theta/2)$ bisects the angle; at $120°$ it equals each vector."
+    "Vector addition: triangle and parallelogram laws.",
+    "Parallelogram formula R = √(A² + B² + 2AB cos θ) — cos θ with the INCLUDED angle; using the angle from one vector to the other's opposite (supplement) flips the sign of the 2AB term, the classic slip."
   ],
   "examShortTricks": [
     "Trick 1: 'Resultant equals either vector' + 'equal vectors' ⇒ angle 120° instantly.",
@@ -217,17 +208,12 @@
     "Concept 5: Lami's theorem and the equilibrant — the quantitative and graphical language of equilibrium."
   ],
   "importantTasks": [
-    "Task 1: Derive the parallelogram law in writing (figure + perpendicular + Pythagoras + direction) without notes.",
-    "Task 2: Solve 10 numericals mixing the master formula with its special cases.",
-    "Task 3: Prove that three equal forces at 120° are in equilibrium, graphically and by components.",
-    "Task 4: Solve the classic two-string hanging-weight problem with Lami's theorem for angles 30°/60° and 45°/45°.",
-    "Task 5: Draw scale polygons for a given set of five forces and verify the resultant against the component method."
+    "Find two resultants using the parallelogram law with sketches."
   ],
   "visualType": "vsepr-theory",
   "numericals": [
-    "Use  a·b = a₁b₁+a₂b₂+a₃b₃  — pick reasonable values, solve, and check the units.",
-    "Use  |a×b| = |a||b|sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  |a| = √(a²+b²+c²)  — pick reasonable values, solve, and check the units."
+    "Problem: Two forces 3 N and 4 N act at 90°. Find the resultant magnitude and direction.",
+    "Problem: Find R for A = 5 N, B = 12 N at θ = 60°."
   ],
   "mcqs": [
     {
@@ -264,5 +250,27 @@
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "bounds": [
     "Limit to remember: vectors have magnitude + direction; a = aî + bĵ + c k̂. |a| = √(a²+b²+c²)."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish scalars and vectors; state vector types.",
+      "steps": [
+        "Scalar — magnitude only (mass, speed)",
+        "Vector — magnitude + direction + triangle law (force, velocity)",
+        "Types: equal, negative, unit, null, position vectors"
+      ],
+      "answer": "Vectors add by the triangle law; unit vectors carry pure direction."
+    },
+    {
+      "id": "2",
+      "question": "State and apply the triangle and parallelogram laws.",
+      "steps": [
+        "Triangle law — head-to-tail placement; resultant = closing side",
+        "Parallelogram law — diagonal gives resultant",
+        "R = √(A² + B² + 2AB cosθ)"
+      ],
+      "answer": "Two equivalent geometrical constructions for vector addition."
+    }
   ]
 }

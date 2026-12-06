@@ -107,7 +107,7 @@
     }
   ],
   "importantConcepts": [
-    "Definition of equipotential surfaces and the zero-work consequence.",
+    "Equipotential surfaces — locus of constant V (concentric spheres around a point charge, parallel planes in a uniform field); moving a charge ALONG one costs zero work because ΔV = 0. Example: work = qΔV = q × 0 = 0 along the surface — which is why field lines cross equipotentials at right angles: any tangential field component would do work, contradicting the surface.",
     "Proof of perpendicularity between equipotential surfaces and field lines.",
     "Shapes of equipotential surfaces for point charge, line charge, and plane sheet.",
     "Equipotential behaviour of conductors and the constant interior potential.",
@@ -120,5 +120,57 @@
   ],
   "duplicateType": 2,
   "visualType": "equipotential",
-  "tabGroup": "equipotential-lines-and-surfaces"
+  "tabGroup": "equipotential-lines-and-surfaces",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define potential, potential difference and the electron volt.",
+      "steps": [
+        "V = W/q₀ per unit charge (volts); potential due to point charge V = kq/r",
+        "Potential difference — work per charge between points",
+        "1 eV = 1.6×10⁻¹⁹ J — energy unit for particles",
+        "Potential gradient — E = −dV/dr"
+      ],
+      "answer": "Potential is potential energy per unit charge; the electron volt is the atomic-scale energy unit."
+    },
+    {
+      "id": "2",
+      "question": "Explain equipotential surfaces and their properties.",
+      "steps": [
+        "Surface of constant potential",
+        "E ⊥ surface everywhere; no work moving a charge along it",
+        "Spacing indicates field strength",
+        "Sphere around point charge; parallel planes for uniform field"
+      ],
+      "answer": "Equipotential surfaces are perpendicular to field lines; no work is done moving along them."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Work done moving a charge on an equipotential surface is:",
+      "options": [
+        "Maximum",
+        "Zero",
+        "qV",
+        "Negative"
+      ],
+      "answer": "B",
+      "explanation": "ΔV = 0."
+    },
+    {
+      "question": "1 eV equals:",
+      "options": [
+        "1.6×10⁻¹⁹ J",
+        "9×10⁹ J",
+        "6.02×10²³ J",
+        "1 J"
+      ],
+      "answer": "A",
+      "explanation": "Elementary charge × volt."
+    }
+  ],
+  "numericals": [
+    "Problem: Find the potential at 0.5 m from a 4 μC charge.",
+    "Problem: An electron accelerated through 100 V gains what energy in joules and eV?"
+  ]
 }

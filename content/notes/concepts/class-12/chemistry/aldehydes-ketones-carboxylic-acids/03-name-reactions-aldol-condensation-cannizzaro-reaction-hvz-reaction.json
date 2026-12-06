@@ -167,5 +167,18 @@
   "importantNotes": [
     "α-H present → aldol; absent → Cannizzaro — run the check before choosing the mechanism.",
     "Clemmensen (Zn-Hg/HCl) and Wolff–Kishner (N₂H₄/KOH) both give CH₂ from C=O — pick by substrate's acid/base tolerance."
+  ],
+  "formulas": [
+    "Aldol: 2 CH₃CHO →(dil. NaOH) β-hydroxybutanal →(heat) crotonaldehyde + H₂O — needs α-hydrogen; aldehydes or ketones both work.",
+    "Cannizzaro: 2 HCHO + NaOH(conc.) → CH₃OH + HCOONa — for aldehydes WITHOUT α-hydrogen; disproportionation (one oxidised, one reduced).",
+    "HVZ: RCH₂COOH + X₂/red P → RCHXCOOH — α-halogenation of acids; repetition gives R CX₂COOH."
+  ],
+  "importantConcepts": [
+    "The α-hydrogen is the gatekeeper: with α-H → aldol (nucleophilic enolate adds to another carbonyl); without → Cannizzaro (hydride transfer). Example: acetaldehyde aldols; benzaldehyde Cannizzaros.",
+    "Aldol's dehydration completes the condensation: the β-hydroxy aldehyde loses water on heating, giving the conjugated enal — the C–C bond-forming step of synthesis. Example: crotonaldehyde's C=C–C=O conjugation is the thermodynamic prize."
+  ],
+  "importantStatements": [
+    "Aldehydes and ketones with α-hydrogen undergo aldol condensation; those without undergo Cannizzaro reaction with concentrated alkali.",
+    "Carboxylic acids bearing α-hydrogen are halogenated at the α-position in the Hell–Volhard–Zelinsky reaction."
   ]
 }

@@ -24,12 +24,12 @@
     "Calorimetry Principle: In an isolated system, heat lost by hot bodies = heat gained by cold bodies. This assumes no heat loss to surroundings and no phase changes unless accounted for. The final equilibrium temperature is found by equating m₁c₁(T_f - T₁) = m₂c₂(T₂ - T_f)."
   ],
   "formulas": [
-    "Heat transfer: Q = mcΔT",
-    "Heat capacity: C = Q/ΔT",
+    "Sensible heat: Q = mcΔT — 0.5 kg aluminium (c = 900) warming 40 K absorbs 18 kJ; the same heat warms 0.5 kg water by only 8.6 K because c_water = 4200.",
+    "Heat capacity: C = Q/ΔT = mc — the whole object's capacity in J/K; a full 2 kg copper kettle has C = 2 × 385 = 770 J/K, the number the calorimetry equation actually uses.",
     "Specific heat capacity: c = Q/(mΔT)",
-    "Molar heat capacity: Cₘ = Q/(nΔT)",
-    "Latent heat: Q = mL",
-    "Specific latent heat: L = Q/m",
+    "Molar heat capacity: Cₘ = Q/(nΔT) — 1 mol of monatomic gas needs (3/2)R = 12.5 J/K; molar values compare substances per particle rather than per kilogram.",
+    "Latent heat: Q = mL — 0.1 kg of steam condensing releases 0.1 × 2,260,000 = 226 kJ at constant 100 °C; the phase change outranks any sensible heating.",
+    "Specific latent heat: L = Q/m in J/kg — ice 334,000, water 2,260,000; the ratio L_v/L_f ≈ 7 says breaking ALL bonds costs seven times loosening them.",
     "Calorimetry: m₁c₁(T_f - T₁) = m₂c₂(T₂ - T_f) (heat lost = heat gained)"
   ],
   "keyPoints": [
@@ -152,5 +152,57 @@
       "answer": "B",
       "explanation": "Water has c ≈ 4186 J/(kg·K), one of the highest among common substances."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define heat capacity, specific heat capacity and their relation.",
+      "steps": [
+        "Heat capacity C = Q/ΔT (J/K) — whole object",
+        "Specific heat c = C/m (J/kg·K) — per unit mass",
+        "Q = mcΔT",
+        "Water's high c — climate and cooling relevance"
+      ],
+      "answer": "Specific heat is the per-mass heat capacity; water's large value moderates climate and cooling."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The substance with the highest specific heat is:",
+      "options": [
+        "Iron",
+        "Water",
+        "Copper",
+        "Mercury"
+      ],
+      "answer": "B",
+      "explanation": "Climate moderator."
+    },
+    {
+      "question": "Heat capacity depends on:",
+      "options": [
+        "Material only",
+        "Mass and material",
+        "Temperature only",
+        "Shape"
+      ],
+      "answer": "B",
+      "explanation": "C = mc."
+    }
+  ],
+  "specialNotes": [
+    "Coastal climates are milder because of water's high c — a favourite application."
+  ],
+  "numericals": [
+    "Problem: How much heat raises 2 kg of water from 20 °C to 80 °C? (c = 4200 J/kgK)",
+    "Problem: A 0.5 kg metal at 100 °C dropped into 0.4 kg water at 20 °C raises it to 25 °C — find the metal's c (neglect calorimeter)."
+  ],
+  "importantTasks": [
+    "Determine one unknown specific heat by the method of mixtures."
+  ],
+  "importantConcepts": [
+    "Heat as energy in transit — measured in joules; a body never 'contains heat', it contains internal energy; heat is what flows. Example: 200 J 'of heat' means 200 J transferred, not stored — the distinction examiners check.",
+    "Quantity of heat by temperature change — Q = mcΔθ for sensible heating: 2 kg water through 20 K takes 2 × 4200 × 20 = 168 kJ. Example: the same 168 kJ through the same rise needs only 0.4 kg of water — mass and specific heat both scale the answer.",
+    "Quantity of heat by phase change — Q = mL at constant temperature: 0.5 kg ice melting takes 0.5 × 334,000 = 167 kJ without a single degree of warming. Example: the two formulas stack — ice at −10 °C to steam at 110 °C needs five separate Q terms added in order."
   ]
 }

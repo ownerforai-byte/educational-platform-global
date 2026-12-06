@@ -220,5 +220,79 @@
       "**NEB-style (6m): Find dy/dx for x² + y² = 25 at (3, 4) and write the tangent and normal lines.** — **Implicit differentiation:** 2x + 2y·y′ = 0 ⟹ y′ = **−x/y** — the slope field of every circle centred at the origin. **At (3, 4):** y′ = −3/4. **Tangent:** y − 4 = (−3/4)(x − 3) ⟹ 3x + 4y = 25. **Normal (slope = −1/m = 4/3):** y − 4 = (4/3)(x − 3) ⟹ 4x − 3y = 0 — the normal passes through the origin, as it must for a circle (the radius is the normal). **Deep point:** the slope field −x/y encodes the whole circle's geometry: radius direction (x, y) and tangent slope (−y, x) are perpendicular dot products — implicit differentiation rediscovered the circle's classical tangent theorem.",
       "**NEB-style (6m): Find dy/dx for the curve x³ + y³ = 3xy (the folium) at the point where x = y (first quadrant).** — **Find the point:** x = y ⟹ 2x³ = 3x² ⟹ x = 3/2 ⟹ point (3/2, 3/2). **Implicit differentiation:** 3x² + 3y²·y′ = 3y + 3x·y′ ⟹ divide 3: x² + y²y′ = y + xy′ ⟹ y′(y² − x) = y − x² ⟹ y′ = (y − x²)/(y² − x). **At (3/2, 3/2):** numerator = 3/2 − 9/4 = −3/4; denominator = 9/4 − 3/2 = 3/4 ⟹ y′ = **−1**. **Geometry check:** by symmetry about y = x, the curve crosses its symmetry line perpendicularly ⟹ slope −1 ✓. **Deep point:** the implicit answer (y − x²)/(y² − x) is a slope field — it works at every non-singular point of the folium, including the loop's far side where y is a *different* function of x; that multi-valued power is exactly what solving for y first could never deliver."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Differentiate y = x²·sin x.",
+      "steps": [
+        "Product rule: (uv)′ = u′v + uv′",
+        "u = x², v = sin x",
+        "2x·sin x + x²·cos x"
+      ],
+      "answer": "2x sin x + x² cos x."
+    },
+    {
+      "id": "2",
+      "question": "Differentiate y = sin(x²) — state the rule used.",
+      "steps": [
+        "Chain rule: outer′ × inner′",
+        "cos(x²) · 2x"
+      ],
+      "answer": "2x cos(x²)."
+    },
+    {
+      "id": "3",
+      "question": "Differentiate y = x/(x+1).",
+      "steps": [
+        "Quotient rule: (u′v − uv′)/v²",
+        "[1·(x+1) − x·1]/(x+1)²"
+      ],
+      "answer": "1/(x+1)²."
+    },
+    {
+      "id": "4",
+      "question": "If x = t², y = 2t, find dy/dx.",
+      "steps": [
+        "dy/dt = 2, dx/dt = 2t",
+        "dy/dx = (dy/dt)/(dx/dt) = 2/(2t) = 1/t"
+      ],
+      "answer": "1/t (parametric rule)."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "For $x=t^2$, $y=2t$, $\\frac{dy}{dx}$ is:",
+      "options": [
+        "$\\frac1t$",
+        "$t$",
+        "$2t$",
+        "$\\frac{t}{2}$"
+      ],
+      "answer": "A",
+      "explanation": "$\\frac{dy}{dt}=2$ and $\\frac{dx}{dt}=2t$, so the ratio is $\\frac1t$."
+    },
+    {
+      "question": "For $x^2+y^2=25$, $\\frac{dy}{dx}$ is:",
+      "options": [
+        "$\\frac{x}{y}$",
+        "$-\\frac{x}{y}$",
+        "$\\frac{y}{x}$",
+        "$-\\frac{y}{x}$"
+      ],
+      "answer": "B",
+      "explanation": "$2x+2y\\frac{dy}{dx}=0$ gives $\\frac{dy}{dx}=-\\frac{x}{y}$, zero at the top of the circle and vertical at the sides."
+    },
+    {
+      "question": "$\\frac{dx}{dt}=0$ at some $t$ means:",
+      "options": [
+        "the curve has ended",
+        "a vertical tangent",
+        "$y$ is constant",
+        "the curve is a circle"
+      ],
+      "answer": "B",
+      "explanation": "$\\frac{dy}{dx}$ becomes infinite, which is the signature of a vertical tangent."
+    }
+  ]
 }

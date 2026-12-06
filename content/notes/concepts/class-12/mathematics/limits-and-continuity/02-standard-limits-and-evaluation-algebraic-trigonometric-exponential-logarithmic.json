@@ -174,5 +174,15 @@
   "importantNotes": [
     "Equivalences at 0: sin u ≈ u; tan u ≈ u; 1−cos u ≈ u²/2; eᵘ−1 ≈ u; ln(1+u) ≈ u.",
     "Rescale (kx → u) before applying; equivalences may replace factors inside products/quotients."
+  ],
+  "importantConcepts": [
+    "The three standard trigonometric limits: lim(x→0) sin x/x = 1, lim(x→0) tan x/x = 1, lim(x→0) (1 − cos x)/x² = ½ — nearly every trig limit reduces to these by substitution.",
+    "Exponential standards: lim(x→0) (eˣ − 1)/x = 1 and lim(x→∞) (1 + 1/x)ˣ = e — the second defines e itself as the continuous-growth limit.",
+    "Logarithmic standard: lim(x→0) ln(1 + x)/x = 1 — the inverse statement of the exponential standard; differentiating log at 1 gives slope 1.",
+    "Algebraic technique: for 0/0 rational forms, factor and cancel the vanishing term — lim(x→3) (x²−9)/(x−3) = lim(x→3)(x+3) = 6."
+  ],
+  "importantStatements": [
+    "Standard limits convert unfamiliar indeterminate forms into known values once the expression is rewritten in the standard shape.",
+    "For any angle x in radians, sin x / x approaches 1 as x approaches 0; the radian measure is essential to this limit."
   ]
 }

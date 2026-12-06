@@ -21,7 +21,6 @@ import {
   Check,
   Copy,
   FileText,
-  Printer,
   ZoomIn,
   ZoomOut,
   Sparkles,
@@ -129,12 +128,6 @@ export function DocToolbar({
     return null;
   }
 
-  const handlePrint = () => {
-    if (typeof window !== "undefined") {
-      window.print();
-    }
-  };
-
   const handleCopy = () => {
     if (typeof window !== "undefined") {
       navigator.clipboard.writeText(window.location.href);
@@ -210,15 +203,6 @@ export function DocToolbar({
                 >
                   {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
                   <span>{copied ? "Copied" : "Link"}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handlePrint}
-                  title="Print document or Save as PDF"
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-bold text-primary-foreground hover:bg-primary/90"
-                >
-                  <Printer className="h-3.5 w-3.5" />
-                  <span>Print / PDF</span>
                 </button>
               </>
             ) : (

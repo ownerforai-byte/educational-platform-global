@@ -38,9 +38,8 @@
     "**NEB-style (2m): The vapour density of a gas is 22. Calculate its molecular mass and identify the gas.** — M = 2 × VD = 2 × 22 = **44 g/mol**. The gas of molecular mass 44 is **CO₂** (C = 12, O = 16 × 2 = 32; 12 + 32 = 44)."
   ],
   "numericals": [
-    "Use  n = m / M  — pick reasonable values, solve, and check the units.",
-    "Use  n = V / 22.4 (g at STP)  — pick reasonable values, solve, and check the units.",
-    "Use  % yield = (actual / theoretical) × 100  — pick reasonable values, solve, and check the units."
+    "Problem: A gas has VD = 22. Find its molecular mass and vapour density relation.",
+    "Problem: One litre of a gas at STP weighs 1.25 g — find its molecular mass."
   ],
   "mcqs": [
     {
@@ -285,5 +284,24 @@
       "answer": "B",
       "explanation": "H₂ = 2."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Avogadro's law and its deductions.",
+      "steps": [
+        "Equal volumes of gases at same T, P contain equal molecules",
+        "Deductions: molecular mass from vapour density (M = 2 × VD)",
+        "Gram molecular volume = 22.4 L at STP",
+        "Explains Gay-Lussac's combining volumes"
+      ],
+      "answer": "Avogadro's hypothesis converts gas volumes into molecule counts — the bridge to molecular masses."
+    }
+  ],
+  "specialNotes": [
+    "Avogadro distinguished atom and molecule — historically why it resolved the hydrogen dilemma."
+  ],
+  "importantTasks": [
+    "Deduce M = 2 × VD from Avogadro's law and apply it once."
   ]
 }

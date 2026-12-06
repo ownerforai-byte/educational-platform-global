@@ -20,7 +20,11 @@
     "**NEB-style (2m): Why is sodium fusion necessary before testing for N, S and halogens?** — In organic compounds these elements are locked in **covalent bonds**, so the standard **ionic precipitation tests** (ferrocyanide formation, PbS, AgX) cannot act on them. Fusion with **molten sodium** converts them into **ionic salts — NaCN, Na₂S and NaX** — in Lassaigne's extract; the ordinary inorganic tests then work directly on these ions.",
     "```svg Lassaigne's test flow — fusion, extract, then N/S/halogen tests\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"70\" y=\"60\" width=\"160\" height=\"50\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"150\" y=\"82\" fill=\"#991b1b\">sodium fusion</text><text x=\"150\" y=\"100\" fill=\"#374151\" font-size=\"12\">C, H, N, S, X &#8594; ions</text><rect x=\"260\" y=\"60\" width=\"160\" height=\"50\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"340\" y=\"82\" fill=\"#1d4ed8\">extract + water</text><text x=\"340\" y=\"100\" fill=\"#374151\" font-size=\"12\">filter, divide</text><rect x=\"450\" y=\"60\" width=\"160\" height=\"50\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"530\" y=\"82\" fill=\"#166534\">three test tubes</text><text x=\"530\" y=\"100\" fill=\"#374151\" font-size=\"12\">N, S, halogen</text></g><g stroke=\"#374151\" stroke-width=\"2\"><line x1=\"230\" y1=\"85\" x2=\"258\" y2=\"85\"/><line x1=\"420\" y1=\"85\" x2=\"448\" y2=\"85\"/></g><text x=\"320\" y=\"160\" text-anchor=\"middle\" fill=\"#374151\">N: FeSO&#8324; then acid &#8594; Prussian blue Fe&#8324;[Fe(CN)&#8326;]&#8323;</text><text x=\"320\" y=\"190\" text-anchor=\"middle\" fill=\"#374151\">S: sodium nitroprusside &#8594; violet; or acetic acid + Pb(CH&#8323;COO)&#8322; &#8594; black PbS</text><text x=\"320\" y=\"220\" text-anchor=\"middle\" fill=\"#374151\">X: HNO&#8323; then AgNO&#8323; &#8594; white/cream/pyellow AgX</text><text x=\"320\" y=\"260\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">sodium fusion converts covalent elements into soluble ionic salts &#8212; covalent bonds block direct ion tests</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Lassaigne's extract can be tested directly for N without fusion. ✅ Organic N is covalent and undetectable; fusion with Na converts it to ionic NaCN first.",
+    "❌ Prussian blue confirms sulphur. ✅ Prussian blue Fe₄[Fe(CN)₆]₃ confirms nitrogen; sulphur gives violet sodium-nitroprusside or black PbS.",
+    "❌ If N and S are both present, the N test still works normally. ✅ They form NaSCN together, giving blood-red Fe(SCN)₃ instead of Prussian blue — a classic trap."
+  ],
   "bounds": [
     "Limit to remember: iupac: identify parent chain (longest), number from end nearer the functional group / first substituent; suffix by priority (−ol, −al, −one, −oic acid…)."
   ],
@@ -44,7 +48,7 @@
     "- Fusion: Na + C, N, S, X → NaCN, Na₂S, NaX\n- N: Fe²⁺ + CN⁻ → Na₄[Fe(CN)₆]; 4Fe³⁺ + 3[Fe(CN)₆]⁴⁻ → Fe₄[Fe(CN)₆]₃ (Prussian blue)\n- S: Na₂S + Pb(C₂H₃O₂)₂ → PbS↓ (black)\n- N+S: NaSCN + Fe³⁺ → Fe(SCN)₃ (blood red)\n- X: AgNO₃ → AgCl (white), AgBr (pale yellow), AgI (yellow)"
   ],
   "numericals": [
-    "Use  Parent-chain + locant(s) + sub-prefix + suffix = IUPAC name  — pick reasonable values, solve, and check the units."
+    "Problem: A compound gives Prussian blue and white ppt with AgNO₃ — identify its elements."
   ],
   "keyPoints": [
     "Lassaigne's test: fuse organic compound with Na metal red-hot -> drop in water, boil, filter = Lassaigne's extract (NaCN, Na2S, NaX). Nitrogen: extract + FeSO4 + NaOH, boil (Na4[Fe(CN)6]), acidify H2SO4 + Fe3+ -> Prussian blue Fe4[Fe(CN)6]3. Sulphur: (a) sodium nitroprusside -> violet; (b) acetic acid + lead acetate -> black PbS. Halogens: boil with dilute HNO3 (expel HCN/H2S), add AgNO3: AgCl white soluble in NH4OH; AgBr pale yellow partly soluble in conc NH4OH; AgI yellow insoluble. N+S together -> NaSCN -> blood red Fe(SCN)3 with Fe3+ (no Prussian blue). C and H need no fusion (CO2 limewater, H2O condensation)."
@@ -139,5 +143,67 @@
   ],
   "examNotes": [
     "Write the chemical equations (NaCN formation, Na4[Fe(CN)6], Fe4[Fe(CN)6]3, PbS, AgX) — observations alone score half."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the preparation of Lassaigne's extract.",
+      "steps": [
+        "Fuse a pinch of the compound with sodium metal",
+        "Drop the red-hot mass into water and boil",
+        "Filter — the filtrate is the extract (contains NaCN/Na₂S/NaX)"
+      ],
+      "answer": "Sodium fusion extract containing the converted elements as ions."
+    },
+    {
+      "id": "2",
+      "question": "How are halogens detected from the extract?",
+      "steps": [
+        "Acidify with dilute HNO₃ (removes CN⁻/S²⁻)",
+        "Add AgNO₃ solution",
+        "White AgCl, cream AgBr, yellow AgI"
+      ],
+      "answer": "AgNO₃ precipitate colour identifies Cl, Br, I."
+    },
+    {
+      "id": "3",
+      "question": "Why is Na fused with the organic compound first?",
+      "steps": [
+        "N, S, halogens are covalently bound in organics",
+        "Na fusion converts them to ionic NaCN, Na₂S, NaX",
+        "Ions respond to the water-based tests"
+      ],
+      "answer": "Fusion converts covalent elements into detectable ions."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "In Lassaigne's test, N is detected as:",
+      "options": [
+        "FeSCN",
+        "Prussian blue Fe₄[Fe(CN)₆]₃",
+        "NaCl",
+        "PbS"
+      ],
+      "answer": "B",
+      "explanation": "Nitrogen → CN⁻ → blue."
+    },
+    {
+      "question": "Lassaigne's extract is prepared by fusing the compound with:",
+      "options": [
+        "Na metal",
+        "Cu wire",
+        "Zn dust",
+        "Mg ribbon"
+      ],
+      "answer": "A",
+      "explanation": "Forms NaCN/Na₂S/NaX."
+    }
+  ],
+  "specialNotes": [
+    "S gives Na₂S → violet with sodium nitroprusside or black PbS; halogens give AgX colours."
+  ],
+  "importantTasks": [
+    "Write the three detection schemes (N, S, X) with reagents and colours."
   ]
 }

@@ -217,61 +217,44 @@
   ],
   "summary": "Newton's law of cooling is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics. Water Equivalent (W) — Definition & Derivation covers essential principles and applications. Measuring Cooling Rate in the Lab (Time-Based 'Method of Cooling') covers essential principles and applications.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Newton's law of cooling applies",
-    "Note 2: Newton's law of cooling connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Newton's law of cooling",
-    "Note 4: Remember the units and dimensions involved in Newton's law of cooling",
-    "Note 5: Newton's law of cooling frequently appears in examination questions"
+    "The exponential solution T = T_s + (T₀−T_s)e^(−kt) — sketch the curve for full marks."
   ],
   "importantNotes": [
-    "Note 2: Remember the distinction between different types in Newton's law of cooling",
-    "Note 3: Newton's law of cooling has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Newton's law of cooling",
-    "Note 5: Cross-check your answers using alternative methods for Newton's law of cooling"
+    "dT/dt ∝ (T − T_s); exponential solution.",
+    "Identical-cooling method for specific heats."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Newton's law of cooling formula",
-    "Trick 2: Elimination technique for Newton's law of cooling MCQs",
-    "Trick 3: Dimensional analysis shortcut for Newton's law of cooling",
-    "Trick 4: Memory aid for Newton's law of cooling formulas",
-    "Trick 5: Time-saving approach for Newton's law of cooling problems"
+    "Limitations to quote: (1) excess must be small, (2) surrounding temperature must stay constant, (3) convection must be the dominant mode — three conditions, three marks.",
+    "For large excess (red-hot bodies) use Stefan's law: rate ∝ (T⁴ − T_s⁴) — knowing WHEN each law applies is the tested skill."
   ],
   "examNotes": [
-    "Focus on numerical problems from Newton's law of cooling",
+    "State the law's validity conditions (small ΔT, still air or forced convection) — often asked.",
     "Practice previous year questions on Newton's law of cooling",
     "Learn the derivations for Newton's law of cooling thoroughly",
     "Review common mistakes related to Newton's law of cooling"
   ],
   "mcs": [
     {
-      "question": "The primary application of Newton's law of cooling is in:",
+      "question": "Newton's cooling law states the rate of cooling is proportional to:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Temperature",
+        "Excess temperature over surroundings",
+        "Mass",
+        "Time"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "T − T_s."
     },
     {
-      "question": "For Newton's law of cooling, which condition is necessary?",
+      "question": "Newton's law of cooling is valid for:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "All ΔT",
+        "Small temperature differences",
+        "Radiation only",
+        "Vacuum"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Newton's law of cooling?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Linear approximation."
     },
     {
       "question": "Which statement about Newton's law of cooling is FALSE?",
@@ -285,23 +268,15 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Newton's law of cooling",
-    "Concept 2: Key theorem or principle in Newton's law of cooling",
-    "Concept 3: Important application area of Newton's law of cooling",
-    "Concept 4: Fundamental relationship in Newton's law of cooling",
-    "Concept 5: Connection between Newton's law of cooling and other topics"
+    "Newton's law is an approximation regime, not a fundamental law — it fails exactly where the fourth-power behaviour of radiation dominates.",
+    "Experimental cooling curves bend away from exponential at large excess — the deviation is itself evidence for the T⁴ law."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Newton's law of cooling",
-    "Task 2: Derive the main formula for Newton's law of cooling",
-    "Task 3: Create a concept map for Newton's law of cooling",
-    "Task 4: Practice previous year exam questions on Newton's law of cooling",
-    "Task 5: Explain Newton's law of cooling to a peer or study group"
+    "Sketch the exponential cooling curve and mark the excess temperature."
   ],
   "numericals": [
-    "Use  F = ma  — pick reasonable values, solve, and check the units.",
-    "Use  J = F·Δt = m·Δv  — pick reasonable values, solve, and check the units.",
-    "Use  p = mv  — pick reasonable values, solve, and check the units."
+    "Problem: A liquid cools from 70 °C to 60 °C in 5 min and from 60 °C to 50 °C in 8 min. Comment on the law's validity and estimate k behaviour.",
+    "Problem: Outline how two liquids with equal masses compare specific heats via cooling rates."
   ],
   "mcqs": [
     {
@@ -314,11 +289,38 @@
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
   ],
-  "importantStatements": [],
+  "importantStatements": [
+    "Newton's law of cooling holds only for small excess temperatures, where radiation's fourth-power dependence linearises into proportionality to the temperature difference.",
+    "For large temperature differences the cooling rate follows Stefan's law, proportional to (T⁴ − T_s⁴), and Newton's linear law fails visibly on the cooling curve."
+  ],
   "visualType": "newtons-law-cooling-experiment",
   "source": "generated",
   "generatedAt": "2026-09-10T13:48:26.104Z",
   "bounds": [
     "Limit to remember: 1st law (inertia): a body stays in uniform motion unless acted on by a net external force."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Newton's law of cooling and its applications.",
+      "steps": [
+        "dT/dt = −k(T − T_s) — rate ∝ temperature difference",
+        "Integrated: T − T_s = (T₀ − T_s)e^(−kt)",
+        "Valid for small temperature differences and forced convection",
+        "Applications — cooling curves, specific heat determination"
+      ],
+      "answer": "Cooling rate is proportional to the excess temperature; exponential decay follows."
+    },
+    {
+      "id": "2",
+      "question": "Explain the identical-cooling-conditions method for finding specific heat.",
+      "steps": [
+        "Two liquids cooled under identical conditions",
+        "Equal rates → equal heat loss rates",
+        "m₁c₁(T−T_s) rate relation gives c₁/c₂",
+        "Assumptions — same vessel, same surface, small ΔT"
+      ],
+      "answer": "Comparing cooling curves under identical conditions yields the unknown specific heat."
+    }
   ]
 }

@@ -13,7 +13,10 @@
     "## 6. Common Confusions\n\n**\"Action–reaction cancel\":** they act on different bodies — only forces on the *same* body can cancel. **\"An object at rest has no forces\":** it has forces in balance — ΣF = 0, not F = 0 on each.",
     "**Mechanics — statics vs dynamics, classified**\n\n| Branch | Defining condition | Core law | Typical question |\n|---|---|---|---|\n| Statics | a = 0 (equilibrium) | Sum F = 0, sum torque = 0 | Will this structure hold? |\n| Dynamics | a != 0 | Sum F = ma | How does motion evolve? |\n| Kinematics | Forces ignored | v = u + at family | Describe the motion first |\n| Bridge law | First law = statics inside dynamics | Inertia | Why no force can mean no change |"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Resultant of two forces is always their sum. ✅ R = √(P²+Q²+2PQcosθ) — it ranges from |P−Q| to P+Q depending on the angle.",
+    "❌ Equilibrium means no forces act. ✅ Forces balance: the resultant (and total torque) is zero — forces act, they cancel."
+  ],
   "practice": [
     "A body at rest on a table: identify the forces and show they balance.",
     "Choose the right kinematic equation for \"find distance without knowing the final velocity\".",
@@ -41,7 +44,10 @@
     "Statics: equilibrium, sum F = 0. Dynamics: acceleration, sum F = ma - the second law covers both, statics is the a = 0 case. Three laws: inertia (and inertial frames), F = dp/dt = ma, mutual pairs on different bodies. Kinematics: v = u + at, s = ut + at^2/2, v^2 = u^2 + 2as - choose the equation omitting the unneeded quantity. Sign discipline first: declare the positive direction, then the algebra is mechanical."
   ],
   "summary": "Mechanics' two halves share one law: statics is ΣF = ma with a = 0, dynamics is the full equation. Newton's three laws supply the frame (inertia), the engine (F = ma), and the bookkeeping rule (pairs on different bodies — never cancelling within one body's ledger). The kinematic system v = u + at, s = ut + ½at², v² = u² + 2as is complete: three knowns of (u, v, a, t, s) fix the rest, the choice of equation omits the irrelevant quantity, and the spare equation verifies. Declare the positive direction first; the signs then do the physics for you.",
-  "specialNotes": [],
+  "specialNotes": [
+    "Resolve-then-add beats the parallelogram formula for 3+ forces — components along chosen axes.",
+    "Lami's theorem (P/sinα = Q/sinβ = R/sinγ) handles three-force equilibrium directly — quote for three concurrent forces."
+  ],
   "importantStatements": [
     "Rest and uniform motion are the same state - the first law says so."
   ],
@@ -54,11 +60,48 @@
   "examNotes": [
     "State the positive direction explicitly in every motion answer - markers award the discipline."
   ],
-  "mcs": [],
+  "mcs": [
+    {
+      "question": "Maximum resultant of P and Q occurs when they are:",
+      "options": [
+        "Opposite",
+        "Perpendicular",
+        "Parallel (same direction)",
+        "At 120°"
+      ],
+      "answer": "C",
+      "explanation": "R = P + Q when θ = 0."
+    },
+    {
+      "question": "Minimum resultant of two forces:",
+      "options": [
+        "P + Q",
+        "P − Q (|difference|)",
+        "0 always",
+        "√(PQ)"
+      ],
+      "answer": "B",
+      "explanation": "Opposite directions give |P − Q|."
+    },
+    {
+      "question": "A body in equilibrium has resultant:",
+      "options": [
+        "Maximum",
+        "Zero",
+        "Unity",
+        "Along motion"
+      ],
+      "answer": "B",
+      "explanation": "Zero net force (and torque) for equilibrium."
+    }
+  ],
   "importantConcepts": [
     "Statics is dynamics with a = 0 - one law, two subjects."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Compute the resultant of two forces at 0°, 60°, 90°, 180° and tabulate.",
+    "Solve one three-force equilibrium with Lami's theorem."
+  ],
   "duplicateType": 1,
   "enrichedContent": {
     "notes": [
@@ -108,5 +151,75 @@
       "**NEB-style (6m): A stone is dropped from a height of 80 m (take g = 10 m/s²). Find the time of fall and the impact speed, declaring your positive direction.** — **Positive direction: downward** (the motion's direction). **Data:** u = 0, a = g = 10, s = 80. **Time (omitting v):** s = ut + ½at² ⟹ 80 = 5t² ⟹ t² = 16 ⟹ **t = 4 s**. **Impact speed (omitting t):** v² = u² + 2as = 0 + 2·10·80 = 1600 ⟹ **v = 40 m/s**. **Consistency:** v = u + at = 0 + 10·4 = 40 ✓ — all three equations agree. **Deep point:** declaring \"downward positive\" before computing is what lets g enter as +10 and every sign follow mechanically; the same problem with \"upward positive\" works identically with g = −10 — the physics never depended on the choice, only the signs did.",
       "**NEB-style (6m): A ball is thrown vertically upward at 20 m/s (g = 10 m/s²). Find the maximum height, the time to reach it, and the total flight time — and explain the symmetry.** — **Positive direction: upward.** **At the top v = 0:** v² = u² + 2as ⟹ 0 = 400 − 20s ⟹ **h = 20 m**. **Time up:** v = u + at ⟹ 0 = 20 − 10t ⟹ **t = 2 s**. **Total flight:** by symmetry the fall from 20 m takes the same 2 s ⟹ **4 s** total; algebraically s = ut + ½at² with s = 0 (return to start): 0 = 20t − 5t² ⟹ t = 4 (the non-zero root). **Symmetry explained:** with constant g and no air resistance, the upward and downward legs traverse the same height profile with accelerations equal in magnitude — time up = time down, and the impact speed equals the launch speed (energy conservation's kinematic face). **Deep point:** the s = 0 root of the displacement equation is where the \"total flight\" answer hides — reading a quadratic's roots as physical events (launch and return) is the sign-disciplined way to see symmetry instead of assuming it."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the parallelogram law of forces.",
+      "steps": [
+        "Two forces from a point → diagonal of the completed parallelogram",
+        "R = √(P² + Q² + 2PQ cosθ)",
+        "θ = angle between P and Q"
+      ],
+      "answer": "R = √(P² + Q² + 2PQ cosθ)."
+    },
+    {
+      "id": "2",
+      "question": "Find the resultant of 3 N and 4 N at right angles.",
+      "steps": [
+        "θ = 90° → cosθ = 0",
+        "R = √(9 + 16) = 5"
+      ],
+      "answer": "5 N (at tan⁻¹(4/3) to the 3 N force)."
+    },
+    {
+      "id": "3",
+      "question": "State the conditions of equilibrium of concurrent forces.",
+      "steps": [
+        "ΣFx = 0 and ΣFy = 0",
+        "Resultant zero → no acceleration",
+        "Closed force triangle"
+      ],
+      "answer": "Sum of components along two perpendicular axes is zero."
+    }
+  ],
+  "numericals": [
+    "Two equal forces P at angle 120°: R = √(P² + P² + 2P²cos120) = √(P²) = P — resultant equals each force.",
+    "Resolve 10 N at 30° to horizontal: Fx = 10cos30 = 8.66 N, Fy = 5 N."
+  ],
+  "mcqs": [
+    {
+      "question": "Maximum resultant of P and Q occurs when they are:",
+      "options": [
+        "Opposite",
+        "Perpendicular",
+        "Parallel (same direction)",
+        "At 120°"
+      ],
+      "answer": "C",
+      "explanation": "R = P + Q when θ = 0."
+    },
+    {
+      "question": "Minimum resultant of two forces:",
+      "options": [
+        "P + Q",
+        "P − Q (|difference|)",
+        "0 always",
+        "√(PQ)"
+      ],
+      "answer": "B",
+      "explanation": "Opposite directions give |P − Q|."
+    },
+    {
+      "question": "A body in equilibrium has resultant:",
+      "options": [
+        "Maximum",
+        "Zero",
+        "Unity",
+        "Along motion"
+      ],
+      "answer": "B",
+      "explanation": "Zero net force (and torque) for equilibrium."
+    }
+  ]
 }

@@ -176,5 +176,15 @@
   "importantNotes": [
     "Extrema recipe: f′ = 0 → classify (f″ or sign chart) → evaluate → check endpoints for absolute.",
     "Word problems: objective + constraint + domain — write all three before differentiating."
+  ],
+  "importantConcepts": [
+    "Monotonicity from the sign of f′: f′ > 0 means increasing, f′ < 0 decreasing — read intervals off the sign chart of f′. Example: f = x³ − 3x has f′ = 3x² − 3 > 0 for |x| > 1, < 0 on (−1, 1).",
+    "First-derivative test: f′ changes + to − at c gives a local MAXIMUM; − to + gives a local MINIMUM; no sign change gives neither. Example: f = x³ has f′ = 3x² ≥ 0 with no sign change at 0 — a stationary inflection, not an extremum.",
+    "Second-derivative test: at a stationary point, f″ > 0 ⇒ minimum (bowl up), f″ < 0 ⇒ maximum (dome), f″ = 0 ⇒ inconclusive, use the first test. Example: f = x⁴ at 0 has f″ = 0 but is a minimum — the caveat is real.",
+    "Absolute vs local: local extrema are peaks/valleys relative to neighbours; the absolute maximum on a closed interval is the largest among local extrema and the endpoints. Example: f = x³ − 3x on [−2, 2]: endpoints give ±2, locals give ±2 — compare before concluding."
+  ],
+  "importantStatements": [
+    "A function is increasing on an interval where its derivative is positive and decreasing where its derivative is negative.",
+    "At a local maximum the first derivative changes sign from positive to negative; at a local minimum, from negative to positive."
   ]
 }

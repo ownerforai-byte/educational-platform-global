@@ -21,7 +21,11 @@
     "**Verified NEB 2022 (2m): For N₂O₄(g) ⇌ 2NO₂(g), ΔH = +57 kJ mol⁻¹, state and explain the effect of increasing temperature on the equilibrium.** — The forward reaction is endothermic (ΔH positive). Raising the temperature adds heat to the system; by Le Chatelier's principle the equilibrium shifts in the direction that consumes the added heat — the **forward (endothermic) direction**. N₂O₄ dissociates further into NO₂: the concentration of NO₂ rises (the reddish-brown colour deepens) and Kc increases with temperature.",
     "**NEB-style (2m): Why does continuous removal of ammonia increase its yield in the Haber process?** — Removing the product NH₃ lowers its concentration, so the reaction quotient Qc falls below Kc. By Le Chatelier's principle the equilibrium shifts **forward** to replace the removed ammonia, converting more N₂ and H₂. The constant Kc itself is unchanged — removal simply keeps pulling the position toward products, which is why industrial plants condense out ammonia continuously."
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ A catalyst shifts the equilibrium to give more product. ✅ A catalyst only speeds both directions equally; K and the equilibrium position are unchanged.",
+    "❌ Increasing pressure always increases yield. ✅ Pressure favours only the side with fewer gas moles; for Δn = 0 equilibria (H₂ + I₂ ⇌ 2HI) pressure has no effect.",
+    "❌ Raising temperature always favours the forward reaction. ✅ Heat behaves like a product in exothermic steps and like a reactant in endothermic ones — the shift depends on the sign of ΔH."
+  ],
   "bounds": [],
   "practice": [
     "Predict the shift for 2SO₂ + O₂ ⇌ 2SO₃ (ΔH < 0) when: pressure increases, temperature increases, O₂ is added, SO₃ is removed.",
@@ -294,5 +298,27 @@
       "answer": "B",
       "explanation": "Heat favours the endothermic reverse."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Le Chatelier's principle with three applications.",
+      "steps": [
+        "System at equilibrium opposes any imposed change",
+        "Concentration: adding reactant shifts forward",
+        "Pressure: shift toward fewer gas moles",
+        "Temperature: heat as product (exo) or reactant (endo)"
+      ],
+      "answer": "The principle predicts the direction, never the size, of the shift."
+    }
+  ],
+  "specialNotes": [
+    "The principle is qualitative — say 'predicts direction' to avoid overclaiming."
+  ],
+  "importantTasks": [
+    "Apply the principle to two industrial processes (Haber, contact)."
+  ],
+  "numericals": [
+    "Problem: For H₂ + I₂ ⇌ 2HI, does pressure change the equilibrium position? Justify."
   ]
 }

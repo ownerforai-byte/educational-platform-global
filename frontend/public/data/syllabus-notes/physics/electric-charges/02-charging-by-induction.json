@@ -290,5 +290,24 @@
       "answer": "B",
       "explanation": "Charge only separates."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe charging by induction and state Coulomb's law.",
+      "steps": [
+        "Induction — bring charged rod near, ground the far side, remove ground then rod: opposite charge remains",
+        "Coulomb: F = kq₁q₂/r², k = 9×10⁹ N m²/C²",
+        "Vector nature — superposition of forces",
+        "Comparison with gravitation"
+      ],
+      "answer": "Induction charges without contact; Coulomb's inverse-square law quantifies electrostatic force."
+    }
+  ],
+  "specialNotes": [
+    "Electrostatic force is ~10³⁶ times stronger than gravity for elementary particles — a classic comparison."
+  ],
+  "importantTasks": [
+    "Compute one two-charge force and one three-charge superposition."
   ]
 }

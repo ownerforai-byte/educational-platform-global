@@ -60,9 +60,9 @@
     "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$",
     "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$",
     "Equal vectors: $R = 2P\\cos(\\theta/2)$; $R = P$ when $\\theta = 120°$",
-    "Bounds: $|P - Q| \\le R \\le P + Q$",
+    "Resultant bounds: |P − Q| ≤ R ≤ P + Q — 5 N and 3 N give 2 to 8 N; the bounds come straight from cos θ = ±1.",
     "Lami's theorem (equilibrium of 3 concurrent forces): $\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} = \\frac{F_3}{\\sin\\gamma}$",
-    "Equilibrant: $\\vec{E} = -\\vec{R}$"
+    "Equilibrant: E = −R — if two forces give 5 N at 53°, a third force of 5 N at 233° holds equilibrium; the equilibrant is the missing force."
   ],
   "keyPoints": [
     "Triangle, parallelogram and polygon laws are three views of the same addition rule — use whichever suits the number of vectors.",
@@ -74,17 +74,12 @@
   ],
   "summary": "The triangle, parallelogram and polygon laws are the graphical and analytical foundations of vector addition. All three lead to the master resultant formula $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$ with direction $\\alpha = \\tan^{-1}(Q\\sin\\theta/(P+Q\\cos\\theta))$. Special cases ($0°$, $90°$, $180°$, equal vectors, 120°) cover most NEB numericals, while equilibrium problems use the closed polygon and Lami's theorem. The equilibrant ($-\\vec{R}$) balances the system. These laws are the working tools behind statics, navigation, and force analysis throughout physics.",
   "specialNotes": [
-    "Note 1: Always draw the vectors tail-to-tail when using the parallelogram law — the wrong angle is the #1 exam error.",
-    "Note 2: Memorise the three equilibrium fingerprints: closed polygon, three equal forces at 120°, and Lami's theorem.",
-    "Note 3: The resultant of two vectors is maximum at 0° and minimum at 180°; no configuration gives $R$ outside $[|P-Q|, P+Q]$.",
-    "Note 4: In proofs, the step $\\sin^2\\theta + \\cos^2\\theta = 1$ must appear — NEB awards the derivation mark for it."
+    "Right-hand rule for cross-product direction — describe it in words in exam answers."
   ],
   "importantStatements": [],
   "importantNotes": [
-    "Note 1: The triangle and parallelogram laws are equivalent — one derivation serves both.",
-    "Note 2: Vector addition is commutative and associative, so polygon order doesn't change the resultant.",
-    "Note 3: Lami's theorem requires three concurrent forces in equilibrium — not merely any three forces.",
-    "Note 4: For $P = Q$, the resultant $2P\\cos(\\theta/2)$ bisects the angle; at $120°$ it equals each vector."
+    "Dot: AB cosθ (scalar); cross: AB sinθ n̂ (vector).",
+    "Applications: work (dot), torque (cross)."
   ],
   "examShortTricks": [
     "Trick 1: 'Resultant equals either vector' + 'equal vectors' ⇒ angle 120° instantly.",
@@ -159,13 +154,49 @@
     "Concept 5: Lami's theorem and the equilibrant — the quantitative and graphical language of equilibrium."
   ],
   "importantTasks": [
-    "Task 1: Derive the parallelogram law in writing (figure + perpendicular + Pythagoras + direction) without notes.",
-    "Task 2: Solve 10 numericals mixing the master formula with its special cases.",
-    "Task 3: Prove that three equal forces at 120° are in equilibrium, graphically and by components.",
-    "Task 4: Solve the classic two-string hanging-weight problem with Lami's theorem for angles 30°/60° and 45°/45°.",
-    "Task 5: Draw scale polygons for a given set of five forces and verify the resultant against the component method."
+    "Compute one dot and one cross product with directions stated."
   ],
   "duplicateType": 2,
   "tabGroup": "triangle-parallelogram-polygon-laws",
-  "visualType": "dot-cross-product"
+  "visualType": "dot-cross-product",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish scalar (dot) and vector (cross) products.",
+      "steps": [
+        "Dot: A·B = AB cosθ — scalar, work = F·d",
+        "Cross: A×B = AB sinθ n̂ — vector, perpendicular by right-hand rule; torque = r×F",
+        "Properties: A·A = A²; A×A = 0; anticommutativity of cross"
+      ],
+      "answer": "Dot products measure parallelism; cross products measure perpendicularity with direction."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "A×A equals:",
+      "options": [
+        "A²",
+        "0",
+        "A",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "sin0 = 0."
+    },
+    {
+      "question": "Work is an example of:",
+      "options": [
+        "Cross product",
+        "Dot product",
+        "Tensor",
+        "Gradient"
+      ],
+      "answer": "B",
+      "explanation": "F·d scalar."
+    }
+  ],
+  "numericals": [
+    "Problem: A = 2î + 3ĵ, B = 4î − ĵ. Compute A·B and the angle between them.",
+    "Problem: Compute |A×B| for A = 3 N east, B = 4 N north, and state the direction."
+  ]
 }

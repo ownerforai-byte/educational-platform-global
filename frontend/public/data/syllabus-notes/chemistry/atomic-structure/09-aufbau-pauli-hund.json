@@ -306,5 +306,36 @@
       "answer": "B",
       "explanation": "Hund's rule of maximum multiplicity."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the Aufbau principle, Pauli exclusion and Hund's rule.",
+      "steps": [
+        "Aufbau — fill lowest energy orbitals first (n+l rule)",
+        "Pauli — no two electrons share all four quantum numbers",
+        "Hund — fill degenerate orbitals singly with parallel spins before pairing"
+      ],
+      "answer": "The three rules together generate every ground-state configuration."
+    },
+    {
+      "id": "2",
+      "question": "Write the electronic configuration of Fe (Z = 26).",
+      "steps": [
+        "Order: 1s 2s 2p 3s 3p 4s 3d",
+        "Fe: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶",
+        "Note 4s fills before 3d"
+      ],
+      "answer": "1s²2s²2p⁶3s²3p⁶4s²3d⁶."
+    }
+  ],
+  "specialNotes": [
+    "Exceptions Cr (3d⁵4s¹) and Cu (3d¹⁰4s¹) — half-filled and filled stability."
+  ],
+  "numericals": [
+    "Problem: Give configurations of Cr and Cu with reasons."
+  ],
+  "importantTasks": [
+    "Write ground-state configurations for ten atoms using the three rules."
   ]
 }

@@ -21,7 +21,9 @@
     "## 9. Deep Conceptual — Jumps Defeat Every Limit Tool, By Design\n\n- No transformation repairs a jump: factoring, conjugates, and stars all assume the neighbourhood is trying to agree. At a jump the sides are *not trying* to agree — the failure is structural, in the definitions, not computational.\n- **L'Hôpital does not apply:** the 0/0 and ∞/∞ forms require both contestants to be approaching (the same kind of) trouble. At a jump the one-sided limits are finite and unequal — there is nothing indeterminate to resolve, only a verdict to record.\n- **What still works:** one-sided limits fully describe the jump; the existence theorem correctly reports failure; the graph convention (filled dot on the side that owns the value) records the assignment. The tools don't fail — they correctly certify a non-removable break.",
     "## 10. Deep Conceptual — Jumps and the Boundaries of the Big Theorems\n\n- The IVT dies at jumps: a function stepping from 3 to 7 never equals 5, even though 5 lies between its endpoint values. **Continuity is exactly the hypothesis that forces the graph to pass through intermediate values** — the jump is the counterexample that motivates the hypothesis.\n- **Integration survives jumps:** a finite number of jump discontinuities does not break the definite integral — the area reading just splits at each jump. This is why piecewise functions are integrable while being discontinuous: Riemann's theory tolerates finitely many breaks.\n- **Derivatives cannot jump (Darboux):** derivatives, though possibly discontinuous, never have jump discontinuities — they satisfy the intermediate value property themselves. Jumps belong to functions, not to their rates; the asymmetry is a deep structural fact."
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ A jump discontinuity can be fixed by redefining the point. ✅ No — the one-sided limits differ; no single value can bridge the gap."
+  ],
   "practice": [
     "Analyse f(x) = {x+2, x<1; 5−x, x>1; 3, x=1} at x = 1.",
     "Show ⌊x⌋ jumps at every integer.",
@@ -53,7 +55,10 @@
     "Jump discontinuity: LHL = L and RHL = M both finite with L != M; two-sided limit DNE; non-removable - no single f(a) repairs it. Jump size = M - L. Detection: compute both one-sided limits (branch selection) and compare. Homes: piecewise functions, floor/ceiling at integers, quantised signals, Heaviside step (0 below, 1 at/above 0, jump 1, right-continuous). One-sided continuity: f(a) = RHL => right-continuous; f(a) = LHL => left-continuous. Graph: vertical gap, closed dot on the owning side."
   ],
   "summary": "A **jump discontinuity** is the finite disagreement: LHL = L and RHL = M both exist with **L ≠ M**, so the two-sided limit does not exist and — unlike the removable case — **no redefinition can help**: there is no single limit value to copy. The **jump size** M − L measures the step (x+2 vs 5−x step by 1 at x = 1, with f(1) = 3 giving left-continuity only). Jumps live where thresholds live: **piecewise rules**, the **floor/ceiling staircases** (unit jumps at every integer, right-continuous with closed dots on the right), the **Heaviside step** (prototype switch, jump 1), and quantised signals. One-sided continuity survives jumps: f(a) = RHL makes f right-continuous even mid-step. Finite sides, unequal, unrepairable — the jump is the honest discontinuity of every threshold in mathematics and policy.",
-  "specialNotes": [],
+  "specialNotes": [
+    "Jump size = RHL − LHL — compute both one-sided limits before declaring the size.",
+    "Piecewise tariffs and tax brackets are real jump functions — applied examples to quote."
+  ],
   "importantStatements": [
     "\"Jump at a iff LHL and RHL exist finite and differ; jump size = RHL - LHL; jumps are non-removable.\""
   ],
@@ -66,11 +71,48 @@
   "examNotes": [
     "State \"both one-sided limits exist but differ\" explicitly - the full sentence, not just DNE, is the classification mark."
   ],
-  "mcs": [],
+  "mcs": [
+    {
+      "question": "At a jump discontinuity:",
+      "options": [
+        "Limit exists",
+        "One-sided limits exist but differ",
+        "Limit is infinite",
+        "Function undefined"
+      ],
+      "answer": "B",
+      "explanation": "Finite but unequal one-sided limits."
+    },
+    {
+      "question": "The greatest integer function is:",
+      "options": [
+        "Continuous",
+        "Jump discontinuous at integers",
+        "Removable",
+        "Infinite"
+      ],
+      "answer": "B",
+      "explanation": "Steps of size 1."
+    },
+    {
+      "question": "A jump can be removed by:",
+      "options": [
+        "Redefining one point",
+        "Nothing — it is not removable",
+        "Changing the domain",
+        "Squaring"
+      ],
+      "answer": "B",
+      "explanation": "No single value bridges both sides."
+    }
+  ],
   "importantConcepts": [
     "A jump is structural: the neighbourhoods themselves disagree, so no point-value can reconcile them - removability requires an existing limit to copy."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Compute jumps for three piecewise functions at their joints.",
+    "Sketch [x] and sgn(x) marking all jump points."
+  ],
   "duplicateType": 1,
   "enrichedContent": {
     "notes": [
@@ -130,5 +172,75 @@
       "**NEB-style (6m): For f(x) = ⌊x⌋ (floor function), analyse continuity at x = 2 and x = 1.5, and describe the general pattern at integers.** — **At x = 2 (an integer, a step edge):** LHL = lim_{x→2⁻} ⌊x⌋ = **1** (just below 2, floor is 1); RHL = lim_{x→2⁺} ⌊x⌋ = **2**; f(2) = 2. Sides disagree (1 ≠ 2) ⟹ **jump discontinuity** at 2, jump size 1; f(2) = 2 = RHL ⟹ right-continuous. **At x = 1.5 (interior of a step):** nearby x ∈ (1, 2) all have ⌊x⌋ = 1, so LHL = RHL = f(1.5) = 1 ⟹ **continuous** at 1.5. **General pattern:** ⌊x⌋ is continuous at every **non-integer** and has a jump of size 1 at every **integer**, right-continuous at each — the discontinuity set is exactly ℤ. **Deep point:** a function can be discontinuous at infinitely many points and still be perfectly integrable and drawable — the jumps are isolated (no accumulation in any bounded interval's interior... they accumulate only at infinity), which is why the floor function is the standard example that continuity failures can be orderly and infinite.",
       "**NEB-style (5m): For f(x) = (x² − 1)/(x − 1) for x ≠ 1 with f(1) = 0, a student classifies the discontinuity at 1 as a jump. Correct the classification with full working.** — **Compute the sides:** (x²−1)/(x−1) = x + 1 for x ≠ 1 ⟹ LHL = **2**, RHL = **2**. **Jump requires:** finite, *unequal* one-sided limits — here they are **equal**, so this is not a jump. **Correct classification:** the limit exists (2) but f(1) = 0 ≠ 2 ⟹ **removable discontinuity** — a detached dot at (1, 0) over the hole at (1, 2); repair by f(1) = 2. **Why the error matters:** the student skipped the one-sided computation and guessed from the picture of \"a break\"; the taxonomy's categories are decided by *computed* side values, not by the mere presence of a discontinuity. **Deep point:** removable and jump are distinguished by exactly one comparison — LHL vs RHL — which is why computing both sides is non-negotiable in every discontinuity classification."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define jump discontinuity.",
+      "steps": [
+        "LHL and RHL both exist (finite)",
+        "But LHL ≠ RHL",
+        "The graph steps across a gap"
+      ],
+      "answer": "Finite one-sided limits that disagree."
+    },
+    {
+      "id": "2",
+      "question": "Show the greatest-integer function jumps at integers.",
+      "steps": [
+        "[x] = n on [n, n+1)",
+        "LHL at n: n−1, RHL: n",
+        "Jump size 1"
+      ],
+      "answer": "Jump of 1 at every integer."
+    },
+    {
+      "id": "3",
+      "question": "Find the jump of f(x) = {x+2, x<1; 5−x, x≥1} at x = 1.",
+      "steps": [
+        "LHL = 3, RHL = 4",
+        "Jump = RHL − LHL = 1"
+      ],
+      "answer": "Jump size 1."
+    }
+  ],
+  "numericals": [
+    "Post-office/step tariff functions are jump functions — bill jumps at weight thresholds.",
+    "sgn(x) at 0: jump from −1 to +1 — size 2."
+  ],
+  "mcqs": [
+    {
+      "question": "At a jump discontinuity:",
+      "options": [
+        "Limit exists",
+        "One-sided limits exist but differ",
+        "Limit is infinite",
+        "Function undefined"
+      ],
+      "answer": "B",
+      "explanation": "Finite but unequal one-sided limits."
+    },
+    {
+      "question": "The greatest integer function is:",
+      "options": [
+        "Continuous",
+        "Jump discontinuous at integers",
+        "Removable",
+        "Infinite"
+      ],
+      "answer": "B",
+      "explanation": "Steps of size 1."
+    },
+    {
+      "question": "A jump can be removed by:",
+      "options": [
+        "Redefining one point",
+        "Nothing — it is not removable",
+        "Changing the domain",
+        "Squaring"
+      ],
+      "answer": "B",
+      "explanation": "No single value bridges both sides."
+    }
+  ]
 }

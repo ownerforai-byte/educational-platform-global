@@ -174,5 +174,15 @@
   "importantNotes": [
     "P(X=r) = e^(−λ)λʳ/r!; mean = variance = λ.",
     "Use when: rare events, fixed interval, independent arrivals."
+  ],
+  "importantConcepts": [
+    "Poisson as the rare-event limit: binomial with large n, small p, fixed np becomes Poisson with mean λ — the law of rare events. Example: typos per page: many words (large n), each rarely wrong (small p), λ = 0.5 typos/page.",
+    "Probability formula: P(X = r) = e^(−λ)λʳ/r! — one parameter runs everything. Example: λ = 0.5: P(X = 0) = e^(−0.5) ≈ 0.607, P(X = 1) ≈ 0.303.",
+    "Mean equals variance: E(X) = Var(X) = λ — the identifying signature; data whose mean and variance disagree wildly is not Poisson. Example: accident counts with mean 2 and variance 2.1 fit Poisson; variance 8 suggests clustering.",
+    "Applications: arrivals per minute at a counter, defects per metre of wire, goals per match — counts of events in a fixed window of opportunity. Example: a call centre averaging 4 calls/min: P(quiet minute, X = 0) = e^(−4) ≈ 0.018."
+  ],
+  "importantStatements": [
+    "In a Poisson distribution the mean and the variance are equal, both equal to the parameter λ.",
+    "The Poisson distribution approximates the binomial distribution when the number of trials is large and the probability of success is small."
   ]
 }

@@ -531,21 +531,21 @@
     }
   ],
   "importantConcepts": [
-    "Biochemistry",
-    "Biophysics",
-    "Biostatistics",
-    "Geobiology",
-    "Interdisciplinary fields",
-    "Tools from other sciences",
-    "DNA double helix (X-ray)",
-    "Punnett squares"
+    "Biochemistry — life's reactions ARE chemistry: enzymes catalyse bonds, DNA base-pairs by hydrogen bonding, nerves signal by sodium/potassium ion chemistry. Example: understanding the peptide bond (chemistry) is prerequisite to understanding every protein function (biology) — the fields share one subject matter.",
+    "Biophysics — physical principles govern living machines: muscle contraction is actin-myosin mechanics, hearing is sound-wave transduction, flight obeys aerodynamics. Example: the countercurrent exchanger in fish gills works by pure diffusion physics — biology borrows the principle straight from heat exchangers.",
+    "Biostatistics — biological claims are probabilistic and need statistics: Mendel's ratios, clinical trials, population genetics all run on probability. Example: Mendel's 3:1 ratio is meaningless without the chi-square test confirming it is not random — statistics made genetics quantitative.",
+    "Geobiology — Earth's history and life co-evolve: oxygenation by cyanobacteria, limestone from marine shells, coal from Carboniferous forests. Example: every limestone mountain in Nepal is compressed marine biology — geology written by organisms.",
+    "Interdisciplinary fields — biochemistry, biophysics, biostatistics, bioinformatics, biotechnology, geobiology — each is a working field with journals and jobs, not a chapter label. Example: bioinformatics was invented to store GenBank's sequence flood — a field created by data volume.",
+    "Tools from other sciences — microscopes (physics of optics), centrifuges, chromatographs (chemistry), X-ray diffraction (physics) — every big biological discovery rode on a physical instrument. Example: Franklin's X-ray diffraction photograph of DNA — a physics measurement — directly revealed the double helix.",
+    "DNA double helix (X-ray) — Photo 51 (Franklin, 1952) showed the helical diffraction pattern enabling Watson-Crick's 1953 model; biology's most famous structure came from a physics image. Example: the helix's 2 nm diameter and 3.4 nm pitch were measured, not guessed — numbers from diffraction.",
+    "Punnett squares — a mathematical device (probability grid) that predicts genetic ratios; genetics without probability is vocabulary without arithmetic. Example: the 9:3:3:1 dihybrid ratio is literally (3:1)² — mathematics proving independent assortment."
   ],
   "importantTasks": [
-    "Explain biology + chemistry",
-    "Explain biology + physics",
-    "Explain biology + mathematics",
-    "Explain biology + earth science",
-    "List 3 interdisciplinary fields"
+    "Explain biology + chemistry — give the peptide bond and enzyme catalysis as examples where chemistry IS the biological mechanism, not an analogy.",
+    "Explain biology + physics — give muscle mechanics, nerve ion currents and X-ray diffraction of DNA as physics-powered biological understanding.",
+    "Explain biology + mathematics — give the Punnett square, Hardy–Weinberg equation and population growth curves as mathematics that predicts biological outcomes.",
+    "Explain biology + earth science — give the oxygenation of the atmosphere and coal/limestone formation as life reshaping the planet.",
+    "List 3 interdisciplinary fields with one problem each — bioinformatics (sequence data storage), biotechnology (insulin production), biostatistics (clinical trial design)."
   ],
   "exercises": [
     {
@@ -626,5 +626,8 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Drill: name the sister science behind five biological phenomena (photosynthesis → chemistry, etc.)."
+  ]
 }

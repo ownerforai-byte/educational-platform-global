@@ -160,5 +160,72 @@
       "**NEB-style (5m): Evaluate lim_{x→1} √(x² + 8), citing the composition theorem explicitly.** — **Inner limit:** lim_{x→1} (x² + 8) = 9 (polynomial ⟹ substitution). **Outer continuity:** √t is continuous at t = 9 (9 > 0, inside the root's domain interior). **Composition theorem:** lim √(x² + 8) = √(lim (x² + 8)) = **√9 = 3**. **Contrast:** at x = −3 the same composition works (inner limit 17); but lim_{x→0⁺} √x·ln-style compositions at domain edges need one-sided care — the theorem's hypotheses travel with the point, not the formula. **Deep point:** the composition theorem is the general licence of which \"substitute into the outer function\" is the everyday instance; continuity of the outer function at the inner limit is the exact condition, no stronger and no weaker.",
       "**NEB-style (6m): A student writes lim_{x→0} (sin x + x·sin(1/x))/x = lim sin x/x + lim sin(1/x) = 1 + (does not exist) and concludes the limit does not exist. Assess and correct.** — **The error:** the sum law requires **both** pieces' limits to exist; the second piece sin(1/x) has no limit, so the split is illegal and the \"does not exist\" conclusion does not follow — the failure of a *method* is not the failure of the limit. **Correct route:** lim sin x/x = 1 (star) and lim x·sin(1/x) = 0 (squeeze, as shown in the standard example) ⟹ the sum law **is** applicable to these two *converging* pieces: lim = 1 + 0 = **1**. **Deep point:** regroup before you split — the art of using the limit laws is choosing a decomposition in which every piece converges; the laws never fail, but careless decompositions do."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→2) (x² − 4)/(x − 2).",
+      "steps": [
+        "0/0 form — factor the numerator",
+        "(x−2)(x+2)/(x−2) → x+2",
+        "Substitute x = 2"
+      ],
+      "answer": "4."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) (sin 3x)/x.",
+      "steps": [
+        "Standard limit (sin u)/u → 1",
+        "Write as 3·(sin 3x)/(3x)",
+        "u = 3x → 0"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→∞) (3x² + 2x)/(5x² − 1).",
+      "steps": [
+        "Divide by x² (highest power)",
+        "(3 + 2/x)/(5 − 1/x²)",
+        "x → ∞ kills the 1/x terms"
+      ],
+      "answer": "3/5."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The quotient limit law requires:",
+      "options": [
+        "$L\\ne0$",
+        "$M\\ne0$",
+        "$L=M$",
+        "no condition"
+      ],
+      "answer": "B",
+      "explanation": "The law needs the DENOMINATOR's limit $M$ to be non-zero; the numerator may tend to 0."
+    },
+    {
+      "question": "$\\lim_{x\\to0}x\\sin\\frac1x$ is best evaluated using:",
+      "options": [
+        "L'Hôpital",
+        "the squeeze theorem",
+        "the quotient law",
+        "the product law"
+      ],
+      "answer": "B",
+      "explanation": "$\\sin\\frac1x$ has no limit, so the product law cannot apply. Bounding by $\\pm|x|\\to0$ settles it."
+    },
+    {
+      "question": "$\\lim_{x\\to0}\\cos(\\sin x)$ is found with the:",
+      "options": [
+        "sum law",
+        "product law",
+        "composition law",
+        "quotient law"
+      ],
+      "answer": "C",
+      "explanation": "$\\cos$ is continuous at $0$, so the composition law gives $\\cos(\\lim\\sin x)=\\cos0=1$."
+    }
+  ]
 }

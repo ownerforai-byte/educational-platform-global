@@ -40,7 +40,7 @@
     "Find the energy density in a vacuum field of 1.0 × 10^6 V/m. Use ε0 = 8.85 × 10^−12."
   ],
   "keyPoints": [
-    "U = ½CV² = ½QV = Q²/2C."
+    "U = ½CV² = ½QV = Q²/2C: three faces of the same energy — pick V-form for fixed voltage (battery connected), Q-form for fixed charge (battery removed); the choice decides whether a dielectric raises or lowers the stored energy."
   ],
   "summary": "Charging a capacitor stores energy in its electric field: integrating the charging work gives $U = \\frac{1}{2}CV^2 = \\frac{1}{2}QV = \\frac{Q^2}{2C}$ — the ½ because the average charging voltage is V/2. NEB 2022's 6 μF at 100 V stores 0.03 J (3m); NEB 2024's 12 μF at 100 V stores 0.06 J (2m). Per unit volume the field holds $u = \\frac{1}{2}\\varepsilon_0 E^2$ — energy localised in space itself, the seed idea of electromagnetic waves. Discharged rapidly (flash, defibrillator), the field's work arrives in a burst no battery can match.",
   "mcqs": [

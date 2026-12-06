@@ -173,5 +173,9 @@
     "LR growth: I = I₀(1 − e^(−Rt/L)); decay: I = I₀e^(−Rt/L)",
     "Time constant τ = L/R (seconds) — current reaches 63.2% of final in one τ",
     "Energy during decay returns through R: U = ½LI² dissipated"
+  ],
+  "keyPoints": [
+    "Growth is toward V/R: I = I₀(1 − e^(−t/τ)) — the current starts at zero (the back-emf forbids a jump) and approaches V/R asymptotically.",
+    "The time constant is τ = L/R: the time to reach 63 % of the final current — L = 2 H, R = 4 Ω gives τ = 0.5 s; five τ makes the growth complete for practical purposes."
   ]
 }

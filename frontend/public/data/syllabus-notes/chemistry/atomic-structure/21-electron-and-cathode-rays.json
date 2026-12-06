@@ -63,14 +63,66 @@
   "source": "ravikishan",
   "filename": "21-electron-and-cathode-rays.json",
   "keyPoints": [],
-  "importantStatements": [],
+  "importantStatements": [
+    "The electron's charge-to-mass ratio (e/m = 1.76 × 10¹¹ C/kg) is identical for cathode rays from any gas or metal, proving the electron is a universal constituent of all matter.",
+    "Millikan's oil-drop experiment fixed the electron's charge as 1.602 × 10⁻¹⁹ C; combined with Thomson's e/m this gives the electron mass 9.1 × 10⁻³¹ kg, about 1/1837 of a proton."
+  ],
   "examShortTricks": [],
   "importantConcepts": [],
   "practiceQuestions": [],
   "summary": "The Electron — Discovery & Properties of Cathode Rays covers essential principles and applications.",
-  "specialNotes": [],
-  "examNotes": [],
-  "importantTasks": [],
+  "specialNotes": [
+    "Cathode-ray properties are independent of the gas and the cathode metal — this universality is the key evidence that electrons are building blocks of all atoms.",
+    "At very low pressure (~10⁻⁴ atm) rays travel unimpeded; at higher pressure they are scattered — mention the pressure condition in long answers."
+  ],
+  "examNotes": [
+    "For 'properties of cathode rays', give four: straight-line travel, negative deflection in E and B fields, eject cathode material, penetrate thin metal foils.",
+    "e/m = 1.759 × 10¹¹ C kg⁻¹ (Thomson) and e = 1.602 × 10⁻¹⁹ C (Millikan) — quote both values when asked for the electron's discovery chain."
+  ],
+  "importantTasks": [
+    "Draw the discharge-tube labelling: cathode, anode, slits, electric plates, fluorescent screen.",
+    "Rehearse the derivation chain: Thomson's e/m → Millikan's e → electron mass m = e ÷ (e/m)."
+  ],
   "animation3D": "chemistry",
-  "motionGraphics": "chemistry"
+  "motionGraphics": "chemistry",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the properties of cathode rays.",
+      "steps": [
+        "Travel straight, cast shadows",
+        "Deflected by fields toward the positive plate",
+        "Same e/m regardless of gas → universal electron",
+        "Produce fluorescence and X-rays on glass"
+      ],
+      "answer": "Cathode rays are streams of electrons with a fixed charge-to-mass ratio."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Cathode rays consist of:",
+      "options": [
+        "Protons",
+        "Electrons",
+        "Neutrons",
+        "Photons"
+      ],
+      "answer": "B",
+      "explanation": "Thomson's discovery."
+    },
+    {
+      "question": "Cathode ray e/m ratio:",
+      "options": [
+        "Varies with gas",
+        "Is constant",
+        "Is zero",
+        "Depends on voltage"
+      ],
+      "answer": "B",
+      "explanation": "Universal particle."
+    }
+  ],
+  "numericals": [
+    "Problem: State how cathode rays behave in an electric field and what that proves about their charge."
+  ]
 }

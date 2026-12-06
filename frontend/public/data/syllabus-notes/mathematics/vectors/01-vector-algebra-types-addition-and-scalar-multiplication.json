@@ -147,5 +147,63 @@
       "**NEB 2022 (verified PYQ): The position vectors of A and B are a = 2î + ĵ − k̂ and b = î − 3ĵ + 2k̂. Find the position vector of the point which divides AB internally in the ratio 2:3. (3m)** — **Section formula (internal, m:n = 2:3):** p = **(n a + m b)/(m + n)** = (3a + 2b)/5 — note the crossed weights. **Substitute:** 3a = 6î + 3ĵ − 3k̂; 2b = 2î − 6ĵ + 4k̂; sum = 8î − 3ĵ + k̂. **Result: p = (8/5)î − (3/5)ĵ + (1/5)k̂.** Sanity check: the point must lie between A and B; indeed p = a + (2/5)(b − a), matching the ratio 2:3 measured from A.",
       "**NEB-style (2m): Show that vector addition is commutative using the parallelogram law.** — Draw vectors **a** and **b** from a common tail O. The **parallelogram law** says a + b is the diagonal from O of the parallelogram with sides a and b. The same parallelogram, read with b as the first side, has the **same diagonal** from O: b + a. One diagonal, two readings — hence **a + b = b + a**. (Equivalently, walking a-then-b or b-then-a along the triangle's two paths lands at the same third vertex.)"
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Classify vectors: equal, negative, unit, zero, position — define each.",
+      "steps": [
+        "Equal — same magnitude and direction",
+        "Negative — same magnitude, opposite direction",
+        "Unit — |a| = 1; zero — 0 magnitude; position — from origin to the point"
+      ],
+      "answer": "All five definitions with a,b,d,b−a notations."
+    },
+    {
+      "id": "2",
+      "question": "If a = 2i − j + 2k, find |a| and a unit vector along a.",
+      "steps": [
+        "|a| = √(4+1+4) = 3",
+        "â = a/|a| = (2i − j + 2k)/3"
+      ],
+      "answer": "|a| = 3; â = (2/3, −1/3, 2/3)."
+    },
+    {
+      "id": "3",
+      "question": "Find the vector from A(1,2,3) to B(4,6,3) and its magnitude.",
+      "steps": [
+        "AB = B − A = (3, 4, 0)",
+        "|AB| = 5"
+      ],
+      "answer": "AB = 3i + 4j; |AB| = 5."
+    }
+  ],
+  "numericals": [
+    "Triangle law: a + b = resultant; for a perpendicular b, |a+b| = √(|a|² + |b|²).",
+    "Section formula: point dividing AB in m:n has position (n·a + m·b)/(m+n) — internal division."
+  ],
+  "mcqs": [
+    {
+      "question": "If a = (1, 2, −2), then |a| is",
+      "options": [
+        "5",
+        "3",
+        "√5",
+        "9"
+      ],
+      "answer": "B",
+      "explanation": "√(1 + 4 + 4) = √9 = 3."
+    },
+    {
+      "question": "For any vectors a and b, |a + b| is always",
+      "options": [
+        "equal to |a| + |b|",
+        "less than or equal to |a| + |b|",
+        "greater than |a| + |b|",
+        "equal to |a| − |b|"
+      ],
+      "answer": "B",
+      "explanation": "This is the triangle inequality; equality holds only for parallel vectors in the same direction."
+    }
+  ]
 }

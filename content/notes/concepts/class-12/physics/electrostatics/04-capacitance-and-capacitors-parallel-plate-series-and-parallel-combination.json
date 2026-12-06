@@ -150,5 +150,31 @@
   ],
   "importantTasks": [
     "Reduce one network and balance one Wheatstone bridge."
+  ],
+  "formulas": [
+    "Governing equation for \"Series and parallel combination of resistors\" — state with units, then use in one numerical.",
+    "Series: R_series = ΣR — 2, 3 and 5 Ω in series make 10 Ω; the same current crosses each, so voltages divide in proportion to R.",
+    "Parallel: 1/R_p = Σ(1/R) — two 4 Ω in parallel make 2 Ω (always less than the smallest branch); the same voltage spans each, so currents divide inversely to R."
+  ],
+  "importantConcepts": [
+    "Network reduction — collapse series and parallel groups step by step, redrawing after each: the staircase method. Example: 6 Ω and 3 Ω in parallel (2 Ω) in series with 4 Ω gives 6 Ω total — two redraws, one answer.",
+    "Branch current — in parallel, current divides inversely to resistance: I₁/I₂ = R₂/R₁. Example: 3 A entering 2 Ω and 4 Ω in parallel splits 2 A and 1 A — the smaller branch takes more, which is why shunts are low-R.",
+    "Power sum — total power equals the sum over branches: P_total = ΣI²R; series shares current, parallel shares voltage. Example: 2 Ω and 4 Ω in series across 12 V dissipate 8 W and 16 W — the bigger resistor burns brighter in series; in parallel the roles reverse.",
+    "Short and open — a shorted branch (R = 0) carries ALL the parallel current; an open branch (R = ∞) carries none. Example: a shorted 4 Ω beside a 2 Ω leaves the 2 Ω idle — the circuit's current takes the zero-resistance path exclusively."
+  ],
+  "examples": [
+    "A combination problem begins with a sketch of which resistors share a current and which share a node. Two resistors with no branch between them are in series even if the drawing is bent.",
+    "Replace each obvious series pair by one resistor, and each obvious parallel pair by one resistor, and redraw. The equivalent of the whole network is the last remaining resistor.",
+    "A 6.0 Ω resistor is in series with a parallel pair of 6.0 Ω and 3.0 Ω. The source is 12 V. Find the source current."
+  ],
+  "universalFacts": [
+    "answer pattern for \"Series and parallel combination of resistors\": define → method → result. Structure earns the marks on 6–10 mark questions.",
+    "R_series = ΣR is always LARGER than the largest branch — adding resistance in series can only impede; the current has no alternative route.",
+    "1/R_p = Σ(1/R) makes the equivalent SMALLER than the smallest branch — a parallel path can only help the current; two 4 Ω branches give 2 Ω."
+  ],
+  "importantStatements": [
+    "A combination problem begins with a sketch of which resistors share a current and which share a node. Two resistors with no branch between them are in series even if the drawing is bent.",
+    "Replace each obvious series pair by one resistor, and each obvious parallel pair by one resistor, and redraw. The equivalent of the whole network is the last remaining resistor.",
+    "The source current is the source voltage divided by that equivalent. Then work backward. A series resistor carries the current of its string. A parallel branch takes V/R of that branch."
   ]
 }

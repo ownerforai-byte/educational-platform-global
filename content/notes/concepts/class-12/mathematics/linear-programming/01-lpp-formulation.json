@@ -199,5 +199,9 @@
     "LPP anatomy: decision variables (x, y ≥ 0), objective function Z = ax + by, constraints (linear inequalities)",
     "Feasible region = intersection of all half-planes; corner points are where constraint lines intersect",
     "Optimal Z occurs at a corner point (Corner Point Theorem)"
+  ],
+  "keyPoints": [
+    "Formulation order: define variables with units, write Z, write every constraint — the unit margin catches per-day/per-week slips.",
+    "Non-negativity x, y ≥ 0 is part of the problem: omit it and the feasible region is wrong before any drawing starts."
   ]
 }

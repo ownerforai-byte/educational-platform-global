@@ -48,5 +48,83 @@
   "practiceQuestions": [
     "Q. Why do real gases deviate at high pressure? (2 marks) — molecules occupy a finite volume; the free volume is less than V, so PV/nRT > 1.",
     "Q. What is the compressibility factor for an ideal gas? (1 mark) — Z = 1."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain deviation of real gases from ideality and van der Waals' correction.",
+      "steps": [
+        "Ideal assumptions fail at high P (molecular volume) and low T (intermolecular attraction)",
+        "Compressibility factor Z = PV/nRT; ideal Z = 1",
+        "Z < 1 — attraction dominates; Z > 1 — repulsion/volume dominates",
+        "van der Waals equation: (P + an²/V²)(V − nb) = nRT"
+      ],
+      "answer": "Real gases deviate where molecular size and attractions matter; van der Waals' equation corrects both."
+    }
+  ],
+  "examNotes": [
+    "Inversion of the Z curve (attraction → repulsion as P rises) is the analytical highlight."
+  ],
+  "mcs": [
+    {
+      "question": "At high pressure, real gases show Z:",
+      "options": [
+        "< 1",
+        "> 1",
+        "= 1",
+        "Negative"
+      ],
+      "answer": "B",
+      "explanation": "Volume term dominates."
+    },
+    {
+      "question": "Easily liquefied gases deviate:",
+      "options": [
+        "Less",
+        "More",
+        "Not at all",
+        "Only at low P"
+      ],
+      "answer": "B",
+      "explanation": "Stronger attractions."
+    }
+  ],
+  "specialNotes": [
+    "Boyle temperature — where real gas behaves ideally over a pressure range; name it if asked about Z curves."
+  ],
+  "importantNotes": [
+    "Deviation causes: finite volume + attractions.",
+    "van der Waals constants a (attraction) and b (volume)."
+  ],
+  "numericals": [
+    "Problem: Explain why NH₃ deviates more from ideal behaviour than He at the same conditions.",
+    "Problem: Interpret a Z-vs-P curve for one real gas."
+  ],
+  "importantTasks": [
+    "Sketch the Z-vs-P curve for one real gas and mark the two deviation regimes."
+  ],
+  "confusion": [
+    "❌ Real gases are ideal at high pressure. ✅ They behave most ideally at LOW pressure and HIGH temperature."
+  ],
+  "formulas": [
+    "van der Waals: (P + a n²/V²)(V − nb) = nRT — 'a' corrects attraction (lowers observed P), 'b' corrects volume (molecules occupy space).",
+    "Compressibility factor: Z = PV/nRT; Z = 1 ideal, Z < 1 attraction-dominated, Z > 1 repulsion-dominated — the deviation meter."
+  ],
+  "importantConcepts": [
+    "Two rival causes: at moderate pressure attraction pulls molecules inward (observed P < ideal P, Z < 1); at high pressure molecular volume dominates (Z > 1). Example: CO₂ at 250 K crosses from Z < 1 to Z > 1 as pressure climbs — the Boyle-temperature boundary.",
+    "Boyle temperature: the temperature where a = correction cancels b = correction and the gas behaves ideally longest — each gas has its own (CO₂ ≈ 705 K).",
+    "Liquefaction logic: cooling below T_c plus pressure squeezes gas into liquid — above the critical temperature no pressure liquefies (CO₂'s T_c = 31 °C, hence liquid-CO₂ fire extinguishers work only below it)."
+  ],
+  "examples": [
+    "Example: N₂ in a 1 L flask at 273 K, 100 atm — ideal law predicts 4.4 mol; van der Waals gives ~3.9 mol — the 11 % error is the deviation's scale.",
+    "Example: CO₂ cylinder gauge at 60 bar on a hot day (35 °C > T_c): the content is supercritical fluid, not liquid — why cylinder mass, not pressure, tracks remaining CO₂."
+  ],
+  "universalFacts": [
+    "The van der Waals constants are tabulated per gas: CO₂ (a = 3.64, b = 0.0427) vs H₂ (a = 0.244, b = 0.0266) — CO₂'s large 'a' reflects its strong intermolecular attraction.",
+    "Real gases behave most ideally at low pressure and high temperature — the two conditions that make molecular volume and attraction negligible."
+  ],
+  "importantStatements": [
+    "Real gases deviate from ideal behaviour because molecules have finite volume and attract one another.",
+    "The van der Waals equation corrects the ideal gas equation for these two effects and describes real-gas behaviour over wide ranges."
   ]
 }

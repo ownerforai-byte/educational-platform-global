@@ -70,5 +70,108 @@
   "practiceQuestions": [
     "Q. A steel rod is 1 m at 0 °C; α = 1.2 × 10^-5 K^-1. Find its length at 40 °C. (2 marks) — l = 1(1 + 1.2e-5 × 40) = 1.00048 m.",
     "Q. Why are small gaps left between railway rails? (1 mark) — to allow thermal expansion in summer without buckling."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain linear expansion and its measurement.",
+      "steps": [
+        "Δl = α l₀ ΔT; α — linear expansivity (K⁻¹)",
+        "Compensated pendulum, bimetallic strip applications",
+        "Measurement — optical lever/micrometer methods"
+      ],
+      "answer": "Length change is proportional to original length and temperature rise."
+    },
+    {
+      "id": "2",
+      "question": "Derive relations between α, β (superficial) and γ (cubical).",
+      "steps": [
+        "Area: A = l² → β ≈ 2α",
+        "Volume: V = l³ → γ ≈ 3α",
+        "β = 2α, γ = 3α for isotropic solids",
+        "Apparent vs absolute liquid expansion"
+      ],
+      "answer": "Expansivities follow geometric dimension counting: β = 2α, γ = 3α."
+    }
+  ],
+  "examNotes": [
+    "State the small-expansion approximation when using β = 2α, γ = 3α."
+  ],
+  "mcs": [
+    {
+      "question": "If α = 2×10⁻⁵ K⁻¹, then γ =",
+      "options": [
+        "2×10⁻⁵",
+        "4×10⁻⁵",
+        "6×10⁻⁵",
+        "1×10⁻⁵"
+      ],
+      "answer": "C",
+      "explanation": "γ = 3α."
+    },
+    {
+      "question": "A bimetallic strip bends because metals have different:",
+      "options": [
+        "Colours",
+        "Expansivities",
+        "Densities",
+        "Masses"
+      ],
+      "answer": "B",
+      "explanation": "Differential expansion."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "If α = 2×10⁻⁵ K⁻¹, then γ =",
+      "options": [
+        "2×10⁻⁵",
+        "4×10⁻⁵",
+        "6×10⁻⁵",
+        "1×10⁻⁵"
+      ],
+      "answer": "C",
+      "explanation": "γ = 3α."
+    },
+    {
+      "question": "A bimetallic strip bends because metals have different:",
+      "options": [
+        "Colours",
+        "Expansivities",
+        "Densities",
+        "Masses"
+      ],
+      "answer": "B",
+      "explanation": "Differential expansion."
+    }
+  ],
+  "specialNotes": [
+    "Gaps left in railway tracks and bridges accommodate expansion — the standard application."
+  ],
+  "importantNotes": [
+    "Linear expansion: Δl = αl₀ΔT with β = 2α and γ = 3α following — a 10 m steel rail (α = 1.2 × 10⁻⁵/K) grows 1.2 mm per 10 K; the 2× and 3× come from squaring and cubing (1 + x)² ≈ 1 + 2x.",
+    "Applications: bimetallic strips, expansion gaps."
+  ],
+  "numericals": [
+    "Problem: A 50 m steel bridge expands 3 cm in summer. Find α (ΔT = 30 K).",
+    "Problem: A solid's α = 1.2×10⁻⁵ K⁻¹. Find β and γ."
+  ],
+  "importantTasks": [
+    "Compute one linear, one superficial and one cubical expansion."
+  ],
+  "formulas": [
+    "Linear expansion: ΔL = αL₀ΔT — a 10 m steel rail (α = 1.2 × 10⁻⁵/K) lengthens 1.2 mm per 10 K rise.",
+    "Measurement: α = ΔL/(L₀ΔT) — the dilatometer compares the specimen's growth against a reference rod."
+  ],
+  "importantConcepts": [
+    "α is tiny but L multiplies it: bridges 100 m long grow centimetres — expansion joints exist because length amplifies a small coefficient. Example: the 1.2 mm per 10 K on a 10 m rail becomes 120 mm on a kilometre of track.",
+    "Expansion is symmetric in heating and cooling: the same α governs both — winter contraction tightens railway joints as much as summer heat loosens them."
+  ],
+  "examples": [
+    "Example: a steel metre rule at 30 °C is longer than at 10 °C by ΔL = 1.2 × 10⁻⁵ × 1 × 20 = 0.24 mm — small, but precision measurements must correct for it."
+  ],
+  "importantStatements": [
+    "The increase in length of a solid is proportional to its original length and to the rise in temperature: ΔL = αL₀ΔT.",
+    "The coefficient of linear expansion α measures the fractional change in length per kelvin."
   ]
 }

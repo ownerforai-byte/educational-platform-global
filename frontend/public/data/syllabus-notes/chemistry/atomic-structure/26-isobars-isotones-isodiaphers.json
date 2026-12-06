@@ -78,5 +78,73 @@
   "tabGroup": "Atomic-Structure-Learner-Notes",
   "source": "ravikishan",
   "duplicateType": 2,
-  "filename": "26-isobars-isotones-isodiaphers.json"
+  "filename": "26-isobars-isotones-isodiaphers.json",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain Dalton's atomic theory, atomic number and the isotope family (isobars, isotones, isodiaphers).",
+      "steps": [
+        "Dalton: indivisible atoms, fixed ratios — later refined by subatomic discovery",
+        "Atomic number Z = protons; mass number A = Z + N",
+        "Isotopes: same Z, different A; isobars: same A; isotones: same N; isodiaphers: same (N − Z)"
+      ],
+      "answer": "Modern atomic identity is set by Z; isotope families are classified by which of Z, A, N is shared."
+    }
+  ],
+  "examNotes": [
+    "The four 'iso' definitions must each carry a one-line criterion — memorise the quartet."
+  ],
+  "mcs": [
+    {
+      "question": "Isobars have the same:",
+      "options": [
+        "Z",
+        "A",
+        "N",
+        "Charge"
+      ],
+      "answer": "B",
+      "explanation": "Mass number equal."
+    },
+    {
+      "question": "Isotones share the same:",
+      "options": [
+        "Protons",
+        "Neutrons",
+        "Mass",
+        "Electrons"
+      ],
+      "answer": "B",
+      "explanation": "N equal."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: definitions + classification."
+  ],
+  "specialNotes": [
+    "Isodiaphers (same N − Z) is the less-common member — note it separately."
+  ],
+  "numericals": [
+    "Problem: Classify ¹⁴C and ¹⁴N; ¹H and ²H; ⁴⁰Ar and ⁴⁰Ca into isotope/isobar/isotone pairs.",
+    "Problem: An atom has 17 protons and 20 neutrons — give its Z, A and notation."
+  ],
+  "importantTasks": [
+    "Classify six nuclide pairs as isotopes, isobars, isotones or isodiaphers."
+  ],
+  "keyPoints": [
+    "Four nuclear families by their number-pairs: isotopes (same Z, different A — ¹H, ²H, ³H), isobars (same A, different Z — ¹⁴C and ¹⁴N), isotones (same neutrons — ³H and ¹⁴C have 2 and 8... use ³⁶S and ³⁷Cl with 20 neutrons each), isodiaphers (same A − Z difference)."
+  ],
+  "importantConcepts": [
+    "Isotopes share chemistry, differ in mass: same electrons, so the same reactions; radio-dating and tracing exploit the mass difference. Example: ¹²C and ¹⁴C behave identically in metabolism — which is why ¹⁴C dates organic matter.",
+    "Isobars share mass, differ in chemistry: different elements with the same mass number. Example: ⁴⁰Ar, ⁴⁰K, ⁴⁰Ca — three elements, one mass; potassium-argon dating rests on this family.",
+    "Isotones share neutron count: n = A − Z equal. Example: ³⁶S (16 p, 20 n) and ³⁷Cl (17 p, 20 n) — same neutrons, neighbours on the chart."
+  ],
+  "examShortTricks": [
+    "Compute before classifying: write (Z, A − Z) for each species, then compare — the numbers decide the family, never the name.",
+    "Family-memory line: 'Isotopes = same protons; isobars = same mass; isotones = same neutrons; isodiaphers = same (A − Z)'."
+  ],
+  "importantStatements": [
+    "Isotopes have identical atomic numbers but different mass numbers; isobars have identical mass numbers but different atomic numbers.",
+    "Isotones are nuclides containing the same number of neutrons."
+  ]
 }

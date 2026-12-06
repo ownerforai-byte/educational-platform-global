@@ -173,5 +173,10 @@
     "Ampère's law: ∮B·dl = μ₀I_enc — a circular path r from a long wire gives B·2πr = μ₀I, so B = μ₀I/2πr; the symmetry chosen (circle around the wire) is what makes the integral solvable.",
     "Infinite wire (circular Amperian loop): B(2πd) = μ₀I → B = μ₀I/2πd",
     "Inside a long solenoid: B = μ₀nI (n turns per metre); toroid: B = μ₀NI/(2πr)"
+  ],
+  "keyPoints": [
+    "Same law, applied: ∮B·dl = μ₀I_enc — Ampère's law is Gauss's law for magnetism's cousin; pick the Amperian path to MATCH the symmetry (circle for a wire, rectangle for a solenoid).",
+    "The path is chosen, not measured: any closed loop satisfies the law, but only symmetric ones make B constant along it — that is the entire art of the application.",
+    "The toroid is the curved solenoid: B = μ₀NI/2πr inside the ring — a solenoid bent into a doughnut confines its field completely; the toroid's field outside is zero."
   ]
 }

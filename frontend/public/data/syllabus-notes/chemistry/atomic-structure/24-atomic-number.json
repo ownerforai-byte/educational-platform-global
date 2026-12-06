@@ -63,5 +63,73 @@
   "tabGroup": "Atomic-Structure-Learner-Notes",
   "source": "ravikishan",
   "duplicateType": 2,
-  "filename": "24-atomic-number.json"
+  "filename": "24-atomic-number.json",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain Dalton's atomic theory, atomic number and the isotope family (isobars, isotones, isodiaphers).",
+      "steps": [
+        "Dalton: indivisible atoms, fixed ratios — later refined by subatomic discovery",
+        "Atomic number Z = protons; mass number A = Z + N",
+        "Isotopes: same Z, different A; isobars: same A; isotones: same N; isodiaphers: same (N − Z)"
+      ],
+      "answer": "Modern atomic identity is set by Z; isotope families are classified by which of Z, A, N is shared."
+    }
+  ],
+  "examNotes": [
+    "The four 'iso' definitions must each carry a one-line criterion — memorise the quartet."
+  ],
+  "mcs": [
+    {
+      "question": "Isobars have the same:",
+      "options": [
+        "Z",
+        "A",
+        "N",
+        "Charge"
+      ],
+      "answer": "B",
+      "explanation": "Mass number equal."
+    },
+    {
+      "question": "Isotones share the same:",
+      "options": [
+        "Protons",
+        "Neutrons",
+        "Mass",
+        "Electrons"
+      ],
+      "answer": "B",
+      "explanation": "N equal."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: definitions + classification."
+  ],
+  "specialNotes": [
+    "Isodiaphers (same N − Z) is the less-common member — note it separately."
+  ],
+  "numericals": [
+    "Problem: Classify ¹⁴C and ¹⁴N; ¹H and ²H; ⁴⁰Ar and ⁴⁰Ca into isotope/isobar/isotone pairs.",
+    "Problem: An atom has 17 protons and 20 neutrons — give its Z, A and notation."
+  ],
+  "importantTasks": [
+    "Classify six nuclide pairs as isotopes, isobars, isotones or isodiaphers."
+  ],
+  "keyPoints": [
+    "Atomic number Z = number of protons = the element's identity card: change Z and you change the element; change only neutrons and you get an isotope.",
+    "Mosekley's 1913 X-ray work ordered elements by Z, not by mass — the periodic law's true basis, fixing tellurium-iodine and argon-potassium anomalies."
+  ],
+  "importantConcepts": [
+    "Z determines everything: electron count in a neutral atom, chemical behaviour, position in the periodic table. Example: Z = 6 is carbon (four valence electrons, organic chemistry's backbone) regardless of whether the isotope is C-12 or C-14.",
+    "Ions preserve Z: Fe²⁺ and Fe³⁺ both have Z = 26 — they differ in electrons (24, 23), not in identity; the nuclear charge is untouchable by chemistry."
+  ],
+  "examShortTricks": [
+    "For any symbol ₐXᵇ, read Z = a, mass number = b, neutrons = b − a — the three quantities in one substitution.",
+    "Isotope questions: same Z, different A — write the neutron counts for each isotope to show the difference."
+  ],
+  "importantStatements": [
+    "The atomic number of an element equals the number of protons in the nucleus of its atom and defines the element's identity.",
+    "Isotopes of an element share the same atomic number but differ in mass number."
+  ]
 }

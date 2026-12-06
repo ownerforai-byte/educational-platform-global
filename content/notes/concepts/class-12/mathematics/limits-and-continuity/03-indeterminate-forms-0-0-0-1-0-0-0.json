@@ -148,5 +148,19 @@
   "importantNotes": [
     "Seven indeterminate forms: 0/0, ∞/∞, 0·∞, ∞−∞, 1^∞, 0⁰, ∞⁰.",
     "Powers → logs first; products → quotients; differences → common denominators."
+  ],
+  "importantConcepts": [
+    "0/0 and ∞/∞ are INDETERMINATE, not undefined: the form signals that more algebra is needed, not that the limit fails. Example: x/x and x/(2x) are both 0/0 at 0 but give limits 1 and ½.",
+    "0 · ∞ and ∞ − ∞: rewrite into a quotient — write x·ln x as ln x/(1/x) to get ∞/∞, then apply L'Hôpital or rearrangement. Example: lim(x→0⁺) x ln x = 0 despite the ∞ factor.",
+    "Powers 1^∞, 0⁰, ∞⁰: take the logarithm to convert to 0·∞, evaluate, then exponentiate. Example: lim(x→∞)(1 + 1/x)ˣ = e^(lim x·ln(1+1/x)) = e¹.",
+    "L'Hôpital's rule: for genuine 0/0 or ∞/∞, lim f/g = lim f′/g′ when the latter exists — differentiated SEPARATELY, never by the quotient rule. Example: lim(x→0) (1−cos x)/x² = sin x/2x = ½ after one application."
+  ],
+  "examShortTricks": [
+    "Check the form FIRST: substitute the limit point — if you get 0/0, ∞/∞ or a power form, factor, rationalise or apply L'Hôpital; if you get a determinate number, the substitution IS the answer.",
+    "Never apply L'Hôpital to a form that is not 0/0 or ∞/∞ — check by substitution first, and re-check after each application because the new quotient may be determinate."
+  ],
+  "importantStatements": [
+    "An indeterminate form indicates that the limiting behaviour depends on the relative rates of the numerator and denominator, not on the form itself.",
+    "L'Hôpital's rule applies only to the indeterminate forms 0/0 and ∞/∞, and only when the limit of the ratio of derivatives exists."
   ]
 }

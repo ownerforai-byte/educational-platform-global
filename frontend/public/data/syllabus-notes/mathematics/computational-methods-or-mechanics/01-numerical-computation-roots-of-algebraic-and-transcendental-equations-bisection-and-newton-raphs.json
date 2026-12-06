@@ -54,9 +54,8 @@
     "p = mv"
   ],
   "numericals": [
-    "Use  F = ma  — pick reasonable values, solve, and check the units.",
-    "Use  J = F·Δt = m·Δv  — pick reasonable values, solve, and check the units.",
-    "Use  p = mv  — pick reasonable values, solve, and check the units."
+    "Bisection halves the interval each step: after n steps error ≤ (b−a)/2ⁿ — 5 steps on [1,2] gives ≤ 1/32.",
+    "Newton–Raphson on cos x = x from x₀ = 1 → x₁ ≈ 0.7504, x₂ ≈ 0.7391 (converging to 0.739)."
   ],
   "keyPoints": [
     "• Numerical computation",
@@ -93,5 +92,98 @@
     "Trick 2: Newton–Raphson one formula: x_{n+1} = x_n − f(x_n)/f′(x_n) — choose the initial guess near the root; a wrong start (f′ ≈ 0) diverges.",
     "Trick 3: Speed comparison: NR converges quadratically (doubles correct digits), bisection linearly — quote when asked to compare.",
     "Trick 4: For transcendental equations (e.g. x = cos x), first isolate f(x) = x − cos x and bracket the root by testing integer values."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Perform one bisection step for x³ − 2 = 0 on [1, 2].",
+      "steps": [
+        "f(1) = −1 < 0, f(2) = 6 > 0 — root inside",
+        "Midpoint x = 1.5: f(1.5) = 1.375 > 0",
+        "Root in [1, 1.5]"
+      ],
+      "answer": "New interval [1, 1.5]."
+    },
+    {
+      "id": "2",
+      "question": "State the Newton–Raphson formula.",
+      "steps": [
+        "x_{n+1} = xₙ − f(xₙ)/f′(xₙ)",
+        "Tangent intersection with the x-axis",
+        "Quadratic convergence near the root"
+      ],
+      "answer": "x_{n+1} = xₙ − f(xₙ)/f′(xₙ)."
+    },
+    {
+      "id": "3",
+      "question": "Apply one Newton–Raphson step to x² − 5 = 0 from x₀ = 2.",
+      "steps": [
+        "f = 4 − 5 = −1, f′ = 4",
+        "x₁ = 2 − (−1)/4 = 2.25",
+        "True √5 ≈ 2.236"
+      ],
+      "answer": "x₁ = 2.25."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Bisection requires:",
+      "options": [
+        "Derivative",
+        "f(a)·f(b) < 0",
+        "Monotonic f",
+        "Convex f"
+      ],
+      "answer": "B",
+      "explanation": "Sign change guarantees a root by IVT."
+    },
+    {
+      "question": "Newton–Raphson fails when:",
+      "options": [
+        "f′ = 0 at the iterate",
+        "f is continuous",
+        "The interval is small",
+        "Root is simple"
+      ],
+      "answer": "A",
+      "explanation": "Division by zero / tangent parallel to axis."
+    },
+    {
+      "question": "Bisection convergence is:",
+      "options": [
+        "Quadratic",
+        "Linear (halving)",
+        "Instant",
+        "Divergent"
+      ],
+      "answer": "B",
+      "explanation": "Error halves each iteration — slow but sure."
+    }
+  ],
+  "specialNotes": [
+    "Bisection always converges but slowly; Newton–Raphson is fast but can diverge — trade-off to state.",
+    "Initial guess near the root and f′ ≠ 0 are the practical Newton–Raphson safeguards."
+  ],
+  "importantTasks": [
+    "Run three bisection iterations on one equation tabulating a, b, mid, f(mid).",
+    "Run two Newton–Raphson iterations and compare with the bisection rate."
+  ],
+  "examNotes": [
+    "Bisection needs f(a)f(b) < 0 and halves the error each step; Newton–Raphson is quadratic but needs f′ ≠ 0.",
+    "Newton–Raphson: x_{n+1} = xₙ − f(xₙ)/f′(xₙ) — write the formula before any iteration."
+  ],
+  "importantNotes": [
+    "Bisection: always converges, slowly (linear halving).",
+    "Newton–Raphson: fast, but fails at f′ = 0 or a bad initial guess."
+  ],
+  "importantConcepts": [
+    "Bisection method: if f is continuous and f(a)·f(b) < 0, a root lies in (a, b); halve the interval, keep the sign-changing half, repeat — guaranteed convergence, halving the error each step. Example: x³ − x − 1 on [1, 2]: f(1) = −1, f(2) = 5; midpoint 1.5 gives f = 0.875 > 0, so root lies in (1, 1.5).",
+    "Newton–Raphson: xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ) — slide down the tangent to the axis; quadratic convergence near a simple root. Example: √2 via f = x² − 2 from x₀ = 1: 1.5, 1.4167, 1.4142 — three steps to six digits.",
+    "Transcendental equations: no algebraic solution exists for x = cos x or eˣ = 3x — numerical methods are the ONLY route. Example: x = cos x converges by iteration xₙ₊₁ = cos xₙ to ≈ 0.739.",
+    "Error control: bisection's error bound is (b − a)/2ⁿ after n steps; Newton's error squares near the root — compare budgets before choosing. Example: to reach 10⁻⁶ on [1, 2], bisection needs ~20 steps; Newton needs ~4 from a good start."
+  ],
+  "importantStatements": [
+    "The bisection method halves an interval known to contain a root, guaranteeing convergence for any continuous function with opposite signs at the endpoints.",
+    "The Newton–Raphson iteration replaces the function near the current estimate by its tangent line and uses the tangent's zero as the next estimate."
   ]
 }

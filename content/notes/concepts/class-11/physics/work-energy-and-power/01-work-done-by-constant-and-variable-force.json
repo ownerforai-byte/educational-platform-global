@@ -161,5 +161,25 @@
   ],
   "importantTasks": [
     "Compute one variable-force work from an F–x graph."
+  ],
+  "formulas": [
+    "- W = Fs cos θ\n- Variable force: W = ∫F dx\n- Spring: W = ½kx²\n- P = W/t"
+  ],
+  "keyPoints": [
+    "W = F⃗·s⃗ = Fs cos θ — scalar; joule = N·m.",
+    "Variable force: W = ∫F dx = area under F–x graph.",
+    "Spring: W = ½kx² (200 N/m stretched 0.1 m → 1 J)."
+  ],
+  "importantConcepts": [
+    "**Only the force component along displacement works:** the cos θ factor prices every push."
+  ],
+  "examples": [
+    "***Spring stretch*** — ½kx² with k = 200 N/m, x = 0.1 m gives 1 J (NEB 2024)."
+  ],
+  "examShortTricks": [
+    "\"Perpendicular force does zero work; spring work is half k x squared.\""
+  ],
+  "importantStatements": [
+    "\"No displacement, no work — no matter how hard you push.\""
   ]
 }

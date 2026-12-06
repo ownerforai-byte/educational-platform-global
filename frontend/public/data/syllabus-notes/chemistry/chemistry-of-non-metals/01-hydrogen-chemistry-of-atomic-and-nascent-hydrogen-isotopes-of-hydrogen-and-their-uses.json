@@ -117,9 +117,7 @@
     "- Zn + H₂SO₄(dil) → ZnSO₄ + 2[H] (nascent)\n- CuO + H₂ → Cu + H₂O (molecular H₂, heated)\n- 2KMnO₄ + 3H₂SO₄ + 5[H] → 2MnSO₄ + K₂SO₄ + 8H₂O\n- D₂O: mp 3.8 °C, bp 101.4 °C, d = 1.108 g/mL\n- ²H + ³H → ⁴He + n + 17.6 MeV (fusion)"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Problem: Write three isotopes of hydrogen with neutron counts and one use of heavy water."
   ],
   "keyPoints": [
     "Isotopes: protium 1H (0 n, 99.98%), deuterium 2H/D (1 n, 0.015%, D2O heavy water), tritium 3H/T (2 n, trace, beta emitter t1/2 12.3 y). Same chemistry, different physical properties (D2O: mp 3.8 C, bp 101.4 C, density 1.108). Nascent hydrogen [H]: born in situ (Zn + dil H2SO4, Zn + CuSO4), never stored; stronger reducer than molecular H2 - reduces KMnO4, K2Cr2O7, nitrobenzene cold; reason: spends bond-formation energy instantly. Molecular H2 reduces only heated oxides (CuO, Fe2O3). Position debate: Group IA side (1 valence e, H+, reducer) vs VIIA side (diatomic, H-, displaced); verdict: unique element. Uses: D2O reactor moderator/coolant; T in fusion and tracers."
@@ -225,19 +223,61 @@
     "Nascent hydrogen's secret is accounting: the 436 kJ/mol of H–H bond energy that molecular hydrogen must pay to react is exactly the energy atomic hydrogen spends on the substrate — that is the whole difference in reducing power."
   ],
   "importantTasks": [
-    "Task for studying 01 hydrogen chemistry of atomic and nascent hydrogen isotopes and their uses application of hydrogen as fuel heavy water and its applications.",
-    "Task for studying 01 hydrogen."
+    "Tabulate the three hydrogen isotopes — protium (¹H, no neutron, 99.98 %), deuterium (²H, one neutron, heavy water D₂O in reactors), tritium (³H, two neutrons, radioactive, tracer and fusion fuel) — and add one use line per isotope."
   ],
   "animation3D": "chemistry",
   "motionGraphics": "chemistry",
-  "specialNotes": [],
+  "specialNotes": [
+    "Ortho and para hydrogen (nuclear spin isomers) are the unique Class-11 hydrogen detail."
+  ],
   "importantStatements": [
     "\"Nascent hydrogen is more powerful than molecular hydrogen as a reducing agent because it is produced in the atomic state at the moment of use.\""
   ],
   "examNotes": [
     "For the position-in-periodic-table question, examiners want the two-sided argument explicitly — one mark per side plus one for the verdict; a one-sided answer caps at two."
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Name the three isotopes of hydrogen with neutron counts.",
+      "steps": [
+        "Protium ¹H — 0 neutrons",
+        "Deuterium ²H — 1 neutron",
+        "Tritium ³H — 2 neutrons (radioactive)"
+      ],
+      "answer": "¹H, ²H (D), ³H (T)."
+    },
+    {
+      "id": "2",
+      "question": "Why is nascent hydrogen a stronger reducing agent than molecular hydrogen?",
+      "steps": [
+        "Freshly liberated atomic hydrogen is in an energetic state",
+        "It reacts immediately at the site of generation",
+        "Molecular H₂ must first split its strong H–H bond"
+      ],
+      "answer": "Atomic/nascent H reduces instantly — e.g. decolourises acidified KMnO₄, which H₂ gas cannot."
+    },
+    {
+      "id": "3",
+      "question": "State two uses of heavy water.",
+      "steps": [
+        "Moderator in nuclear reactors — slows neutrons with little absorption",
+        "Deuterium source and tracer in reaction studies",
+        "D₂O is chemically similar but physically heavier"
+      ],
+      "answer": "Reactor moderator; deuterium tracer."
+    },
+    {
+      "id": "4",
+      "question": "Why is hydrogen called a clean fuel?",
+      "steps": [
+        "Combustion: 2H₂ + O₂ → 2H₂O",
+        "No CO₂, CO or SO₂ produced",
+        "High heat of combustion per kg (~142 kJ/g)"
+      ],
+      "answer": "Its only combustion product is water."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "NonmetalReactSim",

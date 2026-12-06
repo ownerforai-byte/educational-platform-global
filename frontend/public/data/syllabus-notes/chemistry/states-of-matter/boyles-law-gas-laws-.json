@@ -67,5 +67,76 @@
   "tabGroup": "States-Of-Matter-Learner-Notes",
   "source": "ravikishan",
   "duplicateType": 2,
-  "filename": "boyles-law-gas-laws-.json"
+  "filename": "boyles-law-gas-laws-.json",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Boyle's, Charles's, Avogadro's and Dalton's laws with formulas.",
+      "steps": [
+        "Boyle: PV = constant (T, n fixed)",
+        "Charles: V/T = constant (P, n fixed); V ∝ T in kelvin",
+        "Avogadro: equal volumes, equal molecules (same T, P)",
+        "Dalton: P_total = ΣP_i; Graham later for effusion"
+      ],
+      "answer": "Four gas laws each holding two variables fixed — they combine into the ideal gas equation."
+    }
+  ],
+  "examNotes": [
+    "Convert temperature to K before applying Charles's law — the top unit slip."
+  ],
+  "mcs": [
+    {
+      "question": "Boyle's law holds constant:",
+      "options": [
+        "V and n",
+        "T and n",
+        "P and T",
+        "P and V"
+      ],
+      "answer": "B",
+      "explanation": "Isothermal fixed amount."
+    },
+    {
+      "question": "Charles's law requires temperature in:",
+      "options": [
+        "°C",
+        "K",
+        "°F",
+        "Any"
+      ],
+      "answer": "B",
+      "explanation": "Direct proportionality needs absolute zero origin."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: four laws + graphs."
+  ],
+  "specialNotes": [
+    "Graph shapes: Boyle — hyperbola (P–V), Charles — straight line through −273 °C — sketch both."
+  ],
+  "numericals": [
+    "Problem: A gas occupies 2 L at 1 atm. Find its volume at 4 atm (T constant).",
+    "Problem: A gas at 27 °C, 500 mL is heated to 127 °C at constant pressure — find the new volume."
+  ],
+  "importantTasks": [
+    "Derive the combined gas equation from Boyle's and Charles's laws."
+  ],
+  "keyPoints": [
+    "Boyle's law: V ∝ 1/P at constant T.",
+    "Charles' law: V ∝ T at constant P; −273 °C is the extrapolated zero volume.",
+    "Dalton's law of partial pressures: total pressure = sum of partial pressures.",
+    "Graham's law: rate of diffusion ∝ 1/√M."
+  ],
+  "examShortTricks": [
+    "Trick 1: Boyle: P1V1 = P2V2 (T constant); Charles: V1/T1 = V2/T2 (P constant); combined: P1V1/T1 = P2V2/T2 — write the one matching the 'constant' word in the question.",
+    "Trick 2: Temperatures MUST be in kelvin — convert T °C + 273 before substituting; this is the most common numerical trap.",
+    "Trick 3: Dalton: P_total = p1 + p2 + …; partial pressure = mole fraction × total pressure (p_i = x_i P).",
+    "Trick 4: Aqueous tension: collected-gas problems subtract the water vapour pressure: P_dry = P_total − aq. tension."
+  ],
+  "importantConcepts": [
+    "All four partial laws are special cases of PV = nRT (topic 45); recognising which variables are constant in a problem selects the right law instantly."
+  ],
+  "importantStatements": [
+    "\"The total pressure exerted by a mixture of non-reacting gases is equal to the sum of the partial pressures which each gas would exert if it alone occupied the whole volume.\""
+  ]
 }

@@ -143,5 +143,23 @@
   ],
   "importantTasks": [
     "Solve one mixed series-parallel network completely."
+  ],
+  "formulas": [
+    "- R_s = R₁ + R₂ + R₃\n- 1/R_p = 1/R₁ + 1/R₂ + 1/R₃\n- Two parallel: R₁R₂/(R₁+R₂)\n- Wheatstone balance: P/Q = R/S"
+  ],
+  "keyPoints": [
+    "Series: R_s = ΣRᵢ. Parallel: 1/R_p = Σ1/Rᵢ."
+  ],
+  "importantConcepts": [
+    "**The branch-current check validates every parallel answer** — currents must sum to the total."
+  ],
+  "examples": [
+    "***NEB 2021*** — 2, 3, 6 Ω parallel: R = 1 Ω, I = 12 A."
+  ],
+  "examShortTricks": [
+    "\"Two in parallel: product over sum. Three: reciprocals.\""
+  ],
+  "importantStatements": [
+    "\"In a parallel combination the reciprocal of the equivalent resistance equals the sum of the reciprocals of the individual resistances.\""
   ]
 }

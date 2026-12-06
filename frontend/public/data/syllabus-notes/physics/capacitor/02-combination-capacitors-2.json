@@ -118,5 +118,56 @@
   ],
   "duplicateType": 2,
   "visualType": "parallel-plate-capacitor",
-  "tabGroup": "combination-of-capacitors"
+  "tabGroup": "combination-of-capacitors",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define capacitance and describe the parallel-plate capacitor.",
+      "steps": [
+        "C = Q/V (farad) — charge stored per volt",
+        "Parallel plate: C = ε₀A/d with dielectric C = Kε₀A/d",
+        "Energy stored U = ½CV² = ½QV = Q²/2C",
+        "Applications — memory, filters, defibrillators"
+      ],
+      "answer": "Capacitance measures charge storage per volt; plate geometry and dielectric set its value."
+    },
+    {
+      "id": "2",
+      "question": "Analyse series and parallel capacitor combinations.",
+      "steps": [
+        "Series: 1/C = 1/C₁ + 1/C₂ — same charge, voltages add",
+        "Parallel: C = C₁ + C₂ — same voltage, charges add",
+        "Compare with resistor rules (opposite)"
+      ],
+      "answer": "Series capacitors share charge; parallel capacitors share voltage — rules opposite to resistors."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Inserting a dielectric between plates:",
+      "options": [
+        "Decreases C",
+        "Increases C",
+        "No effect",
+        "Discharges"
+      ],
+      "answer": "B",
+      "explanation": "C = Kε₀A/d, K > 1."
+    },
+    {
+      "question": "Energy stored in a capacitor is:",
+      "options": [
+        "CV",
+        "½CV²",
+        "C²V",
+        "2CV²"
+      ],
+      "answer": "B",
+      "explanation": "Area under Q–V curve."
+    }
+  ],
+  "numericals": [
+    "Problem: Two capacitors 2 μF and 3 μF in series across 10 V — find charge and voltage on each.",
+    "Problem: Find the energy stored in a 4 μF capacitor charged to 100 V."
+  ]
 }

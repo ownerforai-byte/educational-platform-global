@@ -30,7 +30,7 @@
     "Verified PYQ: mass defect + binding energy relation (2023, 3m)."
   ],
   "examShortTricks": [
-    "\"BE (MeV) = Δm (u) × 931.5.\""
+    "BE (MeV) = Δm (u) × 931.5 — He-4's 0.0304 u defect gives 28.3 MeV, ÷4 nucleons = 7.07 MeV per nucleon; the per-nucleon division is what the binding-energy curve plots, peaking near iron (~8.8 MeV)."
   ],
   "examNotes": [
     "Sketch the BE/A curve with the iron peak labelled — it carries marks."
@@ -252,5 +252,39 @@
       "answer": "B",
       "explanation": "BE/A declines."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the nucleus, nuclear density and isotopes.",
+      "steps": [
+        "Rutherford's scattering → tiny dense nucleus; R = R₀A^(1/3)",
+        "Nuclear density ≈ 2.3×10¹⁷ kg/m³ — same for all nuclei",
+        "Isotopes — same Z, different A; isobars — same A",
+        "Mass number and atomic number notation"
+      ],
+      "answer": "The nucleus packs nearly all mass into a tiny radius; isotopes share chemistry but differ in nuclear properties."
+    },
+    {
+      "id": "2",
+      "question": "Explain Einstein's mass–energy relation, mass defect and binding energy.",
+      "steps": [
+        "E = mc² — mass-energy equivalence",
+        "Mass defect Δm = Zm_p + Nm_n − M_nucleus",
+        "BE = Δm·c²; BE/nucleon — stability curve peaks near Fe-56",
+        "Creation/annihilation — pair production and gamma annihilation"
+      ],
+      "answer": "Missing mass appears as binding energy; binding energy per nucleon measures nuclear stability."
+    }
+  ],
+  "specialNotes": [
+    "Nuclear density being constant explains R ∝ A^(1/3) — connect the two facts."
+  ],
+  "numericals": [
+    "Problem: Find the radius of an A = 125 nucleus (R₀ = 1.2 fm).",
+    "Problem: A mass defect of 0.2 u — find the binding energy in MeV (1 u = 931.5 MeV)."
+  ],
+  "importantTasks": [
+    "Compute one nuclear radius and one binding energy."
   ]
 }

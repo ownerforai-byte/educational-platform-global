@@ -50,9 +50,8 @@
     "reconstruction: x² − (α+β)x + αβ = 0"
   ],
   "numericals": [
-    "Use  x = (−b ± √D)/(2a)  — pick reasonable values, solve, and check the units.",
-    "Use  α + β = −b/a  — pick reasonable values, solve, and check the units.",
-    "Use  αβ = c/a  — pick reasonable values, solve, and check the units."
+    "Roots differing by 2 for x² + px + q: (α−β)² = (α+β)² − 4αβ = p² − 4q — derive and apply.",
+    "Solve 2x² − 7x + 3 = 0 by formula: D = 49 − 24 = 25 → x = (7±5)/4 → x = 3 or 1/2."
   ],
   "keyPoints": [
     "Quadratic formula x = (-b +- sqrt(D))/2a with D = b^2 - 4ac. Nature theorem: D > 0 two distinct real roots (rational if D is a perfect square); D = 0 repeated root -b/2a (tangency); D < 0 conjugate complex roots. Viete relations: alpha + beta = -b/a, alpha beta = c/a, proved by comparing a(x - alpha)(x - beta) with ax^2 + bx + c. Consequences: alpha^2 + beta^2 = (alpha+beta)^2 - 2 alpha beta; 1/alpha + 1/beta = (alpha+beta)/alpha beta; |alpha - beta| = sqrt(D)/|a|. Reconstruction: monic equation with roots alpha, beta is x^2 - (alpha+beta)x + alpha beta = 0. Transformation questions: compute new sum and product, rebuild."
@@ -148,5 +147,87 @@
   ],
   "examNotes": [
     "For \"find k\" questions, state the condition (D = 0, or a Viete relation) as a separate line - the condition is the theorem being tested."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the nature of roots of 2x² − 4x + 3 = 0.",
+      "steps": [
+        "D = b² − 4ac = 16 − 24 = −8",
+        "D < 0"
+      ],
+      "answer": "No real roots (complex conjugate pair)."
+    },
+    {
+      "id": "2",
+      "question": "If α, β are roots of x² − 5x + 6 = 0, find α+β and αβ.",
+      "steps": [
+        "Sum = −b/a = 5",
+        "Product = c/a = 6",
+        "Roots 2 and 3 confirm"
+      ],
+      "answer": "α+β = 5, αβ = 6."
+    },
+    {
+      "id": "3",
+      "question": "Form the quadratic equation whose roots are 3 and −2.",
+      "steps": [
+        "Sum = 1, product = −6",
+        "x² − (sum)x + product = 0"
+      ],
+      "answer": "x² − x − 6 = 0."
+    },
+    {
+      "id": "4",
+      "question": "For which k does x² + kx + 9 = 0 have equal roots?",
+      "steps": [
+        "Equal roots ⇔ D = 0",
+        "k² − 36 = 0"
+      ],
+      "answer": "k = ±6."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The discriminant of ax² + bx + c is:",
+      "options": [
+        "b² + 4ac",
+        "b² − 4ac",
+        "4ac − b²",
+        "2b − 4ac"
+      ],
+      "answer": "B",
+      "explanation": "D decides the nature of the roots."
+    },
+    {
+      "question": "If D = 0, the roots are:",
+      "options": [
+        "Real and distinct",
+        "Real and equal",
+        "Complex",
+        "Imaginary"
+      ],
+      "answer": "B",
+      "explanation": "The parabola touches the x-axis."
+    },
+    {
+      "question": "α³ + β³ equals:",
+      "options": [
+        "(α+β)³",
+        "(α+β)³ − 3αβ(α+β)",
+        "αβ(α+β)",
+        "(α+β)² − 2αβ"
+      ],
+      "answer": "B",
+      "explanation": "Standard symmetric-function identity."
+    }
+  ],
+  "specialNotes": [
+    "Symmetric functions of roots are always expressible via α+β and αβ — reduce every asked expression to these two.",
+    "A quadratic is ≥ 0 for all x iff a > 0 and D ≤ 0 — the inequality version of the discriminant test."
+  ],
+  "importantTasks": [
+    "Derive the quadratic formula by completing the square.",
+    "Solve one 'root location' problem (both roots positive: sum > 0, product > 0, D ≥ 0)."
   ]
 }

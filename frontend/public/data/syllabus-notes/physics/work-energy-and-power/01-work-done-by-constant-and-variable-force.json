@@ -71,5 +71,115 @@
       "In physics, 'work' has a precise mathematical definition: $W = \\int \\vec{F} \\cdot d\\vec{r}$.",
       "The everyday meaning of 'work' (effort, employment) differs from the physics definition."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define work, energy and power with units.",
+      "steps": [
+        "Work W = F·d cosθ — zero when perpendicular",
+        "Energy — capacity to do work (J)",
+        "Power P = W/t = F·v (W)"
+      ],
+      "answer": "Work transfers energy; power measures the rate of that transfer."
+    },
+    {
+      "id": "2",
+      "question": "Compute work done by a variable force.",
+      "steps": [
+        "W = ∫F dx — area under F–x graph",
+        "Spring: W = ½kx²",
+        "Graph method for piecewise forces"
+      ],
+      "answer": "Variable-force work is the area under the F–x curve."
+    }
+  ],
+  "examNotes": [
+    "Mention θ = 90° → W = 0 cases (carrying a load horizontally) — standard conceptual marks."
+  ],
+  "mcs": [
+    {
+      "question": "Work done by centripetal force in circular motion is:",
+      "options": [
+        "Maximum",
+        "Zero",
+        "Negative",
+        "mv²/r"
+      ],
+      "answer": "B",
+      "explanation": "Force ⊥ displacement."
+    },
+    {
+      "question": "1 horsepower ≈:",
+      "options": [
+        "746 W",
+        "1000 W",
+        "550 W",
+        "100 W"
+      ],
+      "answer": "A",
+      "explanation": "Standard conversion."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Work done by centripetal force in circular motion is:",
+      "options": [
+        "Maximum",
+        "Zero",
+        "Negative",
+        "mv²/r"
+      ],
+      "answer": "B",
+      "explanation": "Force ⊥ displacement."
+    },
+    {
+      "question": "1 horsepower ≈:",
+      "options": [
+        "746 W",
+        "1000 W",
+        "550 W",
+        "100 W"
+      ],
+      "answer": "A",
+      "explanation": "Standard conversion."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: work + power + graphs."
+  ],
+  "specialNotes": [
+    "Sign of work: positive when force aids motion, negative when opposing — state it."
+  ],
+  "importantNotes": [
+    "Work W = Fd cos θ counts only the force component along the displacement — carrying a 20 kg bag level for 10 m does zero work on the bag (θ = 90°), while P = Fv converts the same ideas into instantaneous power.",
+    "Variable force → area under F–x graph."
+  ],
+  "numericals": [
+    "Problem: A 50 N force at 60° moves a body 5 m. Find the work done.",
+    "Problem: A 60 kg person climbs 5 m stairs in 10 s. Find the power (g = 10)."
+  ],
+  "importantTasks": [
+    "Compute one variable-force work from an F–x graph."
+  ],
+  "formulas": [
+    "- W = Fs cos θ\n- Variable force: W = ∫F dx\n- Spring: W = ½kx²\n- P = W/t"
+  ],
+  "keyPoints": [
+    "W = F⃗·s⃗ = Fs cos θ — scalar; joule = N·m.",
+    "Variable force: W = ∫F dx = area under F–x graph.",
+    "Spring: W = ½kx² (200 N/m stretched 0.1 m → 1 J)."
+  ],
+  "importantConcepts": [
+    "**Only the force component along displacement works:** the cos θ factor prices every push."
+  ],
+  "examples": [
+    "***Spring stretch*** — ½kx² with k = 200 N/m, x = 0.1 m gives 1 J (NEB 2024)."
+  ],
+  "examShortTricks": [
+    "\"Perpendicular force does zero work; spring work is half k x squared.\""
+  ],
+  "importantStatements": [
+    "\"No displacement, no work — no matter how hard you push.\""
+  ]
 }

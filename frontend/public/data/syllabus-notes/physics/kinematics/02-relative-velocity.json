@@ -57,11 +57,15 @@
     "- v_AB = v_A − v_B\n- Same direction: v_rel = |v_A − v_B|; opposite: v_rel = v_A + v_B\n- Rain-umbrella: tan θ = v_p/v_r"
   ],
   "summary": "Velocity is frame-dependent: the relative velocity of A with respect to B is the vector difference $\\vec v_{AB} = \\vec v_A - \\vec v_B$. Same-direction motion subtracts speeds (20 and 25 m/s give 5 m/s — NEB 2017); opposite-direction motion adds them; angled motion needs the cosine rule. Classic applications follow: the rain-umbrella problem tilts the umbrella forward by $\\tan\\theta = v_p/v_r$; the boat-river problem shows that aiming straight across always drifts downstream by $v_{river} \\times$ crossing time, while cancelling the drift requires aiming upstream. Every stated velocity is an answer to \"relative to what?\" — the ground frame is only a convention.",
-  "specialNotes": [],
+  "specialNotes": [
+    "Draw the velocity triangle for river problems — trigonometry follows from it."
+  ],
   "examNotes": [
     "Most-tested: the definition + same-direction numerical (2017). Boat-river and rain-umbrella are the classic extension problems."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Solve one river-crossing problem both ways (shortest path, shortest time)."
+  ],
   "source": "skeleton-v2",
   "mindmap": {
     "centralConcept": "Relative Velocity",
@@ -332,5 +336,21 @@
       "answer": "B",
       "explanation": "Time = gap divided by the closing (relative) speed."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain relative velocity with the river-boat problem.",
+      "steps": [
+        "v_AB = v_A − v_B (vector subtraction)",
+        "Crossing straight: boat angle upstream such that drift cancels",
+        "Shortest time: aim straight across; drift = river speed × time",
+        "Compute both cases"
+      ],
+      "answer": "Relative velocity is vector subtraction; crossing strategy trades time against drift."
+    }
+  ],
+  "numericals": [
+    "Problem: A boat's speed is 4 m/s in still water; the river flows 3 m/s, width 80 m. Find the crossing time for (a) shortest path, (b) shortest time."
   ]
 }

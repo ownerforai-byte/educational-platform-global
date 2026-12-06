@@ -177,5 +177,11 @@
   "universalFacts": [
     "Torque (τ = r×F) and angular momentum are cross products — mechanics consumes this chapter wholesale.",
     "The scalar triple product [a·(b×c)] equals the parallelepiped volume and tests coplanarity in one determinant."
+  ],
+  "importantConcepts": [
+    "Definition: a × b is a vector, magnitude |a||b|sin θ, perpendicular to both by the right-hand rule — the antisymmetric partner of the dot product. Example: i × j = k while j × i = −k: swapping order flips the sign.",
+    "Component formula: expand the determinant |i j k; a₁ a₂ a₃; b₁ b₂ b₃| — the three 2×2 minors give the components. Example: (2,3,1) × (1,2,3) = (3·3−1·2, 1·1−2·3, 2·2−3·1) = (7, −5, 1).",
+    "Geometric meaning: |a × b| = area of the parallelogram spanned by a and b — the cross product measures spanned area. Example: (3,0) × (0,4) has magnitude 12, the rectangle's area.",
+    "Area and perpendicularity uses: triangle area = ½|AB × AC|, and a × b = 0 certifies collinearity — the two workhorse facts. Example: A(0,0), B(4,0), C(0,3): ½|i·12| = 6, matching ½·4·3."
   ]
 }

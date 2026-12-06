@@ -100,7 +100,7 @@
     "No verified PYQ; NEB-style practice (formulas 3m, ratings 2–3m)."
   ],
   "examShortTricks": [
-    "\"Bulb: R = V²/P, I = P/V.\""
+    "Bulb arithmetic: R = V²/P and I = P/V — a '100 W, 220 V' bulb has R = 484 Ω and I = 0.45 A; run it at 110 V and P drops to V²/R = 25 W (quarter power at half voltage), the dimmer-switch physics."
   ],
   "examNotes": [
     "Choose the comparison formula by what's common in the circuit."
@@ -359,5 +359,37 @@
         ]
       }
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define work, energy and power with units.",
+      "steps": [
+        "Work W = F·d cosθ — zero when perpendicular",
+        "Energy — capacity to do work (J)",
+        "Power P = W/t = F·v (W)"
+      ],
+      "answer": "Work transfers energy; power measures the rate of that transfer."
+    },
+    {
+      "id": "2",
+      "question": "Compute work done by a variable force.",
+      "steps": [
+        "W = ∫F dx — area under F–x graph",
+        "Spring: W = ½kx²",
+        "Graph method for piecewise forces"
+      ],
+      "answer": "Variable-force work is the area under the F–x curve."
+    }
+  ],
+  "specialNotes": [
+    "Sign of work: positive when force aids motion, negative when opposing — state it."
+  ],
+  "numericals": [
+    "Problem: A 50 N force at 60° moves a body 5 m. Find the work done.",
+    "Problem: A 60 kg person climbs 5 m stairs in 10 s. Find the power (g = 10)."
+  ],
+  "importantTasks": [
+    "Compute one variable-force work from an F–x graph."
+  ]
 }

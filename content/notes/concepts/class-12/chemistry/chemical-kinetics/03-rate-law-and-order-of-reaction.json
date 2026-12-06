@@ -179,5 +179,17 @@
   "importantNotes": [
     "Order is experimental (can be 0 or fractional); molecularity is theoretical and whole-numbered per elementary step.",
     "Units of k encode the order: M s⁻¹ (0), s⁻¹ (1), M⁻¹ s⁻¹ (2)."
+  ],
+  "importantConcepts": [
+    "Order is experimental and can be zero, fractional or negative; molecularity (elementary-step count) is theoretical and always a whole number — the pair is a favourite contrast question.",
+    "Molecularity applies only to elementary steps; a complex reaction's overall molecularity is meaningless."
+  ],
+  "examShortTricks": [
+    "Get orders from a data table by ratio method: (rate₂/rate₁) = ([A]₂/[A]₁)^m — take logs or compare simple doublings to read off m directly.",
+    "Units of k give the order away: s⁻¹ = first order; mol⁻¹ L s⁻¹ = second; mol L⁻¹ s⁻¹ = zero — a free mark when options show units."
+  ],
+  "importantStatements": [
+    "The rate law expresses the experimentally found dependence of rate on concentration; its exponents (orders) are determined by measurement, not by the balanced equation.",
+    "The proportionality constant k (specific rate constant) equals the rate at unit concentration and changes only with temperature."
   ]
 }

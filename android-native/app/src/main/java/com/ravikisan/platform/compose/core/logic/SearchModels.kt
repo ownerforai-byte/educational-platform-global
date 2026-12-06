@@ -12,7 +12,7 @@ package com.ravikisan.platform.compose.core.logic
  *
  * Results always carry the unitId so the shell can navigate to `study/{unitId}`.
  */
-enum class ResultKind { UNIT, TOPIC, NOTE }
+enum class ResultKind { UNIT, CHAPTER, TOPIC, CONCEPT, EXAMPLE, PRACTICAL, NOTE }
 
 data class SearchResult(
     val kind: ResultKind,
@@ -64,10 +64,38 @@ class SearchEngine(val entries: List<SearchEntry>) {
                         snippet.contains(q) -> 5
                         else -> return@mapNotNull null
                     }
+                    ResultKind.CHAPTER -> when {
+                        text == q -> 35
+                        text.startsWith(q) -> 30
+                        text.contains(q) -> 28
+                        snippet.contains(q) -> 5
+                        else -> return@mapNotNull null
+                    }
                     ResultKind.TOPIC -> when {
                         text == q -> 25
                         text.startsWith(q) -> 20
                         text.contains(q) -> 15
+                        snippet.contains(q) -> 5
+                        else -> return@mapNotNull null
+                    }
+                    ResultKind.CONCEPT -> when {
+                        text == q -> 24
+                        text.startsWith(q) -> 19
+                        text.contains(q) -> 14
+                        snippet.contains(q) -> 5
+                        else -> return@mapNotNull null
+                    }
+                    ResultKind.EXAMPLE -> when {
+                        text == q -> 23
+                        text.startsWith(q) -> 18
+                        text.contains(q) -> 13
+                        snippet.contains(q) -> 5
+                        else -> return@mapNotNull null
+                    }
+                    ResultKind.PRACTICAL -> when {
+                        text == q -> 23
+                        text.startsWith(q) -> 18
+                        text.contains(q) -> 13
                         snippet.contains(q) -> 5
                         else -> return@mapNotNull null
                     }

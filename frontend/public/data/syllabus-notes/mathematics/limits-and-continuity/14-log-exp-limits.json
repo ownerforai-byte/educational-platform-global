@@ -21,7 +21,10 @@
     "## 9. Deep Conceptual — Growth Races and the Hierarchy at Infinity\n\n- **The ladder:** ln x grows slowest, then xᵖ (any fixed power), then aˣ (any a > 1), then xˣ fastest. Each rung *dominates* the one below: aˣ/xⁿ → ∞ and ln x/xⁿ → 0 for every n, however large.\n- **Why the ladder decides limits:** in any quotient of unlike types at infinity, the higher rung wins and the limit is 0 or ∞ regardless of coefficients — x¹⁰⁰/eˣ → 0, ln(x¹⁰⁰)/x → 0. No algebra needed; only the rungs matter.\n- **The mechanism:** exponentials compound multiplicatively (each unit of x multiplies by a), powers additively (each unit adds a fixed increment) — multiplicative growth outruns additive growth eventually, always. Logs grow by *diminishing* increments, which is why they lose to everything.",
     "## 10. Deep Conceptual — The Log as the Great Lineariser\n\n- **ln converts multiplication to addition:** ln(ab) = ln a + ln b. In limits this turns products of many factors into sums (where degree comparison works) and turns powers u^v into products v·ln u (where the 0·∞ machinery works).\n- **Every power-form limit is a log limit:** 1^∞, 0⁰, ∞⁰ all surrender to f^g = e^{g ln f}. The exponential bridge is not a trick but an isomorphism — it transports the question to addition-land, solves it there, and transports the answer back.\n- **Domain discipline:** logs demand positive arguments — one-sided limits at 0 (ln x → −∞ as x → 0⁺) and absolute values inside (ln|f| for f′/f patterns) are the standard repairs. A negative argument is not a small answer; it is no answer."
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ lim (1 + 1/n)ⁿ = 1 because the base → 1. ✅ The exponent grows — the product tends to e ≈ 2.718; base-and-exponent tug-of-war.",
+    "❌ ln appears only with base e. ✅ (aˣ − 1)/x → ln a for ANY a > 0 — the limit defines the natural log of the base."
+  ],
   "practice": [
     "Evaluate lim_{x→0} (1 + 3x)^{1/x}.",
     "Evaluate lim_{x→∞} ((x+1)/(x−1))^x.",
@@ -54,7 +57,10 @@
     "e-limits: (1 + x)^(1/x) -> e (x -> 0); (1 + 1/x)^x -> e (x -> inf); (1 + kx)^(1/x) -> e^k; (e^x - 1)/x -> 1; (a^x - 1)/x -> ln a; ln(1+x)/x -> 1. 1^infinity is indeterminate; bridge theorem: lim f^g = e^(lim g ln f) since f^g = e^(g ln f); for (1 + u)^v with u -> 0, v -> inf: limit = e^(lim uv). Growth ladder: ln x << x^a << a^x << x! << x^x; consequences ln x/x -> 0, x^k/e^x -> 0, x^(1/x) -> 1. Reduction: convert to natural exp/log, steer into the three stars."
   ],
   "summary": "**Exponential and logarithmic limits** orbit e. The **e-limits**: (1+x)^{1/x} → e (x → 0), its twin (1 + 1/x)^x → e (x → ∞), the rescaled (1 + kx)^{1/x} → **eᵏ** (NEB-style: k = 3 gives e³), (eˣ − 1)/x → 1, (aˣ − 1)/x → **ln a**, ln(1+x)/x → 1. The **1^∞ form** is indeterminate — and the **bridge theorem** f^g = e^{g ln f} resolves it: for (1+u)^v with u → 0, v → ∞ the limit is **e^{lim uv}** (((x+1)/(x−1))^x → e² since 2x/(x−1) → 2). The **growth ladder** ln x ≪ xᵃ ≪ aˣ ≪ x! ≪ xˣ reads off every dominance contest: ln x/x → 0, xᵏ/eˣ → 0, and **x^{1/x} → 1** (the log loses even at fractional power). Convert to natural exp and log, steer into the stars, bridge the powers: the whole topic is e's biography.",
-  "specialNotes": [],
+  "specialNotes": [
+    "e is DEFINED by the (1 + 1/n)ⁿ limit — this limit is the definition, not a consequence.",
+    "Log/exp limits and derivatives share the same standard forms — build the pair table once."
+  ],
   "importantStatements": [
     "\"(1 + x)^(1/x) -> e; (a^x - 1)/x -> ln a; lim f^g = e^(lim g ln f); ln x << x^a << a^x.\""
   ],
@@ -67,11 +73,48 @@
   "examNotes": [
     "Name the form (1^infinity) before applying the bridge - the recognition plus the bridge statement are the method marks."
   ],
-  "mcs": [],
+  "mcs": [
+    {
+      "question": "lim(x→0) (aˣ − 1)/x equals:",
+      "options": [
+        "a",
+        "ln a",
+        "1",
+        "eᵃ"
+      ],
+      "answer": "B",
+      "explanation": "The natural-log definitional limit."
+    },
+    {
+      "question": "lim(n→∞) (1 + k/n)ⁿ =",
+      "options": [
+        "1",
+        "e",
+        "eᵏ",
+        "k"
+      ],
+      "answer": "C",
+      "explanation": "Compound-growth limit."
+    },
+    {
+      "question": "lim(x→0) ln(1 + 5x)/x =",
+      "options": [
+        "1",
+        "5",
+        "ln 5",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "ln(1+u) ≈ u for small u."
+    }
+  ],
   "importantConcepts": [
     "The bridge f^g = e^(g ln f) is the identity that makes every 1^infinity question bookkeeping: the battle moves to the exponent uv."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Evaluate five exp/log limits with the two standard forms.",
+    "Derive the continuous-compounding formula from the e-limit."
+  ],
   "duplicateType": 1,
   "enrichedContent": {
     "notes": [
@@ -131,5 +174,72 @@
       "**NEB-style (6m): Evaluate lim_{x→0⁺} x·ln x, and use the result to find lim_{x→0⁺} x^{x}.** — **Part 1 — the 0·∞ form:** x·ln x is indeterminate (0 times −∞). **Flip to a quotient:** x ln x = ln x/(1/x) — now **−∞/∞** ⟹ L'Hôpital applies (both → ∞ in magnitude): differentiate separately — (1/x)/(−1/x²) = **−x** → 0. **So lim_{x→0⁺} x ln x = 0** — the log's slow dive loses to x's collapse. **Part 2 — the power form:** xˣ = e^{x ln x} ⟹ lim xˣ = e^{lim x ln x} = e⁰ = **1**. **Deep points:** (1) the flip choice matters — writing x/(1/ln x) instead would differentiate to a worse form; flip the factor that differentiates toward simplicity (ln x → 1/x is the friendly derivative); (2) the growth ladder at a point: even at 0⁺, ln's sluggishness loses the race, and the exponential bridge converts that race's verdict into the power's limit.",
       "**NEB-style (5m): Evaluate lim_{x→∞} (ln(3x² + 1))/(ln(x⁴ + 2)).** — **Extract leading behaviour:** ln(3x² + 1) = ln(x²(3 + 1/x²)) = 2 ln x + ln(3 + 1/x²) → **2 ln x + ln 3** (the correction → ln 3, bounded). Similarly ln(x⁴ + 2) = **4 ln x + ln(1 + 2/x⁴)** → 4 ln x + 0. **Form the ratio:** (2 ln x + ln 3)/(4 ln x + ln(1+2/x⁴)) = [2 + ln 3/ln x]/[4 + ln(1+2/x⁴)/ln x] → (2 + 0)/(4 + 0) = **1/2** as ln x → ∞. **Shortcut via degrees:** inside logs, only the *degree* of the polynomial matters — ln(f) ~ deg(f)·ln x ⟹ the limit is 2/4 = 1/2 ✓. **Deep point:** the log's linearity on powers (ln xᵏ = k ln x) makes log-of-polynomial limits pure degree arithmetic — the coefficients and lower terms vanish because ln x → ∞ drowns every constant, the mirror image of the polynomial-at-infinity degree rule."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→0) (e²ˣ − 1)/x.",
+      "steps": [
+        "Standard: (eᵏˣ − 1)/x → k",
+        "k = 2"
+      ],
+      "answer": "2."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) (3ˣ − 1)/x.",
+      "steps": [
+        "Standard → ln 3"
+      ],
+      "answer": "ln 3 ≈ 1.0986."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→∞) (1 + 2/x)ˣ.",
+      "steps": [
+        "Rewrite: [(1 + 2/x)^(x/2)]²",
+        "Inner → e"
+      ],
+      "answer": "e²."
+    }
+  ],
+  "numericals": [
+    "lim(x→0) ln(1+x)/x = 1 — the companion standard limit (from e-limit inversion).",
+    "Continuous compounding: P(1 + r/n)^(nt) → Pe^(rt) as n → ∞ — the applied e-limit."
+  ],
+  "mcqs": [
+    {
+      "question": "lim(x→0) (aˣ − 1)/x equals:",
+      "options": [
+        "a",
+        "ln a",
+        "1",
+        "eᵃ"
+      ],
+      "answer": "B",
+      "explanation": "The natural-log definitional limit."
+    },
+    {
+      "question": "lim(n→∞) (1 + k/n)ⁿ =",
+      "options": [
+        "1",
+        "e",
+        "eᵏ",
+        "k"
+      ],
+      "answer": "C",
+      "explanation": "Compound-growth limit."
+    },
+    {
+      "question": "lim(x→0) ln(1 + 5x)/x =",
+      "options": [
+        "1",
+        "5",
+        "ln 5",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "ln(1+u) ≈ u for small u."
+    }
+  ]
 }

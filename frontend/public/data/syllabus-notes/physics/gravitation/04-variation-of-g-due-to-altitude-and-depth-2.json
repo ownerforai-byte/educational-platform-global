@@ -396,7 +396,7 @@
     "$h = R$: $g' = g/4 = 2.45 \\text{ m/s}^2$.",
     "$h = 200$ km: $g' \\approx g(1 - 2\\times 200/6400) = 9.8 \\times 0.9375 = 9.2 \\text{ m/s}^2$ (ISS altitude $\\approx 400$ km → $\\approx 8.7 \\text{ m/s}^2$).",
     "$d = R/2$: $g' = g/2 = 4.9 \\text{ m/s}^2$.",
-    "$d = R$: $g' = 0$.",
+    "At depth d = R (the centre): g' = g(1 − 1) = 0 — weightless at the centre of the Earth, pulled equally in all directions.",
     "Equator vs pole: $g_{\\text{eq}} \\approx 9.78$, $g_{\\text{pole}} \\approx 9.83$ — difference $\\approx 0.5\\%$."
   ],
   "practiceQuestions": [
@@ -417,7 +417,7 @@
   "keyPoints": [
     "Above the surface: $g' = g\\left(\\frac{R}{R+h}\\right)^2$ — decreases as $\\frac{1}{(R+h)^2}$.",
     "Below the surface: $g' = g\\left(1 - \\frac{d}{R}\\right)$ — decreases linearly to zero at the centre.",
-    "g is maximum at the surface.",
+    "g is maximum at the surface: upward it falls as the inverse square of the distance from the CENTRE (h = R gives g/4); downward it falls linearly (d = R/2 gives g/2) because the shell theorem strips the mass above the point.",
     "Rotation and oblateness also reduce g at the equator.",
     "The $g$–$r$ graph: linear rise inside, $1/r^2$ fall outside."
   ],
@@ -431,7 +431,7 @@
   "importantStatements": [
     "At altitude h, $g' = g\\left(\\frac{R}{R+h}\\right)^2$.",
     "At depth d, $g' = g\\left(1 - \\frac{d}{R}\\right)$.",
-    "g is maximum at Earth's surface.",
+    "g is maximum at Earth's surface — decreasing both upward (inverse square) and downward (linear); the surface is the profile's peak.",
     "Inside a uniform sphere, g varies linearly with distance from the centre.",
     "Rotation and non-spherical shape cause additional small variations of g with latitude."
   ],
@@ -459,7 +459,7 @@
   "importantConcepts": [
     "Altitude: $g' = g\\left(\\frac{R}{R+h}\\right)^2$ (inverse-square fall above the surface).",
     "Depth: $g' = g\\left(1 - \\frac{d}{R}\\right)$ (linear fall inside).",
-    "g is maximum at Earth's surface.",
+    "g is maximum at Earth's surface: altitude reduces it by (R/(R+h))² (inverse square), depth reduces it linearly by (1 − d/R) — two curves peaking together at sea level. Example: h = R gives g/4 = 2.45 m/s²; d = R/2 gives g/2 = 4.9 m/s²; d = R gives zero.",
     "Rotation and ellipticity cause small latitude variations.",
     "The $g$–$r$ graph is triangular-like: linear rise then inverse-square fall."
   ],
@@ -522,5 +522,45 @@
       ],
       "answer": "A"
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define gravitational potential and potential energy; explain variation of g.",
+      "steps": [
+        "V = −GM/r (negative, zero at infinity); PE = −GMm/r",
+        "g_h = g(1 − 2h/R) for h ≪ R; g_d = g(1 − d/R)",
+        "Consequence — g decreases with altitude and depth"
+      ],
+      "answer": "Potential is negative by convention; g falls with both altitude and depth."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Gravitational potential at infinity is:",
+      "options": [
+        "Maximum positive",
+        "Zero",
+        "−∞",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Reference point."
+    },
+    {
+      "question": "At the Earth's centre, g is:",
+      "options": [
+        "Maximum",
+        "Zero",
+        "g/2",
+        "Infinite"
+      ],
+      "answer": "B",
+      "explanation": "Shell theorem."
+    }
+  ],
+  "numericals": [
+    "Problem: Find g at h = 32 km (R = 6400 km, g = 9.8).",
+    "Problem: Find the percentage change in g at depth 100 km."
   ]
 }

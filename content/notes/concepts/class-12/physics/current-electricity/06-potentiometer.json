@@ -173,5 +173,10 @@
     "Potential gradient k = V_AB/L (fall of potential per unit length of wire)",
     "Comparing EMFs: E₁/E₂ = l₁/l₂ (balance lengths)",
     "Internal resistance: r = R(l₁ − l₂)/l₂ where l₁ open-circuit, l₂ with shunt R"
+  ],
+  "keyPoints": [
+    "Compare emfs: ε₁/ε₂ = l₁/l₂ at null — no current drawn from either cell, so internal resistance cannot distort the comparison.",
+    "Measure internal resistance: r = R(l₁ − l₂)/l₂ from the balance lengths with the switch open (l₁) and closed (l₂) — the drop l₁ − l₂ is the internal loss made visible.",
+    "Sensitivity is a small k: potential gradient k = V_driver/L — a smaller k (longer wire, lower drive) resolves smaller emf differences; the thermocouple's microvolts need it."
   ]
 }

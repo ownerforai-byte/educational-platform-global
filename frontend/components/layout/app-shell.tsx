@@ -17,7 +17,6 @@ import { SidebarNavigation } from "./sidebar-navigation";
 import { BackButton } from "@/components/navigation/back-button";
 import { GlobalSearch } from "./global-search";
 import { CreditBadge } from "./credit-badge";
-import { NotificationBell } from "./notification-bell";
 import { UserNav } from "./user-nav";
 import { PlatformGuideWidget } from "@/components/home/platform-guide-widget";
 import { AIWidget } from "./ai-widget";
@@ -162,11 +161,9 @@ export function AppShell({ children, breadcrumbs }: AppShellProps) {
 
           <div className="col-start-2 row-start-1 flex items-center justify-end gap-1.5 shrink-0 lg:col-start-3">
 
-            <HeaderClock />
-
-            {/* State-driven badge (plan.md §14 5.2) — hides at zero, syncs
-                across tabs; the old static pulsing dot ignored real state. */}
-            <NotificationBell />
+            {/* Owner direction: the header carries the time, not the
+                notification bell (notifications stay in the drawer/nav). */}
+            <HeaderClock className="!flex" />
 
             <CreditBadge className="hidden sm:flex" />
 

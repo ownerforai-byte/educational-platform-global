@@ -25,13 +25,9 @@
     "**IUCN categories — classified by risk**\n\n| Category | Meaning | Example |\n|---|---|---|\n| EX | No individuals left | Dodo |\n| EW | Only in captivity | Some cicids |\n| CR | Extremely high risk | Few individuals remain |\n| EN | Very high risk | Red panda |\n| VU | High risk | One-horned rhino |\n| NT/LC | Lower or least risk | Common widespread species |"
   ],
   "keyPoints": [
-    "IUCN Red List = global species conservation status inventory",
-    "EX: no living individuals remain",
-    "EW: survives only in captivity/cultivation",
-    "CR, EN, VU = threatened categories (in decreasing severity)",
-    "NT: close to threatened",
-    "LC: lowest risk",
-    "DD: insufficient data; NE: not evaluated"
+    "EX — no living individuals remain anywhere; confirmed only after exhaustive searches of known and likely habitat.",
+    "NT — close to qualifying for a threatened category; monitored because decline can accelerate without warning.",
+    "LC — lowest risk: widespread and abundant, yet still assessed with numbers, since 'common' species can decline fast (the vultures did)."
   ],
   "confusion": [
     "❌ 'Threatened' is a single category. ✅ 'Threatened' collectively refers to CR, EN, and VU.",
@@ -40,15 +36,15 @@
     "❌ Data deficient means safe. ✅ DD means unknown risk, not low risk."
   ],
   "examples": [
-    "Tiger — Endangered (EN)",
+    "Tiger (Panthera tigris) — Endangered: ~4,500 left in the wild; Nepal's population nearly tripled from 121 (2009) to 355 (2022), showing EN status is reversible with protection.",
     "One-horned rhinoceros — Vulnerable (VU)",
-    "Red panda — Endangered (EN)",
-    "Snow leopard — Vulnerable (VU)",
-    "Dodo — Extinct (EX)"
+    "Red panda (Ailurus fulgens) — Endangered: fewer than 10,000 mature individuals across the Himalaya; bamboo habitat loss and poaching drive the decline.",
+    "Snow leopard (Panthera uncia) — Vulnerable: 2,700–3,300 estimated range-wide; Nepal's Sagarmatha and Shey-Phoksundo landscapes anchor the recovery programme.",
+    "Dodo (Raphus cucullatus) — Extinct by 1681: a flightless island endemic with no predator experience, wiped out within decades of human arrival — the textbook EX case."
   ],
   "universalFacts": [
-    "IUCN Red List founded in 1964",
-    "Over 150,000 species assessed",
+    "The IUCN Red List was founded in 1964 and remains the world's reference inventory of extinction risk.",
+    "Over 150,000 species have been assessed for the Red List, and more than a quarter of them fall in a threatened category.",
     "More than 42,000 species threatened with extinction",
     "Nepal has 27 mammal species listed as threatened"
   ],
@@ -91,14 +87,11 @@
     "The example organism has to be able to do the job you assign it."
   ],
   "importantConcepts": [
-    "Extinct, endangered, vulnerable, rare an",
-    "Contrast",
-    "Example",
-    "Limit"
+    "IUCN Red List categories in order — Extinct (EX), Extinct in the Wild (EW), Critically Endangered (CR), Endangered (EN), Vulnerable (VU), Near Threatened (NT), Least Concern (LC), plus Data Deficient (DD); the threat trio CR–EN–VU is what 'threatened' means operationally.",
+    "Quantitative criteria — categories are set by population size, geographic range, decline rate and probability of extinction (e.g. CR: >90% decline or <50 mature individuals); the numbers make the listing objective, not opinion-based. Example: a species losing 90% of its population in 10 years qualifies as CR regardless of how abundant it once was."
   ],
   "importantTasks": [
-    "Write the contrast as two columns.",
-    "Add one Nepal or type-study example."
+    "Write the IUCN category ladder as a two-column contrast — column 1: category code and name (EX → LC); column 2: the quantitative trigger (decline %, range size, mature individuals) — the numbers are the answer."
   ],
   "mcs": [
     {
@@ -220,5 +213,8 @@
   "bounds": [
     "Stay inside this topic's contrast.",
     "Do not add a class 12 mechanism that the note does not use."
+  ],
+  "numericals": [
+    "Category-ordering drill: arrange the nine categories by risk level."
   ]
 }

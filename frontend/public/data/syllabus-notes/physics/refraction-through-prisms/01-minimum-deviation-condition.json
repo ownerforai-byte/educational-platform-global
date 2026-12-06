@@ -16,17 +16,14 @@
     "**Minimum deviation — conditions classified**\n\n| Condition | Relation | Use |\n|---|---|---|\n| Symmetry | i = e | Ray parallel to base |\n| Index | n = sin((A+Dm)/2)/sin(A/2) | Measure n |"
   ],
   "examNotes": [
-    "Focus on numerical problems from Minimum Deviation Condition",
+    "For thin prisms use δ = (n−1)A directly; for the general case use the minimum-deviation formula — know when each applies.",
     "Practice previous year questions on Minimum Deviation Condition",
     "Learn the derivations for Minimum Deviation Condition thoroughly",
     "Review common mistakes related to Minimum Deviation Condition"
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Minimum Deviation Condition formula",
-    "Trick 2: Elimination technique for Minimum Deviation Condition MCQs",
-    "Trick 3: Dimensional analysis shortcut for Minimum Deviation Condition",
-    "Trick 4: Memory aid for Minimum Deviation Condition formulas",
-    "Trick 5: Time-saving approach for Minimum Deviation Condition problems"
+    "At δ_m: i = e and r₁ = r₂ = A/2 — quote both symmetries; they reduce the prism formula to one substitution.",
+    "Experimental method: rotate the prism watching the refracted ray reverse direction — the reversal point IS minimum deviation."
   ],
   "practiceQuestions": [
     "Q2. Solve problems related to Minimum Deviation Condition.",
@@ -38,7 +35,7 @@
     "Solve at least 5 problems on minimum deviation condition from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type.",
+    "Solve one prism-n problem.",
     "A prism has angle $A = 60°$ and refractive index $n = 1.5$. Find the angle of minimum deviation. At minimum deviation: $n = \\frac{\\sin\\frac{A+\\delta_{min}}{2}}{\\sin\\frac{A}{2}}$. $1.5 = \\frac{\\sin\\frac{60+\\delta_{min}}{2}}{\\sin 30°} = \\frac{\\sin\\frac{60+\\delta_{min}}{2}}{0.5}$. So $\\sin\\frac{60+\\delta_{min}}{2} = 0.75$. $\\frac{60+\\delta_{min}}{2} = \\arcsin(0.75) = 48.59°$. $\\delta_{min} = 97.18 - 60 = 37.18°$.",
     "Show that at minimum deviation, $r = A/2$. At minimum deviation, $i = e$ and by symmetry $r_1 = r_2$. From the prism geometry: $A = r_1 + r_2 = 2r$. Therefore $r = A/2$. For $A = 60°$, $r = 30°$.",
     "A glass prism ($n = 1.6$) has minimum deviation $\\delta_{min} = 40°$. Find the prism angle $A$. From $n = \\frac{\\sin\\frac{A+\\delta_{min}}{2}}{\\sin\\frac{A}{2}}$: $1.6 = \\frac{\\sin\\frac{A+40}{2}}{\\sin\\frac{A}{2}}$. Let $x = A/2$: $1.6 \\sin x = \\sin(x + 20°)$. Solving numerically: $x \\approx 30°$, so $A \\approx 60°$.",
@@ -48,34 +45,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Minimum Deviation Condition is in:",
+      "question": "Violet light deviates more than red because violet's n is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Smaller",
+        "Larger",
+        "Equal",
+        "Zero"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Stronger refraction."
     },
     {
-      "question": "For Minimum Deviation Condition, which condition is necessary?",
+      "question": "At minimum deviation, the ray inside the prism is:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Along the base",
+        "Parallel to the base",
+        "Perpendicular to base",
+        "Random"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Minimum Deviation Condition?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Symmetric passage."
     },
     {
       "question": "Which statement about Minimum Deviation Condition is FALSE?",
@@ -87,5 +76,91 @@
       ],
       "answer": "C"
     }
+  ],
+  "confusion": [
+    "❌ A prism separates colours by reflection. ✅ By refraction — different n for different wavelengths."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Derive the prism relations for minimum deviation.",
+      "steps": [
+        "A = r₁ + r₂; δ = (i₁ + i₂) − A",
+        "At minimum deviation: i₁ = i₂, r₁ = r₂ = A/2",
+        "n = sin((A+δ_m)/2)/sin(A/2)",
+        "Deviation in a thin prism: δ = (n−1)A"
+      ],
+      "answer": "Minimum-deviation geometry yields the refractive index directly."
+    },
+    {
+      "id": "2",
+      "question": "Explain dispersion, dispersive power and achromatism.",
+      "steps": [
+        "Dispersion — n varies with wavelength (violet bends most)",
+        "Dispersive power ω = (n_v − n_r)/(n_y − 1)",
+        "Angular dispersion = (n_v − n_r)A",
+        "Achromatic combination: ω₁A₁ + ω₂A₂ = 0 — opposite prisms cancel dispersion"
+      ],
+      "answer": "Different wavelengths refract differently; achromatic pairs cancel the colour spread."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Violet light deviates more than red because violet's n is:",
+      "options": [
+        "Smaller",
+        "Larger",
+        "Equal",
+        "Zero"
+      ],
+      "answer": "B",
+      "explanation": "Stronger refraction."
+    },
+    {
+      "question": "At minimum deviation, the ray inside the prism is:",
+      "options": [
+        "Along the base",
+        "Parallel to the base",
+        "Perpendicular to base",
+        "Random"
+      ],
+      "answer": "B",
+      "explanation": "Symmetric passage."
+    }
+  ],
+  "specialNotes": [
+    "Rainbow formation is dispersion + internal reflection in droplets — link it for application marks."
+  ],
+  "importantNotes": [
+    "n = sin((A+δ_m)/2)/sin(A/2); thin prism δ = (n−1)A.",
+    "Achromatic condition: ω₁A₁ + ω₂A₂ = 0 — a crown prism (ω = 0.02, A = 6°) pairs with a flint prism (ω = 0.035) of A₂ = −3.4° (inverted) so dispersions cancel while deviations partially survive."
+  ],
+  "numericals": [
+    "Problem: A prism of A = 60° shows minimum deviation of 40°. Find n.",
+    "Problem: A crown glass prism of 4° is combined with flint glass — find the flint angle for achromatism (given dispersive powers)."
+  ],
+  "importantTasks": [
+    "Find n from minimum deviation and design one achromatic pair."
+  ],
+  "formulas": [
+    "Minimum deviation: at δ_m the ray runs symmetrically — i = e and r₁ = r₂ = A/2; the general deviation δ = i + e − A collapses to its minimum.",
+    "Index from minimum deviation: μ = sin((A + δ_m)/2)/sin(A/2) — A = 60°, δ_m = 40° gives μ = sin50°/sin30° = 1.53."
+  ],
+  "keyPoints": [
+    "The minimum is where deviation stops and reverses: rotating the prism through δ_m shows the deviation falling, pausing, rising — the experimental signature the spectrometer reads.",
+    "At δ_m the internal ray is parallel to the base: the symmetry condition that converts the general formula into the index formula."
+  ],
+  "importantConcepts": [
+    "Why a minimum exists: at grazing incidence the deviation is huge; near normal incidence it is also large; between them the curve dips — the dip is δ_m. Example: plotting δ against i for a 60° prism gives the classic U-curve with minimum near i ≈ 50°."
+  ],
+  "examples": [
+    "Example: water prism (μ = 1.33), A = 60°: δ_m = 2sin⁻¹(1.33 × sin30°) − 60° = 2 × 41.7° − 60° ≈ 23.4° — a real minimum-deviation computation."
+  ],
+  "universalFacts": [
+    "The minimum-deviation method is the spectrometer's standard index measurement: A and δ_m are the only two readings needed — two angles buy a refractive index."
+  ],
+  "importantStatements": [
+    "At minimum deviation the ray passes symmetrically through the prism, with the angle of incidence equal to the angle of emergence.",
+    "The refractive index of the prism material follows directly from the prism angle and the minimum deviation."
   ]
 }

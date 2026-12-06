@@ -17,7 +17,11 @@
     "## 5. Worked Example Types\n\n- **Type A — recite with reasons:** state each property with its structural cause.\n- **Type B — compare:** benzene vs cyclohexane vs hexane on mp/bp — the shape argument.\n- **Type C — miscibility prediction:** which of two solvents mixes with benzene, why.\n- **Type D — density arithmetic:** mass of benzene delivered by a measured volume.",
     "## 6. Common Confusions\n\n**\"Benzene is denser than water because it is aromatic\":** 0.879 < 1 — it floats; aromaticity does not imply density. **\"High mp means strong hydrogen bonding\":** benzene has none — its mp is pure packing efficiency."
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Benzene is miscible with water. ✅ It is non-polar and immiscible with water — it floats as a separate layer, dissolving fats instead.",
+    "❌ Benzene burns with a clean blue flame. ✅ Its high C:H ratio gives a smoky, luminous flame — the classic observation for aromatic rings.",
+    "❌ Benzene is a safe laboratory solvent. ✅ Benzene is carcinogenic (leukaemia risk); toluene has replaced it in the laboratory."
+  ],
   "bounds": [],
   "practice": [
     "State benzene's bp, mp, density and miscibility with water, each with a reason.",
@@ -119,5 +123,50 @@
   ],
   "formulas": [
     "- bp 80.5 °C; mp 5.5 °C; density 0.879 g/cm³; C% = 92.3\n- 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O (sooty flame)"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the physical properties of benzene.",
+      "steps": [
+        "Colourless mobile liquid, characteristic odour",
+        "b.p. 80 °C, immiscible with water (non-polar)",
+        "Good solvent for non-polar organics, lighter than water"
+      ],
+      "answer": "Non-polar, volatile aromatic liquid — immiscible with water."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Benzene is immiscible with water because it is:",
+      "options": [
+        "Ionic",
+        "Non-polar",
+        "Acidic",
+        "Heavy"
+      ],
+      "answer": "B",
+      "explanation": "Like dissolves like."
+    },
+    {
+      "question": "The boiling point of benzene is about:",
+      "options": [
+        "40 °C",
+        "80 °C",
+        "120 °C",
+        "180 °C"
+      ],
+      "answer": "B",
+      "explanation": "Standard value."
+    }
+  ],
+  "specialNotes": [
+    "Benzene is carcinogenic — the safety remark is an easy mark."
+  ],
+  "importantTasks": [
+    "List four physical constants of benzene."
+  ],
+  "numericals": [
+    "Problem: Explain why benzene floats on water and state its density."
   ]
 }

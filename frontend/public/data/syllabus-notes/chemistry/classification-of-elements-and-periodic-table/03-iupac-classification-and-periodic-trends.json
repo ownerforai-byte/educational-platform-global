@@ -51,9 +51,7 @@
     "**NEB-style (2m): Apply the 'enn' rule: write the temporary name for Z = 190.** — 1, 9, 0 → un, enn, nil → the duplicate n is dropped before nil → **Unennilium**, symbol **Ueo**."
   ],
   "numericals": [
-    "Use  V_rms = V₀/√2  — pick reasonable values, solve, and check the units.",
-    "Use  Z_L = ωL, Z_C = 1/(ωC)  — pick reasonable values, solve, and check the units.",
-    "Use  ω₀ = 1/√(LC)  — pick reasonable values, solve, and check the units."
+    "Problem: Arrange Na⁺, Mg²⁺, Al³⁺ by radius and justify."
   ],
   "mcqs": [
     {
@@ -363,5 +361,53 @@
         ]
       }
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the trend of atomic radius across period 3 (Na → Cl).",
+      "steps": [
+        "Same shell (n = 3) filled across the period",
+        "Z_eff = Z − σ rises as Z grows",
+        "Greater pull contracts the shell"
+      ],
+      "answer": "Radius falls from Na (186 pm) to Cl (99 pm)."
+    },
+    {
+      "id": "2",
+      "question": "Why does ionization energy fall down group 1?",
+      "steps": [
+        "Each step adds a shell",
+        "Outer electron farther from nucleus",
+        "Inner shells shield (σ rises) → easier removal"
+      ],
+      "answer": "Size and shielding increase; IE decreases Li > Na > K > Rb > Cs."
+    },
+    {
+      "id": "3",
+      "question": "Why is the electron affinity of Cl higher than F?",
+      "steps": [
+        "F's compact 2p shell forces the incoming electron next to existing pairs",
+        "Repulsion reduces the energy released",
+        "Cl's larger 3p shell relieves repulsion"
+      ],
+      "answer": "Inter-electronic repulsion in small F lowers its EA below Cl."
+    },
+    {
+      "id": "4",
+      "question": "Arrange Na, Mg, Al by metallic character and justify.",
+      "steps": [
+        "Metallic character = ease of losing electrons",
+        "IE₁ rises Na < Mg < Al",
+        "Loss becomes harder across the period"
+      ],
+      "answer": "Na > Mg > Al (decreasing metallic character)."
+    }
+  ],
+  "specialNotes": [
+    "Cl > F in electron affinity (small F interelectronic repulsion) is the classic anomaly."
+  ],
+  "importantTasks": [
+    "Draw the trend arrows on a blank periodic table for IE and radius."
+  ]
 }

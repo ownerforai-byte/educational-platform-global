@@ -199,5 +199,9 @@
     "E(X) = Σxᵢpᵢ; E(aX + b) = aE(X) + b (linearity)",
     "Var(X) = E(X²) − μ²; Var(aX + b) = a²Var(X)",
     "E(X + Y) = E(X) + E(Y) always; E(XY) = E(X)E(Y) only for independent X, Y"
+  ],
+  "keyPoints": [
+    "E(X) = Σxᵢpᵢ is the long-run average: one die's 3.5 is never thrown but always averaged.",
+    "Var(X) = E(X²) − [E(X)]², σ = √Var — compute both variance routes to cross-check."
   ]
 }

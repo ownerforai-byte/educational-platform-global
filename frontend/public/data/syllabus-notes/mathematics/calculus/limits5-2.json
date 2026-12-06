@@ -159,5 +159,72 @@
       "**NEB-style (6m): Evaluate lim_{x→0} (sin 5x − tan 5x)/x³.** — **Identity reshape:** sin 5x − tan 5x = sin 5x(1 − cos 5x)/cos 5x. **Assemble:** = [(sin 5x)/(5x)]·[(1 − cos 5x)/(5x)²]·[(5x)³/x³]·[1/cos 5x]. **Stars:** 1 · 1/2 · 125 · 1 = **125/2**. **Order check:** sin 5x − tan 5x ~ 5x·(25x²/2) = 125x³/2 ⟹ over x³ ⟹ 125/2 ✓. **Deep point:** the difference of two order-1 functions is order 3 — the leading orders cancel, which is why the answer lives at x³ and why factoring out the common sin 5x was the enabling move; leading-order cancellation is the mechanism behind every higher-order drill.",
       "**NEB-style (6m): Evaluate lim_{x→2} (√(x + 2) − 2)/(x² − 4).** — **Form:** (2 − 2)/0 = **0/0** ✓. **Both functions vanish at 2:** the numerator hides its root behind the radical; the denominator factors (x−2)(x+2). **Conjugate the numerator:** √(x+2) − 2 = (x − 2)/(√(x+2) + 2) ⟹ the expression = (x − 2)/[(√(x+2) + 2)(x − 2)(x + 2)] = 1/[(√(x+2) + 2)(x + 2)] for x ≠ 2. **Substitute:** 1/[(2 + 2)(4)] = **1/16**. **Deep point:** two cures in one problem — the conjugate exposed the numerator's shared root, which then cancelled against the denominator's explicit factor; composite 0/0 forms are solved by treating each hiding place in turn until one clean quotient remains."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→2) (x² − 4)/(x − 2).",
+      "steps": [
+        "0/0 form — factor the numerator",
+        "(x−2)(x+2)/(x−2) → x+2",
+        "Substitute x = 2"
+      ],
+      "answer": "4."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) (sin 3x)/x.",
+      "steps": [
+        "Standard limit (sin u)/u → 1",
+        "Write as 3·(sin 3x)/(3x)",
+        "u = 3x → 0"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→∞) (3x² + 2x)/(5x² − 1).",
+      "steps": [
+        "Divide by x² (highest power)",
+        "(3 + 2/x)/(5 − 1/x²)",
+        "x → ∞ kills the 1/x terms"
+      ],
+      "answer": "3/5."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "The quotient limit law requires:",
+      "options": [
+        "$L\\ne0$",
+        "$M\\ne0$",
+        "$L=M$",
+        "no condition"
+      ],
+      "answer": "B",
+      "explanation": "The law needs the DENOMINATOR's limit $M$ to be non-zero; the numerator may tend to 0."
+    },
+    {
+      "question": "$\\lim_{x\\to0}x\\sin\\frac1x$ is best evaluated using:",
+      "options": [
+        "L'Hôpital",
+        "the squeeze theorem",
+        "the quotient law",
+        "the product law"
+      ],
+      "answer": "B",
+      "explanation": "$\\sin\\frac1x$ has no limit, so the product law cannot apply. Bounding by $\\pm|x|\\to0$ settles it."
+    },
+    {
+      "question": "$\\lim_{x\\to0}\\cos(\\sin x)$ is found with the:",
+      "options": [
+        "sum law",
+        "product law",
+        "composition law",
+        "quotient law"
+      ],
+      "answer": "C",
+      "explanation": "$\\cos$ is continuous at $0$, so the composition law gives $\\cos(\\lim\\sin x)=\\cos0=1$."
+    }
+  ]
 }

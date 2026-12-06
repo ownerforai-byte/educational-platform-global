@@ -52,9 +52,8 @@
     "Bayes: P(Aᵢ|B) = P(Aᵢ)P(B|Aᵢ)/Σⱼ P(Aⱼ)P(B|Aⱼ)"
   ],
   "numericals": [
-    "Use  P(A∪B) = P(A)+P(B)−P(A∩B)  — pick reasonable values, solve, and check the units.",
-    "Use  P(A∩B) = P(A)P(B|A)  — pick reasonable values, solve, and check the units.",
-    "Use  P(A') = 1 − P(A)  — pick reasonable values, solve, and check the units."
+    "Two dice: P(sum 8) = 5/36 (favourable pairs 2-6, 3-5, 4-4, 5-3, 6-2).",
+    "P(at least one head in 3 tosses) = 1 − P(no head) = 1 − (1/2)³ = 7/8."
   ],
   "keyPoints": [
     "Classical definition: P(A) = m/n for equally likely outcomes. Axioms: 0 <= P <= 1; P(S) = 1; complement law P(A) + P(A') = 1, so P(at least one) = 1 - P(none). Addition law: P(A u B) = P(A) + P(B) - P(A n B); mutually exclusive case drops the intersection. Conditional probability: P(A|B) = P(A n B)/P(B). Multiplication law: P(A n B) = P(A) P(B|A). Independent: P(A n B) = P(A) P(B); mutually exclusive events with positive probabilities are NOT independent. Total probability and Bayes' theorem invert conditionals. With replacement = independent draws; without = conditional draws."
@@ -96,11 +95,17 @@
   ],
   "animation3D": "statistics-and-probability",
   "motionGraphics": "statistics-and-probability",
-  "specialNotes": [],
+  "specialNotes": [
+    "'At least one' problems are fastest via the complement — P(at least) = 1 − P(none).",
+    "Independent events multiply (P(A)P(B)); mutually exclusive events cannot both happen — do not confuse the two concepts."
+  ],
   "examNotes": [
     "Name the case (with/without replacement, exclusive/independent) before computing - the naming is the method mark."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Solve one card, one dice and one coin problem with the laws shown.",
+    "Explain the difference between independent and mutually exclusive with an example pair."
+  ],
   "enrichedContent": {
     "notes": [
       "## 1. Topic Introduction — The Arithmetic of Chance\n\nProbability measures uncertainty on a 0–1 scale. The theorem set: the **classical (Laplace) definition** m/n, the **addition law** with the mutually-exclusive special case, the **conditional probability** P(A|B), the **multiplication law**, **independence**, and **Bayes' theorem**.",
@@ -155,5 +160,71 @@
       "**NEB-style (2m): One card is drawn from a well-shuffled pack of 52. Find the probability that it is a king or a heart.** — **Sets:** kings (4 cards), hearts (13 cards), and their intersection (king of hearts, 1 card). **Addition law:** P(king ∪ heart) = 4/52 + 13/52 − 1/52 = 16/52 = **4/13**. The subtraction is essential: without it, the king of hearts would be counted in both sets and the probability overcounted — this is exactly the non-exclusive case of the addition theorem.",
       "**NEB-style (3m): Machine A produces 60% of a factory's items with 2% defective rate; machine B produces 40% with 5% defective rate. An item chosen at random is found defective. Find the probability that it was produced by machine A.** — **Total probability:** P(D) = P(A)P(D|A) + P(B)P(D|B) = (0.6)(0.02) + (0.4)(0.05) = 0.012 + 0.020 = **0.032**. **Bayes' theorem:** P(A|D) = P(A)P(D|A)/P(D) = 0.012/0.032 = **3/8 = 0.375**. **Reading:** although A makes more items and has fewer defects, the evidence \"defective\" shifts the probability toward B — the posterior 0.375 is below the prior 0.6, exactly the re-weighting Bayes formalises."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define empirical probability with an example.",
+      "steps": [
+        "P(E) = favourable observed outcomes ÷ total trials",
+        "Coin tossed 100 times, 55 heads → P(head) ≈ 0.55",
+        "Approaches 0.5 as trials grow (law of large numbers)"
+      ],
+      "answer": "Relative frequency of the event."
+    },
+    {
+      "id": "2",
+      "question": "State the two basic laws of probability.",
+      "steps": [
+        "Addition: P(A∪B) = P(A) + P(B) − P(A∩B)",
+        "Mutually exclusive: P(A∪B) = P(A) + P(B)",
+        "Complement: P(A′) = 1 − P(A)"
+      ],
+      "answer": "Addition law (with/without overlap) and complement."
+    },
+    {
+      "id": "3",
+      "question": "A card is drawn from 52. Find P(king or heart).",
+      "steps": [
+        "P(K) = 4/52, P(H) = 13/52, P(K∩H) = 1/52",
+        "Addition law: 4/52 + 13/52 − 1/52"
+      ],
+      "answer": "16/52 = 4/13."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "P(A) + P(A′) equals:",
+      "options": [
+        "0",
+        "1",
+        "P(A)²",
+        "1/2"
+      ],
+      "answer": "B",
+      "explanation": "Complement law."
+    },
+    {
+      "question": "For mutually exclusive events, P(A∩B) =",
+      "options": [
+        "1",
+        "P(A)P(B)",
+        "0",
+        "P(A)+P(B)"
+      ],
+      "answer": "C",
+      "explanation": "They cannot occur together."
+    },
+    {
+      "question": "Probability lies in:",
+      "options": [
+        "(−1, 1)",
+        "[0, 1]",
+        "(0, ∞)",
+        "[−1, 1]"
+      ],
+      "answer": "B",
+      "explanation": "From impossible (0) to certain (1)."
+    }
+  ]
 }

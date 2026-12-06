@@ -50,13 +50,9 @@
     "In a medium use nrel=nlens/nmedium; keep length units consistent."
   ],
   "keyPoints": [
-    "Focal length depends on curvature and relative refractive index.",
-    "A consistent sign convention is essential.",
-    "The thin-lens formula neglects centre thickness.",
-    "1/f = (μ − 1)(1/R1 − 1/R2)",
-    "A symmetric convex lens has R2 = −R1",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "1/f = (μ − 1)(1/R₁ − 1/R₂): focal length from material and geometry — μ = 1.5 glass, R₁ = 20 cm, R₂ = −20 cm gives f = 20 cm.",
+    "Convert units before substituting: radii in cm give f in cm; convert to metres only for power (P = 1/f) — 20 cm is +5 D.",
+    "Quote the unit with the result: 'f = 20 cm (converging)' — the sign of f already says converging/diverging; say it in words as well."
   ],
   "summary": "The lens-maker formula links curvature and relative refractive index to focal length. Signed radii and the surrounding medium determine the correct optical power.",
   "specialNotes": [
@@ -79,22 +75,16 @@
   ],
   "examNotes": [
     "Find f for n=1.60, R1=+30 cm, R2=−30 cm.",
-    "Why do radii carry signs?",
+    "Why do radii carry signs? Because (1/R₁ − 1/R₂) must encode surface orientation: biconvex gives (1/R + 1/R) > 0 (converging), biconcave gives negative (diverging), and a meniscus's sign depends on which radius wins — unsigned radii cannot make these distinctions.",
     "How does immersion in a higher-index liquid change lens power?"
   ],
   "importantConcepts": [
-    "Focal length depends on curvature and relative refractive index.",
-    "A consistent sign convention is essential.",
-    "The thin-lens formula neglects centre thickness.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Lens maker's formula — 1/f = (μ − 1)(1/R₁ − 1/R₂): focal length from the glass index and the two surface radii; the lens grinder's equation. Example: a biconvex lens with R₁ = 20 cm, R₂ = −20 cm, μ = 1.5 gives 1/f = 0.5 × (1/20 + 1/20) = 1/20 → f = 20 cm.",
+    "Sign convention for radii — R positive if the surface bulges toward the incident light; the formula's minus handles the orientation. Example: swapping the lens in air for one in water (μ_rel = 1.5/1.33 = 1.13) drops f from 20 cm to ~77 cm — the lens maker's formula explains why spectacles change power underwater.",
+    "Why radii carry signs — the formula must produce f > 0 for converging and f < 0 for diverging regardless of which face meets the light first; the radii's signs carry that information. Example: a meniscus lens (both surfaces curved the same way) converges or diverges according to which radius is larger — only the signed subtraction (1/R₁ − 1/R₂) can encode this."
   ],
   "importantTasks": [
-    "Find f for n=1.60, R1=+30 cm, R2=−30 cm.",
-    "Why do radii carry signs?",
-    "How does immersion in a higher-index liquid change lens power?"
+    "Answer why radii carry signs: 1/R₁ − 1/R₂ must distinguish a converging meniscus from a diverging one — same curvature magnitudes, opposite results; the signs encode which surface meets the light and which way each curves."
   ],
   "specificConditions": [
     "**Thin Lens Approximation:** The lens maker's formula $\\frac{1}{f} = (n-1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$ assumes a *thin* lens (thickness $\\ll$ radii of curvature). For thick lenses, the full Gullstrand formula with principal planes must be used.",
@@ -200,5 +190,9 @@
       ],
       "answer": "10 cm, converging."
     }
+  ],
+  "numericals": [
+    "Problem: A convex lens of f = 20 cm forms an image of an object at 30 cm — find v and m.",
+    "Problem: A biconvex lens (n = 1.5, R = 20 cm each) — find f and power."
   ]
 }

@@ -28,34 +28,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Triangle, parallelogram and polygon laws of vectors is in:",
+      "question": "If |A + B| = |A − B|, then A and B are:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Parallel",
+        "Perpendicular",
+        "Antiparallel",
+        "Equal"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Cosθ = 0."
     },
     {
-      "question": "For Triangle, parallelogram and polygon laws of vectors, which condition is necessary?",
+      "question": "A unit vector has magnitude:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "0",
+        "1",
+        "Varies",
+        "∞"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Triangle, parallelogram and polygon laws of vectors?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Pure direction."
     },
     {
       "question": "Which statement about Triangle, parallelogram and polygon laws of vectors is FALSE?",
@@ -276,5 +268,37 @@
       "answer": "C",
       "explanation": "Vector addition obeys both A + B = B + A and (A + B) + C = A + (B + C)."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish scalars and vectors; state vector types.",
+      "steps": [
+        "Scalar — magnitude only (mass, speed)",
+        "Vector — magnitude + direction + triangle law (force, velocity)",
+        "Types: equal, negative, unit, null, position vectors"
+      ],
+      "answer": "Vectors add by the triangle law; unit vectors carry pure direction."
+    },
+    {
+      "id": "2",
+      "question": "State and apply the triangle and parallelogram laws.",
+      "steps": [
+        "Triangle law — head-to-tail placement; resultant = closing side",
+        "Parallelogram law — diagonal gives resultant",
+        "R = √(A² + B² + 2AB cosθ)"
+      ],
+      "answer": "Two equivalent geometrical constructions for vector addition."
+    }
+  ],
+  "specialNotes": [
+    "Resultant of two equal vectors at θ bisects the angle — a handy shortcut."
+  ],
+  "numericals": [
+    "Problem: Two forces 3 N and 4 N act at 90°. Find the resultant magnitude and direction.",
+    "Problem: Find R for A = 5 N, B = 12 N at θ = 60°."
+  ],
+  "importantTasks": [
+    "Find two resultants using the parallelogram law with sketches."
   ]
 }

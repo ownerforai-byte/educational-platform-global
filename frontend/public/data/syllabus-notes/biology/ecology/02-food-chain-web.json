@@ -476,7 +476,7 @@
     "Energy pyramid = always upright (E-up).",
     "Number and biomass pyramids = CAN be inverted.",
     "10% rule = 1 in 10 energy moves up.",
-    "NPP = GPP − R (Respiration)."
+    "NPP = GPP − R: gross primary production minus respiration is the energy actually stored and available to consumers; e.g. GPP 20,000 kJ/m²/yr − R 8,000 = NPP 12,000."
   ],
   "examNotes": [
     "Differentiate a food chain from a food web.",
@@ -527,20 +527,18 @@
     }
   ],
   "importantConcepts": [
-    "Food chain vs food web",
-    "Trophic levels",
-    "Ecological pyramids (number, biomass, energy)",
-    "10% rule",
-    "GPP and NPP",
-    "Inverted pyramids",
-    "Productivity"
+    "Food chain vs food web — a chain is one linear energy path (grass → deer → tiger); a web interweaves many chains because most organisms eat and are eaten by several species; webs buffer ecosystems against single-species loss. Example: removing grasshoppers from a web redirects their predation pressure to other herbivores; removing the same link from a chain collapses it.",
+    "Trophic levels — producers (T1, autotrophs), primary consumers (T2, herbivores), secondary (T3, carnivores), tertiary (T4, top carnivores) and decomposers operating at every level; energy loses ~90% at each transfer. Example: it takes ~1,000 kg of phytoplankton to make 1 kg of tuna — four trophic levels of tenfold loss.",
+    "10% rule — only about 10% of the energy at one level becomes biomass at the next; the rest is lost to respiration, egestion and unconsumed parts. Example: the 10% rule is why tigers need territories of tens of square kilometres — the energy at T4 is a thousandth of what the grass fixed.",
+    "GPP and NPP — gross primary productivity is total photosynthetic fixation; NPP = GPP − respiration is what actually becomes available to consumers; NPP is highest in tropical forests and estuaries, lowest in deserts and open ocean per unit area. Example: a rainforest fixes ~2,200 g/m²/year but ~half is spent on the tree's own respiration — consumers live on the remainder.",
+    "Inverted pyramids — the pyramid of energy is ALWAYS upright (thermodynamics), but pyramid of numbers can invert (one tree → thousands of insects) and pyramid of biomass can invert in oceans (standing phytoplankton biomass < zooplankton because phytoplankton reproduce fast). Example: a single banyan tree supporting a whole bird-and-insect community is a number-pyramid inversion without violating any energy law.",
+    "Productivity — primary productivity is plants' fixation rate (g/m²/yr); secondary productivity is consumers' conversion of that biomass; productivity underpins every fishery and forest yield estimate. Example: Nepal's Terai grasslands' high NPP is what supports the high density of one-horned rhinoceros — productivity sets the herbivore ceiling."
   ],
   "importantTasks": [
-    "Draw a food chain",
-    "Draw a food web",
-    "Explain 3 pyramids",
-    "Calculate NPP",
-    "Explain why energy pyramid is upright"
+    "Draw a food chain with four levels and energy values — grass (10,000 J) → grasshopper (1,000) → frog (100) → snake (10), annotating the 90% loss at each arrow.",
+    "Draw a food web with at least six organisms and three interlocking chains — then delete one species on paper and show which alternative paths keep energy flowing to the top predator.",
+    "Explain the three pyramids — draw number, biomass and energy pyramids for a pond, mark which can invert and why (numbers and biomass reflect standing counts; energy reflects flow rate and cannot invert).",
+    "Calculate NPP — given GPP = 2,000 g/m²/yr and plant respiration = 800, compute NPP = 1,200 g/m²/yr and state what fraction is available to herbivores."
   ],
   "exercises": [
     {
@@ -552,5 +550,8 @@
       ],
       "answer": "NPP = 1200 gC/m²/yr"
     }
+  ],
+  "numericals": [
+    "Energy-flow drill: if producers fix 10,000 kJ, compute energy at T2, T3, T4."
   ]
 }

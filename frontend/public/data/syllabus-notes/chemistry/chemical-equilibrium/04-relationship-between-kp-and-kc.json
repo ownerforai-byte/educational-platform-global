@@ -80,7 +80,9 @@
     "Partial pressure = CRT (ideal gas) - pressures are concentrations in disguise. Kp = (pC)^c(pD)^d/(pA)^a(pB)^b. Bridge: Kp = Kc(RT)^dn, dn = gas moles products - reactants; T in kelvin; R matches pressure unit. dn = 0: Kp = Kc (HI). dn = +1: Kp = Kc(RT) (N2O4, PCl5). dn = -2: Kp = Kc/(RT)2 (NH3). Units atm^dn. Worked: Kc = 0.16 at 300 K for N2O4 gives Kp = 3.94."
   ],
   "summary": "Gas equilibria speak two dialects — concentrations and partial pressures — and **Kp = Kc(RT)^Δn** is the dictionary. The derivation is one ideal-gas line: p = [i]RT turns every pressure into a concentration, and collecting the leftover RT factors leaves (RT) raised to Δn, the change in **gaseous** moles between products and reactants. The sign of Δn then does all the talking: **Δn = 0** (H₂ + I₂ ⇌ 2HI) makes the constants identical; **Δn = +1** (N₂O₄ ⇌ 2NO₂, PCl₅ ⇌ PCl₃ + Cl₂) multiplies Kc by RT, so Kp exceeds Kc; **Δn = −2** (N₂ + 3H₂ ⇌ 2NH₃) divides by (RT)², so Kp collapses below Kc — 0.061 at 500 K becomes 3.6 × 10⁻⁵. Units follow Δn on each side ((mol/L)^Δn for Kc, atm^Δn for Kp), temperature must be kelvin, and R must match the pressure unit. Worked once — Kc = 0.16 at 300 K giving Kp = 3.94 for the N₂O₄/NO₂ pair — the conversion becomes a two-line exam answer.",
-  "specialNotes": [],
+  "specialNotes": [
+    "Use R = 0.0821 L atm/molK for Kp–Kc problems (atm units) — not 8.314."
+  ],
   "importantStatements": [
     "\"Kp = Kc(RT)^Δn, where Δn is the difference between the number of moles of gaseous products and gaseous reactants.\""
   ],
@@ -95,14 +97,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 04 relationship between kp and kc?",
+      "question": "Kp = Kc when:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Δn = 1",
+        "Δn = 0",
+        "T = 300 K",
+        "Always"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Equal gas moles."
+    },
+    {
+      "question": "For N₂ + 3H₂ ⇌ 2NH₃, Kp is:",
+      "options": [
+        "> Kc",
+        "< Kc",
+        "= Kc",
+        "Unrelated"
+      ],
+      "answer": "B",
+      "explanation": "Δn = −2."
     }
   ],
   "importantConcepts": [
@@ -275,5 +289,9 @@
       "**NEB-style (2m): For which reaction is Kp = Kc: (a) N₂(g) + 3H₂(g) ⇌ 2NH₃(g), (b) H₂(g) + I₂(g) ⇌ 2HI(g), (c) N₂O₄(g) ⇌ 2NO₂(g)? Compute Δn for each.** — **(a)** Δn = (2) − (1 + 3) = −2; Kp = Kc(RT)⁻² = Kc/(RT)², so Kp < Kc. **(b)** Δn = (2) − (1 + 1) = **0**; Kp = Kc(RT)⁰ = **Kc** — the constants are equal because the total gaseous moles are unchanged. **(c)** Δn = (2) − (1) = +1; Kp = Kc(RT), so Kp > Kc. Only reaction (b) has Kp = Kc.",
       "**NEB-style (2m numerical): For N₂O₄(g) ⇌ 2NO₂(g), Kc = 0.16 at 300 K. Calculate Kp (R = 0.0821 L atm mol⁻¹ K⁻¹).** — Δn = 2 − 1 = +1, so Kp = Kc(RT)^1 = 0.16 × 0.0821 × 300. Multiplying: 0.0821 × 300 = 24.63; 0.16 × 24.63 ≈ **3.94**. Since Δn = +1, Kp carries the units of pressure (atm¹). (Cross-check: at 300 K, RT ≈ 24.6 > 1, so Kp must exceed Kc — 3.94 > 0.16, consistent.)"
     ]
-  }
+  },
+  "numericals": [
+    "Problem: For N₂ + 3H₂ ⇌ 2NH₃ at 500 K, compute Kp/Kc (R = 0.0821 L atm/molK).",
+    "Problem: Classify five reactions by whether Kp >, < or = Kc."
+  ]
 }

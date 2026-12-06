@@ -36,7 +36,7 @@
   ],
   "formulas": [
     "Limiting static friction: $f_{s(max)} = \\mu_s N$",
-    "Kinetic friction: $f_k = \\mu_k N$",
+    "Kinetic friction: f_k = μ_k N, proportional to the NORMAL force and independent of contact area — dragging the same block on a different face changes nothing, doubling the load doubles the friction.",
     "Coefficient of friction: $\\mu = f/N$",
     "Angle of repose: $\\tan \\theta = \\mu$",
     "Friction on incline (just sliding): $mg \\sin \\theta = \\mu mg \\cos \\theta$",
@@ -58,7 +58,7 @@
     "In NEB exams, verification experiments (horizontal pull and inclined plane) are frequently asked as long-answer questions."
   ],
   "examShortTricks": [
-    "f ∝ N → plot f vs N → slope = μ.",
+    "f ∝ N → plot f vs N → slope = μ: load the block with known weights, plot friction against normal force, and the straight line's gradient is μ_k — the verification experiment in one sentence.",
     "tan(angle of repose) = μ — no force measurement needed.",
     "Area doesn't matter — doubling area with same weight gives same friction.",
     "μ_s > μ_k — harder to start than to keep moving.",
@@ -160,5 +160,69 @@
       "explanation": "Lubricants separate surfaces and replace solid friction with much lower fluid friction."
     }
   ],
-  "source": "skeleton-v2"
+  "source": "skeleton-v2",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the laws of solid friction and explain limiting friction.",
+      "steps": [
+        "Friction opposes relative motion; f_s ≤ μ_s N",
+        "Limiting friction — maximum static value; kinetic f_k = μ_k N < f_s",
+        "Laws: independent of area; proportional to normal force",
+        "Angle of repose tanθ = μ_s"
+      ],
+      "answer": "Friction is proportional to normal reaction, area-independent, with static > kinetic coefficients."
+    },
+    {
+      "id": "2",
+      "question": "Verify the laws of friction experimentally.",
+      "steps": [
+        "Horizontal pull method — measure limiting force at different loads",
+        "Plot f vs N — straight line through origin; slope = μ",
+        "Area variation — show independence",
+        "Incline method — angle of repose"
+      ],
+      "answer": "The f–N line's slope gives μ; area-independence is demonstrated by varying contact area."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Kinetic friction is usually:",
+      "options": [
+        "> static",
+        "< limiting static friction",
+        "Equal",
+        "Zero"
+      ],
+      "answer": "B",
+      "explanation": "Once moving, less force needed."
+    },
+    {
+      "question": "Angle of repose equals:",
+      "options": [
+        "tan μ",
+        "tan⁻¹ μ",
+        "sin μ",
+        "μ/90"
+      ],
+      "answer": "B",
+      "explanation": "tanθ = μ_s."
+    }
+  ],
+  "specialNotes": [
+    "Friction is self-adjusting up to the limiting value — explain with the f–N graph."
+  ],
+  "numericals": [
+    "Problem: A 5 kg block on a horizontal surface needs 20 N to start moving and 15 N to keep moving. Find μ_s and μ_k (g = 10)."
+  ],
+  "importantTasks": [
+    "Determine μ_s and μ_k for one block from pull measurements."
+  ],
+  "importantConcepts": [
+    "Friction is a contact force opposing relative motion (or its tendency) between two surfaces.",
+    "Static friction is variable (up to μ_sN); kinetic friction is approximately constant (μ_kN).",
+    "μ_k < μ_s — harder to start sliding than to keep sliding.",
+    "The angle of repose equals the angle of friction: θ_r = λ = tan⁻¹μ_s.",
+    "Friction is (approximately) independent of the apparent area of contact."
+  ]
 }

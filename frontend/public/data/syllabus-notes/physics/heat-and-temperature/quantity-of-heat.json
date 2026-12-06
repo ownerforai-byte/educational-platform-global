@@ -50,13 +50,10 @@
     "Phase change: Q=mL; isolated calorimetry: ΣQ=0."
   ],
   "keyPoints": [
-    "Use mcΔT for sensible heating and mL for phase change.",
-    "Temperature differences can use °C or K; absolute temperature must use K.",
-    "Calorimetry assumes negligible exchange with surroundings unless corrected.",
-    "Q = m c Δθ",
-    "Q = m L at a change of state",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "Q = mcΔθ for temperature change: 2 kg water through 20 K takes 168 kJ — mass, specific heat and rise multiply line by line.",
+    "Q = mL at a change of state: 0.5 kg ice melts for 167 kJ at constant 0 °C — no temperature change, all latent.",
+    "Convert units before substituting: grams to kg and °C changes equal K changes (only differences matter) — but absolute temperatures in gas laws do NOT transfer between scales.",
+    "Quote the unit with the result: 'Q = 168 kJ' or 1.68 × 10⁵ J — the joule is the SI unit; calories need a stated conversion (1 cal = 4.186 J)."
   ],
   "summary": "Heat calculations separate temperature change from phase change: Q=mcΔT and Q=mL. Insulated calorimetry follows energy conservation.",
   "specialNotes": [
@@ -83,13 +80,9 @@
     "Write the energy balance for hot metal placed in cooler water."
   ],
   "importantConcepts": [
-    "Use mcΔT for sensible heating and mL for phase change.",
-    "Temperature differences can use °C or K; absolute temperature must use K.",
-    "Calorimetry assumes negligible exchange with surroundings unless corrected.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Heat as energy in transit — measured in joules; a body never 'contains heat', it contains internal energy; heat is what flows. Example: 200 J 'of heat' means 200 J transferred, not stored — the distinction examiners check.",
+    "Quantity of heat by temperature change — Q = mcΔθ for sensible heating: 2 kg water through 20 K takes 2 × 4200 × 20 = 168 kJ. Example: the same 168 kJ through the same rise needs only 0.4 kg of water — mass and specific heat both scale the answer.",
+    "Quantity of heat by phase change — Q = mL at constant temperature: 0.5 kg ice melting takes 0.5 × 334,000 = 167 kJ without a single degree of warming. Example: the two formulas stack — ice at −10 °C to steam at 110 °C needs five separate Q terms added in order."
   ],
   "importantTasks": [
     "Find the heat to raise 0.20 kg water by 15 K using c=4200 J kg⁻¹ K⁻¹.",
@@ -199,5 +192,9 @@
       ],
       "answer": "4.1 × 10^4 J."
     }
+  ],
+  "numericals": [
+    "Problem: How much heat raises 2 kg of water from 20 °C to 80 °C? (c = 4200 J/kgK)",
+    "Problem: A 0.5 kg metal at 100 °C dropped into 0.4 kg water at 20 °C raises it to 25 °C — find the metal's c (neglect calorimeter)."
   ]
 }

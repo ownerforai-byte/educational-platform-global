@@ -162,5 +162,13 @@
   "importantStatements": [
     "The second derivative measures the rate of change of the slope, i.e. the concavity of the graph.",
     "Higher-order derivatives of exponential and trigonometric functions follow simple cyclic or scaling patterns."
+  ],
+  "keyPoints": [
+    "The second derivative d²y/dx² is the derivative of the derivative: it measures how the SLOPE changes — concavity, not steepness. Example: s(t) = t³ gives v = 3t², a = 6t — position, velocity, acceleration in one chain.",
+    "Notation: f″(x), d²y/dx², y₂ all mean the same thing; for parametric curves the second derivative needs the special quotient form, NOT (d²y/dt²)/(d²x/dt²).",
+    "Applications: f″ > 0 means the curve bends upward (convex, minimum-shaped); f″ < 0 bends downward — the second-derivative test classifies stationary points. Example: y = x³ has f″ = 6x, changing sign at 0, the inflection."
+  ],
+  "universalFacts": [
+    "Physics chain: position s(t) → velocity s′(t) → acceleration s″(t) — for s = t³ − 3t: v = 3t² − 3 (zero at t = 1), a = 6t (2 m/s² at the turning instant); each derivative strips one layer of motion."
   ]
 }

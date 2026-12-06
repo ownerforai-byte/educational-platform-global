@@ -205,5 +205,93 @@
   ],
   "importantNotes": [
     "Verified PYQs: NEB 2024 dy/dx of x^3 + 2x^2 - 5x + 3; NEB 2021 first-principles d/dx x^(1/3) - assigned to this row. Other items NEB-style practice."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the derivative from first principles.",
+      "steps": [
+        "f′(x) = lim(h→0) [f(x+h) − f(x)]/h",
+        "Rate of change / slope of tangent",
+        "Exists only when the limit exists"
+      ],
+      "answer": "f′(x) = lim(h→0) Δf/Δx."
+    },
+    {
+      "id": "2",
+      "question": "Differentiate x² from first principles.",
+      "steps": [
+        "[(x+h)² − x²]/h = (2xh + h²)/h",
+        "= 2x + h",
+        "h → 0"
+      ],
+      "answer": "2x."
+    },
+    {
+      "id": "3",
+      "question": "Differentiate sin x and eˣ.",
+      "steps": [
+        "(sin x)′ = cos x (standard)",
+        "(eˣ)′ = eˣ — the fixed point of differentiation"
+      ],
+      "answer": "cos x and eˣ."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "If y = 3x^4 - 2x^3 + 5x - 1, then dy/dx is",
+      "options": [
+        "12x^3 - 6x^2 + 5",
+        "12x^4 - 6x^3 + 5x",
+        "3x^3 - 2x^2 + 5",
+        "12x^3 - 6x^2 + 1"
+      ],
+      "answer": "A",
+      "explanation": "Apply the power rule term by term: 3(4x^3) = 12x^3, -2(3x^2) = -6x^2 and 5(1) = 5, while the constant -1 differentiates to 0."
+    },
+    {
+      "question": "d/dx(sin^2 x) equals",
+      "options": [
+        "cos^2 x",
+        "2 sin x cos x",
+        "2 cos x",
+        "-2 sin x cos x"
+      ],
+      "answer": "B",
+      "explanation": "Write sin^2 x as (sin x)^2 and use the chain rule to get 2 sin x cos x, which is also equal to sin 2x."
+    },
+    {
+      "question": "Using the product rule, d/dx(x^3 sin x) is",
+      "options": [
+        "3x^2 sin x",
+        "x^3 cos x",
+        "3x^2 sin x + x^3 cos x",
+        "3x^2 cos x + x^3 sin x"
+      ],
+      "answer": "C",
+      "explanation": "With f = x^3 and g = sin x, the rule (fg)' = f'g + fg' gives 3x^2 sin x + x^3 cos x. Both terms are required; differentiating one factor and multiplying is wrong."
+    },
+    {
+      "question": "d/dx[(3x^2 + 2)^4] equals",
+      "options": [
+        "24x(3x^2 + 2)^3",
+        "4(3x^2 + 2)^3",
+        "12x(3x^2 + 2)^3",
+        "24x(3x^2 + 2)^2"
+      ],
+      "answer": "A",
+      "explanation": "The chain rule gives 4(3x^2 + 2)^3 x 6x = 24x(3x^2 + 2)^3. The second option is the trap of forgetting the inner derivative."
+    },
+    {
+      "question": "d/dx(tan x) equals",
+      "options": [
+        "csc^2 x",
+        "-csc^2 x",
+        "sec x tan x",
+        "sec^2 x"
+      ],
+      "answer": "D",
+      "explanation": "This follows by differentiating 1 + tan^2 x = sec^2 x, which gives 2 tan x sec^2 x = 2 sec x sec x tan x. Note that d/dx(sec x) = sec x tan x, which is the third option."
+    }
   ]
 }

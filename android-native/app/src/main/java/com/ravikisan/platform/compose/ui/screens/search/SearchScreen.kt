@@ -63,7 +63,7 @@ fun SearchScreen(
     val indexedEntryCount by viewModel.indexedEntryCount.collectAsState()
     var activeKind by remember { mutableStateOf<ResultKind?>(null) }
     val filtered = results.filter { activeKind == null || it.kind == activeKind }
-    val groups = listOf(ResultKind.UNIT, ResultKind.TOPIC, ResultKind.NOTE)
+    val groups = ResultKind.values().toList()
         .mapNotNull { kind -> filtered.filter { it.kind == kind }.takeIf { it.isNotEmpty() }?.let { kind to it } }
 
     LazyColumn(
@@ -159,7 +159,7 @@ fun SearchScreen(
                 }
                 item {
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf(null, ResultKind.UNIT, ResultKind.TOPIC, ResultKind.NOTE).forEach { kind ->
+                        (listOf<ResultKind?>(null) + ResultKind.values().toList()).forEach { kind ->
                             FilterChip(
                                 selected = activeKind == kind,
                                 onClick = { activeKind = kind },
@@ -194,7 +194,11 @@ fun SearchScreen(
 
 private fun ResultKind.label(): String = when (this) {
     ResultKind.UNIT -> "Units"
+    ResultKind.CHAPTER -> "Chapters"
     ResultKind.TOPIC -> "Topics"
+    ResultKind.CONCEPT -> "Concepts"
+    ResultKind.EXAMPLE -> "Examples"
+    ResultKind.PRACTICAL -> "Practicals"
     ResultKind.NOTE -> "Notes"
 }
 

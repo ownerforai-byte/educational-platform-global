@@ -14,11 +14,8 @@
     "**Mendel's laws — classified**\n\n| Law | Statement | Visible in |\n|---|---|---|\n| Dominance | Dominant allele masks recessive | F1 uniformity |\n| Segregation | Alleles separate in gametes | F2 3:1 ratio |\n| Independent assortment | Different genes behave independently | Dihybrid 9:3:3:1 |"
   ],
   "importantConcepts": [
-    "Mendelian inheritance: traits follow predictable patterns",
-    "Dominant and recessive alleles",
-    "Heterozygous (Aa) and homozygous (AA, aa) genotypes",
-    "Phenotype vs genotype",
-    "Punnett square: a method for predicting offspring genotypes"
+    "Dominant and recessive alleles — in a heterozygote (Tt) the dominant allele masks the recessive one phenotypically while remaining intact for the next generation; dominance is a statement about the PROTEIN product, not about 'strength'. Example: a single tall allele (T) produces enough enzyme for full height in pea — the dwarf allele (t) codes a non-functional enzyme but is not destroyed.",
+    "Phenotype vs genotype — genotype is the allele pair (TT, Tt, tt); phenotype is the observable expression (tall, dwarf); three genotypes map to two phenotypes in a monohybrid cross. Example: two tall pea plants can be TT or Tt — only a test cross with a dwarf reveals which."
   ],
   "importantStatements": [
     "In a monohybrid cross (Aa × Aa), the genotypic ratio is 1:2:1 (AA:Aa:aa) and the phenotypic ratio is 3:1 (dominant:recessive).",
@@ -115,16 +112,16 @@
   ],
   "practice": [
     "Give the character and one example.",
-    "State the contrast.",
-    "Name a use or a limit."
+    "Contrast phenotype and genotype with one example: two tall plants (same phenotype) may be TT or Tt (different genotypes) — only a test cross reveals the genotype.",
+    "Name one use of a test cross (revealing an unknown genotype) and one limit (it needs a true-breeding recessive partner, which takes generations to establish)."
   ],
   "importantNotes": [
     "Order in a sequence is part of the answer.",
     "Do not call a timberline a snowline."
   ],
   "importantTasks": [
-    "Write the table.",
-    "Add one trap."
+    "Work a full monohybrid cross on paper — P: TT × tt → all Tt (tall); F₁ self: Tt × Tt → 1 TT : 2 Tt : 1 tt (3 tall : 1 dwarf); annotate which law each step demonstrates (segregation in gamete formation).",
+    "Replace the generic table with a data table of your own — cross a heterozygous tall plant with a dwarf and predict the ratio of genotypes and phenotypes, then state which single law the 1:1 ratio proves."
   ],
   "mcqs": [
     {
@@ -269,5 +266,8 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Cross-drill: work one monohybrid (Tt × Tt) and one dihybrid cross fully."
+  ]
 }

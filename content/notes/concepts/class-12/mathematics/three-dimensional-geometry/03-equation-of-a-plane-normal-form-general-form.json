@@ -154,5 +154,15 @@
   "importantNotes": [
     "Plane: r·n = d; Cartesian ax+by+cz = d with normal (a,b,c).",
     "Distance formula |ax₁+by₁+cz₁+d|/√(a²+b²+c²) — the workhorse."
+  ],
+  "importantConcepts": [
+    "Normal form: r·n̂ = d — every point of the plane has the same projection onto the unit normal. Example: the plane 2x + 3y − z = 6 has n̂ = (2,3,−1)/√14 and d = 6/√14.",
+    "General form: ax + by + cz + d = 0 with (a, b, c) the normal's direction — the coefficients ARE the normal vector. Example: x − 2y + 2z = 5 has normal (1, −2, 2), magnitude 3.",
+    "Plane through a point with a given normal: r·(r₀'s coefficients) = n·r₀ — substitute the point to fix the constant. Example: through (1, 0, 2) with normal (1, −2, 2): x − 2y + 2z = 5 since 1 + 4 = 5.",
+    "Plane through three points: find two in-plane vectors, cross them for the normal, then substitute a point. Example: points (1,0,0), (0,1,0), (0,0,1) give normal (1,1,1) and plane x + y + z = 1."
+  ],
+  "importantStatements": [
+    "A plane is determined by a point in it and a nonzero vector perpendicular to it, its normal.",
+    "In the general equation ax + by + cz + d = 0, the coefficients a, b, c are direction ratios of the normal to the plane."
   ]
 }

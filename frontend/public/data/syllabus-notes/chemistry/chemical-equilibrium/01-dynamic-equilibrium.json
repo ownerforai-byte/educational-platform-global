@@ -50,7 +50,6 @@
     "❌ K = 1 means no reaction. ✅ K = 1 means reactants and products are equally favored at equilibrium."
   ],
   "practice": [
-    "Practice identifying organelles and their functions in electron micrographs.",
     "Practice distinguishing prokaryotic from eukaryotic cells.",
     "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
     "Practice explaining the steps of mitosis with diagrams.",
@@ -58,34 +57,26 @@
     "Practice calculating chromosome numbers at different stages of cell division.",
     "Practice drawing chemical structures of carbohydrates, proteins, lipids, and nucleic acids.",
     "Practice explaining the central dogma: DNA → RNA → protein.",
-    "Practice writing complementary DNA and RNA strands.",
     "Practice explaining the steps of transcription and translation.",
     "Practice drawing food chains and food webs for different ecosystems.",
     "Practice constructing ecological pyramids (energy, biomass, numbers).",
     "Practice tracing carbon and nitrogen cycles with all major steps.",
     "Practice defining and giving examples of symbiotic relationships (mutualism, commensalism, parasitism).",
-    "Practice identifying adaptations of hydrophytes, xerophytes, and mesophytes.",
     "Practice classifying organisms into five kingdoms with diagnostic features.",
-    "Practice writing binomial names for common organisms.",
     "Practice creating dichotomous keys for plant and animal identification.",
     "Practice distinguishing homologous from analogous structures with examples.",
     "Practice drawing and labeling the evolutionary tree of humans.",
-    "Practice identifying plant groups from specimen descriptions.",
     "Practice describing the life cycle of bryophytes, pteridophytes, gymnosperms, and angiosperms.",
     "Practice explaining double fertilization with diagrams.",
-    "Practice identifying animal phyla from morphological features.",
     "Practice describing the external and internal anatomy of earthworm and frog.",
     "Practice explaining systems of earthworm (digestive, circulatory, nervous, excretory, reproductive).",
     "Practice explaining systems of frog (digestive, circulatory, respiratory, excretory, nervous).",
-    "Practice identifying aquatic, terrestrial, and volant adaptations in animals.",
     "Practice listing sources and effects of air, water, and soil pollution.",
     "Practice describing control measures for different types of pollution.",
     "Practice mapping Nepal's national parks and protected areas.",
     "Practice listing IUCN categories with examples of endangered species in Nepal.",
     "Practice comparing in-situ and ex-situ conservation strategies.",
-    "Practice identifying vegetation zones in Nepal by altitude.",
-    "Practice calculating Kc and Kp from equilibrium concentrations.",
-    "Practice solving for equilibrium concentrations from initial values and K."
+    "Practice calculating Kc and Kp from equilibrium concentrations."
   ],
   "universalFacts": [],
   "animation3D": "chemistry",
@@ -94,7 +85,7 @@
     "Haber process: N₂+3H₂⇌2NH₃ (exothermic, high P favors NH₃)"
   ],
   "practiceQuestions": [
-    "Practice identifying organelles and their functions in electron micrographs.",
+    "Show that equilibrium is dynamic with an isotopic tracer argument.",
     "Practice distinguishing prokaryotic from eukaryotic cells.",
     "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
     "Practice explaining the steps of mitosis with diagrams.",
@@ -102,63 +93,77 @@
     "Practice calculating chromosome numbers at different stages of cell division.",
     "Practice drawing chemical structures of carbohydrates, proteins, lipids, and nucleic acids.",
     "Practice explaining the central dogma: DNA → RNA → protein.",
-    "Practice writing complementary DNA and RNA strands.",
+    "List characteristics of equilibrium.",
     "Practice explaining the steps of transcription and translation.",
     "Practice drawing food chains and food webs for different ecosystems.",
     "Practice constructing ecological pyramids (energy, biomass, numbers).",
     "Practice tracing carbon and nitrogen cycles with all major steps.",
     "Practice defining and giving examples of symbiotic relationships (mutualism, commensalism, parasitism).",
-    "Practice identifying adaptations of hydrophytes, xerophytes, and mesophytes.",
+    "Show that equilibrium is dynamic with an isotopic tracer argument.",
     "Practice classifying organisms into five kingdoms with diagnostic features.",
-    "Practice writing binomial names for common organisms.",
+    "List characteristics of equilibrium.",
     "Practice creating dichotomous keys for plant and animal identification.",
     "Practice distinguishing homologous from analogous structures with examples.",
     "Practice drawing and labeling the evolutionary tree of humans.",
-    "Practice identifying plant groups from specimen descriptions.",
+    "Show that equilibrium is dynamic with an isotopic tracer argument.",
     "Practice describing the life cycle of bryophytes, pteridophytes, gymnosperms, and angiosperms.",
     "Practice explaining double fertilization with diagrams.",
-    "Practice identifying animal phyla from morphological features.",
+    "List characteristics of equilibrium.",
     "Practice describing the external and internal anatomy of earthworm and frog.",
     "Practice explaining systems of earthworm (digestive, circulatory, nervous, excretory, reproductive).",
     "Practice explaining systems of frog (digestive, circulatory, respiratory, excretory, nervous).",
-    "Practice identifying aquatic, terrestrial, and volant adaptations in animals.",
+    "Show that equilibrium is dynamic with an isotopic tracer argument.",
     "Practice listing sources and effects of air, water, and soil pollution.",
     "Practice describing control measures for different types of pollution.",
     "Practice mapping Nepal's national parks and protected areas.",
     "Practice listing IUCN categories with examples of endangered species in Nepal.",
     "Practice comparing in-situ and ex-situ conservation strategies.",
-    "Practice identifying vegetation zones in Nepal by altitude.",
+    "List characteristics of equilibrium.",
     "Practice calculating Kc and Kp from equilibrium concentrations."
   ],
   "formulas": [
-    "Kc = [Products]/[Reactants]",
-    "Kp = Kc(RT)^Δn",
-    "pH = -log[H⁺]",
-    "Ka × Kb = Kw"
+    "Equilibrium constant: Kc = [C]^c[D]^d / [A]^a[B]^b for aA + bB ⇌ cC + dD — e.g. for N₂ + 3H₂ ⇌ 2NH₃, Kc = [NH₃]²/[N₂][H₂]³; only gases and solutes appear, pure solids and liquids are omitted.",
+    "Kp = Kc(RT)^Δn where Δn = moles of gaseous products − reactants; e.g. N₂ + 3H₂ ⇌ 2NH₃ has Δn = −2, so Kp = Kc(RT)⁻².",
+    "pH = −log[H⁺] — a water-splashed hand at pH 5.6 vs soap at pH 10 is a 10⁴·⁴ fold H⁺ difference; each pH unit is a tenfold change, which is why pH 2 acid and pH 4 acid are NOT 'twice as strong'.",
+    "Ka × Kb = Kw = 1.0 × 10⁻¹⁴ (25 °C) for a conjugate acid–base pair — strong acid ⇒ negligibly weak conjugate base, which is why Cl⁻ does not hydrolyse but CH₃COO⁻ does."
   ],
   "keyPoints": [],
   "summary": "Chemical equilibrium describes the state where opposing reactions occur at equal rates, maintaining constant concentrations.",
-  "specialNotes": [],
+  "specialNotes": [
+    "'Dynamic' means both reactions continue at equal rates — concentrations constant, not zero activity."
+  ],
   "importantStatements": [],
   "importantNotes": [
     "Important note regarding 01 dynamic equilibrium."
   ],
   "examShortTricks": [],
-  "examNotes": [],
+  "examNotes": [
+    "Always write 'forward rate = backward rate' AND 'concentrations remain constant' — one without the other loses the mark.",
+    "For physical vs chemical equilibrium, contrast 'no new substance (phase change)' with 'composition changes until rates equalise'."
+  ],
   "mcs": [
     {
-      "question": "Question about 01 dynamic equilibrium?",
+      "question": "At chemical equilibrium:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Reaction stops",
+        "Forward = backward rate",
+        "Only forward occurs",
+        "Concentrations are equal"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Dynamic balance."
+    },
+    {
+      "question": "Physical equilibrium example:",
+      "options": [
+        "H₂ + I₂ ⇌ 2HI",
+        "Water ⇌ vapour in a closed flask",
+        "Rusting",
+        "Burning"
+      ],
+      "answer": "B",
+      "explanation": "Phase balance."
     }
-  ],
-  "importantConcepts": [
-    "Key concept 1 for 01 dynamic equilibrium."
   ],
   "importantTasks": [
     "Task for studying 01 dynamic equilibrium."
@@ -204,5 +209,12 @@
     "component": "EquilibriumShiftSim",
     "desc": "Le Chatelier principle interactive simulation"
   },
-  "visualType": "chemical-equilibrium"
+  "visualType": "chemical-equilibrium",
+  "numericals": [
+    "Problem: Explain why a closed bottle of water shows constant level though molecules keep escaping."
+  ],
+  "importantConcepts": [
+    "Dynamic, not static: at equilibrium the forward and reverse rates are equal but NOT zero — isotope-tracer experiments (adding radioactive I₂ to an H₂/HI equilibrium) show both reactions continue.",
+    "Characteristics set: concentrations constant, equilibrium can be approached from either side, requires a closed system, catalyst shortens the journey without moving the destination."
+  ]
 }

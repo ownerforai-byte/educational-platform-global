@@ -51,10 +51,9 @@
     "**Short answer (3):** What is IPM? Why is it preferred over blanket chemical spraying?\n\n**Answer.** **IPM (Integrated Pest Management)** — a pest-control strategy that combines methods and uses chemicals only as a last, targeted resort:\n\n1. **Cultural** — crop rotation, resistant varieties, field sanitation;\n2. **Biological** — natural enemies (ladybirds, *Bacillus thuringiensis*, Trichogramma);\n3. **Mechanical/physical** — hand picking, traps, light traps;\n4. **Chemical** — only when the pest crosses the economic threshold, and then selective, correctly dosed chemicals.\n\n**Why preferred:** blanket spraying kills pollinators and pest predators, selects resistant super-pests, leaves residues and costs more each season. IPM keeps pests below economic damage while protecting beneficial insects, human health and the soil — cheaper and sustainable in the long run."
   ],
   "keyPoints": [
-    "Four pesticide classes with examples",
-    "Target vs non-target effects",
-    "Biomagnification and resistance",
-    "Safe use plus IPM conclusion"
+    "Target effects kill the pest; non-target effects hit beneficial insects, fish and birds — DDT thinned the eggshells of fish-eating birds worldwide.",
+    "Biomagnification concentrates pesticide up the food chain while repeated spraying selects resistant pest strains — two compounding failures of chemical control.",
+    "Safe use means correct dose, protective gear and pre-harvest intervals; IPM combines biological control and resistant varieties so chemistry is the last resort, not the first."
   ],
   "summary": "Pesticides and their effects: classes with examples, target and non-target effects, biomagnification and resistance, safe-use rules and IPM with Terai paddy examples.",
   "mcqs": [
@@ -125,14 +124,15 @@
     "The example organism has to be able to do the job you assign it."
   ],
   "importantConcepts": [
-    "Pesticides kill a target, then climb a f",
-    "Contrast",
-    "Example",
-    "Limit"
+    "Pesticide classes — insecticides (organochlorines like DDT, organophosphates like malathion, carbamates), herbicides (atrazine, glyphosate) and fungicides; each class attacks a different biochemical target, from nerve acetylcholinesterase to photosystem II.",
+    "Biomagnification — persistent lipophilic pesticides concentrate up the food chain: water 0.000003 ppm DDT → zooplankton 0.04 → small fish 0.5 → large fish 2 → birds 25 ppm; the top predator suffers eggshell thinning and reproductive collapse. Example: DDT biomagnification nearly exterminated peregrine falcons and brown pelicans before the 1972 ban — the classic conservation biology case.",
+    "Bioaccumulation vs biomagnification — bioaccumulation is uptake faster than excretion WITHIN one organism; biomagnification is concentration INCREASING across trophic levels — a single organism stores, a food chain multiplies.",
+    "Resistance — repeated pesticide application selects resistant individuals (target-site mutation, detoxifying enzymes); resistant populations require ever-higher doses — an arms race in miniature. Example: over 500 insect species now resist at least one insecticide, which is why integrated pest management replaced chemical-only control.",
+    "Pesticide effects on non-targets — pollinators (neonicotinoids impair bee navigation), natural enemies (broad-spectrum sprays kill ladybirds, releasing pest outbreaks), soil microflora and human health (organophosphates inhibit acetylcholinesterase in farm workers). Example: after DDT killed mosquito-eating lizards in Borneo, caterpillars exploded and ate roofs — the unintended food-web cascade."
   ],
   "importantTasks": [
-    "Write the contrast as two columns.",
-    "Add one Nepal or type-study example."
+    "Write the DDT biomagnification story as a two-column contrast — column 1: concentration at each trophic level with numbers; column 2: the biological consequence at that level — ending with the falcon eggshell collapse as the payoff of the numbers.",
+    "Attach one named example to each pesticide class — DDT (organochlorine, persistent), malathion (organophosphate, cholinesterase inhibitor), glyphosate (herbicide, shikimate pathway) — and state one ecological effect of each."
   ],
   "mcs": [
     {
@@ -204,5 +204,8 @@
       "[Analyze] Chemical control vs biological control vs IPM (Integrated Pest Management: resistant varieties + predators + need-based minimal spray); why blanket spraying fails in the long run.",
       "[Evaluate/Create] NEB answer frame: define with classes → target vs non-target effects → health + environment with biomagnification → safe-use and IPM conclusion with a Terai paddy example."
     ]
-  }
+  },
+  "numericals": [
+    "Bioaccumulation drill: sketch DDT magnification through a food chain."
+  ]
 }

@@ -24,7 +24,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.launch
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -674,14 +677,24 @@ fun RnNavHost() {
     // FCM deep links (RnFirebaseMessagingService puts `navigateTo`/`roomId`
     // extras on the launch intent): navigate once, exactly.
     val pendingRoute by PendingRoute.route.collectAsState()
+    // Declared before the splash block: the splash holds until identification ends.
+    val shellViewModel: AppShellViewModel = hiltViewModel()
+    val shellState by shellViewModel.state.collectAsStateWithLifecycle()
     var showOpeningSplash by rememberSaveable { mutableStateOf(true) }
-    LaunchedEffect(showOpeningSplash, pendingRoute) {
+    // Hold the splash until the account is identified (tier resolved), with a
+    // minimum brand beat and a hard cap so a slow network never traps the splash.
+    LaunchedEffect(showOpeningSplash, pendingRoute, shellState.identifying) {
         if (!showOpeningSplash) return@LaunchedEffect
         if (pendingRoute != null) {
             showOpeningSplash = false
             return@LaunchedEffect
         }
         delay(1350L)
+        if (shellState.identifying) {
+            withTimeoutOrNull(4000L) {
+                snapshotFlow { shellState.identifying }.first { !it }
+            }
+        }
         showOpeningSplash = false
     }
     LaunchedEffect(pendingRoute) {
@@ -781,8 +794,6 @@ fun RnNavHost() {
         }
     }
 
-    val shellViewModel: AppShellViewModel = hiltViewModel()
-    val shellState by shellViewModel.state.collectAsStateWithLifecycle()
     val appContext = LocalContext.current.applicationContext
     val fcmRegistrar = com.ravikisan.platform.compose.LocalFcmRegistrar.current
     val themePref = remember(appContext) {
@@ -2228,10 +2239,11 @@ fun RnNavHost() {
         ) {
             AppOpeningSplash()
         }
-        // Shown on every app open (fresh launch): material is for revision.
+        // Once per account: material is for revision, teacher first.
         // Signed-in members and above only (Member, Plus, Pro, Owner).
         if (shellState.access != com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.GUEST) {
             com.ravikisan.platform.compose.ui.components.shell.RevisionNoticePopup(
+                accountKey = shellState.user?.id,
                 onOpenDisclaimer = { openNativeRoute(Routes.OFFICIAL_SOURCES) },
             )
         }

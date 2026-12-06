@@ -172,5 +172,9 @@
     "Block chain: transmitter (transducer → modulator → antenna) → channel → receiver (antenna → demodulator → transducer)",
     "Bandwidth needs: speech ~3 kHz (300–3100 Hz), music ~15 kHz, TV video ~6 MHz; antenna size ≈ λ/4",
     "Modulation necessity: low-frequency audio cannot radiate efficiently — size λ/4 for 1 kHz is 75 km, for 1 MHz just 75 m"
+  ],
+  "keyPoints": [
+    "The medium may be cable or space: guided (twisted pair, coax, fibre) versus unguided (radio) — the channel's bandwidth and noise set what the system can carry.",
+    "The destination is the user: the transducer chain ends at the loudspeaker or display — the whole system exists to reproduce the message there faithfully."
   ]
 }

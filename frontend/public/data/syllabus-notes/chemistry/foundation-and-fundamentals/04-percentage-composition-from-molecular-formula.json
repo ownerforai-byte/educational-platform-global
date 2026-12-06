@@ -137,7 +137,41 @@
       "explanation": "Two NH₂ groups."
     }
   ],
-  "mcs": [],
+  "mcs": [
+    {
+      "question": "The % of oxygen in H₂SO₄ (H = 1, S = 32, O = 16) is:",
+      "options": [
+        "32.6%",
+        "65.3%",
+        "2.0%",
+        "48.9%"
+      ],
+      "answer": "B",
+      "explanation": "O = 64 of 98 → 64/98 × 100 ≈ 65.3%."
+    },
+    {
+      "question": "An oxide has 43% Na and 57% O. Its empirical formula is (Na = 23, O = 16):",
+      "options": [
+        "NaO",
+        "Na₂O",
+        "NaO₂",
+        "Na₂O₂"
+      ],
+      "answer": "B",
+      "explanation": "Na 1.87, O 3.56 → ÷1.87 → 1 : 1.9 ≈ Na₂O."
+    },
+    {
+      "question": "Percentage composition is used to:",
+      "options": [
+        "Count particles directly",
+        "Check purity and identify formulae",
+        "Measure pressure",
+        "Balance equations"
+      ],
+      "answer": "B",
+      "explanation": "It links measured mass data to formulae and purity checks."
+    }
+  ],
   "enrichedContent": {
     "notes": [
       "## 1. Topic Introduction — Weighing a Molecule on Paper\n\nGiven a formula, you can compute exactly what fraction of its mass each element contributes — the **percentage composition**. It is the bridge between formulas and laboratory analysis, and the first step of every empirical-formula problem.",
@@ -199,5 +233,24 @@
   ],
   "examNotes": [
     "Show the molar-mass addition line — it earns method marks."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Determine percentage composition from a molecular formula.",
+      "steps": [
+        "Compute molar mass",
+        "Mass of each element × count",
+        "Divide by molar mass × 100",
+        "Check totals 100%"
+      ],
+      "answer": "Formula → percentage is simple division once molar mass is known."
+    }
+  ],
+  "specialNotes": [
+    "Reverse use: percentage → empirical formula via mole ratio."
+  ],
+  "importantTasks": [
+    "Compute percentage composition of three fertiliser compounds."
   ]
 }

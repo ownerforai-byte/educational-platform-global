@@ -26,7 +26,7 @@
   "formulas": [
     "Speed of light: c = λf, where c ≈ 3 × 10⁸ m/s in vacuum",
     "Refractive index: n = c/v, where v is speed of light in the medium",
-    "Snell's law: n₁ sin θ₁ = n₂ sin θ₂",
+    "Snell's law: n₁ sin θ₁ = n₂ sin θ₂ — light entering glass (n = 1.5) at 45° bends to sin θ₂ = sin 45°/1.5, θ₂ ≈ 28°, always toward the normal into the denser medium.",
     "Law of reflection: angle of incidence i = angle of reflection r",
     "Relative refractive index: ⁿ₂n₁ = v₁/v₂ = n₂/n₁"
   ],
@@ -148,5 +148,57 @@
       "answer": "C",
       "explanation": "Interference is a wave phenomenon that cannot be explained by ray optics."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Apply the mirror formula and sign conventions.",
+      "steps": [
+        "1/f = 1/u + 1/v (mirror); magnification m = −v/u = h'/h",
+        "Sign convention: distances measured from pole; against incident light = negative",
+        "Real images form in front (converging); virtual behind",
+        "Cases for concave mirror object positions"
+      ],
+      "answer": "The mirror formula with consistent signs predicts image position and nature."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "A virtual image can be formed by:",
+      "options": [
+        "Concave mirror only",
+        "Convex mirror and plane mirror",
+        "Neither",
+        "Real objects only"
+      ],
+      "answer": "B",
+      "explanation": "Diverging reflection."
+    },
+    {
+      "question": "Focal length of a mirror equals:",
+      "options": [
+        "R",
+        "R/2",
+        "2R",
+        "R/4"
+      ],
+      "answer": "B",
+      "explanation": "Radius half."
+    }
+  ],
+  "specialNotes": [
+    "Convex mirrors always give virtual, diminished images — the reason for vehicle mirrors (wide field)."
+  ],
+  "numericals": [
+    "Problem: An object stands 20 cm from a concave mirror of focal length 15 cm. Find the image position and magnification.",
+    "Problem: A convex mirror of f = 20 cm views an object at 30 cm — find v and describe the image."
+  ],
+  "importantTasks": [
+    "Solve two mirror problems and validate one by ray diagram."
+  ],
+  "importantConcepts": [
+    "Light travels in straight lines until something bends it: shadows, eclipses and pinhole images are rectilinear propagation made visible. Example: a pinhole camera's inverted image exists because light refuses to curve around the hole's edges.",
+    "Ray optics is the short-wavelength approximation: when apertures and obstacles dwarf the wavelength (~500 nm), light behaves as rays; comparable sizes demand wave optics. Example: a doorway diffracts sound (λ ~ 1 m) but not light — the wavelength rule in daily life.",
+    "Reflection and refraction are the two interactions: at a mirror boundary light bounces (law of reflection); crossing into a new medium it bends (Snell's law) — every optical instrument is built from these two plus the eye's psychology."
   ]
 }

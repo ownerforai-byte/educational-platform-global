@@ -153,5 +153,67 @@
   "motionGraphics": "band-structure",
   "visualType": "energy-bands-semiconductor",
   "summary": "In solids, discrete atomic energy levels broaden into energy bands. Valence band (highest occupied at 0 K), conduction band (above, where electrons conduct), and band gap E_g (forbidden region between them). Band structure determines metal/semiconductor/insulator classification.",
-  "source": "skeleton-v2"
+  "source": "skeleton-v2",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain energy bands and classify solids as conductors, insulators and semiconductors.",
+      "steps": [
+        "Band formation — atomic levels broaden in crystals",
+        "Conduction band, valence band, forbidden gap",
+        "Conductor — overlapping bands; insulator — large gap (~5 eV+); semiconductor — small gap (~1 eV)",
+        "Temperature behaviour differs"
+      ],
+      "answer": "Band gaps determine electrical classification; semiconductors have small, thermally bridgeable gaps."
+    },
+    {
+      "id": "2",
+      "question": "Distinguish intrinsic and extrinsic semiconductors.",
+      "steps": [
+        "Intrinsic — pure Si/Ge; electron–hole pairs equal",
+        "n-type — pentavalent doping (P, As): electrons majority",
+        "p-type — trivalent doping (B, Al): holes majority",
+        "Majority/minority carriers and neutrality"
+      ],
+      "answer": "Doping creates majority carriers: electrons in n-type, holes in p-type."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Silicon's band gap is about:",
+      "options": [
+        "0.01 eV",
+        "1.1 eV",
+        "5 eV",
+        "10 eV"
+      ],
+      "answer": "B",
+      "explanation": "Small-gap semiconductor."
+    },
+    {
+      "question": "Phosphorus doping in silicon gives:",
+      "options": [
+        "p-type",
+        "n-type",
+        "intrinsic",
+        "insulator"
+      ],
+      "answer": "B",
+      "explanation": "Pentavalent donor."
+    }
+  ],
+  "specialNotes": [
+    "Donors give electrons (n-type); acceptors give holes (p-type) — remember by charge of majority carrier."
+  ],
+  "numericals": [
+    "Conceptual: explain why a semiconductor's resistance falls with temperature while a metal's rises."
+  ],
+  "importantTasks": [
+    "Draw three band diagrams and explain n/p doping."
+  ],
+  "importantConcepts": [
+    "Band formation — bringing N atoms together splits each atomic level into N closely-spaced levels forming continuous bands: valence band (filled, bonding states) and conduction band (empty, free-electron states). Example: silicon's 4 valence electrons fill its valence band completely, leaving the conduction band empty — the band picture behind every semiconductor statement.",
+    "Band gap Eg = Ec − Ev — the forbidden zone between bands; conductors have overlapping bands (no gap), semiconductors a small gap (Si 1.1 eV), insulators a large one (diamond 5.5 eV). Example: 1.1 eV is the photon energy threshold for silicon — visible light (1.6–3 eV) can excite carriers, infrared cannot, which is why silicon is opaque to visible and transparent to IR.",
+    "Classification by gap — conductor (bands overlap or partially filled), semiconductor (small gap, thermally excitable), insulator (large gap, thermally unreachable). Example: at room temperature kT ≈ 0.026 eV, far below silicon's 1.1 eV gap — yet ~10¹⁰ thermal carriers per cm³ still appear, enough to conduct measurably."
+  ]
 }

@@ -202,5 +202,9 @@
     "Left limit lim(x→a⁻) f(x); right limit lim(x→a⁺) f(x); limit exists iff both are equal",
     "Limit laws: lim[f±g] = lim f ± lim g; lim[f·g] = lim f · lim g; lim f/g = lim f / lim g (denominator ≠ 0)",
     "Sandwich theorem: if g(x) ≤ f(x) ≤ h(x) and lim g = lim h = L, then lim f = L"
+  ],
+  "keyPoints": [
+    "The limit is about approach, not arrival: (x²−4)/(x−2) → 4 as x → 2 despite the hole at 2.",
+    "Left and right limits must agree for the limit to exist — a jump is exactly their disagreement."
   ]
 }

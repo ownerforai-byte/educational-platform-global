@@ -252,5 +252,39 @@
       "answer": "B",
       "explanation": "Electrostatic shielding."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define electric field, field lines and state Gauss's law.",
+      "steps": [
+        "E = F/q₀ (N/C or V/m); field lines start on +, end on −",
+        "Line properties — never cross, density ∝ strength",
+        "Gauss's law: Φ_E = Σq/ε₀ — flux through closed surface",
+        "Symmetry-based applications"
+      ],
+      "answer": "Electric field is force per unit test charge; Gauss's law links flux to enclosed charge."
+    },
+    {
+      "id": "2",
+      "question": "Apply Gauss's law to a sphere, line charge and plane conductor.",
+      "steps": [
+        "Point/sphere outside: E = kQ/r²; inside conductor: 0",
+        "Line charge: E = λ/2πε₀r",
+        "Infinite sheet: E = σ/2ε₀ — independent of distance",
+        "Conductor surface: E = σ/ε₀"
+      ],
+      "answer": "Symmetry reduces field calculations to Gaussian-surface geometry."
+    }
+  ],
+  "specialNotes": [
+    "Electric flux Φ = E·A cosθ — define before quoting Gauss's law."
+  ],
+  "numericals": [
+    "Problem: Find E at 0.2 m from a 5 μC point charge.",
+    "Problem: Find the field near a large charged sheet with σ = 2 μC/m²."
+  ],
+  "importantTasks": [
+    "Apply Gauss's law to one symmetric charge distribution."
   ]
 }

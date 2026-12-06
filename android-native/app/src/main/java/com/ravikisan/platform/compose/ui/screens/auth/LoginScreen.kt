@@ -57,6 +57,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.data.auth.GoogleSignInManager
 import com.ravikisan.platform.compose.data.auth.GoogleSignInResult
+import com.ravikisan.platform.compose.ui.components.auth.AuthCard
+import com.ravikisan.platform.compose.ui.components.auth.AuthFeedback
 import com.ravikisan.platform.compose.ui.components.auth.GoogleSignInButton
 import com.ravikisan.platform.compose.ui.theme.RnAccent
 import kotlinx.coroutines.launch
@@ -221,6 +223,7 @@ fun LoginScreen(
         )
         Spacer(Modifier.height(20.dp))
 
+        AuthCard {
         GoogleSignInButton(
             onClick = startGoogleSignIn,
             enabled = !busy,
@@ -228,21 +231,17 @@ fun LoginScreen(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        (googleSignInError ?: if (lastAuthViaGoogle) state.error else null)?.let { error ->
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = error,
-                color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodySmall,
-            )
-        }
+        AuthFeedback(message = googleSignInError ?: if (lastAuthViaGoogle) state.error else null)
 
-        Spacer(Modifier.height(16.dp))
-        HorizontalDivider(
+        Row(
             modifier = Modifier.fillMaxWidth(),
-            color = MaterialTheme.colorScheme.outlineVariant,
-        )
-        Spacer(Modifier.height(16.dp))
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            HorizontalDivider(modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.outlineVariant)
+            Text("or", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            HorizontalDivider(modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.outlineVariant)
+        }
 
         OutlinedTextField(
             value = email,
@@ -295,10 +294,7 @@ fun LoginScreen(
             Text("Forgot password?")
         }
 
-        state.error?.let {
-            Text(it, color = MaterialTheme.colorScheme.error)
-            Spacer(Modifier.height(8.dp))
-        }
+        AuthFeedback(message = state.error)
 
         Button(
             onClick = {
@@ -314,9 +310,9 @@ fun LoginScreen(
                 Text("Log in")
             }
         }
-        Spacer(Modifier.height(8.dp))
         TextButton(onClick = onSignup, modifier = Modifier.fillMaxWidth()) {
             Text("No account? Create one")
+        }
         }
 
         Spacer(Modifier.height(16.dp))

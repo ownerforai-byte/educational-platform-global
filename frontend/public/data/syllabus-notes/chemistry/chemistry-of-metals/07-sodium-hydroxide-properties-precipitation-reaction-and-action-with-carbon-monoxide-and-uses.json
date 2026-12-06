@@ -20,7 +20,11 @@
     "**NEB-style (2m): How is sodium hydroxide manufactured? Give the electrode reactions of the brine electrolysis.** — Sodium hydroxide is made by the **chlor-alkali electrolysis of brine** (concentrated NaCl solution) in a diaphragm or membrane cell that keeps the chlorine away from the hydroxide. **Cathode:** 2H₂O + 2e⁻ → H₂↑ + 2OH⁻ (Na⁺ stays spectator; NaOH accumulates in the cathode compartment). **Anode:** 2Cl⁻ → Cl₂↑ + 2e⁻. Overall: 2NaCl + 2H₂O → 2NaOH + H₂ + Cl₂ — three products at once.",
     "```svg NaOH from the diaphragm cell — brine in, three products out\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"70\" y=\"70\" width=\"160\" height=\"80\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"150\" y=\"100\" fill=\"#1d4ed8\">brine in</text><text x=\"150\" y=\"125\" fill=\"#374151\" font-size=\"12\">NaCl solution</text><rect x=\"410\" y=\"70\" width=\"160\" height=\"80\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"490\" y=\"100\" fill=\"#166534\">three products</text><text x=\"490\" y=\"125\" fill=\"#374151\" font-size=\"12\">Cl&#8322; &#183; H&#8322; &#183; NaOH</text></g><path d=\"M235 110 L 405 110\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M405 110 L 390 103 L 390 117 Z\" fill=\"#1d4ed8\"/><text x=\"320\" y=\"95\" text-anchor=\"middle\" fill=\"#a16207\">diaphragm cell</text><text x=\"320\" y=\"210\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">separation prevents NaClO formation and explosive H&#8322;/Cl&#8322; mix</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ NaOH is made by Downs electrolysis. ✅ Down's cell gives Na metal; NaOH comes from brine electrolysis (Castner–Kellner/diaphragm).",
+    "❌ NaOH reacts with CO to give Na₂CO₃. ✅ Under pressure NaOH adds CO to give sodium formate HCOONa; CO₂ (not CO) gives the carbonate.",
+    "❌ NaOH precipitates all metal ions the same way. ✅ Amphoteric hydroxides (Zn(OH)₂, Al(OH)₃) redissolve in excess NaOH — selective precipitation depends on it."
+  ],
   "bounds": [],
   "practice": [
     "Write equations for the action of NaOH on CuSO4, FeSO4, FeCl3 and ZnSO4, marking which precipitates dissolve in excess.",
@@ -136,5 +140,51 @@
   ],
   "formulas": [
     "- CO + NaOH → HCOONa (pressure, ~200 °C — sodium formate)\n- CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄\n- FeCl₃ + 3NaOH → Fe(OH)₃↓ + 3NaCl\n- Zn(OH)₂ + 2NaOH → Na₂ZnO₂ + 2H₂O\n- 2NaOH + CO₂ → Na₂CO₃ + H₂O; Na₂CO₃ + CO₂ + H₂O → 2NaHCO₃\n- 2NaOH + SO₂ → Na₂SO₃ + H₂O\n- 2NaCl + 2H₂O → 2NaOH + H₂↑ + Cl₂↑"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe properties and uses of sodium hydroxide.",
+      "steps": [
+        "White deliquescent solid, strongly alkaline",
+        "Precipitation reactions with metal salt solutions (Fe(OH)₃ brown, Cu(OH)₂ pale blue)",
+        "With CO under pressure → sodium formate",
+        "Uses: soap, paper, rayon, petroleum refining"
+      ],
+      "answer": "Caustic soda is a strong base whose precipitation reactions identify many metal ions."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "NaOH with excess CO forms:",
+      "options": [
+        "Na₂CO₃",
+        "Sodium formate",
+        "NaCl",
+        "CH₄"
+      ],
+      "answer": "B",
+      "explanation": "HCOONa under pressure."
+    },
+    {
+      "question": "NaOH + CuSO₄ gives a ___ precipitate.",
+      "options": [
+        "White",
+        "Pale blue",
+        "Brown",
+        "Green"
+      ],
+      "answer": "B",
+      "explanation": "Cu(OH)₂."
+    }
+  ],
+  "specialNotes": [
+    "Amphoteric hydroxides (Zn(OH)₂, Al(OH)₃) dissolve in excess NaOH — the distinguishing detail."
+  ],
+  "importantTasks": [
+    "Write NaOH precipitation equations for Fe³⁺, Cu²⁺ and Zn²⁺."
+  ],
+  "numericals": [
+    "Problem: Explain why Zn(OH)₂ dissolves in excess NaOH but Fe(OH)₃ does not."
   ]
 }

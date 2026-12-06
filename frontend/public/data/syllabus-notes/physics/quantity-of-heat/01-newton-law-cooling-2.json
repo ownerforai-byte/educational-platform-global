@@ -47,7 +47,7 @@
     "Solve at least 5 problems on newton's law of cooling from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Sketch the cooling curve."
   ],
   "universalFacts": [
     "Newton's law of cooling is an example of a \"linear first-order differential equation\" — the same mathematical form appears in RC circuits ($dQ/dt = -Q/RC$), radioactive decay ($dN/dt = -\\lambda N$), and chemical reaction kinetics.",
@@ -78,75 +78,51 @@
     "Q5. What are the applications of Newton's Law of Cooling?"
   ],
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Newton's Law of Cooling applies",
-    "Note 2: Newton's Law of Cooling connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Newton's Law of Cooling",
-    "Note 4: Remember the units and dimensions involved in Newton's Law of Cooling",
-    "Note 5: Newton's Law of Cooling frequently appears in examination questions"
+    "The exponential solution T = T_s + (T₀−T_s)e^(−kt) — sketch the curve for full marks."
   ],
   "importantNotes": [
-    "Note 2: Remember the distinction between different types in Newton's Law of Cooling",
-    "Note 3: Newton's Law of Cooling has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Newton's Law of Cooling",
-    "Note 5: Cross-check your answers using alternative methods for Newton's Law of Cooling"
+    "dT/dt ∝ (T − T_s); exponential solution.",
+    "Identical-cooling method for specific heats."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Newton's Law of Cooling formula",
-    "Trick 2: Elimination technique for Newton's Law of Cooling MCQs",
-    "Trick 3: Dimensional analysis shortcut for Newton's Law of Cooling",
-    "Trick 4: Memory aid for Newton's Law of Cooling formulas",
-    "Trick 5: Time-saving approach for Newton's Law of Cooling problems"
+    "Two-reading problems: measure the excess at two times, take the ratio, solve for k in one logarithm — θ₂/θ₁ = e^(−k(t₂−t₁)).",
+    "State the validity condition ('small excess') in every derivation — it is the mark separating Newton's law from Stefan's law."
   ],
   "examNotes": [
-    "Focus on numerical problems from Newton's Law of Cooling",
+    "State the law's validity conditions (small ΔT, still air or forced convection) — often asked.",
     "Practice previous year questions on Newton's Law of Cooling",
     "Learn the derivations for Newton's Law of Cooling thoroughly",
     "Review common mistakes related to Newton's Law of Cooling"
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Newton's Law of Cooling",
-    "Concept 2: Key theorem or principle in Newton's Law of Cooling",
-    "Concept 3: Important application area of Newton's Law of Cooling",
-    "Concept 4: Fundamental relationship in Newton's Law of Cooling",
-    "Concept 5: Connection between Newton's Law of Cooling and other topics"
+    "Newton's law linearises the fourth-power radiation law for small excess temperatures: (T⁴ − T_s⁴) ≈ 4T_s³(T − T_s) — proportionality to excess emerges from the binomial expansion.",
+    "The excess temperature θ = T − T_s decays exponentially: θ = θ₀e^(−kt) — halving time t½ = 0.693/k is independent of the starting temperature."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Newton's Law of Cooling",
-    "Task 2: Derive the main formula for Newton's Law of Cooling",
-    "Task 3: Create a concept map for Newton's Law of Cooling",
-    "Task 4: Practice previous year exam questions on Newton's Law of Cooling",
-    "Task 5: Explain Newton's Law of Cooling to a peer or study group"
+    "Sketch the exponential cooling curve and mark the excess temperature."
   ],
   "mcs": [
     {
-      "question": "The primary application of Newton's Law of Cooling is in:",
+      "question": "Newton's cooling law states the rate of cooling is proportional to:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Temperature",
+        "Excess temperature over surroundings",
+        "Mass",
+        "Time"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "T − T_s."
     },
     {
-      "question": "For Newton's Law of Cooling, which condition is necessary?",
+      "question": "Newton's law of cooling is valid for:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "All ΔT",
+        "Small temperature differences",
+        "Radiation only",
+        "Vacuum"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Newton's Law of Cooling?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Linear approximation."
     },
     {
       "question": "Which statement about Newton's Law of Cooling is FALSE?",
@@ -159,5 +135,63 @@
       "answer": "C"
     }
   ],
-  "summary": "Newton's Law of Cooling is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  "summary": "Newton's Law of Cooling is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Newton's law of cooling and its applications.",
+      "steps": [
+        "dT/dt = −k(T − T_s) — rate ∝ temperature difference",
+        "Integrated: T − T_s = (T₀ − T_s)e^(−kt)",
+        "Valid for small temperature differences and forced convection",
+        "Applications — cooling curves, specific heat determination"
+      ],
+      "answer": "Cooling rate is proportional to the excess temperature; exponential decay follows."
+    },
+    {
+      "id": "2",
+      "question": "Explain the identical-cooling-conditions method for finding specific heat.",
+      "steps": [
+        "Two liquids cooled under identical conditions",
+        "Equal rates → equal heat loss rates",
+        "m₁c₁(T−T_s) rate relation gives c₁/c₂",
+        "Assumptions — same vessel, same surface, small ΔT"
+      ],
+      "answer": "Comparing cooling curves under identical conditions yields the unknown specific heat."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Newton's cooling law states the rate of cooling is proportional to:",
+      "options": [
+        "Temperature",
+        "Excess temperature over surroundings",
+        "Mass",
+        "Time"
+      ],
+      "answer": "B",
+      "explanation": "T − T_s."
+    },
+    {
+      "question": "Newton's law of cooling is valid for:",
+      "options": [
+        "All ΔT",
+        "Small temperature differences",
+        "Radiation only",
+        "Vacuum"
+      ],
+      "answer": "B",
+      "explanation": "Linear approximation."
+    }
+  ],
+  "numericals": [
+    "Problem: A liquid cools from 70 °C to 60 °C in 5 min and from 60 °C to 50 °C in 8 min. Comment on the law's validity and estimate k behaviour.",
+    "Problem: Outline how two liquids with equal masses compare specific heats via cooling rates."
+  ],
+  "keyPoints": [
+    "−dQ/dt = k(T − T_s); T − T_s = (T₀ − T_s)e^(−kt/mc)."
+  ],
+  "importantStatements": [
+    "\"The rate of loss of heat is proportional to the excess temperature of the body over its surroundings.\""
+  ]
 }

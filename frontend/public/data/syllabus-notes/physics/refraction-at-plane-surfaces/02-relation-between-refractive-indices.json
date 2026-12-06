@@ -282,5 +282,38 @@
       "answer": "B",
       "explanation": "It IS the relative index."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the laws of refraction and explain refractive index relations.",
+      "steps": [
+        "sin i/sin r = n₂₁ (Snell)",
+        "n₂₁ = n₂/n₁; n = c/v — optical density",
+        "Lateral shift through a glass slab: t sin(i−r)/cos r",
+        "Reversibility of light paths"
+      ],
+      "answer": "Refraction bends light per Snell's law; refractive index measures optical density."
+    },
+    {
+      "id": "2",
+      "question": "Explain total internal reflection and its applications.",
+      "steps": [
+        "Condition: dense → rare medium AND i > critical angle C",
+        "sin C = 1/n",
+        "Applications — optical fibres, prisms in binoculars, mirage/diamond brilliance"
+      ],
+      "answer": "Beyond the critical angle light reflects totally — the basis of fibre optics."
+    }
+  ],
+  "specialNotes": [
+    "Optical fibres use continuous TIR at grazing incidence — explain the core-and-cladding design."
+  ],
+  "numericals": [
+    "Problem: Light passes from water (n = 1.33) to glass (n = 1.5) at 40° incidence — find the refraction angle.",
+    "Problem: Find the critical angle for glass–air (n = 1.5)."
+  ],
+  "importantTasks": [
+    "Compute one refraction angle and one critical angle."
   ]
 }

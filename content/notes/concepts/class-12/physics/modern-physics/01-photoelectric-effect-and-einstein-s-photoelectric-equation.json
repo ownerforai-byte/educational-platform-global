@@ -153,5 +153,25 @@
   ],
   "importantTasks": [
     "Compute one KE_max and stopping potential from Einstein's equation."
+  ],
+  "formulas": [
+    "Einstein's equation: KE_max = hν − φ — 400 nm light (3.1 eV) on a 2 eV surface gives KE_max = 1.1 eV and stopping potential 1.1 V.",
+    "Threshold: ν₀ = φ/h — 2 eV surface ⇒ ν₀ = 4.8 × 10¹⁴ Hz (λ₀ ≈ 620 nm); below it, NO emission regardless of intensity.",
+    "Photon momentum: p = h/λ — a 400 nm photon carries 1.66 × 10⁻²⁷ kg·m/s."
+  ],
+  "importantConcepts": [
+    "One photon, one electron: intensity sets the RATE of emission, frequency sets the KE — the two dials are independent. Example: dim blue light ejects slow-rate fast electrons; bright red ejects none (below threshold).",
+    "The V–ν plot is a line of slope h/e: Millikan's photoelectric measurement of that slope gave the first accurate Planck's constant — the effect that made photons physical."
+  ],
+  "examples": [
+    "Example: sodium's φ = 2.28 eV — yellow light (2.1 eV) fails, green light (2.4 eV) works with KE_max = 0.12 eV; the threshold is the experiment's gatekeeper."
+  ],
+  "universalFacts": [
+    "Einstein won the 1921 Nobel Prize for the photoelectric equation, not for relativity — the photon's experimental victory.",
+    "Solar panels are photoelectric cells at scale: silicon's φ ≈ 1.1 eV accepts visible photons and exports the surplus as current."
+  ],
+  "importantStatements": [
+    "In the photoelectric effect, light of frequency greater than the threshold ejects electrons with maximum kinetic energy hν − φ, independent of intensity.",
+    "The stopping potential measures the maximum kinetic energy of photoelectrons: eV_s = KE_max."
   ]
 }

@@ -610,7 +610,7 @@
   ],
   "formulas": [
     "Mitosis: 2n → 2 daughter cells of 2n",
-    "Meiosis: 2n → 4 gametes of n",
+    "Meiosis: one 2n cell → four haploid (n) gametes, after one DNA replication and two divisions; e.g. human 2n = 46 → four gametes of n = 23, halving the count so fertilisation can restore 46.",
     "Crossing over (Prophase I) + independent assortment (Metaphase I) → variation",
     "Chromosome count: after S each chromosome = 2 chromatids"
   ],
@@ -763,10 +763,11 @@
     "**Cancer = cell-cycle control failure:** checkpoints lost → endless mitosis; the clinical shadow of this topic."
   ],
   "importantTasks": [
-    "Label the 4 mitotic phases",
-    "Draw full meiosis (mark crossing over)",
-    "Mitosis vs meiosis table",
-    "Explain checkpoints + cancer"
+    "Label the four mitotic phases — draw Prophase (condensed chromosomes, spindle), Metaphase (equatorial alignment), Anaphase (separating chromatids) and Telophase (reforming nuclei), and write one identifying feature under each so the drawing alone distinguishes the phases.",
+    "Build the mitosis vs meiosis table — rows for number of divisions, chromosome number in daughter cells, crossing over, daughter cell identity and biological role; each row must state the mechanism, not just the difference.",
+    "Explain checkpoints and cancer — describe the G1/S, G2/M and spindle checkpoints, then explain how losing p53 (G1) converts a regulated cycle into uncontrolled mitosis, using HPV-induced cervical cancer as the example.",
+    "Draw crossing over in Prophase I — show two homologues paired in a bivalent, mark the chiasma where chromatids exchange segments, and label one recombinant chromatid carrying a maternal-paternal mix.",
+    "Explain the S/G2/M checkpoints — state what each checkpoint verifies (completion of replication, damage repair, spindle attachment), and connect the spindle checkpoint to colchicine's metaphase arrest."
   ],
   "exercises": [
     {
@@ -861,5 +862,8 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Test-tube drill: match five biochemical tests (Benedict, iodine, Biuret…) to the molecule they detect."
+  ]
 }

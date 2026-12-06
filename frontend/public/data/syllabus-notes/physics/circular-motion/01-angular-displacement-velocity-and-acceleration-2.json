@@ -296,5 +296,45 @@
     "**Reference Frame:** Angular velocity is defined in an inertial frame. If observing from a rotating reference frame, non-inertial (fictitious) forces like centrifugal or Coriolis forces appear, which must be accounted for if analyzing dynamics in that frame."
   ],
   "visualType": "angular-motion",
-  "source": "skeleton-v2"
+  "source": "skeleton-v2",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define angular displacement, velocity and acceleration; relate to linear quantities.",
+      "steps": [
+        "θ (rad), ω = dθ/dt, α = dω/dt",
+        "v = rω; a_t = rα; a_c = v²/r = ω²r",
+        "Period and frequency relations"
+      ],
+      "answer": "Angular kinematics mirrors linear kinematics, tied by the radius."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "One radian equals approximately:",
+      "options": [
+        "57.3°",
+        "90°",
+        "180°",
+        "360°"
+      ],
+      "answer": "A",
+      "explanation": "180/π."
+    },
+    {
+      "question": "Centripetal acceleration is:",
+      "options": [
+        "v²/r",
+        "r/v²",
+        "v/r",
+        "vr"
+      ],
+      "answer": "A",
+      "explanation": "Towards the centre."
+    }
+  ],
+  "numericals": [
+    "Problem: A wheel rotates from rest with α = 2 rad/s². Find ω and θ after 5 s.",
+    "Problem: A point at 0.5 m from the centre moves at 4 m/s. Find ω and a_c."
+  ]
 }

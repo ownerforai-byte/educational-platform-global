@@ -132,5 +132,29 @@
   ],
   "confusion": [
     "❌ Boyle's law uses °C. ✅ All gas-law temperatures must be in kelvin."
+  ],
+  "formulas": [
+    "Boyle: P₁V₁ = P₂V₂ (T fixed) — 2 L at 1 atm → 1 L at 2 atm; the piston's inverse trade.",
+    "Charles: V₁/T₁ = V₂/T₂ (P fixed) — 2 L at 300 K → 2.2 L at 330 K; volume grows as kelvin grows.",
+    "Avogadro: equal volumes, equal molecules at same T, P — 22.4 L per mole at STP, the molar volume.",
+    "Combined: P₁V₁/T₁ = P₂V₂/T₂ — merge Boyle and Charles for any two-state comparison.",
+    "Dalton: P_total = P₁ + P₂ + … — air at 1 atm ≈ 0.78 (N₂) + 0.21 (O₂) + 0.01 (Ar + others)."
+  ],
+  "importantConcepts": [
+    "Each law holds one variable fixed: Boyle freezes T, Charles freezes P, Avogadro freezes T and P — the fixed variable is the law's identity.",
+    "Absolute zero is Charles's extrapolation: every gas's V–T line hits V = 0 at −273.15 °C — the temperature scale's empirical origin.",
+    "Dalton's law assumes no interaction between gases: each gas contributes as if alone — valid for ideal mixtures, violated at high pressure where molecules feel each other."
+  ],
+  "examples": [
+    "Example: a 10 L balloon rises from 1 atm (300 K) to 0.5 atm (250 K): V₂ = 10 × (1/0.5) × (250/300) ≈ 16.7 L — combined-gas arithmetic.",
+    "Example: collecting H₂ over water: total 750 mmHg at 25 °C, water vapour 24 mmHg → dry H₂ = 726 mmHg — Dalton's correction in every gas-lab measurement."
+  ],
+  "universalFacts": [
+    "STP (IUPAC) is now 273.15 K and 100 kPa, giving 22.7 L/mol; the older 'STP' at 1 atm gives 22.4 L/mol — state which convention the exam uses.",
+    "Boyle published in 1662, Charles's unpublished 1787 work was credited by Gay-Lussac in 1802 — the gas laws' history spans the birth of quantitative chemistry."
+  ],
+  "importantStatements": [
+    "At constant temperature the volume of a fixed mass of gas is inversely proportional to its pressure; at constant pressure, directly proportional to its kelvin temperature.",
+    "The total pressure of a mixture of non-reacting gases equals the sum of the partial pressures each gas would exert alone."
   ]
 }

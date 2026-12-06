@@ -17,7 +17,11 @@
     "## 5. Worked Example Types\n\n- **Type A — write and balance:** the combustion equation with coefficients.\n- **Type B — explain the soot:** C% and H : C ratio reasoning.\n- **Type C — list uses by category:** solvent / precursor / fuel with one example each.\n- **Type D — energy calculation:** heat released from mass of benzene burnt.",
     "## 6. Common Confusions\n\n**\"Sooty flame means incomplete equation\":** the equation is complete; the *flame* is locally fuel-rich — the soot is kinetics and mixing, not stoichiometry error. **\"Benzene is still a common solvent\":** carcinogenicity has largely retired it from open laboratory use — toluene is the modern stand-in."
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Benzene combusts like methane with a blue flame. ✅ High carbon content gives a smoky flame and abundant soot — evidence of unsaturation.",
+    "❌ Benzene's main use is as a fuel. ✅ Its value is as a chemical feedstock (styrene, phenol, nylon precursors) and solvent; fuel use is minor.",
+    "❌ Ring substitution changes the combustion equation's coefficients. ✅ Combustion is independent of substitution pattern: C₆H₆ + 7½O₂ → 6CO₂ + 3H₂O."
+  ],
   "bounds": [],
   "practice": [
     "Write and balance the combustion equation of benzene and explain the sooty flame.",
@@ -130,5 +134,50 @@
   ],
   "formulas": [
     "- 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O + heat\n- C% = 92.3; H : C = 1 : 1"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Write the combustion equation of benzene.",
+      "steps": [
+        "C₆H₆ + O₂ → CO₂ + H₂O",
+        "Balance: 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O",
+        "Sooty flame due to high carbon content"
+      ],
+      "answer": "2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O, with a smoky flame."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Benzene burns with a:",
+      "options": [
+        "Blue non-sooty flame",
+        "Sooty flame",
+        "Green flame",
+        "No flame"
+      ],
+      "answer": "B",
+      "explanation": "High carbon percentage."
+    },
+    {
+      "question": "The heat of combustion of benzene confirms its:",
+      "options": [
+        "Instability",
+        "Resonance stability",
+        "Basicity",
+        "Volatility"
+      ],
+      "answer": "B",
+      "explanation": "Lower than calculated."
+    }
+  ],
+  "specialNotes": [
+    "Compare measured vs theoretical heat of combustion — the difference evidences resonance energy."
+  ],
+  "importantTasks": [
+    "Balance the combustion of toluene as practice."
+  ],
+  "numericals": [
+    "Problem: Calculate the volume of O₂ at STP needed to burn 15.6 g of benzene."
   ]
 }

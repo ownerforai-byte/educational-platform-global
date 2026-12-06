@@ -175,5 +175,15 @@
   "importantNotes": [
     "E(X) = Σxᵢpᵢ; Var(X) = E(X²) − μ²; σ = √Var.",
     "E is linear; Var(aX+b) = a²Var(X) — shifts don't spread."
+  ],
+  "importantConcepts": [
+    "Mean (expectation): E(X) = Σxᵢpᵢ — the long-run average per trial, a weighted mean with probabilities as weights. Example: one die: E(X) = (1+2+3+4+5+6)/6 = 3.5 — not an attainable value, an average.",
+    "Variance: Var(X) = E(X²) − [E(X)]² — the mean SQUARE minus the SQUARE of the mean; both routes must agree. Example: one die: E(X²) = 91/6 ≈ 15.17, Var = 15.17 − 12.25 = 35/12 ≈ 2.92.",
+    "Standard deviation: σ = √Var(X) — the spread in the same units as X, the number quoted with the mean. Example: the die's σ ≈ 1.71: typical throws sit within about ±1.7 of 3.5.",
+    "Linearity of expectation: E(aX + b) = aE(X) + b — means shift and scale simply; variance scales as a² and ignores b. Example: doubling a payout doubles the mean and QUADRUPLES the variance."
+  ],
+  "importantStatements": [
+    "The expectation of a discrete random variable is the sum of each value weighted by its probability.",
+    "The variance of a random variable is the expectation of its square minus the square of its expectation."
   ]
 }

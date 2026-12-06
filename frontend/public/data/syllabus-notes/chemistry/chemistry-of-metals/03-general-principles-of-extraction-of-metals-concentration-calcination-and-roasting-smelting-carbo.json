@@ -21,7 +21,11 @@
     "**Verified PYQ NEB 2022 (2m): Explain why aluminium cannot be extracted by carbon reduction of its oxide but is obtained by the electrolysis of a solution of alumina in molten cryolite.** — Aluminium has a very large affinity for oxygen: Al₂O₃ has an extremely negative free energy of formation, so carbon reduction would require a temperature of about 2000 °C, and at such temperatures the aluminium produced reacts with the coke forming aluminium carbide (Al₄C₃) — the yield is poor and the process impractical. Instead, Al₂O₃ is dissolved in molten cryolite (Na₃AlF₆), which lowers the melting point to ~950 °C and increases conductivity, and the melt is electrolysed: Al³⁺ is discharged at the carbon-lined cathode as molten metal, so the electrical work does what carbon cannot.",
     "```svg Thermodynamic rationale — Ellingham-style reasoning for Al vs Na extraction\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">Al&#8322;O&#8323;: &#916;G formation very negative &#8594; very stable</text><text x=\"60\" y=\"100\">C cannot reduce Al&#8322;O&#8323; economically (needs &gt;2000&#176;C)</text><text x=\"60\" y=\"130\">&#8594; electrolytic reduction (Hall-H&#233;roult) instead</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">Na similarly: electrolysis of molten NaCl (Downs cell), not carbon reduction</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Roasting and calcination are interchangeable names for heating ore. ✅ Calcination heats carbonate/hydroxide ores in limited air (CO₂ off); roasting heats sulphide ores in excess air (SO₂ off, oxide forms).",
+    "❌ Froth floatation works for all ores. ✅ It needs sulphide particles that attach to pine-oil froth; oxide and carbonate ores use gravity or leaching instead.",
+    "❌ Concentration changes the chemical composition of the metal. ✅ It only removes gangue physically; the metal compound is untouched until calcination/roasting."
+  ],
   "bounds": [
     "Limit to remember: force on moving charge f = q(v×b); on a wire f = bil sinθ."
   ],
@@ -45,9 +49,7 @@
     "- ZnCO₃ → ZnO + CO₂ (calcination)\n- 2ZnS + 3O₂ → 2ZnO + 2SO₂ (roasting)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂; CO₂ + C → 2CO\n- 2Al + Fe₂O₃ → Al₂O₃ + 2Fe (thermite)\n- 2Al₂O₃ —cryolite, electrolysis→ 4Al + 3O₂"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Problem: Write the slag-forming reaction in the blast furnace."
   ],
   "keyPoints": [
     "Concentration: gravity washing, magnetic separation (Fe3O4), froth flotation (sulphides; pine oil + air, sulphide floats, gangue sinks). Calcination: no/limited air, carbonates/hydrates -> oxide (ZnCO3 -> ZnO + CO2; Al2O3.2H2O -> Al2O3). Roasting: excess air, sulphides -> oxide + SO2 (2ZnS + 3O2 -> 2ZnO + 2SO2), below melting point. Smelting/carbon reduction: ZnO + C -> Zn + CO; Fe2O3 + 3CO -> 2Fe + 3CO2 (CO in situ: C + O2 -> CO2, CO2 + C -> 2CO). Thermite: 2Al + Fe2O3 -> Al2O3 + 2Fe, ~850 kJ, rail welding. Electrochemical reduction: Na/K/Mg/Ca/Al; Hall-Heroult: Al2O3 2-5% in molten cryolite Na3AlF6 + CaF2 at ~950 C, carbon lining cathode, consumable carbon anodes burn to CO2; 2Al2O3 -> 4Al + 3O2. Al not by carbon: 2000 C + Al4C3 (NEB 2022)."
@@ -143,5 +145,47 @@
   ],
   "examNotes": [
     "In the Hall-Heroult description the marks sit on: cryolite's role (melting point + conductivity), cathode = carbon lining, anodes consumed — write all three."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define gangue, flux and slag.",
+      "steps": [
+        "Gangue — earthy impurities in the ore",
+        "Flux — substance added to combine with gangue",
+        "Slag — fusible product of flux + gangue, floats and is removed"
+      ],
+      "answer": "Flux converts infusible gangue into removable slag."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "In extraction of iron, the flux used is:",
+      "options": [
+        "SiO₂",
+        "CaCO₃",
+        "Al₂O₃",
+        "CO"
+      ],
+      "answer": "B",
+      "explanation": "Lime removes silica."
+    },
+    {
+      "question": "Slag is:",
+      "options": [
+        "Pure metal",
+        "Fusible waste product",
+        "The ore",
+        "The flux"
+      ],
+      "answer": "B",
+      "explanation": "CaSiO₃ in iron making."
+    }
+  ],
+  "specialNotes": [
+    "Acidic gangue needs basic flux and vice versa — the pairing rule."
+  ],
+  "importantTasks": [
+    "Match four ores with their gangue and suitable flux."
   ]
 }

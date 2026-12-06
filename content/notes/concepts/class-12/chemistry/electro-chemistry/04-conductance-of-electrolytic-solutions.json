@@ -164,5 +164,14 @@
   "importantNotes": [
     "Λm = 1000κ/M; on dilution κ falls but Λm rises — they count different things.",
     "Kohlrausch's law (Λ°m = Σ νλ°) holds at infinite dilution and yields Λ° for weak electrolytes indirectly."
+  ],
+  "importantConcepts": [
+    "Conductance quantities: G (Siemens, reciprocal resistance) → κ (conductivity, S/cm) → Λm (molar conductivity = κ × 1000/M) — each removes one concentration effect. Example: dilution raises Λm because ions spread and interact less.",
+    "Strong vs weak electrolytes: strong electrolytes' Λm plateaus at high dilution (complete ionisation); weak electrolytes' Λm climbs steeply (degree of ionisation grows). Example: NaCl's Λm rises gently with dilution; CH₃COOH's rockets up — the Kohlrausch contrast.",
+    "Kohlrausch's law: Λ°m = ν₊λ°₊ + ν₋λ°₋ — limiting molar conductivity is the sum of ionic contributions; it lets you compute Λ° for weak acids from strong ones. Example: Λ°(CH₃COOH) = Λ°(HCl) + Λ°(CH₃COONa) − Λ°(NaCl) — the subtraction trick."
+  ],
+  "importantStatements": [
+    "Molar conductivity increases with dilution because the total volume of solution containing one mole of electrolyte increases.",
+    "Kohlrausch's law states that the limiting molar conductivity of an electrolyte is the sum of the independent contributions of its ions."
   ]
 }

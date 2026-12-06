@@ -140,5 +140,23 @@
   ],
   "importantTasks": [
     "Solve one mixed series-parallel network completely."
+  ],
+  "formulas": [
+    "- V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform"
+  ],
+  "keyPoints": [
+    "V_out = V × R₂/(R₁+R₂); potentiometer: E ∝ balancing length."
+  ],
+  "importantConcepts": [
+    "**A divider taps a fraction; a potentiometer taps any fraction continuously.**"
+  ],
+  "examples": [
+    "***Volume knob*** — a slider sweeping the divider fraction 0→1."
+  ],
+  "universalFacts": [
+    "Sensor readouts (LDR, thermistor dividers) are the interface between physics and microcontrollers."
+  ],
+  "importantStatements": [
+    "\"For a uniform potentiometer wire carrying steady current, the potential drop per unit length is constant.\""
   ]
 }

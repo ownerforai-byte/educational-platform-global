@@ -321,5 +321,37 @@
   ],
   "importantTasks": [
     "Solve one three-force equilibrium problem by components."
+  ],
+  "formulas": [
+    "Application formula for Resolution of Vectors and Unit Vectors",
+    "Derivation result for Resolution of Vectors and Unit Vectors"
+  ],
+  "importantConcepts": [
+    "Unit vectors î, ĵ, k̂ form an orthonormal basis: any vector = x î + y ĵ + z k̂ with magnitude √(x²+y²+z²) — the algebraic home of geometry.",
+    "Direction cosines (l, m, n) satisfy l² + m² + n² = 1 — the 3D generalisation of the unit-vector idea."
+  ],
+  "examples": [
+    "Real-world application of Resolution of Vectors and Unit Vectors",
+    "Practical demonstration of Resolution of Vectors and Unit Vectors concepts",
+    "Diagram-based question on Resolution of Vectors and Unit Vectors",
+    "Application in daily life involving Resolution of Vectors and Unit Vectors"
+  ],
+  "universalFacts": [
+    "The cross product was independently developed by Josiah Willard Gibbs and Oliver Heaviside in the 1880s as part of their effort to simplify vector calculus for physics applications.",
+    "The cross product is unique to three dimensions (and seven dimensions with a special construction). In 3D, it is essential for describing rotation, angular momentum, and magnetic forces.",
+    "In computer graphics, the cross product is used to compute surface normals for lighting calculations. The normal vector determines how light reflects off a 3D surface, creating the illusion of depth and texture.",
+    "The scalar triple product $\\vec{A} \\cdot (\\vec{B} \\times \\vec{C})$ is used to determine if three vectors are coplanar — if the volume they enclose is zero, the vectors lie in the same plane.",
+    "In quantum mechanics, the commutation relation $[x, p_x] = i\\hbar$ is analogous to the cross product's anti-commutative property — order matters, and swapping changes the sign.",
+    "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
+    "Understanding resolution of vectors and unit vectors builds the foundation for more advanced topics in mathematics.",
+    "Real-world applications of resolution of vectors and unit vectors span engineering, physics, economics, and computer science."
+  ],
+  "keyPoints": [
+    "Resolution splits a vector into perpendicular components: aₓ = a cos θ, a_y = a sin θ — the 50 N force at 37° becomes (40, 30) N by the 3-4-5 triangle.",
+    "Unit vectors î, ĵ, k̂ are the coordinate grammar: a = aₓî + a_yĵ + a_zk̂ — components plus basis vectors rebuild the vector anywhere in space."
+  ],
+  "importantStatements": [
+    "A vector in a plane may be resolved into two perpendicular components whose vector sum equals the original vector.",
+    "The rectangular components of a vector are its projections on the coordinate axes, each equal to the magnitude times the cosine of the angle with that axis."
   ]
 }

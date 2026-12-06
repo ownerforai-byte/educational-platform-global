@@ -41,20 +41,33 @@ import com.ravikisan.platform.compose.ui.theme.RnShapes
 import kotlinx.coroutines.delay
 
 /**
- * Floating revision notice shown every time the app opens: study material is
- * for REVISION and a teacher should be consulted first. Auto-appears a moment
- * after launch over the content, can be dismissed, and offers the full
- * disclaimer page. Re-shown on every fresh launch (state lives in remember,
- * not rememberSaveable).
+ * Floating revision notice: study material is for REVISION and a teacher
+ * should be consulted first. Auto-appears a moment after launch over the
+ * content, can be dismissed, and offers the full disclaimer page.
+ *
+ * Shown ONCE per account: acknowledging it records [accountKey] in the
+ * device-local prefs, so the same account never sees it again (a different
+ * account on this device still gets its own first-time notice).
  */
 @Composable
 fun RevisionNoticePopup(
+    accountKey: String?,
     onOpenDisclaimer: () -> Unit = {},
     modifier: Modifier = Modifier,
     autoShowAfterMs: Long = 900L,
 ) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val prefs = remember(context) {
+        context.applicationContext.getSharedPreferences("rn_revision_notice", android.content.Context.MODE_PRIVATE)
+    }
+    val seenKey = "seen:${accountKey.orEmpty()}"
     var visible by remember { mutableStateOf(false) }
-    var dismissed by remember { mutableStateOf(false) }
+    var dismissed by remember { mutableStateOf(prefs.getBoolean(seenKey, false)) }
+
+    fun acknowledge() {
+        dismissed = true
+        prefs.edit().putBoolean(seenKey, true).apply()
+    }
 
     LaunchedEffect(Unit) {
         delay(autoShowAfterMs)
@@ -99,7 +112,7 @@ fun RevisionNoticePopup(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    IconButton(onClick = { dismissed = true }, modifier = Modifier.size(32.dp)) {
+                    IconButton(onClick = { acknowledge() }, modifier = Modifier.size(32.dp)) {
                         Icon(
                             Icons.Filled.Close,
                             contentDescription = "Dismiss",
@@ -113,8 +126,8 @@ fun RevisionNoticePopup(
                     horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    TextButton(onClick = { dismissed = true }) { Text("Got it") }
-                    TextButton(onClick = { dismissed = true; onOpenDisclaimer() }) { Text("Full disclaimer") }
+                    TextButton(onClick = { acknowledge() }) { Text("Got it") }
+                    TextButton(onClick = { acknowledge(); onOpenDisclaimer() }) { Text("Full disclaimer") }
                 }
             }
         }

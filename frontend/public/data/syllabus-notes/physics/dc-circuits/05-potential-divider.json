@@ -16,17 +16,14 @@
     "**Potential divider — outputs classified**\n\n| Configuration | Output | Use |\n|---|---|---|\n| Two resistors | Vout = V R2/(R1+R2) | Fixed fraction |\n| Rheostat | Variable output | Volume, dimmer |\n| Loaded divider | Drops when loaded | Buffer needed |"
   ],
   "examNotes": [
-    "Focus on numerical problems from Potential Divider",
+    "Mark current directions on the circuit diagram before writing loop equations — wrong assumed directions only flip signs, not results.",
     "Practice previous year questions on Potential Divider",
     "Learn the derivations for Potential Divider thoroughly",
     "Review common mistakes related to Potential Divider"
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Potential Divider formula",
-    "Trick 2: Elimination technique for Potential Divider MCQs",
-    "Trick 3: Dimensional analysis shortcut for Potential Divider",
-    "Trick 4: Memory aid for Potential Divider formulas",
-    "Trick 5: Time-saving approach for Potential Divider problems"
+    "Divider output: V_out = V·R₂/(R₁+R₂) across the lower resistor — loaded dividers need the load in parallel with R₂ (compute the combination first).",
+    "Rheostat vs potentiometer wording: a potential divider TAPS a fraction of the voltage; a rheostat varies series resistance — name the distinction for terminology marks."
   ],
   "practiceQuestions": [
     "Q2. Solve problems related to Potential Divider.",
@@ -38,7 +35,7 @@
     "Solve at least 5 problems on potential divider from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type.",
+    "Solve one divider problem.",
     "A potential divider with $R_1 = 4\\\\\\\\,\\\text{k}\\\\\\\\Omega$ and $R_2 = 6\\\\\\\\,\\\text{k}\\\\\\\\Omega$ is connected across a 12 V battery. Find the output voltage across $R_2$ and the current through the divider. Solution: $V_{out} = 12 \\\times 6/(4+6) = 7.2$ V. $I = 12/(4+6) = 1.2$ mA. Check: $V_{R1} = 1.2 \\\times 4 = 4.8$ V, so $V_{out} = 12 - 4.8 = 7.2$ V.",
     "The same divider above is loaded with a $12\\\\\\\\,\\\text{k}\\\\\\\\Omega$ resistor across $R_2$. Find the new output voltage. Solution: $R_2' = (6 \\\times 12)/(6+12) = 4\\\\\\\\,\\\text{k}\\\\\\\\Omega$. $V_{out} = 12 \\\times 4/(4+4) = 6$ V. The voltage dropped from 7.2 V to 6 V due to loading.",
     "Design a potential divider from a 12 V source to provide 5 V with no load. The current drawn should not exceed 1 mA. Solution: $R_1 + R_2 = 12/0.001 = 12\\\\\\\\,\\\text{k}\\\\\\\\Omega$. $V_{out} = 12 \\\\\\\\cdot R_2/12000 = 5$, so $R_2 = 5000\\\\\\\\,\\\\\\\\Omega$, $R_1 = 7000\\\\\\\\,\\\\\\\\Omega$.",
@@ -47,34 +44,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Potential Divider is in:",
+      "question": "In a series circuit, the quantity that stays the same is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Voltage",
+        "Current",
+        "Resistance",
+        "Power"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Single path."
     },
     {
-      "question": "For Potential Divider, which condition is necessary?",
+      "question": "Kirchhoff's junction rule expresses conservation of:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Energy",
+        "Charge",
+        "Mass",
+        "Momentum"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Potential Divider?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "No charge accumulation."
     },
     {
       "question": "Which statement about Potential Divider is FALSE?",
@@ -86,5 +75,88 @@
       ],
       "answer": "C"
     }
+  ],
+  "confusion": [
+    "❌ Adding a resistor always increases resistance. ✅ In parallel, total resistance DROPS below the smallest branch."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Analyse series-parallel circuits and potential dividers.",
+      "steps": [
+        "Series: R = ΣRᵢ, same current",
+        "Parallel: 1/R = Σ1/Rᵢ, same voltage",
+        "Potential divider: V_out = V·R₂/(R₁+R₂)",
+        "Kirchhoff's rules for complex networks"
+      ],
+      "answer": "Series shares current, parallel shares voltage; dividers tap a fraction of the source voltage."
+    },
+    {
+      "id": "2",
+      "question": "State Kirchhoff's laws and apply them.",
+      "steps": [
+        "Junction rule — ΣI in = ΣI out (charge conservation)",
+        "Loop rule — ΣΔV = 0 (energy conservation)",
+        "Sign conventions for EMF and drops",
+        "Solve simultaneous equations"
+      ],
+      "answer": "Kirchhoff's rules extend Ohm's law to any network via conservation laws."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "In a series circuit, the quantity that stays the same is:",
+      "options": [
+        "Voltage",
+        "Current",
+        "Resistance",
+        "Power"
+      ],
+      "answer": "B",
+      "explanation": "Single path."
+    },
+    {
+      "question": "Kirchhoff's junction rule expresses conservation of:",
+      "options": [
+        "Energy",
+        "Charge",
+        "Mass",
+        "Momentum"
+      ],
+      "answer": "B",
+      "explanation": "No charge accumulation."
+    }
+  ],
+  "specialNotes": [
+    "EMF vs terminal voltage: V = ε − Ir (discharging) — the internal-resistance distinction."
+  ],
+  "importantNotes": [
+    "Series/parallel rules; potential divider.",
+    "Kirchhoff's junction and loop rules."
+  ],
+  "numericals": [
+    "Problem: Two resistors 4 Ω and 6 Ω in series across 20 V — find current and each voltage drop.",
+    "Problem: Apply Kirchhoff's laws to a two-loop circuit and find the currents."
+  ],
+  "importantTasks": [
+    "Solve one mixed series-parallel network completely."
+  ],
+  "formulas": [
+    "- V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform"
+  ],
+  "keyPoints": [
+    "V_out = V × R₂/(R₁+R₂); potentiometer: E ∝ balancing length."
+  ],
+  "importantConcepts": [
+    "**A divider taps a fraction; a potentiometer taps any fraction continuously.**"
+  ],
+  "examples": [
+    "***Volume knob*** — a slider sweeping the divider fraction 0→1."
+  ],
+  "universalFacts": [
+    "Sensor readouts (LDR, thermistor dividers) are the interface between physics and microcontrollers."
+  ],
+  "importantStatements": [
+    "\"For a uniform potentiometer wire carrying steady current, the potential drop per unit length is constant.\""
   ]
 }

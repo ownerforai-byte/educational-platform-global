@@ -143,5 +143,89 @@
   ],
   "examNotes": [
     "For radical equations, state the sign condition before squaring and test both candidates after - the filter is where the marks live."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the domain of f(x) = 1/(x² − 4).",
+      "steps": [
+        "Denominator ≠ 0",
+        "x² ≠ 4 → x ≠ ±2"
+      ],
+      "answer": "ℝ − {−2, 2}."
+    },
+    {
+      "id": "2",
+      "question": "Find the range of f(x) = x² + 1.",
+      "steps": [
+        "x² ≥ 0 for all real x",
+        "x² + 1 ≥ 1",
+        "Every value ≥ 1 attained"
+      ],
+      "answer": "[1, ∞)."
+    },
+    {
+      "id": "3",
+      "question": "If f(x) = 2x + 3 and g(x) = x², find (f∘g)(x) and (g∘f)(x).",
+      "steps": [
+        "f∘g: f(g(x)) = 2x² + 3",
+        "g∘f: g(f(x)) = (2x+3)²",
+        "They differ — composition is not commutative"
+      ],
+      "answer": "(f∘g)(x) = 2x²+3; (g∘f)(x) = (2x+3)²."
+    },
+    {
+      "id": "4",
+      "question": "Show f(x) = 2x + 5 is one-one and onto (bijective) on ℝ.",
+      "steps": [
+        "One-one: f(a)=f(b) → 2a+5=2b+5 → a=b",
+        "Onto: y = 2x+5 → x = (y−5)/2 exists for every y",
+        "Both hold → bijection"
+      ],
+      "answer": "Bijective; f⁻¹(x) = (x−5)/2."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The domain of √(x − 3) is:",
+      "options": [
+        "ℝ",
+        "[3, ∞)",
+        "(3, ∞)",
+        "(−∞, 3]"
+      ],
+      "answer": "B",
+      "explanation": "Radical needs x − 3 ≥ 0; the endpoint is allowed."
+    },
+    {
+      "question": "f is one-one if:",
+      "options": [
+        "f(a) = f(b) ⇒ a = b",
+        "Every y has a pre-image",
+        "f is continuous",
+        "f(0) = 0"
+      ],
+      "answer": "A",
+      "explanation": "Distinct inputs give distinct outputs."
+    },
+    {
+      "question": "(f∘g)(x) means:",
+      "options": [
+        "f(x)·g(x)",
+        "f(g(x))",
+        "g(f(x))",
+        "f(x) + g(x)"
+      ],
+      "answer": "B",
+      "explanation": "Composition applies g first, then f."
+    }
+  ],
+  "specialNotes": [
+    "Domain blockers: division by zero, even roots of negatives, log of non-positives — scan for all three before answering.",
+    "Inverse exists only for bijections; graph of f⁻¹ is the mirror of f in y = x."
+  ],
+  "importantTasks": [
+    "Compute domain and range for one rational and one radical function.",
+    "Verify one inverse function by composing both ways."
   ]
 }

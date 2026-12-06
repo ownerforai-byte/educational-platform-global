@@ -47,7 +47,9 @@
     "OIL RIG: oxidation = loss of electrons/ON increase; reduction = gain/ON decrease; both simultaneous. Oxidising agent accepts e⁻ (is reduced): KMnO₄, K₂Cr₂O₇, F₂, O₂. Reducing agent donates e⁻ (is oxidised): Zn, H₂, CO, C. Electrochemical series ranks reduction tendency; higher metal displaces lower's ion (Zn + CuSO₄; E° −0.76 vs +0.34 V). F₂ strongest oxidising halogen (EN 4.0, E° +2.87 V); order F₂ > Cl₂ > Br₂ > I₂. Disproportionation: one element both oxidised and reduced (Cl₂ + 2OH⁻; 2H₂O₂). H₂O₂ dual: oxidant (Fe²⁺ → Fe³⁺) and reductant (Cl₂ → Cl⁻ + O₂)."
   ],
   "summary": "Redox is electron bookkeeping: **oxidation is loss, reduction is gain** (OIL RIG), and because electrons are conserved the two always run together — one species climbs in oxidation number while another falls. The **oxidising agent** accepts electrons and is itself reduced (KMnO₄, K₂Cr₂O₇, O₂, F₂); the **reducing agent** donates them and is itself oxidised (Zn, H₂, CO, C) — role and fate are always opposite. The **electrochemical series** ranks these tendencies by standard electrode potential, so a higher metal displaces a lower one from its salt: zinc (−0.76 V) throws copper (+0.34 V) out of CuSO₄, and fluorine — smallest, most electronegative, +2.87 V — stands unbeaten as the strongest oxidising halogen. Special cases complete the picture: **disproportionation** splits one element into two states (Cl₂ in alkali; 2H₂O₂), and **hydrogen peroxide** lives at the −1 pivot, oxidising Fe²⁺ to Fe³⁺ with one hand and reducing Cl₂ to chloride with the other. Three generations of definitions — oxygen/hydrogen, electrons, oxidation numbers — nest inside each other, and the third one governs the balancing methods of the next topic.",
-  "specialNotes": [],
+  "specialNotes": [
+    "Oxidising agent is itself reduced — the reversed-terminology trap."
+  ],
   "importantStatements": [
     "\"Oxidation is the loss of electrons and reduction is the gain of electrons; the two processes occur simultaneously in a redox reaction.\""
   ],
@@ -62,14 +64,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 01 general and electronic concept of oxidation and reduction?",
+      "question": "Oxidation involves:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Gain of electrons",
+        "Loss of electrons",
+        "Gain of protons",
+        "No change"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "OIL RIG."
+    },
+    {
+      "question": "In Zn + CuSO₄ → ZnSO₄ + Cu, the oxidising agent is:",
+      "options": [
+        "Zn",
+        "CuSO₄",
+        "ZnSO₄",
+        "Cu"
+      ],
+      "answer": "B",
+      "explanation": "Cu²⁺ reduced."
     }
   ],
   "importantConcepts": [
@@ -252,5 +266,8 @@
   },
   "universalFacts": [
     "Respiration is a redox relay: glucose is oxidised (C from 0 toward +4) while O₂ is reduced (0 → −2 in water) — the same electron accounting as a zinc-copper cell, at 37 °C."
+  ],
+  "numericals": [
+    "Problem: Compute the oxidation number of S in H₂SO₄, S₈ and Na₂S₂O₃."
   ]
 }

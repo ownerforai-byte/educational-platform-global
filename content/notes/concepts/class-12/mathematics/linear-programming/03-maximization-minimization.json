@@ -199,5 +199,9 @@
     "Maximisation: evaluate Z = ax + by at all corners, take the largest",
     "Minimisation with ≥ constraints: feasible region lies AWAY from origin; corners often on the constraint lines",
     "Multiple optima: equal Z at two adjacent corners → every point on that edge is optimal (alternate optima)"
+  ],
+  "keyPoints": [
+    "Corner-point theorem is the whole method: evaluate Z at each vertex, compare, and report BOTH the value and the vertex.",
+    "When two corners tie, every point on the joining edge is optimal — a tie is information, not an error."
   ]
 }

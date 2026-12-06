@@ -40,9 +40,7 @@
     "**NEB 2022 (3m): Using Eₙ = −2.18 × 10⁻¹⁸/n² J, calculate the energy of the electron in the second orbit of hydrogen.** — E₂ = −2.18 × 10⁻¹⁸/(2)² = −2.18 × 10⁻¹⁸/4 = **−5.45 × 10⁻¹⁹ J**. The negative sign shows the electron is bound; the zero of energy is at infinite separation."
   ],
   "numericals": [
-    "Use  En(H) = −13.6 Z²/n² eV  — pick reasonable values, solve, and check the units.",
-    "Use  hν = ΔE  — pick reasonable values, solve, and check the units.",
-    "Use  λ = h/(mv) (de Broglie)  — pick reasonable values, solve, and check the units."
+    "Problem: Calculate the radius of the first Bohr orbit (0.529 Å) and the energy of the n = 2 level."
   ],
   "mcqs": [
     {
@@ -290,5 +288,24 @@
       "answer": "B",
       "explanation": "Bohr vs quantum picture."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Bohr's postulates and their application to hydrogen.",
+      "steps": [
+        "Electrons revolve in fixed orbits without radiating",
+        "Angular momentum mvr = nh/2π — quantisation",
+        "Energy radiated only in jumps: hν = E₂ − E₁",
+        "Explains hydrogen line spectrum"
+      ],
+      "answer": "Quantised orbits and jump-emission reproduce the hydrogen spectrum."
+    }
+  ],
+  "specialNotes": [
+    "Radius rₙ ∝ n² and energy Eₙ = −13.6/n² eV — the two derived results to memorise."
+  ],
+  "importantTasks": [
+    "Derive the energy expression Eₙ = −13.6/n² eV from the postulates."
   ]
 }

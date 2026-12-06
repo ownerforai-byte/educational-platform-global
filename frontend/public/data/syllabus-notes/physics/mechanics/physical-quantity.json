@@ -27,7 +27,7 @@
     "Why are 5 kg and 5 N not interchangeable?"
   ],
   "universalFacts": [
-    "A measurement needs a unit.",
+    "A measurement needs a unit: 5 alone is a number; 5 m, 5 s and 5 N are three different physical quantities — the unit carries both the kind and the scale.",
     "Scalars and vectors obey different addition rules.",
     "Mass is not weight; distance is not displacement."
   ],
@@ -46,17 +46,13 @@
     "Why are 5 kg and 5 N not interchangeable?"
   ],
   "formulas": [
-    "1 N=1 kg m s⁻²; 1 J=1 kg m² s⁻².",
+    "Base-unit anatomy: 1 N = 1 kg·m/s² and 1 J = 1 kg·m²/s² = 1 N·m — every derived unit is its defining equation in base units, which is also how dimensional checks work.",
     "Speed=distance/time; velocity=displacement/time and includes direction."
   ],
   "keyPoints": [
-    "A measurement needs a unit.",
-    "Scalars and vectors obey different addition rules.",
-    "Mass is not weight; distance is not displacement.",
-    "A physical quantity is a number times a unit",
-    "Base quantities in mechanics are mass, length and time",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "A measurement needs a unit: 5 kg and 5 s are different quantities; 5 alone is just a number — write the unit every time.",
+    "Convert units before substituting: 72 km/h → 20 m/s before v = d/t; the factor 3.6 belongs in the working.",
+    "Quote the unit with the result: the final line reads 'E = 4.5 × 10³ J' — unit included, exponent tidy, significant figures honest."
   ],
   "summary": "Physics uses quantities, units and correct mathematical structure. Distinguishing scalar from vector quantities prevents errors in displacement, velocity and force calculations.",
   "specialNotes": [
@@ -64,17 +60,17 @@
     "Do not report weight in kilograms or mass in newtons."
   ],
   "importantStatements": [
-    "A measurement needs a unit.",
+    "A number becomes a physical quantity only when a unit is attached — the unit carries the scale (metres vs miles) and the kind (length vs time), and without it the value is meaningless.",
     "Scalars and vectors obey different addition rules.",
     "Mass is not weight; distance is not displacement."
   ],
   "importantNotes": [
-    "A measurement needs a unit.",
+    "A measurement needs a unit: carry it through every line of the numerical — losing the unit midway is how '20' appears where '20 m/s' was meant.",
     "Scalars and vectors obey different addition rules.",
     "Mass is not weight; distance is not displacement."
   ],
   "examShortTricks": [
-    "1 N=1 kg m s⁻²; 1 J=1 kg m² s⁻².",
+    "Sanity-check with base units: 1 N = 1 kg·m/s², 1 J = 1 kg·m²/s² — if a force answer arrives in kg·m/s, the equation used was wrong, and the units said so before the arithmetic did.",
     "Speed=distance/time; velocity=displacement/time and includes direction."
   ],
   "examNotes": [
@@ -83,13 +79,11 @@
     "Why are 5 kg and 5 N not interchangeable?"
   ],
   "importantConcepts": [
-    "A measurement needs a unit.",
-    "Scalars and vectors obey different addition rules.",
-    "Mass is not weight; distance is not displacement.",
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Physical quantity = magnitude + unit — a measurement without a unit is a number, not a quantity. Example: '5' says nothing; '5 kg', '5 s' and '5 N' are three different physical facts.",
+    "Fundamental and derived quantities — seven bases (length, mass, time, current, temperature, amount, luminous intensity) build the rest. Example: speed (m/s), force (kg·m/s²) and energy (kg·m²/s²) are derived, each traceable to base units.",
+    "SI prefixes scale units by powers of ten — milli (10⁻³), centi (10⁻²), kilo (10³), mega (10⁶), giga (10⁹). Example: 1 GHz processor and 500 nm light sit seven orders apart on the same ladder.",
+    "Rounding and significant figures — keep the inputs' least precise figure count; 2.50 s has three significant figures, 0.025 has two. Example: multiplying 8.764 (4 s.f.) by 2.1 (2 s.f.) must report 2 s.f. — 18, not 18.404.",
+    "Order of magnitude — round to the nearest power of ten for sanity checks: a human is order 10⁰ m tall, a cell 10⁻⁵ m, an atom 10⁻¹⁰ m. Example: if a computed atom size comes out 10⁻³ m, the arithmetic is wrong before checking."
   ],
   "importantTasks": [
     "Classify force, mass, time and energy as scalar or vector.",
@@ -193,5 +187,8 @@
       ],
       "answer": "20 m/s, built from length and time."
     }
+  ],
+  "numericals": [
+    "Problem: Express the unit of momentum in base SI units."
   ]
 }

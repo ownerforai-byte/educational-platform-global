@@ -80,5 +80,72 @@
   "tabGroup": "Atomic-Structure-Learner-Notes",
   "source": "ravikishan",
   "duplicateType": 2,
-  "filename": "27-thomson-plum-pudding-model.json"
+  "filename": "27-thomson-plum-pudding-model.json",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe Thomson's plum-pudding model and its fate.",
+      "steps": [
+        "Atom = uniform positive sphere with embedded electrons (like plums in pudding)",
+        "Explains electrical neutrality",
+        "Failed to explain α-scattering large-angle deflections",
+        "Superseded by Rutherford's nuclear model"
+      ],
+      "answer": "Thomson's diffuse-positive model matched neutrality but could not survive the α-scattering evidence."
+    }
+  ],
+  "examNotes": [
+    "Present the model's prediction vs the observed result — the contradiction is the answer."
+  ],
+  "mcs": [
+    {
+      "question": "Thomson's model pictures the atom as:",
+      "options": [
+        "Nucleus + orbits",
+        "Positive sphere with embedded electrons",
+        "Empty space",
+        "Nucleus only"
+      ],
+      "answer": "B",
+      "explanation": "Plum-pudding."
+    },
+    {
+      "question": "The α-scattering result that disproved Thomson's model:",
+      "options": [
+        "Most α pass straight",
+        "Large-angle deflections",
+        "Neutrality",
+        "Spectra"
+      ],
+      "answer": "B",
+      "explanation": "Needs a concentrated core."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: model + contradiction."
+  ],
+  "specialNotes": [
+    "Know the model order: Dalton → Thomson → Rutherford → Bohr → quantum mechanical."
+  ],
+  "numericals": [
+    "Conceptual: why does the plum-pudding model predict only small-angle α deflections?"
+  ],
+  "importantTasks": [
+    "Contrast the plum-pudding model's prediction with the α-scattering result."
+  ],
+  "keyPoints": [
+    "Thomson's 1904 model: the atom is a sphere of positive charge with electrons embedded like plums in a pudding — overall neutral, radius ~10⁻¹⁰ m."
+  ],
+  "importantConcepts": [
+    "Thomson's model explained what was then known: neutrality (equal positive and negative charge), ionisation (electrons could be removed), and atomic stability (electrons in equilibrium positions). Example: it predicted small-angle α-scattering only — which Rutherford's data then demolished.",
+    "The model's death by experiment: large-angle α deflections are impossible off a diffuse positive sphere — Rutherford's gold foil replaced the pudding with a nucleus. Example: Thomson's own assistant Rutherford did the killing — a rare student-supersedes-teacher story."
+  ],
+  "examShortTricks": [
+    "State the model, its one success (neutrality, small-angle scattering), and its failure (large-angle deflections) — three sentences, full marks.",
+    "Link the model to the cathode-ray discovery: Thomson identified the electron in 1897 and built the atom around it — history in one line."
+  ],
+  "importantStatements": [
+    "Thomson proposed that an atom is a uniform sphere of positive charge in which electrons are embedded, giving overall neutrality.",
+    "The model could not explain the large-angle scattering of α-particles, which led to its replacement by Rutherford's nuclear model."
+  ]
 }

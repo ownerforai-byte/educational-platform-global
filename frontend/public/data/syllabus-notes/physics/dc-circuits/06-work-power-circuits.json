@@ -29,7 +29,7 @@
     "Solve at least 5 problems on work and power in circuits from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Solve one constant and one variable-force work problem."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the physics curriculum and appears consistently in examinations.",
@@ -51,18 +51,14 @@
   ],
   "formulas": [],
   "keyPoints": [
-    "P = I^2 R = V I",
-    "Energy = P t",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "P = I²R = VI = V²/R: three forms of Joule heating — use I²R when current is common (series), V²/R when voltage is common (parallel); a 2 A current through 10 Ω dissipates 40 W.",
+    "Energy = Pt: a 40 W lamp for 25 hours consumes 1 kWh — the electricity board's unit equals 3.6 × 10⁶ J, and billing is this multiplication.",
+    "Convert units before substituting: mA to A and kΩ to Ω before P = I²R — 2 mA through 10 kΩ is (2 × 10⁻³)² × 10⁴ = 0.04 W, not 40 W.",
+    "Quote the unit with the result: 'P = 40 W' or 'E = 1 kWh = 3.6 MJ' — watts for rates, kilowatt-hours for totals; the two answer different questions."
   ],
   "summary": "Work and Power in Circuits is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Work and Power in Circuits applies",
-    "Note 2: Work and Power in Circuits connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Work and Power in Circuits",
-    "Note 4: Remember the units and dimensions involved in Work and Power in Circuits",
-    "Note 5: Work and Power in Circuits frequently appears in examination questions"
+    "Sign of work: positive when force aids motion, negative when opposing — state it."
   ],
   "importantStatements": [
     "Electrical power in a resistor is the heat produced per second. A device rated 60 W at 220 V is designed for that voltage. At a lower voltage it draws less current and produces less than 60 W.",
@@ -70,54 +66,41 @@
     "A 60 W, 220 V lamp is run at 220 V for 10 minutes. Find the current and the energy used. At the rated voltage, P = 60 W. I = P/V = 60/220 = 0.27 A."
   ],
   "importantNotes": [
-    "Note 2: Remember the distinction between different types in Work and Power in Circuits",
-    "Note 3: Work and Power in Circuits has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Work and Power in Circuits",
-    "Note 5: Cross-check your answers using alternative methods for Work and Power in Circuits"
+    "Mechanical-to-electrical bridge: W = Fd cos θ and P = Fv are the same ideas as W = VIt and P = VI — a motor lifting at F = 200 N, v = 0.5 m/s draws P = 100 W minimum; real motors draw more because efficiency is not 1.",
+    "Variable force → area under F–x graph."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Work and Power in Circuits formula",
-    "Trick 2: Elimination technique for Work and Power in Circuits MCQs",
-    "Trick 3: Dimensional analysis shortcut for Work and Power in Circuits",
-    "Trick 4: Memory aid for Work and Power in Circuits formulas",
-    "Trick 5: Time-saving approach for Work and Power in Circuits problems"
+    "Series bulbs: power divides inversely with resistance (P = I²R) — the HIGHEST resistance bulb glows brightest in series; the lowest in parallel.",
+    "Energy billing: 1 kWh = 3.6×10⁶ J — convert appliance watts × hours directly to units."
   ],
   "examNotes": [
-    "Focus on numerical problems from Work and Power in Circuits",
+    "Mention θ = 90° → W = 0 cases (carrying a load horizontally) — standard conceptual marks.",
     "Practice previous year questions on Work and Power in Circuits",
     "Learn the derivations for Work and Power in Circuits thoroughly",
     "Review common mistakes related to Work and Power in Circuits"
   ],
   "mcs": [
     {
-      "question": "The primary application of Work and Power in Circuits is in:",
+      "question": "Work done by centripetal force in circular motion is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Maximum",
+        "Zero",
+        "Negative",
+        "mv²/r"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Force ⊥ displacement."
     },
     {
-      "question": "For Work and Power in Circuits, which condition is necessary?",
+      "question": "1 horsepower ≈:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "746 W",
+        "1000 W",
+        "550 W",
+        "100 W"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Work and Power in Circuits?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "Standard conversion."
     },
     {
       "question": "Which statement about Work and Power in Circuits is FALSE?",
@@ -131,18 +114,11 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Work and Power in Circuits",
-    "Concept 2: Key theorem or principle in Work and Power in Circuits",
-    "Concept 3: Important application area of Work and Power in Circuits",
-    "Concept 4: Fundamental relationship in Work and Power in Circuits",
-    "Concept 5: Connection between Work and Power in Circuits and other topics"
+    "Power triangle: P = VI = I²R = V²/R — use I²R when current is common (series), V²/R when voltage is common (parallel).",
+    "Rating and reality: a '100 W/220 V' bulb draws 100 W only at 220 V; at lower voltage P ∝ V²/R drops quadratically — dimming is quadratic."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Work and Power in Circuits",
-    "Task 2: Derive the main formula for Work and Power in Circuits",
-    "Task 3: Create a concept map for Work and Power in Circuits",
-    "Task 4: Practice previous year exam questions on Work and Power in Circuits",
-    "Task 5: Explain Work and Power in Circuits to a peer or study group"
+    "Compute one variable-force work from an F–x graph."
   ],
   "mcqs": [
     {
@@ -198,5 +174,9 @@
       ],
       "answer": "0.27 A and 3.6 × 10^4 J."
     }
+  ],
+  "numericals": [
+    "Problem: A 50 N force at 60° moves a body 5 m. Find the work done.",
+    "Problem: A 60 kg person climbs 5 m stairs in 10 s. Find the power (g = 10)."
   ]
 }

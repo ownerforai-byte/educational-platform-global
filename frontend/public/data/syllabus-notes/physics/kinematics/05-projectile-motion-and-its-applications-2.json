@@ -80,17 +80,12 @@
   ],
   "summary": "Projectile motion is the superposition of constant horizontal velocity and vertical free fall, giving a parabolic path. The three headline results — $T = 2u\\sin\\theta/g$, $H = u^2\\sin^2\\theta/2g$, $R = u^2\\sin2\\theta/g$ — all follow from the component equations, with maximum range at 45° and equal ranges at complementary angles. Speed at the top is $u\\cos\\theta$ (never zero), landing speed equals launch speed, and horizontal-launch problems are handled by letting the vertical fall set the time. These results assume no air resistance and constant $g$.",
   "specialNotes": [
-    "Note 1: In horizontal-launch problems, get the time from the VERTICAL fall first, then multiply by $v_x$.",
-    "Note 2: Memorise $\\sin 37° = 0.6$, $\\cos 37° = 0.8$ and $\\sin 2\\theta$ values for 30°/45°/60° — NEB numericals use them constantly.",
-    "Note 3: 'Same range' pairs: compare heights as $\\sin^2\\theta : \\sin^2(90°-\\theta)$ — the steeper shot rises 3× higher for the 30°/60° pair.",
-    "Note 4: State the assumptions (no air resistance, constant $g$, flat ground) in theory answers — they define the model."
+    "Horizontal velocity stays constant (no air resistance) — the core insight to state."
   ],
   "importantStatements": [],
   "importantNotes": [
-    "Note 1: At the highest point the velocity is purely horizontal: $v = u\\cos\\theta$ — not zero.",
-    "Note 2: Landing speed equals launch speed and the landing angle mirrors the launch angle (energy/symmetry).",
-    "Note 3: $R \\propto u^2$: small speed increases at launch produce large range gains.",
-    "Note 4: For horizontal projection from a height, time of flight depends ONLY on the height: $t = \\sqrt{2h/g}$."
+    "Projectile: independent components; T, H, R formulae.",
+    "Complementary angles give equal range."
   ],
   "examShortTricks": [
     "Trick 1: $R = u^2\\sin2\\theta/g$ — for 30° and 60°, $\\sin 2\\theta = \\sin 60° = 0.866$; write the common range instantly.",
@@ -166,11 +161,7 @@
     "Concept 5: Trajectory parabola and the $R$–$H$ relation $R = 4H\\cot\\theta$."
   ],
   "importantTasks": [
-    "Task 1: Derive $T$, $H$, $R$ from components in writing, then specialise to $\\theta = 45°$.",
-    "Task 2: Solve ten numericals: horizontal launches, angled launches, and velocity-at-time/height cases.",
-    "Task 3: Verify the complementary-angle range equality numerically for 15°/75° with $u = 40$ m/s.",
-    "Task 4: Trace the full trajectory table ($x, y, v_x, v_y$ each 0.5 s) for $u = 20$ m/s at 30° and plot it.",
-    "Task 5: Explain in words why a horizontally thrown stone and a dropped stone hit the ground together."
+    "Compute T, H and R for one projectile and verify the complementary-angle property."
   ],
   "visualType": "projectile-motion",
   "specificConditions": [
@@ -228,5 +219,46 @@
         ]
       }
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Analyse projectile motion (trajectory, range, time of flight, max height).",
+      "steps": [
+        "Independence of horizontal and vertical motion",
+        "Horizontal: uniform velocity u cosθ; vertical: u sinθ − gt",
+        "T = 2u sinθ/g; H = u²sin²θ/2g; R = u²sin2θ/g",
+        "Max range at θ = 45°"
+      ],
+      "answer": "Projectile motion decomposes into uniform horizontal and accelerated vertical motion."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Maximum range occurs at:",
+      "options": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answer": "B",
+      "explanation": "sin2θ maximum at 45°."
+    },
+    {
+      "question": "At the top of the trajectory, projectile velocity is:",
+      "options": [
+        "Zero",
+        "u cosθ horizontally",
+        "u sinθ",
+        "u"
+      ],
+      "answer": "B",
+      "explanation": "Vertical component zero."
+    }
+  ],
+  "numericals": [
+    "Problem: A ball is thrown at 20 m/s at 30°. Find T, H and R (g = 10 m/s²).",
+    "Problem: Show that R is the same for 30° and 60° at the same speed."
+  ]
 }

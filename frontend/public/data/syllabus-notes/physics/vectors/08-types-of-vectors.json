@@ -76,22 +76,19 @@
   ],
   "animation3D": "vectors",
   "motionGraphics": "vectors",
-  "examples": [],
+  "examples": [
+    "Example: a = 3i + 4j → |a| = 5, â = (3/5, 4/5) — components give the unit vector directly.",
+    "Example: displacement 5 m east then 5 m north → resultant 5√2 m at 45° — vector addition in action."
+  ],
   "practiceQuestions": [
     "Q2. Solve problems related to Resolution of vectors; unit vectors.",
     "Q3. Differentiate between various aspects of Resolution of vectors; unit vectors.",
     "Q4. Derive the key formula related to Resolution of vectors; unit vectors.",
     "Q5. What are the applications of Resolution of vectors; unit vectors?"
   ],
-  "formulas": [],
-  "keyPoints": [],
   "summary": "Resolution of vectors; unit vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Resolution of vectors; unit vectors applies",
-    "Note 2: Resolution of vectors; unit vectors connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Resolution of vectors; unit vectors",
-    "Note 4: Remember the units and dimensions involved in Resolution of vectors; unit vectors",
-    "Note 5: Resolution of vectors; unit vectors frequently appears in examination questions"
+    "Resultant of two equal vectors at θ bisects the angle — a handy shortcut."
   ],
   "importantStatements": [
     "A zero vector has magnitude zero and no direction. It is the resultant of two equal and opposite vectors. Adding it to a vector leaves that vector unchanged.",
@@ -99,17 +96,12 @@
     "Equal vectors have the same magnitude and the same direction. They need not act at the same point. A negative of a vector has the same magnitude and the opposite direction. Multiplying by −1 produces it."
   ],
   "importantNotes": [
-    "Note 2: Remember the distinction between different types in Resolution of vectors; unit vectors",
-    "Note 3: Resolution of vectors; unit vectors has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Resolution of vectors; unit vectors",
-    "Note 5: Cross-check your answers using alternative methods for Resolution of vectors; unit vectors"
+    "Vector addition: triangle and parallelogram laws.",
+    "Parallelogram resultant: R = √(A² + B² + 2AB cos θ) — for unit vectors the formula reduces to 2 cos(θ/2), since |A| = |B| = 1."
   ],
   "examShortTricks": [
-    "Trick 1: Quick method to identify applicable Resolution of vectors; unit vectors formula",
-    "Trick 2: Elimination technique for Resolution of vectors; unit vectors MCQs",
-    "Trick 3: Dimensional analysis shortcut for Resolution of vectors; unit vectors",
-    "Trick 4: Memory aid for Resolution of vectors; unit vectors formulas",
-    "Trick 5: Time-saving approach for Resolution of vectors; unit vectors problems"
+    "Classify quantities by asking 'does direction matter?' — work and speed are scalars; momentum and velocity are vectors.",
+    "Component method beats law-of-parallelogram for non-special angles: resolve, add, recombine."
   ],
   "examNotes": [
     "Exam Tip 1: Focus on numerical problems from Resolution of vectors; unit vectors",
@@ -119,34 +111,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Resolution of vectors; unit vectors is in:",
+      "question": "If |A + B| = |A − B|, then A and B are:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Parallel",
+        "Perpendicular",
+        "Antiparallel",
+        "Equal"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Cosθ = 0."
     },
     {
-      "question": "For Resolution of vectors; unit vectors, which condition is necessary?",
+      "question": "A unit vector has magnitude:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "0",
+        "1",
+        "Varies",
+        "∞"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Resolution of vectors; unit vectors?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Pure direction."
     },
     {
       "question": "Which statement about Resolution of vectors; unit vectors is FALSE?",
@@ -160,18 +144,11 @@
     }
   ],
   "importantConcepts": [
-    "Concept 1: Core definition of Resolution of vectors; unit vectors",
-    "Concept 2: Key theorem or principle in Resolution of vectors; unit vectors",
-    "Concept 3: Important application area of Resolution of vectors; unit vectors",
-    "Concept 4: Fundamental relationship in Resolution of vectors; unit vectors",
-    "Concept 5: Connection between Resolution of vectors; unit vectors and other topics"
+    "Scalars add arithmetically (mass, time, energy); vectors add geometrically (displacement, force, velocity) — the entire chapter is this distinction's consequences.",
+    "Angle between vectors is measured TAIL to TAIL — a common diagram error that flips sign answers."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Resolution of vectors; unit vectors",
-    "Task 2: Derive the main formula for Resolution of vectors; unit vectors",
-    "Task 3: Create a concept map for Resolution of vectors; unit vectors",
-    "Task 4: Practice previous year exam questions on Resolution of vectors; unit vectors",
-    "Task 5: Explain Resolution of vectors; unit vectors to a peer or study group"
+    "Find two resultants using the parallelogram law with sketches."
   ],
   "mcqs": [
     {
@@ -227,5 +204,19 @@
       ],
       "answer": "0.6 î + 0.8 ĵ."
     }
+  ],
+  "numericals": [
+    "Problem: Two forces 3 N and 4 N act at 90°. Find the resultant magnitude and direction.",
+    "Problem: Find R for A = 5 N, B = 12 N at θ = 60°."
+  ],
+  "formulas": [
+    "Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction)",
+    "Null vector: a + (−a) = 0 — magnitude zero, arbitrary direction",
+    "Position vector: r = xi + yj + zk; |r| = √(x² + y² + z²)"
+  ],
+  "keyPoints": [
+    "A unit vector has magnitude 1 and carries only direction: â = A/|A| — 10 N at 53° is 10 × (0.6î + 0.8ĵ); the hat notation strips the magnitude for pure direction.",
+    "Convert units before substituting: position vectors in cm and displacement in m must be reconciled before subtracting — (400, 300) cm is (4, 3) m.",
+    "Quote the unit with the result: unit vectors carry no unit (they are pure direction), but any vector built from them inherits the physical unit — F = 10(0.6î + 0.8ĵ) N."
   ]
 }

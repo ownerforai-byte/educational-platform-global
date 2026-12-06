@@ -173,5 +173,10 @@
     "Intrinsic carrier product: n_e·n_h = n_i²; extrinsic: n-type (donors, majority electrons), p-type (acceptors, majority holes)",
     "Diode: forward-biased below knee (~0.2 Ge, 0.7 Si V) → little current; above → exponential rise; reverse → small saturation current until breakdown",
     "Rectifier: half-wave conducts half cycles; full-wave (centre-tap) both halves; ripple frequency 50 Hz vs 100 Hz"
+  ],
+  "keyPoints": [
+    "Intrinsic means pure: Si with no dopants, n = p = n_i ≈ 1.5 × 10¹⁶ /m³ at room temperature — carriers only from thermal breaking of bonds.",
+    "n-type electrons, p-type holes: Group 15 donors (P, As) add electrons; Group 13 acceptors (B, Al) add holes — the majority carrier's name labels the material.",
+    "Forward bias conducts: p-side to + terminal collapses the depletion layer — the diode's exponential I–V with ~0.7 V knee for silicon."
   ]
 }

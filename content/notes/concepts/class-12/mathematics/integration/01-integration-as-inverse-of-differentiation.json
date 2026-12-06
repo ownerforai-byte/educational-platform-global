@@ -155,5 +155,19 @@
   "importantNotes": [
     "Indefinite integral = antiderivative + C; the check is always differentiation.",
     "Power rule: ∫xⁿdx = x^(n+1)/(n+1) + C for n ≠ −1; n = −1 gives ln|x|."
+  ],
+  "importantConcepts": [
+    "Integration is the inverse of differentiation: ∫f(x)dx = F(x) means F′(x) = f(x) — every derivative rule read backwards is an integral rule. Example: d/dx(x³/3) = x², so ∫x²dx = x³/3 + C.",
+    "The arbitrary constant C: an antiderivative is a FAMILY of curves differing by vertical shift — indefinite integration recovers the family, not one curve. Example: ∫2x dx = x² + C covers y = x², y = x² + 5, y = x² − 3, all with slope 2x.",
+    "Definite vs indefinite: the definite integral ∫ₐᵇf(x)dx is a NUMBER (signed area via the FTC), while ∫f(x)dx is a function family. Example: ∫₀²2x dx = x²|₀² = 4, no constant survives.",
+    "Linearity: ∫(af + bg)dx = a∫f dx + b∫g dx — split sums and pull constants out before integrating. Example: ∫(3x² + 2 sin x)dx = x³ − 2 cos x + C."
+  ],
+  "examShortTricks": [
+    "Verify any indefinite integral by differentiating your answer — d/dx of the result must return the integrand; the check takes seconds and catches sign slips.",
+    "Spot the standard patterns: xⁿ → xⁿ⁺¹/(n+1) (n ≠ −1), 1/x → ln|x|, eˣ → eˣ — the n = −1 exception is the most-tested trap."
+  ],
+  "importantStatements": [
+    "An antiderivative of f is any function whose derivative is f, and two antiderivatives of the same function differ only by a constant.",
+    "The indefinite integral of a function is the family of all its antiderivatives, written with the arbitrary constant C."
   ]
 }

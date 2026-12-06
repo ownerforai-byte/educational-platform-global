@@ -203,5 +203,9 @@
     "Rate of change: dV/dt = (dV/dr)(dr/dt) — chain related rates",
     "Approximation: f(x + Δx) ≈ f(x) + f′(x)·Δx; error: Δy ≈ dy = f′(x)dx",
     "Increasing/decreasing: f′ > 0 up, f′ < 0 on the interval"
+  ],
+  "keyPoints": [
+    "Related rates: differentiate the constraint with respect to t FIRST, substitute numbers AFTER — reversing the order is the classic error.",
+    "Linearisation f(x+dx) ≈ f(x) + f′(x)dx: relative errors scale by the logarithmic derivative, so a power n multiplies them by n."
   ]
 }

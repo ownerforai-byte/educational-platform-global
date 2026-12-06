@@ -160,5 +160,15 @@
   "importantNotes": [
     "Derivative = limit of the difference quotient; tangent slope = limit of secant slopes.",
     "Substitution is legal exactly at continuity points."
+  ],
+  "importantConcepts": [
+    "The limit describes the VALUE a function approaches, not the value it reaches: lim(x→2) (x²−4)/(x−2) = 4 even though the function is undefined AT x = 2 — the hole is irrelevant to the approach.",
+    "Geometric interpretation: on the graph, y = f(x) squeezes toward the point (a, L) from both sides as x squeezes toward a — the two branches must agree for the limit to exist.",
+    "Physical interpretation: instantaneous velocity is lim(Δt→0) Δs/Δt — average velocity over a shrinking interval; the limit turns 'average over an interval' into 'rate at an instant'.",
+    "Left and right limits: lim(x→a⁻) and lim(x→a⁺) must be equal for lim(x→a) to exist — a jump discontinuity is exactly the case where they differ."
+  ],
+  "importantStatements": [
+    "The limit of a function at a point is the value the function approaches, independent of whether the function is defined at that point.",
+    "A limit exists at a point if and only if the left-hand limit and the right-hand limit exist and are equal."
   ]
 }

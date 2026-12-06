@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "graphify": {
+      "command": "node",
+      "args": ["scripts/graphify-mcp.mjs"],
+      "cwd": "C:/Users/ASUS/desktop/rn",
+      "description": "Query the graphify knowledge graph of this repo: find symbols, dependency paths and explanations without reading files."
+    }
+  }
+}

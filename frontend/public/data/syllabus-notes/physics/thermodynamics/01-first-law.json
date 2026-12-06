@@ -21,13 +21,12 @@
   ],
   "formulas": [
     "ΔU = Q + W, with W the work done on the gas in this sign",
-    "An isobaric expansion does work"
+    "Isobaric work: W = pΔV — 10⁵ Pa pushing a piston 10⁻² m³ does 1,000 J; on a p–V diagram it is the area under the horizontal line."
   ],
   "keyPoints": [
-    "ΔU = Q + W, with W the work done on the gas in this sign",
-    "An isobaric expansion does work",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "An isobaric expansion does work W = pΔV — the gas pays for pushing; isochoric does none (ΔV = 0), which is why rigid heating is all temperature.",
+    "Convert units before substituting: litres to m³ (1 L = 10⁻³ m³) and atm to Pa (1 atm = 1.013 × 10⁵ Pa) before W = pΔV — a litre-atmosphere is 101.3 J, the conversion most numericals hinge on.",
+    "Quote the unit with the result: 'W = 1,000 J, ΔU = 300 J' — the joule throughout; calories need explicit conversion (1 cal = 4.186 J)."
   ],
   "summary": "First Law of Thermodynamics covers essential principles and applications.",
   "specialNotes": [
@@ -40,11 +39,11 @@
     "A gas absorbs 200 J of heat and does 50 J of work on the piston. Find the change in internal energy, taking work done on the gas as negative when the gas expands. Heat added to the gas is Q = +200 J. Work done on the gas is W = −50 J."
   ],
   "importantNotes": [
-    "Do not skip the unit conversion.",
+    "Do not skip the unit conversion: p in atm with V in litres must become Pa and m³ before W = pΔV — the answer otherwise differs by five orders of magnitude, and the marker sees it instantly.",
     "Match the formula to the situation drawn, not to a neighbouring topic."
   ],
   "examShortTricks": [
-    "SI units first, then the formula.",
+    "SI units first, then the formula: convert everything (Pa, m³, J) before touching ΔU = Q − W — the first law is bookkeeping, and bookkeeping in mixed currencies fails.",
     "The last line is the number, the unit, and the direction if there is one."
   ],
   "examNotes": [
@@ -94,10 +93,10 @@
     }
   ],
   "importantConcepts": [
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "First law statement — ΔU = Q − W: heat added to a system raises internal energy and/or does work; energy is conserved with heat and work as the two currencies. Example: 100 J in with 30 J of expansion work done leaves ΔU = 70 J — the sign convention (Q in positive, W by system positive) must be stated.",
+    "Isobaric process — pressure constant, W = pΔV: an expanding gas pushes the piston and pays work out of the heat supplied. Example: 1 mol ideal gas expanding 10 L at 10⁵ Pa does 1,000 J of work — that energy leaves as mechanical output, not as temperature rise.",
+    "Isochoric and isothermal — isochoric (V constant) does NO work (W = 0, so ΔU = Q); isothermal (T constant) does work at the expense of internal energy via heat input. Example: heating a sealed rigid can is isochoric — every joule becomes temperature; an ideal gas isothermally compressed must have all the work leave as heat.",
+    "Adiabatic process — Q = 0, so ΔU = −W: the gas pays for expansion out of its own internal energy and cools. Example: a cycle pump warms because compression (Q = 0) drives ΔU up; a spray can cools for the mirror reason — the first law with Q = 0 is the whole story."
   ],
   "importantTasks": [
     "Copy the worked example and hide the result until the last step.",
@@ -116,7 +115,7 @@
   ],
   "universalFacts": [
     "ΔU = Q + W, with W the work done on the gas in this sign",
-    "An isobaric expansion does work"
+    "An isobaric expansion does work on the surroundings: W = pΔV > 0 — the energy leaves as mechanical work, which is why an expanding gas cools less under heating than a rigid one."
   ],
   "animation3D": "physics",
   "motionGraphics": "physics",
@@ -179,5 +178,9 @@
   "relevance": 94,
   "unitSlug": "thermodynamics",
   "topicSlug": "01-first-law",
-  "topicTitle": "First Law of Thermodynamics"
+  "topicTitle": "First Law of Thermodynamics",
+  "numericals": [
+    "Problem: A gas absorbs 500 J of heat and does 200 J of work. Find ΔU.",
+    "Problem: A gas is compressed adiabatically by 300 J of work — find ΔU and the temperature change direction."
+  ]
 }

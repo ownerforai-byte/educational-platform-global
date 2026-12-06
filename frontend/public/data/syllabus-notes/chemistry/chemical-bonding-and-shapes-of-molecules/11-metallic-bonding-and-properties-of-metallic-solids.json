@@ -48,7 +48,9 @@
     "Metallic bond = cation lattice + delocalised valence electrons; non-directional. Explains: conduction (mobile electrons), thermal conduction, lustre (re-emission), malleability/ductility (layers slide, sea re-adjusts — ionic crystals shatter instead), high mp trend Na < Mg < Al. Band theory: valence/conduction bands; conductors overlapping, semiconductors ≈1 eV gap (Si, Ge), insulators ≈5.5 eV (diamond); semiconductor conductivity rises with temperature. Alloys: substitutional (brass) or interstitial (steel); non-directional bonding tolerates them."
   ],
   "summary": "The metallic bond is the crystal-scale bargain: metal atoms, with low ionisation energies, surrender their valence electrons into a **delocalised sea** that electrostatically binds the fixed cation lattice — non-directional, collective, and forgiving. That forgiveness is the property engine: layers of cations slide under a hammer and the sea re-adjusts (**malleability**, where ionic crystals shatter); the same mobile electrons drift under a potential (**conductivity**, Ag > Cu > Au > Al) and carry heat; they absorb and re-emit all visible light (**lustre**); and their count and cation charge set the melting ladder Na 98 → Mg 650 → Al 660 °C. Band theory refines the picture: overlapping or partly filled bands conduct, a ≈1 eV gap makes silicon a semiconductor whose conductivity *rises* with temperature, and diamond's 5.5 eV gap insulates. Non-directionality also welcomes guests — substitutional brass, interstitial steel — turning soft metals into engineering alloys. One delocalised cloud, four properties and an industry.",
-  "specialNotes": [],
+  "specialNotes": [
+    "The electron-sea model explains conductivity, lustre, malleability and thermal conduction in one stroke."
+  ],
   "importantStatements": [
     "\"A metallic bond is the electrostatic force of attraction between the metal cations and the delocalised sea of valence electrons surrounding them.\""
   ],
@@ -63,14 +65,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 11 metallic bonding and properties of metallic solids?",
+      "question": "Metallic bonding is best described as:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Fixed ionic pairs",
+        "Lattice of ions in a sea of delocalised electrons",
+        "Shared pairs",
+        "Dipoles"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Electron-sea model."
+    },
+    {
+      "question": "Metals conduct electricity because:",
+      "options": [
+        "Ions move",
+        "Delocalised electrons move",
+        "Protons move",
+        "Nuclei move"
+      ],
+      "answer": "B",
+      "explanation": "Electron mobility."
     }
   ],
   "importantConcepts": [
@@ -171,7 +185,38 @@
       "explanation": "Interstitial distortion impedes layer sliding."
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the electron-sea model of metallic bonding.",
+      "steps": [
+        "Metal cations occupy lattice points",
+        "Delocalised valence electrons form a mobile 'sea'",
+        "Electrostatic attraction holds the lattice"
+      ],
+      "answer": "Cations in a sea of delocalised electrons."
+    },
+    {
+      "id": "2",
+      "question": "Explain two properties of metals from the electron-sea model.",
+      "steps": [
+        "Conduction — free electrons move under a field",
+        "Malleability — non-directional bonding lets layers slide",
+        "Both follow from electron mobility and delocalisation"
+      ],
+      "answer": "Electrical/thermal conduction and malleability."
+    },
+    {
+      "id": "3",
+      "question": "Why do metals have high melting points?",
+      "steps": [
+        "Strong cation–electron attraction throughout the lattice",
+        "More valence electrons → stronger sea (W m.p. 3400 °C)",
+        "Small cations pull harder"
+      ],
+      "answer": "Strong, non-directional electrostatic attraction across the whole lattice."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "VSEPRModeler",
@@ -296,5 +341,8 @@
         ]
       }
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Explain why sodium is soft but iron is hard using metallic bond strength."
+  ]
 }

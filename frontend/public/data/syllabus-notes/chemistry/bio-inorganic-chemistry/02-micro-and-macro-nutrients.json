@@ -20,7 +20,11 @@
     "**NEB-style (2m): Name the vitamin that contains cobalt and the disease caused by its deficiency.** — **Vitamin B₁₂ (cyanocobalamin)** contains cobalt at the centre of a corrin ring. Its deficiency causes **pernicious anaemia** — defective maturation of red blood cells — because B₁₂ is required for red-cell formation; the vitamin must ultimately come from the diet (or from microorganisms), since the body cannot build the cobalt complex.",
     "```svg Macro vs micro nutrients — required amount and examples\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"70\" y=\"70\" width=\"220\" height=\"100\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"180\" y=\"100\" fill=\"#1d4ed8\">macronutrients</text><text x=\"180\" y=\"125\" fill=\"#374151\" font-size=\"12\">C H O N P S K Ca Mg</text><text x=\"180\" y=\"150\" fill=\"#374151\" font-size=\"12\">&gt; 100 mg/day</text><rect x=\"350\" y=\"70\" width=\"220\" height=\"100\" rx=\"10\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"460\" y=\"100\" fill=\"#a16207\">micronutrients</text><text x=\"460\" y=\"125\" fill=\"#374151\" font-size=\"12\">Fe Cu Zn Mn Mo Co I Se</text><text x=\"460\" y=\"150\" fill=\"#374151\" font-size=\"12\">&lt; 100 mg/day</text></g><text x=\"320\" y=\"215\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">deficiency of either class causes disease — dose separates them</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Micro nutrients are less important than macro nutrients. ✅ 'Micro' refers to amount, not importance — Co (micro) is as fatal to miss as Ca (macro), just in µg doses.",
+    "❌ All trace metals are safe because they are essential. ✅ Every essential metal becomes toxic above its window — Fe, Cu, Zn included.",
+    "❌ Vitamins and minerals are the same class. ✅ Vitamins are organic molecules; minerals are inorganic elements (ions) — bio-inorganic chemistry is the mineral side."
+  ],
   "bounds": [],
   "practice": [
     "Classify the essential mineral elements into macro and micro nutrients and give the deficiency disease of each named trace element.",
@@ -123,5 +127,50 @@
   ],
   "formulas": [
     "- Macro-minerals: Ca, P, K, S, Na, Cl, Mg (> 100 mg/day)\n- Trace elements: Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F (< 100 mg/day)\n- Iodine need: ~150 µg/day → thyroxine (T₄); deficiency → goitre\n- Vitamin B₁₂ = cyanocobalamin (Co centre) → RBC formation"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish micro and macro nutrients with examples.",
+      "steps": [
+        "Macro (needed >100 mg/day): Ca, P, Na, K, Mg, Cl",
+        "Micro/trace: Fe, Zn, Cu, Mn, I, Co, Cr",
+        "Deficiency diseases: Fe→anaemia, I→goitre, Ca→bone loss"
+      ],
+      "answer": "Quantity separates macro from micro; both are essential."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Goitre results from deficiency of:",
+      "options": [
+        "Fe",
+        "I",
+        "Zn",
+        "Ca"
+      ],
+      "answer": "B",
+      "explanation": "Thyroid hormone."
+    },
+    {
+      "question": "Which is a macro nutrient?",
+      "options": [
+        "Cu",
+        "Ca",
+        "Co",
+        "Mn"
+      ],
+      "answer": "B",
+      "explanation": "Gram quantities."
+    }
+  ],
+  "specialNotes": [
+    "'Essential trace elements' is the technical term for micro nutrients — use it."
+  ],
+  "importantTasks": [
+    "List six macro and six micro nutrients with one deficiency effect each."
+  ],
+  "numericals": [
+    "Problem: Explain why iron appears in both food tables and medicine cabinets."
   ]
 }

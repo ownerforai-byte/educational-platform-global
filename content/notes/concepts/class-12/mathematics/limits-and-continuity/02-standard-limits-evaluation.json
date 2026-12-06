@@ -200,5 +200,9 @@
     "lim(x→0) (eˣ−1)/x = 1; lim(x→0) (aˣ−1)/x = ln a; lim(x→0) ln(1+x)/x = 1",
     "lim(x→∞) (1+1/x)ˣ = e; lim(x→0) (1+x)^(1/x) = e; lim(x→0) (1+kx)^(1/x) = e^k",
     "lim(x→a) (xⁿ−aⁿ)/(x−a) = n·aⁿ⁻¹"
+  ],
+  "keyPoints": [
+    "Standards: sin x/x → 1, tan x/x → 1, (1−cos x)/x² → ½, (eˣ−1)/x → 1, ln(1+x)/x → 1, (1+1/x)ˣ → e — rewrite unfamiliar limits into these shapes.",
+    "Radian measure is assumed: sin x/x → 1 fails in degrees."
   ]
 }

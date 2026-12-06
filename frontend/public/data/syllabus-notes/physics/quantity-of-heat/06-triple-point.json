@@ -40,10 +40,8 @@
     "Apply it to one boundary case (where the limit applies) and state the answer."
   ],
   "keyPoints": [
-    "Water's triple-point pressure is about 611 Pa",
-    "The boiling point depends on pressure. The triple point does not wander",
-    "Convert units before substituting.",
-    "Quote the unit with the result."
+    "Convert units before substituting: triple-point pressure 611.7 Pa is tiny (0.6 % of an atmosphere) — quoting it in atm (0.006 atm) hides how special the condition is.",
+    "Quote the unit with the result: T = 273.16 K (0.01 °C) and p = 611.7 Pa — kelvin because the point DEFINES the kelvin; pascal because the pressure is part of the definition."
   ],
   "summary": "Water's triple point sits near 611 Pa, about 165 times below ordinary atmospheric pressure. An open ice bath is not that state. The sealed cell fixes both the pressure and the temperature 273.16 K.",
   "mcqs": [
@@ -94,18 +92,17 @@
     "Atmospheric pressure is 1.01 × 10^5 Pa. How many times larger is it than the water triple-point pressure of 611 Pa? Divide 1.01 × 10^5 by 611. 1.01 × 10^5 / 611 ≈ 165."
   ],
   "importantNotes": [
-    "Do not skip the unit conversion.",
+    "Do not skip the unit conversion: 611.7 Pa vs 1.013 × 10⁵ Pa atmospheric — the triple point sits at 0.6 % of atmospheric pressure, which is why it cannot be observed in an open beaker.",
     "Match the formula to the situation drawn, not to a neighbouring topic."
   ],
   "examShortTricks": [
-    "SI units first, then the formula.",
+    "SI units first: triple point 273.16 K and 611.7 Pa — quote both with units; the kelvin scale is DEFINED by this point, so '0.01 °C' alone is half an answer.",
     "The last line is the number, the unit, and the direction if there is one."
   ],
   "importantConcepts": [
-    "Definition",
-    "Formula",
-    "Unit",
-    "Worked case"
+    "Triple point definition — the unique temperature and pressure where solid, liquid and gas coexist in equilibrium: water's is 273.16 K at 611.7 Pa. Example: the kelvin was defined so water's triple point is exactly 273.16 K — a reproducible fixed point every laboratory can realise.",
+    "Why a fixed point matters — phase coexistence pins BOTH temperature and pressure: boil water at reduced pressure and it stays at the triple temperature until one phase exhausts. Example: a vacuum flask with water inside and pressure pumped below 611.7 Pa holds the mixture at exactly 273.16 K — a thermostat with no electronics.",
+    "Phase diagram geometry — the triple point is where the fusion, vaporisation and sublimation curves meet; above the critical point the liquid–gas line ends. Example: water's fusion curve leans BACKWARD (ice is less dense) — the one slope direction that makes ice skating and glacier flow possible."
   ],
   "notes": [
     "**Definition.** The triple point of a substance is the single temperature and pressure at which its solid, liquid and vapour phases coexist in stable equilibrium.",

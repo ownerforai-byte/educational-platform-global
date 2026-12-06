@@ -164,5 +164,17 @@
   "importantNotes": [
     "i > 1 dissociation, i < 1 association (benzoic acid dimer in benzene), i = 1 non-electrolyte.",
     "Observed molar mass = true molar mass ÷ i; α = (i − 1)/(n − 1)."
+  ],
+  "formulas": [
+    "van't Hoff factor: i = observed colligative effect / expected — NaCl i ≈ 2 (2 ions), CaCl₂ i ≈ 3, benzoic acid in benzene i ≈ 0.5 (dimerises).",
+    "Correction chain: M_observed = M_normal/i — dissociation lowers the apparent molar mass; association raises it."
+  ],
+  "importantConcepts": [
+    "Abnormal molar masses are counting errors: electrolytes split into more particles (i > 1 — apparent M too small); acids dimerise in benzene (i < 1 — apparent M too big). Example: acetic acid's benzene solution shows M ≈ 120 instead of 60 — the dimer's signature.",
+    "Degree of dissociation links i to α: i = 1 + (n − 1)α — for NaCl (n = 2), i = 1 + α; measure i, get α. Example: 0.1 M NaCl with i = 1.87 ⇒ α = 0.87 — 87 % ionised."
+  ],
+  "importantStatements": [
+    "The van't Hoff factor accounts for dissociation or association of solute particles in solution.",
+    "Colligative properties of electrolytes are greater than predicted for the formula unit because of ionisation."
   ]
 }

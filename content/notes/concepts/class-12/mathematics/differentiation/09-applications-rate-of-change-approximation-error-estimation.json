@@ -166,5 +166,15 @@
   "importantNotes": [
     "Related rates: equation → differentiate in t → substitute rates — never substitute before differentiating.",
     "Differentials estimate f(a + dx) ≈ f(a) + f′(a)dx — the linearisation idea."
+  ],
+  "importantConcepts": [
+    "Related rates: differentiate the constraint equation with respect to time, chaining d(dependent)/dt terms. Example: sphere V = (4/3)πr³ with dV/dt = 8 cm³/s: dV/dt = 4πr²·dr/dt gives dr/dt = 2/(πr²) — at r = 2, dr/dt = 1/(2π) cm/s.",
+    "Differentials: dy = f′(x)dx approximates the actual change Δy for small dx — the linearisation. Example: √(25.1) ≈ 5 + (1/(2·5))(0.1) = 5.01, error less than 0.0001 at this scale.",
+    "Percentage error: Δy/y ≈ (f′(x)/f(x))Δx — relative error propagates by the logarithmic derivative. Example: measuring a sphere's radius with 1 % error gives 3 % error in volume (the power 3 multiplies the relative error).",
+    "Approximation quality: the error is second-order, (dx)² scale, so halving dx quarters the error — why linearisation is trustworthy near the expansion point. Example: cos(61°) ≈ ½ − (√3/2)(π/180) ≈ 0.485, accurate to 4 decimal places."
+  ],
+  "importantStatements": [
+    "For small changes, the differential dy = f′(x) dx approximates the actual change in the function's value.",
+    "In related-rate problems, differentiate the relationship between the quantities with respect to time before substituting the instantaneous values."
   ]
 }

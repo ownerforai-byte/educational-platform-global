@@ -23,7 +23,7 @@ const ROOT = join(HERE, "..", "..", "content", "notes", "concepts");
 const CHECK = process.argv.includes("--check");
 
 const parts = [];
-for (let i = 1; i <= 12; i++) {
+for (let i = 1; i <= 60; i++) {
   try {
     const m = await import(`./optional-fill-data-${i}.mjs`);
     parts.push(m.RECORDS, m.ALIASES ?? {});

@@ -307,5 +307,27 @@
       "answer": "B",
       "explanation": "E ∝ Z², so wavelengths shrink by Z² = 4."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the hydrogen spectrum using Bohr's theory.",
+      "steps": [
+        "Electron jumps: hν = E₂ − E₁",
+        "Series: Lyman (UV, to n=1), Balmer (visible, to n=2), Paschen (IR, to n=3)",
+        "Rydberg: 1/λ = R(1/n₁² − 1/n₂²)",
+        "Discrete lines prove quantised energy levels"
+      ],
+      "answer": "Each spectral series corresponds to electrons falling to a fixed lower level."
+    }
+  ],
+  "specialNotes": [
+    "Balmer series is the only visible series — the common identifier question."
+  ],
+  "numericals": [
+    "Problem: Calculate the wavelength of the Hα line (n=3→2) using Rydberg's constant."
+  ],
+  "importantTasks": [
+    "Name the five spectral series with their lower levels and regions."
   ]
 }

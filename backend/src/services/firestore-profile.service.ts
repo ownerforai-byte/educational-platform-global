@@ -132,8 +132,12 @@ export async function saveProfile(
     // We'll add it to the data, but merge:true means existing createdAt stays
     profileData.createdAt = new Date();
 
-    const collection = `users/${uid}`;
-    const docId = "profile";
+    // Firestore doc paths need an even segment count: the profile lives at
+    // the `users/{uid}` document. The previous `users/{uid}` + docId "profile"
+    // built the 3-segment path `users/{uid}/profile`, which Firestore rejects
+    // ("collectionPath must point to a collection") and made every sign-in 500.
+    const collection = "users";
+    const docId = uid;
 
     await saveDocument(collection, docId, profileData, requestId);
 
@@ -195,8 +199,8 @@ export async function getProfile(
   }
 
   try {
-    const collection = `users/${uid}`;
-    const docId = "profile";
+    const collection = "users";
+    const docId = uid;
 
     // Fetch the profile document
     const data = await getDocument(collection, docId, requestId);
@@ -310,8 +314,9 @@ export async function initializeProfile(
 
   try {
     // Check if profile already exists
-    const collection = `users/${uid}`;
-    const docId = "profile";
+    const collection = "users";
+    const docId = uid;
+
     const existingData = await getDocument(collection, docId, requestId);
 
     if (existingData) {

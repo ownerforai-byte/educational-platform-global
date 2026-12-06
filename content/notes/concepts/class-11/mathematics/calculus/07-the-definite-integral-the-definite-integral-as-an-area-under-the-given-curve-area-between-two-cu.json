@@ -164,5 +164,19 @@
   "importantNotes": [
     "A = ∫ₐᵇ (upper − lower) dx with limits from the intersections.",
     "∫₋ₐᵃ odd = 0; ∫₋ₐᵃ even = 2∫₀ᵃ — the symmetry shortcuts."
+  ],
+  "importantConcepts": [
+    "Definite integral as area: ∫ₐᵇ f(x)dx sums signed rectangles — positive above the axis, negative below. Example: ∫₀²x²dx = 8/3 square units under the parabola.",
+    "Area between curves: integrate (upper − lower) between the intersection points — the vertical gap is the integrand. Example: between y² = x and x = 2 (as functions of y): ∫(2 − y²)dy from −√2 to √2 = 8√2/3.",
+    "Split at sign changes: geometric area needs |f| — find the zeros, integrate the positive and negative lobes separately, add magnitudes. Example: |x| on [−1, 1] gives area 1, while the integral alone gives 0.",
+    "Curves crossing mid-interval: when upper and lower swap, split the integral at each crossing — one setup per region. Example: y = x and y = x² cross at 0 and 1; on (0,1) the line is upper, and the area is 1/6."
+  ],
+  "examShortTricks": [
+    "Intersections first: solve f = g before integrating — the crossing points are the limits, and integrating beyond them flips which curve is upper.",
+    "Symmetry halves the work: even functions double the [0, a] piece; odd functions over symmetric limits integrate to zero — check parity before any antiderivative."
+  ],
+  "importantStatements": [
+    "The definite integral of a non-negative function over an interval equals the area of the region bounded by its graph, the x-axis and the vertical lines at the endpoints.",
+    "The area between two curves is the integral of the difference of the upper and lower functions over the interval between their intersection points."
   ]
 }

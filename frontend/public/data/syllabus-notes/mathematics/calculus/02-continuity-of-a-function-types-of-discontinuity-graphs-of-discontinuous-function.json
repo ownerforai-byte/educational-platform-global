@@ -60,8 +60,8 @@
     "rational triage: shared zeros → holes; survivors → walls"
   ],
   "numericals": [
-    "Use  lim sin x/x = 1 (x→0, rad)  — pick reasonable values, solve, and check the units.",
-    "Use  (1+x)^{1/x} → e as x→0  — pick reasonable values, solve, and check the units."
+    "Find k so that f(x) = (x² − 16)/(x − 4), x ≠ 4; k, x = 4 is continuous: limit = 8 → k = 8.",
+    "Sign function sgn(x) at 0: LHL = −1, RHL = +1, f(0) = 0 → jump discontinuity."
   ],
   "keyPoints": [
     "Three-part test: f(a) exists, limit exists, equality; intervals add one-sided endpoints. Closure families certify whole intervals. Discontinuity taxonomy: removable (limit exists, value missing/wrong - open or detached dot, repair f(a) = L), jump (finite unequal sides - vertical gap, non-removable), infinite (side blow-up - vertical asymptote, odd multiplicity splits, even unifies), oscillatory (no side limit - sin(1/x) infinite folding). Graphs: hole = open dot; mismatch = detached dot; jump = gap with dots by f(a); wall = hugging line with arrows. Workflow: domain, closure, triage, full report (continuity set + types + repairs). Discontinuity sets can be infinite (floor at integers) or total (Dirichlet function)."
@@ -162,5 +162,80 @@
   ],
   "examNotes": [
     "When sketching, place the dots deliberately - open at holes, closed at the side owning f(a) - dot placement is graded."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define continuity of f at x = a.",
+      "steps": [
+        "f(a) defined",
+        "lim(x→a) f(x) exists (LHL = RHL)",
+        "Limit equals f(a)"
+      ],
+      "answer": "All three conditions together."
+    },
+    {
+      "id": "2",
+      "question": "Is f(x) = (x²−9)/(x−3) continuous at x = 3?",
+      "steps": [
+        "f(3) undefined → not continuous as given",
+        "But the limit exists: x+3 → 6",
+        "Removable discontinuity — redefine f(3) = 6"
+      ],
+      "answer": "Removable discontinuity at x = 3."
+    },
+    {
+      "id": "3",
+      "question": "Name the three types of discontinuity with one example each.",
+      "steps": [
+        "Removable — hole: (x²−1)/(x−1)",
+        "Jump — LHL ≠ RHL: greatest integer / sign function",
+        "Infinite — vertical asymptote: 1/x at 0"
+      ],
+      "answer": "Removable, jump, infinite."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Continuity at a point requires:",
+      "options": [
+        "Limit exists",
+        "f(a) exists",
+        "Limit = f(a)",
+        "All of these"
+      ],
+      "answer": "D",
+      "explanation": "Three-part definition."
+    },
+    {
+      "question": "A jump discontinuity has:",
+      "options": [
+        "LHL = RHL",
+        "LHL ≠ RHL",
+        "Infinite limit",
+        "A removable hole"
+      ],
+      "answer": "B",
+      "explanation": "The one-sided limits disagree."
+    },
+    {
+      "question": "Every polynomial is:",
+      "options": [
+        "Discontinuous at 0",
+        "Continuous everywhere",
+        "Continuous only on positives",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Polynomials are continuous on all of ℝ."
+    }
+  ],
+  "specialNotes": [
+    "Removable = fixable by redefining one point; jump and infinite are not fixable — classify before 'repairing'.",
+    "Continuity checks on piecewise functions happen at the joints — equate the pieces' limits there."
+  ],
+  "importantTasks": [
+    "Classify the discontinuity of five given functions with one-line reasons.",
+    "Find the unknown constant making one piecewise function continuous."
   ]
 }

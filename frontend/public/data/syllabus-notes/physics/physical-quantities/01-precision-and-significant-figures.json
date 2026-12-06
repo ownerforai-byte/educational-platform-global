@@ -42,10 +42,7 @@
   ],
   "summary": "Measurement is the foundation of physics: seven SI base units (m, kg, s, A, K, mol, cd) generate every derived unit. **Accuracy** is closeness to the true value; **precision** is agreement among repeats — an instrument can be precise yet inaccurate. Significant figures carry the reliability of a number: leading zeros never count (0.00320 m has 3 s.f.), trailing zeros after a decimal point do; multiplication keeps the fewest significant figures, addition the fewest decimal places. Errors come as absolute, relative and percentage, split into systematic (one-directional, fixable by calibration) and random (scattering, reduced by averaging), and propagate through calculations — powers multiply relative error by the exponent. Every measured answer must end rounded, united and honest about its uncertainty.",
   "specialNotes": [
-    "Note 1: Pure numbers (2, π, counted quantities) have unlimited significant figures and never limit the result.",
-    "Note 2: In NEB numericals, always carry one extra guard digit through the working and round only the FINAL answer.",
-    "Note 3: Angular measure in radians is dimensionless but its precision still limits results in formulas like $s = r\\theta$.",
-    "Note 4: Instruments: vernier callipers (0.01 cm) and screw gauge (0.001 cm) reduce least count — the practical way to gain significant figures."
+    "Significant-figure rules for multiplication (fewest sig figs) vs addition (fewest decimals) — keep them separate."
   ],
   "importantStatements": [
     "\"A measurement without an uncertainty is an opinion with a decimal point.\""
@@ -192,11 +189,7 @@
     "**Every measurement carries an uncertainty:** stating 25.0 ± 0.1 cm is more honest and more examinable than 25 cm alone."
   ],
   "importantTasks": [
-    "Task 1: Measure the diameter of a coin 5 times with vernier callipers and report it as d ± Δd with the correct significant figures.",
-    "Task 2: Using stop-watch timing of 20 oscillations, compute g = 4π²L/T² and its percentage uncertainty.",
-    "Task 3: Convert the following to 3 significant figures in scientific notation: 0.004560, 123,456, 7,500.",
-    "Task 4: Solve the past-year NEB question: 'The percentage errors in mass and velocity are 2% and 3%. Find the maximum percentage error in kinetic energy.' (Answer: 2% + 2×3% = 8%.)",
-    "Task 5: Write a one-page summary comparing accuracy, precision, least count and resolution with one instrument example for each."
+    "Compute the percentage error of one derived quantity from raw measurements."
   ],
   "specificConditions": [
     "**Intermediate Calculations:** Keep at least one extra 'guard' digit during intermediate calculation steps. Only round the final answer to the required number of significant figures to avoid compounding rounding errors.",
@@ -392,6 +385,29 @@
       ],
       "answer": "B",
       "explanation": "366 × 24 × 3600 = 3.16 × 10⁷ s (NEB 2022)."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain types of errors and how to minimise them.",
+      "steps": [
+        "Systematic — instrument zero error, calibration, personal bias",
+        "Random — unpredictable fluctuations; reduced by repeating",
+        "Absolute, relative, percentage error definitions",
+        "Combination rules for sum/difference and products"
+      ],
+      "answer": "Systematic errors need calibration; random errors shrink by averaging; errors propagate by defined rules."
+    },
+    {
+      "id": "2",
+      "question": "Compute the percentage error of a computed quantity.",
+      "steps": [
+        "For q = a^n b^m / c^p: Δq/q = n(Δa/a) + m(Δb/b) + p(Δc/c)",
+        "Multiply by 100 for percentage",
+        "Example: density = mass/volume error sum"
+      ],
+      "answer": "Fractional errors add weighted by powers."
     }
   ]
 }

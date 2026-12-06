@@ -200,5 +200,10 @@
     "Molar conductivity Λm = κ × 1000/M (S cm² mol⁻¹, M in mol/cm³... with κ in S cm⁻¹ and M in mol L⁻¹)",
     "Kohlrausch: Λ°m = ν₊λ°₊ + ν₋λ°₋ (limiting molar conductivity = sum of ionic contributions)",
     "Λm = Λ°m − b√c (strong electrolytes, Debye–Hückel–Onsager); degree of dissociation α = Λm/Λ°m"
+  ],
+  "keyPoints": [
+    "Conductance chain: G = 1/R → conductivity κ = G·(l/A) → molar conductivity Λm = κ × 1000/C — each step normalises away geometry and concentration so different solutions can be compared.",
+    "Kohlrausch's law: Λ°m = ν₊·λ°₊ + ν₋·λ°₋ — limiting molar conductivities add independently; it lets you compute Λ° for weak electrolytes (CH₃COOH) that never fully dissociate to measure directly.",
+    "Strong vs weak electrolytes: Λm for KCl falls only slightly with dilution (more ions already free), while acetic acid's Λm rises steeply (dissociation increases) — the Λm-vs-√C plot shape identifies the type."
   ]
 }

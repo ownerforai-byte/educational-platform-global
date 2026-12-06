@@ -501,5 +501,21 @@
       "answer": "B",
       "explanation": "Volume conserved."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define Poisson's ratio and elastic potential energy.",
+      "steps": [
+        "σ = −lateral strain/longitudinal strain (0–0.5 for most materials)",
+        "Elastic PE = ½kx² = ½ × stress × strain × volume",
+        "Work done in stretching recovers on unloading (elastic)"
+      ],
+      "answer": "Poisson's ratio links lateral to longitudinal strain; stored energy equals the work of stretching."
+    }
+  ],
+  "numericals": [
+    "Problem: A wire stretches 2 mm under load; its diameter decreases by 0.4 mm. Find Poisson's ratio.",
+    "Problem: Find the energy stored in a spring with k = 200 N/m stretched 5 cm."
   ]
 }

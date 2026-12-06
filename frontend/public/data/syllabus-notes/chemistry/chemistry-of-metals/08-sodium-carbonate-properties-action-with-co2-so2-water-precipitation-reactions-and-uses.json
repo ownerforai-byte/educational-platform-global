@@ -20,7 +20,11 @@
     "**NEB-style (2m): How does washing soda remove permanent hardness of water?** — Permanent hardness is due to dissolved calcium (and magnesium) salts such as CaSO₄ that soap cannot precipitate. Washing soda supplies carbonate ions which precipitate them: Na₂CO₃ + CaSO₄ → CaCO₃↓ + Na₂SO₄ (and MgSO₄ + Na₂CO₃ → MgCO₃↓ + Na₂SO₄). The calcium and magnesium leave the solution as insoluble carbonates, the sodium salts left behind do not scum with soap, and the water lathers freely.",
     "```svg Washing soda water softening — Ca2+ and Mg2+ precipitate out\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"70\" y=\"70\" width=\"220\" height=\"90\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"180\" y=\"100\" fill=\"#1d4ed8\">hard water</text><text x=\"180\" y=\"125\" fill=\"#374151\" font-size=\"12\">Ca&#178;&#8314; + Mg&#178;&#8314; dissolved salts</text><rect x=\"360\" y=\"70\" width=\"210\" height=\"90\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"465\" y=\"100\" fill=\"#166534\">+ Na&#8322;CO&#8323;</text><text x=\"465\" y=\"125\" fill=\"#374151\" font-size=\"12\">CaCO&#8323;&#8595; + MgCO&#8323;&#8595;</text></g><path d=\"M295 115 L 355 115\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M355 115 L 340 108 L 340 122 Z\" fill=\"#1d4ed8\"/><text x=\"320\" y=\"225\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">precipitation removes hardness ions &#8594; soft water</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Na₂CO₃ and NaHCO₃ react with acid identically. ✅ Both give CO₂, but NaHCO₃ reacts instantly even without heating — the basis of the baking-soda test.",
+    "❌ Solvay process yields NaOH as a by-product. ✅ Its products are Na₂CO₃/NaHCO₃, NH₃ (recycled) and CaCl₂ (waste) — no NaOH.",
+    "❌ Sodium carbonate solution is neutral. ✅ CO₃²⁻ hydrolyses water, so the solution is alkaline (pH ≈ 11) — why it softens water and cleans."
+  ],
   "bounds": [],
   "practice": [
     "Write equations for Na2CO3 with HCl, CO2, SO2 and CaCl2, naming the gas or precipitate in each.",
@@ -134,5 +138,51 @@
   ],
   "formulas": [
     "- Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑\n- Na₂CO₃ + CO₂ + H₂O → 2NaHCO₃\n- Na₂CO₃ + SO₂ → Na₂SO₃ + CO₂↑\n- Na₂CO₃ + CaCl₂ → CaCO₃↓ + 2NaCl\n- Na₂CO₃ + CaSO₄ → CaCO₃↓ + Na₂SO₄\n- CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the properties and uses of sodium carbonate.",
+      "steps": [
+        "Na₂CO₃ (soda ash); decahydrate washing soda",
+        "Alkaline in water by hydrolysis",
+        "Reactions: with acids → CO₂; with Ca²⁺ → CaCO₃ ppt (softening)",
+        "Uses: glass, soap, paper, water softening"
+      ],
+      "answer": "Sodium carbonate's hydrolytic alkalinity drives its cleaning and softening uses."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Washing soda is:",
+      "options": [
+        "NaHCO₃",
+        "Na₂CO₃·10H₂O",
+        "NaOH",
+        "NaCl"
+      ],
+      "answer": "B",
+      "explanation": "Decahydrate."
+    },
+    {
+      "question": "Sodium carbonate solution is ___ due to hydrolysis.",
+      "options": [
+        "Acidic",
+        "Basic",
+        "Neutral",
+        "Amphoteric"
+      ],
+      "answer": "B",
+      "explanation": "Strong base/weak acid salt."
+    }
+  ],
+  "specialNotes": [
+    "Solvay-process product; distinguish Na₂CO₃ (soda ash) from NaHCO₃ (baking soda)."
+  ],
+  "importantTasks": [
+    "Write three reactions of Na₂CO₃ with equations."
+  ],
+  "numericals": [
+    "Problem: Explain why Na₂CO₃ solution turns phenolphthalein pink."
   ]
 }

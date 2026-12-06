@@ -92,14 +92,26 @@
   ],
   "mcs": [
     {
-      "question": "Question about 01 iupac nomenclature of organic compounds up to chain having 6 carbon atoms?",
+      "question": "CH₃CH₂CH₂CH₃ is named:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Propane",
+        "Butane",
+        "Pentane",
+        "Ethane"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Four carbons."
+    },
+    {
+      "question": "The locant in 2-methylpropane identifies:",
+      "options": [
+        "Chain length",
+        "Branch position",
+        "Mass",
+        "Charge"
+      ],
+      "answer": "B",
+      "explanation": "Numbering."
     }
   ],
   "practiceQuestions": [
@@ -108,7 +120,9 @@
     "**NEB 2023 (verified PYQ): Give the IUPAC name of the compound CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH.** — Step 1 — parent chain: the longest chain **containing the –CH₂OH carbon** runs through six carbons → root **hex-**. Step 2 — numbering: from the **OH end** so the hydroxyl gets the lowest locant → **hexan-1-ol**. Step 3 — substituents: an **ethyl group on C-2** (the –CH₂CH₃ branch) and a **methyl group on C-5**. Step 4 — assembly: prefixes in alphabetical order (ethyl before methyl) → **2-ethyl-5-methylhexan-1-ol**.",
     "**NEB-style (2m): State any three rules of IUPAC nomenclature.** — (i) Select the **longest continuous carbon chain** as the parent — it must include the principal functional group or multiple bond if present. (ii) **Number the chain from the end giving the lowest locants**, with the functional group taking priority, then multiple bonds, then substituents. (iii) Name substituents as **prefixes with their locants**, writing repeated groups as di-/tri- (ignored when alphabetising) and listing different prefixes in **alphabetical order** before the root and suffix."
   ],
-  "specialNotes": [],
+  "specialNotes": [
+    "Lowest-locant rule first, then alphabetical prefixes — the two tie-breakers."
+  ],
   "duplicateType": 2,
   "tabGroup": "01-iupac-nomenclature-of-organic-compounds-up-to-chain-having-6-carbon-atoms",
   "examShortTricks": [
@@ -119,17 +133,70 @@
   ],
   "mcqs": [
     {
-      "question": "Question about 01 iupac nomenclature of organic compounds up to chain having 6 carbon atoms?",
+      "question": "CH₃CH₂CH₂CH₃ is named:",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "Propane",
+        "Butane",
+        "Pentane",
+        "Ethane"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Four carbons."
+    },
+    {
+      "question": "The locant in 2-methylpropane identifies:",
+      "options": [
+        "Chain length",
+        "Branch position",
+        "Mass",
+        "Charge"
+      ],
+      "answer": "B",
+      "explanation": "Numbering."
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Name by IUPAC: CH₃–CH(CH₃)–CH₂–CH₂–CH₃.",
+      "steps": [
+        "Longest chain = 5 C → pentane",
+        "Number from the end giving lowest locant",
+        "Methyl on C-2"
+      ],
+      "answer": "2-Methylpentane."
+    },
+    {
+      "id": "2",
+      "question": "Name: CH₃–CH₂–CHO and CH₃–CO–CH₂–CH₃.",
+      "steps": [
+        "–CHO gets suffix -al and C-1: propanal",
+        ">C=O gets -one with lowest locant: butan-2-one",
+        "Aldehydes outrank ketones in numbering"
+      ],
+      "answer": "Propanal; butan-2-one."
+    },
+    {
+      "id": "3",
+      "question": "Name CH₂=CH–CH₂–OH by IUPAC.",
+      "steps": [
+        "–OH is the principal group → suffix -ol",
+        "OH-carbon gets the lowest number (C-1)",
+        "Double bond between C-2 and C-3"
+      ],
+      "answer": "Prop-2-en-1-ol (allyl alcohol)."
+    },
+    {
+      "id": "4",
+      "question": "Name CH₃–CH(Br)–CH₂–CH₂–Cl.",
+      "steps": [
+        "Longest chain 4 C → butane",
+        "Halogens get lowest locants: number from the Cl end → 1-chloro, 3-bromo",
+        "Alphabetical tie-break: bromo takes the lower number if tied"
+      ],
+      "answer": "3-bromo-1-chlorobutane."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "MechanismAnimator",
@@ -191,5 +258,8 @@
       "**NEB 2023 (verified PYQ): Give the IUPAC name of the compound CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH.** — Step 1 — parent chain: the longest chain **containing the –CH₂OH carbon** runs through six carbons → root **hex-**. Step 2 — numbering: from the **OH end** so the hydroxyl gets the lowest locant → **hexan-1-ol**. Step 3 — substituents: an **ethyl group on C-2** (the –CH₂CH₃ branch) and a **methyl group on C-5**. Step 4 — assembly: prefixes in alphabetical order (ethyl before methyl) → **2-ethyl-5-methylhexan-1-ol**.",
       "**NEB-style (2m): State any three rules of IUPAC nomenclature.** — (i) Select the **longest continuous carbon chain** as the parent — it must include the principal functional group or multiple bond if present. (ii) **Number the chain from the end giving the lowest locants**, with the functional group taking priority, then multiple bonds, then substituents. (iii) Name substituents as **prefixes with their locants**, writing repeated groups as di-/tri- (ignored when alphabetising) and listing different prefixes in **alphabetical order** before the root and suffix."
     ]
-  }
+  },
+  "numericals": [
+    "Problem: Name five given structures up to C6 with branches."
+  ]
 }

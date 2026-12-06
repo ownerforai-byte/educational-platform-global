@@ -141,5 +141,26 @@
   ],
   "importantTasks": [
     "Find n from minimum deviation and design one achromatic pair."
+  ],
+  "formulas": [
+    "Minimum deviation: at δ_m the ray runs symmetrically — i = e and r₁ = r₂ = A/2; the general deviation δ = i + e − A collapses to its minimum.",
+    "Index from minimum deviation: μ = sin((A + δ_m)/2)/sin(A/2) — A = 60°, δ_m = 40° gives μ = sin50°/sin30° = 1.53."
+  ],
+  "keyPoints": [
+    "The minimum is where deviation stops and reverses: rotating the prism through δ_m shows the deviation falling, pausing, rising — the experimental signature the spectrometer reads.",
+    "At δ_m the internal ray is parallel to the base: the symmetry condition that converts the general formula into the index formula."
+  ],
+  "importantConcepts": [
+    "Why a minimum exists: at grazing incidence the deviation is huge; near normal incidence it is also large; between them the curve dips — the dip is δ_m. Example: plotting δ against i for a 60° prism gives the classic U-curve with minimum near i ≈ 50°."
+  ],
+  "examples": [
+    "Example: water prism (μ = 1.33), A = 60°: δ_m = 2sin⁻¹(1.33 × sin30°) − 60° = 2 × 41.7° − 60° ≈ 23.4° — a real minimum-deviation computation."
+  ],
+  "universalFacts": [
+    "The minimum-deviation method is the spectrometer's standard index measurement: A and δ_m are the only two readings needed — two angles buy a refractive index."
+  ],
+  "importantStatements": [
+    "At minimum deviation the ray passes symmetrically through the prism, with the angle of incidence equal to the angle of emergence.",
+    "The refractive index of the prism material follows directly from the prism angle and the minimum deviation."
   ]
 }

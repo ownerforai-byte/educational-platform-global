@@ -177,5 +177,11 @@
   "universalFacts": [
     "The work done by a constant force is the dot product of force and displacement — physics reads this chapter directly.",
     "Projection of a on b has magnitude a·b/|b| — dot products measure shadows."
+  ],
+  "importantConcepts": [
+    "Definition and reading: a·b = |a||b|cos θ is a SCALAR — positive when the angle is acute, zero when perpendicular, negative when obtuse; the sign alone classifies the angle. Example: (1,2)·(2,−1) = 0 — perpendicular at a glance.",
+    "Component formula: a·b = a₁b₁ + a₂b₂ — multiply pairwise, add; the definition and the formula are equivalent. Example: (3,4)·(1,−2) = 3 − 8 = −5, an obtuse angle since negative.",
+    "Geometric meaning: a·b = |a| × (projection of b on a) — the product of one magnitude and the other's shadow. Example: |(3,4)| = 5 and b's projection = −1, so a·b = −5.",
+    "Applications: work W = F·d, perpendicularity tests, and cos θ = a·b/(|a||b|) for angles — one product, three uses. Example: cos θ between (1,0) and (1,1): 1/(1·√2) = 1/√2, θ = 45°."
   ]
 }

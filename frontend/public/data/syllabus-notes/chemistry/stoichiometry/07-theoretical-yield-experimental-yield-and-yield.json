@@ -33,7 +33,11 @@
     "Out of scope: detailed equilibrium calculations, kinetics — later units.",
     "State the limit/condition where a rule stops being valid before applying it."
   ],
-  "practice": [],
+  "practice": [
+    "Compute theoretical yield from the limiting reagent, then actual yield, then % yield — in that order.",
+    "Work back from measured product to the purity of an impure reactant (percentage purity).",
+    "Interpret side reactions and mechanical loss as reasons actual yield stays below 100%."
+  ],
   "universalFacts": [
     "Theoretical yield = n_limiting × (coeff_P/coeff_L) × M_P.",
     "% yield = (actual ÷ theoretical) × 100; ≤ 100% for pure dry product.",
@@ -190,5 +194,87 @@
       "explanation": "Total waste (kg) / product (kg); includes solvents, by-products, unrecovered reactants."
     }
   ],
-  "mcs": []
+  "mcs": [
+    {
+      "question": "Actual yield is 12 g, theoretical yield 15 g. The percentage yield is:",
+      "options": [
+        "125%",
+        "80%",
+        "62.5%",
+        "27%"
+      ],
+      "answer": "B",
+      "explanation": "12/15 × 100 = 80%."
+    },
+    {
+      "question": "Percentage purity measures:",
+      "options": [
+        "Product obtained ÷ theoretical",
+        "Pure reactant ÷ impure sample × 100",
+        "Waste ÷ input",
+        "Atoms conserved"
+      ],
+      "answer": "B",
+      "explanation": "Purity describes the reactant side of the calculation."
+    },
+    {
+      "question": "A yield above 100% suggests:",
+      "options": [
+        "Excellent technique",
+        "The product is wet or contaminated",
+        "The reagent was limiting",
+        "The equation was unbalanced"
+      ],
+      "answer": "B",
+      "explanation": "Extra mass usually means solvent/impurity retained in the product."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Compute theoretical, actual and percentage yield.",
+      "steps": [
+        "Theoretical yield from the limiting reactant",
+        "Actual yield from experiment",
+        "% yield = actual/theoretical × 100"
+      ],
+      "answer": "Three yield quantities connected by one percentage."
+    },
+    {
+      "id": "2",
+      "question": "Explain why actual yield is lower than theoretical.",
+      "steps": [
+        "Side reactions consume reactants",
+        "Mechanical losses in transfer/purification",
+        "Incomplete reactions and equilibria"
+      ],
+      "answer": "Side reactions, losses and incomplete conversion lower real yields."
+    }
+  ],
+  "examNotes": [
+    "Show theoretical yield computation before the percentage — the method mark."
+  ],
+  "specialNotes": [
+    "Percentage yield above 100% signals impure product — a good analytical remark."
+  ],
+  "importantNotes": [
+    "% yield = actual/theoretical × 100.",
+    "Base theoretical yield on the limiting reactant."
+  ],
+  "importantTasks": [
+    "Compute theoretical, actual and percentage yield for two reactions."
+  ],
+  "importantConcepts": [
+    "Theoretical yield: from the limiting reactant through the balanced equation — the ledger's maximum. Example: 8 g H₂ + 32 g O₂ → theoretical 36 g H₂O (H₂ excess; O₂ limits at 1 mol → 2 mol H₂O).",
+    "Percentage yield = (actual/theoretical) × 100: real reactions lose to side reactions, transfers and equilibria. Example: 30 g actual from 36 g theoretical = 83.3 % — a realistic industrial number, not a book one.",
+    "Limiting reactant logic: divide each reactant's moles by its coefficient; the smallest quotient limits. Example: 2 mol H₂ vs 1 mol O₂ for 2H₂ + O₂ → quotients 1 and 1 — exactly stoichiometric; any imbalance picks the limiter."
+  ],
+  "examShortTricks": [
+    "Three-step yield answer: (1) identify limiting reactant, (2) theoretical mass from it, (3) percentage — label each step; structure carries marks.",
+    "Watch purity and excess: '95 % pure Zn' means 0.95 × mass enters the ledger — the purity discount is the most-missed adjustment."
+  ],
+  "importantStatements": [
+    "The theoretical yield is the maximum amount of product calculated from the limiting reactant.",
+    "Percentage yield compares the actual yield with the theoretical yield."
+  ]
 }

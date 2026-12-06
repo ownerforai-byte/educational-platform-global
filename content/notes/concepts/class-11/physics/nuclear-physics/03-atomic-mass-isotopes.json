@@ -107,5 +107,26 @@
   ],
   "importantTasks": [
     "Compute one nuclear radius and one binding energy."
+  ],
+  "formulas": [
+    "- N = N₀e^(−λt)\n- T₁/₂ = 0.693/λ; τ = 1/λ\n- Fraction after n half-lives: (1/2)ⁿ\n- 1 u = 1.66×10⁻²⁷ kg"
+  ],
+  "keyPoints": [
+    "1 u = 1.66×10⁻²⁷ kg; T₁/₂ = 0.693/λ; fraction left after n half-lives = (1/2)ⁿ."
+  ],
+  "importantConcepts": [
+    "**Activity decays by the same factor as the atom count** — both ∝ N."
+  ],
+  "examples": [
+    "***NEB 2023*** — 8-day half-life: after 24 days, 1/8 remains; 800 Bq → 100 Bq."
+  ],
+  "examShortTricks": [
+    "\"n = t/T₁/₂; fraction = (1/2)ⁿ; multiply the initial activity by the same fraction.\""
+  ],
+  "universalFacts": [
+    "Carbon-14's half-life of 5730 years dates organic remains up to ~50,000 years old."
+  ],
+  "importantStatements": [
+    "\"The decay constant is the probability per unit time that a nucleus will decay.\""
   ]
 }

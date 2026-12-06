@@ -81,5 +81,97 @@
     "Trick 2: Equilibrium of three forces → Lami's theorem: P/sin α = Q/sin β = R/sin γ — use when three concurrent forces balance.",
     "Trick 3: Resolution trick: choose axes along and perpendicular to the likely resultant; ΣFx and ΣFy then give R and θ directly.",
     "Trick 4: Minimum force to move... on a smooth plane: resolve weight along the plane mg sin θ — the standard free-body setup earns the method mark."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the parallelogram law of forces.",
+      "steps": [
+        "Two forces from a point → diagonal of the completed parallelogram",
+        "R = √(P² + Q² + 2PQ cosθ)",
+        "θ = angle between P and Q"
+      ],
+      "answer": "R = √(P² + Q² + 2PQ cosθ)."
+    },
+    {
+      "id": "2",
+      "question": "Find the resultant of 3 N and 4 N at right angles.",
+      "steps": [
+        "θ = 90° → cosθ = 0",
+        "R = √(9 + 16) = 5"
+      ],
+      "answer": "5 N (at tan⁻¹(4/3) to the 3 N force)."
+    },
+    {
+      "id": "3",
+      "question": "State the conditions of equilibrium of concurrent forces.",
+      "steps": [
+        "ΣFx = 0 and ΣFy = 0",
+        "Resultant zero → no acceleration",
+        "Closed force triangle"
+      ],
+      "answer": "Sum of components along two perpendicular axes is zero."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Maximum resultant of P and Q occurs when they are:",
+      "options": [
+        "Opposite",
+        "Perpendicular",
+        "Parallel (same direction)",
+        "At 120°"
+      ],
+      "answer": "C",
+      "explanation": "R = P + Q when θ = 0."
+    },
+    {
+      "question": "Minimum resultant of two forces:",
+      "options": [
+        "P + Q",
+        "P − Q (|difference|)",
+        "0 always",
+        "√(PQ)"
+      ],
+      "answer": "B",
+      "explanation": "Opposite directions give |P − Q|."
+    },
+    {
+      "question": "A body in equilibrium has resultant:",
+      "options": [
+        "Maximum",
+        "Zero",
+        "Unity",
+        "Along motion"
+      ],
+      "answer": "B",
+      "explanation": "Zero net force (and torque) for equilibrium."
+    }
+  ],
+  "specialNotes": [
+    "Resolve-then-add beats the parallelogram formula for 3+ forces — components along chosen axes.",
+    "Lami's theorem (P/sinα = Q/sinβ = R/sinγ) handles three-force equilibrium directly — quote for three concurrent forces."
+  ],
+  "importantTasks": [
+    "Compute the resultant of two forces at 0°, 60°, 90°, 180° and tabulate.",
+    "Solve one three-force equilibrium with Lami's theorem."
+  ],
+  "examNotes": [
+    "Parallelogram law numericals: quote R = √(P²+Q²+2PQcosθ) with the angle defined.",
+    "Equilibrium: ΣFx = 0 and ΣFy = 0 (or Lami's theorem for three forces) — write the conditions explicitly."
+  ],
+  "importantNotes": [
+    "R = √(P²+Q²+2PQcosθ); limits |P−Q| ≤ R ≤ P+Q.",
+    "Equilibrium of concurrent forces: two perpendicular component sums vanish."
+  ],
+  "importantConcepts": [
+    "Parallelogram law: two forces from a common point have a resultant along the diagonal, magnitude R = √(P² + Q² + 2PQ cos θ). Example: 3 N and 4 N at 90°: R = 5 N; at 60°: R = √(9 + 16 + 12) = √37 ≈ 6.08 N.",
+    "Equilibrium: three concurrent forces in equilibrium satisfy Lami's theorem P/sin α = Q/sin β = R/sin γ — each force over the sine of the angle between the other two. Example: a 100 N lamp on two strings at 120° to each other carries 100 N in each string... verify: symmetric case gives each T = W/(2cos30°) ≈ 57.7 N.",
+    "Resolution: split any force into perpendicular components F cos θ and F sin θ — components add independently. Example: 50 N at 37°: (40, 30) N — the 3-4-5 triangle in force form.",
+    "Moment of a force: M = F × perpendicular distance — the turning tendency; a force through the pivot has zero moment. Example: 20 N at the edge of a 0.5 m door: M = 10 N·m about the hinge."
+  ],
+  "importantStatements": [
+    "If two forces acting at a point are represented in magnitude and direction by the adjacent sides of a parallelogram, their resultant is represented by the diagonal through that point.",
+    "When three concurrent forces keep a particle in equilibrium, each force is proportional to the sine of the angle between the other two."
   ]
 }

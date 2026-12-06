@@ -43,14 +43,14 @@
     "- Reaumur: Rarely used, freezing point = 0°Ré, boiling point = 80°Ré"
   ],
   "formulas": [
-    "Conversion formulas:",
-    "K = °C + 273.15",
-    "°F = (9/5)°C + 32",
-    "°C = (°F - 32) × 5/9",
-    "K = (°F + 459.67) × 5/9",
+    "Conversion formulas — K = °C + 273.15, °F = (9/5)°C + 32, °C = (°F − 32) × 5/9: a 37 °C body is 310.15 K and 98.6 °F; gas-law and radiation problems accept kelvin only.",
+    "Kelvin conversion: K = °C + 273.15 — 25 °C is 298.15 K; gas-law problems that use °C directly fail because the scale's zero is wrong, not the arithmetic.",
+    "Fahrenheit conversion: °F = (9/5)°C + 32 — a 37 °C body temperature is 98.6 °F; the 9/5 slope says a Fahrenheit degree is 5/9 the size of a Celsius degree.",
+    "Reverse conversion: °C = (°F − 32) × 5/9 — 68 °F is 20 °C, the room-temperature anchor both scales share; forgetting the −32 shifts every answer by 18 °C.",
+    "Fahrenheit to kelvin directly: K = (°F + 459.67) × 5/9 — 32 °F (water freezing) gives 273.15 K; the 459.67 is absolute zero expressed in Fahrenheit degrees.",
     "Temperature difference: ΔT(K) = ΔT(°C)",
-    "Ideal gas law: PV = nRT",
-    "Kinetic energy: <KE> = (3/2)kT",
+    "Temperature's role in gas laws: PV = nRT with T in kelvin ONLY — doubling kelvin temperature at fixed volume doubles pressure; the same doubling in °C barely changes anything.",
+    "Kinetic temperature: ⟨KE⟩ = (3/2)kT — at 300 K, ⟨KE⟩ = 6.2 × 10⁻²¹ J per molecule; temperature IS average molecular kinetic energy, which is why absolute zero is motion's floor.",
     "Resistance-temperature relation: R = R₀(1 + αT)",
     "Triple point of water: 273.16 K (0.01°C) at 611.657 Pa",
     "Absolute zero: 0 K = -273.15°C = -459.67°F"
@@ -143,14 +143,11 @@
     "Apply the triple point of water to define and understand the Kelvin scale."
   ],
   "importantConcepts": [
-    "Temperature vs heat distinction",
-    "Characteristics of Celsius, Fahrenheit, and Kelvin scales",
-    "Conversion formulas between temperature scales",
-    "Absolute zero and its significance",
-    "Triple point of water and its role in defining the Kelvin scale",
-    "Applications of temperature scales in scientific and engineering contexts",
-    "Gas thermometers and platinum resistance thermometers",
-    "Importance of the Kelvin scale in thermodynamic calculations"
+    "Temperature vs heat distinction — temperature measures average molecular KE (intensive); heat is total energy transferred (extensive). Example: a spark at 2,000 °C and a radiator at 60 °C — the spark would not warm a room; temperature is not amount.",
+    "Celsius, Fahrenheit and Kelvin characteristics — Celsius anchors at water's freezing/boiling (0/100), Fahrenheit at 32/212, Kelvin at absolute zero with the same degree size as Celsius. Example: −40° is the crossover point where °C and °F read equal — the only temperature both scales agree on by construction.",
+    "Absolute zero and its significance — 0 K = −273.15 °C is where molecular motion reaches its quantum minimum; unattainable (third law) but approachable (10⁻⁹ K labs). Example: at 0 K an ideal gas would occupy zero volume — extrapolating Charles' law to V = 0 is how Kelvin's scale was originally defined.",
+    "Kelvin in thermodynamic calculations — gas laws and radiation laws use T only in kelvin: PV = nRT and Stefan's T⁴ both demand it. Example: doubling 20 °C to 40 °C is NOT doubling temperature — 293 K to 313 K is only a 7 % rise; the T⁴ radiation law punishes the mistake with a factor-of-4 error.",
+    "Scale conversions in practice — K = °C + 273.15, °F = (9/5)°C + 32, °C = (°F − 32) × 5/9. Example: a 98.6 °F fever is (98.6 − 32) × 5/9 = 37 °C = 310 K — one temperature, three costumes, one physics."
   ],
   "importantTasks": [
     "Convert temperatures between Celsius, Fahrenheit, and Kelvin scales.",
@@ -163,5 +160,89 @@
     "Calculate the temperature of a gas using a constant-volume gas thermometer.",
     "Calculate the temperature using a platinum resistance thermometer."
   ],
-  "visualType": "temperature-scales"
+  "visualType": "temperature-scales",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Convert between Celsius, Fahrenheit and Kelvin scales.",
+      "steps": [
+        "C → F: F = (9/5)C + 32",
+        "C → K: K = C + 273.15",
+        "Absolute zero = −273.15 °C = 0 K"
+      ],
+      "answer": "Fixed conversion formulae link the three scales."
+    },
+    {
+      "id": "2",
+      "question": "Explain thermometer construction and the triple point.",
+      "steps": [
+        "Mercury thermometer — bulb, uniform bore, scale calibration at ice/steam points",
+        "Triple point of water — 273.16 K, where solid–liquid–vapour coexist",
+        "Absolute scale anchor"
+      ],
+      "answer": "Thermometers are calibrated at fixed points; the triple point anchors the Kelvin scale."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Absolute zero in Celsius is:",
+      "options": [
+        "0 °C",
+        "−273 °C",
+        "−100 °C",
+        "273 °C"
+      ],
+      "answer": "B",
+      "explanation": "0 K reference."
+    },
+    {
+      "question": "The triple point of water is:",
+      "options": [
+        "0 K",
+        "273.16 K",
+        "373 K",
+        "100 K"
+      ],
+      "answer": "B",
+      "explanation": "Fixed-point definition."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Absolute zero in Celsius is:",
+      "options": [
+        "0 °C",
+        "−273 °C",
+        "−100 °C",
+        "273 °C"
+      ],
+      "answer": "B",
+      "explanation": "0 K reference."
+    },
+    {
+      "question": "The triple point of water is:",
+      "options": [
+        "0 K",
+        "273.16 K",
+        "373 K",
+        "100 K"
+      ],
+      "answer": "B",
+      "explanation": "Fixed-point definition."
+    }
+  ],
+  "practiceQuestions": [
+    "Question bank: conversions + fixed points."
+  ],
+  "specialNotes": [
+    "Kelvin has no degree symbol — write '300 K', not '300 °K'."
+  ],
+  "importantNotes": [
+    "Conversion: F = (9/5)C + 32; K = C + 273.15.",
+    "Triple point: 273.16 K anchors the scale."
+  ],
+  "numericals": [
+    "Problem: Convert 37 °C to Fahrenheit and Kelvin.",
+    "Problem: At what temperature do the Celsius and Fahrenheit readings coincide?"
+  ]
 }

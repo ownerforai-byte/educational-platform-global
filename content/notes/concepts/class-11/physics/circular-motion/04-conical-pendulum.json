@@ -231,5 +231,23 @@
   ],
   "importantTasks": [
     "Analyse one conical pendulum completely (angle, speed, period)."
+  ],
+  "formulas": [
+    "- T cos θ = mg; T sin θ = mv²/r\n- tan θ = v²/rg\n- T₀ = 2π√(L cos θ/g) = 2π√(h/g)\n- r = L sin θ"
+  ],
+  "keyPoints": [
+    "Conical pendulum period T = 2π√(L cos θ/g) — the period depends on the vertical component of the string length; a 1 m string at 30° swings with T ≈ 1.9 s regardless of bob mass."
+  ],
+  "importantConcepts": [
+    "**Depth decides the clock:** only the vertical component L cos θ of the string sets the period."
+  ],
+  "examples": [
+    "***NEB 2024*** — L = 1 m, θ = 30°: h = 0.866 m → T₀ = 1.87 s."
+  ],
+  "universalFacts": [
+    "The conical pendulum was historically used as a gravity meter — measuring T₀ and h gives g."
+  ],
+  "importantStatements": [
+    "\"The horizontal component of tension supplies the centripetal force.\""
   ]
 }

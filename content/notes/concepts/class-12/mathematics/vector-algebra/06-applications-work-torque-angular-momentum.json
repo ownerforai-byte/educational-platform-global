@@ -167,5 +167,15 @@
   "importantNotes": [
     "W = F·d; τ = r×F; L = r×mv — the three applied formulas.",
     "Moments about A use (r − a)×F."
+  ],
+  "importantConcepts": [
+    "Work as a dot product: W = F·d = Fd cos θ — only the force component along the displacement works. Example: 20 N at 60° over 3 m: W = 20·3·0.5 = 30 J; a purely vertical force on horizontal motion does zero work.",
+    "Torque as a cross product: τ = r × F — magnitude rF sin θ, direction along the rotation axis by the right-hand rule. Example: 15 N on a 0.4 m spanner at 90°: τ = 6 N·m; at 30° only 3 N·m — the sin θ penalises awkward angles.",
+    "Angular momentum: L = r × p — the rotational analogue of linear momentum, conserved when torque is absent. Example: a planet's L about the Sun is constant, so equal areas are swept in equal times — Kepler's second law as a vector theorem.",
+    "Power in rotation: P = τ·ω — torque dotted with angular velocity; the mechanical triplet F/τ/L mirrors the electrical V/I/Q structure. Example: an engine delivering 100 N·m at 50 rad/s outputs 5 kW."
+  ],
+  "importantStatements": [
+    "The work done by a constant force over a displacement is the scalar product of the force and the displacement vectors.",
+    "The torque of a force about a point is the cross product of the position vector of the point of application with the force vector."
   ]
 }

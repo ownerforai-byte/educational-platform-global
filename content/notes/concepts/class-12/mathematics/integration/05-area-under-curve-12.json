@@ -197,5 +197,9 @@
     "Area = ∫ₐᵇ (upper − lower) dx; below the x-axis take the modulus or integrate −f",
     "Area w.r.t. y-axis: ∫ (right − left) dy (swap roles when the curve is x = g(y))",
     "Parabola–line standard: area between y² = 4ax and x = a is (16√2 a²)/3... standard result: (8/3)a·√(4a·a)/... use integration of 2√(4ax)"
+  ],
+  "keyPoints": [
+    "Intersections first: solve f = g to get the limits; between them integrate upper minus lower.",
+    "Geometric area is never negative — split at the function's zeros and add magnitudes when the curve crosses the axis."
   ]
 }

@@ -50,9 +50,9 @@
     "How do you determine if a tall plant is TT or Tt?"
   ],
   "formulas": [
-    "Monohybrid phenotypic ratio: 3:1",
-    "Dihybrid phenotypic ratio: 9:3:3:1",
-    "Test cross ratio: 1:1"
+    "Monohybrid phenotypic ratio 3:1 (Tt × Tt → 3 tall : 1 dwarf), genotypic ratio 1:2:1 (TT : Tt : tt) — read both straight off the Punnett square.",
+    "Dihybrid phenotypic ratio 9:3:3:1 (round-yellow : round-green : wrinkled-yellow : wrinkled-green) — the fingerprint of independent assortment in RrYy × RrYy.",
+    "Test cross ratio 1:1 — a dominant phenotype crossed with the homozygous recessive reveals its genotype; half recessive offspring means the parent was heterozygous."
   ],
   "summary": "Gregor Mendel worked on the garden pea Pisum sativum from 1856 to 1863 with seven pairs of contrasting characters and formulated the two laws of classical inheritance. The law of segregation states that the two alleles of a gene separate during gamete formation so that each gamete receives one allele, which gives an F2 genotypic ratio of 1:2:1 and a phenotypic ratio of 3:1 in a monohybrid cross. The law of independent assortment states that genes on different chromosomes assort independently during meiosis, giving the 9:3:3:1 F2 phenotypic ratio in a dihybrid cross. Punnett squares, ratio identification and test crosses are the calculation skills tested in NEB entrance papers.",
   "importantConcepts": [
@@ -282,5 +282,8 @@
   "bounds": [
     "Class 11 boundary: stop at the characters in this note.",
     "Do not invent a rank or a count."
+  ],
+  "numericals": [
+    "Cross-drill: solve Tt × tt and RrYy × RrYy with ratios."
   ]
 }

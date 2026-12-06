@@ -49,8 +49,8 @@
     "$$n=\\frac{m}{M}=\\frac{N}{N_{A}}=\\frac{V\\ (\\text{STP})}{22.4\\ \\text{L}}=\\frac{PV}{RT}=M_{\\text{conc}}\\times V_{\\text{L}}$$",
     "$$N_{A}=6.022\\times10^{23}\\ \\text{mol}^{-1};\\qquad 1\\ \\text{u}=1.66\\times10^{-27}\\ \\text{kg}$$",
     "$$\\text{mass of one molecule}=\\frac{M}{N_{A}}$$",
-    "n = m / M",
-    "n = V / 22.4 (g at STP)",
+    "n = m/M: 8 g of O₂ (M = 32) is 0.25 mol — the most-used line in stoichiometry; get M right (O₂ = 32, not 16) or every downstream number doubles.",
+    "n = V/22.4 L at STP: 5.6 L of CO₂ is 0.25 mol — and at room temperature use 24 L instead; the 22.4 belongs to 273 K only.",
     "% yield = (actual / theoretical) × 100"
   ],
   "universalFacts": [
@@ -72,16 +72,20 @@
   ],
   "visualType": "mole-concept",
   "keyPoints": [
-    "• Mole",
-    "• Its relation with mass",
-    "• Volume",
-    "• Number of particles"
+    "One mole = 6.022 × 10²³ particles = 22.4 L of gas at STP = the molar mass in grams — three faces of the same counting unit; 1 mol of H₂O is 18 g, 18 mL of liquid, and 3 × 10²³ molecules' worth of O atoms plus 6 × 10²³ of H.",
+    "Mole conversions run through n = m/M, n = V/22.4 (STP gases) and n = N/Nₐ — pick the bridge the question gives you; 9 g H₂O → 0.5 mol → 3 × 10²³ molecules → 1 g H atoms, all in two lines.",
+    "Stoichiometry is mole algebra: balance the equation, convert everything to moles, use the coefficient ratio, convert back — CH₄ + 2O₂ → CO₂ + 2H₂O means 16 g CH₄ needs exactly 64 g O₂, not 'some amount'.",
+    "Limiting reagent: the reactant that runs out first caps the product — 2 g H₂ (1 mol) with 71 g Cl₂ (1 mol) makes 2 mol HCl and leaves... nothing? No: H₂ + Cl₂ is 1:1, so both finish together; change to 4 g H₂ and H₂ becomes limiting, capping HCl at 4 mol.",
+    "Percentage yield compares reality to theory: if the HCl synthesis above yields 65.6 g instead of 72.9 g theoretical, the yield is 90 % — losses to side reactions, transfer and measurement, never to 'bad chemistry'."
   ],
-  "practiceQuestions": [],
+  "practiceQuestions": [
+    "How many moles are 4.4 g of CO₂, and how many molecules does that represent?",
+    "What volume at STP is occupied by 0.75 mol of oxygen gas?",
+    "Compare the number of atoms in 1 g of H₂ and 1 g of O₂ — which holds more, and why?"
+  ],
   "numericals": [
-    "Use  n = m / M  — pick reasonable values, solve, and check the units.",
-    "Use  n = V / 22.4 (g at STP)  — pick reasonable values, solve, and check the units.",
-    "Use  % yield = (actual / theoretical) × 100  — pick reasonable values, solve, and check the units."
+    "Problem: Find the volume at STP of 8 g O₂ and the number of molecules.",
+    "Problem: How many grams of CaCO₃ contain 3 × 10²³ oxygen atoms?"
   ],
   "mcqs": [
     {
@@ -110,5 +114,60 @@
   "bounds": [
     "Limit to remember: 1 mole = 6.022×10²³ entities (avogadro constant, nₐ). molar mass (m) is g·mol⁻¹; for a compound m = σ(atomic masses)."
   ],
-  "summary": "Mole and its relation with mass, volume and number of par… (Stoichiometry, Chemistry, class-11-notes) covers Mole, its relation with mass, volume. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  "summary": "Mole and its relation with mass, volume and number of par… (Stoichiometry, Chemistry, class-11-notes) covers Mole, its relation with mass, volume. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Apply the mole concept to mass–volume–particle conversions.",
+      "steps": [
+        "n = given mass / molar mass",
+        "n × 22.4 L = volume at STP",
+        "n × 6.022×10²³ = particles",
+        "Chain conversions both ways"
+      ],
+      "answer": "The mole links grams, litres (STP) and particle counts."
+    }
+  ],
+  "examNotes": [
+    "Write units at every step — the conversion chain earns method marks."
+  ],
+  "specialNotes": [
+    "22.4 L applies only to gases at STP — the classic misuse error."
+  ],
+  "mcs": [
+    {
+      "question": "The number of molecules in 2 moles is:",
+      "options": [
+        "6.022×10²³",
+        "1.204×10²⁴",
+        "3.011×10²³",
+        "6.022×10²⁶"
+      ],
+      "answer": "B",
+      "explanation": "2 × Avogadro."
+    },
+    {
+      "question": "Mass of 0.5 mole CaCO₃ (M=100) is:",
+      "options": [
+        "100 g",
+        "50 g",
+        "25 g",
+        "200 g"
+      ],
+      "answer": "B",
+      "explanation": "n×M."
+    }
+  ],
+  "importantTasks": [
+    "Solve three mass↔mole↔volume↔particles conversion problems."
+  ],
+  "importantConcepts": [
+    "**Mole ratio from coefficients** — the only legitimate bridge between substances in a numerical."
+  ],
+  "examShortTricks": [
+    "\"Balance → moles → ratio → unit. Write the four steps and NEB gives method marks even if arithmetic slips.\""
+  ],
+  "importantStatements": [
+    "\"Balanced chemical equations give mole ratios, not mass ratios.\""
+  ]
 }

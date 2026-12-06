@@ -173,5 +173,10 @@
     "Wheatstone bridge: P/Q = R/S (balanced, Ig = 0)",
     "Meter bridge: R = S·(l)/(100 − l) where l = balancing length in cm from the left gap",
     "Specific resistance: ρ = R·A/L with A = πd²/4 from the wire diameter"
+  ],
+  "keyPoints": [
+    "Same balance idea: the Wheatstone bridge and metre bridge both detect P/Q = R/S by a null — no current through the galvanometer means the ratios match.",
+    "The metre wire replaces two arms: the 100 cm wire's two segments ARE R and S, so the balance point's position reads the ratio directly — X = R·l/(100 − l).",
+    "A centre balance is preferred: sensitivity peaks when the null sits near 50 cm, where a 1 cm jockey shift still moves the galvanometer visibly."
   ]
 }
