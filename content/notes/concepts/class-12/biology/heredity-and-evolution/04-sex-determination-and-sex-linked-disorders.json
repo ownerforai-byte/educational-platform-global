@@ -23,7 +23,7 @@
     "**Summary.** Sex in humans is chromosomal (XX/XY) with SRY as the switch. Genes on the X follow sex-linked patterns: recessive ones hit males hardest and skip generations through carrier females; dominant ones show father-to-all-daughters transmission. **Self-check:** given any pedigree, can you decide recessive vs dominant and autosomal vs X-linked from who is affected and how?"
   ],
   "confusion": [
-    "❌ treat \"Sex determination\" as one blob → ✅ split into: sex determination, sex-linked disorders.",
+    "❌ X-linked traits affect only males. ✅ Females can be carriers or affected (XX); males express because they are XY.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -69,5 +69,58 @@
     "Trick 2: Haemophilia pedigree: affected father X^hY passes to ALL daughters (carriers) and NO sons; carrier mother × normal father → 50% sons affected — the two standard crosses.",
     "Trick 3: Colour blindness is X-linked recessive; females need BOTH X's affected — hence males (hemizygous) suffer far more.",
     "Trick 4: Other disorders for the list: sickle-cell anaemia (autosomal recessive, HbS), Down syndrome (trisomy 21), Turner (XO), Klinefelter (XXY)."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain sex determination in humans and sex-linked inheritance.",
+      "steps": [
+        "XX–XY system; father's sperm determines sex",
+        "X-linked traits — haemophilia, colour blindness; criss-cross inheritance",
+        "Carrier mother × normal father → 50% affected sons",
+        "Y-linked — holandric, father-to-son"
+      ],
+      "answer": "Chromosomal sex determination with X-linked recessive patterns in pedigrees."
+    }
+  ],
+  "examNotes": [
+    "Sex-linked crosses must show sex ratios alongside trait ratios — two dimensions at once."
+  ],
+  "mcs": [
+    {
+      "question": "Haemophilia inheritance is:",
+      "options": [
+        "Y-linked",
+        "X-linked recessive",
+        "Autosomal dominant",
+        "Mitochondrial"
+      ],
+      "answer": "B",
+      "explanation": "Clotting-factor gene on X."
+    },
+    {
+      "question": "Human sex is determined by:",
+      "options": [
+        "Mother's egg",
+        "Father's sperm (X or Y)",
+        "Chance environment",
+        "Hormones only"
+      ],
+      "answer": "B",
+      "explanation": "Male heterogamety."
+    }
+  ],
+  "specialNotes": [
+    "Colour-blindness frequency in males (~8%) exceeds females because males are hemizygous — explain it."
+  ],
+  "importantNotes": [
+    "XX–XY: father determines sex.",
+    "X-linked recessives show criss-cross inheritance and male bias."
+  ],
+  "numericals": [
+    "Pedigree-drill: work the carrier-mother cross and predict offspring outcomes."
+  ],
+  "importantTasks": [
+    "Work the carrier-mother × normal-father cross with sex and trait outcomes."
   ]
 }

@@ -171,7 +171,48 @@
       "explanation": "H can form only one bond (duet)."
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Draw the Lewis structure of H₂O and NH₃ (describe lone pairs).",
+      "steps": [
+        "H₂O: two O–H bonds + two lone pairs on O",
+        "NH₃: three N–H bonds + one lone pair on N",
+        "Octets complete on O and N"
+      ],
+      "answer": "O with 2 lone pairs; N with 1 lone pair."
+    },
+    {
+      "id": "2",
+      "question": "Draw the Lewis structure of CO₂ and state its geometry.",
+      "steps": [
+        "C forms two double bonds with two O atoms",
+        "No lone pairs on C",
+        "Four electron regions → linear"
+      ],
+      "answer": "O=C=O, linear 180°."
+    },
+    {
+      "id": "3",
+      "question": "Show the Lewis structure of the hydronium ion H₃O⁺.",
+      "steps": [
+        "O bonds to three H",
+        "One lone pair remains on O",
+        "Formal charge +1 on O"
+      ],
+      "answer": "Coordinate bond N→H⁺-type structure; O carries the positive charge."
+    },
+    {
+      "id": "4",
+      "question": "Why does BF₃ not complete neon's octet on B?",
+      "steps": [
+        "B has 3 valence electrons → three bonds = 6 electrons",
+        "No lone pair remains to donate",
+        "Electron-deficient but stable"
+      ],
+      "answer": "B is electron-deficient (sextet) — BF₃ is a strong Lewis acid."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "VSEPRModeler",

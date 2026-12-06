@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on amines: preparation and properties from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Amines: Preparation and Properties is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Amines: Preparation and Properties applies",
-    "Note 2: Amines: Preparation and Properties connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Amines: Preparation and Properties",
-    "Note 4: Remember the units and dimensions involved in Amines: Preparation and Properties",
-    "Note 5: Amines: Preparation and Properties frequently appears in examination questions"
+    "Quaternary ammonium salts (R₄N⁺X⁻) have no lone pair — non-basic; Hofmann elimination of the hydroxide gives the least substituted alkene.",
+    "C₆H₅N₂⁺Cl⁻ (diazonium) chemistry splits into Sandmeyer (CuX) and substitution (H₂O → phenol, H₃PO₂ → benzene) — map the products."
   ],
   "importantStatements": [
     "Statement 1: Definition of Amines: Preparation and Properties",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Amines: Preparation and Properties"
   ],
   "importantNotes": [
-    "Note 1: Amines: Preparation and Properties is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Amines: Preparation and Properties",
-    "Note 3: Amines: Preparation and Properties has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Amines: Preparation and Properties",
-    "Note 5: Cross-check your answers using alternative methods for Amines: Preparation and Properties"
+    "Aqueous basicity: 2° > 1° > 3° > NH₃ > aniline — solvation of the cation reorders the gas-phase trend.",
+    "Gabriel synthesis: pure 1° aliphatic amines only; aryl halides and 2°/3° amines are out of scope."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Amines: Preparation and Properties formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Amines: Preparation and Properties is in:",
+      "question": "The strongest base in aqueous solution is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "NH₃",
+        "CH₃NH₂",
+        "(CH₃)₂NH",
+        "(CH₃)₃N"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "Balance of +I donation and solvation of the dimethylammonium ion."
     },
     {
-      "question": "For Amines: Preparation and Properties, which condition is necessary?",
+      "question": "Gabriel phthalimide synthesis gives:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Primary amines",
+        "Secondary amines",
+        "Tertiary amines",
+        "Quaternary salts"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "N-alkyl phthalimide hydrolyses to pure RNH₂."
     },
     {
-      "question": "What is the unit/dimension used in Amines: Preparation and Properties?",
+      "question": "Aniline is less basic than methylamine because:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Heavier",
+        "Lone pair delocalised into the benzene ring",
+        "Ring blocks attack",
+        "Higher m.p."
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Resonance reduces lone-pair availability."
     },
     {
       "question": "Which statement about Amines: Preparation and Properties is FALSE?",
@@ -138,10 +134,43 @@
     "Concept 5: Connection between Amines: Preparation and Properties and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Amines: Preparation and Properties",
-    "Task 2: Derive the main formula for Amines: Preparation and Properties",
-    "Task 3: Create a concept map for Amines: Preparation and Properties",
-    "Task 4: Practice previous year exam questions on Amines: Preparation and Properties",
-    "Task 5: Explain Amines: Preparation and Properties to a peer or study group"
+    "Prepare ethylamine by three routes (Gabriel, alkylation, nitro reduction) with conditions.",
+    "Write the basicity order with both gas-phase and aqueous columns and explain the flip."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Classify and name amines; describe one preparation each.",
+      "steps": [
+        "1°/2°/3° by N-substitution count",
+        "Alkylation of NH₃ (gives mixture) — Gabriel for pure 1°",
+        "Reduction of nitro compounds/nitriles/amides"
+      ],
+      "answer": "Gabriel phthalimide (1° only), R–X + NH₃, nitro reduction (Sn/HCl or H₂/Pd)."
+    },
+    {
+      "id": "2",
+      "question": "Contrast the basicity of NH₃, CH₃NH₂, (CH₃)₂NH and aniline.",
+      "steps": [
+        "Gas phase: 3° > 2° > 1° > NH₃ (+I)",
+        "Water: 2° > 1° > 3° > NH₃ (solvation of the cation matters)",
+        "Aniline least — lone pair delocalised into the ring"
+      ],
+      "answer": "Aqueous order: (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃ > C₆H₅NH₂."
+    },
+    {
+      "id": "3",
+      "question": "State the Hinsberg test logic.",
+      "steps": [
+        "Benzenesulphonyl chloride",
+        "1° amine → product soluble in alkali (N–H remains)",
+        "2° → insoluble product; 3° → no reaction"
+      ],
+      "answer": "1° soluble in NaOH, 2° insoluble, 3° unreactive — separates the three classes."
+    }
+  ],
+  "numericals": [
+    "Hofmann bromamide: RCONH₂ + Br₂/4KOH → RNH₂ (one C less) — prepare methylamine from acetamide.",
+    "Carbylamine test: RNH₂ + CHCl₃ + KOH → RNC (foul smell) — 1° amines only."
   ]
 }

@@ -16,7 +16,7 @@
     "**Probability relations — classified**\n\n| Relation | Formula | Note |\n|---|---|---|\n| Conditional | P(A | B) = P(AB)/P(B) | B as new space |\n| Multiplication | P(AB) = P(A)P(B | A) | Chain base |"
   ],
   "examNotes": [
-    "Focus on numerical problems from Conditional Probability",
+    "Without replacement = conditional probabilities chained — compute successive fractions explicitly.",
     "Practice previous year questions on Conditional Probability",
     "Learn the derivations for Conditional Probability thoroughly",
     "Review common mistakes related to Conditional Probability"
@@ -41,40 +41,42 @@
     "Solve at least 5 problems on conditional probability from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type.",
     "one worked example for \"Conditional probability and multiplication theorem\" — check units / edge cases.",
     "recall card: definition → formula → limit → one error to avoid."
   ],
   "mcs": [
     {
-      "question": "The primary application of Conditional Probability is in:",
+      "question": "P(A|B) equals:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "P(A)P(B)",
+        "P(A∩B)/P(B)",
+        "P(A) + P(B)",
+        "P(B|A)"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Conditioning shrinks the universe to B."
     },
     {
-      "question": "For Conditional Probability, which condition is necessary?",
+      "question": "The multiplication theorem states P(A∩B) =",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "P(A) + P(B)",
+        "P(A)P(B|A)",
+        "P(A)/P(B)",
+        "P(A|B)/P(B)"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Chain rule foundation."
     },
     {
-      "question": "What is the unit/dimension used in Conditional Probability?",
+      "question": "If P(A|B) = P(A), then A and B are:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Exclusive",
+        "Independent",
+        "Identical",
+        "Complementary"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "B carries no information about A."
     },
     {
       "question": "Which statement about Conditional Probability is FALSE?",
@@ -103,5 +105,57 @@
     "P(A∩B) = P(A) · P(B|A).",
     "For independent events P(B|A) = P(B).",
     "Tree diagrams encode multiplication along branches and addition across outcomes."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define conditional probability.",
+      "steps": [
+        "P(A|B) = P(A∩B)/P(B)",
+        "Probability of A given B occurred",
+        "P(B) > 0 required"
+      ],
+      "answer": "P(A|B) = P(A∩B)/P(B)."
+    },
+    {
+      "id": "2",
+      "question": "State the multiplication theorem.",
+      "steps": [
+        "P(A∩B) = P(A)·P(B|A) = P(B)·P(A|B)",
+        "Chain version for three events",
+        "Order of conditioning matters"
+      ],
+      "answer": "P(A∩B) = P(A)P(B|A)."
+    },
+    {
+      "id": "3",
+      "question": "Two cards drawn without replacement. P(both kings)?",
+      "steps": [
+        "P(1st king) = 4/52",
+        "P(2nd king | 1st) = 3/51",
+        "Product = 12/2652 = 1/221"
+      ],
+      "answer": "1/221."
+    }
+  ],
+  "specialNotes": [
+    "With replacement → independent draws; without → conditional — the physical setup decides the formula.",
+    "Tree diagrams encode conditional probabilities on branches — multiply along paths."
+  ],
+  "importantTasks": [
+    "Solve two without-replacement problems with tree diagrams.",
+    "Prove P(A∩B∩C) = P(A)P(B|A)P(C|A∩B)."
+  ],
+  "importantNotes": [
+    "P(A|B) = P(A∩B)/P(B); multiplication: P(A∩B) = P(A)P(B|A).",
+    "Conditioning = new sample space; tree diagrams multiply along branches."
+  ],
+  "numericals": [
+    "Urn problem: 3 red, 2 black; draw two without replacement — P(RR) = (3/5)(2/4) = 3/10.",
+    "Conditional reduces the sample space: P(A|B) re-weights the universe to B — the mental model."
+  ],
+  "confusion": [
+    "❌ P(A|B) = P(A) always. ✅ Conditioning changes the probability unless A and B are independent — the whole point of conditional probability.",
+    "❌ P(A|B) and P(B|A) are equal. ✅ They are generally different — Bayes' theorem exists precisely to convert one into the other."
   ]
 }

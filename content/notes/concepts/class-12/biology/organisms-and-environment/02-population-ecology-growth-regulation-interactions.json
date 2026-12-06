@@ -23,7 +23,7 @@
     "**Summary.** Population size is a balance of four flows; growth is J-shaped without limits and S-shaped with them; six interaction types (+/−/0) structure every community. **Self-check:** can you assign the correct +/−/0 signs to all six interactions and name one example for each?"
   ],
   "confusion": [
-    "❌ treat \"Population ecology — growth\" as one blob → ✅ split into: population ecology — growth, regulation, interactions.",
+    "❌ Exponential growth continues indefinitely. ✅ Resource limits bend it into the S-curve — K constrains it.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -81,5 +81,58 @@
     "Trick 2: r-strategists: small, short-lived, many offspring, unstable habitat; K-strategists: large, few offspring, stable habitat — the contrast pair.",
     "Trick 3: Interactions table: mutualism (+/+), competition (−/−), predation (+/−), parasitism (+/−), commensalism (+/0), amensalism (−/0) — six signs, six marks.",
     "Trick 4: Gause's principle: two species with identical niches cannot coexist — competitive exclusion; resource partitioning is the escape."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain population growth, regulation and interactions.",
+      "steps": [
+        "Growth — J (exponential) vs S (logistic); carrying capacity K",
+        "Equation forms — dN/dt = rN (J), rN(1−N/K) (S)",
+        "Regulation — density-dependent (competition, disease) vs density-independent (flood, fire)",
+        "Interactions — mutualism, competition, predation, parasitism, commensalism"
+      ],
+      "answer": "Populations grow exponentially until density-dependent factors brake them at K; species interactions shape trajectories."
+    }
+  ],
+  "examNotes": [
+    "Draw both curves — a labelled S-curve with K is the expected answer artefact."
+  ],
+  "mcs": [
+    {
+      "question": "Carrying capacity is:",
+      "options": [
+        "Maximum birth rate",
+        "Maximum sustainable population size (K)",
+        "Total biomass",
+        "Migration rate"
+      ],
+      "answer": "B",
+      "explanation": "Environment-limited ceiling."
+    },
+    {
+      "question": "Density-dependent regulation includes:",
+      "options": [
+        "Earthquakes",
+        "Competition and disease",
+        "Lightning",
+        "Tides"
+      ],
+      "answer": "B",
+      "explanation": "Intensity scales with density."
+    }
+  ],
+  "specialNotes": [
+    "r-selected vs K-selected species strategy table adds depth — one line."
+  ],
+  "importantNotes": [
+    "Growth: J vs S curves; K = carrying capacity.",
+    "Regulation: density-dependent vs independent; five interaction types."
+  ],
+  "numericals": [
+    "Growth-drill: sketch J and S curves; label K and the inflection point."
+  ],
+  "importantTasks": [
+    "Sketch J and S growth curves and label carrying capacity."
   ]
 }

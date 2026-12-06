@@ -205,5 +205,36 @@
   ],
   "importantNotes": [
     "Verified PYQs: NEB 2024 dy/dx of x^3 + 2x^2 - 5x + 3; NEB 2021 first-principles d/dx x^(1/3) - assigned to this row. Other items NEB-style practice."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the derivative from first principles.",
+      "steps": [
+        "f′(x) = lim(h→0) [f(x+h) − f(x)]/h",
+        "Rate of change / slope of tangent",
+        "Exists only when the limit exists"
+      ],
+      "answer": "f′(x) = lim(h→0) Δf/Δx."
+    },
+    {
+      "id": "2",
+      "question": "Differentiate x² from first principles.",
+      "steps": [
+        "[(x+h)² − x²]/h = (2xh + h²)/h",
+        "= 2x + h",
+        "h → 0"
+      ],
+      "answer": "2x."
+    },
+    {
+      "id": "3",
+      "question": "Differentiate sin x and eˣ.",
+      "steps": [
+        "(sin x)′ = cos x (standard)",
+        "(eˣ)′ = eˣ — the fixed point of differentiation"
+      ],
+      "answer": "cos x and eˣ."
+    }
   ]
 }

@@ -19,7 +19,6 @@
     "**Rate factors — classified**\n\n| Factor | Effect | Reason |\n|---|---|---|\n| Concentration | Raises rate | More collisions |\n| Temperature | Raises rate | More energetic collisions |\n| Catalyst | Lowers Ea | Alternate path |\n| Surface area | Raises rate | More contact sites |"
   ],
   "confusion": [
-    "❌ treat \"Factors affecting rate of reaction\" as one blob → ✅ split into: factors affecting rate of reaction.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -63,5 +62,93 @@
     "Trick 1: Five factors with one line each: concentration (more collisions), temperature (2× rate per 10 °C rule of thumb), catalyst (lowers Ea), surface area (more contact), nature of reactants.",
     "Trick 2: Collision-theory framing: rate ∝ frequency of collisions × fraction with E ≥ Ea × proper orientation — map each factor onto one of the three.",
     "Trick 3: Catalyst does NOT change ΔH, K or the final yield — only the rate (both directions equally); saying otherwise loses the mark."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "List the factors affecting reaction rate with one line each.",
+      "steps": [
+        "Concentration — more collisions per second",
+        "Temperature — more molecules exceed Ea",
+        "Catalyst — lowers activation energy (alternative path)",
+        "Surface area — more contact sites; Nature of reactants"
+      ],
+      "answer": "Concentration, temperature, catalyst, surface area, nature of reactants."
+    },
+    {
+      "id": "2",
+      "question": "Why does a 10 °C rise roughly double many reaction rates?",
+      "steps": [
+        "Maxwell–Boltzmann tail grows steeply with T",
+        "Fraction exceeding Ea rises ~2× for +10 K",
+        "Not because average energy doubles"
+      ],
+      "answer": "The fraction of molecules above Ea rises exponentially with T."
+    },
+    {
+      "id": "3",
+      "question": "How does a catalyst increase rate without being consumed?",
+      "steps": [
+        "Provides an alternative path of lower Ea",
+        "More collisions are effective",
+        "Regenerated each cycle; unchanged at the end"
+      ],
+      "answer": "Lowers activation energy via an alternative mechanism."
+    }
+  ],
+  "examNotes": [
+    "Catalyst answers: 'lowers Ea, does not change ΔH or equilibrium position' — the last clause is where marks hide.",
+    "Temperature answers must reference the Boltzmann distribution tail, not just 'more heat'."
+  ],
+  "mcs": [
+    {
+      "question": "A catalyst increases the rate by:",
+      "options": [
+        "Raising temperature",
+        "Lowering activation energy",
+        "Increasing concentration",
+        "Shifting equilibrium"
+      ],
+      "answer": "B",
+      "explanation": "Alternative low-Ea path; equilibrium position unchanged."
+    },
+    {
+      "question": "Increasing temperature increases rate mainly by:",
+      "options": [
+        "Increasing collision frequency only",
+        "Increasing the fraction of molecules with E ≥ Ea",
+        "Lowering ΔH",
+        "Reducing order"
+      ],
+      "answer": "B",
+      "explanation": "The exponential factor dominates the rate change."
+    },
+    {
+      "question": "Powdering a solid reactant increases rate by:",
+      "options": [
+        "Raising its concentration",
+        "Increasing surface area",
+        "Lowering Ea",
+        "Changing order"
+      ],
+      "answer": "B",
+      "explanation": "More exposed sites for collision."
+    }
+  ],
+  "specialNotes": [
+    "A catalyst speeds forward AND reverse reactions equally — it can never make an unfavourable reaction favourable.",
+    "Inhibitors are negative catalysts: they raise the effective barrier (or trap radicals) — mention if asked for 'substances affecting rate'."
+  ],
+  "importantTasks": [
+    "Draw two Boltzmann curves (T and T+10) shading the Ea region to explain the rate doubling.",
+    "Tabulate five rate factors with one experiment demonstrating each."
+  ],
+  "numericals": [
+    "Rate doubles for +10 K: k(310)/k(300) = 2 — from Arrhenius, this implies Ea ≈ 53 kJ/mol (check with the two-temperature equation).",
+    "Pulverised marble reacts faster than a lump: same mass, ~100× surface area — rate ∝ surface contact."
+  ],
+  "importantNotes": [
+    "A catalyst lowers Ea without touching ΔH or the equilibrium position.",
+    "The +10 K doubling comes from the Boltzmann tail crossing Ea, not from doubled average energy."
   ]
 }

@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on tangent and normal from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Tangent and Normal is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Tangent and Normal applies",
-    "Note 2: Tangent and Normal connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Tangent and Normal",
-    "Note 4: Remember the units and dimensions involved in Tangent and Normal",
-    "Note 5: Tangent and Normal frequently appears in examination questions"
+    "Curves touching orthogonally: m₁m₂ = −1 at the intersection — the perpendicularity condition for tangents.",
+    "Vertical tangents occur where dx/dy = 0 — flip the differentiation direction."
   ],
   "importantStatements": [
     "Statement 1: Definition of Tangent and Normal",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Tangent and Normal"
   ],
   "importantNotes": [
-    "Note 1: Tangent and Normal is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Tangent and Normal",
-    "Note 3: Tangent and Normal has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Tangent and Normal",
-    "Note 5: Cross-check your answers using alternative methods for Tangent and Normal"
+    "Tangent: y − y₁ = y′(x − x₁); normal: slope −1/y′ — the pair always comes together.",
+    "Angle between curves = angle between their tangents at the common point."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Tangent and Normal formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Tangent and Normal is in:",
+      "question": "The normal slope at a point with tangent slope m is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "m",
+        "−m",
+        "−1/m",
+        "1/m"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "Perpendicular lines: m₁m₂ = −1."
     },
     {
-      "question": "For Tangent and Normal, which condition is necessary?",
+      "question": "A horizontal tangent means:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "y′ = 0",
+        "y = 0",
+        "y″ = 0",
+        "x′ = 0"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "Zero slope — stationary point."
     },
     {
-      "question": "What is the unit/dimension used in Tangent and Normal?",
+      "question": "The angle between curves uses:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Their areas",
+        "Their tangent slopes at the intersection",
+        "Their curvatures",
+        "Their lengths"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "tanθ = |(m₂−m₁)/(1+m₁m₂)|."
     },
     {
       "question": "Which statement about Tangent and Normal is FALSE?",
@@ -138,10 +134,42 @@
     "Concept 5: Connection between Tangent and Normal and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Tangent and Normal",
-    "Task 2: Derive the main formula for Tangent and Normal",
-    "Task 3: Create a concept map for Tangent and Normal",
-    "Task 4: Practice previous year exam questions on Tangent and Normal",
-    "Task 5: Explain Tangent and Normal to a peer or study group"
+    "Write tangent and normal at three points on three curves.",
+    "Find one angle of intersection between two curves."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the tangent and normal to y = x² at (2, 4).",
+      "steps": [
+        "m = 2x = 4",
+        "Tangent: y − 4 = 4(x − 2)",
+        "Normal slope −1/4: y − 4 = −(x−2)/4"
+      ],
+      "answer": "Tangent y = 4x − 4; normal y = −x/4 + 9/2."
+    },
+    {
+      "id": "2",
+      "question": "Find the points where the tangent to y = x³ − 3x is horizontal.",
+      "steps": [
+        "y′ = 3x² − 3 = 0",
+        "x = ±1 → points (1, −2), (−1, 2)"
+      ],
+      "answer": "(1, −2) and (−1, 2)."
+    },
+    {
+      "id": "3",
+      "question": "Find the angle of intersection of y = x and y = x².",
+      "steps": [
+        "Intersect: x = 0, 1",
+        "Slopes 1 and 2x → tanθ = |(m₂−m₁)/(1+m₁m₂)|",
+        "At x = 1: |(2−1)/(1+2)| = 1/3"
+      ],
+      "answer": "θ = tan⁻¹(1/3) at (1,1); at (0,0) slopes 1 and 0 → 45°."
+    }
+  ],
+  "numericals": [
+    "Subtangent/subnormal definitions: lengths from the foot of the ordinate — quote y/y′ and y·y′.",
+    "Tangent parallel to a given line: set y′ equal to that slope, solve for x, then find y."
   ]
 }

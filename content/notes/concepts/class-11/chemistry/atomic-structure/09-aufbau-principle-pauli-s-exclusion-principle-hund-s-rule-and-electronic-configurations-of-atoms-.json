@@ -40,7 +40,11 @@
     "Out of scope: high-spin/low-spin in complexes, f-block details, relativistic effects — later units.",
     "State the limit/condition where a rule stops being valid before applying it."
   ],
-  "practice": [],
+  "practice": [
+    "Write configurations up to Z = 30 using the (n + l) rule, then check Cr and Cu anomalies.",
+    "Apply Hund's rule to fill the 2p³ and 3d⁵ sets with parallel spins first.",
+    "Show why Fe³⁺ = [Ar]3d⁵ is extra stable (half-filled set) when Fe loses 4s electrons first."
+  ],
   "universalFacts": [
     "Aufbau: 1s→2s→2p→3s→3p→4s→3d→4p (n+l rule).",
     "Pauli: max 2 per orbital, opposite spins (mₛ = +½, -½).",
@@ -109,58 +113,148 @@
   "mcqs": [
     {
       "question": "The (n+l) value for 4s orbital is:",
-      "options": ["3", "4", "5", "6"],
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
       "answer": "B",
       "explanation": "4s: n=4, l=0 → n+l=4."
     },
     {
       "question": "According to (n+l) rule, which fills first: 3d or 4s?",
-      "options": ["3d", "4s", "Both simultaneously", "Depends on atom"],
+      "options": [
+        "3d",
+        "4s",
+        "Both simultaneously",
+        "Depends on atom"
+      ],
       "answer": "B",
       "explanation": "4s: n+l=4; 3d: n+l=5 → 4s fills first."
     },
     {
       "question": "Chromium (Z=24) electronic configuration is:",
-      "options": ["[Ar]4s²3d⁴", "[Ar]4s¹3d⁵", "[Ar]4s²3d⁵", "[Ar]4s¹3d⁴"],
+      "options": [
+        "[Ar]4s²3d⁴",
+        "[Ar]4s¹3d⁵",
+        "[Ar]4s²3d⁵",
+        "[Ar]4s¹3d⁴"
+      ],
       "answer": "B",
       "explanation": "Cr anomaly: half-filled d⁵ gives exchange energy stabilization."
     },
     {
       "question": "Copper (Z=29) electronic configuration is:",
-      "options": ["[Ar]4s²3d⁹", "[Ar]4s¹3d¹⁰", "[Ar]4s²3d¹⁰", "[Ar]4s¹3d⁹"],
+      "options": [
+        "[Ar]4s²3d⁹",
+        "[Ar]4s¹3d¹⁰",
+        "[Ar]4s²3d¹⁰",
+        "[Ar]4s¹3d⁹"
+      ],
       "answer": "B",
       "explanation": "Cu anomaly: filled d¹⁰ gives exchange energy stabilization."
     },
     {
       "question": "In Fe³⁺ formation from Fe, which electrons are removed?",
-      "options": ["3d electrons first", "4s electrons first", "Both simultaneously", "Core electrons first"],
+      "options": [
+        "3d electrons first",
+        "4s electrons first",
+        "Both simultaneously",
+        "Core electrons first"
+      ],
       "answer": "B",
       "explanation": "Remove highest n first: 4s (n=4) before 3d (n=3). Fe: [Ar]4s²3d⁶ → Fe³⁺: [Ar]3d⁵."
     },
     {
       "question": "Magnetic moment of Fe³⁺ ([Ar]3d⁵) is:",
-      "options": ["3.87 BM", "4.90 BM", "5.92 BM", "1.73 BM"],
+      "options": [
+        "3.87 BM",
+        "4.90 BM",
+        "5.92 BM",
+        "1.73 BM"
+      ],
       "answer": "C",
       "explanation": "Fe³⁺: d⁵ → 5 unpaired → μ = √[5(5+2)] = √35 = 5.92 BM."
     },
     {
       "question": "Which configuration represents a d-block element?",
-      "options": ["[Ar]4s²3d¹⁰", "[Ne]3s²3p⁵", "[Ar]4s²", "[Kr]5s²4d¹⁰5p⁶"],
+      "options": [
+        "[Ar]4s²3d¹⁰",
+        "[Ne]3s²3p⁵",
+        "[Ar]4s²",
+        "[Kr]5s²4d¹⁰5p⁶"
+      ],
       "answer": "A",
       "explanation": "d-block ends with (n-1)d¹⁻¹⁰ns⁰⁻²; [Ar]4s²3d¹⁰ = Zn (d-block)."
     },
     {
       "question": "Pauli exclusion principle allows maximum electrons per orbital:",
-      "options": ["1", "2", "3", "4"],
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
       "answer": "B",
       "explanation": "Max 2 per orbital with opposite spins (mₛ = +½ and -½)."
     },
     {
       "question": "Spin-only magnetic moment for 3 unpaired electrons:",
-      "options": ["1.73 BM", "2.83 BM", "3.87 BM", "4.90 BM"],
+      "options": [
+        "1.73 BM",
+        "2.83 BM",
+        "3.87 BM",
+        "4.90 BM"
+      ],
       "answer": "C",
       "explanation": "μ = √[3(3+2)] = √15 = 3.87 BM."
     }
   ],
-  "mcs": []
+  "mcs": [
+    {
+      "question": "The (n + l) rule says the orbital filled first is the one with:",
+      "options": [
+        "Larger n",
+        "Smaller n + l (and smaller n if tied)",
+        "Larger l",
+        "Largest n + l"
+      ],
+      "answer": "B",
+      "explanation": "Lower n + l means lower energy; ties go to smaller n."
+    },
+    {
+      "question": "Hund's rule demands:",
+      "options": [
+        "Pairing at once",
+        "Maximum multiplicity — single filling with parallel spins first",
+        "Random filling",
+        "Always filling s first"
+      ],
+      "answer": "B",
+      "explanation": "Degenerate orbitals take one electron each before pairing."
+    },
+    {
+      "question": "The configuration of Cr (Z = 24) is:",
+      "options": [
+        "[Ar]3d⁴4s²",
+        "[Ar]3d⁵4s¹",
+        "[Ar]3d⁶",
+        "[Ar]4s²4p⁴"
+      ],
+      "answer": "B",
+      "explanation": "Half-filled d⁵ plus single 4s is more stable."
+    },
+    {
+      "question": "Pauli's principle limits an orbital to:",
+      "options": [
+        "1 electron",
+        "2 electrons of opposite spin",
+        "4 electrons",
+        "8 electrons"
+      ],
+      "answer": "B",
+      "explanation": "No two electrons share all four quantum numbers."
+    }
+  ]
 }

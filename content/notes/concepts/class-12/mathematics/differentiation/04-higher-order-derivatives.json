@@ -16,7 +16,7 @@
     "**Higher derivatives — meanings classified**\n\n| Order | Meaning | Use |\n|---|---|---|\n| f'' | Rate of rate | Concavity |\n| f''' | Jerk | Motion beyond school |\n| nth | Pattern | Leibniz |"
   ],
   "examNotes": [
-    "Focus on numerical problems from Higher Order Derivatives",
+    "Higher-order patterns: exponential (power of a), trig (π/2 phase shifts), 1/(x+a) (factorial) — three families cover the exam.",
     "Practice previous year questions on Higher Order Derivatives",
     "Learn the derivations for Higher Order Derivatives thoroughly",
     "Review common mistakes related to Higher Order Derivatives"
@@ -41,40 +41,42 @@
     "Solve at least 5 problems on higher order derivatives from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type.",
     "one worked example for \"Higher order derivatives\" — check units / edge cases.",
     "recall card: definition → formula → limit → one error to avoid."
   ],
   "mcs": [
     {
-      "question": "The primary application of Higher Order Derivatives is in:",
+      "question": "The nth derivative of e^(ax) is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "e^(ax)",
+        "aⁿe^(ax)",
+        "na^(n−1)",
+        "aⁿxⁿ"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Each differentiation multiplies by a."
     },
     {
-      "question": "For Higher Order Derivatives, which condition is necessary?",
+      "question": "y″ of sin x is:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "sin x",
+        "−sin x",
+        "cos x",
+        "−cos x"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Two quarter-turn shifts."
     },
     {
-      "question": "What is the unit/dimension used in Higher Order Derivatives?",
+      "question": "dⁿ/dxⁿ (1/x) carries:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "n!",
+        "(−1)ⁿn!",
+        "n",
+        "2ⁿ"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Alternating sign with growing factorial."
     },
     {
       "question": "Which statement about Higher Order Derivatives is FALSE?",
@@ -97,5 +99,54 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the nth derivative of e^(ax).",
+      "steps": [
+        "First: ae^(ax)",
+        "Pattern: aⁿe^(ax)"
+      ],
+      "answer": "dⁿ/dxⁿ e^(ax) = aⁿe^(ax)."
+    },
+    {
+      "id": "2",
+      "question": "Find the nth derivative of sin(ax+b).",
+      "steps": [
+        "Each derivative shifts by π/2 and multiplies by a",
+        "aⁿ sin(ax + b + nπ/2)"
+      ],
+      "answer": "aⁿ sin(ax + b + nπ/2)."
+    },
+    {
+      "id": "3",
+      "question": "Find y₂ for y = x ln x.",
+      "steps": [
+        "y′ = ln x + 1",
+        "y₂ = 1/x"
+      ],
+      "answer": "1/x."
+    }
+  ],
+  "specialNotes": [
+    "Trig nth derivatives shift the phase by nπ/2 — write the general formula before differentiating blindly.",
+    "Higher-order derivatives feed Leibniz's theorem — the next topic uses these patterns directly."
+  ],
+  "importantTasks": [
+    "Derive the nth derivative formulas for e^(ax), sin(ax+b), 1/(x+a).",
+    "Compute y₃ for one product-free function and verify the pattern."
+  ],
+  "importantNotes": [
+    "Three nth-derivative families: aⁿe^(ax), aⁿ sin/cos(ax+b+nπ/2), (−1)ⁿn!/(x+a)^(n+1).",
+    "Higher derivatives of products need Leibniz — spot products early."
+  ],
+  "numericals": [
+    "nth derivative of 1/(x+a): (−1)ⁿ n!/(x+a)^(n+1) — the factorial pattern from repeated differentiation.",
+    "nth derivative of cos(ax+b): aⁿ cos(ax + b + nπ/2) — the phase-shift rule mirrors sine."
+  ],
+  "confusion": [
+    "❌ The nth derivative of a product is the product of nth derivatives. ✅ Products need Leibniz's theorem — a binomial sum of shifted derivatives.",
+    "❌ Higher derivatives of sin x cycle between ±sin and ±cos chaotically. ✅ The cycle has period 4: sin → cos → −sin → −cos → sin."
   ]
 }

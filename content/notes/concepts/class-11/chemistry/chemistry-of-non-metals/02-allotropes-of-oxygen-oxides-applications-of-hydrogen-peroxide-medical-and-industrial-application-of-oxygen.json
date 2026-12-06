@@ -147,7 +147,10 @@
   "examShortTricks": [
     "Recall the formula for Oxygen — Allotropes, Oxides and Applications."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "Oxide-classification questions expect five classes with one example each — memorise CO (neutral), ZnO (amphoteric), Na₂O₂ (peroxide).",
+    "For H₂O₂, always note its dual character: oxidiser with KMnO₄, reducer with MnO₂/O₃."
+  ],
   "mcs": [
     {
       "question": "Question about 02 allotropes of oxygen oxides applications of hydrogen peroxide medical and industrial application of oxygen?",
@@ -180,7 +183,48 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define allotropy and name the allotropes of oxygen.",
+      "steps": [
+        "Same element, different physical forms",
+        "Dioxygen O₂ and trioxygen (ozone) O₃",
+        "Different molecular forms, same chemistry family"
+      ],
+      "answer": "O₂ and O₃."
+    },
+    {
+      "id": "2",
+      "question": "Classify with examples: acidic, basic, neutral, amphoteric, peroxide oxides.",
+      "steps": [
+        "Acidic: CO₂, SO₂ — dissolve giving acids",
+        "Basic: Na₂O, CaO — react with acids",
+        "Neutral: CO, N₂O; Amphoteric: ZnO, Al₂O₃; Peroxide: Na₂O₂, BaO₂"
+      ],
+      "answer": "CO₂; Na₂O; CO; ZnO; Na₂O₂ respectively."
+    },
+    {
+      "id": "3",
+      "question": "State two uses of H₂O2 and explain the basis.",
+      "steps": [
+        "Oxidising action releases active oxygen: H₂O₂ → H₂O + [O]",
+        "Mild antiseptic (perhydrol) — kills anaerobes",
+        "Bleaching of silk, wool, hair — gentle, residue-free"
+      ],
+      "answer": "Antiseptic and bleaching agent — decomposition leaves only water."
+    },
+    {
+      "id": "4",
+      "question": "Why is oxygen collected over water and what correction is needed?",
+      "steps": [
+        "Oxygen is nearly insoluble in water",
+        "Collected gas is saturated with water vapour",
+        "Subtract vapour pressure of water (Dalton's law)"
+      ],
+      "answer": "P(O₂) = P(total) − P(H₂O vapour)."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "NonmetalReactSim",

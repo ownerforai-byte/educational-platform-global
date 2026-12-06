@@ -24,7 +24,6 @@
     "**Cell potentials — conventions classified**\n\n| Quantity | Rule | Reading |\n|---|---|---|\n| E cell | E(cathode) - E(anode) | Positive = spontaneous |\n| SHE | 0 V reference | Standard |\n| Standard conditions | 1 M, 1 bar, 298 K | E degree |"
   ],
   "confusion": [
-    "❌ treat \"Electrochemical cells — galvanic cell\" as one blob → ✅ split into: electrochemical cells — galvanic cell, cell potential, standard electrode potential.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ force on moving charge f = q(v×b); on a wire f = bil sinθ.."
@@ -60,9 +59,8 @@
     "L = NΦ/I"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Cell notation Fe|Fe²⁺||Ag⁺|Ag: E°cell = 0.80 − (−0.44) = 1.24 V; Fe is the anode.",
+    "A cell delivers 0.46 V from E°(Ni²⁺/Ni) = −0.25 V and an unknown cathode: E°cathode = 0.46 + (−0.25) = +0.21 V."
   ],
   "keyPoints": [
     "• Electrochemical cells — galvanic cell",
@@ -97,5 +95,88 @@
     "Trick 2: Higher reduction potential = better oxidising agent = cathode; SHE is the zero reference — order species by E° to predict feasibility.",
     "Trick 3: Spontaneity: E°cell > 0 → ΔG° = −nFE°cell < 0 — the thermodynamic link earns the extra mark.",
     "Trick 4: EMF is an INTENSIVE property (independent of amount); n and E° combine only inside ΔG."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the construction of a galvanic (voltaic) cell.",
+      "steps": [
+        "Two half-cells with electrodes in their ion solutions",
+        "Salt bridge connecting the solutions",
+        "External wire with voltmeter for electron flow"
+      ],
+      "answer": "Zn|Zn²⁺||Cu²⁺|Cu with salt bridge and external circuit."
+    },
+    {
+      "id": "2",
+      "question": "State the function of the salt bridge.",
+      "steps": [
+        "Completes the internal circuit",
+        "Maintains electrical neutrality of both solutions",
+        "Prevents mixing of the two electrolytes"
+      ],
+      "answer": "Ion flow (anions→anode side, cations→cathode side) keeps both solutions neutral."
+    },
+    {
+      "id": "3",
+      "question": "Predict the cell reaction from two half-cells: Mg|Mg²⁺ and Ag|Ag⁺.",
+      "steps": [
+        "E° Mg²⁺/Mg = −2.37 V; Ag⁺/Ag = +0.80 V",
+        "Mg = anode, Ag = cathode",
+        "Mg + 2Ag⁺ → Mg²⁺ + 2Ag"
+      ],
+      "answer": "E°cell = 0.80 − (−2.37) = +3.17 V, spontaneous."
+    }
+  ],
+  "examNotes": [
+    "Cell notation runs anode | anode-ion || cathode-ion | cathode — left-to-right convention; reversed notation flips the sign of E°cell.",
+    "Always state electron flow (anode→cathode through wire) and ion flow (bridge) — diagram questions award these labels."
+  ],
+  "mcs": [
+    {
+      "question": "Electrons in a galvanic cell flow from:",
+      "options": [
+        "Cathode to anode",
+        "Anode to cathode through the external wire",
+        "Through the salt bridge",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Electrons leave the oxidation (anode) electrode for the reduction (cathode)."
+    },
+    {
+      "question": "In the notation Zn|Zn²⁺||Cu²⁺|Cu, the anode is:",
+      "options": [
+        "Cu",
+        "Zn",
+        "Salt bridge",
+        "Either"
+      ],
+      "answer": "B",
+      "explanation": "Left side is the anode by convention."
+    },
+    {
+      "question": "The salt bridge mainly maintains:",
+      "options": [
+        "Voltage supply",
+        "Electrical neutrality of the half-cells",
+        "Electron flow",
+        "Temperature"
+      ],
+      "answer": "B",
+      "explanation": "Ion migration prevents charge buildup that would stop the cell."
+    }
+  ],
+  "specialNotes": [
+    "Cell potential is an intensive property — it does NOT change with the size of the electrodes or amount of solution.",
+    "A dead battery is an equilibrium-reached cell: E = 0 when the reaction quotient equals the equilibrium condition."
+  ],
+  "importantTasks": [
+    "Write three cell notations from given couples and mark anode/cathode/E°cell for each.",
+    "Label a full galvanic-cell diagram: electrodes, half-cells, bridge ions, electron direction, +/− terminals."
+  ],
+  "importantNotes": [
+    "Anode = oxidation = − terminal even in a galvanic cell; electrons flow anode → cathode through the wire.",
+    "The salt bridge keeps both half-cells neutral and completes the circuit — no bridge, no current."
   ]
 }

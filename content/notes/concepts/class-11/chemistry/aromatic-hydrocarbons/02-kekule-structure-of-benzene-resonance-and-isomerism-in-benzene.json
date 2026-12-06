@@ -179,7 +179,48 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Present Kekulé's structure and the objections to it.",
+      "steps": [
+        "Alternating 3 C=C + 3 C–C in a hexagon",
+        "Objection 1 — should give two o-isomers (only one observed)",
+        "Objection 2 — bond lengths should alternate (all are 139 pm)"
+      ],
+      "answer": "Kekulé's alternating bonds fail both tests; resonance resolves them."
+    },
+    {
+      "id": "2",
+      "question": "Explain the resonance stabilisation of benzene.",
+      "steps": [
+        "Two equivalent Kekulé forms resonate",
+        "Hybrid is ≈150 kJ/mol more stable (resonance energy)",
+        "π cloud above and below the ring; all bonds equal"
+      ],
+      "answer": "Delocalised π system — resonance energy ≈ 150 kJ/mol."
+    },
+    {
+      "id": "3",
+      "question": "Prepare benzene from sodium benzoate.",
+      "steps": [
+        "C₆H₅COONa + NaOH →(CaO, Δ) C₆H₆ + Na₂CO₃",
+        "Soda-lime decarboxylation",
+        "Same technique as CH₄ from acetate"
+      ],
+      "answer": "Soda-lime decarboxylation of sodium benzoate."
+    },
+    {
+      "id": "4",
+      "question": "Prepare benzene from phenol and from ethyne.",
+      "steps": [
+        "Phenol: C₆H₅OH + Zn (dust, Δ) → C₆H₆ + ZnO",
+        "Ethyne: 3C₂H₂ →(red-hot Cu/Fe tube) C₆H₆",
+        "Trimerisation of three alkynes"
+      ],
+      "answer": "Zn-dust reduction of phenol; trimerisation of ethyne."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "AromaticReactSim",

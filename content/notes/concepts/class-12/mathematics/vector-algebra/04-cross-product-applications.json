@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on cross product applications from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Cross Product Applications is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Cross Product Applications applies",
-    "Note 2: Cross Product Applications connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Cross Product Applications",
-    "Note 4: Remember the units and dimensions involved in Cross Product Applications",
-    "Note 5: Cross Product Applications frequently appears in examination questions"
+    "Cross products of basis vectors cycle: i×j = k, j×k = i, k×i = j — reversed order flips sign.",
+    "Cross product exists only in 3D — a structural limitation worth stating."
   ],
   "importantStatements": [
     "Statement 1: Definition of Cross Product Applications",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Cross Product Applications"
   ],
   "importantNotes": [
-    "Note 1: Cross Product Applications is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Cross Product Applications",
-    "Note 3: Cross Product Applications has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Cross Product Applications",
-    "Note 5: Cross-check your answers using alternative methods for Cross Product Applications"
+    "a×b: |a||b|sinθ n̂, anti-commutative, distributive.",
+    "|a×b| = parallelogram area; ½ of it = triangle area."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Cross Product Applications formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Cross Product Applications is in:",
+      "question": "a×b = 0 (non-zero vectors) means:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "⊥",
+        "Parallel",
+        "Unit",
+        "Equal magnitudes"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "sinθ = 0."
     },
     {
-      "question": "For Cross Product Applications, which condition is necessary?",
+      "question": "|a×b| equals:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "|a||b|",
+        "|a||b|cosθ",
+        "|a||b|sinθ",
+        "a·b"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "Sine — area of the parallelogram."
     },
     {
-      "question": "What is the unit/dimension used in Cross Product Applications?",
+      "question": "a×(b+c) =",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "a×b + a×c",
+        "(a·b)c",
+        "b×a",
+        "0"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "Distributive over addition."
     },
     {
       "question": "Which statement about Cross Product Applications is FALSE?",
@@ -138,10 +134,43 @@
     "Concept 5: Connection between Cross Product Applications and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Cross Product Applications",
-    "Task 2: Derive the main formula for Cross Product Applications",
-    "Task 3: Create a concept map for Cross Product Applications",
-    "Task 4: Practice previous year exam questions on Cross Product Applications",
-    "Task 5: Explain Cross Product Applications to a peer or study group"
+    "Compute four cross products and verify perpendicularity by dotting back.",
+    "Find two areas (parallelogram, triangle) via cross products."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the vector product and its properties.",
+      "steps": [
+        "a×b = |a||b|sinθ n̂",
+        "Right-hand rule direction; anti-commutative",
+        "|a×b| = parallelogram area"
+      ],
+      "answer": "Vector product: magnitude and right-hand direction."
+    },
+    {
+      "id": "2",
+      "question": "Compute a×b for a = i + 2j − k, b = 2i − j + 3k.",
+      "steps": [
+        "Determinant expansion",
+        "i(6+1) − j(3+2) + k(−1−4)",
+        "7i − 5j − 5k"
+      ],
+      "answer": "(7, −5, −5)."
+    },
+    {
+      "id": "3",
+      "question": "Find the area of the triangle with vertices A(1,2,3), B(2,3,1), C(3,1,2).",
+      "steps": [
+        "AB = (1,1,−2), AC = (2,−1,−1)",
+        "AB×AC = (−3, −3, −3)",
+        "Area = ½|AB×AC| = (3√3)/2"
+      ],
+      "answer": "(3√3)/2 square units."
+    }
+  ],
+  "numericals": [
+    "Unit normal to a plane through three points: (AB×AC)/|AB×AC| — the normal-finding recipe.",
+    "Parallel test: a×b = 0 ⇔ collinear — contrast with the dot-product perpendicular test."
   ]
 }

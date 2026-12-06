@@ -22,7 +22,6 @@
     "**C=O additions — classified by nucleophile**\n\n| Nucleophile | Product | Example |\n|---|---|---|\n| HCN | Cyanohydrin | Mandelonitrile type |\n| NaHSO3 | Bisulfite adduct | Crystalline purification |\n| Grignard | Alcohol after hydrolysis | C-C bond built |\n| Alcohol | Hemiacetal/acetal | Acid-catalysed |"
   ],
   "confusion": [
-    "❌ treat \"Aldehydes\" as one blob → ✅ split into: aldehydes, ketones: preparation, physical properties.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -81,5 +80,102 @@
     "Trick 2: Nucleophilic addition order: HCHO > aldehydes > ketones (steric + electronic) — reactivity falls with alkyl substitution.",
     "Trick 3: Identification quartet: 2,4-DNP (orange ppt, both), Tollens (silver mirror, aldehydes only), Fehling (red Cu2O, aliphatic aldehydes), iodoform (methyl ketones/ethanal) — one line each.",
     "Trick 4: Clemmensen (Zn–Hg/HCl) and Wolff–Kishner (N2H4/KOH) both reduce C=O to CH2 — acidic vs basic conditions is the distinction."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe nucleophilic addition to the C=O group.",
+      "steps": [
+        "Nu⁻ attacks the electrophilic carbon (π electrons to O)",
+        "Tetrahedral alkoxide intermediate",
+        "Protonation → addition product"
+      ],
+      "answer": "HCN → cyanohydrin; NaHSO₃ → bisulphite adduct; RMgX → alcohol."
+    },
+    {
+      "id": "2",
+      "question": "Why are aldehydes more reactive than ketones?",
+      "steps": [
+        "+I of two alkyl groups reduces C⁺ character in ketones",
+        "Steric crowding around the carbonyl carbon",
+        "Both effects slow nucleophilic attack"
+      ],
+      "answer": "Ketones are less electrophilic and more hindered."
+    },
+    {
+      "id": "3",
+      "question": "State the distinguishing tests for aldehydes.",
+      "steps": [
+        "Tollens' — silver mirror (RCHO → RCOO⁻)",
+        "Fehling's — red Cu₂O ppt (aliphatic aldehydes only)",
+        "Ketones fail both"
+      ],
+      "answer": "Tollens' mirror; Fehling's red precipitate."
+    },
+    {
+      "id": "4",
+      "question": "Explain the iodoform test.",
+      "steps": [
+        "Methyl ketones CH₃CO– + I₂/NaOH → yellow CHI₃",
+        "Also ethanol and 2° alcohols with CH₃CH(OH)– group",
+        "Oxidation to methyl ketone happens first for alcohols"
+      ],
+      "answer": "Yellow iodoform ppt — positive for CH₃CO– and oxidisable equivalents."
+    }
+  ],
+  "examNotes": [
+    "Cannizzaro vs aldol: no α-H → Cannizzaro (disproportionation); α-H → aldol (base) — the decision rule to quote first.",
+    "Nucleophilic-addition order must mention both electronic (+I) and steric factors — one each."
+  ],
+  "mcs": [
+    {
+      "question": "Aldehydes give a silver mirror with:",
+      "options": [
+        "Fehling's solution",
+        "Tollens' reagent",
+        "NaHSO₃",
+        "I₂/NaOH"
+      ],
+      "answer": "B",
+      "explanation": "Ag⁺ reduced to Ag metal by the aldehyde."
+    },
+    {
+      "question": "Which compound gives a positive iodoform test?",
+      "options": [
+        "Ethanol",
+        "Methanol",
+        "Phenol",
+        "Benzaldehyde"
+      ],
+      "answer": "A",
+      "explanation": "Ethanol oxidises to ethanal (CH₃CO–), which gives yellow CHI₃."
+    },
+    {
+      "question": "Cannizzaro reaction is shown by aldehydes:",
+      "options": [
+        "With α-H",
+        "Without α-H",
+        "Aromatic only",
+        "Aliphatic only"
+      ],
+      "answer": "B",
+      "explanation": "No α-H prevents aldol, forcing disproportionation."
+    }
+  ],
+  "specialNotes": [
+    "C=O reactions are addition (not substitution) — contrast with carboxylic acid derivatives where substitution follows addition-elimination.",
+    "Haloform test mechanism: three α-halogenations then C–C cleavage — write the overall equation for acetone → CHI₃ + CH₃COONa."
+  ],
+  "importantTasks": [
+    "Tabulate aldehyde vs ketone reactivity through HCN, NaHSO₃, Tollens', Fehling's and iodoform columns.",
+    "Write aldol and Cannizzaro mechanisms for ethanal and benzaldehyde respectively."
+  ],
+  "numericals": [
+    "Bisulphite adduct crystallisation purifies aldehydes/methyl ketones — separate 2-pentanone (reacts) from 3-pentanone (fails: no CH₃CO).",
+    "Formaldehyde vs acetaldehyde: HCHO gives Fehling's faster and polymerises (paraformaldehyde) — reactivity order HCHO > RCHO > RCOR′."
+  ],
+  "importantNotes": [
+    "C=O carbon is electrophilic: Nu attacks, O⁻ forms, then protonation — addition, not substitution.",
+    "Aldehydes > ketones in reactivity (electronic + steric); Tollens'/Fehling's separate the two families."
   ]
 }

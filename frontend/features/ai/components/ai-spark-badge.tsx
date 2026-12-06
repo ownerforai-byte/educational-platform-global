@@ -72,6 +72,13 @@ export function recordAiSparkUse(): void {
   refreshAiSparkMeters();
 }
 
+/**
+ * Owner direction 2026-12-05: the AI spark meter is fully IN THE BACKGROUND.
+ * The daily allowance is still enforced server-side (and the guest trial
+ * counts), but no screen shows the meter. Flip to true to surface it again.
+ */
+export const SHOW_AI_SPARK_METER = false;
+
 export function AiSparkBadge({ className = "" }: { className?: string }) {
   const { user } = useSession();
   const tier = aiSparkTierFor(user ?? null);
@@ -80,6 +87,7 @@ export function AiSparkBadge({ className = "" }: { className?: string }) {
   const [used, setUsed] = useState(0);
 
   useEffect(() => {
+    if (!SHOW_AI_SPARK_METER) return;
     const sync = () => {
       setUsed(readState().used);
       // Server is the source of truth for signed-in tiers (best-effort).
@@ -99,6 +107,8 @@ export function AiSparkBadge({ className = "" }: { className?: string }) {
       stopPoll();
     };
   }, [user?.email]);
+
+  if (!SHOW_AI_SPARK_METER) return null;
 
   return (
     <span

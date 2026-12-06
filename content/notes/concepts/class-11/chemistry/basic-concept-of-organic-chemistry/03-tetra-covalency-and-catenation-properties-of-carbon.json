@@ -143,7 +143,38 @@
   "specialNotes": [
     "Specialized insight for 03 tetra covalency and catenation properties of carbon classification of organic compounds."
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the tetra-covalency of carbon.",
+      "steps": [
+        "C (2,4) has four valence electrons",
+        "sp³ hybridization gives four equivalent orbitals",
+        "Four σ bonds — CH₄ tetrahedral, 109.5°"
+      ],
+      "answer": "Carbon forms four equivalent covalent bonds."
+    },
+    {
+      "id": "2",
+      "question": "Define catenation and explain why carbon excels at it.",
+      "steps": [
+        "Self-linking of atoms into chains/rings",
+        "C–C bond ≈ 348 kJ/mol — unusually strong",
+        "Small size gives strong σ overlap"
+      ],
+      "answer": "Strong C–C bonds let carbon build chains, rings and networks."
+    },
+    {
+      "id": "3",
+      "question": "Why does silicon catenate less than carbon?",
+      "steps": [
+        "Si–Si ≈ 226 kJ/mol — weaker",
+        "Larger atom → poorer p overlap",
+        "Chains shorter, more reactive"
+      ],
+      "answer": "Weaker, longer Si–Si bonds limit silicon chains."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "OrganicMoleculeViewer",

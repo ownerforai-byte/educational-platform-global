@@ -13,10 +13,14 @@ import {
 import { getAiSparkUsage } from "@/lib/api/ai";
 import { setLitePoll } from "@/lib/perf/lite";
 import { DUAL_SPARK_SUMMARY } from "@/lib/spark-metering";
+import { SHOW_AI_SPARK_METER } from "./ai-spark-badge";
 
 /**
  * Live plan strip for AI Studio pages — shows the AI spark meter only.
  * Content sparks live on /credits and the header wallet; they never bill chat.
+ *
+ * Owner direction 2026-12-05: the meter is hidden (kept in the background);
+ * the allowance is still enforced server-side. See SHOW_AI_SPARK_METER.
  */
 export function AiPlanStrip() {
   const { user, isLoading } = useSession();
@@ -24,6 +28,7 @@ export function AiPlanStrip() {
   const [, setGuestRevision] = useState(0);
 
   useEffect(() => {
+    if (!SHOW_AI_SPARK_METER) return;
     if (user) return;
     const bump = () => setGuestRevision((n) => n + 1);
     window.addEventListener("veer-ai-spark", bump);
@@ -31,6 +36,7 @@ export function AiPlanStrip() {
   }, [user?.email]);
 
   useEffect(() => {
+    if (!SHOW_AI_SPARK_METER) return;
     if (!user) return;
     let cancelled = false;
     const sync = () => {
@@ -52,6 +58,7 @@ export function AiPlanStrip() {
     };
   }, [user?.email]);
 
+  if (!SHOW_AI_SPARK_METER) return null;
   if (isLoading) {
     return (
       <div className="rounded-2xl border-2 border-border/80 bg-muted/30 px-4 py-3 text-[11px] font-medium text-foreground" role="status">

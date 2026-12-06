@@ -22,7 +22,6 @@
     "**Diazonium reactions — products classified**\n\n| Reagent | Product | Use |\n|---|---|---|\n| Cu2Cl2 | Chlorobenzene | Sandmeyer |\n| KI | Iodobenzene | Direct |\n| H3PO2 | Benzene | Deamination |\n| Phenol | p-Hydroxyazobenzene | Azo dye |"
   ],
   "confusion": [
-    "❌ treat \"Reactions\" as one blob → ✅ split into: reactions, diazotisation, coupling reactions.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -81,5 +80,92 @@
     "Trick 2: Sandmeyer (Cu2Cl2/Cu2Br2/CuCN) replaces N2+ by Cl/Br/CN; warm water gives phenol; H3PO2 gives benzene — the N2 group is the best leaving group, hence the whole synthetic toolbox.",
     "Trick 3: Coupling: diazonium + phenol (alkaline, para) or + aniline → azo dyes (–N=N–) — the azo linkage is the colour source.",
     "Trick 4: Hinsberg: benzenesulphonyl chloride — 1° gives N-substituted sulphonamide soluble in alkali; 2° gives insoluble sulphonamide; 3° no reaction — the solubility difference separates the three."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe diazotisation with conditions.",
+      "steps": [
+        "Aniline + NaNO₂ + HCl at 0–5 °C",
+        "Nitrosonium ion (NO⁺) attacks the amine",
+        "Benzenediazonium chloride C₆H₅N₂⁺Cl⁻ forms"
+      ],
+      "answer": "Cold, acidic nitrous acid converts 1° aromatic amines to diazonium salts."
+    },
+    {
+      "id": "2",
+      "question": "State the synthetic uses of diazonium salts.",
+      "steps": [
+        "Sandmeyer: Cu₂Cl₂/Cu₂Br₂/CuCN → Cl, Br, CN",
+        "KI directly → iodobenzene; HBF₄ → F",
+        "H₂O warm → phenol; H₃PO₂ → benzene; coupling → dyes"
+      ],
+      "answer": "The –NH₂ handle converts to X, OH, H, CN and azo dyes."
+    },
+    {
+      "id": "3",
+      "question": "Explain azo coupling and its use.",
+      "steps": [
+        "Diazonium salt couples with phenol/aniline (activated rings)",
+        "Electrophilic attack at p-position",
+        "Azo dye (orange/red) — extended conjugation absorbs visible light"
+      ],
+      "answer": "p-Hydroxyazobenzene — the basis of azo dye manufacture."
+    }
+  ],
+  "examNotes": [
+    "Temperature is the marks-line: 0–5 °C for diazotisation (stability of the salt), warm water for hydrolysis to phenol.",
+    "Azo dye answers must mention the extended conjugation → colour reason, not just the product name."
+  ],
+  "mcs": [
+    {
+      "question": "Diazotisation is carried out at:",
+      "options": [
+        "100 °C",
+        "50 °C",
+        "0–5 °C",
+        "Room temperature only"
+      ],
+      "answer": "C",
+      "explanation": "Diazonium salts decompose on warming."
+    },
+    {
+      "question": "The Sandmeyer reaction uses:",
+      "options": [
+        "Fe",
+        "Cu₂Cl₂/CuBr",
+        "Ni",
+        "Zn"
+      ],
+      "answer": "B",
+      "explanation": "Copper(I) salts replace N₂⁺ by Cl/Br/CN."
+    },
+    {
+      "question": "Azo coupling with phenol gives:",
+      "options": [
+        "Phenyl ether",
+        "p-hydroxyazobenzene (dye)",
+        "Phenol formaldehyde",
+        "Anisole"
+      ],
+      "answer": "B",
+      "explanation": "Diazo group couples para to the –OH."
+    }
+  ],
+  "specialNotes": [
+    "Benzenediazonium fluoroborate is the isolable dry salt — others explode dry; a safety detail examiners ask.",
+    "Diazonium route replaces –NH₂ by almost anything — the synthetic 'switchboard' of aromatic chemistry; summarise in one scheme."
+  ],
+  "importantTasks": [
+    "Draw the reaction map from benzene → aniline → diazonium → six products.",
+    "Write the coupling mechanism of diazonium with phenol in alkali."
+  ],
+  "numericals": [
+    "Diazotisation stoichiometry: 1 mol aniline + 1 mol NaNO₂ + 2 mol HCl → diazonium salt — titration-based amine estimation.",
+    "Coupling pH: phenol couples in alkaline medium (phenoxide activated), amines in mildly acidic — the pH controls which substrate couples."
+  ],
+  "importantNotes": [
+    "0–5 °C keeps the diazonium salt alive; warm water hydrolyses it to phenol.",
+    "Diazonium = the synthetic switchboard: → Cl/Br/CN (Sandmeyer), I, F, OH, H, and azo dyes."
   ]
 }

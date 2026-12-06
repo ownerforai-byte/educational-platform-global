@@ -21,7 +21,9 @@
     "## 9. Deep Conceptual — The Algebra of Continuity Is Inherited, Not Re-proved\n\n- Once the base functions are certified continuous (polynomials by limit laws, sin/cos by the stars, roots on their domains), the **closure theorems** do the rest: sums, products, quotients (where defined), and compositions of continuous functions are continuous — no new ε–δ proofs needed.\n- **Why composition transmits continuity:** f continuous at b, g continuous at b's preimage a ⟹ x near a sends g(x) near b, which sends f(g(x)) near f(b). Continuity chains through machines — this is the licence behind every \"evaluate the inner limit, apply the outer function\" step.\n- **Rational functions:** continuous on their whole domain — the domain's holes are *exclusions*, not discontinuities. 1/x is continuous on ℝ \\ {0}; saying \"1/x is discontinuous at 0\" confuses \"not defined\" with \"defined but broken.\"",
     "## 10. Deep Conceptual — Formal Continuity Locates the Theorems' Power\n\n- The EVT and IVT are stated for continuous functions on **closed bounded intervals** — the ε–δ definition is what makes \"continuous\" precise enough for their proofs, and compactness (closed + bounded) is what makes the guarantees unconditional.\n- **Continuity is local, theorems are global:** the definition speaks of a single point; the big theorems harvest whole intervals of points. The bridge is that continuity at *every* point of [a, b] — a local property held universally — yields global conclusions (boundedness, attained extrema, intermediate values).\n- **Failure modes map to missing hypotheses:** drop closedness (f = 1/x on (0,1]) and boundedness fails; drop continuity (a step function) and IVT fails. Each theorem's hypotheses are exactly the guards against a named counterexample."
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Continuity means the limit exists. ✅ It means limit = f(a) AND both exist — the value condition is the third leg."
+  ],
   "practice": [
     "Show x³ − 4x + 1 has a root in (0, 1) via the IVT.",
     "Disprove continuity of 1/x at 0 with a sequence.",
@@ -54,7 +56,10 @@
     "Precise continuity: for every eps > 0 there is delta > 0 with |x - a| < delta => |f(x) - f(a)| < eps. Sequential theorem: f continuous at a iff x_n -> a implies f(x_n) -> f(a); one escaping sequence disproves continuity. Closure theorems: sums, products, quotients (denominator != 0), compositions continuous. IVT: f continuous on [a, b], u between f(a) and f(b) => f(c) = u for some c in (a, b) - sign change gives roots. EVT: continuous on closed bounded [a, b] attains max and min; open intervals or discontinuities break it (x on (0,1), 1/x blow-up)."
   ],
   "summary": "**Formal continuity** quantifies the pen test: for every ε > 0 there is δ > 0 with **|x − a| < δ ⟹ |f(x) − f(a)| < ε** — a stability contract with numbers. The **sequential characterisation** (xₙ → a ⟹ f(xₙ) → f(a)) turns checks into bookkeeping and gives the fastest refutations: one escaping sequence (1/n for 1/x at 0) kills continuity. **Closure theorems** — sums, products, quotients, compositions — build continuous expressions from continuous parts. The interval theorems need **closed + bounded + continuous**: the **IVT** guarantees every intermediate value (sign change ⟹ root — the bisection engine; x³ − 4x + 1 crosses zero in (0, 1)), and the **EVT** guarantees attained max and min (f(x) = x on (0, 1) reaches neither 0 nor 1 — openness breaks it). Precision, sequences, closure, IVT, EVT: continuity's full formal wardrobe.",
-  "specialNotes": [],
+  "specialNotes": [
+    "Unknown-constant continuity problems: set LHL = RHL at the joint — one linear equation per joint.",
+    "The ε–δ frame also defines limits; continuity is the special case L = f(a)."
+  ],
   "importantStatements": [
     "\"Continuity at a: for every eps there is delta with |x - a| < delta => |f(x) - f(a)| < eps; IVT and EVT hold on closed bounded intervals.\""
   ],
@@ -67,11 +72,48 @@
   "examNotes": [
     "State the theorem's hypotheses explicitly before applying - missing \"continuous on the closed interval\" is the classic lost mark."
   ],
-  "mcs": [],
+  "mcs": [
+    {
+      "question": "Continuity at a needs:",
+      "options": [
+        "Limit exists",
+        "f(a) exists",
+        "limit = f(a)",
+        "All three"
+      ],
+      "answer": "D",
+      "explanation": "The three-part definition."
+    },
+    {
+      "question": "Making a piecewise function continuous means:",
+      "options": [
+        "Matching slopes",
+        "Matching one-sided limits at joints",
+        "Equal values everywhere",
+        "Differentiability"
+      ],
+      "answer": "B",
+      "explanation": "LHL = RHL = shared value at each joint."
+    },
+    {
+      "question": "A function continuous on a closed interval [a,b]:",
+      "options": [
+        "May be unbounded",
+        "Attains max and min (Extreme Value Theorem)",
+        "Is constant",
+        "Is differentiable"
+      ],
+      "answer": "B",
+      "explanation": "EVT — bounded and achieves its extremes."
+    }
+  ],
   "importantConcepts": [
     "Epsilon-delta turns \"small change, small response\" into a quantified contract - and the sequence test turns continuity checks into sequence bookkeeping."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Solve three unknown-constant continuity problems.",
+    "Restate the ε–δ definition for f(x) = x² at x = 2 with concrete ε, δ."
+  ],
   "duplicateType": 1,
   "enrichedContent": {
     "notes": [
@@ -131,5 +173,40 @@
       "**NEB-style (5m): Using the formal definition's logic, show that f(x) = 1/x is continuous at x = 3, identifying the gap factor and the δ choice.** — **Target:** for every ε > 0, find δ > 0 with |x − 3| < δ ⟹ |1/x − 1/3| < ε. **Compute the gap:** |1/x − 1/3| = |(3 − x)/(3x)| = **|x − 3|/(3|x|)**. **Preliminary window:** restrict |x − 3| < 1 ⟹ 2 < x < 4 ⟹ |x| > 2 ⟹ 1/(3|x|) < 1/6. **Bound:** |1/x − 1/3| < (1/6)|x − 3|. **Choose δ = min(1, 6ε):** then |1/x − 1/3| < (1/6)(6ε) = ε ✓. **Deep points:** (1) the gap factored into (input distance) × (a bounded factor), reproducing the linear-function recipe once the window tamed 1/|x|; (2) the continuity holds **at x = 3 only because x ≠ 0 nearby** — the same function at 0 has no value and no continuity claim; the domain exclusion is what keeps the preliminary window's lower bound |x| > 2 possible.",
       "**NEB-style (6m): For f(x) = x² for x ≤ 1, f(x) = ax + b for x > 1, find a and b so that f is continuous at 1, and justify via the three-part test.** — **Left side:** the first piece is a polynomial ⟹ LHL = 1² = **1**, and f(1) = 1 (≤ puts 1 in the first piece). **Right side:** RHL = lim_{x→1⁺} (ax + b) = **a + b** (polynomial ⟹ substitution). **Continuity demands:** RHL = LHL = f(1) ⟹ a + b = 1. **One equation, two unknowns:** continuity at this single joint constrains only the *sum* — e.g. a = 2, b = −1; or a = 0, b = 1 (flat right piece); or a = 3, b = −2. **Verify one choice (a = 2, b = −1):** RHL = 2 − 1 = 1 = LHL = f(1) ✓ — all three parts pass. **Deep point:** one joint imposes one equation; the family of continuous weldings is a line in (a, b)-space. Extra demands (differentiability at the joint, another joint's continuity) add equations — continuity conditions are always *linear constraints on the parameters*, which is why \"find the constants\" questions are systems of equations in disguise."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the ε–δ definition of continuity (in words).",
+      "steps": [
+        "For every tolerance ε > 0 around f(a)",
+        "There is a window δ > 0 around a",
+        "|x − a| < δ ⇒ |f(x) − f(a)| < ε"
+      ],
+      "answer": "Inputs within δ keep outputs within ε of f(a)."
+    },
+    {
+      "id": "2",
+      "question": "Prove f(x) = 2x + 1 is continuous at x = 1.",
+      "steps": [
+        "lim(x→1) (2x+1) = 3",
+        "f(1) = 3",
+        "Limit = value"
+      ],
+      "answer": "Continuous — limit 3 equals f(1) = 3."
+    },
+    {
+      "id": "3",
+      "question": "Find k making f(x) = {x², x ≤ 2; kx + 1, x > 2} continuous.",
+      "steps": [
+        "Match at the joint",
+        "4 = 2k + 1 → k = 3/2"
+      ],
+      "answer": "k = 3/2."
+    }
+  ],
+  "numericals": [
+    "Continuity of f(x) = (x²−4)/(x−2) at x = 2 after defining f(2) = 4: limit 4 = value → continuous now.",
+    "Piecewise with two unknowns: match both joints to get two equations — solve the small system."
+  ]
 }

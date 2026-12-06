@@ -184,5 +184,50 @@
   ],
   "importantNotes": [
     "No verified PYQ on this row exists in the bank; all items here are NEB-style practice."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the domain of f(x) = 1/(x² − 4).",
+      "steps": [
+        "Denominator ≠ 0",
+        "x² ≠ 4 → x ≠ ±2"
+      ],
+      "answer": "ℝ − {−2, 2}."
+    },
+    {
+      "id": "2",
+      "question": "Find the range of f(x) = x² + 1.",
+      "steps": [
+        "x² ≥ 0 for all real x",
+        "x² + 1 ≥ 1",
+        "Every value ≥ 1 attained"
+      ],
+      "answer": "[1, ∞)."
+    },
+    {
+      "id": "3",
+      "question": "If f(x) = 2x + 3 and g(x) = x², find (f∘g)(x) and (g∘f)(x).",
+      "steps": [
+        "f∘g: f(g(x)) = 2x² + 3",
+        "g∘f: g(f(x)) = (2x+3)²",
+        "They differ — composition is not commutative"
+      ],
+      "answer": "(f∘g)(x) = 2x²+3; (g∘f)(x) = (2x+3)²."
+    },
+    {
+      "id": "4",
+      "question": "Show f(x) = 2x + 5 is one-one and onto (bijective) on ℝ.",
+      "steps": [
+        "One-one: f(a)=f(b) → 2a+5=2b+5 → a=b",
+        "Onto: y = 2x+5 → x = (y−5)/2 exists for every y",
+        "Both hold → bijection"
+      ],
+      "answer": "Bijective; f⁻¹(x) = (x−5)/2."
+    }
+  ],
+  "numericals": [
+    "f(x) = (x−1)/(x+2): domain x ≠ −2; solving y = (x−1)/(x+2) for x gives x = (y+1)/(1−y) → range y ≠ 1.",
+    "Inverse check: f(x) = 3x − 4 → f⁻¹(x) = (x+4)/3; verify f(f⁻¹(x)) = x."
   ]
 }

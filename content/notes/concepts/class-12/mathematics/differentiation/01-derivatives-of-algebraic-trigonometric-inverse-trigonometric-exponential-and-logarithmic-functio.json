@@ -22,7 +22,6 @@
     "**Derivative families — classified**\n\n| Family | Rule | Watch |\n|---|---|---|\n| Algebraic | n x^(n-1) | All real n |\n| Trig | sin -> cos etc. | Sign flips |\n| Inverse trig | arctan: 1/(1+x^2) | Domain |\n| Exponential | e^x -> e^x; a^x -> a^x ln a | Base matters |"
   ],
   "confusion": [
-    "❌ treat \"Derivatives of algebraic\" as one blob → ✅ split into: derivatives of algebraic, trigonometric, inverse trigonometric.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain.."
@@ -57,9 +56,8 @@
     "d/dx xⁿ = nx^{n−1}"
   ],
   "numericals": [
-    "Use  f'(x) = lim [f(x+h)−f(x)]/h  — pick reasonable values, solve, and check the units.",
-    "Use  (fg)' = f'g + fg'  — pick reasonable values, solve, and check the units.",
-    "Use  d/dx xⁿ = nx^{n−1}  — pick reasonable values, solve, and check the units."
+    "d/dx (xˣ) = xˣ(1 + ln x) — logarithmic differentiation preview.",
+    "d/dx (sin⁻¹(2x)) = 2/√(1−4x²) — chain rule on inverse trig."
   ],
   "keyPoints": [
     "• Derivatives of algebraic",
@@ -96,5 +94,85 @@
     "Trick 2: Logarithmic differentiation for f(x)^{g(x)}: take ln both sides, differentiate, multiply back — works for x^x, x^(sin x).",
     "Trick 3: Simplify BEFORE differentiating: expand products, split fractions, apply log laws — half the algebra work disappears.",
     "Trick 4: Chain-rule discipline: differentiate the outer function first, multiply by the derivative of the inner — write the layers explicitly for long composites."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Differentiate x² sin x·eˣ (product of three).",
+      "steps": [
+        "Pair two factors first: u = x² sin x",
+        "u′ = 2x sin x + x² cos x",
+        "y′ = u′eˣ + ueˣ"
+      ],
+      "answer": "eˣ(2x sin x + x² cos x + x² sin x)."
+    },
+    {
+      "id": "2",
+      "question": "Differentiate tan⁻¹x and e^(3x).",
+      "steps": [
+        "(tan⁻¹x)′ = 1/(1+x²)",
+        "(e^(3x))′ = 3e^(3x) (chain)"
+      ],
+      "answer": "1/(1+x²) and 3e^(3x)."
+    },
+    {
+      "id": "3",
+      "question": "Differentiate ln(sin x).",
+      "steps": [
+        "Chain: 1/sin x · cos x"
+      ],
+      "answer": "cot x."
+    }
+  ],
+  "examNotes": [
+    "Differentiation tables must be automatic: algebraic, trig, inverse trig, exp, log — quote the rule used at each step.",
+    "Chain rule: differentiate the OUTSIDE function at the inside value, then multiply by the inside derivative."
+  ],
+  "mcs": [
+    {
+      "question": "d/dx (tan⁻¹x) =",
+      "options": [
+        "1/(1+x²)",
+        "−1/(1+x²)",
+        "1/√(1−x²)",
+        "tan x"
+      ],
+      "answer": "A",
+      "explanation": "Standard inverse-trig derivative."
+    },
+    {
+      "question": "d/dx (ln(sin x)) =",
+      "options": [
+        "cot x",
+        "tan x",
+        "1/sin x",
+        "cos x"
+      ],
+      "answer": "A",
+      "explanation": "Chain rule collapses to cot."
+    },
+    {
+      "question": "d/dx (aˣ) =",
+      "options": [
+        "xa^(x−1)",
+        "aˣ ln a",
+        "aˣ",
+        "ln a"
+      ],
+      "answer": "B",
+      "explanation": "Exponential with base a carries ln a."
+    }
+  ],
+  "specialNotes": [
+    "aˣ differentiates to aˣ ln a — the missing ln a is the classic error versus eˣ.",
+    "Inverse trig derivatives come in reciprocal pairs (sin⁻¹/cos⁻¹ differ by sign)."
+  ],
+  "importantTasks": [
+    "Differentiate eight functions covering all five families.",
+    "Write the derivative table from memory and verify two entries by first principles."
+  ],
+  "importantNotes": [
+    "Chain rule = outside′(inside) × inside′ — every composite derivative reduces to this.",
+    "Memorise: (tan⁻¹x)′ = 1/(1+x²), (sin⁻¹x)′ = 1/√(1−x²), (ln x)′ = 1/x, (aˣ)′ = aˣ ln a."
   ]
 }

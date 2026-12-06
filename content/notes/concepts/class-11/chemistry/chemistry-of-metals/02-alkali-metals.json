@@ -147,7 +147,10 @@
   "examShortTricks": [
     "Recall the formula for Alkali Metals."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "Flame-colour table (Li crimson, Na golden-yellow, K lilac) earns an easy mark — quote it whenever alkali metals are compared.",
+    "For Down's process, always give both reasons for CaCl₂ addition: lowers m.p. to ~600 °C and raises conductivity."
+  ],
   "mcs": [
     {
       "question": "Question about 02 alkali metals?",
@@ -180,7 +183,49 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State four general characteristics of alkali metals.",
+      "steps": [
+        "ns¹ configuration — one valence electron",
+        "Low IE, strongly electropositive, +1 oxidation state",
+        "Soft, low density, low m.p.; react vigorously with water → MOH + H₂",
+        "Flame colours: Li crimson, Na golden yellow, K lilac"
+      ],
+      "answer": "Soft, reactive +1 metals with characteristic flame colours."
+    },
+    {
+      "id": "2",
+      "question": "Why does reactivity increase down group 1?",
+      "steps": [
+        "Each step adds a shell",
+        "Outer electron farther and more shielded",
+        "Lower IE → electron lost more easily"
+      ],
+      "answer": "Decreasing ionization energy down the group."
+    },
+    {
+      "id": "3",
+      "question": "Write the action of sodium with water and with ammonia.",
+      "steps": [
+        "2Na + 2H₂O → 2NaOH + H₂↑ (vigorous)",
+        "With NH₃(l): Na + NH₃ → NaNH₂ + ½H₂ (blue solution with dissolved e⁻)",
+        "Both show sodium's strong reducing character"
+      ],
+      "answer": "Sodium hydroxide + hydrogen; sodamide in liquid ammonia."
+    },
+    {
+      "id": "4",
+      "question": "Why is sodium kept under kerosene?",
+      "steps": [
+        "Reacts with air → Na₂O₂ and with moisture → NaOH",
+        "Kerosene excludes both",
+        "Density slightly higher than Na lets it sit covered"
+      ],
+      "answer": "To cut it off from oxygen and moisture."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "MetalExtractionSim",

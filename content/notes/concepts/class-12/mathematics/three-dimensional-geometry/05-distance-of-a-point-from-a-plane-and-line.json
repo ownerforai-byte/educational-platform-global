@@ -19,7 +19,6 @@
     "**Distances — formulas classified**\n\n| From...to | Formula | Note |\n|---|---|---|\n| Point-plane | ax1+by1+cz1+d / sqrt(a^2+b^2+c^2) | Absolute |"
   ],
   "confusion": [
-    "❌ treat \"Distance of a point from a plane\" as one blob → ✅ split into: distance of a point from a plane, line.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -67,5 +66,86 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the distance of (1,2,3) from the plane 2x + y − 2z + 5 = 0.",
+      "steps": [
+        "|2+2−6+5|/√(4+1+4)",
+        "= 3/3"
+      ],
+      "answer": "1 unit."
+    },
+    {
+      "id": "2",
+      "question": "Find the distance between parallel planes x+2y+2z=5 and x+2y+2z=−4.",
+      "steps": [
+        "|d₂−d₁|/√(a²+b²+c²) — align signs first",
+        "|−4−5|/3 = 3"
+      ],
+      "answer": "3 units."
+    },
+    {
+      "id": "3",
+      "question": "Find the distance of a point from a line in 3D (vector method).",
+      "steps": [
+        "Foot of perpendicular or cross product",
+        "d = |(P−A)×d̂| with A on the line, d̂ unit direction",
+        "Cross-product magnitude gives the perpendicular distance"
+      ],
+      "answer": "d = |(P − A) × d̂|."
+    }
+  ],
+  "examNotes": [
+    "Parallel-plane distance requires IDENTICAL normal directions — flip signs of one equation first.",
+    "Point-to-line in 3D: the cross-product formula avoids solving for the foot — quote it."
+  ],
+  "mcs": [
+    {
+      "question": "Distance from point to plane ax+by+cz+d=0 is:",
+      "options": [
+        "ax+by+cz+d",
+        "|ax₁+by₁+cz₁+d|/√(a²+b²+c²)",
+        "d",
+        "√(a²+b²+c²)"
+      ],
+      "answer": "B",
+      "explanation": "Normalised perpendicular distance."
+    },
+    {
+      "question": "Distance between parallel planes uses:",
+      "options": [
+        "Point distance only",
+        "|d₂−d₁|/|n| with same normal",
+        "Cross product",
+        "Origin"
+      ],
+      "answer": "B",
+      "explanation": "Constant-normal separation."
+    },
+    {
+      "question": "Point-to-line 3D distance uses:",
+      "options": [
+        "Dot product",
+        "Cross product magnitude",
+        "Plane equation",
+        "Symmetric form"
+      ],
+      "answer": "B",
+      "explanation": "|(P−A)×d̂|."
+    }
+  ],
+  "specialNotes": [
+    "The sign of ax₁+by₁+cz₁+d locates the point relative to the plane — useful in half-space questions.",
+    "Foot of perpendicular: parametrise the line, impose perpendicularity — the alternative full-length method."
+  ],
+  "importantTasks": [
+    "Compute four point-to-plane distances including one with sign analysis.",
+    "Find one point-to-line distance via the cross-product method."
+  ],
+  "importantNotes": [
+    "Point-plane: |ax₁+by₁+cz₁+d|/|n|; parallel planes: Δd/|n|.",
+    "Point-line (3D): |(P−A)×d̂| — cross product does the geometry."
   ]
 }

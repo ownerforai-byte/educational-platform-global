@@ -173,7 +173,38 @@
       "explanation": "Interstitial distortion impedes layer sliding."
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the electron-sea model of metallic bonding.",
+      "steps": [
+        "Metal cations occupy lattice points",
+        "Delocalised valence electrons form a mobile 'sea'",
+        "Electrostatic attraction holds the lattice"
+      ],
+      "answer": "Cations in a sea of delocalised electrons."
+    },
+    {
+      "id": "2",
+      "question": "Explain two properties of metals from the electron-sea model.",
+      "steps": [
+        "Conduction — free electrons move under a field",
+        "Malleability — non-directional bonding lets layers slide",
+        "Both follow from electron mobility and delocalisation"
+      ],
+      "answer": "Electrical/thermal conduction and malleability."
+    },
+    {
+      "id": "3",
+      "question": "Why do metals have high melting points?",
+      "steps": [
+        "Strong cation–electron attraction throughout the lattice",
+        "More valence electrons → stronger sea (W m.p. 3400 °C)",
+        "Small cations pull harder"
+      ],
+      "answer": "Strong, non-directional electrostatic attraction across the whole lattice."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "VSEPRModeler",

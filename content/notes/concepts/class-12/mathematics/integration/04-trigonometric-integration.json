@@ -21,8 +21,7 @@
   "practice": [
     "Solve at least 5 problems on integration of trigonometric functions from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -58,11 +57,8 @@
   ],
   "summary": "Integration of Trigonometric Functions is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Integration of Trigonometric Functions applies",
-    "Note 2: Integration of Trigonometric Functions connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Integration of Trigonometric Functions",
-    "Note 4: Remember the units and dimensions involved in Integration of Trigonometric Functions",
-    "Note 5: Integration of Trigonometric Functions frequently appears in examination questions"
+    "Identities do the heavy lifting: sin²↔cos² via double angles; products via product-to-sum formulas.",
+    "The inverse-trig integral trio answers most 'special form' questions — write them on your rough sheet first."
   ],
   "importantStatements": [
     "Statement 1: Definition of Integration of Trigonometric Functions",
@@ -72,11 +68,8 @@
     "Statement 5: Corollary or consequence of Integration of Trigonometric Functions"
   ],
   "importantNotes": [
-    "Note 1: Integration of Trigonometric Functions is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Integration of Trigonometric Functions",
-    "Note 3: Integration of Trigonometric Functions has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Integration of Trigonometric Functions",
-    "Note 5: Cross-check your answers using alternative methods for Integration of Trigonometric Functions"
+    "Even power → double-angle; odd power → peel one factor and substitute.",
+    "Standard forms: ∫dx/(a²+x²) = (1/a)tan⁻¹(x/a); ∫dx/√(a²−x²) = sin⁻¹(x/a); ∫dx/(x²−a²) = (1/2a)ln|(x−a)/(x+a)|."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Integration of Trigonometric Functions formula",
@@ -93,34 +86,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Integration of Trigonometric Functions is in:",
+      "question": "∫sin²x dx uses:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Peel one factor",
+        "Double-angle identity",
+        "By parts",
+        "Substitution u = sin x"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Even power → half-angle form."
     },
     {
-      "question": "For Integration of Trigonometric Functions, which condition is necessary?",
+      "question": "∫dx/(a²+x²) =",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "ln(a²+x²)",
+        "(1/a)tan⁻¹(x/a)",
+        "sin⁻¹(x/a)",
+        "2a tan x"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Standard arctan form."
     },
     {
-      "question": "What is the unit/dimension used in Integration of Trigonometric Functions?",
+      "question": "Odd power of sin integrates via:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Double angle",
+        "Peel one sin, u = cos x",
+        "By parts",
+        "Partial fractions"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "sin²x = 1 − cos²x then substitute."
     },
     {
       "question": "Which statement about Integration of Trigonometric Functions is FALSE?",
@@ -141,10 +137,41 @@
     "Concept 5: Connection between Integration of Trigonometric Functions and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Integration of Trigonometric Functions",
-    "Task 2: Derive the main formula for Integration of Trigonometric Functions",
-    "Task 3: Create a concept map for Integration of Trigonometric Functions",
-    "Task 4: Practice previous year exam questions on Integration of Trigonometric Functions",
-    "Task 5: Explain Integration of Trigonometric Functions to a peer or study group"
+    "Integrate sin²x, cos³x, sin x cos x and 1/(4+x²).",
+    "Tabulate the three inverse-trig standard integrals with substitutions."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate ∫sin²x dx.",
+      "steps": [
+        "sin²x = (1 − cos 2x)/2",
+        "∫ = x/2 − sin 2x/4 + C"
+      ],
+      "answer": "x/2 − sin2x/4 + C."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate ∫sin³x dx.",
+      "steps": [
+        "Peel one sin: ∫sin²x·sin x",
+        "sin²x = 1−cos²x, u = cos x",
+        "−cos x + cos³x/3 + C"
+      ],
+      "answer": "−cos x + cos³x/3 + C."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate ∫dx/(sin²x cos²x).",
+      "steps": [
+        "1/(s²c²) = (s²+c²)/(s²c²) = sec²x + cosec²x",
+        "tan x − cot x + C"
+      ],
+      "answer": "tan x − cot x + C."
+    }
+  ],
+  "numericals": [
+    "Product-to-power-down strategy: odd powers peel one factor; even powers use double-angle — the two-branch recipe.",
+    "∫dx/(a² + x²) = (1/a)tan⁻¹(x/a) + C — the inverse-trig standard forms list."
   ]
 }

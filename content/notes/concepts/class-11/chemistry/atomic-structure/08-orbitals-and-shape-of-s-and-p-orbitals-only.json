@@ -38,7 +38,11 @@
     "Out of scope: d/f orbital shapes, detailed hybridization, MO theory — later units.",
     "State the limit/condition where a rule stops being valid before applying it."
   ],
-  "practice": [],
+  "practice": [
+    "Sketch the boundary surfaces of 1s, 2s, 2pₓ, 2p_y, 2p_z with their nodal planes.",
+    "Relate each quantum number to its role: n → size/energy, l → shape, m → orientation, s → spin.",
+    "Show why there is one s orbital but three p orbitals in each shell (m values)."
+  ],
   "universalFacts": [
     "s orbital: spherical, 1 per shell, 2 e⁻, radial nodes = n-1, angular = 0.",
     "p orbital: dumbbell, 3 per shell (px, py, pz), 6 e⁻, 1 angular node (nodal plane).",
@@ -112,58 +116,137 @@
   "mcqs": [
     {
       "question": "The number of radial nodes in a 3s orbital is:",
-      "options": ["0", "1", "2", "3"],
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
       "answer": "C",
       "explanation": "Radial nodes = n-l-1 = 3-0-1 = 2."
     },
     {
       "question": "The nodal plane of px orbital is:",
-      "options": ["xy-plane", "yz-plane", "xz-plane", "No nodal plane"],
+      "options": [
+        "xy-plane",
+        "yz-plane",
+        "xz-plane",
+        "No nodal plane"
+      ],
       "answer": "B",
       "explanation": "px orbital is along x-axis; nodal plane is yz-plane (x=0)."
     },
     {
       "question": "Which orbital has higher energy in the same shell: 3s or 3p?",
-      "options": ["3s", "3p", "Same energy", "Cannot determine"],
+      "options": [
+        "3s",
+        "3p",
+        "Same energy",
+        "Cannot determine"
+      ],
       "answer": "B",
       "explanation": "Penetration: s > p → 3s lower energy than 3p in multi-electron atoms."
     },
     {
       "question": "Number of angular nodes in a 3p orbital:",
-      "options": ["0", "1", "2", "3"],
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
       "answer": "B",
       "explanation": "Angular nodes = l = 1 for p orbitals."
     },
     {
       "question": "Radial probability peak for 2p electron in hydrogen:",
-      "options": ["a₀", "2a₀", "4a₀", "9a₀"],
+      "options": [
+        "a₀",
+        "2a₀",
+        "4a₀",
+        "9a₀"
+      ],
       "answer": "C",
       "explanation": "r_mp = n²a₀ = 4a₀ = 2.12 Å."
     },
     {
       "question": "O₂ is paramagnetic because:",
-      "options": ["All electrons paired", "2 unpaired electrons in π* orbitals", "No unpaired electrons", "Diamagnetic"],
+      "options": [
+        "All electrons paired",
+        "2 unpaired electrons in π* orbitals",
+        "No unpaired electrons",
+        "Diamagnetic"
+      ],
       "answer": "B",
       "explanation": "O₂ has 2 unpaired electrons in π* antibonding orbitals (from p orbitals)."
     },
     {
       "question": "Box diagram for nitrogen (Z=7) 2p subshell:",
-      "options": ["↑↓ ↑ ↑", "↑ ↑ ↑", "↑↓ ↑↓ ↑", "↑↓ ↑↓ ↑↓"],
+      "options": [
+        "↑↓ ↑ ↑",
+        "↑ ↑ ↑",
+        "↑↓ ↑↓ ↑",
+        "↑↓ ↑↓ ↑↓"
+      ],
       "answer": "B",
       "explanation": "N (Z=7): 2p³ → Hund's rule: each of 3 p orbitals gets 1 electron with parallel spins."
     },
     {
       "question": "Radial nodes in 4s orbital:",
-      "options": ["0", "1", "2", "3"],
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
       "answer": "D",
       "explanation": "Radial nodes = n-l-1 = 4-0-1 = 3."
     },
     {
       "question": "Which orbital has non-directional bonds?",
-      "options": ["p orbital", "s orbital", "d orbital", "f orbital"],
+      "options": [
+        "p orbital",
+        "s orbital",
+        "d orbital",
+        "f orbital"
+      ],
       "answer": "B",
       "explanation": "s orbital is spherical (non-directional); forms only σ bonds."
     }
   ],
-  "mcs": []
+  "mcs": [
+    {
+      "question": "The shape of a p orbital is:",
+      "options": [
+        "Spherical",
+        "Dumbbell",
+        "Tetrahedral",
+        "Ring"
+      ],
+      "answer": "B",
+      "explanation": "p orbitals are dumbbell-shaped along one axis with a nodal plane."
+    },
+    {
+      "question": "The number of p orbitals in a shell (n ≥ 2) is:",
+      "options": [
+        "1",
+        "3",
+        "5",
+        "7"
+      ],
+      "answer": "B",
+      "explanation": "m = −1, 0, +1 for l = 1 → three orientations."
+    },
+    {
+      "question": "An s orbital is:",
+      "options": [
+        "Directional",
+        "Spherical and non-directional",
+        "Planar",
+        "Always empty"
+      ],
+      "answer": "B",
+      "explanation": "s orbitals have l = 0 and spherical symmetry."
+    }
+  ]
 }

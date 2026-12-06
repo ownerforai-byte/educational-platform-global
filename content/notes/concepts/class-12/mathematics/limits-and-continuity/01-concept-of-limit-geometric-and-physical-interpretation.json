@@ -22,7 +22,6 @@
     "**Limit — interpretations classified**\n\n| View | Meaning | Test |\n|---|---|---|\n| Geometric | Approach on the graph | Table of values |\n| Physical | Instantaneous rate | Slope at a point |\n| Formal | Both sides agree | Else DNE |"
   ],
   "confusion": [
-    "❌ treat \"limit — geometric\" as one blob → ✅ split into: limit — geometric, physical interpretation.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ indeterminate forms 0/0, ∞/∞, 0·∞ → l'hôpital: lim f/g = lim f'/g' (when applicable).."
@@ -56,8 +55,8 @@
     "(1+x)^{1/x} → e as x→0"
   ],
   "numericals": [
-    "Use  lim sin x/x = 1 (x→0, rad)  — pick reasonable values, solve, and check the units.",
-    "Use  (1+x)^{1/x} → e as x→0  — pick reasonable values, solve, and check the units."
+    "Velocity from s = t²: v(3) = lim(h→0)[(3+h)² − 9]/h = 6 m/s — the derivative as a limit.",
+    "lim(x→2) (x² − 3x + 2)/(x − 2) = (x−1) → 1 — factor and substitute."
   ],
   "keyPoints": [
     "• Limit — geometric",
@@ -79,5 +78,87 @@
     "Trick 1: One-sided limits first: lim x→a⁻ and lim x→a⁺ must be EQUAL for the limit to exist — check both before answering any piecewise or |x| question.",
     "Trick 2: Geometric meaning: the curve approaches the height L from both sides of x = a (holes allowed); physical: instantaneous behaviour as t → t0.",
     "Trick 3: lim f(x) exists but f(a) undefined/unequal → removable discontinuity (a hole) — naming the type earns the mark."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Give the physical interpretation of a limit.",
+      "steps": [
+        "Instantaneous velocity = lim Δt→0 Δs/Δt",
+        "Slope of tangent = lim Δx→0 Δy/Δx",
+        "Limits capture 'approaching' behaviour"
+      ],
+      "answer": "Limits define instantaneous rates and tangent slopes."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→1) (x² + 2x + 3).",
+      "steps": [
+        "Polynomial — direct substitution",
+        "1 + 2 + 3"
+      ],
+      "answer": "6."
+    },
+    {
+      "id": "3",
+      "question": "When does lim(x→a) f(x) = f(a) hold automatically?",
+      "steps": [
+        "When f is continuous at a",
+        "Polynomials, sin, cos, eˣ qualify",
+        "Rational functions at non-poles"
+      ],
+      "answer": "At continuity points."
+    }
+  ],
+  "examNotes": [
+    "12-level limit questions expect: classify form → choose method (substitution/factor/standard) → evaluate — write the classification.",
+    "Link limits to derivatives explicitly — the whole calculus chain rests on this definition."
+  ],
+  "mcs": [
+    {
+      "question": "The derivative is defined as a:",
+      "options": [
+        "Product",
+        "Limit of a difference quotient",
+        "Integral",
+        "Series"
+      ],
+      "answer": "B",
+      "explanation": "lim [f(x+h) − f(x)]/h."
+    },
+    {
+      "question": "Direct substitution works when the function is:",
+      "options": [
+        "Any function",
+        "Continuous at the point",
+        "Linear only",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Continuity makes limit = value."
+    },
+    {
+      "question": "lim(h→0) ((2+h)³ − 8)/h =",
+      "options": [
+        "8",
+        "12",
+        "6",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "Derivative of x³ at x = 2 = 3·4 = 12."
+    }
+  ],
+  "specialNotes": [
+    "Physical interpretation questions (velocity, slope) reward the two-line limit setup — show Δx → 0 explicitly.",
+    "Graphical reading: open/closed dots encode limit vs value distinctions."
+  ],
+  "importantTasks": [
+    "Compute two derivatives from the limit definition.",
+    "Evaluate five limits classifying each form first."
+  ],
+  "importantNotes": [
+    "Derivative = limit of the difference quotient; tangent slope = limit of secant slopes.",
+    "Substitution is legal exactly at continuity points."
   ]
 }

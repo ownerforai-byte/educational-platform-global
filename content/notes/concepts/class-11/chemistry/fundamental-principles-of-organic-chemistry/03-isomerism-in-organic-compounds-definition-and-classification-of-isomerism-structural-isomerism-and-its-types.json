@@ -184,7 +184,48 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define isomerism and name the two main classes.",
+      "steps": [
+        "Same molecular formula, different properties",
+        "Structural — different bonding order",
+        "Stereo — same order, different spatial arrangement"
+      ],
+      "answer": "Structural and stereoisomerism."
+    },
+    {
+      "id": "2",
+      "question": "Give one example each of chain, position and functional isomerism.",
+      "steps": [
+        "Chain — n-butane vs 2-methylpropane (C₄H₁₀)",
+        "Position — propan-1-ol vs propan-2-ol (C₃H₈O)",
+        "Functional — ethanol vs dimethyl ether (C₂H₆O)"
+      ],
+      "answer": "C₄H₁₀ pair; propanols; ethanol/ether."
+    },
+    {
+      "id": "3",
+      "question": "Define metamerism with an example.",
+      "steps": [
+        "Different alkyl groups on either side of a polyvalent group",
+        "C₂H₅–O–C₂H₅ vs CH₃–O–C₃H₇",
+        "Same formula C₄H₁₀O"
+      ],
+      "answer": "Diethyl ether vs methyl propyl ether."
+    },
+    {
+      "id": "4",
+      "question": "Define tautomerism with the keto–enol example.",
+      "steps": [
+        "Dynamic equilibrium by proton shift",
+        "Acetone ⇌ prop-1-en-2-ol",
+        "Keto form usually dominates"
+      ],
+      "answer": "Keto ⇌ enol tautomerism — H moves C→O, bonds swap."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "MechanismAnimator",

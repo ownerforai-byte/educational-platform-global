@@ -22,7 +22,6 @@
     "**Alkynes — reactions classified**\n\n| Reaction | Reagent | Product |\n|---|---|---|\n| Hydration | HgSO4/H2SO4 | Ketone |\n| Hydrogenation | Lindlar | cis-alkene |\n| Acidity | NaNH2 | Acetylide |"
   ],
   "confusion": [
-    "❌ treat \"Alkynes\" as one blob → ✅ split into: alkynes, preparation, acidic character.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -81,5 +80,92 @@
     "Trick 2: Addition sequence: alkyne + X2 → trans-dihaloalkene (anti addition) → tetrahalide; + HX twice → gem-dihalide (Markovnikov both times).",
     "Trick 3: Hydration (H2SO4/HgSO4): terminal alkyne → methyl ketone (Markovnikov enol → keto); only ethyne gives acetaldehyde — the exception to remember.",
     "Trick 4: Polymerisation: 3C2H2 → benzene (red-hot tube); 2C2H2 → vinyl acetylene (CuCl/NH4Cl) — two products, two catalysts."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the acidic character of terminal alkynes.",
+      "steps": [
+        "sp carbon (50% s-character) holds σ electrons tightly",
+        "C–H bond strongly polarised",
+        "Forms acetylides with Na/NH₃, AgNO₃, Cu₂Cl₂"
+      ],
+      "answer": "Terminal ≡C–H is proton-like — precipitates Ag₂C₂ (white) and Cu₂C₂ (red)."
+    },
+    {
+      "id": "2",
+      "question": "Write the hydration of ethyne (Kucherov reaction).",
+      "steps": [
+        "Ethyne + H₂O --HgSO₄/H₂SO₄--> vinyl alcohol (enol)",
+        "Enol tautomerises to acetaldehyde",
+        "Internal alkynes give ketones (Markovnikov)"
+      ],
+      "answer": "CH≡CH + H₂O → CH₃CHO (via enol tautomerism)."
+    },
+    {
+      "id": "3",
+      "question": "Contrast addition to alkynes vs alkenes.",
+      "steps": [
+        "Alkynes add 2 equivalents (alkene then alkane)",
+        "First addition trans-dihaloalkene (anti)",
+        "Electrophilic addition slightly slower (vinyl cation unstable)"
+      ],
+      "answer": "Two-stage addition; watch intermediate stereochemistry and stoichiometry (2 X₂)."
+    }
+  ],
+  "examNotes": [
+    "Acetylide tests: ammoniacal AgNO₃ (white) and Cu₂Cl₂ (red) — terminal alkynes only; internal alkynes give no precipitate.",
+    "Hydration answers must show the enol→keto tautomerism step — stopping at vinyl alcohol loses the mark."
+  ],
+  "mcs": [
+    {
+      "question": "Terminal alkynes react with ammoniacal AgNO₃ giving:",
+      "options": [
+        "Red ppt",
+        "White ppt of silver acetylide",
+        "No reaction",
+        "Blue solution"
+      ],
+      "answer": "B",
+      "explanation": "Acidic ≡C–H forms AgC≡C–Ag."
+    },
+    {
+      "question": "Hydration of ethyne gives:",
+      "options": [
+        "Ethanol",
+        "Acetaldehyde",
+        "Acetic acid",
+        "Ethylene glycol"
+      ],
+      "answer": "B",
+      "explanation": "Enol intermediate tautomerises to CH₃CHO (Kucherov)."
+    },
+    {
+      "question": "The high acidity of ethyne is due to:",
+      "options": [
+        "Low pKa of water",
+        "50% s-character of sp carbon",
+        "Weak C–C bond",
+        "Presence of two H"
+      ],
+      "answer": "B",
+      "explanation": "More s-character holds electrons closer to carbon."
+    }
+  ],
+  "specialNotes": [
+    "Ethyne burns with a very luminous sooty flame (oxy-acetylene ~3000 °C for welding) — an applied-use line for long answers.",
+    "Preparation routes: CaC₂ + water and dehydrohalogenation — quote both with equations."
+  ],
+  "importantTasks": [
+    "Write three addition reactions of ethyne (Br₂, HCl ×2, H₂O) with conditions.",
+    "Explain why ethyne but not ethene reacts with sodium metal."
+  ],
+  "numericals": [
+    "Ethyne + 2 Br₂: 26 g C₂H₄Br₂... — 1 mol C₂H₂ absorbs 2 mol Br₂ (320 g) vs alkene's 1 mol — stoichiometry test question.",
+    "Acidity order: CH≡CH (pKₐ 25) > CH₂=CH₂ (44) > CH₄ (50) — quote the s-character link."
+  ],
+  "importantNotes": [
+    "Terminal ≡C–H is acidic (sp, 50% s-character) — acetylides form with Ag⁺, Cu⁺, Na.",
+    "Kucherov hydration: enol → keto tautomerism gives acetaldehyde from ethyne."
   ]
 }

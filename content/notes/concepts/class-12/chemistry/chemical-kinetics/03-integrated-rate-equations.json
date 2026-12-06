@@ -21,8 +21,7 @@
   "practice": [
     "Solve at least 5 problems on integrated rate equations from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
@@ -58,11 +57,8 @@
   ],
   "summary": "Integrated Rate Equations is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Integrated Rate Equations applies",
-    "Note 2: Integrated Rate Equations connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Integrated Rate Equations",
-    "Note 4: Remember the units and dimensions involved in Integrated Rate Equations",
-    "Note 5: Integrated Rate Equations frequently appears in examination questions"
+    "Pseudo-first-order: ester hydrolysis with excess water behaves first-order because [H₂O] is effectively constant — define with the ester example.",
+    "Second-order t½ = 1/(k[A]₀) — it DOES depend on initial concentration; quote when asked to contrast."
   ],
   "importantStatements": [
     "Statement 1: Definition of Integrated Rate Equations",
@@ -72,11 +68,8 @@
     "Statement 5: Corollary or consequence of Integrated Rate Equations"
   ],
   "importantNotes": [
-    "Note 1: Integrated Rate Equations is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Integrated Rate Equations",
-    "Note 3: Integrated Rate Equations has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Integrated Rate Equations",
-    "Note 5: Cross-check your answers using alternative methods for Integrated Rate Equations"
+    "First order: t½ = 0.693/k, concentration-independent; zero order: t½ = [A]₀/2k.",
+    "Order-identification plots: [A] vs t, ln[A] vs t, 1/[A] vs t — whichever is linear names the order."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Integrated Rate Equations formula",
@@ -93,34 +86,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Integrated Rate Equations is in:",
+      "question": "The half-life of a first-order reaction is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Proportional to [A]₀",
+        "0.693/k",
+        "k/0.693",
+        "Infinite"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "t½ = 0.693/k — independent of concentration."
     },
     {
-      "question": "For Integrated Rate Equations, which condition is necessary?",
+      "question": "For a zero-order reaction, the plot of [A] vs t is:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Exponential",
+        "Linear with negative slope",
+        "Parabolic",
+        "Logarithmic"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "[A] = [A]₀ − kt is a straight line."
     },
     {
-      "question": "What is the unit/dimension used in Integrated Rate Equations?",
+      "question": "A first-order reaction is 50% complete in 10 min. It is 87.5% complete in:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "20 min",
+        "30 min",
+        "40 min",
+        "15 min"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "87.5% = 3 half-lives → 30 min."
     },
     {
       "question": "Which statement about Integrated Rate Equations is FALSE?",
@@ -141,10 +137,54 @@
     "Concept 5: Connection between Integrated Rate Equations and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Integrated Rate Equations",
-    "Task 2: Derive the main formula for Integrated Rate Equations",
-    "Task 3: Create a concept map for Integrated Rate Equations",
-    "Task 4: Practice previous year exam questions on Integrated Rate Equations",
-    "Task 5: Explain Integrated Rate Equations to a peer or study group"
+    "Compute t½ and 90%-completion time for one first-order reaction.",
+    "Match three data sets to zero/first/second order via the linear-plot test."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Write the integrated rate equations for zero and first order.",
+      "steps": [
+        "Zero: [A] = [A]₀ − kt (linear vs t)",
+        "First: ln([A]₀/[A]) = kt or [A] = [A]₀e⁻ᵏᵗ",
+        "First-order half-life t½ = 0.693/k (concentration-independent)"
+      ],
+      "answer": "[A] = [A]₀ − kt; k = (2.303/t)log([A]₀/[A])."
+    },
+    {
+      "id": "2",
+      "question": "Show that first-order half-life is independent of initial concentration.",
+      "steps": [
+        "t½: [A] = [A]₀/2",
+        "k = (2.303/t½) log 2 = 0.693/t½",
+        "No [A]₀ in the result"
+      ],
+      "answer": "t½ = 0.693/k — same for any starting concentration."
+    },
+    {
+      "id": "3",
+      "question": "How would you identify reaction order graphically?",
+      "steps": [
+        "[A] linear in t → zero order",
+        "ln[A] linear in t → first order",
+        "1/[A] linear in t → second order"
+      ],
+      "answer": "Plot and see which transform gives a straight line."
+    },
+    {
+      "id": "4",
+      "question": "A reaction is 75% complete in two half-lives — show it.",
+      "steps": [
+        "After 1st half-life: 50% remains",
+        "After 2nd: 25% remains → 75% consumed",
+        "Independent of [A]₀ for first order"
+      ],
+      "answer": "2 × t½ = 75% completion for a first-order reaction."
+    }
+  ],
+  "numericals": [
+    "k = 0.03 s⁻¹ first order → t½ = 0.693/0.03 = 23.1 s.",
+    "A first-order reaction is 90% complete: t = (2.303/k) log 10 = 2.303/k ≈ 3.3 t½.",
+    "Zero order: [A]₀ = 1 M, k = 0.01 M s⁻¹ → t½ = [A]₀/2k = 50 s (depends on [A]₀)."
   ]
 }

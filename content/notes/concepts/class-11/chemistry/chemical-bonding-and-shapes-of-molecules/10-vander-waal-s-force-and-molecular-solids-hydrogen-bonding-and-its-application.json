@@ -173,7 +173,48 @@
       "explanation": "G=C triple H-bond; A=T uses two."
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Arrange van der Waals forces, dipole–dipole and hydrogen bonds by strength.",
+      "steps": [
+        "van der Waals (London) — weakest, temporary dipoles",
+        "Dipole–dipole — permanent dipoles",
+        "Hydrogen bond — H attached to F/O/N, strongest of the three"
+      ],
+      "answer": "London < dipole–dipole < hydrogen bond."
+    },
+    {
+      "id": "2",
+      "question": "Explain why ice floats on water.",
+      "steps": [
+        "H-bonds lock molecules into an open hexagonal lattice",
+        "Lattice has more empty space than liquid water",
+        "Density of ice ≈ 0.92 g/cm³ < water"
+      ],
+      "answer": "The open H-bonded structure makes ice less dense."
+    },
+    {
+      "id": "3",
+      "question": "Why is HF a liquid but HCl a gas at room temperature?",
+      "steps": [
+        "HF forms extended H-bond chains",
+        "HCl has only weak dipole forces (Cl less electronegative)",
+        "Extra energy needed to break H-bonds"
+      ],
+      "answer": "Intermolecular hydrogen bonding in HF raises its boiling point."
+    },
+    {
+      "id": "4",
+      "question": "Define molecular solids with one example.",
+      "steps": [
+        "Molecules held by van der Waals forces",
+        "Soft, low m.p., volatile",
+        "Examples: I₂, dry ice (CO₂), naphthalene"
+      ],
+      "answer": "I₂ or CO₂ (dry ice) — soft, low-melting molecular crystals."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "VSEPRModeler",

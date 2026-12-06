@@ -226,5 +226,44 @@
       "**NEB-style (6m): Find the n-th derivative of f(x) = 1/(x + 1) and evaluate f⁽ⁿ⁾(0).** — **Pattern hunt:** f′ = −(x+1)⁻²; f″ = 2(x+1)⁻³; f‴ = −6(x+1)⁻⁴; f⁽⁴⁾ = 24(x+1)⁻⁵. **Pattern:** f⁽ⁿ⁾ = **(−1)ⁿ·n!/(x + 1)ⁿ⁺¹** — sign alternates, factorial grows, power increments by one each pass. **At 0:** f⁽ⁿ⁾(0) = (−1)ⁿ·n! — the Taylor coefficients of 1/(1+x) up to sign, i.e. the geometric series 1 − x + x² − ⋯ read backwards. **Deep point:** the pattern's three ingredients (alternating sign, factorial, shifting power) are visible by the third pass — drill the pattern, then state it with n as a parameter; the connection to the geometric series shows differentiation and series expansion are two views of one object.",
       "**NEB-style (6m): Use Leibniz's theorem to find the second derivative of y = x²·eˣ, and state the general n-th derivative.** — **Leibniz (n = 2):** (fg)″ = f″g + 2f′g′ + fg″ with f = x², g = eˣ: f′ = 2x, f″ = 2; g′ = g″ = eˣ ⟹ y″ = 2eˣ + 4x·eˣ + x²·eˣ = **eˣ(x² + 4x + 2)**. **General n:** all derivatives of eˣ are eˣ, and f⁽ᵏ⁾ of x² vanishes for k ≥ 3 ⟹ (x²eˣ)⁽ⁿ⁾ = eˣ[C(n,0)x² + C(n,1)·2x + C(n,2)·2] = **eˣ[x² + 2nx + n(n−1)]**. **Check n = 2:** eˣ[x² + 4x + 2] ✓. **Deep point:** Leibniz's binomial structure shines when one factor's derivatives die (polynomial) — the sum truncates, and the answer is a closed polynomial times the surviving factor; this is the standard engine for n-th derivatives of products."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Differentiate y = x²·sin x.",
+      "steps": [
+        "Product rule: (uv)′ = u′v + uv′",
+        "u = x², v = sin x",
+        "2x·sin x + x²·cos x"
+      ],
+      "answer": "2x sin x + x² cos x."
+    },
+    {
+      "id": "2",
+      "question": "Differentiate y = sin(x²) — state the rule used.",
+      "steps": [
+        "Chain rule: outer′ × inner′",
+        "cos(x²) · 2x"
+      ],
+      "answer": "2x cos(x²)."
+    },
+    {
+      "id": "3",
+      "question": "Differentiate y = x/(x+1).",
+      "steps": [
+        "Quotient rule: (u′v − uv′)/v²",
+        "[1·(x+1) − x·1]/(x+1)²"
+      ],
+      "answer": "1/(x+1)²."
+    },
+    {
+      "id": "4",
+      "question": "If x = t², y = 2t, find dy/dx.",
+      "steps": [
+        "dy/dt = 2, dx/dt = 2t",
+        "dy/dx = (dy/dt)/(dx/dt) = 2/(2t) = 1/t"
+      ],
+      "answer": "1/t (parametric rule)."
+    }
+  ]
 }

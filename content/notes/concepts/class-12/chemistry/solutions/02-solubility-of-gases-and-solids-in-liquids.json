@@ -20,7 +20,6 @@
     "**Solubility — trends classified**\n\n| Solute | T effect | P effect |\n|---|---|---|\n| Gas | Falls with T | Henry: prop pressure |\n| Solid | Rises with T (usually) | None |"
   ],
   "confusion": [
-    "❌ treat \"Solubility of gases\" as one blob → ✅ split into: solubility of gases, solids in liquids.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -66,5 +65,92 @@
     "Trick 2: Higher KH → lower solubility (KH is the pressure needed to dissolve unit mole fraction) — the inverse reading earns the mark.",
     "Trick 3: Solid solubility rule of thumb: like dissolves like — polar solutes in polar solvents; solubility usually rises with temperature for endothermic dissolution.",
     "Trick 4: Anoxia at altitude and bends: low pressure → low gas solubility → N2 bubbles in blood — the application 2-marker."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Henry's law and give its two applications.",
+      "steps": [
+        "Solubility of a gas ∝ its partial pressure above the liquid",
+        "Soda bottles sealed under high CO₂ pressure",
+        "Scuba divers: high-P N₂ dissolves in blood → bends on rapid ascent"
+      ],
+      "answer": "p = K_H·x; carbonated drinks and scuba diving (bends)."
+    },
+    {
+      "id": "2",
+      "question": "Why does the solubility of O₂ in water decrease as temperature rises?",
+      "steps": [
+        "Dissolution of gases is exothermic",
+        "Raising T shifts equilibrium backward (Le Chatelier)",
+        "Dissolved molecules escape more easily"
+      ],
+      "answer": "Gas dissolution is exothermic — boiling water drives dissolved air out."
+    },
+    {
+      "id": "3",
+      "question": "Contrast the solubility behaviour of solids and gases with temperature.",
+      "steps": [
+        "Most solids: solubility rises with T (endothermic dissolution)",
+        "Gases: solubility falls with T",
+        "Pressure affects gases strongly, solids negligibly"
+      ],
+      "answer": "Solids: ↑ with T; gases: ↓ with T, ↑ with pressure."
+    }
+  ],
+  "examNotes": [
+    "Henry's-law numericals are one-line divisions (x = p/KH) — the marks sit in quoting the law and watching units (atm, bar).",
+    "Applications to quote: soda bottles, bends/scuba, altitude anoxia — pick two with one sentence each."
+  ],
+  "mcs": [
+    {
+      "question": "Henry's law constant KH is large when the gas is:",
+      "options": [
+        "Very soluble",
+        "Poorly soluble",
+        "Lighter",
+        "Hotter"
+      ],
+      "answer": "B",
+      "explanation": "x = p/KH — large KH means small solubility."
+    },
+    {
+      "question": "The bends in scuba diving result from:",
+      "options": [
+        "O₂ toxicity",
+        "N₂ bubbles forming on rapid pressure release",
+        "CO₂ buildup",
+        "Salt water"
+      ],
+      "answer": "B",
+      "explanation": "Dissolved N₂ comes out of solution when pressure drops quickly."
+    },
+    {
+      "question": "Solubility of a gas in water ______ with rise in temperature.",
+      "options": [
+        "Increases",
+        "Decreases",
+        "Stays same",
+        "Doubles"
+      ],
+      "answer": "B",
+      "explanation": "Exothermic dissolution — Le Chatelier shifts back on heating."
+    }
+  ],
+  "specialNotes": [
+    "KH values depend on the gas, the solvent and temperature — a KH quoted without conditions is meaningless; quote all three in answers.",
+    "Oxygenated-water aquatic life: warm water holds less O₂ — thermal pollution asphyxiates fish through Henry's law, a favourite application line."
+  ],
+  "importantTasks": [
+    "Derive x = p/KH from Henry's statement and practise two numericals with atm and bar units.",
+    "Write the three-cause note: why aquatic life dies in thermally polluted water."
+  ],
+  "numericals": [
+    "Henry's law: KH for N₂ = 1 × 10⁵ atm; at p(N₂) = 0.8 atm, x(N₂) = p/KH = 0.8/1e5 = 8 × 10⁻⁶ in water.",
+    "A soda at 2 atm CO₂ holds twice the CO₂ of one at 1 atm — direct proportionality from p = KH·x."
+  ],
+  "importantNotes": [
+    "Henry's law x = p/KH applies to gases only, at fixed temperature — KH large means poorly soluble.",
+    "Gas solubility falls on heating (exothermic dissolution); solid solubility usually rises."
   ]
 }

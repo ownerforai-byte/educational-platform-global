@@ -26,7 +26,6 @@
     "**Coordination — theories classified**\n\n| Theory | Explains | Key idea |\n|---|---|---|\n| Werner | Existence | Primary/secondary valence |\n| VBT | Geometry | Hybridisation |\n| CFT | Colour, magnetism | d-splitting |"
   ],
   "confusion": [
-    "❌ treat \"Coordination compounds\" as one blob → ✅ split into: coordination compounds, werner's theory, iupac nomenclature.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ v = v₀ sin ωt; i = i₀ sin(ωt + φ); rms v_rms = v₀/√2.."
@@ -61,9 +60,8 @@
     "ω₀ = 1/√(LC)"
   ],
   "numericals": [
-    "Use  V_rms = V₀/√2  — pick reasonable values, solve, and check the units.",
-    "Use  Z_L = ωL, Z_C = 1/(ωC)  — pick reasonable values, solve, and check the units.",
-    "Use  ω₀ = 1/√(LC)  — pick reasonable values, solve, and check the units."
+    "EAN rule: EAN = Z − ox.no + 2×CN; for [Fe(CN)₆]⁴⁻: 26 − 2 + 12 = 36 (Kr) — stable.",
+    "CFT: d-orbital splitting Δo for octahedral; d⁴ high-spin vs low-spin — t₂g³eg¹ vs t₂g⁴eg⁰, count CFSE (0.6Δo vs 1.6Δo)."
   ],
   "keyPoints": [
     "• Coordination compounds",
@@ -100,5 +98,109 @@
     "Trick 2: Nomenclature order: ligands (alphabetical, di/tri/tetra) → metal → oxidation state in Roman numerals → anion last; anionic ligands end in −o (chlorido, cyanido); neutral ligands keep names (aqua, ammine).",
     "Trick 3: VBT: inner-orbital (d²sp³, low spin) vs outer-orbital (sp³d², high spin) — count unpaired electrons to decide; [Fe(CN)6]³⁻ has 1 unpaired (low spin), [FeF6]³⁻ has 5 (high spin).",
     "Trick 4: CFT: d orbitals split into t2g and eg by Δo; strong-field ligands (CN−, NH3) pair electrons; weak-field (F−, H2O) don't — spectrochemical series snippet earns the mark."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define coordination compound, ligand and coordination number.",
+      "steps": [
+        "Coordination compound — central metal + ligands retaining identity",
+        "Ligand — ion/molecule donating a lone pair (Lewis base)",
+        "CN — number of donor atoms bonded to the metal"
+      ],
+      "answer": "e.g. [Cu(NH₃)₄]²⁺: Cu²⁺ centre, 4 NH₃ ligands, CN = 4."
+    },
+    {
+      "id": "2",
+      "question": "State Werner's postulates with the CoCl₃·xNH₃ example.",
+      "steps": [
+        "Two valencies: primary (ionisable) and secondary (coordination)",
+        "CoCl₃·6NH₃ = [Co(NH₃)₆]Cl₃ → 3 AgCl; ·5NH₃ = [Co(NH₃)₅Cl]Cl₂ → 2 AgCl",
+        "Precipitation count proved the theory"
+      ],
+      "answer": "Ionisable vs coordination valence; AgCl counts prove the sphere structure."
+    },
+    {
+      "id": "3",
+      "question": "Name [Co(NH₃)₆]Cl₃ and K₄[Fe(CN)₆] by IUPAC rules.",
+      "steps": [
+        "Cation named first; ligands alphabetical; metal with oxidation state",
+        "Hexaamminecobalt(III) chloride",
+        "Potassium hexacyanoferrate(II)"
+      ],
+      "answer": "Hexaamminecobalt(III) chloride; potassium hexacyanoferrate(II)."
+    },
+    {
+      "id": "4",
+      "question": "State the types of isomerism in coordination compounds.",
+      "steps": [
+        "Structural: ionisation, hydrate, linkage, coordination",
+        "Stereo: geometrical (cis/trans), optical",
+        "[Co(NH₃)₄Cl₂]⁺ gives cis/trans; [Co(en)₃]³⁺ gives optical"
+      ],
+      "answer": "Ionisation, hydrate, linkage, coordination + geometrical and optical."
+    }
+  ],
+  "examNotes": [
+    "IUPAC naming marks: ligands alphabetical, oxidation state in Roman numerals, anionic complex ending -ate — three rules, quoted explicitly.",
+    "CFT answers: draw the d-orbital splitting diagram, place electrons, compute CFSE in Δo units — the standard long-question format."
+  ],
+  "mcs": [
+    {
+      "question": "The coordination number of Co in [Co(NH₃)₄Cl₂]⁺ is:",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "answer": "C",
+      "explanation": "4 NH₃ + 2 Cl⁻ = 6 donor atoms."
+    },
+    {
+      "question": "Linkage isomerism arises with ligands like:",
+      "options": [
+        "NH₃",
+        "NO₂⁻",
+        "Cl⁻",
+        "H₂O"
+      ],
+      "answer": "B",
+      "explanation": "Ambidentate NO₂⁻ binds via N (nitro) or O (nitrito)."
+    },
+    {
+      "question": "The oxidation state of Fe in K₄[Fe(CN)₆] is:",
+      "options": [
+        "+2",
+        "+3",
+        "0",
+        "+4"
+      ],
+      "answer": "A",
+      "explanation": "4(+1) + x + 6(−1) = 0 → x = +2."
+    },
+    {
+      "question": "[Co(en)₃]³⁺ exhibits:",
+      "options": [
+        "Geometrical isomerism",
+        "Optical isomerism",
+        "Ionisation isomerism",
+        "No isomerism"
+      ],
+      "answer": "B",
+      "explanation": "Three bidentate en ligands give a chiral, non-superimposable mirror image."
+    }
+  ],
+  "specialNotes": [
+    "Chelate effect: polydentate ligands (en, EDTA) form extra-stable rings — the entropy argument is the mark-winning line.",
+    "Crystal field vs valence bond: CFT explains colour via Δo; VBT explains geometry via hybridisation — name the theory you are using."
+  ],
+  "importantTasks": [
+    "Name five complexes by IUPAC rules including one anionic complex.",
+    "Draw the octahedral splitting diagram for d⁶ strong-field and weak-field cases and compare CFSE."
+  ],
+  "importantNotes": [
+    "Werner's two valencies: ionisable (primary) vs coordination (secondary) — AgCl counts proved it.",
+    "EAN = Z − ox.no + 2×CN; CFSE in Δo units decides high-spin vs low-spin and much of the colour story."
   ]
 }

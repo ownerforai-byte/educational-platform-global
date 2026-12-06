@@ -19,7 +19,7 @@
     "Solve at least 5 problems on sex determination from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Solve the carrier-mother cross."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -55,11 +55,7 @@
   ],
   "summary": "Sex Determination is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Sex Determination applies",
-    "Note 2: Sex Determination connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Sex Determination",
-    "Note 4: Remember the units and dimensions involved in Sex Determination",
-    "Note 5: Sex Determination frequently appears in examination questions"
+    "Colour-blindness frequency in males (~8%) exceeds females because males are hemizygous — explain it."
   ],
   "importantStatements": [
     "Statement 1: Definition of Sex Determination",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Sex Determination"
   ],
   "importantNotes": [
-    "Note 1: Sex Determination is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Sex Determination",
-    "Note 3: Sex Determination has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Sex Determination",
-    "Note 5: Cross-check your answers using alternative methods for Sex Determination"
+    "XX–XY: father determines sex.",
+    "X-linked recessives show criss-cross inheritance and male bias."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Sex Determination formula",
@@ -90,34 +83,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Sex Determination is in:",
+      "question": "Haemophilia inheritance is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Y-linked",
+        "X-linked recessive",
+        "Autosomal dominant",
+        "Mitochondrial"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Clotting-factor gene on X."
     },
     {
-      "question": "For Sex Determination, which condition is necessary?",
+      "question": "Human sex is determined by:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Mother's egg",
+        "Father's sperm (X or Y)",
+        "Chance environment",
+        "Hormones only"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Sex Determination?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Male heterogamety."
     },
     {
       "question": "Which statement about Sex Determination is FALSE?",
@@ -138,10 +123,46 @@
     "Concept 5: Connection between Sex Determination and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Sex Determination",
-    "Task 2: Derive the main formula for Sex Determination",
-    "Task 3: Create a concept map for Sex Determination",
-    "Task 4: Practice previous year exam questions on Sex Determination",
-    "Task 5: Explain Sex Determination to a peer or study group"
+    "Work the carrier-mother × normal-father cross with sex and trait outcomes."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain sex determination in humans and sex-linked inheritance.",
+      "steps": [
+        "XX–XY system; father's sperm determines sex",
+        "X-linked traits — haemophilia, colour blindness; criss-cross inheritance",
+        "Carrier mother × normal father → 50% affected sons",
+        "Y-linked — holandric, father-to-son"
+      ],
+      "answer": "Chromosomal sex determination with X-linked recessive patterns in pedigrees."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Haemophilia inheritance is:",
+      "options": [
+        "Y-linked",
+        "X-linked recessive",
+        "Autosomal dominant",
+        "Mitochondrial"
+      ],
+      "answer": "B",
+      "explanation": "Clotting-factor gene on X."
+    },
+    {
+      "question": "Human sex is determined by:",
+      "options": [
+        "Mother's egg",
+        "Father's sperm (X or Y)",
+        "Chance environment",
+        "Hormones only"
+      ],
+      "answer": "B",
+      "explanation": "Male heterogamety."
+    }
+  ],
+  "numericals": [
+    "Pedigree-drill: work the carrier-mother cross and predict offspring outcomes."
   ]
 }

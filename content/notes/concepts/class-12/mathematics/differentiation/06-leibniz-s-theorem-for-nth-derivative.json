@@ -22,7 +22,6 @@
     "**Leibniz — usage classified**\n\n| Product | nth derivative | Coefficients |\n|---|---|---|\n| uv | Sum of u^(n-k) v^(k) | Binomial (n choose k) |"
   ],
   "confusion": [
-    "❌ treat \"Leibniz's theorem for nth derivative\" as one blob → ✅ split into: leibniz's theorem for nth derivative.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain.."
@@ -57,9 +56,8 @@
     "d/dx xⁿ = nx^{n−1}"
   ],
   "numericals": [
-    "Use  f'(x) = lim [f(x+h)−f(x)]/h  — pick reasonable values, solve, and check the units.",
-    "Use  (fg)' = f'g + fg'  — pick reasonable values, solve, and check the units.",
-    "Use  d/dx xⁿ = nx^{n−1}  — pick reasonable values, solve, and check the units."
+    "nth derivative of x e^(−x): e^(−x)(−1)ⁿ(x − n) — two-term Leibniz sum.",
+    "Leibniz mirrors the product rule: n = 1 gives (uv)′ = u₁v + uv₁ — consistency check."
   ],
   "keyPoints": [
     "• Leibniz's theorem for nth derivative"
@@ -81,5 +79,88 @@
     "Trick 2: Choose u = the factor that becomes zero after a few derivatives (polynomial like x²) and v = the repeating one (e^{ax}, sin bx) — the work collapses.",
     "Trick 3: nth-derivative bank: (e^{ax})_n = a^n e^{ax}; (sin(ax+b))_n = a^n sin(ax + b + nπ/2); (1/(x+a))_n = (−1)^n n!/(x+a)^{n+1} — quote, don't recompute.",
     "Trick 4: For y = e^{ax}x², write (uv)_n with u = x² (only 3 nonzero terms) — the standard exam example."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Leibniz's theorem.",
+      "steps": [
+        "(uv)ₙ = ⁿC₀uₙv + ⁿC₁u_{n−1}v₁ + … + ⁿCₙuvₙ",
+        "Binomial pattern on derivatives",
+        "uₙ = nth derivative of u, v₁ = first of v"
+      ],
+      "answer": "(uv)ₙ = Σ ⁿCᵣ u_{n−r} vᵣ."
+    },
+    {
+      "id": "2",
+      "question": "Find the nth derivative of x²eˣ (u = eˣ, v = x²).",
+      "steps": [
+        "uₙ = eˣ for all n",
+        "(x²eˣ)ₙ = eˣ[x² + n·2x + n(n−1)·1]",
+        "Binomial coefficients on the polynomial"
+      ],
+      "answer": "eˣ[x² + 2nx + n(n−1)]."
+    },
+    {
+      "id": "3",
+      "question": "Why choose the polynomial as v?",
+      "steps": [
+        "Polynomials die after finitely many derivatives",
+        "The sum terminates early",
+        "Fewer terms to compute"
+      ],
+      "answer": "Its higher derivatives vanish — the sum shortens."
+    }
+  ],
+  "examNotes": [
+    "Assign u = the factor with the simpler nth derivative (usually exponential/trig), v = polynomial — the strategic choice is the mark.",
+    "Write the binomial coefficients explicitly — silent coefficients lose method marks."
+  ],
+  "mcs": [
+    {
+      "question": "Leibniz's theorem gives the nth derivative of:",
+      "options": [
+        "A quotient",
+        "A product of two functions",
+        "A composition",
+        "An integral"
+      ],
+      "answer": "B",
+      "explanation": "Product rule generalised to order n."
+    },
+    {
+      "question": "Smart assignment: u should be the factor with:",
+      "options": [
+        "Higher degree",
+        "Simple higher derivatives",
+        "Larger values",
+        "Fractional powers"
+      ],
+      "answer": "B",
+      "explanation": "Terminating or periodic derivative patterns."
+    },
+    {
+      "question": "Leibniz with v = constant gives:",
+      "options": [
+        "Zero",
+        "The constant × uₙ",
+        "uv",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "All v-derivatives beyond the first vanish."
+    }
+  ],
+  "specialNotes": [
+    "Check with n = 1 (ordinary product rule) before trusting an nth-derivative formula.",
+    "Trig u-factors cycle with period 4 (sines/cosines) — reduce ⁿ mod 4 in the terms."
+  ],
+  "importantTasks": [
+    "Apply Leibniz to find the nth derivative of x²eˣ and xe^(2x).",
+    "Verify one result at n = 1 and n = 2 by direct differentiation."
+  ],
+  "importantNotes": [
+    "(uv)ₙ = Σ ⁿCᵣ u_{n−r}vᵣ — binomial coefficients over shifted derivatives.",
+    "u = exponential/trig (never dies), v = polynomial (dies fast) — the assignment rule."
   ]
 }

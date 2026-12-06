@@ -39,7 +39,6 @@ const PRIMARY_LINKS = [
   "/what-it-has",
   "/how-it-works",
   "/ai/community",
-  "/plans",
 ] as const;
 
 const STUDY_FEATURES: Array<{
@@ -210,7 +209,7 @@ function PublicHeader() {
         <Brand />
         <nav aria-label="Primary public navigation" className="hidden items-center gap-6 lg:flex">
           {PRIMARY_LINKS.map((href) => {
-            const label = href === "/plans" ? "View Plan" : (navItemForHref(href)?.label ?? href);
+            const label = navItemForHref(href)?.label ?? href;
             return (
               <Link
                 key={href}
@@ -374,9 +373,9 @@ function PublicFooter() {
               </Link>
             ))}
           </nav>
-          <div className="mt-5 flex flex-col gap-2 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-            <p suppressHydrationWarning>© {new Date().getFullYear()} {PLATFORM_DISPLAY_NAME} · {PLATFORM_TAGLINE}</p>
+          <div className="mt-5 flex flex-col gap-2 text-xs text-muted-foreground">
             <p>Independent platform · Not affiliated with NEB or the Government of Nepal.</p>
+            <p suppressHydrationWarning>© {new Date().getFullYear()} {PLATFORM_DISPLAY_NAME} · {PLATFORM_TAGLINE}</p>
           </div>
         </div>
       </div>
@@ -533,7 +532,7 @@ export function HomePublic() {
           </div>
         </section>
 
-        {/* Create Account Section ABOVE View Plan */}
+        {/* Create Account Section */}
         <section aria-labelledby="create-account-cta" className="border-b border-border/70 bg-background">
           <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 lg:px-8">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary">Step 1 · Start Studying</p>
@@ -548,33 +547,6 @@ export function HomePublic() {
               <Link href="/login" className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-border bg-card px-6 text-sm font-bold text-foreground transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <LogIn className="h-4 w-4" aria-hidden="true" />
                 Sign in
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* View Plan Section (below Create Account) */}
-        <section aria-labelledby="view-plan-cta" className="border-b border-border/70 bg-muted/20">
-          <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 lg:px-8">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary">Step 2 · Study Access</p>
-            <h2 id="view-plan-cta" className="prose-fluid-h2 mt-2">Compare study access options</h2>
-            <div className="mx-auto mt-4 max-w-2xl space-y-4 text-left">
-              <p className="prose-fluid-body text-muted-foreground">
-                Each plan opens a different set of study sections. Guest is free to explore, Member opens the
-                community, and Plus and Pro unlock the full study library — notes, labs, past questions, and Veer AI
-                guidance. Choose the one that fits how you study.
-              </p>
-              <p className="prose-fluid-body text-muted-foreground">
-                Create your account and sign in to open your study home. Questions about plans? Email{" "}
-                <a className="font-semibold text-primary hover:underline" href="mailto:sahrocky81@gmail.com">
-                  sahrocky81@gmail.com
-                </a>{" "}
-                and we will answer personally.
-              </p>
-            </div>
-            <div className="mt-8">
-              <Link href="/plans" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary bg-background px-6 text-sm font-bold text-primary transition hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                View Plan <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>

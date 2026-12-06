@@ -274,7 +274,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Prepare ethene from ethanol.",
+      "steps": [
+        "Conc. H₂SO₄ acts as dehydrating agent",
+        "C₂H₅OH --170 °C--> CH₂=CH₂ + H₂O",
+        "At 140 °C ether forms instead — temperature decides"
+      ],
+      "answer": "C₂H₅OH --H₂SO₄, 170 °C--> C₂H₄ + H₂O."
+    },
+    {
+      "id": "2",
+      "question": "Prepare propene by dehydrohalogenation.",
+      "steps": [
+        "2-bromopropane + alcoholic KOH",
+        "HBr eliminated (β-elimination)",
+        "CH₃–CH=CH₂ formed"
+      ],
+      "answer": "CH₃CHBrCH₃ + alc. KOH → CH₃CH=CH₂ + KBr + H₂O."
+    },
+    {
+      "id": "3",
+      "question": "Prepare ethene from ethyne.",
+      "steps": [
+        "Partial catalytic hydrogenation",
+        "CH≡CH + H₂ →(Lindlar/Pd-BaSO₄) CH₂=CH₂",
+        "Stops at the alkene stage"
+      ],
+      "answer": "CH≡CH + H₂ --Lindlar--> CH₂=CH₂."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "HydrocarbonViewer",

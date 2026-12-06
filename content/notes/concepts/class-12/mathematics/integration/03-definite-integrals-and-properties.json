@@ -16,7 +16,7 @@
     "**Definite integral — properties classified**\n\n| Property | Statement | Use |\n|---|---|---|\n| Reversal | Swap limits flips sign | Orientation |\n| Split | Break at c | Piecewise |\n| Symmetry | Odd 0, even double | Shortcut |"
   ],
   "examNotes": [
-    "Focus on numerical problems from Definite Integrals",
+    "Definite integrals have NO +C — substituting limits cancels constants; writing C loses a mark.",
     "Practice previous year questions on Definite Integrals",
     "Learn the derivations for Definite Integrals thoroughly",
     "Review common mistakes related to Definite Integrals"
@@ -41,40 +41,42 @@
     "Solve at least 5 problems on definite integrals from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type.",
     "one worked example for \"Definite integrals and properties\" — check units / edge cases.",
     "recall card: definition → formula → limit → one error to avoid."
   ],
   "mcs": [
     {
-      "question": "The primary application of Definite Integrals is in:",
+      "question": "A definite integral's value is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "A function",
+        "A number",
+        "A family",
+        "Always 0"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Limits substituted → constant."
     },
     {
-      "question": "For Definite Integrals, which condition is necessary?",
+      "question": "∫₋ₐᵃ (odd function) dx =",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "2∫₀ᵃ",
+        "0",
+        "1",
+        "a"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Odd symmetry cancels."
     },
     {
-      "question": "What is the unit/dimension used in Definite Integrals?",
+      "question": "The King property substitutes:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "x → x²",
+        "x → a+b−x",
+        "x → −x",
+        "x → 1/x"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Reflection about the midpoint."
     },
     {
       "question": "Which statement about Definite Integrals is FALSE?",
@@ -97,5 +99,56 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the properties of definite integrals (three).",
+      "steps": [
+        "∫ₐᵇ = −∫ᵇₐ",
+        "∫ₐᵇ = ∫ₐᶜ + ∫꜀ᵇ",
+        "∫ₐᵇ f = ∫ₐᵇ f(a+b−x) (reflection)"
+      ],
+      "answer": "Reversal, splitting, reflection."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate ∫₀^π/2 sin x dx.",
+      "steps": [
+        "[−cos x]₀^(π/2)",
+        "= 0 − (−1)"
+      ],
+      "answer": "1."
+    },
+    {
+      "id": "3",
+      "question": "Use the reflection property on ∫₀^(π/2) ln(sin x) dx.",
+      "steps": [
+        "I = ∫ ln(cos x) by reflection",
+        "2I = ∫ ln(sin x cos x) = ∫ ln(sin2x/2)",
+        "Known result I = −(π/2)ln2"
+      ],
+      "answer": "I = −(π/2) ln 2."
+    }
+  ],
+  "specialNotes": [
+    "Symmetry first: odd/even over symmetric intervals saves half the computation — check before integrating.",
+    "Substitution in definite integrals must also transform the LIMITS — the silent error of the unit."
+  ],
+  "importantTasks": [
+    "Evaluate five definite integrals using properties and symmetry.",
+    "Reproduce the ln(sin x) classic solution with the King property."
+  ],
+  "importantNotes": [
+    "Definite integral = number; no +C. Properties: reversal, split, reflection, odd/even symmetry.",
+    "King's property (x → a+b−x) pairs equal-limit integrals to solve the insoluble."
+  ],
+  "numericals": [
+    "∫₋₁¹ x³ dx = 0 (odd function over symmetric interval) — the symmetry shortcut.",
+    "Even function: ∫₋ₐᵃ f = 2∫₀ᵃ f — halve the work for symmetric intervals."
+  ],
+  "confusion": [
+    "❌ Definite integrals need +C. ✅ Substituting the limits cancels any constant — writing C in a definite integral is a marked error.",
+    "❌ ∫ₐᵇ f(x)dx is always the area. ✅ It is signed area — parts below the axis contribute negatively; use |f| for geometric area."
   ]
 }

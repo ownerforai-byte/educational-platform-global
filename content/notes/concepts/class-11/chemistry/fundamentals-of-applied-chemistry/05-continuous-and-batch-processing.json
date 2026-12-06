@@ -17,7 +17,11 @@
     "## 6. Common Confusions\n\n**\"Continuous is always more modern\":** it is more *economic at scale* — for pharma, batch remains the right answer for validation and flexibility reasons. **\"Batch plants have no instrumentation\":** they have plenty — but their control variable is time, not steady-state position.",
     "```svg Batch pot vs continuous flow — the tonnage crossover\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g><rect x=\"90\" y=\"80\" width=\"120\" height=\"100\" rx=\"14\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"150\" y=\"135\" text-anchor=\"middle\" fill=\"#1d4ed8\">batch</text><text x=\"150\" y=\"205\" text-anchor=\"middle\" fill=\"#374151\">charge &#8594; react &#8594; discharge</text><text x=\"150\" y=\"225\" text-anchor=\"middle\" fill=\"#6b7280\">flexible, small scale</text></g><g><rect x=\"380\" y=\"80\" width=\"170\" height=\"100\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><path d=\"M370 105 L 380 105\" stroke=\"#166534\" stroke-width=\"2\"/><path d=\"M550 105 L 560 105\" stroke=\"#166534\" stroke-width=\"2\"/><text x=\"465\" y=\"135\" text-anchor=\"middle\" fill=\"#166534\">continuous</text><text x=\"465\" y=\"205\" text-anchor=\"middle\" fill=\"#374151\">feed in, product out, nonstop</text><text x=\"465\" y=\"225\" text-anchor=\"middle\" fill=\"#6b7280\">steady state, huge scale</text></g><text x=\"320\" y=\"265\" text-anchor=\"middle\" fill=\"#374151\">crossover is economic: tonnage decides, chemistry follows</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Continuous processing is always better. ✅ Continuous wins for huge single products (ammonia, cement); batch wins for flexible, small-volume, high-value products (pharmaceuticals, dyes).",
+    "❌ Batch plants have no quality control. ✅ Every batch is sampled and released against specification — often more strictly than continuous lines.",
+    "❌ Batch means manual labour only. ✅ Modern batch plants are fully instrumented with recipe-controlled automation; 'batch' describes the production mode, not the manpower."
+  ],
   "bounds": [
     "Covers only: continuous, batch processing (within Fundamentals of Applied Chemistry).",
     "Out of scope here: topics of neighbouring units in Chemistry — don't mix them.",

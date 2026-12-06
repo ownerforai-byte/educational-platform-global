@@ -19,7 +19,6 @@
     "**Plane — forms classified**\n\n| Form | Equation | Data |\n|---|---|---|\n| Normal | n.r = d | Normal + distance |\n| General | ax+by+cz = d | Coefficients = normal |"
   ],
   "confusion": [
-    "❌ treat \"Equation of a plane — normal form\" as one blob → ✅ split into: equation of a plane — normal form, general form.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -73,5 +72,87 @@
     "Trick 2: Plane through three points: find two in-plane vectors, cross them for the normal, then use the point form.",
     "Trick 3: Intercept form x/a + y/b + z/c = 1 — read intercepts directly; useful for sketching and for 'find intercepts' questions.",
     "Trick 4: Distance from origin = |d|/|n| for ax + by + cz + d = 0 — the one-line formula."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the vector and normal forms of a plane.",
+      "steps": [
+        "Vector: r·n̂ = d (distance from origin)",
+        "Cartesian: ax + by + cz = d with (a,b,c) the normal",
+        "Normal form: divide by √(a²+b²+c²)"
+      ],
+      "answer": "r·n = d; ax + by + cz = d."
+    },
+    {
+      "id": "2",
+      "question": "Find the plane through (1,2,1) with normal (2,1,−1).",
+      "steps": [
+        "2(x−1) + 1(y−2) − 1(z−1) = 0",
+        "2x + y − z − 3 = 0"
+      ],
+      "answer": "2x + y − z = 3."
+    },
+    {
+      "id": "3",
+      "question": "Find the plane through three non-collinear points.",
+      "steps": [
+        "Set plane ax+by+cz = d",
+        "Substitute all three points → 3 equations",
+        "Solve for ratios a:b:c:d"
+      ],
+      "answer": "Solve the 3×3 system for the coefficients."
+    }
+  ],
+  "examNotes": [
+    "Plane answers: normal vector is (a,b,c) — extracting it from the equation is the recurring first step.",
+    "Three-point planes: solve the linear system or use the determinant form — show the setup."
+  ],
+  "mcs": [
+    {
+      "question": "The coefficients (a,b,c) of ax+by+cz=d represent:",
+      "options": [
+        "A point on the plane",
+        "A normal vector",
+        "The intercepts",
+        "The direction of a line in it"
+      ],
+      "answer": "B",
+      "explanation": "Normal to the plane."
+    },
+    {
+      "question": "The normal form divides by:",
+      "options": [
+        "d",
+        "√(a²+b²+c²)",
+        "a+b+c",
+        "2"
+      ],
+      "answer": "B",
+      "explanation": "Makes n a unit vector; d becomes the distance."
+    },
+    {
+      "question": "Two planes are parallel when their normals are:",
+      "options": [
+        "Perpendicular",
+        "Parallel",
+        "Equal length",
+        "Zero"
+      ],
+      "answer": "B",
+      "explanation": "Same direction, different d."
+    }
+  ],
+  "specialNotes": [
+    "Perpendicularity of a line and plane: line DRs ∥ plane normal — dot product test on (a,b,c).",
+    "Plane through origin has d = 0 — check before computing distances."
+  ],
+  "importantTasks": [
+    "Write three planes in normal form and read off distances from the origin.",
+    "Find one plane through three points."
+  ],
+  "importantNotes": [
+    "Plane: r·n = d; Cartesian ax+by+cz = d with normal (a,b,c).",
+    "Distance formula |ax₁+by₁+cz₁+d|/√(a²+b²+c²) — the workhorse."
   ]
 }

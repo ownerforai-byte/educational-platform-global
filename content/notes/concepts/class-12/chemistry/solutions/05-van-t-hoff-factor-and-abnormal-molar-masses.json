@@ -20,7 +20,6 @@
     "**van't Hoff factor — cases classified**\n\n| Case | i | Effect on M |\n|---|---|---|\n| Dissociation | > 1 | M appears low |\n| Association | < 1 | M appears high |\n| Normal | 1 | Ideal |"
   ],
   "confusion": [
-    "❌ treat \"Van't Hoff factor\" as one blob → ✅ split into: van't hoff factor, abnormal molar masses.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -66,5 +65,103 @@
     "Trick 2: Corrected formulas: ΔTb = i·Kb·m, π = iCRT — multiply by i for dissociation; molar mass then divides by i.",
     "Trick 3: Abnormal molar mass direction: dissociation → measured M LOWER than true; association → HIGHER — one sentence explains both.",
     "Trick 4: Degree of dissociation α = (i − 1)/(n − 1) for n ions — the standard follow-up numerical."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the van't Hoff factor i.",
+      "steps": [
+        "i = observed colligative value ÷ calculated (no-dissociation) value",
+        "= actual particles ÷ formula units dissolved",
+        "i = 1 for non-electrolytes"
+      ],
+      "answer": "Ratio of observed to normal particle concentration."
+    },
+    {
+      "id": "2",
+      "question": "Predict i for NaCl, CaCl₂, K₄[Fe(CN)₆] and benzoic acid in benzene.",
+      "steps": [
+        "NaCl → 2 ions: i ≈ 2",
+        "CaCl₂ → 3 ions: i ≈ 3",
+        "K₄[Fe(CN)₆] → 5 ions: i ≈ 5; benzoic acid dimerises → i < 1 (≈0.5)"
+      ],
+      "answer": "2, 3, 5, and <1 (dimerisation)."
+    },
+    {
+      "id": "3",
+      "question": "How does i reveal association vs dissociation?",
+      "steps": [
+        "i > 1 — dissociation into more particles",
+        "i < 1 — association (dimers, H-bonded pairs)",
+        "i = 1 — no change (glucose, urea)"
+      ],
+      "answer": "i > 1 dissociation; i < 1 association."
+    },
+    {
+      "id": "4",
+      "question": "Why does measured i fall short of the ideal value for strong electrolytes?",
+      "steps": [
+        "Ion pairing in concentrated solutions",
+        "Some ions travel/act as pairs",
+        "Inter-ionic attraction reduces effective particle count"
+      ],
+      "answer": "Inter-ionic attractions/pairing lower the effective particle number."
+    }
+  ],
+  "examNotes": [
+    "Abnormal-mass questions: observed molar mass = true mass ÷ i — write the relation before numbers.",
+    "Degree of dissociation α = (i − 1)/(n − 1) for one mole splitting into n ions — quote and use it."
+  ],
+  "mcs": [
+    {
+      "question": "The van't Hoff factor for K₄[Fe(CN)₆] (complete dissociation) is:",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": "D",
+      "explanation": "4 K⁺ + [Fe(CN)₆]⁴⁻ = 5 particles."
+    },
+    {
+      "question": "i < 1 indicates:",
+      "options": [
+        "Dissociation",
+        "Association",
+        "Ideal behaviour",
+        "Ionisation"
+      ],
+      "answer": "B",
+      "explanation": "Fewer particles than formula units — molecules associate (dimers)."
+    },
+    {
+      "question": "Observed molar mass is greater than the true molar mass when the solute:",
+      "options": [
+        "Dissociates",
+        "Associates",
+        "Is ionic",
+        "Is volatile"
+      ],
+      "answer": "B",
+      "explanation": "Association halves particle count → measured mass doubles (i = 0.5)."
+    }
+  ],
+  "specialNotes": [
+    "Carry i through ALL colligative formulas — a 0.1 m CaCl₂ solution behaves like 0.3 m in particles.",
+    "Benzoic acid in benzene (dimer via H-bond) is the standard association example; NaCl/KCl are the dissociation standards."
+  ],
+  "importantTasks": [
+    "Derive α = (i − 1)/(n − 1) and apply it to one KCl (n = 2) and one Na₂SO₄ (n = 3) measurement.",
+    "Tabulate i for glucose, NaCl, CaCl₂, Al₂(SO₄)₃ and benzoic-acid-in-benzene."
+  ],
+  "numericals": [
+    "0.1 m NaCl shows ΔTf = 0.372 K (expected 0.186 K): i = 0.372/0.186 = 2.0.",
+    "Benzoic acid in benzene shows half the expected ΔTf → i = 0.5 → degree of association: 2 molecules per dimer, α ≈ 1 (almost fully dimerised).",
+    "2 g NaCl in 100 g water, ΔTf measured 0.64 K: expected m = (2/58.5)/0.1 = 0.342 → ΔTf(ideal) = 0.636 — i ≈ 1 (verify by numbers)."
+  ],
+  "importantNotes": [
+    "i > 1 dissociation, i < 1 association (benzoic acid dimer in benzene), i = 1 non-electrolyte.",
+    "Observed molar mass = true molar mass ÷ i; α = (i − 1)/(n − 1)."
   ]
 }

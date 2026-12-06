@@ -22,7 +22,6 @@
     "**Basicity — orders classified**\n\n| Medium | Order | Reason |\n|---|---|---|\n| Gas phase | 3 > 2 > 1 | Inductive only |\n| Aqueous | 2 > 1 > 3 (Me) | Solvation of ion |"
   ],
   "confusion": [
-    "❌ treat \"Basic character of amines\" as one blob → ✅ split into: basic character of amines.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ amines: rnh₂ (1°), r₂nh (2°), r₃n (3°), r₄n⁺ (quaternary). basicity: lone pair on n; resonance + ewg lower it.."
@@ -55,7 +54,8 @@
     "Aniline + HNO₂ → diazonium (0–5 °C)"
   ],
   "numericals": [
-    "Use  Aniline + HNO₂ → diazonium (0–5 °C)  — pick reasonable values, solve, and check the units."
+    "pKb ladder (aqueous): (CH₃)₂NH 3.3 < CH₃NH₂ 3.4 < (CH₃)₃N 4.2 < NH₃ 4.7 < C₆H₅NH₂ 9.4 — convert to relative Kb ×10 steps.",
+    "Salt hydrolysis: 0.1 M anilinium chloride pH < 7 (weak base + strong acid) — compute pH ≈ 2.8 from Ka = Kw/Kb."
   ],
   "keyPoints": [
     "• Basic character of amines"
@@ -77,5 +77,98 @@
     "Trick 2: Aromatic vs aliphatic: aniline << alkylamines — the lone pair delocalises into the ring (resonance), so it is less available; −NH2 ortho/para donation is the same fact from the ring's view.",
     "Trick 3: Substituent effects on aniline: p-nitroaniline much weaker (−R, −I); p-methoxyaniline stronger (+R) — quote one each.",
     "Trick 4: Solvation argument in full: 1°/2° ammonium ions H-bond strongly with water, stabilising them; 3° lacks N–H, so its cation is poorly solvated — why 3° falls last in water."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain why (CH₃)₂NH is the strongest base in water among the methylamines.",
+      "steps": [
+        "+I of two methyl groups donates electron density",
+        "Solvation of the dimethylammonium ion still effective",
+        "3° suffers poor solvation despite more +I"
+      ],
+      "answer": "Balance of +I donation and cation solvation peaks at the secondary amine."
+    },
+    {
+      "id": "2",
+      "question": "Why is aniline far less basic than cyclohexylamine?",
+      "steps": [
+        "Aniline lone pair delocalises into the benzene ring",
+        "Less available for protonation",
+        "Cyclohexylamine's lone pair is localised on sp³ N"
+      ],
+      "answer": "Resonance withdrawal of the lone pair weakens aniline's basicity."
+    },
+    {
+      "id": "3",
+      "question": "Arrange in increasing basicity: NH₃, C₆H₅NH₂, CH₃NH₂, (CH₃)₂NH.",
+      "steps": [
+        "Aniline least (resonance)",
+        "NH₃ next (no alkyl donation)",
+        "Methylamine, then dimethylamine strongest in water"
+      ],
+      "answer": "C₆H₅NH₂ < NH₃ < CH₃NH₂ < (CH₃)₂NH."
+    },
+    {
+      "id": "4",
+      "question": "How does substitution on the ring change aniline's basicity?",
+      "steps": [
+        "p-NO₂ withdraws → much weaker base",
+        "p-CH₃ donates → stronger than aniline",
+        "Position matters: o-substitution also sterically blocks"
+      ],
+      "answer": "Electron donors strengthen, withdrawers weaken; ortho adds steric inhibition of solvation."
+    }
+  ],
+  "examNotes": [
+    "Basicity comparisons must state the medium: gas phase vs water give different orders — the solvation argument is the mark.",
+    "Ring-substituted aniline questions: link each substituent to +I/−I/+R/−R before stating the direction."
+  ],
+  "mcs": [
+    {
+      "question": "In aqueous solution the basicity order is:",
+      "options": [
+        "3° > 2° > 1°",
+        "2° > 1° > 3°",
+        "1° > 2° > 3°",
+        "All equal"
+      ],
+      "answer": "B",
+      "explanation": "Solvation of the ammonium ion penalises the tertiary amine."
+    },
+    {
+      "question": "p-nitroaniline compared with aniline is:",
+      "options": [
+        "More basic",
+        "Less basic",
+        "Equally basic",
+        "Not basic"
+      ],
+      "answer": "B",
+      "explanation": "The −R/−I NO₂ group withdraws from the ring and the nitrogen."
+    },
+    {
+      "question": "The least basic species here is:",
+      "options": [
+        "NH₃",
+        "C₂H₅NH₂",
+        "C₆H₅NH₂",
+        "(C₂H₅)₂NH"
+      ],
+      "answer": "C",
+      "explanation": "Aniline's lone pair is delocalised into the ring."
+    }
+  ],
+  "specialNotes": [
+    "Steric inhibition of solvation: bulky ortho substituents cut basicity even when they donate electrons — the 2,6-disubstituted aniline case.",
+    "Amide (–CONH₂) is effectively non-basic — the lone pair is tied up in carbonyl resonance; a favourite contrast with amines."
+  ],
+  "importantTasks": [
+    "Draw the resonance structures of aniline that consume the lone pair.",
+    "Explain the gas-phase vs aqueous basicity flip with the solvation factor."
+  ],
+  "importantNotes": [
+    "Aniline's lone pair is delocalised into the ring — resonance, not size, kills basicity.",
+    "Ring donors strengthen, withdrawers weaken aniline; ortho bulk adds steric inhibition of solvation."
   ]
 }

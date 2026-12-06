@@ -19,7 +19,6 @@
     "**LPP — components classified**\n\n| Component | Role | Form |\n|---|---|---|\n| Variables | Choices | x, y >= 0 |\n| Objective | Optimise | Z = ax + by |\n| Constraints | Limits | Inequalities |"
   ],
   "confusion": [
-    "❌ treat \"Linear programming — formulation of LPP\" as one blob → ✅ split into: linear programming — formulation of lpp.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -66,5 +65,88 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define LPP and its components.",
+      "steps": [
+        "Objective function — linear function to maximise/minimise",
+        "Constraints — linear inequalities/equations",
+        "Non-negativity — x, y ≥ 0"
+      ],
+      "answer": "Objective + constraints + non-negativity."
+    },
+    {
+      "id": "2",
+      "question": "Formulate: a diet needs ≥ 2 units protein and ≥ 3 units carbs; food A gives (1,2) at Rs 4, food B gives (2,1) at Rs 3. Minimise cost.",
+      "steps": [
+        "Variables: x = units A, y = units B",
+        "Minimise Z = 4x + 3y",
+        "x + 2y ≥ 2, 2x + y ≥ 3, x,y ≥ 0"
+      ],
+      "answer": "Z = 4x + 3y subject to the three constraints."
+    },
+    {
+      "id": "3",
+      "question": "Why must constraints be linear?",
+      "steps": [
+        "Graphical method relies on straight-line boundaries",
+        "Feasible region = convex polygon",
+        "Corner-point theorem needs linearity"
+      ],
+      "answer": "Linearity gives the convex polygon structure."
+    }
+  ],
+  "examNotes": [
+    "Formulation marks: define variables in WORDS, write objective, write each constraint with units — the full sentence frame.",
+    "Non-negativity constraints are part of the formulation — omitting them loses a mark."
+  ],
+  "mcs": [
+    {
+      "question": "The objective function in LPP is:",
+      "options": [
+        "A constraint",
+        "A linear function to optimise",
+        "Always minimised",
+        "Non-linear"
+      ],
+      "answer": "B",
+      "explanation": "Z = ax + by form."
+    },
+    {
+      "question": "The feasible region of an LPP is:",
+      "options": [
+        "A circle",
+        "A convex polygon",
+        "Any shape",
+        "A line"
+      ],
+      "answer": "B",
+      "explanation": "Intersection of half-planes."
+    },
+    {
+      "question": "Non-negativity constraints mean:",
+      "options": [
+        "x = y",
+        "x, y ≥ 0",
+        "x + y = 0",
+        "No constraints"
+      ],
+      "answer": "B",
+      "explanation": "Physical quantities cannot be negative."
+    }
+  ],
+  "specialNotes": [
+    "Slack variables convert inequalities to equations for the algebraic (simplex) view — mention for context.",
+    "Real modelling: read the units off the constraint sentences — mismatched units wreck the formulation."
+  ],
+  "importantTasks": [
+    "Formulate two LPPs from word problems with complete variable definitions.",
+    "Identify objective, constraints and non-negativity in a given formulation."
+  ],
+  "importantNotes": [
+    "LPP = objective (optimise) + linear constraints + x,y ≥ 0.",
+    "Variables must be defined in words before any inequality is written."
   ]
 }

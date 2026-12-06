@@ -181,7 +181,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Write the Haber equation and state why high pressure is used.",
+      "steps": [
+        "N₂ + 3H₂ ⇌ 2NH₃, ΔH = −92 kJ/mol",
+        "4 mol gas → 2 mol gas",
+        "Le Chatelier: pressure favours fewer moles → NH₃"
+      ],
+      "answer": "≈200 atm drives the equilibrium toward ammonia."
+    },
+    {
+      "id": "2",
+      "question": "Why is the temperature 450–500 °C and not lower?",
+      "steps": [
+        "Low T favours yield but is too slow",
+        "Catalyst works efficiently above ~450 °C",
+        "Compromise: acceptable rate with workable yield"
+      ],
+      "answer": "A rate–yield compromise, made viable by the catalyst."
+    },
+    {
+      "id": "3",
+      "question": "What happens to unreacted N₂ and H₂?",
+      "steps": [
+        "NH₃ liquefies on cooling (condenser)",
+        "Unreacted gases remain gaseous",
+        "Recycled into the converter"
+      ],
+      "answer": "Recycled through the converter after NH₃ is condensed out."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "ManufacturingProcSim",

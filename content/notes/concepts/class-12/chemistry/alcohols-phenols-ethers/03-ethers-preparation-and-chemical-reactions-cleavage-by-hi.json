@@ -16,7 +16,7 @@
     "**Ethers — reactions classified**\n\n| Reaction | Reagent | Product |\n|---|---|---|\n| Synthesis | Williamson: RONa + R'X | Ether |\n| Cleavage | Excess HI | Alkyl iodide + alcohol/iodide |\n| Peroxide formation | Air, light | Explosive peroxides |"
   ],
   "examNotes": [
-    "Focus on numerical problems from Ethers",
+    "Ether cleavage: state which side the I⁻ attacks (less hindered, SN2) — the regiochemistry is the mark.",
     "Practice previous year questions on Ethers",
     "Learn the derivations for Ethers thoroughly",
     "Review common mistakes related to Ethers"
@@ -41,40 +41,42 @@
     "Solve at least 5 problems on ethers from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type.",
     "one worked example for \"Ethers: preparation and chemical reactions (cleavage by HI)\" — check units / edge cases.",
     "recall card: definition → formula → limit → one error to avoid."
   ],
   "mcs": [
     {
-      "question": "The primary application of Ethers is in:",
+      "question": "Excess HI cleaves diethyl ether to give:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "2 C₂H₅I + H₂O",
+        "C₂H₅I + C₂H₅OH",
+        "C₂H₅ + HI",
+        "Ethylene"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "Both C–O bonds cleave with excess acid."
     },
     {
-      "question": "For Ethers, which condition is necessary?",
+      "question": "Etherification of ethanol at 140 °C is:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Intramolecular dehydration",
+        "Intermolecular dehydration",
+        "Oxidation",
+        "Substitution by SO₄"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Two molecules condense — ether, not alkene."
     },
     {
-      "question": "What is the unit/dimension used in Ethers?",
+      "question": "Ethers are less reactive than alcohols because:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "No O atom",
+        "No polar O–H bond",
+        "Heavier",
+        "Aromatic"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "The reactive O–H of alcohols is absent."
     },
     {
       "question": "Which statement about Ethers is FALSE?",
@@ -114,5 +116,57 @@
     "Ethers are cleaved by excess HI to alkyl iodides and alcohol/water.",
     "Aryl–oxygen bonds resist cleavage (resonance).",
     "Symmetrical ethers form by acid-catalysed dehydration of alcohols at 413 K."
+  ],
+  "confusion": [
+    "❌ Ethers and alcohols of the same formula behave alike. ✅ C₂H₅OC₂H₅ and C₄H₉OH are functional isomers: no O–H bond means no H-bond donation — ethers are volatile, unreactive solvents, alcohols are higher-boiling and reactive.",
+    "❌ Ether cleavage by HI gives alkene. ✅ Protonated ether undergoes C–O cleavage by I⁻ giving alkyl iodide (+ alcohol with 1 eq HI); alkenes form only from alcohol dehydration."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Prepare diethyl ether by continuous etherification.",
+      "steps": [
+        "Excess ethanol + conc. H₂SO₄ at 140 °C",
+        "Ethyl hydrogen sulphate intermediate",
+        "Distil ether continuously (b.p. 35 °C)"
+      ],
+      "answer": "C₂H₅OH --140 °C--> C₂H₅OC₂H₅ + H₂O (intermolecular dehydration)."
+    },
+    {
+      "id": "2",
+      "question": "Write the cleavage of ethers by HI.",
+      "steps": [
+        "Protonation of ether oxygen",
+        "I⁻ attacks the less hindered carbon (SN2) for 1°/2°",
+        "3° ethers cleave via carbocation (SN1)"
+      ],
+      "answer": "C₂H₅OC₂H₅ + HI → C₂H₅I + C₂H₅OH; excess HI → 2 C₂H₅I + H₂O."
+    },
+    {
+      "id": "3",
+      "question": "State the physical properties of ethers.",
+      "steps": [
+        "Low b.p. (no O–H → no H-bonding between molecules)",
+        "Water-soluble comparable to alcohols (H-bond acceptor)",
+        "Highly flammable; peroxide formation on standing"
+      ],
+      "answer": "Volatile, fair water solubility, flammable, peroxide-forming."
+    }
+  ],
+  "specialNotes": [
+    "Old ether bottles form explosive peroxides — shake with FeSO₄ before distilling; a standard safety remark.",
+    "Williamson synthesis (alkyl halide + sodium alkoxide) is the general ether route — asymmetric ethers need it; quote with one equation."
+  ],
+  "importantTasks": [
+    "Write both HI-cleavage paths: SN2 for primary/secondary and SN1 for tertiary ethers.",
+    "Compare b.p. and water solubility of ether vs its isomeric alcohol with the H-bonding reason."
+  ],
+  "numericals": [
+    "Zeisel method: 1 mol OMe group liberates 1 mol CH₃I — gravimetric AgI measures alkoxy groups (0.1 mol → 23.5 g AgI).",
+    "b.p. comparison: C₂H₅OC₂H₅ (35 °C) vs C₄H₁₀O isomer 1-butanol (118 °C) — H-bonding difference quantified."
+  ],
+  "importantNotes": [
+    "No O–H bond → low b.p., poor H-bond donation, low reactivity — ethers are solvents, not reactants.",
+    "HI cleaves at the less hindered carbon (SN2); 3° ethers cleave SN1 — state which path before writing the product."
   ]
 }

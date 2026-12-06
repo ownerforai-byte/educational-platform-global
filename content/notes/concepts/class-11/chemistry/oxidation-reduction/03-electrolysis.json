@@ -180,7 +180,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Faraday's first law and its equation.",
+      "steps": [
+        "Mass deposited ∝ charge passed",
+        "Q = I × t",
+        "m = ZIt, Z = electrochemical equivalent"
+      ],
+      "answer": "m = ZIt."
+    },
+    {
+      "id": "2",
+      "question": "What mass of Ag is deposited by 0.5 A in 965 s? (Ag = 108, F = 96500)",
+      "steps": [
+        "Q = 0.5 × 965 = 482.5 C",
+        "F count = 482.5/96500 = 0.005 F",
+        "Ag⁺ + e⁻ → Ag: 1 F deposits 108 g"
+      ],
+      "answer": "0.005 × 108 = 0.54 g."
+    },
+    {
+      "id": "3",
+      "question": "State Faraday's second law.",
+      "steps": [
+        "Same charge through different electrolytes",
+        "Masses deposited ∝ chemical equivalents",
+        "m₁/m₂ = E₁/E₂"
+      ],
+      "answer": "Deposited masses are in the ratio of equivalent weights."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "ElectrochemistrySim",

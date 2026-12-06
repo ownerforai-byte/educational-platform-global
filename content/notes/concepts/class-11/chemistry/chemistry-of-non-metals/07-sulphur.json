@@ -147,7 +147,10 @@
   "examShortTricks": [
     "Recall the formula for Sulphur."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "SO₂ bleaching is by reduction — temporary (colour returns on oxidation in air); contrast with Cl₂ (oxidation, permanent).",
+    "H₂SO₄ triple character: strong dibasic acid, oxidant when hot/concentrated (Cu → SO₂), dehydrating agent (sugar → carbon)."
+  ],
   "mcs": [
     {
       "question": "Question about 07 sulphur?",
@@ -180,7 +183,48 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Name the allotropes of sulphur and one use of sulphur.",
+      "steps": [
+        "Rhombic (α) — stable below 96 °C",
+        "Monoclinic (β) — stable 96–119 °C",
+        "Plastic (amorphous); uses — vulcanising rubber, H₂SO₄, fungicides"
+      ],
+      "answer": "Rhombic, monoclinic, plastic sulphur; used in rubber vulcanisation."
+    },
+    {
+      "id": "2",
+      "question": "How is H₂S prepared in Kipp's apparatus?",
+      "steps": [
+        "FeS + dilute H₂SO₄ → FeSO₄ + H₂S",
+        "Kipp's apparatus gives the gas intermittently by lifting/lowering the acid",
+        "Holes and reservoir control contact"
+      ],
+      "answer": "FeS + dil. H₂SO₄ in Kipp's apparatus — continuous supply on demand."
+    },
+    {
+      "id": "3",
+      "question": "State three properties of H₂S.",
+      "steps": [
+        "Acidic — dibasic, turns blue litmus red",
+        "Reducing — decolourises KMnO₄, converts HNO₃ to NO₂",
+        "Analytical reagent — coloured metal sulphides (black PbS, yellow CdS)"
+      ],
+      "answer": "Weak dibasic acid, strong reducer, group reagent in qualitative analysis."
+    },
+    {
+      "id": "4",
+      "question": "Write the reaction showing SO₂ as both oxidant and reductant.",
+      "steps": [
+        "Reductant: SO₂ + 2H₂S → 3S + 2H₂O",
+        "Oxidant: 2H₂S + SO₂ (S reduced from +4 to 0)",
+        "Also reduces KMnO₄; bleaches by reduction"
+      ],
+      "answer": "SO₂ + 2H₂S → 3S + 2H₂O (it reduces H₂S while being reduced itself — S from both)."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "NonmetalReactSim",

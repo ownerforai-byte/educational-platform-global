@@ -22,7 +22,6 @@
     "**Enzymes — classes classified**\n\n| Class | Reaction catalysed | Example |\n|---|---|---|\n| Oxidoreductase | Redox | Dehydrogenase |\n| Hydrolase | Cleavage with water | Amylase |\n| Transferase | Group transfer | Transaminase |"
   ],
   "confusion": [
-    "❌ treat \"Enzymes\" as one blob → ✅ split into: enzymes, definition, classification.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -81,5 +80,92 @@
     "Trick 2: Classification by reaction: oxidoreductase, transferase, hydrolase, lyase, isomerase, ligase — quote the six names for the classification mark.",
     "Trick 3: Mechanism: substrate binds the active site → enzyme–substrate complex → product released; the active site's shape gives specificity.",
     "Trick 4: Inhibitors: competitive (resembles substrate, blocked by raising [S]) vs non-competitive (binds elsewhere) — the standard 2-marker."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define enzymes and state their characteristics.",
+      "steps": [
+        "Globular protein catalysts (ribozymes = RNA exception)",
+        "Highly specific — lock-and-key/induced fit",
+        "Work in mild conditions (37 °C, pH ~7); activity depends on both"
+      ],
+      "answer": "Biological catalysts: specific, temperature/pH-sensitive, protein-based."
+    },
+    {
+      "id": "2",
+      "question": "Explain enzyme action (lock and key).",
+      "steps": [
+        "Substrate fits the active site",
+        "Enzyme–substrate complex forms",
+        "Product released; enzyme regenerated"
+      ],
+      "answer": "Active-site binding lowers the reaction's activation energy."
+    },
+    {
+      "id": "3",
+      "question": "Classify enzymes by reaction type with one example each.",
+      "steps": [
+        "Oxidoreductases — oxidases",
+        "Transferases — transaminase; Hydrolases — lipase",
+        "Lyases, isomerases, ligases complete the six classes"
+      ],
+      "answer": "Six classes: oxidoreductase, transferase, hydrolase, lyase, isomerase, ligase."
+    }
+  ],
+  "examNotes": [
+    "Enzyme answers need: protein nature, specificity, mild-condition sensitivity — three characteristic lines.",
+    "Vitamins as coenzyme precursors (B₁ → TPP) links this topic to the next — one cross-reference line earns applied marks."
+  ],
+  "mcs": [
+    {
+      "question": "Enzymes are:",
+      "options": [
+        "Lipids",
+        "Globular proteins (mostly)",
+        "Nucleic acids only",
+        "Steroids"
+      ],
+      "answer": "B",
+      "explanation": "Catalytic proteins; a few RNA exceptions."
+    },
+    {
+      "question": "Enzyme activity is maximum at:",
+      "options": [
+        "0 °C",
+        "Optimum temperature (~37 °C for human)",
+        "100 °C",
+        "Any pH"
+      ],
+      "answer": "B",
+      "explanation": "Both temperature and pH have narrow optima."
+    },
+    {
+      "question": "The specificity of an enzyme comes from:",
+      "options": [
+        "Its size",
+        "Its active-site shape",
+        "Its colour",
+        "Its molecular mass"
+      ],
+      "answer": "B",
+      "explanation": "Lock-and-key fit of substrate into the active site."
+    }
+  ],
+  "specialNotes": [
+    "Inhibitors: competitive (reversible, resembles substrate) vs non-competitive (binds elsewhere) — drug design rests on this distinction.",
+    "Apoenzyme + cofactor = holoenzyme — metal ions (Zn²⁺ in carboxypeptidase) and coenzymes (NAD) both count as cofactors."
+  ],
+  "importantTasks": [
+    "Draw the lock-and-key cycle with substrate, complex and product.",
+    "Tabulate the six enzyme classes with one named example each."
+  ],
+  "numericals": [
+    "Turnover number: carbonic anhydrase hydrates ~10⁶ CO₂ molecules/min — the catalytic-efficiency figure to quote.",
+    "Temperature optimum ~37 °C for human enzymes: rate doubles per 10 K until denaturation sets in (~45 °C)."
+  ],
+  "importantNotes": [
+    "Specificity lives in the active-site fit; activity peaks at narrow temperature and pH windows.",
+    "Apoenzyme + cofactor = holoenzyme — metals and coenzymes (from vitamins) both count."
   ]
 }

@@ -242,7 +242,7 @@ private fun GuestHeader(
         ) {
             // Left: App title
             Text(
-                text = "NEB STUDY PLATFORM",
+                text = "Verner",
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 0.5.sp

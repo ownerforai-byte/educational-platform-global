@@ -186,7 +186,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Sketch the classification of organic compounds.",
+      "steps": [
+        "Open-chain (aliphatic): alkanes, alkenes, alkynes",
+        "Cyclic — homocyclic: alicyclic (cyclohexane) + aromatic (benzene)",
+        "Heterocyclic: one non-C atom in the ring (pyridine)"
+      ],
+      "answer": "Open-chain vs cyclic (alicyclic, aromatic, heterocyclic)."
+    },
+    {
+      "id": "2",
+      "question": "Define alicyclic compounds with two examples.",
+      "steps": [
+        "Ring of carbon atoms, aliphatic in behaviour",
+        "Cyclopropane, cyclohexane",
+        "Not aromatic — no delocalised π sextet"
+      ],
+      "answer": "Cyclopropane and cyclohexane."
+    },
+    {
+      "id": "3",
+      "question": "What makes a compound heterocyclic?",
+      "steps": [
+        "Ring contains an atom other than carbon",
+        "Pyridine (N), furan (O), thiophene (S)",
+        "Many drugs and vitamins are heterocyclic"
+      ],
+      "answer": "A non-carbon atom (N, O, S) inside the ring."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "IsomerBuilder",

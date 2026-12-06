@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on bayes' theorem from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Bayes' Theorem is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Bayes' Theorem applies",
-    "Note 2: Bayes' Theorem connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Bayes' Theorem",
-    "Note 4: Remember the units and dimensions involved in Bayes' Theorem",
-    "Note 5: Bayes' Theorem frequently appears in examination questions"
+    "Base-rate fallacy: rare conditions make positive tests weak evidence — the classic Bayes teaching example.",
+    "Tree diagram layout: partitions as first branches, event as second — multiply along, then re-normalise."
   ],
   "importantStatements": [
     "Statement 1: Definition of Bayes' Theorem",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Bayes' Theorem"
   ],
   "importantNotes": [
-    "Note 1: Bayes' Theorem is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Bayes' Theorem",
-    "Note 3: Bayes' Theorem has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Bayes' Theorem",
-    "Note 5: Cross-check your answers using alternative methods for Bayes' Theorem"
+    "Total probability: P(A) = Σ P(Bᵢ)P(A|Bᵢ) over an exhaustive partition.",
+    "Bayes: posterior = prior·likelihood ÷ total probability."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Bayes' Theorem formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Bayes' Theorem is in:",
+      "question": "Bayes' theorem computes:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "P(A∩B)",
+        "P(cause|effect)",
+        "P(A∪B)",
+        "P(A)P(B)"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Posterior probability of the partition cell."
     },
     {
-      "question": "For Bayes' Theorem, which condition is necessary?",
+      "question": "The denominator in Bayes is:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "1",
+        "P(A) by total probability",
+        "P(B|A)",
+        "0"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Normalising total probability."
     },
     {
-      "question": "What is the unit/dimension used in Bayes' Theorem?",
+      "question": "Total probability requires the partition to be:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Independent",
+        "Exhaustive (and mutually exclusive)",
+        "Equal",
+        "Binary"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Complete cover, no overlaps."
     },
     {
       "question": "Which statement about Bayes' Theorem is FALSE?",
@@ -138,10 +134,42 @@
     "Concept 5: Connection between Bayes' Theorem and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Bayes' Theorem",
-    "Task 2: Derive the main formula for Bayes' Theorem",
-    "Task 3: Create a concept map for Bayes' Theorem",
-    "Task 4: Practice previous year exam questions on Bayes' Theorem",
-    "Task 5: Explain Bayes' Theorem to a peer or study group"
+    "Solve two Bayes problems (factory, test) with complete partitions.",
+    "Compute a total probability before the posterior in each."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the total probability theorem.",
+      "steps": [
+        "Partition: B₁, B₂, … exhaust the space",
+        "P(A) = ΣP(Bᵢ)P(A|Bᵢ)",
+        "Weighted average of conditional probabilities"
+      ],
+      "answer": "P(A) = Σ P(Bᵢ)P(A|Bᵢ)."
+    },
+    {
+      "id": "2",
+      "question": "State Bayes' theorem.",
+      "steps": [
+        "P(Bᵢ|A) = P(Bᵢ)P(A|Bᵢ)/P(A)",
+        "Reverse conditioning — cause from effect",
+        "Denominator is the total probability"
+      ],
+      "answer": "P(Bᵢ|A) = P(Bᵢ)P(A|Bᵢ) / Σ P(Bⱼ)P(A|Bⱼ)."
+    },
+    {
+      "id": "3",
+      "question": "Factory I produces 2% defectives (60% of output), factory II 1% (40%). An item is defective — probability it came from I?",
+      "steps": [
+        "P(D) = 0.6(0.02) + 0.4(0.01) = 0.016",
+        "P(I|D) = 0.012/0.016"
+      ],
+      "answer": "3/4."
+    }
+  ],
+  "numericals": [
+    "Two-urn problem: ball drawn from a randomly chosen urn — reverse-assign with Bayes.",
+    "Medical test: 99% sensitivity, 5% false positive, 1% prevalence → P(disease|positive) ≈ 0.166 — the base-rate lesson."
   ]
 }

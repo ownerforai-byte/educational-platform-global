@@ -189,7 +189,48 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define cracking and write one equation.",
+      "steps": [
+        "Breaking large hydrocarbons into smaller useful ones",
+        "Heat/catalyst",
+        "C₁₀H₂₂ → C₆H₁₄ + C₄H₈"
+      ],
+      "answer": "C₁₀H₂₂ → C₆H₁₄ + C₄H₈ (thermal cracking)."
+    },
+    {
+      "id": "2",
+      "question": "Contrast cracking with reforming.",
+      "steps": [
+        "Cracking — splits molecules into smaller ones",
+        "Reforming — restructures chains into branched/aromatics without size change",
+        "Both raise petrol quality"
+      ],
+      "answer": "Cracking changes size; reforming changes structure."
+    },
+    {
+      "id": "3",
+      "question": "Define octane number and name the scale-end compounds.",
+      "steps": [
+        "Resistance to knocking in petrol engines",
+        "100 = iso-octane (2,2,4-trimethylpentane); 0 = n-heptane",
+        "Higher ON → smoother burning"
+      ],
+      "answer": "Iso-octane = 100, n-heptane = 0."
+    },
+    {
+      "id": "4",
+      "question": "Why was TEL phased out of petrol?",
+      "steps": [
+        "Raised octane effectively",
+        "Lead poisoned catalytic converters",
+        "Lead particulates toxic to humans"
+      ],
+      "answer": "Lead toxicity and converter damage — replaced by MTBE/ethanol."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "OrganicMoleculeViewer",

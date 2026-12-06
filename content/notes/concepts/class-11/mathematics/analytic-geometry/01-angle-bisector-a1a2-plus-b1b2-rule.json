@@ -13,7 +13,10 @@
   "topicSlug": "01-angle-bisector-a1a2-plus-b1b2-rule",
   "topicTitle": "Angle Bisector Between Two Lines — The a₁a₂ + b₁b₂ Rule",
   "summary": "Angle bisectors are the equal-distance locus made algebraic: normalise each line into a signed distance, equate up to ±, and the two equations fall out — perpendicular to each other by an identity, not a coincidence. The a₁a₂ + b₁b₂ rule classifies acute versus obtuse, but only after the constants-positive convention pins the normals' directions; the origin-side corollary rides the same convention. Standardise, normalise, apply the rule, and verify with the built-in right angle.",
-  "confusion": [],
+  "confusion": [
+    "❌ Both bisector equations come from taking the + sign. ✅ The two bisectors come from the ± pair; the origin-side one is selected by making c₁, c₂ the same sign first.",
+    "❌ Angle bisectors bisect the 180° angle between the lines. ✅ They bisect the two angles formed — internal and external — which are supplementary."
+  ],
   "practice": [
     "Write the equations of the bisectors of the angles between x + 2y = 5 and 2x + y = 3.",
     "Determine which bisector of x + y = 1 and x − y = 1 contains the origin.",
@@ -38,7 +41,10 @@
   "keyPoints": [
     "Normalise: (ax+by+c)/sqrt(a^2+b^2) is the signed distance. Bisectors: normalised forms equal up to +-; the pair is always perpendicular. Convention first: make c1, c2 > 0; then a1a2 + b1b2 < 0 => (+) bisector is acute, > 0 => obtuse. Origin side: constants positive, take (+). The rule is the dot product of the normal vectors read as wedge geometry."
   ],
-  "specialNotes": [],
+  "specialNotes": [
+    "Before applying the ± bisector formula, make c₁ and c₂ the same sign — otherwise the origin-side identification flips.",
+    "tan(θ/2) formula saves the half-angle computation: tan(θ/2) = (√(a²+b²) relations) — derive once, reuse."
+  ],
   "importantStatements": [
     "Standardise the constants first; the rule is sign-convention-dependent."
   ],
@@ -54,8 +60,45 @@
   "importantConcepts": [
     "The bisector definition is the equal-distance locus; the +- pair is the absolute value's two sign arrangements."
   ],
-  "importantTasks": [],
-  "mcs": [],
+  "importantTasks": [
+    "Compute both bisectors for one line pair and mark internal/external on a sketch.",
+    "Verify one computed bisector by checking distances of a point on it from both lines."
+  ],
+  "mcs": [
+    {
+      "question": "The bisectors of angles between two lines pass through:",
+      "options": [
+        "The origin",
+        "Their point of intersection",
+        "Midpoint of intercepts",
+        "None"
+      ],
+      "answer": "B",
+      "explanation": "Angle bisectors meet where the lines meet."
+    },
+    {
+      "question": "Bisector selection rule (same-sign method) uses:",
+      "options": [
+        "Slopes only",
+        "Signs of c₁c₂ after making them same sign",
+        "Distances from origin",
+        "Intercepts"
+      ],
+      "answer": "B",
+      "explanation": "Align constants' signs, then the + branch bisects the angle containing the origin."
+    },
+    {
+      "question": "A point on an angle bisector is:",
+      "options": [
+        "Equidistant from the two lines",
+        "Midway between intercepts",
+        "On the shorter line",
+        "At the origin"
+      ],
+      "answer": "A",
+      "explanation": "Defining property of angle bisectors."
+    }
+  ],
   "enrichedContent": {
     "notes": [
       "## 1. Topic Introduction — The Angle Bisector Rule a₁a₂ + b₁b₂\n\nThis canonical carries the **angle-bisector machinery**: normalised distance equations, the sign convention, the a₁a₂ + b₁b₂ acute/obtuse rule, and the built-in perpendicularity check. The bisectors of two lines are the locus of points equidistant from both — one definition, two equations, one sign decision.",
@@ -104,5 +147,40 @@
       "**NEB-style (6m): For the lines 3x + 4y − 5 = 0 and 5x + 12y − 13 = 0, find the acute angle bisector.** — **Standardise:** c₁ = −5 < 0 ⟹ rewrite L₁: −3x − 4y + 5 = 0; L₂: c₂ = −13 < 0 ⟹ −5x − 12y + 13 = 0. **Normalisers:** 5 and 13. **Rule:** a₁a₂ + b₁b₂ = (−3)(−5) + (−4)(−12) = 15 + 48 = **63 > 0** ⟹ the (+) bisector is **obtuse** ⟹ the **(−) bisector is acute**. **(−) bisector:** (−3x−4y+5)/5 = −(−5x−12y+13)/13 ⟹ 13(−3x−4y+5) = −5(−5x−12y+13) ⟹ −39x − 52y + 65 = 25x + 60y − 65 ⟹ **64x + 112y − 130 = 0 ⟹ 32x + 56y − 65 = 0**. **Perpendicularity partner:** the (+) bisector: 13(−3x−4y+5) = 5(−5x−12y+13) ⟹ −39x−52y+65 = −25x−60y+65 ⟹ −14x + 8y = 0 ⟹ 7x − 4y = 0; slopes: −4/7 and 7/4 ⟹ product −1 ✓. **Deep point:** both constants were negative — the standardisation step was not optional decoration but the rule's licence; skipping it would have used the raw dot product 3·5 + 4·12 = 63 (same here by luck of the double negation) with no way to know the verdict was trustworthy.",
       "**NEB-style (6m): Show that the two bisectors of any two intersecting lines are perpendicular, using their equations.** — **Setup:** bisectors B₊: (N₁ = N₂) and B₋: (N₁ = −N₂) where Nᵢ = (aᵢx+bᵢy+cᵢ)/√(aᵢ²+bᵢ²) are the normalised forms. **Expand:** B₊: (a₁/√d₁ − a₂/√d₂)x + (b₁/√d₁ − b₂/√d₂)y + (const) = 0; B₋: (a₁/√d₁ + a₂/√d₂)x + (b₁/√d₁ + b₂/√d₂)y + (const) = 0. **Normal vectors:** u = (a₁/√d₁ − a₂/√d₂, b₁/√d₁ − b₂/√d₂) and v = (a₁/√d₁ + a₂/√d₂, b₁/√d₁ + b₂/√d₂). **Dot product:** u·v = (a₁²/d₁ − a₂²/d₂) + (b₁²/d₁ − b₂²/d₂) = (a₁² + b₁²)/d₁ − (a₂² + b₂²)/d₂ = 1 − 1 = **0** ∎. **Deep point:** the perpendicularity is not an accident to check numerically but an identity — the normalised coefficients' squares are exactly 1, so the cross terms cancel and the dot product vanishes for *every* pair of lines; the general proof is shorter than most numerical verifications."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the bisector of the angle containing the origin for x − y + 1 = 0 and 2x + y − 2 = 0.",
+      "steps": [
+        "d₁ = (x−y+1)/√2, d₂ = (2x+y−2)/√5",
+        "Same-sign rule: equations with c₁, c₂ of opposite sign — flip one",
+        "Origin side: take (x−y+1)/√2 = −(2x+y−2)/√5"
+      ],
+      "answer": "(x − y + 1)/√2 = −(2x + y − 2)/√5 (origin side)."
+    },
+    {
+      "id": "2",
+      "question": "Verify that the two bisectors of two lines are perpendicular.",
+      "steps": [
+        "Bisectors: L₁/√(a₁²+b₁²) = ±L₂/√(a₂²+b₂²)",
+        "Slopes m₁, m₂ satisfy m₁·m₂ = −1 (algebra on the ± forms)",
+        "Product of slopes = −1"
+      ],
+      "answer": "Always perpendicular — property of bisector pairs."
+    },
+    {
+      "id": "3",
+      "question": "Find tan(θ/2) between lines with slopes m₁ = 1 and m₂ = −1/3.",
+      "steps": [
+        "Angle between lines: tanθ = |(m₂−m₁)/(1+m₁m₂)| = |(−4/3)/(2/3)| = 2",
+        "tan(θ/2) = sinθ/(1+cosθ) — or use the bisector-slope formula tan(θ/2) = (m₁−m₂)/(1+m₁m₂ ± √(...))... compute directly: half-angle of θ where tanθ = 2"
+      ],
+      "answer": "tanθ = 2 → θ ≈ 63.43° → tan(θ/2) ≈ 0.618 (from tan(θ/2) = (√(1+tan²θ) − 1)/tanθ)."
+    }
+  ],
+  "numericals": [
+    "Bisector equations of 3x−4y+5=0 and 12x+5y−2=0: (3x−4y+5)/5 = ±(12x+5y−2)/13 — expand both.",
+    "Point equidistant from two lines lies on a bisector — verify (1,1) for a given pair by computing the two distances."
+  ]
 }

@@ -22,7 +22,6 @@
     "**Standard limits — arsenal classified**\n\n| Limit | Value | Use |\n|---|---|---|\n| sin x/x | 1 | Trig |\n| (1+1/x)^x | e | Growth |\n| (e^x - 1)/x | 1 | Exponential |\n| (a^x - 1)/x | ln a | General base |"
   ],
   "confusion": [
-    "❌ treat \"Standard limits\" as one blob → ✅ split into: standard limits, evaluation, algebraic.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ indeterminate forms 0/0, ∞/∞, 0·∞ → l'hôpital: lim f/g = lim f'/g' (when applicable).."
@@ -56,8 +55,8 @@
     "(1+x)^{1/x} → e as x→0"
   ],
   "numericals": [
-    "Use  lim sin x/x = 1 (x→0, rad)  — pick reasonable values, solve, and check the units.",
-    "Use  (1+x)^{1/x} → e as x→0  — pick reasonable values, solve, and check the units."
+    "lim(x→0) (e^(5x) − 1)/(sin 2x) = 5/2 — pair the exp and sine standard limits.",
+    "lim(x→∞) (1 + 3/x)^(2x) = e⁶ — rewrite to the compound form ((1+k/n)^(n/k))^k."
   ],
   "keyPoints": [
     "• Standard limits",
@@ -95,5 +94,85 @@
     "Trick 2: Force the standard form: whatever the argument (3x, 5x²), rewrite so the inner expression matches the standard's variable — e.g. sin 5x/5x → 1, then rescale.",
     "Trick 3: ∞ forms: divide numerator and denominator by the highest power of x; the leading coefficients give the answer.",
     "Trick 4: 1^∞ forms: take log — lim f^g = e^(lim g(f − 1)) when f → 1."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→0) (sin 5x)/(tan 3x).",
+      "steps": [
+        "sin5x ≈ 5x, tan3x ≈ 3x (standard limits)",
+        "5/3"
+      ],
+      "answer": "5/3."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) (1 − cos 4x)/(2x²).",
+      "steps": [
+        "1 − cos4x ≈ (4x)²/2 = 8x²",
+        "8x²/2x²"
+      ],
+      "answer": "4."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→0) (ln(1+3x))/x.",
+      "steps": [
+        "ln(1+u) ≈ u",
+        "3x/x"
+      ],
+      "answer": "3."
+    }
+  ],
+  "examNotes": [
+    "Standard-limit toolbox: sin u/u → 1, (1−cos u)/u² → 1/2, (eᵏᵘ−1)/u → k, ln(1+u)/u → 1, (1+k/n)ⁿ → eᵏ.",
+    "Rescale arguments to match the standard form BEFORE applying — show the rescaling step."
+  ],
+  "mcs": [
+    {
+      "question": "lim(x→0) (tan 4x)/(sin 2x) =",
+      "options": [
+        "2",
+        "1/2",
+        "1",
+        "4"
+      ],
+      "answer": "A",
+      "explanation": "4x/2x = 2 in the small-angle limit."
+    },
+    {
+      "question": "lim(x→0) (1 − cos x)/(3x²) =",
+      "options": [
+        "1/2",
+        "1/6",
+        "3",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "(1/2)/3 = 1/6."
+    },
+    {
+      "question": "lim(x→0) (aˣ − bˣ)/x =",
+      "options": [
+        "a − b",
+        "ln a − ln b",
+        "ln(ab)",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "Split into (aˣ−1)/x − (bˣ−1)/x."
+    }
+  ],
+  "specialNotes": [
+    "Small-angle equivalences (sin u ≈ u, tan u ≈ u, ln(1+u) ≈ u, eᵘ−1 ≈ u) compress every standard-limit question.",
+    "Keep a one-page equivalences card — these five lines solve 90% of the limit paper."
+  ],
+  "importantTasks": [
+    "Evaluate six limits by equivalence substitution.",
+    "Derive two equivalences from the standard limits."
+  ],
+  "importantNotes": [
+    "Equivalences at 0: sin u ≈ u; tan u ≈ u; 1−cos u ≈ u²/2; eᵘ−1 ≈ u; ln(1+u) ≈ u.",
+    "Rescale (kx → u) before applying; equivalences may replace factors inside products/quotients."
   ]
 }

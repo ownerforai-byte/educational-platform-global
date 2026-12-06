@@ -23,7 +23,6 @@
     "**Trig integration — strategies classified**\n\n| Integrand | Strategy | Note |\n|---|---|---|\n| Odd power | Substitute | Direct |\n| Even powers | Identities first | Half-angle |"
   ],
   "confusion": [
-    "❌ treat \"Integration of trigonometric functions\" as one blob → ✅ split into: integration of trigonometric functions.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ ∫xⁿ dx = x^{n+1}/(n+1) + c (n ≠ −1); ∫dx/x = ln|x| + c. indefinite = family of antiderivatives.."
@@ -58,9 +57,8 @@
     "∫_a^b f = F(b) − F(a)"
   ],
   "numericals": [
-    "Use  ∫xⁿ dx = x^{n+1}/(n+1)+C  — pick reasonable values, solve, and check the units.",
-    "Use  ∫u dv = uv − ∫v du  — pick reasonable values, solve, and check the units.",
-    "Use  ∫_a^b f = F(b) − F(a)  — pick reasonable values, solve, and check the units."
+    "Product-to-power-down strategy: odd powers peel one factor; even powers use double-angle — the two-branch recipe.",
+    "∫dx/(a² + x²) = (1/a)tan⁻¹(x/a) + C — the inverse-trig standard forms list."
   ],
   "keyPoints": [
     "• Integration of trigonometric functions"
@@ -76,5 +74,86 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate ∫sin²x dx.",
+      "steps": [
+        "sin²x = (1 − cos 2x)/2",
+        "∫ = x/2 − sin 2x/4 + C"
+      ],
+      "answer": "x/2 − sin2x/4 + C."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate ∫sin³x dx.",
+      "steps": [
+        "Peel one sin: ∫sin²x·sin x",
+        "sin²x = 1−cos²x, u = cos x",
+        "−cos x + cos³x/3 + C"
+      ],
+      "answer": "−cos x + cos³x/3 + C."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate ∫dx/(sin²x cos²x).",
+      "steps": [
+        "1/(s²c²) = (s²+c²)/(s²c²) = sec²x + cosec²x",
+        "tan x − cot x + C"
+      ],
+      "answer": "tan x − cot x + C."
+    }
+  ],
+  "examNotes": [
+    "Even powers → double-angle identities; odd powers → peel and substitute — state the branch before integrating.",
+    "Memorise the three inverse-trig integral forms (1/(a²+x²), 1/√(a²−x²), 1/(x√(x²−a²)))."
+  ],
+  "mcs": [
+    {
+      "question": "∫sin²x dx uses:",
+      "options": [
+        "Peel one factor",
+        "Double-angle identity",
+        "By parts",
+        "Substitution u = sin x"
+      ],
+      "answer": "B",
+      "explanation": "Even power → half-angle form."
+    },
+    {
+      "question": "∫dx/(a²+x²) =",
+      "options": [
+        "ln(a²+x²)",
+        "(1/a)tan⁻¹(x/a)",
+        "sin⁻¹(x/a)",
+        "2a tan x"
+      ],
+      "answer": "B",
+      "explanation": "Standard arctan form."
+    },
+    {
+      "question": "Odd power of sin integrates via:",
+      "options": [
+        "Double angle",
+        "Peel one sin, u = cos x",
+        "By parts",
+        "Partial fractions"
+      ],
+      "answer": "B",
+      "explanation": "sin²x = 1 − cos²x then substitute."
+    }
+  ],
+  "specialNotes": [
+    "Identities do the heavy lifting: sin²↔cos² via double angles; products via product-to-sum formulas.",
+    "The inverse-trig integral trio answers most 'special form' questions — write them on your rough sheet first."
+  ],
+  "importantTasks": [
+    "Integrate sin²x, cos³x, sin x cos x and 1/(4+x²).",
+    "Tabulate the three inverse-trig standard integrals with substitutions."
+  ],
+  "importantNotes": [
+    "Even power → double-angle; odd power → peel one factor and substitute.",
+    "Standard forms: ∫dx/(a²+x²) = (1/a)tan⁻¹(x/a); ∫dx/√(a²−x²) = sin⁻¹(x/a); ∫dx/(x²−a²) = (1/2a)ln|(x−a)/(x+a)|."
   ]
 }

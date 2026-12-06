@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import com.ravikisan.platform.compose.ui.icons.BookOpen
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Delete
@@ -41,7 +42,6 @@ import com.ravikisan.platform.compose.core.contract.MobileBookmarkDto
 import com.ravikisan.platform.compose.data.repository.ProgressRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressErrorCard
-import com.ravikisan.platform.compose.ui.screens.progress.ProgressHeader
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressLockedCard
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressOfflineBanner
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressSignInCard
@@ -157,9 +157,10 @@ private fun BookmarkCard(
     item: MobileBookmarkDto,
     deleting: Boolean,
     onDelete: () -> Unit,
+    onOpen: () -> Unit,
 ) {
     val isVideo = item.resources?.type == "video"
-    Card(modifier = Modifier.fillMaxWidth()) {
+    Card(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
         Row(
             Modifier.padding(16.dp).fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -211,6 +212,11 @@ private fun BookmarkCard(
                     else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = "Open bookmarked resource",
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
@@ -221,6 +227,7 @@ fun BookmarksScreen(
     onSignIn: () -> Unit = {},
     onGoHome: () -> Unit = {},
     onBrowseSubjects: () -> Unit = {},
+    onOpenBookmark: (MobileBookmarkDto) -> Unit = {},
     viewModel: BookmarksViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
@@ -319,7 +326,12 @@ fun BookmarksScreen(
                     }
                 }
                 items(state.items, key = { it.id }) { item ->
-                    BookmarkCard(item, item.id in state.deleting) { viewModel.delete(item) }
+                    BookmarkCard(
+                        item,
+                        deleting = item.id in state.deleting,
+                        onDelete = { viewModel.delete(item) },
+                        onOpen = { onOpenBookmark(item) },
+                    )
                 }
                 if (state.nextCursor != null) {
                     item(key = "load-more") {

@@ -54,6 +54,18 @@ data class AuthResponse(
 data class MeResponse(val user: UserDto? = null, val error: String? = null)
 
 @Serializable
+data class ForgotPasswordRequest(val email: String)
+
+@Serializable
+data class ForgotPasswordResponse(val sent: Boolean? = null, val error: String? = null)
+
+@Serializable
+data class ResetPasswordRequest(val password: String, val code: String? = null)
+
+@Serializable
+data class ResetPasswordResponse(val success: Boolean? = null, val error: String? = null)
+
+@Serializable
 data class FcmRegistrationRequest(val fcmToken: String)
 
 @Serializable

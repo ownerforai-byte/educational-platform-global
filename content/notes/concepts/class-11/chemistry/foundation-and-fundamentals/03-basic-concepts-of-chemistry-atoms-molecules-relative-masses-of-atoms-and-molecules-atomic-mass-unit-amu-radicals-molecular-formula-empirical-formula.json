@@ -38,7 +38,11 @@
     "Out of scope here: topics of neighbouring units in Chemistry — don't mix them.",
     "State the limit / condition where a formula or rule stops being valid before applying it."
   ],
-  "practice": [],
+  "practice": [
+    "Compute the molar mass of hydrated salts (CuSO₄·5H₂O, FeSO₄·7H₂O) and the % of water of crystallisation.",
+    "Convert between mass, moles and number of particles for CO₂, H₂SO₄ and glucose.",
+    "Derive the empirical formula from percentage data, then scale to the molecular formula with a given molar mass."
+  ],
   "universalFacts": [
     "1 mole = 6.02214076×10²³ entities (Avogadro constant, Nₐ, exact since SI 2019). Molar mass (M) is g·mol⁻¹; for a compound M = Σ(atomic masses).",
     "n (mol) = mass/M = volume(ideal gas, STP)/22.4 L = N/Nₐ.",
@@ -97,64 +101,148 @@
   "mcqs": [
     {
       "question": "1 amu equals",
-      "options": ["1 g", "1/12th mass of C-12", "Mass of H atom", "1 kg"],
+      "options": [
+        "1 g",
+        "1/12th mass of C-12",
+        "Mass of H atom",
+        "1 kg"
+      ],
       "answer": "B",
       "explanation": "1 u = one-twelfth of a carbon-12 atom."
     },
     {
       "question": "Avogadro's number (SI 2019) is",
-      "options": ["Measured yearly", "Exactly 6.02214076×10²³ mol⁻¹", "22.4", "1.66×10⁻²⁷"],
+      "options": [
+        "Measured yearly",
+        "Exactly 6.02214076×10²³ mol⁻¹",
+        "22.4",
+        "1.66×10⁻²⁷"
+      ],
       "answer": "B",
       "explanation": "Exact by definition since the 2019 SI revision."
     },
     {
       "question": "M_r of H₂SO₄ is",
-      "options": ["49", "98", "96", "100"],
+      "options": [
+        "49",
+        "98",
+        "96",
+        "100"
+      ],
       "answer": "B",
       "explanation": "2(1)+32+4(16) = 98."
     },
     {
       "question": "Molar volume at NEB STP is",
-      "options": ["22.4 L at 0°C, 1 atm", "22.7 L at 25°C", "11.2 L always", "1 L"],
+      "options": [
+        "22.4 L at 0°C, 1 atm",
+        "22.7 L at 25°C",
+        "11.2 L always",
+        "1 L"
+      ],
       "answer": "A",
       "explanation": "One mole of ideal gas at 0°C and 1 atm."
     },
     {
       "question": "Empirical formula of glucose (C₆H₁₂O₆) is",
-      "options": ["C₆H₁₂O₆", "CH₂O", "CHO", "C₂H₄O₂"],
+      "options": [
+        "C₆H₁₂O₆",
+        "CH₂O",
+        "CHO",
+        "C₂H₄O₂"
+      ],
       "answer": "B",
       "explanation": "Simplest ratio 1:2:1."
     },
     {
       "question": "n = M_r/E_r gives",
-      "options": ["The multiplier to molecular formula", "Avogadro's number", "Molar volume", "Valency"],
+      "options": [
+        "The multiplier to molecular formula",
+        "Avogadro's number",
+        "Molar volume",
+        "Valency"
+      ],
       "answer": "A",
       "explanation": "Molecular = n × empirical."
     },
     {
       "question": "3.011×10²³ molecules of H₂SO₄ weigh",
-      "options": ["98 g", "49 g", "9.8 g", "4.9 g"],
+      "options": [
+        "98 g",
+        "49 g",
+        "9.8 g",
+        "4.9 g"
+      ],
       "answer": "B",
       "explanation": "Half a mole: 0.5 × 98 = 49 g."
     },
     {
       "question": "2.24 L of CO₂ at STP is",
-      "options": ["44 g", "4.4 g", "0.44 g", "440 g"],
+      "options": [
+        "44 g",
+        "4.4 g",
+        "0.44 g",
+        "440 g"
+      ],
       "answer": "B",
       "explanation": "0.1 mol × 44 g/mol."
     },
     {
       "question": "NaCl has",
-      "options": ["A molecular formula", "Only an empirical formula", "No formula", "A structural formula only"],
+      "options": [
+        "A molecular formula",
+        "Only an empirical formula",
+        "No formula",
+        "A structural formula only"
+      ],
       "answer": "B",
       "explanation": "Giant ionic lattice: simplest ratio only."
     },
     {
       "question": "Chlorine's A_r ≈ 35.5 because",
-      "options": ["It gains electrons", "Abundance-weighted average of isotopes", "It is diatomic", "STP correction"],
+      "options": [
+        "It gains electrons",
+        "Abundance-weighted average of isotopes",
+        "It is diatomic",
+        "STP correction"
+      ],
       "answer": "B",
       "explanation": "0.7577×35 + 0.2423×37."
     }
   ],
-  "mcs": []
+  "mcs": [
+    {
+      "question": "The molecular formula is always:",
+      "options": [
+        "Half the empirical formula",
+        "An integer multiple of the empirical formula",
+        "Equal to the empirical formula",
+        "Unrelated to the empirical formula"
+      ],
+      "answer": "B",
+      "explanation": "Molecular = (empirical)ₙ with n a whole number."
+    },
+    {
+      "question": "Relative atomic mass is measured against:",
+      "options": [
+        "H = 1 exactly",
+        "O = 16 exactly",
+        "C-12/12",
+        "N-14/14"
+      ],
+      "answer": "C",
+      "explanation": "The unified scale is 1/12 of C-12."
+    },
+    {
+      "question": "Which is NOT a radical?",
+      "options": [
+        "NH₄⁺",
+        "SO₄²⁻",
+        "CO₃²⁻",
+        "CH₄"
+      ],
+      "answer": "D",
+      "explanation": "CH₄ is a neutral covalent molecule, not a charged group."
+    }
+  ]
 }

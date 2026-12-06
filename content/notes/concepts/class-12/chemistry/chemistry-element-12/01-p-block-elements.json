@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on p-block elements from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "p-Block Elements is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which p-Block Elements applies",
-    "Note 2: p-Block Elements connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of p-Block Elements",
-    "Note 4: Remember the units and dimensions involved in p-Block Elements",
-    "Note 5: p-Block Elements frequently appears in examination questions"
+    "Group 16: oxygen is the anomaly (no d orbitals, high EN, H-bonding) — its chemistry differs from sulphur's despite the same group pattern.",
+    "Halogen displacement ladder F₂ > Cl₂ > Br₂ > I₂ is simultaneously the oxidising-power order — one fact, two answers."
   ],
   "importantStatements": [
     "Statement 1: Definition of p-Block Elements",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of p-Block Elements"
   ],
   "importantNotes": [
-    "Note 1: p-Block Elements is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in p-Block Elements",
-    "Note 3: p-Block Elements has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for p-Block Elements",
-    "Note 5: Cross-check your answers using alternative methods for p-Block Elements"
+    "Inert-pair effect: heavy p-block elements stabilise the ns² (−2 from top) oxidation state — hence Bi⁵⁺ is a strong oxidant.",
+    "Nitrogen's uniqueness: N≡N triple bond + no d orbitals set it apart from the rest of group 15."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable p-Block Elements formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of p-Block Elements is in:",
+      "question": "The stability of the +5 oxidation state decreases down group 15 because of:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Lanthanoid contraction",
+        "Inert pair effect",
+        "High EN",
+        "d-orbital filling"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Reluctance of the ns² pair to participate grows down the group."
     },
     {
-      "question": "For p-Block Elements, which condition is necessary?",
+      "question": "Which noble gas forms compounds most readily?",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "He",
+        "Ne",
+        "Xe",
+        "Rn (radioactive)"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "Xe's lower ionisation energy allows XeF₂/XeF₄ formation."
     },
     {
-      "question": "What is the unit/dimension used in p-Block Elements?",
+      "question": "Basicity order of group 15 hydrides:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "NH₃ > PH₃ > AsH₃",
+        "PH₃ > NH₃",
+        "AsH₃ > NH₃",
+        "All equal"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "Lone pair availability falls as the central atom grows."
     },
     {
       "question": "Which statement about p-Block Elements is FALSE?",
@@ -138,10 +134,43 @@
     "Concept 5: Connection between p-Block Elements and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on p-Block Elements",
-    "Task 2: Derive the main formula for p-Block Elements",
-    "Task 3: Create a concept map for p-Block Elements",
-    "Task 4: Practice previous year exam questions on p-Block Elements",
-    "Task 5: Explain p-Block Elements to a peer or study group"
+    "Tabulate oxidation states for groups 15–18 with one compound example per state.",
+    "Explain the inert-pair effect twice: once for stability, once for oxidising behaviour."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the general trends across groups 15–18.",
+      "steps": [
+        "Group 15 N, P, As, Sb, Bi — −3 to +5 states, decreasing metallic→increasing metallic",
+        "Group 16 chalcogens — −2, +4, +6 states",
+        "Group 17 halogens — −1 dominant, high EN; Group 18 — closed shells, zero chemistry (XeF₂ exception)"
+      ],
+      "answer": "Non-metallic character falls down each group; oxidation states span −3→+8 across the four groups."
+    },
+    {
+      "id": "2",
+      "question": "Why does the +5 state of bismuth act as a strong oxidant while +3 dominates?",
+      "steps": [
+        "Inert pair effect — 6s² pair reluctant to bond",
+        "Bi⁵⁺ unstable → oxidises others to become Bi³⁺",
+        "Same reason Pb⁴⁺ is oxidising"
+      ],
+      "answer": "Inert-pair effect stabilises the +3 (6s²) state for heavy p-block elements."
+    },
+    {
+      "id": "3",
+      "question": "Account for the anomalous behaviour of nitrogen (inertness, small size).",
+      "steps": [
+        "Strong N≡N triple bond",
+        "Absence of d orbitals — no π bonding like P",
+        "Small size, high EN"
+      ],
+      "answer": "Triple bond + no d-orbitals make N₂ unique among group 15."
+    }
+  ],
+  "numericals": [
+    "XeF₂ + 2H₂O → 2Xe + O₂ + 4HF — balance and confirm Xe's +2 → 0 reduction (oxidant behaviour of noble-gas compounds).",
+    "Interhalogen ICl₃: count σ pairs (3) + lone pairs (2) → sp³d, T-shaped — VSEPR applied to interhalogens."
   ]
 }

@@ -274,7 +274,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Prepare ethane by the Wurtz reaction.",
+      "steps": [
+        "2CH₃I + 2Na → C₂H₆ + 2NaI (dry ether)",
+        "Radical-type coupling of two alkyl halides",
+        "Best for symmetrical alkanes"
+      ],
+      "answer": "2 CH₃I + 2 Na → CH₃CH₃ + 2 NaI."
+    },
+    {
+      "id": "2",
+      "question": "Prepare methane by decarboxylation.",
+      "steps": [
+        "CH₃COONa + NaOH →(CaO, Δ) CH₄ + Na₂CO₃",
+        "Soda-lime removes CO₂ from the salt",
+        "One carbon shorter than the acid"
+      ],
+      "answer": "CH₃COONa + NaOH(CaO, Δ) → CH₄ + Na₂CO₃."
+    },
+    {
+      "id": "3",
+      "question": "Prepare ethane by catalytic hydrogenation.",
+      "steps": [
+        "CH₂=CH₂ + H₂ →(Ni/Pt, Δ) CH₃–CH₃",
+        "π bond broken, two C–H bonds formed",
+        "Syn addition on the metal surface"
+      ],
+      "answer": "CH₂=CH₂ + H₂ --Ni--> C₂H₆."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "HydrocarbonViewer",

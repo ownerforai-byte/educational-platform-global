@@ -60,7 +60,13 @@ import com.ravikisan.platform.compose.ui.theme.subjectVisual
 fun MindmapScreen(
     viewModel: MindmapViewModel = hiltViewModel(),
     onOpenAuth: () -> Unit = {},
+    initialSubject: String? = null,
 ) {
+    androidx.compose.runtime.LaunchedEffect(initialSubject) {
+        if (!initialSubject.isNullOrBlank() && viewModel.state.value.activeSubject != initialSubject) {
+            viewModel.selectSubject(initialSubject)
+        }
+    }
     val state by viewModel.state.collectAsState()
     val textMeasurer = rememberTextMeasurer()
     val canvasTextPaint = remember { android.graphics.Paint().apply { isAntiAlias = true } }

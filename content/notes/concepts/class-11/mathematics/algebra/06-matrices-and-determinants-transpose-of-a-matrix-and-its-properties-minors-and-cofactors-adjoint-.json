@@ -21,7 +21,6 @@
     "```svg Cramer's rule: ratios of determinants\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"110\" y=\"70\" width=\"120\" height=\"60\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"170\" y=\"105\" fill=\"#1d4ed8\">D = |A|</text><rect x=\"280\" y=\"70\" width=\"120\" height=\"60\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"340\" y=\"105\" fill=\"#a16207\">Dx, Dy</text><text x=\"520\" y=\"95\" fill=\"#166534\">x = Dx/D</text><text x=\"520\" y=\"125\" fill=\"#166534\">y = Dy/D</text><path d=\"M230 100 L 275 100\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M400 100 L 445 100\" stroke=\"#374151\" stroke-width=\"2\"/></g></svg>\n```"
   ],
   "confusion": [
-    "❌ treat \"Matrices\" as one blob → ✅ split into: matrices, determinants: transpose of a matrix, its properties.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ transpose (ab)ᵀ = bᵀaᵀ. inverse: a⁻¹ = adj(a)/det(a) (2×2: [d −b; −c a]/(ad−bc)).."
@@ -54,9 +53,8 @@
     "|AB| = |A||B|; |kA| = kⁿ|A|; Cramer: xᵢ = |Aᵢ|/|A|"
   ],
   "numericals": [
-    "Use  det([[a,b],[c,d]]) = ad − bc  — pick reasonable values, solve, and check the units.",
-    "Use  A⁻¹ = adj(A)/det(A)  — pick reasonable values, solve, and check the units.",
-    "Use  det(AB) = det A·det B  — pick reasonable values, solve, and check the units."
+    "Solve by inverse method: x + y = 3, 2x − y = 0 → A = [[1,1],[2,−1]], det = −3, X = A⁻¹B gives x = 1, y = 2.",
+    "2×2 adjoint: adj[[a,b],[c,d]] = [[d,−b],[−c,a]]; verify A·adj(A) = det(A)·I."
   ],
   "keyPoints": [
     "Minor M_ij: determinant after deleting row i, column j. Cofactor C_ij = (-1)^(i+j) M_ij (checkerboard + - + / - + - / + - +). Laplace expansion: |A| = sum a_ij C_ij along any row or column - all agree; choose the zero-rich row. Adjoint: transpose of the cofactor matrix, (adj A)_ij = C_ji. Master identity: A adj A = adj A A = |A| I, giving A^-1 = adj A/|A| for |A| != 0. Determinant theorems: |A^T| = |A|; |AB| = |A||B|; |kA| = k^n |A|; row swap flips sign; row-addition changes nothing; zero/equal rows give 0. Cramer's rule: x_i = |A_i|/|A|. |A| = 0 iff rows dependent iff no inverse iff AX = 0 has non-trivial solutions."
@@ -151,5 +149,86 @@
   ],
   "examNotes": [
     "In cofactor questions, write the sign and the minor separately before multiplying - merging them is where sign errors breed."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "If A = [[2,3],[1,4]], find A² and 2A.",
+      "steps": [
+        "A² = A·A: [[4+3, 6+12],[2+4, 3+16]] = [[7,18],[6,19]]",
+        "2A = [[4,6],[2,8]]"
+      ],
+      "answer": "A² = [[7,18],[6,19]]; 2A = [[4,6],[2,8]]."
+    },
+    {
+      "id": "2",
+      "question": "Find the determinant of [[3,1],[4,2]].",
+      "steps": [
+        "det = ad − bc = 6 − 4"
+      ],
+      "answer": "2."
+    },
+    {
+      "id": "3",
+      "question": "Find the inverse of [[2,1],[5,3]].",
+      "steps": [
+        "det = 6 − 5 = 1",
+        "A⁻¹ = (1/det)[[d,−b],[−c,a]] = [[3,−1],[−5,2]]"
+      ],
+      "answer": "[[3,−1],[−5,2]]."
+    },
+    {
+      "id": "4",
+      "question": "State when a square matrix is singular.",
+      "steps": [
+        "Singular ⇔ det A = 0",
+        "No inverse exists",
+        "Rows/columns linearly dependent"
+      ],
+      "answer": "det A = 0 (e.g. [[1,2],[2,4]])."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "AB is defined when:",
+      "options": [
+        "Both square",
+        "columns(A) = rows(B)",
+        "rows(A) = rows(B)",
+        "Always"
+      ],
+      "answer": "B",
+      "explanation": "Inner dimensions must match."
+    },
+    {
+      "question": "A square matrix with det = 0 is:",
+      "options": [
+        "Invertible",
+        "Singular",
+        "Symmetric",
+        "Orthogonal"
+      ],
+      "answer": "B",
+      "explanation": "Zero determinant → no inverse."
+    },
+    {
+      "question": "(AB)ᵀ equals:",
+      "options": [
+        "AᵀBᵀ",
+        "BᵀAᵀ",
+        "AB",
+        "BA"
+      ],
+      "answer": "B",
+      "explanation": "Transpose reverses the product order."
+    }
+  ],
+  "specialNotes": [
+    "Matrix multiplication is not commutative (AB ≠ BA in general) — but it IS associative and distributive.",
+    "Solving Ax = B needs det A ≠ 0; for 2×2 use the inverse or Cramer's rule consistently."
+  ],
+  "importantTasks": [
+    "Verify A·A⁻¹ = I for one 2×2 matrix end to end.",
+    "Solve one 2-variable system by the matrix-inverse method."
   ]
 }

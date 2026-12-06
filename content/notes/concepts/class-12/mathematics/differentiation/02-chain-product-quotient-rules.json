@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on chain, product and quotient rules from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Chain, Product and Quotient Rules is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Chain, Product and Quotient Rules applies",
-    "Note 2: Chain, Product and Quotient Rules connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Chain, Product and Quotient Rules",
-    "Note 4: Remember the units and dimensions involved in Chain, Product and Quotient Rules",
-    "Note 5: Chain, Product and Quotient Rules frequently appears in examination questions"
+    "Product rule extends by grouping; quotient rule is a product rule on v⁻¹ — know both derivations.",
+    "Logarithmic differentiation is the rule for variable bases x^g(x) — take ln first."
   ],
   "importantStatements": [
     "Statement 1: Definition of Chain, Product and Quotient Rules",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Chain, Product and Quotient Rules"
   ],
   "importantNotes": [
-    "Note 1: Chain, Product and Quotient Rules is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Chain, Product and Quotient Rules",
-    "Note 3: Chain, Product and Quotient Rules has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Chain, Product and Quotient Rules",
-    "Note 5: Cross-check your answers using alternative methods for Chain, Product and Quotient Rules"
+    "Product: (uv)′ = u′v + uv′; Quotient: (u′v − uv′)/v²; Chain: outside′ × inside′.",
+    "Simplify first, differentiate second — the cheapest marks in the paper."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Chain, Product and Quotient Rules formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Chain, Product and Quotient Rules is in:",
+      "question": "d/dx (x eˣ) =",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "eˣ",
+        "eˣ(x+1)",
+        "xeˣ",
+        "x eˣ + 1"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Product rule: eˣ + xeˣ."
     },
     {
-      "question": "For Chain, Product and Quotient Rules, which condition is necessary?",
+      "question": "d/dx (sin x / x) =",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "cos x/x",
+        "(x cos x − sin x)/x²",
+        "(sin x − x cos x)/x²",
+        "cos x"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Quotient rule order: u′v − uv′."
     },
     {
-      "question": "What is the unit/dimension used in Chain, Product and Quotient Rules?",
+      "question": "d/dx f(g(h(x))) has:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "One factor",
+        "Two factors",
+        "Three factors chained",
+        "No rule"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "Nested chains multiply all layers."
     },
     {
       "question": "Which statement about Chain, Product and Quotient Rules is FALSE?",
@@ -138,10 +134,39 @@
     "Concept 5: Connection between Chain, Product and Quotient Rules and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Chain, Product and Quotient Rules",
-    "Task 2: Derive the main formula for Chain, Product and Quotient Rules",
-    "Task 3: Create a concept map for Chain, Product and Quotient Rules",
-    "Task 4: Practice previous year exam questions on Chain, Product and Quotient Rules",
-    "Task 5: Explain Chain, Product and Quotient Rules to a peer or study group"
+    "Differentiate five products/quotients and one three-layer chain.",
+    "Solve one x^g(x) form by logarithmic differentiation."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Differentiate x²·eˣ·sin x (three-factor product).",
+      "steps": [
+        "Group (x²eˣ) = u: u′ = eˣ(x² + 2x)",
+        "y′ = u′ sin x + u cos x"
+      ],
+      "answer": "eˣ(x² + 2x)sin x + x²eˣ cos x."
+    },
+    {
+      "id": "2",
+      "question": "Differentiate (ln x)/x by quotient rule.",
+      "steps": [
+        "(u′v − uv′)/v² = ((1/x)x − ln x)/x²"
+      ],
+      "answer": "(1 − ln x)/x²."
+    },
+    {
+      "id": "3",
+      "question": "Differentiate sin(ln x) then x^sin x state-of-method.",
+      "steps": [
+        "sin(ln x): cos(ln x)/x (chain)",
+        "x^sin x needs logarithmic differentiation"
+      ],
+      "answer": "cos(ln x)/x; x^sin x via logs."
+    }
+  ],
+  "numericals": [
+    "Nested chain: e^(sin²x) → e^(sin²x)·2 sin x cos x = e^(sin²x) sin 2x.",
+    "Quotient simplification first: (x²−1)/(x+1) = x − 1 → derivative 1 (no quotient rule needed)."
   ]
 }

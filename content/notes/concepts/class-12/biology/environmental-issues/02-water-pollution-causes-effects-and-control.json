@@ -23,7 +23,7 @@
     "**Summary.** Water pollution is measured by BOD, amplified by eutrophication and biomagnification, and controlled by staged sewage treatment plus watershed care. **Self-check:** can you order the eutrophication steps and state what happens to DDT concentration at each trophic level?"
   ],
   "confusion": [
-    "❌ treat \"Water pollution — causes\" as one blob → ✅ split into: water pollution — causes, effects, control.",
+    "❌ Clear water is clean water. ✅ Colour does not indicate pathogens or BOD — testing does.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -81,5 +81,58 @@
     "Trick 2: BOD: oxygen needed by microbes to decompose organic matter — higher BOD = more pollution; clean water BOD < 5 ppm; sewage treatment uses BOD reduction as its goal.",
     "Trick 3: Biomagnification: DDT 0.003 ppb water → 25 ppm fish-eating birds (10 million×) — the classic magnification numerical; also mercury (Minamata).",
     "Trick 4: Sewage treatment: primary (physical, settling) → secondary (biological, activated sludge) → tertiary (chemical); Flocs = masses of bacteria in aeration tanks."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Discuss water pollution causes, effects and control.",
+      "steps": [
+        "Causes — sewage, industry, agriculture runoff, solid waste",
+        "Indicators — BOD, COD, DO, coliform count",
+        "Effects — disease, eutrophication, aquatic death",
+        "Control — treatment plants, standards, wetland filtration, community monitoring (Bagmati model)"
+      ],
+      "answer": "Water pollution is measured by oxygen/coliform indicators and controlled through treatment and watershed management."
+    }
+  ],
+  "examNotes": [
+    "BOD–DO inverse relationship (high BOD = low DO) is the interpretation key."
+  ],
+  "mcs": [
+    {
+      "question": "High BOD indicates:",
+      "options": [
+        "Clean water",
+        "High organic pollution",
+        "High oxygen",
+        "Cold water"
+      ],
+      "answer": "B",
+      "explanation": "Microbial oxygen demand."
+    },
+    {
+      "question": "Eutrophication leads to:",
+      "options": [
+        "More fish always",
+        "Oxygen depletion and fish kills",
+        "Cooler water",
+        "Salt increase"
+      ],
+      "answer": "B",
+      "explanation": "Decay consumes oxygen."
+    }
+  ],
+  "specialNotes": [
+    "Bagmati clean-up campaigns are the Nepali case — community-led river monitoring."
+  ],
+  "importantNotes": [
+    "Water indicators: BOD, DO, coliform.",
+    "Causes → eutrophication/disease → treatment controls."
+  ],
+  "numericals": [
+    "Indicator-drill: define BOD, DO and coliform; state what high BOD implies."
+  ],
+  "importantTasks": [
+    "Define BOD, DO and coliform and interpret one water sample."
   ]
 }

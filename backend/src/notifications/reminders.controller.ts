@@ -4,6 +4,7 @@ import { serverError } from "../middleware/error-handler.js";
 import { sendSuccess } from "../lib/response.js";
 import { logger } from "../lib/logger.js";
 import { evaluateAndDispatchAllEligible } from "./notification.service.js";
+import { sendPyqAwareReminder } from "./pyq-reminder.service.js";
 import type { UserNotificationContext } from "./notification.types.js";
 
 /**
@@ -141,6 +142,50 @@ router.post("/reminders", async (req: Request, res: Response) => {
 
     logger.info("[reminders] cron done", { scanned: ids.length, dispatched: dispatched.length });
     sendSuccess(res, { scanned: ids.length, dispatched });
+  } catch (err) {
+    serverError(res, err);
+  }
+});
+
+/**
+ * POST /api/community/cron/pyq-reminders?limit=&userId= — pre-warmed Veer
+ * answer for a previous-year question (see ../notifications/pyq-reminder).
+ *
+ * `userId` runs one user synchronously (device testing); without it every
+ * token holder runs in the background, one question per user per day, so the
+ * request returns before the Function timeout and the answer still exists
+ * before its notification is pushed.
+ */
+router.post("/pyq-reminders", async (req: Request, res: Response) => {
+  if (!cronKeyOk(req)) {
+    res.status(401).json({ ok: false, error: "Unauthorized" });
+    return;
+  }
+  try {
+    const single = typeof req.query.userId === "string" ? req.query.userId.trim() : "";
+    if (single) {
+      const result = await sendPyqAwareReminder(single);
+      sendSuccess(res, { queued: 0, results: [{ userId: single, ...result }] });
+      return;
+    }
+    const limit = Math.min(Math.max(Number(req.query.limit) || 50, 1), 500);
+    const { data: tokens, error: tokenError } = await supabaseAdmin
+      .from(TOKENS)
+      .select("id")
+      .limit(limit);
+    if (tokenError) throw tokenError;
+    const ids = (tokens ?? []).map((row) => row.id as string);
+    void (async () => {
+      for (const userId of ids) {
+        await sendPyqAwareReminder(userId).catch((err) =>
+          logger.warn("[pyq-reminder] user failed", {
+            userId,
+            error: err instanceof Error ? err.message : String(err),
+          }),
+        );
+      }
+    })();
+    sendSuccess(res, { queued: ids.length });
   } catch (err) {
     serverError(res, err);
   }

@@ -24,7 +24,7 @@
     "**Summary.** DNA stores information as base sequence; replication copies it semi-conservatively; transcription and translation express it through the central dogma; operons regulate expression. Every hereditary ratio Mendel saw is, at bottom, the chemistry of complementary base pairing. **Self-check:** can you transcribe and translate a 6-base template strand without notes?"
   ],
   "confusion": [
-    "❌ treat \"Molecular basis of inheritance: DNA structure\" as one blob → ✅ split into: molecular basis of inheritance: dna structure, replication, transcription.",
+    "❌ Transcription reads both DNA strands. ✅ Only the template (3'→5') strand is read into mRNA.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ 1 mole = 6.022×10²³ entities (avogadro constant, nₐ). molar mass (m) is g·mol⁻¹; for a compound m = σ(atomic masses).."
@@ -59,9 +59,7 @@
     "% yield = (actual / theoretical) × 100"
   ],
   "numericals": [
-    "Use  n = m / M  — pick reasonable values, solve, and check the units.",
-    "Use  n = V / 22.4 (g at STP)  — pick reasonable values, solve, and check the units.",
-    "Use  % yield = (actual / theoretical) × 100  — pick reasonable values, solve, and check the units."
+    "Central-dogma drill: label a replication/transcription/translation diagram completely."
   ],
   "keyPoints": [
     "• Molecular basis of inheritance: DNA structure",
@@ -98,5 +96,66 @@
     "Trick 2: Replication: semi-conservative (Meselson–Stahl), 5'→3' synthesis, leading continuous/lagging Okazaki fragments, DNA polymerase + helicase + ligase — one line each.",
     "Trick 3: Central dogma: DNA →(transcription, RNA polymerase)→ mRNA →(translation, ribosome + tRNA)→ protein; genetic code: triplet, degenerate, universal, non-overlapping.",
     "Trick 4: tRNA cloverleaf carries the anticodon; Wobble pairs; start codon AUG, stops UAA/UAG/UGA — the code table essentials."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe DNA structure, replication, transcription and translation.",
+      "steps": [
+        "DNA — double helix, antiparallel, A-T/G-C pairing (Watson–Crick)",
+        "Replication — semiconservative, 5'→3' synthesis, leading/lagging, Okazaki",
+        "Transcription — DNA → mRNA by RNA polymerase; template strand",
+        "Translation — codons, tRNA anticodons, ribosome, peptide bond"
+      ],
+      "answer": "Information flows DNA → DNA (replication) → RNA (transcription) → protein (translation)."
+    },
+    {
+      "id": "2",
+      "question": "Outline the genetic code and gene regulation concepts.",
+      "steps": [
+        "Code — triplet, degenerate, universal, non-overlapping; start AUG, stops UAA/UAG/UGA",
+        "Operon concept — lac operon: repressor, inducer, operator",
+        "Regulation — transcription-level control",
+        "Mutation types — point, frameshift"
+      ],
+      "answer": "A degenerate triplet code with regulated expression via operon-style controls."
+    }
+  ],
+  "examNotes": [
+    "Know exact base-pair rules and codon properties — the 'degenerate, universal, triplet' trio is standard."
+  ],
+  "mcs": [
+    {
+      "question": "DNA replication is:",
+      "options": [
+        "Conservative",
+        "Semiconservative",
+        "Dispersive",
+        "Random"
+      ],
+      "answer": "B",
+      "explanation": "One old + one new strand."
+    },
+    {
+      "question": "The start codon is:",
+      "options": [
+        "UAA",
+        "AUG",
+        "UGA",
+        "GGG"
+      ],
+      "answer": "B",
+      "explanation": "Methionine codon."
+    }
+  ],
+  "specialNotes": [
+    "Meselson–Stahl experiment proved semiconservative replication — name it in replication answers."
+  ],
+  "importantNotes": [
+    "DNA: antiparallel double helix; replication semiconservative.",
+    "Dogma: replication → transcription → translation; code triplet-degenerate-universal."
+  ],
+  "importantTasks": [
+    "Draw the central dogma (replication, transcription, translation) fully labelled."
   ]
 }

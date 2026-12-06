@@ -22,7 +22,6 @@
     "**Random variables — classified**\n\n| Type | Values | Tool |\n|---|---|---|\n| Discrete | Countable | PMF table |\n| Continuous | Interval | PDF areas |"
   ],
   "confusion": [
-    "❌ treat \"Random variable\" as one blob → ✅ split into: random variable, its probability distribution.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ p(e) = favourable/total. additive law: p(a∪b) = p(a)+p(b)−p(a∩b). if mutually exclusive, p(a∪b)=p(a)+p(b).."
@@ -57,9 +56,8 @@
     "P(A') = 1 − P(A)"
   ],
   "numericals": [
-    "Use  P(A∪B) = P(A)+P(B)−P(A∩B)  — pick reasonable values, solve, and check the units.",
-    "Use  P(A∩B) = P(A)P(B|A)  — pick reasonable values, solve, and check the units.",
-    "Use  P(A') = 1 − P(A)  — pick reasonable values, solve, and check the units."
+    "Missing probability: values 1,2,3 with p = 0.2, 0.3, k → k = 0.5.",
+    "Distribution from a two-dice sum: P(sum = 7) = 6/36 = 1/6 — build the full 11-row table."
   ],
   "keyPoints": [
     "• Random variable",
@@ -82,5 +80,87 @@
     "Trick 2: To build a distribution (e.g. number of heads in 2 tosses), enumerate outcomes, count each value, then divide by the total — systematic listing earns method marks.",
     "Trick 3: Missing-probability questions: set ΣP = 1 and solve for k — instant 1-marker.",
     "Trick 4: P(X ≥ a) = sum the tail; P(a < X < b) = sum the interior — read the inequality direction carefully (≥ vs >)."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define a random variable with an example.",
+      "steps": [
+        "Real-valued function on the sample space",
+        "X = number of heads in 3 tosses: 0,1,2,3",
+        "Discrete vs continuous types"
+      ],
+      "answer": "A numerical valued function of outcomes."
+    },
+    {
+      "id": "2",
+      "question": "State the properties of a probability distribution.",
+      "steps": [
+        "0 ≤ pᵢ ≤ 1 for each value",
+        "Σpᵢ = 1",
+        "Table: xᵢ with probabilities pᵢ"
+      ],
+      "answer": "Non-negative, total 1."
+    },
+    {
+      "id": "3",
+      "question": "X = number of tails in 2 tosses. Write the distribution.",
+      "steps": [
+        "P(0) = 1/4, P(1) = 1/2, P(2) = 1/4",
+        "Sum = 1 ✓"
+      ],
+      "answer": "(0: 1/4, 1: 1/2, 2: 1/4)."
+    }
+  ],
+  "examNotes": [
+    "Distribution tables must sum to 1 — use the check to find unknowns.",
+    "Distinguish the random variable (function) from its values (numbers) in definitions."
+  ],
+  "mcs": [
+    {
+      "question": "A random variable is:",
+      "options": [
+        "Always positive",
+        "A real function on outcomes",
+        "An event",
+        "A probability"
+      ],
+      "answer": "B",
+      "explanation": "Outcome → number mapping."
+    },
+    {
+      "question": "The probabilities in a distribution sum to:",
+      "options": [
+        "0",
+        "1",
+        "n",
+        "∞"
+      ],
+      "answer": "B",
+      "explanation": "Total certainty."
+    },
+    {
+      "question": "A discrete random variable takes:",
+      "options": [
+        "Any real value",
+        "Countable values",
+        "Only 0/1",
+        "Negative values only"
+      ],
+      "answer": "B",
+      "explanation": "Countable support."
+    }
+  ],
+  "specialNotes": [
+    "Bernoulli trial: two outcomes (success/failure) — the atom of every discrete distribution.",
+    "Continuous RVs use density functions (area = probability) — contrast with point probabilities."
+  ],
+  "importantTasks": [
+    "Build the distribution for two dice (sum) and verify the sum.",
+    "Find the unknown probability in three given tables."
+  ],
+  "importantNotes": [
+    "Distribution table: values xᵢ with pᵢ ≥ 0 summing to 1.",
+    "Random variable = numerical outcome function; discrete vs continuous by support."
   ]
 }

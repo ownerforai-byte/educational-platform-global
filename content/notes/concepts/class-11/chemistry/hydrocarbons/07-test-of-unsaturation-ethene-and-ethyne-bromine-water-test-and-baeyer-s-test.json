@@ -20,7 +20,11 @@
     "**NEB-style (2m): Why must the bromine water test be done away with sunlight?** — In **UV light, alkanes undergo free-radical substitution** with bromine (slowly decolourising it), which would give a **false positive** for ethane. The test's discriminating power rests on **addition (instant, dark, cold)** versus **substitution (UV only)** — so the bromine water test is performed **in the dark and in the cold**, where only π bonds can consume the bromine.",
     "```svg Baeyer's test — KMnO4 decolorizes with unsaturation\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">ethene/ethyne + cold dilute KMnO&#8324;:</text><text x=\"60\" y=\"105\">purple &#8594; colorless (decolorizes), brown MnO&#8322; forms</text><text x=\"60\" y=\"135\">ethane: no decolorization (saturated)</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">Baeyer's test distinguishes unsaturated from saturated hydrocarbons</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Bromine water test distinguishes ethene from ethyne. ✅ Both decolourise it; only the ammoniacal AgNO₃/Cu₂Cl₂ acetylide test separates them (white/red ppt for terminal alkynes).",
+    "❌ Baeyer's reagent is hot concentrated KMnO₄. ✅ It is cold, dilute, alkaline KMnO₄ — hot acid permanganate over-oxidises and cleaves the double bond instead.",
+    "❌ A positive bromine test proves the compound is an alkene. ✅ Phenol, aldehydes and other reducing compounds also decolourise bromine water — confirm with Baeyer's test."
+  ],
   "bounds": [
     "Covers only: test of unsaturation, ethene, ethyne, : bromine water test (within Hydrocarbons).",
     "Out of scope here: topics of neighbouring units in Chemistry — don't mix them.",

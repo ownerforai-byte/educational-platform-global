@@ -20,7 +20,6 @@
     "**Food additives — classes classified**\n\n| Class | Role | Example |\n|---|---|---|\n| Preservative | Stop microbes | Sodium benzoate |\n| Sweetener | Non-sugar sweetness | Saccharin |\n| Antioxidant | Stop rancidity | BHA |\n| Colour | Appearance | Permitted dyes |"
   ],
   "confusion": [
-    "❌ treat \"Food additives — preservatives\" as one blob → ✅ split into: food additives — preservatives, artificial sweetening agents.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -66,5 +65,92 @@
     "Trick 2: Sweeteners vs sucrose: aspartame (200×, unstable when cooked), saccharin (550×, safe for diabetics), sucralose (600×, heat-stable) — the stability note for aspartame is the exam trap.",
     "Trick 3: Diabetic patients use artificial sweeteners because they are not metabolised to glucose — the 'why' line.",
     "Trick 4: Other additives: colours, antioxidants (BHT/BHA prevent rancidity), emulsifiers, flavour enhancers (MSG) — one line each."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Classify food additives with examples.",
+      "steps": [
+        "Preservatives — sodium benzoate, sorbic acid",
+        "Sweeteners — saccharin, aspartame (artificial)",
+        "Colourants, antioxidants (BHT), flavours"
+      ],
+      "answer": "Preservatives, sweeteners, colours, antioxidants, flavour enhancers."
+    },
+    {
+      "id": "2",
+      "question": "How do preservatives work?",
+      "steps": [
+        "Inhibit microbial growth (lower pH, disrupt membranes)",
+        "Sodium benzoate works best below pH 4.5",
+        "Sulphur dioxide (sulphite) — antioxidant + preservative"
+      ],
+      "answer": "They suppress spoilage microbes — acid-type preservatives need acidic food."
+    },
+    {
+      "id": "3",
+      "question": "Contrast natural and artificial sweeteners.",
+      "steps": [
+        "Sucrose — natural, caloric (4 kcal/g)",
+        "Saccharin/aspartame — intense sweetness, near-zero calories",
+        "Diabetic and diet products use them"
+      ],
+      "answer": "Artificial sweeteners give sweetness without calories."
+    }
+  ],
+  "examNotes": [
+    "Additive answers: class + example + function one-liner — three parts, every time.",
+    "Mention the safety debate (aspartame phenylalanine warning for PKU patients) — the balanced-remark line."
+  ],
+  "mcs": [
+    {
+      "question": "Sodium benzoate is used as a:",
+      "options": [
+        "Colour",
+        "Preservative",
+        "Sweetener",
+        "Flavour"
+      ],
+      "answer": "B",
+      "explanation": "Inhibits microbes in acidic foods."
+    },
+    {
+      "question": "Saccharin is valued because it is:",
+      "options": [
+        "Nutritious",
+        "Sweet without calories",
+        "A protein",
+        "Natural sugar"
+      ],
+      "answer": "B",
+      "explanation": "Intense non-nutritive sweetener."
+    },
+    {
+      "question": "BHT in food packets acts as:",
+      "options": [
+        "Preservative",
+        "Antioxidant",
+        "Colourant",
+        "Emulsifier"
+      ],
+      "answer": "B",
+      "explanation": "Prevents oxidative rancidity of fats."
+    }
+  ],
+  "specialNotes": [
+    "Antioxidants (BHT/BHA) vs preservatives: one stops oxygen damage, the other stops microbes — the distinction is asked directly.",
+    "Food colours carry E-numbers and permitted limits — quote 'permitted within legal limits' in answers."
+  ],
+  "importantTasks": [
+    "Tabulate additive classes with two examples each and their function.",
+    "Explain why benzoate fails to preserve neutral-pH foods."
+  ],
+  "numericals": [
+    "Sweetness scale: saccharin ≈ 300–500× sucrose; aspartame ≈ 200× — dose-per-litre arithmetic for soft drinks.",
+    "Benzoate limit: ~0.1% (1000 ppm) legal maximum — concentration-unit application."
+  ],
+  "importantNotes": [
+    "Preservatives stop microbes (benzoate needs pH < 4.5); antioxidants stop oxygen (BHT).",
+    "Artificial sweeteners give intensity without calories — saccharin ≈ 300×, aspartame ≈ 200× sucrose."
   ]
 }

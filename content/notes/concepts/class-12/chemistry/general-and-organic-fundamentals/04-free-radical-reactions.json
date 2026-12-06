@@ -19,7 +19,6 @@
     "**Free radicals — stages classified**\n\n| Stage | Event | Example |\n|---|---|---|\n| Initiation | Radical formed | Cl2 + light |\n| Propagation | Chain grows | CH4 -> CH3Cl |\n| Termination | Radicals combine | Chain stops |"
   ],
   "confusion": [
-    "❌ treat \"Free radical reactions\" as one blob → ✅ split into: free radical reactions.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -64,5 +63,92 @@
     "Trick 2: Anti-Markovnikov addition of HBr in peroxides is a radical chain: Br· adds to the LESS substituted carbon — quote the exception applies to HBr only.",
     "Trick 3: Radical stability: benzylic/allylic > 3° > 2° > 1° — resonance-stabilised radicals dominate selectivity.",
     "Trick 4: Inhibition: BHT/vitamin E donate H to radicals and terminate chains — the antioxidant link."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the three stages of a free-radical chain reaction.",
+      "steps": [
+        "Initiation — Cl₂ →(hv) 2Cl•",
+        "Propagation — Cl• + CH₄ → CH₃• + HCl; CH₃• + Cl₂ → CH₃Cl + Cl•",
+        "Termination — radical + radical → molecule"
+      ],
+      "answer": "Initiation, propagation (chain-carrying), termination."
+    },
+    {
+      "id": "2",
+      "question": "Predict the major monochlorination product of 2-methylpropane and explain.",
+      "steps": [
+        "H abstraction forms radicals",
+        "3° radical (from the tertiary H) most stable",
+        "Major product: 2-chloro-2-methylpropane"
+      ],
+      "answer": "2-chloro-2-methylpropane — via the most stable tertiary radical."
+    },
+    {
+      "id": "3",
+      "question": "State two reactions that proceed by free-radical mechanisms.",
+      "steps": [
+        "Alkane halogenation (UV)",
+        "Anti-Markovnikov HBr addition (peroxide effect)",
+        "Also polymerisation and combustion"
+      ],
+      "answer": "Alkane halogenation; peroxide-effect HBr addition."
+    }
+  ],
+  "examNotes": [
+    "Chain answers must name all three stages with one equation each — a missing termination step costs a mark.",
+    "Radical stability order 3° > 2° > 1° decides regioselectivity — quote it before predicting the major product."
+  ],
+  "mcs": [
+    {
+      "question": "Free radicals are formed by:",
+      "options": [
+        "Heterolytic fission",
+        "Homolytic fission",
+        "Proton transfer",
+        "Coordination"
+      ],
+      "answer": "B",
+      "explanation": "Each fragment takes one electron."
+    },
+    {
+      "question": "The peroxide effect operates with:",
+      "options": [
+        "HCl",
+        "HBr",
+        "HI",
+        "All HX"
+      ],
+      "answer": "B",
+      "explanation": "Only HBr's chain energetics favour the radical path."
+    },
+    {
+      "question": "Chain termination involves:",
+      "options": [
+        "Radical + molecule",
+        "Radical + radical",
+        "UV light",
+        "Catalyst"
+      ],
+      "answer": "B",
+      "explanation": "Two radicals combine/consume the unpaired electrons."
+    }
+  ],
+  "specialNotes": [
+    "Light/heat/peroxides initiate radical chains — removing the initiator stops halogenation; the dark condition is the standard control.",
+    "Radical inhibitors (BHT, vitamin E) trap radicals — connect to food preservation for an applied line."
+  ],
+  "importantTasks": [
+    "Write the full chain mechanism for methane chlorination with nine correct equations.",
+    "Predict the major product of 2-methylbutane monobromination (2-bromo-2-methylbutane) with reasoning."
+  ],
+  "numericals": [
+    "Chlorination product ratio from statistical vs stability: methane → CH₃Cl is clean; propane gives 1-chloro (43%) vs 2-chloro (57%) — stability beats statistics.",
+    "Anti-Markovnikov HBr on propene gives 1-bromopropane — Br• adds to the terminal carbon to leave the more stable radical."
+  ],
+  "importantNotes": [
+    "Radical chains run initiation → propagation → termination; UV or peroxides start them.",
+    "Radical stability 3° > 2° > 1° decides which H is abstracted and hence the major product."
   ]
 }

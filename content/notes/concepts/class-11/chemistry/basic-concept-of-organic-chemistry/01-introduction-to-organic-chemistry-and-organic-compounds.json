@@ -129,7 +129,48 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define organic chemistry and give the modern definition of organic compounds.",
+      "steps": [
+        "Organic chemistry — chemistry of carbon compounds",
+        "Modern: hydrocarbons and their derivatives",
+        "Excludes oxides, carbonates, carbides (studied as inorganic)"
+      ],
+      "answer": "The chemistry of hydrocarbons and their derivatives."
+    },
+    {
+      "id": "2",
+      "question": "Contrast organic and inorganic compounds in three properties.",
+      "steps": [
+        "Organic — covalent, volatile, flammable, poor conductors",
+        "Inorganic — ionic/other, non-volatile, often water-soluble",
+        "Melting points: low (organic) vs high (inorganic)"
+      ],
+      "answer": "Organic: CH₄ — low m.p., flammable; inorganic: NaCl — high m.p., non-flammable."
+    },
+    {
+      "id": "3",
+      "question": "Why are organic compounds studied separately?",
+      "steps": [
+        "Carbon compounds outnumber all others (millions)",
+        "Unique behaviour: catenation, isomerism, functional groups",
+        "Distinct methods of preparation, purification, analysis"
+      ],
+      "answer": "Their number and unique bonding behaviour need their own principles."
+    },
+    {
+      "id": "4",
+      "question": "What did Wöhler's urea synthesis establish?",
+      "steps": [
+        "NH₄OCN (inorganic) → NH₂CONH₂ (urea), 1828",
+        "First organic compound made in the lab",
+        "Killed the 'vital force' theory"
+      ],
+      "answer": "Organic compounds obey ordinary chemistry — no vital force needed."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "OrganicMoleculeViewer",

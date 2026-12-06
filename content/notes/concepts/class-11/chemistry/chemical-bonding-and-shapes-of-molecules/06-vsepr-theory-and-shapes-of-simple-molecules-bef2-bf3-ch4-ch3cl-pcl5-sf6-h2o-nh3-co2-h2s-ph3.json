@@ -173,7 +173,48 @@
   "examNotes": [
     "Every shape answer: domain count → electron geometry → lone-pair correction → shape name + angle. Four lines, full marks. For PCl₅ add the axial/equatorial distinction — it is the mark-separator."
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Predict the shape of PCl₅ and SF₆ by VSEPR.",
+      "steps": [
+        "PCl₅ — 5 bond pairs → trigonal bipyramidal (sp³d)",
+        "SF₆ — 6 bond pairs → octahedral (sp³d²)",
+        "Lone pairs: none on either central atom"
+      ],
+      "answer": "PCl₅ trigonal bipyramidal; SF₆ octahedral."
+    },
+    {
+      "id": "2",
+      "question": "Account for the bond angles in NH₃ (107°) and H₂O (104.5°).",
+      "steps": [
+        "lp–bp repulsion > bp–bp repulsion",
+        "NH₃: one lone pair squeezes the tetrahedron",
+        "H₂O: two lone pairs squeeze further"
+      ],
+      "answer": "Lone-pair repulsions compress angles below 109.5°."
+    },
+    {
+      "id": "3",
+      "question": "Predict the shape of H₂S and PH₃.",
+      "steps": [
+        "H₂S: 2 bonds + 2 lone pairs → bent (~92°, little hybridization)",
+        "PH₃: 3 bonds + 1 lone pair → pyramidal (~93°)",
+        "Both less distorted than the 2nd-row analogues"
+      ],
+      "answer": "H₂S bent; PH₃ pyramidal — near-90° angles."
+    },
+    {
+      "id": "4",
+      "question": "Why is CH₃Cl polar although CH₄ is not?",
+      "steps": [
+        "CH₄ — four identical bond dipoles cancel",
+        "CH₃Cl — one C–Cl dipole differs from three C–H dipoles",
+        "Vector sum ≠ 0"
+      ],
+      "answer": "Asymmetric substitution leaves a net dipole."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "VSEPRModeler",

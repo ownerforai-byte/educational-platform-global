@@ -147,7 +147,10 @@
   "examShortTricks": [
     "Recall the formula for Halogens."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "Comparative halogen answers must run down the group in one fixed order: state, colour, oxidising power, reaction with water/alkali, reducing power of halides.",
+    "Haloacids: reducing strength and acidity both increase HCl < HBr < HI because the H–X bond weakens down the group."
+  ],
   "mcs": [
     {
       "question": "Question about 05 halogens?",
@@ -180,7 +183,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Arrange F₂, Cl₂, Br₂, I₂ by oxidising power and bond energy trend.",
+      "steps": [
+        "E° falls down the group: +2.87, +1.36, +1.09, +0.54 V",
+        "Oxidising power F₂ > Cl₂ > Br₂ > I₂",
+        "Bond energy peaks at Cl₂ (F₂ is weakened by lone-pair repulsion)"
+      ],
+      "answer": "F₂ > Cl₂ > Br₂ > I₂; bond energy F₂ < Cl₂ > Br₂ > I₂."
+    },
+    {
+      "id": "2",
+      "question": "Write the reactions of Cl₂ with water and with hot NaOH.",
+      "steps": [
+        "Cl₂ + H₂O → HCl + HOCl (bleaching agent)",
+        "Hot, concentrated: 3Cl₂ + 6NaOH → 5NaCl + NaClO₃ + 3H₂O",
+        "Cold, dilute gives NaCl + NaOCl"
+      ],
+      "answer": "Hydrolysis to HOCl; disproportionation to chloride + chlorate when hot."
+    },
+    {
+      "id": "3",
+      "question": "State the tests for Cl₂, Br₂ and I₂.",
+      "steps": [
+        "Cl₂ — bleaches moist litmus; turns starch–iodide blue",
+        "Br₂ — orange-brown layer in CHCl₃",
+        "I₂ — violet layer in CHCl₃; blue with starch"
+      ],
+      "answer": "Litmus bleaching; CHCl₃ layer orange-brown vs violet."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "NonmetalReactSim",

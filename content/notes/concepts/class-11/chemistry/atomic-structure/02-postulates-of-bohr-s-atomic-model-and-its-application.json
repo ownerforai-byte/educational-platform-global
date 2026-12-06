@@ -36,7 +36,11 @@
     "Out of scope: detailed quantum mechanical model, spin-orbit coupling, multi-electron atoms — later topics.",
     "State the limit/condition where a rule stops being valid before applying it."
   ],
-  "practice": [],
+  "practice": [
+    "Sketch the energy-level diagram of hydrogen and label n = 1…∞ with E = −13.6/n² eV.",
+    "Derive rₙ = 0.529 n² Å and Eₙ = −13.6/n² eV by combining Coulomb attraction with quantised angular momentum.",
+    "Use ΔE = hν to compute the wavelength of the first Balmer line (n = 3 → 2)."
+  ],
   "universalFacts": [
     "Bohr's postulates: stationary states; mvr = nħ; hν = Eᵢ - E_f; correspondence n→∞.",
     "Radius: rₙ = n²a₀/Z; Velocity: vₙ = Zv₁/n; Energy: Eₙ = -13.6Z²/n² eV.",
@@ -95,58 +99,148 @@
   "mcqs": [
     {
       "question": "The radius of the 2nd Bohr orbit of Li²⁺ is:",
-      "options": ["0.529 Å", "0.705 Å", "1.058 Å", "1.587 Å"],
+      "options": [
+        "0.529 Å",
+        "0.705 Å",
+        "1.058 Å",
+        "1.587 Å"
+      ],
       "answer": "B",
       "explanation": "r₂ = 4a₀/3 = 4×0.529/3 = 0.705 Å."
     },
     {
       "question": "Bohr's quantisation condition for angular momentum is:",
-      "options": ["mvr = nħ", "mvr = nh", "mvr = nħ/2", "mvr = 2nħ"],
+      "options": [
+        "mvr = nħ",
+        "mvr = nh",
+        "mvr = nħ/2",
+        "mvr = 2nħ"
+      ],
       "answer": "A",
       "explanation": "mvr = n·h/2π = nħ."
     },
     {
       "question": "Ionization energy of He⁺ is:",
-      "options": ["13.6 eV", "27.2 eV", "54.4 eV", "108.8 eV"],
+      "options": [
+        "13.6 eV",
+        "27.2 eV",
+        "54.4 eV",
+        "108.8 eV"
+      ],
       "answer": "C",
       "explanation": "IE = 13.6 × Z² = 13.6 × 4 = 54.4 eV."
     },
     {
       "question": "First line of Balmer series (3→2) wavelength:",
-      "options": ["121.6 nm", "656.3 nm", "486.1 nm", "434.0 nm"],
+      "options": [
+        "121.6 nm",
+        "656.3 nm",
+        "486.1 nm",
+        "434.0 nm"
+      ],
       "answer": "B",
       "explanation": "Balmer α (3→2) = 656.3 nm in visible region."
     },
     {
       "question": "Bohr's model fails for:",
-      "options": ["Hydrogen", "He⁺", "Helium", "Li²⁺"],
+      "options": [
+        "Hydrogen",
+        "He⁺",
+        "Helium",
+        "Li²⁺"
+      ],
       "answer": "C",
       "explanation": "Only works for hydrogen-like (single electron) systems."
     },
     {
       "question": "Energy of electron in n=3 orbit of hydrogen:",
-      "options": ["-13.6 eV", "-6.04 eV", "-1.51 eV", "-3.4 eV"],
+      "options": [
+        "-13.6 eV",
+        "-6.04 eV",
+        "-1.51 eV",
+        "-3.4 eV"
+      ],
       "answer": "C",
       "explanation": "E₃ = -13.6/9 = -1.51 eV."
     },
     {
       "question": "Number of spectral lines when electron de-excites from n=5:",
-      "options": ["5", "10", "15", "20"],
+      "options": [
+        "5",
+        "10",
+        "15",
+        "20"
+      ],
       "answer": "B",
       "explanation": "n(n-1)/2 = 5×4/2 = 10 lines."
     },
     {
       "question": "Series limit of Lyman series corresponds to:",
-      "options": ["91.2 nm", "121.6 nm", "364.6 nm", "656.3 nm"],
+      "options": [
+        "91.2 nm",
+        "121.6 nm",
+        "364.6 nm",
+        "656.3 nm"
+      ],
       "answer": "A",
       "explanation": "nᵢ→∞, n_f=1: 1/λ = R → λ = 1/R = 91.2 nm."
     },
     {
       "question": "Velocity of electron in 1st orbit of He⁺:",
-      "options": ["1.09×10⁶ m/s", "2.18×10⁶ m/s", "4.36×10⁶ m/s", "8.72×10⁶ m/s"],
+      "options": [
+        "1.09×10⁶ m/s",
+        "2.18×10⁶ m/s",
+        "4.36×10⁶ m/s",
+        "8.72×10⁶ m/s"
+      ],
       "answer": "C",
       "explanation": "v₁(He⁺) = Z·v₁(H) = 2 × 2.18×10⁶ = 4.36×10⁶ m/s."
     }
   ],
-  "mcs": []
+  "mcs": [
+    {
+      "question": "In Bohr's model, the angular momentum of the electron is:",
+      "options": [
+        "nh/2π",
+        "h/2π",
+        "n²h",
+        "nh"
+      ],
+      "answer": "A",
+      "explanation": "mvr = nh/2π is the quantisation postulate."
+    },
+    {
+      "question": "The energy of an electron in the n-th orbit of hydrogen is:",
+      "options": [
+        "−13.6 n² eV",
+        "−13.6/n² eV",
+        "13.6/n eV",
+        "+13.6/n² eV"
+      ],
+      "answer": "B",
+      "explanation": "Energy is negative (bound) and falls as 1/n²."
+    },
+    {
+      "question": "Bohr's model explains quantitatively:",
+      "options": [
+        "Multi-electron spectra",
+        "The hydrogen line spectrum",
+        "Zeeman effect",
+        "Chemical bonding"
+      ],
+      "answer": "B",
+      "explanation": "It is exact only for one-electron systems."
+    },
+    {
+      "question": "When an electron jumps from n = 4 to n = 2, the line belongs to:",
+      "options": [
+        "Lyman series",
+        "Balmer series",
+        "Paschen series",
+        "Brackett series"
+      ],
+      "answer": "B",
+      "explanation": "Series are named by the final level n = 2 → Balmer (visible)."
+    }
+  ]
 }

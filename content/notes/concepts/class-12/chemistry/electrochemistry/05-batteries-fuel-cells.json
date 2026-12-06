@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on batteries and fuel cells from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Batteries and Fuel Cells is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Batteries and Fuel Cells applies",
-    "Note 2: Batteries and Fuel Cells connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Batteries and Fuel Cells",
-    "Note 4: Remember the units and dimensions involved in Batteries and Fuel Cells",
-    "Note 5: Batteries and Fuel Cells frequently appears in examination questions"
+    "Ni-Cd and lithium-ion are secondary cells — the recharge reverses species at both electrodes; compare with the irreversible dry cell in one table line.",
+    "Fuel cells are NOT batteries in the storage sense — they convert a continuous fuel flow; the distinction appears in definition questions."
   ],
   "importantStatements": [
     "Statement 1: Definition of Batteries and Fuel Cells",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Batteries and Fuel Cells"
   ],
   "importantNotes": [
-    "Note 1: Batteries and Fuel Cells is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Batteries and Fuel Cells",
-    "Note 3: Batteries and Fuel Cells has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Batteries and Fuel Cells",
-    "Note 5: Cross-check your answers using alternative methods for Batteries and Fuel Cells"
+    "Lead-acid discharge: Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O; acid density tracks state of charge.",
+    "Fuel cells convert fuel flow directly to electricity (~70% efficient), product water only."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Batteries and Fuel Cells formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Batteries and Fuel Cells is in:",
+      "question": "During discharge of a lead storage battery, the electrolyte:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Becomes more acidic",
+        "Dilutes (H₂SO₄ consumed)",
+        "Turns basic",
+        "Evaporates"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "H₂SO₄ is consumed; water forms — density falls."
     },
     {
-      "question": "For Batteries and Fuel Cells, which condition is necessary?",
+      "question": "A dry cell is a primary battery because:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "It is dry inside",
+        "Its reaction cannot be reversed",
+        "It is cheap",
+        "It uses zinc"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Primary = single-use; recharging is not practical."
     },
     {
-      "question": "What is the unit/dimension used in Batteries and Fuel Cells?",
+      "question": "The H₂–O₂ fuel cell converts:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Chemical to heat only",
+        "Chemical energy directly to electricity",
+        "Electricity to chemicals",
+        "Heat to light"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Direct, efficient conversion without combustion."
     },
     {
       "question": "Which statement about Batteries and Fuel Cells is FALSE?",
@@ -138,10 +134,53 @@
     "Concept 5: Connection between Batteries and Fuel Cells and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Batteries and Fuel Cells",
-    "Task 2: Derive the main formula for Batteries and Fuel Cells",
-    "Task 3: Create a concept map for Batteries and Fuel Cells",
-    "Task 4: Practice previous year exam questions on Batteries and Fuel Cells",
-    "Task 5: Explain Batteries and Fuel Cells to a peer or study group"
+    "Write both half-reactions and the overall reaction for the lead-acid cell in discharge and charge directions.",
+    "List three fuel-cell advantages and one limitation (fuel storage/cost)."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Contrast primary and secondary batteries with one example each.",
+      "steps": [
+        "Primary — single use, irreversible: dry cell (Leclanché)",
+        "Secondary — rechargeable, reversible: lead storage, Ni-Cd",
+        "Recharging reverses the discharge reactions"
+      ],
+      "answer": "Dry cell vs lead-acid accumulator."
+    },
+    {
+      "id": "2",
+      "question": "Write the discharge reactions of the lead storage battery.",
+      "steps": [
+        "Anode: Pb + SO₄²⁻ → PbSO₄ + 2e⁻",
+        "Cathode: PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ → PbSO₄ + 2H₂O",
+        "Both plates become PbSO₄; H₂SO₄ consumed"
+      ],
+      "answer": "Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O (discharge)."
+    },
+    {
+      "id": "3",
+      "question": "How is a discharged lead battery recharged?",
+      "steps": [
+        "External current reverses the reactions",
+        "PbSO₄ → Pb and PbO₂ re-form",
+        "H₂SO₄ concentration recovers (measured by hydrometer)"
+      ],
+      "answer": "Reverse electrolysis regenerates Pb, PbO₂ and acid."
+    },
+    {
+      "id": "4",
+      "question": "Write the H₂–O₂ fuel cell reaction and its advantage.",
+      "steps": [
+        "Anode: H₂ + 2OH⁻ → 2H₂O + 2e⁻",
+        "Cathode: O₂ + 2H₂O + 4e⁻ → 4OH⁻",
+        "Overall: 2H₂ + O₂ → 2H₂O — clean electricity"
+      ],
+      "answer": "Efficiency ~70%, only product water (space programme)."
+    }
+  ],
+  "numericals": [
+    "Lead cell: 2 e⁻ per Pb atom; 1 F (96500 C) consumes 0.5 mol Pb and 1 mol H₂SO₄ — quantify battery capacity from acid density.",
+    "Fuel cell: 2 F per mole H₂ — 1 mol H₂ (22.4 L STP) delivers 2 × 96500 C of charge."
   ]
 }

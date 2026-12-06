@@ -20,7 +20,6 @@
     "**Redox — half reactions classified**\n\n| Half | Process | Electrons |\n|---|---|---|\n| Oxidation | Loss | Released |\n| Reduction | Gain | Consumed |"
   ],
   "confusion": [
-    "❌ treat \"Oxidation\" as one blob → ✅ split into: oxidation, reduction — electrode reactions.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -65,5 +64,92 @@
     "Trick 1: Electrode half-reactions: anode = oxidation (LEO), cathode = reduction (GER) — in a galvanic cell the anode is NEGATIVE; in electrolysis it is POSITIVE — the sign flip is the classic trap.",
     "Trick 2: Cell notation order: anode | anode solution || cathode solution | cathode — salt bridge as the double line; write one example: Zn|Zn²⁺||Cu²⁺|Cu.",
     "Trick 3: Electron flow: external circuit anode → cathode; current convention is opposite; ions migrate through the bridge to keep neutrality."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define oxidation potential and reduction potential.",
+      "steps": [
+        "Oxidation potential — tendency of the electrode to lose electrons",
+        "Reduction potential — tendency to gain electrons",
+        "They are equal in magnitude, opposite in sign for the same couple"
+      ],
+      "answer": "E_ox = −E_red for the same half-cell."
+    },
+    {
+      "id": "2",
+      "question": "Write the electrode reactions of the Daniell cell.",
+      "steps": [
+        "Anode (Zn): Zn → Zn²⁺ + 2e⁻",
+        "Cathode (Cu): Cu²⁺ + 2e⁻ → Cu",
+        "Cell: Zn|Zn²⁺||Cu²⁺|Cu"
+      ],
+      "answer": "Zn oxidised at anode; Cu²⁺ reduced at cathode; E°cell = 1.10 V."
+    },
+    {
+      "id": "3",
+      "question": "Why is the standard hydrogen electrode assigned 0.00 V?",
+      "steps": [
+        "Absolute single-electrode potentials unmeasurable",
+        "SHE (1 M H⁺, 1 atm H₂, Pt) chosen as reference zero",
+        "All others measured against it"
+      ],
+      "answer": "It is the arbitrary reference zero of the potential scale."
+    }
+  ],
+  "examNotes": [
+    "E°cell = E°(cathode) − E°(anode) using REDUCTION potentials for both — mixing conventions is the classic lost mark.",
+    "Positive E°cell ⇔ spontaneous ⇔ ΔG° < 0; link the sign convention in one line."
+  ],
+  "mcs": [
+    {
+      "question": "In a galvanic cell, oxidation occurs at the:",
+      "options": [
+        "Cathode",
+        "Anode",
+        "Salt bridge",
+        "Voltmeter"
+      ],
+      "answer": "B",
+      "explanation": "Anode = oxidation even in a galvanic cell (− terminal)."
+    },
+    {
+      "question": "E°(Zn²⁺/Zn) = −0.76 V, E°(Cu²⁺/Cu) = +0.34 V. E°cell for the Daniell cell is:",
+      "options": [
+        "0.42 V",
+        "1.10 V",
+        "−1.10 V",
+        "0.76 V"
+      ],
+      "answer": "B",
+      "explanation": "0.34 − (−0.76) = 1.10 V."
+    },
+    {
+      "question": "The standard hydrogen electrode potential is:",
+      "options": [
+        "+1 V",
+        "−1 V",
+        "0.00 V",
+        "Undefined"
+      ],
+      "answer": "C",
+      "explanation": "SHE is the reference zero at all temperatures by convention."
+    }
+  ],
+  "specialNotes": [
+    "Negative E° metals (Zn, Fe) displace H₂ from acids; positive E° metals (Cu, Ag) do not — one line connecting E° with reactivity earns marks.",
+    "The salt bridge keeps the solutions neutral and completes the circuit; without it the cell dies from charge buildup."
+  ],
+  "importantTasks": [
+    "Compute E°cell for three couples from a table and predict spontaneity from the sign.",
+    "Draw the Daniell cell labelled with anode, cathode, electron flow and salt-bridge ion flow."
+  ],
+  "numericals": [
+    "Zn²⁺/Zn = −0.76 V, Cu²⁺/Cu = +0.34 V → E°cell = 0.34 − (−0.76) = +1.10 V (spontaneous).",
+    "Electrode with E° = −0.44 V (Fe²⁺/Fe) vs SHE: cell E° = 0 − (−0.44) = +0.44 V with Fe as anode."
+  ],
+  "importantNotes": [
+    "E°cell = E°cathode − E°anode using reduction potentials for both half-cells.",
+    "SHE is the arbitrary 0.00 V reference; negative E° metals displace H₂ from acids."
   ]
 }

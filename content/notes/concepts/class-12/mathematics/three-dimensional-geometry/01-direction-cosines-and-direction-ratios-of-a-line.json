@@ -19,7 +19,6 @@
     "**Direction numbers — relations classified**\n\n| Concept | Formula | Check |\n|---|---|---|\n| Cosines | l, m, n | l^2+m^2+n^2 = 1 |\n| Ratios | a, b, c | Proportional |"
   ],
   "confusion": [
-    "❌ treat \"Direction cosines\" as one blob → ✅ split into: direction cosines, direction ratios of a line.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -67,5 +66,87 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define direction cosines and direction ratios.",
+      "steps": [
+        "DCs: (l, m, n) — cosines of angles with axes",
+        "DRs: (a, b, c) — any proportional triple",
+        "l = a/√(a²+b²+c²), etc."
+      ],
+      "answer": "DCs are normalised DRs."
+    },
+    {
+      "id": "2",
+      "question": "Find the DCs of the line through (1,2,3) and (4,5,6).",
+      "steps": [
+        "DRs: 3, 3, 3",
+        "Magnitude 3√3",
+        "(1/√3, 1/√3, 1/√3)"
+      ],
+      "answer": "Equal cosines 1/√3 — line equally inclined."
+    },
+    {
+      "id": "3",
+      "question": "Verify l² + m² + n² = 1.",
+      "steps": [
+        "3 × (1/3) = 1",
+        "Always holds"
+      ],
+      "answer": "Verified — the DC identity."
+    }
+  ],
+  "examNotes": [
+    "Convert DRs → DCs by dividing by the magnitude — show the square-root normalisation step.",
+    "The l²+m²+n² = 1 identity resolves 'missing angle' problems — one equation, one unknown."
+  ],
+  "mcs": [
+    {
+      "question": "Direction cosines satisfy:",
+      "options": [
+        "l+m+n = 1",
+        "l²+m²+n² = 1",
+        "lmn = 1",
+        "l = m = n"
+      ],
+      "answer": "B",
+      "explanation": "Unit-vector property."
+    },
+    {
+      "question": "Direction ratios are:",
+      "options": [
+        "Unique",
+        "Defined up to a scalar",
+        "Cosines",
+        "Angles"
+      ],
+      "answer": "B",
+      "explanation": "Any proportional triple works."
+    },
+    {
+      "question": "A line perpendicular to the z-axis has n =",
+      "options": [
+        "1",
+        "0",
+        "−1",
+        "1/2"
+      ],
+      "answer": "B",
+      "explanation": "No z-component."
+    }
+  ],
+  "specialNotes": [
+    "DRs (a,b,c) with c = 0 mean the line lies parallel to the xy-plane — geometric reading of zero components.",
+    "Angle between lines from DCs: cosθ = l₁l₂+m₁m₂+n₁n₂ — the 3D dot product."
+  ],
+  "importantTasks": [
+    "Convert three DR triples to DCs and verify the identity.",
+    "Find one missing angle using l²+m²+n² = 1."
+  ],
+  "importantNotes": [
+    "DC identity: l² + m² + n² = 1; DRs are proportional triples.",
+    "Angle between lines: cosθ = sum of products of corresponding DCs."
   ]
 }

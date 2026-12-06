@@ -18,6 +18,8 @@ interface FirebaseAuthBridge {
     suspend fun signUpWithEmail(fullName: String, email: String, password: String): String
     suspend fun signInWithGoogleIdToken(googleIdToken: String): String
     suspend fun currentFreshIdToken(): String? = null
+    /** Completes a Firebase recovery link (`oobCode`) with a new password. */
+    suspend fun confirmPasswordReset(oobCode: String, newPassword: String) {}
     fun signOut()
 }
 
@@ -59,6 +61,10 @@ class AndroidFirebaseAuthBridge(
     override suspend fun currentFreshIdToken(): String? {
         val user = auth.currentUser ?: return null
         return runCatching { user.getIdToken(false).awaitTask().token }.getOrNull()
+    }
+
+    override suspend fun confirmPasswordReset(oobCode: String, newPassword: String) {
+        auth.confirmPasswordReset(oobCode, newPassword).awaitTask()
     }
 
     override fun signOut() {

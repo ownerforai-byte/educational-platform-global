@@ -22,7 +22,6 @@
     "**Vector types — classified**\n\n| Type | Definition | Example |\n|---|---|---|\n| Unit | Magnitude 1 | Direction marker |\n| Zero | No direction | Additive identity |\n| Equal | Same magnitude and direction | Free vectors |"
   ],
   "confusion": [
-    "❌ treat \"Scalar\" as one blob → ✅ split into: scalar, vector quantities, types of vectors.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ vectors have magnitude + direction; a = aî + bĵ + c k̂. |a| = √(a²+b²+c²).."
@@ -57,9 +56,8 @@
     "|a| = √(a²+b²+c²)"
   ],
   "numericals": [
-    "Use  a·b = a₁b₁+a₂b₂+a₃b₃  — pick reasonable values, solve, and check the units.",
-    "Use  |a×b| = |a||b|sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  |a| = √(a²+b²+c²)  — pick reasonable values, solve, and check the units."
+    "Position vectors and distances: |OP| for P(2,−3,1) → √14.",
+    "Check collinearity: A, B, C collinear ⇔ AB ∥ BC (proportional components)."
   ],
   "keyPoints": [
     "• Scalar",
@@ -88,5 +86,88 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Classify vectors: zero, unit, equal, collinear, coplanar.",
+      "steps": [
+        "Zero — 0 magnitude",
+        "Unit — magnitude 1",
+        "Equal — same magnitude and direction",
+        "Collinear — parallel to one line; coplanar — parallel to one plane"
+      ],
+      "answer": "Five classifications with definitions."
+    },
+    {
+      "id": "2",
+      "question": "Find a unit vector in the direction of 2i − j + 2k.",
+      "steps": [
+        "Magnitude √9 = 3",
+        "Divide by 3"
+      ],
+      "answer": "(2i − j + 2k)/3."
+    },
+    {
+      "id": "3",
+      "question": "State the position vector formula for a point dividing AB in ratio m:n.",
+      "steps": [
+        "Internal: (na + mb)/(m+n)",
+        "External: (mb − na)/(m − n)",
+        "Midpoint: (a+b)/2"
+      ],
+      "answer": "Section formula in vector form."
+    }
+  ],
+  "examNotes": [
+    "12-level vector questions open with classification and notation — write definitions precisely.",
+    "Section formula in vectors mirrors coordinate geometry — quote both forms."
+  ],
+  "mcs": [
+    {
+      "question": "A unit vector has magnitude:",
+      "options": [
+        "0",
+        "1",
+        "|a|",
+        "n"
+      ],
+      "answer": "B",
+      "explanation": "Direction indicator."
+    },
+    {
+      "question": "The position vector of the midpoint of a and b is:",
+      "options": [
+        "a − b",
+        "(a+b)/2",
+        "a×b",
+        "|a|+|b|"
+      ],
+      "answer": "B",
+      "explanation": "Average of endpoints."
+    },
+    {
+      "question": "Collinear vectors are:",
+      "options": [
+        "Coplanar only",
+        "Parallel to the same line",
+        "Perpendicular",
+        "Unit"
+      ],
+      "answer": "B",
+      "explanation": "Same-line parallelism."
+    }
+  ],
+  "specialNotes": [
+    "Free vectors slide parallel to themselves; position vectors are anchored at O — the distinction matters in applications.",
+    "Direction cosines of a vector: components/|a| — the link to the 3D geometry unit."
+  ],
+  "importantTasks": [
+    "Compute unit vectors for three given vectors.",
+    "Apply the section formula internally and externally once each."
+  ],
+  "importantNotes": [
+    "Unit vector: a/|a|; section formula: (na+mb)/(m+n) internal.",
+    "Collinear ⇔ proportional components; coplanar ⇔ zero scalar triple product."
   ]
 }

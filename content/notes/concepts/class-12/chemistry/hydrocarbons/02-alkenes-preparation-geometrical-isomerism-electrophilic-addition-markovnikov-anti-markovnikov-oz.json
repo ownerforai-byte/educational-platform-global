@@ -29,7 +29,6 @@
     "**Alkenes — additions classified**\n\n| Reagent | Rule | Product |\n|---|---|---|\n| HBr | Markovnikov | 2-bromopropane |\n| HBr/peroxide | Anti-Markovnikov | 1-bromopropane |\n| O3 then Zn | Cleavage | Carbonyl fragments |"
   ],
   "confusion": [
-    "❌ treat \"Alkenes\" as one blob → ✅ split into: alkenes, preparation, geometrical isomerism.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ structural: chain, position, functional, metamerism, tautomerism. same formula, different connectivity.."
@@ -62,7 +61,8 @@
     "Isomers: same molecular formula, different structure/arrangement"
   ],
   "numericals": [
-    "Use  Isomers: same molecular formula, different structure/arrangement  — pick reasonable values, solve, and check the units."
+    "Ethene + Br₂: 1 mol C₂H₄ (28 g) consumes 1 mol Br₂ (160 g) — titration-based unsaturation counting.",
+    "Ozonolysis of 2-butene gives 2 CH₃CHO (ethanal) — molecular formula reconstruction exercise."
   ],
   "keyPoints": [
     "• Alkenes",
@@ -100,5 +100,98 @@
     "Trick 2: CIP/E-Z shortcut: higher-priority groups on the same side = Z; opposite = E — use when cis/trans naming fails.",
     "Trick 3: Electrophilic addition mechanism: π bond attacks E+ → more stable carbocation → Nu− attacks — the carbocation choice IS Markovnikov's rule.",
     "Trick 4: Heat of hydrogenation measures stability: more substituted alkene → lower heat → more stable (tetra > tri > di > mono)."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain geometrical isomerism in 2-butene and its stability order.",
+      "steps": [
+        "Restricted C=C rotation locks configurations",
+        "cis — CH₃ same side (dipole ≠ 0)",
+        "trans — opposite sides, more stable (less steric strain)"
+      ],
+      "answer": "cis- and trans-2-butene; trans more stable."
+    },
+    {
+      "id": "2",
+      "question": "State Markovnikov's rule with the peroxide-effect exception.",
+      "steps": [
+        "H⁺ adds to the H-rich carbon (more stable carbocation route)",
+        "Peroxides switch HBr to a radical chain → anti-Markovnikov",
+        "Applies to HBr only"
+      ],
+      "answer": "CH₃CH=CH₂ + HBr → 2-bromopropane; with peroxide → 1-bromopropane."
+    },
+    {
+      "id": "3",
+      "question": "Describe ozonolysis and its use.",
+      "steps": [
+        "O₃ adds to C=C → ozonide",
+        "Zn/H₂O cleaves to carbonyls",
+        "Fragments reveal the double bond position"
+      ],
+      "answer": "Reductive ozonolysis locates the C=C in unknown alkenes."
+    },
+    {
+      "id": "4",
+      "question": "Write the addition of HBr to propene showing the carbocation step.",
+      "steps": [
+        "H⁺ attacks → secondary carbocation CH₃–C⁺H–CH₃",
+        "Br⁻ attacks the planar cation",
+        "Product: 2-bromopropane"
+      ],
+      "answer": "Via the more stable 2° carbocation → Markovnikov product."
+    }
+  ],
+  "examNotes": [
+    "Always name the intermediate (carbocation/radical) and justify its stability — mechanism marks live there.",
+    "Saytzeff in elimination vs Markovnikov in addition both point to the more substituted product — state the shared stability reason."
+  ],
+  "mcs": [
+    {
+      "question": "Peroxide effect changes the orientation of addition of:",
+      "options": [
+        "HCl",
+        "HBr",
+        "HI",
+        "Br₂"
+      ],
+      "answer": "B",
+      "explanation": "Only HBr's radical chain gives the anti-Markovnikov product."
+    },
+    {
+      "question": "Ozonolysis of 2-butene yields:",
+      "options": [
+        "2 HCHO",
+        "2 CH₃CHO",
+        "CH₃COCH₃ + HCHO",
+        "Glyoxal"
+      ],
+      "answer": "B",
+      "explanation": "Symmetrical alkene cleaves to two ethanal molecules."
+    },
+    {
+      "question": "The intermediate in HBr addition to propene (no peroxide) is:",
+      "options": [
+        "Free radical",
+        "Secondary carbocation",
+        "Primary carbocation",
+        "Carbanion"
+      ],
+      "answer": "B",
+      "explanation": "Markovnikov path via the more stable 2° cation."
+    }
+  ],
+  "specialNotes": [
+    "Alkene + cold dilute KMnO₄ → glycol (Baeyer test); hot concentrated KMnO₄ cleaves the bond — conditions decide the outcome.",
+    "Polymerisation of ethene (radical, high P/T) links this unit to polythene — quote nCH₂=CH₂ → polymer."
+  ],
+  "importantTasks": [
+    "Draw the energy diagram of HBr addition to propene marking the two possible carbocations.",
+    "Reconstruct an alkene's structure from its ozonolysis products (one worked example)."
+  ],
+  "importantNotes": [
+    "Markovnikov = through the more stable carbocation; peroxide effect reverses HBr only (radical path).",
+    "Ozonolysis fragments reveal where the C=C sat — structure determination, not just a reaction."
   ]
 }

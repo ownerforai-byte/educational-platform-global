@@ -181,7 +181,48 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Contrast homolytic and heterolytic fission.",
+      "steps": [
+        "Homolytic — each fragment takes one electron → free radicals",
+        "Heterolytic — one fragment takes both → ions",
+        "Cl₂ →(hv) 2Cl• vs CH₃Br → CH₃⁺ + Br⁻"
+      ],
+      "answer": "Radicals from homolysis; cation+anion from heterolysis."
+    },
+    {
+      "id": "2",
+      "question": "Define free radical and give its condition of formation.",
+      "steps": [
+        "Fragment with an unpaired electron",
+        "Formed by homolysis under heat/light (UV)",
+        "Chain carriers in halogenation and combustion"
+      ],
+      "answer": "Cl• from Cl₂ under UV — unpaired-electron species."
+    },
+    {
+      "id": "3",
+      "question": "Define electrophile and nucleophile with two examples each.",
+      "steps": [
+        "Electrophile — electron-pair acceptor: H⁺, NO₂⁺, BF₃",
+        "Nucleophile — electron-pair donor: OH⁻, CN⁻, NH₃",
+        "E⁺ attacks electron-rich centres; Nu⁻ attacks electron-poor ones"
+      ],
+      "answer": "E⁺ (NO₂⁺, H⁺); Nu: (OH⁻, NH₃)."
+    },
+    {
+      "id": "4",
+      "question": "Classify: AlCl₃, H₂O, CH₃⁺, CN⁻.",
+      "steps": [
+        "AlCl₃ — electron-deficient → electrophile",
+        "H₂O — lone pairs → nucleophile",
+        "CH₃⁺ — cation → electrophile; CN⁻ → nucleophile"
+      ],
+      "answer": "Electrophiles: AlCl₃, CH₃⁺; nucleophiles: H₂O, CN⁻."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "ElectronFlowSim",

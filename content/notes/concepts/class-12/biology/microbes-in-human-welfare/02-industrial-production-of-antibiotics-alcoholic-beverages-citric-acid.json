@@ -23,7 +23,7 @@
     "**Summary.** Industrial fermentation = strain + medium + controlled bioreactor + downstream processing. Penicillin (fungus, aerobic), ethanol (yeast, anaerobic) and citric acid (fungus, aerobic) are the three exemplars. **Self-check:** can you label six parts of a fermenter and state each one's job?"
   ],
   "confusion": [
-    "❌ treat \"Industrial production of antibiotics\" as one blob → ✅ split into: industrial production of antibiotics, alcoholic beverages, citric acid.",
+    "❌ Fermentation happens only without oxygen for all products. ✅ Citric acid and penicillin need aeration — aerobic fermentations exist.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -81,5 +81,58 @@
     "Trick 2: Alcohol: Saccharomyces cerevisiae (brewer's yeast) ferments malted grains/fruit juice; distilled spirits vs beer/wine — the yeast is the same in all.",
     "Trick 3: Citric acid: Aspergillus niger; also acetic acid (Acetobacter), lactic acid (Lactobacillus) — the industrial chemicals table.",
     "Trick 4: Fermenters provide: sterile medium, aeration, temperature control, pH — the four conditions for industrial scale-up."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe industrial microbial production of antibiotics, alcohol and citric acid.",
+      "steps": [
+        "Fermenter — large bioreactor, aeration, temperature, pH control",
+        "Antibiotics — Penicillium → penicillin; downstream extraction",
+        "Alcohol — yeast fermentation of molasses → ethanol; distillation",
+        "Citric acid — Aspergillus niger on sugar; downstream precipitation"
+      ],
+      "answer": "Industrial bioprocesses: fermenter conditions convert microbial metabolism into products."
+    }
+  ],
+  "examNotes": [
+    "Name the fermenter control variables (aeration, pH, temperature) — process marks live there."
+  ],
+  "mcs": [
+    {
+      "question": "Industrial ethanol is produced by:",
+      "options": [
+        "Lactobacillus",
+        "Saccharomyces cerevisiae",
+        "Aspergillus",
+        "E. coli"
+      ],
+      "answer": "B",
+      "explanation": "Brewer's yeast."
+    },
+    {
+      "question": "Penicillin is produced by:",
+      "options": [
+        "Bacteria",
+        "Penicillium (fungus)",
+        "Virus",
+        "Algae"
+      ],
+      "answer": "B",
+      "explanation": "Mould fermentation."
+    }
+  ],
+  "specialNotes": [
+    "Downstream processing (extraction, purification) completes every bioprocess — include it."
+  ],
+  "importantNotes": [
+    "Industrial products: antibiotics, ethanol, citric acid.",
+    "Fermenter controls + downstream processing."
+  ],
+  "numericals": [
+    "Process-drill: outline each product's steps (substrate → organism → conditions → product)."
+  ],
+  "importantTasks": [
+    "Outline three bioprocess flows and list four fermenter controls."
   ]
 }

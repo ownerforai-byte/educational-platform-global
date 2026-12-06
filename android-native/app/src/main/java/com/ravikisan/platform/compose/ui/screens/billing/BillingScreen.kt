@@ -140,7 +140,10 @@ fun BillingScreen(
                     info.premiumApprovedAt != null -> "Approved ${info.premiumApprovedAt.take(10)}"
                     else -> "No premium request open"
                 }
-                SummaryCard(label = "Plan", value = state.tier.label, caption = caption)
+                // Owner direction 2026-12-05: plan cards mention usage only -
+                // no spark counts. Pro reads "PRO AI Usage".
+                val usageLabel = if (state.tier == com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel.PRO) "PRO AI Usage" else "AI Usage"
+                SummaryCard(label = "Plan", value = state.tier.label, caption = "$caption · $usageLabel")
             }
             item {
                 val sum = state.summary

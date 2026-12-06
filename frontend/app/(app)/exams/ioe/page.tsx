@@ -12,7 +12,7 @@ export default function IoePage() {
     <ExamTrackPage
       eyebrow="Engineering entrance"
       title="IOE Engineering Entrance"
-      intro="Use mathematics, physics and formula practice as the entrance-prep spine, then move into timed mixed practice. This page does not publish official IOE weightage or dates."
+      intro="Use mathematics, physics and formula practice as the entrance-prep spine, then move into timed mixed practice. This page does not publish official IOE weightage or dates. Deeper study hubs open after sign-in."
       steps={[
         {
           title: "Secure the maths base",

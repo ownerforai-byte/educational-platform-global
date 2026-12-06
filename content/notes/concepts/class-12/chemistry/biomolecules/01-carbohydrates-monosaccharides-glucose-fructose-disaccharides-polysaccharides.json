@@ -24,7 +24,6 @@
     "**Carbohydrates — families classified**\n\n| Family | Units | Example |\n|---|---|---|\n| Mono | 1 | Glucose, fructose |\n| Di | 2 | Maltose, lactose |\n| Poly | Many | Starch, glycogen |\n| Reducing? | Fehling test | Sucrose non-reducing |"
   ],
   "confusion": [
-    "❌ treat \"Carbohydrates\" as one blob → ✅ split into: carbohydrates, monosaccharides, glucose.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -85,5 +84,102 @@
     "Trick 2: Glucose evidence chain: C6H12O6, reduces Tollens/Fehling (aldehyde), pentaacetate → 5 OH, CN addition → 6C (chain), no mutarotation-free... quote 3–4 reactions for the structure proof.",
     "Trick 3: Sucrose is NON-reducing (both anomeric carbons bonded, glycosidic α,β-1,2) and is called invert sugar on hydrolysis (rotation +66.5° → −20°).",
     "Trick 4: Starch (α-glucose, helical, iodine blue) vs cellulose (β-glucose, straight chains, H-bonded, not digested by humans — no cellulase)."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Classify carbohydrates by hydrolysis behaviour.",
+      "steps": [
+        "Monosaccharides — cannot hydrolyse (glucose, fructose)",
+        "Oligosaccharides — 2–10 units (sucrose, lactose, maltose)",
+        "Polysaccharides — many units (starch, cellulose)"
+      ],
+      "answer": "Mono-, oligo- and polysaccharides."
+    },
+    {
+      "id": "2",
+      "question": "Describe the structure of glucose established chemically.",
+      "steps": [
+        "Molecular formula C₆H₁₂O₆; reduces Tollens'/Fehling's → aldehyde",
+        "n-Hydroxyhexanal chain from reactions (HCN addition, reduction, HI → n-hexane)",
+        "Open-chain + cyclic hemiacetal (pyranose, C-1 anomeric)"
+      ],
+      "answer": " Aldohexose existing mainly as α/β-pyranose rings."
+    },
+    {
+      "id": "3",
+      "question": "Contrast sucrose, maltose and lactose.",
+      "steps": [
+        "Sucrose — glucose + fructose, α,β-1,2 linkage, non-reducing",
+        "Maltose — glucose + glucose, α-1,4, reducing",
+        "Lactose — galactose + glucose, β-1,4, reducing"
+      ],
+      "answer": "Sucrose non-reducing (both anomers locked); the other two reducing."
+    },
+    {
+      "id": "4",
+      "question": "State the difference between starch and cellulose.",
+      "steps": [
+        "Starch — α-glucose polymer (amylose helix + amylopectin branched), digestible",
+        "Cellulose — β-glucose linear polymer with H-bonds, not digestible",
+        "Enzymes are linkage-specific (α vs β)"
+      ],
+      "answer": "α vs β glycosidic linkages decide digestibility."
+    }
+  ],
+  "examNotes": [
+    "Glycosidic linkage questions: name the carbons involved (e.g. C1–C4) and the anomeric form (α/β) — both labels carry marks.",
+    "Reducing vs non-reducing: free anomeric carbon = reducing; sucrose locks both — one sentence each."
+  ],
+  "mcs": [
+    {
+      "question": "Sucrose is non-reducing because:",
+      "options": [
+        "It is sweet",
+        "Both anomeric carbons are engaged in the glycosidic bond",
+        "It contains fructose",
+        "It is a polysaccharide"
+      ],
+      "answer": "B",
+      "explanation": "No free hemiacetal carbon to open to the aldehyde."
+    },
+    {
+      "question": "Cellulose is made of:",
+      "options": [
+        "α-glucose",
+        "β-glucose",
+        "Fructose",
+        "Galactose"
+      ],
+      "answer": "B",
+      "explanation": "β-1,4 linkages humans cannot hydrolyse."
+    },
+    {
+      "question": "The glycosidic linkage in maltose is:",
+      "options": [
+        "α-1,2",
+        "α-1,4",
+        "β-1,4",
+        "β-1,6"
+      ],
+      "answer": "B",
+      "explanation": "Two glucose units joined α-1,4."
+    }
+  ],
+  "specialNotes": [
+    "Anomers (α/β glucose) differ only at C-1 — mutarotation (specific rotation changes in water) is the observable proof.",
+    "Glycosidic bond = acetal; hemiacetal C-1 of free glucose opens — the acetal/hemiacetal distinction decides reducing power."
+  ],
+  "importantTasks": [
+    "Draw Haworth projections of α- and β-D-glucose and mark the anomeric carbon.",
+    "Tabulate five disaccharides with their monomers, linkage and reducing nature."
+  ],
+  "numericals": [
+    "Glycosidic linkage count: hydrolysis of 1 mol maltose → 2 mol glucose — osazone/molecular formula bookkeeping.",
+    "Specific rotation: sucrose +66.5° hydrolyses to invert sugar (−39.5° average) — inversion numerical from polarimetry."
+  ],
+  "importantNotes": [
+    "Reducing power needs a free anomeric carbon — sucrose locks both, so it is non-reducing.",
+    "α-linkages (starch) are digestible; β-linkages (cellulose) are not — enzyme specificity."
   ]
 }

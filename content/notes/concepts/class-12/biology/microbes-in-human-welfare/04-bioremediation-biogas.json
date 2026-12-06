@@ -23,7 +23,7 @@
     "**Summary.** Microbes convert waste to value: aerobic flocs clean sewage, Pseudomonas eats oil spills, and sealed digesters of methanogens turn dung into methane plus fertiliser. The binding condition is anaerobiosis. **Self-check:** can you label the six parts of the biogas plant and explain why the dome floats?"
   ],
   "confusion": [
-    "❌ treat \"Bioremediation\" as one blob → ✅ split into: bioremediation, biogas.",
+    "❌ Biogas plants need oxygen. ✅ Anaerobic digestion is oxygen-free — sealing the digester is essential.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -69,5 +69,58 @@
     "Trick 2: Biogas: anaerobic digestion — methanogens (Methanobacterium) in cow dung produce CH4 (~55–60%), CO2, H2S; gobar gas plant: mixing tank → digester → gas holder.",
     "Trick 3: Methanogens are ANAEROBES — that is why the digester is sealed; cow dung inoculates the culture — the two conditions.",
     "Trick 4: Uses of biogas: cooking, lighting; sludge residue = fertiliser — the dual product line."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe bioremediation and biogas production.",
+      "steps": [
+        "Bioremediation — microbes degrade pollutants (oil spills, heavy-metal immobilisation)",
+        "Biogas — anaerobic digestion: hydrolysis → acidogenesis → acetogenesis → methanogenesis",
+        "Methanogens — Methanobacterium; substrate — cattle dung, waste",
+        "Composition — CH4 ~55–75%, CO2; uses — cooking, lighting, slurry fertiliser"
+      ],
+      "answer": "Microbes clean pollutants and convert waste into methane fuel and fertiliser."
+    }
+  ],
+  "examNotes": [
+    "Name methanogens and the biogas composition range — specifics score."
+  ],
+  "mcs": [
+    {
+      "question": "Biogas mainly contains:",
+      "options": [
+        "CO2 only",
+        "Methane and CO2",
+        "Oxygen",
+        "Nitrogen"
+      ],
+      "answer": "B",
+      "explanation": "CH4-rich mixture."
+    },
+    {
+      "question": "Methanogens are:",
+      "options": [
+        "Aerobic bacteria",
+        "Anaerobic archaea",
+        "Fungi",
+        "Viruses"
+      ],
+      "answer": "B",
+      "explanation": "Strict anaerobes."
+    }
+  ],
+  "specialNotes": [
+    "Nepal's biogas programme (household plants) is a national success — the local citation."
+  ],
+  "importantNotes": [
+    "Bioremediation: microbial pollutant degradation.",
+    "Biogas: four-stage anaerobic digestion by methanogens."
+  ],
+  "numericals": [
+    "Stage-drill: order the four anaerobic-digestion stages with the organism group for each."
+  ],
+  "importantTasks": [
+    "Order the four anaerobic-digestion stages with their organism groups."
   ]
 }

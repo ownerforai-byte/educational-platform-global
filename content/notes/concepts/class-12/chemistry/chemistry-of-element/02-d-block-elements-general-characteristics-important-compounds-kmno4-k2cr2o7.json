@@ -23,7 +23,6 @@
     "**KMnO4 vs K2Cr2O7 — classified**\n\n| Property | KMnO4 | K2Cr2O7 |\n|---|---|---|\n| Colour | Purple | Orange |\n| Oxidation state | Mn +7 | Cr +6 |\n| Medium | Acidic/neutral/basic | Acidic best |"
   ],
   "confusion": [
-    "❌ treat \"d-block elements\" as one blob → ✅ split into: d-block elements, general characteristics, important compounds.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -83,5 +82,93 @@
     "Trick 2: KMnO4 (Mn +7, purple, strong oxidant in acid: MnO4− → Mn²⁺, 5e change) and K2Cr2O7 (Cr +6, orange → green Cr³⁺, 3e change) — memorise both half-reactions.",
     "Trick 3: Oxidation-state peak in the middle of the series (Mn: +2 to +7) and rising stability of +2 toward the end (Zn only +2) — the series-trend line.",
     "Trick 4: Lanthanoid contraction: poor 4f shielding shrinks radii → Zr ≈ Hf similarity — the standard explanation."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State four general characteristics of transition elements.",
+      "steps": [
+        "Partly filled d orbitals in atoms/ions",
+        "Variable oxidation states",
+        "Coloured ions (d–d transitions)",
+        "Paramagnetism, catalysis, alloy formation, complex formation"
+      ],
+      "answer": "Variable states, coloured ions, catalysis, complexes (and more)."
+    },
+    {
+      "id": "2",
+      "question": "Why are Zn, Cd, Hg not typical transition elements?",
+      "steps": [
+        "d¹⁰ complete in atoms AND ions",
+        "No d–d transitions → colourless",
+        "Few variable states"
+      ],
+      "answer": "Their d shell is filled in all common oxidation states."
+    },
+    {
+      "id": "3",
+      "question": "Describe the preparation and properties of K₂Cr₂O₇ and KMnO₄.",
+      "steps": [
+        "K₂Cr₂O₇ from chromite ore (Na₂CrO₄ route); strong oxidant in acid: Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O",
+        "KMnO₄ from MnO₂; oxidant: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O",
+        "Both used in volumetric analysis"
+      ],
+      "answer": "Both are strong oxidants — dichromate in acid (orange→green), permanganate (purple→colourless)."
+    }
+  ],
+  "examNotes": [
+    "Colour questions: d–d transition explanation + one example each (Cu²⁺ blue, Fe³⁺ yellow-brown, MnO₄⁻ purple via charge transfer).",
+    "KMnO₄ vs K₂Cr₂O₇: quote the half-reactions and the colour change — the two together are the standard 5-mark answer."
+  ],
+  "mcs": [
+    {
+      "question": "Transition metals show variable oxidation states because:",
+      "options": [
+        "Of low IE only",
+        "ns and (n−1)d electrons have similar energies",
+        "Of large size",
+        "Of high EN"
+      ],
+      "answer": "B",
+      "explanation": "Small (n−1)d–ns gap allows successive electron loss."
+    },
+    {
+      "question": "Which ion is colourless?",
+      "options": [
+        "Cu²⁺",
+        "Zn²⁺",
+        "Fe³⁺",
+        "Ni²⁺"
+      ],
+      "answer": "B",
+      "explanation": "Zn²⁺ is d¹⁰ — no d–d transition possible."
+    },
+    {
+      "question": "In acid medium, MnO₄⁻ is reduced to:",
+      "options": [
+        "MnO₄²⁻",
+        "MnO₂",
+        "Mn²⁺",
+        "Mn"
+      ],
+      "answer": "C",
+      "explanation": "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O (colourless)."
+    }
+  ],
+  "specialNotes": [
+    "Maximum oxidation state rises to +7 (Mn) then falls — the middle of the series shows the widest variety; tabulate to see it.",
+    "Mn²⁺ is d⁵ (pale pink, half-filled stability); MnO₄⁻ colour is charge-transfer, not d–d — one subtle distinction examiners reward."
+  ],
+  "importantTasks": [
+    "Write half-equations for acid and neutral KMnO₄ reductions and their equivalent masses.",
+    "Explain colour, variable states and catalysis from the d-electron picture in three sentences."
+  ],
+  "numericals": [
+    "Equivalent mass of KMnO₄ in acid = M/5 = 158/5 = 31.6; in neutral (MnO₂) = 158/3 ≈ 52.7 — show both.",
+    "Oxidation-state ladder for Mn: +2, +3, +4, +6, +7 — match each to a compound (MnCl₂, Mn₂O₃, MnO₂, K₂MnO₄, KMnO₄)."
+  ],
+  "importantNotes": [
+    "Variable states, colour (d–d), catalysis and complexes all trace back to partly filled d orbitals.",
+    "Zn/Cd/Hg are d¹⁰ in all common states — they sit in the d-block without being true transition elements."
   ]
 }

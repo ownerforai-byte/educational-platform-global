@@ -19,7 +19,6 @@
     "**Methods — decision table**\n\n| Shape | Method | Trigger |\n|---|---|---|\n| Nested | Substitution | Inner derivative outside |\n| Unlike product | Parts | x with e^x, ln x |\n| Rational | Partial fractions | Factor denominator |"
   ],
   "confusion": [
-    "❌ treat \"Standard integrals\" as one blob → ✅ split into: standard integrals, methods: substitution, parts.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -86,5 +85,88 @@
     "Trick 2: By parts ILATE: pick u = the factor that simplifies on differentiation (log, inverse trig first); ∫u dv = uv − ∫v du.",
     "Trick 3: Partial fraction forms: (px+q)/((x−a)(x−b)) = A/(x−a) + B/(x−b); repeated factor adds B/(x−a)²; irreducible quadratic adds (Cx+D)/(x²+px+q).",
     "Trick 4: Standard definite-integral properties save work: ∫0^a f(x)dx = ∫0^a f(a−x)dx — apply to sin/cos symmetric integrands."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate ∫x·sin(x²) dx by substitution.",
+      "steps": [
+        "u = x², du = 2x dx",
+        "½∫sin u du",
+        "−½cos(x²) + C"
+      ],
+      "answer": "−½cos(x²) + C."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate ∫x·ln x dx by parts.",
+      "steps": [
+        "u = ln x, dv = x dx",
+        "x²ln x/2 − ∫x²·(1/x)/2 dx",
+        "x²ln x/2 − x²/4 + C"
+      ],
+      "answer": "(x²/2)ln x − x²/4 + C."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate ∫(2x+3)/(x²+3x) dx.",
+      "steps": [
+        "Numerator is half the derivative of denominator",
+        "u = x²+3x, du = (2x+3)dx",
+        "ln|x²+3x| + C"
+      ],
+      "answer": "ln|x² + 3x| + C."
+    }
+  ],
+  "examNotes": [
+    "Method selection: f′ present → substitution; product of unlike types → parts; rational → partial fractions — state the choice.",
+    "∫f′/f = ln|f| — the derivative-over-function pattern is worth spotting before any heavy method."
+  ],
+  "mcs": [
+    {
+      "question": "∫ f′(x)/f(x) dx =",
+      "options": [
+        "f(x)",
+        "ln|f(x)| + C",
+        "f²/2",
+        "1/f"
+      ],
+      "answer": "B",
+      "explanation": "The log pattern — substitution u = f."
+    },
+    {
+      "question": "By parts is essential for:",
+      "options": [
+        "x²",
+        "x ln x",
+        "sin x",
+        "eˣ"
+      ],
+      "answer": "B",
+      "explanation": "Product of unlike types (algebraic × log)."
+    },
+    {
+      "question": "Partial fractions suit:",
+      "options": [
+        "Roots",
+        "Rational functions",
+        "Trig products",
+        "Exponentials"
+      ],
+      "answer": "B",
+      "explanation": "Decompose P/Q into simpler fractions."
+    }
+  ],
+  "specialNotes": [
+    "Substitution changes the limits in DEFINITE integrals — convert before integrating in u.",
+    "Cyclic by-parts (eˣ·trig) returns to the start — solve the linear equation for the integral."
+  ],
+  "importantTasks": [
+    "Integrate six functions across substitution, parts and partial fractions.",
+    "Solve one cyclic by-parts integral completely."
+  ],
+  "importantNotes": [
+    "Spot ∫f′/f first (→ ln|f|); then substitution; then parts; partial fractions last — the triage order.",
+    "By-parts: u by LIATE (Log, Inverse trig, Algebraic, Trig, Exponential)."
   ]
 }

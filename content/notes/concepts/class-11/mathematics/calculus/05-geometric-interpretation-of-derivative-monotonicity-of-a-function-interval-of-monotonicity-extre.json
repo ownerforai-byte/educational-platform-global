@@ -24,7 +24,6 @@
     "```svg f′ sign map: rise, peak, fall, valley, rise\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M80 180 C 160 60, 240 60, 320 140 C 380 200, 440 200, 540 80\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><circle cx=\"200\" cy=\"75\" r=\"5\" fill=\"#991b1b\"/><circle cx=\"420\" cy=\"198\" r=\"5\" fill=\"#166534\"/><text x=\"200\" y=\"55\" fill=\"#991b1b\">max: f&#8242; + &#8594; &#8722;</text><text x=\"440\" y=\"225\" fill=\"#166534\">min: f&#8242; &#8722; &#8594; +</text></g></svg>\n```"
   ],
   "confusion": [
-    "❌ treat \"Geometric interpretation of derivative\" as one blob → ✅ split into: geometric interpretation of derivative, monotonicity of a function, interval of monotonicity.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain.."
@@ -61,9 +60,8 @@
     "2nd-deriv test: f′(c) = 0, f′′(c) > 0 ⟹ min; < 0 ⟹ max"
   ],
   "numericals": [
-    "Use  f'(x) = lim [f(x+h)−f(x)]/h  — pick reasonable values, solve, and check the units.",
-    "Use  (fg)' = f'g + fg'  — pick reasonable values, solve, and check the units.",
-    "Use  d/dx xⁿ = nx^{n−1}  — pick reasonable values, solve, and check the units."
+    "Maximise area of a rectangle with perimeter 40: sides 10×10 (square) — set A = x(20−x), A′ = 0.",
+    "Rate: ladder sliding, dx/dt related to dy/dt via x² + y² = k² — related-rates template."
   ],
   "keyPoints": [
     "Geometric reading: f'(c) = tangent slope; f' > 0 rising, f' < 0 falling, f' = 0 stationary; f'' > 0 concave up, f'' < 0 concave down, f'' sign change = inflection. Monotonicity theorem: f' > 0 on interval => strictly increasing (MVT proof); procedure: solve f' = 0/undefined, sign chart, read intervals. Critical point: f' = 0 or undefined (Fermat: interior extrema need f' = 0); critical != extremum (x^3 at 0 - inflection). First-derivative test: sign change + to - = local max, - to + = local min. Second-derivative test: f'(c) = 0, f''(c) > 0 => min, < 0 => max, = 0 inconclusive. Closed-interval method: compare f at critical points AND endpoints for absolute extrema."
@@ -165,5 +163,78 @@
   ],
   "examNotes": [
     "Present the sign chart as a numbered line with test values - the visible chart is the analysis the marker checks."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the intervals of increase of f(x) = x² − 4x + 3.",
+      "steps": [
+        "f′(x) = 2x − 4 > 0",
+        "x > 2"
+      ],
+      "answer": "Increasing on (2, ∞), decreasing on (−∞, 2)."
+    },
+    {
+      "id": "2",
+      "question": "Find the extreme values of f(x) = x³ − 3x.",
+      "steps": [
+        "f′ = 3x² − 3 = 0 → x = ±1",
+        "f″ = 6x: at x=1 f″>0 (min, f=−2); x=−1 f″<0 (max, f=2)"
+      ],
+      "answer": "Local max 2 at x = −1; local min −2 at x = 1."
+    },
+    {
+      "id": "3",
+      "question": "State the tangent and normal to y = x² at x = 1.",
+      "steps": [
+        "Slope m = 2x = 2",
+        "Tangent: y − 1 = 2(x − 1) → y = 2x − 1",
+        "Normal slope = −1/2"
+      ],
+      "answer": "Tangent y = 2x − 1; normal y = (−x/2) + 3/2."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "At a local maximum of a differentiable function:",
+      "options": [
+        "f′ = 0, f″ > 0",
+        "f′ = 0, f″ < 0",
+        "f′ > 0",
+        "f″ = 0"
+      ],
+      "answer": "B",
+      "explanation": "Second-derivative test for maxima."
+    },
+    {
+      "question": "The tangent slope to y = f(x) at x = a is:",
+      "options": [
+        "f(a)",
+        "f′(a)",
+        "f″(a)",
+        "1/f′(a)"
+      ],
+      "answer": "B",
+      "explanation": "Derivative = slope of tangent."
+    },
+    {
+      "question": "A point of inflection has:",
+      "options": [
+        "f′ = 0 always",
+        "f″ changing sign",
+        "f = 0",
+        "Vertical tangent"
+      ],
+      "answer": "B",
+      "explanation": "Concavity flips there."
+    }
+  ],
+  "specialNotes": [
+    "f′ = 0 gives stationary points — classify with f″ (or a sign chart); endpoints can hold absolute extrema.",
+    "Monotonicity: f′ > 0 → increasing, f′ < 0 → decreasing on an interval — state intervals, not points."
+  ],
+  "importantTasks": [
+    "Complete one full max/min investigation: critical points, second-derivative test, values.",
+    "Find tangent and normal lines for one curve at a given point."
   ]
 }

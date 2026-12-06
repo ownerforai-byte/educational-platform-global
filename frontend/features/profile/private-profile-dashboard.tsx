@@ -916,6 +916,19 @@ export function PrivateProfileDashboard({
                       <h1 className="min-w-0 max-w-full truncate text-2xl font-extrabold tracking-tight">
                         {displayName}
                       </h1>
+                      {/* Verified tick, colored by tier: Plus blue, Pro rose, Owner amber. */}
+                      {tier === "plus" || tier === "pro" || tier === "owner" ? (
+                        <span
+                          role="img"
+                          aria-label={`Verified ${ACCESS_LABELS[tier]}`}
+                          title={`Verified ${ACCESS_LABELS[tier]}`}
+                          className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-white ${
+                            tier === "owner" ? "bg-amber-500" : tier === "pro" ? "bg-rose-500" : "bg-blue-500"
+                          }`}
+                        >
+                          <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                        </span>
+                      ) : null}
                       <span
                         className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border px-2 py-0.5 text-[10px] font-bold ${badge.className}`}
                       >

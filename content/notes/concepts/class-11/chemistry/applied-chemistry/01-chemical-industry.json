@@ -181,7 +181,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the importance of the chemical industry with four product classes.",
+      "steps": [
+        "Converts raw materials to value-added products",
+        "Fertilisers and agrochemicals — food supply",
+        "Pharmaceuticals — health; Polymers — materials; Fuels — energy"
+      ],
+      "answer": "Fertilisers, medicines, polymers and fuels."
+    },
+    {
+      "id": "2",
+      "question": "List the stages in producing a new product.",
+      "steps": [
+        "Research/idea → laboratory synthesis",
+        "Pilot plant trial → full-scale design",
+        "Production, quality control, marketing"
+      ],
+      "answer": "R&D → lab → pilot plant → plant → market."
+    },
+    {
+      "id": "3",
+      "question": "Define the cash-flow cycle of production.",
+      "steps": [
+        "Cash out: plant, raw materials, energy, labour",
+        "Cash in: sales revenue",
+        "Reinvestment continues the cycle; early years are negative"
+      ],
+      "answer": "Investment → production → sales → reinvestment."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "PolymerBuilder",

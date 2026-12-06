@@ -153,7 +153,10 @@
   "examShortTricks": [
     "Recall the formula for Bio-inorganic Chemistry Introduction."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "Bio-inorganic answers must name the protein/site with the metal: Fe–haemoglobin, Mg–chlorophyll, Zn–carbonic anhydrase, Co–B12.",
+    "For toxicity, name the target: Pb/Cd/Hg — nervous system and kidneys; Fe overload — liver; As — skin and cancers."
+  ],
   "mcs": [
     {
       "question": "Question about 01 bio inorganic intro?",
@@ -186,7 +189,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define bio-inorganic chemistry with two examples.",
+      "steps": [
+        "Study of metal ions in biological systems",
+        "Fe in haemoglobin (O₂ transport)",
+        "Mg in chlorophyll (photosynthesis)"
+      ],
+      "answer": "Inorganic (metal-ion) chemistry of life — Fe/haemoglobin, Mg/chlorophyll."
+    },
+    {
+      "id": "2",
+      "question": "Distinguish macro and micro nutrients with examples.",
+      "steps": [
+        "Macro — gram daily needs: Ca, P, Na, K, Mg, Cl",
+        "Micro/trace — mg–µg: Fe, Cu, Zn, Co, Cr, I",
+        "Both essential; dose scales differ by ~10⁴"
+      ],
+      "answer": "Macro: Ca, K; micro: Fe, Zn."
+    },
+    {
+      "id": "3",
+      "question": "Why is the dose of a metal ion critical in biology?",
+      "steps": [
+        "Deficiency causes disease (Fe → anaemia)",
+        "Excess causes toxicity (Fe overload → organ damage)",
+        "A narrow therapeutic window separates the two"
+      ],
+      "answer": "Essential metals are healthy only within a narrow concentration window."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "BioinorganicViewer",

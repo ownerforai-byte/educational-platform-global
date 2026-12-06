@@ -54,6 +54,7 @@ import {
   Globe,
   Sigma,
   Target,
+  Calculator,
   Search,
   Lightbulb,
   FileText,
@@ -201,7 +202,7 @@ const primaryItems: NavItem[] = [
   { href: "/referrals",     label: "Referrals",          icon: Gift,          minLevel: "plus",    hideFromSidebar: true },
   { href: "/site-index",    label: "Everything Index",   icon: ListTree,      minLevel: "pro"     },
   { href: "/levels",        label: "Curriculum Levels",  icon: Compass,       minLevel: "pro"     },
-  { href: "/exams",         label: "Exam Hub",           icon: GraduationCap, minLevel: "plus", hideFromSidebar: true },
+  { href: "/exams",         label: "Exam Hub",           icon: GraduationCap, minLevel: "guest", hideFromSidebar: true },
   { href: "/revision",      label: "Quick Revision",     icon: Repeat,        minLevel: "plus"    },
   { href: "/leaderboard",   label: "Leaderboard",        icon: Award,         minLevel: "plus"    },
   { href: "/goals",         label: "Study Goals",        icon: Target,        minLevel: "member"  },
@@ -332,6 +333,8 @@ const toolsItems: NavItem[] = [
   { href: "/ai",           label: "AI Tools",                icon: Bot,        minLevel: "plus", hideFromSidebar: true, hideWhenLocked: true },
   { href: "/practice",     label: "Practice Hub",            icon: Target,     minLevel: "plus", hideFromSidebar: true, hideWhenLocked: true },
   { href: "/ai/community", label: "Community",               icon: Users,      minLevel: "guest" },
+  { href: "/exams/cee",    label: "CEE Medical Entrance",    icon: Target,     minLevel: "guest", hideFromSidebar: true },
+  { href: "/exams/ioe",    label: "IOE Engineering Entrance", icon: Calculator, minLevel: "guest", hideFromSidebar: true },
   { href: "/ai/math",      label: "Veer Math Solver",        icon: Sigma,      minLevel: "plus", hideWhenLocked: true },
   { href: "/ai/deep-dive", label: "Deep Concept Studio",     icon: Lightbulb,  minLevel: "plus", hideWhenLocked: true },
   { href: "/ai/diagrams",  label: "Diagram Hub",             icon: Shapes,     minLevel: "plus", hideWhenLocked: true },
@@ -352,8 +355,6 @@ const toolsItems: NavItem[] = [
 
   // Exam tracks (Plus and above)
   { href: "/exams/neb",    label: "NEB Board Exam",          icon: GraduationCap, minLevel: "plus" },
-  { href: "/exams/cee",    label: "CEE Medical Entrance",    icon: Target,     minLevel: "plus"  },
-  { href: "/exams/ioe",    label: "IOE Engineering Entrance", icon: Target,    minLevel: "plus"  },
 ];
 
 /**

@@ -147,7 +147,10 @@
   "examShortTricks": [
     "Recall the formula for Ozone."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "Ozone-layer depletion: cause (CFCs → Cl• radicals), one effect (UV-B → skin cancer, crop damage), one control (Montreal Protocol) — a guaranteed long-question frame.",
+    "Draw the bent O₃ structure with the 117° angle and label the coordinate-bond resonance forms."
+  ],
   "mcs": [
     {
       "question": "Question about 03 ozone?",
@@ -180,7 +183,48 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "How is ozone prepared from oxygen?",
+      "steps": [
+        "Silent electric discharge in an ozoniser",
+        "3O₂ ⇌ 2O₃ (endothermic, ~10% conversion)",
+        "Low temperature favours O₃"
+      ],
+      "answer": "Silent discharge on dry oxygen in an ozoniser."
+    },
+    {
+      "id": "2",
+      "question": "Describe the structure of ozone.",
+      "steps": [
+        "Bent molecule, angle ≈ 117°",
+        "Resonance hybrid of two forms",
+        "Bond order 1.5; central O carries partial + charge"
+      ],
+      "answer": "Bent, resonance-stabilised with two equal bonds (~128 pm)."
+    },
+    {
+      "id": "3",
+      "question": "Give the test for ozone.",
+      "steps": [
+        "Ozone oxidises iodide to iodine",
+        "Starch–iodide paper turns blue",
+        "O₃ + 2KI + H₂O → 2KOH + I₂ + O₂"
+      ],
+      "answer": "Blue starch–iodide paper (also 'tailing' of mercury)."
+    },
+    {
+      "id": "4",
+      "question": "State three uses of ozone.",
+      "steps": [
+        "Disinfecting drinking water (no residual taste)",
+        "Bleaching oils, waxes, starch",
+        "Air purification and ozonolysis in organic labs"
+      ],
+      "answer": "Water disinfection, bleaching, air purification."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "NonmetalReactSim",

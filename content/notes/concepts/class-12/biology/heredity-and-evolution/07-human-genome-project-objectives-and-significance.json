@@ -23,7 +23,7 @@
     "**Summary.** The HGP read all 3.1 billion base pairs of the human genome (1990–2003), discovered the real gene count, spun off cheap sequencing, comparative genomics and genomic medicine, and pioneered project-level ethics (ELSI). **Self-check:** can you name one goal, one method and one significance point for each of medicine, biology and ethics?"
   ],
   "confusion": [
-    "❌ treat \"Human genome project — objectives\" as one blob → ✅ split into: human genome project — objectives, significance.",
+    "❌ More genes = more complex organism. ✅ Humans have ~20k genes, rice has more — complexity lies in regulation.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -69,5 +69,58 @@
     "Trick 2: Two approaches: expressed sequence tags (EST) and sequence annotation; methods: Sanger sequencing + BAC/YAC clones + overlaps.",
     "Trick 3: Findings to quote: only ~2% codes for proteins; genes are unevenly distributed; SNP mapping; ~1.4 million SNPs identified.",
     "Trick 4: Significance: medicine (gene therapy, pharmacogenomics), forensics, evolutionary comparison — three applications."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the objectives and significance of the Human Genome Project.",
+      "steps": [
+        "Objective — sequence all ~3 billion base pairs, ~20,000–25,000 genes",
+        "Identify all genes and their locations",
+        "Store data in databases; address ethical-legal-social issues (ELSI)",
+        "Completed 2003; methods — BAC contigs, Sanger sequencing"
+      ],
+      "answer": "HGP sequenced the human genome, catalogued genes and opened genomic medicine."
+    }
+  ],
+  "examNotes": [
+    "Quote approximate figures (3 × 10⁹ bp; ~20–25k genes) — numbers earn marks."
+  ],
+  "mcs": [
+    {
+      "question": "HGP was completed in:",
+      "options": [
+        "1990",
+        "2003",
+        "2010",
+        "1985"
+      ],
+      "answer": "B",
+      "explanation": "Draft 2001, complete 2003."
+    },
+    {
+      "question": "Human genes number roughly:",
+      "options": [
+        "100,000",
+        "20,000–25,000",
+        "1,000",
+        "500,000"
+      ],
+      "answer": "B",
+      "explanation": "Fewer than once predicted."
+    }
+  ],
+  "specialNotes": [
+    "ELSI (ethical, legal, social implications) was built into HGP — a distinctive feature worth one line."
+  ],
+  "importantNotes": [
+    "HGP: complete human sequence, gene catalogue, databases, ELSI.",
+    "Genomic medicine and comparative genomics are its legacies."
+  ],
+  "numericals": [
+    "Significance-drill: list five HGP outcomes with one application each."
+  ],
+  "importantTasks": [
+    "List five HGP objectives and match each to one application."
   ]
 }

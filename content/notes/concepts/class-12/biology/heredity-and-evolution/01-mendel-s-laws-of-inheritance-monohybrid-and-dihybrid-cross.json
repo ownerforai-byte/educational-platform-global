@@ -24,7 +24,7 @@
     "**Summary.** Mendel's factors (genes) occur in pairs, separate cleanly during gamete formation (Law of Segregation — 3:1, 1:2:1), and pairs for different traits assort independently (Law of Independent Assortment — 9:3:3:1). Dominance hides recessive alleles in the phenotype but never destroys them. **Self-check:** can you reproduce the 2×2 and 4×4 grids from memory, and explain why the test cross is the single most useful cross in genetics?"
   ],
   "confusion": [
-    "❌ treat \"Mendel's laws of inheritance — monohybrid\" as one blob → ✅ split into: mendel's laws of inheritance — monohybrid, dihybrid cross.",
+    "❌ Genotype and phenotype ratios are always equal. ✅ Only with complete dominance does 3:1 (pheno) coexist with 1:2:1 (geno).",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -70,5 +70,68 @@
     "Trick 2: Dihybrid: TtYy × TtYy → 9:3:3:1 — quote the law of independent assortment for the ratio; test cross with a double recessive gives 1:1:1:1.",
     "Trick 3: Three laws in one line each: dominance (one allele masks), segregation (alleles separate in gametes), independent assortment (genes on different chromosomes assort freely).",
     "Trick 4: Test cross identifies an unknown genotype: with a homozygous recessive, all-dominant offspring → parent homozygous; 1:1 → heterozygous."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Solve a monohybrid and a dihybrid cross with ratios.",
+      "steps": [
+        "Monohybrid Tt × Tt → 3:1 phenotype, 1:2:1 genotype",
+        "Dihybrid RrYy × RrYy → 9:3:3:1",
+        "Show Punnett squares",
+        "Test cross concept (F1 × recessive)"
+      ],
+      "answer": "Cross-solving with Punnett squares and standard ratios."
+    },
+    {
+      "id": "2",
+      "question": "Explain Mendel's laws and their chromosomal basis.",
+      "steps": [
+        "Segregation — alleles separate; parallels homolog separation in meiosis I",
+        "Independent assortment — different chromosome pairs align independently",
+        "Exceptions preview — linkage"
+      ],
+      "answer": "Mendelian behaviour maps directly onto meiotic chromosome behaviour."
+    }
+  ],
+  "examNotes": [
+    "Always show working; a bare ratio without the square loses method marks."
+  ],
+  "mcs": [
+    {
+      "question": "A test cross reveals the genotype by crossing with:",
+      "options": [
+        "Homozygous dominant",
+        "Homozygous recessive",
+        "Heterozygote",
+        "Itself"
+      ],
+      "answer": "B",
+      "explanation": "Recessive unmasks alleles."
+    },
+    {
+      "question": "Independent assortment reflects:",
+      "options": [
+        "Linkage",
+        "Random metaphase-I alignment",
+        "Mitosis",
+        "DNA repair"
+      ],
+      "answer": "B",
+      "explanation": "Meiotic orientation."
+    }
+  ],
+  "specialNotes": [
+    "Linkage and epistasis are the standard 'when laws fail' follow-ups — mention them briefly."
+  ],
+  "importantNotes": [
+    "Monohybrid 3:1; dihybrid 9:3:3:1; test cross diagnoses genotype.",
+    "Chromosomal basis: meiosis I mechanics."
+  ],
+  "numericals": [
+    "Cross-drill: three crosses (monohybrid, test, dihybrid) with full squares and ratios."
+  ],
+  "importantTasks": [
+    "Solve three crosses (monohybrid, test, dihybrid) with full Punnett squares from memory."
   ]
 }

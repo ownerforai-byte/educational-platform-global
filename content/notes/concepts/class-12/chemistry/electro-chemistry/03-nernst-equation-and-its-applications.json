@@ -23,7 +23,6 @@
     "**Nernst — applications classified**\n\n| Application | Use | Result |\n|---|---|---|\n| Non-standard E | Concentration correction | E falls as products rise |\n| K from E | Equilibrium constant | ln K = nFE/RT |"
   ],
   "confusion": [
-    "❌ treat \"Nernst equation\" as one blob → ✅ split into: nernst equation, its applications.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ electrochemical cell e = e_cathode − e_anode; δg = −nfe. standard: 25 °c, 1 m, 1 atm.."
@@ -58,9 +57,8 @@
     "m = (M/F)Q"
   ],
   "numericals": [
-    "Use  ΔG = −nFE  — pick reasonable values, solve, and check the units.",
-    "Use  E = E° − (0.0592/n)log Q (25°C)  — pick reasonable values, solve, and check the units.",
-    "Use  m = (M/F)Q  — pick reasonable values, solve, and check the units."
+    "E° = 0.46 V, n = 2 → log K = 2 × 0.46/0.0591 = 15.6 → K ≈ 4 × 10¹⁵.",
+    "Zn|Zn²⁺(0.01 M)||Cu²⁺(0.1 M)|Cu: E = 1.10 − 0.0296 log(0.01/0.1) = 1.10 + 0.0296 ≈ 1.13 V."
   ],
   "keyPoints": [
     "• Nernst equation",
@@ -83,5 +81,98 @@
     "Trick 2: Pure solids/liquids and 1 M standard states drop out of Q — only ion concentrations appear for metal–metal-ion electrodes.",
     "Trick 3: Equilibrium condition: E = 0 → E° = (0.0591/n)·log Kc — the Kc-from-E° numerical is a two-line substitution.",
     "Trick 4: pH electrodes: E depends linearly on log[H+] — quote 'every unit of pH changes E by 0.0591 V' for the H-electrode question."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Write the Nernst equation for a general cell at 298 K.",
+      "steps": [
+        "E = E° − (0.0591/n) log Q",
+        "Q = product of product activities ÷ reactant activities",
+        "n = electrons transferred"
+      ],
+      "answer": "E = E° − (0.0591/n)·log Q (298 K)."
+    },
+    {
+      "id": "2",
+      "question": "Apply the Nernst equation to the Daniell cell with [Zn²⁺] = 1 M, [Cu²⁺] = 0.1 M.",
+      "steps": [
+        "E = 1.10 − (0.0591/2) log([Zn²⁺]/[Cu²⁺])",
+        "= 1.10 − 0.0296 log(10)",
+        "= 1.10 − 0.0296"
+      ],
+      "answer": "E ≈ 1.07 V."
+    },
+    {
+      "id": "3",
+      "question": "Relate E°cell to the equilibrium constant K.",
+      "steps": [
+        "At equilibrium E = 0, Q = K",
+        "E° = (0.0591/n) log K",
+        "log K = nE°/0.0591"
+      ],
+      "answer": "E° = (0.0591/n) log K."
+    },
+    {
+      "id": "4",
+      "question": "How does dilution of the electrolyte affect cell potential?",
+      "steps": [
+        "Q changes as concentrations drop",
+        "Nernst term shifts E",
+        "Cell potential falls toward 0 as the cell runs down"
+      ],
+      "answer": "E changes with log Q; diluted reactant-side ions lower E."
+    }
+  ],
+  "examNotes": [
+    "Watch the Q direction: products over reactants for the CELL reaction as written — flipping the cell flips the log term sign.",
+    "Numericals usually need only one log step — keep 0.0591/n together and quote log values to 2 decimals."
+  ],
+  "mcs": [
+    {
+      "question": "At 298 K, the Nernst equation uses the factor:",
+      "options": [
+        "0.0591/n",
+        "0.0591·n",
+        "2.303RT/nF only at 25 °C",
+        "n/0.0591"
+      ],
+      "answer": "A",
+      "explanation": "2.303RT/F = 0.0591 V at 298 K, divided by n electrons."
+    },
+    {
+      "question": "When the cell reaches equilibrium, E equals:",
+      "options": [
+        "E°",
+        "0",
+        "∞",
+        "−E°"
+      ],
+      "answer": "B",
+      "explanation": "No driving force remains at equilibrium; E = 0 and Q = K."
+    },
+    {
+      "question": "If [Cu²⁺] is increased in the Daniell cell, E will:",
+      "options": [
+        "Fall",
+        "Rise",
+        "Stay same",
+        "Become negative"
+      ],
+      "answer": "B",
+      "explanation": "Q = [Zn²⁺]/[Cu²⁺] falls → −log Q rises → E rises."
+    }
+  ],
+  "specialNotes": [
+    "Concentration cells generate voltage purely from concentration difference (E° = 0) — a neat Nernst application examiners love.",
+    "The Nernst equation applies to electrode potentials too: E(Mⁿ⁺/M) = E° + (0.0591/n) log[Mⁿ⁺]."
+  ],
+  "importantTasks": [
+    "Compute E for one Daniell variant with non-standard concentrations.",
+    "Convert one E° into K using log K = nE°/0.0591 and interpret the magnitude."
+  ],
+  "importantNotes": [
+    "E = E° − (0.0591/n)·log Q at 298 K; E = 0 and Q = K at equilibrium.",
+    "log K = nE°/0.0591 links cell potential to equilibrium constant."
   ]
 }

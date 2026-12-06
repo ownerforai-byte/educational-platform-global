@@ -22,7 +22,6 @@
     "**Conductance — quantities classified**\n\n| Quantity | Definition | Trend |\n|---|---|---|\n| Conductivity | k = G l/a | Falls on dilution |\n| Molar conductivity | k/M | Rises on dilution |"
   ],
   "confusion": [
-    "❌ treat \"Conductance of electrolytic solutions\" as one blob → ✅ split into: conductance of electrolytic solutions.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ colligative properties depend on number of solute particles: relative lowering of vapour pressure δp/p = x₂ (raoult).."
@@ -57,9 +56,8 @@
     "Δp/p = x₂ (Raoult)"
   ],
   "numericals": [
-    "Use  ΔT_b = K_b m  — pick reasonable values, solve, and check the units.",
-    "Use  π = CRT  — pick reasonable values, solve, and check the units.",
-    "Use  Δp/p = x₂ (Raoult)  — pick reasonable values, solve, and check the units."
+    "κ = 0.014 S cm⁻¹, cell constant 1.2 cm⁻¹ → G = κ/l = 0.014/1.2 = 0.0117 S... (verify: G = κ/cell constant).",
+    "0.1 M KCl with κ = 0.0129 S cm⁻¹: Λm = 1000 × 0.0129/0.1 = 129 S cm² mol⁻¹."
   ],
   "keyPoints": [
     "• Conductance of electrolytic solutions"
@@ -81,5 +79,88 @@
     "Trick 2: Λm rises on dilution (more dissociation) while κ falls (fewer ions per cm³) — the contrast is the standard 2-mark answer.",
     "Trick 3: Strong electrolytes: Λm = Λ°m − A√c (Kohlrausch, small slope); weak: Λ°m by extrapolation fails — use Kohlrausch's law of independent migration instead.",
     "Trick 4: Λ°m of weak electrolyte = sum of Λ° of ion pairs, e.g. Λ°(CH3COOH) = Λ°(HCl) + Λ°(CH3COONa) − Λ°(NaCl) — the classic combination numerical."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define conductance, specific conductance and molar conductance.",
+      "steps": [
+        "Conductance G = 1/R (siemens)",
+        "Specific κ = G × cell constant (S cm⁻¹)",
+        "Λm = 1000κ/M (S cm² mol⁻¹)"
+      ],
+      "answer": "G from resistance; κ per cm³; Λm per mole."
+    },
+    {
+      "id": "2",
+      "question": "State Kohlrausch's law of independent migration of ions.",
+      "steps": [
+        "Λ°m = ν₊λ°₊ + ν₋λ°₋",
+        "Each ion contributes its limiting molar conductivity independently",
+        "Valid at infinite dilution only"
+      ],
+      "answer": "Limiting molar conductivity is the sum of the ions' individual contributions."
+    },
+    {
+      "id": "3",
+      "question": "Why does molar conductance rise on dilution while specific conductance falls?",
+      "steps": [
+        "Dilution → fewer ions per cm³ → κ falls",
+        "But per mole, ions separate more fully → Λm rises",
+        "Weak electrolytes show the steeper rise (more ionisation)"
+      ],
+      "answer": "κ counts ions per volume; Λm counts ions per mole — dilution helps the latter."
+    }
+  ],
+  "examNotes": [
+    "Λm = 1000κ/M — the factor 1000 converts cm³ to litres; forgetting it is the standard error.",
+    "Cell constant = l/a; conductance measurements must quote it — state it in every conductivity numerical."
+  ],
+  "mcs": [
+    {
+      "question": "Molar conductance is defined as:",
+      "options": [
+        "κ × M",
+        "1000κ/M",
+        "M/κ",
+        "κ/M"
+      ],
+      "answer": "B",
+      "explanation": "Λm = 1000κ/M in S cm² mol⁻¹."
+    },
+    {
+      "question": "On dilution, specific conductance of an electrolyte:",
+      "options": [
+        "Increases",
+        "Decreases",
+        "Constant",
+        "Doubles"
+      ],
+      "answer": "B",
+      "explanation": "Fewer ions per unit volume → κ falls even though Λm rises."
+    },
+    {
+      "question": "Kohlrausch's law holds at:",
+      "options": [
+        "Any concentration",
+        "Infinite dilution",
+        "High temperature",
+        "Saturation"
+      ],
+      "answer": "B",
+      "explanation": "Ion independence requires negligible inter-ionic effects — infinite dilution."
+    }
+  ],
+  "specialNotes": [
+    "Λ°m for weak electrolytes (CH₃COOH) cannot be measured directly — obtain it from strong electrolytes via Kohlrausch's law; quote this method.",
+    "Degree of dissociation α = Λm/Λ°m — connect conductance data to weak-electrolyte ionisation."
+  ],
+  "importantTasks": [
+    "Compute Λm for one strong and one weak electrolyte and compare their dilution behaviour.",
+    "Derive Λ°(CH₃COOH) from Λ°(HCl), Λ°(NaCl) and Λ°(CH₃COONa) using Kohlrausch additivity."
+  ],
+  "importantNotes": [
+    "Λm = 1000κ/M; on dilution κ falls but Λm rises — they count different things.",
+    "Kohlrausch's law (Λ°m = Σ νλ°) holds at infinite dilution and yields Λ° for weak electrolytes indirectly."
   ]
 }

@@ -350,5 +350,57 @@
       "answer": "B",
       "explanation": "The original speaker becomes he and the present am backshifts to was in this past reporting context."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Convert to passive: 'The chef prepares the meal.'",
+      "steps": [
+        "Object → subject: the meal",
+        "Verb → is prepared",
+        "Agent optional: (by the chef)"
+      ],
+      "answer": "The meal is prepared (by the chef)."
+    },
+    {
+      "id": "2",
+      "question": "Change to indirect speech: He said, 'I am tired.'",
+      "steps": [
+        "Reporting verb in past → backshift",
+        "am → was; I → he",
+        "Pronoun and tense shift"
+      ],
+      "answer": "He said that he was tired."
+    },
+    {
+      "id": "3",
+      "question": "Indirect speech of a question: She said, 'Where do you live?'",
+      "steps": [
+        "Question → statement order",
+        "do you live → you lived",
+        "Introductory 'asked' + wh-word"
+      ],
+      "answer": "She asked where I lived."
+    }
+  ],
+  "examNotes": [
+    "Passive conversion map: present → am/is/are + V3; past → was/were + V3; future → will be + V3; modal → modal + be + V3.",
+    "Backshift table: present → past; past → past perfect; will → would; can → could; here → there; now → then."
+  ],
+  "specialNotes": [
+    "No-backshift cases: universal truths and still-true statements — 'The earth is round' stays present.",
+    "Agent-by-phrase is dropped when obvious or unknown — passive hides the doer deliberately."
+  ],
+  "importantTasks": [
+    "Complete a 10-item voice conversion set spanning all tenses.",
+    "Complete a 10-item narration set: statements, questions, commands, exclamations."
+  ],
+  "importantNotes": [
+    "Passive = be (in the tense) + V3 (+ by-agent optionally).",
+    "Indirect speech: backshift tenses, shift pronouns and time/place words, change question word order."
+  ],
+  "numericals": [
+    "Voice drill: convert five sentences active↔passive across tenses (present, past, future, modals).",
+    "Narration drill: convert five direct sentences (statement, question, command) into indirect speech with correct backshift."
   ]
 }

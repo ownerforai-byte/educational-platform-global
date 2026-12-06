@@ -55,6 +55,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -113,10 +114,20 @@ fun SettingsScreen(
     var examDate by rememberSaveable { mutableStateOf("") }
     var targetPercent by rememberSaveable { mutableStateOf("") }
     var dailyMinutes by rememberSaveable { mutableStateOf("60") }
-    var notifyDailyReminder by rememberSaveable { mutableStateOf(false) }
-    var notifyStreakAlerts by rememberSaveable { mutableStateOf(false) }
+    // Notification switches are persisted (NotificationPrefs), not session-only.
+    val savedNotificationPrefs = remember {
+        com.ravikisan.platform.compose.data.notifications.NotificationPrefs(context)
+    }
+    var notifyDailyReminder by rememberSaveable { mutableStateOf(savedNotificationPrefs.dailyReminder) }
+    var notifyStudyAwareness by rememberSaveable { mutableStateOf(savedNotificationPrefs.studyAwareness) }
+    var notifyStreakAlerts by rememberSaveable { mutableStateOf(savedNotificationPrefs.streakAlerts) }
     var reduceMotion by rememberSaveable { mutableStateOf(false) }
     var rated by rememberSaveable { mutableStateOf(false) }
+
+    // Re-arm scheduled work on entry so a reinstall/restore keeps the reminders.
+    LaunchedEffect(Unit) {
+        com.ravikisan.platform.compose.data.notifications.StudyReminderScheduler.apply(context)
+    }
 
     Column(
         modifier = Modifier
@@ -251,11 +262,40 @@ fun SettingsScreen(
 
             // ── Notifications & accessibility ──────────────────────────
             GroupCard(Icons.Filled.Bell, RnAccent.rose, "Notifications & accessibility") {
-                SettingsRow(Icons.Filled.Bell, RnAccent.amber, "Daily study reminder") {
-                    Switch(checked = notifyDailyReminder, onCheckedChange = { notifyDailyReminder = it })
+                val notificationPrefs = remember { com.ravikisan.platform.compose.data.notifications.NotificationPrefs(context) }
+                SettingsRow(Icons.Filled.Bell, RnAccent.amber, "Daily study reminder", "One reminder a day at 7 PM") {
+                    Switch(
+                        checked = notifyDailyReminder,
+                        onCheckedChange = {
+                            notifyDailyReminder = it
+                            notificationPrefs.dailyReminder = it
+                            com.ravikisan.platform.compose.data.notifications.StudyReminderScheduler.apply(context)
+                        },
+                    )
+                }
+                SettingsRow(
+                    Icons.Filled.Bell,
+                    RnAccent.violet,
+                    "Study-awareness reminder",
+                    "Every 5 minutes: grammar & NEB concept tips",
+                ) {
+                    Switch(
+                        checked = notifyStudyAwareness,
+                        onCheckedChange = {
+                            notifyStudyAwareness = it
+                            notificationPrefs.studyAwareness = it
+                            com.ravikisan.platform.compose.data.notifications.StudyReminderScheduler.apply(context)
+                        },
+                    )
                 }
                 SettingsRow(Icons.Filled.Award, RnAccent.violet, "Streak & achievement alerts") {
-                    Switch(checked = notifyStreakAlerts, onCheckedChange = { notifyStreakAlerts = it })
+                    Switch(
+                        checked = notifyStreakAlerts,
+                        onCheckedChange = {
+                            notifyStreakAlerts = it
+                            notificationPrefs.streakAlerts = it
+                        },
+                    )
                 }
                 SettingsRow(Icons.Filled.Sun, RnAccent.blue, "Reduce motion", "Calmer transitions and animations") {
                     Switch(checked = reduceMotion, onCheckedChange = { reduceMotion = it })

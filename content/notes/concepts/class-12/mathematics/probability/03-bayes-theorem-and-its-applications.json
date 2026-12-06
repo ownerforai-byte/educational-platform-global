@@ -19,7 +19,6 @@
     "**Bayes — ingredients classified**\n\n| Ingredient | Meaning | Role |\n|---|---|---|\n| Prior | Before evidence | Split space |\n| Likelihood | P(E | Hi) | From data |\n| Posterior | P(Hi | E) | Updated |"
   ],
   "confusion": [
-    "❌ treat \"Bayes' theorem\" as one blob → ✅ split into: bayes' theorem, its applications.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -73,5 +72,87 @@
     "Trick 2: The denominator is the TOTAL probability of the observation — compute it first; every Bayes numerical is one division.",
     "Trick 3: Prior → posterior language: P(Ei) is the prior (before the evidence), P(Ei|A) the posterior — using these words earns the interpretation mark.",
     "Trick 4: Classic setups: two machines producing items, two urns drawing balls, disease testing — all reduce to the same table."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the total probability theorem.",
+      "steps": [
+        "Partition: B₁, B₂, … exhaust the space",
+        "P(A) = ΣP(Bᵢ)P(A|Bᵢ)",
+        "Weighted average of conditional probabilities"
+      ],
+      "answer": "P(A) = Σ P(Bᵢ)P(A|Bᵢ)."
+    },
+    {
+      "id": "2",
+      "question": "State Bayes' theorem.",
+      "steps": [
+        "P(Bᵢ|A) = P(Bᵢ)P(A|Bᵢ)/P(A)",
+        "Reverse conditioning — cause from effect",
+        "Denominator is the total probability"
+      ],
+      "answer": "P(Bᵢ|A) = P(Bᵢ)P(A|Bᵢ) / Σ P(Bⱼ)P(A|Bⱼ)."
+    },
+    {
+      "id": "3",
+      "question": "Factory I produces 2% defectives (60% of output), factory II 1% (40%). An item is defective — probability it came from I?",
+      "steps": [
+        "P(D) = 0.6(0.02) + 0.4(0.01) = 0.016",
+        "P(I|D) = 0.012/0.016"
+      ],
+      "answer": "3/4."
+    }
+  ],
+  "examNotes": [
+    "Bayes answers: define the partition, compute the total probability denominator, then the ratio — the three-step frame.",
+    "Prior vs posterior vocabulary: P(Bᵢ) prior, P(Bᵢ|A) posterior — quote the terms."
+  ],
+  "mcs": [
+    {
+      "question": "Bayes' theorem computes:",
+      "options": [
+        "P(A∩B)",
+        "P(cause|effect)",
+        "P(A∪B)",
+        "P(A)P(B)"
+      ],
+      "answer": "B",
+      "explanation": "Posterior probability of the partition cell."
+    },
+    {
+      "question": "The denominator in Bayes is:",
+      "options": [
+        "1",
+        "P(A) by total probability",
+        "P(B|A)",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "Normalising total probability."
+    },
+    {
+      "question": "Total probability requires the partition to be:",
+      "options": [
+        "Independent",
+        "Exhaustive (and mutually exclusive)",
+        "Equal",
+        "Binary"
+      ],
+      "answer": "B",
+      "explanation": "Complete cover, no overlaps."
+    }
+  ],
+  "specialNotes": [
+    "Base-rate fallacy: rare conditions make positive tests weak evidence — the classic Bayes teaching example.",
+    "Tree diagram layout: partitions as first branches, event as second — multiply along, then re-normalise."
+  ],
+  "importantTasks": [
+    "Solve two Bayes problems (factory, test) with complete partitions.",
+    "Compute a total probability before the posterior in each."
+  ],
+  "importantNotes": [
+    "Total probability: P(A) = Σ P(Bᵢ)P(A|Bᵢ) over an exhaustive partition.",
+    "Bayes: posterior = prior·likelihood ÷ total probability."
   ]
 }

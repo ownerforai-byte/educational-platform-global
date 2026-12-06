@@ -129,7 +129,48 @@
   "examNotes": [
     "When asked to \"name the types of metallurgy\", give all three with one concrete example equation each — a bare list of names usually scores half."
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define metallurgy and classify it into three types.",
+      "steps": [
+        "Metallurgy — science of extracting metals from ores",
+        "Hydrometallurgy — aqueous leaching/displacement (Ag, Au)",
+        "Pyrometallurgy — heat/smelting (Fe, Cu); Electrometallurgy — electrolysis (Na, Al)"
+      ],
+      "answer": "Extraction science; hydro-, pyro- and electrometallurgy."
+    },
+    {
+      "id": "2",
+      "question": "Define gangue, flux and slag with one equation.",
+      "steps": [
+        "Gangue — earthly impurity (SiO₂ in ores)",
+        "Flux — added to bind gangue (CaCO₃ for acidic gangue)",
+        "CaCO₃ + SiO₂ → CaSiO₃ (slag) + CO₂"
+      ],
+      "answer": "Flux + gangue → fusible slag, removed as it floats."
+    },
+    {
+      "id": "3",
+      "question": "Why is electrolytic refining used for copper?",
+      "steps": [
+        "Impure Cu anode dissolves",
+        "Pure Cu deposits on cathode (99.99%)",
+        "Au/Ag settle as anode mud — recovered profitably"
+      ],
+      "answer": "It gives the highest purity and recovers precious metals from the anode mud."
+    },
+    {
+      "id": "4",
+      "question": "State the thermite reaction and its use.",
+      "steps": [
+        "Fe₂O₃ + 2Al → 2Fe + Al₂O₃ + heat",
+        "Highly exothermic — molten iron produced",
+        "Used for welding rails and cracked machine parts"
+      ],
+      "answer": "Al reduces Fe₂O₃; molten iron welds on the spot."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "MetalExtractionSim",

@@ -170,7 +170,48 @@
       "explanation": "Perpendicular p orbitals overlap sideways - the pi bond."
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe sp² hybridization with an example.",
+      "steps": [
+        "One s + two p orbitals mix → three sp² orbitals",
+        "Trigonal planar, 120° apart",
+        "BF₃: three sp²–p σ bonds; one unhybridized p stays free"
+      ],
+      "answer": "BF₃ — sp², trigonal planar 120°."
+    },
+    {
+      "id": "2",
+      "question": "Show that C in ethene is sp² hybridized.",
+      "steps": [
+        "Each C bonds two H + one C → 3 regions",
+        "Three sp² orbitals form σ bonds",
+        "Unhybridized p orbitals overlap side-on → π bond"
+      ],
+      "answer": "Planar C₂H₄ with one C=C σ + π pair."
+    },
+    {
+      "id": "3",
+      "question": "Why does sp³ hybridization give 109.5°?",
+      "steps": [
+        "Four equivalent orbitals repel equally",
+        "Tetrahedral directions minimise repulsion",
+        "CH₄ bond angle measured 109.5°"
+      ],
+      "answer": "Equal repulsion among four equivalent orbitals → tetrahedron."
+    },
+    {
+      "id": "4",
+      "question": "Relate hybridization to bond angle: sp, sp², sp³.",
+      "steps": [
+        "sp — 180° (BeCl₂, C₂H₂)",
+        "sp² — 120° (BF₃, C₂H₄)",
+        "sp³ — 109.5° (CH₄)"
+      ],
+      "answer": "More s-character → larger angle: 180° > 120° > 109.5°."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "VSEPRModeler",

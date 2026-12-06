@@ -107,12 +107,6 @@ class AppShellViewModel @Inject constructor(
         }
     }
 
-    /** Website `logoutUser()` — clears the encrypted session, back to guests. */
-    fun signOut() {
-        auth.signOut()
-        _state.value = initialState()
-    }
-
     private fun initialState(): AppShellUiState {
         val user = session.getUser()
         val access = studyAccessLevelFor(user)

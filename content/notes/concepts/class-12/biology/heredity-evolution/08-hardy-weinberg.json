@@ -19,7 +19,7 @@
     "Solve at least 5 problems on hardy-weinberg equilibrium from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Compute one HW distribution."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -55,11 +55,7 @@
   ],
   "summary": "Hardy-Weinberg Equilibrium is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Hardy-Weinberg Equilibrium applies",
-    "Note 2: Hardy-Weinberg Equilibrium connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Hardy-Weinberg Equilibrium",
-    "Note 4: Remember the units and dimensions involved in Hardy-Weinberg Equilibrium",
-    "Note 5: Hardy-Weinberg Equilibrium frequently appears in examination questions"
+    "Heterozygote advantage (sickle-cell) shows balancing selection — a favourite extension."
   ],
   "importantStatements": [
     "Statement 1: Definition of Hardy-Weinberg Equilibrium",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Hardy-Weinberg Equilibrium"
   ],
   "importantNotes": [
-    "Note 1: Hardy-Weinberg Equilibrium is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Hardy-Weinberg Equilibrium",
-    "Note 3: Hardy-Weinberg Equilibrium has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Hardy-Weinberg Equilibrium",
-    "Note 5: Cross-check your answers using alternative methods for Hardy-Weinberg Equilibrium"
+    "Evolution evidence: fossils, homology, biogeography, molecules.",
+    "HW: p² + 2pq + q² = 1 under five conditions."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Hardy-Weinberg Equilibrium formula",
@@ -90,34 +83,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Hardy-Weinberg Equilibrium is in:",
+      "question": "Hardy–Weinberg equilibrium assumes:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Selection acting",
+        "No mutation, migration, selection, drift; random mating",
+        "Small population",
+        "Mutation pressure"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Five null conditions."
     },
     {
-      "question": "For Hardy-Weinberg Equilibrium, which condition is necessary?",
+      "question": "Darwin's finches illustrate:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Convergent evolution",
+        "Adaptive radiation",
+        "Genetic drift",
+        "Polyploidy"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Hardy-Weinberg Equilibrium?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Beak-form divergence."
     },
     {
       "question": "Which statement about Hardy-Weinberg Equilibrium is FALSE?",
@@ -138,10 +123,46 @@
     "Concept 5: Connection between Hardy-Weinberg Equilibrium and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Hardy-Weinberg Equilibrium",
-    "Task 2: Derive the main formula for Hardy-Weinberg Equilibrium",
-    "Task 3: Create a concept map for Hardy-Weinberg Equilibrium",
-    "Task 4: Practice previous year exam questions on Hardy-Weinberg Equilibrium",
-    "Task 5: Explain Hardy-Weinberg Equilibrium to a peer or study group"
+    "Compute one Hardy–Weinberg distribution and list the five equilibrium conditions."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Discuss evidences of evolution, adaptive radiation and Hardy–Weinberg equilibrium.",
+      "steps": [
+        "Evidences — fossils, homology, biogeography, molecular",
+        "Adaptive radiation — Darwin's finches; one ancestor → many niches",
+        "Hardy–Weinberg: p² + 2pq + q² = 1; equilibrium conditions",
+        "Disturbance — selection, drift, migration, mutation, non-random mating"
+      ],
+      "answer": "Convergent evidence lines, niche-driven radiation, and a population-genetics null model."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Hardy–Weinberg equilibrium assumes:",
+      "options": [
+        "Selection acting",
+        "No mutation, migration, selection, drift; random mating",
+        "Small population",
+        "Mutation pressure"
+      ],
+      "answer": "B",
+      "explanation": "Five null conditions."
+    },
+    {
+      "question": "Darwin's finches illustrate:",
+      "options": [
+        "Convergent evolution",
+        "Adaptive radiation",
+        "Genetic drift",
+        "Polyploidy"
+      ],
+      "answer": "B",
+      "explanation": "Beak-form divergence."
+    }
+  ],
+  "numericals": [
+    "HW drill: given p = 0.6, compute p², 2pq, q² and state conditions for equilibrium."
   ]
 }

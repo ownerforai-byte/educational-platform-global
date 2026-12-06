@@ -22,7 +22,6 @@
     "**Triple products — classified**\n\n| Product | Result | Meaning |\n|---|---|---|\n| Scalar | a.(b x c) | Volume, coplanarity |\n| Vector | a x (b x c) | Expansion |"
   ],
   "confusion": [
-    "❌ treat \"Scalar\" as one blob → ✅ split into: scalar, vector triple products.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ vectors have magnitude + direction; a = aî + bĵ + c k̂. |a| = √(a²+b²+c²).."
@@ -57,9 +56,8 @@
     "|a| = √(a²+b²+c²)"
   ],
   "numericals": [
-    "Use  a·b = a₁b₁+a₂b₂+a₃b₃  — pick reasonable values, solve, and check the units.",
-    "Use  |a×b| = |a||b|sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  |a| = √(a²+b²+c²)  — pick reasonable values, solve, and check the units."
+    "Tetrahedron volume: (1/6)|[a b c]| for coterminous edges — one computed example.",
+    "Coplanarity of four points: [AB AC AD] = 0 — translate points to vectors first."
   ],
   "keyPoints": [
     "• Scalar",
@@ -82,5 +80,88 @@
     "Trick 2: Vector triple product: a×(b×c) = b(a·c) − c(a·b) — the 'bac − cab' rule; it is NOT associative, so bracket order matters.",
     "Trick 3: Coplanarity of four points: form three vectors from one point and show their STP is zero — the standard 3-mark template.",
     "Trick 4: [a b c] changes sign on swapping two vectors; cyclic permutations preserve it — quote for sign questions."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the scalar triple product and its applications.",
+      "steps": [
+        "[a b c] = a·(b×c) = determinant of rows",
+        "Volume of parallelepiped; coplanarity test",
+        "Cyclic invariance"
+      ],
+      "answer": "Volume and coplanarity tool."
+    },
+    {
+      "id": "2",
+      "question": "Compute [a b c] for a = (1,2,1), b = (2,1,2), c = (1,1,1).",
+      "steps": [
+        "Determinant |1 2 1; 2 1 2; 1 1 1|",
+        "= 1(1−2) − 2(2−2) + 1(2−1)",
+        "= −1 + 0 + 1 = 0"
+      ],
+      "answer": "0 — the vectors are coplanar."
+    },
+    {
+      "id": "3",
+      "question": "State the vector triple product rule.",
+      "steps": [
+        "a×(b×c) = (a·c)b − (a·b)c",
+        "BAC–CAB",
+        "Not associative"
+      ],
+      "answer": "BAC–CAB rule."
+    }
+  ],
+  "examNotes": [
+    "Scalar triple product = 3×3 determinant of components — expand along the first row.",
+    "Four points coplanar ⇔ the three edge vectors from one point have zero triple product."
+  ],
+  "mcs": [
+    {
+      "question": "[a b c] = 0 means:",
+      "options": [
+        "Orthogonal",
+        "Coplanar",
+        "Collinear",
+        "Unit"
+      ],
+      "answer": "B",
+      "explanation": "Flat parallelepiped."
+    },
+    {
+      "question": "The scalar triple product changes sign when:",
+      "options": [
+        "Cycled",
+        "Two vectors swapped",
+        "Squared",
+        "Dotted"
+      ],
+      "answer": "B",
+      "explanation": "Anti-symmetric under swaps."
+    },
+    {
+      "question": "a×(b×c) equals:",
+      "options": [
+        "(a·b)c − (a·c)b",
+        "(a·c)b − (a·b)c",
+        "b(a·c) only",
+        "[abc]"
+      ],
+      "answer": "B",
+      "explanation": "BAC–CAB ordering."
+    }
+  ],
+  "specialNotes": [
+    "Interchange theorem: a·(b×c) = (a×b)·c — dot and cross may swap inside the triple product.",
+    "Linear dependence of three vectors ⇔ zero triple product — the general dimension-3 test."
+  ],
+  "importantTasks": [
+    "Compute three triple products and classify coplanarity.",
+    "Verify BAC–CAB on one numerical example."
+  ],
+  "importantNotes": [
+    "[a b c] = determinant; zero ⇔ coplanar; |·| = parallelepiped volume.",
+    "Vector triple: a×(b×c) = (a·c)b − (a·b)c — brackets matter."
   ]
 }

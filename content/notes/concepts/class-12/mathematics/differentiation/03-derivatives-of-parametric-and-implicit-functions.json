@@ -22,7 +22,6 @@
     "**Non-explicit — methods classified**\n\n| Case | Formula | Second derivative |\n|---|---|---|\n| Parametric | (dy/dt)/(dx/dt) | Differentiate wrt x again |\n| Implicit | Solve for y' | Substitute y' |"
   ],
   "confusion": [
-    "❌ treat \"Derivatives of parametric\" as one blob → ✅ split into: derivatives of parametric, implicit functions.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain.."
@@ -57,9 +56,8 @@
     "d/dx xⁿ = nx^{n−1}"
   ],
   "numericals": [
-    "Use  f'(x) = lim [f(x+h)−f(x)]/h  — pick reasonable values, solve, and check the units.",
-    "Use  (fg)' = f'g + fg'  — pick reasonable values, solve, and check the units.",
-    "Use  d/dx xⁿ = nx^{n−1}  — pick reasonable values, solve, and check the units."
+    "Slope of the cycloid at θ = π/2: cot(π/4) = 1 — tangent at 45°.",
+    "Second derivatives for parametric curves need the extra ÷(dx/dt) — the most-missed step."
   ],
   "keyPoints": [
     "• Derivatives of parametric",
@@ -76,5 +74,85 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "If x = at², y = 2at, find dy/dx.",
+      "steps": [
+        "dx/dt = 2at, dy/dt = 2a",
+        "dy/dx = 2a/(2at) = 1/t"
+      ],
+      "answer": "1/t."
+    },
+    {
+      "id": "2",
+      "question": "Find dy/dx when x = a(θ − sinθ), y = a(1 − cosθ).",
+      "steps": [
+        "dx/dθ = a(1 − cosθ), dy/dθ = a sinθ",
+        "dy/dx = sinθ/(1 − cosθ) = cot(θ/2)"
+      ],
+      "answer": "cot(θ/2)."
+    },
+    {
+      "id": "3",
+      "question": "Find d²y/dx² for x = t², y = t³.",
+      "steps": [
+        "dy/dx = 3t/2",
+        "d²y/dx² = d(dy/dx)/dt ÷ dx/dt = (3/2)/(2t)"
+      ],
+      "answer": "3/(4t)."
+    }
+  ],
+  "examNotes": [
+    "Parametric answers: compute BOTH dx/dt and dy/dt before dividing — writing dy/dx directly loses method marks.",
+    "Second derivative: differentiate dy/dx with respect to t, then divide by dx/dt — quote the formula."
+  ],
+  "mcs": [
+    {
+      "question": "For parametric curves dy/dx =",
+      "options": [
+        "dy/dt · dx/dt",
+        "(dy/dt)/(dx/dt)",
+        "dx/dy",
+        "dt²"
+      ],
+      "answer": "B",
+      "explanation": "Chain rule through the parameter."
+    },
+    {
+      "question": "d²y/dx² for parametric curves equals:",
+      "options": [
+        "d²y/dt² ÷ d²x/dt²",
+        "d(dy/dx)/dt ÷ (dx/dt)",
+        "(dy/dt)/(dx/dt)",
+        "y″"
+      ],
+      "answer": "B",
+      "explanation": "Differentiate the first derivative again through t."
+    },
+    {
+      "question": "x = cos t, y = sin t gives dy/dx =",
+      "options": [
+        "tan t",
+        "−cot t",
+        "−tan t",
+        "cot t"
+      ],
+      "answer": "C",
+      "explanation": "cos t/−sin t = −cot t... check: dy/dt = cos t, dx/dt = −sin t → −cot t."
+    }
+  ],
+  "specialNotes": [
+    "The parametric second derivative is NOT (y″/x″) — differentiate the first derivative, then divide by dx/dt.",
+    "Eliminate the parameter when a Cartesian check is possible — verification beats doubt."
+  ],
+  "importantTasks": [
+    "Find dy/dx and d²y/dx² for two parametric pairs.",
+    "Verify one parametric result by eliminating the parameter."
+  ],
+  "importantNotes": [
+    "dy/dx = (dy/dt)/(dx/dt); d²y/dx² = [d(dy/dx)/dt]/(dx/dt) — the division by dx/dt is the exam trap.",
+    "Cycloid/astroid standard results are worth memorising with their slopes."
   ]
 }

@@ -24,7 +24,6 @@
     "**Amines — preparation routes classified**\n\n| Route | Reagents | Product |\n|---|---|---|\n| Reduction | Nitro compound + H2/Ni | Amine |\n| Ammonolysis | R-X + excess NH3 | 1-ary amine |\n| Gabriel | Phthalimide route | Pure 1-ary amine |\n| Hofmann | Amide + Br2/KOH | One-carbon less amine |"
   ],
   "confusion": [
-    "❌ treat \"Classification\" as one blob → ✅ split into: classification, nomenclature, preparation.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ iupac: identify parent chain (longest), number from end nearer the functional group / first substituent; suffix by priority (−ol, −al, −one, −oic acid…).."
@@ -57,7 +56,8 @@
     "Parent-chain + locant(s) + sub-prefix + suffix = IUPAC name"
   ],
   "numericals": [
-    "Use  Parent-chain + locant(s) + sub-prefix + suffix = IUPAC name  — pick reasonable values, solve, and check the units."
+    "Hofmann bromamide: RCONH₂ + Br₂/4KOH → RNH₂ (one C less) — prepare methylamine from acetamide.",
+    "Carbylamine test: RNH₂ + CHCl₃ + KOH → RNC (foul smell) — 1° amines only."
   ],
   "keyPoints": [
     "• Classification",
@@ -92,5 +92,88 @@
     "Trick 2: Hofmann bromamide's 'one carbon less' is the exam trap — the carbonyl carbon leaves as carbonate; quote it.",
     "Trick 3: Gabriel cannot make aryl amines or 2°/3° amines — the limitation 1-marker.",
     "Trick 4: Classification: 1° (RNH2), 2° (R2NH), 3° (R3N) by N-substitution — count N–C bonds, not chains."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Classify and name amines; describe one preparation each.",
+      "steps": [
+        "1°/2°/3° by N-substitution count",
+        "Alkylation of NH₃ (gives mixture) — Gabriel for pure 1°",
+        "Reduction of nitro compounds/nitriles/amides"
+      ],
+      "answer": "Gabriel phthalimide (1° only), R–X + NH₃, nitro reduction (Sn/HCl or H₂/Pd)."
+    },
+    {
+      "id": "2",
+      "question": "Contrast the basicity of NH₃, CH₃NH₂, (CH₃)₂NH and aniline.",
+      "steps": [
+        "Gas phase: 3° > 2° > 1° > NH₃ (+I)",
+        "Water: 2° > 1° > 3° > NH₃ (solvation of the cation matters)",
+        "Aniline least — lone pair delocalised into the ring"
+      ],
+      "answer": "Aqueous order: (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃ > C₆H₅NH₂."
+    },
+    {
+      "id": "3",
+      "question": "State the Hinsberg test logic.",
+      "steps": [
+        "Benzenesulphonyl chloride",
+        "1° amine → product soluble in alkali (N–H remains)",
+        "2° → insoluble product; 3° → no reaction"
+      ],
+      "answer": "1° soluble in NaOH, 2° insoluble, 3° unreactive — separates the three classes."
+    }
+  ],
+  "examNotes": [
+    "Basicity questions in water MUST consider solvation of the ammonium ion — quoting only +I loses the mark.",
+    "Gabriel synthesis cannot make aniline (aryl halides unreactive) or 2°/3° amines — the standard exception."
+  ],
+  "mcs": [
+    {
+      "question": "The strongest base in aqueous solution is:",
+      "options": [
+        "NH₃",
+        "CH₃NH₂",
+        "(CH₃)₂NH",
+        "(CH₃)₃N"
+      ],
+      "answer": "C",
+      "explanation": "Balance of +I donation and solvation of the dimethylammonium ion."
+    },
+    {
+      "question": "Gabriel phthalimide synthesis gives:",
+      "options": [
+        "Primary amines",
+        "Secondary amines",
+        "Tertiary amines",
+        "Quaternary salts"
+      ],
+      "answer": "A",
+      "explanation": "N-alkyl phthalimide hydrolyses to pure RNH₂."
+    },
+    {
+      "question": "Aniline is less basic than methylamine because:",
+      "options": [
+        "Heavier",
+        "Lone pair delocalised into the benzene ring",
+        "Ring blocks attack",
+        "Higher m.p."
+      ],
+      "answer": "B",
+      "explanation": "Resonance reduces lone-pair availability."
+    }
+  ],
+  "specialNotes": [
+    "Quaternary ammonium salts (R₄N⁺X⁻) have no lone pair — non-basic; Hofmann elimination of the hydroxide gives the least substituted alkene.",
+    "C₆H₅N₂⁺Cl⁻ (diazonium) chemistry splits into Sandmeyer (CuX) and substitution (H₂O → phenol, H₃PO₂ → benzene) — map the products."
+  ],
+  "importantTasks": [
+    "Prepare ethylamine by three routes (Gabriel, alkylation, nitro reduction) with conditions.",
+    "Write the basicity order with both gas-phase and aqueous columns and explain the flip."
+  ],
+  "importantNotes": [
+    "Aqueous basicity: 2° > 1° > 3° > NH₃ > aniline — solvation of the cation reorders the gas-phase trend.",
+    "Gabriel synthesis: pure 1° aliphatic amines only; aryl halides and 2°/3° amines are out of scope."
   ]
 }

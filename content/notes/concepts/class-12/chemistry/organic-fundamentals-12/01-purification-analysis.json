@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on purification and analysis from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Purification and Analysis is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Purification and Analysis applies",
-    "Note 2: Purification and Analysis connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Purification and Analysis",
-    "Note 4: Remember the units and dimensions involved in Purification and Analysis",
-    "Note 5: Purification and Analysis frequently appears in examination questions"
+    "Fractional distillation vs simple: use fractional when b.p. difference is small (<25 K) — petroleum and ethanol-water both need the column.",
+    "Carius method (halogens/S via AgX/BaSO₄ precipitates) complements Lassaigne — name both when asked for quantitative halogen analysis."
   ],
   "importantStatements": [
     "Statement 1: Definition of Purification and Analysis",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Purification and Analysis"
   ],
   "importantNotes": [
-    "Note 1: Purification and Analysis is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Purification and Analysis",
-    "Note 3: Purification and Analysis has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Purification and Analysis",
-    "Note 5: Cross-check your answers using alternative methods for Purification and Analysis"
+    "Every purification method exploits one physical property — name the property, not just the method.",
+    "Kjeldahl fails for nitro/azo N; Dumas covers everything — quote the limitation."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Purification and Analysis formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Purification and Analysis is in:",
+      "question": "A liquid purified by steam distillation must be:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Soluble in water",
+        "Steam-volatile and immiscible with water",
+        "Decomposing in steam",
+        "Non-volatile"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "It distils with steam below 100 °C only if immiscible and volatile in steam."
     },
     {
-      "question": "For Purification and Analysis, which condition is necessary?",
+      "question": "Prussian blue in Lassaigne's test confirms:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Sulphur",
+        "Nitrogen",
+        "Halogens",
+        "Phosphorus"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Fe₄[Fe(CN)₆]₃ from NaCN + Fe salts."
     },
     {
-      "question": "What is the unit/dimension used in Purification and Analysis?",
+      "question": "Kjeldahl's method fails for:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Amines",
+        "Amides",
+        "Nitro compounds",
+        "Proteins"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "Nitro/azo N is not converted to NH₄⁺ under the conditions."
     },
     {
       "question": "Which statement about Purification and Analysis is FALSE?",
@@ -138,10 +134,53 @@
     "Concept 5: Connection between Purification and Analysis and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Purification and Analysis",
-    "Task 2: Derive the main formula for Purification and Analysis",
-    "Task 3: Create a concept map for Purification and Analysis",
-    "Task 4: Practice previous year exam questions on Purification and Analysis",
-    "Task 5: Explain Purification and Analysis to a peer or study group"
+    "Match six mixtures to their best purification method with one-line reasons.",
+    "Write the Lassaigne test chain for a compound containing both N and S (NaSCN trap)."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Name three purification methods and the property each uses.",
+      "steps": [
+        "Sublimation — solid→gas directly (camphor, naphthalene)",
+        "Crystallisation — solubility difference (impure sugar/salt)",
+        "Distillation — boiling-point difference (liquid mixtures)"
+      ],
+      "answer": "Sublimation, crystallisation, distillation (also fractional, steam, chromatography)."
+    },
+    {
+      "id": "2",
+      "question": "When is steam distillation preferred?",
+      "steps": [
+        "Compound is steam-volatile and immiscible with water",
+        "Decomposes at its own b.p.",
+        "p_total = p_water + p_organic → distils below 100 °C"
+      ],
+      "answer": "For steam-volatile, water-immiscible, heat-sensitive liquids (aniline, o-nitrophenol)."
+    },
+    {
+      "id": "3",
+      "question": "State the tests for C, H, N, S and halogens (Lassaigne frame).",
+      "steps": [
+        "C/H — burn: CO₂ turns lime water milky; H₂O anhydrous CuSO₄ blue",
+        "N — Prussian blue Fe₄[Fe(CN)₆]₃",
+        "S — violet nitroprusside; halogens — AgX colours"
+      ],
+      "answer": "Combustion for C/H; sodium-fusion tests for N, S, X."
+    },
+    {
+      "id": "4",
+      "question": "Define the Dumas and Kjeldahl methods.",
+      "steps": [
+        "Dumas — N converted to N₂, measured volume → %N",
+        "Kjeldahl — N → NH₄⁺ → NH₃ distilled, titrated",
+        "Kjeldahl fails for nitro/azo N"
+      ],
+      "answer": "Dumas measures N₂ volume; Kjeldahl titrates NH₃ (nitro compounds excluded)."
+    }
+  ],
+  "numericals": [
+    "Dumas: 0.30 g compound gives 224 mL N₂ at STP → mass N = 0.224 L × 1.25 g/L = 0.28 g → %N = (0.28/0.30) × 100 ≈ 93%.",
+    "Kjeldahl: 0.5 g compound needs 10 mL 0.5 M H₂SO₄ for NH₃ → %N = (1.4 × normality × volume of acid)/mass = (1.4 × 0.5 × 10)/0.5 = 14%."
   ]
 }

@@ -149,7 +149,10 @@
   "examShortTricks": [
     "Recall the formula for Compounds and Solubility Trends of Alkaline Earth Metals."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "Epsom salt (MgSO₄·7H₂O) is a purgative; magnesia (MgO) is refractory — pair each compound with one use to lock the marks.",
+    "Bleaching powder loses strength by absorbing CO₂ and moisture from air — 'store in dry, closed containers' is the expected remark."
+  ],
   "mcs": [
     {
       "question": "Question about 08 molecular formula and uses of quick lime bleaching powder magnesia plaster of paris and epsom salt solubility of hydroxides carbonates and sulphates of alkaline earth metals stability of carbonate and nitrate of alkaline earth metals?",
@@ -182,7 +185,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Write the preparation of bleaching powder.",
+      "steps": [
+        "Pass Cl₂ over dry slaked lime",
+        "Ca(OH)₂ + Cl₂ → CaOCl₂ + H₂O",
+        "Haszar/Backmann plant"
+      ],
+      "answer": "Cl₂ + Ca(OH)₂ → CaOCl₂ (bleaching powder)."
+    },
+    {
+      "id": "2",
+      "question": "Why does plaster of paris set into a hard mass?",
+      "steps": [
+        "PoP absorbs water",
+        "Re-forms gypsum CaSO₄·2H₂O",
+        "Interlocking crystals harden the mass"
+      ],
+      "answer": "Re-hydration to interlocking gypsum crystals."
+    },
+    {
+      "id": "3",
+      "question": "Give the reaction of quick lime with water and one use.",
+      "steps": [
+        "CaO + H₂O → Ca(OH)₂ (slaking, exothermic)",
+        "Mortar, cement, pH control of soils",
+        "Also makes CaC₂ (carbide)"
+      ],
+      "answer": "Slaking to slaked lime — cement and mortar."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "MetalExtractionSim",

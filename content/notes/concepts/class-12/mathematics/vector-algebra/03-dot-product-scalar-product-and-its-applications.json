@@ -19,7 +19,6 @@
     "**Dot product — applications classified**\n\n| Application | Formula | Use |\n|---|---|---|\n| Angle | cos = a.b/ | a |  | b |  |  |\n| Projection | a.b-hat | Shadow |\n| Work | F.d | Physics |"
   ],
   "confusion": [
-    "❌ treat \"Dot product\" as one blob → ✅ split into: dot product, scalar product, its applications.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -79,5 +78,87 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the scalar product and give its uses.",
+      "steps": [
+        "a·b = |a||b|cosθ = a₁b₁ + a₂b₂ + a₃b₃",
+        "Angle finding, work, perpendicularity",
+        "Commutative, distributive over addition"
+      ],
+      "answer": "Scalar product with geometric and algebraic forms."
+    },
+    {
+      "id": "2",
+      "question": "Find the angle between a = 2i + 2j + k and b = i − j + k.",
+      "steps": [
+        "a·b = 2 − 2 + 1 = 1",
+        "|a| = 3, |b| = √3",
+        "cosθ = 1/(3√3)"
+      ],
+      "answer": "θ = cos⁻¹(1/(3√3)) ≈ 79°."
+    },
+    {
+      "id": "3",
+      "question": "Find λ so that a = i + λj + 2k ⊥ b = 2i − j + k.",
+      "steps": [
+        "a·b = 2 − λ + 2 = 0",
+        "λ = 4"
+      ],
+      "answer": "λ = 4."
+    }
+  ],
+  "examNotes": [
+    "Angle questions: dot product → cosθ → θ — quote the formula before substituting.",
+    "Perpendicularity is the dot-product zero test — the most-used special case."
+  ],
+  "mcs": [
+    {
+      "question": "a·b is maximum when the angle is:",
+      "options": [
+        "90°",
+        "0°",
+        "180°",
+        "45°"
+      ],
+      "answer": "B",
+      "explanation": "cos 0 = 1 — parallel."
+    },
+    {
+      "question": "a·b < 0 means the angle is:",
+      "options": [
+        "Acute",
+        "Obtuse",
+        "Right",
+        "Zero"
+      ],
+      "answer": "B",
+      "explanation": "Negative cosine."
+    },
+    {
+      "question": "Projection of a on b is:",
+      "options": [
+        "a·b",
+        "(a·b)/|b|",
+        "(a·b)/|a|",
+        "|a||b|"
+      ],
+      "answer": "B",
+      "explanation": "Scalar projection length."
+    }
+  ],
+  "specialNotes": [
+    "Vector projection: (a·b/|b|²)b — the vector version vs the scalar length (a·b)/|b|.",
+    "Direction cosines are dot products with î, ĵ, k̂ — l = a·î/|a|."
+  ],
+  "importantTasks": [
+    "Compute three angles via the dot product.",
+    "Solve two perpendicularity conditions for unknowns."
+  ],
+  "importantNotes": [
+    "a·b = |a||b|cosθ = a₁b₁+a₂b₂+a₃b₃.",
+    "Uses: angle, perpendicularity (zero test), projection, work."
   ]
 }

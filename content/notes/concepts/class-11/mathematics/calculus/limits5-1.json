@@ -160,5 +160,37 @@
       "**NEB-style (6m): Evaluate lim_{x→0} (x² + 1)·cos(1/x), and justify the verdict rigorously.** — **The obstruction:** lim_{x→0} cos(1/x) does not exist, so the product law cannot assemble from the obvious decomposition. **Amplitude analysis:** the factor (x² + 1) → **1 ≠ 0** — the oscillation's amplitude does **not** vanish, so no damping occurs and the squeeze theorem cannot rescue a limit (its rails −(x²+1) and (x²+1) converge to *different* values −1 and 1, pinning nothing). **Rigorous non-existence certificate:** along xₙ = 1/(2nπ), cos(1/xₙ) = cos(2nπ) = 1 ⟹ f(xₙ) = xₙ² + 1 → **1**; along yₙ = 1/((2n+1)π), cos(1/yₙ) = cos((2n+1)π) = −1 ⟹ f(yₙ) = −(yₙ² + 1) → **−1**. Two approaches-to-zero sequences with different limits ⟹ **the limit does not exist**. **Deep point:** damping requires the amplitude to *vanish* — x²·cos(1/x) → 0 because x² → 0, but (x²+1)·cos(1/x) keeps swinging between ±(x²+1) → ±1; the subsequence argument is the standard certificate when the squeeze rails fail to meet.",
       "**NEB-style (6m): Evaluate lim_{x→3} (2x + 1)² + √(x + 6), assembling by the laws with licences named.** — **Inner piece (sum + constant multiple):** lim (2x + 1) = 7. **Power law:** 7² = **49** — the square is continuous everywhere, licence trivial. **Root piece:** lim (x + 6) = 9 ≥ 0 ✓; √t continuous at 9 ⟹ **3**. **Sum law: 49 + 3 = 52.** **One-line shortcut check:** both pieces are continuous at 3 ⟹ substitution gives (7)² + 3 = 52 ✓. **Deep point:** the long route names the licences; the shortcut is the closure theorem compressing them — both routes are the same mathematics, and the drill's value is seeing the compression as earned, not automatic."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→2) (x² − 4)/(x − 2).",
+      "steps": [
+        "0/0 form — factor the numerator",
+        "(x−2)(x+2)/(x−2) → x+2",
+        "Substitute x = 2"
+      ],
+      "answer": "4."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) (sin 3x)/x.",
+      "steps": [
+        "Standard limit (sin u)/u → 1",
+        "Write as 3·(sin 3x)/(3x)",
+        "u = 3x → 0"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→∞) (3x² + 2x)/(5x² − 1).",
+      "steps": [
+        "Divide by x² (highest power)",
+        "(3 + 2/x)/(5 − 1/x²)",
+        "x → ∞ kills the 1/x terms"
+      ],
+      "answer": "3/5."
+    }
+  ]
 }

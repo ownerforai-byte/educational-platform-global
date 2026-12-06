@@ -242,7 +242,48 @@
   "examNotes": [
     "For the position-in-periodic-table question, examiners want the two-sided argument explicitly — one mark per side plus one for the verdict; a one-sided answer caps at two."
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Name the three isotopes of hydrogen with neutron counts.",
+      "steps": [
+        "Protium ¹H — 0 neutrons",
+        "Deuterium ²H — 1 neutron",
+        "Tritium ³H — 2 neutrons (radioactive)"
+      ],
+      "answer": "¹H, ²H (D), ³H (T)."
+    },
+    {
+      "id": "2",
+      "question": "Why is nascent hydrogen a stronger reducing agent than molecular hydrogen?",
+      "steps": [
+        "Freshly liberated atomic hydrogen is in an energetic state",
+        "It reacts immediately at the site of generation",
+        "Molecular H₂ must first split its strong H–H bond"
+      ],
+      "answer": "Atomic/nascent H reduces instantly — e.g. decolourises acidified KMnO₄, which H₂ gas cannot."
+    },
+    {
+      "id": "3",
+      "question": "State two uses of heavy water.",
+      "steps": [
+        "Moderator in nuclear reactors — slows neutrons with little absorption",
+        "Deuterium source and tracer in reaction studies",
+        "D₂O is chemically similar but physically heavier"
+      ],
+      "answer": "Reactor moderator; deuterium tracer."
+    },
+    {
+      "id": "4",
+      "question": "Why is hydrogen called a clean fuel?",
+      "steps": [
+        "Combustion: 2H₂ + O₂ → 2H₂O",
+        "No CO₂, CO or SO₂ produced",
+        "High heat of combustion per kg (~142 kJ/g)"
+      ],
+      "answer": "Its only combustion product is water."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "NonmetalReactSim",

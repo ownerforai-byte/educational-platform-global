@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on maxima and minima from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Maxima and Minima is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Maxima and Minima applies",
-    "Note 2: Maxima and Minima connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Maxima and Minima",
-    "Note 4: Remember the units and dimensions involved in Maxima and Minima",
-    "Note 5: Maxima and Minima frequently appears in examination questions"
+    "Optimisation vocabulary: objective function (maximise/minimise) vs constraint — name both in the working.",
+    "Practical domains often make endpoints inadmissible — state the physical domain before concluding."
   ],
   "importantStatements": [
     "Statement 1: Definition of Maxima and Minima",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Maxima and Minima"
   ],
   "importantNotes": [
-    "Note 1: Maxima and Minima is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Maxima and Minima",
-    "Note 3: Maxima and Minima has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Maxima and Minima",
-    "Note 5: Cross-check your answers using alternative methods for Maxima and Minima"
+    "Extrema recipe: f′ = 0 → classify (f″ or sign chart) → evaluate → check endpoints for absolute.",
+    "Word problems: objective + constraint + domain — write all three before differentiating."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Maxima and Minima formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Maxima and Minima is in:",
+      "question": "The second-derivative test at a stationary point with f″ > 0 gives:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Maximum",
+        "Minimum",
+        "Inflection",
+        "Nothing"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Concave up → valley."
     },
     {
-      "question": "For Maxima and Minima, which condition is necessary?",
+      "question": "f″ = 0 at a stationary point means:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Maximum",
+        "Minimum",
+        "Test fails — investigate further",
+        "No point"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "Use first-derivative signs or higher derivatives."
     },
     {
-      "question": "What is the unit/dimension used in Maxima and Minima?",
+      "question": "Absolute extrema on [a,b] can occur:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Only at f′ = 0 points",
+        "At critical points AND endpoints",
+        "Only at endpoints",
+        "Nowhere"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Candidates: critical points + endpoints."
     },
     {
       "question": "Which statement about Maxima and Minima is FALSE?",
@@ -138,10 +134,42 @@
     "Concept 5: Connection between Maxima and Minima and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Maxima and Minima",
-    "Task 2: Derive the main formula for Maxima and Minima",
-    "Task 3: Create a concept map for Maxima and Minima",
-    "Task 4: Practice previous year exam questions on Maxima and Minima",
-    "Task 5: Explain Maxima and Minima to a peer or study group"
+    "Complete two optimisation word problems (box, fence) with the full frame.",
+    "Contrast local vs absolute extrema on a closed interval example."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the extrema of f(x) = x³ − 12x.",
+      "steps": [
+        "f′ = 3x² − 12 = 0 → x = ±2",
+        "f″ = 6x: min at x = 2 (f = −16), max at x = −2 (f = 16)"
+      ],
+      "answer": "Max 16 at x = −2; min −16 at x = 2."
+    },
+    {
+      "id": "2",
+      "question": "Use the first-derivative test on f(x) = x⁴.",
+      "steps": [
+        "f′ = 4x³ = 0 → x = 0",
+        "f′ < 0 left, > 0 right → minimum",
+        "f″ = 12x² = 0 — second test fails here"
+      ],
+      "answer": "Minimum at x = 0 (first-derivative sign change)."
+    },
+    {
+      "id": "3",
+      "question": "Maximise the volume of a box from a 12×12 square with cut corners.",
+      "steps": [
+        "V = x(12−2x)²",
+        "V′ = 12(12−2x)(12−6x)... solve V′ = 0 → x = 2",
+        "V = 2·64 = 128"
+      ],
+      "answer": "x = 2 gives V = 128."
+    }
+  ],
+  "numericals": [
+    "Absolute vs local: check endpoints for closed intervals — the absolute max may sit at a boundary.",
+    "Second-derivative test fails at inflection-stationary points (x⁴ at 0) — fall back on sign charts."
   ]
 }

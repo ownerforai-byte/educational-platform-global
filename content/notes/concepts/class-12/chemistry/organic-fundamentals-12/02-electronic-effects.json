@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on electronic effects from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Electronic Effects is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Electronic Effects applies",
-    "Note 2: Electronic Effects connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Electronic Effects",
-    "Note 4: Remember the units and dimensions involved in Electronic Effects",
-    "Note 5: Electronic Effects frequently appears in examination questions"
+    "Resonance beats induction in orientation questions — halogens (−I) are still o/p-directors because +R wins for orientation.",
+    "Carbanion stability is the mirror image of carbocation: methyl > primary > secondary > tertiary — opposite order, worth quoting."
   ],
   "importantStatements": [
     "Statement 1: Definition of Electronic Effects",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Electronic Effects"
   ],
   "importantNotes": [
-    "Note 1: Electronic Effects is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Electronic Effects",
-    "Note 3: Electronic Effects has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Electronic Effects",
-    "Note 5: Cross-check your answers using alternative methods for Electronic Effects"
+    "Induction: σ bonds, short-range; resonance: π system, long-range; hyperconjugation: σ(C–H) into adjacent p/π.",
+    "Carbocation stability and alkene stability both rise with hyperconjugative α-H count."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Electronic Effects formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Electronic Effects is in:",
+      "question": "Hyperconjugation involves delocalisation of:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "π electrons only",
+        "σ electrons of C–H with an adjacent π/empty p orbital",
+        "Lone pairs",
+        "d electrons"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "No-bond resonance between C–H σ and the neighbouring system."
     },
     {
-      "question": "For Electronic Effects, which condition is necessary?",
+      "question": "Which group shows the strongest −I effect?",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "–CH₃",
+        "–Cl",
+        "–NO₂",
+        "–OH"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "–NO₂ is the strongest common −I group."
     },
     {
-      "question": "What is the unit/dimension used in Electronic Effects?",
+      "question": "More α-hydrogens on an alkene give:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Less stability",
+        "More stability via hyperconjugation",
+        "No change",
+        "Lower boiling point"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "More hyperconjugative structures → more stable alkene (Saytzeff link)."
     },
     {
       "question": "Which statement about Electronic Effects is FALSE?",
@@ -138,10 +134,43 @@
     "Concept 5: Connection between Electronic Effects and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Electronic Effects",
-    "Task 2: Derive the main formula for Electronic Effects",
-    "Task 3: Create a concept map for Electronic Effects",
-    "Task 4: Practice previous year exam questions on Electronic Effects",
-    "Task 5: Explain Electronic Effects to a peer or study group"
+    "Draw the hyperconjugative structures of the ethyl carbocation (three no-bond forms).",
+    "Rank three acids and three carbocations justifying each step with the effect named."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define inductive, resonance and hyperconjugation effects.",
+      "steps": [
+        "Inductive — permanent σ-bond electron shift (−I: NO₂, Cl; +I: alkyl)",
+        "Resonance — π/lone-pair delocalisation (+R: –OH, –NH₂; −R: –NO₂, –CHO)",
+        "Hyperconjugation — σ(C–H) delocalisation with adjacent π/p (no-bond resonance)"
+      ],
+      "answer": "Three electron-displacement effects: σ-shift, π-delocalisation, C–H σ-delocalisation."
+    },
+    {
+      "id": "2",
+      "question": "Explain hyperconjugation in propene and the ethyl carbocation.",
+      "steps": [
+        "α C–H σ bonds overlap the adjacent p/π system",
+        "Propene: three α-H stabilize the C=C (more H → more stable alkene)",
+        "C₂H₅⁺: three hyperconjugative structures delocalise the + charge"
+      ],
+      "answer": "σ(C–H) donation into the adjacent empty/π system stabilises both."
+    },
+    {
+      "id": "3",
+      "question": "Rank carbocation stability: CH₃⁺, C₂H₅⁺, (CH₃)₂CH⁺, (CH₃)₃C⁺.",
+      "steps": [
+        "Hyperconjugative H count: 0, 3, 6, 9",
+        "+I donation also rises with alkyl groups",
+        "Tertiary most stable"
+      ],
+      "answer": "CH₃⁺ < C₂H₅⁺ < (CH₃)₂CH⁺ < (CH₃)₃C⁺."
+    }
+  ],
+  "numericals": [
+    "Acidity: Cl₃CCOOH (−I ×3) > Cl₂CHCOOH > ClCH₂COOH > CH₃COOH — each Cl adds one −I contribution.",
+    "Alkene stability by hyperconjugative H count: 2-methyl-2-butene (9 α-H) > 2-pentene (5) > 1-pentene (2)."
   ]
 }

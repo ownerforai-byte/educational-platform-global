@@ -23,7 +23,7 @@
     "**Summary.** Cycles return matter to life: gaseous reservoirs (C, N) make fast cycles, sedimentary ones (P) are slow. The nitrogen cycle runs on named bacteria — fixers, nitrifiers, denitrifiers. **Self-check:** can you place Nitrosomonas, Nitrobacter, Rhizobium and Pseudomonas at the right steps?"
   ],
   "confusion": [
-    "❌ treat \"Nutrient cycling — carbon\" as one blob → ✅ split into: nutrient cycling — carbon, nitrogen, phosphorus.",
+    "❌ Phosphorus cycles through the air. ✅ It moves via rocks, soil and water — no atmospheric stage.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -81,5 +81,58 @@
     "Trick 2: Nitrogen: N2 (78% of air) unusable directly → fixation (Rhizobium, cyanobacteria, lightning) → nitrification (NH3 → NO2− → NO3−) → assimilation → denitrification (Pseudomonas back to N2) — the five stations.",
     "Trick 3: Phosphorus: NO atmospheric phase — sedimentary cycle only; rock → soil → plants → animals → back by decomposers; slowest of the three.",
     "Trick 4: Gaseous vs sedimentary: C and N are gaseous cycles (atmosphere reservoir), P is sedimentary (lithosphere) — the classification 2-marker."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe carbon, nitrogen and phosphorus cycles.",
+      "steps": [
+        "Carbon — atmosphere ↔ photosynthesis/respiration, fossil fuels, ocean",
+        "Nitrogen — fixation → nitrification → assimilation → denitrification; microbes",
+        "Phosphorus — rock weathering → soil → biota → sediment; NO gaseous phase",
+        "Human perturbations — CO2 rise, fertiliser runoff"
+      ],
+      "answer": "Three cycles differ in phase (P is sedimentary) and share microbial gatekeeping in nitrogen."
+    }
+  ],
+  "examNotes": [
+    "The P-cycle's missing gaseous phase is the classic distinction — state it prominently."
+  ],
+  "mcs": [
+    {
+      "question": "Which cycle lacks a significant gaseous phase?",
+      "options": [
+        "Carbon",
+        "Nitrogen",
+        "Phosphorus",
+        "Water"
+      ],
+      "answer": "C",
+      "explanation": "Sedimentary cycling."
+    },
+    {
+      "question": "Nitrogen fixation converts N2 to:",
+      "options": [
+        "Nitrate",
+        "Ammonia",
+        "Protein",
+        "N2O"
+      ],
+      "answer": "B",
+      "explanation": "First reduction step."
+    }
+  ],
+  "specialNotes": [
+    "Link nutrient cycles to the decomposition section — mineralisation feeds uptake."
+  ],
+  "importantNotes": [
+    "C and N cycles include atmospheric phases; P is sedimentary.",
+    "Microbes drive nitrogen transformations."
+  ],
+  "numericals": [
+    "Cycle-drill: draw all three cycles; mark which lacks a gaseous phase."
+  ],
+  "importantTasks": [
+    "Draw carbon, nitrogen and phosphorus cycles; mark the non-gaseous one."
   ]
 }

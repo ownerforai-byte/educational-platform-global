@@ -22,7 +22,6 @@
     "**Extrema — tests classified**\n\n| Test | Procedure | Verdict |\n|---|---|---|\n| First derivative | Sign change at c | + to - max |\n| Second derivative | f''(c) sign | < 0 max, > 0 min |"
   ],
   "confusion": [
-    "❌ treat \"Monotonicity\" as one blob → ✅ split into: monotonicity, maxima, minima.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain.."
@@ -57,9 +56,8 @@
     "d/dx xⁿ = nx^{n−1}"
   ],
   "numericals": [
-    "Use  f'(x) = lim [f(x+h)−f(x)]/h  — pick reasonable values, solve, and check the units.",
-    "Use  (fg)' = f'g + fg'  — pick reasonable values, solve, and check the units.",
-    "Use  d/dx xⁿ = nx^{n−1}  — pick reasonable values, solve, and check the units."
+    "Absolute vs local: check endpoints for closed intervals — the absolute max may sit at a boundary.",
+    "Second-derivative test fails at inflection-stationary points (x⁴ at 0) — fall back on sign charts."
   ],
   "keyPoints": [
     "• Monotonicity",
@@ -96,5 +94,87 @@
     "Trick 2: Second-derivative test: at f′ = 0 point, f″ > 0 → minimum; f″ < 0 → maximum; f″ = 0 → inconclusive, use a sign chart.",
     "Trick 3: Word-problem protocol: model the quantity in one variable → domain → differentiate → critical points → verify type → answer with units and a sentence.",
     "Trick 4: Absolute vs local: compare f at all critical points AND the endpoints for a closed interval — forgetting endpoints is the classic lost mark."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the extrema of f(x) = x³ − 12x.",
+      "steps": [
+        "f′ = 3x² − 12 = 0 → x = ±2",
+        "f″ = 6x: min at x = 2 (f = −16), max at x = −2 (f = 16)"
+      ],
+      "answer": "Max 16 at x = −2; min −16 at x = 2."
+    },
+    {
+      "id": "2",
+      "question": "Use the first-derivative test on f(x) = x⁴.",
+      "steps": [
+        "f′ = 4x³ = 0 → x = 0",
+        "f′ < 0 left, > 0 right → minimum",
+        "f″ = 12x² = 0 — second test fails here"
+      ],
+      "answer": "Minimum at x = 0 (first-derivative sign change)."
+    },
+    {
+      "id": "3",
+      "question": "Maximise the volume of a box from a 12×12 square with cut corners.",
+      "steps": [
+        "V = x(12−2x)²",
+        "V′ = 12(12−2x)(12−6x)... solve V′ = 0 → x = 2",
+        "V = 2·64 = 128"
+      ],
+      "answer": "x = 2 gives V = 128."
+    }
+  ],
+  "examNotes": [
+    "Word problems: define the variable, write the objective, ONE constraint, then differentiate — the modelling frame is graded.",
+    "Always answer with BOTH the x-value and the extreme value — half-answers lose half the marks."
+  ],
+  "mcs": [
+    {
+      "question": "The second-derivative test at a stationary point with f″ > 0 gives:",
+      "options": [
+        "Maximum",
+        "Minimum",
+        "Inflection",
+        "Nothing"
+      ],
+      "answer": "B",
+      "explanation": "Concave up → valley."
+    },
+    {
+      "question": "f″ = 0 at a stationary point means:",
+      "options": [
+        "Maximum",
+        "Minimum",
+        "Test fails — investigate further",
+        "No point"
+      ],
+      "answer": "C",
+      "explanation": "Use first-derivative signs or higher derivatives."
+    },
+    {
+      "question": "Absolute extrema on [a,b] can occur:",
+      "options": [
+        "Only at f′ = 0 points",
+        "At critical points AND endpoints",
+        "Only at endpoints",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Candidates: critical points + endpoints."
+    }
+  ],
+  "specialNotes": [
+    "Optimisation vocabulary: objective function (maximise/minimise) vs constraint — name both in the working.",
+    "Practical domains often make endpoints inadmissible — state the physical domain before concluding."
+  ],
+  "importantTasks": [
+    "Complete two optimisation word problems (box, fence) with the full frame.",
+    "Contrast local vs absolute extrema on a closed interval example."
+  ],
+  "importantNotes": [
+    "Extrema recipe: f′ = 0 → classify (f″ or sign chart) → evaluate → check endpoints for absolute.",
+    "Word problems: objective + constraint + domain — write all three before differentiating."
   ]
 }

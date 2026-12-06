@@ -21,7 +21,9 @@
     "## 9. Deep Conceptual — Removable Breaks as Simplification Shadows\n\n- Most removable breaks are **created by cancellation**: f(x) = (x−2)·g(x)/(x−2) is really g(x) wearing a disguise that breaks at 2. The 0/0 form at a is the signature of this hidden common factor.\n- **The limit sees through the disguise:** because the definition ignores x = a, the cancelled and uncancelled forms have identical limits — the removable break is invisible to every limit question and visible only to continuity and value questions.\n- **Design lesson:** when a problem *assigns* a value at a formula's excluded point, it is usually asking you to either diagnose the mismatch (continuity) or supply the matching value (repair). The assigned value is the exam's handle on an otherwise invisible point.",
     "## 10. Deep Conceptual — Removable vs Non-Removable: The Repair Test as Classification\n\n- The single diagnostic question — **can redefining finitely many point-values make f continuous?** — splits all discontinuities into removable (yes) and non-removable (no). It is the cleanest classification boundary in the taxonomy.\n- **Why jumps fail the test:** a jump's sickness is in the neighbourhood (sides disagree), which no point-value edit touches — you would need to change the function on an entire side. Infinite and oscillatory breaks fail even more thoroughly.\n- **The repair test foreshadows derivatives:** |x| at 0 is continuous but non-differentiable, and no value edit fixes the corner — the analogous \"removability\" question for slopes. Calculus iterates the same architecture one level up: neighbourhood agreement, then point agreement."
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ A removable discontinuity is a jump. ✅ It is a single hole: the limit exists but f(a) is missing or different — redefining one point repairs it."
+  ],
   "practice": [
     "Classify and repair the discontinuity of (x² − 9)/(x − 3).",
     "Find lim_{x→2} (x² + x − 6)/(x − 2) and the hole.",
@@ -53,7 +55,10 @@
     "Removable discontinuity: lim_{x->a} f(x) = L exists finite, but f(a) undefined (hole) or f(a) != L (mismatch). Detection: substitute, transform, compare. Repair theorem: set f(a) = L - one value fixes it. Sources: cancelled common factors ((x^2-9)/(x-3), hole at (3, 6)), piecewise mismatches. Graph: open dot at (a, L); mismatch adds a detached closed dot. Cancellation changes the domain - state the x != a licence. Triage per point: (x+2)/(x^2-4) is removable at -2 (limit -1/4) and infinite at 2."
   ],
   "summary": "A **removable discontinuity** is the repairable break: the two-sided limit **exists finitely** while f(a) is missing (a **hole**) or wrong (a **mismatch**). Detection is the standard loop — substitute, transform (factor-and-cancel is the signature: (x²−9)/(x−3) → x + 3 with hole at **(3, 6)**), compare — and the **repair theorem** is one line: set f(a) = L. The graph shows an open dot at (a, L) (plus a detached dot for mismatches), and the caution stands: cancelling a factor **shrinks the domain**, so the simplified expression's continuity doesn't transfer back automatically. Triage is per-point: (x+2)/(x²−4) is **removable at −2** (limit −1/4) and **infinite at 2** — the cancelled factor's zero is the cure-able candidate, the surviving denominator's zero is not. Limit exists, one value to fix: removability in a sentence.",
-  "specialNotes": [],
+  "specialNotes": [
+    "Test order: factor first — a cancelled factor signals a removable hole, not a pole.",
+    "After repair the function is continuous but the domain statement in the original form stays (x ≠ a)."
+  ],
   "importantStatements": [
     "\"A discontinuity at a is removable iff lim_{x->a} f(x) exists finite; the repair is f(a) = lim.\""
   ],
@@ -66,11 +71,48 @@
   "examNotes": [
     "Always report the hole's coordinates (a, L) - the height is the limit, and stating it proves you computed the limit."
   ],
-  "mcs": [],
+  "mcs": [
+    {
+      "question": "A removable discontinuity has:",
+      "options": [
+        "LHL ≠ RHL",
+        "Limit exists, f(a) missing/mismatched",
+        "Infinite limit",
+        "No limit at all"
+      ],
+      "answer": "B",
+      "explanation": "Hole — repairable by redefining the point."
+    },
+    {
+      "question": "Repairing a removable discontinuity means:",
+      "options": [
+        "Changing the whole function",
+        "Defining f(a) = limit",
+        "Shifting the graph",
+        "Restricting domain"
+      ],
+      "answer": "B",
+      "explanation": "One-point redefinition."
+    },
+    {
+      "question": "Which has a removable discontinuity at 0?",
+      "options": [
+        "1/x",
+        "|x|/x",
+        "sin x/x",
+        "x²"
+      ],
+      "answer": "C",
+      "explanation": "Limit 1 exists; value missing."
+    }
+  ],
   "importantConcepts": [
     "Removable = single-point defect with a known cure: the limit already holds the correct value, so one redefinition repairs the break."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Repair three removable discontinuities with the correct redefinition.",
+    "Classify five discontinuities as removable/jump/infinite."
+  ],
   "duplicateType": 1,
   "enrichedContent": {
     "notes": [
@@ -130,5 +172,41 @@
       "**NEB-style (6m): For f(x) = (x + 2)(x² − 9)/(x² + x − 6) for x ≠ 2 and x ≠ −3: find all removable breaks, the limit at each, and the repaired values.** — **Factor everything:** x² − 9 = (x−3)(x+3); x² + x − 6 = (x+3)(x−2). So f(x) = (x+2)(x−3)(x+3)/[(x+3)(x−2)] = **(x+2)(x−3)/(x−2)** after cancelling (x+3) — licensed for x ≠ −3. **Break at x = −3:** the cancelled factor's root ⟹ **removable**. Limit: (−1)(−6)/(−5) = 6/(−5) = **−6/5** ⟹ repair f(−3) = −6/5. **Break at x = 2:** the surviving denominator's root — check the numerator at 2: (4)(−1) = −4 ≠ 0 ⟹ no cancellation possible ⟹ **non-removable (infinite)**: as x → 2, denominator → 0 with numerator → −4 ⟹ the sides blow up (a wall). **Summary:** one removable break at −3 (limit −6/5, repair value −6/5) and one non-removable wall at 2. **Deep point:** after full factorisation, *cancelled* roots are removable and *surviving denominator* roots are not — the factorisation is simultaneously the limit computation and the discontinuity classification.",
       "**NEB-style (5m): A student says f(x) = (x² − 1)/(x − 1) is discontinuous at x = 1 and therefore lim_{x→1} f(x) does not exist. Assess the claim.** — **The discontinuity claim:** correct in classification — f(1) is undefined (0/0), so f is not continuous at 1. **The limit claim:** wrong — the limit and the value are independent; the limit reads the neighbourhood, which is healthy. **Compute:** (x²−1)/(x−1) = x + 1 for x ≠ 1 ⟹ lim_{x→1} f(x) = **2**. **Correct statement:** f has a **removable** discontinuity at 1 — the limit exists (2) while the value does not; defining f(1) = 2 repairs continuity. **Deep point:** the student treated \"discontinuous\" as \"limit fails,\" conflating the point with its neighbourhood — the removable/jump/infinite taxonomy exists precisely because discontinuities differ in *where* they live, and only the point-local kind leaves limits intact."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Identify and remove the discontinuity of f(x) = (x² − 1)/(x − 1).",
+      "steps": [
+        "f(1) undefined",
+        "Limit: (x+1) → 2",
+        "Define f(1) = 2"
+      ],
+      "answer": "Removable at 1; repaired by f(1) = 2."
+    },
+    {
+      "id": "2",
+      "question": "How does a removable discontinuity appear on a graph?",
+      "steps": [
+        "Open circle at (a, L)",
+        "Curve otherwise smooth",
+        "Possibly a filled dot elsewhere"
+      ],
+      "answer": "An isolated hole at height L."
+    },
+    {
+      "id": "3",
+      "question": "Contrast removable with a 'defined but wrong value' case.",
+      "steps": [
+        "f(x) = (x²−1)/(x−1), f(1) = 5",
+        "Limit still 2 ≠ 5",
+        "Same repair: redefine f(1) = 2"
+      ],
+      "answer": "Both are removable — mismatch or absence of f(a)."
+    }
+  ],
+  "numericals": [
+    "f(x) = sin x/x at 0: limit 1 → define f(0) = 1 — the sinc function becomes continuous.",
+    "Find the removable point of (x³ − 8)/(x − 2): limit = 12 (3a² rule) → define f(2) = 12."
+  ]
 }

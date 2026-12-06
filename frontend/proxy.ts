@@ -216,6 +216,9 @@ const CITABLE_PUBLIC_PATHS = [
   "/plans",
   "/onboarding",
   "/ai/community",
+  "/exams",
+  "/exams/cee",
+  "/exams/ioe",
 ] as const;
 
 function isCitablePublicPath(pathname: string): boolean {

@@ -25,7 +25,7 @@
     "Explain the role of restriction enzymes and ligase in rDNA.",
     "What are monoclonal antibodies and how are they produced?",
     "Biotechnology in Microbiology is frequently tested.",
-    "Practice writing detailed answers."
+    "Impacts answers score by sector: production, diagnostics, environment — structure beats listing."
   ],
   "examShortTricks": [
     "rDNA = 7 steps: Isolate, Cut, Ligate, Transform, Select, Express, Harvest.",
@@ -156,5 +156,46 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "confusion": [
+    "❌ All microbes are harmful. ✅ The majority are harmless or essential — industry, gut and soil depend on them."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Discuss the impacts of biotechnology in microbiology.",
+      "steps": [
+        "Culture improvement — strain selection, mutation, rDNA",
+        "Products — antibiotics, enzymes, vitamins, biofuels",
+        "Diagnostics — PCR, ELISA, probes",
+        "Environmental — bioremediation, biofertilisers"
+      ],
+      "answer": "Biotechnology has industrialised microbes: better strains, new products, faster diagnostics and cleanup."
+    },
+    {
+      "id": "2",
+      "question": "Name five industrial microbial products and their microbes.",
+      "steps": [
+        "Penicillin — Penicillium",
+        "Ethanol — yeast (Saccharomyces)",
+        "Citric acid — Aspergillus niger",
+        "Vitamin B12 — Pseudomonas",
+        "Curd/yoghurt — Lactobacillus"
+      ],
+      "answer": "Product–microbe pairs memorised as a table."
+    }
+  ],
+  "specialNotes": [
+    "Antibiotic discovery story (Fleming) is a favourite context line — keep one sentence ready."
+  ],
+  "importantTasks": [
+    "Build a product–microbe–use table of ten industrial items."
+  ],
+  "importantNotes": [
+    "Microbial biotechnology spans production, diagnostics and environmental cleanup.",
+    "Key pairs: penicillin–Penicillium, ethanol–yeast, citric acid–Aspergillus."
+  ],
+  "numericals": [
+    "Product–microbe matching drill: ten pairs written from memory."
   ]
 }

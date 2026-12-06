@@ -181,7 +181,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Write the key reactions of the Solvay process.",
+      "steps": [
+        "NH₃ + CO₂ + H₂O + NaCl → NaHCO₃↓ + NH₄Cl (brine saturation tower)",
+        "2NaHCO₃ →(Δ) Na₂CO₃ + H₂O + CO₂",
+        "2NH₄Cl + Ca(OH)₂ → 2NH₃↑ + CaCl₂ + 2H₂O (NH₃ recovery)"
+      ],
+      "answer": "Bicarbonate precipitation → calcination → ammonia recovery."
+    },
+    {
+      "id": "2",
+      "question": "Why is NH₃ called a 'carrier' in the Solvay process?",
+      "steps": [
+        "It supplies the basic medium to absorb CO₂",
+        "Recovered at the end and reused",
+        "Not consumed stoichiometrically"
+      ],
+      "answer": "It is recycled — a catalyst-like carrier of CO₂."
+    },
+    {
+      "id": "3",
+      "question": "State one advantage and one environmental drawback of the Solvay process.",
+      "steps": [
+        "Advantage — cheap brine and limestone as raw materials",
+        "Drawback — CaCl₂ waste effluent",
+        "Disposal into rivers harms aquatic life"
+      ],
+      "answer": "Cheap raw materials; CaCl₂ effluent disposal."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "ManufacturingProcSim",

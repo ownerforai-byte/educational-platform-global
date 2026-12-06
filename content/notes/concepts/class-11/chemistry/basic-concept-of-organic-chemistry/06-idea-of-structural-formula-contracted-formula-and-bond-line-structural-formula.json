@@ -153,7 +153,38 @@
   "specialNotes": [
     "Specialized insight for 04 idea of structural formula contracted formula and bond line structural formula."
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Write the molecular, contracted and bond-line formulae of butane.",
+      "steps": [
+        "Molecular — C₄H₁₀",
+        "Contracted — CH₃CH₂CH₂CH₃",
+        "Bond-line — zigzag line, 4 carbons, no letters"
+      ],
+      "answer": "C₄H₁₀ · CH₃CH₂CH₂CH₃ · zigzag skeleton."
+    },
+    {
+      "id": "2",
+      "question": "Write the contracted formula of 2-methylpropane.",
+      "steps": [
+        "Branched C₄ skeleton",
+        "(CH₃)₃CH",
+        "Central C bonded to three CH₃ + one H"
+      ],
+      "answer": "(CH₃)₃CH."
+    },
+    {
+      "id": "3",
+      "question": "What does a bond-line formula NOT show?",
+      "steps": [
+        "Carbon and hydrogen atoms implied at line ends",
+        "Shows only C–C skeleton and heteroatoms/groups",
+        "Compact for large molecules"
+      ],
+      "answer": "It omits C and H symbols — they are implied."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "OrganicMoleculeViewer",

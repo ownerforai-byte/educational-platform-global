@@ -149,7 +149,10 @@
   "examShortTricks": [
     "Recall the formula for Modern Chemical Manufactures — Ammonia, Nitric Acid, Sulphuric Acid, NaOH, Soda Ash and Urea."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "Each manufacture answer = principle (equation + ΔH) + conditions + one Le Chatelier reason — the three-part frame repeats in every NEB long question.",
+    "Flow-sheet diagrams: label the recycle loops (Haber gas recycle, Ostwald NO recycle, Solvay NH₃ recycle) — examiners look for them."
+  ],
   "mcs": [
     {
       "question": "Question about 01 modern chemical manufactures?",
@@ -182,7 +185,39 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Match the process to its product: Haber, Ostwald, Contact, Solvay, Diaphragm cell.",
+      "steps": [
+        "Haber — NH₃ from N₂ + H₂",
+        "Ostwald — HNO₃ from NH₃ oxidation",
+        "Contact — H₂SO₄ from SO₂ oxidation",
+        "Solvay — Na₂CO₃; Diaphragm — NaOH + Cl₂ + H₂"
+      ],
+      "answer": "NH₃, HNO₃, H₂SO₄, Na₂CO₃, NaOH respectively."
+    },
+    {
+      "id": "2",
+      "question": "State the operating conditions of the Haber process.",
+      "steps": [
+        "N₂ + 3H₂ ⇌ 2NH₃, ΔH = −92 kJ/mol",
+        "200 atm, 450–500 °C, Fe catalyst",
+        "Compromise between yield (wants low T, high P) and rate"
+      ],
+      "answer": "≈200 atm, 450–500 °C, promoted iron catalyst."
+    },
+    {
+      "id": "3",
+      "question": "Why is the catalyst essential in these manufactures?",
+      "steps": [
+        "Equilibrium reactions would take years to converge",
+        "Catalyst speeds both directions equally",
+        "Position/K unchanged — only time saved"
+      ],
+      "answer": "It makes the equilibrium reachable in seconds, not years."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "ManufacturingSim",

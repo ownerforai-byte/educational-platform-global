@@ -23,7 +23,6 @@
     "**Pair of lines — tests classified**\n\n| Test | Condition | Meaning |\n|---|---|---|\n| General form | ax^2+2hxy+by^2=0 | Lines through origin |\n| Representable | Full second-degree with linear terms | Any point |\n| Angle between | tan = 2sqrt(h^2-ab)/(a+b) | h^2 > ab real lines |"
   ],
   "confusion": [
-    "❌ treat \"Pair of straight lines: general equation of second degree in x\" as one blob → ✅ split into: pair of straight lines: general equation of second degree in x, condition for representing a pair of lines, homogenous second-degree equation in x.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ line: point–slope y − y₁ = m(x − x₁); perpendicular distance from (x₁,y₁) to ax+by+c=0 is |ax₁+by₁+c|/√(a²+b²).."
@@ -62,9 +61,8 @@
     "l²+m²+n² = 1"
   ],
   "numericals": [
-    "Use  d = |ax₁+by₁+c|/√(a²+b²)  — pick reasonable values, solve, and check the units.",
-    "Use  h² ≥ ab ⟺ real pair  — pick reasonable values, solve, and check the units.",
-    "Use  l²+m²+n² = 1  — pick reasonable values, solve, and check the units."
+    "Point of intersection of pair 6x² − xy − y² = 0: solve the two factored lines 3x+y=0, 2x−y=0 → intersection (0,0) through origin.",
+    "Homogeneous pair passes through origin — state why (no constant/linear terms)."
   ],
   "keyPoints": [
     "• Pair of straight lines: general equation of second degree in x",
@@ -101,5 +99,86 @@
     "Trick 2: General second-degree represents a pair of lines when abc + 2fgh − af² − bg² − ch² = 0 — memorise as 'abc + 2fgh − af² − bg² − ch²'.",
     "Trick 3: Angle between the lines: tan θ = 2√(h² − ab)/(a + b); perpendicular when a + b = 0; parallel when h² = ab.",
     "Trick 4: For ax² + 2hxy + by² = 0: perpendicular ⇔ a + b = 0 — the fastest 1-mark test."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the separate equations of the lines represented by x² − 5xy + 6y² = 0.",
+      "steps": [
+        "Factor: (x − 2y)(x − 3y) = 0",
+        "Lines: x − 2y = 0 and x − 3y = 0"
+      ],
+      "answer": "x − 2y = 0 and x − 3y = 0."
+    },
+    {
+      "id": "2",
+      "question": "Find the angle between the lines of 2x² − 5xy + 2y² = 0.",
+      "steps": [
+        "tanθ = 2√(h²−ab)/|a+b| with a=2, h=−5/2, b=2",
+        "h²−ab = 25/4 − 4 = 9/4 → √ = 3/2",
+        "tanθ = 2(3/2)/4 = 3/4"
+      ],
+      "answer": "tanθ = 3/4 (θ ≈ 36.9°)."
+    },
+    {
+      "id": "3",
+      "question": "Find the condition that ax² + 2hxy + by² = 0 represents perpendicular lines.",
+      "steps": [
+        "Perpendicular ⇔ angle 90° ⇔ a + b = 0",
+        "Coefficient of x² plus coefficient of y² vanish"
+      ],
+      "answer": "a + b = 0."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "ax² + 2hxy + by² = 0 always represents:",
+      "options": [
+        "A circle",
+        "Two straight lines through the origin",
+        "A parabola",
+        "A point"
+      ],
+      "answer": "B",
+      "explanation": "Homogeneous second-degree equation factors into two lines through O."
+    },
+    {
+      "question": "Lines are perpendicular when:",
+      "options": [
+        "h² = ab",
+        "a + b = 0",
+        "a − b = 0",
+        "h = 0"
+      ],
+      "answer": "B",
+      "explanation": "Sum of x² and y² coefficients zero."
+    },
+    {
+      "question": "Lines are coincident when:",
+      "options": [
+        "h² − ab = 0",
+        "h² − ab > 0",
+        "h² − ab < 0",
+        "a = b"
+      ],
+      "answer": "A",
+      "explanation": "Zero discriminant → single (double) line."
+    }
+  ],
+  "specialNotes": [
+    "h² − ab compares with zero: > 0 real distinct, = 0 coincident, < 0 imaginary — quote all three cases.",
+    "The pair-of-lines formulas extend: bisectors of the pair come from x² − y²/(a−b) = xy/h — for advanced questions."
+  ],
+  "importantTasks": [
+    "Factor three homogeneous pairs into their line equations.",
+    "Derive tanθ = 2√(h²−ab)/(a+b) from the individual slopes."
+  ],
+  "examNotes": [
+    "Pair of lines through origin: factor the homogeneous quadratic — h²−ab decides real/coincident/imaginary.",
+    "Angle between the lines: tanθ = 2√(h²−ab)/|a+b|; perpendicular ⇔ a+b = 0."
+  ],
+  "importantNotes": [
+    "ax²+2hxy+by² = 0 → two lines through O; discriminant h²−ab compares with 0.",
+    "Perpendicular pair: a + b = 0; coincident: h² = ab."
   ]
 }

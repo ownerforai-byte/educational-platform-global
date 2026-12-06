@@ -3,6 +3,8 @@ package com.ravikisan.platform.compose.data.api
 import com.ravikisan.platform.compose.core.contract.AuthResponse
 import com.ravikisan.platform.compose.core.contract.ExamDto
 import com.ravikisan.platform.compose.core.contract.FcmRegistrationRequest
+import com.ravikisan.platform.compose.core.contract.ForgotPasswordRequest
+import com.ravikisan.platform.compose.core.contract.ForgotPasswordResponse
 import com.ravikisan.platform.compose.core.contract.LoginRequest
 import com.ravikisan.platform.compose.core.contract.MeResponse
 import com.ravikisan.platform.compose.core.contract.MarkNotificationsReadRequest
@@ -15,6 +17,8 @@ import com.ravikisan.platform.compose.core.contract.MobileSyllabusResponse
 import com.ravikisan.platform.compose.core.contract.RavikishanContentFile
 import com.ravikisan.platform.compose.core.contract.MobileUnitsResponse
 import com.ravikisan.platform.compose.core.contract.RNoteResponse
+import com.ravikisan.platform.compose.core.contract.ResetPasswordRequest
+import com.ravikisan.platform.compose.core.contract.ResetPasswordResponse
 import com.ravikisan.platform.compose.core.contract.SignupRequest
 import retrofit2.Response
 import retrofit2.http.Body
@@ -37,6 +41,14 @@ interface RnApi {
 
     @GET("api/auth/me")
     suspend fun me(@Header("Authorization") authorization: String?): Response<MeResponse>
+
+    /** `POST /api/auth/forgot-password` — mails a reset link to an existing account. */
+    @POST("api/auth/forgot-password")
+    suspend fun forgotPassword(@Body body: ForgotPasswordRequest): Response<ForgotPasswordResponse>
+
+    /** `POST /api/auth/reset-password` — completes a Supabase PKCE recovery code. */
+    @POST("api/auth/reset-password")
+    suspend fun resetPassword(@Body body: ResetPasswordRequest): Response<ResetPasswordResponse>
 
     /** `GET /api/mobile/syllabus` — class → subject tree (mobile-v1, CDN-cached). */
     @GET("api/mobile/syllabus")

@@ -23,8 +23,7 @@
   "practice": [
     "Solve at least 5 problems on addition and subtraction from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -60,11 +59,8 @@
   ],
   "summary": "Addition and Subtraction is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Addition and Subtraction applies",
-    "Note 2: Addition and Subtraction connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Addition and Subtraction",
-    "Note 4: Remember the units and dimensions involved in Addition and Subtraction",
-    "Note 5: Addition and Subtraction frequently appears in examination questions"
+    "The triangle inequality |a+b| ≤ |a|+|b| governs resultant bounds — equality iff parallel.",
+    "Scalar multiplication distributes over vector addition: k(a+b) = ka + kb."
   ],
   "importantStatements": [
     "Statement 1: Definition of Addition and Subtraction",
@@ -74,11 +70,8 @@
     "Statement 5: Corollary or consequence of Addition and Subtraction"
   ],
   "importantNotes": [
-    "Note 1: Addition and Subtraction is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Addition and Subtraction",
-    "Note 3: Addition and Subtraction has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Addition and Subtraction",
-    "Note 5: Cross-check your answers using alternative methods for Addition and Subtraction"
+    "Addition: component-wise; subtraction: q − p gives the vector from p to q.",
+    "|a+b|² = |a|² + |b|² + 2a·b — the cosine rule."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Addition and Subtraction formula",
@@ -95,34 +88,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Addition and Subtraction is in:",
+      "question": "Vector addition is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Non-commutative",
+        "Commutative and associative",
+        "Only associative",
+        "Undefined"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Full vector-space arithmetic."
     },
     {
-      "question": "For Addition and Subtraction, which condition is necessary?",
+      "question": "PQ (vector from P to Q) equals:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "p − q",
+        "q − p",
+        "p + q",
+        "|q| − |p|"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Head minus tail."
     },
     {
-      "question": "What is the unit/dimension used in Addition and Subtraction?",
+      "question": "|a + b| equals |a| + |b| only when:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "⊥",
+        "Parallel same direction",
+        "Equal",
+        "Unit"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "cosθ = 1 maximises the sum."
     },
     {
       "question": "Which statement about Addition and Subtraction is FALSE?",
@@ -143,10 +139,43 @@
     "Concept 5: Connection between Addition and Subtraction and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Addition and Subtraction",
-    "Task 2: Derive the main formula for Addition and Subtraction",
-    "Task 3: Create a concept map for Addition and Subtraction",
-    "Task 4: Practice previous year exam questions on Addition and Subtraction",
-    "Task 5: Explain Addition and Subtraction to a peer or study group"
+    "Perform five vector arithmetic operations component-wise.",
+    "Verify the triangle inequality for two non-parallel vectors."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the triangle and parallelogram laws.",
+      "steps": [
+        "Triangle: a + b along the third side head-to-tail",
+        "Parallelogram: diagonal from common origin",
+        "Same resultant, two constructions"
+      ],
+      "answer": "Both give a + b."
+    },
+    {
+      "id": "2",
+      "question": "If a = i + 2j − k, b = 3i − j + 2k, find a + b, a − b, 2a + 3b.",
+      "steps": [
+        "a+b = 4i + j + k",
+        "a−b = −2i + 3j − 3k",
+        "2a+3b = 11i + j + 4k"
+      ],
+      "answer": "Component-wise arithmetic."
+    },
+    {
+      "id": "3",
+      "question": "State the properties of vector addition.",
+      "steps": [
+        "Commutative: a+b = b+a",
+        "Associative: (a+b)+c = a+(b+c)",
+        "Zero vector identity; a + (−a) = 0"
+      ],
+      "answer": "Commutative, associative, with identity and inverse."
+    }
+  ],
+  "numericals": [
+    "Magnitude of a sum: |a+b|² = |a|² + |b|² + 2a·b — the law of cosines in vector clothing.",
+    "Vector from one point to another: PQ = q − p — the subtraction meaning."
   ]
 }

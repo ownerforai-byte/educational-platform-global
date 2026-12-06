@@ -19,7 +19,6 @@
     "**Definite integral as area — cases classified**\n\n| Case | Set-up | Sign |\n|---|---|---|\n| Above x-axis | Integral of f | Positive |\n| Below axis | Negative value | Take modulus |\n| Between curves | Upper minus lower | Split at crossings |"
   ],
   "confusion": [
-    "❌ treat \"definite integral\" as one blob → ✅ split into: definite integral, the definite integral as an area under the given curve, area between two curves.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -83,5 +82,87 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the area under y = x² from x = 0 to x = 3.",
+      "steps": [
+        "A = ∫₀³ x² dx = [x³/3]₀³",
+        "= 9"
+      ],
+      "answer": "9 square units."
+    },
+    {
+      "id": "2",
+      "question": "Find the area between y = x and y = x².",
+      "steps": [
+        "Intersections: x = 0, 1",
+        "A = ∫₀¹ (x − x²) dx",
+        "= 1/2 − 1/3"
+      ],
+      "answer": "1/6 square units."
+    },
+    {
+      "id": "3",
+      "question": "Why must the integrand be 'top minus bottom'?",
+      "steps": [
+        "Area is non-negative",
+        "Upper curve − lower curve over [a,b]",
+        "Flip the sign if the curves swap"
+      ],
+      "answer": "A = ∫(upper − lower) dx keeps area positive."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The area under y = f(x) ≥ 0 from a to b is:",
+      "options": [
+        "f(b) − f(a)",
+        "∫ₐᵇ f(x) dx",
+        "f′(b)",
+        "π ab"
+      ],
+      "answer": "B",
+      "explanation": "Definite integral of the height function."
+    },
+    {
+      "question": "Area between two curves uses:",
+      "options": [
+        "Sum of both",
+        "Upper minus lower",
+        "Product",
+        "Ratio"
+      ],
+      "answer": "B",
+      "explanation": "Non-negative height difference."
+    },
+    {
+      "question": "∫ₐᵇ f(x) dx with f < 0 gives:",
+      "options": [
+        "Area above the x-axis",
+        "Negative of the area",
+        "Zero",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Signed area — take |f| for geometric area."
+    }
+  ],
+  "specialNotes": [
+    "Always find intersection points first — they are the limits of integration.",
+    "For y-simple regions integrate with respect to y (x = g(y)) — choose the direction that avoids splitting the region."
+  ],
+  "importantTasks": [
+    "Compute three areas: single curve, curve vs axis, curve vs curve.",
+    "Explain the FTC link between antiderivative and area in two sentences."
+  ],
+  "examNotes": [
+    "Area questions: sketch first, intersections set the limits, integrate upper − lower — the drawing is graded.",
+    "Definite integrals carry no +C; odd/even symmetry over symmetric intervals halves the work."
+  ],
+  "importantNotes": [
+    "A = ∫ₐᵇ (upper − lower) dx with limits from the intersections.",
+    "∫₋ₐᵃ odd = 0; ∫₋ₐᵃ even = 2∫₀ᵃ — the symmetry shortcuts."
   ]
 }

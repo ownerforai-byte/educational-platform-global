@@ -17,8 +17,7 @@
   "practice": [
     "Solve at least 5 problems on distance of point from plane from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -54,11 +53,8 @@
   ],
   "summary": "Distance of Point from Plane is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Distance of Point from Plane applies",
-    "Note 2: Distance of Point from Plane connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Distance of Point from Plane",
-    "Note 4: Remember the units and dimensions involved in Distance of Point from Plane",
-    "Note 5: Distance of Point from Plane frequently appears in examination questions"
+    "The sign of ax₁+by₁+cz₁+d locates the point relative to the plane — useful in half-space questions.",
+    "Foot of perpendicular: parametrise the line, impose perpendicularity — the alternative full-length method."
   ],
   "importantStatements": [
     "Statement 1: Definition of Distance of Point from Plane",
@@ -68,11 +64,8 @@
     "Statement 5: Corollary or consequence of Distance of Point from Plane"
   ],
   "importantNotes": [
-    "Note 1: Distance of Point from Plane is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Distance of Point from Plane",
-    "Note 3: Distance of Point from Plane has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Distance of Point from Plane",
-    "Note 5: Cross-check your answers using alternative methods for Distance of Point from Plane"
+    "Point-plane: |ax₁+by₁+cz₁+d|/|n|; parallel planes: Δd/|n|.",
+    "Point-line (3D): |(P−A)×d̂| — cross product does the geometry."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Distance of Point from Plane formula",
@@ -89,34 +82,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Distance of Point from Plane is in:",
+      "question": "Distance from point to plane ax+by+cz+d=0 is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "ax+by+cz+d",
+        "|ax₁+by₁+cz₁+d|/√(a²+b²+c²)",
+        "d",
+        "√(a²+b²+c²)"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Normalised perpendicular distance."
     },
     {
-      "question": "For Distance of Point from Plane, which condition is necessary?",
+      "question": "Distance between parallel planes uses:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Point distance only",
+        "|d₂−d₁|/|n| with same normal",
+        "Cross product",
+        "Origin"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Constant-normal separation."
     },
     {
-      "question": "What is the unit/dimension used in Distance of Point from Plane?",
+      "question": "Point-to-line 3D distance uses:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Dot product",
+        "Cross product magnitude",
+        "Plane equation",
+        "Symmetric form"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "|(P−A)×d̂|."
     },
     {
       "question": "Which statement about Distance of Point from Plane is FALSE?",
@@ -137,10 +133,41 @@
     "Concept 5: Connection between Distance of Point from Plane and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Distance of Point from Plane",
-    "Task 2: Derive the main formula for Distance of Point from Plane",
-    "Task 3: Create a concept map for Distance of Point from Plane",
-    "Task 4: Practice previous year exam questions on Distance of Point from Plane",
-    "Task 5: Explain Distance of Point from Plane to a peer or study group"
+    "Compute four point-to-plane distances including one with sign analysis.",
+    "Find one point-to-line distance via the cross-product method."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the distance of (1,2,3) from the plane 2x + y − 2z + 5 = 0.",
+      "steps": [
+        "|2+2−6+5|/√(4+1+4)",
+        "= 3/3"
+      ],
+      "answer": "1 unit."
+    },
+    {
+      "id": "2",
+      "question": "Find the distance between parallel planes x+2y+2z=5 and x+2y+2z=−4.",
+      "steps": [
+        "|d₂−d₁|/√(a²+b²+c²) — align signs first",
+        "|−4−5|/3 = 3"
+      ],
+      "answer": "3 units."
+    },
+    {
+      "id": "3",
+      "question": "Find the distance of a point from a line in 3D (vector method).",
+      "steps": [
+        "Foot of perpendicular or cross product",
+        "d = |(P−A)×d̂| with A on the line, d̂ unit direction",
+        "Cross-product magnitude gives the perpendicular distance"
+      ],
+      "answer": "d = |(P − A) × d̂|."
+    }
+  ],
+  "numericals": [
+    "Sign check: distance formula uses the absolute value — the sign tells which side of the plane the point lies on.",
+    "Distance point-to-line example: P(1,0,0), line through origin with direction (1,1,1): |(1,0,0)×(1,1,1)|/√3 = √2/√3."
   ]
 }

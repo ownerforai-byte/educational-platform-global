@@ -289,7 +289,6 @@ fun AiTutorConsoleScreen(
             AiPlanStrip(
                 state = state.spark,
                 onSignIn = { AiClusterNav.routeForWebHref("/login")?.let(onNavigate) },
-                onOpenProfile = { AiClusterNav.routeForWebHref("/profile")?.let(onNavigate) },
             )
         }
 

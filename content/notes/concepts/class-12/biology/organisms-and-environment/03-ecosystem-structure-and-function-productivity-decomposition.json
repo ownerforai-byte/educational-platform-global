@@ -23,7 +23,7 @@
     "**Summary.** The ecosystem runs on four functions: producers fix energy, decomposers recycle matter, energy flows one-way at ~10% per level, nutrients cycle endlessly. **Self-check:** can you compute NPP from GPP and R, and place the five decomposition steps in order?"
   ],
   "confusion": [
-    "❌ treat \"Ecosystem structure\" as one blob → ✅ split into: ecosystem structure, function — productivity, decomposition.",
+    "❌ GPP and NPP are the same. ✅ Respiration costs subtract — NPP is what builds biomass.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -81,5 +81,58 @@
     "Trick 2: Productivity chain: GPP − R (respiration) = NPP; NPP is the energy available to consumers; units kJ m⁻² yr⁻¹ — the GPP/NPP relation is the core numerical.",
     "Trick 3: Decomposition steps: fragmentation → leaching → catabolism → humification → mineralisation — five steps in order; humus is dark, amorphous, slow-decomposing.",
     "Trick 4: Pyramid of energy is ALWAYS upright (10% law); biomass/number pyramids can invert (ocean) — the exception line."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe ecosystem structure and function: productivity and decomposition.",
+      "steps": [
+        "Structure — standing crop, species composition, stratification",
+        "Productivity — GPP, NPP, secondary productivity",
+        "Decomposition — fragmentation, leaching, catabolism, humification, mineralisation",
+        "Detritivores vs decomposers"
+      ],
+      "answer": "Ecosystems function through energy capture (productivity) and nutrient release (decomposition)."
+    }
+  ],
+  "examNotes": [
+    "NPP = GPP − R is the core equation — define all three terms."
+  ],
+  "mcs": [
+    {
+      "question": "NPP equals:",
+      "options": [
+        "GPP + R",
+        "GPP − R",
+        "R − GPP",
+        "GPP × R"
+      ],
+      "answer": "B",
+      "explanation": "Stored after respiration."
+    },
+    {
+      "question": "Humification produces:",
+      "options": [
+        "CO2",
+        "Humus",
+        "Oxygen",
+        "Nitrogen gas"
+      ],
+      "answer": "B",
+      "explanation": "Dark amorphous matter."
+    }
+  ],
+  "specialNotes": [
+    "Decomposition rate depends on temperature and moisture — tropical litter breaks fastest."
+  ],
+  "importantNotes": [
+    "Productivity: GPP → NPP after respiration.",
+    "Decomposition: five steps from fragmentation to mineralisation."
+  ],
+  "numericals": [
+    "Step-drill: order the five decomposition steps with one sentence each."
+  ],
+  "importantTasks": [
+    "Order the five decomposition steps and compute one NPP."
   ]
 }

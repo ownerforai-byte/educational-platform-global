@@ -21,7 +21,7 @@ const EXAMS = [
     icon: Stethoscope,
     title: "CEE Medical Entrance",
     description: "Health Science entrance — MCQ banks, subject weightage, and high-yield topics.",
-    badge: "Medical",
+    badge: "Medical · Public intro",
     color: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
   },
   {
@@ -29,7 +29,7 @@ const EXAMS = [
     icon: Calculator,
     title: "IOE Engineering Entrance",
     description: "Institute of Engineering entrance — numerical practice, patterns and past sets.",
-    badge: "Engineering",
+    badge: "Engineering · Public intro",
     color: "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400",
   },
 ];

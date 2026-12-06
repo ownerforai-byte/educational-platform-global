@@ -22,7 +22,6 @@
     "**Binomial — parameters classified**\n\n| Parameter | Symbol | Value |\n|---|---|---|\n| Trials | n | Fixed |\n| Probability | p | Constant |\n| Mean | np | — |\n| Variance | npq | q = 1-p |"
   ],
   "confusion": [
-    "❌ treat \"Binomial distribution — definition\" as one blob → ✅ split into: binomial distribution — definition, mean, variance.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ variance = σ(f·x − x̄)²/n (population) or /(n−1) (sample). sd = √variance.."
@@ -57,9 +56,8 @@
     "CV = (SD/x̄)×100%"
   ],
   "numericals": [
-    "Use  V = Σf(x−x̄)²/N  — pick reasonable values, solve, and check the units.",
-    "Use  SD = √V  — pick reasonable values, solve, and check the units.",
-    "Use  CV = (SD/x̄)×100%  — pick reasonable values, solve, and check the units."
+    "Mean/variance check: n = 10, p = 0.3 → mean 3, variance 2.1 — variance < mean always (q < 1).",
+    "P(at least one success) = 1 − qⁿ — the complement inside binomial."
   ],
   "keyPoints": [
     "• Binomial distribution — definition",
@@ -94,5 +92,88 @@
     "Trick 2: P(X = r) = nCr p^r q^{n−r} with q = 1 − p; mean = np, variance = npq — quote all three; SD = √(npq).",
     "Trick 3: 'At least one' = 1 − q^n; 'at most r' = cumulative sum — convert the wording before computing.",
     "Trick 4: Variance < mean always (since npq = np(1−p) < np) — a quick validity check and a known 1-mark fact."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the binomial distribution and its conditions.",
+      "steps": [
+        "P(X = r) = ⁿCᵣ pʳ q^(n−r)",
+        "n fixed trials, p constant, two outcomes, independent trials",
+        "q = 1 − p"
+      ],
+      "answer": "P(X=r) = ⁿCᵣ pʳq^(n−r), r = 0…n."
+    },
+    {
+      "id": "2",
+      "question": "Find the mean and variance of a binomial distribution.",
+      "steps": [
+        "Mean = np",
+        "Variance = npq",
+        "SD = √(npq)"
+      ],
+      "answer": "Mean np, variance npq."
+    },
+    {
+      "id": "3",
+      "question": "A die is thrown 5 times. Find P(exactly two sixes).",
+      "steps": [
+        "p = 1/6, q = 5/6, n = 5",
+        "⁵C₂ (1/6)² (5/6)³",
+        "= 10 · 25/6⁵ = 250/7776"
+      ],
+      "answer": "125/3888 ≈ 0.032."
+    }
+  ],
+  "examNotes": [
+    "Binomial numericals: identify n, p, r from the story, write ⁿCᵣpʳq^(n−r), then compute — the four-item layout.",
+    "Mean np > variance npq always (since q < 1) — use this to verify answers."
+  ],
+  "mcs": [
+    {
+      "question": "Binomial mean and variance are:",
+      "options": [
+        "np, np",
+        "np, npq",
+        "npq, np",
+        "p, pq"
+      ],
+      "answer": "B",
+      "explanation": "Mean np ≥ variance npq."
+    },
+    {
+      "question": "P(X = 0) in binomial equals:",
+      "options": [
+        "pⁿ",
+        "qⁿ",
+        "1",
+        "np"
+      ],
+      "answer": "B",
+      "explanation": "All failures."
+    },
+    {
+      "question": "Binomial trials must be:",
+      "options": [
+        "Dependent",
+        "Independent with constant p",
+        "Unlimited",
+        "Continuous"
+      ],
+      "answer": "B",
+      "explanation": "The two core conditions."
+    }
+  ],
+  "specialNotes": [
+    "The binomial coefficient counts ARRANGEMENTS of successes — the ⁿCᵣ is combinatorial, not decorative.",
+    "Poisson is the n → ∞, p → 0 limit (np fixed) — the bridge to the next topic."
+  ],
+  "importantTasks": [
+    "Compute three binomial probabilities (exact r, at least, at most).",
+    "Derive mean = np from the distribution sum."
+  ],
+  "importantNotes": [
+    "P(X=r) = ⁿCᵣpʳq^(n−r); mean np, variance npq.",
+    "Conditions: fixed n, two outcomes, constant p, independent trials."
   ]
 }

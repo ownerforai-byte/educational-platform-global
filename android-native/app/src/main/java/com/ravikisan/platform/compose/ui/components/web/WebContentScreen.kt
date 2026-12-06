@@ -577,6 +577,22 @@ private fun WebsiteWebView(
                 isVerticalScrollBarEnabled = true
                 isHorizontalScrollBarEnabled = false
                 overScrollMode = WebView.OVER_SCROLL_NEVER
+                // When this WebView sits inside a Compose scroll container it
+                // must not swallow vertical drags it cannot consume - a
+                // WebView at its scroll edge hands the gesture back.
+                var downY = 0f
+                setOnTouchListener { view, event ->
+                    when (event.actionMasked) {
+                        android.view.MotionEvent.ACTION_DOWN -> downY = event.y
+                        android.view.MotionEvent.ACTION_MOVE -> {
+                            val dy = event.y - downY
+                            val webConsumes = (dy < 0 && view.canScrollVertically(1)) ||
+                                (dy > 0 && view.canScrollVertically(-1))
+                            if (!webConsumes) return@setOnTouchListener false
+                        }
+                    }
+                    false
+                }
                 CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                 settings.apply {
                     javaScriptEnabled = true

@@ -149,7 +149,10 @@
   "examShortTricks": [
     "Recall the formula for General Principles of Extraction of Metals."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "Always pair each extraction step with its purpose: concentration (remove gangue), calcination/roasting (make oxide), smelting (reduce), refining (purify).",
+    "Quote the SO₂ by-product of roasting being used to make H₂SO₄ — examiners like the industrial link."
+  ],
   "mcs": [
     {
       "question": "Question about 02 general principles of extraction of metals?",
@@ -182,7 +185,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Name three concentration methods and the property each uses.",
+      "steps": [
+        "Gravity/washing — density difference",
+        "Froth floatation — sulphide particles wetted by pine oil",
+        "Magnetic separation — magnetic ores like magnetite"
+      ],
+      "answer": "Gravity, froth floatation, magnetic separation."
+    },
+    {
+      "id": "2",
+      "question": "Contrast calcination and roasting with equations.",
+      "steps": [
+        "Calcination — carbonate/hydroxide ore, limited air: ZnCO₃ → ZnO + CO₂",
+        "Roasting — sulphide ore, excess air: 2ZnS + 3O₂ → 2ZnO + 2SO₂",
+        "Both convert the ore to the oxide"
+      ],
+      "answer": "Calcination drives off CO₂/H₂O; roasting oxidises sulphides."
+    },
+    {
+      "id": "3",
+      "question": "State the carbon-reduction and electrochemical reduction routes.",
+      "steps": [
+        "Carbon/CO reduces oxide ores in the blast furnace (Zn, Fe)",
+        "Active metals need electrolysis of fused salts (Na, Al)",
+        "Choice depends on the metal's reactivity"
+      ],
+      "answer": "C/CO for moderately active metals; electrolysis for Na, Mg, Al."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "MetalExtractionSim",

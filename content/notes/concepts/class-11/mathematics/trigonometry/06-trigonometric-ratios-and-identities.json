@@ -185,5 +185,38 @@
   ],
   "importantNotes": [
     "Verified PYQs: NEB 2021 (standard values evaluation), NEB 2020 (cosine series proof) — assigned to this row. Other items are NEB-style practice."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Solve sin θ = 1/2 for all θ.",
+      "steps": [
+        "Principal: θ = π/6",
+        "General: θ = nπ + (−1)ⁿ(π/6)"
+      ],
+      "answer": "θ = nπ + (−1)ⁿ π/6, n ∈ ℤ."
+    },
+    {
+      "id": "2",
+      "question": "Solve cos θ = √3/2 generally.",
+      "steps": [
+        "Principal θ = ±π/3",
+        "General: 2nπ ± π/3"
+      ],
+      "answer": "θ = 2nπ ± π/3."
+    },
+    {
+      "id": "3",
+      "question": "Solve tan θ = 1 generally.",
+      "steps": [
+        "Principal θ = π/4",
+        "tan has period π"
+      ],
+      "answer": "θ = nπ + π/4."
+    }
+  ],
+  "numericals": [
+    "Solve 2sin²θ = 1 in [0, 2π): sinθ = ±1/√2 → θ = π/4, 3π/4, 5π/4, 7π/4.",
+    "Solve sin 2θ = sin θ: 2sinθcosθ = sinθ → sinθ(2cosθ − 1) = 0 → θ = nπ or 2nπ ± π/3."
   ]
 }

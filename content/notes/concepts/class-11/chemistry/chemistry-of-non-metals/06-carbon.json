@@ -147,7 +147,10 @@
   "examShortTricks": [
     "Recall the formula for Carbon."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "Allotropy questions want: definition, names of allotropes, and one property difference explained by structure (diamond vs graphite is the standard pair).",
+    "CO hazards: it binds haemoglobin ~200× stronger than O₂ → carboxyhaemoglobin, tissue anoxia — quote this in 'why CO is poisonous'."
+  ],
   "mcs": [
     {
       "question": "Question about 06 carbon?",
@@ -180,7 +183,48 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Name the crystalline and amorphous allotropes of carbon.",
+      "steps": [
+        "Crystalline — diamond, graphite, fullerene (C₆₀)",
+        "Amorphous — charcoal, coke, lamp black, gas carbon",
+        "Same element, different bonding/structure"
+      ],
+      "answer": "Diamond, graphite, C₆₀; charcoal, coke, lamp black."
+    },
+    {
+      "id": "2",
+      "question": "Contrast the structures and uses of diamond and graphite.",
+      "steps": [
+        "Diamond — sp³, 3-D tetrahedral network, hardest natural solid, abrasive/jewellery",
+        "Graphite — sp², hexagonal layers, mobile π electrons, lubricant/electrodes",
+        "Layered vs network bonding explains every property"
+      ],
+      "answer": "Diamond = 3-D sp³ network; graphite = layered sp² with delocalised electrons."
+    },
+    {
+      "id": "3",
+      "question": "Describe the fullerene C₆₀ structure.",
+      "steps": [
+        "Truncated icosahedron — 20 hexagons + 12 pentagons",
+        " football-shaped cage, ~7 Å diameter",
+        "Soluble in organic solvents; hosts metal atoms inside"
+      ],
+      "answer": "A hollow football-shaped cage of 60 sp² carbons."
+    },
+    {
+      "id": "4",
+      "question": "Why does CO act as a reducing agent in metallurgy?",
+      "steps": [
+        "C +2 → +4 on becoming CO₂",
+        "Readily removes oxygen from oxides",
+        "Fe₂O₃ + 3CO → 2Fe + 3CO₂"
+      ],
+      "answer": "CO is oxidised to CO₂, pulling oxygen out of metal oxides."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "NonmetalReactSim",

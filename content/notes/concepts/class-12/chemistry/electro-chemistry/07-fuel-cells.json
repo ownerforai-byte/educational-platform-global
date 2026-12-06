@@ -19,7 +19,6 @@
     "**Fuel cells — features classified**\n\n| Feature | Detail | Merit |\n|---|---|---|\n| Fuel | H2 at anode | Continuous supply |\n| Oxidant | O2 at cathode | Product water |\n| Efficiency | ~70% | Beats combustion |"
   ],
   "confusion": [
-    "❌ treat \"Fuel cells\" as one blob → ✅ split into: fuel cells.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -63,5 +62,102 @@
     "Trick 1: H2–O2 fuel cell reactions: anode H2 + 2OH− → 2H2O + 2e; cathode O2 + 2H2O + 4e → 4OH−; overall 2H2 + O2 → 2H2O; E ≈ 1.23 V.",
     "Trick 2: Efficiency ~70% (not Carnot-limited) vs thermal plants ~40% — the efficiency contrast is the standard 2-mark answer.",
     "Trick 3: Uses: Apollo missions, space shuttles, electric vehicles; product water is drinkable — the space connection is the memorable line."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Contrast primary and secondary batteries with one example each.",
+      "steps": [
+        "Primary — single use, irreversible: dry cell (Leclanché)",
+        "Secondary — rechargeable, reversible: lead storage, Ni-Cd",
+        "Recharging reverses the discharge reactions"
+      ],
+      "answer": "Dry cell vs lead-acid accumulator."
+    },
+    {
+      "id": "2",
+      "question": "Write the discharge reactions of the lead storage battery.",
+      "steps": [
+        "Anode: Pb + SO₄²⁻ → PbSO₄ + 2e⁻",
+        "Cathode: PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ → PbSO₄ + 2H₂O",
+        "Both plates become PbSO₄; H₂SO₄ consumed"
+      ],
+      "answer": "Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O (discharge)."
+    },
+    {
+      "id": "3",
+      "question": "How is a discharged lead battery recharged?",
+      "steps": [
+        "External current reverses the reactions",
+        "PbSO₄ → Pb and PbO₂ re-form",
+        "H₂SO₄ concentration recovers (measured by hydrometer)"
+      ],
+      "answer": "Reverse electrolysis regenerates Pb, PbO₂ and acid."
+    },
+    {
+      "id": "4",
+      "question": "Write the H₂–O₂ fuel cell reaction and its advantage.",
+      "steps": [
+        "Anode: H₂ + 2OH⁻ → 2H₂O + 2e⁻",
+        "Cathode: O₂ + 2H₂O + 4e⁻ → 4OH⁻",
+        "Overall: 2H₂ + O₂ → 2H₂O — clean electricity"
+      ],
+      "answer": "Efficiency ~70%, only product water (space programme)."
+    }
+  ],
+  "examNotes": [
+    "Lead-battery questions expect the state-of-charge indicator: H₂SO₄ density falls on discharge, rises on charge — quote the hydrometer link.",
+    "Fuel-cell merits list: high efficiency (~70%), pollution-free (water), continuous operation as long as fuel flows — any two earn the mark."
+  ],
+  "mcs": [
+    {
+      "question": "During discharge of a lead storage battery, the electrolyte:",
+      "options": [
+        "Becomes more acidic",
+        "Dilutes (H₂SO₄ consumed)",
+        "Turns basic",
+        "Evaporates"
+      ],
+      "answer": "B",
+      "explanation": "H₂SO₄ is consumed; water forms — density falls."
+    },
+    {
+      "question": "A dry cell is a primary battery because:",
+      "options": [
+        "It is dry inside",
+        "Its reaction cannot be reversed",
+        "It is cheap",
+        "It uses zinc"
+      ],
+      "answer": "B",
+      "explanation": "Primary = single-use; recharging is not practical."
+    },
+    {
+      "question": "The H₂–O₂ fuel cell converts:",
+      "options": [
+        "Chemical to heat only",
+        "Chemical energy directly to electricity",
+        "Electricity to chemicals",
+        "Heat to light"
+      ],
+      "answer": "B",
+      "explanation": "Direct, efficient conversion without combustion."
+    }
+  ],
+  "specialNotes": [
+    "Ni-Cd and lithium-ion are secondary cells — the recharge reverses species at both electrodes; compare with the irreversible dry cell in one table line.",
+    "Fuel cells are NOT batteries in the storage sense — they convert a continuous fuel flow; the distinction appears in definition questions."
+  ],
+  "importantTasks": [
+    "Write both half-reactions and the overall reaction for the lead-acid cell in discharge and charge directions.",
+    "List three fuel-cell advantages and one limitation (fuel storage/cost)."
+  ],
+  "numericals": [
+    "Lead cell: 2 e⁻ per Pb atom; 1 F (96500 C) consumes 0.5 mol Pb and 1 mol H₂SO₄ — quantify battery capacity from acid density.",
+    "Fuel cell: 2 F per mole H₂ — 1 mol H₂ (22.4 L STP) delivers 2 × 96500 C of charge."
+  ],
+  "importantNotes": [
+    "Lead-acid discharge: Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O; acid density tracks state of charge.",
+    "Fuel cells convert fuel flow directly to electricity (~70% efficient), product water only."
   ]
 }

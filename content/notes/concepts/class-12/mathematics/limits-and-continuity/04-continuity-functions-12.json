@@ -21,8 +21,7 @@
   "practice": [
     "Solve at least 5 problems on continuity of functions from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -58,11 +57,8 @@
   ],
   "summary": "Continuity of Functions is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Continuity of Functions applies",
-    "Note 2: Continuity of Functions connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Continuity of Functions",
-    "Note 4: Remember the units and dimensions involved in Continuity of Functions",
-    "Note 5: Continuity of Functions frequently appears in examination questions"
+    "Every elementary function is continuous on its domain — discontinuities only at poles, joints and definitions.",
+    "Continuous on closed interval ⇒ bounded (EVT) — the theorem behind max/min existence."
   ],
   "importantStatements": [
     "Statement 1: Definition of Continuity of Functions",
@@ -72,11 +68,8 @@
     "Statement 5: Corollary or consequence of Continuity of Functions"
   ],
   "importantNotes": [
-    "Note 1: Continuity of Functions is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Continuity of Functions",
-    "Note 3: Continuity of Functions has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Continuity of Functions",
-    "Note 5: Cross-check your answers using alternative methods for Continuity of Functions"
+    "Continuity = limit exists AND equals the value — test all three legs.",
+    "Elementary functions are continuous wherever defined; look only at poles/joints."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Continuity of Functions formula",
@@ -93,34 +86,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Continuity of Functions is in:",
+      "question": "Continuity requires:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Limit exists",
+        "Value exists",
+        "Limit = value",
+        "Differentiability"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "The third condition is the binding one."
     },
     {
-      "question": "For Continuity of Functions, which condition is necessary?",
+      "question": "Polynomials are continuous:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "On positives",
+        "Everywhere",
+        "At integers",
+        "Nowhere"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "All ℝ."
     },
     {
-      "question": "What is the unit/dimension used in Continuity of Functions?",
+      "question": "f(x) = |x| is:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Discontinuous at 0",
+        "Continuous but not differentiable at 0",
+        "Differentiable",
+        "Undefined"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Corner, not a break."
     },
     {
       "question": "Which statement about Continuity of Functions is FALSE?",
@@ -141,10 +137,42 @@
     "Concept 5: Connection between Continuity of Functions and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Continuity of Functions",
-    "Task 2: Derive the main formula for Continuity of Functions",
-    "Task 3: Create a concept map for Continuity of Functions",
-    "Task 4: Practice previous year exam questions on Continuity of Functions",
-    "Task 5: Explain Continuity of Functions to a peer or study group"
+    "Classify discontinuities of four functions with reasons.",
+    "Solve two unknown-constant continuity problems."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the three continuity conditions at a point.",
+      "steps": [
+        "f(a) defined",
+        "lim(x→a) f exists",
+        "limit = f(a)"
+      ],
+      "answer": "All three together define continuity."
+    },
+    {
+      "id": "2",
+      "question": "Where is f(x) = (x+2)/(x²−4) discontinuous?",
+      "steps": [
+        "Denominator zero at x = ±2",
+        "At x = −2: removable (factor cancels)",
+        "At x = 2: infinite (pole)"
+      ],
+      "answer": "Removable at −2, infinite at 2."
+    },
+    {
+      "id": "3",
+      "question": "Find k for continuity: f(x) = {kx², x ≤ 2; 3x + k, x > 2}.",
+      "steps": [
+        "Match at 2: 4k = 6 + k",
+        "k = 2"
+      ],
+      "answer": "k = 2."
+    }
+  ],
+  "numericals": [
+    "Continuity of sin x/x after defining f(0) = 1 — the repaired sinc function.",
+    "Algebraic/trig/exp/log functions are continuous on their domains — state the general theorem."
   ]
 }

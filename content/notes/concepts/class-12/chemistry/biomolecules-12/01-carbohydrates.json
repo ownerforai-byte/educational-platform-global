@@ -19,7 +19,6 @@
     "Solve at least 5 problems on carbohydrates from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type.",
     "one worked example for \"Carbohydrates: monosaccharides (glucose, fructose), disac…\" — check units / edge cases.",
     "recall card: definition → formula → limit → one error to avoid."
   ],
@@ -61,11 +60,8 @@
   ],
   "summary": "Carbohydrates is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics. Carbohydrates: monosaccharides (glucose, fructose), disac… (Biomolecules, Chemistry, class-12-notes) covers Carbohydrates, monosaccharides, glucose. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Carbohydrates applies",
-    "Note 2: Carbohydrates connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Carbohydrates",
-    "Note 4: Remember the units and dimensions involved in Carbohydrates",
-    "Note 5: Carbohydrates frequently appears in examination questions"
+    "Anomers (α/β glucose) differ only at C-1 — mutarotation (specific rotation changes in water) is the observable proof.",
+    "Glycosidic bond = acetal; hemiacetal C-1 of free glucose opens — the acetal/hemiacetal distinction decides reducing power."
   ],
   "importantStatements": [
     "Statement 1: Definition of Carbohydrates",
@@ -75,11 +71,8 @@
     "Statement 5: Corollary or consequence of Carbohydrates"
   ],
   "importantNotes": [
-    "Note 1: Carbohydrates is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Carbohydrates",
-    "Note 3: Carbohydrates has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Carbohydrates",
-    "Note 5: Cross-check your answers using alternative methods for Carbohydrates"
+    "Reducing power needs a free anomeric carbon — sucrose locks both, so it is non-reducing.",
+    "α-linkages (starch) are digestible; β-linkages (cellulose) are not — enzyme specificity."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Carbohydrates formula",
@@ -89,41 +82,44 @@
     "Trick 5: Time-saving approach for Carbohydrates problems"
   ],
   "examNotes": [
-    "Focus on numerical problems from Carbohydrates",
+    "Glycosidic linkage questions: name the carbons involved (e.g. C1–C4) and the anomeric form (α/β) — both labels carry marks.",
     "Practice previous year questions on Carbohydrates",
     "Learn the derivations for Carbohydrates thoroughly",
     "Review common mistakes related to Carbohydrates"
   ],
   "mcs": [
     {
-      "question": "The primary application of Carbohydrates is in:",
+      "question": "Sucrose is non-reducing because:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "It is sweet",
+        "Both anomeric carbons are engaged in the glycosidic bond",
+        "It contains fructose",
+        "It is a polysaccharide"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "No free hemiacetal carbon to open to the aldehyde."
     },
     {
-      "question": "For Carbohydrates, which condition is necessary?",
+      "question": "Cellulose is made of:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "α-glucose",
+        "β-glucose",
+        "Fructose",
+        "Galactose"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "β-1,4 linkages humans cannot hydrolyse."
     },
     {
-      "question": "What is the unit/dimension used in Carbohydrates?",
+      "question": "The glycosidic linkage in maltose is:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "α-1,2",
+        "α-1,4",
+        "β-1,4",
+        "β-1,6"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Two glucose units joined α-1,4."
     },
     {
       "question": "Which statement about Carbohydrates is FALSE?",
@@ -144,11 +140,8 @@
     "Concept 5: Connection between Carbohydrates and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Carbohydrates",
-    "Task 2: Derive the main formula for Carbohydrates",
-    "Task 3: Create a concept map for Carbohydrates",
-    "Task 4: Practice previous year exam questions on Carbohydrates",
-    "Task 5: Explain Carbohydrates to a peer or study group"
+    "Draw Haworth projections of α- and β-D-glucose and mark the anomeric carbon.",
+    "Tabulate five disaccharides with their monomers, linkage and reducing nature."
   ],
   "mcqs": [
     {
@@ -178,5 +171,51 @@
     "Covers only: carbohydrates, monosaccharides, glucose, fructose (within Biomolecules).",
     "Out of scope here: topics of neighbouring units in Chemistry — don't mix them.",
     "State the limit / condition where a formula or rule stops being valid before applying it."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Classify carbohydrates by hydrolysis behaviour.",
+      "steps": [
+        "Monosaccharides — cannot hydrolyse (glucose, fructose)",
+        "Oligosaccharides — 2–10 units (sucrose, lactose, maltose)",
+        "Polysaccharides — many units (starch, cellulose)"
+      ],
+      "answer": "Mono-, oligo- and polysaccharides."
+    },
+    {
+      "id": "2",
+      "question": "Describe the structure of glucose established chemically.",
+      "steps": [
+        "Molecular formula C₆H₁₂O₆; reduces Tollens'/Fehling's → aldehyde",
+        "n-Hydroxyhexanal chain from reactions (HCN addition, reduction, HI → n-hexane)",
+        "Open-chain + cyclic hemiacetal (pyranose, C-1 anomeric)"
+      ],
+      "answer": " Aldohexose existing mainly as α/β-pyranose rings."
+    },
+    {
+      "id": "3",
+      "question": "Contrast sucrose, maltose and lactose.",
+      "steps": [
+        "Sucrose — glucose + fructose, α,β-1,2 linkage, non-reducing",
+        "Maltose — glucose + glucose, α-1,4, reducing",
+        "Lactose — galactose + glucose, β-1,4, reducing"
+      ],
+      "answer": "Sucrose non-reducing (both anomers locked); the other two reducing."
+    },
+    {
+      "id": "4",
+      "question": "State the difference between starch and cellulose.",
+      "steps": [
+        "Starch — α-glucose polymer (amylose helix + amylopectin branched), digestible",
+        "Cellulose — β-glucose linear polymer with H-bonds, not digestible",
+        "Enzymes are linkage-specific (α vs β)"
+      ],
+      "answer": "α vs β glycosidic linkages decide digestibility."
+    }
+  ],
+  "numericals": [
+    "Glycosidic linkage count: hydrolysis of 1 mol maltose → 2 mol glucose — osazone/molecular formula bookkeeping.",
+    "Specific rotation: sucrose +66.5° hydrolyses to invert sugar (−39.5° average) — inversion numerical from polarimetry."
   ]
 }

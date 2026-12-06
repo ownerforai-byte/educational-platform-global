@@ -19,7 +19,6 @@
     "**Line in space — forms classified**\n\n| Form | Equation | Data |\n|---|---|---|\n| Vector | r = a + lambda b | Point + direction |\n| Cartesian | (x-x1)/a = ... | Same in coordinates |"
   ],
   "confusion": [
-    "❌ treat \"Equation of a line in space — standard\" as one blob → ✅ split into: equation of a line in space — standard, general form.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -73,5 +72,86 @@
     "Trick 2: Line through two points: direction b = P2 − P1 — subtract the coordinates, then use the point form.",
     "Trick 3: General (unsymmetric) form: two plane equations simultaneously — convert by eliminating variables to get the symmetric ratios.",
     "Trick 4: Foot of perpendicular / image problems: parametrise the line, substitute into the plane condition, solve for λ."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Write the vector and Cartesian equations of a line through a point with direction d.",
+      "steps": [
+        "Vector: r = a + λd",
+        "Cartesian: (x−x₁)/a = (y−y₁)/b = (z−z₁)/c",
+        "λ the parameter"
+      ],
+      "answer": "r = a + λd ↔ symmetric form."
+    },
+    {
+      "id": "2",
+      "question": "Find the line through (1,2,3) with DRs (2,−1,3).",
+      "steps": [
+        "(x−1)/2 = (y−2)/(−1) = (z−3)/3",
+        "Vector: r = i+2j+3k + λ(2i−j+3k)"
+      ],
+      "answer": "Both forms as above."
+    },
+    {
+      "id": "3",
+      "question": "Find the line through two points A(1,1,1), B(2,3,4).",
+      "steps": [
+        "DRs: AB = (1,2,3)",
+        "(x−1)/1 = (y−1)/2 = (z−1)/3"
+      ],
+      "answer": "Symmetric form through A with DRs (1,2,3)."
+    }
+  ],
+  "examNotes": [
+    "Line equations: the symmetric (Cartesian) form exposes point and DRs directly — convert forms fluently both ways.",
+    "Lines from two points: DRs = B − A; either point serves as the anchor."
+  ],
+  "mcs": [
+    {
+      "question": "r = a + λb is the:",
+      "options": [
+        "Plane equation",
+        "Vector line equation",
+        "Sphere",
+        "Distance"
+      ],
+      "answer": "B",
+      "explanation": "Point plus scaled direction."
+    },
+    {
+      "question": "In symmetric form, denominators are:",
+      "options": [
+        "Random",
+        "Direction ratios",
+        "Coordinates",
+        "Zero"
+      ],
+      "answer": "B",
+      "explanation": "(x−x₁)/a etc."
+    },
+    {
+      "question": "Two lines intersect when the system in λ, μ:",
+      "options": [
+        "Has no solution",
+        "Has a common solution",
+        "Is parallel",
+        "Is skew"
+      ],
+      "answer": "B",
+      "explanation": "Consistent parameters → common point."
+    }
+  ],
+  "specialNotes": [
+    "Skew lines: non-parallel, non-intersecting — the 3D-only category; test by parametrising both and solving.",
+    "Zero denominator in symmetric form means the coordinate is constant — handle the x = x₁ case separately."
+  ],
+  "importantTasks": [
+    "Write three lines in both forms and convert between them.",
+    "Test one pair of lines for intersection, parallelism or skewness."
+  ],
+  "importantNotes": [
+    "Line: r = a + λd ↔ (x−x₁)/a = (y−y₁)/b = (z−z₁)/c.",
+    "Two-point form: DRs = coordinate differences; anchor either point."
   ]
 }

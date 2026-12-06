@@ -168,7 +168,6 @@ fun AiDiagramsScreen(
             AiPlanStrip(
                 state = spark,
                 onSignIn = { AiClusterNav.routeForWebHref("/login")?.let(onNavigate) },
-                onOpenProfile = { AiClusterNav.routeForWebHref("/profile")?.let(onNavigate) },
             )
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),

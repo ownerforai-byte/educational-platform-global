@@ -23,7 +23,7 @@
     "**Summary.** Defence is layered: instant barriers, fast non-specific innate cells, then specific adaptive humoral and cell-mediated arms that remember. Vaccination works because of that memory. **Self-check:** can you place neutrophil, B cell, helper T cell and NK cell in the right layer from memory?"
   ],
   "confusion": [
-    "❌ treat \"Immune system — innate\" as one blob → ✅ split into: immune system — innate, adaptive immunity.",
+    "❌ Antibodies fight intracellular viruses. ✅ Antibodies work extracellularly; cytotoxic T cells handle infected cells.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -69,5 +69,58 @@
     "Trick 2: Cell-mediated (T cells, graft rejection) vs humoral (B cells → antibodies) — name the two arms of adaptive immunity.",
     "Trick 3: Active immunity (own antibodies, slow, long-lasting, vaccination) vs passive (borrowed antibodies, immediate, short, e.g. maternal IgG) — the comparison table.",
     "Trick 4: AIDS attacks helper T cells → both arms fail — the immunology link line."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Compare innate and adaptive immunity.",
+      "steps": [
+        "Innate — barriers, phagocytes, complement, NK; nonspecific, immediate",
+        "Adaptive — lymphocytes, specificity, memory; humoral + cell-mediated",
+        "APC role — antigen presentation bridges tiers",
+        "Primary vs secondary response"
+      ],
+      "answer": "Two cooperating tiers: immediate nonspecific defence plus specific memory-based response."
+    }
+  ],
+  "examNotes": [
+    "The four-axis comparison (speed, specificity, memory, cells) is the expected table."
+  ],
+  "mcs": [
+    {
+      "question": "Antigen-presenting cells include:",
+      "options": [
+        "RBC",
+        "Macrophages and dendritic cells",
+        "Platelets",
+        "Adipocytes"
+      ],
+      "answer": "B",
+      "explanation": "T-cell activation bridge."
+    },
+    {
+      "question": "Cell-mediated immunity involves:",
+      "options": [
+        "Antibodies",
+        "Cytotoxic T cells",
+        "Plasma cells only",
+        "Complement only"
+      ],
+      "answer": "B",
+      "explanation": "Direct killing arm."
+    }
+  ],
+  "specialNotes": [
+    "Humoral (B-cell → antibody → extracellular pathogens) vs cell-mediated (intracellular) — match arm to pathogen type."
+  ],
+  "importantNotes": [
+    "Immunity tiers: innate (fast, nonspecific) and adaptive (specific, memory).",
+    "APCs connect the tiers."
+  ],
+  "numericals": [
+    "Cell-drill: assign eight immune cells to innate or adaptive arms."
+  ],
+  "importantTasks": [
+    "Build the four-axis innate-vs-adaptive comparison table."
   ]
 }

@@ -118,7 +118,10 @@ class MainActivity : ComponentActivity() {
             val unit = intent.getStringExtra("unit")
 
             val target = when (navigateTo) {
-                "chat", "chat_message", "community", "social", "community_activity",
+                // Direct-message pushes open the AI tutor chat (the native chat
+                // surface); the community feed is for community/social kinds.
+                "chat", "chat_message" -> Routes.AI_TUTOR
+                "community", "social", "community_activity",
                 "feature_community", "/ai/community" -> Routes.COMMUNITY
                 "plan_upgrade", "plans", "/plans", "billing", "/billing" -> Routes.BILLING
                 "feature_ai_veer", "ai", "/ai" -> Routes.AI_TOOLS

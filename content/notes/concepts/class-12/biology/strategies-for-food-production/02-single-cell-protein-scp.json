@@ -22,7 +22,7 @@
     "**Summary.** SCP converts cheap waste into protein-rich microbial biomass at speeds no animal can match; Spirulina and Quorn prove it works commercially. **Self-check:** can you state the cow-vs-microbe protein rate comparison?"
   ],
   "confusion": [
-    "❌ treat \"Single cell protein (SCP)\" as one blob → ✅ split into: single cell protein (scp).",
+    "❌ SCP is genetically engineered food. ✅ It is simply grown microbial biomass — engineering optional.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -67,5 +67,58 @@
     "Trick 2: Merits: high protein (Spirulina >50%), fast growth (microbes double in hours), uses waste substrate, little land/water — four merits.",
     "Trick 3: 250 kg cow vs 250 g microbe comparison: microbe produces ~25 tonnes protein/day vs cow 200 g — the classic numerical contrast.",
     "Trick 4: Limitation: public acceptance, texture/taste, contamination control — one line for the balanced answer."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain single-cell protein (SCP) and its significance.",
+      "steps": [
+        "Definition — microbial biomass as protein source (algae, yeast, fungi, bacteria)",
+        "Substrates — waste streams, molasses, methane, CO2",
+        "Advantages — rapid growth, high protein, low land need",
+        "Concerns — nucleic-acid content, palatability, acceptance"
+      ],
+      "answer": "SCP converts microbes into protein-rich food, easing protein demand with processing caveats."
+    }
+  ],
+  "examNotes": [
+    "State the advantage trio (speed, protein %, land) AND the concern (nucleic acids) — both halves."
+  ],
+  "mcs": [
+    {
+      "question": "SCP refers to:",
+      "options": [
+        "Plant protein",
+        "Microbial biomass protein",
+        "Egg protein",
+        "Milk protein"
+      ],
+      "answer": "B",
+      "explanation": "Single-cell organisms."
+    },
+    {
+      "question": "A concern with SCP is high:",
+      "options": [
+        "Fat",
+        "Nucleic acid content",
+        "Water",
+        "Starch"
+      ],
+      "answer": "B",
+      "explanation": "Purine load management."
+    }
+  ],
+  "specialNotes": [
+    "Spirulina as human SCP food is the accessible example — cite it."
+  ],
+  "importantNotes": [
+    "SCP: microbial biomass protein; substrates include wastes.",
+    "Concerns: nucleic acids, acceptance."
+  ],
+  "numericals": [
+    "SCP-drill: list four SCP organisms and their substrates."
+  ],
+  "importantTasks": [
+    "List four SCP organism–substrate pairs with one concern."
   ]
 }

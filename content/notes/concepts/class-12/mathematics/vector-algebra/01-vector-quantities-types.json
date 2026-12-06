@@ -23,8 +23,7 @@
   "practice": [
     "Solve at least 5 problems on vector quantities and types from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -60,11 +59,8 @@
   ],
   "summary": "Vector Quantities and Types is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Vector Quantities and Types applies",
-    "Note 2: Vector Quantities and Types connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Vector Quantities and Types",
-    "Note 4: Remember the units and dimensions involved in Vector Quantities and Types",
-    "Note 5: Vector Quantities and Types frequently appears in examination questions"
+    "Free vectors slide parallel to themselves; position vectors are anchored at O — the distinction matters in applications.",
+    "Direction cosines of a vector: components/|a| — the link to the 3D geometry unit."
   ],
   "importantStatements": [
     "Statement 1: Definition of Vector Quantities and Types",
@@ -74,11 +70,8 @@
     "Statement 5: Corollary or consequence of Vector Quantities and Types"
   ],
   "importantNotes": [
-    "Note 1: Vector Quantities and Types is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Vector Quantities and Types",
-    "Note 3: Vector Quantities and Types has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Vector Quantities and Types",
-    "Note 5: Cross-check your answers using alternative methods for Vector Quantities and Types"
+    "Unit vector: a/|a|; section formula: (na+mb)/(m+n) internal.",
+    "Collinear ⇔ proportional components; coplanar ⇔ zero scalar triple product."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Vector Quantities and Types formula",
@@ -95,34 +88,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Vector Quantities and Types is in:",
+      "question": "A unit vector has magnitude:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "0",
+        "1",
+        "|a|",
+        "n"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Direction indicator."
     },
     {
-      "question": "For Vector Quantities and Types, which condition is necessary?",
+      "question": "The position vector of the midpoint of a and b is:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "a − b",
+        "(a+b)/2",
+        "a×b",
+        "|a|+|b|"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Average of endpoints."
     },
     {
-      "question": "What is the unit/dimension used in Vector Quantities and Types?",
+      "question": "Collinear vectors are:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Coplanar only",
+        "Parallel to the same line",
+        "Perpendicular",
+        "Unit"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Same-line parallelism."
     },
     {
       "question": "Which statement about Vector Quantities and Types is FALSE?",
@@ -143,10 +139,43 @@
     "Concept 5: Connection between Vector Quantities and Types and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Vector Quantities and Types",
-    "Task 2: Derive the main formula for Vector Quantities and Types",
-    "Task 3: Create a concept map for Vector Quantities and Types",
-    "Task 4: Practice previous year exam questions on Vector Quantities and Types",
-    "Task 5: Explain Vector Quantities and Types to a peer or study group"
+    "Compute unit vectors for three given vectors.",
+    "Apply the section formula internally and externally once each."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Classify vectors: zero, unit, equal, collinear, coplanar.",
+      "steps": [
+        "Zero — 0 magnitude",
+        "Unit — magnitude 1",
+        "Equal — same magnitude and direction",
+        "Collinear — parallel to one line; coplanar — parallel to one plane"
+      ],
+      "answer": "Five classifications with definitions."
+    },
+    {
+      "id": "2",
+      "question": "Find a unit vector in the direction of 2i − j + 2k.",
+      "steps": [
+        "Magnitude √9 = 3",
+        "Divide by 3"
+      ],
+      "answer": "(2i − j + 2k)/3."
+    },
+    {
+      "id": "3",
+      "question": "State the position vector formula for a point dividing AB in ratio m:n.",
+      "steps": [
+        "Internal: (na + mb)/(m+n)",
+        "External: (mb − na)/(m − n)",
+        "Midpoint: (a+b)/2"
+      ],
+      "answer": "Section formula in vector form."
+    }
+  ],
+  "numericals": [
+    "Position vectors and distances: |OP| for P(2,−3,1) → √14.",
+    "Check collinearity: A, B, C collinear ⇔ AB ∥ BC (proportional components)."
   ]
 }

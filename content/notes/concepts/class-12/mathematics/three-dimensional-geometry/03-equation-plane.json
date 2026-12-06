@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on equation of a plane from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Equation of a Plane is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Equation of a Plane applies",
-    "Note 2: Equation of a Plane connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Equation of a Plane",
-    "Note 4: Remember the units and dimensions involved in Equation of a Plane",
-    "Note 5: Equation of a Plane frequently appears in examination questions"
+    "Perpendicularity of a line and plane: line DRs ∥ plane normal — dot product test on (a,b,c).",
+    "Plane through origin has d = 0 — check before computing distances."
   ],
   "importantStatements": [
     "Statement 1: Definition of Equation of a Plane",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Equation of a Plane"
   ],
   "importantNotes": [
-    "Note 1: Equation of a Plane is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Equation of a Plane",
-    "Note 3: Equation of a Plane has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Equation of a Plane",
-    "Note 5: Cross-check your answers using alternative methods for Equation of a Plane"
+    "Plane: r·n = d; Cartesian ax+by+cz = d with normal (a,b,c).",
+    "Distance formula |ax₁+by₁+cz₁+d|/√(a²+b²+c²) — the workhorse."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Equation of a Plane formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Equation of a Plane is in:",
+      "question": "The coefficients (a,b,c) of ax+by+cz=d represent:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "A point on the plane",
+        "A normal vector",
+        "The intercepts",
+        "The direction of a line in it"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Normal to the plane."
     },
     {
-      "question": "For Equation of a Plane, which condition is necessary?",
+      "question": "The normal form divides by:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "d",
+        "√(a²+b²+c²)",
+        "a+b+c",
+        "2"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Makes n a unit vector; d becomes the distance."
     },
     {
-      "question": "What is the unit/dimension used in Equation of a Plane?",
+      "question": "Two planes are parallel when their normals are:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Perpendicular",
+        "Parallel",
+        "Equal length",
+        "Zero"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Same direction, different d."
     },
     {
       "question": "Which statement about Equation of a Plane is FALSE?",
@@ -138,10 +134,42 @@
     "Concept 5: Connection between Equation of a Plane and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Equation of a Plane",
-    "Task 2: Derive the main formula for Equation of a Plane",
-    "Task 3: Create a concept map for Equation of a Plane",
-    "Task 4: Practice previous year exam questions on Equation of a Plane",
-    "Task 5: Explain Equation of a Plane to a peer or study group"
+    "Write three planes in normal form and read off distances from the origin.",
+    "Find one plane through three points."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the vector and normal forms of a plane.",
+      "steps": [
+        "Vector: r·n̂ = d (distance from origin)",
+        "Cartesian: ax + by + cz = d with (a,b,c) the normal",
+        "Normal form: divide by √(a²+b²+c²)"
+      ],
+      "answer": "r·n = d; ax + by + cz = d."
+    },
+    {
+      "id": "2",
+      "question": "Find the plane through (1,2,1) with normal (2,1,−1).",
+      "steps": [
+        "2(x−1) + 1(y−2) − 1(z−1) = 0",
+        "2x + y − z − 3 = 0"
+      ],
+      "answer": "2x + y − z = 3."
+    },
+    {
+      "id": "3",
+      "question": "Find the plane through three non-collinear points.",
+      "steps": [
+        "Set plane ax+by+cz = d",
+        "Substitute all three points → 3 equations",
+        "Solve for ratios a:b:c:d"
+      ],
+      "answer": "Solve the 3×3 system for the coefficients."
+    }
+  ],
+  "numericals": [
+    "Distance of (x₁,y₁,z₁) from ax+by+cz+d = 0: |ax₁+by₁+cz₁+d|/√(a²+b²+c²) — the 3D point-to-plane formula.",
+    "Plane intercepts form: x/a + y/b + z/c = 1 — read intercepts directly."
   ]
 }

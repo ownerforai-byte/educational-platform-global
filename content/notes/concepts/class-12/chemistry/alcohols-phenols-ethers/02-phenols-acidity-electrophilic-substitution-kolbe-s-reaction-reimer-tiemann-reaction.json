@@ -23,7 +23,6 @@
     "**Phenol — named reactions classified**\n\n| Reaction | Reagents | Product |\n|---|---|---|\n| Kolbe | CO2 + NaOH, then H+ | Salicylic acid |\n| Reimer-Tiemann | CHCl3 + NaOH | Salicylaldehyde |\n| Nitration | Dil. HNO3 | o- and p-nitrophenol |"
   ],
   "confusion": [
-    "❌ treat \"Phenols\" as one blob → ✅ split into: phenols, acidity, electrophilic substitution.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -83,5 +82,102 @@
     "Trick 2: Substituent effect: EWG (NO2) increase acidity (stabilise phenoxide); EDG (CH3) decrease — ortho/para nitrophenols are far more acidic.",
     "Trick 3: Kolbe: phenol → sodium phenoxide + CO2 (125 °C, 5 atm) → salicylic acid; Reimer–Tiemann: CHCl3/NaOH → salicylaldehyde — both give ORTHO products; memorise the two product types.",
     "Trick 4: Bromination: phenol + bromine water → 2,4,6-tribromophenol (white ppt) without a catalyst — the test for phenol."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain why phenol is acidic while ethanol is not.",
+      "steps": [
+        "Phenoxide stabilised by resonance over the ring",
+        "Ethoxide has no such delocalisation",
+        "pKₐ: phenol ~10, ethanol ~16"
+      ],
+      "answer": "Resonance-stabilised phenoxide ion makes O–H loss favourable."
+    },
+    {
+      "id": "2",
+      "question": "Write the Kolbe–Schmidt reaction.",
+      "steps": [
+        "Sodium phenoxide + CO₂ (125 °C, 5 atm)",
+        "Salicylic acid sodium salt forms",
+        "Acidification → salicylic acid (aspirin precursor)"
+      ],
+      "answer": "Phenoxide + CO₂ → o-hydroxybenzoic acid."
+    },
+    {
+      "id": "3",
+      "question": "Write the Reimer–Tiemann reaction.",
+      "steps": [
+        "Phenol + CHCl₃ + aq. NaOH (60–70 °C)",
+        "Dichlorocarbene electrophile attacks o-position",
+        "Salicylaldehyde after hydrolysis"
+      ],
+      "answer": "Phenol → salicylaldehyde via :CCl₂ intermediate."
+    },
+    {
+      "id": "4",
+      "question": "State the electrophilic substitution reactions of phenol.",
+      "steps": [
+        "Bromination — instant 2,4,6-tribromophenol (white ppt) even without catalyst",
+        "Nitration — dilute HNO₃ gives o- and p-nitrophenol",
+        "High activation by –OH (+R)"
+      ],
+      "answer": "Phenol reacts with bromine water directly — the standard test."
+    }
+  ],
+  "examNotes": [
+    "Acidity comparisons: electron-withdrawing groups strengthen phenol's acidity; donors weaken — quote one pair (p-nitrophenol vs p-cresol).",
+    "Named reactions (Kolbe, Reimer–Tiemann) need reagents, conditions AND the product drawn — three parts each."
+  ],
+  "mcs": [
+    {
+      "question": "Phenol with bromine water gives:",
+      "options": [
+        "Monobromophenol",
+        "2,4,6-tribromophenol (white ppt)",
+        "No reaction",
+        "Tribromoether"
+      ],
+      "answer": "B",
+      "explanation": "High ring activation substitutes all three o/p positions instantly."
+    },
+    {
+      "question": "Kolbe's reaction converts phenol to:",
+      "options": [
+        "Salicylaldehyde",
+        "Salicylic acid",
+        "Phenyl acetate",
+        "Anisole"
+      ],
+      "answer": "B",
+      "explanation": "CO₂ on sodium phenoxide → o-hydroxybenzoic acid."
+    },
+    {
+      "question": "Phenol is more acidic than ethanol because:",
+      "options": [
+        "Phenol has more carbons",
+        "Phenoxide is resonance-stabilised",
+        "Ethoxide is resonance-stabilised",
+        "Phenol is aromatic"
+      ],
+      "answer": "B",
+      "explanation": "Charge delocalisation over the ring stabilises the anion."
+    }
+  ],
+  "specialNotes": [
+    "Phenol's –OH is activating o/p-directing despite the deactivating –OH inductive pull — resonance wins, same logic as halogens reversed.",
+    "Phenol turns FeCl₃ violet (complex) — the distinguishing test from alcohols; quote it with Luca's contrast."
+  ],
+  "importantTasks": [
+    "Write Kolbe and Reimer–Tiemann with conditions and products.",
+    "Explain the acidity order: picric acid > phenol > cyclohexanol > ethanol."
+  ],
+  "numericals": [
+    "Phenol pKₐ ≈ 10 vs cyclohexanol ≈ 18 — the 10⁸ acidity gap from resonance stabilisation.",
+    "p-Nitrophenol is more acidic than phenol (−I/−R of NO₂ stabilises phenoxide) — order: picric acid > p-nitrophenol > phenol > cyclohexanol."
+  ],
+  "importantNotes": [
+    "Phenol's acidity comes from the resonance-stabilised phenoxide; ring substituents tune it (NO₂ up, CH₃ down).",
+    "Bromine water reacts instantly to 2,4,6-tribromophenol — no catalyst needed, the standard test."
   ]
 }

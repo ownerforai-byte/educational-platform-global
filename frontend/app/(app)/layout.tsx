@@ -4,10 +4,12 @@ import { RequireAccount } from "@/features/auth/components/require-account";
 import { RouteErrorBoundary } from "@/components/perf/route-error-boundary";
 import { TopicNotesPrefetcher } from "@/components/perf/topic-notes-prefetcher";
 import { SparkGate } from "@/features/credits/spark-gate";
+import { PreferenceEffects } from "@/components/study/preference-effects";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-background"><div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" /></div>}>
+      <PreferenceEffects />
       <AppShell>
         <RequireAccount>
           <SparkGate>

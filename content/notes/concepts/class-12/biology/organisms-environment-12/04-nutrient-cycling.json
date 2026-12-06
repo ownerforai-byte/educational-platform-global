@@ -19,7 +19,7 @@
     "Solve at least 5 problems on nutrient cycling from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Draw three cycles."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -55,11 +55,7 @@
   ],
   "summary": "Nutrient Cycling is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Nutrient Cycling applies",
-    "Note 2: Nutrient Cycling connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Nutrient Cycling",
-    "Note 4: Remember the units and dimensions involved in Nutrient Cycling",
-    "Note 5: Nutrient Cycling frequently appears in examination questions"
+    "Link nutrient cycles to the decomposition section — mineralisation feeds uptake."
   ],
   "importantStatements": [
     "Statement 1: Definition of Nutrient Cycling",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Nutrient Cycling"
   ],
   "importantNotes": [
-    "Note 1: Nutrient Cycling is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Nutrient Cycling",
-    "Note 3: Nutrient Cycling has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Nutrient Cycling",
-    "Note 5: Cross-check your answers using alternative methods for Nutrient Cycling"
+    "C and N cycles include atmospheric phases; P is sedimentary.",
+    "Microbes drive nitrogen transformations."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Nutrient Cycling formula",
@@ -90,34 +83,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Nutrient Cycling is in:",
+      "question": "Which cycle lacks a significant gaseous phase?",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Carbon",
+        "Nitrogen",
+        "Phosphorus",
+        "Water"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "Sedimentary cycling."
     },
     {
-      "question": "For Nutrient Cycling, which condition is necessary?",
+      "question": "Nitrogen fixation converts N2 to:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Nitrate",
+        "Ammonia",
+        "Protein",
+        "N2O"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Nutrient Cycling?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "First reduction step."
     },
     {
       "question": "Which statement about Nutrient Cycling is FALSE?",
@@ -138,10 +123,46 @@
     "Concept 5: Connection between Nutrient Cycling and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Nutrient Cycling",
-    "Task 2: Derive the main formula for Nutrient Cycling",
-    "Task 3: Create a concept map for Nutrient Cycling",
-    "Task 4: Practice previous year exam questions on Nutrient Cycling",
-    "Task 5: Explain Nutrient Cycling to a peer or study group"
+    "Draw carbon, nitrogen and phosphorus cycles; mark the non-gaseous one."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe carbon, nitrogen and phosphorus cycles.",
+      "steps": [
+        "Carbon — atmosphere ↔ photosynthesis/respiration, fossil fuels, ocean",
+        "Nitrogen — fixation → nitrification → assimilation → denitrification; microbes",
+        "Phosphorus — rock weathering → soil → biota → sediment; NO gaseous phase",
+        "Human perturbations — CO2 rise, fertiliser runoff"
+      ],
+      "answer": "Three cycles differ in phase (P is sedimentary) and share microbial gatekeeping in nitrogen."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Which cycle lacks a significant gaseous phase?",
+      "options": [
+        "Carbon",
+        "Nitrogen",
+        "Phosphorus",
+        "Water"
+      ],
+      "answer": "C",
+      "explanation": "Sedimentary cycling."
+    },
+    {
+      "question": "Nitrogen fixation converts N2 to:",
+      "options": [
+        "Nitrate",
+        "Ammonia",
+        "Protein",
+        "N2O"
+      ],
+      "answer": "B",
+      "explanation": "First reduction step."
+    }
+  ],
+  "numericals": [
+    "Cycle-drill: draw all three cycles; mark which lacks a gaseous phase."
   ]
 }

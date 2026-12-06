@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { SparkGate } from "@/features/credits/spark-gate";
 
 export const metadata: Metadata = {
   title: "Changelog",
@@ -15,6 +16,30 @@ type Change = {
 };
 
 const CHANGES: Change[] = [
+  {
+    version: "2.5.0",
+    date: "Dec 2026",
+    type: "feature",
+    entries: [
+      "Native app: classes 6–10 notes now open in the Android app with their subjects, units and topic outlines.",
+      "Native app: six continuously scrolling subject rails on Home, with pause/play and swipe-to-browse.",
+      "Native app: a refreshed look with the website's motion, hover and background effects.",
+      "Native app: a smarter welcome flow after sign-in, with tier-aware tips and a one-time upgrade nudge.",
+      "Native app: bookmarks, the PDF library, the mind-map hub and the deep-dive AI tool gained real filters, paging and document attachments.",
+      "Community study spaces with threads, replies and membership are being brought to the native app.",
+    ],
+  },
+  {
+    version: "2.4.1",
+    date: "Dec 2026",
+    type: "fix",
+    entries: [
+      "Classes 6–10 subject and topic pages now open correctly on the website.",
+      "Password reset: the link is sent only to registered accounts; other addresses say there is no account with that email.",
+      "Profile page layout on phones: badges, stats and action buttons no longer overlap.",
+      "The AI spark meter is hidden from screens; your daily allowance still applies.",
+    ],
+  },
   {
     version: "2.4.0",
     date: "Nov 2026",
@@ -75,6 +100,11 @@ const TYPE_STYLES: Record<Change["type"], string> = {
 
 export default function ChangelogPage() {
   return (
+    <SparkGate
+      minLevel="plus"
+      title="Changelog"
+      description="Every platform update, new feature and content addition, in reverse chronological order. Available to Plus members and above."
+    >
     <div className="mx-auto max-w-3xl space-y-8 py-10 px-4">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Changelog</h1>
@@ -119,5 +149,6 @@ export default function ChangelogPage() {
         Back to Home
       </Link>
     </div>
+    </SparkGate>
   );
 }

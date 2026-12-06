@@ -147,7 +147,10 @@
   "examShortTricks": [
     "Recall the formula for Metallurgical Principles."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "Metallurgy long questions: draw the flow — concentration → calcination/roasting → reduction → refining — and label each step with one example equation.",
+    "Flux choice: basic flux (CaO) for acidic gangue (SiO₂), acidic flux (SiO₂) for basic gangue — the neutralisation logic is the mark-earner."
+  ],
   "mcs": [
     {
       "question": "Question about 01 metallurgical principles?",
@@ -180,7 +183,48 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define metallurgy and classify it into three types.",
+      "steps": [
+        "Metallurgy — science of extracting metals from ores",
+        "Hydrometallurgy — aqueous leaching/displacement (Ag, Au)",
+        "Pyrometallurgy — heat/smelting (Fe, Cu); Electrometallurgy — electrolysis (Na, Al)"
+      ],
+      "answer": "Extraction science; hydro-, pyro- and electrometallurgy."
+    },
+    {
+      "id": "2",
+      "question": "Define gangue, flux and slag with one equation.",
+      "steps": [
+        "Gangue — earthly impurity (SiO₂ in ores)",
+        "Flux — added to bind gangue (CaCO₃ for acidic gangue)",
+        "CaCO₃ + SiO₂ → CaSiO₃ (slag) + CO₂"
+      ],
+      "answer": "Flux + gangue → fusible slag, removed as it floats."
+    },
+    {
+      "id": "3",
+      "question": "Why is electrolytic refining used for copper?",
+      "steps": [
+        "Impure Cu anode dissolves",
+        "Pure Cu deposits on cathode (99.99%)",
+        "Au/Ag settle as anode mud — recovered profitably"
+      ],
+      "answer": "It gives the highest purity and recovers precious metals from the anode mud."
+    },
+    {
+      "id": "4",
+      "question": "State the thermite reaction and its use.",
+      "steps": [
+        "Fe₂O₃ + 2Al → 2Fe + Al₂O₃ + heat",
+        "Highly exothermic — molten iron produced",
+        "Used for welding rails and cracked machine parts"
+      ],
+      "answer": "Al reduces Fe₂O₃; molten iron welds on the spot."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "MetalExtractionSim",

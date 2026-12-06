@@ -19,7 +19,6 @@
     "**Area — cases classified**\n\n| Case | Integral | Sign |\n|---|---|---|\n| Above axis | f dx | Positive |\n| Between curves | Top - bottom | Split at crossings |"
   ],
   "confusion": [
-    "❌ treat \"Applications\" as one blob → ✅ split into: applications, area under curve, area between two curves.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -79,5 +78,86 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the area under y = x² from 0 to 2.",
+      "steps": [
+        "∫₀² x² dx = [x³/3]₀²",
+        "8/3"
+      ],
+      "answer": "8/3 square units."
+    },
+    {
+      "id": "2",
+      "question": "Find the area between y = x² and y = 2x.",
+      "steps": [
+        "Intersections: x = 0, 2",
+        "∫₀² (2x − x²) dx = 4 − 8/3"
+      ],
+      "answer": "4/3 square units."
+    },
+    {
+      "id": "3",
+      "question": "Find the area of the circle x² + y² = r² (upper half method).",
+      "steps": [
+        "y = √(r² − x²)",
+        "A = 4∫₀ʳ √(r²−x²) dx",
+        "Standard integral → πr²"
+      ],
+      "answer": "πr² — verifying the formula by calculus."
+    }
+  ],
+  "examNotes": [
+    "Sketch FIRST: intersections define limits, upper−lower defines the integrand — the drawing carries method marks.",
+    "For curves crossing, split the integral at each crossing — one integral per sign region."
+  ],
+  "mcs": [
+    {
+      "question": "Area between curves = ∫(upper − lower) requires knowing:",
+      "options": [
+        "Derivatives",
+        "Intersection points",
+        "Curvature",
+        "Slopes"
+      ],
+      "answer": "B",
+      "explanation": "Limits and stacking from the sketch."
+    },
+    {
+      "question": "∫₀² (2x − x²) dx equals:",
+      "options": [
+        "4/3",
+        "8/3",
+        "2",
+        "4"
+      ],
+      "answer": "A",
+      "explanation": "4 − 8/3 = 4/3."
+    },
+    {
+      "question": "Area under |f| vs f differs when f:",
+      "options": [
+        "Is positive",
+        "Crosses the x-axis",
+        "Is linear",
+        "Is even"
+      ],
+      "answer": "B",
+      "explanation": "Negative parts flip sign."
+    }
+  ],
+  "specialNotes": [
+    "Standard area integral: ∫√(a²−x²)dx = (x/2)√(a²−x²) + (a²/2)sin⁻¹(x/a) — quote for circle/ellipse areas.",
+    "Parametric areas: A = ∫y(dx/dt)dt — connect to the parametric differentiation unit."
+  ],
+  "importantTasks": [
+    "Compute three areas with sketches: axis-bounded, two-curve, closed loop.",
+    "Derive the circle area by integration as a demonstration."
+  ],
+  "importantNotes": [
+    "Area recipe: sketch → intersections → ∫(upper−lower) — never integrate before sketching.",
+    "Circle/ellipse areas come from ∫√(a²−x²)dx — memorise the antiderivative."
   ]
 }

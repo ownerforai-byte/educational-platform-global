@@ -23,7 +23,7 @@
     "**Summary.** Vaccines present antigen safely; the immune system responds, then remembers. Killed and subunit vaccines need boosters; live attenuated ones usually do not; passive immunization is borrowed protection for emergencies. **Self-check:** can you draw the two-curve antibody graph and label primary vs secondary?"
   ],
   "confusion": [
-    "❌ treat \"Vaccination\" as one blob → ✅ split into: vaccination, immunization.",
+    "❌ Vaccines cause the disease. ✅ Attenuated/subunit designs avoid disease while building memory; rare mild reactions are not the disease.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -69,5 +69,58 @@
     "Trick 2: Vaccine types: killed/inactivated (polio Salk), live attenuated (BCG, oral polio Sabin), toxoid (tetanus), subunit/recombinant (Hepatitis B) — one example each.",
     "Trick 3: Passive immunisation: antivenom, immunoglobulin shots — immediate protection without memory.",
     "Trick 4: National programmes: Pulse Polio, BCG at birth, DPT schedule — quote one for the applied mark."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain vaccination and immunisation.",
+      "steps": [
+        "Principle — deliberate antigen exposure builds memory without disease",
+        "Types — live attenuated, killed, toxoid, subunit, mRNA",
+        "Herd immunity threshold",
+        "Nepal schedule — BCG, DPT, measles, polio"
+      ],
+      "answer": "Vaccines prime adaptive memory, protecting individuals and populations."
+    }
+  ],
+  "examNotes": [
+    "Explain WHY memory protects (secondary response speed/level) — mechanism, not assertion."
+  ],
+  "mcs": [
+    {
+      "question": "BCG protects against:",
+      "options": [
+        "Measles",
+        "Tuberculosis",
+        "Polio",
+        "Hepatitis B"
+      ],
+      "answer": "B",
+      "explanation": "Live attenuated TB vaccine."
+    },
+    {
+      "question": "mRNA vaccines work by:",
+      "options": [
+        "Injecting antibodies",
+        "Instructing cells to make antigen",
+        "Killing pathogens",
+        "Boosting appetite"
+      ],
+      "answer": "B",
+      "explanation": "In-cell antigen production."
+    }
+  ],
+  "specialNotes": [
+    "Herd immunity protects those who cannot be vaccinated — the equity argument in one line."
+  ],
+  "importantNotes": [
+    "Vaccination: antigen exposure → memory → protection.",
+    "Vaccine types and herd immunity."
+  ],
+  "numericals": [
+    "Vaccine-type drill: classify ten vaccines by type."
+  ],
+  "importantTasks": [
+    "Classify ten vaccines by type and explain one herd-immunity calculation."
   ]
 }

@@ -39,7 +39,11 @@
     "Out of scope: detailed quantum mechanical model, spin-orbit coupling derivation, Lamb shift — later topics.",
     "State the limit/condition where a rule stops being valid before applying it."
   ],
-  "practice": [],
+  "practice": [
+    "State the four classic defects: fails for multi-electron atoms, no fine structure, no Zeeman splitting, treats electrons as particles in fixed paths.",
+    "Contrast each defect with the wave-mechanical (quantum) model that replaces it.",
+    "Explain why Bohr still survives in textbooks — it gives exact H-atom energies with simple algebra."
+  ],
   "universalFacts": [
     "7 defects: multi-e⁻ failure, fine structure, Zeeman, Stark, uncertainty, radiation, no bonding.",
     "Fine structure: Na D-lines 589.0/589.6 nm (spin-orbit coupling).",
@@ -114,58 +118,137 @@
   "mcqs": [
     {
       "question": "Bohr's model fails for multi-electron atoms because:",
-      "options": ["It assumes electrons are stationary", "It ignores screening and electron-electron repulsion", "It uses wrong value of R", "It assumes elliptical orbits"],
+      "options": [
+        "It assumes electrons are stationary",
+        "It ignores screening and electron-electron repulsion",
+        "It uses wrong value of R",
+        "It assumes elliptical orbits"
+      ],
       "answer": "B",
       "explanation": "Inner electrons screen outer electrons from full nuclear charge; electron-electron repulsion and exchange energy are not accounted for."
     },
     {
       "question": "Fine structure of spectral lines is caused by:",
-      "options": ["External magnetic field", "External electric field", "Spin-orbit coupling", "Nuclear spin"],
+      "options": [
+        "External magnetic field",
+        "External electric field",
+        "Spin-orbit coupling",
+        "Nuclear spin"
+      ],
       "answer": "C",
       "explanation": "Spin-orbit coupling splits levels (e.g., Na D-lines 589.0/589.6 nm)."
     },
     {
       "question": "Zeeman effect is splitting of spectral lines in:",
-      "options": ["Electric field", "Magnetic field", "Gravitational field", "No field"],
+      "options": [
+        "Electric field",
+        "Magnetic field",
+        "Gravitational field",
+        "No field"
+      ],
       "answer": "B",
       "explanation": "Zeeman effect = magnetic field splitting; Stark effect = electric field splitting."
     },
     {
       "question": "Heisenberg's uncertainty principle states:",
-      "options": ["Δx·Δp ≥ h/2π", "Δx·Δp ≥ h/4π", "Δx·Δp = 0", "Δx·Δp ≤ h/4π"],
+      "options": [
+        "Δx·Δp ≥ h/2π",
+        "Δx·Δp ≥ h/4π",
+        "Δx·Δp = 0",
+        "Δx·Δp ≤ h/4π"
+      ],
       "answer": "B",
       "explanation": "Δx·Δp ≥ h/4π (or ħ/2); exact position and momentum cannot be known simultaneously."
     },
     {
       "question": "Bohr's quantisation condition mvr = nħ is derived from:",
-      "options": ["Maxwell's equations", "de Broglie standing wave nλ = 2πr", "Newton's laws", "Coulomb's law"],
+      "options": [
+        "Maxwell's equations",
+        "de Broglie standing wave nλ = 2πr",
+        "Newton's laws",
+        "Coulomb's law"
+      ],
       "answer": "B",
       "explanation": "de Broglie: λ = h/mv; standing wave nλ = 2πr → n(h/mv) = 2πr → mvr = nħ."
     },
     {
       "question": "Normal Zeeman effect splits a spectral line into:",
-      "options": ["2 components", "3 components", "4 components", "Many components"],
+      "options": [
+        "2 components",
+        "3 components",
+        "4 components",
+        "Many components"
+      ],
       "answer": "B",
       "explanation": "Normal Zeeman: 3 components (σ⁻, π, σ⁺) corresponding to mₗ = -1, 0, +1."
     },
     {
       "question": "Bohr-Bury configuration of Cr (Z=24) exception:",
-      "options": ["2,8,13,1", "2,8,12,2", "2,8,8,6", "2,8,10,4"],
+      "options": [
+        "2,8,13,1",
+        "2,8,12,2",
+        "2,8,8,6",
+        "2,8,10,4"
+      ],
       "answer": "A",
       "explanation": "Bohr-Bury gives 2,8,13,1; actual [Ar]3d⁵4s¹ (half-filled d⁵ stability)."
     },
     {
       "question": "Standing wave condition for de Broglie waves:",
-      "options": ["λ = 2πr", "nλ = 2πr", "λ = πr", "2λ = πr"],
+      "options": [
+        "λ = 2πr",
+        "nλ = 2πr",
+        "λ = πr",
+        "2λ = πr"
+      ],
       "answer": "B",
       "explanation": "nλ = 2πr (n wavelengths fit around circumference 2πr)."
     },
     {
       "question": "Uncertainty principle limits the standing-wave picture because:",
-      "options": ["Waves have no momentum", "Δp/p ≈ 50% for n=1", "Waves have infinite wavelength", "Orbit is perfectly defined"],
+      "options": [
+        "Waves have no momentum",
+        "Δp/p ≈ 50% for n=1",
+        "Waves have infinite wavelength",
+        "Orbit is perfectly defined"
+      ],
       "answer": "B",
       "explanation": "For n=1, Δx ≈ r₁ → Δp ≥ ħ/2Δx → Δp/p ≈ 50%; standing wave is not a precise orbit."
     }
   ],
-  "mcs": []
+  "mcs": [
+    {
+      "question": "Bohr's theory fails for:",
+      "options": [
+        "H atom",
+        "He⁺ ion",
+        "Li²⁺ ion",
+        "Neutral He atom"
+      ],
+      "answer": "D",
+      "explanation": "It works only for one-electron (hydrogen-like) systems; neutral He has two electrons."
+    },
+    {
+      "question": "The Zeeman effect (line splitting in a magnetic field) is:",
+      "options": [
+        "Explained by Bohr",
+        "Not explained by Bohr",
+        "A nuclear effect",
+        "Only in X-rays"
+      ],
+      "answer": "B",
+      "explanation": "Bohr's circular orbits predict single lines, not split ones."
+    },
+    {
+      "question": "Bohr's theory could not assign:",
+      "options": [
+        "Radii of orbits",
+        "Energies of orbits",
+        "Shapes of orbitals",
+        "Frequencies of H lines"
+      ],
+      "answer": "C",
+      "explanation": "Orbital shapes come from wave mechanics, not Bohr's circles."
+    }
+  ]
 }

@@ -22,7 +22,6 @@
     "**Alkanes — reactions classified**\n\n| Reaction | Condition | Product |\n|---|---|---|\n| Halogenation | UV | CH3Cl + HCl |\n| Combustion | Excess O2 | CO2 + H2O |\n| Isomerisation | AlCl3, heat | Branched alkane |"
   ],
   "confusion": [
-    "❌ treat \"Alkanes\" as one blob → ✅ split into: alkanes, conformations, combustion.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -81,5 +80,92 @@
     "Trick 2: Butane anti conformer is most stable (methyl groups farthest); gauche next — quote 'anti > gauche > eclipsed'.",
     "Trick 3: Combustion: CnH2n+2 + (3n+1)/2 O2 → n CO2 + (n+1) H2O; incomplete combustion gives CO/soot — the general equation earns the mark.",
     "Trick 4: Halogenation selectivity: 3° > 2° > 1° H (radical stability) — explains major product prediction."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe conformational isomerism in ethane.",
+      "steps": [
+        "Rotation about the C–C σ bond",
+        "Staggered (60° dihedral) — minimum energy",
+        "Eclipsed (0°) — maximum, repulsion between bonds"
+      ],
+      "answer": "Staggered and eclipsed conformers, interconverting freely (energy barrier ~12.5 kJ/mol)."
+    },
+    {
+      "id": "2",
+      "question": "Write the free-radical halogenation of methane fully.",
+      "steps": [
+        "Initiation: Cl₂ → 2Cl• (UV)",
+        "Propagation: Cl• + CH₄ → CH₃• + HCl; CH₃• + Cl₂ → CH₃Cl + Cl•",
+        "Termination: CH₃• + Cl• → CH₃Cl (also Cl•+Cl•, CH₃•+CH₃•)"
+      ],
+      "answer": "Chain reaction giving CH₃Cl (then CH₂Cl₂, CHCl₃, CCl₄ in succession)."
+    },
+    {
+      "id": "3",
+      "question": "State the products of controlled oxidation of methane and complete combustion.",
+      "steps": [
+        "Controlled (MoO₃): CH₃OH or HCHO",
+        "Complete: CO₂ + 2H₂O + 890 kJ/mol",
+        "Incomplete: C (soot) or CO"
+      ],
+      "answer": "CH₃OH/HCHO; CO₂ + H₂O; soot/CO if O₂ limited."
+    }
+  ],
+  "examNotes": [
+    "Conformations: draw Newman projections for staggered/eclipsed ethane and label the dihedral angles (60°/0°) — the diagram is the answer.",
+    "Radical halogenation: all three stages with equations; mention successive substitution products for full marks."
+  ],
+  "mcs": [
+    {
+      "question": "The most stable conformer of ethane is:",
+      "options": [
+        "Eclipsed",
+        "Staggered",
+        "Gauche",
+        "All equal"
+      ],
+      "answer": "B",
+      "explanation": "Bond repulsion minimised at 60° dihedral separation."
+    },
+    {
+      "question": "Alkanes undergo halogenation by:",
+      "options": [
+        "Electrophilic addition",
+        "Free-radical substitution",
+        "Nucleophilic substitution",
+        "Elimination"
+      ],
+      "answer": "B",
+      "explanation": "UV-initiated radical chain replacing H by X."
+    },
+    {
+      "question": "Controlled oxidation of methane can give:",
+      "options": [
+        "CO₂ only",
+        "Methanol/formaldehyde",
+        "Ethane",
+        "Acetylene"
+      ],
+      "answer": "B",
+      "explanation": "Partial oxidation inserts oxygen without full combustion."
+    }
+  ],
+  "specialNotes": [
+    "Newman vs sawhorse projections both show conformations — practise converting between them for diagram marks.",
+    "Alkanes are inert because C–C and C–H σ bonds are strong and non-polar — their reactions need UV, heat or catalysts."
+  ],
+  "importantTasks": [
+    "Draw Newman projections of ethane through one full 360° rotation and mark energy maxima/minima.",
+    "Write the combustion enthalpy calculation for one mole of propane."
+  ],
+  "numericals": [
+    "Combustion of 16 g CH₄ releases 890 kJ → 4 g gives 222.5 kJ (heat-per-gram scaling).",
+    "Conformer energy: eclipsed ethane is ~12.5 kJ/mol above staggered — the barrier to rotation."
+  ],
+  "importantNotes": [
+    "Staggered ethane is ~12.5 kJ/mol below eclipsed — free rotation with an energy barrier.",
+    "Alkane halogenation needs UV: homolysis of X₂ starts the radical chain."
   ]
 }

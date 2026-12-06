@@ -21,7 +21,10 @@
     "## 9. Deep Conceptual — Infinite Limits Compose With the Algebra of Signs\n\n- The limit laws partially extend to infinities: ∞ + c = ∞, ∞·c > 0 = ∞, ∞/c = ∞ — but **∞ − ∞, 0·∞, ∞/∞ stay indeterminate**: two infinities can compete, and their race's outcome needs the rates, not the signs.\n- **Degree comparison is the race referee:** for rational functions at infinity, higher numerator degree wins (∞), higher denominator degree loses (0), ties resolve by leading coefficients. At a finite wall, the numerator's *nonzero* value at a against the denominator's zero decides the blow-up.\n- **Why c/0 is not ∞/∞:** c/0 has one contestant vanishing and one standing still — no race, just a verdict read sign-by-side. Confusing the two is what makes students try L'Hôpital on c/0, where it does not apply.",
     "## 10. Deep Conceptual — Infinite Discontinuity vs Removable: The Value of the Numerator\n\n- At a denominator zero x = a, the numerator's behaviour decides everything: **numerator(a) ≠ 0 ⟹ wall (infinite, non-removable)**; **numerator(a) = 0 ⟹ 0/0, a shared root ⟹ removable after cancellation**. One evaluation of the numerator sorts the cases.\n- **This is why factoring is the master move:** full factorisation displays which roots cancel (removable holes) and which survive in the denominator (walls). The discontinuity classification and the limit computation are the same act of factoring read two ways.\n- **Walls and integration:** an infinite discontinuity inside an interval makes the ordinary definite integral undefined — the area reading needs improper-integral machinery. Walls are where even the definite integral's default licence expires."
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ 1/x is discontinuous everywhere. ✅ It is continuous on ℝ − {0}; only x = 0 is an infinite discontinuity.",
+    "❌ A vertical asymptote means the limit exists. ✅ The one-sided limits diverge — no finite limit exists there."
+  ],
   "practice": [
     "Find and classify the vertical asymptotes of (x + 1)/(x² − 3x + 2).",
     "Show lim_{x→0⁺} ln x = −∞ and interpret.",
@@ -53,7 +56,10 @@
     "Infinite discontinuity at a: at least one one-sided limit is +inf or -inf; two-sided limit DNE; non-removable. Vertical asymptote x = a: |f| -> inf near a from at least one side. Multiplicity rule: odd-power denominator zeros split the sides (+inf/-inf, like 1/x); even-power zeros unify (both +inf, like 1/x^2). Cancel common factors first - shared zeros are holes, survivors are walls. One-sided walls: ln x -> -inf as x -> 0+. Disguised walls: e^(1/x) -> +inf right, -> 0 left. Rational asymptote factories: surviving denominator zeros."
   ],
   "summary": "An **infinite discontinuity** is the wall: at least one one-sided limit is **±∞**, the two-sided limit does not exist, and no redefinition can help — the neighbourhood itself is unbounded. The visible signature is the **vertical asymptote** x = a, and the **multiplicity rule** tells the two species apart: **odd-power** denominator zeros **split** the sides (1/x: −∞ left, +∞ right), **even-power** zeros **unify** them (1/x²: +∞ both). Protocol: factor, **cancel common factors first** (shared zeros are removable holes), then triage the survivors — (x+1)/(x²−3x+2) has split walls at x = 1 and x = 2. Walls also appear at **domain edges** (ln x → −∞ at 0⁺, one-sided) and in **disguise** (e^{1/x}: +∞ right, 0 left — composition transmutes the split). Infinity is behaviour, not a value; the wall is approached, never touched.",
-  "specialNotes": [],
+  "specialNotes": [
+    "Factor the denominator to find ALL poles before classifying — cancelled factors become removable holes instead.",
+    "Vertical asymptote ≠ hole: asymptote = no finite limit; hole = finite limit missing a value."
+  ],
   "importantStatements": [
     "\"An infinite discontinuity has a one-sided limit of +-inf; x = a is a vertical asymptote; odd multiplicity splits, even unifies.\""
   ],
@@ -66,11 +72,48 @@
   "examNotes": [
     "For asymptote questions, show the factorisation and the cancellation step - the triage logic (hole vs wall) is the analysis being tested."
   ],
-  "mcs": [],
+  "mcs": [
+    {
+      "question": "An infinite discontinuity shows:",
+      "options": [
+        "A hole",
+        "A step",
+        "A vertical asymptote",
+        "A corner"
+      ],
+      "answer": "C",
+      "explanation": "Unbounded approach."
+    },
+    {
+      "question": "1/(x−a)² near a:",
+      "options": [
+        "LHL −∞, RHL +∞",
+        "Both +∞",
+        "Both −∞",
+        "Finite"
+      ],
+      "answer": "B",
+      "explanation": "Squared denominator stays positive."
+    },
+    {
+      "question": "Rational functions are discontinuous exactly at:",
+      "options": [
+        "All integers",
+        "Zeros of the denominator",
+        "Zeros of the numerator",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Poles where Q(x) = 0."
+    }
+  ],
   "importantConcepts": [
     "The multiplicity of a denominator zero is the whole sign story: odd splits the wall, even unifies it - and cancellation routes shared zeros to holes first."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Find and classify the discontinuities of two rational functions.",
+    "Sketch one odd and one even pole side by side."
+  ],
   "duplicateType": 1,
   "enrichedContent": {
     "notes": [
@@ -130,5 +173,41 @@
       "**NEB-style (6m): Evaluate the one-sided limits of f(x) = 1/(x − 2)² + 3 at x = 2 and sketch-reason the graph's behaviour there.** — **Both sides:** (x − 2)² > 0 for every x ≠ 2, regardless of side ⟹ 1/(x−2)² → **+∞** from both the left and the right. **Shift:** adding 3 does not change the blow-up — f → **+∞ from both sides**; the limit does not exist (no finite value), but the wall is **unifying** (even power) rather than splitting. **Graph reading:** both branches of the curve rise along the vertical line x = 2, hugging it upward; the +3 lifts the branches' tails so the curve tends to the horizontal level y = 3 far from the wall. **Deep point:** the even power makes the two sides *agree* at infinity — a rare case where the existence theorem's agreement condition is satisfied at an infinite level; convention records this as lim = +∞ while the strict finite-limit verdict remains \"does not exist.\"",
       "**NEB-style (5m): A student applies L'Hôpital's rule to lim_{x→0⁺} 1/x and obtains lim (0)/(−1/x²) = 0. Diagnose the error completely.** — **The form check fails:** at x → 0⁺, the numerator 1 is a **nonzero constant**, the denominator x → 0 — the form is **c/0⁺ → +∞**, not 0/0 and not ∞/∞. **L'Hôpital's hypotheses:** the rule applies only to 0/0 or ∞/∞; applying it to c/0 is outside its licence, so the \"answer\" 0 is meaningless. **Correct evaluation:** numerator positive constant, denominator small positive ⟹ quotient large positive ⟹ **lim_{x→0⁺} 1/x = +∞** (blow-up; the limit does not exist as a finite value). **Deep point:** the form check is not paperwork — it is the *hypothesis test* that gates the rule; every L'Hôpital solution must open by naming the indeterminate form, and c/0 is precisely the common case where a student's shortcut manufactures a wrong finite answer from a genuine wall."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define infinite discontinuity.",
+      "steps": [
+        "Function blows up near a",
+        "One or both one-sided limits infinite",
+        "Vertical asymptote at x = a"
+      ],
+      "answer": "Unbounded behaviour at a point."
+    },
+    {
+      "id": "2",
+      "question": "Analyse f(x) = 1/(x−2)² at x = 2.",
+      "steps": [
+        "Denominator ≥ 0, zero at 2",
+        "Both sides → +∞",
+        "Same-sign infinite discontinuity"
+      ],
+      "answer": "Both sides +∞ (even pole)."
+    },
+    {
+      "id": "3",
+      "question": "Contrast the pole of 1/x and 1/x².",
+      "steps": [
+        "1/x: LHL −∞, RHL +∞ (odd pole)",
+        "1/x²: both +∞ (even pole)",
+        "Parity decides the side behaviour"
+      ],
+      "answer": "Odd pole flips sign; even pole does not."
+    }
+  ],
+  "numericals": [
+    "Locate the poles of (x+1)/(x²−3x+2): factor (x−1)(x+2) → poles at 1 and −2.",
+    "tan x has infinite discontinuities at π/2 + nπ — the periodic pole family."
+  ]
 }

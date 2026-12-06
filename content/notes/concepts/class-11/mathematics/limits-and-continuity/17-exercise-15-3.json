@@ -21,7 +21,9 @@
     "## 9. Deep Conceptual — Classification as a Decision Tree\n\n- At each suspect, two questions classify everything: **do the one-sided limits exist and agree?** (no agreement ⟹ jump if finite, infinite if blow-up, oscillatory otherwise; agreement ⟹ limit exists). Then: **does f(a) match the limit?** (no ⟹ removable; yes ⟹ continuous). Two binary questions, four outcomes — the taxonomy is a decision tree, not a list to memorise.\n- **The tree's economy:** each question needs one computation — sides first (two one-sided limits), then the value comparison. Computing in the wrong order (value before sides) wastes work when the sides already rule out removability.\n- **Repair verdicts fall out of the tree:** removable ⟹ repairable by redefining f(a) = L; jump/infinite/oscillatory ⟹ not repairable by point edits. The classification *is* the repair recommendation.",
     "## 10. Deep Conceptual — Piecewise Seams as the Tree's Natural Habitat\n\n- A piecewise joint concentrates all three quantities in one place: LHL from the left branch, RHL from the right branch, f(a) from whichever branch owns the point. The seam's verdict is the unanimous-agreement question across all three.\n- **Designing seams:** to make a seam continuous, force RHL = LHL = f(a) — one equation per unknown constant per seam. Multiple seams give simultaneous linear systems; continuity conditions are always linear in the parameters.\n- **Seams versus formula holes:** a formula's excluded point (0/0, wall) is diagnosed by factoring; a seam is diagnosed by comparing branches. Same tree, different evidence sources — the workflow's step 3 is identical, only the computation feeding it changes."
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Sandwich/Squeeze is a last resort. ✅ For sin x/x and oscillation-bounded functions it is the primary (and honest) tool."
+  ],
   "practice": [
     "Classify the breaks of (x² − 4x + 3)/(x² − 9).",
     "Check continuity of {x², x ≤ 1; 2x − 1, x > 1} at the seam.",
@@ -53,7 +55,10 @@
     "Exercise 15.3 workflow: (1) domain - undefined points are suspects; (2) closure continuity - polynomials, rationals off zeros, roots, trig, exp, log, compositions certify whole intervals; (3) triage suspects: compute limit(s) and f(a), classify continuous / removable / jump / infinite, state the repair. Piecewise seam: LHL from left branch, RHL from right branch, compare with f(a) - unanimous agreement = continuous; sides differ = jump; sides equal but value differs = removable mismatch. Rational triage: cancel shared zeros (holes), survivors are walls. Full report: continuity set + each break's type + repair verdict."
   ],
   "summary": "Exercise 15.3 is the **integration drill**: run the full continuity workflow. **Step 1**, the domain — undefined points head the suspect list. **Step 2**, **closure continuity**: polynomials, rationals off their zeros, roots, trig, exponentials, logs and compositions certify whole intervals without testing. **Step 3**, **triage the suspects**: compute the limit(s) and f(a), classify (continuous / removable / jump / infinite), and state the repair. **Piecewise seams** are three-way meetings — LHL from the left branch, RHL from the right, the assigned value as third party: unanimous (x² and 2x−1 meeting at height 1) is continuous; side-disagreement is a jump; value-disagreement is a removable mismatch (f(2) = 8 vs limit 5 — one redefinition repairs it). **Rationals**: cancel shared zeros into holes ((x²−4x+3)/(x²−9): hole at (3, 1/3)), triage survivors into walls (x = −3, infinite). Report the **continuity set**, every break's type, and every repair — the complete answer, every time.",
-  "specialNotes": [],
+  "specialNotes": [
+    "'Bounded × → 0' is the workhorse squeeze pattern — recognise it on sight.",
+    "sin(1/x)-type oscillation without the x factor does NOT converge — the x factor is essential."
+  ],
   "importantStatements": [
     "\"f is continuous at a iff f(a), the limit, and their equality all hold; classify every break and state its repair.\""
   ],
@@ -66,11 +71,48 @@
   "examNotes": [
     "Give the continuity set explicitly (R minus the breaks) - the set statement is the answer's frame, not a footnote."
   ],
-  "mcs": [],
+  "mcs": [
+    {
+      "question": "Bounded function × function tending to 0 gives:",
+      "options": [
+        "∞",
+        "0",
+        "1",
+        "Oscillation"
+      ],
+      "answer": "B",
+      "explanation": "Squeeze argument."
+    },
+    {
+      "question": "The squeeze theorem needs:",
+      "options": [
+        "One bound",
+        "Two bounds with equal limits",
+        "Continuity",
+        "Derivatives"
+      ],
+      "answer": "B",
+      "explanation": "Same-limit sandwich."
+    },
+    {
+      "question": "lim(x→∞) (cos x)/x =",
+      "options": [
+        "1",
+        "0",
+        "∞",
+        "Does not exist"
+      ],
+      "answer": "B",
+      "explanation": "Bounded numerator, growing denominator."
+    }
+  ],
   "importantConcepts": [
     "Closure theorems make continuity cheap: certify intervals by family membership, spend testing effort only on the finite suspect list."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Apply the squeeze theorem to four bounded-times-vanishing limits.",
+    "Write the two-bound inequality explicitly for each."
+  ],
   "duplicateType": 1,
   "enrichedContent": {
     "notes": [
@@ -130,5 +172,40 @@
       "**NEB-style (6m): Analyse the continuity of f(x) = (x + 2)/(x² − 4) for x ≠ ±2 with f(2) = 1/4 and f(−2) = 0. Classify each suspect.** — **Suspects:** x = ±2 (denominator zeros). **Factor:** x² − 4 = (x − 2)(x + 2) ⟹ f(x) = 1/(x − 2) after cancelling (x + 2), licensed off x = −2. **At x = −2:** cancelled root ⟹ limit = 1/(−4) = **−1/4**; assigned f(−2) = 0 ≠ −1/4 ⟹ **removable** (mismatch) — repair: f(−2) = −1/4. **At x = 2:** surviving root, numerator → 1 ≠ 0 ⟹ blow-up: x → 2⁺ gives 1/(small +) → **+∞**; x → 2⁻ → **−∞** ⟹ **infinite** (splitting wall); f(2) = 1/4 is a detached dot on the wall — irrelevant to the blow-up, non-removable. **Full report:** continuous on ℝ \\ {−2, 2}; removable at −2 (repair −1/4); infinite at 2. **Deep point:** an assigned value at a wall's foot cannot soften the wall — the dot at (2, 1/4) is a point-value edit, and walls live in the neighbourhood; the audit's verdicts are independent of how the formula dresses the suspects.",
       "**NEB-style (6m): For f(x) = (e^{2x} − 1)/x for x ≠ 0, f(0) = k: find k for continuity at 0, then determine whether f is continuous everywhere.** — **Suspect:** x = 0 (the formula excludes it). **Limit (star (eᵘ−1)/u → 1, u = 2x → 0):** (e^{2x} − 1)/x = 2·(e^{2x} − 1)/(2x) → **2**. **Repair value:** continuity needs f(0) = limit ⟹ **k = 2**. **Elsewhere:** e^{2x} and x are continuous with x ≠ 0 ⟹ the quotient is continuous on ℝ \\ {0} by closure theorems. **Verdict:** with k = 2, f is continuous on **all of ℝ**. **Deep point:** this is the *defining* pattern of the exponential star — the function (e^{2x}−1)/x is a disguised difference quotient, and assigning k = 2 is exactly defining (e^{2x})′(0) = 2; continuity repairs and derivative definitions are the same act, which is why Exercise 15.3's workflow is the gateway to all of calculus."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the squeeze (sandwich) theorem.",
+      "steps": [
+        "g(x) ≤ f(x) ≤ h(x) near a",
+        "lim g = lim h = L",
+        "Then lim f = L"
+      ],
+      "answer": "Bounded between two functions with a common limit."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) x·sin(1/x).",
+      "steps": [
+        "−1 ≤ sin(1/x) ≤ 1",
+        "−|x| ≤ x sin(1/x) ≤ |x|",
+        "Both bounds → 0"
+      ],
+      "answer": "0 (squeeze)."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→∞) (sin x)/x.",
+      "steps": [
+        "|sin x| ≤ 1",
+        "−1/x ≤ sin x/x ≤ 1/x → 0"
+      ],
+      "answer": "0."
+    }
+  ],
+  "numericals": [
+    "cos x/x² → 0 as x → ∞ (bounded ÷ growing) — squeeze reasoning in one line.",
+    "lim(x→0) x²·cos(1/x²) = 0 — the oscillation killer: bounded × vanishing."
+  ]
 }

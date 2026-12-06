@@ -21,7 +21,6 @@
     "```svg Dependent vectors lie in a plane; independent span space\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M120 160 L 300 120\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M120 160 L 300 200\" stroke=\"#166534\" stroke-width=\"2.5\"/><text x=\"210\" y=\"220\" fill=\"#374151\">dependent: one is a mix</text><path d=\"M400 160 L 540 130\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M400 160 L 540 190\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M400 160 L 480 60\" stroke=\"#a16207\" stroke-width=\"2.5\"/><text x=\"480\" y=\"220\" fill=\"#374151\">independent: full 3-D span</text></g></svg>\n```"
   ],
   "confusion": [
-    "❌ treat \"Linear combination of vectors\" as one blob → ✅ split into: linear combination of vectors, linearly dependent, independent vectors.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ vectors have magnitude + direction; a = aî + bĵ + c k̂. |a| = √(a²+b²+c²).."
@@ -54,9 +53,8 @@
     "Independence ⟺ det(a₁ a₂ a₃; b₁ b₂ b₃; c₁ c₂ c₃) ≠ 0"
   ],
   "numericals": [
-    "Use  a·b = a₁b₁+a₂b₂+a₃b₃  — pick reasonable values, solve, and check the units.",
-    "Use  |a×b| = |a||b|sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  |a| = √(a²+b²+c²)  — pick reasonable values, solve, and check the units."
+    "Collinearity via determinant: |a₁ a₂; b₁ b₂| = 0 ⇔ dependent — test (2,3) and (4,6): det = 12−12 = 0 → collinear with origin.",
+    "Coplanarity of three vectors in 3D: scalar triple product = 0 — the test to memorise."
   ],
   "keyPoints": [
     "Linear combination: v = c1 a1 + ... + cn an. Dependent: some non-trivial combination equals 0; independent: only the trivial one. Two vectors dependent <=> parallel (one is a scalar multiple). Three vectors dependent <=> coplanar. Any set containing the zero vector is dependent. Determinant test: three vectors in components are independent iff the 3x3 determinant of components is non-zero (equivalently scalar triple product non-zero). Independent sets give unique coefficients; the standard basis i, j, k rebuilds every vector as a1 i + a2 j + a3 k."
@@ -151,5 +149,78 @@
   ],
   "examNotes": [
     "Show the determinant expansion line by line — the sign errors live in the cofactor signs, and the method mark needs the working."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Express d = (5, 7) as a linear combination of a = (1, 2) and b = (2, 1).",
+      "steps": [
+        "d = xa + yb → 5 = x + 2y, 7 = 2x + y",
+        "Solve: x = 3, y = 1"
+      ],
+      "answer": "d = 3a + b."
+    },
+    {
+      "id": "2",
+      "question": "Define linearly dependent and independent vectors.",
+      "steps": [
+        "Dependent — one is a scalar combination of the others (c₁a + c₂b + c₃c = 0 with non-trivial c)",
+        "Independent — only the trivial combination gives 0",
+        "Two non-zero vectors: dependent ⇔ parallel"
+      ],
+      "answer": "Dependence = non-trivial zero combination exists."
+    },
+    {
+      "id": "3",
+      "question": "Are a = (1, 2) and b = (2, 4) independent?",
+      "steps": [
+        "b = 2a — scalar multiple",
+        "Dependent"
+      ],
+      "answer": "Dependent (parallel)."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Two non-zero vectors are linearly dependent iff they are:",
+      "options": [
+        "Perpendicular",
+        "Parallel",
+        "Unit",
+        "Equal"
+      ],
+      "answer": "B",
+      "explanation": "One is a scalar multiple of the other."
+    },
+    {
+      "question": "Three vectors are coplanar when their scalar triple product is:",
+      "options": [
+        "1",
+        "0",
+        "Max",
+        "Negative"
+      ],
+      "answer": "B",
+      "explanation": "Zero volume of the parallelepiped."
+    },
+    {
+      "question": "In ℝ², any three vectors are:",
+      "options": [
+        "Independent",
+        "Dependent",
+        "Unit",
+        "Orthogonal"
+      ],
+      "answer": "B",
+      "explanation": "More vectors than the dimension → dependent."
+    }
+  ],
+  "specialNotes": [
+    "Dependence test for 2D: determinant of components; for 3D: scalar triple product — mechanical checks.",
+    "Basis = spanning + independent; î, ĵ, k̂ is the standard basis of ℝ³."
+  ],
+  "importantTasks": [
+    "Express two vectors as combinations of two given ones and note when it is impossible.",
+    "Decide dependence for four vector sets with the determinant/triple-product tests."
   ]
 }

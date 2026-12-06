@@ -22,7 +22,6 @@
     "**Name reactions — conditions classified**\n\n| Reaction | Condition | Product |\n|---|---|---|\n| Aldol | Dil. NaOH, alpha-H present | Beta-hydroxy carbonyl |\n| Cannizzaro | Conc. NaOH, no alpha-H | Alcohol + acid salt |\n| HVZ | X2 + red P | Alpha-halo acid |"
   ],
   "confusion": [
-    "❌ treat \"Name reactions\" as one blob → ✅ split into: name reactions, aldol condensation, cannizzaro reaction.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -81,5 +80,92 @@
     "Trick 2: Cannizzaro needs NO α-H: conc. NaOH → alcohol + acid salt (disproportionation: one molecule oxidised, one reduced) — 2HCHO + NaOH → CH3OH + HCOONa.",
     "Trick 3: HVZ: carboxylic acid + X2/red P → α-halo acid — the red phosphorus converts the acid to the acyl halide, enabling enolisation.",
     "Trick 4: Discriminator: α-H present → aldol; absent → Cannizzaro — answer the 'which reaction' questions with this single check."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Write the aldol condensation mechanism.",
+      "steps": [
+        "Base abstracts α-H → enolate",
+        "Enolate attacks another carbonyl → β-hydroxy aldehyde",
+        "Heating dehydrates → α,β-unsaturated aldehyde"
+      ],
+      "answer": "2 CH₃CHO →(dil. NaOH) CH₃CH(OH)CH₂CHO →(Δ) CH₃CH=CHCHO."
+    },
+    {
+      "id": "2",
+      "question": "Write the Cannizzaro reaction.",
+      "steps": [
+        "Aldehydes without α-H + concentrated NaOH",
+        "Hydride transfer: one oxidised, one reduced",
+        "2 C₆H₅CHO → C₆H₅CH₂OH + C₆H₅COONa"
+      ],
+      "answer": "Disproportionation to alcohol + acid salt."
+    },
+    {
+      "id": "3",
+      "question": "State the HVZ, Clemmensen and Wolff–Kishner reactions.",
+      "steps": [
+        "HVZ — α-halogenation of acids (X₂/P)",
+        "Clemmensen — C=O → CH₂ with Zn-Hg/HCl",
+        "Wolff–Kishner — C=O → CH₂ with N₂H₄/KOH"
+      ],
+      "answer": "α-halogenation; two carbonyl-to-methylene reductions (acidic vs basic media)."
+    }
+  ],
+  "examNotes": [
+    "Name-reaction answers: reagents + conditions + product + one-line mechanism — four components, all four carry marks.",
+    "Aldol vs Cannizzaro hinges on α-H presence — state the check before writing either mechanism."
+  ],
+  "mcs": [
+    {
+      "question": "Aldol condensation requires:",
+      "options": [
+        "No α-H",
+        "At least one α-H",
+        "Aromatic ring",
+        "Acidic medium only"
+      ],
+      "answer": "B",
+      "explanation": "The enolate needs an α-hydrogen."
+    },
+    {
+      "question": "Cannizzaro reaction of benzaldehyde gives:",
+      "options": [
+        "Benzoin",
+        "Benzyl alcohol + sodium benzoate",
+        "Styrene",
+        "Benzoic acid only"
+      ],
+      "answer": "B",
+      "explanation": "One molecule reduced, one oxidised."
+    },
+    {
+      "question": "The Clemmensen reduction uses:",
+      "options": [
+        "N₂H₄/KOH",
+        "Zn-Hg/HCl",
+        "LiAlH₄",
+        "NaBH₄"
+      ],
+      "answer": "B",
+      "explanation": "Acidic C=O → CH₂ reduction."
+    }
+  ],
+  "specialNotes": [
+    "Crossed Cannizzaro with formaldehyde: HCHO is always the oxidised partner (most reactive hydride donor) — the applied variant.",
+    "Perkin, benzoin, Tollens/Fehling belong to the same carbonyl family — cluster them in revision."
+  ],
+  "importantTasks": [
+    "Write mechanisms for aldol, Cannizzaro and HVZ with all intermediates.",
+    "Choose between Clemmensen and Wolff–Kishner for two given substrates and justify."
+  ],
+  "numericals": [
+    "Crossed aldol: two different aldehydes give 4 products — practical synthesis chooses one partner without α-H (e.g. benzaldehyde + acetophenone → chalcone).",
+    "Clemmensen vs Wolff–Kishner selection: acid-stable substrate → Clemmensen; base-stable → W-K — choose by functional-group tolerance."
+  ],
+  "importantNotes": [
+    "α-H present → aldol; absent → Cannizzaro — run the check before choosing the mechanism.",
+    "Clemmensen (Zn-Hg/HCl) and Wolff–Kishner (N₂H₄/KOH) both give CH₂ from C=O — pick by substrate's acid/base tolerance."
   ]
 }

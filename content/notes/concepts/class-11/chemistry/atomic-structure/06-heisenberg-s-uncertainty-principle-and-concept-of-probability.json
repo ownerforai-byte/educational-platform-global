@@ -40,7 +40,11 @@
     "Out of scope: detailed commutator algebra, relativistic uncertainty, QFT — later topics.",
     "State the limit/condition where a rule stops being valid before applying it."
   ],
-  "practice": [],
+  "practice": [
+    "State Δx·Δp ≥ h/4π and show that measuring position exactly destroys knowledge of momentum.",
+    "Compute Δp for an electron confined to an atom-sized Δx ≈ 10⁻¹⁰ m and compare with its actual momentum.",
+    "Contrast the uncertainty principle with experimental error — it is a law of nature, not bad apparatus."
+  ],
   "universalFacts": [
     "Δx·Δp_x ≥ h/4π = ħ/2 (position-momentum uncertainty).",
     "ΔE·Δt ≥ h/4π = ħ/2 (energy-time uncertainty).",
@@ -121,58 +125,137 @@
   "mcqs": [
     {
       "question": "The uncertainty principle is significant for:",
-      "options": ["Moving cars", "Microscopic particles like electrons", "Planets", "All objects equally"],
+      "options": [
+        "Moving cars",
+        "Microscopic particles like electrons",
+        "Planets",
+        "All objects equally"
+      ],
       "answer": "B",
       "explanation": "Δx·Δp ≥ ħ/2 is negligible for macroscopic objects (λ ~ 10⁻³⁴ m)."
     },
     {
       "question": "The uncertainty principle is a consequence of:",
-      "options": ["Instrumental imperfection", "Commutation relation [x,p]=iħ", "Thermal fluctuations", "Observer effect"],
+      "options": [
+        "Instrumental imperfection",
+        "Commutation relation [x,p]=iħ",
+        "Thermal fluctuations",
+        "Observer effect"
+      ],
       "answer": "B",
       "explanation": "Follows from [x,p_x]=iħ, a fundamental axiom of quantum mechanics."
     },
     {
       "question": "Δx·Δp_x ≥ ?",
-      "options": ["h/2π", "h/4π", "h/π", "2h/π"],
+      "options": [
+        "h/2π",
+        "h/4π",
+        "h/π",
+        "2h/π"
+      ],
       "answer": "B",
       "explanation": "Δx·Δp_x ≥ h/4π = ħ/2; h/2π is the classic 1-mark trap."
     },
     {
       "question": "Bohr's orbit is inconsistent with uncertainty principle because:",
-      "options": ["Bohr used wrong mass", "Bohr assumed exact position and momentum", "Bohr ignored spin", "Bohr used circular orbits"],
+      "options": [
+        "Bohr used wrong mass",
+        "Bohr assumed exact position and momentum",
+        "Bohr ignored spin",
+        "Bohr used circular orbits"
+      ],
       "answer": "B",
       "explanation": "Bohr orbit assumes exact r and v (Δx=0, Δp=0), giving Δx·Δp=0, violating Δx·Δp ≥ ħ/2."
     },
     {
       "question": "Energy-time uncertainty principle gives:",
-      "options": ["Natural line width", "Doppler broadening", "Pressure broadening", "Stark broadening"],
+      "options": [
+        "Natural line width",
+        "Doppler broadening",
+        "Pressure broadening",
+        "Stark broadening"
+      ],
       "answer": "A",
       "explanation": "Finite lifetime τ gives ΔE = ħ/τ → natural Lorentzian line width."
     },
     {
       "question": "Electron cannot exist in nucleus because:",
-      "options": ["Nucleus is too small", "Would need ~10 MeV kinetic energy", "Electron has no charge", "Nucleus has no electrons"],
+      "options": [
+        "Nucleus is too small",
+        "Would need ~10 MeV kinetic energy",
+        "Electron has no charge",
+        "Nucleus has no electrons"
+      ],
       "answer": "B",
       "explanation": "Δx=1 fm → Δp≥5.27×10⁻²⁰ kg·m/s → K≈9.5 MeV; atomic energies ~eV, nuclear ~MeV."
     },
     {
       "question": "ΔE·Δt ≥ ħ/2 gives:",
-      "options": ["Natural line width", "Zero-point energy", "Tunneling probability", "All of the above"],
+      "options": [
+        "Natural line width",
+        "Zero-point energy",
+        "Tunneling probability",
+        "All of the above"
+      ],
       "answer": "A",
       "explanation": "Finite lifetime τ → ΔE = ħ/τ → natural Lorentzian line width (also zero-point, virtual particles)."
     },
     {
       "question": "Probability density in quantum mechanics is:",
-      "options": ["ψ", "|ψ|", "|ψ|²", "ψ*"],
+      "options": [
+        "ψ",
+        "|ψ|",
+        "|ψ|²",
+        "ψ*"
+      ],
       "answer": "C",
       "explanation": "Born rule: |ψ(x)|² = probability density; ψ is complex amplitude."
     },
     {
       "question": "The constant in Δx·Δp_x ≥ ? is:",
-      "options": ["h/2π", "h/4π", "h", "2h"],
+      "options": [
+        "h/2π",
+        "h/4π",
+        "h",
+        "2h"
+      ],
       "answer": "B",
       "explanation": "Δx·Δp_x ≥ h/4π = ħ/2; h/2π is the classic 1-mark trap."
     }
   ],
-  "mcs": []
+  "mcs": [
+    {
+      "question": "The uncertainty principle states:",
+      "options": [
+        "Δx·Δp = 0",
+        "Δx·Δp ≥ h/4π",
+        "Δx·Δp ≤ h",
+        "Δx = Δp"
+      ],
+      "answer": "B",
+      "explanation": "Position and momentum cannot both be exact; the product has a floor."
+    },
+    {
+      "question": "The uncertainty principle is significant for:",
+      "options": [
+        "Bullets",
+        "Planets",
+        "Electrons in atoms",
+        "Large machinery"
+      ],
+      "answer": "C",
+      "explanation": "Only for particles of atomic mass does h/4π matter."
+    },
+    {
+      "question": "The concept that replaces exact orbits because of uncertainty is:",
+      "options": [
+        "Shells",
+        "Probability orbitals",
+        "Fixed rings",
+        "Ellipses"
+      ],
+      "answer": "B",
+      "explanation": "We can only speak of probability of finding the electron."
+    }
+  ]
 }

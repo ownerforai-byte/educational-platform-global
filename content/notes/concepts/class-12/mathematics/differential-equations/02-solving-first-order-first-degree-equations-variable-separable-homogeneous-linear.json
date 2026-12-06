@@ -22,7 +22,6 @@
     "**First-order DEs — solution routes classified**\n\n| Type | Signature | Method |\n|---|---|---|\n| Separable | dy/dx = f(x)g(y) | Split and integrate |\n| Homogeneous | dy/dx = F(y/x) | y = vx |\n| Linear | dy/dx + Py = Q | Integrating factor |"
   ],
   "confusion": [
-    "❌ treat \"Solving first order\" as one blob → ✅ split into: solving first order, first degree equations: variable separable, homogeneous.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ colligative properties depend on number of solute particles: relative lowering of vapour pressure δp/p = x₂ (raoult).."
@@ -57,9 +56,8 @@
     "Δp/p = x₂ (Raoult)"
   ],
   "numericals": [
-    "Use  ΔT_b = K_b m  — pick reasonable values, solve, and check the units.",
-    "Use  π = CRT  — pick reasonable values, solve, and check the units.",
-    "Use  Δp/p = x₂ (Raoult)  — pick reasonable values, solve, and check the units."
+    "Newton cooling: dT/dt = −k(T − 20); solution T = 20 + Ce^(−kt) — fit C, k from two readings.",
+    "Linear DE dy/dx − 2y = eˣ: IF = e^(−2x) → (ye^(−2x))′ = e^(−x) → y = −eˣ + Ce^(2x)."
   ],
   "keyPoints": [
     "• Solving first order",
@@ -95,5 +93,88 @@
     "Trick 2: Linear equation answer template: y·IF = ∫Q·IF dx + C — write it immediately after finding the IF.",
     "Trick 3: For homogeneous equations, the substitution y = vx ALWAYS ends in a separable equation; back-substitute v = y/x at the end.",
     "Trick 4: Initial conditions determine C — substitute the point BEFORE simplifying the general solution to avoid algebra errors."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Solve dy/dx = xy (variable separable).",
+      "steps": [
+        "dy/y = x dx",
+        "ln y = x²/2 + C",
+        "y = Ce^(x²/2)"
+      ],
+      "answer": "y = Ce^(x²/2)."
+    },
+    {
+      "id": "2",
+      "question": "Solve (x + y)dx − xdy = 0 (homogeneous).",
+      "steps": [
+        "Substitute y = vx → dy/dx = v + x(dv/dx)",
+        "v + x v′ = 1 + v → x v′ = 1",
+        "v = ln x + C → y = x ln x + Cx"
+      ],
+      "answer": "y = x(ln x + C)."
+    },
+    {
+      "id": "3",
+      "question": "Solve dy/dx + y/x = x² (linear).",
+      "steps": [
+        "Integrating factor IF = e^∫(1/x)dx = x",
+        "(yx)′ = x³",
+        "yx = x⁴/4 + C"
+      ],
+      "answer": "yx = x⁴/4 + C."
+    }
+  ],
+  "examNotes": [
+    "Identify the type first: separable → split variables; homogeneous → y = vx; linear → integrating factor — the decision tree is the mark-winner.",
+    "Linear DE answers must show the IF computation explicitly — the factor carries the method marks."
+  ],
+  "mcs": [
+    {
+      "question": "dy/dx = f(x)g(y) is solved by:",
+      "options": [
+        "Integrating factor",
+        "Separating variables",
+        "Substitution y = vx",
+        "Exact form"
+      ],
+      "answer": "B",
+      "explanation": "Split: dy/g(y) = f(x)dx."
+    },
+    {
+      "question": "The integrating factor of dy/dx + P(x)y = Q(x) is:",
+      "options": [
+        "e^∫Q dx",
+        "e^∫P dx",
+        "P(x)eˣ",
+        "1/P"
+      ],
+      "answer": "B",
+      "explanation": "IF = e^(∫P dx)."
+    },
+    {
+      "question": "A homogeneous DE is solved with:",
+      "options": [
+        "y = vx",
+        "Integrating factor",
+        "Trial solution",
+        "Separation only"
+      ],
+      "answer": "A",
+      "explanation": "y = vx makes it separable."
+    }
+  ],
+  "specialNotes": [
+    "After the y = vx substitution the equation always becomes separable in v and x — say so when justifying the method.",
+    "Verify each solution by substituting back into the DE — cheap insurance against algebra slips."
+  ],
+  "importantTasks": [
+    "Solve one DE of each type: separable, homogeneous, linear.",
+    "Fit one physical problem (cooling/growth) to its DE solution."
+  ],
+  "importantNotes": [
+    "Type decision tree: separable → separate; same degree in x,y → y = vx; linear form → integrating factor.",
+    "Always add +C at the integration step, then apply initial conditions — the constant is where marks hide."
   ]
 }

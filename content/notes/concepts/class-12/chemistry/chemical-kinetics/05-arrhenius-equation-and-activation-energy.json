@@ -23,7 +23,6 @@
     "**Arrhenius — quantities classified**\n\n| Quantity | Role | Reading |\n|---|---|---|\n| k | Rate constant | Grows with T |\n| Ea | Barrier | Slope = -Ea/R |\n| A | Frequency factor | Intercept |"
   ],
   "confusion": [
-    "❌ treat \"Arrhenius equation\" as one blob → ✅ split into: arrhenius equation, activation energy.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ rate law: rate = k[a]ᵐ[b]ⁿ (order from experiment, not formula). zero/first/second order have distinct integrated forms.."
@@ -57,8 +56,8 @@
     "Ea = 2.303R (t₂t₁/(t₂−t₁)) ln(k₂/k₁)"
   ],
   "numericals": [
-    "Use  first order t_½ = 0.693/k  — pick reasonable values, solve, and check the units.",
-    "Use  Ea = 2.303R (t₂t₁/(t₂−t₁)) ln(k₂/k₁)  — pick reasonable values, solve, and check the units."
+    "k doubles from 300 K to 310 K: log 2 = Ea/(2.303×8.314) × 10/(300×310) → Ea ≈ 53.9 kJ/mol.",
+    "Ea = 50 kJ/mol, T from 300→310 K: log(k₂/k₁) = 50000/(19.15) × 10/93000 ≈ 0.281 → k₂ ≈ 1.9 k₁."
   ],
   "keyPoints": [
     "• Arrhenius equation",
@@ -81,5 +80,88 @@
     "Trick 2: Graph marks: ln k vs 1/T is a straight line with slope −Ea/R and intercept ln A — draw and label axes.",
     "Trick 3: Threshold statement: reaction occurs only when colliding molecules possess energy ≥ Ea; the fraction e^(−Ea/RT) is the Boltzmann factor.",
     "Trick 4: A catalyst lowers Ea, so k rises by e^(ΔEa/RT) — quote for the catalysis-kinetics link."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Write the Arrhenius equation and define each term.",
+      "steps": [
+        "k = A·e^(−Ea/RT)",
+        "A — frequency (pre-exponential) factor",
+        "Ea — activation energy; R — gas constant; T — kelvin"
+      ],
+      "answer": "k = A e^(−Ea/RT)."
+    },
+    {
+      "id": "2",
+      "question": "What is activation energy and how does a catalyst change it?",
+      "steps": [
+        "Ea — minimum energy for effective collision",
+        "Catalyst offers a lower-Ea path",
+        "A and ΔH unchanged; k rises"
+      ],
+      "answer": "Barrier height; the catalyst lowers Ea, raising k."
+    },
+    {
+      "id": "3",
+      "question": "Write the two-temperature form used in numericals.",
+      "steps": [
+        "ln(k₂/k₁) = −Ea/R (1/T₂ − 1/T₁)",
+        "or log(k₂/k₁) = Ea/(2.303R) × (T₂−T₁)/(T₁T₂)",
+        "Solve for Ea or for the rate ratio"
+      ],
+      "answer": "log(k₂/k₁) = (Ea/2.303R)·(T₂−T₁)/(T₁T₂)."
+    }
+  ],
+  "examNotes": [
+    "Use R = 8.314 J K⁻¹ mol⁻¹ with Ea in joules — mixing J and kJ without converting is the commonest numerical failure.",
+    "Interpret the Arrhenius plot: slope = −Ea/2.303R (log k vs 1/T); intercept = log A — quote both when reading graphs."
+  ],
+  "mcs": [
+    {
+      "question": "In k = A e^(−Ea/RT), A is:",
+      "options": [
+        "Activation energy",
+        "Frequency factor",
+        "Rate constant",
+        "Equilibrium constant"
+      ],
+      "answer": "B",
+      "explanation": "A is the pre-exponential/frequency factor."
+    },
+    {
+      "question": "A catalyst increases k by:",
+      "options": [
+        "Increasing A",
+        "Decreasing Ea",
+        "Increasing T",
+        "Increasing order"
+      ],
+      "answer": "B",
+      "explanation": "Lower barrier → larger exponential factor."
+    },
+    {
+      "question": "For Ea = 0, the rate constant would:",
+      "options": [
+        "Be zero",
+        "Equal A",
+        "Double",
+        "Vanish with T"
+      ],
+      "answer": "B",
+      "explanation": "e⁰ = 1 → k = A: every collision reacts."
+    }
+  ],
+  "specialNotes": [
+    "Threshold vs activation energy: threshold is the theoretical minimum; Ea is the measured excess over average molecular energy — distinguish once in writing.",
+    "Temperature coefficient (2× per 10 K) is a rule of thumb valid only for Ea ≈ 50 kJ/mol near room temperature."
+  ],
+  "importantTasks": [
+    "Derive the two-temperature equation from ln k = ln A − Ea/RT.",
+    "Compute Ea from one k-ratio data pair and predict k at a third temperature."
+  ],
+  "importantNotes": [
+    "k = A·e^(−Ea/RT); a catalyst raises k by lowering Ea, never by raising A.",
+    "Two-temperature form: log(k₂/k₁) = (Ea/2.303R)(T₂−T₁)/(T₁T₂) — keep Ea in joules with R = 8.314."
   ]
 }

@@ -23,7 +23,7 @@
     "**Summary.** Allergy = IgE + mast cells + histamine aimed at a harmless target; autoimmunity = tolerance lost, self attacked. Both are failures of recognition, in opposite directions. **Self-check:** can you name the antibody in allergy and the destroyed cells in Type 1 diabetes?"
   ],
   "confusion": [
-    "❌ treat \"Allergy\" as one blob → ✅ split into: allergy, autoimmune diseases.",
+    "❌ Antibodies fight intracellular viruses. ✅ Antibodies work extracellularly; cytotoxic T cells handle infected cells.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -69,5 +69,58 @@
     "Trick 2: Treatment: antihistamines (cetrizine), adrenaline for anaphylaxis — the two drugs to quote.",
     "Trick 3: Autoimmunity: immune system attacks SELF (memory loss of self-tolerance) — rheumatoid arthritis, type-1 diabetes, lupus; quote two.",
     "Trick 4: Hereditary angle: allergies run in families (atopy) — the genetic susceptibility line."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Compare innate and adaptive immunity.",
+      "steps": [
+        "Innate — barriers, phagocytes, complement, NK; nonspecific, immediate",
+        "Adaptive — lymphocytes, specificity, memory; humoral + cell-mediated",
+        "APC role — antigen presentation bridges tiers",
+        "Primary vs secondary response"
+      ],
+      "answer": "Two cooperating tiers: immediate nonspecific defence plus specific memory-based response."
+    }
+  ],
+  "examNotes": [
+    "The four-axis comparison (speed, specificity, memory, cells) is the expected table."
+  ],
+  "mcs": [
+    {
+      "question": "Antigen-presenting cells include:",
+      "options": [
+        "RBC",
+        "Macrophages and dendritic cells",
+        "Platelets",
+        "Adipocytes"
+      ],
+      "answer": "B",
+      "explanation": "T-cell activation bridge."
+    },
+    {
+      "question": "Cell-mediated immunity involves:",
+      "options": [
+        "Antibodies",
+        "Cytotoxic T cells",
+        "Plasma cells only",
+        "Complement only"
+      ],
+      "answer": "B",
+      "explanation": "Direct killing arm."
+    }
+  ],
+  "specialNotes": [
+    "Humoral (B-cell → antibody → extracellular pathogens) vs cell-mediated (intracellular) — match arm to pathogen type."
+  ],
+  "importantNotes": [
+    "Immunity tiers: innate (fast, nonspecific) and adaptive (specific, memory).",
+    "APCs connect the tiers."
+  ],
+  "numericals": [
+    "Cell-drill: assign eight immune cells to innate or adaptive arms."
+  ],
+  "importantTasks": [
+    "Build the four-axis innate-vs-adaptive comparison table."
   ]
 }

@@ -96,11 +96,17 @@
     "A∪(B∩C) = (A∪B)∩(A∪C); A∪(A∩B) = A; A∪A′ = U",
     "a³ + b³ + c³ − 3abc = (a+b+c)(a²+b²+c²−ab−bc−ca)"
   ],
-  "specialNotes": [],
+  "specialNotes": [
+    "Order of operations in logic: ¬ binds tightest, then ∧, then ∨, then → — brackets override.",
+    "Venn-diagram region counting solves survey problems fastest — label two-circle regions first."
+  ],
   "examNotes": [
     "In membership-table proofs, label the columns and state \"all rows agree, hence equal\" - the concluding sentence carries the proof mark."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Build one full truth table for (p∧q)→r and identify the tautology check.",
+    "Solve one three-set survey problem with the inclusion-exclusion formula."
+  ],
   "enrichedContent": {
     "notes": [
       "## 1. Topic Introduction — Logic Meets Sets\n\nStatements, connectives and truth tables are the grammar of reasoning; sets are the nouns the grammar talks about. The theorems: the **algebra of sets** — De Morgan's laws, distributive laws, absorption — proved by membership tables, with truth tables as the logical twin.",
@@ -154,5 +160,82 @@
       "**NEB 2022 (verified PYQ): Prove that A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C). (3m)** — **Membership-table proof.** Every element x is in one of 8 patterns w.r.t. A, B, C. Build the columns: **B∩C** (T iff both T); **LHS = A∪(B∩C)**; **A∪B**; **A∪C**; **RHS = (A∪B)∩(A∪C)**. Checking the 8 rows: x∈A,∈B,∈C: LHS T, RHS T∩T = T ✓; x∈A only: LHS T (in A), RHS (A∪B=T)∩(A∪C=T) = T ✓; x∈B only: B∩C = F so LHS F; RHS T∩F = F ✓; x∈C only: LHS F, RHS F∩T = F ✓; x∈none: F = F∩F = F ✓; x∈B,C not A: B∩C = T so LHS T; RHS T∩T = T ✓; remaining rows (A with B not C; A with C not B) both give T = T ✓. **All 8 rows agree ⟹ A ∪ (B∩C) = (A∪B)∩(A∪C)** — the distributive law of union over intersection. ∎",
       "**NEB 2022 (verified PYQ): If a + b + c = 0, then a³ + b³ + c³ is equal to: (a) abc (b) 3abc (c) −abc (d) 0 (1m)** — **Key identity:** a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca). **Apply the hypothesis:** a + b + c = 0 makes the right-hand side zero, hence a³ + b³ + c³ − 3abc = 0, i.e. **a³ + b³ + c³ = 3abc — option (b)**. (Conversely, a³ + b³ + c³ = 3abc forces a + b + c = 0 or a = b = c — the identity cuts both ways, which is why it is a favourite factorisation tool.)"
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Construct the truth table of p → q.",
+      "steps": [
+        "p, q each T/F → four rows",
+        "p→q false only when T→F",
+        "Rows: TT→T, TF→F, FT→T, FF→T"
+      ],
+      "answer": "False only in the T→F row."
+    },
+    {
+      "id": "2",
+      "question": "If A = {1,2,3,4} and B = {3,4,5}, find A∪B, A∩B, A−B.",
+      "steps": [
+        "Union — all elements of either",
+        "Intersection — common elements {3,4}",
+        "A−B — in A not in B {1,2}"
+      ],
+      "answer": "A∪B={1,2,3,4,5}, A∩B={3,4}, A−B={1,2}."
+    },
+    {
+      "id": "3",
+      "question": "Verify De Morgan's law for A={1,2,3}, B={2,3,4} within U={1,2,3,4,5}.",
+      "steps": [
+        "(A∪B)′ = U − {1,2,3,4} = {5}",
+        "A′∩B′ = {4,5}∩{1,5} = {5}",
+        "Both sides equal"
+      ],
+      "answer": "(A∪B)′ = A′∩B′ = {5}."
+    },
+    {
+      "id": "4",
+      "question": "Write the contrapositive of 'if x is even then x² is even'.",
+      "steps": [
+        "Converse: x² even → x even",
+        "Inverse: x odd → x² odd",
+        "Contrapositive: x² odd → x odd"
+      ],
+      "answer": "If x² is not even (odd), then x is not even (odd)."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "p → q is false only when:",
+      "options": [
+        "p true, q true",
+        "p true, q false",
+        "p false, q true",
+        "p false, q false"
+      ],
+      "answer": "B",
+      "explanation": "A true antecedent with a false consequent breaks the implication."
+    },
+    {
+      "question": "n(A∪B) equals:",
+      "options": [
+        "n(A)+n(B)",
+        "n(A)+n(B)−n(A∩B)",
+        "n(A)·n(B)",
+        "n(A)−n(B)"
+      ],
+      "answer": "B",
+      "explanation": "Inclusion–exclusion removes the double count."
+    },
+    {
+      "question": "If A ⊂ B, then A∩B =",
+      "options": [
+        "A",
+        "B",
+        "U",
+        "∅"
+      ],
+      "answer": "A",
+      "explanation": "A subset shares all its elements with B."
+    }
+  ]
 }

@@ -254,7 +254,47 @@
     "Task for studying 02 basic concepts atoms molecules relative masses and formulae.",
     "Task for studying 02 basic concepts atoms molecules."
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Calculate the molecular mass of CaCO₃ (Ca = 40, C = 12, O = 16).",
+      "steps": [
+        "Add the atomic masses of each atom in the formula",
+        "Ca = 40, C = 12, O = 16 × 3 = 48",
+        "40 + 12 + 48"
+      ],
+      "answer": "100 amu."
+    },
+    {
+      "id": "2",
+      "question": "A compound has 26.7% C, 2.2% H, 71.1% O. Find the empirical formula (C = 12, H = 1, O = 16).",
+      "steps": [
+        "Divide each % by atomic mass: C 2.22, H 2.2, O 4.44",
+        "Divide by smallest (2.22): 1 : 1 : 2",
+        "Empirical ratio C : H : O = 1 : 1 : 2"
+      ],
+      "answer": "CHO₂."
+    },
+    {
+      "id": "3",
+      "question": "How many grams are there in 0.25 mol of NaOH? (Na = 23, O = 16, H = 1)",
+      "steps": [
+        "Molar mass NaOH = 40 g/mol",
+        "mass = n × M = 0.25 × 40"
+      ],
+      "answer": "10 g."
+    },
+    {
+      "id": "4",
+      "question": "State the law of definite proportions.",
+      "steps": [
+        "A pure compound always contains the same elements",
+        "Combined in the same fixed proportion by mass",
+        "Independent of the sample's source"
+      ],
+      "answer": "Same compound → same fixed mass ratio (e.g. water is always H : O = 1 : 8)."
+    }
+  ],
   "visualization": {
     "type": "interactive",
     "component": "MatterClassifier",
@@ -276,5 +316,8 @@
   "importantStatements": [
     "Key statement for 02 basic concepts atoms molecules."
   ],
-  "examNotes": []
+  "examNotes": [
+    "Empirical-formula numericals: show the three-step working (÷ mass, ÷ smallest, round) — steps carry marks even if rounding slips.",
+    "Quote amu as 1.66 × 10⁻²⁴ g; atomic and molecular masses are dimensionless ratios against C-12."
+  ]
 }

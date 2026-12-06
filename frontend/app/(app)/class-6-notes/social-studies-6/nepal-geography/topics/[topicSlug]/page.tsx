@@ -7,7 +7,8 @@ import { ArrowLeft, BookOpen } from 'lucide-react';
 
 export default function TopicPage() {
   const params = useParams<Record<string, string>>();
-  const classNum = params['class-num'];
+  // This route lives under class-6-notes, so the grade is the folder's, not a param.
+  const classNum = "6";
   const subjectSlug = params.subject;
   const unitId = params.unit;
   const topicSlug = params.topicSlug;

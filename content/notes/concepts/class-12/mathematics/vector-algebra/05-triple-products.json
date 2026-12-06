@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on triple products from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Triple Products is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Triple Products applies",
-    "Note 2: Triple Products connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Triple Products",
-    "Note 4: Remember the units and dimensions involved in Triple Products",
-    "Note 5: Triple Products frequently appears in examination questions"
+    "Interchange theorem: a·(b×c) = (a×b)·c — dot and cross may swap inside the triple product.",
+    "Linear dependence of three vectors ⇔ zero triple product — the general dimension-3 test."
   ],
   "importantStatements": [
     "Statement 1: Definition of Triple Products",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Triple Products"
   ],
   "importantNotes": [
-    "Note 1: Triple Products is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Triple Products",
-    "Note 3: Triple Products has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Triple Products",
-    "Note 5: Cross-check your answers using alternative methods for Triple Products"
+    "[a b c] = determinant; zero ⇔ coplanar; |·| = parallelepiped volume.",
+    "Vector triple: a×(b×c) = (a·c)b − (a·b)c — brackets matter."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Triple Products formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Triple Products is in:",
+      "question": "[a b c] = 0 means:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Orthogonal",
+        "Coplanar",
+        "Collinear",
+        "Unit"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Flat parallelepiped."
     },
     {
-      "question": "For Triple Products, which condition is necessary?",
+      "question": "The scalar triple product changes sign when:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Cycled",
+        "Two vectors swapped",
+        "Squared",
+        "Dotted"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Anti-symmetric under swaps."
     },
     {
-      "question": "What is the unit/dimension used in Triple Products?",
+      "question": "a×(b×c) equals:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "(a·b)c − (a·c)b",
+        "(a·c)b − (a·b)c",
+        "b(a·c) only",
+        "[abc]"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "BAC–CAB ordering."
     },
     {
       "question": "Which statement about Triple Products is FALSE?",
@@ -138,10 +134,43 @@
     "Concept 5: Connection between Triple Products and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Triple Products",
-    "Task 2: Derive the main formula for Triple Products",
-    "Task 3: Create a concept map for Triple Products",
-    "Task 4: Practice previous year exam questions on Triple Products",
-    "Task 5: Explain Triple Products to a peer or study group"
+    "Compute three triple products and classify coplanarity.",
+    "Verify BAC–CAB on one numerical example."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the scalar triple product and its applications.",
+      "steps": [
+        "[a b c] = a·(b×c) = determinant of rows",
+        "Volume of parallelepiped; coplanarity test",
+        "Cyclic invariance"
+      ],
+      "answer": "Volume and coplanarity tool."
+    },
+    {
+      "id": "2",
+      "question": "Compute [a b c] for a = (1,2,1), b = (2,1,2), c = (1,1,1).",
+      "steps": [
+        "Determinant |1 2 1; 2 1 2; 1 1 1|",
+        "= 1(1−2) − 2(2−2) + 1(2−1)",
+        "= −1 + 0 + 1 = 0"
+      ],
+      "answer": "0 — the vectors are coplanar."
+    },
+    {
+      "id": "3",
+      "question": "State the vector triple product rule.",
+      "steps": [
+        "a×(b×c) = (a·c)b − (a·b)c",
+        "BAC–CAB",
+        "Not associative"
+      ],
+      "answer": "BAC–CAB rule."
+    }
+  ],
+  "numericals": [
+    "Tetrahedron volume: (1/6)|[a b c]| for coterminous edges — one computed example.",
+    "Coplanarity of four points: [AB AC AD] = 0 — translate points to vectors first."
   ]
 }

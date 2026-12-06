@@ -38,7 +38,11 @@
     "Out of scope: fine structure, hyperfine splitting, Zeeman/Stark effects — later topics.",
     "State the limit/condition where a rule stops being valid before applying it."
   ],
-  "practice": [],
+  "practice": [
+    "List the five spectral series with their n₁ values: Lyman 1, Balmer 2, Paschen 3, Brackett 4, Pfund 5.",
+    "Calculate the longest and shortest wavelengths of the Balmer series using 1/λ = R(1/4 − 1/n²).",
+    "Show that the Lyman series lies wholly in the UV region by computing its limits."
+  ],
   "universalFacts": [
     "Rydberg formula: 1/λ = R(1/n_f² - 1/nᵢ²); R = 1.097×10⁷ m⁻¹.",
     "Five series: Lyman (n_f=1, UV), Balmer (n_f=2, visible), Paschen (n_f=3, IR), Brackett (n_f=4, IR), Pfund (n_f=5, far IR).",
@@ -96,58 +100,137 @@
   "mcqs": [
     {
       "question": "The first line of the Balmer series is produced by the transition:",
-      "options": ["2 → 1", "3 → 2", "4 → 2", "3 → 1"],
+      "options": [
+        "2 → 1",
+        "3 → 2",
+        "4 → 2",
+        "3 → 1"
+      ],
       "answer": "B",
       "explanation": "Balmer series has n_f=2; first line is nᵢ=3 → 3→2."
     },
     {
       "question": "The series limit of the Lyman series corresponds to:",
-      "options": ["91.2 nm", "121.6 nm", "364.6 nm", "656.3 nm"],
+      "options": [
+        "91.2 nm",
+        "121.6 nm",
+        "364.6 nm",
+        "656.3 nm"
+      ],
       "answer": "A",
       "explanation": "Lyman limit n_f=1, nᵢ→∞: 1/λ = R → λ = 1/R = 91.2 nm."
     },
     {
       "question": "Hydrogen spectrum in visible region belongs to:",
-      "options": ["Lyman series", "Balmer series", "Paschen series", "Brackett series"],
+      "options": [
+        "Lyman series",
+        "Balmer series",
+        "Paschen series",
+        "Brackett series"
+      ],
       "answer": "B",
       "explanation": "Balmer series (n_f=2) is the only hydrogen series in visible region."
     },
     {
       "question": "Photon energy for H-α (3→2) transition:",
-      "options": ["10.2 eV", "1.89 eV", "2.55 eV", "0.66 eV"],
+      "options": [
+        "10.2 eV",
+        "1.89 eV",
+        "2.55 eV",
+        "0.66 eV"
+      ],
       "answer": "B",
       "explanation": "E = 13.6(1/4 - 1/9) = 13.6×5/36 = 1.89 eV."
     },
     {
       "question": "Series limit of Paschen series:",
-      "options": ["91.2 nm", "364.6 nm", "820.4 nm", "1458 nm"],
+      "options": [
+        "91.2 nm",
+        "364.6 nm",
+        "820.4 nm",
+        "1458 nm"
+      ],
       "answer": "C",
       "explanation": "Paschen n_f=3 limit: 1/λ = R/9 → λ = 9/R = 820.4 nm."
     },
     {
       "question": "Wave number of H-γ (5→2) transition:",
-      "options": ["15233 cm⁻¹", "20568 cm⁻¹", "23047 cm⁻¹", "27420 cm⁻¹"],
+      "options": [
+        "15233 cm⁻¹",
+        "20568 cm⁻¹",
+        "23047 cm⁻¹",
+        "27420 cm⁻¹"
+      ],
       "answer": "C",
       "explanation": "ν̃ = R(1/4 - 1/25) = 0.21×109737 = 23047 cm⁻¹."
     },
     {
       "question": "Number of spectral lines from n=5 de-excitation:",
-      "options": ["5", "10", "15", "20"],
+      "options": [
+        "5",
+        "10",
+        "15",
+        "20"
+      ],
       "answer": "B",
       "explanation": "n(n-1)/2 = 5×4/2 = 10 lines."
     },
     {
       "question": "Lyman-α (2→1) photon energy:",
-      "options": ["13.6 eV", "10.2 eV", "3.4 eV", "1.89 eV"],
+      "options": [
+        "13.6 eV",
+        "10.2 eV",
+        "3.4 eV",
+        "1.89 eV"
+      ],
       "answer": "B",
       "explanation": "ΔE = 13.6(1 - 1/4) = 13.6×3/4 = 10.2 eV."
     },
     {
       "question": "Balmer decrement (H-α/H-β ratio) is used to diagnose:",
-      "options": ["Magnetic field", "Temperature and density", "Electric field", "Pressure only"],
+      "options": [
+        "Magnetic field",
+        "Temperature and density",
+        "Electric field",
+        "Pressure only"
+      ],
       "answer": "B",
       "explanation": "Ratio decreases with temperature; standard nebular diagnostic."
     }
   ],
-  "mcs": []
+  "mcs": [
+    {
+      "question": "The Balmer series falls in the:",
+      "options": [
+        "Ultraviolet",
+        "Visible",
+        "Infrared",
+        "Microwave"
+      ],
+      "answer": "B",
+      "explanation": "Transitions ending at n = 2 give visible lines."
+    },
+    {
+      "question": "Rydberg constant R has the value:",
+      "options": [
+        "1.097 × 10⁷ m⁻¹",
+        "6.022 × 10²³",
+        "9.11 × 10⁻³¹",
+        "1.6 × 10⁻¹⁹"
+      ],
+      "answer": "A",
+      "explanation": "R = 1.097 × 10⁷ m⁻¹ for hydrogen."
+    },
+    {
+      "question": "As n increases, the spectral lines:",
+      "options": [
+        "Widen and merge",
+        "Come closer together (converge)",
+        "Disappear",
+        "Split into more colours"
+      ],
+      "answer": "B",
+      "explanation": "Levels crowd together near n = ∞, so lines converge."
+    }
+  ]
 }

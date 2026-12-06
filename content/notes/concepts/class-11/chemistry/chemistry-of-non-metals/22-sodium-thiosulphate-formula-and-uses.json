@@ -192,7 +192,38 @@
   "examNotes": [
     "Write the pentahydrate waters in the formula - \"Na2S2O3\" alone loses the mark in NEB answers about hypo."
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Write the formula of sodium thiosulphate and its use in titration.",
+      "steps": [
+        "Na₂S₂O₃·5H₂O (hypo)",
+        "Iodometry: 2S₂O₃²⁻ + I₂ → S₄O₆²⁻ + 2I⁻",
+        "Starch indicator at the end point"
+      ],
+      "answer": "Na₂S₂O₃·5H₂O — standard titrant for iodine."
+    },
+    {
+      "id": "2",
+      "question": "State the photographic use of hypo.",
+      "steps": [
+        "Fixer dissolves unexposed AgBr",
+        "AgBr + 2S₂O₃²⁻ → [Ag(S₂O₃)₂]³⁻ + Br⁻",
+        "Image is fixed after removal of unused AgBr"
+      ],
+      "answer": "It removes unexposed AgBr as a soluble complex."
+    },
+    {
+      "id": "3",
+      "question": "What happens when hypo reacts with dilute HCl?",
+      "steps": [
+        "S₂O₃²⁻ + 2H⁺ → SO₂ + S↓ + H₂O",
+        "White/yellow sulphur precipitates",
+        "SO₂ smell — the gas"
+      ],
+      "answer": "Yellow sulphur + SO₂ — the classic decomposition with acid."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "NonmetalReactSim",

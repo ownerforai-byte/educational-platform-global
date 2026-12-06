@@ -37,7 +37,11 @@
     "Out of scope: topics of neighbouring units in Chemistry — don't mix them.",
     "State the limit / condition where a formula or rule stops being valid before applying it."
   ],
-  "practice": [],
+  "practice": [
+    "Convert percentage (or mass) composition to mole ratios and reduce to whole numbers.",
+    "Scale the empirical formula by n = molar mass ÷ empirical formula mass.",
+    "Cross-check: the empirical mass of the molecular formula must reproduce the given molar mass."
+  ],
   "universalFacts": [
     "%E = (mass of E per mole ÷ M_r) × 100; Σ%E = 100.",
     "Urea CO(NH₂)₂, M_r 60: %N = 28/60×100 = 46.67% — the \"46-0-0\" bag derived.",
@@ -94,64 +98,148 @@
   "mcqs": [
     {
       "question": "%N in urea (M_r 60) is about",
-      "options": ["23%", "35%", "46.7%", "60%"],
+      "options": [
+        "23%",
+        "35%",
+        "46.7%",
+        "60%"
+      ],
       "answer": "C",
       "explanation": "28/60 × 100 = 46.67%."
     },
     {
       "question": "%S in H₂SO₄ (M_r 98) is about",
-      "options": ["2%", "16.3%", "32.7%", "65.3%"],
+      "options": [
+        "2%",
+        "16.3%",
+        "32.7%",
+        "65.3%"
+      ],
       "answer": "C",
       "explanation": "32/98 × 100 = 32.65%."
     },
     {
       "question": "M_r from vapour density 90 is",
-      "options": ["90", "180", "45", "360"],
+      "options": [
+        "90",
+        "180",
+        "45",
+        "360"
+      ],
       "answer": "B",
       "explanation": "M_r = 2 × VD."
     },
     {
       "question": "In combustion analysis, carbon mass from CO₂ uses factor",
-      "options": ["2/18", "12/44", "44/12", "18/2"],
+      "options": [
+        "2/18",
+        "12/44",
+        "44/12",
+        "18/2"
+      ],
       "answer": "B",
       "explanation": "C fraction of CO₂: 12/44."
     },
     {
       "question": "Oxygen in organic analysis is found",
-      "options": ["Directly weighed", "By difference", "From N₂ gas", "By titration"],
+      "options": [
+        "Directly weighed",
+        "By difference",
+        "From N₂ gas",
+        "By titration"
+      ],
       "answer": "B",
       "explanation": "%O = 100 − (%C + %H + others)."
     },
     {
       "question": "CH₂O with M_r 90 is",
-      "options": ["Glucose", "C₃H₆O₃", "Formaldehyde", "Acetic acid"],
+      "options": [
+        "Glucose",
+        "C₃H₆O₃",
+        "Formaldehyde",
+        "Acetic acid"
+      ],
       "answer": "B",
       "explanation": "n = 90/30 = 3."
     },
     {
       "question": "%Ca in CaCO₃ (M_r 100) is",
-      "options": ["12%", "20%", "40%", "48%"],
+      "options": [
+        "12%",
+        "20%",
+        "40%",
+        "48%"
+      ],
       "answer": "C",
       "explanation": "40/100 × 100."
     },
     {
       "question": "Percentages must sum to",
-      "options": ["50", "100", "1000", "M_r"],
+      "options": [
+        "50",
+        "100",
+        "1000",
+        "M_r"
+      ],
       "answer": "B",
       "explanation": "Built-in answer check."
     },
     {
       "question": "NH₄NO₃ %N vs urea %N:",
-      "options": ["Higher", "Equal", "Lower (35 vs 46.7)", "Zero"],
+      "options": [
+        "Higher",
+        "Equal",
+        "Lower (35 vs 46.7)",
+        "Zero"
+      ],
       "answer": "C",
       "explanation": "28/80 = 35% < 46.67%."
     },
     {
       "question": "NaCl composition work stops at",
-      "options": ["Molecular formula", "Empirical formula", "Structural formula", "No formula"],
+      "options": [
+        "Molecular formula",
+        "Empirical formula",
+        "Structural formula",
+        "No formula"
+      ],
       "answer": "B",
       "explanation": "Ionic lattices have simplest ratios only."
     }
   ],
-  "mcs": []
+  "mcs": [
+    {
+      "question": "A compound is 85.7% C and 14.3% H (C = 12, H = 1). Empirical formula:",
+      "options": [
+        "CH",
+        "CH₂",
+        "CH₄",
+        "C₂H₆"
+      ],
+      "answer": "B",
+      "explanation": "C 7.14, H 14.3 → ratio 1 : 2."
+    },
+    {
+      "question": "If the empirical formula is CH₂O (mass 30) and molar mass is 90, the molecular formula is:",
+      "options": [
+        "CHO₃",
+        "C₃H₆O₃",
+        "C₂H₄O₂",
+        "C₆H₁₂O₆"
+      ],
+      "answer": "B",
+      "explanation": "n = 90/30 = 3 → C₃H₆O₃."
+    },
+    {
+      "question": "Which data pair can give the molecular formula?",
+      "options": [
+        "% composition alone",
+        "Empirical formula + molar mass",
+        "Colour and smell",
+        "Melting point alone"
+      ],
+      "answer": "B",
+      "explanation": "The multiple n needs the molar mass."
+    }
+  ]
 }

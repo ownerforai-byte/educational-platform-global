@@ -196,7 +196,38 @@
   "examNotes": [
     "Always write both cycle steps and the word \"regenerated\" — the catalytic nature is the analytical mark; a single equation answer caps at half."
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "How do CFCs destroy ozone? Write the key steps.",
+      "steps": [
+        "UV breaks C–Cl: CFCl₃ → CFCl₂• + Cl•",
+        "Cl• + O₃ → ClO• + O₂",
+        "ClO• + O → Cl• + O₂ — the chlorine regenerates"
+      ],
+      "answer": "One Cl atom destroys thousands of O₃ molecules in a catalytic chain."
+    },
+    {
+      "id": "2",
+      "question": "State two effects of ozone depletion.",
+      "steps": [
+        "More UV-B reaches the surface",
+        "Skin cancer, cataracts, immune suppression",
+        "Reduced crop yields and plankton loss"
+      ],
+      "answer": "Higher UV-B → health damage and ecosystem harm."
+    },
+    {
+      "id": "3",
+      "question": "Name two control measures.",
+      "steps": [
+        "Montreal Protocol — phase-out of CFC production",
+        "HCFC/HFC substitutes and halon bans",
+        "Recovery and recycling of refrigerants"
+      ],
+      "answer": "CFC phase-out under the Montreal Protocol; safer substitutes."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "NonmetalReactSim",

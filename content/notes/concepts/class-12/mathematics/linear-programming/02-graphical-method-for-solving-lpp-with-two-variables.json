@@ -19,7 +19,6 @@
     "**Graphical LPP — steps classified**\n\n| Step | Action | Note |\n|---|---|---|\n| Plot | Half-planes | Feasible region |\n| Vertices | Corners | Candidates |\n| Evaluate | Z at corners | Pick best |"
   ],
   "confusion": [
-    "❌ treat \"Graphical method for solving LPP with two variables\" as one blob → ✅ split into: graphical method for solving lpp with two variables.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -72,5 +71,88 @@
     "Trick 2: Feasible-region test: substitute (0,0) into each inequality; if true, shade toward the origin, else away — do this aloud in working.",
     "Trick 3: If the region is unbounded, Z may not attain an optimum — check with an open half-plane test before declaring max/min.",
     "Trick 4: For 'minimum cost' problems the optimum is usually at the intersection of two binding constraints — solve the pair simultaneously to get the exact point."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the graphical method steps.",
+      "steps": [
+        "Draw each constraint as a line, shade the feasible side",
+        "Feasible region = common shaded area",
+        "Evaluate Z at each corner vertex"
+      ],
+      "answer": "Plot → feasible region → corner-point evaluation."
+    },
+    {
+      "id": "2",
+      "question": "State the corner-point theorem.",
+      "steps": [
+        "Optimum of a linear objective occurs at a vertex of the feasible region",
+        "Bounded region → max and min both exist",
+        "Evaluate Z at all vertices"
+      ],
+      "answer": "The optimum sits at a corner (vertex)."
+    },
+    {
+      "id": "3",
+      "question": "When is the LPP infeasible or unbounded?",
+      "steps": [
+        "Infeasible — no common shaded region",
+        "Unbounded — region open in the optimising direction",
+        "Check by inspecting the region"
+      ],
+      "answer": "Empty region or unbounded objective direction."
+    }
+  ],
+  "examNotes": [
+    "Graphical answers need the plotted region AND a vertex table — the table is where the marks concentrate.",
+    "Always state whether the region is bounded before claiming max/min exist."
+  ],
+  "mcs": [
+    {
+      "question": "The optimal LPP solution lies:",
+      "options": [
+        "Anywhere in the region",
+        "At a corner point",
+        "At the origin",
+        "On a curve"
+      ],
+      "answer": "B",
+      "explanation": "Corner-point theorem."
+    },
+    {
+      "question": "An unbounded feasible region may give:",
+      "options": [
+        "Always a max",
+        "No finite optimum",
+        "A circle",
+        "Two optima only"
+      ],
+      "answer": "B",
+      "explanation": "Objective can grow forever."
+    },
+    {
+      "question": "Infeasibility means:",
+      "options": [
+        "No vertices",
+        "No common feasible region",
+        "Z = 0",
+        "Multiple optima"
+      ],
+      "answer": "B",
+      "explanation": "Constraints contradict."
+    }
+  ],
+  "specialNotes": [
+    "Multiple optima occur when the objective line is parallel to an edge — the whole edge optimises.",
+    "Integer solutions are not guaranteed by the graphical method — note the practical caveat."
+  ],
+  "importantTasks": [
+    "Solve two LPPs graphically with full vertex tables.",
+    "Construct one infeasible and one unbounded example."
+  ],
+  "importantNotes": [
+    "Graphical method: plot → intersect → vertices → evaluate Z — four steps, always.",
+    "Bounded region ⇒ optimum exists at a vertex; unbounded needs a direction check."
   ]
 }

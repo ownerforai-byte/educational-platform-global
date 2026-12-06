@@ -189,4 +189,64 @@ class AuthRepositoryTest {
         fbRepo.signOut()
         assertTrue(signedOut)
     }
+
+    // ── password recovery ────────────────────────────────────────────────
+
+    @Test
+    fun `forgot password posts the trimmed email`() = runBlocking {
+        val result = repo.forgotPassword("  a@b.c  ")
+        assertTrue(result is AuthRepository.Result.Success)
+        assertEquals("a@b.c", api.forgotPasswordBodies.last().email)
+    }
+
+    @Test
+    fun `forgot password 404 surfaces the no-account message`() = runBlocking {
+        api.forgotPasswordResponse = FakeRnApi.error(
+            404,
+            """{"error":"There is no registered account with this email"}""",
+        )
+        val result = repo.forgotPassword("ghost@b.c")
+        val failure = result as AuthRepository.Result.Failure
+        assertEquals(404, failure.status)
+        assertEquals("There is no registered account with this email", failure.message)
+    }
+
+    @Test
+    fun `reset password with code goes through the backend`() = runBlocking {
+        val result = repo.resetPassword("newpass123", code = "pkce-code", oobCode = null)
+        assertTrue(result is AuthRepository.Result.Success)
+        assertEquals("pkce-code", api.resetPasswordBodies.last().code)
+        assertEquals("newpass123", api.resetPasswordBodies.last().password)
+    }
+
+    @Test
+    fun `reset password with oobCode completes in the Firebase SDK`() = runBlocking {
+        var confirmed: Pair<String, String>? = null
+        val bridge = object : FirebaseAuthBridge {
+            override suspend fun signInWithEmail(email: String, password: String) = "tok"
+            override suspend fun signUpWithEmail(fullName: String, email: String, password: String) = "tok"
+            override suspend fun signInWithGoogleIdToken(googleIdToken: String) = "tok"
+            override suspend fun confirmPasswordReset(oobCode: String, newPassword: String) {
+                confirmed = oobCode to newPassword
+            }
+            override fun signOut() {}
+        }
+        val fbRepo = AuthRepository(api, session, bridge)
+        val result = fbRepo.resetPassword("newpass123", code = null, oobCode = "firebase-oob")
+        assertTrue(result is AuthRepository.Result.Success)
+        assertEquals("firebase-oob" to "newpass123", confirmed)
+        assertTrue(api.resetPasswordBodies.isEmpty())
+    }
+
+    @Test
+    fun `reset password 400 parses the expired-link message`() = runBlocking {
+        api.resetPasswordResponse = FakeRnApi.error(
+            400,
+            """{"error":"This reset link is invalid or has expired. Please request a new one."}""",
+        )
+        val result = repo.resetPassword("newpass123", code = "stale", oobCode = null)
+        val failure = result as AuthRepository.Result.Failure
+        assertEquals(400, failure.status)
+        assertTrue(failure.message.contains("invalid or has expired"))
+    }
 }

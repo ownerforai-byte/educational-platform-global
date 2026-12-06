@@ -36,7 +36,11 @@
     "Out of scope: detailed equilibrium calculations, kinetics — later units.",
     "State the limit/condition where a rule stops being valid before applying it."
   ],
-  "practice": [],
+  "practice": [
+    "Compute theoretical yield from the limiting reagent, then actual yield, then % yield — in that order.",
+    "Work back from measured product to the purity of an impure reactant (percentage purity).",
+    "Interpret side reactions and mechanical loss as reasons actual yield stays below 100%."
+  ],
   "universalFacts": [
     "Theoretical yield = n_limiting × (coeff_P/coeff_L) × M_P.",
     "% yield = (actual ÷ theoretical) × 100; ≤ 100% for pure dry product.",
@@ -95,58 +99,137 @@
   "mcqs": [
     {
       "question": "Theoretical yield is calculated from",
-      "options": ["Excess reactant", "Limiting reactant", "Both reactants", "Neither"],
+      "options": [
+        "Excess reactant",
+        "Limiting reactant",
+        "Both reactants",
+        "Neither"
+      ],
       "answer": "B",
       "explanation": "Limiting reactant determines maximum possible product."
     },
     {
       "question": "If % yield > 100%, the product is likely",
-      "options": ["Pure", "Impure or wet", "Correct", "Theoretical"],
+      "options": [
+        "Pure",
+        "Impure or wet",
+        "Correct",
+        "Theoretical"
+      ],
       "answer": "B",
       "explanation": "True yield cannot exceed 100%; >100% indicates impurity or moisture."
     },
     {
       "question": "Purity correction is done",
-      "options": ["After mole calculation", "Before mole calculation", "After yield calculation", "Never needed"],
+      "options": [
+        "After mole calculation",
+        "Before mole calculation",
+        "After yield calculation",
+        "Never needed"
+      ],
       "answer": "B",
       "explanation": "Impurities don't react; mass must be corrected to pure reactant mass first."
     },
     {
       "question": "Actual yield < theoretical yield due to",
-      "options": ["Only side reactions", "Only equilibrium", "Six standard reasons", "Only mechanical losses"],
+      "options": [
+        "Only side reactions",
+        "Only equilibrium",
+        "Six standard reasons",
+        "Only mechanical losses"
+      ],
       "answer": "C",
       "explanation": "Side reactions, equilibrium, mechanical losses, purification losses, incomplete reaction, volatilisation."
     },
     {
       "question": "Atom economy for H₂ + ½O₂ → H₂O is",
-      "options": ["56%", "75%", "100%", "18%"],
+      "options": [
+        "56%",
+        "75%",
+        "100%",
+        "18%"
+      ],
       "answer": "C",
       "explanation": "All reactant atoms end up in product: (18)/(2+16) = 100%."
     },
     {
       "question": "Atom economy for CaCO₃ → CaO + CO₂ is",
-      "options": ["44%", "56%", "100%", "12%"],
+      "options": [
+        "44%",
+        "56%",
+        "100%",
+        "12%"
+      ],
       "answer": "B",
       "explanation": "56/100 = 56% (CaO); 44% mass lost as CO₂."
     },
     {
       "question": "5-step synthesis at 90% each step gives overall yield",
-      "options": ["90%", "59%", "45%", "33%"],
+      "options": [
+        "90%",
+        "59%",
+        "45%",
+        "33%"
+      ],
       "answer": "B",
       "explanation": "0.9^5 = 0.59049 ≈ 59%."
     },
     {
       "question": "% yield > 100% means",
-      "options": ["Excellent technique", "Product impure/wet", "Theoretical yield wrong", "Balance error only"],
+      "options": [
+        "Excellent technique",
+        "Product impure/wet",
+        "Theoretical yield wrong",
+        "Balance error only"
+      ],
       "answer": "B",
       "explanation": "True yield ≤ 100%; >100% indicates moisture or impurity."
     },
     {
       "question": "E-factor measures",
-      "options": ["Yield percentage", "Waste per product", "Atom economy", "Conversion"],
+      "options": [
+        "Yield percentage",
+        "Waste per product",
+        "Atom economy",
+        "Conversion"
+      ],
       "answer": "B",
       "explanation": "Total waste (kg) / product (kg); includes solvents, by-products, unrecovered reactants."
     }
   ],
-  "mcs": []
+  "mcs": [
+    {
+      "question": "Actual yield is 12 g, theoretical yield 15 g. The percentage yield is:",
+      "options": [
+        "125%",
+        "80%",
+        "62.5%",
+        "27%"
+      ],
+      "answer": "B",
+      "explanation": "12/15 × 100 = 80%."
+    },
+    {
+      "question": "Percentage purity measures:",
+      "options": [
+        "Product obtained ÷ theoretical",
+        "Pure reactant ÷ impure sample × 100",
+        "Waste ÷ input",
+        "Atoms conserved"
+      ],
+      "answer": "B",
+      "explanation": "Purity describes the reactant side of the calculation."
+    },
+    {
+      "question": "A yield above 100% suggests:",
+      "options": [
+        "Excellent technique",
+        "The product is wet or contaminated",
+        "The reagent was limiting",
+        "The equation was unbalanced"
+      ],
+      "answer": "B",
+      "explanation": "Extra mass usually means solvent/impurity retained in the product."
+    }
+  ]
 }

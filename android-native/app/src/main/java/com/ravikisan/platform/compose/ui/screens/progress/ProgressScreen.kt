@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -24,6 +23,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.runtime.Composable
@@ -397,7 +397,17 @@ fun ProgressScreen(
                     val subjectName = state.names["${entry.classSlug}/${entry.subjectSlug}"]?.second
                         ?: entry.subjectSlug?.replace("-", " ")?.replaceFirstChar { it.uppercase() }
                     val subtitle = listOfNotNull(subjectName, entry.topic?.chapterTitle).joinToString(" · ").ifEmpty { "Syllabus topic" }
-                    ProgressTopicRow(entry, subtitle, onToggle = { viewModel.toggle(entry, entryStatus(entry) != ProgressStatusLite.COMPLETED) })
+                    // Web unit route: /<class>/<subject>/chapters/<unit> resolves
+                    // to the native study unit, so a row leads where the progress lives.
+                    val unitLink = listOfNotNull(entry.classSlug, entry.subjectSlug, entry.unitSlug)
+                        .takeIf { it.size == 3 }
+                        ?.let { "/${it[0]}/${it[1]}/chapters/${it[2]}" }
+                    ProgressTopicRow(
+                        entry,
+                        subtitle,
+                        onToggle = { viewModel.toggle(entry, entryStatus(entry) != ProgressStatusLite.COMPLETED) },
+                        onOpen = unitLink?.let { link -> { onNavigate(link) } },
+                    )
                 }
                 if (hidden > 0) {
                     item {
@@ -432,10 +442,15 @@ private fun statusBadgeColors(status: ProgressStatusLite): Triple<String, androi
 }
 
 @Composable
-private fun ProgressTopicRow(entry: ProgressEntryLite, subtitle: String, onToggle: () -> Unit) {
+private fun ProgressTopicRow(
+    entry: ProgressEntryLite,
+    subtitle: String,
+    onToggle: () -> Unit,
+    onOpen: (() -> Unit)? = null,
+) {
     val status = entryStatus(entry)
     val (label, container, content) = statusBadgeColors(status)
-    Card(Modifier.fillMaxWidth()) {
+    Card(onClick = onOpen ?: {}, enabled = onOpen != null, modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             // Web toggle: bordered circle — primary when done, amber in progress, muted outline otherwise.
             IconButton(onClick = onToggle, modifier = Modifier.size(28.dp)) {
@@ -463,6 +478,14 @@ private fun ProgressTopicRow(entry: ProgressEntryLite, subtitle: String, onToggl
             Column(Modifier.weight(1f)) {
                 Text(entry.topic?.title ?: entry.topicSlug ?: entry.id, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, maxLines = 1)
                 Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+            }
+            if (onOpen != null) {
+                Icon(
+                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = "Open this topic",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(18.dp),
+                )
             }
             Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 ProgressStatusPill(label, container, content)

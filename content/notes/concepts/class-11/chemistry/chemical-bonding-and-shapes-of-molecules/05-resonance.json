@@ -173,7 +173,38 @@
       "explanation": "Preserving the 150 kJ/mol resonance energy."
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain resonance in the ozone molecule O₃.",
+      "steps": [
+        "Two canonical forms with the double bond on either side",
+        "Real molecule is the resonance hybrid",
+        "Both bonds equal (128 pm), angle ≈ 117°"
+      ],
+      "answer": "O₃ is a hybrid of two forms — equal O–O bonds, intermediate length."
+    },
+    {
+      "id": "2",
+      "question": "Why are all C–O bonds in CO₃²⁻ equal?",
+      "steps": [
+        "Three equivalent canonical forms",
+        "Double bond delocalised over three positions",
+        "Bond order = (2 + 1 + 1)/3 = 1⅓"
+      ],
+      "answer": "The π bond is delocalised; each C–O bond has order 1⅓."
+    },
+    {
+      "id": "3",
+      "question": "State two conditions for resonance to occur.",
+      "steps": [
+        "Same arrangement of atoms in all forms",
+        "Same number of unpaired electrons; only π/lone-pair electrons shift",
+        "Forms of comparable energy"
+      ],
+      "answer": "Fixed σ-skeleton; only electrons move between canonical forms."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "VSEPRModeler",

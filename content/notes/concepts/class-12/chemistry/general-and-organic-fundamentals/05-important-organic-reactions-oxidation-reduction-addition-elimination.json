@@ -25,7 +25,6 @@
     "**Organic reactions — classes classified**\n\n| Class | Change | Example |\n|---|---|---|\n| Oxidation | O up / H down | Alcohol -> acid |\n| Reduction | H up | Aldehyde -> alcohol |\n| Addition | Multiple bond filled | Alkene + Br2 |\n| Elimination | Small molecule out | Dehydration |"
   ],
   "confusion": [
-    "❌ treat \"Important organic reactions: oxidation\" as one blob → ✅ split into: important organic reactions: oxidation, reduction, addition.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ iupac: identify parent chain (longest), number from end nearer the functional group / first substituent; suffix by priority (−ol, −al, −one, −oic acid…).."
@@ -58,7 +57,8 @@
     "Parent-chain + locant(s) + sub-prefix + suffix = IUPAC name"
   ],
   "numericals": [
-    "Use  Parent-chain + locant(s) + sub-prefix + suffix = IUPAC name  — pick reasonable values, solve, and check the units."
+    "Dehydration of 2-methyl-2-butanol gives 2-methyl-2-butene as major product (Saytzeff) — count the β-H options.",
+    "LiAlH₄ reduces CH₃CHO → CH₃CH₂OH (4 H per mole reagent); KMnO₄ oxidises it back through the aldehyde."
   ],
   "keyPoints": [
     "• Important organic reactions: oxidation",
@@ -94,5 +94,89 @@
     "Trick 2: Reducing agents: LiAlH4 (reduces everything incl. acids), NaBH4 (aldehydes/ketones only), H2/Ni (C=C, C≡C), Sn/HCl (NO2 → NH2) — one line each.",
     "Trick 3: Elimination (Saytzeff): alcoholic KOH removes HX; the more substituted alkene predominates; E2 needs anti-periplanar H.",
     "Trick 4: Addition: markovnikov for HX; hydration gives Markovnikov alcohol; hydroboration-oxidation is the anti-Markovnikov hydration route."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Classify organic reactions into four broad types.",
+      "steps": [
+        "Substitution — one group replaces another (SN, free-radical, EAS)",
+        "Addition — atoms add across unsaturation (electrophilic, nucleophilic)",
+        "Elimination — atoms removed forming unsaturation (E1/E2, dehydration)",
+        "Rearrangement + oxidation/reduction as further classes"
+      ],
+      "answer": "Substitution, addition, elimination, rearrangement."
+    },
+    {
+      "id": "2",
+      "question": "Contrast E1 and E2 eliminations.",
+      "steps": [
+        "E1 — via carbocation, 3° favoured, competes with SN1",
+        "E2 — concerted, needs anti-periplanar H, strong base",
+        "Both follow Saytzeff (more substituted alkene) unless bulky base (Hofmann)"
+      ],
+      "answer": "E1 two-step via carbocation; E2 one-step concerted."
+    },
+    {
+      "id": "3",
+      "question": "Define oxidation and reduction in organic chemistry.",
+      "steps": [
+        "Oxidation — gain of O/loss of H (KMnO₄, K₂Cr₂O₇)",
+        "Reduction — gain of H/loss of O (LiAlH₄, H₂/Ni)",
+        "Examples: ethanol → ethanal → ethanoic acid (oxidation ladder)"
+      ],
+      "answer": "O/H bookkeeping with named reagents for each direction."
+    }
+  ],
+  "examNotes": [
+    "Conversion questions (one compound → another): state reagents AND conditions for each step — bare names lose marks.",
+    "Saytzeff vs Hofmann orientation: normal base gives the more substituted alkene; bulky base (t-BuOK) gives the less substituted — one line each."
+  ],
+  "mcs": [
+    {
+      "question": "Dehydration of alcohols is a(n):",
+      "options": [
+        "Addition",
+        "Substitution",
+        "Elimination",
+        "Rearrangement"
+      ],
+      "answer": "C",
+      "explanation": "H₂O eliminated → alkene."
+    },
+    {
+      "question": "Hofmann product predominates with:",
+      "options": [
+        "Small base",
+        "Bulky base",
+        "Acid catalyst",
+        "Heat only"
+      ],
+      "answer": "B",
+      "explanation": "Bulky bases abstract the least hindered β-H."
+    },
+    {
+      "question": "LiAlH₄ reduces:",
+      "options": [
+        "Alkenes",
+        "Carbonyls to alcohols",
+        "Aromatic rings",
+        "Ethers"
+      ],
+      "answer": "B",
+      "explanation": "Hydride donor reduces C=O to C–OH."
+    }
+  ],
+  "specialNotes": [
+    "Reagent table to memorise: KMnO₄/K₂Cr₂O₇ (oxidise), LiAlH₄/NaBH₄ (reduce), conc. H₂SO₄ (dehydrate), HX (substitute), X₂/FeX₃ (EAS).",
+    "Rearrangements accompany carbocations (1,2-shifts) — mention hydride shift when SN1 products look 'wrong'."
+  ],
+  "importantTasks": [
+    "Write the oxidation ladder: primary alcohol → aldehyde → acid with two reagent pairs.",
+    "Give one example each of the four reaction classes with the moving electrons described."
+  ],
+  "importantNotes": [
+    "Four reaction classes: substitution, addition, elimination, rearrangement — classify before mechanism.",
+    "Saytzeff gives the more substituted alkene with normal bases; bulky bases give the Hofmann product."
   ]
 }

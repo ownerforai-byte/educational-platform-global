@@ -118,11 +118,8 @@
     "Proofread in separate passes: Check meaning and organisation first, then sentence grammar, punctuation and surface errors. Trying to repair everything in one reading often hides repeated problems."
   ],
   "importantNotes": [
-    "Note 1: Grammar for writing — sentences, clauses, punctuation is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Grammar for writing — sentences, clauses, punctuation",
-    "Note 3: Grammar for writing — sentences, clauses, punctuation has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Grammar for writing — sentences, clauses, punctuation",
-    "Note 5: Cross-check your answers using alternative methods for Grammar for writing — sentences, clauses, punctuation",
+    "Sentence types: simple, compound (FANBOYS/semicolon), complex (subordinators).",
+    "Proof targets: fragments, comma splices, apostrophe confusion.",
     "Build a controlled paragraph sentence: Write the topic sentence first.",
     "Show relationships between clauses: Name the relationship: cause, contrast, condition or addition.",
     "Place modifiers where they belong: Identify the implied doer of an opening phrase.",
@@ -415,5 +412,40 @@
   "confusion": [
     "**Repair a dangling modifier:** The implied subject of the opening phrase must match the main clause.",
     "**Combine a list with parallel form:** Parallel items use matching grammatical forms."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Combine two sentences using a relative clause.",
+      "steps": [
+        "Identify the shared noun",
+        "Choose who/which/that",
+        "Embed the clause next to the noun"
+      ],
+      "answer": "Example: 'The boy won the prize. He sat beside me.' → 'The boy who sat beside me won the prize.'"
+    },
+    {
+      "id": "2",
+      "question": "Fix a comma splice.",
+      "steps": [
+        "Spot two independent clauses joined by a comma",
+        "Repair: full stop, semicolon, or conjunction",
+        "Re-read for flow"
+      ],
+      "answer": "'It rained, we stayed home.' → 'It rained, so we stayed home.'"
+    },
+    {
+      "id": "3",
+      "question": "Punctuate a compound sentence.",
+      "steps": [
+        "Independent clause + comma + coordinating conjunction (FANBOYS)",
+        "Independent clause + semicolon + independent clause"
+      ],
+      "answer": "Comma + FANBOYS, or semicolon alone."
+    }
+  ],
+  "numericals": [
+    "Sentence-combining drill: five pairs → one sentence each using relative clauses, participles and appositives.",
+    "Punctuation repair drill: correct five faulty sentences (splices, run-ons, missing apostrophes)."
   ]
 }

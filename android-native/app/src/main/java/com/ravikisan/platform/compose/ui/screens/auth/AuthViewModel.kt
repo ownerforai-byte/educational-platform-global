@@ -17,6 +17,10 @@ data class AuthUiState(
     val error: String? = null,
     val info: String? = null,
     val signedInUser: UserDto? = null,
+    /** Reset email accepted by the server (forgot-password confirmation). */
+    val resetEmailSent: Boolean = false,
+    /** New password accepted (reset-password confirmation). */
+    val passwordUpdated: Boolean = false,
 )
 
 @HiltViewModel
@@ -41,6 +45,32 @@ class AuthViewModel @Inject constructor(
 
     fun signup(fullName: String, email: String, password: String) = submit {
         repository.signup(fullName, email, password)
+    }
+
+    fun requestPasswordReset(email: String) {
+        if (_state.value.loading) return
+        _state.value = _state.value.copy(loading = true, error = null, info = null, resetEmailSent = false)
+        viewModelScope.launch {
+            when (val result = repository.forgotPassword(email)) {
+                is AuthRepository.Result.Success ->
+                    _state.value = _state.value.copy(loading = false, resetEmailSent = true)
+                is AuthRepository.Result.Failure ->
+                    _state.value = _state.value.copy(loading = false, error = result.message)
+            }
+        }
+    }
+
+    fun updatePassword(password: String, code: String?, oobCode: String?) {
+        if (_state.value.loading) return
+        _state.value = _state.value.copy(loading = true, error = null, info = null, passwordUpdated = false)
+        viewModelScope.launch {
+            when (val result = repository.resetPassword(password, code, oobCode)) {
+                is AuthRepository.Result.Success ->
+                    _state.value = _state.value.copy(loading = false, passwordUpdated = true)
+                is AuthRepository.Result.Failure ->
+                    _state.value = _state.value.copy(loading = false, error = result.message)
+            }
+        }
     }
 
     /** Re-validate a stored session on app start (wipes dead tokens). */

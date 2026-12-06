@@ -147,7 +147,10 @@
   "examShortTricks": [
     "Recall the formula for Sodium Hydroxide and Sodium Carbonate."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "NaOH's action with CO is a favourite: 2NaOH + CO under pressure → HCOONa (sodium formate) — a reduction–addition, not simple absorption.",
+    "Castner–Kellner (mercury cell) vs Down's cell: the mercury cell makes NaOH, the Down's cell makes Na metal — do not swap them."
+  ],
   "mcs": [
     {
       "question": "Question about 06 sodium hydroxide properties precipitation reaction and action with carbon monoxide and uses sodium carbonate properties action with co2 so2 water precipitation reactions and uses?",
@@ -180,7 +183,37 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State two properties of NaOH with equations.",
+      "steps": [
+        "Precipitation: FeCl₃ + 3NaOH → Fe(OH)₃↓ (brown) + 3NaCl",
+        "Absorbs CO₂: 2NaOH + CO₂ → Na₂CO₃ + H₂O",
+        "Deliquescent, strongly alkaline"
+      ],
+      "answer": "Precipitates metal hydroxides; absorbs CO₂ to carbonate."
+    },
+    {
+      "id": "2",
+      "question": "State two properties of Na₂CO₃ with equations.",
+      "steps": [
+        "With CO₂ + H₂O: Na₂CO₃ + CO₂ + H₂O → 2NaHCO₃",
+        "With SO₂: Na₂CO₃ + SO₂ → Na₂SO₃ + CO₂",
+        "Hydrolysis makes its solution alkaline"
+      ],
+      "answer": "Forms bicarbonate with CO₂; neutralises acidic oxides."
+    },
+    {
+      "id": "3",
+      "question": "Give two uses each of NaOH and Na₂CO₃.",
+      "steps": [
+        "NaOH — soap, paper/pulp, bauxite digestion",
+        "Na₂CO₃ — glass, water softening, washing powder"
+      ],
+      "answer": "NaOH: soap/paper; Na₂CO₃: glass/water-softening."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "MetalExtractionSim",

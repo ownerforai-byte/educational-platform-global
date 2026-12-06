@@ -20,7 +20,11 @@
     "**NEB-style (2m: Why is a tertiary carbocation more stable than a primary one?** — A **3° carbocation** carries **three alkyl groups**, each exerting a **+I effect**, pushing σ-electron density toward the positive carbon and **dispersing the positive charge** over the alkyl groups. A **1° carbocation** has only one alkyl group, so its positive charge is concentrated on one carbon — less stabilised. Hence the stability order **3° > 2° > 1° > CH₃⁺**, which governs the ease of carbocation-forming reactions.",
     "```svg Inductive effect — +I groups push electrons, stabilising C+\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"60\" y=\"70\" width=\"230\" height=\"110\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"175\" y=\"98\" fill=\"#991b1b\">&#8722;I (electron withdrawing)</text><text x=\"175\" y=\"125\" fill=\"#374151\">NO&#8322; &gt; CN &gt; COOH &gt; F &gt; Cl</text><text x=\"175\" y=\"152\" fill=\"#6b7280\">pulls &#963; electrons toward itself</text><rect x=\"350\" y=\"70\" width=\"230\" height=\"110\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"465\" y=\"98\" fill=\"#166534\">+I (electron releasing)</text><text x=\"465\" y=\"125\" fill=\"#374151\">(CH&#8323;)&#8323;C &gt; (CH&#8323;)&#8322;CH &gt; C&#8322;H&#8325; &gt; CH&#8323;</text><text x=\"465\" y=\"152\" fill=\"#6b7280\">pushes &#963; electrons away</text></g><text x=\"320\" y=\"225\" text-anchor=\"middle\" fill=\"#6b7280\">+I alkyl groups disperse the positive charge &#8594; 3&#176; carbocation most stable</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Inductive effect travels through the whole molecule unchanged. ✅ It weakens rapidly and is negligible beyond 2–3 σ bonds — unlike resonance, which reaches across the π system.",
+    "❌ –CH₃ is electron-withdrawing by −I. ✅ CH₃ is the standard +I (electron-donating) group; its donors raise electron density and activate acid... it weakens acids.",
+    "❌ Inductive effect needs conjugation to operate. ✅ It operates along σ bonds only; conjugation is the resonance effect's channel."
+  ],
   "bounds": [
     "Covers only: inductive effect, -i effect (within Fundamental Principles of Organic Chemistry).",
     "Out of scope here: topics of neighbouring units in Chemistry — don't mix them.",

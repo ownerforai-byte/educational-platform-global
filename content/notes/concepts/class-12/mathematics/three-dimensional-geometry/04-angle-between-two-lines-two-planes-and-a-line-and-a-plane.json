@@ -19,7 +19,6 @@
     "**Angles — formulas classified**\n\n| Between | Formula | Note |\n|---|---|---|\n| Lines | cos via direction cosines | Dot product |\n| Line-plane | sin =  | n.b | / | n |  | b |  |  |\n| Planes | cos via normals | Normals angle |"
   ],
   "confusion": [
-    "❌ treat \"Angle between two lines\" as one blob → ✅ split into: angle between two lines, two planes, a line.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -85,5 +84,88 @@
     "Trick 1: All three angles are cos formulas on direction data — lines: cos θ = |b1·b2|/(|b1||b2|); planes: cos θ = |n1·n2|/(|n1||n2|); line-plane: sin θ = |b·n|/(|b||n|).",
     "Trick 2: Perpendicular/parallel tests: lines ⊥ ⇔ b1·b2 = 0; planes ∥ ⇔ n1 = λn2; line ∥ plane ⇔ b·n = 0 — the dot-product zero is the fastest test.",
     "Trick 3: For line-plane angle, remember it is SIN (the line's angle with the plane is the complement of its angle with the normal) — the classic trap."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the angle between two lines with DRs (1,1,2) and (2,−1,1).",
+      "steps": [
+        "cosθ = (a₁a₂+b₁b₂+c₁c₂)/(mag·mag)",
+        "= (2−1+2)/(√6·√6) = 3/6",
+        "θ = 60°"
+      ],
+      "answer": "60°."
+    },
+    {
+      "id": "2",
+      "question": "Find the angle between planes 2x−y+z=3 and x+y−2z=1.",
+      "steps": [
+        "Cosine of angle between NORMALS = cos of angle between planes",
+        "Normals (2,−1,1), (1,1,−2): dot = 2−1−2 = −1",
+        "cosθ = 1/6 (absolute)"
+      ],
+      "answer": "cosθ = |−1|/6 → θ ≈ 80.4°."
+    },
+    {
+      "id": "3",
+      "question": "State when a line is parallel to a plane.",
+      "steps": [
+        "Line DRs ⊥ plane normal",
+        "a₁a₂ + b₁b₂ + c₁c₂ = 0",
+        "Angle between them = 90°... line lies in/parallel"
+      ],
+      "answer": "DR·normal = 0."
+    }
+  ],
+  "examNotes": [
+    "Angle between planes = angle between normals (cosine formula); line–plane uses SINE — the pair of formulas differ.",
+    "Parallel/perpendicular tests reduce to dot-product zeros — write them once each."
+  ],
+  "mcs": [
+    {
+      "question": "Angle between two planes equals the angle between their:",
+      "options": [
+        "Traces",
+        "Normals",
+        "Intercepts",
+        "Distances"
+      ],
+      "answer": "B",
+      "explanation": "Normal directions encode orientation."
+    },
+    {
+      "question": "Line parallel to plane when:",
+      "options": [
+        "DR·normal = 0",
+        "DR ∥ normal",
+        "d = 0",
+        "Slopes equal"
+      ],
+      "answer": "A",
+      "explanation": "Direction lies in the plane."
+    },
+    {
+      "question": "cosθ between lines uses:",
+      "options": [
+        "Sine",
+        "Dot product of DRs normalised",
+        "Cross product only",
+        "Areas"
+      ],
+      "answer": "B",
+      "explanation": "cosθ = (d₁·d₂)/(|d₁||d₂|)."
+    }
+  ],
+  "specialNotes": [
+    "Line–plane angle is the complement of the line–normal angle — hence the sine formula.",
+    "Absolute values keep angles in [0, π/2] — state the convention."
+  ],
+  "importantTasks": [
+    "Compute two line-line, two plane-plane and one line-plane angle.",
+    "Classify three line-plane pairs as parallel, perpendicular or oblique."
+  ],
+  "importantNotes": [
+    "Line-line: cosθ = d₁·d₂/(|d₁||d₂|); plane-plane: normals; line-plane: sinθ = |d·n|/(|d||n|).",
+    "Dot product zero tests: perpendicularity of lines, parallelism of line-plane."
   ]
 }

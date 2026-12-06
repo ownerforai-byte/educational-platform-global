@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on variable separable equations from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Variable Separable Equations is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Variable Separable Equations applies",
-    "Note 2: Variable Separable Equations connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Variable Separable Equations",
-    "Note 4: Remember the units and dimensions involved in Variable Separable Equations",
-    "Note 5: Variable Separable Equations frequently appears in examination questions"
+    "After the y = vx substitution the equation always becomes separable in v and x — say so when justifying the method.",
+    "Verify each solution by substituting back into the DE — cheap insurance against algebra slips."
   ],
   "importantStatements": [
     "Statement 1: Definition of Variable Separable Equations",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Variable Separable Equations"
   ],
   "importantNotes": [
-    "Note 1: Variable Separable Equations is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Variable Separable Equations",
-    "Note 3: Variable Separable Equations has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Variable Separable Equations",
-    "Note 5: Cross-check your answers using alternative methods for Variable Separable Equations"
+    "Type decision tree: separable → separate; same degree in x,y → y = vx; linear form → integrating factor.",
+    "Always add +C at the integration step, then apply initial conditions — the constant is where marks hide."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Variable Separable Equations formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Variable Separable Equations is in:",
+      "question": "dy/dx = f(x)g(y) is solved by:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Integrating factor",
+        "Separating variables",
+        "Substitution y = vx",
+        "Exact form"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Split: dy/g(y) = f(x)dx."
     },
     {
-      "question": "For Variable Separable Equations, which condition is necessary?",
+      "question": "The integrating factor of dy/dx + P(x)y = Q(x) is:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "e^∫Q dx",
+        "e^∫P dx",
+        "P(x)eˣ",
+        "1/P"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "IF = e^(∫P dx)."
     },
     {
-      "question": "What is the unit/dimension used in Variable Separable Equations?",
+      "question": "A homogeneous DE is solved with:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "y = vx",
+        "Integrating factor",
+        "Trial solution",
+        "Separation only"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "y = vx makes it separable."
     },
     {
       "question": "Which statement about Variable Separable Equations is FALSE?",
@@ -138,10 +134,43 @@
     "Concept 5: Connection between Variable Separable Equations and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Variable Separable Equations",
-    "Task 2: Derive the main formula for Variable Separable Equations",
-    "Task 3: Create a concept map for Variable Separable Equations",
-    "Task 4: Practice previous year exam questions on Variable Separable Equations",
-    "Task 5: Explain Variable Separable Equations to a peer or study group"
+    "Solve one DE of each type: separable, homogeneous, linear.",
+    "Fit one physical problem (cooling/growth) to its DE solution."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Solve dy/dx = xy (variable separable).",
+      "steps": [
+        "dy/y = x dx",
+        "ln y = x²/2 + C",
+        "y = Ce^(x²/2)"
+      ],
+      "answer": "y = Ce^(x²/2)."
+    },
+    {
+      "id": "2",
+      "question": "Solve (x + y)dx − xdy = 0 (homogeneous).",
+      "steps": [
+        "Substitute y = vx → dy/dx = v + x(dv/dx)",
+        "v + x v′ = 1 + v → x v′ = 1",
+        "v = ln x + C → y = x ln x + Cx"
+      ],
+      "answer": "y = x(ln x + C)."
+    },
+    {
+      "id": "3",
+      "question": "Solve dy/dx + y/x = x² (linear).",
+      "steps": [
+        "Integrating factor IF = e^∫(1/x)dx = x",
+        "(yx)′ = x³",
+        "yx = x⁴/4 + C"
+      ],
+      "answer": "yx = x⁴/4 + C."
+    }
+  ],
+  "numericals": [
+    "Newton cooling: dT/dt = −k(T − 20); solution T = 20 + Ce^(−kt) — fit C, k from two readings.",
+    "Linear DE dy/dx − 2y = eˣ: IF = e^(−2x) → (ye^(−2x))′ = e^(−x) → y = −eˣ + Ce^(2x)."
   ]
 }

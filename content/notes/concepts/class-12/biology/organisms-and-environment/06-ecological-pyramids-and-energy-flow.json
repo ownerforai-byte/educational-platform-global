@@ -22,7 +22,7 @@
     "**Summary.** Energy shrinks ~10× at every step; the energy pyramid is always upright, biomass and number pyramids sometimes are not. The consequence: few top predators, short chains, and plants as the energy base of everything. **Self-check:** starting from 200,000 kJ at T1, can you compute T2, T3 and T4?"
   ],
   "confusion": [
-    "❌ treat \"Ecological pyramids\" as one blob → ✅ split into: ecological pyramids, energy flow.",
+    "❌ Nutrients and energy both cycle. ✅ Nutrients cycle; energy dissipates — the fundamental asymmetry.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -68,5 +68,59 @@
     "Trick 2: 10% law numerical: 10,000 J producers → 1,000 J herbivore → 100 J carnivore → 10 J top — one chain calculation earns the numerical mark.",
     "Trick 3: Trophic level rule: an organism can occupy more than one level (human: primary + secondary consumer); only ~4–5 levels possible because energy dies out.",
     "Trick 4: Standing crop = biomass at a given time; pyramids of biomass use standing crop — the definition line."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain ecological pyramids and energy flow.",
+      "steps": [
+        "Pyramid types — number, biomass, energy",
+        "Upright vs inverted — energy always upright (10% law)",
+        "Energy flow — unidirectional, Sun → producers → consumers",
+        "Standing crop vs standing state",
+        "Succession link — productivity changes over time"
+      ],
+      "answer": "Energy flows one way with ~10% transfers, forcing upright energy pyramids."
+    }
+  ],
+  "examNotes": [
+    "Explain WHY energy pyramids cannot invert (Second Law losses) — the thermodynamic reasoning."
+  ],
+  "mcs": [
+    {
+      "question": "Energy pyramids are always:",
+      "options": [
+        "Inverted",
+        "Upright",
+        "Spindle-shaped",
+        "Variable"
+      ],
+      "answer": "B",
+      "explanation": "Heat losses at each transfer."
+    },
+    {
+      "question": "Energy flow in ecosystems is:",
+      "options": [
+        "Cyclic",
+        "Unidirectional",
+        "Reversible",
+        "Random"
+      ],
+      "answer": "B",
+      "explanation": "One-way dissipation."
+    }
+  ],
+  "specialNotes": [
+    "Standing crop (living biomass) vs standing state (nutrients) — define both once."
+  ],
+  "importantNotes": [
+    "Three pyramid types; energy always upright.",
+    "Unidirectional flow with 10% transfer."
+  ],
+  "numericals": [
+    "Pyramid-drill: compute energy at four trophic levels from 20,000 kJ at producers."
+  ],
+  "importantTasks": [
+    "Compute a four-level energy pyramid from 20,000 kJ at producers."
   ]
 }

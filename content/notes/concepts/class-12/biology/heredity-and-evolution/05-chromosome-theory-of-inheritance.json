@@ -23,7 +23,7 @@
     "**Summary.** Sutton and Boveri (1902–03) united Mendel's abstract factors with the visible chromosomes; Morgan and Bridges supplied the genetic proof. Every Mendelian ratio is a shadow of chromosome movement in meiosis. **Self-check:** can you write the four-parallels table from memory and explain why nondisjunction was the clincher?"
   ],
   "confusion": [
-    "❌ treat \"Chromosome theory of inheritance\" as one blob → ✅ split into: chromosome theory of inheritance.",
+    "❌ Chromosomes and genes are unrelated structures. ✅ Genes are segments of chromosomes — the theory's core claim.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -67,5 +67,58 @@
     "Trick 1: Sutton and Boveri united Mendel with meiosis: genes are on chromosomes; segregation parallels homologue separation in anaphase-I; independent assortment parallels random metaphase alignment.",
     "Trick 2: Two parallels to quote: (1) alleles pair → homologous chromosome pair; (2) allele separation → anaphase-I disjunction.",
     "Trick 3: Evidence beyond it: chromosome mapping and sex linkage confirmed genes occupy specific chromosome loci."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the chromosome theory of inheritance and Sutton–Boveri's contribution.",
+      "steps": [
+        "Genes occupy loci on chromosomes",
+        "Chromosome behaviour parallels Mendelian factors",
+        "Sutton & Boveri (1902–03) — the unification",
+        "Evidence — linkage groups = chromosome pairs"
+      ],
+      "answer": "Genes are chromosomal loci; meiotic behaviour explains Mendelian inheritance."
+    }
+  ],
+  "examNotes": [
+    "The parallel table (Mendelian factor vs chromosome behaviour) is the expected answer form."
+  ],
+  "mcs": [
+    {
+      "question": "The chromosome theory unified:",
+      "options": [
+        "Chemistry and physics",
+        "Mendelism and cytology",
+        "Ecology and genetics",
+        "Taxonomy and evolution"
+      ],
+      "answer": "B",
+      "explanation": "Genes on chromosomes."
+    },
+    {
+      "question": "Linkage groups correspond to:",
+      "options": [
+        "Random genes",
+        "Chromosome pairs (homologues)",
+        "Species",
+        "Nucleoli"
+      ],
+      "answer": "B",
+      "explanation": "One group per chromosome."
+    }
+  ],
+  "specialNotes": [
+    "Thomas Hunt Morgan's Drosophila work (white-eye gene on X) sealed the theory — cite it."
+  ],
+  "importantNotes": [
+    "Genes are located on chromosomes at loci.",
+    "Sutton–Boveri + Morgan's evidence."
+  ],
+  "numericals": [
+    "Evidence-drill: list four lines of evidence for the chromosome theory."
+  ],
+  "importantTasks": [
+    "Build the Mendelian-factor vs chromosome-behaviour parallel table."
   ]
 }

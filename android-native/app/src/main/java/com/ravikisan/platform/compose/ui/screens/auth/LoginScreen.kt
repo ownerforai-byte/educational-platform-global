@@ -12,11 +12,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -46,6 +48,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -66,6 +69,7 @@ val LocalGoogleSignInManager = compositionLocalOf<GoogleSignInManager> {
 fun LoginScreen(
     onSignedIn: () -> Unit,
     onSignup: () -> Unit,
+    onForgotPassword: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: AuthViewModel = hiltViewModel(),
     googleSignInManager: GoogleSignInManager = LocalGoogleSignInManager.current,
@@ -202,6 +206,7 @@ fun LoginScreen(
         modifier = modifier
             .fillMaxSize()
             .statusBarsPadding()
+            .imePadding()
             .verticalScroll(rememberScrollState())
             .padding(24.dp),
     ) {
@@ -246,7 +251,10 @@ fun LoginScreen(
             placeholder = { Text("you@example.com") },
             leadingIcon = { Icon(Icons.Filled.Mail, contentDescription = null) },
             singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Email,
+                imeAction = ImeAction.Next,
+            ),
             modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(12.dp))
@@ -266,10 +274,26 @@ fun LoginScreen(
             },
             singleLine = true,
             visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Password,
+                imeAction = ImeAction.Done,
+            ),
+            keyboardActions = KeyboardActions(
+                onDone = {
+                    if (!busy && email.isNotBlank() && password.isNotBlank()) {
+                        lastAuthViaGoogle = false
+                        viewModel.login(email, password)
+                    }
+                },
+            ),
             modifier = Modifier.fillMaxWidth(),
         )
-        Spacer(Modifier.height(16.dp))
+        TextButton(
+            onClick = onForgotPassword,
+            modifier = Modifier.align(Alignment.End),
+        ) {
+            Text("Forgot password?")
+        }
 
         state.error?.let {
             Text(it, color = MaterialTheme.colorScheme.error)
@@ -285,7 +309,7 @@ fun LoginScreen(
             modifier = Modifier.fillMaxWidth(),
         ) {
             if (state.loading) {
-                CircularProgressIndicator(modifier = Modifier.height(20.dp))
+                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
             } else {
                 Text("Log in")
             }

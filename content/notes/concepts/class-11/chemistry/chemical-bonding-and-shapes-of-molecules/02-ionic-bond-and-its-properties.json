@@ -174,7 +174,48 @@
       "explanation": "76 pm vs 102 pm - higher charge density."
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Show the formation of MgO by electron transfer.",
+      "steps": [
+        "Mg (2,8,2) → Mg²⁺ + 2e⁻",
+        "O (2,6) + 2e⁻ → O²⁻",
+        "Electrostatic attraction Mg²⁺ O²⁻"
+      ],
+      "answer": "Mg²⁺O²⁻ — an ionic (electrovalent) lattice."
+    },
+    {
+      "id": "2",
+      "question": "Give three properties of ionic compounds with reasons.",
+      "steps": [
+        "High m.p./b.p. — strong electrostatic lattice forces",
+        "Conduct in melt/solution — free mobile ions",
+        "Soluble in polar solvents — ion–dipole hydration"
+      ],
+      "answer": "High melting point; conducting when molten/dissolved; soluble in water."
+    },
+    {
+      "id": "3",
+      "question": "Why are ionic compounds brittle?",
+      "steps": [
+        "Displacement of one layer along the lattice",
+        "Like charges face each other",
+        "Repulsion splits the crystal"
+      ],
+      "answer": "Layer shift brings like charges together and the crystal shatters."
+    },
+    {
+      "id": "4",
+      "question": "Why does NaCl not conduct electricity as a solid?",
+      "steps": [
+        "Ions are fixed in the lattice",
+        "No free charge carriers can move",
+        "Only melting or dissolving frees them"
+      ],
+      "answer": "Ions are locked in place — conduction needs mobile ions."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "VSEPRModeler",

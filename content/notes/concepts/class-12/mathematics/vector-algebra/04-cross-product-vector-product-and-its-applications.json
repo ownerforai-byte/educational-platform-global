@@ -22,7 +22,6 @@
     "**Cross product — applications classified**\n\n| Application | Formula | Use |\n|---|---|---|\n| Area | 1/2  | a x b |  | Triangle |\n| Normal | a x b | Plane normal |\n| Parallel test | a x b = 0 | Collinear |"
   ],
   "confusion": [
-    "❌ treat \"Cross product\" as one blob → ✅ split into: cross product, vector product, its applications.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ vectors have magnitude + direction; a = aî + bĵ + c k̂. |a| = √(a²+b²+c²).."
@@ -57,9 +56,8 @@
     "|a| = √(a²+b²+c²)"
   ],
   "numericals": [
-    "Use  a·b = a₁b₁+a₂b₂+a₃b₃  — pick reasonable values, solve, and check the units.",
-    "Use  |a×b| = |a||b|sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  |a| = √(a²+b²+c²)  — pick reasonable values, solve, and check the units."
+    "Unit normal to a plane through three points: (AB×AC)/|AB×AC| — the normal-finding recipe.",
+    "Parallel test: a×b = 0 ⇔ collinear — contrast with the dot-product perpendicular test."
   ],
   "keyPoints": [
     "• Cross product",
@@ -88,5 +86,88 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the vector product and its properties.",
+      "steps": [
+        "a×b = |a||b|sinθ n̂",
+        "Right-hand rule direction; anti-commutative",
+        "|a×b| = parallelogram area"
+      ],
+      "answer": "Vector product: magnitude and right-hand direction."
+    },
+    {
+      "id": "2",
+      "question": "Compute a×b for a = i + 2j − k, b = 2i − j + 3k.",
+      "steps": [
+        "Determinant expansion",
+        "i(6+1) − j(3+2) + k(−1−4)",
+        "7i − 5j − 5k"
+      ],
+      "answer": "(7, −5, −5)."
+    },
+    {
+      "id": "3",
+      "question": "Find the area of the triangle with vertices A(1,2,3), B(2,3,1), C(3,1,2).",
+      "steps": [
+        "AB = (1,1,−2), AC = (2,−1,−1)",
+        "AB×AC = (−3, −3, −3)",
+        "Area = ½|AB×AC| = (3√3)/2"
+      ],
+      "answer": "(3√3)/2 square units."
+    }
+  ],
+  "examNotes": [
+    "Determinant expansion: i(a₂b₃−a₃b₂) − j(a₁b₃−a₃b₁) + k(a₁b₂−a₂b₁) — the j-sign is the classic slip.",
+    "Areas: parallelogram |a×b|, triangle ½|a×b| — quote the factor."
+  ],
+  "mcs": [
+    {
+      "question": "a×b = 0 (non-zero vectors) means:",
+      "options": [
+        "⊥",
+        "Parallel",
+        "Unit",
+        "Equal magnitudes"
+      ],
+      "answer": "B",
+      "explanation": "sinθ = 0."
+    },
+    {
+      "question": "|a×b| equals:",
+      "options": [
+        "|a||b|",
+        "|a||b|cosθ",
+        "|a||b|sinθ",
+        "a·b"
+      ],
+      "answer": "C",
+      "explanation": "Sine — area of the parallelogram."
+    },
+    {
+      "question": "a×(b+c) =",
+      "options": [
+        "a×b + a×c",
+        "(a·b)c",
+        "b×a",
+        "0"
+      ],
+      "answer": "A",
+      "explanation": "Distributive over addition."
+    }
+  ],
+  "specialNotes": [
+    "Cross products of basis vectors cycle: i×j = k, j×k = i, k×i = j — reversed order flips sign.",
+    "Cross product exists only in 3D — a structural limitation worth stating."
+  ],
+  "importantTasks": [
+    "Compute four cross products and verify perpendicularity by dotting back.",
+    "Find two areas (parallelogram, triangle) via cross products."
+  ],
+  "importantNotes": [
+    "a×b: |a||b|sinθ n̂, anti-commutative, distributive.",
+    "|a×b| = parallelogram area; ½ of it = triangle area."
   ]
 }

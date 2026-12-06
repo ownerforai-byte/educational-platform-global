@@ -21,8 +21,7 @@
   "practice": [
     "Solve at least 5 problems on methods: substitution and parts from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -58,11 +57,8 @@
   ],
   "summary": "Methods: Substitution and Parts is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Methods: Substitution and Parts applies",
-    "Note 2: Methods: Substitution and Parts connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Methods: Substitution and Parts",
-    "Note 4: Remember the units and dimensions involved in Methods: Substitution and Parts",
-    "Note 5: Methods: Substitution and Parts frequently appears in examination questions"
+    "Substitution changes the limits in DEFINITE integrals — convert before integrating in u.",
+    "Cyclic by-parts (eˣ·trig) returns to the start — solve the linear equation for the integral."
   ],
   "importantStatements": [
     "Statement 1: Definition of Methods: Substitution and Parts",
@@ -72,11 +68,8 @@
     "Statement 5: Corollary or consequence of Methods: Substitution and Parts"
   ],
   "importantNotes": [
-    "Note 1: Methods: Substitution and Parts is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Methods: Substitution and Parts",
-    "Note 3: Methods: Substitution and Parts has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Methods: Substitution and Parts",
-    "Note 5: Cross-check your answers using alternative methods for Methods: Substitution and Parts"
+    "Spot ∫f′/f first (→ ln|f|); then substitution; then parts; partial fractions last — the triage order.",
+    "By-parts: u by LIATE (Log, Inverse trig, Algebraic, Trig, Exponential)."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Methods: Substitution and Parts formula",
@@ -93,34 +86,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Methods: Substitution and Parts is in:",
+      "question": "∫ f′(x)/f(x) dx =",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "f(x)",
+        "ln|f(x)| + C",
+        "f²/2",
+        "1/f"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "The log pattern — substitution u = f."
     },
     {
-      "question": "For Methods: Substitution and Parts, which condition is necessary?",
+      "question": "By parts is essential for:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "x²",
+        "x ln x",
+        "sin x",
+        "eˣ"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Product of unlike types (algebraic × log)."
     },
     {
-      "question": "What is the unit/dimension used in Methods: Substitution and Parts?",
+      "question": "Partial fractions suit:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Roots",
+        "Rational functions",
+        "Trig products",
+        "Exponentials"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Decompose P/Q into simpler fractions."
     },
     {
       "question": "Which statement about Methods: Substitution and Parts is FALSE?",
@@ -141,10 +137,43 @@
     "Concept 5: Connection between Methods: Substitution and Parts and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Methods: Substitution and Parts",
-    "Task 2: Derive the main formula for Methods: Substitution and Parts",
-    "Task 3: Create a concept map for Methods: Substitution and Parts",
-    "Task 4: Practice previous year exam questions on Methods: Substitution and Parts",
-    "Task 5: Explain Methods: Substitution and Parts to a peer or study group"
+    "Integrate six functions across substitution, parts and partial fractions.",
+    "Solve one cyclic by-parts integral completely."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate ∫x·sin(x²) dx by substitution.",
+      "steps": [
+        "u = x², du = 2x dx",
+        "½∫sin u du",
+        "−½cos(x²) + C"
+      ],
+      "answer": "−½cos(x²) + C."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate ∫x·ln x dx by parts.",
+      "steps": [
+        "u = ln x, dv = x dx",
+        "x²ln x/2 − ∫x²·(1/x)/2 dx",
+        "x²ln x/2 − x²/4 + C"
+      ],
+      "answer": "(x²/2)ln x − x²/4 + C."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate ∫(2x+3)/(x²+3x) dx.",
+      "steps": [
+        "Numerator is half the derivative of denominator",
+        "u = x²+3x, du = (2x+3)dx",
+        "ln|x²+3x| + C"
+      ],
+      "answer": "ln|x² + 3x| + C."
+    }
+  ],
+  "numericals": [
+    "Partial fractions: 1/(x²−1) = ½[1/(x−1) − 1/(x+1)] → ½ln|(x−1)/(x+1)| + C.",
+    "By parts twice on ∫eˣ sin x dx → eˣ(sin x − cos x)/2 — the classic loop solved by symmetry."
   ]
 }

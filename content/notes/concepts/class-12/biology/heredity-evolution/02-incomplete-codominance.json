@@ -19,7 +19,7 @@
     "Solve at least 5 problems on incomplete dominance and codominance from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Solve both crosses."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -55,11 +55,7 @@
   ],
   "summary": "Incomplete Dominance and Codominance is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Incomplete Dominance and Codominance applies",
-    "Note 2: Incomplete Dominance and Codominance connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Incomplete Dominance and Codominance",
-    "Note 4: Remember the units and dimensions involved in Incomplete Dominance and Codominance",
-    "Note 5: Incomplete Dominance and Codominance frequently appears in examination questions"
+    "Multiple allelism (ABO has 3 alleles) is adjacent — distinguish it from codominance."
   ],
   "importantStatements": [
     "Statement 1: Definition of Incomplete Dominance and Codominance",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Incomplete Dominance and Codominance"
   ],
   "importantNotes": [
-    "Note 1: Incomplete Dominance and Codominance is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Incomplete Dominance and Codominance",
-    "Note 3: Incomplete Dominance and Codominance has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Incomplete Dominance and Codominance",
-    "Note 5: Cross-check your answers using alternative methods for Incomplete Dominance and Codominance"
+    "Incomplete dominance: intermediate heterozygote.",
+    "Codominance: both alleles expressed; multiple allelism is a separate concept."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Incomplete Dominance and Codominance formula",
@@ -90,34 +83,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Incomplete Dominance and Codominance is in:",
+      "question": "MN blood groups show:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Incomplete dominance",
+        "Codominance",
+        "Epistasis",
+        "Linkage"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Both antigens expressed."
     },
     {
-      "question": "For Incomplete Dominance and Codominance, which condition is necessary?",
+      "question": "In incomplete dominance, F2 phenotypic ratio:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "3:1",
+        "1:2:1",
+        "9:3:3:1",
+        "1:1"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Incomplete Dominance and Codominance?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Three phenotypes."
     },
     {
       "question": "Which statement about Incomplete Dominance and Codominance is FALSE?",
@@ -138,10 +123,46 @@
     "Concept 5: Connection between Incomplete Dominance and Codominance and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Incomplete Dominance and Codominance",
-    "Task 2: Derive the main formula for Incomplete Dominance and Codominance",
-    "Task 3: Create a concept map for Incomplete Dominance and Codominance",
-    "Task 4: Practice previous year exam questions on Incomplete Dominance and Codominance",
-    "Task 5: Explain Incomplete Dominance and Codominance to a peer or study group"
+    "Solve the snapdragon and ABO-blood crosses and tabulate the ratios."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish incomplete dominance and codominance with crosses.",
+      "steps": [
+        "Incomplete — snapdragon 1:2:1 (pink)",
+        "Codominance — ABO blood, MN groups",
+        "Ratios compared",
+        "Punnett squares shown"
+      ],
+      "answer": "Intermediate expression vs dual expression, each with signature ratios."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "MN blood groups show:",
+      "options": [
+        "Incomplete dominance",
+        "Codominance",
+        "Epistasis",
+        "Linkage"
+      ],
+      "answer": "B",
+      "explanation": "Both antigens expressed."
+    },
+    {
+      "question": "In incomplete dominance, F2 phenotypic ratio:",
+      "options": [
+        "3:1",
+        "1:2:1",
+        "9:3:3:1",
+        "1:1"
+      ],
+      "answer": "B",
+      "explanation": "Three phenotypes."
+    }
+  ],
+  "numericals": [
+    "Cross-drill: red × white snapdragon; IAIB × IAi with phenotypes."
   ]
 }

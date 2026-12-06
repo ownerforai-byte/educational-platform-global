@@ -117,11 +117,8 @@
     "Match the answer to the question: Answer with the requested type and amount: a reason for why, a method for how, and evidence plus explanation for an analytical question. Check true, false and not given separately."
   ],
   "importantNotes": [
-    "Note 1: Comprehension and paraphrasing is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Comprehension and paraphrasing",
-    "Note 3: Comprehension and paraphrasing has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Comprehension and paraphrasing",
-    "Note 5: Cross-check your answers using alternative methods for Comprehension and paraphrasing",
+    "Method: questions → skim → locate → answer in own words, sized to the marks.",
+    "Three question types: literal, inferential, vocabulary-in-context.",
     "Skim before scanning: Read headings and opening lines.",
     "Distinguish stated from inferred information: Quote or note the clue mentally.",
     "Paraphrase without distortion: Identify the core meaning.",
@@ -414,5 +411,41 @@
   "confusion": [
     "**Answer a not-given item:** False requires contradiction; not given requires absence.",
     "**Paraphrase with a word-class change:** Changing a verb to a noun can support a genuinely new sentence structure."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Outline the method for unseen passages.",
+      "steps": [
+        "Read questions first, then skim the passage",
+        "Locate answers — underline supporting lines",
+        "Answer in complete sentences, own words"
+      ],
+      "answer": "Questions → skim → locate → answer."
+    },
+    {
+      "id": "2",
+      "question": "Answer an 'in your own words' question.",
+      "steps": [
+        "Find the supporting line",
+        "Identify the key idea beneath the wording",
+        "Rephrase with synonyms"
+      ],
+      "answer": "Paraphrase the idea, not the sentence."
+    },
+    {
+      "id": "3",
+      "question": "Distinguish literal from inferential questions.",
+      "steps": [
+        "Literal — stated directly in the text",
+        "Inferential — deduced from clues",
+        "Vocabulary-in-context — meaning from surroundings"
+      ],
+      "answer": "Three question families need three response styles."
+    }
+  ],
+  "numericals": [
+    "Timed drill: one 350-word passage, six questions in 12 minutes — train the locate-then-answer rhythm.",
+    "Vocabulary-in-context drill: replace five underlined words with synonyms justified by the sentence."
   ]
 }

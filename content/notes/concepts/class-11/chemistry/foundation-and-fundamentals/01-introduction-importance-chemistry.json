@@ -148,7 +148,10 @@
   "examShortTricks": [
     "Recall the formula for Introduction and Importance of Chemistry."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "Define every term with one example — NEB 1-mark questions reward exact definitions (atom, molecule, radical, amu).",
+    "In 'scope of chemistry' answers, always pair the statement of scope with two named branches and one application each."
+  ],
   "mcs": [
     {
       "question": "Question about 01 introduction importance chemistry?",
@@ -181,7 +184,49 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the scope of chemistry and name its three main branches.",
+      "steps": [
+        "Chemistry studies composition, structure, properties and changes of matter",
+        "Organic — carbon compounds",
+        "Inorganic — non-carbon compounds",
+        "Physical — energy, rates, equilibrium"
+      ],
+      "answer": "Organic, inorganic and physical chemistry."
+    },
+    {
+      "id": "2",
+      "question": "Distinguish an atom from a molecule with one example each.",
+      "steps": [
+        "Atom — smallest particle of an element taking part in reaction",
+        "Molecule — smallest independent particle of a substance",
+        "Ne exists as free atoms; hydrogen exists only as H₂"
+      ],
+      "answer": "Atom: Ne; molecule: H₂ (or CO₂)."
+    },
+    {
+      "id": "3",
+      "question": "Define a radical and classify NO₃⁻ and Ca²⁺.",
+      "steps": [
+        "Radical — charged atom/group acting as one unit",
+        "Anions = acidic radicals; cations = basic radicals",
+        "NO₃⁻ carries negative charge; Ca²⁺ positive"
+      ],
+      "answer": "NO₃⁻ acidic radical; Ca²⁺ basic radical."
+    },
+    {
+      "id": "4",
+      "question": "Why is chemistry called the central science?",
+      "steps": [
+        "It links physics (energy, matter) with biology and medicine",
+        "It supplies materials, medicines, fertilisers and fuels",
+        "Every industry rests on chemical processes"
+      ],
+      "answer": "Because it connects and serves all the other sciences and industries."
+    }
+  ],
   "visualization": {
     "type": "interactive",
     "component": "MatterClassifier",

@@ -24,7 +24,6 @@
     "**Integrated laws — plots classified**\n\n| Order | Linear plot | Half-life |\n|---|---|---|\n| Zero | [A] vs t | A0/2k |\n| First | ln[A] vs t | 0.693/k |"
   ],
   "confusion": [
-    "❌ treat \"Integrated rate equations — zero order\" as one blob → ✅ split into: integrated rate equations — zero order, first order reactions.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ ∫xⁿ dx = x^{n+1}/(n+1) + c (n ≠ −1); ∫dx/x = ln|x| + c. indefinite = family of antiderivatives.."
@@ -59,9 +58,9 @@
     "∫_a^b f = F(b) − F(a)"
   ],
   "numericals": [
-    "Use  ∫xⁿ dx = x^{n+1}/(n+1)+C  — pick reasonable values, solve, and check the units.",
-    "Use  ∫u dv = uv − ∫v du  — pick reasonable values, solve, and check the units.",
-    "Use  ∫_a^b f = F(b) − F(a)  — pick reasonable values, solve, and check the units."
+    "k = 0.03 s⁻¹ first order → t½ = 0.693/0.03 = 23.1 s.",
+    "A first-order reaction is 90% complete: t = (2.303/k) log 10 = 2.303/k ≈ 3.3 t½.",
+    "Zero order: [A]₀ = 1 M, k = 0.01 M s⁻¹ → t½ = [A]₀/2k = 50 s (depends on [A]₀)."
   ],
   "keyPoints": [
     "• Integrated rate equations — zero order",
@@ -84,5 +83,98 @@
     "Trick 2: Identify order from data: successive half-lives equal → first order; doubling time with concentration halves → zero order.",
     "Trick 3: First-order numericals: k = (2.303/t)·log(a/(a−x)) — substitute a, a−x, t directly; the 2.303 converts ln to log10.",
     "Trick 4: Pseudo-first order: ester hydrolysis with excess water — water's concentration is constant, so the bimolecular reaction follows first-order kinetics."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Write the integrated rate equations for zero and first order.",
+      "steps": [
+        "Zero: [A] = [A]₀ − kt (linear vs t)",
+        "First: ln([A]₀/[A]) = kt or [A] = [A]₀e⁻ᵏᵗ",
+        "First-order half-life t½ = 0.693/k (concentration-independent)"
+      ],
+      "answer": "[A] = [A]₀ − kt; k = (2.303/t)log([A]₀/[A])."
+    },
+    {
+      "id": "2",
+      "question": "Show that first-order half-life is independent of initial concentration.",
+      "steps": [
+        "t½: [A] = [A]₀/2",
+        "k = (2.303/t½) log 2 = 0.693/t½",
+        "No [A]₀ in the result"
+      ],
+      "answer": "t½ = 0.693/k — same for any starting concentration."
+    },
+    {
+      "id": "3",
+      "question": "How would you identify reaction order graphically?",
+      "steps": [
+        "[A] linear in t → zero order",
+        "ln[A] linear in t → first order",
+        "1/[A] linear in t → second order"
+      ],
+      "answer": "Plot and see which transform gives a straight line."
+    },
+    {
+      "id": "4",
+      "question": "A reaction is 75% complete in two half-lives — show it.",
+      "steps": [
+        "After 1st half-life: 50% remains",
+        "After 2nd: 25% remains → 75% consumed",
+        "Independent of [A]₀ for first order"
+      ],
+      "answer": "2 × t½ = 75% completion for a first-order reaction."
+    }
+  ],
+  "examNotes": [
+    "Use k = (2.303/t)·log([A]₀/[A]) for first-order numericals; switching natural/decimal logs mid-way is the standard slip.",
+    "Contrast half-life behaviour: t½ constant → first order; t½ ∝ 1/[A]₀ → zero order — quote both when comparing."
+  ],
+  "mcs": [
+    {
+      "question": "The half-life of a first-order reaction is:",
+      "options": [
+        "Proportional to [A]₀",
+        "0.693/k",
+        "k/0.693",
+        "Infinite"
+      ],
+      "answer": "B",
+      "explanation": "t½ = 0.693/k — independent of concentration."
+    },
+    {
+      "question": "For a zero-order reaction, the plot of [A] vs t is:",
+      "options": [
+        "Exponential",
+        "Linear with negative slope",
+        "Parabolic",
+        "Logarithmic"
+      ],
+      "answer": "B",
+      "explanation": "[A] = [A]₀ − kt is a straight line."
+    },
+    {
+      "question": "A first-order reaction is 50% complete in 10 min. It is 87.5% complete in:",
+      "options": [
+        "20 min",
+        "30 min",
+        "40 min",
+        "15 min"
+      ],
+      "answer": "B",
+      "explanation": "87.5% = 3 half-lives → 30 min."
+    }
+  ],
+  "specialNotes": [
+    "Pseudo-first-order: ester hydrolysis with excess water behaves first-order because [H₂O] is effectively constant — define with the ester example.",
+    "Second-order t½ = 1/(k[A]₀) — it DOES depend on initial concentration; quote when asked to contrast."
+  ],
+  "importantTasks": [
+    "Compute t½ and 90%-completion time for one first-order reaction.",
+    "Match three data sets to zero/first/second order via the linear-plot test."
+  ],
+  "importantNotes": [
+    "First order: t½ = 0.693/k, concentration-independent; zero order: t½ = [A]₀/2k.",
+    "Order-identification plots: [A] vs t, ln[A] vs t, 1/[A] vs t — whichever is linear names the order."
   ]
 }

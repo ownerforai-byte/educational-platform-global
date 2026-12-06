@@ -22,7 +22,6 @@
     "**Raoult's law — mixtures classified**\n\n| Mixture | Behaviour | Example |\n|---|---|---|\n| Ideal | Obey Raoult exactly | Benzene-toluene |\n| Positive deviation | Higher vapour P | Ethanol-acetone |\n| Negative deviation | Lower vapour P | Chloroform-acetone |"
   ],
   "confusion": [
-    "❌ treat \"Vapour pressure of solutions — Raoult's law\" as one blob → ✅ split into: vapour pressure of solutions — raoult's law.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ colligative properties depend on number of solute particles: relative lowering of vapour pressure δp/p = x₂ (raoult).."
@@ -57,9 +56,8 @@
     "Δp/p = x₂ (Raoult)"
   ],
   "numericals": [
-    "Use  ΔT_b = K_b m  — pick reasonable values, solve, and check the units.",
-    "Use  π = CRT  — pick reasonable values, solve, and check the units.",
-    "Use  Δp/p = x₂ (Raoult)  — pick reasonable values, solve, and check the units."
+    "p°(A) = 300 mm, p°(B) = 100 mm; equimolar vapour: p_total = 0.5(300) + 0.5(100) = 200 mm; y_A = 150/200 = 0.75.",
+    "Liquids A and B in mole ratio 1:3 with p°A = 450, p°B = 150 mm → p_total = 0.25(450) + 0.75(150) = 225 mm."
   ],
   "keyPoints": [
     "• Vapour pressure of solutions — Raoult's law"
@@ -81,5 +79,88 @@
     "Trick 2: Positive deviation (P > ideal): A–B attraction weaker than A–A/B–B (ethanol+acetone); negative deviation: stronger (chloroform+acetone H-bond) — one example each is the standard answer.",
     "Trick 3: Ideal-solution conditions: ΔHmix = 0, ΔVmix = 0, identical A–A, B–B and A–B interactions.",
     "Trick 4: Azeotropes form at deviation maxima/minima where vapour and liquid have the same composition — cannot be separated by fractional distillation."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State Raoult's law for a volatile solute and for a binary solution.",
+      "steps": [
+        "Component's partial p = x × p° (pure vapour pressure)",
+        "p_total = x₁p₁° + x₂p₂° for ideal mixtures",
+        "Mole fractions in vapour follow Dalton"
+      ],
+      "answer": "p_i = x_i · p_i°; p_total = x₁p₁° + x₂p₂°."
+    },
+    {
+      "id": "2",
+      "question": "Contrast positive and negative deviations with one example each.",
+      "steps": [
+        "Positive — A–B weaker than A–A/B–B: ethanol + cyclohexane (VP above Raoult)",
+        "Negative — A–B stronger: chloroform + acetone (H-bonding)",
+        "Deviations show as maxima/minima on p–x plots"
+      ],
+      "answer": "Ethanol+cyclohexane positive; chloroform+acetone negative."
+    },
+    {
+      "id": "3",
+      "question": "What is an azeotrope? Give the two types.",
+      "steps": [
+        "Constant-boiling mixture — same composition in liquid and vapour",
+        "Minimum-boiling (positive deviation): ethanol–water 95%",
+        "Maximum-boiling (negative deviation): HNO₃–water 68%"
+      ],
+      "answer": "Ethanol–water (min. b.p.); HNO₃–water (max. b.p.)."
+    }
+  ],
+  "examNotes": [
+    "Raoult numericals: compute p_total first, then vapour composition y_i = p_i/p_total — skipping the second step drops the last mark.",
+    "Deviation questions want the cause in one line: A–B interaction strength vs A–A/B–B — tie it to H-bonding examples."
+  ],
+  "mcs": [
+    {
+      "question": "For an ideal binary solution, total vapour pressure varies with composition:",
+      "options": [
+        "Exponentially",
+        "Linearly",
+        "Hyperbolically",
+        "Not at all"
+      ],
+      "answer": "B",
+      "explanation": "p_total = x₁p₁° + x₂p₂° is a straight line in x."
+    },
+    {
+      "question": "Chloroform + acetone shows:",
+      "options": [
+        "Positive deviation",
+        "Negative deviation",
+        "Ideal behaviour",
+        "No mixing"
+      ],
+      "answer": "B",
+      "explanation": "H-bonding between the two strengthens A–B → VP below Raoult line."
+    },
+    {
+      "question": "A minimum-boiling azeotrope corresponds to:",
+      "options": [
+        "Negative deviation",
+        "Positive deviation",
+        "Ideal solution",
+        "Solid solution"
+      ],
+      "answer": "B",
+      "explanation": "Maximum vapour pressure → minimum boiling point."
+    }
+  ],
+  "specialNotes": [
+    "Fractional distillation cannot cross an azeotrope — ethanol–water stops at 95%; dehydration needs CaO or molecular sieves.",
+    "Raoult's law is the liquid-phase analogue of Dalton's law; stating this link earns comprehension marks."
+  ],
+  "importantTasks": [
+    "Sketch the p–x–y diagram for positive and negative deviations marking the azeotrope point.",
+    "Compute one p_total and vapour-composition numerical per deviation type."
+  ],
+  "importantNotes": [
+    "p_total = x₁p₁° + x₂p₂° for ideal solutions; vapour composition y_i = p_i/p_total completes the calculation.",
+    "Positive deviation → minimum-boiling azeotrope (ethanol–water); negative deviation → maximum-boiling (HNO₃–water)."
   ]
 }

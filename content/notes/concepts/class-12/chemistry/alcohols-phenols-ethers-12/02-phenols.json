@@ -19,7 +19,6 @@
     "Solve at least 5 problems on phenols from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type.",
     "one worked example for \"Phenols: acidity, electrophilic substitution, Kolbe's rea…\" — check units / edge cases.",
     "recall card: definition → formula → limit → one error to avoid."
   ],
@@ -60,11 +59,8 @@
   ],
   "summary": "Phenols is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Phenols applies",
-    "Note 2: Phenols connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Phenols",
-    "Note 4: Remember the units and dimensions involved in Phenols",
-    "Note 5: Phenols frequently appears in examination questions"
+    "Phenol's –OH is activating o/p-directing despite the deactivating –OH inductive pull — resonance wins, same logic as halogens reversed.",
+    "Phenol turns FeCl₃ violet (complex) — the distinguishing test from alcohols; quote it with Luca's contrast."
   ],
   "importantStatements": [
     "Statement 1: Definition of Phenols",
@@ -74,11 +70,8 @@
     "Statement 5: Corollary or consequence of Phenols"
   ],
   "importantNotes": [
-    "Note 1: Phenols is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Phenols",
-    "Note 3: Phenols has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Phenols",
-    "Note 5: Cross-check your answers using alternative methods for Phenols"
+    "Phenol's acidity comes from the resonance-stabilised phenoxide; ring substituents tune it (NO₂ up, CH₃ down).",
+    "Bromine water reacts instantly to 2,4,6-tribromophenol — no catalyst needed, the standard test."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Phenols formula",
@@ -88,41 +81,44 @@
     "Trick 5: Time-saving approach for Phenols problems"
   ],
   "examNotes": [
-    "Focus on numerical problems from Phenols",
+    "Acidity comparisons: electron-withdrawing groups strengthen phenol's acidity; donors weaken — quote one pair (p-nitrophenol vs p-cresol).",
     "Practice previous year questions on Phenols",
     "Learn the derivations for Phenols thoroughly",
     "Review common mistakes related to Phenols"
   ],
   "mcs": [
     {
-      "question": "The primary application of Phenols is in:",
+      "question": "Phenol with bromine water gives:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Monobromophenol",
+        "2,4,6-tribromophenol (white ppt)",
+        "No reaction",
+        "Tribromoether"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "High ring activation substitutes all three o/p positions instantly."
     },
     {
-      "question": "For Phenols, which condition is necessary?",
+      "question": "Kolbe's reaction converts phenol to:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Salicylaldehyde",
+        "Salicylic acid",
+        "Phenyl acetate",
+        "Anisole"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "CO₂ on sodium phenoxide → o-hydroxybenzoic acid."
     },
     {
-      "question": "What is the unit/dimension used in Phenols?",
+      "question": "Phenol is more acidic than ethanol because:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Phenol has more carbons",
+        "Phenoxide is resonance-stabilised",
+        "Ethoxide is resonance-stabilised",
+        "Phenol is aromatic"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Charge delocalisation over the ring stabilises the anion."
     },
     {
       "question": "Which statement about Phenols is FALSE?",
@@ -143,11 +139,8 @@
     "Concept 5: Connection between Phenols and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Phenols",
-    "Task 2: Derive the main formula for Phenols",
-    "Task 3: Create a concept map for Phenols",
-    "Task 4: Practice previous year exam questions on Phenols",
-    "Task 5: Explain Phenols to a peer or study group"
+    "Write Kolbe and Reimer–Tiemann with conditions and products.",
+    "Explain the acidity order: picric acid > phenol > cyclohexanol > ethanol."
   ],
   "mcqs": [
     {
@@ -177,5 +170,51 @@
     "Covers only: phenols, acidity, electrophilic substitution, kolbe's reaction (within Alcohols, Phenols and Ethers).",
     "Out of scope here: topics of neighbouring units in Chemistry — don't mix them.",
     "State the limit / condition where a formula or rule stops being valid before applying it."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain why phenol is acidic while ethanol is not.",
+      "steps": [
+        "Phenoxide stabilised by resonance over the ring",
+        "Ethoxide has no such delocalisation",
+        "pKₐ: phenol ~10, ethanol ~16"
+      ],
+      "answer": "Resonance-stabilised phenoxide ion makes O–H loss favourable."
+    },
+    {
+      "id": "2",
+      "question": "Write the Kolbe–Schmidt reaction.",
+      "steps": [
+        "Sodium phenoxide + CO₂ (125 °C, 5 atm)",
+        "Salicylic acid sodium salt forms",
+        "Acidification → salicylic acid (aspirin precursor)"
+      ],
+      "answer": "Phenoxide + CO₂ → o-hydroxybenzoic acid."
+    },
+    {
+      "id": "3",
+      "question": "Write the Reimer–Tiemann reaction.",
+      "steps": [
+        "Phenol + CHCl₃ + aq. NaOH (60–70 °C)",
+        "Dichlorocarbene electrophile attacks o-position",
+        "Salicylaldehyde after hydrolysis"
+      ],
+      "answer": "Phenol → salicylaldehyde via :CCl₂ intermediate."
+    },
+    {
+      "id": "4",
+      "question": "State the electrophilic substitution reactions of phenol.",
+      "steps": [
+        "Bromination — instant 2,4,6-tribromophenol (white ppt) even without catalyst",
+        "Nitration — dilute HNO₃ gives o- and p-nitrophenol",
+        "High activation by –OH (+R)"
+      ],
+      "answer": "Phenol reacts with bromine water directly — the standard test."
+    }
+  ],
+  "numericals": [
+    "Phenol pKₐ ≈ 10 vs cyclohexanol ≈ 18 — the 10⁸ acidity gap from resonance stabilisation.",
+    "p-Nitrophenol is more acidic than phenol (−I/−R of NO₂ stabilises phenoxide) — order: picric acid > p-nitrophenol > phenol > cyclohexanol."
   ]
 }

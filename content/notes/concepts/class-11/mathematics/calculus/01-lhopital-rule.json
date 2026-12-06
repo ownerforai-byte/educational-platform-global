@@ -40,11 +40,8 @@
   ],
   "summary": "**L'Hôpital's rule** mechanises the rate race: for a genuine **0/0 or ∞/∞**, lim f/g = **lim f′/g′** — the ratio of the *separate* derivatives (never the quotient rule), justified by **Cauchy's MVT** (f/g = f′(c)/g′(c) for an intermediate c). Discipline is everything: check the form before **every** pass, differentiate separately, stop when the form resolves ((e^{2x}−1)/sin 3x → 2e^{2x}/3cos 3x → 2/3). The **extended forms** convert first: 0·∞ flips a factor (x ln x → ln x/(1/x) → −x → 0), ∞ − ∞ combines fractions, and the power forms 1^∞, 0⁰, ∞⁰ go through the log bridge e^{lim g ln f}. The rule re-derives the **growth ladder** on demand (ln x/x → 0, x/eˣ → 0) — but it is **sufficient, not necessary**: (x + sin x)/x → 1 while 1 + cos x has no limit, so algebra, stars and squeeze remain in the toolkit. Form, differentiate, repeat — with the hypotheses held visibly.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Limits: definition, standard limits, evaluation of limits applies",
-    "Note 2: Limits: definition, standard limits, evaluation of limits connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Limits: definition, standard limits, evaluation of limits",
-    "Note 4: Remember the units and dimensions involved in Limits: definition, standard limits, evaluation of limits",
-    "Note 5: Limits: definition, standard limits, evaluation of limits frequently appears in examination questions"
+    "Always try direct substitution first; only 0/0, ∞/∞ etc. need factoring or standard limits.",
+    "Radian measure is compulsory in (sin x)/x — degree inputs give a different value."
   ],
   "importantStatements": [
     "\"If f/g is 0/0 or inf/inf and lim f'/g' exists, then lim f/g = lim f'/g'; convert 0*inf and inf-inf to quotient forms first.\""
@@ -60,34 +57,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Limits: definition, standard limits, evaluation of limits is in:",
+      "question": "lim(x→0) sin x / x equals:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "0",
+        "1",
+        "∞",
+        "Undefined"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "The foundational standard limit (x in radians)."
     },
     {
-      "question": "For Limits: definition, standard limits, evaluation of limits, which condition is necessary?",
+      "question": "A 0/0 form means:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "The limit is 0",
+        "Simplify first, then substitute",
+        "Limit does not exist",
+        "Limit is infinite"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Indeterminate — factor/cancel or use standard limits."
     },
     {
-      "question": "What is the unit/dimension used in Limits: definition, standard limits, evaluation of limits?",
+      "question": "Left and right limits must ______ for the limit to exist.",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Differ",
+        "Agree",
+        "Be zero",
+        "Be infinite"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "LHL = RHL is the existence condition."
     },
     {
       "question": "Which statement about Limits: definition, standard limits, evaluation of limits is FALSE?",
@@ -104,11 +104,8 @@
     "L'Hopital mechanises rate-comparison: when two quantities race to zero or infinity, their ratio's fate is decided by the ratio of their instantaneous rates."
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Limits: definition, standard limits, evaluation of limits",
-    "Task 2: Derive the main formula for Limits: definition, standard limits, evaluation of limits",
-    "Task 3: Create a concept map for Limits: definition, standard limits, evaluation of limits",
-    "Task 4: Practice previous year exam questions on Limits: definition, standard limits, evaluation of limits",
-    "Task 5: Explain Limits: definition, standard limits, evaluation of limits to a peer or study group"
+    "Evaluate five limits mixing factoring, standard forms and ∞ behaviour.",
+    "Graph one function to see the jump where LHL ≠ RHL."
   ],
   "enrichedContent": {
     "notes": [
@@ -174,5 +171,45 @@
     "Evaluate (e^{2x} − 1)/sin 3x by L'Hôpital.",
     "Evaluate lim_{x→∞} (ln x)/x.",
     "Evaluate lim_{x→0⁺} x·ln x."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→2) (x² − 4)/(x − 2).",
+      "steps": [
+        "0/0 form — factor the numerator",
+        "(x−2)(x+2)/(x−2) → x+2",
+        "Substitute x = 2"
+      ],
+      "answer": "4."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) (sin 3x)/x.",
+      "steps": [
+        "Standard limit (sin u)/u → 1",
+        "Write as 3·(sin 3x)/(3x)",
+        "u = 3x → 0"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→∞) (3x² + 2x)/(5x² − 1).",
+      "steps": [
+        "Divide by x² (highest power)",
+        "(3 + 2/x)/(5 − 1/x²)",
+        "x → ∞ kills the 1/x terms"
+      ],
+      "answer": "3/5."
+    }
+  ],
+  "numericals": [
+    "lim(x→0) (1 − cos x)/x² = 1/2 — from 1 − cos x = 2sin²(x/2) and the standard sine limit.",
+    "lim(x→∞) (1 + 2/n)ⁿ = e² — the compound-interest limit (1 + k/n)ⁿ → eᵏ."
+  ],
+  "confusion": [
+    "❌ If direct substitution gives a number, that number is the limit — always. ✅ True only at continuity points; at 0/0 or ∞/∞ the form must be resolved first.",
+    "❌ Factoring is the only way to handle 0/0. ✅ Conjugate multiplication (roots), standard limits (trig/exp) and L'Hôpital are parallel tools — choose by the expression's shape."
   ]
 }

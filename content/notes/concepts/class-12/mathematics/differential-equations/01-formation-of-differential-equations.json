@@ -19,7 +19,6 @@
     "**Forming DEs — routes classified**\n\n| Source | Method | Order |\n|---|---|---|\n| Physical law | Translate rate language | Order of the rate |\n| Curve family | Differentiate, eliminate constants | Number of constants |"
   ],
   "confusion": [
-    "❌ treat \"Formation of differential equations\" as one blob → ✅ split into: formation of differential equations.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -66,5 +65,87 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Form the differential equation of y = Ax².",
+      "steps": [
+        "Differentiate: dy/dx = 2Ax",
+        "Eliminate A: A = (dy/dx)/(2x)",
+        "Substitute back: y = x²·(y′/2x)"
+      ],
+      "answer": "x·(dy/dx) = 2y."
+    },
+    {
+      "id": "2",
+      "question": "Form the DE of y = Aeˣ + Be⁻ˣ.",
+      "steps": [
+        "y′ = Aeˣ − Be⁻ˣ",
+        "y″ = Aeˣ + Be⁻ˣ = y",
+        "Constants eliminated by the second derivative"
+      ],
+      "answer": "y″ = y (i.e. y″ − y = 0)."
+    },
+    {
+      "id": "3",
+      "question": "What is the order and degree of (d²y/dx²)³ + (dy/dx)⁵ = 0?",
+      "steps": [
+        "Order — highest derivative: 2",
+        "Degree — power of the highest derivative: 3"
+      ],
+      "answer": "Order 2, degree 3."
+    }
+  ],
+  "examNotes": [
+    "Formation = differentiate as many times as there are constants, then eliminate them — state this recipe explicitly.",
+    "Order vs degree: order counts derivatives, degree counts powers of the highest derivative (after clearing radicals/fractions)."
+  ],
+  "mcs": [
+    {
+      "question": "The order of a differential equation is the:",
+      "options": [
+        "Highest power of x",
+        "Highest derivative present",
+        "Number of terms",
+        "Degree of y"
+      ],
+      "answer": "B",
+      "explanation": "Order counts differentiations."
+    },
+    {
+      "question": "y = Aeˣ + Be²ˣ gives a DE of order:",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "Two arbitrary constants → order 2."
+    },
+    {
+      "question": "Degree is defined after:",
+      "options": [
+        "Integrating",
+        "Clearing radicals/fractions in derivatives",
+        "Differentiating",
+        "Substituting"
+      ],
+      "answer": "B",
+      "explanation": "Polynomial form in derivatives first."
+    }
+  ],
+  "specialNotes": [
+    "A family with n arbitrary constants yields an nth-order DE — the counting rule behind every formation question.",
+    "Degree is undefined when derivatives appear inside radicals or transcendentally (e.g. sin(y′)) — note the exception."
+  ],
+  "importantTasks": [
+    "Form DEs for three families: one polynomial, one exponential, one trigonometric.",
+    "Classify order and degree for five given equations."
+  ],
+  "importantNotes": [
+    "Formation recipe: differentiate n times for n constants, eliminate the constants — the order follows automatically.",
+    "Order counts the highest derivative; degree is the power of that derivative after clearing radicals."
   ]
 }

@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on mean, variance of random variable from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Mean, Variance of Random Variable is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Mean, Variance of Random Variable applies",
-    "Note 2: Mean, Variance of Random Variable connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Mean, Variance of Random Variable",
-    "Note 4: Remember the units and dimensions involved in Mean, Variance of Random Variable",
-    "Note 5: Mean, Variance of Random Variable frequently appears in examination questions"
+    "E(g(X)) = Σg(xᵢ)pᵢ — compute moments of transformed variables directly from the table.",
+    "SD units match X's units; variance units are squared — quote units in interpretation answers."
   ],
   "importantStatements": [
     "Statement 1: Definition of Mean, Variance of Random Variable",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Mean, Variance of Random Variable"
   ],
   "importantNotes": [
-    "Note 1: Mean, Variance of Random Variable is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Mean, Variance of Random Variable",
-    "Note 3: Mean, Variance of Random Variable has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Mean, Variance of Random Variable",
-    "Note 5: Cross-check your answers using alternative methods for Mean, Variance of Random Variable"
+    "E(X) = Σxᵢpᵢ; Var(X) = E(X²) − μ²; σ = √Var.",
+    "E is linear; Var(aX+b) = a²Var(X) — shifts don't spread."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Mean, Variance of Random Variable formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Mean, Variance of Random Variable is in:",
+      "question": "E(X) equals:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Σpᵢ",
+        "Σxᵢpᵢ",
+        "x̄ of values only",
+        "1"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Probability-weighted average."
     },
     {
-      "question": "For Mean, Variance of Random Variable, which condition is necessary?",
+      "question": "Var(X) =",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "E(X)²",
+        "E(X²) − E(X)²",
+        "E(X²)",
+        "σ"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Second moment minus square of first."
     },
     {
-      "question": "What is the unit/dimension used in Mean, Variance of Random Variable?",
+      "question": "Var(aX) =",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "aVar(X)",
+        "a²Var(X)",
+        "Var(X)",
+        "a²Var(X) + b"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Scaling squares; shifts do not affect variance."
     },
     {
       "question": "Which statement about Mean, Variance of Random Variable is FALSE?",
@@ -138,10 +134,43 @@
     "Concept 5: Connection between Mean, Variance of Random Variable and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Mean, Variance of Random Variable",
-    "Task 2: Derive the main formula for Mean, Variance of Random Variable",
-    "Task 3: Create a concept map for Mean, Variance of Random Variable",
-    "Task 4: Practice previous year exam questions on Mean, Variance of Random Variable",
-    "Task 5: Explain Mean, Variance of Random Variable to a peer or study group"
+    "Compute mean and variance for two distributions including the fair die.",
+    "Prove E(aX+b) = aE(X)+b from the definition."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the mean (expectation) of a random variable.",
+      "steps": [
+        "E(X) = Σxᵢpᵢ",
+        "Weighted average by probabilities",
+        "Long-run average value"
+      ],
+      "answer": "E(X) = Σ xᵢpᵢ."
+    },
+    {
+      "id": "2",
+      "question": "Define variance and SD of a random variable.",
+      "steps": [
+        "Var(X) = E(X²) − [E(X)]²",
+        "SD = √Var",
+        "Spread around the mean"
+      ],
+      "answer": "Var = E(X²) − μ²; σ = √Var."
+    },
+    {
+      "id": "3",
+      "question": "For X = 0,1,2 with p = 1/4, 1/2, 1/4, find mean and variance.",
+      "steps": [
+        "E(X) = 0 + 1/2 + 1/2 = 1",
+        "E(X²) = 0 + 1/2 + 1 = 3/2",
+        "Var = 3/2 − 1 = 1/2"
+      ],
+      "answer": "Mean 1, variance 1/2."
+    }
+  ],
+  "numericals": [
+    "Fair die: E(X) = 3.5, Var = 35/12 ≈ 2.92 — the canonical table computation.",
+    "Linearity: E(aX + b) = aE(X) + b — expectation is linear, variance is not (Var(aX) = a²Var(X))."
   ]
 }

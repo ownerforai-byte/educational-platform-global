@@ -20,7 +20,6 @@
     "**Rate — expressions classified**\n\n| Type | Definition | Graph reading |\n|---|---|---|\n| Average | delta C/delta t | Chord slope |\n| Instantaneous | dC/dt | Tangent slope |"
   ],
   "confusion": [
-    "❌ treat \"Rate of reaction — average\" as one blob → ✅ split into: rate of reaction — average, instantaneous rate.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -60,5 +59,92 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define average and instantaneous rate of reaction.",
+      "steps": [
+        "Average — Δconcentration/Δtime over an interval",
+        "Instantaneous — dC/dt at a moment (tangent slope)",
+        "Rates of reactants negative, products positive"
+      ],
+      "answer": "Δ[A]/Δt vs d[A]/dt."
+    },
+    {
+      "id": "2",
+      "question": "For 2N₂O₅ → 4NO₂ + O₂, relate the three rate expressions.",
+      "steps": [
+        "Rate = −½ d[N₂O₅]/dt = ¼ d[NO₂]/dt = d[O₂]/dt",
+        "Divide by stoichiometric coefficients",
+        "All three equal the single reaction rate"
+      ],
+      "answer": "−½Δ[N₂O₅]/Δt = ¼Δ[NO₂]/Δt = Δ[O₂]/Δt."
+    },
+    {
+      "id": "3",
+      "question": "Why does the rate of a reaction generally fall with time?",
+      "steps": [
+        "Reactant concentration falls",
+        "Fewer collisions per second",
+        "Rate ∝ concentration (for most orders)"
+      ],
+      "answer": "Decreasing reactant concentration slows the collision frequency."
+    }
+  ],
+  "examNotes": [
+    "Always divide by the stoichiometric coefficient when writing rate from a balanced equation — omitting ½ or ¼ is the classic error.",
+    "Units of rate: mol L⁻¹ s⁻¹ (or M s⁻¹) — quote units even in 1-mark definition answers."
+  ],
+  "mcs": [
+    {
+      "question": "Instantaneous rate is obtained from:",
+      "options": [
+        "Total change/total time",
+        "The slope of the tangent to the concentration curve",
+        "The final concentration",
+        "The rate constant"
+      ],
+      "answer": "B",
+      "explanation": "dC/dt is the tangent slope at that instant."
+    },
+    {
+      "question": "For 2A → B, the rate of formation of B is:",
+      "options": [
+        "−d[A]/dt",
+        "½(−d[A]/dt)",
+        "2(−d[A]/dt)",
+        "d[A]/dt"
+      ],
+      "answer": "B",
+      "explanation": "Rate = −½d[A]/dt = +d[B]/dt."
+    },
+    {
+      "question": "Rate of reaction is measured in:",
+      "options": [
+        "mol L⁻¹",
+        "mol L⁻¹ s⁻¹",
+        "L mol⁻¹ s⁻¹",
+        "s⁻¹"
+      ],
+      "answer": "B",
+      "explanation": "Concentration change per unit time."
+    }
+  ],
+  "specialNotes": [
+    "Rate is always positive; the minus sign belongs to the reactant expression, not to 'the rate' — keep the sign discipline in written answers.",
+    "The rate falls with time but the rate constant k does not — separating rate from k is a favourite conceptual check."
+  ],
+  "importantTasks": [
+    "Convert one tangent-slope reading into an instantaneous rate with correct units.",
+    "Write the three-way rate relation for 2H₂O₂ → 2H₂O + O₂."
+  ],
+  "numericals": [
+    "[A] falls 2.0 M → 1.6 M in 20 s: average rate = 0.4/20 = 0.02 mol L⁻¹ s⁻¹.",
+    "For the N₂O₅ decomposition with d[O₂]/dt = 0.002 M s⁻¹ → d[NO₂]/dt = 0.008 M s⁻¹ (×4)."
+  ],
+  "importantNotes": [
+    "Divide concentration changes by stoichiometric coefficients to get THE reaction rate.",
+    "Rate falls as reactants are consumed; the rate constant k stays constant."
   ]
 }

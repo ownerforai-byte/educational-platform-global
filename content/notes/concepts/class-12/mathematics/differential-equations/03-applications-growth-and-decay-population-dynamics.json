@@ -23,7 +23,6 @@
     "**Growth/decay — models classified**\n\n| Model | Equation | Solution |\n|---|---|---|\n| Growth | dy = ky | y = y0 e^kt |\n| Decay | dy = -ky | Half-life k |\n| Newton cooling | dT = -k(T - Ts) | Approaches Ts |"
   ],
   "confusion": [
-    "❌ treat \"Applications\" as one blob → ✅ split into: applications, growth, decay.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ 1st law (inertia): a body stays in uniform motion unless acted on by a net external force.."
@@ -58,9 +57,8 @@
     "p = mv"
   ],
   "numericals": [
-    "Use  F = ma  — pick reasonable values, solve, and check the units.",
-    "Use  J = F·Δt = m·Δv  — pick reasonable values, solve, and check the units.",
-    "Use  p = mv  — pick reasonable values, solve, and check the units."
+    "Newton's law of cooling: coffee 90 °C in a 20 °C room, 80 °C after 10 min → T = 20 + 70e^(−t·k), k = ln(70/60)/10 ≈ 0.0154/min.",
+    "Decay: substance reduces to 25% in 8 days → two half-lives → T½ = 4 days."
   ],
   "keyPoints": [
     "• Applications",
@@ -90,5 +88,87 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Model population growth dP/dt = kP.",
+      "steps": [
+        "Separate: dP/P = k dt",
+        "P = Ce^(kt)",
+        "P₀ initial at t = 0"
+      ],
+      "answer": "P = P₀e^(kt) — exponential growth."
+    },
+    {
+      "id": "2",
+      "question": "Radioactive decay: half-life derivation.",
+      "steps": [
+        "dN/dt = −λN → N = N₀e^(−λt)",
+        "Half-life: N₀/2 = N₀e^(−λT)",
+        "T = ln2/λ"
+      ],
+      "answer": "T½ = ln 2/λ ≈ 0.693/λ."
+    },
+    {
+      "id": "3",
+      "question": "A bacteria culture doubles in 3 hours. Find P after 9 hours.",
+      "steps": [
+        "2 = e^(3k) → k = ln2/3",
+        "P(9) = P₀e^(9k) = P₀e^(3ln2) = 8P₀"
+      ],
+      "answer": "8 times the initial population."
+    }
+  ],
+  "examNotes": [
+    "Application answers: write the DE, solve it, THEN fit the data — the modelling frame earns the structure marks.",
+    "Half-life questions: convert 'halves every T' to k = ln2/T before any other algebra."
+  ],
+  "mcs": [
+    {
+      "question": "Exponential growth satisfies:",
+      "options": [
+        "dP/dt = kP",
+        "dP/dt = kt",
+        "d²P = 0",
+        "P = kt"
+      ],
+      "answer": "A",
+      "explanation": "Growth rate proportional to population."
+    },
+    {
+      "question": "Half-life relates to decay constant as:",
+      "options": [
+        "T = 1/λ",
+        "T = ln2/λ",
+        "T = λ/ln2",
+        "T = λ²"
+      ],
+      "answer": "B",
+      "explanation": "N₀/2 = N₀e^(−λT)."
+    },
+    {
+      "question": "Doubling time of e^(kt) growth is:",
+      "options": [
+        "ln2/k",
+        "k/ln2",
+        "2/k",
+        "k²"
+      ],
+      "answer": "A",
+      "explanation": "Same algebra as half-life with sign reversed."
+    }
+  ],
+  "specialNotes": [
+    "Growth/decay sign: k > 0 grows, k < 0 decays — the same equation, the sign decides the story.",
+    "Cooling problems model the EXCESS over room temperature — subtract ambient first."
+  ],
+  "importantTasks": [
+    "Solve one growth and one decay application end to end.",
+    "Explain why exponential models cannot apply indefinitely (resource limits)."
+  ],
+  "importantNotes": [
+    "dP/dt = kP → P = P₀e^(kt) — one equation covers bacteria, radioactive decay (k < 0) and cooling (on the excess).",
+    "Half-life/doubling time = ln2/|k| — compute k from data first."
   ]
 }

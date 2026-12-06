@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on colligative properties from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Colligative Properties is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Colligative Properties applies",
-    "Note 2: Colligative Properties connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Colligative Properties",
-    "Note 4: Remember the units and dimensions involved in Colligative Properties",
-    "Note 5: Colligative Properties frequently appears in examination questions"
+    "ΔTb and ΔTf both scale with molality and i — one worked example with KCl (i = 2) and one with glucose (i = 1) covers every exam variant.",
+    "Isotonic, hypertonic, hypotonic language: compare π values, not concentrations loosely — define each with one cell-behaviour line."
   ],
   "importantStatements": [
     "Statement 1: Definition of Colligative Properties",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Colligative Properties"
   ],
   "importantNotes": [
-    "Note 1: Colligative Properties is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Colligative Properties",
-    "Note 3: Colligative Properties has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Colligative Properties",
-    "Note 5: Cross-check your answers using alternative methods for Colligative Properties"
+    "Colligative = particle COUNT, not nature; i multiplies every one of the four formulas.",
+    "π = CRT needs molarity and kelvin; ΔTb/ΔTf need molality — mixing the scales is the classic error."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Colligative Properties formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Colligative Properties is in:",
+      "question": "Which is NOT a colligative property?",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Osmotic pressure",
+        "Optical activity",
+        "Elevation of b.p.",
+        "Relative lowering of vapour pressure"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Optical activity depends on structure, not particle count."
     },
     {
-      "question": "For Colligative Properties, which condition is necessary?",
+      "question": "Osmotic pressure of 0.1 M solution at 300 K (R = 0.0821):",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "2.46 atm",
+        "0.246 atm",
+        "24.6 atm",
+        "0.0246 atm"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "π = 0.1 × 0.0821 × 300 = 2.46 atm."
     },
     {
-      "question": "What is the unit/dimension used in Colligative Properties?",
+      "question": "The best method for finding the molar mass of a polymer is:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Boiling-point elevation",
+        "Freezing-point depression",
+        "Osmotic pressure",
+        "Vapour-pressure lowering"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "π is measurable at very low concentrations where other effects vanish."
     },
     {
       "question": "Which statement about Colligative Properties is FALSE?",
@@ -138,10 +134,55 @@
     "Concept 5: Connection between Colligative Properties and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Colligative Properties",
-    "Task 2: Derive the main formula for Colligative Properties",
-    "Task 3: Create a concept map for Colligative Properties",
-    "Task 4: Practice previous year exam questions on Colligative Properties",
-    "Task 5: Explain Colligative Properties to a peer or study group"
+    "Solve one ΔTf numerical with i = 1 and one with i = 3 (e.g. FeCl₃) and compare results.",
+    "Write the reverse-osmosis condition and its desalination use in two lines."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define colligative properties and list the four.",
+      "steps": [
+        "Properties depending on the NUMBER of solute particles, not their nature",
+        "Relative lowering of vapour pressure",
+        "Elevation of b.p. (ΔTb = Kb·m), depression of f.p. (ΔTf = Kf·m)",
+        "Osmotic pressure (π = CRT)"
+      ],
+      "answer": "Δp/p°, ΔTb, ΔTf and π."
+    },
+    {
+      "id": "2",
+      "question": "Why is the molal scale used for ΔTb and ΔTf?",
+      "steps": [
+        "Colligative effects depend on particle count per solvent amount",
+        "Mass of solvent is temperature-independent",
+        "Molarity would vary with T and ruin the measurement"
+      ],
+      "answer": "Molality keeps the particle-to-solvent ratio fixed at all temperatures."
+    },
+    {
+      "id": "3",
+      "question": "Why is osmotic pressure preferred for macromolecule molar masses?",
+      "steps": [
+        "π measurable at room T with tiny concentrations",
+        "ΔTb/ΔTf too small to measure for big molecules",
+        "Magnitude of π is measurable even at 10⁻⁴ M"
+      ],
+      "answer": "It gives measurable values at very low concentration."
+    },
+    {
+      "id": "4",
+      "question": "State the condition for reverse osmosis and one use.",
+      "steps": [
+        "Applied pressure > osmotic pressure on the solution side",
+        "Solvent flows backward through the membrane",
+        "Desalination of sea water; water purification"
+      ],
+      "answer": "P > π reverses osmosis — desalination."
+    }
+  ],
+  "numericals": [
+    "ΔTf = Kf·m: 1.8 g glucose (180) in 100 g water, Kf = 1.86 → m = 0.1 → ΔTf = 0.186 K; f.p. = −0.186 °C.",
+    "π = CRT: 0.1 M urea at 300 K → π = 0.1 × 0.0821 × 300 = 2.46 atm.",
+    "ΔTb = Kb·m: 1 molal NaCl with i = 2 → effective molality 2 → ΔTb = 2 × 0.52 = 1.04 K (Kb water = 0.52 K kg mol⁻¹)."
   ]
 }

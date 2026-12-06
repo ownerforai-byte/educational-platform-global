@@ -21,7 +21,6 @@
     "**f-Block — families classified**\n\n| Family | Series | Feature |\n|---|---|---|\n| Lanthanoid | 4f | Lanthanoid contraction |\n| Actinoid | 5f | Radioactive, wider oxidation |"
   ],
   "confusion": [
-    "❌ treat \"f-block elements\" as one blob → ✅ split into: f-block elements, lanthanoids, actinoids.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -79,5 +78,92 @@
     "Trick 2: Consequences of contraction: similar radii → similar properties → difficult separation (ion-exchange/solvent extraction) — the application line.",
     "Trick 3: Comparison: actinoids are MORE reactive and show more oxidation states (5f, 6d, 7s all participate) — the contrast 2-marker.",
     "Trick 4: Uses: mischmetal (alloys, lighter flints), thorium/uranium in nuclear fuel — one use each."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define lanthanoid contraction and give two consequences.",
+      "steps": [
+        "Steady decrease in Ln³⁺ radii across the series (poor 4f shielding)",
+        "Consequences: Zr ≈ Hf similarity; separation difficulty of Ln³⁺",
+        "Also increased basicity order changes"
+      ],
+      "answer": "4f electrons shield poorly → size falls Z → Ce → Lu; Zr/Hf twins result."
+    },
+    {
+      "id": "2",
+      "question": "Contrast lanthanoids and actinoids.",
+      "steps": [
+        "Lanthanoids — 4f filling, mostly +3, less radioactive (Pm radioactive)",
+        "Actinoids — 5f filling, wider oxidation states, all radioactive",
+        "Actinoids contract more (poorer 5f shielding)"
+      ],
+      "answer": "Lanthanoids: 4f, +3 dominant; actinoids: 5f, variable states, radioactive."
+    },
+    {
+      "id": "3",
+      "question": "State two uses of lanthanoids.",
+      "steps": [
+        "Mischmetall — lighter flints, alloys",
+        "Nd magnets (NdFeB), phosphors, catalysts",
+        "La in hydrogen storage"
+      ],
+      "answer": "Mischmetall, magnets, phosphors."
+    }
+  ],
+  "examNotes": [
+    "Lanthanoid contraction answers need cause (poor 4f shielding) AND two consequences — one-cause answers lose half the marks.",
+    "Actinoid comparison: always mention radioactivity and wider oxidation range (+3 to +7 for U, Np)."
+  ],
+  "mcs": [
+    {
+      "question": "Lanthanoid contraction is due to:",
+      "options": [
+        "Perfect 4f shielding",
+        "Poor 4f shielding of nuclear charge",
+        "Relativistic effects only",
+        "d-orbital filling"
+      ],
+      "answer": "B",
+      "explanation": "4f electrons shield poorly → effective nuclear charge grows across the series."
+    },
+    {
+      "question": "The most common oxidation state of lanthanoids is:",
+      "options": [
+        "+2",
+        "+3",
+        "+4",
+        "+6"
+      ],
+      "answer": "B",
+      "explanation": "Ln³⁺ dominates (4f, 5d, 6s electrons lost)."
+    },
+    {
+      "question": "Actinoids exhibit a wider range of oxidation states because:",
+      "options": [
+        "Larger size",
+        "5f, 6d and 7s have comparable energies",
+        "Radioactivity",
+        "Poor shielding"
+      ],
+      "answer": "B",
+      "explanation": "Small energy gaps allow several electrons to participate in bonding."
+    }
+  ],
+  "specialNotes": [
+    "Lanthanoid contraction makes Zr/Hf (and Nb/Ta) chemical twins — separation difficulty is the industrial consequence.",
+    "Eu²⁺/Yb²⁺ and Ce⁴⁺ exist because half-, full- and empty-filled 4f shells are extra stable — the same stability argument as d-block anomalies."
+  ],
+  "importantTasks": [
+    "Explain lanthanoid contraction with cause + two consequences in exam format.",
+    "Tabulate the +2/+4 exceptions (Eu, Yb, Ce) with their f-electron counts."
+  ],
+  "numericals": [
+    "Eu²⁺ (4f⁷) and Yb²⁺ (4f¹⁴) are the stable +2 exceptions — link half/full-filled 4f stability to their existence.",
+    "Ce⁴⁺ (4f⁰) is a strong oxidant — the empty-shell stability argument mirrors Cr³⁺/Mn²⁺ d-shell cases."
+  ],
+  "importantNotes": [
+    "Lanthanoid contraction = poor 4f shielding; consequences: Zr≈Hf twins, hard Ln³⁺ separations.",
+    "Actinoids: 5f/6d/7s energies comparable → wide oxidation states; all are radioactive."
   ]
 }

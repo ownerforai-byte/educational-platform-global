@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on important organic reactions from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Important Organic Reactions is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Important Organic Reactions applies",
-    "Note 2: Important Organic Reactions connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Important Organic Reactions",
-    "Note 4: Remember the units and dimensions involved in Important Organic Reactions",
-    "Note 5: Important Organic Reactions frequently appears in examination questions"
+    "Reagent table to memorise: KMnO₄/K₂Cr₂O₇ (oxidise), LiAlH₄/NaBH₄ (reduce), conc. H₂SO₄ (dehydrate), HX (substitute), X₂/FeX₃ (EAS).",
+    "Rearrangements accompany carbocations (1,2-shifts) — mention hydride shift when SN1 products look 'wrong'."
   ],
   "importantStatements": [
     "Statement 1: Definition of Important Organic Reactions",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Important Organic Reactions"
   ],
   "importantNotes": [
-    "Note 1: Important Organic Reactions is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Important Organic Reactions",
-    "Note 3: Important Organic Reactions has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Important Organic Reactions",
-    "Note 5: Cross-check your answers using alternative methods for Important Organic Reactions"
+    "Four reaction classes: substitution, addition, elimination, rearrangement — classify before mechanism.",
+    "Saytzeff gives the more substituted alkene with normal bases; bulky bases give the Hofmann product."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Important Organic Reactions formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Important Organic Reactions is in:",
+      "question": "Dehydration of alcohols is a(n):",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Addition",
+        "Substitution",
+        "Elimination",
+        "Rearrangement"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "H₂O eliminated → alkene."
     },
     {
-      "question": "For Important Organic Reactions, which condition is necessary?",
+      "question": "Hofmann product predominates with:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Small base",
+        "Bulky base",
+        "Acid catalyst",
+        "Heat only"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Bulky bases abstract the least hindered β-H."
     },
     {
-      "question": "What is the unit/dimension used in Important Organic Reactions?",
+      "question": "LiAlH₄ reduces:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Alkenes",
+        "Carbonyls to alcohols",
+        "Aromatic rings",
+        "Ethers"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Hydride donor reduces C=O to C–OH."
     },
     {
       "question": "Which statement about Important Organic Reactions is FALSE?",
@@ -138,10 +134,44 @@
     "Concept 5: Connection between Important Organic Reactions and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Important Organic Reactions",
-    "Task 2: Derive the main formula for Important Organic Reactions",
-    "Task 3: Create a concept map for Important Organic Reactions",
-    "Task 4: Practice previous year exam questions on Important Organic Reactions",
-    "Task 5: Explain Important Organic Reactions to a peer or study group"
+    "Write the oxidation ladder: primary alcohol → aldehyde → acid with two reagent pairs.",
+    "Give one example each of the four reaction classes with the moving electrons described."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Classify organic reactions into four broad types.",
+      "steps": [
+        "Substitution — one group replaces another (SN, free-radical, EAS)",
+        "Addition — atoms add across unsaturation (electrophilic, nucleophilic)",
+        "Elimination — atoms removed forming unsaturation (E1/E2, dehydration)",
+        "Rearrangement + oxidation/reduction as further classes"
+      ],
+      "answer": "Substitution, addition, elimination, rearrangement."
+    },
+    {
+      "id": "2",
+      "question": "Contrast E1 and E2 eliminations.",
+      "steps": [
+        "E1 — via carbocation, 3° favoured, competes with SN1",
+        "E2 — concerted, needs anti-periplanar H, strong base",
+        "Both follow Saytzeff (more substituted alkene) unless bulky base (Hofmann)"
+      ],
+      "answer": "E1 two-step via carbocation; E2 one-step concerted."
+    },
+    {
+      "id": "3",
+      "question": "Define oxidation and reduction in organic chemistry.",
+      "steps": [
+        "Oxidation — gain of O/loss of H (KMnO₄, K₂Cr₂O₇)",
+        "Reduction — gain of H/loss of O (LiAlH₄, H₂/Ni)",
+        "Examples: ethanol → ethanal → ethanoic acid (oxidation ladder)"
+      ],
+      "answer": "O/H bookkeeping with named reagents for each direction."
+    }
+  ],
+  "numericals": [
+    "Dehydration of 2-methyl-2-butanol gives 2-methyl-2-butene as major product (Saytzeff) — count the β-H options.",
+    "LiAlH₄ reduces CH₃CHO → CH₃CH₂OH (4 H per mole reagent); KMnO₄ oxidises it back through the aldehyde."
   ]
 }

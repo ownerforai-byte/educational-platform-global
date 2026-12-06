@@ -20,7 +20,11 @@
     "**NEB-style (2m): How does chloroform give ethyne?** — **Chloroform is dehalogenated by heated silver powder**: **CHCl₃ + 2Ag → HC≡CH + 2AgCl**. Silver abstracts the three chlorines' partners stepwise — formally removing two equivalents of HCl equivalents — leaving the **C≡C triple bond**; the same chemistry works for **iodoform (CHI₃ + 2Ag → HC≡CH + 2AgI)**.",
     "```svg Acidic terminal alkyne — silver and sodium acetylides\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">HC&#8801;CH + 2[Ag(NH&#8323;)&#8322;]&#8314; &#8594; AgC&#8801;CAg&#8595; (white)</text><text x=\"60\" y=\"100\">HC&#8801;CH + 2NaNH&#8322; &#8594; NaC&#8801;CNa + 2NH&#8323;</text><text x=\"60\" y=\"130\">C&#8322;H&#8325; + Ag(NH&#8323;)&#8322;&#8314; &#8594; no reaction (no terminal H)</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">terminal alkyne acidity (pKa &#8776; 25) — distinguishes terminal from internal alkynes</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Ethyne is as acidic as acetic acid. ✅ It is far weaker (pKₐ ≈ 25 vs 4.8) — only metals and very strong bases remove the H, not water.",
+    "❌ The white precipitate with ammoniacal AgNO₃ proves any alkyne. ✅ Only terminal (1-) alkynes react — internal alkynes have no acidic H and give no acetylide.",
+    "❌ Hydration of ethyne gives ethanol. ✅ Markovnikov hydration with HgSO₄/H₂SO₄ gives the enol, which tautomerises to acetaldehyde (Kucherov reaction)."
+  ],
   "bounds": [
     "Covers only: alkynes, preparation from carbon, hydrogen, 2-dibromoethane (within Hydrocarbons).",
     "Out of scope here: topics of neighbouring units in Chemistry — don't mix them.",

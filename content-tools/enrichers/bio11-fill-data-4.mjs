@@ -1,0 +1,393 @@
+// Biology — empty-tab fill data, part 4: Class 11 — ecology, evolutionary
+// biology, heredity, human health, conservation, vegetation and biotechnology.
+
+export const TOPICS = {
+  "ecosystem-ecology": {
+    exercises: [
+      { id: "1", question: "Define ecology and explain biotic and abiotic factors with species interactions.", steps: ["Ecology — study of organism–environment relations", "Abiotic — light, temperature, water, soil", "Biotic — producers, consumers, decomposers", "Interactions — mutualism, competition, predation, parasitism"], answer: "Ecology examines organisms within interacting biotic and abiotic environments." },
+      { id: "2", question: "Describe the structural and functional aspects of pond and forest ecosystems.", steps: ["Pond — phytoplankton → zooplankton → fish; decomposers in mud", "Forest — layered canopy, understorey, floor; decomposer-rich soil", "Functional — energy flow, food webs, nutrient cycling in both", "Comparison — aquatic vs terrestrial energy bases"], answer: "Two model ecosystems compared in structure and function." },
+    ],
+    numericals: ["Component drill: build a pond ecosystem's trophic table (producer → tertiary consumer)."],
+    examNotes: ["Ecosystem answers need structure (who) + function (how energy/cycles flow) — both halves."],
+    mcs: [
+      { question: "The primary producers of a pond are:", options: ["Fish", "Phytoplankton", "Frogs", "Bacteria only"], answer: "B", explanation: "Basal energy capture." },
+      { question: "Decomposers include:", options: ["Green plants", "Bacteria and fungi", "Herbivores", "Carnivores"], answer: "B", explanation: "Organic matter recyclers." },
+    ],
+    specialNotes: ["Pond vs forest comparison answers shine when drawn as side-by-side tables."],
+    importantNotes: ["Ecology: organism–environment study with biotic/abiotic factors.", "Pond and forest as structural-functional models."],
+    confusion: ["❌ Ecology and environment are the same. ✅ Environment is the surroundings; ecology is the science of the relations."],
+    practice: ["Tabulate pond trophic levels.", "Define four species interactions with examples."],
+    practiceQuestions: ["Question bank: definitions + interactions + two ecosystems."],
+  },
+  "food-chain-web": {
+    exercises: [
+      { id: "1", question: "Explain food chains, food webs, trophic levels and ecological pyramids.", steps: ["Food chain — linear energy path (grass → deer → tiger)", "Food web — interconnected chains, stability", "Trophic levels — T1 producers to T4+ consumers", "Pyramids — number, biomass, energy; energy always upright"], answer: "Energy moves through trophic levels, branching into webs and obeying pyramid rules." },
+      { id: "2", question: "Define productivity (GPP, NPP) and give the 10% law.", steps: ["GPP — gross photosynthetic capture", "NPP — GPP minus respiration = stored energy", "10% law (Lindeman) — energy transfer between levels", "Consequence — short chains, few top predators"], answer: "Productivity metrics plus the 10% transfer law explain pyramid shape." },
+    ],
+    numericals: ["Energy-flow drill: if producers fix 10,000 kJ, compute energy at T2, T3, T4."],
+    examNotes: ["Draw the energy pyramid with figures — numeric pyramids demonstrate the 10% law convincingly."],
+    mcs: [
+      { question: "The 10% law was proposed by:", options: ["Odum", "Lindeman", "Tansley", "Darwin"], answer: "B", explanation: "Lindeman's trophic-dynamics." },
+      { question: "Which pyramid can be inverted?", options: ["Energy", "Number (forest)", "Both", "Neither"], answer: "B", explanation: "Few large trees, many insects." },
+    ],
+    specialNotes: ["Energy pyramids are always upright — explain via the 10% law; number pyramids can invert."],
+    importantTasks: ["Compute a three-step energy transfer from 10,000 kJ at producers."],
+    importantNotes: ["Trophic structure: chains, webs, levels, pyramids.", "NPP = GPP − respiration; 10% transfer law."],
+    confusion: ["❌ Food webs are less stable than chains. ✅ Webs buffer species loss — more pathways, more stability."],
+    practice: ["Compute a three-step energy transfer.", "Draw a five-species food web."],
+    practiceQuestions: ["Question bank: trophic levels + pyramids + productivity."],
+  },
+  "biogeochemical-cycles": {
+    exercises: [
+      { id: "1", question: "Describe the carbon and nitrogen cycles.", steps: ["Carbon — photosynthesis ↔ respiration, combustion, fossil fuels, ocean sink", "Nitrogen — fixation (biotic/abiotic) → nitrification → assimilation → denitrification", "Key microbes — Rhizobium, Nitrosomonas, Nitrobacter, Pseudomonas", "Human perturbations — CO2 rise, fertiliser excess"], answer: "Two element cycles with microbes as the nitrogen gatekeepers." },
+    ],
+    numericals: ["Cycle-diagram drill: draw both cycles with five labelled arrows each."],
+    examNotes: ["Cycle answers need reservoirs + processes + organisms — three-part completeness."],
+    mcs: [
+      { question: "Nitrogen fixation converts N2 to:", options: ["Nitrates directly", "Ammonia", "Protein", "N2O"], answer: "B", explanation: "NH3 first step." },
+      { question: "Denitrifying bacteria include:", options: ["Nitrosomonas", "Pseudomonas", "Rhizobium", "Nitrobacter"], answer: "B", explanation: "Returns N2 to air." },
+    ],
+    specialNotes: ["Phosphorus cycle lacks a gaseous phase — the standard contrast with C and N."],
+    importantNotes: ["C and N cycles: reservoirs, transformations, microbes.", "Human impacts: CO2 emissions, nitrogen over-fertilisation."],
+    confusion: ["❌ Nitrification and denitrification are opposites of the same thing. ✅ Nitrification oxidises ammonia to nitrate; denitrification reduces nitrate to N2 — different inputs."],
+    practice: ["Draw both cycles labelled.", "List the nitrogen-cycle microbes with roles."],
+    practiceQuestions: ["Question bank: cycles + microbes + perturbations."],
+  },
+  "ecological-adaptation-plants": {
+    exercises: [
+      { id: "1", question: "Describe hydrophyte and xerophyte adaptations.", steps: ["Hydrophytes — thin cuticle, aerenchyma, floating leaves, poorly developed roots (Hydrilla, water lily)", "Xerophytes — thick cuticle, sunken stomata, succulence, spines (cacti, Opuntia)", "Mesophytes — the middle ground", "Link each trait to its water challenge"], answer: "Water abundance and scarcity shape opposing structural suites." },
+    ],
+    numericals: ["Adaptation-matching drill: assign ten traits to hydrophytes or xerophytes."],
+    examNotes: ["Always tie the trait to the water condition — aerenchyma because of gas diffusion in water."],
+    mcs: [
+      { question: "Aerenchyma helps:", options: ["Water storage", "Gas diffusion in aquatic plants", "Sunken stomata", "Thick bark"], answer: "B", explanation: "Air-channel tissue." },
+      { question: "Sunken stomata are a feature of:", options: ["Hydrophytes", "Xerophytes", "Halophytes", "Epiphytes"], answer: "B", explanation: "Reduced transpiration." },
+    ],
+    specialNotes: ["Two Nepali examples: water hyacinth (hydrophyte), cactus/Euphorbia (xerophyte) — quote them."],
+    importantTasks: ["Match ten traits to plant groups and justify each."],
+    importantNotes: ["Hydrophytes: aerenchyma, floating leaves, reduced roots.", "Xerophytes: thick cuticle, sunken stomata, succulence."],
+    confusion: ["❌ Xerophytes lack leaves entirely. ✅ Many modify them into spines — modification, not absence."],
+    practice: ["Match ten traits to plant groups.", "Draw one hydrophyte and one xerophyte label sketch."],
+    practiceQuestions: ["Question bank: two plant groups + trait logic."],
+  },
+  "ecological-imbalances": {
+    exercises: [
+      { id: "1", question: "Explain greenhouse effect, climate change, ozone depletion and acid rain.", steps: ["Greenhouse — CO2/CH4 trap longwave radiation; warming", "Climate change — temperature, rainfall shift, glaciers", "Ozone — CFCs deplete stratospheric O3; UV harm; Montreal recovery", "Acid rain — SO2/NOx → pH < 5.6; forest/lake damage"], answer: "Four atmospheric imbalances with causes, mechanisms and remedies." },
+    ],
+    numericals: ["Cause–effect–remedy drill: three-column table for the four imbalances."],
+    examNotes: ["Distinguish greenhouse effect (natural, needed) from enhanced greenhouse (human, harmful) — the nuance scores."],
+    mcs: [
+      { question: "Ozone depletion is mainly caused by:", options: ["CO2", "CFCs", "CH4", "O2"], answer: "B", explanation: "Chlorine catalysis." },
+      { question: "Normal rain pH is about:", options: ["7.0", "5.6", "3.0", "9.0"], answer: "B", explanation: "Slightly acidic from CO2." },
+    ],
+    specialNotes: ["Nepal context: Himalayan glacier retreat as the local climate-change evidence."],
+    importantNotes: ["Four imbalances: greenhouse, climate change, ozone, acid rain.", "Each with cause–mechanism–remedy."],
+    confusion: ["❌ The greenhouse effect is wholly bad. ✅ Natural greenhouse keeps Earth habitable; the enhanced one is the problem."],
+    practice: ["Complete the four-imbalance table.", "Write one Himalayan climate-impact paragraph."],
+    practiceQuestions: ["Question bank: four imbalances + remedies."],
+  },
+  "life-origin": {
+    exercises: [
+      { id: "1", question: "Explain Oparin–Haldane theory and the Miller–Urey experiment.", steps: ["Oparin–Haldane — primordial reducing atmosphere → organic molecules → coacervates", "Miller–Urey — CH4, NH3, H2, water vapour + electric discharge → amino acids", "Significance — abiogenesis plausibility demonstrated", "Steps: chemical → coacervate → protobiont → cell"], answer: "Chemical evolution from a reducing atmosphere, experimentally supported by Miller–Urey." },
+    ],
+    numericals: ["Sequence drill: order the five stages from chemical evolution to first cells."],
+    examNotes: ["Name the gases and products of Miller–Urey precisely — examiners check specifics."],
+    mcs: [
+      { question: "Miller–Urey produced:", options: ["Nucleotides only", "Amino acids (glycine, alanine)", "Proteins", "Cells"], answer: "B", explanation: "Abiotic amino-acid synthesis." },
+      { question: "The early atmosphere was:", options: ["Oxygen-rich", "Reducing (H2, CH4, NH3)", "Nitrogen-free", "Dry"], answer: "B", explanation: "No free oxygen." },
+    ],
+    specialNotes: ["Coacervates and protobionts are pre-cell aggregates — define both terms if asked."],
+    importantNotes: ["Oparin–Haldane: chemical evolution in a reducing atmosphere.", "Miller–Urey: electric-discharge synthesis of amino acids."],
+    confusion: ["❌ Miller–Urey created life. ✅ It created organic precursors — a step toward, not the arrival of, life."],
+    practice: ["List Miller–Urey's gases and products.", "Sequence chemical-evolution stages."],
+    practiceQuestions: ["Question bank: theory + experiment + sequence."],
+  },
+  "evidences-evolution": {
+    exercises: [
+      { id: "1", question: "Discuss evidences of evolution from morphology, anatomy, palaeontology, embryology and biochemistry.", steps: ["Morphological — homologous vs analogous organs (forelimbs vs wings)", "Anatomical — pentadactyl limb, vestigial organs", "Palaeontological — fossil sequences (horse evolution)", "Embryological — similar vertebrate embryos", "Biochemical — DNA/protein universality"], answer: "Five independent evidence lines converge on common descent." },
+    ],
+    numericals: ["Evidence-matching drill: assign ten evidences to their categories."],
+    examNotes: ["Homologous (common origin, different function) vs analogous (different origin, same function) — the top distinction."],
+    mcs: [
+      { question: "Wings of bat and butterfly are:", options: ["Homologous", "Analogous", "Vestigial", "Identical"], answer: "B", explanation: "Different origin, same function." },
+      { question: "Vestigial organs evidence:", options: ["Creation", "Evolutionary history", "Mutation", "Nothing"], answer: "B", explanation: "Reduced former structures." },
+    ],
+    specialNotes: ["The fossil horse series (Eohippus → Equus) is the palaeontological exemplar to cite."],
+    importantNotes: ["Five evidence lines: morphology, anatomy, palaeontology, embryology, biochemistry.", "Homology vs analogy distinction."],
+    confusion: ["❌ Homologous organs look alike. ✅ They share STRUCTURE and origin; appearance may differ (human arm vs whale flipper)."],
+    practice: ["Sort ten evidences by category.", "Write the homology/analogy table."],
+    practiceQuestions: ["Question bank: five evidences + key terms."],
+  },
+  "theories-evolution": {
+    exercises: [
+      { id: "1", question: "Compare Lamarckism, Darwinism and Neo-Darwinism.", steps: ["Lamarckism — inheritance of acquired characters; use/disuse; disproved largely", "Darwinism — variation + natural selection + survival of the fittest", "Neo-Darwinism — Darwinism + genetics (mutation, recombination as variation source)", "Critiques of each"], answer: "Evolutionary thought progressed from acquired-character inheritance to gene-based selection." },
+    ],
+    numericals: ["Theory-matching drill: assign ten statements to Lamarck/Darwin/Neo-Darwin."],
+    examNotes: ["Critique marks: explain WHY Lamarckism fails (somatic changes not inherited)."],
+    mcs: [
+      { question: "The giraffe-neck example belongs to:", options: ["Darwinism", "Lamarckism", "Neo-Darwinism", "Mutation theory"], answer: "B", explanation: "Acquired-character logic." },
+      { question: "Neo-Darwinism adds:", options: ["Use/disuse", "Genetic basis of variation", "Vitalism", "Special creation"], answer: "B", explanation: "Mutation/recombination." },
+    ],
+    specialNotes: ["De Vries' mutation theory is a minor companion — one line if asked."],
+    importantNotes: ["Lamarckism: acquired characters (largely rejected).", "Darwinism + Neo-Darwinism: selection on genetic variation."],
+    confusion: ["❌ Darwin knew about genes. ✅ He inferred inheritance without knowing mechanisms — genetics came later."],
+    practice: ["Match ten statements to theories.", "Write one critique paragraph each."],
+    practiceQuestions: ["Question bank: three theories + critiques."],
+  },
+  "human-evolution": {
+    exercises: [
+      { id: "1", question: "Describe man's position in the animal kingdom.", steps: ["Kingdom Animalia → Chordata → Mammalia → Primates → Hominidae → Homo sapiens", "Primate characters — stereoscopic vision, nails, opposable thumb", "Distinctive human traits — bipedalism, large brain, language"], answer: "Man is a primate mammal distinguished by bipedalism, brain and culture." },
+      { id: "2", question: "Trace human evolution from anthropoid ancestors to modern man.", steps: ["Dryopithecus/Australopithecus — bipedal beginnings", "Homo habilis — tool-making", "Homo erectus — fire, upright", "Neanderthal — robust, culture", "Cro-Magnon/Homo sapiens — art, language"], answer: "A lineage from apelike ancestors through tool-users to modern humans." },
+    ],
+    numericals: ["Timeline drill: place five hominids in chronological order with one feature each."],
+    examNotes: ["Each hominid needs one signature feature (Australopithecus — bipedal; habilis — tools)."],
+    mcs: [
+      { question: "The first true tool-maker was:", options: ["Australopithecus", "Homo habilis", "Homo erectus", "Homo sapiens"], answer: "B", explanation: "'Handy man'." },
+      { question: "Neanderthal man is classified as:", options: ["Homo sapiens neanderthalensis", "Homo erectus", "Australopithecus", "Gorilla"], answer: "A", explanation: "A sapiens subspecies." },
+    ],
+    specialNotes: ["Evolution is a bush, not a ladder — mention coexisting hominids for depth."],
+    importantNotes: ["Human evolution: Dryopithecus → Australopithecus → Homo habilis → erectus → sapiens.", "Key innovations: bipedalism, tools, brain, culture."],
+    confusion: ["❌ Humans evolved from modern chimpanzees. ✅ Both share a common anthropoid ancestor — chimps are cousins, not ancestors."],
+    practice: ["Order five hominids chronologically.", "Write man's full classification."],
+    practiceQuestions: ["Question bank: position + lineage + features."],
+  },
+  "monkeys-apes-man": {
+    exercises: [
+      { id: "1", question: "Distinguish New World monkeys, Old World monkeys, apes and man.", steps: ["New World — prehensile tail, arboreal, flat nose (spider monkey)", "Old World — non-prehensile tail, ischial callosities (macaque)", "Apes — tailless, larger brain (gorilla, chimp)", "Man — bipedal, language, culture"], answer: "Four primate grades distinguished by tail, locomotion and brain." },
+    ],
+    numericals: ["Comparison drill: four-row table (tail, habitat, posture, brain) across the four groups."],
+    examNotes: ["Tail presence/prehensility is the fastest differentiator — lead with it."],
+    mcs: [
+      { question: "A prehensile tail occurs in:", options: ["Old World monkeys", "New World monkeys", "Apes", "Humans"], answer: "B", explanation: "American monkeys." },
+      { question: "Apes lack:", options: ["Hair", "Tails", "Opposable thumbs", "Vision"], answer: "B", explanation: "Tailless primates." },
+    ],
+    specialNotes: ["Rhesus monkey (Old World) vs spider monkey (New World) — the standard example pair."],
+    importantNotes: ["Primate grades: New World, Old World, apes, man.", "Keyed by tail, callosities, brain and bipedalism."],
+    practice: ["Build the four-group table.", "Match five species to groups."],
+    practiceQuestions: ["Question bank: group comparisons."],
+  },
+  "mendel-laws": {
+    exercises: [
+      { id: "1", question: "State Mendel's laws of inheritance with crosses.", steps: ["Dominance — Tt shows tall (dominant masks)", "Segregation — alleles separate; F2 3:1 in monohybrid", "Independent assortment — 9:3:3:1 in dihybrid", "Show Punnett squares"], answer: "Three laws demonstrated by monohybrid and dihybrid ratios." },
+    ],
+    numericals: ["Cross-drill: solve Tt × tt and RrYy × RrYy with ratios."],
+    examNotes: ["Draw the Punnett square every time — it is the expected working."],
+    mcs: [
+      { question: "Dihybrid F2 ratio (complete dominance):", options: ["3:1", "1:1", "9:3:3:1", "1:2:1"], answer: "C", explanation: "Independent assortment." },
+      { question: "Mendel worked on:", options: ["Fruit fly", "Pea", "Maize", "Mouse"], answer: "B", explanation: "Pisum sativum." },
+    ],
+    specialNotes: ["Why peas: self-pollination, distinct traits, short cycle — a ready short answer."],
+    importantNotes: ["Laws: dominance, segregation, independent assortment.", "Signature ratios: 3:1 and 9:3:3:1."],
+    confusion: ["❌ Mendel's laws always hold. ✅ Linkage and epistasis modify them — laws assume independent genes."],
+    practice: ["Solve one mono- and one dihybrid cross.", "Define the three laws with ratios."],
+    practiceQuestions: ["Question bank: laws + crosses + ratios."],
+  },
+  "incomplete-codominance": {
+    exercises: [
+      { id: "1", question: "Distinguish incomplete dominance from codominance.", steps: ["Incomplete dominance — heterozygote intermediate (red × white = pink, 1:2:1)", "Codominance — both alleles expressed (AB blood; roan cattle)", "Neither shows simple dominance", "Genotypic vs phenotypic ratios differ"], answer: "Blending expression vs simultaneous expression of both alleles." },
+    ],
+    numericals: ["Cross-drill: solve red × white snapdragon and IAIB × IAi, giving ratios."],
+    examNotes: ["4 o'clock/snapdragon (incomplete) vs ABO blood (codominance) — the two named examples."],
+    mcs: [
+      { question: "Pink snapdragon shows:", options: ["Complete dominance", "Incomplete dominance", "Codominance", "Epistasis"], answer: "B", explanation: "Intermediate phenotype." },
+      { question: "AB blood group demonstrates:", options: ["Incomplete dominance", "Codominance", "Recessiveness", "Linkage"], answer: "B", explanation: "Both alleles visible." },
+    ],
+    specialNotes: ["In incomplete dominance, F2 phenotypic = genotypic ratio (1:2:1) — a neat MCQ point."],
+    importantNotes: ["Incomplete dominance: intermediate heterozygote (1:2:1).", "Codominance: both alleles expressed (AB blood)."],
+    confusion: ["❌ Pink flowers mean blending inheritance. ✅ Alleles remain discrete — F2 recovers red and white; genes do not blend."],
+    practice: ["Solve both model crosses.", "Write the distinction table."],
+    practiceQuestions: ["Question bank: definitions + crosses + examples."],
+  },
+  "pathogens-diseases": {
+    exercises: [
+      { id: "1", question: "Match pathogens to the diseases they cause with symptoms and control.", steps: ["Plasmodium — malaria; Anopheles; fever cycles", "Dengue virus — Aedes aegypti; haemorrhagic fever", "Wuchereria — filariasis; Culex; lymphoedema", "Ascaris — ascariasis; faecal-oral; abdominal symptoms", "Streptococcus pneumoniae — pneumonia; Salmonella typhi — typhoid; Mycobacterium tuberculosis — TB"], answer: "A pathogen–vector/transmission–symptom–control table for seven diseases." },
+    ],
+    numericals: ["Matching drill: complete the disease–pathogen–vector–control table from memory."],
+    examNotes: ["Disease answers need pathogen + transmission + one symptom + one control — four-part completeness."],
+    mcs: [
+      { question: "Dengue is transmitted by:", options: ["Anopheles", "Aedes aegypti", "Culex", "Housefly"], answer: "B", explanation: "Day-biting vector." },
+      { question: "Typhoid is caused by:", options: ["Virus", "Salmonella typhi", "Protozoa", "Fungus"], answer: "B", explanation: "Bacterial enteric fever." },
+    ],
+    specialNotes: ["Nepal's public-health frame: dengue rising in Tarai; TB control via DOTS — local hooks strengthen answers."],
+    importantNotes: ["Seven syllabus diseases with pathogen, vector/transmission, symptom, control.", "Distinguish vector-borne (malaria, dengue, filariasis) from faecal-oral and airborne."],
+    confusion: ["❌ Malaria and dengue share the same vector. ✅ Anopheles vs Aedes — different mosquitoes, different controls."],
+    practice: ["Fill the seven-disease table.", "Write one control plan for dengue."],
+    practiceQuestions: ["Question bank: matching + transmission + control."],
+  },
+  "immune-system": {
+    exercises: [
+      { id: "1", question: "Describe the immune system: innate and adaptive immunity.", steps: ["Innate — barriers (skin, mucosa), phagocytes, NK cells, inflammation; nonspecific, fast", "Adaptive — B/T lymphocytes, specificity, memory", "Humoral (antibodies) vs cell-mediated (cytotoxic T)", "Cooperation — APCs present antigen"], answer: "A two-tier defence: fast nonspecific innate responses plus specific memory-based adaptive immunity." },
+    ],
+    numericals: ["Defence drill: sort ten defences into innate vs adaptive."],
+    examNotes: ["The table: innate = fast/nonspecific/no memory; adaptive = slow/specific/memory — memorise the axes."],
+    mcs: [
+      { question: "Antibodies are produced by:", options: ["T cells", "B cells (plasma cells)", "Macrophages", "Platelets"], answer: "B", explanation: "Humoral arm." },
+      { question: "Immune memory is a property of:", options: ["Innate immunity", "Adaptive immunity", "Skin", "Fever"], answer: "B", explanation: "Lymphocyte memory." },
+    ],
+    specialNotes: ["First vs second exposure graph (primary/secondary response) is a high-value sketch."],
+    importantNotes: ["Immunity: innate (barriers, phagocytes) + adaptive (B/T lymphocytes).", "Humoral vs cell-mediated arms."],
+    confusion: ["❌ Innate immunity is weaker than adaptive. ✅ It is faster and first-line — different roles, not ranking."],
+    practice: ["Sort ten defences by tier.", "Draw the primary/secondary response graph."],
+    practiceQuestions: ["Question bank: tiers + cells + memory."],
+  },
+  "biodiversity-conservation": {
+    exercises: [
+      { id: "1", question: "Define biodiversity and discuss its conservation.", steps: ["Biodiversity — variety of genes, species, ecosystems", "Values — ecological, economic, ethical", "Threats — habitat loss, invasion, overexploitation, pollution, climate", "Conservation — protected areas, species programmes, community forestry"], answer: "Biodiversity spans three levels; conservation addresses its named threats through multiple strategies." },
+    ],
+    numericals: ["Threat–strategy drill: match five threats to five conservation responses."],
+    examNotes: ["Structure answers by the three levels (gene, species, ecosystem) — examiners look for the framework."],
+    mcs: [
+      { question: "Biodiversity has levels at:", options: ["One", "Three (gene, species, ecosystem)", "Ten", "Two"], answer: "B", explanation: "The canonical triad." },
+      { question: "The main global biodiversity threat is:", options: ["Wind", "Habitat loss", "Noise", "Tides"], answer: "B", explanation: "Land-use change." },
+    ],
+    specialNotes: ["Nepal: community forestry as a successful conservation strategy — the local evidence."],
+    importantNotes: ["Biodiversity: genetic, species, ecosystem levels.", "Conservation matches strategies to threats."],
+    confusion: ["❌ Conservation means total non-use. ✅ Sustainable use is conservation — protection AND wise use."],
+    practice: ["Match five threats to strategies.", "List three biodiversity values."],
+    practiceQuestions: ["Question bank: levels + threats + strategies."],
+  },
+  "protected-areas": {
+    exercises: [
+      { id: "1", question: "Describe Nepal's national parks, wildlife reserves, conservation areas and Ramsar sites.", steps: ["National parks — full protection (Chitwan, Sagarmatha, Bardiya)", "Wildlife reserves — species-focused (Koshi Tappu)", "Conservation areas — community-linked (Annapurna, Kanchenjunga)", "Biodiversity hotspots — Himalaya region", "Ramsar — wetland sites (Koshi Tappu, Bish Hazari)"], answer: "A tiered protected-area network covering species, landscapes and wetlands." },
+    ],
+    numericals: ["Site-matching drill: place ten Nepali protected areas in their categories."],
+    examNotes: ["Know at least two examples per category — 'Chitwan and Sagarmatha' beats 'national parks exist'."],
+    mcs: [
+      { question: "Koshi Tappu is primarily a:", options: ["National park", "Wildlife reserve (Ramsar wetland)", "Buffer zone", "Hunting reserve"], answer: "B", explanation: "Waterbird and wild buffalo reserve." },
+      { question: "Annapurna is a:", options: ["National park", "Conservation area", "Reserve", "Hotspot"], answer: "B", explanation: "Community-managed ACA." },
+    ],
+    specialNotes: ["IUCN categories (Ia–VI) frame protected-area types globally — one line if asked."],
+    importantNotes: ["Protected-area tiers: national parks, reserves, conservation areas, Ramsar wetlands.", "Nepal exemplars for each tier."],
+    confusion: ["❌ All protected areas ban all use. ✅ Categories differ — conservation areas allow community use by design."],
+    practice: ["Match ten sites to categories.", "Write one Ramsar-site paragraph."],
+    practiceQuestions: ["Question bank: categories + Nepali examples."],
+  },
+  "wildlife-conservation": {
+    exercises: [
+      { id: "1", question: "Discuss wildlife importance, causes of extinction and conservation strategies.", steps: ["Importance — ecological balance, genetic resource, tourism, ethics", "Extinction causes — habitat loss, overhunting, invasion, pollution, climate", "In-situ — parks, reserves, community forestry", "Ex-situ — zoos, seed banks, cryopreservation", "Legal — acts, CITES, REDD+"], answer: "Wildlife matters ecologically and economically; extinction is multi-causal; strategies span site, species and law." },
+    ],
+    numericals: ["Cause–strategy drill: match five extinction causes to five counter-strategies."],
+    examNotes: ["Group strategies as in-situ vs ex-situ vs legal — the three-way grouping is the expected frame."],
+    mcs: [
+      { question: "Seed banks exemplify:", options: ["In-situ conservation", "Ex-situ conservation", "Exploitation", "Restoration"], answer: "B", explanation: "Off-site storage." },
+      { question: "CITES regulates:", options: ["Fishing quotas only", "International wildlife trade", "Air quality", "Mining"], answer: "B", explanation: "Trade convention." },
+    ],
+    specialNotes: ["Tiger and rhino recovery in Nepal is the success story to cite — numbers-optional, principle-essential."],
+    importantNotes: ["Wildlife value + extinction causes + three strategy groups.", "CITES and national law as the legal layer."],
+    confusion: ["❌ Ex-situ conservation is superior. ✅ In-situ preserves ecosystems and ongoing evolution — the primary strategy."],
+    practice: ["Match causes to strategies.", "List two in-situ and two ex-situ methods."],
+    practiceQuestions: ["Question bank: importance + causes + strategies."],
+  },
+  "iucn-categories": {
+    exercises: [
+      { id: "1", question: "Explain the IUCN categories of threatened species.", steps: ["Extinct (EX), Extinct in the Wild (EW)", "Critically Endangered (CR), Endangered (EN), Vulnerable (VU) — 'threatened'", "Near Threatened (NT), Least Concern (LC)", "Data Deficient (DD), Not Evaluated (NE)"], answer: "A nine-category risk scale; CR/EN/VU constitute the threatened group." },
+    ],
+    numericals: ["Category-ordering drill: arrange the nine categories by risk level."],
+    examNotes: ["Red List vs Red Data Book distinction — list is dynamic; book is the archival record."],
+    mcs: [
+      { question: "'Threatened' comprises:", options: ["NT + LC", "CR + EN + VU", "EX + EW", "DD only"], answer: "B", explanation: "The three highest risk classes." },
+      { question: "A species known only from captivity is:", options: ["EX", "EW", "CR", "DD"], answer: "B", explanation: "Extinct in the Wild." },
+    ],
+    specialNotes: ["Criteria (population size, decline rate, range) drive category assignment — name two criteria."],
+    importantNotes: ["IUCN scale: EX → EW → CR → EN → VU → NT → LC (+DD, NE).", "Threatened = CR + EN + VU."],
+    confusion: ["❌ DD means the species is safe. ✅ Data Deficient means we lack information — often a red flag itself."],
+    practice: ["Order the nine categories.", "Assign five Nepali species to categories."],
+    practiceQuestions: ["Question bank: categories + criteria."],
+  },
+  "endangered-nepal": {
+    exercises: [
+      { id: "1", question: "List endangered species of Nepal and the conservation actions for them.", steps: ["Mammals — tiger, one-horned rhino, snow leopard, red panda, wild buffalo", "Birds — Bengal florican, sarus crane", "Reptiles/fish — gharial, golden mahseer", "Actions — habitat protection, anti-poaching, community programmes, translocation"], answer: "Nepal's flagship endangered species and the multi-pronged conservation responses." },
+    ],
+    numericals: ["Species–threat–action drill: complete a three-column table for five species."],
+    examNotes: ["Pair each species with its main threat (rhino — poaching; gharial — habitat) — pairs score."],
+    mcs: [
+      { question: "The one-horned rhino is concentrated in:", options: ["Sagarmatha", "Chitwan National Park", "Rara", "Kanchenjunga"], answer: "B", explanation: "Terai grasslands." },
+      { question: "The snow leopard inhabits:", options: ["Terai", "High Himalaya", "Koshi wetlands", "Farmlands"], answer: "B", explanation: "Alpine predator." },
+    ],
+    specialNotes: ["Zero-poaching years in Nepal are the citable success — one sentence of context."],
+    importantNotes: ["Flagship endangered species: tiger, rhino, snow leopard, gharial, Bengal florican.", "Actions: protection, anti-poaching, community engagement."],
+    confusion: ["❌ Endangered and vulnerable are identical terms. ✅ Endangered is a higher IUCN risk class than vulnerable."],
+    practice: ["Build the species–threat–action table.", "Write one success-story paragraph."],
+    practiceQuestions: ["Question bank: species + threats + actions."],
+  },
+  "vegetation-types": {
+    exercises: [
+      { id: "1", question: "Describe the major vegetation types of Nepal.", steps: ["Tropical — Terai sal forests, grasslands", "Subtropical — hill Chir pine, mixed broadleaf", "Temperate — oak, rhododendron, upper hills", "Subalpine/alpine — birch, juniper, alpine meadows; nival zone above", "Altitudinal zonation as the organising principle"], answer: "Nepal's vegetation grades with altitude from tropical sal to alpine meadows." },
+    ],
+    numericals: ["Zonation drill: place ten plant species in their altitudinal zones."],
+    examNotes: ["Answer by altitude bands with one species per band — the zonation logic is the mark."],
+    mcs: [
+      { question: "Sal forests dominate the:", options: ["Alpine zone", "Terai (tropical)", "Nival zone", "Subalpine"], answer: "B", explanation: "Lowland Shorea." },
+      { question: "Rhododendron forests typify:", options: ["Terai", "Mid-hills (temperate)", "Deserts", "Wetlands"], answer: "B", explanation: "Nepal's national flower zone." },
+    ],
+    specialNotes: ["Nepal's compressed altitudinal gradient (60 m–8,848 m) explains its extraordinary floristic diversity."],
+    importantNotes: ["Nepali vegetation: tropical → subtropical → temperate → subalpine → alpine → nival.", "Altitude and aspect drive the zones."],
+    confusion: ["❌ Nepal's vegetation is uniform. ✅ The altitude gradient creates one of Earth's fastest vegetation successions."],
+    practice: ["Place ten species in zones.", "Draw an altitudinal zonation diagram."],
+    practiceQuestions: ["Question bank: zones + species + zonation logic."],
+  },
+  "in-situ-ex-situ": {
+    exercises: [
+      { id: "1", question: "Compare in-situ and ex-situ conservation with examples.", steps: ["In-situ — protection in natural habitat: protected areas, community forests", "Ex-situ — off-site: botanical gardens, seed banks, tissue culture, cryopreservation", "Advantages of each", "Complementarity — both needed"], answer: "On-site conservation preserves ecosystems; off-site backs up genetic material — complementary strategies." },
+    ],
+    numericals: ["Method-matching drill: assign eight methods to in-situ or ex-situ."],
+    examNotes: ["Give two Nepali examples of each (in-situ: Chitwan; ex-situ: National Herbarium/seed banks)."],
+    mcs: [
+      { question: "A botanical garden is:", options: ["In-situ", "Ex-situ", "Restoration", "Habitat corridor"], answer: "B", explanation: "Cultivated off-site." },
+      { question: "Community forestry is:", options: ["Ex-situ", "In-situ", "Illegal", "Mining"], answer: "B", explanation: "On-site management." },
+    ],
+    specialNotes: ["Seed banks store orthodox seeds; recalcitrant seeds (many tropical trees) need field gene banks — a nuance point."],
+    importantNotes: ["In-situ: protected areas, community forests.", "Ex-situ: botanical gardens, seed banks, tissue culture, cryopreservation."],
+    confusion: ["❌ In-situ and ex-situ compete. ✅ They complement — ex-situ insures what in-situ cannot hold."],
+    practice: ["Match eight methods to categories.", "Write one Nepali example per category."],
+    practiceQuestions: ["Question bank: comparison + examples."],
+  },
+  "environment-human-activities": {
+    exercises: [
+      { id: "1", question: "Discuss interactions between natural environment, vegetation and human activities.", steps: ["Natural drivers — climate, soil, altitude shape vegetation", "Human uses — agriculture, grazing, fuelwood, timber", "Impacts — deforestation, fragmentation, invasion", "Positive management — community forestry, agroforestry, restoration"], answer: "Vegetation reflects both natural gradients and human use; management can reverse degradation." },
+    ],
+    numericals: ["Impact-drill: list five human activities with their vegetation effects and one mitigation each."],
+    examNotes: ["Balance the answer: impacts AND positive management — one-sided answers score lower."],
+    mcs: [
+      { question: "Community forestry in Nepal has led to:", options: ["Deforestation", "Forest regeneration and livelihoods", "Mining growth", "Nothing"], answer: "B", explanation: "A recognised success." },
+      { question: "Shifting cultivation mainly causes:", options: ["Forest growth", "Habitat loss and soil degradation", "Ozone recovery", "Species richness increase"], answer: "B", explanation: "Clearing pressure." },
+    ],
+    specialNotes: ["Community forestry (user groups) is Nepal's flagship positive case — cite it in management answers."],
+    importantNotes: ["Vegetation = natural gradients × human use.", "Positive tools: community forestry, agroforestry, restoration."],
+    confusion: ["❌ Humans only harm vegetation. ✅ Stewardship (community forests) shows humans can regenerate it too."],
+    practice: ["List five impacts with mitigations.", "Summarise one community-forest case."],
+    practiceQuestions: ["Question bank: interactions + impacts + management."],
+  },
+  "biotech-principles-11": {
+    exercises: [
+      { id: "1", question: "State the principles of biotechnology.", steps: ["Use of living systems/organisms for products", "Core tools — restriction enzymes, vectors, host cells", "rDNA technology — cut, join, transfer, express", "Applications preview"], answer: "Biotechnology applies biological systems and molecular tools to make useful products." },
+    ],
+    numericals: ["Tool-drill: name the tool for five tasks (cutting DNA, carrying genes, etc.)."],
+    examNotes: ["Define biotechnology (application of biological systems for products) before listing tools — definition first."],
+    mcs: [
+      { question: "DNA is cut by:", options: ["Ligase", "Restriction endonucleases", "Polymerase", "Helicase"], answer: "B", explanation: "Molecular scissors." },
+      { question: "Fragments are joined by:", options: ["Restriction enzymes", "DNA ligase", "Primers", "Vectors"], answer: "B", explanation: "Molecular glue." },
+    ],
+    specialNotes: ["Scissors-and-glue analogy (restriction enzyme/ligase) makes rDNA logic memorable."],
+    importantNotes: ["Biotechnology = biological systems + molecular tools → products.", "Core tools: restriction enzymes, ligase, vectors, hosts."],
+    confusion: ["❌ Biotechnology is only genetic engineering. ✅ It includes fermentation, tissue culture and traditional processes too."],
+    practice: ["Name tools for five molecular tasks.", "Outline the rDNA workflow in four steps."],
+    practiceQuestions: ["Question bank: definition + tools + workflow."],
+  },
+  "biotech-agri-medicine": {
+    exercises: [
+      { id: "1", question: "Discuss applications of biotechnology in agriculture and medicine.", steps: ["Agriculture — Bt crops, herbicide tolerance, virus resistance, tissue culture, biofertilisers", "Medicine — recombinant insulin, vaccines, gene therapy, diagnostics", "Benefits vs concerns", "Nepal relevance — tissue-culture banana, disease diagnostics"], answer: "Biotechnology improves crops and medicines, with balanced consideration of concerns." },
+    ],
+    numericals: ["Application-drill: list five agricultural and five medical biotech products."],
+    examNotes: ["Answer in two labelled halves (agriculture/medicine) with one example each — structure earns marks."],
+    mcs: [
+      { question: "Bt crops express a toxin from:", options: ["Agrobacterium", "Bacillus thuringiensis", "E. coli", "Rhizobium"], answer: "B", explanation: "Insecticidal protein source." },
+      { question: "Humulin (recombinant insulin) is produced in:", options: ["Cows only", "Engineered bacteria/yeast", "Corn", "Fungus only"], answer: "B", explanation: "Microbial factories." },
+    ],
+    specialNotes: ["Bt toxin is activated in insect gut alkaline pH — the specificity explanation is a favourite."],
+    importantNotes: ["Agricultural biotech: Bt crops, tissue culture, biofertilisers.", "Medical biotech: recombinant proteins, vaccines, gene therapy."],
+    confusion: ["❌ Bt cotton harms humans via its toxin. ✅ The activated toxin is insect-gut-specific; it is inert in humans."],
+    practice: ["List five agri and five medical applications.", "Explain the Bt mechanism in five steps."],
+    practiceQuestions: ["Question bank: applications + mechanisms."],
+  },
+};

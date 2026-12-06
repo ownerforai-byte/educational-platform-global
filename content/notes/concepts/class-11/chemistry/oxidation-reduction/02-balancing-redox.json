@@ -186,7 +186,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Balance by the ion-electron method (acidic): MnO₄⁻ + C₂O₄²⁻ → Mn²⁺ + CO₂.",
+      "steps": [
+        "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O",
+        "C₂O₄²⁻ → 2CO₂ + 2e⁻ (×5)",
+        "Add and cancel electrons"
+      ],
+      "answer": "2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂ + 8H₂O."
+    },
+    {
+      "id": "2",
+      "question": "Balance by oxidation number: Fe₂O₃ + CO → Fe + CO₂.",
+      "steps": [
+        "Fe +3 → 0: gain 3 per Fe, 6 per Fe₂O₃",
+        "C +2 → +4: lose 2 per CO → ×3",
+        "Fe₂O₃ + 3CO → 2Fe + 3CO₂"
+      ],
+      "answer": "Fe₂O₃ + 3CO → 2Fe + 3CO₂."
+    },
+    {
+      "id": "3",
+      "question": "Balance in basic medium: MnO₄⁻ + I⁻ → MnO₂ + I₂.",
+      "steps": [
+        "MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂ + 4OH⁻",
+        "2I⁻ → I₂ + 2e⁻ (×3)",
+        "Electrons cancel: 6e⁻ each side"
+      ],
+      "answer": "2MnO₄⁻ + 6I⁻ + 4H₂O → 2MnO₂ + 3I₂ + 8OH⁻."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "ElectrochemistrySim",

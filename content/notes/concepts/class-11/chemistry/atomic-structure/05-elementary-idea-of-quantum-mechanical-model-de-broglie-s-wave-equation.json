@@ -38,7 +38,11 @@
     "Out of scope: detailed Schrödinger equation solutions, relativistic wave equations, QFT — later topics.",
     "State the limit/condition where a rule stops being valid before applying it."
   ],
-  "practice": [],
+  "practice": [
+    "State de Broglie's relation λ = h/mv and compute λ for an electron accelerated through 100 V.",
+    "Show why wave character is observable for electrons but negligible for cricket balls.",
+    "Explain how the wave equation leads to orbitals as probability distributions, not paths."
+  ],
   "universalFacts": [
     "de Broglie: λ = h/p = h/mv (non-relativistic); symmetry with photon λ = h/p.",
     "Standing wave: nλ = 2πr → mvr = nħ (Bohr's quantisation explained).",
@@ -115,64 +119,148 @@
   "mcqs": [
     {
       "question": "The de Broglie wavelength of a particle is inversely proportional to its:",
-      "options": ["Mass only", "Velocity only", "Momentum", "Kinetic energy squared"],
+      "options": [
+        "Mass only",
+        "Velocity only",
+        "Momentum",
+        "Kinetic energy squared"
+      ],
       "answer": "C",
       "explanation": "λ = h/p where p = mv is momentum."
     },
     {
       "question": "The physically significant quantity in the quantum-mechanical model is:",
-      "options": ["ψ", "ψ²", "E", "V"],
+      "options": [
+        "ψ",
+        "ψ²",
+        "E",
+        "V"
+      ],
       "answer": "B",
       "explanation": "|ψ|² is the probability density (Born rule); ψ itself is a complex amplitude."
     },
     {
       "question": "de Broglie wavelength of 100 V electron:",
-      "options": ["1.23 nm", "0.123 nm", "0.0123 nm", "12.3 nm"],
+      "options": [
+        "1.23 nm",
+        "0.123 nm",
+        "0.0123 nm",
+        "12.3 nm"
+      ],
       "answer": "B",
       "explanation": "λ = 1.226/√100 = 0.123 nm."
     },
     {
       "question": "Standing wave condition for Bohr orbit:",
-      "options": ["λ = 2πr", "nλ = 2πr", "2λ = πr", "λ = πr"],
+      "options": [
+        "λ = 2πr",
+        "nλ = 2πr",
+        "2λ = πr",
+        "λ = πr"
+      ],
       "answer": "B",
       "explanation": "n wavelengths fit around circumference: nλ = 2πr."
     },
     {
       "question": "Davisson-Germer experiment used:",
-      "options": ["Electrons on gold foil", "54 V electrons on Ni(111) crystal", "X-rays on NaCl", "Alpha particles on mica"],
+      "options": [
+        "Electrons on gold foil",
+        "54 V electrons on Ni(111) crystal",
+        "X-rays on NaCl",
+        "Alpha particles on mica"
+      ],
       "answer": "B",
       "explanation": "54 V electrons on single crystal Ni(111); Bragg peak at 50°."
     },
     {
       "question": "Wave function ψ represents:",
-      "options": ["Probability", "Probability amplitude", "Energy", "Momentum"],
+      "options": [
+        "Probability",
+        "Probability amplitude",
+        "Energy",
+        "Momentum"
+      ],
       "answer": "B",
       "explanation": "ψ is complex probability amplitude; |ψ|² is probability density."
     },
     {
       "question": "Phase velocity vs group velocity for matter waves:",
-      "options": ["v_p = v_g = v", "v_p = v, v_g > v", "v_g = v, v_p > v", "v_p = v_g > v"],
+      "options": [
+        "v_p = v_g = v",
+        "v_p = v, v_g > v",
+        "v_g = v, v_p > v",
+        "v_p = v_g > v"
+      ],
       "answer": "C",
       "explanation": "Group velocity v_g = dω/dk = v (particle speed); phase velocity v_p = ω/k = E/p > v."
     },
     {
       "question": "Physical significance of |ψ|²:",
-      "options": ["Energy density", "Probability density", "Momentum density", "Charge density"],
+      "options": [
+        "Energy density",
+        "Probability density",
+        "Momentum density",
+        "Charge density"
+      ],
       "answer": "B",
       "explanation": "Born rule: |ψ|² = probability per unit volume of finding the particle."
     },
     {
       "question": "Time-independent Schrödinger equation (1D):",
-      "options": ["-ħ²/2m d²ψ/dx² + Vψ = Eψ", "dψ/dx = -iEt/ħ", "d²ψ/dx² = -k²ψ", "iħ dψ/dt = Hψ"],
+      "options": [
+        "-ħ²/2m d²ψ/dx² + Vψ = Eψ",
+        "dψ/dx = -iEt/ħ",
+        "d²ψ/dx² = -k²ψ",
+        "iħ dψ/dt = Hψ"
+      ],
       "answer": "A",
       "explanation": "-ħ²/2m d²ψ/dx² + V(x)ψ = Eψ (kinetic + potential = total energy)."
     },
     {
       "question": "Cricket ball (0.15 kg, 30 m/s) de Broglie wavelength:",
-      "options": ["1.47×10⁻³⁴ m", "1.47×10⁻¹⁰ m", "1.47×10⁻¹⁵ m", "1.47×10⁻²⁰ m"],
+      "options": [
+        "1.47×10⁻³⁴ m",
+        "1.47×10⁻¹⁰ m",
+        "1.47×10⁻¹⁵ m",
+        "1.47×10⁻²⁰ m"
+      ],
       "answer": "A",
       "explanation": "λ = h/mv = 6.626×10⁻³⁴/(0.15×30) = 1.47×10⁻³⁴ m (unobservable)."
     }
   ],
-  "mcs": []
+  "mcs": [
+    {
+      "question": "de Broglie wavelength is given by:",
+      "options": [
+        "λ = hv",
+        "λ = h/mv",
+        "λ = mc²",
+        "λ = mv/h"
+      ],
+      "answer": "B",
+      "explanation": "λ = h/p = h/mv."
+    },
+    {
+      "question": "Wave nature is significant for:",
+      "options": [
+        "Cricket ball",
+        "Moving electron",
+        "Stationary bodies",
+        "Planets"
+      ],
+      "answer": "B",
+      "explanation": "Only very small masses give measurable wavelengths."
+    },
+    {
+      "question": "The quantum mechanical model replaces Bohr's orbit with:",
+      "options": [
+        "A larger circle",
+        "An orbital — a probability cloud",
+        "A straight line",
+        "A fixed shell list"
+      ],
+      "answer": "B",
+      "explanation": "Ψ² gives probability density, not a path."
+    }
+  ]
 }

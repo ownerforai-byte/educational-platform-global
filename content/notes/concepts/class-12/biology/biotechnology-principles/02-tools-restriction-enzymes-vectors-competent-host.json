@@ -23,7 +23,7 @@
     "**Summary.** Scissors (restriction enzymes), tape (ligase), delivery truck (vector with ori + marker + cloning sites) and a willing factory (competent host) — four tools, one workflow. **Self-check:** can you draw EcoRI's cut and list the three vector requirements?"
   ],
   "confusion": [
-    "❌ treat \"Tools\" as one blob → ✅ split into: tools, restriction enzymes, vectors.",
+    "❌ Vectors carry genes into any cell automatically. ✅ Hosts must be made competent — membranes need permeabilising.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ vectors have magnitude + direction; a = aî + bĵ + c k̂. |a| = √(a²+b²+c²).."
@@ -58,9 +58,7 @@
     "|a| = √(a²+b²+c²)"
   ],
   "numericals": [
-    "Use  a·b = a₁b₁+a₂b₂+a₃b₃  — pick reasonable values, solve, and check the units.",
-    "Use  |a×b| = |a||b|sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  |a| = √(a²+b²+c²)  — pick reasonable values, solve, and check the units."
+    "Vector-drill: list five required plasmid features with functions."
   ],
   "keyPoints": [
     "• Tools",
@@ -96,5 +94,55 @@
     "Trick 2: Vector requirements: origin of replication (ori), selectable marker (antibiotic resistance), cloning site (MCS), small size, high copy number — five criteria.",
     "Trick 3: Competent host: CaCl2 + cold shock (0 °C → 42 °C) makes E. coli take up plasmids; alternatives: microinjection, gene gun (biolistics), electroporation — the methods list.",
     "Trick 4: Insertional inactivation: insert in lacZ/blue-white screening — the selection trick worth a mark."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe biotechnology tools: restriction enzymes, vectors and competent hosts.",
+      "steps": [
+        "Restriction enzymes — recognition sites, sticky/blunt ends; EcoRI example",
+        "Vectors — plasmids (origin, selectable marker, MCS), Ti-plasmid, lambda phage",
+        "Competent host — CaCl2 treatment, electroporation; E. coli standard",
+        "Reporter genes and markers for selection"
+      ],
+      "answer": "Three tool classes: cutters, carriers and transformable hosts."
+    }
+  ],
+  "examNotes": [
+    "Vector answers need the feature list (ori, marker, cloning site) — features are the marks."
+  ],
+  "mcs": [
+    {
+      "question": "The selectable marker in plasmids is usually:",
+      "options": [
+        "Random DNA",
+        "Antibiotic-resistance gene",
+        "Ori",
+        "MCS"
+      ],
+      "answer": "B",
+      "explanation": "Transformants survive selection."
+    },
+    {
+      "question": "Ti-plasmid vectors come from:",
+      "options": [
+        "E. coli",
+        "Agrobacterium tumefaciens",
+        "Lambda phage",
+        "Yeast"
+      ],
+      "answer": "B",
+      "explanation": "Crown-gall bacterium."
+    }
+  ],
+  "specialNotes": [
+    "Competence induction (CaCl2 + heat shock) is the standard transformation method — describe it."
+  ],
+  "importantNotes": [
+    "Tools: restriction enzymes, vectors (plasmid/Ti/phage), competent hosts.",
+    "Vector essentials: ori, selectable marker, cloning site."
+  ],
+  "importantTasks": [
+    "List the five essential plasmid-vector features with functions."
   ]
 }

@@ -19,7 +19,7 @@
     "Solve at least 5 problems on ecosystem structure and function from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Order decomposition steps."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -55,11 +55,7 @@
   ],
   "summary": "Ecosystem Structure and Function is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Ecosystem Structure and Function applies",
-    "Note 2: Ecosystem Structure and Function connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Ecosystem Structure and Function",
-    "Note 4: Remember the units and dimensions involved in Ecosystem Structure and Function",
-    "Note 5: Ecosystem Structure and Function frequently appears in examination questions"
+    "Decomposition rate depends on temperature and moisture — tropical litter breaks fastest."
   ],
   "importantStatements": [
     "Statement 1: Definition of Ecosystem Structure and Function",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Ecosystem Structure and Function"
   ],
   "importantNotes": [
-    "Note 1: Ecosystem Structure and Function is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Ecosystem Structure and Function",
-    "Note 3: Ecosystem Structure and Function has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Ecosystem Structure and Function",
-    "Note 5: Cross-check your answers using alternative methods for Ecosystem Structure and Function"
+    "Productivity: GPP → NPP after respiration.",
+    "Decomposition: five steps from fragmentation to mineralisation."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Ecosystem Structure and Function formula",
@@ -90,34 +83,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Ecosystem Structure and Function is in:",
+      "question": "NPP equals:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "GPP + R",
+        "GPP − R",
+        "R − GPP",
+        "GPP × R"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Stored after respiration."
     },
     {
-      "question": "For Ecosystem Structure and Function, which condition is necessary?",
+      "question": "Humification produces:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "CO2",
+        "Humus",
+        "Oxygen",
+        "Nitrogen gas"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Ecosystem Structure and Function?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Dark amorphous matter."
     },
     {
       "question": "Which statement about Ecosystem Structure and Function is FALSE?",
@@ -138,10 +123,46 @@
     "Concept 5: Connection between Ecosystem Structure and Function and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Ecosystem Structure and Function",
-    "Task 2: Derive the main formula for Ecosystem Structure and Function",
-    "Task 3: Create a concept map for Ecosystem Structure and Function",
-    "Task 4: Practice previous year exam questions on Ecosystem Structure and Function",
-    "Task 5: Explain Ecosystem Structure and Function to a peer or study group"
+    "Order the five decomposition steps and compute one NPP."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe ecosystem structure and function: productivity and decomposition.",
+      "steps": [
+        "Structure — standing crop, species composition, stratification",
+        "Productivity — GPP, NPP, secondary productivity",
+        "Decomposition — fragmentation, leaching, catabolism, humification, mineralisation",
+        "Detritivores vs decomposers"
+      ],
+      "answer": "Ecosystems function through energy capture (productivity) and nutrient release (decomposition)."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "NPP equals:",
+      "options": [
+        "GPP + R",
+        "GPP − R",
+        "R − GPP",
+        "GPP × R"
+      ],
+      "answer": "B",
+      "explanation": "Stored after respiration."
+    },
+    {
+      "question": "Humification produces:",
+      "options": [
+        "CO2",
+        "Humus",
+        "Oxygen",
+        "Nitrogen gas"
+      ],
+      "answer": "B",
+      "explanation": "Dark amorphous matter."
+    }
+  ],
+  "numericals": [
+    "Step-drill: order the five decomposition steps with one sentence each."
   ]
 }

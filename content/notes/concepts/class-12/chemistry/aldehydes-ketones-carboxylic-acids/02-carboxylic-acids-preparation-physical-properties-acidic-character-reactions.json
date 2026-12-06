@@ -23,7 +23,6 @@
     "**Carboxylic acids — preparation classified**\n\n| Route | Reagents | Product |\n|---|---|---|\n| Oxidation | KMnO4 of 1-ary alcohol/aldehyde | Acid |\n| Hydrolysis | Nitrile + H+ | Acid (+ NH4+) |\n| Grignard | RMgX + CO2 then H+ | One-carbon homologation |"
   ],
   "confusion": [
-    "❌ treat \"Carboxylic acids\" as one blob → ✅ split into: carboxylic acids, preparation, physical properties.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -83,5 +82,92 @@
     "Trick 2: Higher b.p. than alcohols: cyclic DIMERS via double H-bonding — quote 'dimerisation' for the physical-property mark.",
     "Trick 3: HVZ reaction: X2/red P α-halogenates (CH3COOH → ClCH2COOH) — successive halogenation raises acidity stepwise.",
     "Trick 4: Decarboxylation: soda lime → alkane; NaHCO3 test: brisk effervescence (CO2) — the identification test."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the acidity of carboxylic acids and the effect of substituents.",
+      "steps": [
+        "Carboxylate delocalised over two equal C–O bonds",
+        "−I groups (Cl, NO₂) strengthen acidity",
+        "+I groups (alkyl) weaken: HCOOH > CH₃COOH"
+      ],
+      "answer": "Resonance-stabilised carboxylate; substituents tune it (ClCH₂COOH > CH₃COOH)."
+    },
+    {
+      "id": "2",
+      "question": "Write the Hell–Volhard–Zelinsky reaction.",
+      "steps": [
+        "RCOCH₂R′... — α-halogenation of acids",
+        "RCH₂COOH + X₂/P (red) → RCHXCOOH",
+        "α-H substituted via acyl halide enol"
+      ],
+      "answer": "α-halogenation with X₂/red phosphorus → α-halo acid."
+    },
+    {
+      "id": "3",
+      "question": "State the decarboxylation and soda-lime reactions.",
+      "steps": [
+        "Na salt + soda lime → alkane (C−1)",
+        "Simple heating of Ca salts → ketone",
+        "NaHCO₃ test — effervescence (identifies –COOH)"
+      ],
+      "answer": "RCOONa + NaOH(CaO) → RH; carboxyls decolourise... effervescence with NaHCO₃."
+    }
+  ],
+  "examNotes": [
+    "Acidity-order answers must cite the effect on the carboxylate (stabilise → stronger acid) — not just the pKₐ numbers.",
+    "Functional tests: NaHCO₃ effervescence (acid), iodoform for CH₃CO– acids (ethanoic acid positive), HVZ for α-H — match test to structure."
+  ],
+  "mcs": [
+    {
+      "question": "The strongest acid among these is:",
+      "options": [
+        "CH₃COOH",
+        "ClCH₂COOH",
+        "Cl₂CHCOOH",
+        "CCl₃COOH"
+      ],
+      "answer": "D",
+      "explanation": "Three −I chlorines maximise carboxylate stabilisation."
+    },
+    {
+      "question": "HVZ reaction introduces:",
+      "options": [
+        "–OH at β",
+        "Halogen at α-carbon",
+        "NH₂",
+        "Double bond"
+      ],
+      "answer": "B",
+      "explanation": "X₂/red P α-halogenates carboxylic acids."
+    },
+    {
+      "question": "Carboxylic acids are stronger acids than phenols because:",
+      "options": [
+        "They are heavier",
+        "Carboxylate has two equivalent resonance structures",
+        "They contain more oxygen",
+        "They are aliphatic"
+      ],
+      "answer": "B",
+      "explanation": "Charge spread over two oxygens vs one ring for phenoxide."
+    }
+  ],
+  "specialNotes": [
+    "Esterification is reversible (Fischer, acid-catalysed) — remove water or use excess alcohol to drive it; quote Le Chatelier.",
+    "Acid chlorides, anhydrides, esters, amides: the acid-derivative family reacts by nucleophilic acyl substitution — one framework, four derivatives."
+  ],
+  "importantTasks": [
+    "Order five acids by strength with a one-line reason for each step.",
+    "Write esterification and its reverse (saponification) with conditions."
+  ],
+  "numericals": [
+    "pKₐ ladder: HCOOH 3.75 < CH₃COOH 4.76 < CH₃CH₂COOH 4.87 — +I effect weakens acidity down the homologous series.",
+    "Cl₂CCOOH pKₐ 0.7 vs CH₃COOH 4.76 — three chlorines strengthen the acid ~10⁴-fold."
+  ],
+  "importantNotes": [
+    "Acidity lives in the two-equivalent-resonance carboxylate; −I substituents strengthen, +I weaken.",
+    "NaHCO₃ effervescence confirms –COOH; HVZ α-halogenates acids having α-H."
   ]
 }

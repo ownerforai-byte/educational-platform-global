@@ -21,7 +21,6 @@
     "**Vitamins — deficiency table classified**\n\n| Vitamin | Function | Deficiency |\n|---|---|---|\n| A | Vision | Night blindness |\n| B1 | Nerve metabolism | Beriberi |\n| C | Collagen, immunity | Scurvy |\n| D | Bone calcium | Rickets |"
   ],
   "confusion": [
-    "❌ treat \"Vitamins\" as one blob → ✅ split into: vitamins, classification, functions.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -79,5 +78,92 @@
     "Trick 2: Deficiency table — A: night blindness/xerophthalmia; B1: beriberi; B12: pernicious anaemia; C: scurvy; D: rickets; E: fertility/muscle; K: poor clotting — memorise as pairs.",
     "Trick 3: Sources line: A — carrot/liver; C — citrus; D — sunlight synthesis; K — green leafy vegetables/gut flora.",
     "Trick 4: Vitamins are needed in TRACE amounts, are not energy sources, and most cannot be synthesised by the body — the three defining lines."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Classify vitamins by solubility with examples.",
+      "steps": [
+        "Fat-soluble — A, D, E, K (stored in liver/fat)",
+        "Water-soluble — B-complex, C (not stored, excreted)",
+        "Solubility decides dosing frequency and toxicity risk"
+      ],
+      "answer": "A, D, E, K fat-soluble; B-complex and C water-soluble."
+    },
+    {
+      "id": "2",
+      "question": "Match deficiency diseases to vitamins.",
+      "steps": [
+        "A — night blindness/xerophthalmia",
+        "B₁ — beriberi; B₃ — pellagra; B₁₂ — pernicious anaemia",
+        "C — scurvy; D — rickets"
+      ],
+      "answer": "A→night blindness, B₁→beriberi, C→scurvy, D→rickets."
+    },
+    {
+      "id": "3",
+      "question": "State the sources of vitamins A, C and D.",
+      "steps": [
+        "A — liver, carrot (β-carotene)",
+        "C — citrus fruits, amla",
+        "D — sunlight synthesis in skin, fish oil"
+      ],
+      "answer": "Carrot/liver; citrus; sunlight/fish oil."
+    }
+  ],
+  "examNotes": [
+    "Vitamin answers pair NAME + DEFICIENCY + one source — the three-column table format scores fastest.",
+    "Fat- vs water-soluble decides hypervitaminosis risk (A/D toxic in excess, C simply excreted) — the applied line."
+  ],
+  "mcs": [
+    {
+      "question": "Deficiency of vitamin C causes:",
+      "options": [
+        "Rickets",
+        "Scurvy",
+        "Beriberi",
+        "Night blindness"
+      ],
+      "answer": "B",
+      "explanation": "Ascorbic acid deficiency weakens collagen."
+    },
+    {
+      "question": "Which vitamin is synthesised in the skin?",
+      "options": [
+        "A",
+        "B₁₂",
+        "C",
+        "D"
+      ],
+      "answer": "D",
+      "explanation": "UV-driven 7-dehydrocholesterol conversion."
+    },
+    {
+      "question": "Fat-soluble vitamins include:",
+      "options": [
+        "B and C",
+        "A, D, E, K",
+        "B-complex only",
+        "C and D"
+      ],
+      "answer": "B",
+      "explanation": "ADEK stored in adipose/liver."
+    }
+  ],
+  "specialNotes": [
+    "B₁₂ contains cobalt (bio-inorganic link!) and needs intrinsic factor for absorption — pernicious anaemia is a malabsorption, not a diet-only, disease.",
+    "Vitamin K and the clotting cascade; warfarin antagonises it — the pharmacology tie-in."
+  ],
+  "importantTasks": [
+    "Build the full A–K table: name, deficiency, source, solubility.",
+    "Explain why excess vitamin A is dangerous but excess C is not."
+  ],
+  "numericals": [
+    "Vitamin D synthesis: UV converts 7-dehydrocholesterol → cholecalciferol in skin — the photochemical 'numerical' to quote.",
+    "Vitamin C daily requirement ~40–60 mg; storage zero (water-soluble) — why daily intake matters vs stored A/D."
+  ],
+  "importantNotes": [
+    "ADEK are fat-soluble (stored, overdose risk); B-complex and C are water-soluble (daily intake).",
+    "Match name → deficiency → source in one table line: A/night blindness/carrot, C/scurvy/citrus, D/rickets/sunlight."
   ]
 }

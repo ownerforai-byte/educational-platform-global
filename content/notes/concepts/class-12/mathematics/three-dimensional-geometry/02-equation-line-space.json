@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on equation of a line in space from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Equation of a Line in Space is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Equation of a Line in Space applies",
-    "Note 2: Equation of a Line in Space connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Equation of a Line in Space",
-    "Note 4: Remember the units and dimensions involved in Equation of a Line in Space",
-    "Note 5: Equation of a Line in Space frequently appears in examination questions"
+    "Skew lines: non-parallel, non-intersecting — the 3D-only category; test by parametrising both and solving.",
+    "Zero denominator in symmetric form means the coordinate is constant — handle the x = x₁ case separately."
   ],
   "importantStatements": [
     "Statement 1: Definition of Equation of a Line in Space",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Equation of a Line in Space"
   ],
   "importantNotes": [
-    "Note 1: Equation of a Line in Space is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Equation of a Line in Space",
-    "Note 3: Equation of a Line in Space has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Equation of a Line in Space",
-    "Note 5: Cross-check your answers using alternative methods for Equation of a Line in Space"
+    "Line: r = a + λd ↔ (x−x₁)/a = (y−y₁)/b = (z−z₁)/c.",
+    "Two-point form: DRs = coordinate differences; anchor either point."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Equation of a Line in Space formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Equation of a Line in Space is in:",
+      "question": "r = a + λb is the:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Plane equation",
+        "Vector line equation",
+        "Sphere",
+        "Distance"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Point plus scaled direction."
     },
     {
-      "question": "For Equation of a Line in Space, which condition is necessary?",
+      "question": "In symmetric form, denominators are:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Random",
+        "Direction ratios",
+        "Coordinates",
+        "Zero"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "(x−x₁)/a etc."
     },
     {
-      "question": "What is the unit/dimension used in Equation of a Line in Space?",
+      "question": "Two lines intersect when the system in λ, μ:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Has no solution",
+        "Has a common solution",
+        "Is parallel",
+        "Is skew"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Consistent parameters → common point."
     },
     {
       "question": "Which statement about Equation of a Line in Space is FALSE?",
@@ -138,10 +134,41 @@
     "Concept 5: Connection between Equation of a Line in Space and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Equation of a Line in Space",
-    "Task 2: Derive the main formula for Equation of a Line in Space",
-    "Task 3: Create a concept map for Equation of a Line in Space",
-    "Task 4: Practice previous year exam questions on Equation of a Line in Space",
-    "Task 5: Explain Equation of a Line in Space to a peer or study group"
+    "Write three lines in both forms and convert between them.",
+    "Test one pair of lines for intersection, parallelism or skewness."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Write the vector and Cartesian equations of a line through a point with direction d.",
+      "steps": [
+        "Vector: r = a + λd",
+        "Cartesian: (x−x₁)/a = (y−y₁)/b = (z−z₁)/c",
+        "λ the parameter"
+      ],
+      "answer": "r = a + λd ↔ symmetric form."
+    },
+    {
+      "id": "2",
+      "question": "Find the line through (1,2,3) with DRs (2,−1,3).",
+      "steps": [
+        "(x−1)/2 = (y−2)/(−1) = (z−3)/3",
+        "Vector: r = i+2j+3k + λ(2i−j+3k)"
+      ],
+      "answer": "Both forms as above."
+    },
+    {
+      "id": "3",
+      "question": "Find the line through two points A(1,1,1), B(2,3,4).",
+      "steps": [
+        "DRs: AB = (1,2,3)",
+        "(x−1)/1 = (y−1)/2 = (z−1)/3"
+      ],
+      "answer": "Symmetric form through A with DRs (1,2,3)."
+    }
+  ],
+  "numericals": [
+    "Convert symmetric form to vector: read point and DRs, assemble r = a + λd — and back.",
+    "Perpendicular DRs check: (a₁,b₁,c₁)·(a₂,b₂,c₂) = 0 for perpendicular lines."
   ]
 }

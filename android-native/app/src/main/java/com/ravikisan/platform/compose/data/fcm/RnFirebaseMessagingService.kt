@@ -16,7 +16,7 @@ import javax.inject.Inject
 
 /**
  * Native FCM entry point. Handles incoming push notifications from Cloud Functions
- * and shows system-tray notifications with official Ravikisan's Platform branding
+ * and shows system-tray notifications with official Verner branding
  * and deep links to relevant screens.
  */
 @AndroidEntryPoint
@@ -103,7 +103,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
     // ── Account welcome & login confirmations ───────────────────────────
 
     private fun showWelcomeNotification(message: RemoteMessage, data: Map<String, String>) {
-        val title = message.notification?.title ?: data["title"] ?: "Welcome to Verner!"
+        val title = message.notification?.title ?: data["title"] ?: "Welcome aboard!"
         val body = message.notification?.body ?: data["body"]
             ?: "Your account is ready. Explore NEB notes, PYQs, labs, and Veer AI."
         val intent = Intent(this, MainActivity::class.java).apply {
@@ -122,7 +122,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
     }
 
     private fun showLoginSuccessNotification(message: RemoteMessage, data: Map<String, String>) {
-        val title = message.notification?.title ?: data["title"] ?: "Welcome to Verner"
+        val title = message.notification?.title ?: data["title"] ?: "Welcome aboard"
         val body = message.notification?.body ?: data["body"]
             ?: "Signed in. Your study space is ready."
         val intent = Intent(this, MainActivity::class.java).apply {

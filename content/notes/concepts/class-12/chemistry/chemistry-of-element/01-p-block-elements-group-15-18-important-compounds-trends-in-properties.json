@@ -22,7 +22,6 @@
     "**p-Block trends — groups classified**\n\n| Group | Trend | Key compound |\n|---|---|---|\n| 15 | Inert pair effect | NH3, HNO3 |\n| 16 | Allotropy | H2SO4 |\n| 17 | Oxidising power falls | HCl, Bleaching powder |\n| 18 | Xe compounds exist | XeF2 |"
   ],
   "confusion": [
-    "❌ treat \"p-block elements\" as one blob → ✅ split into: p-block elements, group 15–18, : important compounds.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -81,5 +80,92 @@
     "Trick 2: Inert pair effect: the +1/+3 (Tl, Pb, Bi) lower states gain stability down the group — the single most-asked p-block explanation.",
     "Trick 3: Key compounds: NH3 (H-bonding, basic), HNO3 (oxidiser), H2SO4 (dehydrator), interhalogens (more reactive than parent halogens), XeF2/XeF4 (noble-gas chemistry).",
     "Trick 4: Anomaly marks: N2 high bond enthalpy (triple bond); F2 strongest oxidant (low F–F bond energy + high hydration); O2 paramagnetic (MO theory)."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the general trends across groups 15–18.",
+      "steps": [
+        "Group 15 N, P, As, Sb, Bi — −3 to +5 states, decreasing metallic→increasing metallic",
+        "Group 16 chalcogens — −2, +4, +6 states",
+        "Group 17 halogens — −1 dominant, high EN; Group 18 — closed shells, zero chemistry (XeF₂ exception)"
+      ],
+      "answer": "Non-metallic character falls down each group; oxidation states span −3→+8 across the four groups."
+    },
+    {
+      "id": "2",
+      "question": "Why does the +5 state of bismuth act as a strong oxidant while +3 dominates?",
+      "steps": [
+        "Inert pair effect — 6s² pair reluctant to bond",
+        "Bi⁵⁺ unstable → oxidises others to become Bi³⁺",
+        "Same reason Pb⁴⁺ is oxidising"
+      ],
+      "answer": "Inert-pair effect stabilises the +3 (6s²) state for heavy p-block elements."
+    },
+    {
+      "id": "3",
+      "question": "Account for the anomalous behaviour of nitrogen (inertness, small size).",
+      "steps": [
+        "Strong N≡N triple bond",
+        "Absence of d orbitals — no π bonding like P",
+        "Small size, high EN"
+      ],
+      "answer": "Triple bond + no d-orbitals make N₂ unique among group 15."
+    }
+  ],
+  "examNotes": [
+    "Inert-pair effect is the single most-asked p-block concept: state it for Tl⁺/Pb²⁺/Bi³⁺ stability and connect to oxidising behaviour of the higher states.",
+    "Group 15 hydrides: basicity falls NH₃ > PH₃ > AsH₃ but thermal stability also falls — quote both trends with reasons (size, bond strength)."
+  ],
+  "mcs": [
+    {
+      "question": "The stability of the +5 oxidation state decreases down group 15 because of:",
+      "options": [
+        "Lanthanoid contraction",
+        "Inert pair effect",
+        "High EN",
+        "d-orbital filling"
+      ],
+      "answer": "B",
+      "explanation": "Reluctance of the ns² pair to participate grows down the group."
+    },
+    {
+      "question": "Which noble gas forms compounds most readily?",
+      "options": [
+        "He",
+        "Ne",
+        "Xe",
+        "Rn (radioactive)"
+      ],
+      "answer": "C",
+      "explanation": "Xe's lower ionisation energy allows XeF₂/XeF₄ formation."
+    },
+    {
+      "question": "Basicity order of group 15 hydrides:",
+      "options": [
+        "NH₃ > PH₃ > AsH₃",
+        "PH₃ > NH₃",
+        "AsH₃ > NH₃",
+        "All equal"
+      ],
+      "answer": "A",
+      "explanation": "Lone pair availability falls as the central atom grows."
+    }
+  ],
+  "specialNotes": [
+    "Group 16: oxygen is the anomaly (no d orbitals, high EN, H-bonding) — its chemistry differs from sulphur's despite the same group pattern.",
+    "Halogen displacement ladder F₂ > Cl₂ > Br₂ > I₂ is simultaneously the oxidising-power order — one fact, two answers."
+  ],
+  "importantTasks": [
+    "Tabulate oxidation states for groups 15–18 with one compound example per state.",
+    "Explain the inert-pair effect twice: once for stability, once for oxidising behaviour."
+  ],
+  "numericals": [
+    "XeF₂ + 2H₂O → 2Xe + O₂ + 4HF — balance and confirm Xe's +2 → 0 reduction (oxidant behaviour of noble-gas compounds).",
+    "Interhalogen ICl₃: count σ pairs (3) + lone pairs (2) → sp³d, T-shaped — VSEPR applied to interhalogens."
+  ],
+  "importantNotes": [
+    "Inert-pair effect: heavy p-block elements stabilise the ns² (−2 from top) oxidation state — hence Bi⁵⁺ is a strong oxidant.",
+    "Nitrogen's uniqueness: N≡N triple bond + no d orbitals set it apart from the rest of group 15."
   ]
 }

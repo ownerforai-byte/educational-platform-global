@@ -19,7 +19,6 @@
     "**Tangent and normal — classified**\n\n| Line | Slope | Equation |\n|---|---|---|\n| Tangent | f'(x1) | y - y1 = f'(x1)(x - x1) |\n| Normal | -1/f'(x1) | Perpendicular |"
   ],
   "confusion": [
-    "❌ treat \"Geometric interpretation — tangent\" as one blob → ✅ split into: geometric interpretation — tangent, normal.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -73,5 +72,87 @@
     "Trick 2: Tangent parallel to x-axis → dy/dx = 0; parallel to y-axis → dx/dy = 0 — the two special cases are the standard 2-markers.",
     "Trick 3: For implicit curves, find dy/dx by implicit differentiation, substitute the given point, then build both lines — never solve for y explicitly.",
     "Trick 4: Tangent length and subtangent questions: use y = m(x − x1) + y1 and intercepts with the axes."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the tangent and normal to y = x² at (2, 4).",
+      "steps": [
+        "m = 2x = 4",
+        "Tangent: y − 4 = 4(x − 2)",
+        "Normal slope −1/4: y − 4 = −(x−2)/4"
+      ],
+      "answer": "Tangent y = 4x − 4; normal y = −x/4 + 9/2."
+    },
+    {
+      "id": "2",
+      "question": "Find the points where the tangent to y = x³ − 3x is horizontal.",
+      "steps": [
+        "y′ = 3x² − 3 = 0",
+        "x = ±1 → points (1, −2), (−1, 2)"
+      ],
+      "answer": "(1, −2) and (−1, 2)."
+    },
+    {
+      "id": "3",
+      "question": "Find the angle of intersection of y = x and y = x².",
+      "steps": [
+        "Intersect: x = 0, 1",
+        "Slopes 1 and 2x → tanθ = |(m₂−m₁)/(1+m₁m₂)|",
+        "At x = 1: |(2−1)/(1+2)| = 1/3"
+      ],
+      "answer": "θ = tan⁻¹(1/3) at (1,1); at (0,0) slopes 1 and 0 → 45°."
+    }
+  ],
+  "examNotes": [
+    "Tangent–normal answers: slope from y′, point from the curve, point-slope form — three ingredients, all shown.",
+    "Normal slope = −1/y′ — the negative reciprocal; forgetting the sign flip is the classic error."
+  ],
+  "mcs": [
+    {
+      "question": "The normal slope at a point with tangent slope m is:",
+      "options": [
+        "m",
+        "−m",
+        "−1/m",
+        "1/m"
+      ],
+      "answer": "C",
+      "explanation": "Perpendicular lines: m₁m₂ = −1."
+    },
+    {
+      "question": "A horizontal tangent means:",
+      "options": [
+        "y′ = 0",
+        "y = 0",
+        "y″ = 0",
+        "x′ = 0"
+      ],
+      "answer": "A",
+      "explanation": "Zero slope — stationary point."
+    },
+    {
+      "question": "The angle between curves uses:",
+      "options": [
+        "Their areas",
+        "Their tangent slopes at the intersection",
+        "Their curvatures",
+        "Their lengths"
+      ],
+      "answer": "B",
+      "explanation": "tanθ = |(m₂−m₁)/(1+m₁m₂)|."
+    }
+  ],
+  "specialNotes": [
+    "Curves touching orthogonally: m₁m₂ = −1 at the intersection — the perpendicularity condition for tangents.",
+    "Vertical tangents occur where dx/dy = 0 — flip the differentiation direction."
+  ],
+  "importantTasks": [
+    "Write tangent and normal at three points on three curves.",
+    "Find one angle of intersection between two curves."
+  ],
+  "importantNotes": [
+    "Tangent: y − y₁ = y′(x − x₁); normal: slope −1/y′ — the pair always comes together.",
+    "Angle between curves = angle between their tangents at the common point."
   ]
 }

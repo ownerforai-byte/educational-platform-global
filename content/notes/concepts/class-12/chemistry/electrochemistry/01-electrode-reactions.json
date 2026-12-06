@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on electrode reactions from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Electrode Reactions is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Electrode Reactions applies",
-    "Note 2: Electrode Reactions connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Electrode Reactions",
-    "Note 4: Remember the units and dimensions involved in Electrode Reactions",
-    "Note 5: Electrode Reactions frequently appears in examination questions"
+    "Negative E° metals (Zn, Fe) displace H₂ from acids; positive E° metals (Cu, Ag) do not — one line connecting E° with reactivity earns marks.",
+    "The salt bridge keeps the solutions neutral and completes the circuit; without it the cell dies from charge buildup."
   ],
   "importantStatements": [
     "Statement 1: Definition of Electrode Reactions",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Electrode Reactions"
   ],
   "importantNotes": [
-    "Note 1: Electrode Reactions is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Electrode Reactions",
-    "Note 3: Electrode Reactions has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Electrode Reactions",
-    "Note 5: Cross-check your answers using alternative methods for Electrode Reactions"
+    "E°cell = E°cathode − E°anode using reduction potentials for both half-cells.",
+    "SHE is the arbitrary 0.00 V reference; negative E° metals displace H₂ from acids."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Electrode Reactions formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Electrode Reactions is in:",
+      "question": "In a galvanic cell, oxidation occurs at the:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Cathode",
+        "Anode",
+        "Salt bridge",
+        "Voltmeter"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Anode = oxidation even in a galvanic cell (− terminal)."
     },
     {
-      "question": "For Electrode Reactions, which condition is necessary?",
+      "question": "E°(Zn²⁺/Zn) = −0.76 V, E°(Cu²⁺/Cu) = +0.34 V. E°cell for the Daniell cell is:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "0.42 V",
+        "1.10 V",
+        "−1.10 V",
+        "0.76 V"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "0.34 − (−0.76) = 1.10 V."
     },
     {
-      "question": "What is the unit/dimension used in Electrode Reactions?",
+      "question": "The standard hydrogen electrode potential is:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "+1 V",
+        "−1 V",
+        "0.00 V",
+        "Undefined"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "SHE is the reference zero at all temperatures by convention."
     },
     {
       "question": "Which statement about Electrode Reactions is FALSE?",
@@ -138,10 +134,43 @@
     "Concept 5: Connection between Electrode Reactions and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Electrode Reactions",
-    "Task 2: Derive the main formula for Electrode Reactions",
-    "Task 3: Create a concept map for Electrode Reactions",
-    "Task 4: Practice previous year exam questions on Electrode Reactions",
-    "Task 5: Explain Electrode Reactions to a peer or study group"
+    "Compute E°cell for three couples from a table and predict spontaneity from the sign.",
+    "Draw the Daniell cell labelled with anode, cathode, electron flow and salt-bridge ion flow."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define oxidation potential and reduction potential.",
+      "steps": [
+        "Oxidation potential — tendency of the electrode to lose electrons",
+        "Reduction potential — tendency to gain electrons",
+        "They are equal in magnitude, opposite in sign for the same couple"
+      ],
+      "answer": "E_ox = −E_red for the same half-cell."
+    },
+    {
+      "id": "2",
+      "question": "Write the electrode reactions of the Daniell cell.",
+      "steps": [
+        "Anode (Zn): Zn → Zn²⁺ + 2e⁻",
+        "Cathode (Cu): Cu²⁺ + 2e⁻ → Cu",
+        "Cell: Zn|Zn²⁺||Cu²⁺|Cu"
+      ],
+      "answer": "Zn oxidised at anode; Cu²⁺ reduced at cathode; E°cell = 1.10 V."
+    },
+    {
+      "id": "3",
+      "question": "Why is the standard hydrogen electrode assigned 0.00 V?",
+      "steps": [
+        "Absolute single-electrode potentials unmeasurable",
+        "SHE (1 M H⁺, 1 atm H₂, Pt) chosen as reference zero",
+        "All others measured against it"
+      ],
+      "answer": "It is the arbitrary reference zero of the potential scale."
+    }
+  ],
+  "numericals": [
+    "Zn²⁺/Zn = −0.76 V, Cu²⁺/Cu = +0.34 V → E°cell = 0.34 − (−0.76) = +1.10 V (spontaneous).",
+    "Electrode with E° = −0.44 V (Fe²⁺/Fe) vs SHE: cell E° = 0 − (−0.44) = +0.44 V with Fe as anode."
   ]
 }

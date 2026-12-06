@@ -16,7 +16,7 @@
     "**Differentiability — relations classified**\n\n| Claim | Truth | Example |\n|---|---|---|\n| Diff => continuous | True | Always |\n| Continuous => diff | False | Abs value at 0 |"
   ],
   "examNotes": [
-    "Focus on numerical problems from Differentiability",
+    "Differentiability checks: compute both one-sided derivatives at the joint — unequal means non-differentiable.",
     "Practice previous year questions on Differentiability",
     "Learn the derivations for Differentiability thoroughly",
     "Review common mistakes related to Differentiability"
@@ -41,40 +41,42 @@
     "Solve at least 5 problems on differentiability from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type.",
     "one worked example for \"Differentiability and its relation with continuity\" — check units / edge cases.",
     "recall card: definition → formula → limit → one error to avoid."
   ],
   "mcs": [
     {
-      "question": "The primary application of Differentiability is in:",
+      "question": "Differentiability implies:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Discontinuity",
+        "Continuity",
+        "Uniform continuity only",
+        "Nothing"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Smoothness forces no gaps."
     },
     {
-      "question": "For Differentiability, which condition is necessary?",
+      "question": "A corner point has:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "No limit",
+        "One-sided slopes that differ",
+        "Infinite slope",
+        "No value"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Left ≠ right derivative."
     },
     {
-      "question": "What is the unit/dimension used in Differentiability?",
+      "question": "If f is differentiable at a, the derivative equals:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "The left derivative",
+        "The right derivative",
+        "Both (they agree)",
+        "Zero"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "Common value of the one-sided derivatives."
     },
     {
       "question": "Which statement about Differentiability is FALSE?",
@@ -102,5 +104,57 @@
     "Continuity does NOT imply differentiability (counterexample: |x| at x=0).",
     "Differentiability DOES imply continuity — memorise this one-way implication.",
     "Check differentiability by testing left-hand and right-hand derivatives separately."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define differentiability at a point via one-sided derivatives.",
+      "steps": [
+        "Left derivative: lim(h→0⁻) [f(a+h) − f(a)]/h",
+        "Right derivative similarly",
+        "Equal ⇒ differentiable"
+      ],
+      "answer": "Left and right derivative exist and agree."
+    },
+    {
+      "id": "2",
+      "question": "Show |x| is not differentiable at 0.",
+      "steps": [
+        "Right derivative: +1",
+        "Left derivative: −1",
+        "Disagree → no derivative"
+      ],
+      "answer": "One-sided slopes ±1 differ — corner."
+    },
+    {
+      "id": "3",
+      "question": "State the relation between differentiability and continuity.",
+      "steps": [
+        "Differentiable ⇒ continuous (proof via limit algebra)",
+        "Continuous ⇏ differentiable (|x| counterexample)",
+        "One-way implication"
+      ],
+      "answer": "Differentiability is strictly stronger."
+    }
+  ],
+  "specialNotes": [
+    "Vertical tangents (y = x^(1/3) at 0) are continuous with infinite slope — a third failure mode besides corners.",
+    "Piecewise differentiability checks happen at the joints only — interior pieces are smooth by construction."
+  ],
+  "importantTasks": [
+    "Test differentiability of three piecewise functions at their joints.",
+    "Prove differentiable ⇒ continuous in four lines."
+  ],
+  "importantNotes": [
+    "Differentiable ⇔ one-sided derivatives exist and agree — the operational test.",
+    "differentiable ⊂ continuous (strict): |x| is the canonical counterexample."
+  ],
+  "numericals": [
+    "f(x) = x² for x ≤ 1, 2x−1 for x > 1: continuous at 1 (1 = 1); left derivative 2 = right derivative 2 → differentiable.",
+    "f(x) = x|x| is differentiable everywhere (smoothing the corner) — a contrast to |x|."
+  ],
+  "confusion": [
+    "❌ Continuous functions are differentiable. ✅ |x| is continuous everywhere but has no derivative at 0 — the corner kills it.",
+    "❌ If both one-sided derivatives exist, the derivative exists. ✅ They must be EQUAL — unequal one-sided slopes mean no derivative."
   ]
 }

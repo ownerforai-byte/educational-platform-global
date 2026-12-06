@@ -148,7 +148,10 @@
   "examShortTricks": [
     "Recall the formula for Resonance Effect — +R and -R."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "Resonance vs inductive: resonance acts through π bonds at long range and can alternate (+/−); induction acts through σ, weakening with distance — write both halves.",
+    "Orientation table: o/p directors –CH₃, –OH, –NH₂, halogens; m directors –NO₂, –SO₃H, –CHO, –COOH — memorise both columns."
+  ],
   "mcs": [
     {
       "question": "Question about 07 resonance effect plus r and minus r effect?",
@@ -181,7 +184,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define resonance effect and distinguish +R from −R.",
+      "steps": [
+        "Electron redistribution through conjugated π systems",
+        "+R — donating groups with lone pairs: –OH, –NH₂, –OCH₃",
+        "−R — withdrawing groups: –NO₂, –CN, –CHO"
+      ],
+      "answer": "+R donates electron pairs into the π system; −R withdraws from it."
+    },
+    {
+      "id": "2",
+      "question": "Why is phenol's ring more reactive than benzene's?",
+      "steps": [
+        "–OH donates by +R",
+        "Raises π-electron density at o/p positions",
+        "Electrophiles attack faster"
+      ],
+      "answer": "The +R –OH group activates the ring (o/p-directing)."
+    },
+    {
+      "id": "3",
+      "question": "Why is nitrobenzene less reactive than benzene?",
+      "steps": [
+        "–NO₂ withdraws by −R",
+        "Lowers π density, especially at o/p",
+        "Substitution slows and goes meta"
+      ],
+      "answer": "The −R –NO₂ group deactivates the ring (m-directing)."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "MechanismAnimator",

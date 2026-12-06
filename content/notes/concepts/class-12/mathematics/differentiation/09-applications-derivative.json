@@ -22,8 +22,7 @@
   "practice": [
     "Solve at least 5 problems on applications of derivatives from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -59,11 +58,8 @@
   ],
   "summary": "Applications of Derivatives is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Applications of Derivatives applies",
-    "Note 2: Applications of Derivatives connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Applications of Derivatives",
-    "Note 4: Remember the units and dimensions involved in Applications of Derivatives",
-    "Note 5: Applications of Derivatives frequently appears in examination questions"
+    "Draw the picture and label what changes with time BEFORE writing any equation — related rates discipline.",
+    "Error propagation: relative errors of powers multiply by the exponent — (1+r)ⁿ style bookkeeping."
   ],
   "importantStatements": [
     "Statement 1: Definition of Applications of Derivatives",
@@ -73,11 +69,8 @@
     "Statement 5: Corollary or consequence of Applications of Derivatives"
   ],
   "importantNotes": [
-    "Note 1: Applications of Derivatives is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Applications of Derivatives",
-    "Note 3: Applications of Derivatives has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Applications of Derivatives",
-    "Note 5: Cross-check your answers using alternative methods for Applications of Derivatives"
+    "Related rates: equation → differentiate in t → substitute rates — never substitute before differentiating.",
+    "Differentials estimate f(a + dx) ≈ f(a) + f′(a)dx — the linearisation idea."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Applications of Derivatives formula",
@@ -94,34 +87,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Applications of Derivatives is in:",
+      "question": "Related-rates problems differentiate with respect to:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "x",
+        "y",
+        "Time t",
+        "The rate"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "Rates are time-derivatives."
     },
     {
-      "question": "For Applications of Derivatives, which condition is necessary?",
+      "question": "The differential dy equals:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "f′(x)",
+        "f′(x)dx",
+        "f dx",
+        "Δx"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Linear part of the change."
     },
     {
-      "question": "What is the unit/dimension used in Applications of Derivatives?",
+      "question": "For y = x³, the relative error in y is:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "δx/x",
+        "3δx/x",
+        "δx³",
+        "δx/3"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Exponent multiplies the relative error."
     },
     {
       "question": "Which statement about Applications of Derivatives is FALSE?",
@@ -142,10 +138,43 @@
     "Concept 5: Connection between Applications of Derivatives and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Applications of Derivatives",
-    "Task 2: Derive the main formula for Applications of Derivatives",
-    "Task 3: Create a concept map for Applications of Derivatives",
-    "Task 4: Practice previous year exam questions on Applications of Derivatives",
-    "Task 5: Explain Applications of Derivatives to a peer or study group"
+    "Solve two related-rates problems (sphere, ladder) with labelled diagrams.",
+    "Estimate two values by differentials and state the error term."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "A balloon inflates at 100 cm³/s. Find dR/dt when R = 5 cm.",
+      "steps": [
+        "V = (4/3)πR³",
+        "dV/dt = 4πR² dR/dt",
+        "100 = 4π·25·dR/dt"
+      ],
+      "answer": "dR/dt = 1/π ≈ 0.318 cm/s."
+    },
+    {
+      "id": "2",
+      "question": "Use differentials to estimate √25.1.",
+      "steps": [
+        "f = √x, a = 25, dx = 0.1",
+        "dy = f′(a)dx = (1/10)(0.1) = 0.01",
+        "√25.1 ≈ 5.01"
+      ],
+      "answer": "≈ 5.01."
+    },
+    {
+      "id": "3",
+      "question": "State the relative error formula.",
+      "steps": [
+        "δx/x is relative error",
+        "For products: relative errors add",
+        "δy/y = δx/x for y = kx"
+      ],
+      "answer": "Relative error = δx/x (×100% for percentage)."
+    }
+  ],
+  "numericals": [
+    "Sphere volume error: δV/V = 3δR/R — the exponent becomes a multiplier in relative error.",
+    "Marginal analysis: dC/dq is marginal cost — the derivative as rate in economics."
   ]
 }

@@ -19,7 +19,6 @@
     "**Indeterminate forms — resolutions classified**\n\n| Form | Fix | Note |\n|---|---|---|\n| 0/0 | Factor or L'Hospital | Common |\n| inf - inf | Common denominator | Algebra |\n| 1^inf | Take logs | Exponential |"
   ],
   "confusion": [
-    "❌ treat \"Indeterminate forms: 0/0, ∞/∞, 0·∞, ∞−∞, 1^∞, 0^0, ∞^0\" as one blob → ✅ split into: indeterminate forms: 0/0, ∞/∞, 0·∞, ∞−∞, 1^∞, 0^0, ∞^0.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -66,5 +65,88 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "List the indeterminate forms.",
+      "steps": [
+        "0/0, ∞/∞, 0·∞, ∞−∞",
+        "1^∞, 0⁰, ∞⁰",
+        "Each needs conversion before evaluation"
+      ],
+      "answer": "The seven classical indeterminate forms."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) x·ln x.",
+      "steps": [
+        "0·∞ form",
+        "Rewrite ln x/(1/x) → ∞/∞",
+        "L'Hôpital: (1/x)/(−1/x²) = −x → 0"
+      ],
+      "answer": "0."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→0⁺) xˣ.",
+      "steps": [
+        "1^... no — 0⁰ form",
+        "ln y = x ln x → 0 (from previous)",
+        "y → e⁰ = 1"
+      ],
+      "answer": "1."
+    }
+  ],
+  "examNotes": [
+    "For 1^∞ and 0⁰: take ln first, evaluate the log-limit, then exponentiate — the two-step frame.",
+    "L'Hôpital applies ONLY to 0/0 and ∞/∞ — convert other forms first, then differentiate."
+  ],
+  "mcs": [
+    {
+      "question": "Which is NOT indeterminate?",
+      "options": [
+        "0/0",
+        "∞/∞",
+        "5/0",
+        "0·∞"
+      ],
+      "answer": "C",
+      "explanation": "5/0 → ±∞ definitively."
+    },
+    {
+      "question": "lim(x→0⁺) x ln x =",
+      "options": [
+        "1",
+        "0",
+        "∞",
+        "−1"
+      ],
+      "answer": "B",
+      "explanation": "Log grows slower than 1/x falls."
+    },
+    {
+      "question": "For 1^∞ forms, first take:",
+      "options": [
+        "The derivative",
+        "The logarithm",
+        "The reciprocal",
+        "The square"
+      ],
+      "answer": "B",
+      "explanation": "ln converts the power to a product."
+    }
+  ],
+  "specialNotes": [
+    "ln is the universal converter for power-form indeterminacy — memorise the ln-then-exponentiate pattern.",
+    "∞−∞ yields to algebra (common denominator or conjugate) more often than to L'Hôpital."
+  ],
+  "importantTasks": [
+    "Evaluate one example of each indeterminate form.",
+    "Solve one 1^∞ limit via the logarithm route."
+  ],
+  "importantNotes": [
+    "Seven indeterminate forms: 0/0, ∞/∞, 0·∞, ∞−∞, 1^∞, 0⁰, ∞⁰.",
+    "Powers → logs first; products → quotients; differences → common denominators."
   ]
 }

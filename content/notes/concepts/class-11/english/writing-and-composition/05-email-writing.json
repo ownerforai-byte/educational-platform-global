@@ -123,9 +123,18 @@
   "animation3D": "writing-and-composition",
   "motionGraphics": "writing-and-composition",
   "formulas": [],
-  "specialNotes": [],
-  "examNotes": [],
-  "importantTasks": [],
+  "specialNotes": [
+    "Reply within the thread and quote enough context — receivers juggle many threads.",
+    "Attach-and-mention: never attach a file without naming it in the body."
+  ],
+  "examNotes": [
+    "The subject line is marked — vague subjects ('Hello') signal carelessness before the body is read.",
+    "One topic per email; multi-request emails bury the actual ask."
+  ],
+  "importantTasks": [
+    "Write two emails: leave request and inquiry to a college.",
+    "Rewrite one casual email into professional register."
+  ],
   "languageStudy": {
     "kind": "writing",
     "forms": [
@@ -373,5 +382,40 @@
       "answer": "B",
       "explanation": "The referenced file must actually be present and correct."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the structure of a formal email.",
+      "steps": [
+        "Subject line — specific and short",
+        "Salutation, purpose in the first line",
+        "Body, polite close, signature with details"
+      ],
+      "answer": "Subject → salutation → body → sign-off."
+    },
+    {
+      "id": "2",
+      "question": "Write a subject line for a leave application.",
+      "steps": [
+        "Include type and dates",
+        "Keep under ten words"
+      ],
+      "answer": "Example: 'Leave application: 5–9 Asar (family emergency)'"
+    },
+    {
+      "id": "3",
+      "question": "Compare email and letter formats.",
+      "steps": [
+        "Email drops the address block",
+        "Date is automatic; subject line replaces the title",
+        "Sign-off includes contact details"
+      ],
+      "answer": "Emails compress the header into the subject line."
+    }
+  ],
+  "numericals": [
+    "Subject-line drill: convert five vague subjects ('Hi', 'Query') into specific ones.",
+    "Concision drill: compress a 150-word email to 80 words without losing the request."
   ]
 }

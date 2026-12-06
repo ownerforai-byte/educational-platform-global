@@ -61,6 +61,20 @@ repository.
 - Blocked work must be recorded as BLOCKED, with the reason.
 - Failed work must be recorded with the reason.
 
+## Changelog Rule (mandatory)
+- EVERY user-visible update must be added to the changelog: the web page
+  `frontend/app/(app)/changelog/page.tsx` (`CHANGES`) AND the native
+  `ChangelogScreen` data source (backend `GET /api/mobile/changelog` /
+  `Wave2Repository.loadChangelog`). New features, content additions, fixes and
+  security changes each get an entry with version, date, type and one line per
+  change - adding in one platform means adding in both.
+- The changelog is a PAID surface: visible only to verified tiers - Plus, Pro
+  and Owner. Members and guests see the locked/sign-in card (web:
+  `SparkGate minLevel="plus"`; native: the access card in `ChangelogScreen`).
+  Never lower this gate or expose changelog entries on public pages.
+- Entries are written for students: what changed and why it helps them, no
+  internal file names or agent jargon.
+
 ## Branches
 - `main` is the only deployable branch (push = Vercel production deploy; the backend
   deploys with `firebase deploy --only functions:api`).

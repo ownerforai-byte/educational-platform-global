@@ -21,7 +21,6 @@
     "**Electronic effects — comparison classified**\n\n| Effect | Channel | Permanence |\n|---|---|---|\n| Inductive | sigma bonds | Permanent |\n| Resonance | pi systems | Permanent |\n| Hyperconjugation | sigma-pi | Permanent |\n| Electromeric | Full transfer | Temporary |"
   ],
   "confusion": [
-    "❌ treat \"Inductive effect\" as one blob → ✅ split into: inductive effect, resonance, hyperconjugation.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -79,5 +78,92 @@
     "Trick 2: Resonance: delocalisation through π bonds/ lone pairs; stability order: resonance structures with full octets and least charge separation dominate.",
     "Trick 3: Hyperconjugation: 'no-bond resonance' — α-C–H σ electrons delocalise into an adjacent p-orbital; more α-H → more stable alkene/carbocation (Saytzeff and Markovnikov both rest on this).",
     "Trick 4: Carbocation stability: benzylic/allylic (resonance) > 3° (hyperconjugation + I) > 2° > 1° > methyl — the ordering question is a favourite."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define inductive, resonance and hyperconjugation effects.",
+      "steps": [
+        "Inductive — permanent σ-bond electron shift (−I: NO₂, Cl; +I: alkyl)",
+        "Resonance — π/lone-pair delocalisation (+R: –OH, –NH₂; −R: –NO₂, –CHO)",
+        "Hyperconjugation — σ(C–H) delocalisation with adjacent π/p (no-bond resonance)"
+      ],
+      "answer": "Three electron-displacement effects: σ-shift, π-delocalisation, C–H σ-delocalisation."
+    },
+    {
+      "id": "2",
+      "question": "Explain hyperconjugation in propene and the ethyl carbocation.",
+      "steps": [
+        "α C–H σ bonds overlap the adjacent p/π system",
+        "Propene: three α-H stabilize the C=C (more H → more stable alkene)",
+        "C₂H₅⁺: three hyperconjugative structures delocalise the + charge"
+      ],
+      "answer": "σ(C–H) donation into the adjacent empty/π system stabilises both."
+    },
+    {
+      "id": "3",
+      "question": "Rank carbocation stability: CH₃⁺, C₂H₅⁺, (CH₃)₂CH⁺, (CH₃)₃C⁺.",
+      "steps": [
+        "Hyperconjugative H count: 0, 3, 6, 9",
+        "+I donation also rises with alkyl groups",
+        "Tertiary most stable"
+      ],
+      "answer": "CH₃⁺ < C₂H₅⁺ < (CH₃)₂CH⁺ < (CH₃)₃C⁺."
+    }
+  ],
+  "examNotes": [
+    "Keep the effects' channels distinct: induction = σ bonds, short-range; resonance = π system, long-range; hyperconjugation = σ(C–H)→p/π — write all three labels.",
+    "Stability comparisons must name the effect used for EACH ranking step (Markovnikov via carbocation hyperconjugation, acidity via −I)."
+  ],
+  "mcs": [
+    {
+      "question": "Hyperconjugation involves delocalisation of:",
+      "options": [
+        "π electrons only",
+        "σ electrons of C–H with an adjacent π/empty p orbital",
+        "Lone pairs",
+        "d electrons"
+      ],
+      "answer": "B",
+      "explanation": "No-bond resonance between C–H σ and the neighbouring system."
+    },
+    {
+      "question": "Which group shows the strongest −I effect?",
+      "options": [
+        "–CH₃",
+        "–Cl",
+        "–NO₂",
+        "–OH"
+      ],
+      "answer": "C",
+      "explanation": "–NO₂ is the strongest common −I group."
+    },
+    {
+      "question": "More α-hydrogens on an alkene give:",
+      "options": [
+        "Less stability",
+        "More stability via hyperconjugation",
+        "No change",
+        "Lower boiling point"
+      ],
+      "answer": "B",
+      "explanation": "More hyperconjugative structures → more stable alkene (Saytzeff link)."
+    }
+  ],
+  "specialNotes": [
+    "Resonance beats induction in orientation questions — halogens (−I) are still o/p-directors because +R wins for orientation.",
+    "Carbanion stability is the mirror image of carbocation: methyl > primary > secondary > tertiary — opposite order, worth quoting."
+  ],
+  "importantTasks": [
+    "Draw the hyperconjugative structures of the ethyl carbocation (three no-bond forms).",
+    "Rank three acids and three carbocations justifying each step with the effect named."
+  ],
+  "numericals": [
+    "Acidity: Cl₃CCOOH (−I ×3) > Cl₂CHCOOH > ClCH₂COOH > CH₃COOH — each Cl adds one −I contribution.",
+    "Alkene stability by hyperconjugative H count: 2-methyl-2-butene (9 α-H) > 2-pentene (5) > 1-pentene (2)."
+  ],
+  "importantNotes": [
+    "Induction: σ bonds, short-range; resonance: π system, long-range; hyperconjugation: σ(C–H) into adjacent p/π.",
+    "Carbocation stability and alkene stability both rise with hyperconjugative α-H count."
   ]
 }

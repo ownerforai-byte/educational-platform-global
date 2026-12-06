@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on types and concentration of solutions from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Types and Concentration of Solutions is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Types and Concentration of Solutions applies",
-    "Note 2: Types and Concentration of Solutions connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Types and Concentration of Solutions",
-    "Note 4: Remember the units and dimensions involved in Types and Concentration of Solutions",
-    "Note 5: Types and Concentration of Solutions frequently appears in examination questions"
+    "Molality and mole fraction survive temperature changes; molarity and %v/v do not — examiners test exactly this distinction.",
+    "For electrolytes, van't Hoff factor multiplies the particle count — carry it into every colligative formula."
   ],
   "importantStatements": [
     "Statement 1: Definition of Types and Concentration of Solutions",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Types and Concentration of Solutions"
   ],
   "importantNotes": [
-    "Note 1: Types and Concentration of Solutions is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Types and Concentration of Solutions",
-    "Note 3: Types and Concentration of Solutions has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Types and Concentration of Solutions",
-    "Note 5: Cross-check your answers using alternative methods for Types and Concentration of Solutions"
+    "Molality and mole fraction are temperature-independent; molarity is not — choose the unit the question implies.",
+    "Every colligative-property formula carries the van't Hoff factor i for electrolytes."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Types and Concentration of Solutions formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Types and Concentration of Solutions is in:",
+      "question": "Which concentration unit is temperature-independent?",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Molarity",
+        "Molality",
+        "Normality",
+        "% v/v"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Molality uses mass of solvent, which does not change with temperature."
     },
     {
-      "question": "For Types and Concentration of Solutions, which condition is necessary?",
+      "question": "Mole fraction of solute + mole fraction of solvent equals:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "100",
+        "1",
+        "Depends on temperature",
+        "Molar mass"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "x₁ + x₂ = 1 by definition."
     },
     {
-      "question": "What is the unit/dimension used in Types and Concentration of Solutions?",
+      "question": "An ideal solution is characterised by:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "ΔH_mix ≠ 0",
+        "ΔV_mix = 0 and Raoult's law obeyed",
+        "Positive deviation always",
+        "Minimum boiling azeotrope"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "No volume or enthalpy change; obeys Raoult's law at every composition."
     },
     {
       "question": "Which statement about Types and Concentration of Solutions is FALSE?",
@@ -138,10 +134,53 @@
     "Concept 5: Connection between Types and Concentration of Solutions and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Types and Concentration of Solutions",
-    "Task 2: Derive the main formula for Types and Concentration of Solutions",
-    "Task 3: Create a concept map for Types and Concentration of Solutions",
-    "Task 4: Practice previous year exam questions on Types and Concentration of Solutions",
-    "Task 5: Explain Types and Concentration of Solutions to a peer or study group"
+    "Rehearse M ↔ m ↔ mole-fraction conversions for one glucose and one NaCl example until automatic.",
+    "Memorise the four colligative-property formulas and which way each property shifts on adding solute."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Calculate the molarity of a solution containing 4 g of NaOH in 500 mL (Na = 23, O = 16, H = 1).",
+      "steps": [
+        "Moles NaOH = 4/40 = 0.1 mol",
+        "Volume = 0.5 L",
+        "M = n/V = 0.1/0.5"
+      ],
+      "answer": "0.2 M."
+    },
+    {
+      "id": "2",
+      "question": "Convert 10% (w/W) NaCl solution to molality if the solvent mass is 90 g (Na = 23, Cl = 35.5).",
+      "steps": [
+        "NaCl = 10 g in 90 g water",
+        "n = 10/58.5 = 0.171 mol",
+        "molality = 0.171/0.090 kg"
+      ],
+      "answer": "1.90 mol kg⁻¹."
+    },
+    {
+      "id": "3",
+      "question": "State the difference between molarity and molality and which is temperature-independent.",
+      "steps": [
+        "Molarity — mol per litre of solution (volume changes with T)",
+        "Molality — mol per kg of solvent (mass constant)",
+        "Mass does not expand on heating"
+      ],
+      "answer": "Molality is temperature-independent."
+    },
+    {
+      "id": "4",
+      "question": "Define an ideal solution with one example.",
+      "steps": [
+        "Obey Raoult's law at all compositions",
+        "ΔH_mix = 0, ΔV_mix = 0",
+        "A–A and B–B interactions ≈ A–B"
+      ],
+      "answer": "Benzene + toluene (n-hexane + n-heptane)."
+    }
+  ],
+  "numericals": [
+    "58.5 g NaCl dissolved to make 1 L solution: molarity = 58.5/58.5 ÷ 1 = 1.0 M; if instead dissolved in 1 kg water, molality = 1.0 mol kg⁻¹.",
+    "A 2 M solution is diluted from 250 mL to 1 L: M₁V₁ = M₂V₂ → M₂ = 2 × 250/1000 = 0.5 M."
   ]
 }

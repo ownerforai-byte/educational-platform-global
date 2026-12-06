@@ -36,7 +36,11 @@
     "Out of scope: detailed equilibrium calculations, kinetics — later units.",
     "State the limit/condition where a rule stops being valid before applying it."
   ],
-  "practice": [],
+  "practice": [
+    "For H₂ + N₂ → NH₃ mixtures, identify the limiting gas and compute the maximum NH₃ formed.",
+    "Practise excess-reagent leftover calculations: how much of the excess reagent remains unreacted.",
+    "Solve two-reagent mass problems by converting both reagents to moles before comparing."
+  ],
   "universalFacts": [
     "Limiting reactant = smallest (moles ÷ stoichiometric coefficient).",
     "Theoretical yield from limiting reactant only.",
@@ -91,40 +95,104 @@
   "mcqs": [
     {
       "question": "In 2H₂ + O₂ → 2H₂O, 4 mol H₂ and 1 mol O₂ react. Which is limiting?",
-      "options": ["H₂", "O₂", "Both stoichiometric", "Cannot determine"],
+      "options": [
+        "H₂",
+        "O₂",
+        "Both stoichiometric",
+        "Cannot determine"
+      ],
       "answer": "B",
       "explanation": "H₂: 4/2 = 2; O₂: 1/1 = 1 → O₂ has smaller quotient = limiting."
     },
     {
       "question": "Theoretical yield is calculated from",
-      "options": ["Excess reactant", "Limiting reactant", "Both reactants", "Neither"],
+      "options": [
+        "Excess reactant",
+        "Limiting reactant",
+        "Both reactants",
+        "Neither"
+      ],
       "answer": "B",
       "explanation": "Limiting reactant determines maximum possible product."
     },
     {
       "question": "If % yield > 100%, the product is likely",
-      "options": ["Pure", "Impure or wet", "Correct", "Theoretical"],
+      "options": [
+        "Pure",
+        "Impure or wet",
+        "Correct",
+        "Theoretical"
+      ],
       "answer": "B",
       "explanation": "True yield cannot exceed 100%; >100% indicates impurity or moisture."
     },
     {
       "question": "Purity correction is done",
-      "options": ["After mole calculation", "Before mole calculation", "After yield calculation", "Never needed"],
+      "options": [
+        "After mole calculation",
+        "Before mole calculation",
+        "After yield calculation",
+        "Never needed"
+      ],
       "answer": "B",
       "explanation": "Impurities don't react; mass must be corrected to pure reactant mass first."
     },
     {
       "question": "Excess air in combustion is used to",
-      "options": ["Increase flame temperature", "Prevent CO formation", "Reduce NOx", "Save fuel"],
+      "options": [
+        "Increase flame temperature",
+        "Prevent CO formation",
+        "Reduce NOx",
+        "Save fuel"
+      ],
       "answer": "B",
       "explanation": "Excess O₂ ensures complete combustion to CO₂, preventing toxic CO."
     },
     {
       "question": "In N₂ + 3H₂ → 2NH₃, 2 mol N₂ and 4 mol H₂ give NH₃ =",
-      "options": ["1 mol", "2 mol", "4 mol", "8 mol"],
+      "options": [
+        "1 mol",
+        "2 mol",
+        "4 mol",
+        "8 mol"
+      ],
       "answer": "A",
       "explanation": "N₂: 2/1 = 2; H₂: 4/3 = 1.33 → H₂ limiting; NH₃ = 4 × 2/3 = 2.67 mol — wait, 4 mol H₂ × (2/3) = 8/3 = 2.67 mol. None match. Recheck: H₂ = 4 mol, N₂ = 2 mol. H₂/3 = 1.33, N₂/1 = 2 → H₂ limiting. NH₃ = 4 × 2/3 = 8/3 mol. Question has wrong options. Let's fix: 3 mol N₂ and 6 mol H₂ → H₂ limiting (quotient 2); NH₃ = 4 mol."
     }
   ],
-  "mcs": []
+  "mcs": [
+    {
+      "question": "In 2H₂ + O₂ → 2H₂O, 3 mol H₂ and 2 mol O₂ are mixed. The limiting reagent is:",
+      "options": [
+        "H₂",
+        "O₂",
+        "Neither — both finish together",
+        "H₂O"
+      ],
+      "answer": "A",
+      "explanation": "3 mol H₂ needs only 1.5 mol O₂; H₂ runs out first."
+    },
+    {
+      "question": "The theoretical yield is always calculated from:",
+      "options": [
+        "The excess reagent",
+        "The limiting reagent",
+        "The product's molar mass alone",
+        "The total mass of the mixture"
+      ],
+      "answer": "B",
+      "explanation": "Only the limiting reagent is fully consumed; it fixes the product amount."
+    },
+    {
+      "question": "2 mol Al reacts with 2 mol Cl₂: 2Al + 3Cl₂ → 2AlCl₃. Limiting reagent:",
+      "options": [
+        "Al",
+        "Cl₂",
+        "AlCl₃",
+        "None"
+      ],
+      "answer": "B",
+      "explanation": "2 mol Al need 3 mol Cl₂; only 2 mol Cl₂ available, so Cl₂ limits."
+    }
+  ]
 }

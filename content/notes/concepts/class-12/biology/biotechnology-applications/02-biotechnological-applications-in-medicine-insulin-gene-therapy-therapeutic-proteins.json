@@ -23,7 +23,7 @@
     "**Summary.** Medicine runs on cloned genes at two levels: manufacture the missing protein (insulin, factor VIII) or deliver the missing gene (ADA-SCID). The first is routine; the second remains limited by vector safety and transience. **Self-check:** can you list the five steps of the ex vivo gene therapy protocol?"
   ],
   "confusion": [
-    "❌ treat \"Biotechnological applications in medicine: insulin\" as one blob → ✅ split into: biotechnological applications in medicine: insulin, gene therapy, therapeutic proteins.",
+    "❌ Recombinant insulin differs from human insulin. ✅ It is human-sequence insulin made in microbes — identical peptide, safer supply.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -81,5 +81,58 @@
     "Trick 2: Gene therapy: ADA deficiency — lymphocytes from the patient, functional ADA gene inserted by retrovirus, cells returned (ex vivo); marrow transplant as alternative.",
     "Trick 3: Other products: hGH, interferon, blood clotting factor VIII, vaccines (Hepatitis B surface antigen in yeast) — the product bank.",
     "Trick 4: Molecular diagnosis: ELISA (antigen–antibody), PCR (pathogen/mutation detection) — the two diagnostic tools."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Discuss biotechnological applications in medicine.",
+      "steps": [
+        "Recombinant therapeutics — insulin, hGH, blood factors",
+        "Vaccines — hepatitis B subunit, mRNA platforms",
+        "Gene therapy — ADA deficiency, SCID treatment",
+        "Molecular diagnosis — ELISA, PCR, probes"
+      ],
+      "answer": "Medical biotech supplies recombinant drugs, modern vaccines, gene therapy and diagnostics."
+    }
+  ],
+  "examNotes": [
+    "Gene-therapy answers need the ADA-SCID example with its mechanism (functional gene insert into cells)."
+  ],
+  "mcs": [
+    {
+      "question": "The first licensed recombinant human protein was:",
+      "options": [
+        "Growth hormone",
+        "Insulin (humulin)",
+        "Erythropoietin",
+        "Interferon"
+      ],
+      "answer": "B",
+      "explanation": "1982 approval."
+    },
+    {
+      "question": "ELISA detects:",
+      "options": [
+        "DNA directly",
+        "Antigen–antibody reactions",
+        "Protein folding",
+        "pH"
+      ],
+      "answer": "B",
+      "explanation": "Immunological assay."
+    }
+  ],
+  "specialNotes": [
+    "Pair each diagnostic tool with its target (PCR — nucleic acid; ELISA — antibody/antigen)."
+  ],
+  "importantNotes": [
+    "Medical applications: therapeutics, vaccines, gene therapy, diagnostics.",
+    "ADA-SCID as the gene-therapy exemplar."
+  ],
+  "numericals": [
+    "Drug-drill: list five recombinant medicines with their genes/uses."
+  ],
+  "importantTasks": [
+    "List five recombinant medicines and explain the ADA-SCID gene-therapy case."
   ]
 }

@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.ExpandMore
@@ -88,7 +87,6 @@ fun AppHeader(
     onOpenBookmarks: () -> Unit,
     onOpenSettings: () -> Unit,
     onSignIn: () -> Unit,
-    onSignOut: () -> Unit,
     onOpenPeriodicTable: () -> Unit = {},
     onOpenDrawer: () -> Unit = {},
     canNavigateBack: Boolean = false,
@@ -138,10 +136,8 @@ fun AppHeader(
                 )
                 Spacer(Modifier.width(6.dp))
                 NotificationBell(unread = state.unreadCount, onClick = onOpenNotifications)
-                if (!state.creditsHidden && state.credits != null) {
-                    Spacer(Modifier.width(6.dp))
-                    CreditBadge(credits = state.credits, onClick = onOpenCredits)
-                }
+                // Sparks stay a background process: the balance is still fetched
+                // (AppShellViewModel), but no spark pill is shown on screen.
                 Spacer(Modifier.width(6.dp))
                 Box(
                     Modifier
@@ -158,7 +154,6 @@ fun AppHeader(
                     onOpenBookmarks = onOpenBookmarks,
                     onOpenSettings = onOpenSettings,
                     onSignIn = onSignIn,
-                    onSignOut = onSignOut,
                 )
             }
 
@@ -289,34 +284,6 @@ private fun NotificationBell(unread: Int, onClick: () -> Unit) {
     }
 }
 
-/** Web `credit-badge.tsx` — amber spark pill (hidden for guests/owners). */
-@Composable
-private fun CreditBadge(credits: Int, onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        modifier = Modifier
-            .clip(CircleShape)
-            .background(RnAccent.amber.copy(alpha = 0.12f))
-            .border(1.dp, RnAccent.amber.copy(alpha = 0.35f), CircleShape)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 4.dp),
-    ) {
-        Icon(
-            imageVector = Icons.Filled.Toll,
-            contentDescription = null,
-            tint = RnAccent.amber,
-            modifier = Modifier.size(14.dp),
-        )
-        Text(
-            text = credits.toString(),
-            style = MaterialTheme.typography.labelMedium.tabular(),
-            color = if (colors.surface.luminance() > 0.5f) RnAccent.amber else RnAccent.amberDark,
-        )
-    }
-}
-
 /** Web `global-search.tsx` entry — read-only field that opens `/search`. */
 @Composable
 private fun SearchEntry(
@@ -402,7 +369,6 @@ private fun UserMenu(
     onOpenBookmarks: () -> Unit,
     onOpenSettings: () -> Unit,
     onSignIn: () -> Unit,
-    onSignOut: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
     val user = state.user
@@ -491,29 +457,7 @@ private fun UserMenu(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Spacer(Modifier.height(6.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    TierChip(label = "${accessLabel(state.access)} Tier")
-                    if (user.sparkBalance != null) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                imageVector = Icons.Filled.Toll,
-                                contentDescription = null,
-                                tint = RnAccent.amber,
-                                modifier = Modifier.size(12.dp),
-                            )
-                            Spacer(Modifier.width(4.dp))
-                            Text(
-                                text = "${user.sparkBalance} content sparks",
-                                style = MaterialTheme.typography.labelSmall.tabular(),
-                                color = colors.onSurfaceVariant,
-                            )
-                        }
-                    }
-                }
+                TierChip(label = "${accessLabel(state.access)} Tier")
             }
             HorizontalDivider(color = colors.outline.copy(alpha = 0.5f))
             MenuItem(Icons.Filled.Person, "My Profile", colors.primary) { open = false; onOpenProfile() }
@@ -521,8 +465,6 @@ private fun UserMenu(
             MenuItem(Icons.Filled.School, "Learning Progress", RnAccent.emerald) { open = false; onOpenProgress() }
             MenuItem(Icons.Filled.Bookmark, "Saved Bookmarks", RnAccent.blue) { open = false; onOpenBookmarks() }
             MenuItem(Icons.Filled.Settings, "Settings", colors.onSurfaceVariant) { open = false; onOpenSettings() }
-            HorizontalDivider(color = colors.outline.copy(alpha = 0.5f))
-            MenuItem(Icons.AutoMirrored.Filled.Logout, "Log out", RnAccent.rose) { open = false; onSignOut() }
         }
     }
 }

@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import com.ravikisan.platform.compose.ui.icons.Coins
 import com.ravikisan.platform.compose.ui.icons.Sparkles
 import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.Button
@@ -119,14 +118,21 @@ private fun clientLimitFor(level: AccessLevel): Int? = when (level) {
     else -> 0
 }
 
-/** The live plan strip — AI spark meter only; content sparks never bill chat. */
+/**
+ * Owner direction 2026-12-05: the AI spark meter is fully IN THE BACKGROUND.
+ * The allowance is still enforced server-side (and the guest trial counts),
+ * but no screen shows the meter. Flip to true to surface it again.
+ */
+const val SHOW_AI_SPARK_METER = false
+
+/** The live plan strip - AI spark meter only; content sparks never bill chat. */
 @Composable
 fun AiPlanStrip(
     state: SparkStripState,
     onSignIn: () -> Unit,
-    onOpenProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    if (!SHOW_AI_SPARK_METER) return
     Column(
         modifier
             .fillMaxWidth()
@@ -209,20 +215,6 @@ fun AiPlanStrip(
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                    }
-                    OutlinedButton(
-                        onClick = onOpenProfile,
-                        shape = RoundedCornerShape(12.dp),
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                        modifier = Modifier.height(32.dp),
-                    ) {
-                        Icon(
-                            Icons.Filled.Coins,
-                            contentDescription = null,
-                            modifier = Modifier.size(14.dp),
-                            tint = RnAccent.amber,
-                        )
-                        Text("${state.contentSparks} content sparks", style = MaterialTheme.typography.labelMedium)
                     }
                 }
                 Text(
@@ -550,6 +542,8 @@ fun AiBriefingCard(
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun SvgFigure(svg: String, modifier: Modifier = Modifier) {
+    // A WebView is an Android view: without the nested-scroll bridge it swallows
+    // vertical drags, so the figure's card can't scroll the list it sits in.
     AndroidView(
         modifier = modifier
             .fillMaxWidth()
@@ -561,6 +555,10 @@ fun SvgFigure(svg: String, modifier: Modifier = Modifier) {
                 settings.javaScriptEnabled = false
                 settings.allowFileAccess = false
                 settings.allowContentAccess = false
+                isVerticalScrollBarEnabled = false
+                isHorizontalScrollBarEnabled = false
+                overScrollMode = WebView.OVER_SCROLL_NEVER
+                isNestedScrollingEnabled = true
                 setBackgroundColor(android.graphics.Color.WHITE)
             }
         },
@@ -569,6 +567,26 @@ fun SvgFigure(svg: String, modifier: Modifier = Modifier) {
                 "<style>body{margin:0;display:flex;justify-content:center;background:#fff}svg{max-width:100%;height:auto}</style>" +
                 "</head><body>$svg</body></html>"
             webView.loadDataWithBaseURL(null, html, "text/html", "utf-8", null)
+        },
+        onRelease = { webView ->
+            // A WebView is an Android view: it swallows vertical drags even when
+            // it has nothing to scroll, freezing the Compose list it sits in.
+            // Claim the gesture only while the WebView can still scroll itself;
+            // otherwise let it through to the parent list.
+            var downY = 0f
+            webView.setOnTouchListener { view, event ->
+                when (event.actionMasked) {
+                    android.view.MotionEvent.ACTION_DOWN -> downY = event.y
+                    android.view.MotionEvent.ACTION_MOVE -> {
+                        val dy = event.y - downY
+                        val canScrollDown = view.canScrollVertically(1)
+                        val canScrollUp = view.canScrollVertically(-1)
+                        val webConsumes = (dy < 0 && canScrollDown) || (dy > 0 && canScrollUp)
+                        if (!webConsumes) return@setOnTouchListener false
+                    }
+                }
+                false
+            }
         },
     )
 }

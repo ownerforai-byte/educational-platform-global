@@ -12,7 +12,7 @@ export default function CeePage() {
     <ExamTrackPage
       eyebrow="Medical entrance"
       title="CEE Medical Entrance"
-      intro="Prepare from the same Class 11 and 12 science base, then use quizzes and analytics to find weak topics. This page does not publish official CEE weightage or dates."
+      intro="Prepare from the same Class 11 and 12 science base, then use quizzes and analytics to find weak topics. This page does not publish official CEE weightage or dates. Deeper study hubs (Biology, Chemistry, Physics) open after sign-in."
       steps={[
         {
           title: "Build the science base",

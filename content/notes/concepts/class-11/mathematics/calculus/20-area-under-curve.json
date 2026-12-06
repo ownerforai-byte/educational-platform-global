@@ -212,5 +212,36 @@
       "**NEB-style (5m): Evaluate ∫₋₂²x³dx and ∫₋₂²x²dx, and explain the asymmetry.** — **Odd integrand:** x³ is odd ⟹ ∫₋₂²x³dx = **0** — the credit on [0, 2] exactly cancels the debit on [−2, 0]. **Even integrand:** x² is even ⟹ ∫₋₂²x²dx = 2∫₀²x²dx = 2·(8/3) = **16/3**. **Interpretation:** the odd function's signed ledger nets to zero while its geometric area is 2·∫₀²x³dx = 8 — symmetry statements are about the *signed* integral. **Deep point:** even/odd symmetry is a signed-area theorem: halving for even functions, cancellation for odd ones — and confusing the two readings (0 vs 8 for x³) is exactly the ledger/map distinction in action.",
       "**NEB-style (6m): Find the area enclosed by y = √(9 − x²) and the x-axis, and verify by geometry.** — **Recognise the shape:** y² = 9 − x² ⟹ x² + y² = 9 — the upper semicircle of radius 3. **Domain:** −3 ≤ x ≤ 3; the integrand is nonnegative throughout ⟹ no split. **Evaluate:** area = ∫₋₃³√(9−x²)dx = 2∫₀³√(9−x²)dx = 2·(π·9/4) = **9π/2** — using the quarter-circle standard twice. **Geometric verification:** semicircle area = πr²/2 = 9π/2 ✓. **Deep point:** the integrand's form √(a² − x²) is the circle's signature — recognising it converts the computation to πa²/4 per quarter; the symmetry halving (even function) and the shape recognition are two shortcuts stacking on one integral."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the area under y = x² from x = 0 to x = 3.",
+      "steps": [
+        "A = ∫₀³ x² dx = [x³/3]₀³",
+        "= 9"
+      ],
+      "answer": "9 square units."
+    },
+    {
+      "id": "2",
+      "question": "Find the area between y = x and y = x².",
+      "steps": [
+        "Intersections: x = 0, 1",
+        "A = ∫₀¹ (x − x²) dx",
+        "= 1/2 − 1/3"
+      ],
+      "answer": "1/6 square units."
+    },
+    {
+      "id": "3",
+      "question": "Why must the integrand be 'top minus bottom'?",
+      "steps": [
+        "Area is non-negative",
+        "Upper curve − lower curve over [a,b]",
+        "Flip the sign if the curves swap"
+      ],
+      "answer": "A = ∫(upper − lower) dx keeps area positive."
+    }
+  ]
 }

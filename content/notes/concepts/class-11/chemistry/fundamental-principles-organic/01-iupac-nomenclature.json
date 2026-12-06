@@ -181,7 +181,48 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Name by IUPAC: CH₃–CH(CH₃)–CH₂–CH₂–CH₃.",
+      "steps": [
+        "Longest chain = 5 C → pentane",
+        "Number from the end giving lowest locant",
+        "Methyl on C-2"
+      ],
+      "answer": "2-Methylpentane."
+    },
+    {
+      "id": "2",
+      "question": "Name: CH₃–CH₂–CHO and CH₃–CO–CH₂–CH₃.",
+      "steps": [
+        "–CHO gets suffix -al and C-1: propanal",
+        ">C=O gets -one with lowest locant: butan-2-one",
+        "Aldehydes outrank ketones in numbering"
+      ],
+      "answer": "Propanal; butan-2-one."
+    },
+    {
+      "id": "3",
+      "question": "Name CH₂=CH–CH₂–OH by IUPAC.",
+      "steps": [
+        "–OH is the principal group → suffix -ol",
+        "OH-carbon gets the lowest number (C-1)",
+        "Double bond between C-2 and C-3"
+      ],
+      "answer": "Prop-2-en-1-ol (allyl alcohol)."
+    },
+    {
+      "id": "4",
+      "question": "Name CH₃–CH(Br)–CH₂–CH₂–Cl.",
+      "steps": [
+        "Longest chain 4 C → butane",
+        "Halogens get lowest locants: number from the Cl end → 1-chloro, 3-bromo",
+        "Alphabetical tie-break: bromo takes the lower number if tied"
+      ],
+      "answer": "3-bromo-1-chlorobutane."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "ElectronFlowSim",

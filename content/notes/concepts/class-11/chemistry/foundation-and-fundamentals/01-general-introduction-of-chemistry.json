@@ -37,7 +37,11 @@
   "formulas": [
     "No formulas — conceptual topic."
   ],
-  "numericals": [],
+  "numericals": [
+    "Calculate the number of molecules in 1.8 g of water (H = 1, O = 16): n = 1.8/18 = 0.1 mol → 0.1 × 6.022 × 10²³ = 6.022 × 10²² molecules.",
+    "An oxide of iron contains 69.9% Fe and 30.1% O (Fe = 56, O = 16): Fe 1.25, O 1.88 → ratio 2 : 3 → empirical formula Fe₂O₃.",
+    "The molecular mass of a compound with empirical formula CH₂ is 42. n = 42/14 = 3 → molecular formula C₃H₆."
+  ],
   "keyPoints": [
     "Chemistry = composition + structure + properties + changes of matter. Branches: physical, inorganic, organic, analytical, biochemical, applied."
   ],
@@ -132,7 +136,41 @@
       "explanation": "Cu + Zn alloy."
     }
   ],
-  "mcs": [],
+  "mcs": [
+    {
+      "question": "The number of moles in 22 g of CO₂ (C = 12, O = 16) is:",
+      "options": [
+        "0.5",
+        "1",
+        "2",
+        "0.25"
+      ],
+      "answer": "A",
+      "explanation": "22/44 = 0.5 mol."
+    },
+    {
+      "question": "Chemistry is called the central science because it:",
+      "options": [
+        "Is the oldest science",
+        "Connects physics, biology, medicine and materials",
+        "Has the most formulas",
+        "Studies only carbon"
+      ],
+      "answer": "B",
+      "explanation": "It bridges the physical and life sciences and industry."
+    },
+    {
+      "question": "The empirical formula represents the:",
+      "options": [
+        "Actual atom count",
+        "Simplest whole-number ratio of atoms",
+        "Mass of one mole",
+        "Number of radicals"
+      ],
+      "answer": "B",
+      "explanation": "Simplest ratio; the molecular formula is a whole-number multiple."
+    }
+  ],
   "enrichedContent": {
     "notes": [
       "## 1. Topic Introduction — The Central Science\n\nChemistry studies matter — its composition, structure, properties and the changes it undergoes. Sitting between physics and biology, it is called the **central science**: it explains materials, medicines, fuels, fertilisers and life's own molecules in one framework.",

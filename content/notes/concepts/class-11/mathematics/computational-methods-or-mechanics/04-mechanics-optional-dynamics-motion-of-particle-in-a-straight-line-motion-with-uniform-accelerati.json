@@ -23,7 +23,6 @@
     "**Uniform acceleration — equations classified**\n\n| Equation | Uses | Avoid when |\n|---|---|---|\n| v = u + at | No s needed | s unknown is fine |\n| s = ut + 1/2at^2 | No v needed | v unknown is fine |\n| v^2 = u^2 + 2as | No t needed | t unknown is fine |"
   ],
   "confusion": [
-    "❌ treat \"Mechanics\" as one blob → ✅ split into: mechanics, optional, : dynamics — motion of particle in a straight line.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ 1st law (inertia): a body stays in uniform motion unless acted on by a net external force.."
@@ -62,9 +61,8 @@
     "p = mv"
   ],
   "numericals": [
-    "Use  F = ma  — pick reasonable values, solve, and check the units.",
-    "Use  J = F·Δt = m·Δv  — pick reasonable values, solve, and check the units.",
-    "Use  p = mv  — pick reasonable values, solve, and check the units."
+    "Braking: 20 m/s to rest in 4 s → a = −5 m/s², s = 40 m (v² = u² + 2as).",
+    "Drop from 45 m: t = √(2s/g) = √9 = 3 s, impact v = 29.4 m/s (g = 9.8)."
   ],
   "keyPoints": [
     "• Mechanics",
@@ -102,5 +100,86 @@
     "Trick 2: Sign discipline: take one direction positive; deceleration is negative a; 'comes to rest' means v = 0 — most mistakes are sign errors, not formulas.",
     "Trick 3: Distance in the nth second: s_n = u + a(2n − 1)/2 — the favourite 2-mark formula.",
     "Trick 4: Gravity problems: g = 9.8 m/s² downward; time of flight 2u/g, max height u²/2g for vertical projection — quote the pair."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Derive v = u + at for uniform acceleration.",
+      "steps": [
+        "a = (v − u)/t by definition",
+        "Rearrange"
+      ],
+      "answer": "v = u + at."
+    },
+    {
+      "id": "2",
+      "question": "A body starts from rest with a = 2 m/s². Find v and s after 5 s.",
+      "steps": [
+        "v = u + at = 10 m/s",
+        "s = ut + ½at² = 25 m"
+      ],
+      "answer": "v = 10 m/s, s = 25 m."
+    },
+    {
+      "id": "3",
+      "question": "State the three equations of motion.",
+      "steps": [
+        "v = u + at",
+        "s = ut + ½at²",
+        "v² = u² + 2as"
+      ],
+      "answer": "The three standard kinematic equations (uniform a)."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "For uniform acceleration, the v–t graph is:",
+      "options": [
+        "Horizontal",
+        "Straight line",
+        "Parabola",
+        "Hyperbola"
+      ],
+      "answer": "B",
+      "explanation": "v changes linearly with t."
+    },
+    {
+      "question": "The area under a v–t graph gives:",
+      "options": [
+        "Acceleration",
+        "Displacement",
+        "Force",
+        "Jerk"
+      ],
+      "answer": "B",
+      "explanation": "∫v dt = displacement."
+    },
+    {
+      "question": "A body thrown up has velocity zero:",
+      "options": [
+        "Always",
+        "At maximum height",
+        "At launch",
+        "Never"
+      ],
+      "answer": "B",
+      "explanation": "v = 0 momentarily at the top; a = g still acts."
+    }
+  ],
+  "specialNotes": [
+    "Choose the equation by what is unknown: no s → v = u + at; no v → s = ut + ½at²; no t → v² = u² + 2as.",
+    "Sign discipline: take one direction positive; g is −9.8 m/s² if up is positive."
+  ],
+  "importantTasks": [
+    "Solve two problems each with a different equation of motion.",
+    "Sketch v–t and s–t graphs for uniform acceleration and read slopes/areas."
+  ],
+  "examNotes": [
+    "Choose the equation of motion by the unknown: v = u+at (no s), s = ut+½at² (no v), v² = u²+2as (no t).",
+    "Sign convention first: pick a positive direction; g acts opposite to upward motion."
+  ],
+  "importantNotes": [
+    "Three equations: v = u+at; s = ut+½at²; v² = u²+2as (uniform a only).",
+    "v–t graph slope = acceleration; area under it = displacement."
   ]
 }

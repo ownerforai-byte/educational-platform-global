@@ -22,7 +22,7 @@
     "**Summary.** Succession is directional community change driven by habitat modification, from pioneer to climax; primary starts without soil and is slow, secondary with soil and is fast; water-started and rock-started seres both end in mesic forest. **Self-check:** can you list five sere stages in order for a bare rock?"
   ],
   "confusion": [
-    "❌ treat \"Ecological succession\" as one blob → ✅ split into: ecological succession.",
+    "❌ Exponential growth continues indefinitely. ✅ Resource limits bend it into the S-curve — K constrains it.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -67,5 +67,58 @@
     "Trick 2: Stages: pioneer → seral stages → climax; hydrarch (water → forest) vs xerarch (bare rock → forest) — both END in mesic climax, the convergence line.",
     "Trick 3: Pioneers: lichens on rock (xerarch), phytoplankton in water (hydrarch) — the two starting species.",
     "Trick 4: Succession increases: species diversity, biomass, NPP-to-biomass ratio changes, soil depth — the four trends."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain population growth, regulation and interactions.",
+      "steps": [
+        "Growth — J (exponential) vs S (logistic); carrying capacity K",
+        "Equation forms — dN/dt = rN (J), rN(1−N/K) (S)",
+        "Regulation — density-dependent (competition, disease) vs density-independent (flood, fire)",
+        "Interactions — mutualism, competition, predation, parasitism, commensalism"
+      ],
+      "answer": "Populations grow exponentially until density-dependent factors brake them at K; species interactions shape trajectories."
+    }
+  ],
+  "examNotes": [
+    "Draw both curves — a labelled S-curve with K is the expected answer artefact."
+  ],
+  "mcs": [
+    {
+      "question": "Carrying capacity is:",
+      "options": [
+        "Maximum birth rate",
+        "Maximum sustainable population size (K)",
+        "Total biomass",
+        "Migration rate"
+      ],
+      "answer": "B",
+      "explanation": "Environment-limited ceiling."
+    },
+    {
+      "question": "Density-dependent regulation includes:",
+      "options": [
+        "Earthquakes",
+        "Competition and disease",
+        "Lightning",
+        "Tides"
+      ],
+      "answer": "B",
+      "explanation": "Intensity scales with density."
+    }
+  ],
+  "specialNotes": [
+    "r-selected vs K-selected species strategy table adds depth — one line."
+  ],
+  "importantNotes": [
+    "Growth: J vs S curves; K = carrying capacity.",
+    "Regulation: density-dependent vs independent; five interaction types."
+  ],
+  "numericals": [
+    "Growth-drill: sketch J and S curves; label K and the inflection point."
+  ],
+  "importantTasks": [
+    "Sketch J and S growth curves and label carrying capacity."
   ]
 }

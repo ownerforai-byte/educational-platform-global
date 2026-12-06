@@ -21,8 +21,7 @@
   "practice": [
     "Solve at least 5 problems on integration as inverse of differentiation from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -58,11 +57,8 @@
   ],
   "summary": "Integration as Inverse of Differentiation is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Integration as Inverse of Differentiation applies",
-    "Note 2: Integration as Inverse of Differentiation connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Integration as Inverse of Differentiation",
-    "Note 4: Remember the units and dimensions involved in Integration as Inverse of Differentiation",
-    "Note 5: Integration as Inverse of Differentiation frequently appears in examination questions"
+    "Basic integrals mirror basic derivatives: power rule (n ≠ −1), 1/x → ln|x|, eˣ → eˣ, trig inverses.",
+    "∫1/x² = −1/x + C — the negative power rule with n = −2; never confuse with the ln case."
   ],
   "importantStatements": [
     "Statement 1: Definition of Integration as Inverse of Differentiation",
@@ -72,11 +68,8 @@
     "Statement 5: Corollary or consequence of Integration as Inverse of Differentiation"
   ],
   "importantNotes": [
-    "Note 1: Integration as Inverse of Differentiation is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Integration as Inverse of Differentiation",
-    "Note 3: Integration as Inverse of Differentiation has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Integration as Inverse of Differentiation",
-    "Note 5: Cross-check your answers using alternative methods for Integration as Inverse of Differentiation"
+    "Indefinite integral = antiderivative + C; the check is always differentiation.",
+    "Power rule: ∫xⁿdx = x^(n+1)/(n+1) + C for n ≠ −1; n = −1 gives ln|x|."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Integration as Inverse of Differentiation formula",
@@ -93,34 +86,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Integration as Inverse of Differentiation is in:",
+      "question": "∫f(x)dx = F(x) + C means:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "F = f′",
+        "F′ = f",
+        "F = f",
+        "F″ = f"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Antiderivative relationship."
     },
     {
-      "question": "For Integration as Inverse of Differentiation, which condition is necessary?",
+      "question": "∫0 dx =",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "0",
+        "C",
+        "x",
+        "1"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Constant of integration only."
     },
     {
-      "question": "What is the unit/dimension used in Integration as Inverse of Differentiation?",
+      "question": "d/dx ∫f(x)dx =",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "F(x)",
+        "f(x)",
+        "f′(x)",
+        "C"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Differentiation undoes integration."
     },
     {
       "question": "Which statement about Integration as Inverse of Differentiation is FALSE?",
@@ -141,10 +137,42 @@
     "Concept 5: Connection between Integration as Inverse of Differentiation and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Integration as Inverse of Differentiation",
-    "Task 2: Derive the main formula for Integration as Inverse of Differentiation",
-    "Task 3: Create a concept map for Integration as Inverse of Differentiation",
-    "Task 4: Practice previous year exam questions on Integration as Inverse of Differentiation",
-    "Task 5: Explain Integration as Inverse of Differentiation to a peer or study group"
+    "Integrate eight standard forms and verify half of them.",
+    "Recover velocity/position from one acceleration function."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the indefinite integral and verify one by differentiating.",
+      "steps": [
+        "∫f(x)dx = F(x) + C where F′ = f",
+        "Verify: d/dx(x³/3 + C) = x²",
+        "Constant vanishes on differentiation"
+      ],
+      "answer": "Antiderivative family; differentiation is the check."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate ∫(2x + 3/x + sin x) dx.",
+      "steps": [
+        "x² + 3ln|x| − cos x + C",
+        "Term by term"
+      ],
+      "answer": "x² + 3ln|x| − cos x + C."
+    },
+    {
+      "id": "3",
+      "question": "Why is +C mandatory?",
+      "steps": [
+        "Derivatives kill constants",
+        "Infinitely many antiderivatives differ by constants",
+        "C represents the family"
+      ],
+      "answer": "The antiderivative is a family, not a function."
+    }
+  ],
+  "numericals": [
+    "∫(e^(2x) + 1/x²) dx = e^(2x)/2 − 1/x + C — verify by differentiating.",
+    "Position from acceleration: v = ∫a dt + C₁, s = ∫v dt + C₂ — two constants from two initial conditions."
   ]
 }

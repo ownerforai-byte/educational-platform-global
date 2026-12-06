@@ -19,7 +19,6 @@
     "**Products in physics — classified**\n\n| Quantity | Product | Formula |\n|---|---|---|\n| Work | Dot | W = F.d |\n| Torque | Cross | tau = r x F |\n| Angular momentum | Cross | L = r x p |"
   ],
   "confusion": [
-    "❌ treat \"Applications\" as one blob → ✅ split into: applications, work, torque.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -86,5 +85,87 @@
     "Trick 2: Torque as a cross product: τ = r × F, magnitude rF sin θ, direction by the right-hand rule — state both magnitude and direction for full marks.",
     "Trick 3: Angular momentum L = r × p = r × mv; conservation when τ = 0 — the link line earns the concept mark.",
     "Trick 4: Numericals are one substitution each — keep vectors in component form and use the 3×3 determinant for cross products."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Compute the work done by F = (2,3,1) N over d = (1,2,2) m.",
+      "steps": [
+        "W = F·d = 2 + 6 + 2",
+        "= 10 J"
+      ],
+      "answer": "10 J."
+    },
+    {
+      "id": "2",
+      "question": "Find the torque of F = (1,2,0) about O acting at r = (2,1,0).",
+      "steps": [
+        "τ = r×F",
+        "i(1·0−0·2) − j(2·0−0·1) + k(2·2−1·1)",
+        "= (0, 0, 3)"
+      ],
+      "answer": "τ = 3k N·m."
+    },
+    {
+      "id": "3",
+      "question": "Express angular momentum and its conservation.",
+      "steps": [
+        "L = r × p = r × mv",
+        "dL/dt = τ",
+        "τ = 0 ⇒ L conserved"
+      ],
+      "answer": "L = r×mv; conserved under zero torque."
+    }
+  ],
+  "examNotes": [
+    "Application answers: name the product (dot for work, cross for torque), write the formula, substitute with units.",
+    "Moment about non-origin points needs the shifted position vector (r − a) — the frequent oversight."
+  ],
+  "mcs": [
+    {
+      "question": "Work done is computed with the:",
+      "options": [
+        "Cross product",
+        "Dot product",
+        "Triple product",
+        "Sum"
+      ],
+      "answer": "B",
+      "explanation": "Force·displacement."
+    },
+    {
+      "question": "Torque is computed with the:",
+      "options": [
+        "Dot product",
+        "Cross product r×F",
+        "Ratio",
+        "Difference"
+      ],
+      "answer": "B",
+      "explanation": "Moment of force."
+    },
+    {
+      "question": "Angular momentum L equals:",
+      "options": [
+        "mv",
+        "r×mv",
+        "r·mv",
+        "m/r"
+      ],
+      "answer": "B",
+      "explanation": "Rotational momentum about a point."
+    }
+  ],
+  "specialNotes": [
+    "Dot ↔ translational effects (work, power); cross ↔ rotational effects (torque, angular momentum) — the physical taxonomy.",
+    "Power = F·v — the instantaneous work rate."
+  ],
+  "importantTasks": [
+    "Compute one work, one torque and one angular-momentum example with units.",
+    "Explain why torque vanishes when force passes through the pivot."
+  ],
+  "importantNotes": [
+    "W = F·d; τ = r×F; L = r×mv — the three applied formulas.",
+    "Moments about A use (r − a)×F."
   ]
 }

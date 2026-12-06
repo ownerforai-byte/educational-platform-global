@@ -78,6 +78,8 @@ data class AiDeepDiveState(
     val classLevel: String = "12",
     val depth: String = "exam-mastery",
     val imagePreview: String? = null,
+    /** Name of the text document appended to [topic] (null when none). */
+    val attachedDocName: String? = null,
     val loading: Boolean = false,
     val response: DeepDiveResponseDto? = null,
     val error: String? = null,
@@ -86,6 +88,19 @@ data class AiDeepDiveState(
     val user: UserDto? = null,
     val online: Boolean? = null,
 )
+
+/** Text-document attachment cap (about 120k characters of study material). */
+private const val DOC_MAX_CHARS = 120_000
+
+/** Best-effort display name of a content URI (falls back to the last path segment). */
+private fun android.content.ContentResolver.displayNameOf(uri: android.net.Uri): String? {
+    val queried = runCatching {
+        query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+            if (cursor.moveToFirst()) cursor.getString(0) else null
+        }
+    }.getOrNull()
+    return queried?.takeIf { it.isNotBlank() } ?: uri.lastPathSegment
+}
 
 @HiltViewModel
 class AiDeepDiveViewModel @Inject constructor(
@@ -167,6 +182,53 @@ class AiDeepDiveViewModel @Inject constructor(
             return
         }
         _state.value = _state.value.copy(imagePreview = dataUrl)
+    }
+
+    /**
+     * Text documents (.txt/.md/.csv/.json - the website's accepted set): read
+     * as UTF-8 and appended to the topic as a quoted document block, since the
+     * AI request carries text, not file parts.
+     */
+    fun attachDocument(uri: android.net.Uri?, resolver: android.content.ContentResolver) {
+        if (uri == null) return
+        scope.launch {
+            val result = withContext(Dispatchers.IO) {
+                runCatching {
+                    val name = resolver.displayNameOf(uri) ?: "document.txt"
+                    val mime = resolver.getType(uri).orEmpty()
+                    val ext = name.substringAfterLast('.', "").lowercase()
+                    check(
+                        mime.startsWith("text/") || ext in setOf("txt", "md", "markdown", "csv", "json"),
+                    ) { "Only text documents (.txt, .md, .csv, .json) are supported." }
+                    val text = resolver.openInputStream(uri)?.use { it.readBytes().decodeToString() }
+                        ?: error("Couldn't read the selected document.")
+                    check(text.length <= DOC_MAX_CHARS) { "Document is too long (max ${DOC_MAX_CHARS / 1000}k characters)." }
+                    name to text
+                }
+            }
+            result.fold(
+                onSuccess = { (name, text) ->
+                    val block = "\n\n[Attached document: $name]\n\"\"\"\n$text\n\"\"\""
+                    _state.value = _state.value.copy(
+                        topic = _state.value.topic.trimEnd() + block,
+                        attachedDocName = name,
+                        error = null,
+                    )
+                },
+                onFailure = { error ->
+                    _state.value = _state.value.copy(error = error.message ?: "Couldn't read the selected document.")
+                },
+            )
+        }
+    }
+
+    fun removeDocument() {
+        val name = _state.value.attachedDocName ?: return
+        val marker = "\n\n[Attached document: $name]"
+        val topic = _state.value.topic
+        val start = topic.indexOf(marker)
+        val trimmed = if (start >= 0) topic.substring(0, start).trimEnd() else topic
+        _state.value = _state.value.copy(topic = trimmed, attachedDocName = null)
     }
 
     fun removeImage() {
@@ -254,7 +316,6 @@ fun AiDeepDiveScreen(
         AiPlanStrip(
             state = state.spark,
             onSignIn = { AiClusterNav.routeForWebHref("/login")?.let(onNavigate) },
-            onOpenProfile = { AiClusterNav.routeForWebHref("/profile")?.let(onNavigate) },
         )
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
@@ -317,6 +378,21 @@ fun AiDeepDiveScreen(
             }
             if (state.imagePreview != null) {
                 OutlinedButton(onClick = viewModel::removeImage) { Text("Remove") }
+            }
+        }
+
+        // Text documents (.txt/.md/.csv/.json) - the website accepts these too.
+        val docPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            viewModel.attachDocument(uri, context.contentResolver)
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = {
+                docPicker.launch(arrayOf("text/*", "application/json", "application/csv", "application/octet-stream"))
+            }) {
+                Text(state.attachedDocName?.let { "Document: $it" } ?: "Attach document")
+            }
+            if (state.attachedDocName != null) {
+                OutlinedButton(onClick = viewModel::removeDocument) { Text("Remove doc") }
             }
         }
 

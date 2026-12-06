@@ -13,23 +13,115 @@
     "**Exam caution.** Dot the result with both a and b as a one-line check; a sign error in the j component is the most common mistake.",
     "**Cross product — the classified properties**\n\n| Property | Statement | Consequence |\n|---|---|---|\n| Direction | a x b perpendicular to both | Normal vector for planes |\n| Magnitude | |a x b| = |a||b| sin(theta) | Area of the parallelogram they span |\n| Anti-commutativity | a x b = -(b x a) | Order matters; dot product order does not |\n| Collinearity test | a x b = 0 | Parallel vectors (incl. zero vector) |\n| Distributive | a x (b + c) = a x b + a x c | Component computation works |"
   ],
-  "confusion": [],
-  "practice": [],
+  "confusion": [
+    "❌ a×b = b×a. ✅ The cross product is anti-commutative: a×b = −b×a — order matters.",
+    "❌ The cross product works in 2D. ✅ It is defined only in 3D; planar problems use the scalar (z-component) analogue."
+  ],
+  "practice": [
+    "Compute five cross products via determinants and verify each is ⊥ to both factors.",
+    "Find two triangle areas using ½|AB×AC|."
+  ],
   "universalFacts": [],
   "animation3D": "vectors",
   "motionGraphics": "vectors",
   "examples": [],
-  "practiceQuestions": [],
+  "practiceQuestions": [
+    "Compute i×(j+k) and interpret.",
+    "Find a unit vector perpendicular to both (1,2,3) and (2,1,0).",
+    "For which λ is λi + 3j − k parallel to 2i + 6j − 2k?"
+  ],
   "formulas": [],
   "keyPoints": [],
   "summary": "The cross product a×b is a vector perpendicular to both a and b with magnitude |a||b| sin θ, equal to the area of the parallelogram they span.",
-  "specialNotes": [],
+  "specialNotes": [
+    "Determinant expansion of a×b: i(a₂b₃−a₃b₂) − j(a₁b₃−a₃b₁) + k(a₁b₂−a₂b₁) — mind the minus on j.",
+    "Cross product is the 3D-only tool; it does not exist in 2D — scope note worth stating."
+  ],
   "importantStatements": [],
-  "importantNotes": [],
+  "importantNotes": [
+    "a×b = |a||b|sinθ n̂; anti-commutative; distributive; zero ⇔ parallel.",
+    "Determinant form: i(a₂b₃−a₃b₂) − j(a₁b₃−a₃b₁) + k(a₁b₂−a₂b₁)."
+  ],
   "examShortTricks": [],
-  "examNotes": [],
-  "mcs": [],
+  "examNotes": [
+    "Determinant expansion with the minus sign on j — write the full determinant to avoid the sign slip.",
+    "|a×b| = parallelogram area; triangle area = ½|a×b| — quote the factor of ½."
+  ],
+  "mcs": [
+    {
+      "question": "a×b is:",
+      "options": [
+        "A scalar",
+        "A vector ⊥ to a and b",
+        "Zero always",
+        "Commutative"
+      ],
+      "answer": "B",
+      "explanation": "Right-hand-rule direction; anti-commutative."
+    },
+    {
+      "question": "|a×b| equals the area of:",
+      "options": [
+        "Triangle",
+        "Parallelogram on a and b",
+        "Circle",
+        "Rectangle"
+      ],
+      "answer": "B",
+      "explanation": "Base × height = |a||b|sinθ."
+    },
+    {
+      "question": "a×b = 0 (non-zero vectors) means:",
+      "options": [
+        "Perpendicular",
+        "Parallel",
+        "Unit",
+        "Equal"
+      ],
+      "answer": "B",
+      "explanation": "sinθ = 0 → collinear."
+    }
+  ],
   "importantConcepts": [],
-  "importantTasks": [],
-  "duplicateType": 1
+  "importantTasks": [
+    "Compute four cross products via the determinant and verify perpendicularity by dotting back.",
+    "Find one triangle area using ½|AB×AC|."
+  ],
+  "duplicateType": 1,
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the vector (cross) product and its direction.",
+      "steps": [
+        "a×b = |a||b|sinθ n̂",
+        "Direction by right-hand rule — perpendicular to both",
+        "Anti-commutative: a×b = −b×a"
+      ],
+      "answer": "Vector product with magnitude |a||b|sinθ."
+    },
+    {
+      "id": "2",
+      "question": "Compute i×j, j×k, k×i.",
+      "steps": [
+        "Right-hand cyclic order",
+        "i×j = k, j×k = i, k×i = j",
+        "Reversed order gives minus"
+      ],
+      "answer": "k, i, j respectively."
+    },
+    {
+      "id": "3",
+      "question": "Find a×b for a = (1,2,3), b = (2,1,2) and its magnitude.",
+      "steps": [
+        "a×b = |i j k; 1 2 3; 2 1 2| = i(4−3) − j(2−6) + k(1−4)",
+        "= (1, 4, −3)",
+        "|a×b| = √26"
+      ],
+      "answer": "(1, 4, −3), magnitude √26."
+    }
+  ],
+  "numericals": [
+    "Area of parallelogram from a, b: |a×b| — area of triangle = ½|a×b|.",
+    "Parallel test: a×b = 0 ⇔ sinθ = 0 ⇔ parallel — contrast with dot-product perpendicular test."
+  ]
 }

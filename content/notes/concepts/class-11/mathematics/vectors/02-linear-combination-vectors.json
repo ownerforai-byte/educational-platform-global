@@ -116,5 +116,39 @@
     }
   ],
   "visualType": "linear-combination",
-  "duplicateType": 1
+  "duplicateType": 1,
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Express d = (5, 7) as a linear combination of a = (1, 2) and b = (2, 1).",
+      "steps": [
+        "d = xa + yb → 5 = x + 2y, 7 = 2x + y",
+        "Solve: x = 3, y = 1"
+      ],
+      "answer": "d = 3a + b."
+    },
+    {
+      "id": "2",
+      "question": "Define linearly dependent and independent vectors.",
+      "steps": [
+        "Dependent — one is a scalar combination of the others (c₁a + c₂b + c₃c = 0 with non-trivial c)",
+        "Independent — only the trivial combination gives 0",
+        "Two non-zero vectors: dependent ⇔ parallel"
+      ],
+      "answer": "Dependence = non-trivial zero combination exists."
+    },
+    {
+      "id": "3",
+      "question": "Are a = (1, 2) and b = (2, 4) independent?",
+      "steps": [
+        "b = 2a — scalar multiple",
+        "Dependent"
+      ],
+      "answer": "Dependent (parallel)."
+    }
+  ],
+  "numericals": [
+    "Collinearity via determinant: |a₁ a₂; b₁ b₂| = 0 ⇔ dependent — test (2,3) and (4,6): det = 12−12 = 0 → collinear with origin.",
+    "Coplanarity of three vectors in 3D: scalar triple product = 0 — the test to memorise."
+  ]
 }

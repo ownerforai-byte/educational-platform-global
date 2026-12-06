@@ -173,7 +173,38 @@
       "explanation": "The first bond between any pair is always sigma."
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the main idea of Valence Bond Theory.",
+      "steps": [
+        "A covalent bond forms by overlap of half-filled atomic orbitals",
+        "Electrons pair with opposite spins in the overlap region",
+        "Greater overlap → stronger bond"
+      ],
+      "answer": "Bond = overlap of half-filled orbitals with spin pairing."
+    },
+    {
+      "id": "2",
+      "question": "Why is the H₂ bond weaker than the N₂ triple bond?",
+      "steps": [
+        "H₂ — one σ overlap, bond energy 436 kJ/mol",
+        "N₂ — σ + two π overlaps, bond energy 945 kJ/mol",
+        "More shared electron density → stronger attraction"
+      ],
+      "answer": "N₂ has three overlapping pairs; H₂ has one."
+    },
+    {
+      "id": "3",
+      "question": "Distinguish σ and π overlap.",
+      "steps": [
+        "σ — head-on overlap along the internuclear axis",
+        "π — sideway overlap above and below the axis",
+        "σ overlap is stronger than π"
+      ],
+      "answer": "Axial overlap (σ) vs lateral overlap (π)."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "VSEPRModeler",

@@ -212,5 +212,35 @@
       "**NEB-style (6m): Find all inflection points of y = x⁴ − 6x² and describe the curve's bend story.** — **Second derivative:** y″ = 12x² − 12 = 12(x − 1)(x + 1); candidates x = ±1. **Sign table:** y″ > 0 on (−∞, −1) (test −2: 36) ⟹ concave up; y″ < 0 on (−1, 1) (test 0: −12) ⟹ concave down; y″ > 0 on (1, ∞) ⟹ concave up. **Inflections:** sign changes at both ±1 ⟹ points (1, 1 − 6) = **(1, −5)** and (−1, −5). **Bend story:** the W-shaped quartic is cup-up outside ±1 (the two valleys' arms) and dome-down between them (the central hump at x = 0, y = 0). **Deep point:** two inflections frame the central dome — the quartic's extra pair of roots in y″ (compared to the cubic's one) is exactly the extra bend the W-shape demands; the concavity table is the curve's skeleton.",
       "**NEB-style (6m): For y = x³ − 3x, find the local extrema and the inflection point, then assemble the sketch protocol's summary.** — **f′ = 3x² − 3 = 3(x−1)(x+1):** local max at (−1, 2), local min at (1, −2) (sign changes + → − and − → +). **f″ = 6x:** zero at 0, sign changes − to + ⟹ inflection at (0, 0). **Concavity:** down on (−∞, 0), up on (0, ∞). **Assembly:** the curve rises to the summit (−1, 2), descends through the inflection (0, 0) — where the descent is steepest (slope −3) — and bottoms at (1, −2) before rising again; the inflection sits exactly midway between the extremum pair, as symmetry demands for an odd cubic. **Deep point:** the inflection's slope (−3) is the steepest point of the descent — the slope's own minimum — confirming that inflection points are extrema of f′; the sketch protocol's layers interlock because each derivative narrates the next."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the intervals of increase of f(x) = x² − 4x + 3.",
+      "steps": [
+        "f′(x) = 2x − 4 > 0",
+        "x > 2"
+      ],
+      "answer": "Increasing on (2, ∞), decreasing on (−∞, 2)."
+    },
+    {
+      "id": "2",
+      "question": "Find the extreme values of f(x) = x³ − 3x.",
+      "steps": [
+        "f′ = 3x² − 3 = 0 → x = ±1",
+        "f″ = 6x: at x=1 f″>0 (min, f=−2); x=−1 f″<0 (max, f=2)"
+      ],
+      "answer": "Local max 2 at x = −1; local min −2 at x = 1."
+    },
+    {
+      "id": "3",
+      "question": "State the tangent and normal to y = x² at x = 1.",
+      "steps": [
+        "Slope m = 2x = 2",
+        "Tangent: y − 1 = 2(x − 1) → y = 2x − 1",
+        "Normal slope = −1/2"
+      ],
+      "answer": "Tangent y = 2x − 1; normal y = (−x/2) + 3/2."
+    }
+  ]
 }

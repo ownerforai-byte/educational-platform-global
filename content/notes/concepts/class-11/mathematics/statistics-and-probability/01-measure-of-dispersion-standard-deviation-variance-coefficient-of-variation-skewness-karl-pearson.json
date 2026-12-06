@@ -21,7 +21,6 @@
     "```svg Same mean, different spread — σ tells them apart\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><line x1=\"80\" y1=\"200\" x2=\"580\" y2=\"200\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><path d=\"M200 60 C 260 60, 300 190, 360 190 C 420 190, 460 60, 520 60\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M120 100 C 220 170, 440 170, 540 100\" fill=\"none\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><line x1=\"360\" y1=\"40\" x2=\"360\" y2=\"200\" stroke=\"#a16207\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"360\" y=\"30\" fill=\"#a16207\">same mean</text><text x=\"470\" y=\"90\" fill=\"#1d4ed8\">small &#963;</text><text x=\"180\" y=\"140\" fill=\"#991b1b\">large &#963;</text></g></svg>\n```"
   ],
   "confusion": [
-    "❌ treat \"Measure of dispersion: standard deviation\" as one blob → ✅ split into: measure of dispersion: standard deviation, variance, coefficient of variation.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ dispersive power ω = (μv − μr)/(μd − 1); angular dispersion δd ∝ ω for a given refractive index.."
@@ -55,8 +54,8 @@
     "Σi² = n(n+1)(2n+1)/6; variance of first n naturals = (n²−1)/12"
   ],
   "numericals": [
-    "Use  ω = (μv − μr)/(μd − 1)  — pick reasonable values, solve, and check the units.",
-    "Use  Power of achromatic combination → 0 net dispersion  — pick reasonable values, solve, and check the units."
+    "Series A: mean 50, SD 10 → CV 20%; Series B: mean 40, SD 8 → CV 20% — equal consistency despite different SDs.",
+    "Mean 40, median 42, σ = 6 → Sk = 3(40−42)/6 = −1 → left-skewed."
   ],
   "keyPoints": [
     "Range = max - min. Mean deviation = (1/n) sum |xi - xbar|; minimised about the median. Variance: sigma^2 = (1/n) sum (xi - xbar)^2 = (1/n) sum xi^2 - xbar^2 (computational identity). Standard deviation sigma = sqrt(variance), same units as data. Shift invariance: adding constant c leaves sigma unchanged; scaling by c multiplies sigma by |c|. Coefficient of variation: CV = (sigma/xbar) x 100%; lower CV = more consistent. Karl Pearson skewness: (mean - mode)/sigma or 3(mean - median)/sigma; positive = right skew (mean > mode). Sum of squares of first n naturals: n(n+1)(2n+1)/6."
@@ -151,5 +150,80 @@
   ],
   "examNotes": [
     "Show both routes in SD questions (deviation table and identity) when time allows - the identity is the check that catches arithmetic slips."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the variance of 2, 4, 6, 8, 10.",
+      "steps": [
+        "Mean = 6",
+        "Deviations²: 16, 4, 0, 4, 16 → sum 40",
+        "σ² = 40/5 = 8"
+      ],
+      "answer": "Variance 8, SD = 2√2 ≈ 2.83."
+    },
+    {
+      "id": "2",
+      "question": "Define the coefficient of variation.",
+      "steps": [
+        "CV = (σ/mean) × 100%",
+        "Unit-free comparison of spread",
+        "Lower CV → more consistent"
+      ],
+      "answer": "CV = (σ/x̄)·100%."
+    },
+    {
+      "id": "3",
+      "question": "State Karl Pearson's coefficient of skewness.",
+      "steps": [
+        "Sk = 3(mean − median)/σ",
+        "Sk > 0 → right-skewed",
+        "Sk = 0 → symmetric"
+      ],
+      "answer": "Sk = 3(x̄ − median)/σ."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Standard deviation is the:",
+      "options": [
+        "Mean of deviations",
+        "Square root of variance",
+        "Range/2",
+        "Median error"
+      ],
+      "answer": "B",
+      "explanation": "σ = √variance."
+    },
+    {
+      "question": "A lower coefficient of variation means:",
+      "options": [
+        "More spread",
+        "More consistent data",
+        "Higher mean",
+        "More skew"
+      ],
+      "answer": "B",
+      "explanation": "Relative variability is smaller."
+    },
+    {
+      "question": "Skewness > 0 means the tail is:",
+      "options": [
+        "Left",
+        "Right",
+        "Both",
+        "None"
+      ],
+      "answer": "B",
+      "explanation": "Positive skew — mean pulled right of median."
+    }
+  ],
+  "specialNotes": [
+    "SD uses squared deviations — always non-negative and sensitive to outliers; state this vs mean deviation.",
+    "CV makes series with different units/means comparable — the reason it exists."
+  ],
+  "importantTasks": [
+    "Compute mean, variance, SD and CV for one data set of 6 values.",
+    "Interpret one skewness coefficient in a sentence."
   ]
 }

@@ -19,7 +19,7 @@
     "Solve at least 5 problems on linkage and crossing over from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Arrange three genes from recombination data."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -55,11 +55,7 @@
   ],
   "summary": "Linkage and Crossing Over is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Linkage and Crossing Over applies",
-    "Note 2: Linkage and Crossing Over connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Linkage and Crossing Over",
-    "Note 4: Remember the units and dimensions involved in Linkage and Crossing Over",
-    "Note 5: Linkage and Crossing Over frequently appears in examination questions"
+    "Stronger linkage = fewer recombinants — state the inverse relationship."
   ],
   "importantStatements": [
     "Statement 1: Definition of Linkage and Crossing Over",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Linkage and Crossing Over"
   ],
   "importantNotes": [
-    "Note 1: Linkage and Crossing Over is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Linkage and Crossing Over",
-    "Note 3: Linkage and Crossing Over has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Linkage and Crossing Over",
-    "Note 5: Cross-check your answers using alternative methods for Linkage and Crossing Over"
+    "Linkage: same-chromosome co-inheritance; phases coupling/repulsion.",
+    "Crossing over generates recombination proportional to distance."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Linkage and Crossing Over formula",
@@ -90,34 +83,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Linkage and Crossing Over is in:",
+      "question": "Linkage was established in:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Peas",
+        "Drosophila (Morgan)",
+        "Neurospora",
+        "Maize"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Fruit-fly genetics."
     },
     {
-      "question": "For Linkage and Crossing Over, which condition is necessary?",
+      "question": "1 map unit equals:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "1% crossing over",
+        "1 nm",
+        "10% recombination",
+        "One gene"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Linkage and Crossing Over?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "Recombination-based distance."
     },
     {
       "question": "Which statement about Linkage and Crossing Over is FALSE?",
@@ -138,10 +123,46 @@
     "Concept 5: Connection between Linkage and Crossing Over and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Linkage and Crossing Over",
-    "Task 2: Derive the main formula for Linkage and Crossing Over",
-    "Task 3: Create a concept map for Linkage and Crossing Over",
-    "Task 4: Practice previous year exam questions on Linkage and Crossing Over",
-    "Task 5: Explain Linkage and Crossing Over to a peer or study group"
+    "Arrange three genes from recombination data and draw the map."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain linkage and crossing over with their consequences.",
+      "steps": [
+        "Linkage — genes on the same chromosome inherited together (Bateson–Punnett; Morgan's Drosophila)",
+        "Coupling vs repulsion phases",
+        "Crossing over in prophase I — recombination frequency ∝ distance",
+        "Map distance — 1 map unit = 1% recombination"
+      ],
+      "answer": "Same-chromosome genes deviate from 9:3:3:1; crossing over reshuffles them proportionally to distance."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Linkage was established in:",
+      "options": [
+        "Peas",
+        "Drosophila (Morgan)",
+        "Neurospora",
+        "Maize"
+      ],
+      "answer": "B",
+      "explanation": "Fruit-fly genetics."
+    },
+    {
+      "question": "1 map unit equals:",
+      "options": [
+        "1% crossing over",
+        "1 nm",
+        "10% recombination",
+        "One gene"
+      ],
+      "answer": "A",
+      "explanation": "Recombination-based distance."
+    }
+  ],
+  "numericals": [
+    "Map-drill: given recombination percentages, arrange three genes in order."
   ]
 }

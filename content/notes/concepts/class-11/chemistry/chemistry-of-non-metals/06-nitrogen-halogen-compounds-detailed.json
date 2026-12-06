@@ -149,7 +149,10 @@
   "examShortTricks": [
     "Recall the formula for Nitric Acid and Halogens."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "Ammonia questions: always include the CuSO₄ deep-blue complex and the HCl white fumes — both are classic NEB observations.",
+    "Nitric acid: dilute with active metals gives N₂O/NH₄NO₃, concentrated gives NO₂ — pair the acid strength with the product."
+  ],
   "mcs": [
     {
       "question": "Question about 06 oxy acids of nitrogen chemical properties of nitric acid ring test for nitrate ion halogens general characteristics comparative study on preparation chemical properties and uses of cl2 br2 i2 test for cl2 br2 i2 haloacids?",
@@ -182,7 +185,48 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Why is N₂ so inert at room temperature?",
+      "steps": [
+        "N≡N triple bond ≈ 945 kJ/mol",
+        "Very high activation energy for cleavage",
+        "Reacts only at high T/discharge (active nitrogen)"
+      ],
+      "answer": "The enormous triple-bond energy resists attack."
+    },
+    {
+      "id": "2",
+      "question": "Write three reactions of ammonia.",
+      "steps": [
+        "With CuSO₄: pale-blue Cu(OH)₂ → deep-blue [Cu(NH₃)₄]²⁺",
+        "With conc. HCl: dense white fumes of NH₄Cl",
+        "Combustion: 4NH₃ + 3O₂ → 2N₂ + 6H₂O"
+      ],
+      "answer": "Complex formation, white-fume test, combustion."
+    },
+    {
+      "id": "3",
+      "question": "Show HNO₃ acting as an oxidising agent with copper.",
+      "steps": [
+        "Cu + 4HNO₃(conc.) → Cu(NO₃)₂ + 2NO₂ + 2H₂O",
+        "N +5 → +4 (reduced)",
+        "Brown NO₂ fumes evolve"
+      ],
+      "answer": "Concentrated HNO₃ oxidises Cu to Cu²⁺ with NO₂ evolution."
+    },
+    {
+      "id": "4",
+      "question": "Name two oxyacids of nitrogen with formulae.",
+      "steps": [
+        "Nitrous acid — HNO₂ (N +3)",
+        "Nitric acid — HNO₃ (N +5)",
+        "Both are monobasic"
+      ],
+      "answer": "HNO₂ and HNO₃."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "NonmetalReactSim",

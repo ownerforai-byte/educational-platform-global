@@ -149,7 +149,10 @@
   "examShortTricks": [
     "Recall the formula for Sodium — Extraction, Properties and Uses."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "Draw the Down's cell with labels: graphite anode, iron cathode, wire gauze, molten Na outlet, Cl₂ dome — the diagram carries marks.",
+    "Sodium uses: NaOH manufacture, sodium vapour lamps, coolant in fast reactors, tetraethyl-lead history — name two."
+  ],
   "mcs": [
     {
       "question": "Question about 05 sodium extraction from down s process properties action with oxygen water acids nonmetals and ammonia and uses?",
@@ -182,7 +185,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the Down's cell for sodium extraction.",
+      "steps": [
+        "Fused NaCl + CaCl₂ electrolysed at ~600 °C",
+        "Cathode (iron ring): Na⁺ + e⁻ → Na",
+        "Anode (graphite): 2Cl⁻ → Cl₂ + 2e⁻; steel gauze separates"
+      ],
+      "answer": "Na collects at the cathode, Cl₂ at the anode, separated by a gauze."
+    },
+    {
+      "id": "2",
+      "question": "Why is CaCl₂ mixed with NaCl?",
+      "steps": [
+        "Pure NaCl melts at 801 °C — too hot, Na vaporises",
+        "Mixture melts at ~600 °C",
+        "Also improves conductivity"
+      ],
+      "answer": "It lowers the operating temperature and raises conductivity."
+    },
+    {
+      "id": "3",
+      "question": "Why not electrolyse brine for sodium?",
+      "steps": [
+        "In water, H⁺ (from water) is reduced in preference to Na⁺",
+        "Products would be H₂, Cl₂ and NaOH",
+        "Fused salt removes the competition"
+      ],
+      "answer": "Water is reduced first; only fused NaCl gives sodium metal."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "MetalExtractionSim",

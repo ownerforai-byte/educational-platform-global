@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on proteins and enzymes from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Proteins and Enzymes is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Proteins and Enzymes applies",
-    "Note 2: Proteins and Enzymes connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Proteins and Enzymes",
-    "Note 4: Remember the units and dimensions involved in Proteins and Enzymes",
-    "Note 5: Proteins and Enzymes frequently appears in examination questions"
+    "Essential amino acids (8 for adults) cannot be synthesised — lysine, tryptophan etc.; a standard 2-mark list.",
+    "Fibrous (keratin, collagen) vs globular (haemoglobin, enzymes) proteins tie structure class to function — one contrast line."
   ],
   "importantStatements": [
     "Statement 1: Definition of Proteins and Enzymes",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Proteins and Enzymes"
   ],
   "importantNotes": [
-    "Note 1: Proteins and Enzymes is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Proteins and Enzymes",
-    "Note 3: Proteins and Enzymes has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Proteins and Enzymes",
-    "Note 5: Cross-check your answers using alternative methods for Proteins and Enzymes"
+    "The peptide bond is a planar, resonance-stiffened amide — it fixes the backbone geometry.",
+    "Denaturation unravels secondary/tertiary structure only; the primary sequence survives."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Proteins and Enzymes formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Proteins and Enzymes is in:",
+      "question": "The peptide bond is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "An ester",
+        "An amide (–CO–NH–)",
+        "An ether",
+        "An anhydride"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Formed by condensation of –COOH with –NH₂."
     },
     {
-      "question": "For Proteins and Enzymes, which condition is necessary?",
+      "question": "Denaturation destroys:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Primary structure",
+        "Secondary and tertiary structure",
+        "Peptide bonds",
+        "Amino acids"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Folding unravels; sequence remains."
     },
     {
-      "question": "What is the unit/dimension used in Proteins and Enzymes?",
+      "question": "At its isoelectric point an amino acid exists as:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Cation",
+        "Anion",
+        "Zwitterion",
+        "Neutral molecule"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "Both charges present, net zero."
     },
     {
       "question": "Which statement about Proteins and Enzymes is FALSE?",
@@ -138,10 +134,53 @@
     "Concept 5: Connection between Proteins and Enzymes and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Proteins and Enzymes",
-    "Task 2: Derive the main formula for Proteins and Enzymes",
-    "Task 3: Create a concept map for Proteins and Enzymes",
-    "Task 4: Practice previous year exam questions on Proteins and Enzymes",
-    "Task 5: Explain Proteins and Enzymes to a peer or study group"
+    "Draw the four structure levels schematically with the forces holding each.",
+    "Write the dipeptide formation between glycine and alanine, naming the bond."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the structure levels of proteins.",
+      "steps": [
+        "Primary — amino-acid sequence (peptide bonds)",
+        "Secondary — α-helix/β-sheet (H-bonds)",
+        "Tertiary — 3-D folding; Quaternary — multi-subunit assembly"
+      ],
+      "answer": "Primary → secondary → tertiary → quaternary."
+    },
+    {
+      "id": "2",
+      "question": "Write the peptide bond formation reaction.",
+      "steps": [
+        "–COOH of one amino acid + –NH₂ of next",
+        "Condensation loses H₂O",
+        "–CO–NH– amide linkage (partial double-bond character, planar)"
+      ],
+      "answer": "Two amino acids → dipeptide + H₂O via the peptide (amide) bond."
+    },
+    {
+      "id": "3",
+      "question": "Define denaturation with examples.",
+      "steps": [
+        "Heat/pH disrupts secondary/tertiary structure",
+        "Primary structure (sequence) intact",
+        "Boiled egg, curdled milk, alcohol disinfection"
+      ],
+      "answer": "Loss of 3-D structure (and function) without bond-sequence change."
+    },
+    {
+      "id": "4",
+      "question": "State the zwitterion behaviour of amino acids.",
+      "steps": [
+        "–NH₂ protonated to –NH₃⁺, –COOH deprotonated to –COO⁻",
+        "Net zero at the isoelectric point",
+        "High m.p. and water solubility follow"
+      ],
+      "answer": "Dipolar ions around pH 6; behaviour changes with pH."
+    }
+  ],
+  "numericals": [
+    "Peptide-bond count: a 100-residue protein has 99 peptide bonds (linear chain) — sequence arithmetic.",
+    "Isoelectric point: glycine pI ≈ 6.0 — neutral zwitterion at pH 6, cation below, anion above."
   ]
 }

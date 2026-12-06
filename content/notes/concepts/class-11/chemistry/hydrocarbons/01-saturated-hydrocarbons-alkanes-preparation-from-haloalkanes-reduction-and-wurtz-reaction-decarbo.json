@@ -20,7 +20,11 @@
     "**NEB-style (2m): Give one limitation of the Wurtz reaction.** — With a **mixture of two different haloalkanes** (RX + R′X), three coupling products form — **R–R, R–R′ and R′–R′** — in unpredictable ratios, so the Wurtz reaction gives poor yields of any **unsymmetrical alkane**; it is reliable only for symmetrical products. (Also: tertiary halides tend to eliminate instead of coupling.)",
     "```svg Wurtz reaction — two alkyl radicals couple on sodium\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><text x=\"130\" y=\"105\" fill=\"#111827\">CH&#8323;Br + 2Na + BrCH&#8323;</text><path d=\"M240 140 L 400 140\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M400 140 L 385 133 L 385 147 Z\" fill=\"#1d4ed8\"/><text x=\"490\" y=\"145\" fill=\"#166534\">CH&#8323;&#8211;CH&#8323; + 2NaBr</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">dry ether &#183; free alkane symmetrical coupling; fails for mixed alkyl halides (mixture)</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Alkanes react with halogens in the dark. ✅ Halogenation needs UV/heat to start the radical chain — in the dark the reaction barely proceeds.",
+    "❌ Wurtz reaction gives a single clean product for any mixture. ✅ Two different haloalkanes give three products (R–R, R–R′, R′–R′) — useless for unsymmetrical alkanes.",
+    "❌ Decarboxylation of sodium acetate gives ethane. ✅ It gives methane — the –COONa carbon is lost as Na₂CO₃, so the alkane has one carbon less than the acid."
+  ],
   "bounds": [
     "Covers only: saturated hydrocarbons, alkanes, : preparation from haloalkanes, reduction (within Hydrocarbons).",
     "Out of scope here: topics of neighbouring units in Chemistry — don't mix them.",

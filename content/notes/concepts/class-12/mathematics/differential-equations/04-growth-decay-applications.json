@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on growth and decay applications from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Growth and Decay Applications is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Growth and Decay Applications applies",
-    "Note 2: Growth and Decay Applications connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Growth and Decay Applications",
-    "Note 4: Remember the units and dimensions involved in Growth and Decay Applications",
-    "Note 5: Growth and Decay Applications frequently appears in examination questions"
+    "Growth/decay sign: k > 0 grows, k < 0 decays — the same equation, the sign decides the story.",
+    "Cooling problems model the EXCESS over room temperature — subtract ambient first."
   ],
   "importantStatements": [
     "Statement 1: Definition of Growth and Decay Applications",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Growth and Decay Applications"
   ],
   "importantNotes": [
-    "Note 1: Growth and Decay Applications is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Growth and Decay Applications",
-    "Note 3: Growth and Decay Applications has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Growth and Decay Applications",
-    "Note 5: Cross-check your answers using alternative methods for Growth and Decay Applications"
+    "dP/dt = kP → P = P₀e^(kt) — one equation covers bacteria, radioactive decay (k < 0) and cooling (on the excess).",
+    "Half-life/doubling time = ln2/|k| — compute k from data first."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Growth and Decay Applications formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Growth and Decay Applications is in:",
+      "question": "Exponential growth satisfies:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "dP/dt = kP",
+        "dP/dt = kt",
+        "d²P = 0",
+        "P = kt"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "Growth rate proportional to population."
     },
     {
-      "question": "For Growth and Decay Applications, which condition is necessary?",
+      "question": "Half-life relates to decay constant as:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "T = 1/λ",
+        "T = ln2/λ",
+        "T = λ/ln2",
+        "T = λ²"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "N₀/2 = N₀e^(−λT)."
     },
     {
-      "question": "What is the unit/dimension used in Growth and Decay Applications?",
+      "question": "Doubling time of e^(kt) growth is:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "ln2/k",
+        "k/ln2",
+        "2/k",
+        "k²"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "Same algebra as half-life with sign reversed."
     },
     {
       "question": "Which statement about Growth and Decay Applications is FALSE?",
@@ -138,10 +134,42 @@
     "Concept 5: Connection between Growth and Decay Applications and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Growth and Decay Applications",
-    "Task 2: Derive the main formula for Growth and Decay Applications",
-    "Task 3: Create a concept map for Growth and Decay Applications",
-    "Task 4: Practice previous year exam questions on Growth and Decay Applications",
-    "Task 5: Explain Growth and Decay Applications to a peer or study group"
+    "Solve one growth and one decay application end to end.",
+    "Explain why exponential models cannot apply indefinitely (resource limits)."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Model population growth dP/dt = kP.",
+      "steps": [
+        "Separate: dP/P = k dt",
+        "P = Ce^(kt)",
+        "P₀ initial at t = 0"
+      ],
+      "answer": "P = P₀e^(kt) — exponential growth."
+    },
+    {
+      "id": "2",
+      "question": "Radioactive decay: half-life derivation.",
+      "steps": [
+        "dN/dt = −λN → N = N₀e^(−λt)",
+        "Half-life: N₀/2 = N₀e^(−λT)",
+        "T = ln2/λ"
+      ],
+      "answer": "T½ = ln 2/λ ≈ 0.693/λ."
+    },
+    {
+      "id": "3",
+      "question": "A bacteria culture doubles in 3 hours. Find P after 9 hours.",
+      "steps": [
+        "2 = e^(3k) → k = ln2/3",
+        "P(9) = P₀e^(9k) = P₀e^(3ln2) = 8P₀"
+      ],
+      "answer": "8 times the initial population."
+    }
+  ],
+  "numericals": [
+    "Newton's law of cooling: coffee 90 °C in a 20 °C room, 80 °C after 10 min → T = 20 + 70e^(−t·k), k = ln(70/60)/10 ≈ 0.0154/min.",
+    "Decay: substance reduces to 25% in 8 days → two half-lives → T½ = 4 days."
   ]
 }

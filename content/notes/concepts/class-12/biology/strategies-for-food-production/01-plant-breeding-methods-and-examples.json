@@ -22,7 +22,7 @@
     "**Summary.** Plant breeding = germplasm + controlled crossing + selection + testing + release. It doubled world food supply once already, and biofortification is its nutrition chapter. **Self-check:** can you name all five steps and explain emasculation?"
   ],
   "confusion": [
-    "❌ treat \"Plant breeding — methods\" as one blob → ✅ split into: plant breeding — methods, examples.",
+    "❌ Selection creates new genes. ✅ It filters existing/recombined variation; mutation or crossing creates it.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -68,5 +68,58 @@
     "Trick 2: Examples: semi-dwarf wheat (Norman Borlaug, Sonalika/Kalyan Sona), rice (Jaya, IR-8), sugarcane (Saccharum × Saccharum barbari), millets hybrid — quote two.",
     "Trick 3: Fortification breeding: Atlas 66 wheat (high protein) and iron-fortified spinach varieties — the nutrition angle.",
     "Trick 4: Mutation breeding: gamma rays/chemicals create variation (mohan rice variety); polyploidy via colchicine — the non-conventional methods."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe plant-breeding methods and examples.",
+      "steps": [
+        "Collection of germplasm → evaluation",
+        "Crossing parents → selection of recombinants → testing → release",
+        "Tools — hybridisation, selection, mutation breeding, polyploidy",
+        "Examples — high-yield wheat/rice (Green Revolution), disease-resistant varieties,fortified crops"
+      ],
+      "answer": "Breeding pipelines combine crossing, selection and testing to release improved cultivars."
+    }
+  ],
+  "examNotes": [
+    "Name a released variety (e.g., disease-resistant wheat/rice for Nepal) — specificity scores."
+  ],
+  "mcs": [
+    {
+      "question": "The first step in plant breeding is:",
+      "options": [
+        "Crossing",
+        "Germplasm collection",
+        "Release",
+        "Marketing"
+      ],
+      "answer": "B",
+      "explanation": "Genetic material first."
+    },
+    {
+      "question": "Mutation breeding uses:",
+      "options": [
+        "Natural crosses only",
+        "Induced mutations for new alleles",
+        "No genetics",
+        "Grafting"
+      ],
+      "answer": "B",
+      "explanation": "Induced variation."
+    }
+  ],
+  "specialNotes": [
+    "Biofortification (Golden rice, iron-rich beans) is the modern extension — one line."
+  ],
+  "importantNotes": [
+    "Breeding pipeline: collection → crossing → selection → testing → release.",
+    "Tools: hybridisation, mutation, polyploidy."
+  ],
+  "numericals": [
+    "Pipeline-drill: write the six breeding steps in order with one Nepali crop example."
+  ],
+  "importantTasks": [
+    "Order the six breeding steps and cite one Nepali cultivar."
   ]
 }

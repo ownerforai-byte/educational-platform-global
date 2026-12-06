@@ -148,5 +148,50 @@
       "**NEB-style (2m): How many terms of the geometric progression 3 + 6 + 12 + ⋯ must be added to give a sum of 765?** — **Setup:** a = 3, r = 6/3 = 2, Sₙ = a(rⁿ − 1)/(r − 1) = 3(2ⁿ − 1). **Equation:** 3(2ⁿ − 1) = 765 ⟹ 2ⁿ − 1 = 255 ⟹ 2ⁿ = 256 = 2⁸ ⟹ **n = 8 terms**. **Verification:** the terms are 3, 6, 12, 24, 48, 96, 192, 384; their sum = 3(2⁸ − 1) = 3 × 255 = 765 ✓. (No S∞ licence is needed here — r = 2 ≥ 1, so the series diverges and only finite sums exist, which is exactly why the question asks for a partial sum.)",
       "**NEB-style (2m): For A = [[1, 2], [3, 4]], find adj A and A⁻¹, and verify AA⁻¹ = I.** — **Cofactors:** C₁₁ = +4, C₁₂ = −3, C₂₁ = −2, C₂₂ = +1 ⟹ cofactor matrix [[4, −3], [−2, 1]] ⟹ **adj A = transpose = [[4, −2], [−3, 1]]**. **Determinant:** |A| = 1·4 − 2·3 = −2 ≠ 0. **Inverse:** A⁻¹ = adj A/|A| = **(1/−2)[[4, −2], [−3, 1]] = [[−2, 1], [3/2, −1/2]]**. **Verification:** AA⁻¹ = [[1(−2) + 2(3/2), 1(1) + 2(−1/2)], [3(−2) + 4(3/2), 3(1) + 4(−1/2)]] = [[−2 + 3, 1 − 1], [−6 + 6, 3 − 2]] = [[1, 0], [0, 1]] = **I** ✓ — the adjoint identity doing its job."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the domain of f(x) = 1/(x² − 4).",
+      "steps": [
+        "Denominator ≠ 0",
+        "x² ≠ 4 → x ≠ ±2"
+      ],
+      "answer": "ℝ − {−2, 2}."
+    },
+    {
+      "id": "2",
+      "question": "Find the range of f(x) = x² + 1.",
+      "steps": [
+        "x² ≥ 0 for all real x",
+        "x² + 1 ≥ 1",
+        "Every value ≥ 1 attained"
+      ],
+      "answer": "[1, ∞)."
+    },
+    {
+      "id": "3",
+      "question": "If f(x) = 2x + 3 and g(x) = x², find (f∘g)(x) and (g∘f)(x).",
+      "steps": [
+        "f∘g: f(g(x)) = 2x² + 3",
+        "g∘f: g(f(x)) = (2x+3)²",
+        "They differ — composition is not commutative"
+      ],
+      "answer": "(f∘g)(x) = 2x²+3; (g∘f)(x) = (2x+3)²."
+    },
+    {
+      "id": "4",
+      "question": "Show f(x) = 2x + 5 is one-one and onto (bijective) on ℝ.",
+      "steps": [
+        "One-one: f(a)=f(b) → 2a+5=2b+5 → a=b",
+        "Onto: y = 2x+5 → x = (y−5)/2 exists for every y",
+        "Both hold → bijection"
+      ],
+      "answer": "Bijective; f⁻¹(x) = (x−5)/2."
+    }
+  ],
+  "numericals": [
+    "f(x) = (x−1)/(x+2): domain x ≠ −2; solving y = (x−1)/(x+2) for x gives x = (y+1)/(1−y) → range y ≠ 1.",
+    "Inverse check: f(x) = 3x − 4 → f⁻¹(x) = (x+4)/3; verify f(f⁻¹(x)) = x."
+  ]
 }

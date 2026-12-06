@@ -23,7 +23,6 @@
     "**Faraday — the two laws classified**\n\n| Law | Statement | Formula |\n|---|---|---|\n| First | Mass prop charge | m = ZIt |\n| Second | Mass prop equivalent mass | E proportional Z |\n| Charge | F = 96500 C/mol | One mole electrons |"
   ],
   "confusion": [
-    "❌ treat \"Electrolysis\" as one blob → ✅ split into: electrolysis, faraday's laws.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ force on moving charge f = q(v×b); on a wire f = bil sinθ.."
@@ -59,9 +58,8 @@
     "L = NΦ/I"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "2 A for 30 min through CuSO₄: Q = 3600 C = 0.0373 F → Cu deposited = 0.0373 × 63.5/2 ≈ 1.19 g.",
+    "Same charge through AgNO₃ deposits 0.0373 × 108 ≈ 4.03 g — the Faraday second-law ratio Cu:Ag = 31.75:108."
   ],
   "keyPoints": [
     "• Electrolysis",
@@ -84,5 +82,88 @@
     "Trick 2: Products at electrodes: molten NaCl → Na at cathode, Cl2 at anode; aqueous NaCl (brine) → H2 at cathode (water reduced) — overpotential decides water vs metal ions.",
     "Trick 3: Same charge through cells in series: masses ∝ equivalent masses (second law) — the series numerical is one ratio.",
     "Trick 4: Charge bookkeeping: Q = I×t (seconds!), moles of electrons = Q/96500 — the unit trap is minutes."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the products of electrolysis of (a) molten NaCl (b) aqueous NaCl.",
+      "steps": [
+        "Molten: Na at cathode, Cl₂ at anode",
+        "Aqueous: H₂ at cathode (water reduced), Cl₂ at anode",
+        "NaOH remains in solution"
+      ],
+      "answer": "Na/Cl₂ vs H₂/Cl₂ + NaOH."
+    },
+    {
+      "id": "2",
+      "question": "State Faraday's first and second laws.",
+      "steps": [
+        "1st: m ∝ Q (m = ZIt)",
+        "2nd: same Q through different electrolytes → m ∝ E (equivalents)",
+        "Connect via F = 96 500 C mol⁻¹"
+      ],
+      "answer": "m = ZIt; m₁/m₂ = E₁/E₂."
+    },
+    {
+      "id": "3",
+      "question": "What is the products ratio in the electrolysis of water?",
+      "steps": [
+        "2H₂O → 2H₂ + O₂",
+        "Volume ratio H₂ : O₂ = 2 : 1",
+        "Cathode: 4H⁺ + 4e⁻ → 2H₂; anode: 2H₂O → O₂ + 4H⁺ + 4e⁻"
+      ],
+      "answer": "H₂ : O₂ = 2 : 1 by volume."
+    }
+  ],
+  "examNotes": [
+    "Always compute Q = It first, then faradays Q/96500, then use the electrode mole ratio — this three-step layout earns full method marks.",
+    "State the discharge preference (E° order) when two ions compete, e.g. H₂O reduced before Na⁺."
+  ],
+  "mcs": [
+    {
+      "question": "One faraday deposits from CuSO₄ solution:",
+      "options": [
+        "63.5 g Cu",
+        "31.75 g Cu",
+        "127 g Cu",
+        "96500 g Cu"
+      ],
+      "answer": "B",
+      "explanation": "Cu²⁺ + 2e⁻ → Cu: 1 F deposits half a mole."
+    },
+    {
+      "question": "Electrolysis of aqueous NaCl at the cathode gives:",
+      "options": [
+        "Na",
+        "H₂",
+        "NaOH",
+        "Cl₂"
+      ],
+      "answer": "B",
+      "explanation": "Water is reduced in preference to Na⁺ (E° comparison)."
+    },
+    {
+      "question": "The charge required to deposit 1 mole of Al from Al³⁺ is:",
+      "options": [
+        "1 F",
+        "2 F",
+        "3 F",
+        "96500 C only"
+      ],
+      "answer": "C",
+      "explanation": "Al³⁺ + 3e⁻ → Al needs 3 × 96500 C."
+    }
+  ],
+  "specialNotes": [
+    "Discharge at the electrode follows lower discharge potential, NOT simply concentration — mix-ups between molten and aqueous cells hinge on this.",
+    "Anode mud in Cu refining carries Au/Ag — link electrolysis to metallurgy for cross-unit marks."
+  ],
+  "importantTasks": [
+    "Solve one mass-deposited numerical and one time-required numerical (inverse direction).",
+    "Tabulate electrode products for molten NaCl, brine, water and CuSO₄ solution."
+  ],
+  "importantNotes": [
+    "m = ZIt with Q in coulombs; convert Q/96500 to faradays, then use the electrode mole ratio.",
+    "Discharge follows electrode potential order — that is why brine gives H₂, not Na, at the cathode."
   ]
 }

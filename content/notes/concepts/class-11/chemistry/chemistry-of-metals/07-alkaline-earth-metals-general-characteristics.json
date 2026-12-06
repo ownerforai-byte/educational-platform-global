@@ -149,7 +149,10 @@
   "examShortTricks": [
     "Recall the formula for Alkaline Earth Metals — General Characteristics."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "Solubility trends run in opposite directions — sulphates fall, hydroxides/carbonates rise down group 2. Quote the hydration-vs-lattice energy argument for both.",
+    "Plaster of Paris sets by re-hydrating to gypsum: CaSO₄·½H₂O + 1½H₂O → CaSO₄·2H₂O — write it in setting questions."
+  ],
   "mcs": [
     {
       "question": "Question about 07 alkaline earth metals general characteristics?",
@@ -182,7 +185,48 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State three general characteristics of alkaline earth metals.",
+      "steps": [
+        "ns² configuration — two valence electrons",
+        "Harder, denser and higher-melting than alkali metals",
+        "Form +2 ions; less reactive than group 1 but still react with water (Mg needs hot water)"
+      ],
+      "answer": "Divalent, harder, less reactive than alkali metals."
+    },
+    {
+      "id": "2",
+      "question": "Write formulae and uses: quick lime, bleaching powder, magnesia, plaster of paris, epsom salt.",
+      "steps": [
+        "CaO — cement, steelmaking, pH control",
+        "CaOCl₂ — bleaching/disinfecting",
+        "MgO — refractory linings; CaSO₄·½H₂O — casts; MgSO₄·7H₂O — purgative"
+      ],
+      "answer": "CaO; CaOCl₂; MgO; CaSO₄·½H₂O; MgSO₄·7H₂O."
+    },
+    {
+      "id": "3",
+      "question": "How does the solubility of group 2 hydroxides change and why?",
+      "steps": [
+        "Be(OH)₂ insoluble → Ba(OH)₂ fairly soluble",
+        "Lattice energy falls faster than hydration energy as cation grows",
+        "Dissolution becomes more favourable downward"
+      ],
+      "answer": "Solubility increases: Mg < Ca < Sr < Ba."
+    },
+    {
+      "id": "4",
+      "question": "How does the thermal stability of group 2 carbonates change and why?",
+      "steps": [
+        "MgCO₃ decomposes easily; BaCO₃ needs strong heat",
+        "Larger cations polarise CO₃²⁻ less",
+        "Less polarisation → more stable lattice"
+      ],
+      "answer": "Stability increases down the group (Mg < Ca < Sr < Ba)."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "MetalExtractionSim",

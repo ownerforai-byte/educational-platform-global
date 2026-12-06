@@ -20,7 +20,6 @@
     "**Substitution — SN1 vs SN2 classified**\n\n| Feature | SN1 | SN2 |\n|---|---|---|\n| Steps | Two (carbocation) | One (concerted) |\n| Rate | k[RX] | k[RX][Nu] |\n| Substrate | 3-ary best | Methyl/1-ary best |\n| Stereo | Racemisation | Inversion |"
   ],
   "confusion": [
-    "❌ treat \"Electrophilic\" as one blob → ✅ split into: electrophilic, nucleophilic substitution reactions.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -66,5 +65,102 @@
     "Trick 2: Electrophilic aromatic substitution mechanism: E+ generation → π-complex → σ-complex (arenium ion) → deprotonation — naming the σ-complex earns the mechanism mark.",
     "Trick 3: Nucleophilic aromatic substitution needs EWG ortho/para to the leaving group (2,4-dinitrochlorobenzene + OH−) — quote the activation requirement.",
     "Trick 4: Rate law evidence: SN1 rate ∝ [RX] only; SN2 rate ∝ [RX][Nu] — kinetics decides the mechanism."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Contrast SN1 and SN2 mechanisms.",
+      "steps": [
+        "SN1 — two steps, carbocation intermediate, racemisation, 3° > 2° > 1°, polar protic solvent",
+        "SN2 — one step, backside attack, inversion (Walden), 1° > 2° > 3°, polar aprotic solvent",
+        "Rate: k[RX] vs k[RX][Nu]"
+      ],
+      "answer": "SN1 unimolecular via carbocation; SN2 bimolecular concerted with inversion."
+    },
+    {
+      "id": "2",
+      "question": "Why does hydrolysis of 2-bromo-2-methylpropane follow SN1?",
+      "steps": [
+        "Tertiary carbocation is highly stable (hyperconjugation/+I)",
+        "Steric hindrance blocks backside attack",
+        "Polar protic solvent stabilises the ion pair"
+      ],
+      "answer": "Stable 3° carbocation → unimolecular ionisation is the fast path."
+    },
+    {
+      "id": "3",
+      "question": "Define electrophilic aromatic substitution with the nitration sequence.",
+      "steps": [
+        "Electrophile (NO₂⁺) attacks the π ring → σ-complex",
+        "Deprotonation restores aromaticity",
+        "HNO₃ + 2H₂SO₄ → NO₂⁺ + H₃O⁺ + 2HSO₄⁻"
+      ],
+      "answer": "E⁺ attack + H⁺ loss = substitution that keeps the ring aromatic."
+    },
+    {
+      "id": "4",
+      "question": "Why do halogens deactivate yet direct o/p?",
+      "steps": [
+        "−I withdrawal lowers ring electron density (deactivation)",
+        "+R lone-pair donation stabilises o/p σ-complex",
+        "Resonance donation wins the orientation"
+      ],
+      "answer": "−I deactivates; +R directs o/p — the two effects act on different properties."
+    }
+  ],
+  "examNotes": [
+    "Mechanism answers need: steps, intermediates, rate law, stereochemistry, reactivity order — the five-item frame covers every variant.",
+    "Energy diagrams: SN1 two humps (carbocation minimum), SN2 one hump (transition state) — draw and label them."
+  ],
+  "mcs": [
+    {
+      "question": "SN2 reactions proceed with:",
+      "options": [
+        "Racemisation",
+        "Inversion of configuration",
+        "Retention",
+        "No stereochemistry"
+      ],
+      "answer": "B",
+      "explanation": "Backside attack inverts the stereocentre (Walden inversion)."
+    },
+    {
+      "question": "Which undergoes SN1 fastest?",
+      "options": [
+        "CH₃Br",
+        "C₂H₅Br",
+        "(CH₃)₂CHBr",
+        "(CH₃)₃CBr"
+      ],
+      "answer": "D",
+      "explanation": "Most stable carbocation forms fastest."
+    },
+    {
+      "question": "The rate law of an SN2 reaction is:",
+      "options": [
+        "k[RX]",
+        "k[Nu]",
+        "k[RX][Nu]",
+        "k[RX]²"
+      ],
+      "answer": "C",
+      "explanation": "Bimolecular — both reactants in the rate-determining step."
+    }
+  ],
+  "specialNotes": [
+    "Solvent effect: polar protic favours SN1 (stabilises ions); polar aprotic favours SN2 (naked nucleophile) — one line each.",
+    "Aryl halides resist both SN1/SN2 (partial double-bond C–X, sp² backside blocked) — the classic exception question."
+  ],
+  "importantTasks": [
+    "Tabulate SN1 vs SN2 across five rows: steps, rate law, stereochemistry, substrate order, solvent.",
+    "Draw both energy profiles and mark the intermediates/transition states."
+  ],
+  "numericals": [
+    "SN1 rate unaffected by doubling [Nu⁻]; SN2 rate doubles — the diagnostic experiment for mechanism assignment.",
+    "Solvolysis rates: t-BuBr hydrolyses 10⁵× faster than MeBr (carbocation stability) — quote the qualitative ratio."
+  ],
+  "importantNotes": [
+    "SN1: carbocation, racemisation, 3° substrate, polar protic solvent; SN2: concerted, inversion, 1° substrate, polar aprotic solvent.",
+    "Aryl/vinyl halides resist both SN1 and SN2 — sp² C–X with partial double-bond character."
   ]
 }

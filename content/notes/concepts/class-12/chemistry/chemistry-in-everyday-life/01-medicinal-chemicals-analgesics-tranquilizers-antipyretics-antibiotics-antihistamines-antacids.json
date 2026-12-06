@@ -27,7 +27,6 @@
     "**Drugs — classes classified**\n\n| Class | Action | Example |\n|---|---|---|\n| Analgesic | Kills pain | Aspirin |\n| Tranquilizer | Calms mood | Barbiturate |\n| Antibiotic | Kills bacteria | Penicillin |\n| Antihistamine | Blocks allergy | Histamine antagonist |"
   ],
   "confusion": [
-    "❌ treat \"Medicinal chemicals — analgesics\" as one blob → ✅ split into: medicinal chemicals — analgesics, tranquilizers, antipyretics.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ force on moving charge f = q(v×b); on a wire f = bil sinθ.."
@@ -63,9 +62,8 @@
     "L = NΦ/I"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Aspirin dose arithmetic: 300–600 mg per dose, 4× daily; its hydrolysis to salicylic acid is the active form — stoichiometry of the ester bond.",
+    "Chloramphenicol broad-spectrum: inhibits bacterial protein synthesis — mechanism line with the ribosome target."
   ],
   "keyPoints": [
     "• Medicinal chemicals — analgesics",
@@ -103,5 +101,88 @@
     "Trick 2: Narrow-spectrum vs broad-spectrum antibiotics: narrow acts on one class (penicillin on Gram+), broad on many (chloramphenicol, tetracycline) — the distinction 2-marker.",
     "Trick 3: Aspirin prevents platelet aggregation (heart patients) but irritates the stomach; antacids (omeprazole/PPI) treat ulcers — one clinical note earns the applied mark.",
     "Trick 4: Antibiotics do NOT work on viruses — the classic misconception question."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Classify drugs by pharmacological action with examples.",
+      "steps": [
+        "Antacid — Mg(OH)₂, ranitidine (H₂ blocker)",
+        "Analgesic — aspirin, paracetamol; narcotic — morphine",
+        "Antibiotic — penicillin, chloramphenicol; antiseptic vs disinfectant"
+      ],
+      "answer": "Antacids, antihistamines, analgesics, antibiotics, antiseptics."
+    },
+    {
+      "id": "2",
+      "question": "How do antihistamines work?",
+      "steps": [
+        "Compete with histamine at receptor sites",
+        "Block H₁ receptors → allergy relief",
+        "Do not treat the cause — suppress the response"
+      ],
+      "answer": "Receptor antagonism of histamine."
+    },
+    {
+      "id": "3",
+      "question": "Distinguish antiseptics from disinfectants.",
+      "steps": [
+        "Antiseptic — safe on living tissue (Dettol, tincture iodine)",
+        "Disinfectant — objects/floors only (bleach, phenol too strong for skin)",
+        "Same chemicals, different dilution/use"
+      ],
+      "answer": "Living tissue vs inanimate surfaces."
+    }
+  ],
+  "examNotes": [
+    "Drug answers: class + example + mechanism one-liner — the triangle format every time.",
+    "Aspirin: inhibits prostaglandin synthesis (COX) → analgesic + antipyretic + anti-platelet — the three actions to list."
+  ],
+  "mcs": [
+    {
+      "question": "Aspirin is a(n):",
+      "options": [
+        "Antibiotic",
+        "Analgesic-antipyretic",
+        "Antacid",
+        "Anaesthetic"
+      ],
+      "answer": "B",
+      "explanation": "Pain relief and fever reduction via prostaglandin inhibition."
+    },
+    {
+      "question": "Antiseptics differ from disinfectants in being:",
+      "options": [
+        "Stronger",
+        "Safe on living tissue",
+        "Cheaper",
+        "Aromatic"
+      ],
+      "answer": "B",
+      "explanation": "Dilution/use distinguishes them."
+    },
+    {
+      "question": "Ranitidine is classified as:",
+      "options": [
+        "Antibiotic",
+        "Antacid (H₂ blocker)",
+        "Analgesic",
+        "Hormone"
+      ],
+      "answer": "B",
+      "explanation": "Histamine H₂-receptor antagonist reducing gastric acid."
+    }
+  ],
+  "specialNotes": [
+    "Drugs bind receptors/biomolecules — 'no drug without side effect' and dose-response are the framing lines for long answers.",
+    "Narrow-spectrum vs broad-spectrum antibiotics; overuse breeds resistance — the public-health remark examiners reward."
+  ],
+  "importantTasks": [
+    "Tabulate six drug classes with example, target and one side effect.",
+    "Explain the antiseptic/disinfectant/antibiotic three-way distinction."
+  ],
+  "importantNotes": [
+    "Drug answers: class + example + receptor/mechanism one-liner — the triangle scores every time.",
+    "Antiseptic (living tissue) vs disinfectant (surfaces) vs antibiotic (inside the body, microbial target)."
   ]
 }

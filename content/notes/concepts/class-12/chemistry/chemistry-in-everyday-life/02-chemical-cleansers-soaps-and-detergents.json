@@ -23,7 +23,6 @@
     "**Cleansers — comparison classified**\n\n| Aspect | Soap | Detergent |\n|---|---|---|\n| Origin | Natural fat | Synthetic |\n| Hard water | Fails (scum) | Works |\n| Biodegradable | Yes | Partly |"
   ],
   "confusion": [
-    "❌ treat \"Chemical cleansers — soaps\" as one blob → ✅ split into: chemical cleansers — soaps, detergents.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ force on moving charge f = q(v×b); on a wire f = bil sinθ.."
@@ -59,9 +58,8 @@
     "L = NΦ/I"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Soap from fat: triglyceride + 3 NaOH → glycerol + 3 sodium stearate — saponification stoichiometry (1:3).",
+    "CMC (critical micelle concentration) marks the concentration where micelles form — below it, cleaning is inefficient."
   ],
   "keyPoints": [
     "• Chemical cleansers — soaps",
@@ -84,5 +82,88 @@
     "Trick 2: Soap fails in hard water: Ca²⁺/Mg²⁺ form insoluble scum (RCOO)2Ca — this single line is WHY detergents were invented.",
     "Trick 3: Detergents = sodium alkyl benzene sulphonates (anionic); work in hard water but are non-biodegradable → water pollution — the merit/demerit pair.",
     "Trick 4: Cleansing mechanism: hydrophobic tails embed in grease, heads face water; agitation lifts micelles away — describe the micelle for the mechanism mark."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the cleaning mechanism of soap.",
+      "steps": [
+        "RCOO⁻Na⁺ — hydrophobic tail + hydrophilic head",
+        "Tails dissolve in grease, heads face water",
+        "Micelles form; agitation lifts grease into water"
+      ],
+      "answer": "Micelle formation emulsifies grease so water can rinse it."
+    },
+    {
+      "id": "2",
+      "question": "Why do soaps fail in hard water?",
+      "steps": [
+        "Ca²⁺/Mg²⁺ form insoluble scum (calcium stearate)",
+        "Soap wasted forming precipitate",
+        "Detergents' sulphonate salts stay soluble"
+      ],
+      "answer": "Ca/Mg stearate scum; anionic detergents resist hard water."
+    },
+    {
+      "id": "3",
+      "question": "Classify synthetic detergents.",
+      "steps": [
+        "Anionic — sodium alkyl sulphonates (washing powder)",
+        "Cationic — quaternary ammonium ( germicidal)",
+        "Non-ionic — ethoxylates (dishwashing)"
+      ],
+      "answer": "Anionic, cationic, non-ionic detergents."
+    }
+  ],
+  "examNotes": [
+    "Mechanism answers: draw the micelle with tail-in/grease, head-out/water — the diagram is the answer.",
+    "Detergent-vs-soap environmental note: branched alkyl benzene sulphonates were non-biodegradable; linear (LAS) fixed it — the green-chemistry remark."
+  ],
+  "mcs": [
+    {
+      "question": "Soaps fail in hard water because Ca²⁺/Mg²⁺:",
+      "options": [
+        "React with water",
+        "Form insoluble scum",
+        "Are harmless",
+        "Improve lather"
+      ],
+      "answer": "B",
+      "explanation": "Insoluble calcium/magnesium stearate wastes the soap."
+    },
+    {
+      "question": "The hydrophobic part of a soap molecule is:",
+      "options": [
+        "–COO⁻",
+        "The hydrocarbon tail",
+        "Na⁺",
+        "The benzene ring"
+      ],
+      "answer": "B",
+      "explanation": "The long alkyl chain dissolves in grease."
+    },
+    {
+      "question": "Cationic detergents are used as:",
+      "options": [
+        "Washing powders",
+        "Germicides",
+        "Fuel additives",
+        "Fertilisers"
+      ],
+      "answer": "B",
+      "explanation": "Quaternary ammonium salts disrupt bacterial membranes."
+    }
+  ],
+  "specialNotes": [
+    "Soap is a salt of a carboxylic acid; detergent a salt of a sulphonic acid — the structural difference explains hard-water behaviour.",
+    "Phosphate builders in detergents cause eutrophication — the environmental criticism and the zeolite alternative."
+  ],
+  "importantTasks": [
+    "Draw a soap micelle and label hydrophilic/hydrophobic ends.",
+    "Write the saponification equation and explain scum formation in two equations."
+  ],
+  "importantNotes": [
+    "Soap cleans by micelles: tail in grease, head in water — agitation completes the emulsification.",
+    "Hard water kills soap (Ca/Mg scum) but not sulphonate detergents — the structural difference is the answer."
   ]
 }

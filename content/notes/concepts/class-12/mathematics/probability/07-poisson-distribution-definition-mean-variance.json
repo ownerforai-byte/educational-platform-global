@@ -22,7 +22,6 @@
     "**Poisson — facts classified**\n\n| Aspect | Value | Note |\n|---|---|---|\n| Parameter | lambda | Mean = variance |\n| Limit | Binomial, n large p small | Rare events |"
   ],
   "confusion": [
-    "❌ treat \"Poisson distribution — definition\" as one blob → ✅ split into: poisson distribution — definition, mean, variance.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ variance = σ(f·x − x̄)²/n (population) or /(n−1) (sample). sd = √variance.."
@@ -57,9 +56,8 @@
     "CV = (SD/x̄)×100%"
   ],
   "numericals": [
-    "Use  V = Σf(x−x̄)²/N  — pick reasonable values, solve, and check the units.",
-    "Use  SD = √V  — pick reasonable values, solve, and check the units.",
-    "Use  CV = (SD/x̄)×100%  — pick reasonable values, solve, and check the units."
+    "P(X ≥ 1) = 1 − e^(−λ) — the complement again.",
+    "Binomial → Poisson: n = 100, p = 0.03 → λ = 3; compare P(X=2) values — the limiting relationship."
   ],
   "keyPoints": [
     "• Poisson distribution — definition",
@@ -94,5 +92,87 @@
     "Trick 2: When n is large and p small with np = m moderate (n ≥ 50, p ≤ 0.1), binomial ≈ Poisson(m = np) — state the approximation condition for the concept mark.",
     "Trick 3: Examples bank: calls per minute, typing errors per page, road accidents per day — quote one to justify the model choice.",
     "Trick 4: P(X = 0) = e^{−m} — the 'no event' probability, and the base for 'at least one' = 1 − e^{−m}."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the Poisson distribution.",
+      "steps": [
+        "P(X = r) = e^(−λ)λʳ/r!",
+        "Rare events over fixed time/space",
+        "λ = mean = variance"
+      ],
+      "answer": "P(X=r) = e^(−λ)λʳ/r!, r = 0,1,2,…"
+    },
+    {
+      "id": "2",
+      "question": "State the mean and variance of Poisson.",
+      "steps": [
+        "Mean = λ",
+        "Variance = λ",
+        "The defining equality"
+      ],
+      "answer": "Both λ."
+    },
+    {
+      "id": "3",
+      "question": "Calls arrive at 3 per minute. P(no calls in a minute)?",
+      "steps": [
+        "λ = 3",
+        "P(0) = e^(−3)"
+      ],
+      "answer": "e⁻³ ≈ 0.05."
+    }
+  ],
+  "examNotes": [
+    "Poisson questions: extract λ from the mean (or from np), then compute e^(−λ)λʳ/r! — quote the formula before numbers.",
+    "Mean = variance = λ is the identity check for Poisson data."
+  ],
+  "mcs": [
+    {
+      "question": "Poisson mean and variance are:",
+      "options": [
+        "np, npq",
+        "λ, λ",
+        "λ, λ²",
+        "0, λ"
+      ],
+      "answer": "B",
+      "explanation": "Equal — the Poisson signature."
+    },
+    {
+      "question": "P(X = 0) in Poisson equals:",
+      "options": [
+        "λ",
+        "e^(−λ)",
+        "1",
+        "e^λ"
+      ],
+      "answer": "B",
+      "explanation": "Zeroth term of the series."
+    },
+    {
+      "question": "Poisson approximates binomial when:",
+      "options": [
+        "n large, p small",
+        "n small",
+        "p = 1/2",
+        "q = 0"
+      ],
+      "answer": "A",
+      "explanation": "Rare events, many trials."
+    }
+  ],
+  "specialNotes": [
+    "Poisson models counts of rare events per interval: calls, typos, accidents — the applied recognition skill.",
+    "Σ λʳ/r! = e^λ — the normalisation fact behind the probabilities summing to 1."
+  ],
+  "importantTasks": [
+    "Compute three Poisson probabilities from given rates.",
+    "Show a binomial-to-Poisson limit numerically for one parameter pair."
+  ],
+  "importantNotes": [
+    "P(X=r) = e^(−λ)λʳ/r!; mean = variance = λ.",
+    "Use when: rare events, fixed interval, independent arrivals."
   ]
 }

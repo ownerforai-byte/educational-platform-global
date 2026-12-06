@@ -19,7 +19,7 @@
     "Solve at least 5 problems on allergy and autoimmune diseases from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Build the four-axis comparison."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -55,11 +55,7 @@
   ],
   "summary": "Allergy and Autoimmune Diseases is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Allergy and Autoimmune Diseases applies",
-    "Note 2: Allergy and Autoimmune Diseases connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Allergy and Autoimmune Diseases",
-    "Note 4: Remember the units and dimensions involved in Allergy and Autoimmune Diseases",
-    "Note 5: Allergy and Autoimmune Diseases frequently appears in examination questions"
+    "Humoral (B-cell → antibody → extracellular pathogens) vs cell-mediated (intracellular) — match arm to pathogen type."
   ],
   "importantStatements": [
     "Statement 1: Definition of Allergy and Autoimmune Diseases",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Allergy and Autoimmune Diseases"
   ],
   "importantNotes": [
-    "Note 1: Allergy and Autoimmune Diseases is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Allergy and Autoimmune Diseases",
-    "Note 3: Allergy and Autoimmune Diseases has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Allergy and Autoimmune Diseases",
-    "Note 5: Cross-check your answers using alternative methods for Allergy and Autoimmune Diseases"
+    "Immunity tiers: innate (fast, nonspecific) and adaptive (specific, memory).",
+    "APCs connect the tiers."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Allergy and Autoimmune Diseases formula",
@@ -90,34 +83,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Allergy and Autoimmune Diseases is in:",
+      "question": "Antigen-presenting cells include:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "RBC",
+        "Macrophages and dendritic cells",
+        "Platelets",
+        "Adipocytes"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "T-cell activation bridge."
     },
     {
-      "question": "For Allergy and Autoimmune Diseases, which condition is necessary?",
+      "question": "Cell-mediated immunity involves:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Antibodies",
+        "Cytotoxic T cells",
+        "Plasma cells only",
+        "Complement only"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Allergy and Autoimmune Diseases?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Direct killing arm."
     },
     {
       "question": "Which statement about Allergy and Autoimmune Diseases is FALSE?",
@@ -138,10 +123,46 @@
     "Concept 5: Connection between Allergy and Autoimmune Diseases and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Allergy and Autoimmune Diseases",
-    "Task 2: Derive the main formula for Allergy and Autoimmune Diseases",
-    "Task 3: Create a concept map for Allergy and Autoimmune Diseases",
-    "Task 4: Practice previous year exam questions on Allergy and Autoimmune Diseases",
-    "Task 5: Explain Allergy and Autoimmune Diseases to a peer or study group"
+    "Build the four-axis innate-vs-adaptive comparison table."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Compare innate and adaptive immunity.",
+      "steps": [
+        "Innate — barriers, phagocytes, complement, NK; nonspecific, immediate",
+        "Adaptive — lymphocytes, specificity, memory; humoral + cell-mediated",
+        "APC role — antigen presentation bridges tiers",
+        "Primary vs secondary response"
+      ],
+      "answer": "Two cooperating tiers: immediate nonspecific defence plus specific memory-based response."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Antigen-presenting cells include:",
+      "options": [
+        "RBC",
+        "Macrophages and dendritic cells",
+        "Platelets",
+        "Adipocytes"
+      ],
+      "answer": "B",
+      "explanation": "T-cell activation bridge."
+    },
+    {
+      "question": "Cell-mediated immunity involves:",
+      "options": [
+        "Antibodies",
+        "Cytotoxic T cells",
+        "Plasma cells only",
+        "Complement only"
+      ],
+      "answer": "B",
+      "explanation": "Direct killing arm."
+    }
+  ],
+  "numericals": [
+    "Cell-drill: assign eight immune cells to innate or adaptive arms."
   ]
 }

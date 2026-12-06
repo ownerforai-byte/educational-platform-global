@@ -110,5 +110,87 @@
     "**NEB-style (5m): Verify that the point (1/6, 0) lies on the acute bisector 6x + 6y − 1 = 0 and is equidistant from the two lines.** — **On the bisector:** 6(1/6) + 0 − 1 = 0 ✓. **Distance to L₁ (x+2y−5=0):** |1/6 + 0 − 5|/√5 = |−29/6|/√5 = 29/(6√5). **Distance to L₂ (4x+2y+9=0):** |4/6 + 0 + 9|/√20 = |29/3 + 9|... compute: 4(1/6) = 2/3; 2/3 + 9 = 29/3 ⟹ (29/3)/(2√5) = 29/(6√5) ✓ — **equal distances**, as the bisector definition demands. **Deep point:** the definition check is the strongest verification — perpendicularity could hold for other perpendicular pairs, but equidistance is the *defining* property; a point on the line with equal distances certifies the bisector from first principles.",
     "**NEB-style (5m): Without computing the bisectors, determine which of the (+)/(−) bisectors of x + 2y − 5 = 0 and 4x + 2y + 9 = 0 is acute, and justify.** — **Standardise:** L₁ ⟹ −x−2y+5 = 0 (a₁ = −1, b₁ = −2); L₂: a₂ = 4, b₂ = 2. **Dot product:** a₁a₂ + b₁b₂ = −4 − 4 = **−8 < 0**. **Verdict:** under the constants-positive convention, the (+) bisector — the same-signed-distance equation — is the **acute** one. **Geometric reading:** the normals (−1, −2) and (4, 2) have opposing senses (negative dot product), so the wedge where a point lies on the same side of both lines is the narrow one. **Deep point:** the classification is one multiplication and one comparison — the full bisector equations are not needed for the verdict; the rule exists precisely to make this label cheap.",
     "**NEB-style (6m): The bisectors of two lines are 6x + 6y − 1 = 0 and 2x − 2y + 19 = 0. Find the angle between the bisectors and comment on what it verifies.** — **Slopes:** m₁ = −1, m₂ = 1. **Angle:** tan θ = |(m₂ − m₁)/(1 + m₁m₂)| = |2/(1 − 1)| = 2/0 ⟹ θ = **90°**. **Comment:** the bisectors of any pair of intersecting lines are perpendicular — this is not a special property of these lines but an identity (the normalised coefficients' cross terms cancel in the dot product). **Consistency:** the original lines' angle is bisected into two equal halves by each bisector, and the bisectors' own right angle is the envelope of that bisection. **Deep point:** when a problem *gives* you the bisectors, the perpendicularity check is the fastest sanity test — a non-right-angle pair cannot be the bisectors of any two lines, so the check can falsify an answer in one line of arithmetic."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the bisector of the angle containing the origin for x − y + 1 = 0 and 2x + y − 2 = 0.",
+      "steps": [
+        "d₁ = (x−y+1)/√2, d₂ = (2x+y−2)/√5",
+        "Same-sign rule: equations with c₁, c₂ of opposite sign — flip one",
+        "Origin side: take (x−y+1)/√2 = −(2x+y−2)/√5"
+      ],
+      "answer": "(x − y + 1)/√2 = −(2x + y − 2)/√5 (origin side)."
+    },
+    {
+      "id": "2",
+      "question": "Verify that the two bisectors of two lines are perpendicular.",
+      "steps": [
+        "Bisectors: L₁/√(a₁²+b₁²) = ±L₂/√(a₂²+b₂²)",
+        "Slopes m₁, m₂ satisfy m₁·m₂ = −1 (algebra on the ± forms)",
+        "Product of slopes = −1"
+      ],
+      "answer": "Always perpendicular — property of bisector pairs."
+    },
+    {
+      "id": "3",
+      "question": "Find tan(θ/2) between lines with slopes m₁ = 1 and m₂ = −1/3.",
+      "steps": [
+        "Angle between lines: tanθ = |(m₂−m₁)/(1+m₁m₂)| = |(−4/3)/(2/3)| = 2",
+        "tan(θ/2) = sinθ/(1+cosθ) — or use the bisector-slope formula tan(θ/2) = (m₁−m₂)/(1+m₁m₂ ± √(...))... compute directly: half-angle of θ where tanθ = 2"
+      ],
+      "answer": "tanθ = 2 → θ ≈ 63.43° → tan(θ/2) ≈ 0.618 (from tan(θ/2) = (√(1+tan²θ) − 1)/tanθ)."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The bisectors of angles between two lines pass through:",
+      "options": [
+        "The origin",
+        "Their point of intersection",
+        "Midpoint of intercepts",
+        "None"
+      ],
+      "answer": "B",
+      "explanation": "Angle bisectors meet where the lines meet."
+    },
+    {
+      "question": "Bisector selection rule (same-sign method) uses:",
+      "options": [
+        "Slopes only",
+        "Signs of c₁c₂ after making them same sign",
+        "Distances from origin",
+        "Intercepts"
+      ],
+      "answer": "B",
+      "explanation": "Align constants' signs, then the + branch bisects the angle containing the origin."
+    },
+    {
+      "question": "A point on an angle bisector is:",
+      "options": [
+        "Equidistant from the two lines",
+        "Midway between intercepts",
+        "On the shorter line",
+        "At the origin"
+      ],
+      "answer": "A",
+      "explanation": "Defining property of angle bisectors."
+    }
+  ],
+  "specialNotes": [
+    "Before applying the ± bisector formula, make c₁ and c₂ the same sign — otherwise the origin-side identification flips.",
+    "tan(θ/2) formula saves the half-angle computation: tan(θ/2) = (√(a²+b²) relations) — derive once, reuse."
+  ],
+  "importantTasks": [
+    "Compute both bisectors for one line pair and mark internal/external on a sketch.",
+    "Verify one computed bisector by checking distances of a point on it from both lines."
+  ],
+  "numericals": [
+    "Bisector equations of 3x−4y+5=0 and 12x+5y−2=0: (3x−4y+5)/5 = ±(12x+5y−2)/13 — expand both.",
+    "Point equidistant from two lines lies on a bisector — verify (1,1) for a given pair by computing the two distances."
+  ],
+  "confusion": [
+    "❌ Both bisector equations come from taking the + sign. ✅ The two bisectors come from the ± pair; the origin-side one is selected by making c₁, c₂ the same sign first.",
+    "❌ Angle bisectors bisect the 180° angle between the lines. ✅ They bisect the two angles formed — internal and external — which are supplementary."
   ]
 }

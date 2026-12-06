@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on coordination compounds from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Coordination Compounds is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Coordination Compounds applies",
-    "Note 2: Coordination Compounds connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Coordination Compounds",
-    "Note 4: Remember the units and dimensions involved in Coordination Compounds",
-    "Note 5: Coordination Compounds frequently appears in examination questions"
+    "Chelate effect: polydentate ligands (en, EDTA) form extra-stable rings — the entropy argument is the mark-winning line.",
+    "Crystal field vs valence bond: CFT explains colour via Δo; VBT explains geometry via hybridisation — name the theory you are using."
   ],
   "importantStatements": [
     "Statement 1: Definition of Coordination Compounds",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Coordination Compounds"
   ],
   "importantNotes": [
-    "Note 1: Coordination Compounds is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Coordination Compounds",
-    "Note 3: Coordination Compounds has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Coordination Compounds",
-    "Note 5: Cross-check your answers using alternative methods for Coordination Compounds"
+    "Werner's two valencies: ionisable (primary) vs coordination (secondary) — AgCl counts proved it.",
+    "EAN = Z − ox.no + 2×CN; CFSE in Δo units decides high-spin vs low-spin and much of the colour story."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Coordination Compounds formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Coordination Compounds is in:",
+      "question": "The coordination number of Co in [Co(NH₃)₄Cl₂]⁺ is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "4",
+        "5",
+        "6",
+        "8"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "4 NH₃ + 2 Cl⁻ = 6 donor atoms."
     },
     {
-      "question": "For Coordination Compounds, which condition is necessary?",
+      "question": "Linkage isomerism arises with ligands like:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "NH₃",
+        "NO₂⁻",
+        "Cl⁻",
+        "H₂O"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Ambidentate NO₂⁻ binds via N (nitro) or O (nitrito)."
     },
     {
-      "question": "What is the unit/dimension used in Coordination Compounds?",
+      "question": "The oxidation state of Fe in K₄[Fe(CN)₆] is:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "+2",
+        "+3",
+        "0",
+        "+4"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "4(+1) + x + 6(−1) = 0 → x = +2."
     },
     {
       "question": "Which statement about Coordination Compounds is FALSE?",
@@ -138,10 +134,53 @@
     "Concept 5: Connection between Coordination Compounds and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Coordination Compounds",
-    "Task 2: Derive the main formula for Coordination Compounds",
-    "Task 3: Create a concept map for Coordination Compounds",
-    "Task 4: Practice previous year exam questions on Coordination Compounds",
-    "Task 5: Explain Coordination Compounds to a peer or study group"
+    "Name five complexes by IUPAC rules including one anionic complex.",
+    "Draw the octahedral splitting diagram for d⁶ strong-field and weak-field cases and compare CFSE."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define coordination compound, ligand and coordination number.",
+      "steps": [
+        "Coordination compound — central metal + ligands retaining identity",
+        "Ligand — ion/molecule donating a lone pair (Lewis base)",
+        "CN — number of donor atoms bonded to the metal"
+      ],
+      "answer": "e.g. [Cu(NH₃)₄]²⁺: Cu²⁺ centre, 4 NH₃ ligands, CN = 4."
+    },
+    {
+      "id": "2",
+      "question": "State Werner's postulates with the CoCl₃·xNH₃ example.",
+      "steps": [
+        "Two valencies: primary (ionisable) and secondary (coordination)",
+        "CoCl₃·6NH₃ = [Co(NH₃)₆]Cl₃ → 3 AgCl; ·5NH₃ = [Co(NH₃)₅Cl]Cl₂ → 2 AgCl",
+        "Precipitation count proved the theory"
+      ],
+      "answer": "Ionisable vs coordination valence; AgCl counts prove the sphere structure."
+    },
+    {
+      "id": "3",
+      "question": "Name [Co(NH₃)₆]Cl₃ and K₄[Fe(CN)₆] by IUPAC rules.",
+      "steps": [
+        "Cation named first; ligands alphabetical; metal with oxidation state",
+        "Hexaamminecobalt(III) chloride",
+        "Potassium hexacyanoferrate(II)"
+      ],
+      "answer": "Hexaamminecobalt(III) chloride; potassium hexacyanoferrate(II)."
+    },
+    {
+      "id": "4",
+      "question": "State the types of isomerism in coordination compounds.",
+      "steps": [
+        "Structural: ionisation, hydrate, linkage, coordination",
+        "Stereo: geometrical (cis/trans), optical",
+        "[Co(NH₃)₄Cl₂]⁺ gives cis/trans; [Co(en)₃]³⁺ gives optical"
+      ],
+      "answer": "Ionisation, hydrate, linkage, coordination + geometrical and optical."
+    }
+  ],
+  "numericals": [
+    "EAN rule: EAN = Z − ox.no + 2×CN; for [Fe(CN)₆]⁴⁻: 26 − 2 + 12 = 36 (Kr) — stable.",
+    "CFT: d-orbital splitting Δo for octahedral; d⁴ high-spin vs low-spin — t₂g³eg¹ vs t₂g⁴eg⁰, count CFSE (0.6Δo vs 1.6Δo)."
   ]
 }

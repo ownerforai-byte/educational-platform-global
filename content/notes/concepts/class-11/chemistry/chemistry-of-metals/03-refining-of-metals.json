@@ -151,7 +151,10 @@
   "examShortTricks": [
     "Recall the formula for Refining of Metals."
   ],
-  "examNotes": [],
+  "examNotes": [
+    "Distinguish poling (chemical reduction with wood gases) from electro-refining (electrolysis) — both purify Cu but by different mechanisms.",
+    "Anode mud is not waste: it holds Au, Ag, Pt, Se — quote it as a by-product worth recovering."
+  ],
   "mcs": [
     {
       "question": "Question about 03 refining of metals?",
@@ -184,7 +187,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "What is poling and where is it used?",
+      "steps": [
+        "Green wood poles stirred in molten Cu",
+        "Wood gases (hydrocarbons) reduce Cu₂O back to Cu",
+        "Steam and agitation help remove dissolved gases"
+      ],
+      "answer": "Poling removes cuprous oxide from blister copper."
+    },
+    {
+      "id": "2",
+      "question": "Describe electro-refinement of copper with electrode reactions.",
+      "steps": [
+        "Impure Cu = anode; pure Cu sheet = cathode; CuSO₄ + H₂SO₄ electrolyte",
+        "Anode: Cu → Cu²⁺ + 2e⁻",
+        "Cathode: Cu²⁺ + 2e⁻ → Cu"
+      ],
+      "answer": "Cu dissolves at the anode and deposits pure at the cathode; Au/Ag form anode mud."
+    },
+    {
+      "id": "3",
+      "question": "Why is the electrolyte refreshed during electro-refining?",
+      "steps": [
+        "Cu²⁺ is consumed at the cathode",
+        "Impurities (Fe, Ni, Zn) accumulate",
+        "Periodic replacement keeps conductivity and purity"
+      ],
+      "answer": "Maintains Cu²⁺ concentration and removes accumulating impurities."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "MetalExtractionSim",

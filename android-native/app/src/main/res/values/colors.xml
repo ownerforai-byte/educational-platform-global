@@ -4,4 +4,6 @@
          sync with ui/theme/Color.kt RnBackground; Compose paints over it, this
          only stops the white flash before the first frame. -->
     <color name="rn_window_background">#FFF8FAFC</color>
+    <!-- Adaptive-icon background: the warm sky of the Verner nature mark. -->
+    <color name="ic_launcher_background">#FFF6E2C1</color>
 </resources>

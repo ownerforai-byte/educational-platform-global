@@ -24,7 +24,7 @@
     "**Purification — methods classified**\n\n| Method | Basis | Use |\n|---|---|---|\n| Crystallisation | Solubility | Solids |\n| Distillation | Boiling point | Liquids |\n| Sublimation | Direct vapour | Naphthalene |\n| Chromatography | Adsorption | Mixtures |"
   ],
   "confusion": [
-    "❌ treat \"Purification\" as one blob → ✅ split into: purification, qualitative, quantitative analysis of organic compounds.",
+    "❌ Distillation and fractional distillation are interchangeable. ✅ Simple distillation needs a large b.p. gap; fractional works for close-boiling liquids via repeated condensation on the column.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ iupac: identify parent chain (longest), number from end nearer the functional group / first substituent; suffix by priority (−ol, −al, −one, −oic acid…).."
@@ -57,7 +57,8 @@
     "Parent-chain + locant(s) + sub-prefix + suffix = IUPAC name"
   ],
   "numericals": [
-    "Use  Parent-chain + locant(s) + sub-prefix + suffix = IUPAC name  — pick reasonable values, solve, and check the units."
+    "Dumas: 0.30 g compound gives 224 mL N₂ at STP → mass N = 0.224 L × 1.25 g/L = 0.28 g → %N = (0.28/0.30) × 100 ≈ 93%.",
+    "Kjeldahl: 0.5 g compound needs 10 mL 0.5 M H₂SO₄ for NH₃ → %N = (1.4 × normality × volume of acid)/mass = (1.4 × 0.5 × 10)/0.5 = 14%."
   ],
   "keyPoints": [
     "• Purification",
@@ -92,5 +93,109 @@
     "Trick 2: Lassaigne's test: fuse with Na → NaCN (N), Na2S (S), NaX (halogen); N + S together → NaSCN — the three conversions are the core answer.",
     "Trick 3: Qualitative N test: Prussian blue Fe4[Fe(CN)6]3; S: violet with sodium nitroprusside or black with lead acetate; halogens: AgNO3 colours (white/cream/pale yellow).",
     "Trick 4: Quantitative C and H: Liebig combustion — %C = (12/44)(mass CO2/mass sample)×100, %H = (2/18)(mass H2O/mass)×100 — two ratios, two answers."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Name three purification methods and the property each uses.",
+      "steps": [
+        "Sublimation — solid→gas directly (camphor, naphthalene)",
+        "Crystallisation — solubility difference (impure sugar/salt)",
+        "Distillation — boiling-point difference (liquid mixtures)"
+      ],
+      "answer": "Sublimation, crystallisation, distillation (also fractional, steam, chromatography)."
+    },
+    {
+      "id": "2",
+      "question": "When is steam distillation preferred?",
+      "steps": [
+        "Compound is steam-volatile and immiscible with water",
+        "Decomposes at its own b.p.",
+        "p_total = p_water + p_organic → distils below 100 °C"
+      ],
+      "answer": "For steam-volatile, water-immiscible, heat-sensitive liquids (aniline, o-nitrophenol)."
+    },
+    {
+      "id": "3",
+      "question": "State the tests for C, H, N, S and halogens (Lassaigne frame).",
+      "steps": [
+        "C/H — burn: CO₂ turns lime water milky; H₂O anhydrous CuSO₄ blue",
+        "N — Prussian blue Fe₄[Fe(CN)₆]₃",
+        "S — violet nitroprusside; halogens — AgX colours"
+      ],
+      "answer": "Combustion for C/H; sodium-fusion tests for N, S, X."
+    },
+    {
+      "id": "4",
+      "question": "Define the Dumas and Kjeldahl methods.",
+      "steps": [
+        "Dumas — N converted to N₂, measured volume → %N",
+        "Kjeldahl — N → NH₄⁺ → NH₃ distilled, titrated",
+        "Kjeldahl fails for nitro/azo N"
+      ],
+      "answer": "Dumas measures N₂ volume; Kjeldahl titrates NH₃ (nitro compounds excluded)."
+    }
+  ],
+  "examNotes": [
+    "Choose-the-method questions: quote the physical property each method exploits — one property = one mark.",
+    "Kjeldahl's limitation (nitro/azo/diazo N) is a standing 1-mark question — memorise it."
+  ],
+  "mcs": [
+    {
+      "question": "A liquid purified by steam distillation must be:",
+      "options": [
+        "Soluble in water",
+        "Steam-volatile and immiscible with water",
+        "Decomposing in steam",
+        "Non-volatile"
+      ],
+      "answer": "B",
+      "explanation": "It distils with steam below 100 °C only if immiscible and volatile in steam."
+    },
+    {
+      "question": "Prussian blue in Lassaigne's test confirms:",
+      "options": [
+        "Sulphur",
+        "Nitrogen",
+        "Halogens",
+        "Phosphorus"
+      ],
+      "answer": "B",
+      "explanation": "Fe₄[Fe(CN)₆]₃ from NaCN + Fe salts."
+    },
+    {
+      "question": "Kjeldahl's method fails for:",
+      "options": [
+        "Amines",
+        "Amides",
+        "Nitro compounds",
+        "Proteins"
+      ],
+      "answer": "C",
+      "explanation": "Nitro/azo N is not converted to NH₄⁺ under the conditions."
+    },
+    {
+      "question": "Chromatography separates components based on:",
+      "options": [
+        "Boiling point",
+        "Differential adsorption/distribution between phases",
+        "Density",
+        "Magnetic moment"
+      ],
+      "answer": "B",
+      "explanation": "Different affinities for stationary vs mobile phase."
+    }
+  ],
+  "specialNotes": [
+    "Fractional distillation vs simple: use fractional when b.p. difference is small (<25 K) — petroleum and ethanol-water both need the column.",
+    "Carius method (halogens/S via AgX/BaSO₄ precipitates) complements Lassaigne — name both when asked for quantitative halogen analysis."
+  ],
+  "importantTasks": [
+    "Match six mixtures to their best purification method with one-line reasons.",
+    "Write the Lassaigne test chain for a compound containing both N and S (NaSCN trap)."
+  ],
+  "importantNotes": [
+    "Every purification method exploits one physical property — name the property, not just the method.",
+    "Kjeldahl fails for nitro/azo N; Dumas covers everything — quote the limitation."
   ]
 }

@@ -23,7 +23,7 @@
     "**Summary.** Genes on the same chromosome are linked; crossing over in prophase I breaks the linkage in proportion to distance, and the recombination percentage is the map distance in centimorgans. Linkage is the great exception to independent assortment — and the tool that let Sturtevant draw the first chromosome map. **Self-check:** from a test-cross table, can you spot the parentals, count the recombinants and compute the cM distance?"
   ],
   "confusion": [
-    "❌ treat \"Linkage\" as one blob → ✅ split into: linkage, crossing over.",
+    "❌ Crossing over breaks Mendel's laws randomly. ✅ It explains deviations systematically — map units quantify it.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -69,5 +69,58 @@
     "Trick 2: Crossing over in pachytene of prophase-I produces recombinants; recombination frequency ∝ distance between genes (1 map unit = 1% recombination).",
     "Trick 3: Strongly linked genes (close together) show FEWER recombinants; a test cross ratio near 1:1:1:1 means unlinked genes — read the data this way.",
     "Trick 4: Significance: crossing over creates variation for evolution; linkage preserves favourable gene combinations."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain linkage and crossing over with their consequences.",
+      "steps": [
+        "Linkage — genes on the same chromosome inherited together (Bateson–Punnett; Morgan's Drosophila)",
+        "Coupling vs repulsion phases",
+        "Crossing over in prophase I — recombination frequency ∝ distance",
+        "Map distance — 1 map unit = 1% recombination"
+      ],
+      "answer": "Same-chromosome genes deviate from 9:3:3:1; crossing over reshuffles them proportionally to distance."
+    }
+  ],
+  "examNotes": [
+    "State Morgan's contribution and the map-unit definition — both are standard mark points."
+  ],
+  "mcs": [
+    {
+      "question": "Linkage was established in:",
+      "options": [
+        "Peas",
+        "Drosophila (Morgan)",
+        "Neurospora",
+        "Maize"
+      ],
+      "answer": "B",
+      "explanation": "Fruit-fly genetics."
+    },
+    {
+      "question": "1 map unit equals:",
+      "options": [
+        "1% crossing over",
+        "1 nm",
+        "10% recombination",
+        "One gene"
+      ],
+      "answer": "A",
+      "explanation": "Recombination-based distance."
+    }
+  ],
+  "specialNotes": [
+    "Stronger linkage = fewer recombinants — state the inverse relationship."
+  ],
+  "importantNotes": [
+    "Linkage: same-chromosome co-inheritance; phases coupling/repulsion.",
+    "Crossing over generates recombination proportional to distance."
+  ],
+  "numericals": [
+    "Map-drill: given recombination percentages, arrange three genes in order."
+  ],
+  "importantTasks": [
+    "Arrange three genes from recombination data and draw the map."
   ]
 }

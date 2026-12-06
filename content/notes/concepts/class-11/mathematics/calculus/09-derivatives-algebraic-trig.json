@@ -161,5 +161,36 @@
       "**NEB-style (6m): Derive (cot x)′ = −cosec²x using the quotient rule, and explain the minus sign.** — **Quotient rule:** cot x = cos x/sin x ⟹ (cot)′ = [(cos)′·sin − cos·(sin)′]/sin²x = [(−sin x)·sin x − cos x·cos x]/sin²x = [−sin²x − cos²x]/sin²x = **−(sin²x + cos²x)/sin²x = −1/sin²x = −cosec²x** ∎. **The minus sign:** cot x is *decreasing* wherever it is defined (its graph falls through every quadrant) — the derivative's sign reports the function's direction; algebraically the minus came from (cos)′ = −sin, the co-derivative pattern. **Deep point:** one quotient-rule computation plus the Pythagorean identity produced the entry — the table's entries are derived facts, each reducible to the two first-principles proofs and one rule.",
       "**NEB-style (6m): Using first principles, prove that d/dx (sin x) = cos x, and state where each standard limit is used.** — **Quotient:** [sin(x+h) − sin x]/h. **Angle addition:** sin(x+h) = sin x cos h + cos x sin h ⟹ numerator = sin x(cos h − 1) + cos x·sin h ⟹ quotient = sin x·[(cos h − 1)/h] + cos x·[sin h/h]. **The two stars (h → 0, radians):** (cos h − 1)/h → **0**; sin h/h → **1**. **Result:** sin x·0 + cos x·1 = **cos x** ∎. **Star roles:** the first star kills the sin x term; the second delivers the cos x term — the proof is exactly two standard limits and one identity. **Deep point:** the split into two pieces was licensed by the sum law (both pieces' limits exist) — even the derivative's founding proof audits its limit laws."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the derivative from first principles.",
+      "steps": [
+        "f′(x) = lim(h→0) [f(x+h) − f(x)]/h",
+        "Rate of change / slope of tangent",
+        "Exists only when the limit exists"
+      ],
+      "answer": "f′(x) = lim(h→0) Δf/Δx."
+    },
+    {
+      "id": "2",
+      "question": "Differentiate x² from first principles.",
+      "steps": [
+        "[(x+h)² − x²]/h = (2xh + h²)/h",
+        "= 2x + h",
+        "h → 0"
+      ],
+      "answer": "2x."
+    },
+    {
+      "id": "3",
+      "question": "Differentiate sin x and eˣ.",
+      "steps": [
+        "(sin x)′ = cos x (standard)",
+        "(eˣ)′ = eˣ — the fixed point of differentiation"
+      ],
+      "answer": "cos x and eˣ."
+    }
+  ]
 }

@@ -19,7 +19,7 @@
     "Solve at least 5 problems on industrial production from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Outline three bioprocess flows."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -55,11 +55,7 @@
   ],
   "summary": "Industrial Production is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Industrial Production applies",
-    "Note 2: Industrial Production connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Industrial Production",
-    "Note 4: Remember the units and dimensions involved in Industrial Production",
-    "Note 5: Industrial Production frequently appears in examination questions"
+    "Downstream processing (extraction, purification) completes every bioprocess — include it."
   ],
   "importantStatements": [
     "Statement 1: Definition of Industrial Production",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Industrial Production"
   ],
   "importantNotes": [
-    "Note 1: Industrial Production is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Industrial Production",
-    "Note 3: Industrial Production has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Industrial Production",
-    "Note 5: Cross-check your answers using alternative methods for Industrial Production"
+    "Industrial products: antibiotics, ethanol, citric acid.",
+    "Fermenter controls + downstream processing."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Industrial Production formula",
@@ -90,34 +83,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Industrial Production is in:",
+      "question": "Industrial ethanol is produced by:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Lactobacillus",
+        "Saccharomyces cerevisiae",
+        "Aspergillus",
+        "E. coli"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Brewer's yeast."
     },
     {
-      "question": "For Industrial Production, which condition is necessary?",
+      "question": "Penicillin is produced by:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Bacteria",
+        "Penicillium (fungus)",
+        "Virus",
+        "Algae"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Industrial Production?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Mould fermentation."
     },
     {
       "question": "Which statement about Industrial Production is FALSE?",
@@ -138,10 +123,46 @@
     "Concept 5: Connection between Industrial Production and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Industrial Production",
-    "Task 2: Derive the main formula for Industrial Production",
-    "Task 3: Create a concept map for Industrial Production",
-    "Task 4: Practice previous year exam questions on Industrial Production",
-    "Task 5: Explain Industrial Production to a peer or study group"
+    "Outline three bioprocess flows and list four fermenter controls."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe industrial microbial production of antibiotics, alcohol and citric acid.",
+      "steps": [
+        "Fermenter — large bioreactor, aeration, temperature, pH control",
+        "Antibiotics — Penicillium → penicillin; downstream extraction",
+        "Alcohol — yeast fermentation of molasses → ethanol; distillation",
+        "Citric acid — Aspergillus niger on sugar; downstream precipitation"
+      ],
+      "answer": "Industrial bioprocesses: fermenter conditions convert microbial metabolism into products."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Industrial ethanol is produced by:",
+      "options": [
+        "Lactobacillus",
+        "Saccharomyces cerevisiae",
+        "Aspergillus",
+        "E. coli"
+      ],
+      "answer": "B",
+      "explanation": "Brewer's yeast."
+    },
+    {
+      "question": "Penicillin is produced by:",
+      "options": [
+        "Bacteria",
+        "Penicillium (fungus)",
+        "Virus",
+        "Algae"
+      ],
+      "answer": "B",
+      "explanation": "Mould fermentation."
+    }
+  ],
+  "numericals": [
+    "Process-drill: outline each product's steps (substrate → organism → conditions → product)."
   ]
 }

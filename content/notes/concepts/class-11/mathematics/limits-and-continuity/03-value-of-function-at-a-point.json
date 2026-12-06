@@ -21,7 +21,9 @@
     "## 9. Deep Conceptual — Value, Limit, and the Three-Way Possibility Space\n\n- At any point a, three quantities can each exist or not: f(a), LHL, RHL. The full pattern of which exist and which match is a **classification system** — it generates continuity, removable, jump, and one-sided-only cases from one framework.\n- **Value and limit are causally independent:** f(a) is set by the definition at the point; the limit by the neighbourhood. Changing f(a) never moves the limit; changing the neighbourhood never moves f(a). Continuity is the *coincidence* of two independent quantities.\n- **This independence is why repair is possible:** when only the value is wrong (limit exists), a redefinition fixes it — you are editing one independent quantity to match the other. When the sides disagree, no value edit can help; the break is in the neighbourhood itself.",
     "## 10. Deep Conceptual — Evaluation Errors as Limit Errors in Disguise\n\n- Most algebraic limit mistakes are **evaluation at the wrong object**: plugging into the unsimplified form (getting 0/0 and stopping), evaluating a piecewise function with the wrong piece's condition, or substituting into a cancelled expression at the cancelled point.\n- **The discipline:** substitute *first* (to diagnose), transform *only if needed*, substitute *again* on the simplified form (to finish). The two substitutions bookend the work; skipping the first loses the diagnosis, skipping the second loses the answer.\n- **Cross-check culture:** verify a limit answer by a second route (graph reasoning, a nearby numeric value like f(1.99) and f(2.01), or the factoring identity) — the value of f at points *near* a previews the limit and catches sign slips."
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Substituting always gives the limit. ✅ Substitution works only for continuous pieces; 0/0 demands factoring or standard limits."
+  ],
   "practice": [
     "Evaluate lim_{x→1} (3x² + 2x − 4).",
     "Evaluate lim_{x→0} (1/x) with side analysis.",
@@ -53,7 +55,10 @@
     "Substitute first. Three outcomes: (1) a number - f continuous at a, lim = f(a), done; (2) 0/0 - indeterminate, transform by factoring, rationalising or standard limits; (3) c/0 with c != 0 - blow-up: |f| -> inf, and the two-sided limit DNE if the sides' signs disagree (1/x at 0: +inf right, -inf left). Polynomials, |x|, sin, cos, e^x continuous everywhere - substitution always licensed. Rationalising trick: multiply by the conjugate to expose the common factor. 0/0 richness: the rates of vanishing decide, the doorway to derivatives."
   ],
   "summary": "Evaluating f at a point is the first move of every limit question, and its outcome routes the rest. **Clean number** ⟹ f is continuous there and lim f(x) = f(a) — a theorem, valid for all polynomials, |x|, sin, cos, eˣ (3x² + 2x − 4 at 1 gives 1). **0/0** ⟹ indeterminate, demanding transformation: factor, or rationalise root-differences via the conjugate — (√x − 2)/(x − 4) becomes 1/(√x + 2), limiting to **1/4** (the derivative of √x in disguise). **c/0 with c ≠ 0** ⟹ blow-up: |f| → ∞, and the two-sided limit **does not exist** when the sides' signs disagree (1/x: +∞ right, −∞ left; 1/x² would agree). Substitution is the diagnosis — done, transform, or side-analysis — and naming the outcome is part of the answer.",
-  "specialNotes": [],
+  "specialNotes": [
+    "Limit laws (sum, product, quotient, power) hold when the individual limits exist — quote the condition.",
+    "The derivative-at-a-point difference quotient is the most important 'value at a point' limit — connect the topics."
+  ],
   "importantStatements": [
     "\"If f is continuous at a then lim_{x->a} f(x) = f(a); 0/0 is indeterminate and demands transformation.\""
   ],
@@ -66,11 +71,48 @@
   "examNotes": [
     "Name the outcome (\"0/0, indeterminate\" or \"blow-up, sides disagree\") in words - classification is a mark."
   ],
-  "mcs": [],
+  "mcs": [
+    {
+      "question": "Direct substitution fails when it gives:",
+      "options": [
+        "A number",
+        "0/0",
+        "Negative value",
+        "Fraction"
+      ],
+      "answer": "B",
+      "explanation": "Indeterminate forms need algebra first."
+    },
+    {
+      "question": "lim(x→a) [f(x) ± g(x)] =",
+      "options": [
+        "lim f ∓ lim g",
+        "lim f ± lim g",
+        "f(a)g(a)",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Limit laws distribute over addition."
+    },
+    {
+      "question": "lim(x→a) f(x)g(x) =",
+      "options": [
+        "lim f + lim g",
+        "lim f · lim g",
+        "f′g",
+        "0"
+      ],
+      "answer": "B",
+      "explanation": "Product law of limits."
+    }
+  ],
   "importantConcepts": [
     "Substitution is the diagnosis: its outcome routes the problem to done, transform, or side-analysis - never skip the first substitution."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Evaluate five limits: two by substitution, two by factoring, one by conjugate multiplication.",
+    "List the four limit laws with one example each."
+  ],
   "duplicateType": 1,
   "enrichedContent": {
     "notes": [
@@ -130,5 +172,39 @@
       "**NEB-style (5m): Evaluate lim_{x→0⁺} 1/x and lim_{x→0⁻} 1/x, and explain why lim_{x→0} 1/x does not exist.** — **Right side:** for x → 0⁺, x is a small positive number, so 1/x is a large positive number ⟹ lim_{x→0⁺} 1/x = **+∞** (unbounded above — not a real number, a blow-up). **Left side:** for x → 0⁻, x is small and negative, so 1/x is large and negative ⟹ lim_{x→0⁻} 1/x = **−∞**. **Existence:** the two sides go to **opposite infinities** ⟹ they do not agree, so **lim_{x→0} 1/x does not exist**. **Contrast:** for 1/x², both sides give +∞ (x² > 0 from both sides) — still no (finite) limit, but the graph has one unified wall instead of two opposing ones. **Deep point:** c/0 forms are read *sign by side*; the sign of c and the side of approach jointly decide +∞ or −∞, and disagreement of the sides is the existence theorem failing at infinite scale.",
       "**NEB-style (6m): The function f(x) = (x³ − 8)/(x − 2) for x ≠ 2, f(2) = 11. Find the limit at 2, compare with f(2), classify any discontinuity, and give the repair.** — **Diagnose:** substitute x = 2: (8 − 8)/0 = **0/0** ⟹ transform. **Factor (difference of cubes):** x³ − 8 = (x − 2)(x² + 2x + 4) ⟹ f(x) = x² + 2x + 4 for x ≠ 2. **Limit:** substitute again: 4 + 4 + 4 = **12**. **Compare:** f(2) = 11 ≠ 12 ⟹ discontinuous at 2. **Classify:** the limit exists and the failure is only the point's value ⟹ **removable discontinuity**. **Repair:** redefine **f(2) = 12** ⟹ all three continuity parts pass. **Deep point:** the difference-of-cubes identity is the transformation tool for cubic-over-linear 0/0 forms, exactly as difference of squares serves quadratics — each power's identity exposes the shared root, and after cancellation the answer is a plain substitution."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→3) (x² + 2x − 1).",
+      "steps": [
+        "Polynomial — direct substitution",
+        "9 + 6 − 1"
+      ],
+      "answer": "14."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→1) (x³ − 1)/(x − 1).",
+      "steps": [
+        "0/0 → factor difference of cubes",
+        "(x−1)(x²+x+1)/(x−1)",
+        "Substitute 1"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→2) √(x² + 5).",
+      "steps": [
+        "Continuous inside the root",
+        "√(4+5) = 3"
+      ],
+      "answer": "3."
+    }
+  ],
+  "numericals": [
+    "lim(x→−2) (x²+5x+6)/(x+2) = (x+2)(x+3)/(x+2) → x+3 → 1.",
+    "lim(h→0) ((2+h)² − 4)/h = lim (4h + h²)/h = 4 — the derivative of x² at 2 in disguise."
+  ]
 }

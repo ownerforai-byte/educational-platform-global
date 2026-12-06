@@ -24,7 +24,7 @@ internal data class PostLoginNotificationSpec(
 )
 
 /**
- * Local notification dispatcher using official Ravikisan's Platform branding,
+ * Local notification dispatcher using official Verner branding,
  * notification icon (`ic_notification`), and launcher large icon (`ic_launcher`).
  */
 object AppNotificationHelper {
@@ -56,7 +56,7 @@ object AppNotificationHelper {
             context = context,
             notificationId = 4101,
             kind = "login_success",
-            title = "Welcome to Verner",
+            title = "Welcome aboard",
             body = "Signed in$nameSuffix. Your study space is ready.",
         )
     }
@@ -99,7 +99,7 @@ object AppNotificationHelper {
             context = context,
             notificationId = 4102,
             kind = "welcome",
-            title = "Welcome to Verner!",
+            title = "Welcome aboard!",
             body = "Hi$nameSuffix, your account is ready. Explore NEB notes, PYQs, labs, and Veer AI.",
         )
     }

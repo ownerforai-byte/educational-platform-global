@@ -181,7 +181,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define inductive effect and distinguish +I from −I.",
+      "steps": [
+        "Permanent electron shift through σ bonds",
+        "−I — electron-withdrawing (NO₂ > CN > Cl > H)",
+        "+I — electron-donating (alkyl groups push e⁻)"
+      ],
+      "answer": "−I groups pull electron density; +I groups push it away through σ bonds."
+    },
+    {
+      "id": "2",
+      "question": "Arrange in order of −I effect: –NO₂, –Cl, –CH₃, –COOH.",
+      "steps": [
+        "Electronegativity/withdrawal strength decides",
+        "–NO₂ strongest, then –COOH, –Cl",
+        "–CH₃ is +I (donor), not −I"
+      ],
+      "answer": "–NO₂ > –COOH > –Cl > (H) > –CH₃ (+I)."
+    },
+    {
+      "id": "3",
+      "question": "Why is ClCH₂COOH a stronger acid than CH₃COOH?",
+      "steps": [
+        "Cl pulls electrons by −I effect",
+        "Stabilises the carboxylate anion",
+        "H⁺ released more easily"
+      ],
+      "answer": "The −I chlorine stabilises the conjugate base, strengthening the acid."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "ElectronFlowSim",

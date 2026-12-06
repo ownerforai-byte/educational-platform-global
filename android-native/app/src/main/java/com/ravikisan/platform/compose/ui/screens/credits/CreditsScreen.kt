@@ -221,7 +221,8 @@ fun CreditsScreen(
                     value = state.tier.label,
                     valueStyle = MaterialTheme.typography.headlineSmall,
                     caption = CreditsViewModel.ACCESS_TAGLINES[state.tier].orEmpty(),
-                    extra = "Veer: ${CreditsViewModel.sparkAllowanceLabel(state.tier)}",
+                    // Owner direction 2026-12-05: usage only, no spark counts.
+                    extra = if (state.tier == AccessLevel.PRO) "PRO AI Usage" else "AI Usage",
                 )
             }
             if (info.pendingRequests.isNotEmpty()) {

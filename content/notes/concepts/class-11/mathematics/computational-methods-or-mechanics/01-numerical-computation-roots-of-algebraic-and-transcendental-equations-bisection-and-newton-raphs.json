@@ -23,7 +23,6 @@
     "**Root finding — methods classified**\n\n| Method | Idea | Speed |\n|---|---|---|\n| Bisection | Halve the sign-changing interval | Slow, sure |\n| Newton-Raphson | x1 = x0 - f/f' | Fast, needs derivative |"
   ],
   "confusion": [
-    "❌ treat \"Numerical computation\" as one blob → ✅ split into: numerical computation, roots of algebraic, transcendental equations.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ 1st law (inertia): a body stays in uniform motion unless acted on by a net external force.."
@@ -62,9 +61,8 @@
     "p = mv"
   ],
   "numericals": [
-    "Use  F = ma  — pick reasonable values, solve, and check the units.",
-    "Use  J = F·Δt = m·Δv  — pick reasonable values, solve, and check the units.",
-    "Use  p = mv  — pick reasonable values, solve, and check the units."
+    "Bisection halves the interval each step: after n steps error ≤ (b−a)/2ⁿ — 5 steps on [1,2] gives ≤ 1/32.",
+    "Newton–Raphson on cos x = x from x₀ = 1 → x₁ ≈ 0.7504, x₂ ≈ 0.7391 (converging to 0.739)."
   ],
   "keyPoints": [
     "• Numerical computation",
@@ -101,5 +99,88 @@
     "Trick 2: Newton–Raphson one formula: x_{n+1} = x_n − f(x_n)/f′(x_n) — choose the initial guess near the root; a wrong start (f′ ≈ 0) diverges.",
     "Trick 3: Speed comparison: NR converges quadratically (doubles correct digits), bisection linearly — quote when asked to compare.",
     "Trick 4: For transcendental equations (e.g. x = cos x), first isolate f(x) = x − cos x and bracket the root by testing integer values."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Perform one bisection step for x³ − 2 = 0 on [1, 2].",
+      "steps": [
+        "f(1) = −1 < 0, f(2) = 6 > 0 — root inside",
+        "Midpoint x = 1.5: f(1.5) = 1.375 > 0",
+        "Root in [1, 1.5]"
+      ],
+      "answer": "New interval [1, 1.5]."
+    },
+    {
+      "id": "2",
+      "question": "State the Newton–Raphson formula.",
+      "steps": [
+        "x_{n+1} = xₙ − f(xₙ)/f′(xₙ)",
+        "Tangent intersection with the x-axis",
+        "Quadratic convergence near the root"
+      ],
+      "answer": "x_{n+1} = xₙ − f(xₙ)/f′(xₙ)."
+    },
+    {
+      "id": "3",
+      "question": "Apply one Newton–Raphson step to x² − 5 = 0 from x₀ = 2.",
+      "steps": [
+        "f = 4 − 5 = −1, f′ = 4",
+        "x₁ = 2 − (−1)/4 = 2.25",
+        "True √5 ≈ 2.236"
+      ],
+      "answer": "x₁ = 2.25."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "Bisection requires:",
+      "options": [
+        "Derivative",
+        "f(a)·f(b) < 0",
+        "Monotonic f",
+        "Convex f"
+      ],
+      "answer": "B",
+      "explanation": "Sign change guarantees a root by IVT."
+    },
+    {
+      "question": "Newton–Raphson fails when:",
+      "options": [
+        "f′ = 0 at the iterate",
+        "f is continuous",
+        "The interval is small",
+        "Root is simple"
+      ],
+      "answer": "A",
+      "explanation": "Division by zero / tangent parallel to axis."
+    },
+    {
+      "question": "Bisection convergence is:",
+      "options": [
+        "Quadratic",
+        "Linear (halving)",
+        "Instant",
+        "Divergent"
+      ],
+      "answer": "B",
+      "explanation": "Error halves each iteration — slow but sure."
+    }
+  ],
+  "specialNotes": [
+    "Bisection always converges but slowly; Newton–Raphson is fast but can diverge — trade-off to state.",
+    "Initial guess near the root and f′ ≠ 0 are the practical Newton–Raphson safeguards."
+  ],
+  "importantTasks": [
+    "Run three bisection iterations on one equation tabulating a, b, mid, f(mid).",
+    "Run two Newton–Raphson iterations and compare with the bisection rate."
+  ],
+  "examNotes": [
+    "Bisection needs f(a)f(b) < 0 and halves the error each step; Newton–Raphson is quadratic but needs f′ ≠ 0.",
+    "Newton–Raphson: x_{n+1} = xₙ − f(xₙ)/f′(xₙ) — write the formula before any iteration."
+  ],
+  "importantNotes": [
+    "Bisection: always converges, slowly (linear halving).",
+    "Newton–Raphson: fast, but fails at f′ = 0 or a bad initial guess."
   ]
 }

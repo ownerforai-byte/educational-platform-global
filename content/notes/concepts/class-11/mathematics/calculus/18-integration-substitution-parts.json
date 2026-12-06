@@ -160,5 +160,36 @@
       "**NEB-style (6m): Evaluate ∫ln x dx for x > 0.** — **The surprise:** ln x has no standard entry — but parts with **u = ln x** (LIATE: log first), dv = dx ⟹ v = x, du = dx/x. **Parts:** ∫ln x dx = x·ln x − ∫x·(dx/x) = x ln x − ∫dx = **x ln x − x + C**. **Verification:** d/dx[x ln x − x] = ln x + 1 − 1 = ln x ✓. **Deep point:** the trick is seeing 1·dx as dv — every \"no table entry\" integral of a single factor is a parts problem with dv = dx; the log's simplification under differentiation (to 1/x) is what makes the bargain profitable.",
       "**NEB-style (6m): Evaluate ∫eˣ·sin x dx using cyclic parts, and verify.** — **Parts pass 1:** u = sin x, dv = eˣdx ⟹ I = eˣ sin x − ∫eˣ cos x dx. **Parts pass 2 (on the new integral):** u = cos x, dv = eˣdx ⟹ ∫eˣcos x dx = eˣcos x + ∫eˣ sin x dx = eˣcos x + I. **Substitute back:** I = eˣsin x − eˣcos x − I ⟹ **2I = eˣ(sin x − cos x)** ⟹ **I = eˣ(sin x − cos x)/2 + C**. **Verification:** d/dx[eˣ(sin−cos)/2] = eˣ(sin−cos)/2 + eˣ(cos+sin)/2 = eˣ sin x ✓. **Deep point:** the second pass returned the original integral with a sign — the self-reference became a linear equation solved for I; the ±1/2 factor that emerges is the signature of every cyclic pair (eˣ with sin or cos), and forgetting it is the classic incomplete answer."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate ∫(3x² + 2x + 1) dx.",
+      "steps": [
+        "Term-by-term power rule",
+        "x³ + x² + x + C",
+        "Always add C for indefinite integrals"
+      ],
+      "answer": "x³ + x² + x + C."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate ∫2x·(x² + 1)³ dx by substitution.",
+      "steps": [
+        "u = x² + 1 → du = 2x dx",
+        "∫u³ du = u⁴/4"
+      ],
+      "answer": "(x² + 1)⁴/4 + C."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate ∫x·eˣ dx.",
+      "steps": [
+        "By parts: ∫u dv = uv − ∫v du",
+        "u = x, dv = eˣ dx",
+        "x·eˣ − ∫eˣ dx"
+      ],
+      "answer": "x eˣ − eˣ + C."
+    }
+  ]
 }

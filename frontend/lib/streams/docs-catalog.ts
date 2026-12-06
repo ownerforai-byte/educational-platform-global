@@ -281,6 +281,41 @@ export const DOCS: Doc[] = [
     kind: "docx",
   },
 
+  // ── Chemistry XI — A4 solved workbook (solved + conceptual tabs) ──────
+  // One white plain-paper A4 sheet pair per syllabus unit, generated from
+  // content-tools/generators/build-chemistry-xi-workbook.mjs and served
+  // straight from /resources/chemistry-xi. Each sheet answers its unit's
+  // chapters in NEB style — state the principle, relate it, contrast it,
+  // then answer exactly what was asked. Each key is filed in its own
+  // syllabus unit's stream block via the matching DOC_LOCATIONS entries.
+  ...[
+    ["01", "foundation-and-fundamentals", "Foundation and Fundamentals"],
+    ["02", "stoichiometry", "Stoichiometry"],
+    ["03", "atomic-structure", "Atomic Structure"],
+    ["04", "classification-of-elements-and-periodic-table", "Classification of Elements and Periodic Table"],
+    ["05", "chemical-bonding-and-shapes-of-molecules", "Chemical Bonding and Shapes of Molecules"],
+    ["06", "oxidation-and-reduction", "Oxidation and Reduction"],
+    ["07", "states-of-matter", "States of Matter"],
+    ["08", "chemical-equilibrium", "Chemical Equilibrium"],
+    ["09", "chemistry-of-non-metals", "Chemistry of Non-metals"],
+    ["10", "chemistry-of-metals", "Chemistry of Metals"],
+    ["11", "bio-inorganic-chemistry", "Bio-inorganic Chemistry"],
+    ["12", "basic-concept-of-organic-chemistry", "Basic Concept of Organic Chemistry"],
+    ["13", "fundamental-principles-of-organic-chemistry", "Fundamental Principles of Organic Chemistry"],
+    ["14", "hydrocarbons", "Hydrocarbons"],
+    ["15", "aromatic-hydrocarbons", "Aromatic Hydrocarbons"],
+    ["16", "fundamentals-of-applied-chemistry", "Fundamentals of Applied Chemistry"],
+  ].map(([nn, unitId, title]) => ({
+    key: `chem-xi-${unitId}`,
+    title: `Chemistry XI · ${title} — Solved Workbook & Conceptual Bank`,
+    subject: "Chemistry" as Subject,
+    topic: "Class 11 · Unit workbook",
+    description:
+      `A4 plain-paper workbook sheet pair for ${title}: 12 solved NEB-style questions (state → relate → contrast → answer) plus a six-question two-mark conceptual tab, in curriculum order.`,
+    href: `/resources/chemistry-xi/chapters/u${nn}-${unitId}.html`,
+    kind: "html" as Kind,
+  })),
+
   // ── Mathematics ───────────────────────────────────────────────────────
   {
     key: "math-mcq-test",

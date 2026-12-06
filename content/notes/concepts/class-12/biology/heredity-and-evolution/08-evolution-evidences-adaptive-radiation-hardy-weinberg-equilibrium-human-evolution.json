@@ -24,7 +24,7 @@
     "**Summary.** Evolution is documented (evidence), mechanised (selection) and measured (Hardy–Weinberg). Equilibrium is the null hypothesis; the five forces are the alternatives; adaptive radiation is natural selection at high speed; the human fossil record is radiation applied to ourselves. **Self-check:** can you solve a 2pq problem and place Australopithecus, habilis, erectus, Neanderthal and sapiens in order?"
   ],
   "confusion": [
-    "❌ treat \"Evolution\" as one blob → ✅ split into: evolution, evidences, adaptive radiation.",
+    "❌ HW equilibrium means no evolution in all populations. ✅ It is a null model for ideal populations — real ones deviate.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -84,5 +84,58 @@
     "Trick 2: Hardy–Weinberg: p² + 2pq + q² = 1 — p² = AA, 2pq = Aa, q² = aa; disturbed by mutation, migration, drift, selection, non-random mating — the five forces.",
     "Trick 3: Adaptive radiation: Darwin's finches (beaks), Australian marsupials — one ancestor → many niches; convergent evolution is the analogous-organ flip side.",
     "Trick 4: Human evolution order: Australopithecus → Homo habilis → H. erectus → Neanderthal → H. sapiens — brain size increases, jaw decreases."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Discuss evidences of evolution, adaptive radiation and Hardy–Weinberg equilibrium.",
+      "steps": [
+        "Evidences — fossils, homology, biogeography, molecular",
+        "Adaptive radiation — Darwin's finches; one ancestor → many niches",
+        "Hardy–Weinberg: p² + 2pq + q² = 1; equilibrium conditions",
+        "Disturbance — selection, drift, migration, mutation, non-random mating"
+      ],
+      "answer": "Convergent evidence lines, niche-driven radiation, and a population-genetics null model."
+    }
+  ],
+  "examNotes": [
+    "Hardy–Weinberg questions need the equation AND the five conditions — both halves."
+  ],
+  "mcs": [
+    {
+      "question": "Hardy–Weinberg equilibrium assumes:",
+      "options": [
+        "Selection acting",
+        "No mutation, migration, selection, drift; random mating",
+        "Small population",
+        "Mutation pressure"
+      ],
+      "answer": "B",
+      "explanation": "Five null conditions."
+    },
+    {
+      "question": "Darwin's finches illustrate:",
+      "options": [
+        "Convergent evolution",
+        "Adaptive radiation",
+        "Genetic drift",
+        "Polyploidy"
+      ],
+      "answer": "B",
+      "explanation": "Beak-form divergence."
+    }
+  ],
+  "specialNotes": [
+    "Heterozygote advantage (sickle-cell) shows balancing selection — a favourite extension."
+  ],
+  "importantNotes": [
+    "Evolution evidence: fossils, homology, biogeography, molecules.",
+    "HW: p² + 2pq + q² = 1 under five conditions."
+  ],
+  "numericals": [
+    "HW drill: given p = 0.6, compute p², 2pq, q² and state conditions for equilibrium."
+  ],
+  "importantTasks": [
+    "Compute one Hardy–Weinberg distribution and list the five equilibrium conditions."
   ]
 }

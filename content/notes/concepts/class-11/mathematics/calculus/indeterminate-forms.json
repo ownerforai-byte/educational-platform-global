@@ -156,5 +156,37 @@
       "**NEB-style (6m): Classify the form and evaluate lim_{x→∞} (√(x² + x) − x).** — **Form:** ∞ − ∞ — merge or rationalise. **Conjugate:** multiply by (√(x²+x) + x)/(same): numerator = (x² + x) − x² = x ⟹ expression = x/(√(x²+x) + x). **Divide by x:** = 1/(√(1 + 1/x) + 1) → 1/(1 + 1) = **1/2**. **Deep point:** the conjugate exposed the race's fine structure — √(x² + x) is x·√(1 + 1/x), which is x plus a half-unit correction; the limit is that correction's coefficient, exactly the \"hidden half-step\" the ∞ − ∞ form was hiding.",
       "**NEB-style (6m): Classify the form and evaluate lim_{x→0⁺} (sin x)^{tan x}.** — **Form:** base → 0⁺, exponent → 0 ⟹ **0⁰**. **Log bridge:** the limit is e^L with L = lim tan x·ln(sin x) — a **0·(−∞)** form. **Flip:** L = lim ln(sin x)/(cot x) — now −∞/∞ ✓. **L'Hôpital:** d/dx ln(sin x) = cos x/sin x = cot x; d/dx cot x = −cosec²x ⟹ ratio = cot x/(−cosec²x) = −sin x·cos x → **0**. **Limit: e⁰ = 1.** **Deep point:** the flip choice mattered — flipping tan x into cot x in the denominator made both derivatives trigonometric and the product collapsed to −sin x cos x; power forms are log races, and the flip that simplifies the derivatives wins."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→2) (x² − 4)/(x − 2).",
+      "steps": [
+        "0/0 form — factor the numerator",
+        "(x−2)(x+2)/(x−2) → x+2",
+        "Substitute x = 2"
+      ],
+      "answer": "4."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) (sin 3x)/x.",
+      "steps": [
+        "Standard limit (sin u)/u → 1",
+        "Write as 3·(sin 3x)/(3x)",
+        "u = 3x → 0"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→∞) (3x² + 2x)/(5x² − 1).",
+      "steps": [
+        "Divide by x² (highest power)",
+        "(3 + 2/x)/(5 − 1/x²)",
+        "x → ∞ kills the 1/x terms"
+      ],
+      "answer": "3/5."
+    }
+  ]
 }

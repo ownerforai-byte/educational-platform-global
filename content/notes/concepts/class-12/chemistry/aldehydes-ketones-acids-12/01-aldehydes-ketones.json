@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on aldehydes and ketones from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Aldehydes and Ketones is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Aldehydes and Ketones applies",
-    "Note 2: Aldehydes and Ketones connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Aldehydes and Ketones",
-    "Note 4: Remember the units and dimensions involved in Aldehydes and Ketones",
-    "Note 5: Aldehydes and Ketones frequently appears in examination questions"
+    "C=O reactions are addition (not substitution) — contrast with carboxylic acid derivatives where substitution follows addition-elimination.",
+    "Haloform test mechanism: three α-halogenations then C–C cleavage — write the overall equation for acetone → CHI₃ + CH₃COONa."
   ],
   "importantStatements": [
     "Statement 1: Definition of Aldehydes and Ketones",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Aldehydes and Ketones"
   ],
   "importantNotes": [
-    "Note 1: Aldehydes and Ketones is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Aldehydes and Ketones",
-    "Note 3: Aldehydes and Ketones has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Aldehydes and Ketones",
-    "Note 5: Cross-check your answers using alternative methods for Aldehydes and Ketones"
+    "C=O carbon is electrophilic: Nu attacks, O⁻ forms, then protonation — addition, not substitution.",
+    "Aldehydes > ketones in reactivity (electronic + steric); Tollens'/Fehling's separate the two families."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Aldehydes and Ketones formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Aldehydes and Ketones is in:",
+      "question": "Aldehydes give a silver mirror with:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Fehling's solution",
+        "Tollens' reagent",
+        "NaHSO₃",
+        "I₂/NaOH"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Ag⁺ reduced to Ag metal by the aldehyde."
     },
     {
-      "question": "For Aldehydes and Ketones, which condition is necessary?",
+      "question": "Which compound gives a positive iodoform test?",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Ethanol",
+        "Methanol",
+        "Phenol",
+        "Benzaldehyde"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "Ethanol oxidises to ethanal (CH₃CO–), which gives yellow CHI₃."
     },
     {
-      "question": "What is the unit/dimension used in Aldehydes and Ketones?",
+      "question": "Cannizzaro reaction is shown by aldehydes:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "With α-H",
+        "Without α-H",
+        "Aromatic only",
+        "Aliphatic only"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "No α-H prevents aldol, forcing disproportionation."
     },
     {
       "question": "Which statement about Aldehydes and Ketones is FALSE?",
@@ -138,10 +134,53 @@
     "Concept 5: Connection between Aldehydes and Ketones and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Aldehydes and Ketones",
-    "Task 2: Derive the main formula for Aldehydes and Ketones",
-    "Task 3: Create a concept map for Aldehydes and Ketones",
-    "Task 4: Practice previous year exam questions on Aldehydes and Ketones",
-    "Task 5: Explain Aldehydes and Ketones to a peer or study group"
+    "Tabulate aldehyde vs ketone reactivity through HCN, NaHSO₃, Tollens', Fehling's and iodoform columns.",
+    "Write aldol and Cannizzaro mechanisms for ethanal and benzaldehyde respectively."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe nucleophilic addition to the C=O group.",
+      "steps": [
+        "Nu⁻ attacks the electrophilic carbon (π electrons to O)",
+        "Tetrahedral alkoxide intermediate",
+        "Protonation → addition product"
+      ],
+      "answer": "HCN → cyanohydrin; NaHSO₃ → bisulphite adduct; RMgX → alcohol."
+    },
+    {
+      "id": "2",
+      "question": "Why are aldehydes more reactive than ketones?",
+      "steps": [
+        "+I of two alkyl groups reduces C⁺ character in ketones",
+        "Steric crowding around the carbonyl carbon",
+        "Both effects slow nucleophilic attack"
+      ],
+      "answer": "Ketones are less electrophilic and more hindered."
+    },
+    {
+      "id": "3",
+      "question": "State the distinguishing tests for aldehydes.",
+      "steps": [
+        "Tollens' — silver mirror (RCHO → RCOO⁻)",
+        "Fehling's — red Cu₂O ppt (aliphatic aldehydes only)",
+        "Ketones fail both"
+      ],
+      "answer": "Tollens' mirror; Fehling's red precipitate."
+    },
+    {
+      "id": "4",
+      "question": "Explain the iodoform test.",
+      "steps": [
+        "Methyl ketones CH₃CO– + I₂/NaOH → yellow CHI₃",
+        "Also ethanol and 2° alcohols with CH₃CH(OH)– group",
+        "Oxidation to methyl ketone happens first for alcohols"
+      ],
+      "answer": "Yellow iodoform ppt — positive for CH₃CO– and oxidisable equivalents."
+    }
+  ],
+  "numericals": [
+    "Bisulphite adduct crystallisation purifies aldehydes/methyl ketones — separate 2-pentanone (reacts) from 3-pentanone (fails: no CH₃CO).",
+    "Formaldehyde vs acetaldehyde: HCHO gives Fehling's faster and polymerises (paraformaldehyde) — reactivity order HCHO > RCHO > RCOR′."
   ]
 }

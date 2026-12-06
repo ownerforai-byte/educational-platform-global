@@ -1,0 +1,348 @@
+// Chemistry XI empty-tab fill data — part 5: remaining confusion topics and
+// small fills. Fields merge into any topic key defined in earlier parts.
+
+export const TOPICS = {
+  "kekule-confusion": {
+    confusion: [
+      "❌ Kekulé's structure is the accepted structure of benzene. ✅ It fails two tests (two o-isomers, unequal bond lengths); the accepted picture is the resonance hybrid.",
+      "❌ Benzene has three double bonds and three single bonds. ✅ All six C–C bonds are equal at 139 pm — between single (154) and double (134 pm).",
+      "❌ Kekulé's oscillating rings (1865→1872) fixed the isomer problem. ✅ Only resonance/delocalisation explains one o-isomer and equal bonds; oscillation is a historical footnote.",
+    ],
+  },
+  "benzene-resonance-confusion": {
+    confusion: [
+      "❌ Benzene alternately flips between two Kekulé forms. ✅ The hybrid is one structure all the time; canonical forms are bookkeeping devices, not a real oscillation.",
+      "❌ Resonance makes benzene less reactive than cyclohexene because it 'has no double bonds'. ✅ Benzene is less reactive because addition would destroy 150 kJ/mol of resonance stabilisation — the π electrons are still there.",
+      "❌ The three disubstitution patterns arise from different Kekulé forms. ✅ o/m/p products arise from which ring positions carry the second substituent — the ring's symmetry, not the resonance form drawn.",
+    ],
+  },
+  "cracking-confusion": {
+    confusion: [
+      "❌ Cracking and reforming both break molecules. ✅ Cracking splits big molecules into smaller ones; reforming only restructures (dehydrocyclises) without changing size.",
+      "❌ Octane number measures the octane content of petrol. ✅ It measures knock resistance on the iso-octane/n-heptane scale — a fuel with no octane at all can have a high octane number.",
+      "❌ Cetane number rates petrol like octane number. ✅ Cetane rates diesel ignition quality — high cetane means easy compression ignition, the opposite demand to petrol.",
+    ],
+  },
+  "extraction-confusion": {
+    confusion: [
+      "❌ Roasting and calcination are interchangeable names for heating ore. ✅ Calcination heats carbonate/hydroxide ores in limited air (CO₂ off); roasting heats sulphide ores in excess air (SO₂ off, oxide forms).",
+      "❌ Froth floatation works for all ores. ✅ It needs sulphide particles that attach to pine-oil froth; oxide and carbonate ores use gravity or leaching instead.",
+      "❌ Concentration changes the chemical composition of the metal. ✅ It only removes gangue physically; the metal compound is untouched until calcination/roasting.",
+    ],
+  },
+  "hydrogen-fuel-confusion": {
+    confusion: [
+      "❌ Hydrogen fuel pollutes because it is burned. ✅ Its combustion product is only water — the pollution comes from how the hydrogen is made (steam reforming emits CO₂).",
+      "❌ Heavy water is radioactive. ✅ D₂O is stable and non-radioactive; tritium (T) is the radioactive isotope, not deuterium.",
+      "❌ Nascent hydrogen can be stored in cylinders like ordinary H₂. ✅ It exists only at the moment of liberation in solution — it cannot be bottled.",
+    ],
+  },
+  "oxides-confusion": {
+    confusion: [
+      "❌ All non-metal oxides are acidic. ✅ CO and N₂O are neutral — they neither react with acids nor with bases.",
+      "❌ Amphoteric oxides are simply basic oxides with two names. ✅ ZnO and Al₂O₃ react with BOTH acids and bases, showing genuine dual behaviour.",
+      "❌ Peroxides are just 'strong oxides'. ✅ Na₂O₂ contains the O₂²⁻ ion with an O–O bond; normal oxides carry O²⁻ — different ions, different reactions.",
+    ],
+  },
+  "h2o2-confusion": {
+    confusion: [
+      "❌ H₂O₂ is only an oxidising agent. ✅ It is dual: oxidant with KMnO₄, reductant with MnO₂ and O₃ — its own oxidation state (−1) sits in the middle.",
+      "❌ H₂O₂ bleaching damages fabric like chlorine. ✅ It bleaches mildly by oxidation and leaves only water — the reason it is used on silk, wool and hair.",
+      "❌ H₂O₂ can be stored in any bottle. ✅ It decomposes on rough metal surfaces and light — stored in wax-lined/plastic amber bottles with stabilisers.",
+    ],
+  },
+  "ozone-confusion": {
+    confusion: [
+      "❌ Ozone is just 'heavy oxygen' with the same properties. ✅ O₃ is a bent, paramagnetic, powerful oxidant; O₂ is linear and stable — allotropes differ in properties, not just mass.",
+      "❌ Ozone is prepared by ordinary electric sparks. ✅ Spark discharges destroy O₃ as fast as it forms; only SILENT discharge in an ozoniser accumulates it.",
+      "❌ The ozone layer is depleted by CO₂. ✅ The culprits are CFCs/halons releasing Cl•/Br• radicals; CO₂ is the climate-change gas, a different problem.",
+    ],
+  },
+  "halogens-confusion": {
+    confusion: [
+      "❌ F₂ is the strongest halogen bond, so it is the most stable halogen molecule. ✅ F₂'s bond is actually weaker than Cl₂'s — lone-pair repulsion on the tiny atom weakens it and makes F₂ violently reactive.",
+      "❌ Halogens are soluble in water. ✅ Br₂ and I₂ are barely soluble; they dissolve far better in CHCl₃/CCl₄ — the basis of their layer tests.",
+      "❌ A more active halogen cannot displace a less active one from its salt. ✅ The reverse is true: Cl₂ displaces Br₂ and I₂ from their halides — activity decides displacement.",
+    ],
+  },
+  "carbon-allotropes-confusion": {
+    confusion: [
+      "❌ Fullerene C₆₀ is a planar sheet like graphite. ✅ It is a closed hollow cage of 20 hexagons + 12 pentagons — a truncated icosahedron (football).",
+      "❌ Diamond and graphite differ because diamond has more carbon. ✅ Same element — the difference is bonding: sp³ 3-D network vs sp² layered sheets.",
+      "❌ Graphite conducts because it has free electrons like a metal. ✅ Close: one delocalised electron per carbon in the π system moves within layers — conduction is directional, unlike a true metal.",
+    ],
+  },
+  "phosphorus-allotropes-confusion": {
+    confusion: [
+      "❌ White and red phosphorus are different compounds. ✅ Same element (P₄ units vs polymeric chains) — allotropes, differing in structure and reactivity.",
+      "❌ White phosphorus is safe to handle in air. ✅ It ignites spontaneously at ~35 °C and is stored under water; red phosphorus is the safe form (match boxes).",
+      "❌ Red phosphorus converts to white on heating. ✅ Heating red P under pressure gives white P; in air it just burns — the conversion needs specific conditions.",
+    ],
+  },
+  "sulphur-allotropes-confusion": {
+    confusion: [
+      "❌ Rhombic and monoclinic sulphur are different elements. ✅ Both are S₈ rings — allotropes stable in different temperature ranges (α < 96 °C, β 96–119 °C).",
+      "❌ Plastic sulphur is a new crystalline allotrope. ✅ It is amorphous — supercooled liquid sulfur chains that slowly revert to rhombic.",
+      "❌ Heating sulphur always increases its solubility in CS₂. ✅ Rhombic sulphur dissolves freely in CS₂; plastic sulphur is practically insoluble.",
+    ],
+  },
+  "h2s-confusion": {
+    confusion: [
+      "❌ H₂S is a stronger acid than HCl because sulphur is heavier. ✅ H₂S is a weak diprotic acid; HCl is a strong acid — acid strength follows the H–X bond, not the size of the non-metal alone.",
+      "❌ H₂S is only a lab gas with no analytical use. ✅ It is the classic qualitative-analysis reagent — group separation by coloured sulphide precipitates.",
+      "❌ H₂S can be smelled safely to confirm it. ✅ It paralyzes the sense of smell at hazardous concentrations — confirm by lead acetate paper (black PbS), never by nose.",
+    ],
+  },
+  "structural-isomerism-confusion": {
+    confusion: [
+      "❌ Chain isomerism changes the functional group. ✅ It changes only the carbon skeleton (n-butane vs isobutane) — the formula and family stay the same.",
+      "❌ Position isomerism requires different formulae. ✅ Isomers by definition share the molecular formula; only the group's position on the chain moves.",
+      "❌ Tautomerism is just another type of structural isomerism with static forms. ✅ Tautomers interconvert dynamically through a labile H — they coexist in equilibrium, unlike stable functional isomers.",
+    ],
+  },
+  "e-n-radicals-confusion": {
+    confusion: [
+      "❌ Electrophiles are always negatively charged. ✅ They are electron-poor and often positive (H⁺, NO₂⁺, CH₃⁺) — neutral BF₃/AlCl₃ are electrophiles too.",
+      "❌ Free radicals are ions. ✅ A radical is neutral with one unpaired electron (Cl•, CH₃•); ions carry charges — different species from heterolysis.",
+      "❌ Heterolytic fission gives radicals in polar solvents. ✅ Polar solvents stabilise ions, favouring heterolysis; radicals come from homolysis under UV/heat.",
+    ],
+  },
+  "unsaturation-confusion": {
+    confusion: [
+      "❌ Bromine water test distinguishes ethene from ethyne. ✅ Both decolourise it; only the ammoniacal AgNO₃/Cu₂Cl₂ acetylide test separates them (white/red ppt for terminal alkynes).",
+      "❌ Baeyer's reagent is hot concentrated KMnO₄. ✅ It is cold, dilute, alkaline KMnO₄ — hot acid permanganate over-oxidises and cleaves the double bond instead.",
+      "❌ A positive bromine test proves the compound is an alkene. ✅ Phenol, aldehydes and other reducing compounds also decolourise bromine water — confirm with Baeyer's test.",
+    ],
+  },
+  "lassaigne-test": {
+    exercises: [
+      { id: "1", question: "Describe the preparation of Lassaigne's extract.", steps: ["Fuse a pinch of the compound with sodium metal", "Drop the red-hot mass into water and boil", "Filter — the filtrate is the extract (contains NaCN/Na₂S/NaX)"], answer: "Sodium fusion extract containing the converted elements as ions." },
+      { id: "2", question: "How are halogens detected from the extract?", steps: ["Acidify with dilute HNO₃ (removes CN⁻/S²⁻)", "Add AgNO₃ solution", "White AgCl, cream AgBr, yellow AgI"], answer: "AgNO₃ precipitate colour identifies Cl, Br, I." },
+      { id: "3", question: "Why is Na fused with the organic compound first?", steps: ["N, S, halogens are covalently bound in organics", "Na fusion converts them to ionic NaCN, Na₂S, NaX", "Ions respond to the water-based tests"], answer: "Fusion converts covalent elements into detectable ions." },
+    ],
+  },
+  "foundation-numericals": {
+    numericals: [
+      "Calculate the number of molecules in 1.8 g of water (H = 1, O = 16): n = 1.8/18 = 0.1 mol → 0.1 × 6.022 × 10²³ = 6.022 × 10²² molecules.",
+      "An oxide of iron contains 69.9% Fe and 30.1% O (Fe = 56, O = 16): Fe 1.25, O 1.88 → ratio 2 : 3 → empirical formula Fe₂O₃.",
+      "The molecular mass of a compound with empirical formula CH₂ is 42. n = 42/14 = 3 → molecular formula C₃H₆.",
+    ],
+    mcs: [
+      { question: "The number of moles in 22 g of CO₂ (C = 12, O = 16) is:", options: ["0.5", "1", "2", "0.25"], answer: "A", explanation: "22/44 = 0.5 mol." },
+      { question: "Chemistry is called the central science because it:", options: ["Is the oldest science", "Connects physics, biology, medicine and materials", "Has the most formulas", "Studies only carbon"], answer: "B", explanation: "It bridges the physical and life sciences and industry." },
+      { question: "The empirical formula represents the:", options: ["Actual atom count", "Simplest whole-number ratio of atoms", "Mass of one mole", "Number of radicals"], answer: "B", explanation: "Simplest ratio; the molecular formula is a whole-number multiple." },
+    ],
+  },
+};
+
+/** file (unit/filename.json) → topic key. Same topic may serve several files. */
+export const MAP = {
+  // applied-chemistry
+  "applied-chemistry/01-chemical-industry.json": "chem-industry",
+  // aromatic-hydrocarbons
+  "aromatic-hydrocarbons/01-aromatic-compounds.json": "aromatic-intro-topic",
+  "aromatic-hydrocarbons/01-introduction-and-characteristics-of-aromatic-compounds.json": "aromatic-intro-topic",
+  "aromatic-hydrocarbons/02-benzene.json": "benzene-topic",
+  "aromatic-hydrocarbons/02-huckel-s-rule-of-aromaticity.json": "huckel-confusion",
+  "aromatic-hydrocarbons/02-kekule-structure-of-benzene-resonance-and-isomerism-in-benzene.json": "benzene-topic",
+  "aromatic-hydrocarbons/03-kekule-structure-of-benzene.json": "kekule-confusion",
+  "aromatic-hydrocarbons/03-preparation-properties-and-uses-of-benzene.json": "benzene-topic",
+  "aromatic-hydrocarbons/04-resonance-and-isomerism-in-benzene.json": "benzene-resonance-confusion",
+  "aromatic-hydrocarbons/05-preparation-of-benzene-from-decarboxylation-of-sodium-benzoate-phenol-and-ethyne-only.json": "benzene-prep-confusion",
+  "aromatic-hydrocarbons/06-physical-properties-of-benzene.json": "benzene-properties-confusion",
+  "aromatic-hydrocarbons/07-chemical-properties-of-benzene-addition-reactions-hydrogen-halogen-electrophilic-substitution-re.json": "benzene-reactions-confusion",
+  "aromatic-hydrocarbons/08-combustion-of-benzene-free-combustion-only-and-uses.json": "benzene-combustion-confusion",
+  // atomic-structure
+  "atomic-structure/02-postulates-of-bohr-s-atomic-model-and-its-application.json": "bohr-postulates",
+  "atomic-structure/03-spectrum-of-hydrogen-atom.json": "hydrogen-spectrum",
+  "atomic-structure/04-defects-of-bohr-s-theory.json": "bohr-defects",
+  "atomic-structure/05-elementary-idea-of-quantum-mechanical-model-de-broglie-s-wave-equation.json": "quantum-model",
+  "atomic-structure/06-heisenberg-s-uncertainty-principle-and-concept-of-probability.json": "heisenberg",
+  "atomic-structure/06-heisenberg-uncertainty.json": "heisenberg-practice",
+  "atomic-structure/08-orbitals-and-shape-of-s-and-p-orbitals-only.json": "orbitals-shapes",
+  "atomic-structure/08-orbitals-shapes.json": "orbitals-practice",
+  "atomic-structure/09-aufbau-principle-pauli-s-exclusion-principle-hund-s-rule-and-electronic-configurations-of-atoms-.json": "aufbau-pauli-hund",
+  "atomic-structure/21-electron-and-cathode-rays.json": "cathode-rays",
+  "atomic-structure/22-proton-and-anode-rays.json": "anode-rays",
+  "atomic-structure/23-neutron-and-fundamental-particles.json": "neutron-particles",
+  // basic-concept-of-organic-chemistry
+  "basic-concept-of-organic-chemistry/01-introduction-to-organic-chemistry-and-organic-compounds.json": "organic-intro",
+  "basic-concept-of-organic-chemistry/01-organic-chemistry-intro.json": "organic-intro",
+  "basic-concept-of-organic-chemistry/02-classification-organic.json": "organic-classification",
+  "basic-concept-of-organic-chemistry/02-reasons-for-the-separate-study-of-organic-compounds-from-inorganic-compounds.json": "organic-intro",
+  "basic-concept-of-organic-chemistry/03-tetra-covalency-and-catenation-properties-of-carbon-classification-of-organic-compounds.json": "tetra-covalency",
+  "basic-concept-of-organic-chemistry/03-tetra-covalency-and-catenation-properties-of-carbon.json": "tetra-covalency",
+  "basic-concept-of-organic-chemistry/04-classification-of-organic-compounds.json": "organic-classification-confusion",
+  "basic-concept-of-organic-chemistry/05-alkyl-groups-functional-groups-and-homologous-series.json": "alkyl-functional-homologous",
+  "basic-concept-of-organic-chemistry/05-preliminary-idea-of-cracking-and-reforming-quality-of-gasoline-octane-number-cetane-number-and-gasoline-additive.json": "cracking-octane",
+  "basic-concept-of-organic-chemistry/06-idea-of-structural-formula-contracted-formula-and-bond-line-structural-formula.json": "formula-forms",
+  "basic-concept-of-organic-chemistry/07-preliminary-idea-of-cracking-and-reforming-quality-of-gasoline-octane-number-cetane-number-and-g.json": "cracking-confusion",
+  // bio-inorganic-chemistry
+  "bio-inorganic-chemistry/01-bio-inorganic-intro.json": "bio-inorganic-intro",
+  "bio-inorganic-chemistry/01-introduction-to-bio-inorganic-chemistry.json": "bio-inorganic-intro",
+  "bio-inorganic-chemistry/02-metal-ions-biological-systems.json": "metal-ions-bio",
+  "bio-inorganic-chemistry/02-micro-and-macro-nutrients.json": "micro-macro-nutrients",
+  "bio-inorganic-chemistry/03-importance-of-metal-ions-in-biological-systems-ions-of-na-k-mg-ca-fe-cu-zn-ni-co-cr.json": "metal-ions-bio-confusion",
+  "bio-inorganic-chemistry/04-ion-pumps-sodium-potassium-and-sodium-glucose-pump.json": "ion-pumps-confusion",
+  "bio-inorganic-chemistry/05-metal-toxicity-toxicity-due-to-iron-arsenic-mercury-lead-and-cadmium.json": "metal-toxicity-confusion",
+  // chemical-bonding-and-shapes-of-molecules
+  "chemical-bonding-and-shapes-of-molecules/01-valence-shell-valence-electron-and-octet-theory.json": "octet-theory",
+  "chemical-bonding-and-shapes-of-molecules/02-ionic-bond-and-its-properties.json": "ionic-bond",
+  "chemical-bonding-and-shapes-of-molecules/03-covalent-bond-and-coordinate-covalent-bond-and-properties-of-covalent-compounds.json": "covalent-bond",
+  "chemical-bonding-and-shapes-of-molecules/04-lewis-dot-structure-of-some-common-compounds-of-s-and-p-block-elements.json": "lewis-structures",
+  "chemical-bonding-and-shapes-of-molecules/05-resonance.json": "resonance",
+  "chemical-bonding-and-shapes-of-molecules/06-vsepr-theory-and-shapes-of-simple-molecules-bef2-bf3-ch4-ch3cl-pcl5-sf6-h2o-nh3-co2-h2s-ph3.json": "vsepr",
+  "chemical-bonding-and-shapes-of-molecules/07-elementary-idea-of-valence-bond-theory.json": "vbt",
+  "chemical-bonding-and-shapes-of-molecules/08-hybridization-involving-s-and-p-orbitals-only.json": "hybridization",
+  "chemical-bonding-and-shapes-of-molecules/10-vander-waal-s-force-and-molecular-solids-hydrogen-bonding-and-its-application.json": "vdw-hbond",
+  "chemical-bonding-and-shapes-of-molecules/11-metallic-bonding-and-properties-of-metallic-solids.json": "metallic-bond",
+  // chemical-equilibrium
+  "chemical-equilibrium/01-dynamic-equilibrium.json": "dynamic-equilibrium",
+  "chemical-equilibrium/02-law-mass-action.json": "law-mass-action",
+  "chemical-equilibrium/03-le-chateliers-principle.json": "le-chatelier-basics",
+  "chemical-equilibrium/05-le-chatelier-s-principle-numericals-not-required.json": "le-chatelier-confusion",
+  "chemical-equilibrium/05-le-chatlier-s-principle.json": "le-chatelier-basics",
+  // chemistry-of-metals
+  "chemistry-of-metals/01-metallurgical-principles.json": "metallurgy-principles",
+  "chemistry-of-metals/01-metals-and-metallurgical-principles-definition-of-metallurgy-and-its-types-hydrometallurgy-pyrom.json": "metallurgy-principles",
+  "chemistry-of-metals/02-alkali-metals.json": "alkali-metals-topic",
+  "chemistry-of-metals/02-general-principles-of-extraction-of-metals.json": "extraction-principles",
+  "chemistry-of-metals/02-introduction-of-ores-gangue-or-matrix-flux-and-slag-alloy-and-amalgam.json": "ores-and-flux",
+  "chemistry-of-metals/03-alkaline-earth-metals.json": "alkaline-earth-topic",
+  "chemistry-of-metals/03-general-principles-of-extraction-of-metals-concentration-calcination-and-roasting-smelting-carbo.json": "extraction-confusion",
+  "chemistry-of-metals/03-refining-of-metals.json": "refining-metals",
+  "chemistry-of-metals/04-alkali-metals-general-characteristics.json": "alkali-metals-topic",
+  "chemistry-of-metals/04-refining-of-metals-poling-and-electro-refinement.json": "refining-confusion",
+  "chemistry-of-metals/05-alkali-metals-general-characteristics-of-alkali-metals.json": "alkali-characteristics-confusion",
+  "chemistry-of-metals/05-sodium-extraction-from-down-s-process-properties-action-with-oxygen-water-acids-nonmetals-and-ammonia-and-uses.json": "sodium-downs",
+  "chemistry-of-metals/06-sodium-compounds-detailed.json": "sodium-compounds",
+  "chemistry-of-metals/06-sodium-extraction-from-down-s-process-properties-action-with-oxygen-water-acids-nonmetals-and-am.json": "sodium-confusion",
+  "chemistry-of-metals/07-alkaline-earth-metals-general-characteristics.json": "alkaline-earth-topic",
+  "chemistry-of-metals/07-sodium-hydroxide-properties-precipitation-reaction-and-action-with-carbon-monoxide-and-uses.json": "sodium-hydroxide-confusion",
+  "chemistry-of-metals/08-alkaline-earth-compounds-detailed.json": "alkaline-earth-compounds",
+  "chemistry-of-metals/08-sodium-carbonate-properties-action-with-co2-so2-water-precipitation-reactions-and-uses.json": "sodium-carbonate-confusion",
+  "chemistry-of-metals/09-alkaline-earth-metals-general-characteristics-of-alkaline-earth-metals.json": "alkaline-earth-confusion",
+  "chemistry-of-metals/10-molecular-formula-and-uses-of-quick-lime-bleaching-powder-magnesia-plaster-of-paris-and-epsom-sa.json": "quick-lime-uses-confusion",
+  "chemistry-of-metals/11-solubility-of-hydroxides-carbonates-and-sulphates-of-alkaline-earth-metals-general-trend-with-ex.json": "solubility-trends-confusion",
+  "chemistry-of-metals/12-stability-of-carbonate-and-nitrate-of-alkaline-earth-metals-general-trend-with-explanation.json": "stability-trends-confusion",
+  // chemistry-of-non-metals
+  "chemistry-of-non-metals/01-hydrogen-chemistry-of-atomic-and-nascent-hydrogen-isotopes-of-hydrogen-and-their-uses.json": "hydrogen-topic",
+  "chemistry-of-non-metals/02-allotropes-of-oxygen-oxides-applications-of-hydrogen-peroxide-medical-and-industrial-application-of-oxygen.json": "oxygen-oxides",
+  "chemistry-of-non-metals/02-application-of-hydrogen-as-fuel-heavy-water-and-its-applications.json": "hydrogen-fuel-confusion",
+  "chemistry-of-non-metals/02-oxygen.json": "oxygen-oxides",
+  "chemistry-of-non-metals/03-allotropes-of-oxygen-definition-of-allotropy-and-examples-oxygen-types-of-oxides-acidic-basic-ne.json": "oxides-confusion",
+  "chemistry-of-non-metals/03-ozone.json": "ozone-topic",
+  "chemistry-of-non-metals/04-applications-of-hydrogen-peroxide-medical-and-industrial-application-of-oxygen.json": "h2o2-confusion",
+  "chemistry-of-non-metals/04-nitrogen.json": "nitrogen-family",
+  "chemistry-of-non-metals/05-halogens.json": "halogens-topic",
+  "chemistry-of-non-metals/05-nitrogen-reason-for-inertness-of-nitrogen-and-active-nitrogen-chemical-properties-of-ammonia-and-its-applications.json": "nitrogen-family",
+  "chemistry-of-non-metals/05-ozone-occurrence-preparation-of-ozone-from-oxygen-structure-of-ozone-test-for-ozone-uses-of-ozon.json": "ozone-confusion",
+  "chemistry-of-non-metals/06-carbon.json": "carbon-allotropes",
+  "chemistry-of-non-metals/06-nitrogen-halogen-compounds-detailed.json": "nitrogen-family",
+  "chemistry-of-non-metals/06-ozone-layer-depletion-causes-effects-and-control-measures.json": "ozone-depletion",
+  "chemistry-of-non-metals/07-carbon-allotropes-detailed.json": "carbon-allotropes",
+  "chemistry-of-non-metals/07-nitrogen-reason-for-inertness-of-nitrogen-and-active-nitrogen.json": "nitrogen-inertness",
+  "chemistry-of-non-metals/07-sulphur.json": "sulphur-topic",
+  "chemistry-of-non-metals/08-chemical-properties-of-ammonia-action-with-cuso4-solution-water-fecl3-solution-conc-hcl-mercurou.json": "ammonia-properties",
+  "chemistry-of-non-metals/08-phosphorus-sulphur-compounds-detailed.json": "sulphur-topic",
+  "chemistry-of-non-metals/09-oxy-acids-of-nitrogen-name-and-formula.json": "oxyacids-nitrogen",
+  "chemistry-of-non-metals/10-chemical-properties-of-nitric-acid-hno3-as-an-acid-and-oxidizing-agent-action-with-zinc-magnesiu.json": "nitric-acid-oxidising",
+  "chemistry-of-non-metals/11-halogens-general-characteristics-of-halogens-comparative-study-on-preparation-chemical-propertie.json": "halogens-confusion",
+  "chemistry-of-non-metals/12-test-for-cl2-br2-and-i2.json": "halogen-tests",
+  "chemistry-of-non-metals/13-haloacids-hcl-hbr-and-hi-comparative-study-on-preparation-properties-reducing-strength-acidic-na.json": "haloacids",
+  "chemistry-of-non-metals/14-carbon-allotropes-of-carbon-crystalline-and-amorphous-including-fullerenes-structure-general-pro.json": "carbon-allotropes-confusion",
+  "chemistry-of-non-metals/15-properties-reducing-action-reaction-with-metals-and-nonmetals-and-uses-of-carbon-monoxide.json": "carbon-monoxide",
+  "chemistry-of-non-metals/16-phosphorus-allotropes-of-phosphorus-name-only.json": "phosphorus-allotropes-confusion",
+  "chemistry-of-non-metals/17-phosphine-preparation-properties-basic-nature-reducing-nature-action-with-halogens-and-oxygen-an.json": "phosphine-confusion",
+  "chemistry-of-non-metals/18-sulphur-allotropes-of-sulphur-name-only-and-uses-of-sulphur.json": "sulphur-allotropes-confusion",
+  "chemistry-of-non-metals/19-hydrogen-sulphide-preparation-from-kipp-s-apparatus-with-diagram-properties-acidic-nature-reduci.json": "h2s-confusion",
+  "chemistry-of-non-metals/20-sulphur-dioxide-properties-acidic-nature-reducing-nature-oxidising-nature-and-bleaching-action-a.json": "sulphur-dioxide",
+  "chemistry-of-non-metals/21-sulphuric-acid-properties-acidic-nature-oxidising-nature-dehydrating-nature-and-uses.json": "sulphuric-acid-confusion",
+  "chemistry-of-non-metals/22-sodium-thiosulphate-formula-and-uses.json": "thiosulphate",
+  // classification-of-elements (legacy)
+  "classification-of-elements/01-modern-periodic-law.json": "periodic-law",
+  "classification-of-elements/02-periodic-trends.json": "periodic-trends",
+  // classification-of-elements-and-periodic-table
+  "classification-of-elements-and-periodic-table/05-periodic-trend-and-periodicity.json": "periodic-trend-practice",
+  // foundation-and-fundamentals
+  "foundation-and-fundamentals/01-general-introduction-and-importance-of-chemistry.json": "foundation-intro",
+  "foundation-and-fundamentals/01-general-introduction-of-chemistry.json": "foundation-numericals",
+  "foundation-and-fundamentals/01-introduction-importance-chemistry.json": "foundation-intro",
+  "foundation-and-fundamentals/02-basic-concepts-atoms-molecules-relative-masses-and-formulae.json": "basic-concepts",
+  "foundation-and-fundamentals/02-importance-and-scope-of-chemistry.json": "importance-scope",
+  "foundation-and-fundamentals/03-basic-concepts-of-chemistry-atoms-molecules-relative-masses-of-atoms-and-molecules-atomic-mass-unit-amu-radicals-molecular-formula-empirical-formula.json": "basic-concepts-practice",
+  "foundation-and-fundamentals/03-percentage-composition.json": "percentage-composition",
+  "foundation-and-fundamentals/04-percentage-composition-from-molecular-formula.json": "percentage-formula-mcs",
+  // fundamental-principles-of-organic-chemistry
+  "fundamental-principles-of-organic-chemistry/01-iupac-nomenclature-of-organic-compounds-up-to-chain-having-6-carbon-atoms.json": "iupac-nomenclature",
+  "fundamental-principles-of-organic-chemistry/02-qualitative-analysis-of-organic-compounds-detection-of-n-s-and-halogens-by-lassaigne-s-test.json": "lassaigne-test",
+  "fundamental-principles-of-organic-chemistry/02-qualitative-analysis-of-organic-compounds-detection-of-n-s-and-halogens-by-lassigne-s-test.json": "iupac-nomenclature",
+  "fundamental-principles-of-organic-chemistry/03-isomerism-in-organic-compounds-definition-and-classification-of-isomerism-structural-isomerism-and-its-types.json": "isomerism-types",
+  "fundamental-principles-of-organic-chemistry/03-isomerism-in-organic-compounds-definition-and-classification-of-isomerism.json": "isomerism-types",
+  "fundamental-principles-of-organic-chemistry/04-concept-of-geometrical-isomerism-and-optical-isomerism-d-and-l-form.json": "stereo-isomerism",
+  "fundamental-principles-of-organic-chemistry/04-structural-isomerism-and-its-types-chain-isomerism-position-isomerism-functional-isomerism-metam.json": "structural-isomerism-confusion",
+  "fundamental-principles-of-organic-chemistry/05-concept-of-geometrical-isomerism-cis-and-trans-and-optical-isomerism-d-and-l-form.json": "stereo-confusion",
+  "fundamental-principles-of-organic-chemistry/06-inductive-effect-plus-i-and-minus-i-effect.json": "inductive-effect-topic",
+  "fundamental-principles-of-organic-chemistry/06-preliminary-idea-of-reaction-mechanism-homolytic-and-heterolytic-fission.json": "reaction-mechanism",
+  "fundamental-principles-of-organic-chemistry/07-electrophiles-nucleophiles-and-free-radicals.json": "e-n-radicals-confusion",
+  "fundamental-principles-of-organic-chemistry/07-resonance-effect-plus-r-and-minus-r-effect.json": "resonance-effect-topic",
+  "fundamental-principles-of-organic-chemistry/08-inductive-effect-i-and-i-effect.json": "inductive-confusion",
+  "fundamental-principles-of-organic-chemistry/09-resonance-effect-r-and-r-effect.json": "resonance-confusion",
+  // fundamental-principles-organic (legacy)
+  "fundamental-principles-organic/01-iupac-nomenclature.json": "iupac-nomenclature",
+  "fundamental-principles-organic/02-isomerism.json": "isomerism-types",
+  "fundamental-principles-organic/03-reaction-mechanism.json": "reaction-mechanism",
+  "fundamental-principles-organic/04-inductive-effect.json": "inductive-effect-topic",
+  "fundamental-principles-organic/05-resonance-effect.json": "resonance-effect-topic",
+  // fundamentals-of-applied-chemistry
+  "fundamentals-of-applied-chemistry/01-fundamentals-of-applied-chemistry-chemical-industry-and-its-importance.json": "chem-industry",
+  "fundamentals-of-applied-chemistry/02-stages-in-producing-a-new-product.json": "stages-product",
+  "fundamentals-of-applied-chemistry/03-economics-of-production-cash-flow-in-the-production-cycle.json": "applied-economics",
+  "fundamentals-of-applied-chemistry/04-running-a-chemical-plant-designing-a-chemical-plant.json": "plant-design",
+  "fundamentals-of-applied-chemistry/05-continuous-and-batch-processing.json": "batch-vs-continuous",
+  "fundamentals-of-applied-chemistry/06-environmental-impact-of-the-chemical-industry.json": "environmental-impact",
+  // hydrocarbons
+  "hydrocarbons/01-alkanes.json": "alkanes-preparation",
+  "hydrocarbons/01-saturated-hydrocarbons-alkanes-preparation-from-haloalkanes-reduction-and-wurtz-reaction-decarbo.json": "alkanes-confusion",
+  "hydrocarbons/02-alkenes.json": "alkenes-preparation",
+  "hydrocarbons/02-chemical-properties-of-alkanes-substitution-reactions-halogenation-nitration-and-sulphonation-on.json": "alkanes-properties-confusion",
+  "hydrocarbons/03-alkynes.json": "alkynes-preparation",
+  "hydrocarbons/03-unsaturated-hydrocarbons-alkenes-preparation-by-dehydration-of-alcohol-dehydrohalogenation-catal.json": "alkenes-confusion",
+  "hydrocarbons/04-chemical-properties-of-alkenes-addition-reaction-with-hx-markovnikov-s-addition-and-peroxide-eff.json": "markovnikov-confusion",
+  "hydrocarbons/04-hydrocarbons-unsaturation-detailed.json": "unsaturation-tests-topic",
+  "hydrocarbons/05-alkynes-preparation-from-carbon-and-hydrogen-1-2-dibromoethane-chloroform-iodoform-only.json": "alkynes-confusion",
+  "hydrocarbons/06-chemical-properties-of-alkynes-addition-reaction-with-h2-hx-h2o-acidic-nature-action-with-sodium.json": "alkynes-confusion",
+  "hydrocarbons/07-test-of-unsaturation-ethene-and-ethyne-bromine-water-test-and-baeyer-s-test.json": "unsaturation-confusion",
+  "hydrocarbons/08-comparative-studies-of-physical-properties-of-alkane-alkene-and-alkyne.json": "comparative-hydrocarbons",
+  "hydrocarbons/09-kolbe-s-electrolysis-methods-for-the-preparation-of-alkanes-alkenes-and-alkynes.json": "kolbe-electrolysis",
+  // modern-chemical-manufactures
+  "modern-chemical-manufactures/01-manufacture-of-ammonia-by-haber-s-process-principle-and-flow-sheet-diagram-only.json": "haber-process-topic",
+  "modern-chemical-manufactures/01-modern-chemical-manufactures.json": "modern-manufactures-overview",
+  "modern-chemical-manufactures/02-manufacture-of-nitric-acid-by-ostwald-s-process.json": "ostwald-process",
+  "modern-chemical-manufactures/03-manufacture-of-sulphuric-acid-by-contact-process.json": "contact-process",
+  "modern-chemical-manufactures/04-manufacture-of-sodium-hydroxide-by-diaphragm-cell.json": "diaphragm-cell",
+  "modern-chemical-manufactures/05-manufacture-of-sodium-carbonate-by-ammonia-soda-or-solvay-process.json": "solvay-process",
+  "modern-chemical-manufactures/06-fertilizers-chemical-fertilizers-types-of-chemical-fertilizers-production-of-urea-with-flow-shee.json": "fertilizers-urea",
+  // modern-manufactures (legacy)
+  "modern-manufactures/01-hber-process.json": "haber-process-ex",
+  "modern-manufactures/02-contact-process.json": "contact-process-ex",
+  "modern-manufactures/03-solvay-process.json": "solvay-process-ex",
+  // oxidation-and-reduction
+  "oxidation-and-reduction/04-electrolysis-qualitative-and-quantitative-aspect.json": "electrolysis-notes",
+  // oxidation-reduction (legacy)
+  "oxidation-reduction/01-redox-concepts.json": "redox-concepts",
+  "oxidation-reduction/02-balancing-redox.json": "balancing-redox",
+  "oxidation-reduction/03-electrolysis.json": "electrolysis-redox",
+  // states-of-matter
+  "states-of-matter/02-kinetic-theory-gas.json": "kinetic-theory-practice",
+  "states-of-matter/06-ideal-gas-and-universal-gas-constant.json": "ideal-gas-practice",
+  "states-of-matter/07-liquid-crystals-and-applications.json": "liquid-crystals-practice",
+  "states-of-matter/08-efflorescent-deliquescent-and-hygroscopic-solids.json": "hygroscopic-practice",
+  "states-of-matter/09-unit-crystal-lattice-and-unit-cell.json": "unit-cell-practice",
+  // stoichiometry
+  "stoichiometry/01-dalton-s-atomic-theory-and-its-postulates.json": "dalton-mcs",
+  "stoichiometry/04-mole-concept.json": "mole-concept-practice",
+  "stoichiometry/06-limiting-reactant-and-excess-reactant.json": "limiting-reactant",
+  "stoichiometry/07-theoretical-yield-experimental-yield-and-yield.json": "yield-calculations",
+  "stoichiometry/08-calculation-of-empirical-and-molecular-formula-from-composition-solving-related-numerical-proble.json": "empirical-numericals",
+};

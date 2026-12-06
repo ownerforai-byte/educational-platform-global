@@ -19,7 +19,7 @@
     "Solve at least 5 problems on vaccination and immunization from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Classify ten vaccines."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -55,11 +55,7 @@
   ],
   "summary": "Vaccination and Immunization is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Vaccination and Immunization applies",
-    "Note 2: Vaccination and Immunization connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Vaccination and Immunization",
-    "Note 4: Remember the units and dimensions involved in Vaccination and Immunization",
-    "Note 5: Vaccination and Immunization frequently appears in examination questions"
+    "Herd immunity protects those who cannot be vaccinated — the equity argument in one line."
   ],
   "importantStatements": [
     "Statement 1: Definition of Vaccination and Immunization",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Vaccination and Immunization"
   ],
   "importantNotes": [
-    "Note 1: Vaccination and Immunization is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Vaccination and Immunization",
-    "Note 3: Vaccination and Immunization has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Vaccination and Immunization",
-    "Note 5: Cross-check your answers using alternative methods for Vaccination and Immunization"
+    "Vaccination: antigen exposure → memory → protection.",
+    "Vaccine types and herd immunity."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Vaccination and Immunization formula",
@@ -90,34 +83,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Vaccination and Immunization is in:",
+      "question": "BCG protects against:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Measles",
+        "Tuberculosis",
+        "Polio",
+        "Hepatitis B"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Live attenuated TB vaccine."
     },
     {
-      "question": "For Vaccination and Immunization, which condition is necessary?",
+      "question": "mRNA vaccines work by:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Injecting antibodies",
+        "Instructing cells to make antigen",
+        "Killing pathogens",
+        "Boosting appetite"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Vaccination and Immunization?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "In-cell antigen production."
     },
     {
       "question": "Which statement about Vaccination and Immunization is FALSE?",
@@ -138,10 +123,46 @@
     "Concept 5: Connection between Vaccination and Immunization and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Vaccination and Immunization",
-    "Task 2: Derive the main formula for Vaccination and Immunization",
-    "Task 3: Create a concept map for Vaccination and Immunization",
-    "Task 4: Practice previous year exam questions on Vaccination and Immunization",
-    "Task 5: Explain Vaccination and Immunization to a peer or study group"
+    "Classify ten vaccines by type and explain one herd-immunity calculation."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain vaccination and immunisation.",
+      "steps": [
+        "Principle — deliberate antigen exposure builds memory without disease",
+        "Types — live attenuated, killed, toxoid, subunit, mRNA",
+        "Herd immunity threshold",
+        "Nepal schedule — BCG, DPT, measles, polio"
+      ],
+      "answer": "Vaccines prime adaptive memory, protecting individuals and populations."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "BCG protects against:",
+      "options": [
+        "Measles",
+        "Tuberculosis",
+        "Polio",
+        "Hepatitis B"
+      ],
+      "answer": "B",
+      "explanation": "Live attenuated TB vaccine."
+    },
+    {
+      "question": "mRNA vaccines work by:",
+      "options": [
+        "Injecting antibodies",
+        "Instructing cells to make antigen",
+        "Killing pathogens",
+        "Boosting appetite"
+      ],
+      "answer": "B",
+      "explanation": "In-cell antigen production."
+    }
+  ],
+  "numericals": [
+    "Vaccine-type drill: classify ten vaccines by type."
   ]
 }

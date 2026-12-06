@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on diazotisation and coupling from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Diazotisation and Coupling is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Diazotisation and Coupling applies",
-    "Note 2: Diazotisation and Coupling connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Diazotisation and Coupling",
-    "Note 4: Remember the units and dimensions involved in Diazotisation and Coupling",
-    "Note 5: Diazotisation and Coupling frequently appears in examination questions"
+    "Benzenediazonium fluoroborate is the isolable dry salt — others explode dry; a safety detail examiners ask.",
+    "Diazonium route replaces –NH₂ by almost anything — the synthetic 'switchboard' of aromatic chemistry; summarise in one scheme."
   ],
   "importantStatements": [
     "Statement 1: Definition of Diazotisation and Coupling",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Diazotisation and Coupling"
   ],
   "importantNotes": [
-    "Note 1: Diazotisation and Coupling is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Diazotisation and Coupling",
-    "Note 3: Diazotisation and Coupling has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Diazotisation and Coupling",
-    "Note 5: Cross-check your answers using alternative methods for Diazotisation and Coupling"
+    "0–5 °C keeps the diazonium salt alive; warm water hydrolyses it to phenol.",
+    "Diazonium = the synthetic switchboard: → Cl/Br/CN (Sandmeyer), I, F, OH, H, and azo dyes."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Diazotisation and Coupling formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Diazotisation and Coupling is in:",
+      "question": "Diazotisation is carried out at:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "100 °C",
+        "50 °C",
+        "0–5 °C",
+        "Room temperature only"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "Diazonium salts decompose on warming."
     },
     {
-      "question": "For Diazotisation and Coupling, which condition is necessary?",
+      "question": "The Sandmeyer reaction uses:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Fe",
+        "Cu₂Cl₂/CuBr",
+        "Ni",
+        "Zn"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Copper(I) salts replace N₂⁺ by Cl/Br/CN."
     },
     {
-      "question": "What is the unit/dimension used in Diazotisation and Coupling?",
+      "question": "Azo coupling with phenol gives:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Phenyl ether",
+        "p-hydroxyazobenzene (dye)",
+        "Phenol formaldehyde",
+        "Anisole"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Diazo group couples para to the –OH."
     },
     {
       "question": "Which statement about Diazotisation and Coupling is FALSE?",
@@ -138,10 +134,43 @@
     "Concept 5: Connection between Diazotisation and Coupling and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Diazotisation and Coupling",
-    "Task 2: Derive the main formula for Diazotisation and Coupling",
-    "Task 3: Create a concept map for Diazotisation and Coupling",
-    "Task 4: Practice previous year exam questions on Diazotisation and Coupling",
-    "Task 5: Explain Diazotisation and Coupling to a peer or study group"
+    "Draw the reaction map from benzene → aniline → diazonium → six products.",
+    "Write the coupling mechanism of diazonium with phenol in alkali."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe diazotisation with conditions.",
+      "steps": [
+        "Aniline + NaNO₂ + HCl at 0–5 °C",
+        "Nitrosonium ion (NO⁺) attacks the amine",
+        "Benzenediazonium chloride C₆H₅N₂⁺Cl⁻ forms"
+      ],
+      "answer": "Cold, acidic nitrous acid converts 1° aromatic amines to diazonium salts."
+    },
+    {
+      "id": "2",
+      "question": "State the synthetic uses of diazonium salts.",
+      "steps": [
+        "Sandmeyer: Cu₂Cl₂/Cu₂Br₂/CuCN → Cl, Br, CN",
+        "KI directly → iodobenzene; HBF₄ → F",
+        "H₂O warm → phenol; H₃PO₂ → benzene; coupling → dyes"
+      ],
+      "answer": "The –NH₂ handle converts to X, OH, H, CN and azo dyes."
+    },
+    {
+      "id": "3",
+      "question": "Explain azo coupling and its use.",
+      "steps": [
+        "Diazonium salt couples with phenol/aniline (activated rings)",
+        "Electrophilic attack at p-position",
+        "Azo dye (orange/red) — extended conjugation absorbs visible light"
+      ],
+      "answer": "p-Hydroxyazobenzene — the basis of azo dye manufacture."
+    }
+  ],
+  "numericals": [
+    "Diazotisation stoichiometry: 1 mol aniline + 1 mol NaNO₂ + 2 mol HCl → diazonium salt — titration-based amine estimation.",
+    "Coupling pH: phenol couples in alkaline medium (phenoxide activated), amines in mildly acidic — the pH controls which substrate couples."
   ]
 }

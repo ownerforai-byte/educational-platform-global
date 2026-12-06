@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on van't hoff factor from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Van't Hoff Factor is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Van't Hoff Factor applies",
-    "Note 2: Van't Hoff Factor connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Van't Hoff Factor",
-    "Note 4: Remember the units and dimensions involved in Van't Hoff Factor",
-    "Note 5: Van't Hoff Factor frequently appears in examination questions"
+    "Carry i through ALL colligative formulas — a 0.1 m CaCl₂ solution behaves like 0.3 m in particles.",
+    "Benzoic acid in benzene (dimer via H-bond) is the standard association example; NaCl/KCl are the dissociation standards."
   ],
   "importantStatements": [
     "Statement 1: Definition of Van't Hoff Factor",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Van't Hoff Factor"
   ],
   "importantNotes": [
-    "Note 1: Van't Hoff Factor is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Van't Hoff Factor",
-    "Note 3: Van't Hoff Factor has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Van't Hoff Factor",
-    "Note 5: Cross-check your answers using alternative methods for Van't Hoff Factor"
+    "i > 1 dissociation, i < 1 association (benzoic acid dimer in benzene), i = 1 non-electrolyte.",
+    "Observed molar mass = true molar mass ÷ i; α = (i − 1)/(n − 1)."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Van't Hoff Factor formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Van't Hoff Factor is in:",
+      "question": "The van't Hoff factor for K₄[Fe(CN)₆] (complete dissociation) is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "2",
+        "3",
+        "4",
+        "5"
       ],
-      "answer": "A"
+      "answer": "D",
+      "explanation": "4 K⁺ + [Fe(CN)₆]⁴⁻ = 5 particles."
     },
     {
-      "question": "For Van't Hoff Factor, which condition is necessary?",
+      "question": "i < 1 indicates:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Dissociation",
+        "Association",
+        "Ideal behaviour",
+        "Ionisation"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Fewer particles than formula units — molecules associate (dimers)."
     },
     {
-      "question": "What is the unit/dimension used in Van't Hoff Factor?",
+      "question": "Observed molar mass is greater than the true molar mass when the solute:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Dissociates",
+        "Associates",
+        "Is ionic",
+        "Is volatile"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Association halves particle count → measured mass doubles (i = 0.5)."
     },
     {
       "question": "Which statement about Van't Hoff Factor is FALSE?",
@@ -138,10 +134,54 @@
     "Concept 5: Connection between Van't Hoff Factor and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Van't Hoff Factor",
-    "Task 2: Derive the main formula for Van't Hoff Factor",
-    "Task 3: Create a concept map for Van't Hoff Factor",
-    "Task 4: Practice previous year exam questions on Van't Hoff Factor",
-    "Task 5: Explain Van't Hoff Factor to a peer or study group"
+    "Derive α = (i − 1)/(n − 1) and apply it to one KCl (n = 2) and one Na₂SO₄ (n = 3) measurement.",
+    "Tabulate i for glucose, NaCl, CaCl₂, Al₂(SO₄)₃ and benzoic-acid-in-benzene."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the van't Hoff factor i.",
+      "steps": [
+        "i = observed colligative value ÷ calculated (no-dissociation) value",
+        "= actual particles ÷ formula units dissolved",
+        "i = 1 for non-electrolytes"
+      ],
+      "answer": "Ratio of observed to normal particle concentration."
+    },
+    {
+      "id": "2",
+      "question": "Predict i for NaCl, CaCl₂, K₄[Fe(CN)₆] and benzoic acid in benzene.",
+      "steps": [
+        "NaCl → 2 ions: i ≈ 2",
+        "CaCl₂ → 3 ions: i ≈ 3",
+        "K₄[Fe(CN)₆] → 5 ions: i ≈ 5; benzoic acid dimerises → i < 1 (≈0.5)"
+      ],
+      "answer": "2, 3, 5, and <1 (dimerisation)."
+    },
+    {
+      "id": "3",
+      "question": "How does i reveal association vs dissociation?",
+      "steps": [
+        "i > 1 — dissociation into more particles",
+        "i < 1 — association (dimers, H-bonded pairs)",
+        "i = 1 — no change (glucose, urea)"
+      ],
+      "answer": "i > 1 dissociation; i < 1 association."
+    },
+    {
+      "id": "4",
+      "question": "Why does measured i fall short of the ideal value for strong electrolytes?",
+      "steps": [
+        "Ion pairing in concentrated solutions",
+        "Some ions travel/act as pairs",
+        "Inter-ionic attraction reduces effective particle count"
+      ],
+      "answer": "Inter-ionic attractions/pairing lower the effective particle number."
+    }
+  ],
+  "numericals": [
+    "0.1 m NaCl shows ΔTf = 0.372 K (expected 0.186 K): i = 0.372/0.186 = 2.0.",
+    "Benzoic acid in benzene shows half the expected ΔTf → i = 0.5 → degree of association: 2 molecules per dimer, α ≈ 1 (almost fully dimerised).",
+    "2 g NaCl in 100 g water, ΔTf measured 0.64 K: expected m = (2/58.5)/0.1 = 0.342 → ΔTf(ideal) = 0.636 — i ≈ 1 (verify by numbers)."
   ]
 }

@@ -7,7 +7,8 @@ import { ChevronRight, Layers } from 'lucide-react';
 
 export default function SubjectPage() {
   const params = useParams<Record<string, string>>();
-  const classNum = params['class-num'];
+  // This route lives under class-7-notes, so the grade is the folder's, not a param.
+  const classNum = "7";
   const subjectSlug = params.subject;
 
   const subject = getSubjectSyllabus(`class-${classNum}-notes`, subjectSlug);

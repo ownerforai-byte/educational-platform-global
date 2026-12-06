@@ -100,5 +100,87 @@
     "**NEB-style (5m): Compute the full angle between 2x + y − 7 = 0 and 2x − y + 1 = 0, and verify the doubling closure against the verified half-angle.** — **Full angle:** tan θ = |(2 − (−2))/(1 + (−2)(2))| = 4/|−3| = **4/3** ⟹ θ ≈ 53.13° (acute angle between the lines). **Half-angle from verification:** the acute bisector made 26.57° with L₂ ⟹ doubled: 2 × 26.57° = 53.13° ✓ — the closure holds. **Exact chain:** tan(θ/2) = sin θ/(1 + cos θ) with the 3-4-5 reading (sin = 4/5, cos = 3/5) gives tan(θ/2) = (4/5)/(8/5) = 1/2, and atan(1/2) ≈ 26.57° ✓. **Deep point:** the doubling closure is the verification's final seal — half-angle (from the bisector), full angle (from the lines), and the factor 2 connecting them are three independent computations that must agree; when they do, the whole bisector story is internally consistent.",
     "**NEB-style (6m): The half-angle tangents for this pair are 1/2 (acute side) and 2 (obtuse side). Explain their reciprocal relationship and verify it via the complementary-angle identity.** — **The relationship:** the acute half-angle (26.57°) and the obtuse half-angle (63.43°) are complementary (sum 90°) because the two bisectors are perpendicular — each bisector's half-angle lives on opposite sides of the right angle. **Identity:** tan(90° − φ) = cot φ = 1/tan φ ⟹ tan(63.43°) = 1/tan(26.57°) = 1/(1/2) = **2** ✓. **Geometric reading:** the two half-angles fill the right angle between the bisectors — their complementarity is the perpendicularity of the bisector pair, expressed in tangent arithmetic. **Deep point:** reciprocal half-angle tangents are a one-glance consistency check for any bisector pair: compute both, multiply, expect 1; a product ≠ 1 signals that the two \"half-angles\" do not belong to the same bisector system."
   ],
-  "summary": "The second verification canonical completes the toolkit: the horizontal bisector's label falls to the plain slope tangent (tan = 2 > 1, obtuse), the vertical bisector's to the axis-angle fallback (26.57° < 45°, acute), and the doubling closure ties both to the lines' full angle tan = 4/3. Every verdict is a fraction comparison with 1, the reciprocal half-angle tangents encode the bisectors' perpendicularity, and inclinations succeed wherever slopes fail. Algebra labels the bisectors; geometry — in fractions — certifies the labels."
+  "summary": "The second verification canonical completes the toolkit: the horizontal bisector's label falls to the plain slope tangent (tan = 2 > 1, obtuse), the vertical bisector's to the axis-angle fallback (26.57° < 45°, acute), and the doubling closure ties both to the lines' full angle tan = 4/3. Every verdict is a fraction comparison with 1, the reciprocal half-angle tangents encode the bisectors' perpendicularity, and inclinations succeed wherever slopes fail. Algebra labels the bisectors; geometry — in fractions — certifies the labels.",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the bisector of the angle containing the origin for x − y + 1 = 0 and 2x + y − 2 = 0.",
+      "steps": [
+        "d₁ = (x−y+1)/√2, d₂ = (2x+y−2)/√5",
+        "Same-sign rule: equations with c₁, c₂ of opposite sign — flip one",
+        "Origin side: take (x−y+1)/√2 = −(2x+y−2)/√5"
+      ],
+      "answer": "(x − y + 1)/√2 = −(2x + y − 2)/√5 (origin side)."
+    },
+    {
+      "id": "2",
+      "question": "Verify that the two bisectors of two lines are perpendicular.",
+      "steps": [
+        "Bisectors: L₁/√(a₁²+b₁²) = ±L₂/√(a₂²+b₂²)",
+        "Slopes m₁, m₂ satisfy m₁·m₂ = −1 (algebra on the ± forms)",
+        "Product of slopes = −1"
+      ],
+      "answer": "Always perpendicular — property of bisector pairs."
+    },
+    {
+      "id": "3",
+      "question": "Find tan(θ/2) between lines with slopes m₁ = 1 and m₂ = −1/3.",
+      "steps": [
+        "Angle between lines: tanθ = |(m₂−m₁)/(1+m₁m₂)| = |(−4/3)/(2/3)| = 2",
+        "tan(θ/2) = sinθ/(1+cosθ) — or use the bisector-slope formula tan(θ/2) = (m₁−m₂)/(1+m₁m₂ ± √(...))... compute directly: half-angle of θ where tanθ = 2"
+      ],
+      "answer": "tanθ = 2 → θ ≈ 63.43° → tan(θ/2) ≈ 0.618 (from tan(θ/2) = (√(1+tan²θ) − 1)/tanθ)."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The bisectors of angles between two lines pass through:",
+      "options": [
+        "The origin",
+        "Their point of intersection",
+        "Midpoint of intercepts",
+        "None"
+      ],
+      "answer": "B",
+      "explanation": "Angle bisectors meet where the lines meet."
+    },
+    {
+      "question": "Bisector selection rule (same-sign method) uses:",
+      "options": [
+        "Slopes only",
+        "Signs of c₁c₂ after making them same sign",
+        "Distances from origin",
+        "Intercepts"
+      ],
+      "answer": "B",
+      "explanation": "Align constants' signs, then the + branch bisects the angle containing the origin."
+    },
+    {
+      "question": "A point on an angle bisector is:",
+      "options": [
+        "Equidistant from the two lines",
+        "Midway between intercepts",
+        "On the shorter line",
+        "At the origin"
+      ],
+      "answer": "A",
+      "explanation": "Defining property of angle bisectors."
+    }
+  ],
+  "specialNotes": [
+    "Before applying the ± bisector formula, make c₁ and c₂ the same sign — otherwise the origin-side identification flips.",
+    "tan(θ/2) formula saves the half-angle computation: tan(θ/2) = (√(a²+b²) relations) — derive once, reuse."
+  ],
+  "importantTasks": [
+    "Compute both bisectors for one line pair and mark internal/external on a sketch.",
+    "Verify one computed bisector by checking distances of a point on it from both lines."
+  ],
+  "numericals": [
+    "Bisector equations of 3x−4y+5=0 and 12x+5y−2=0: (3x−4y+5)/5 = ±(12x+5y−2)/13 — expand both.",
+    "Point equidistant from two lines lies on a bisector — verify (1,1) for a given pair by computing the two distances."
+  ],
+  "confusion": [
+    "❌ Both bisector equations come from taking the + sign. ✅ The two bisectors come from the ± pair; the origin-side one is selected by making c₁, c₂ the same sign first.",
+    "❌ Angle bisectors bisect the 180° angle between the lines. ✅ They bisect the two angles formed — internal and external — which are supplementary."
+  ]
 }

@@ -22,7 +22,6 @@
     "**Vector operations — laws classified**\n\n| Operation | Law | Note |\n|---|---|---|\n| Addition | Triangle/parallelogram | Commutative |\n| Scalar | k a stretches | Sign flips |"
   ],
   "confusion": [
-    "❌ treat \"Addition\" as one blob → ✅ split into: addition, subtraction, scalar multiplication of vectors.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ vectors have magnitude + direction; a = aî + bĵ + c k̂. |a| = √(a²+b²+c²).."
@@ -57,9 +56,8 @@
     "|a| = √(a²+b²+c²)"
   ],
   "numericals": [
-    "Use  a·b = a₁b₁+a₂b₂+a₃b₃  — pick reasonable values, solve, and check the units.",
-    "Use  |a×b| = |a||b|sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  |a| = √(a²+b²+c²)  — pick reasonable values, solve, and check the units."
+    "Magnitude of a sum: |a+b|² = |a|² + |b|² + 2a·b — the law of cosines in vector clothing.",
+    "Vector from one point to another: PQ = q − p — the subtraction meaning."
   ],
   "keyPoints": [
     "• Addition",
@@ -94,5 +92,88 @@
     "Trick 2: Position-vector shortcut: AB = OB − OA — every 'find the vector AB' problem is one subtraction.",
     "Trick 3: Collinearity test: a and b are collinear ⇔ a = λb for some scalar λ; for points A, B, C check AB = λBC.",
     "Trick 4: Unit vector: â = a/|a|; a vector in the direction of b with magnitude k is k·b/|b| — the two most-quoted constructions."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the triangle and parallelogram laws.",
+      "steps": [
+        "Triangle: a + b along the third side head-to-tail",
+        "Parallelogram: diagonal from common origin",
+        "Same resultant, two constructions"
+      ],
+      "answer": "Both give a + b."
+    },
+    {
+      "id": "2",
+      "question": "If a = i + 2j − k, b = 3i − j + 2k, find a + b, a − b, 2a + 3b.",
+      "steps": [
+        "a+b = 4i + j + k",
+        "a−b = −2i + 3j − 3k",
+        "2a+3b = 11i + j + 4k"
+      ],
+      "answer": "Component-wise arithmetic."
+    },
+    {
+      "id": "3",
+      "question": "State the properties of vector addition.",
+      "steps": [
+        "Commutative: a+b = b+a",
+        "Associative: (a+b)+c = a+(b+c)",
+        "Zero vector identity; a + (−a) = 0"
+      ],
+      "answer": "Commutative, associative, with identity and inverse."
+    }
+  ],
+  "examNotes": [
+    "Vector addition is component-wise — align i, j, k columns before adding; scalars multiply each component.",
+    "|a+b| needs the dot product — never add magnitudes unless vectors are parallel."
+  ],
+  "mcs": [
+    {
+      "question": "Vector addition is:",
+      "options": [
+        "Non-commutative",
+        "Commutative and associative",
+        "Only associative",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Full vector-space arithmetic."
+    },
+    {
+      "question": "PQ (vector from P to Q) equals:",
+      "options": [
+        "p − q",
+        "q − p",
+        "p + q",
+        "|q| − |p|"
+      ],
+      "answer": "B",
+      "explanation": "Head minus tail."
+    },
+    {
+      "question": "|a + b| equals |a| + |b| only when:",
+      "options": [
+        "⊥",
+        "Parallel same direction",
+        "Equal",
+        "Unit"
+      ],
+      "answer": "B",
+      "explanation": "cosθ = 1 maximises the sum."
+    }
+  ],
+  "specialNotes": [
+    "The triangle inequality |a+b| ≤ |a|+|b| governs resultant bounds — equality iff parallel.",
+    "Scalar multiplication distributes over vector addition: k(a+b) = ka + kb."
+  ],
+  "importantTasks": [
+    "Perform five vector arithmetic operations component-wise.",
+    "Verify the triangle inequality for two non-parallel vectors."
+  ],
+  "importantNotes": [
+    "Addition: component-wise; subtraction: q − p gives the vector from p to q.",
+    "|a+b|² = |a|² + |b|² + 2a·b — the cosine rule."
   ]
 }

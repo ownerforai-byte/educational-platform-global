@@ -159,5 +159,37 @@
       "**NEB-style (5m): Evaluate lim_{x→π/2⁻} tan x and lim_{x→π/2⁺} tan x, and classify the discontinuity of tan at π/2.** — **Left side:** cos x → 0⁺ (x below π/2), sin x → 1 ⟹ tan x = sin/cos → **+∞**. **Right side:** cos x → 0⁻ ⟹ → **−∞**. **Classification:** **infinite discontinuity** — a splitting wall (the sides run to opposite infinities); tan is non-removable there, and the wall repeats at every π/2 + kπ. **Deep point:** the wall's geometry came from cos's *sign change* across π/2 — the denominator's simple zero with a sign-changing numerator neighbour; the side reading is the same c/0 machinery as rational walls, now in trigonometric clothing.",
       "**NEB-style (6m): Evaluate lim_{x→∞} (x + sin x)/x, and explain why L'Hôpital's rule cannot certify it.** — **Route — split legally:** (x + sin x)/x = 1 + sin x/x → 1 + 0 = **1** (the star sin x/x → 0 at infinity by squeeze: |sin x/x| ≤ 1/x → 0). **Why L'Hôpital fails:** the derivative ratio is (1 + cos x)/1, which **oscillates in [0, 2]** — it has no limit, so the rule's hypothesis (\"lim f′/g′ exists\") fails even though the original limit exists. The rule is sufficient, not necessary. **Deep point:** the squeeze certified sin x/x → 0 where differentiation could not — the capstone's lesson is that the route table outranks any single tool, and L'Hôpital's hypotheses are checks, not formalities."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→2) (x² − 4)/(x − 2).",
+      "steps": [
+        "0/0 form — factor the numerator",
+        "(x−2)(x+2)/(x−2) → x+2",
+        "Substitute x = 2"
+      ],
+      "answer": "4."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) (sin 3x)/x.",
+      "steps": [
+        "Standard limit (sin u)/u → 1",
+        "Write as 3·(sin 3x)/(3x)",
+        "u = 3x → 0"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→∞) (3x² + 2x)/(5x² − 1).",
+      "steps": [
+        "Divide by x² (highest power)",
+        "(3 + 2/x)/(5 − 1/x²)",
+        "x → ∞ kills the 1/x terms"
+      ],
+      "answer": "3/5."
+    }
+  ]
 }

@@ -22,7 +22,6 @@
     "**Rules — classified by shape**\n\n| Shape | Rule | Order |\n|---|---|---|\n| Product | u'v + uv' | Both partners |\n| Quotient | (u'v - uv')/v^2 | Minus, square |\n| Chain | Outer then inner | Layerwise |"
   ],
   "confusion": [
-    "❌ treat \"Rules of differentiation: product rule\" as one blob → ✅ split into: rules of differentiation: product rule, quotient rule, chain rule.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain.."
@@ -57,9 +56,8 @@
     "d/dx xⁿ = nx^{n−1}"
   ],
   "numericals": [
-    "Use  f'(x) = lim [f(x+h)−f(x)]/h  — pick reasonable values, solve, and check the units.",
-    "Use  (fg)' = f'g + fg'  — pick reasonable values, solve, and check the units.",
-    "Use  d/dx xⁿ = nx^{n−1}  — pick reasonable values, solve, and check the units."
+    "Nested chain: e^(sin²x) → e^(sin²x)·2 sin x cos x = e^(sin²x) sin 2x.",
+    "Quotient simplification first: (x²−1)/(x+1) = x − 1 → derivative 1 (no quotient rule needed)."
   ],
   "keyPoints": [
     "• Rules of differentiation: product rule",
@@ -88,5 +86,84 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Differentiate x²·eˣ·sin x (three-factor product).",
+      "steps": [
+        "Group (x²eˣ) = u: u′ = eˣ(x² + 2x)",
+        "y′ = u′ sin x + u cos x"
+      ],
+      "answer": "eˣ(x² + 2x)sin x + x²eˣ cos x."
+    },
+    {
+      "id": "2",
+      "question": "Differentiate (ln x)/x by quotient rule.",
+      "steps": [
+        "(u′v − uv′)/v² = ((1/x)x − ln x)/x²"
+      ],
+      "answer": "(1 − ln x)/x²."
+    },
+    {
+      "id": "3",
+      "question": "Differentiate sin(ln x) then x^sin x state-of-method.",
+      "steps": [
+        "sin(ln x): cos(ln x)/x (chain)",
+        "x^sin x needs logarithmic differentiation"
+      ],
+      "answer": "cos(ln x)/x; x^sin x via logs."
+    }
+  ],
+  "examNotes": [
+    "Simplify BEFORE differentiating — many quotient-rule questions collapse to one-line answers.",
+    "For three-factor products, group into u·v pairs and apply the product rule twice."
+  ],
+  "mcs": [
+    {
+      "question": "d/dx (x eˣ) =",
+      "options": [
+        "eˣ",
+        "eˣ(x+1)",
+        "xeˣ",
+        "x eˣ + 1"
+      ],
+      "answer": "B",
+      "explanation": "Product rule: eˣ + xeˣ."
+    },
+    {
+      "question": "d/dx (sin x / x) =",
+      "options": [
+        "cos x/x",
+        "(x cos x − sin x)/x²",
+        "(sin x − x cos x)/x²",
+        "cos x"
+      ],
+      "answer": "B",
+      "explanation": "Quotient rule order: u′v − uv′."
+    },
+    {
+      "question": "d/dx f(g(h(x))) has:",
+      "options": [
+        "One factor",
+        "Two factors",
+        "Three factors chained",
+        "No rule"
+      ],
+      "answer": "C",
+      "explanation": "Nested chains multiply all layers."
+    }
+  ],
+  "specialNotes": [
+    "Product rule extends by grouping; quotient rule is a product rule on v⁻¹ — know both derivations.",
+    "Logarithmic differentiation is the rule for variable bases x^g(x) — take ln first."
+  ],
+  "importantTasks": [
+    "Differentiate five products/quotients and one three-layer chain.",
+    "Solve one x^g(x) form by logarithmic differentiation."
+  ],
+  "importantNotes": [
+    "Product: (uv)′ = u′v + uv′; Quotient: (u′v − uv′)/v²; Chain: outside′ × inside′.",
+    "Simplify first, differentiate second — the cheapest marks in the paper."
   ]
 }

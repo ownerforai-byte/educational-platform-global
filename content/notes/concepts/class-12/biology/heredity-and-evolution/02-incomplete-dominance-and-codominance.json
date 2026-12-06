@@ -23,7 +23,7 @@
     "**Summary.** Dominance is a matter of degree. Incomplete dominance dilutes the heterozygote (pink snapdragon), codominance displays both alleles at once (AB blood). Both keep the 1:2:1 genotypic ratio and both make genotype readable from phenotype. **Self-check:** given a pink flower, can you state its genotype, and predict the offspring of pink × white?"
   ],
   "confusion": [
-    "❌ treat \"Incomplete dominance\" as one blob → ✅ split into: incomplete dominance, codominance.",
+    "❌ Codominance means blending. ✅ Both products appear distinctly (A and B antigens) — no blending.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -69,5 +69,58 @@
     "Trick 2: Codominance: BOTH alleles express fully (AB blood group: IA and IB codominant; i is recessive) — no blending, both products appear.",
     "Trick 3: Blood group genotypes: A = IAIA or IAi; B = IBIB or IBi; AB = IAIB; O = ii — the table for the 2-mark question.",
     "Trick 4: Distinguish in one phrase: incomplete = blended phenotype; codominance = both phenotypes side by side."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Distinguish incomplete dominance and codominance with crosses.",
+      "steps": [
+        "Incomplete — snapdragon 1:2:1 (pink)",
+        "Codominance — ABO blood, MN groups",
+        "Ratios compared",
+        "Punnett squares shown"
+      ],
+      "answer": "Intermediate expression vs dual expression, each with signature ratios."
+    }
+  ],
+  "examNotes": [
+    "Name the standard examples — snapdragon/4 o'clock and ABO — explicitly."
+  ],
+  "mcs": [
+    {
+      "question": "MN blood groups show:",
+      "options": [
+        "Incomplete dominance",
+        "Codominance",
+        "Epistasis",
+        "Linkage"
+      ],
+      "answer": "B",
+      "explanation": "Both antigens expressed."
+    },
+    {
+      "question": "In incomplete dominance, F2 phenotypic ratio:",
+      "options": [
+        "3:1",
+        "1:2:1",
+        "9:3:3:1",
+        "1:1"
+      ],
+      "answer": "B",
+      "explanation": "Three phenotypes."
+    }
+  ],
+  "specialNotes": [
+    "Multiple allelism (ABO has 3 alleles) is adjacent — distinguish it from codominance."
+  ],
+  "importantNotes": [
+    "Incomplete dominance: intermediate heterozygote.",
+    "Codominance: both alleles expressed; multiple allelism is a separate concept."
+  ],
+  "numericals": [
+    "Cross-drill: red × white snapdragon; IAIB × IAi with phenotypes."
+  ],
+  "importantTasks": [
+    "Solve the snapdragon and ABO-blood crosses and tabulate the ratios."
   ]
 }

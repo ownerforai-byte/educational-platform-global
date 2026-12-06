@@ -49,9 +49,34 @@ class ChangelogViewModel @Inject constructor(
 
 @Composable
 fun ChangelogScreen(
+    onGoHome: () -> Unit = {},
     viewModel: ChangelogViewModel = androidx.hilt.navigation.compose.hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+    // Changelog is a paid surface: Plus, Pro and Owner only (owner rule
+    // 2026-12-05). Members see the same locked card as other Plus routes.
+    val context = androidx.compose.ui.platform.LocalContext.current.applicationContext
+    val session = androidx.compose.runtime.remember(context) {
+        com.ravikisan.platform.compose.data.session.SessionManager(context)
+    }
+    val access = com.ravikisan.platform.compose.ui.screens.study.studyAccessLevelFor(session.getUser())
+    if (access == com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.GUEST) {
+        com.ravikisan.platform.compose.ui.screens.progress.ProgressSignInCard(
+            message = "Sign in to see what's new.",
+            detail = "The changelog is available to Plus members, Pro and Owner.",
+            onSignIn = onGoHome,
+        )
+        return
+    }
+    if (!com.ravikisan.platform.compose.ui.screens.study.hasStudyLevel(access, com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.PLUS)) {
+        com.ravikisan.platform.compose.ui.screens.progress.ProgressLockedCard(
+            title = "Changelog",
+            minLabel = "Plus",
+            description = "Every platform update, feature and content addition. Choose a plan with access to continue.",
+            onGoHome = onGoHome,
+        )
+        return
+    }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),

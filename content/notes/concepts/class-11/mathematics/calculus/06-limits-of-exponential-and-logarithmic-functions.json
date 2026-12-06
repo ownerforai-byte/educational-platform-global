@@ -140,5 +140,84 @@
     "**NEB-style (6m): Evaluate lim_{x→0} (1 + sin x)^{2/x} using the exponential bridge, stating the form first.** — **Form check:** base 1 + sin x → 1, exponent 2/x → ∞ ⟹ the **1^∞ indeterminate form** — not 1. **Bridge:** (1 + sin x)^{2/x} = e^{(2/x)·ln(1+sin x)} identically, so the limit is **e^L** with L = lim_{x→0} (2/x)·ln(1 + sin x). **Steer L into stars:** ln(1 + sin x) ~ sin x (log star with u = sin x → 0), and sin x ~ x (trig star) ⟹ ln(1 + sin x) ~ x. Hence L = lim (2/x)·x = **2**. **Answer: e².** **Full bookkeeping shown via the chain:** (2/x)ln(1+sin x) = 2·[ln(1+sin x)/sin x]·[sin x/x] → 2·1·1 = 2 ✓. **Deep point:** the 1^∞ battle is entirely in the exponent — the base's approach to 1 and the exponent's escape to ∞ fight to a draw whose score is lim (exponent × base's displacement), here 2/x × sin x → 2.",
     "**NEB-style (5m): Evaluate lim_{x→π/2} (1 − sin x)/(π/2 − x)².** — **Substitution steering:** set u = π/2 − x; as x → π/2, u → 0, and sin x = sin(π/2 − u) = **cos u** (compound angle). The limit becomes lim_{u→0} (1 − cos u)/u². **Half-angle star:** 1 − cos u = 2sin²(u/2) ⟹ (1 − cos u)/u² = 2·[sin(u/2)/u]² = 2·(1/4)·[sin(u/2)/(u/2)]² = (1/2)·[sin(u/2)/(u/2)]² → (1/2)·1² = **1/2**. **Deep points:** (1) substitution converts a limit at a *nonzero* point into the standard at-0 theory — every trig limit away from 0 is one substitution away from home; (2) the answer confirms the **order bookkeeping**: 1 − sin x vanishes to order 2 at π/2 (its Taylor expansion there is (π/2−x)²/2), so the ratio against a quadratic must be a constant — and the constant is exactly the second-order coefficient 1/2."
   ],
-  "summary": "Limit evaluation is **one recipe with four grammars**. **Algebraic:** substitute; 0/0 factors or rationalises ((xⁿ−aⁿ)/(x−a) → naⁿ⁻¹ even for fractional n); c/0 is determinately infinite by side-sign; ∞/∞ compares degrees. **Trigonometric** (radians only): everything steers into sin u/u → 1, tan u/u → 1, (1 − cos u)/u² → 1/2, with rescaling sin(kx)/x → k. **Exponential:** (eᵘ−1)/u → 1, (aᵘ−1)/u → ln a, the e-powers via (1+u)^{1/u} → e. **Logarithmic:** ln(1+u)/u → 1 (natural base mandatory). **Mixed-family forms** surrender to the x-bridge and legal splitting: (e^{5x}−1)/sin 2x → 5/2 (NEB-style), (x−1)/ln x → 1 (the tangent approximation of ln at 1). NEB 2024's sin 3x/x → 3 is the mantra made flesh: *the coefficient survives, the argument dies*."
+  "summary": "Limit evaluation is **one recipe with four grammars**. **Algebraic:** substitute; 0/0 factors or rationalises ((xⁿ−aⁿ)/(x−a) → naⁿ⁻¹ even for fractional n); c/0 is determinately infinite by side-sign; ∞/∞ compares degrees. **Trigonometric** (radians only): everything steers into sin u/u → 1, tan u/u → 1, (1 − cos u)/u² → 1/2, with rescaling sin(kx)/x → k. **Exponential:** (eᵘ−1)/u → 1, (aᵘ−1)/u → ln a, the e-powers via (1+u)^{1/u} → e. **Logarithmic:** ln(1+u)/u → 1 (natural base mandatory). **Mixed-family forms** surrender to the x-bridge and legal splitting: (e^{5x}−1)/sin 2x → 5/2 (NEB-style), (x−1)/ln x → 1 (the tangent approximation of ln at 1). NEB 2024's sin 3x/x → 3 is the mantra made flesh: *the coefficient survives, the argument dies*.",
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→2) (x² − 4)/(x − 2).",
+      "steps": [
+        "0/0 form — factor the numerator",
+        "(x−2)(x+2)/(x−2) → x+2",
+        "Substitute x = 2"
+      ],
+      "answer": "4."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) (sin 3x)/x.",
+      "steps": [
+        "Standard limit (sin u)/u → 1",
+        "Write as 3·(sin 3x)/(3x)",
+        "u = 3x → 0"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→∞) (3x² + 2x)/(5x² − 1).",
+      "steps": [
+        "Divide by x² (highest power)",
+        "(3 + 2/x)/(5 − 1/x²)",
+        "x → ∞ kills the 1/x terms"
+      ],
+      "answer": "3/5."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "lim(x→0) sin x / x equals:",
+      "options": [
+        "0",
+        "1",
+        "∞",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "The foundational standard limit (x in radians)."
+    },
+    {
+      "question": "A 0/0 form means:",
+      "options": [
+        "The limit is 0",
+        "Simplify first, then substitute",
+        "Limit does not exist",
+        "Limit is infinite"
+      ],
+      "answer": "B",
+      "explanation": "Indeterminate — factor/cancel or use standard limits."
+    },
+    {
+      "question": "Left and right limits must ______ for the limit to exist.",
+      "options": [
+        "Differ",
+        "Agree",
+        "Be zero",
+        "Be infinite"
+      ],
+      "answer": "B",
+      "explanation": "LHL = RHL is the existence condition."
+    }
+  ],
+  "specialNotes": [
+    "Always try direct substitution first; only 0/0, ∞/∞ etc. need factoring or standard limits.",
+    "Radian measure is compulsory in (sin x)/x — degree inputs give a different value."
+  ],
+  "importantTasks": [
+    "Evaluate five limits mixing factoring, standard forms and ∞ behaviour.",
+    "Graph one function to see the jump where LHL ≠ RHL."
+  ],
+  "numericals": [
+    "lim(x→0) (1 − cos x)/x² = 1/2 — from 1 − cos x = 2sin²(x/2) and the standard sine limit.",
+    "lim(x→∞) (1 + 2/n)ⁿ = e² — the compound-interest limit (1 + k/n)ⁿ → eᵏ."
+  ]
 }

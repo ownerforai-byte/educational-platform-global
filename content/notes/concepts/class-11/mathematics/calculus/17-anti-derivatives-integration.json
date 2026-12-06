@@ -228,5 +228,36 @@
       "**NEB-style (6m): Find f(x) given f′(x) = 6x² − 2 and f(1) = 3.** — **Integrate:** f(x) = ∫(6x² − 2)dx = 2x³ − 2x + C — the parallel family. **Pin C:** f(1) = 2 − 2 + C = 3 ⟹ **C = 3** ⟹ f(x) = **2x³ − 2x + 3**. **Verification:** f′ = 6x² − 2 ✓ and f(1) = 2 − 2 + 3 = 3 ✓ — both conditions check. **Deep point:** the two-step (integrate, then pin) is the first boundary-value problem: the derivative condition narrowed the answer to a family, the value condition selected the member; every initial-value problem in later mathematics is this pattern with more constants.",
       "**NEB-style (6m): A particle moves with velocity v(t) = 3t² − 6t (m/s) and s(0) = 2 m. Find s(t) and the times when the particle is at rest.** — **Integrate:** s(t) = ∫(3t² − 6t)dt = t³ − 3t² + C; s(0) = 2 ⟹ **C = 2** ⟹ s(t) = t³ − 3t² + 2. **At rest:** v = 3t² − 6t = 3t(t − 2) = 0 ⟹ **t = 0 and t = 2 s**. **Verification:** s′ = 3t² − 6t = v ✓. **Deep point:** the physical reading — velocity is the derivative of position, so position is the anti-derivative of velocity with the initial position as the pinning condition; the rest times are the velocity's zeros, the same critical-point machinery from monotonicity now narrating a journey."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate ∫(3x² + 2x + 1) dx.",
+      "steps": [
+        "Term-by-term power rule",
+        "x³ + x² + x + C",
+        "Always add C for indefinite integrals"
+      ],
+      "answer": "x³ + x² + x + C."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate ∫2x·(x² + 1)³ dx by substitution.",
+      "steps": [
+        "u = x² + 1 → du = 2x dx",
+        "∫u³ du = u⁴/4"
+      ],
+      "answer": "(x² + 1)⁴/4 + C."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate ∫x·eˣ dx.",
+      "steps": [
+        "By parts: ∫u dv = uv − ∫v du",
+        "u = x, dv = eˣ dx",
+        "x·eˣ − ∫eˣ dx"
+      ],
+      "answer": "x eˣ − eˣ + C."
+    }
+  ]
 }

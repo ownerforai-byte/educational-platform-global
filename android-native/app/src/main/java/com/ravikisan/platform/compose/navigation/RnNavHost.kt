@@ -48,7 +48,9 @@ import com.ravikisan.platform.compose.ui.theme.RnNavTransitions
 import com.ravikisan.platform.compose.ui.screens.HomeScreen
 import com.ravikisan.platform.compose.ui.screens.SettingsScreen
 import com.ravikisan.platform.compose.ui.screens.ai.VeerChatScreen
+import com.ravikisan.platform.compose.ui.screens.auth.ForgotPasswordScreen
 import com.ravikisan.platform.compose.ui.screens.auth.LoginScreen
+import com.ravikisan.platform.compose.ui.screens.auth.ResetPasswordScreen
 import com.ravikisan.platform.compose.ui.screens.auth.SignupScreen
 import com.ravikisan.platform.compose.ui.screens.auth.WelcomeScreen
 import com.ravikisan.platform.compose.ui.screens.practice.PracticeHubScreen
@@ -207,7 +209,7 @@ object Routes {
     const val DERIVATIONS = "derivations"
     const val GRAPHS = "graphs"
     const val SCIENCE_GRAPH_BANK = "science-graph-bank"
-    const val MINDMAP = "mindmap"
+    const val MINDMAP = "mindmap?subject={subject}"
     const val RESOURCES = "resources"
     const val RESOURCES_PHYSICS_XI = "resources/physics-xi"
     const val RESOURCES_MATHEMATICS_XI = "resources/mathematics-xi"
@@ -274,7 +276,7 @@ object Routes {
     const val LEGAL_TAKEDOWN = "legal/takedown"
     const val LEGAL_DELETE_ACCOUNT = "legal/delete-account"
     const val FORGOT_PASSWORD = "forgot-password"
-    const val RESET_PASSWORD = "reset-password"
+    const val RESET_PASSWORD = "reset-password?code={code}&oobCode={oobCode}"
     const val SCHOOL = "school"
     const val TEACHERS = "teachers"
     const val PARENTS = "parents"
@@ -289,6 +291,13 @@ object Routes {
     fun studyUnit(unitId: String): String {
         val raw = runCatching { android.net.Uri.decode(unitId) }.getOrDefault(unitId)
         return "study/${android.net.Uri.encode(raw)}"
+    }
+
+    /** Helper for the native reset-password screen with its recovery proof. */
+    fun resetPassword(code: String? = null, oobCode: String? = null): String {
+        val c = android.net.Uri.encode(code.orEmpty())
+        val o = android.net.Uri.encode(oobCode.orEmpty())
+        return "reset-password?code=$c&oobCode=$o"
     }
 
     /** Helper for opening any shared website path in native WebView chrome. */
@@ -556,8 +565,6 @@ object WebParity {
         "/owner/users" to Routes.OWNER_USERS,
         "/controller" to Routes.CONTROLLER,
         "/legal/delete-account" to Routes.LEGAL_DELETE_ACCOUNT,
-        "/forgot-password" to Routes.FORGOT_PASSWORD,
-        "/reset-password" to Routes.RESET_PASSWORD,
     )
 
     val stubs: List<Stub> = emptyList()
@@ -681,13 +688,21 @@ fun RnNavHost() {
         }
         openNativeRoute(Routes.corpus(catalog, item.id, item.title, level))
     }
-    val resolveKnownNativeRoute: (String) -> String? = { href ->
+    val resolveKnownNativeRoute: (String) -> String? = { rawHref ->
+        // Recovery links carry query/hash proofs; compare on the bare path.
+        val href = rawHref.substringBefore('?').substringBefore('#')
         val parts = href.trim('/').split('/')
         when {
             href == "/" -> Routes.HOME
             parts.size == 4 && parts[2] == "chapters" -> Routes.studyUnit(android.net.Uri.encode("${parts[0]}:${parts[1]}:${parts[3]}"))
             href.startsWith("/lab/") -> Routes.LAB_TOPIC.replace("{id}", android.net.Uri.encode(href.removePrefix("/lab/")))
-            href == "/mindmap" || href.endsWith("/mindmap") -> Routes.MINDMAP
+            href == "/mindmap" -> Routes.MINDMAP
+            // /<track>/<subject>/mindmap opens the hub filtered to that subject.
+            href.endsWith("/mindmap") -> {
+                val subject = href.trim('/').split('/').getOrNull(1)
+                if (subject.isNullOrBlank()) Routes.MINDMAP
+                else Routes.MINDMAP.replace("{subject}", android.net.Uri.encode(subject))
+            }
             // Subject sub-pages that have a native bank surface: open the
             // native screen instead of a generic WebView page.
             parts.size >= 3 && parts[0].endsWith("-notes") && parts[2] == "formulas" ->
@@ -698,6 +713,21 @@ fun RnNavHost() {
             href.startsWith("/legend/") -> Routes.legendSubject(href.removePrefix("/legend/"))
             href.startsWith("/knowledge/") && parts.size == 2 -> Routes.knowledgeTopic(parts[1])
             href.startsWith("/knowledge/") && parts.size >= 3 -> Routes.knowledgeChapter(parts[1], parts[2])
+            href == "/forgot-password" -> Routes.FORGOT_PASSWORD
+            // Reset links (Supabase `code` or Firebase `oobCode`, query or hash).
+            href == "/reset-password" -> {
+                val query = rawHref.substringAfter('?', "").substringBefore('#')
+                val hash = rawHref.substringAfter('#', "")
+                val params = listOf(query, hash).filter { it.isNotEmpty() }
+                    .joinToString("&")
+                    .split('&')
+                    .filter { it.contains('=') }
+                    .associate { it.substringBefore('=') to it.substringAfter('=') }
+                Routes.resetPassword(
+                    code = params["code"],
+                    oobCode = params["oobCode"],
+                )
+            }
             else -> CurriculumRouteMap.nativeRouteForPath(href)
                 ?: WebParity.live[href]
                 ?: AiClusterNav.routeForWebHref(href)
@@ -830,7 +860,7 @@ fun RnNavHost() {
                 currentRoute == Routes.PRACTICAL ||
                 currentRoute == Routes.GRAPHS ||
                 currentRoute == Routes.SCIENCE_GRAPH_BANK ||
-                currentRoute == Routes.MINDMAP ||
+                currentRoute.startsWith("mindmap") ||
                 currentRoute == Routes.PDFS ||
                 currentRoute == Routes.PERIODIC_TABLE ||
                 currentRoute == Routes.AD_P_TABLE ||
@@ -894,10 +924,6 @@ fun RnNavHost() {
                     onOpenBookmarks = { openNativeRoute(Routes.BOOKMARKS) },
                     onOpenSettings = { openNativeRoute(Routes.SETTINGS) },
                     onSignIn = { openNativeRoute(Routes.AUTH_LOGIN) },
-                    onSignOut = {
-                        shellViewModel.signOut()
-                        goTopLevel(Routes.HOME)
-                    },
                     onOpenPeriodicTable = { openNativeRoute(Routes.PERIODIC_TABLE) },
                     onOpenDrawer = { coroutineScope.launch { drawerState.open() } },
                     canNavigateBack = canNavigateBack,
@@ -986,6 +1012,36 @@ fun RnNavHost() {
                         }
                     },
                     onSignup = { navController.navigateSafely(Routes.AUTH_SIGNUP) },
+                    onForgotPassword = { navController.navigateSafely(Routes.FORGOT_PASSWORD) },
+                )
+            }
+            composable(
+                route = Routes.FORGOT_PASSWORD,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/forgot-password" }),
+            ) {
+                ForgotPasswordScreen(
+                    onBackToLogin = { navController.popBackSafely() },
+                )
+            }
+            composable(
+                route = Routes.RESET_PASSWORD,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/reset-password" }),
+                arguments = listOf(
+                    navArgument("code") {
+                        type = NavType.StringType
+                        defaultValue = ""
+                    },
+                    navArgument("oobCode") {
+                        type = NavType.StringType
+                        defaultValue = ""
+                    },
+                ),
+            ) { entry ->
+                ResetPasswordScreen(
+                    code = entry.arguments?.getString("code")?.takeIf { it.isNotBlank() },
+                    oobCode = entry.arguments?.getString("oobCode")?.takeIf { it.isNotBlank() },
+                    onBackToLogin = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onRequestNewLink = { navController.navigateSafely(Routes.FORGOT_PASSWORD) },
                 )
             }
             composable(Routes.AUTH_SIGNUP) {
@@ -1187,7 +1243,7 @@ fun RnNavHost() {
             composable(
                 route = Routes.CHANGELOG,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/changelog" }),
-            ) { ChangelogScreen() }
+            ) { ChangelogScreen(onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } }) }
             composable(
                 route = Routes.NOTICE,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/notice" }),
@@ -1351,7 +1407,6 @@ fun RnNavHost() {
                         val route = when {
                             // The native subject hub combines the website's chapter and syllabus views.
                             path.endsWith("/chapters") || path.endsWith("/syllabus") -> subjectRoute
-                            path.endsWith("/mindmap") -> Routes.MINDMAP
                             path == "/practical" || path.startsWith("/practical/") -> Routes.PRACTICAL
                             else -> CurriculumRouteMap.nativeRouteForPath(path) ?: WebParity.live[path]
                         }
@@ -1463,6 +1518,12 @@ fun RnNavHost() {
                     onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
                     onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                     onBrowseSubjects = { navController.navigateSafely(Routes.SUBJECTS) },
+                    onOpenBookmark = { bookmark ->
+                        // The resource detail page renders the bookmarked content;
+                        // topic_id is only a filter key, so the resource is the target.
+                        val resourcePath = "/resources/${android.net.Uri.encode(bookmark.resource_id)}"
+                        navController.navigateSafely(Routes.webPage(resourcePath, "Bookmarked resource"))
+                    },
                 )
             }
             composable(
@@ -1882,8 +1943,14 @@ fun RnNavHost() {
             }
             composable(
                 route = Routes.MINDMAP,
+                arguments = listOf(navArgument("subject") { type = NavType.StringType; defaultValue = "" }),
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/mindmap" }),
-            ) { MindmapScreen(onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) }) }
+            ) { entry ->
+                MindmapScreen(
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    initialSubject = entry.arguments?.getString("subject")?.takeIf { it.isNotBlank() },
+                )
+            }
             composable(
                 route = Routes.EXAMS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/exams" }),
@@ -2017,12 +2084,6 @@ fun RnNavHost() {
             }
             composable(route = Routes.LEGAL_DELETE_ACCOUNT, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/delete-account" })) {
                 WebContentScreen("/legal/delete-account", "Delete Account", { navController.popBackSafely() }, openWebOrNative)
-            }
-            composable(route = Routes.FORGOT_PASSWORD, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/forgot-password" })) {
-                WebContentScreen("/forgot-password", "Reset Password", { navController.popBackSafely() }, openWebOrNative)
-            }
-            composable(route = Routes.RESET_PASSWORD, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/reset-password" })) {
-                WebContentScreen("/reset-password", "Set New Password", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.SCHOOL, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/school" })) {
                 WebContentScreen("/school", "For Schools", { navController.popBackSafely() }, openWebOrNative)

@@ -15,10 +15,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Download
 import com.ravikisan.platform.compose.ui.icons.Award
 import com.ravikisan.platform.compose.ui.icons.BarChart3
@@ -31,6 +32,7 @@ import com.ravikisan.platform.compose.ui.icons.PenLine
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Verified
 import com.ravikisan.platform.compose.ui.icons.Users
 import androidx.compose.material.icons.filled.Wallet
 import androidx.compose.material3.Button
@@ -60,6 +62,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
 import com.ravikisan.platform.compose.ui.screens.mynotes.accessLevelFor
+import com.ravikisan.platform.compose.ui.theme.RnAccent
 
 /**
  * /profile — the Info workspace (`features/profile/info-workspace.tsx` +
@@ -101,6 +104,7 @@ fun ProfileScreen(
     Column(
         Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 12.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -138,14 +142,19 @@ fun ProfileScreen(
                     letterSpacing = 0.14.em,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Text(
-                    displayName,
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        displayName,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    // Verified tick, colored by tier (Twitter-style): only a
+                    // paid/verified rung earns one - Member has none.
+                    TierVerifiedTick(tier)
+                }
                 Text(
                     (user?.email ?: "Sign in to continue") + " · " + tier.label,
                     style = MaterialTheme.typography.labelSmall,
@@ -224,28 +233,7 @@ fun ProfileScreen(
             }
         }
 
-        // Sign out (kept from the native screen; web keeps it in the record).
-        if (user != null) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(onClick = viewModel::signOut)
-                    .padding(vertical = 8.dp, horizontal = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Icon(
-                    Icons.AutoMirrored.Filled.Logout,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    if (state.signingOut) "Signing out…" else "Sign out",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-            }
-        } else {
+        if (user == null) {
             // Signed out — the web redirects to /login; the app offers the path.
             Row(
                 Modifier
@@ -320,6 +308,27 @@ private fun InfoLinkRow(icon: ImageVector, title: String, detail: String, onClic
 }
 
 /** `InfoLinkGrid` — gap-px bordered grid of link rows. */
+/**
+ * Tier-colored verified tick shown beside the profile name (Twitter-style
+ * blue tick, but the color states the rung): Plus = blue, Pro = violet,
+ * Owner = amber. Member/Guest are not verified and get nothing.
+ */
+@Composable
+private fun TierVerifiedTick(tier: com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel) {
+    val color = when (tier) {
+        com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel.OWNER -> RnAccent.amber
+        com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel.PRO -> RnAccent.violet
+        com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel.PLUS -> RnAccent.blue
+        else -> null
+    } ?: return
+    Icon(
+        Icons.Filled.Verified,
+        contentDescription = "Verified ${tier.label}",
+        tint = color,
+        modifier = Modifier.padding(start = 4.dp).size(16.dp),
+    )
+}
+
 @Composable
 private fun InfoLinkGrid(links: List<InfoLinkItem>, onNavigatePath: (String) -> Unit) {
     Column(
@@ -348,6 +357,7 @@ private data class InfoLinkItem(val href: String, val title: String, val detail:
 private val STUDY_LINKS = listOf(
     InfoLinkItem("/subjects", "Curriculum", "Subjects, notes and the syllabus", Icons.Filled.BookOpen),
     InfoLinkItem("/my-notes", "My notes", "What you wrote while studying", Icons.Filled.NotebookPen),
+    InfoLinkItem("/bookmarks", "Bookmarks", "Pages and questions you saved", Icons.Filled.Bookmark),
     InfoLinkItem("/schedule", "Schedule", "The week against unfinished units", Icons.Filled.Calendar),
     InfoLinkItem("/revision", "Revision", "Short recall before the exam", Icons.Filled.BookOpen),
     InfoLinkItem("/downloads", "Offline", "Packs saved on this device", Icons.Filled.Download),

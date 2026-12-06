@@ -148,7 +148,6 @@ fun AiHistoryScreen(
         AiPlanStrip(
             state = state.spark,
             onSignIn = { AiClusterNav.routeForWebHref("/login")?.let(onNavigate) },
-            onOpenProfile = { AiClusterNav.routeForWebHref("/profile")?.let(onNavigate) },
         )
 
         if (state.user == null) {

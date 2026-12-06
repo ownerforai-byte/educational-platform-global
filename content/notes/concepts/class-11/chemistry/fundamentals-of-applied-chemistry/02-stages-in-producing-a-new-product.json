@@ -116,7 +116,38 @@
   "examNotes": [
     "Include the feedback loop in the diagram - a straight-line answer misses the iteration mark."
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Why is a pilot plant built before full-scale production?",
+      "steps": [
+        "Tests scale-up effects — heat/mass transfer, corrosion",
+        "Finds control and safety problems cheaply",
+        "Confirms yields before millions are invested"
+      ],
+      "answer": "To prove the process works at scale before committing capital."
+    },
+    {
+      "id": "2",
+      "question": "What happens between laboratory synthesis and pilot plant?",
+      "steps": [
+        "Optimise yield, purity and conditions",
+        "Toxicity, stability and patent checks",
+        "Estimate raw-material and energy costs"
+      ],
+      "answer": "Process optimisation and feasibility costing."
+    },
+    {
+      "id": "3",
+      "question": "State the role of quality control in the production stage.",
+      "steps": [
+        "Checks raw materials, in-process streams, final product",
+        "Compares against specifications",
+        "Off-spec batches are rejected or reworked"
+      ],
+      "answer": "Keeps every batch within specification before sale."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "IndustrySim",

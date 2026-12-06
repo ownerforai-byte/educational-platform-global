@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on alcohols from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Alcohols is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Alcohols applies",
-    "Note 2: Alcohols connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Alcohols",
-    "Note 4: Remember the units and dimensions involved in Alcohols",
-    "Note 5: Alcohols frequently appears in examination questions"
+    "Glycerol (trihydric) tests: CuO/heat turns bismuth nitrate white and the acrolein smell distinguishes it — the polyhydric special case.",
+    "Hydroboration gives anti-Markovnikov alcohol (1°) while direct hydration gives 2°/3° — the contrast pair to quote."
   ],
   "importantStatements": [
     "Statement 1: Definition of Alcohols",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Alcohols"
   ],
   "importantNotes": [
-    "Note 1: Alcohols is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Alcohols",
-    "Note 3: Alcohols has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Alcohols",
-    "Note 5: Cross-check your answers using alternative methods for Alcohols"
+    "Luca's test speed (3° instant) tracks carbocation stability; Victor Meyer colour codes 1°/2°/3°.",
+    "Dehydration ease and oxidation products both follow 1°/2°/3° — one order, two consequences."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Alcohols formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Alcohols is in:",
+      "question": "Luca's reagent is:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Conc. HCl + ZnCl₂",
+        "HNO₃",
+        "KMnO₄",
+        "NaOH"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "Anhydrous ZnCl₂ in conc. HCl — tests alcohol class by turbidity speed."
     },
     {
-      "question": "For Alcohols, which condition is necessary?",
+      "question": "Tertiary alcohols on oxidation give:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Aldehydes",
+        "Ketones",
+        "Acids",
+        "Resist mild oxidation"
       ],
-      "answer": "A"
+      "answer": "D",
+      "explanation": "No α-H on the carbinol carbon."
     },
     {
-      "question": "What is the unit/dimension used in Alcohols?",
+      "question": "Ethanol + conc. H₂SO₄ at 140 °C gives:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Ethene",
+        "Diethyl ether",
+        "Ethyl hydrogen sulphate only",
+        "Acetaldehyde"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Two alcohol molecules condense — ether formation."
     },
     {
       "question": "Which statement about Alcohols is FALSE?",
@@ -138,10 +134,53 @@
     "Concept 5: Connection between Alcohols and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Alcohols",
-    "Task 2: Derive the main formula for Alcohols",
-    "Task 3: Create a concept map for Alcohols",
-    "Task 4: Practice previous year exam questions on Alcohols",
-    "Task 5: Explain Alcohols to a peer or study group"
+    "Tabulate 1°/2°/3° against Luca's, Victor Meyer and oxidation product columns.",
+    "Write Grignard routes to 2-butanol and 2-methyl-2-propanol."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Classify alcohols and give one preparation route each for 1°, 2° and 3°.",
+      "steps": [
+        "1°/2°/3° by the carbon bearing –OH",
+        "1° — hydroboration or Grignard + HCHO",
+        "2° — Grignard + aldehyde; 3° — Grignard + ketone (or hydration of alkene)"
+      ],
+      "answer": "Classified by α-carbon substitution; Grignard additions give each class."
+    },
+    {
+      "id": "2",
+      "question": "Contrast the reactions of 1°, 2° and 3° alcohols with Luca's reagent.",
+      "steps": [
+        "Conc. HCl + anhydrous ZnCl₂",
+        "3° — immediate turbidity",
+        "2° — minutes; 1° — no turbidity at room T"
+      ],
+      "answer": "Turbidity speed = carbocation stability order 3° > 2° > 1°."
+    },
+    {
+      "id": "3",
+      "question": "Write the dehydration of alcohols and its order of ease.",
+      "steps": [
+        "conc. H₂SO₄/Al₂O₃, heat → alkene",
+        "Ease: 3° > 2° > 1° (carbocation stability)",
+        "Saytzeff product major"
+      ],
+      "answer": "3° dehydrates easiest; E1 via carbocation."
+    },
+    {
+      "id": "4",
+      "question": "Distinguish oxidation products of 1° and 2° alcohols.",
+      "steps": [
+        "1° + K₂Cr₂O₇ → aldehyde → acid (distil off aldehyde to stop)",
+        "2° → ketone (stops)",
+        "3° — resistant (no α-H)"
+      ],
+      "answer": "1°→RCHO/RCOOH; 2°→R₂CO; 3° resists mild oxidation."
+    }
+  ],
+  "numericals": [
+    "Victor Meyer test logic: nitroalkane → nitronic acid → red with HNO₂ = 1°, blue = 2°, colourless = 3° — classify given isomers.",
+    "Dehydration temperature: ethanol → ether at 140 °C but ethene at 170 °C — same reagent, temperature decides."
   ]
 }

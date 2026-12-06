@@ -1,7 +1,9 @@
 package com.ravikisan.platform.compose.data.api
 
 import com.ravikisan.platform.compose.core.contract.AuthResponse
+import com.ravikisan.platform.compose.core.contract.ForgotPasswordRequest
 import com.ravikisan.platform.compose.core.contract.LoginRequest
+import com.ravikisan.platform.compose.core.contract.ResetPasswordRequest
 import com.ravikisan.platform.compose.core.contract.SignupRequest
 import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.core.network.HttpException
@@ -119,6 +121,46 @@ class AuthRepository(
             val status = response.code()
             if (status == 401 || status == 403) session.clear()
             Result.Failure(errorBodyMessage(response), status)
+        }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Result.Failure(HttpException.truncate(e.message ?: "Network error"))
+    }
+
+    /**
+     * Request a reset email. Like the web, always through the backend: the
+     * server answers 404 only for addresses with no registered account.
+     */
+    suspend fun forgotPassword(email: String): Result = try {
+        val response = api.forgotPassword(ForgotPasswordRequest(email.trim()))
+        if (response.isSuccessful) {
+            Result.Success(null, response.body()?.error)
+        } else {
+            Result.Failure(errorBodyMessage(response), response.code())
+        }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Result.Failure(HttpException.truncate(e.message ?: "Network error"))
+    }
+
+    /**
+     * Complete a reset. Firebase links carry `oobCode` and finish through the
+     * client SDK (the backend refuses reset-password in Firebase mode); Supabase
+     * PKCE links carry `code` and finish through the backend.
+     */
+    suspend fun resetPassword(password: String, code: String?, oobCode: String?): Result = try {
+        if (firebaseAuth != null && !oobCode.isNullOrBlank()) {
+            firebaseAuth.confirmPasswordReset(oobCode, password)
+            Result.Success(null, null)
+        } else {
+            val response = api.resetPassword(ResetPasswordRequest(password = password, code = code))
+            if (response.isSuccessful) {
+                Result.Success(null, response.body()?.error)
+            } else {
+                Result.Failure(errorBodyMessage(response), response.code())
+            }
         }
     } catch (e: CancellationException) {
         throw e

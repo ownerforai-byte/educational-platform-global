@@ -124,7 +124,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the characteristics of aromatic compounds.",
+      "steps": [
+        "Cyclic, planar, conjugated π system",
+        "(4n + 2) π electrons (Hückel)",
+        "Substitute rather than add; high resonance stability"
+      ],
+      "answer": "Planar cyclic conjugated systems with (4n+2) π electrons that substitute preferentially."
+    },
+    {
+      "id": "2",
+      "question": "Apply Hückel's rule to benzene and cyclooctatetraene.",
+      "steps": [
+        "Benzene — 6 π e⁻ = 4(1)+2 → aromatic",
+        "COT — 8 π e⁻ = 4n → antiaromatic if planar; it puckers to avoid it",
+        "Non-planar COT is simply non-aromatic"
+      ],
+      "answer": "Benzene aromatic (n = 1); cyclooctatetraene non-aromatic (buckles)."
+    },
+    {
+      "id": "3",
+      "question": "Why does benzene give one o-disubstituted product, not two?",
+      "steps": [
+        "Kekulé's alternating bonds predict two isomers",
+        "All C–C bonds are equal (139 pm) in the hybrid",
+        "Positions 1-2 and 2-3 are equivalent"
+      ],
+      "answer": "The symmetrical resonance hybrid makes all adjacent positions equivalent."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "AromaticReactSim",

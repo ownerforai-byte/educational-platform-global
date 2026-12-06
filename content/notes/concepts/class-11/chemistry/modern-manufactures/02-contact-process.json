@@ -181,7 +181,37 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Write the two stages of the contact process.",
+      "steps": [
+        "2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450 °C, 1–2 atm)",
+        "SO₃ + H₂SO₄ → H₂S₂O₇ (oleum); H₂S₂O₇ + H₂O → 2H₂SO₄"
+      ],
+      "answer": "Catalytic oxidation of SO₂; absorption as oleum then dilution."
+    },
+    {
+      "id": "2",
+      "question": "Why is SO₃ absorbed in H₂SO₄ and not water?",
+      "steps": [
+        "Direct water absorption forms acid mist",
+        "Mist escapes and is hard to condense",
+        "Oleum absorbs cleanly, diluted later"
+      ],
+      "answer": "To avoid the uncontrollable acid mist."
+    },
+    {
+      "id": "3",
+      "question": "State two uses of H₂SO₄ that justify its 'king of chemicals' title.",
+      "steps": [
+        "Fertilisers (superphosphate, ammonium sulphate)",
+        "Paints, detergents, batteries, petroleum refining",
+        "Basic chemical from which many others flow"
+      ],
+      "answer": "Fertiliser manufacture and metal processing (among many)."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "ManufacturingProcSim",

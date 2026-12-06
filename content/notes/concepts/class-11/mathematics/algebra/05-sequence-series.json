@@ -17,7 +17,10 @@
     "**NEB-style (2m): How many terms of the GP 3 + 6 + 12 + ⋯ give a sum of 765?** — Sₙ = 3(2ⁿ − 1)/(2 − 1) = 3(2ⁿ − 1) = 765 ⟹ 2ⁿ − 1 = 255 ⟹ 2ⁿ = 256 ⟹ **n = 8**. Check: 3(1 + 2 + ⋯ + 128) = 3·255 = 765 ✓.",
     "**NEB-style (2m): For A = [[1, 2], [3, 4]], find adj A and A⁻¹.** — Cofactors: C₁₁ = 4, C₁₂ = −3, C₂₁ = −2, C₂₂ = 1 ⟹ **adj A = [[4, −2], [−3, 1]]**; |A| = 4 − 6 = −2. **A⁻¹ = (1/−2)[[4, −2], [−3, 1]] = [[−2, 1], [3/2, −1/2]].** Check AA⁻¹ = I ✓."
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ AP and GP formulas are interchangeable. ✅ AP adds a common difference; GP multiplies by a common ratio — identify the sequence type before choosing any formula.",
+    "❌ A GP always has a finite sum. ✅ Only |r| < 1 converges; r ≥ 1 diverges or oscillates."
+  ],
   "practice": [
     "Find the domain of 1/√(4 − x²).",
     "How many terms of 3 + 6 + 12 + ⋯ sum to 765?",
@@ -45,7 +48,10 @@
     "Companion canonicals mirror their parents. Function: domain bans (denominator, even root, log) intersected; range by inversion; inverse iff one-to-one, reflection in y = x. Sequence/series: AP a_n = a + (n-1)d, S_n = n/2(a + l); GP a_n = ar^(n-1), S_n = a(r^n - 1)/(r-1), S_inf = a/(1-r) iff |r| < 1; AM >= GM >= HM; sum i = n(n+1)/2, sum i^2 = n(n+1)(2n+1)/6, sum i^3 = [n(n+1)/2]^2. Determinants: C_ij = (-1)^(i+j) M_ij; Laplace expansion any row/column; A adj A = |A| I; A^-1 = adj A/|A|; |AB| = |A||B|."
   ],
   "summary": "Three companion canonicals — `function-domain-range`, `sequence-series`, `minors-cofactors-determinants` — mirror their parent topics through a narrower door, and this session gives them the same theorem-grade fields. **Function:** the domain bans (denominator ≠ 0, even-root radicand ≥ 0, log > 0) intersect — 1/√(4−x²) lives on the open (−2, 2) because the denominator kills the endpoints the root allows; the inverse exists iff one-to-one, built by solve-and-swap and reflected in y = x. **Sequences:** AP Sₙ = n/2(a + l), GP Sₙ = a(rⁿ−1)/(r−1) with the **S∞ licence |r| < 1** (divergent r = 2 means only partial sums: 8 terms of 3+6+12+⋯ reach 765), AM ≥ GM ≥ HM, and Σi³ = [Σi]². **Determinants:** cofactors Cᵢⱼ = (−1)^(i+j)Mᵢⱼ, Laplace expansion anywhere, and the keystone **A·adj A = |A|I** yielding A⁻¹ = adj A/|A| — verified end-to-end for [[1,2],[3,4]]. Companions must agree with parents: one theorem set, several doors.",
-  "specialNotes": [],
+  "specialNotes": [
+    "Identify the sequence type first: constant difference → AP; constant ratio → GP — the formulas never interchange.",
+    "Inserting n AMs/GMs/HMs between a and b: use the resulting AP/GP/HP's common difference/ratio."
+  ],
   "importantStatements": [
     "\"A adj A = |A| I; S_inf = a/(1 - r) iff |r| < 1; the inverse exists iff the function is one-to-one.\""
   ],
@@ -58,11 +64,48 @@
   "examNotes": [
     "Companion answers must match the parent's formulas exactly - a mismatched S_inf licence or adjoint transpose is an internal inconsistency."
   ],
-  "mcs": [],
+  "mcs": [
+    {
+      "question": "The sum of the first n odd numbers is:",
+      "options": [
+        "n(n+1)",
+        "n²",
+        "2n − 1",
+        "n³"
+      ],
+      "answer": "B",
+      "explanation": "1 + 3 + 5 + … + (2n−1) = n²."
+    },
+    {
+      "question": "A GP converges only when:",
+      "options": [
+        "r > 1",
+        "|r| < 1",
+        "r = 1",
+        "a is small"
+      ],
+      "answer": "B",
+      "explanation": "S∞ = a/(1−r) needs |r| < 1."
+    },
+    {
+      "question": "The harmonic mean of 2 and 6 is:",
+      "options": [
+        "4",
+        "3",
+        "6",
+        "2"
+      ],
+      "answer": "B",
+      "explanation": "HM = 2ab/(a+b) = 24/8 = 3."
+    }
+  ],
   "importantConcepts": [
     "Companion notes are the same theorems through a narrower door: consistent enrichment keeps every entry page exam-ready."
   ],
-  "importantTasks": [],
+  "importantTasks": [
+    "Derive Sₙ = n/2[2a + (n−1)d] by writing the series forward and backward.",
+    "Solve one word problem converting a savings/growth story into an AP or GP."
+  ],
   "duplicateType": 1,
   "enrichedContent": {
     "notes": [
@@ -115,5 +158,48 @@
       "**NEB-style (2m): How many terms of the geometric progression 3 + 6 + 12 + ⋯ must be added to give a sum of 765?** — **Setup:** a = 3, r = 6/3 = 2, Sₙ = a(rⁿ − 1)/(r − 1) = 3(2ⁿ − 1). **Equation:** 3(2ⁿ − 1) = 765 ⟹ 2ⁿ − 1 = 255 ⟹ 2ⁿ = 256 = 2⁸ ⟹ **n = 8 terms**. **Verification:** the terms are 3, 6, 12, 24, 48, 96, 192, 384; their sum = 3(2⁸ − 1) = 3 × 255 = 765 ✓. (No S∞ licence is needed here — r = 2 ≥ 1, so the series diverges and only finite sums exist, which is exactly why the question asks for a partial sum.)",
       "**NEB-style (2m): For A = [[1, 2], [3, 4]], find adj A and A⁻¹, and verify AA⁻¹ = I.** — **Cofactors:** C₁₁ = +4, C₁₂ = −3, C₂₁ = −2, C₂₂ = +1 ⟹ cofactor matrix [[4, −3], [−2, 1]] ⟹ **adj A = transpose = [[4, −2], [−3, 1]]**. **Determinant:** |A| = 1·4 − 2·3 = −2 ≠ 0. **Inverse:** A⁻¹ = adj A/|A| = **(1/−2)[[4, −2], [−3, 1]] = [[−2, 1], [3/2, −1/2]]**. **Verification:** AA⁻¹ = [[1(−2) + 2(3/2), 1(1) + 2(−1/2)], [3(−2) + 4(3/2), 3(1) + 4(−1/2)]] = [[−2 + 3, 1 − 1], [−6 + 6, 3 − 2]] = [[1, 0], [0, 1]] = **I** ✓ — the adjoint identity doing its job."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the 20th term of the AP 3, 7, 11, …",
+      "steps": [
+        "a = 3, d = 4",
+        "tₙ = a + (n−1)d = 3 + 19×4"
+      ],
+      "answer": "79."
+    },
+    {
+      "id": "2",
+      "question": "Find the sum of the first 15 terms of the AP above.",
+      "steps": [
+        "Sₙ = n/2 [2a + (n−1)d]",
+        "S₁₅ = 15/2 [6 + 14×4] = 15/2 × 62"
+      ],
+      "answer": "465."
+    },
+    {
+      "id": "3",
+      "question": "The 3rd term of a GP is 12 and the 6th is 96. Find the series.",
+      "steps": [
+        "ar² = 12, ar⁵ = 96 → r³ = 8 → r = 2",
+        "a = 12/4 = 3",
+        "Series: 3, 6, 12, 24, …"
+      ],
+      "answer": "3, 6, 12, 24, … (a = 3, r = 2)."
+    },
+    {
+      "id": "4",
+      "question": "Find the sum to infinity of 8 + 4 + 2 + …",
+      "steps": [
+        "|r| = 1/2 < 1 → sum exists",
+        "S∞ = a/(1−r) = 8/(1/2)"
+      ],
+      "answer": "16."
+    }
+  ],
+  "numericals": [
+    "AM–GM check: AM of 4 and 16 = 10; GM = 8; AM > GM always (equal when a = b).",
+    "Which term of the AP 5, 8, 11, … is 62? 62 = 5 + (n−1)3 → n = 20."
+  ]
 }

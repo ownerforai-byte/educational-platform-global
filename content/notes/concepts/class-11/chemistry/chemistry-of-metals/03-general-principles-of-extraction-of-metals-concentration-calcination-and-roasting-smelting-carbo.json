@@ -21,7 +21,11 @@
     "**Verified PYQ NEB 2022 (2m): Explain why aluminium cannot be extracted by carbon reduction of its oxide but is obtained by the electrolysis of a solution of alumina in molten cryolite.** — Aluminium has a very large affinity for oxygen: Al₂O₃ has an extremely negative free energy of formation, so carbon reduction would require a temperature of about 2000 °C, and at such temperatures the aluminium produced reacts with the coke forming aluminium carbide (Al₄C₃) — the yield is poor and the process impractical. Instead, Al₂O₃ is dissolved in molten cryolite (Na₃AlF₆), which lowers the melting point to ~950 °C and increases conductivity, and the melt is electrolysed: Al³⁺ is discharged at the carbon-lined cathode as molten metal, so the electrical work does what carbon cannot.",
     "```svg Thermodynamic rationale — Ellingham-style reasoning for Al vs Na extraction\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">Al&#8322;O&#8323;: &#916;G formation very negative &#8594; very stable</text><text x=\"60\" y=\"100\">C cannot reduce Al&#8322;O&#8323; economically (needs &gt;2000&#176;C)</text><text x=\"60\" y=\"130\">&#8594; electrolytic reduction (Hall-H&#233;roult) instead</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">Na similarly: electrolysis of molten NaCl (Downs cell), not carbon reduction</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Roasting and calcination are interchangeable names for heating ore. ✅ Calcination heats carbonate/hydroxide ores in limited air (CO₂ off); roasting heats sulphide ores in excess air (SO₂ off, oxide forms).",
+    "❌ Froth floatation works for all ores. ✅ It needs sulphide particles that attach to pine-oil froth; oxide and carbonate ores use gravity or leaching instead.",
+    "❌ Concentration changes the chemical composition of the metal. ✅ It only removes gangue physically; the metal compound is untouched until calcination/roasting."
+  ],
   "bounds": [
     "Covers only: general principles of extraction of metals: concentration, calcination, roasting, smelting (within Chemistry of Metals).",
     "Out of scope here: topics of neighbouring units in Chemistry — don't mix them.",

@@ -22,7 +22,6 @@
     "**Integration — concept classified**\n\n| View | Statement | Check |\n|---|---|---|\n| Antiderivative | F' = f | Differentiate answer |\n| Family | + C | Constant |"
   ],
   "confusion": [
-    "❌ treat \"Integration as inverse of differentiation\" as one blob → ✅ split into: integration as inverse of differentiation.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain.."
@@ -57,9 +56,8 @@
     "d/dx xⁿ = nx^{n−1}"
   ],
   "numericals": [
-    "Use  f'(x) = lim [f(x+h)−f(x)]/h  — pick reasonable values, solve, and check the units.",
-    "Use  (fg)' = f'g + fg'  — pick reasonable values, solve, and check the units.",
-    "Use  d/dx xⁿ = nx^{n−1}  — pick reasonable values, solve, and check the units."
+    "∫(e^(2x) + 1/x²) dx = e^(2x)/2 − 1/x + C — verify by differentiating.",
+    "Position from acceleration: v = ∫a dt + C₁, s = ∫v dt + C₂ — two constants from two initial conditions."
   ],
   "keyPoints": [
     "• Integration as inverse of differentiation"
@@ -75,5 +73,87 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the indefinite integral and verify one by differentiating.",
+      "steps": [
+        "∫f(x)dx = F(x) + C where F′ = f",
+        "Verify: d/dx(x³/3 + C) = x²",
+        "Constant vanishes on differentiation"
+      ],
+      "answer": "Antiderivative family; differentiation is the check."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate ∫(2x + 3/x + sin x) dx.",
+      "steps": [
+        "x² + 3ln|x| − cos x + C",
+        "Term by term"
+      ],
+      "answer": "x² + 3ln|x| − cos x + C."
+    },
+    {
+      "id": "3",
+      "question": "Why is +C mandatory?",
+      "steps": [
+        "Derivatives kill constants",
+        "Infinitely many antiderivatives differ by constants",
+        "C represents the family"
+      ],
+      "answer": "The antiderivative is a family, not a function."
+    }
+  ],
+  "examNotes": [
+    "Every indefinite integral needs +C — an omitted constant is a marked deduction, every time.",
+    "Verify answers by differentiating — the fastest self-check in the paper."
+  ],
+  "mcs": [
+    {
+      "question": "∫f(x)dx = F(x) + C means:",
+      "options": [
+        "F = f′",
+        "F′ = f",
+        "F = f",
+        "F″ = f"
+      ],
+      "answer": "B",
+      "explanation": "Antiderivative relationship."
+    },
+    {
+      "question": "∫0 dx =",
+      "options": [
+        "0",
+        "C",
+        "x",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "Constant of integration only."
+    },
+    {
+      "question": "d/dx ∫f(x)dx =",
+      "options": [
+        "F(x)",
+        "f(x)",
+        "f′(x)",
+        "C"
+      ],
+      "answer": "B",
+      "explanation": "Differentiation undoes integration."
+    }
+  ],
+  "specialNotes": [
+    "Basic integrals mirror basic derivatives: power rule (n ≠ −1), 1/x → ln|x|, eˣ → eˣ, trig inverses.",
+    "∫1/x² = −1/x + C — the negative power rule with n = −2; never confuse with the ln case."
+  ],
+  "importantTasks": [
+    "Integrate eight standard forms and verify half of them.",
+    "Recover velocity/position from one acceleration function."
+  ],
+  "importantNotes": [
+    "Indefinite integral = antiderivative + C; the check is always differentiation.",
+    "Power rule: ∫xⁿdx = x^(n+1)/(n+1) + C for n ≠ −1; n = −1 gives ln|x|."
   ]
 }

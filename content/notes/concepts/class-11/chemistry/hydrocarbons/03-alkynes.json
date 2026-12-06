@@ -270,7 +270,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Prepare ethyne from 1,2-dibromoethane.",
+      "steps": [
+        "First: alc. KOH removes HBr → CH₂=CHBr",
+        "Then: NaNH₂ removes the second HBr",
+        "CH≡CH + 2NaBr + 2NH₃"
+      ],
+      "answer": "Double dehydrohalogenation — alc. KOH then NaNH₂."
+    },
+    {
+      "id": "2",
+      "question": "Prepare ethyne from iodoform.",
+      "steps": [
+        "2CHI₃ + 6Ag →(Δ) C₂H₂ + 6AgI",
+        "Silver powder removes iodine",
+        "Classic Kolbe-type preparation"
+      ],
+      "answer": "2 CHI₃ + 6 Ag --Δ--> CH≡CH + 6 AgI."
+    },
+    {
+      "id": "3",
+      "question": "Why is ethyne called an acidic hydrocarbon?",
+      "steps": [
+        "sp carbon holds σ electrons tightly (50% s-character)",
+        "C–H bond polarised; H removable by strong bases",
+        "Forms acetylides with Na, Ag, Cu"
+      ],
+      "answer": "Terminal alkyne H is proton-like — reacts with Na and ammoniacal AgNO₃/Cu₂Cl₂."
+    }
+  ],
   "visualization": {
     "type": "3d-model",
     "component": "HydrocarbonViewer",

@@ -22,7 +22,6 @@
     "**Continuity — checklist classified**\n\n| Condition | Failure | Named |\n|---|---|---|\n| f(a) exists | Hole | Removable |\n| Limit exists | Sides differ | Jump |\n| Limit = f(a) | Mismatch | Fillable |"
   ],
   "confusion": [
-    "❌ treat \"Continuity of algebraic\" as one blob → ✅ split into: continuity of algebraic, trigonometric, exponential.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ indeterminate forms 0/0, ∞/∞, 0·∞ → l'hôpital: lim f/g = lim f'/g' (when applicable).."
@@ -56,8 +55,8 @@
     "(1+x)^{1/x} → e as x→0"
   ],
   "numericals": [
-    "Use  lim sin x/x = 1 (x→0, rad)  — pick reasonable values, solve, and check the units.",
-    "Use  (1+x)^{1/x} → e as x→0  — pick reasonable values, solve, and check the units."
+    "Continuity of sin x/x after defining f(0) = 1 — the repaired sinc function.",
+    "Algebraic/trig/exp/log functions are continuous on their domains — state the general theorem."
   ],
   "keyPoints": [
     "• Continuity of algebraic",
@@ -92,5 +91,87 @@
     "Trick 1: Instant classifications: polynomials, sin/cos, e^x continuous everywhere; tan x, sec x break at π/2 + nπ; ln x only for x > 0; |x| continuous but not differentiable at 0.",
     "Trick 2: Sums/products/quotients of continuous functions are continuous except where the denominator vanishes — locate the bad points, not the whole curve.",
     "Trick 3: For an unknown constant k in a piecewise function, write the continuity equation lim-left = lim-right (and = f(a)) and solve for k."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "State the three continuity conditions at a point.",
+      "steps": [
+        "f(a) defined",
+        "lim(x→a) f exists",
+        "limit = f(a)"
+      ],
+      "answer": "All three together define continuity."
+    },
+    {
+      "id": "2",
+      "question": "Where is f(x) = (x+2)/(x²−4) discontinuous?",
+      "steps": [
+        "Denominator zero at x = ±2",
+        "At x = −2: removable (factor cancels)",
+        "At x = 2: infinite (pole)"
+      ],
+      "answer": "Removable at −2, infinite at 2."
+    },
+    {
+      "id": "3",
+      "question": "Find k for continuity: f(x) = {kx², x ≤ 2; 3x + k, x > 2}.",
+      "steps": [
+        "Match at 2: 4k = 6 + k",
+        "k = 2"
+      ],
+      "answer": "k = 2."
+    }
+  ],
+  "examNotes": [
+    "Discontinuity classification (removable/jump/infinite) with one-line reasons is the standard 3-mark question.",
+    "Unknown-constant problems: equate one-sided limits at the joint — one linear equation."
+  ],
+  "mcs": [
+    {
+      "question": "Continuity requires:",
+      "options": [
+        "Limit exists",
+        "Value exists",
+        "Limit = value",
+        "Differentiability"
+      ],
+      "answer": "C",
+      "explanation": "The third condition is the binding one."
+    },
+    {
+      "question": "Polynomials are continuous:",
+      "options": [
+        "On positives",
+        "Everywhere",
+        "At integers",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "All ℝ."
+    },
+    {
+      "question": "f(x) = |x| is:",
+      "options": [
+        "Discontinuous at 0",
+        "Continuous but not differentiable at 0",
+        "Differentiable",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Corner, not a break."
+    }
+  ],
+  "specialNotes": [
+    "Every elementary function is continuous on its domain — discontinuities only at poles, joints and definitions.",
+    "Continuous on closed interval ⇒ bounded (EVT) — the theorem behind max/min existence."
+  ],
+  "importantTasks": [
+    "Classify discontinuities of four functions with reasons.",
+    "Solve two unknown-constant continuity problems."
+  ],
+  "importantNotes": [
+    "Continuity = limit exists AND equals the value — test all three legs.",
+    "Elementary functions are continuous wherever defined; look only at poles/joints."
   ]
 }

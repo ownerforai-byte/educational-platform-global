@@ -19,7 +19,6 @@
     "**Applications — classified**\n\n| Application | Tool | Output |\n|---|---|---|\n| Related rates | dy/dt | Chain rule |\n| Approximation | f(x+h) ~ f + f'h | Error estimate |"
   ],
   "confusion": [
-    "❌ treat \"Applications\" as one blob → ✅ split into: applications, rate of change, approximation.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -86,5 +85,88 @@
     "Trick 2: Approximation: f(x + δx) ≈ f(x) + f′(x)δx — choose the base point where f and f′ are easy (e.g. 25 for √26).",
     "Trick 3: Relative error = δx/x; percentage error ×100 — for products, relative errors ADD: δ(P)/P = δa/a + δb/b.",
     "Trick 4: For sphere/volume rates, differentiate V = (4/3)πr³ → dV/dt = 4πr² dr/dt — quote the differentiated form first for the method mark."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "A balloon inflates at 100 cm³/s. Find dR/dt when R = 5 cm.",
+      "steps": [
+        "V = (4/3)πR³",
+        "dV/dt = 4πR² dR/dt",
+        "100 = 4π·25·dR/dt"
+      ],
+      "answer": "dR/dt = 1/π ≈ 0.318 cm/s."
+    },
+    {
+      "id": "2",
+      "question": "Use differentials to estimate √25.1.",
+      "steps": [
+        "f = √x, a = 25, dx = 0.1",
+        "dy = f′(a)dx = (1/10)(0.1) = 0.01",
+        "√25.1 ≈ 5.01"
+      ],
+      "answer": "≈ 5.01."
+    },
+    {
+      "id": "3",
+      "question": "State the relative error formula.",
+      "steps": [
+        "δx/x is relative error",
+        "For products: relative errors add",
+        "δy/y = δx/x for y = kx"
+      ],
+      "answer": "Relative error = δx/x (×100% for percentage)."
+    }
+  ],
+  "examNotes": [
+    "Related rates: differentiate the constraint equation with respect to TIME, then substitute known rates — order matters.",
+    "Differentials: dy = f′(x)dx near a known point — quote the linear-approximation idea."
+  ],
+  "mcs": [
+    {
+      "question": "Related-rates problems differentiate with respect to:",
+      "options": [
+        "x",
+        "y",
+        "Time t",
+        "The rate"
+      ],
+      "answer": "C",
+      "explanation": "Rates are time-derivatives."
+    },
+    {
+      "question": "The differential dy equals:",
+      "options": [
+        "f′(x)",
+        "f′(x)dx",
+        "f dx",
+        "Δx"
+      ],
+      "answer": "B",
+      "explanation": "Linear part of the change."
+    },
+    {
+      "question": "For y = x³, the relative error in y is:",
+      "options": [
+        "δx/x",
+        "3δx/x",
+        "δx³",
+        "δx/3"
+      ],
+      "answer": "B",
+      "explanation": "Exponent multiplies the relative error."
+    }
+  ],
+  "specialNotes": [
+    "Draw the picture and label what changes with time BEFORE writing any equation — related rates discipline.",
+    "Error propagation: relative errors of powers multiply by the exponent — (1+r)ⁿ style bookkeeping."
+  ],
+  "importantTasks": [
+    "Solve two related-rates problems (sphere, ladder) with labelled diagrams.",
+    "Estimate two values by differentials and state the error term."
+  ],
+  "importantNotes": [
+    "Related rates: equation → differentiate in t → substitute rates — never substitute before differentiating.",
+    "Differentials estimate f(a + dx) ≈ f(a) + f′(a)dx — the linearisation idea."
   ]
 }

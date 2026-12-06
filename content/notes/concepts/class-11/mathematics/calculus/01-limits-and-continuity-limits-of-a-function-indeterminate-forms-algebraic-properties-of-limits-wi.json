@@ -24,7 +24,6 @@
     "```svg 0/0 is a question, not a number\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"110\" y=\"60\" width=\"180\" height=\"80\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"200\" y=\"95\" fill=\"#991b1b\">0/0, &#8734;/&#8734;</text><text x=\"200\" y=\"125\" fill=\"#374151\" font-size=\"12\">undetermined: keep working</text><rect x=\"370\" y=\"60\" width=\"180\" height=\"80\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"460\" y=\"95\" fill=\"#166534\">factor, rationalise, L</text><text x=\"460\" y=\"125\" fill=\"#374151\" font-size=\"12\">resolved limit</text></g></svg>\n```"
   ],
   "confusion": [
-    "❌ treat \"Limits\" as one blob → ✅ split into: limits, continuity: limits of a function, indeterminate forms.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ indeterminate forms 0/0, ∞/∞, 0·∞ → l'hôpital: lim f/g = lim f'/g' (when applicable).."
@@ -61,8 +60,8 @@
     "forms: 0/0, ∞/∞, 0·∞, ∞−∞, 1^∞, 0⁰, ∞⁰"
   ],
   "numericals": [
-    "Use  lim sin x/x = 1 (x→0, rad)  — pick reasonable values, solve, and check the units.",
-    "Use  (1+x)^{1/x} → e as x→0  — pick reasonable values, solve, and check the units."
+    "lim(x→0) (1 − cos x)/x² = 1/2 — from 1 − cos x = 2sin²(x/2) and the standard sine limit.",
+    "lim(x→∞) (1 + 2/n)ⁿ = e² — the compound-interest limit (1 + k/n)ⁿ → eᵏ."
   ],
   "keyPoints": [
     "Limit definition: neighbourhood approach, point excluded. Seven indeterminate forms: 0/0, inf/inf, 0*inf, inf - inf, 1^inf, 0^0, inf^0 - shapes needing transformation, not values. Determinate: c/0 => +-inf (sign by side), 0/inf => 0, inf/c => inf. Algebraic properties (both limits finite): sum L+M, product LM, quotient L/M (M != 0), constant multiple cL, power L^n, root n-th root of L. Squeeze theorem: g <= f <= h with common limit L => lim f = L. Composition theorem: f continuous at inner limit => lim f(g(x)) = f(lim g(x)). Method ladder: substitute -> factor/conjugate -> degree comparison -> standard limits -> squeeze."
@@ -164,5 +163,80 @@
   ],
   "examNotes": [
     "Name the indeterminate form explicitly before transforming - the classification is the recognition mark the marker seeks."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→2) (x² − 4)/(x − 2).",
+      "steps": [
+        "0/0 form — factor the numerator",
+        "(x−2)(x+2)/(x−2) → x+2",
+        "Substitute x = 2"
+      ],
+      "answer": "4."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) (sin 3x)/x.",
+      "steps": [
+        "Standard limit (sin u)/u → 1",
+        "Write as 3·(sin 3x)/(3x)",
+        "u = 3x → 0"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→∞) (3x² + 2x)/(5x² − 1).",
+      "steps": [
+        "Divide by x² (highest power)",
+        "(3 + 2/x)/(5 − 1/x²)",
+        "x → ∞ kills the 1/x terms"
+      ],
+      "answer": "3/5."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "lim(x→0) sin x / x equals:",
+      "options": [
+        "0",
+        "1",
+        "∞",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "The foundational standard limit (x in radians)."
+    },
+    {
+      "question": "A 0/0 form means:",
+      "options": [
+        "The limit is 0",
+        "Simplify first, then substitute",
+        "Limit does not exist",
+        "Limit is infinite"
+      ],
+      "answer": "B",
+      "explanation": "Indeterminate — factor/cancel or use standard limits."
+    },
+    {
+      "question": "Left and right limits must ______ for the limit to exist.",
+      "options": [
+        "Differ",
+        "Agree",
+        "Be zero",
+        "Be infinite"
+      ],
+      "answer": "B",
+      "explanation": "LHL = RHL is the existence condition."
+    }
+  ],
+  "specialNotes": [
+    "Always try direct substitution first; only 0/0, ∞/∞ etc. need factoring or standard limits.",
+    "Radian measure is compulsory in (sin x)/x — degree inputs give a different value."
+  ],
+  "importantTasks": [
+    "Evaluate five limits mixing factoring, standard forms and ∞ behaviour.",
+    "Graph one function to see the jump where LHL ≠ RHL."
   ]
 }

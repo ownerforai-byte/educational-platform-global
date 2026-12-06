@@ -66,10 +66,13 @@ class MindmapViewModel @Inject constructor(
 
     private var rawRoot: MindmapNodeDto? = null
 
+    /** Subject requested by the opening route (e.g. a subject hub's Mind Maps chip). */
+    var initialSubject: String? = null
+
     init {
         val signedIn = session.isSignedIn
         _state.value = _state.value.copy(signedIn = signedIn, loading = false)
-        if (signedIn) selectSubject("physics")
+        if (signedIn) selectSubject(initialSubject ?: "physics")
         else _state.value = _state.value.copy(error = "Sign in to explore visual mindmaps.")
     }
 

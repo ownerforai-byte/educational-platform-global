@@ -183,7 +183,47 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define oxidation and reduction in the electronic concept.",
+      "steps": [
+        "Oxidation — loss of electrons",
+        "Reduction — gain of electrons",
+        "Both occur together (redox couple)"
+      ],
+      "answer": "Ox: M → Mⁿ⁺ + ne⁻; Red: X + ne⁻ → Xⁿ⁻."
+    },
+    {
+      "id": "2",
+      "question": "Assign oxidation numbers: Mn in MnO₂, S in Na₂S₂O₃.",
+      "steps": [
+        "MnO₂: Mn + 2(−2) = 0 → Mn = +4",
+        "Na₂S₂O₃: 2(+1) + 2S + 3(−2) = 0 → 2S = +4 → S = +2",
+        "Average ON for equivalent atoms"
+      ],
+      "answer": "Mn = +4; S = +2 (average)."
+    },
+    {
+      "id": "3",
+      "question": "Identify oxidant and reductant: 2KI + Cl₂ → 2KCl + I₂.",
+      "steps": [
+        "I⁻ (−1) → I₂ (0): oxidised → KI is reductant",
+        "Cl₂ (0) → Cl⁻ (−1): reduced → Cl₂ is oxidant"
+      ],
+      "answer": "Oxidant Cl₂; reductant KI."
+    },
+    {
+      "id": "4",
+      "question": "What is disproportionation? Give one example.",
+      "steps": [
+        "Same element simultaneously oxidised and reduced",
+        "Cl₂ + H₂O → HCl + HOCl",
+        "Cl goes to −1 and +1 from 0"
+      ],
+      "answer": "Cl₂ in water (or 3ClO⁻ → ClO₃⁻ + 2Cl⁻)."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "ElectrochemistrySim",

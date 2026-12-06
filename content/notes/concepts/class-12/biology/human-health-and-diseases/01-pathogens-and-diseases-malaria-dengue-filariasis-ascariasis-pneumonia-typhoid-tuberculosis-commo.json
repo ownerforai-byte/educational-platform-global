@@ -23,7 +23,7 @@
     "**Summary.** Ten diseases, five pathogen types, three transmission routes: vector-borne (malaria, dengue, filariasis), contaminated food/water (typhoid, ascariasis), airborne/contact (TB, pneumonia, cold, ringworm, AIDS by body fluids). Treatment follows pathogen type. **Self-check:** can you fill the master table's five columns for malaria and AIDS without notes?"
   ],
   "confusion": [
-    "❌ treat \"Pathogens\" as one blob → ✅ split into: pathogens, diseases: malaria, dengue.",
+    "❌ Antibiotics cure all these diseases. ✅ Viral (dengue) and protozoan (malaria) diseases need different treatments — antibiotics target bacteria.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -84,5 +84,59 @@
     "Trick 2: Symptoms one-liners: malaria — recurring chill and fever (every 48 h for P. vivax); typhoid — step-ladder fever, Widal test; filariasis — elephantiasis (lymph swelling).",
     "Trick 3: Control pairs: mosquito-borne → nets, repellents, larvivorous fish; water-borne → safe drinking water, ORS, sanitation; the control answer mirrors the transmission route.",
     "Trick 4: AIDS: HIV via sexual contact, infected needles, transfusion — NOT by touch; the 'not spread by' clause earns the mark."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe pathogens and common diseases with symptoms and control.",
+      "steps": [
+        "Malaria — Plasmodium; Anopheles; fever cycles; LLINs",
+        "Dengue — virus; Aedes; haemorrhagic signs; vector source reduction",
+        "Filariasis — Wuchereria; Culex; lymphoedema; MDA drugs",
+        "Ascariasis — Ascaris; faecal-oral; sanitation",
+        "Pneumonia, typhoid, TB — bacteria; respiratory/enteric transmission; antibiotics, DOTS"
+      ],
+      "answer": "Seven diseases organised by pathogen, transmission, symptom and control."
+    }
+  ],
+  "examNotes": [
+    "Control answers split personal vs community measures — that split earns structure marks."
+  ],
+  "mcs": [
+    {
+      "question": "Elephantiasis results from:",
+      "options": [
+        "Malaria",
+        "Filariasis (Wuchereria)",
+        "Typhoid",
+        "Dengue"
+      ],
+      "answer": "B",
+      "explanation": "Lymphatic blockage."
+    },
+    {
+      "question": "DOTS is the strategy for:",
+      "options": [
+        "Malaria",
+        "Tuberculosis",
+        "Dengue",
+        "Ascariasis"
+      ],
+      "answer": "B",
+      "explanation": "TB drug regimen."
+    }
+  ],
+  "specialNotes": [
+    "Nepal context: dengue expansion and TB-elimination targets — one local line each."
+  ],
+  "importantNotes": [
+    "Disease matrix: pathogen → transmission → symptom → control.",
+    "Vector-borne vs faecal-oral vs airborne groups."
+  ],
+  "numericals": [
+    "Table-drill: complete the seven-disease matrix (pathogen, vector, symptom, control)."
+  ],
+  "importantTasks": [
+    "Complete the seven-disease matrix (pathogen, vector, symptom, control) from memory."
   ]
 }

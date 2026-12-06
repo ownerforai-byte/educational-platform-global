@@ -8,8 +8,14 @@ import { VerifyingStatus } from "./verifying-status";
 
 const PUBLIC_PATHS = ["/home", "/plans", "/onboarding", "/ai/community"] as const;
 
+// Entrance-hub INTRO pages only: the deeper study hubs (/exams/cee/biology,
+// /exams/ioe/mathematics, …) stay behind the account gate.
+const PUBLIC_EXACT_PATHS = ["/exams", "/exams/cee", "/exams/ioe"] as const;
+
 function isPublicPath(pathname: string): boolean {
-  return PUBLIC_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if ((PUBLIC_EXACT_PATHS as readonly string[]).includes(path)) return true;
+  return PUBLIC_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
 }
 
 export function RequireAccount({ children }: { children: ReactNode }) {

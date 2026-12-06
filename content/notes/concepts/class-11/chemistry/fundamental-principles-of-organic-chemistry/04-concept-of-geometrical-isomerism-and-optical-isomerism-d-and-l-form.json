@@ -183,7 +183,38 @@
       "answer": "A"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain cis–trans isomerism in 2-butene.",
+      "steps": [
+        "C=C restricts rotation",
+        "cis — CH₃ groups same side (b.p. 3.7 °C)",
+        "trans — opposite sides (b.p. 0.9 °C, more stable)"
+      ],
+      "answer": "cis- and trans-2-butene; trans is more stable."
+    },
+    {
+      "id": "2",
+      "question": "Why does 1-butene show no geometrical isomerism?",
+      "steps": [
+        "C-1 carries two identical H atoms",
+        "Swapping positions changes nothing",
+        "Two different groups on each C are required"
+      ],
+      "answer": "One sp² carbon has two identical groups — no cis/trans pair."
+    },
+    {
+      "id": "3",
+      "question": "State the condition for optical isomerism and give an example.",
+      "steps": [
+        "An asymmetric (chiral) carbon — four different groups",
+        "Lactic acid CH₃CH(OH)COOH qualifies",
+        "d and l forms rotate polarised light oppositely"
+      ],
+      "answer": "Chiral C with 4 different groups → d/l enantiomers."
+    }
+  ],
   "visualization": {
     "type": "simulation",
     "component": "MechanismAnimator",

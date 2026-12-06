@@ -22,7 +22,6 @@
     "**Hormones — classes classified**\n\n| Class | Example | Role |\n|---|---|---|\n| Protein | Insulin | Blood sugar |\n| Steroid | Cortisol, sex hormones | Stress, reproduction |\n| Amine | Adrenaline | Fight-or-flight |"
   ],
   "confusion": [
-    "❌ treat \"Hormones\" as one blob → ✅ split into: hormones, definition, types.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -81,5 +80,92 @@
     "Trick 2: Types: steroids (cortisol, sex hormones), proteins/peptides (insulin, growth hormone), amines (adrenaline, thyroxine) — one example each.",
     "Trick 3: Function pairs: insulin lowers blood glucose (diabetes = deficiency); thyroxine controls BMR (goitre = iodine deficiency); adrenaline fight-or-flight; growth hormone — deficiency dwarfism, excess gigantism.",
     "Trick 4: Adrenaline (epinephrine) raises blood pressure and heart rate in stress — the classic 'emergency hormone' line."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define hormones and classify them chemically.",
+      "steps": [
+        "Chemical messengers from ductless glands acting at target organs",
+        "Steroid — cortisol, sex hormones",
+        "Peptide/protein — insulin; Amine — adrenaline, thyroxine"
+      ],
+      "answer": "Steroid, protein/peptide and amine hormones."
+    },
+    {
+      "id": "2",
+      "question": "State the functions of insulin and thyroxine.",
+      "steps": [
+        "Insulin — lowers blood glucose (promotes uptake/glycogenesis)",
+        "Thyroxine — regulates basal metabolic rate (contains iodine)",
+        "Deficiencies: diabetes; goitre/cretinism"
+      ],
+      "answer": "Glucose homeostasis; metabolic-rate control."
+    },
+    {
+      "id": "3",
+      "question": "Contrast hormones with enzymes.",
+      "steps": [
+        "Hormones — messengers transported in blood, act at distant targets",
+        "Enzymes — catalysts acting at the reaction site",
+        "Hormones regulate; enzymes catalyse"
+      ],
+      "answer": "Regulatory messengers vs local catalysts."
+    }
+  ],
+  "examNotes": [
+    "Hormone answers: gland + target + one effect — the triangle of information examiners expect.",
+    "Iodine in thyroxine links to goitre prevention (iodised salt) — the Nepal-relevant applied line."
+  ],
+  "mcs": [
+    {
+      "question": "Insulin is a:",
+      "options": [
+        "Steroid",
+        "Protein/peptide hormone",
+        "Amine",
+        "Fatty acid"
+      ],
+      "answer": "B",
+      "explanation": "51-amino-acid peptide from pancreatic β-cells."
+    },
+    {
+      "question": "Goitre results from deficiency of:",
+      "options": [
+        "Insulin",
+        "Iodine (thyroxine)",
+        "Iron",
+        "Vitamin D"
+      ],
+      "answer": "B",
+      "explanation": "Thyroxine synthesis needs iodine; the gland swells."
+    },
+    {
+      "question": "Hormones differ from enzymes in that hormones:",
+      "options": [
+        "Are proteins only",
+        "Act as messengers at distant targets",
+        "Are consumed",
+        "Work without receptors"
+      ],
+      "answer": "B",
+      "explanation": "Regulation vs catalysis; hormone receptors define the target."
+    }
+  ],
+  "specialNotes": [
+    "Steroid hormones act inside cells (gene expression); peptide hormones act via surface receptors (second messengers) — the mechanism split.",
+    "Adrenaline vs insulin: opposing regulation of blood glucose — pair them for contrast answers."
+  ],
+  "importantTasks": [
+    "Tabulate six hormones: gland, chemical class, main function, deficiency effect.",
+    "Explain the insulin–glucagon feedback pair in three steps."
+  ],
+  "numericals": [
+    "Adrenaline ('emergency hormone'): glycogen → glucose within seconds — the fight-or-flight glucose mobilisation timescale.",
+    "Insulin dose arithmetic: blood glucose 180 mg/dL → insulin promotes uptake toward the 70–110 mg/dL normal range."
+  ],
+  "importantNotes": [
+    "Hormones are blood-borne messengers acting via receptors; enzymes are site-local catalysts.",
+    "Insulin lowers and glucagon/adrenaline raise blood glucose — regulation is a paired feedback."
   ]
 }

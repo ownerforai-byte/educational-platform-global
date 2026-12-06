@@ -8,10 +8,10 @@ async function fetchServerSessionUser(): Promise<SessionUser | null> {
   const accessToken = cookieStore.get("sb-access-token")?.value;
   if (!accessToken) return null;
 
-  const apiBase = (
-    process.env.NEXT_PUBLIC_API_URL ||
-    "https://us-central1-rn01-af00b.cloudfunctions.net/api"
-  ).replace(/\/+$/, "");
+  // Server-side: call the app's own /api proxy, which resolves the backend
+  // origin (NEXT_PUBLIC_API_URL with its configured fallback) in one place.
+  const origin = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const apiBase = origin.replace(/\/+$/, "");
 
   try {
     const res = await fetch(`${apiBase}/api/auth/me`, {

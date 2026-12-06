@@ -19,7 +19,7 @@
     "Solve at least 5 problems on immune system from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Build the four-axis comparison."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the biology curriculum and appears consistently in examinations.",
@@ -55,11 +55,7 @@
   ],
   "summary": "Immune System is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Immune System applies",
-    "Note 2: Immune System connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Immune System",
-    "Note 4: Remember the units and dimensions involved in Immune System",
-    "Note 5: Immune System frequently appears in examination questions"
+    "Humoral (B-cell → antibody → extracellular pathogens) vs cell-mediated (intracellular) — match arm to pathogen type."
   ],
   "importantStatements": [
     "Statement 1: Definition of Immune System",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Immune System"
   ],
   "importantNotes": [
-    "Note 1: Immune System is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Immune System",
-    "Note 3: Immune System has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Immune System",
-    "Note 5: Cross-check your answers using alternative methods for Immune System"
+    "Immunity tiers: innate (fast, nonspecific) and adaptive (specific, memory).",
+    "APCs connect the tiers."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Immune System formula",
@@ -90,34 +83,26 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Immune System is in:",
+      "question": "Antigen-presenting cells include:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "RBC",
+        "Macrophages and dendritic cells",
+        "Platelets",
+        "Adipocytes"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "T-cell activation bridge."
     },
     {
-      "question": "For Immune System, which condition is necessary?",
+      "question": "Cell-mediated immunity involves:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Antibodies",
+        "Cytotoxic T cells",
+        "Plasma cells only",
+        "Complement only"
       ],
-      "answer": "A"
-    },
-    {
-      "question": "What is the unit/dimension used in Immune System?",
-      "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
-      ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Direct killing arm."
     },
     {
       "question": "Which statement about Immune System is FALSE?",
@@ -138,10 +123,46 @@
     "Concept 5: Connection between Immune System and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Immune System",
-    "Task 2: Derive the main formula for Immune System",
-    "Task 3: Create a concept map for Immune System",
-    "Task 4: Practice previous year exam questions on Immune System",
-    "Task 5: Explain Immune System to a peer or study group"
+    "Build the four-axis innate-vs-adaptive comparison table."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Compare innate and adaptive immunity.",
+      "steps": [
+        "Innate — barriers, phagocytes, complement, NK; nonspecific, immediate",
+        "Adaptive — lymphocytes, specificity, memory; humoral + cell-mediated",
+        "APC role — antigen presentation bridges tiers",
+        "Primary vs secondary response"
+      ],
+      "answer": "Two cooperating tiers: immediate nonspecific defence plus specific memory-based response."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Antigen-presenting cells include:",
+      "options": [
+        "RBC",
+        "Macrophages and dendritic cells",
+        "Platelets",
+        "Adipocytes"
+      ],
+      "answer": "B",
+      "explanation": "T-cell activation bridge."
+    },
+    {
+      "question": "Cell-mediated immunity involves:",
+      "options": [
+        "Antibodies",
+        "Cytotoxic T cells",
+        "Plasma cells only",
+        "Complement only"
+      ],
+      "answer": "B",
+      "explanation": "Direct killing arm."
+    }
+  ],
+  "numericals": [
+    "Cell-drill: assign eight immune cells to innate or adaptive arms."
   ]
 }

@@ -447,7 +447,6 @@ fun AiModeConsoleScreen(
             AiPlanStrip(
                 state = spark,
                 onSignIn = { AiClusterNav.routeForWebHref("/login")?.let(onNavigate) },
-                onOpenProfile = { AiClusterNav.routeForWebHref("/profile")?.let(onNavigate) },
             )
             // Subjects — the mode picker (web VeerSection + VeerChip rail).
             VeerSection(title = "Subjects", scroll = VeerScroll.X) {

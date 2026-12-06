@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on nernst equation from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Nernst Equation is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Nernst Equation applies",
-    "Note 2: Nernst Equation connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Nernst Equation",
-    "Note 4: Remember the units and dimensions involved in Nernst Equation",
-    "Note 5: Nernst Equation frequently appears in examination questions"
+    "Concentration cells generate voltage purely from concentration difference (E° = 0) — a neat Nernst application examiners love.",
+    "The Nernst equation applies to electrode potentials too: E(Mⁿ⁺/M) = E° + (0.0591/n) log[Mⁿ⁺]."
   ],
   "importantStatements": [
     "Statement 1: Definition of Nernst Equation",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Nernst Equation"
   ],
   "importantNotes": [
-    "Note 1: Nernst Equation is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Nernst Equation",
-    "Note 3: Nernst Equation has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Nernst Equation",
-    "Note 5: Cross-check your answers using alternative methods for Nernst Equation"
+    "E = E° − (0.0591/n)·log Q at 298 K; E = 0 and Q = K at equilibrium.",
+    "log K = nE°/0.0591 links cell potential to equilibrium constant."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Nernst Equation formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Nernst Equation is in:",
+      "question": "At 298 K, the Nernst equation uses the factor:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "0.0591/n",
+        "0.0591·n",
+        "2.303RT/nF only at 25 °C",
+        "n/0.0591"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "2.303RT/F = 0.0591 V at 298 K, divided by n electrons."
     },
     {
-      "question": "For Nernst Equation, which condition is necessary?",
+      "question": "When the cell reaches equilibrium, E equals:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "E°",
+        "0",
+        "∞",
+        "−E°"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "No driving force remains at equilibrium; E = 0 and Q = K."
     },
     {
-      "question": "What is the unit/dimension used in Nernst Equation?",
+      "question": "If [Cu²⁺] is increased in the Daniell cell, E will:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Fall",
+        "Rise",
+        "Stay same",
+        "Become negative"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Q = [Zn²⁺]/[Cu²⁺] falls → −log Q rises → E rises."
     },
     {
       "question": "Which statement about Nernst Equation is FALSE?",
@@ -138,10 +134,53 @@
     "Concept 5: Connection between Nernst Equation and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Nernst Equation",
-    "Task 2: Derive the main formula for Nernst Equation",
-    "Task 3: Create a concept map for Nernst Equation",
-    "Task 4: Practice previous year exam questions on Nernst Equation",
-    "Task 5: Explain Nernst Equation to a peer or study group"
+    "Compute E for one Daniell variant with non-standard concentrations.",
+    "Convert one E° into K using log K = nE°/0.0591 and interpret the magnitude."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Write the Nernst equation for a general cell at 298 K.",
+      "steps": [
+        "E = E° − (0.0591/n) log Q",
+        "Q = product of product activities ÷ reactant activities",
+        "n = electrons transferred"
+      ],
+      "answer": "E = E° − (0.0591/n)·log Q (298 K)."
+    },
+    {
+      "id": "2",
+      "question": "Apply the Nernst equation to the Daniell cell with [Zn²⁺] = 1 M, [Cu²⁺] = 0.1 M.",
+      "steps": [
+        "E = 1.10 − (0.0591/2) log([Zn²⁺]/[Cu²⁺])",
+        "= 1.10 − 0.0296 log(10)",
+        "= 1.10 − 0.0296"
+      ],
+      "answer": "E ≈ 1.07 V."
+    },
+    {
+      "id": "3",
+      "question": "Relate E°cell to the equilibrium constant K.",
+      "steps": [
+        "At equilibrium E = 0, Q = K",
+        "E° = (0.0591/n) log K",
+        "log K = nE°/0.0591"
+      ],
+      "answer": "E° = (0.0591/n) log K."
+    },
+    {
+      "id": "4",
+      "question": "How does dilution of the electrolyte affect cell potential?",
+      "steps": [
+        "Q changes as concentrations drop",
+        "Nernst term shifts E",
+        "Cell potential falls toward 0 as the cell runs down"
+      ],
+      "answer": "E changes with log Q; diluted reactant-side ions lower E."
+    }
+  ],
+  "numericals": [
+    "E° = 0.46 V, n = 2 → log K = 2 × 0.46/0.0591 = 15.6 → K ≈ 4 × 10¹⁵.",
+    "Zn|Zn²⁺(0.01 M)||Cu²⁺(0.1 M)|Cu: E = 1.10 − 0.0296 log(0.01/0.1) = 1.10 + 0.0296 ≈ 1.13 V."
   ]
 }

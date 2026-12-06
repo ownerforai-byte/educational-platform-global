@@ -19,7 +19,6 @@
     "**Independence — tests classified**\n\n| Test | Condition | Meaning |\n|---|---|---|\n| Product | P(AB) = P(A)P(B) | No influence |\n| Conditional | P(A | B) = P(A) | B irrelevant |"
   ],
   "confusion": [
-    "❌ treat \"Independent events\" as one blob → ✅ split into: independent events.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -71,5 +70,87 @@
     "Trick 1: Definition test: A, B independent ⇔ P(A∩B) = P(A)P(B); equivalently P(B|A) = P(B) — verify with numbers, never assume from the story.",
     "Trick 2: 'At least one' trick: P(at least one) = 1 − P(none) — converts messy unions into one multiplication.",
     "Trick 3: Mutually exclusive ≠ independent: exclusive events with positive probability are ALWAYS dependent (P(A∩B) = 0 ≠ P(A)P(B)) — the classic distinction 2-marker."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define independent events.",
+      "steps": [
+        "P(A∩B) = P(A)P(B)",
+        "Occurrence of one does not affect the other",
+        "Equivalent to P(A|B) = P(A)"
+      ],
+      "answer": "Product rule holds."
+    },
+    {
+      "id": "2",
+      "question": "A coin and a die are thrown. P(head and six)?",
+      "steps": [
+        "Independent experiments",
+        "P = (1/2)(1/6) = 1/12"
+      ],
+      "answer": "1/12."
+    },
+    {
+      "id": "3",
+      "question": "Contrast independent with mutually exclusive.",
+      "steps": [
+        "Independent — both can occur; probabilities multiply",
+        "Exclusive — cannot both occur; P(A∩B) = 0",
+        "Exclusive events (both with positive probability) are never independent"
+      ],
+      "answer": "Opposite concepts — often confused."
+    }
+  ],
+  "examNotes": [
+    "'Both positive probability and mutually exclusive' ⇒ dependent — the classic conceptual check.",
+    "At-least problems: complement × independence — write P(none) first."
+  ],
+  "mcs": [
+    {
+      "question": "Independent events satisfy:",
+      "options": [
+        "P(A∩B) = 0",
+        "P(A∩B) = P(A)P(B)",
+        "P(A∪B) = 1",
+        "P(A) = P(B)"
+      ],
+      "answer": "B",
+      "explanation": "The defining product rule."
+    },
+    {
+      "question": "Mutually exclusive events with P(A), P(B) > 0 are:",
+      "options": [
+        "Independent",
+        "Dependent",
+        "Identical",
+        "Complementary"
+      ],
+      "answer": "B",
+      "explanation": "P(A∩B) = 0 ≠ P(A)P(B)."
+    },
+    {
+      "question": "Three independent events all occur with probability:",
+      "options": [
+        "Sum",
+        "Product",
+        "Min",
+        "Average"
+      ],
+      "answer": "B",
+      "explanation": "Extend the product rule."
+    }
+  ],
+  "specialNotes": [
+    "Independence is a property of probabilities, not of looks — verify via the product rule, never by intuition alone.",
+    "Series vs parallel reliability: series multiplies successes; parallel multiplies failures — the applied frame."
+  ],
+  "importantTasks": [
+    "Verify independence for two event pairs from a contingency table.",
+    "Solve one series-circuit reliability problem."
+  ],
+  "importantNotes": [
+    "Independent: P(A∩B) = P(A)P(B) ⇔ P(A|B) = P(A).",
+    "Exclusive ≠ independent — exclusive events cannot co-occur, independent events can."
   ]
 }

@@ -22,7 +22,6 @@
     "**Measures — classified**\n\n| Measure | Formula | Meaning |\n|---|---|---|\n| Mean | Sum x p | Centre |\n| Variance | E(X^2) - mean^2 | Spread |\n| SD | sqrt(V) | Units of X |"
   ],
   "confusion": [
-    "❌ treat \"Mean\" as one blob → ✅ split into: mean, variance, standard deviation of a random variable.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ variance = σ(f·x − x̄)²/n (population) or /(n−1) (sample). sd = √variance.."
@@ -57,9 +56,8 @@
     "CV = (SD/x̄)×100%"
   ],
   "numericals": [
-    "Use  V = Σf(x−x̄)²/N  — pick reasonable values, solve, and check the units.",
-    "Use  SD = √V  — pick reasonable values, solve, and check the units.",
-    "Use  CV = (SD/x̄)×100%  — pick reasonable values, solve, and check the units."
+    "Fair die: E(X) = 3.5, Var = 35/12 ≈ 2.92 — the canonical table computation.",
+    "Linearity: E(aX + b) = aE(X) + b — expectation is linear, variance is not (Var(aX) = a²Var(X))."
   ],
   "keyPoints": [
     "• Mean",
@@ -94,5 +92,88 @@
     "Trick 2: SD = √Var — leave as a surd unless the square is exact; quoting Var when SD is asked loses the mark.",
     "Trick 3: Sanity bounds: μ must lie between min and max xi; Var ≥ 0 — use to catch arithmetic slips.",
     "Trick 4: For linear transforms Y = aX + b: μY = aμX + b, VarY = a²VarX — the shift b does NOT change variance."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the mean (expectation) of a random variable.",
+      "steps": [
+        "E(X) = Σxᵢpᵢ",
+        "Weighted average by probabilities",
+        "Long-run average value"
+      ],
+      "answer": "E(X) = Σ xᵢpᵢ."
+    },
+    {
+      "id": "2",
+      "question": "Define variance and SD of a random variable.",
+      "steps": [
+        "Var(X) = E(X²) − [E(X)]²",
+        "SD = √Var",
+        "Spread around the mean"
+      ],
+      "answer": "Var = E(X²) − μ²; σ = √Var."
+    },
+    {
+      "id": "3",
+      "question": "For X = 0,1,2 with p = 1/4, 1/2, 1/4, find mean and variance.",
+      "steps": [
+        "E(X) = 0 + 1/2 + 1/2 = 1",
+        "E(X²) = 0 + 1/2 + 1 = 3/2",
+        "Var = 3/2 − 1 = 1/2"
+      ],
+      "answer": "Mean 1, variance 1/2."
+    }
+  ],
+  "examNotes": [
+    "Compute E(X²) separately from [E(X)]² — the variance formula needs BOTH; conflating them is the standard error.",
+    "Interpretation line: mean = centre, SD = typical spread — quote both in word answers."
+  ],
+  "mcs": [
+    {
+      "question": "E(X) equals:",
+      "options": [
+        "Σpᵢ",
+        "Σxᵢpᵢ",
+        "x̄ of values only",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "Probability-weighted average."
+    },
+    {
+      "question": "Var(X) =",
+      "options": [
+        "E(X)²",
+        "E(X²) − E(X)²",
+        "E(X²)",
+        "σ"
+      ],
+      "answer": "B",
+      "explanation": "Second moment minus square of first."
+    },
+    {
+      "question": "Var(aX) =",
+      "options": [
+        "aVar(X)",
+        "a²Var(X)",
+        "Var(X)",
+        "a²Var(X) + b"
+      ],
+      "answer": "B",
+      "explanation": "Scaling squares; shifts do not affect variance."
+    }
+  ],
+  "specialNotes": [
+    "E(g(X)) = Σg(xᵢ)pᵢ — compute moments of transformed variables directly from the table.",
+    "SD units match X's units; variance units are squared — quote units in interpretation answers."
+  ],
+  "importantTasks": [
+    "Compute mean and variance for two distributions including the fair die.",
+    "Prove E(aX+b) = aE(X)+b from the definition."
+  ],
+  "importantNotes": [
+    "E(X) = Σxᵢpᵢ; Var(X) = E(X²) − μ²; σ = √Var.",
+    "E is linear; Var(aX+b) = a²Var(X) — shifts don't spread."
   ]
 }

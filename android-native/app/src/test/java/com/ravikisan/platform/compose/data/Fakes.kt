@@ -1,5 +1,7 @@
 package com.ravikisan.platform.compose.data
 
+import com.ravikisan.platform.compose.core.contract.ForgotPasswordRequest
+import com.ravikisan.platform.compose.core.contract.ForgotPasswordResponse
 import com.ravikisan.platform.compose.core.contract.JourneyRowsResponse
 import com.ravikisan.platform.compose.core.contract.JourneyTrackRequest
 import com.ravikisan.platform.compose.core.contract.JourneyTrackResponse
@@ -20,6 +22,8 @@ import com.ravikisan.platform.compose.core.contract.MobileQuizSaveResponse
 import com.ravikisan.platform.compose.core.contract.MobileQuizSaveResult
 import com.ravikisan.platform.compose.core.contract.MobileSyllabusResponse
 import com.ravikisan.platform.compose.core.contract.MobileXpTrendResponse
+import com.ravikisan.platform.compose.core.contract.ResetPasswordRequest
+import com.ravikisan.platform.compose.core.contract.ResetPasswordResponse
 import com.ravikisan.platform.compose.core.contract.ProgressCatalogData
 import com.ravikisan.platform.compose.core.contract.ProgressCatalogResponse
 import com.ravikisan.platform.compose.core.contract.SignupRequest
@@ -111,6 +115,21 @@ open class FakeRnApi : RnApi {
         lastMeAuthorization = authorization
         meCalls++
         return meResponse ?: Response.success(MeResponse())
+    }
+
+    val forgotPasswordBodies = mutableListOf<ForgotPasswordRequest>()
+    val resetPasswordBodies = mutableListOf<ResetPasswordRequest>()
+    var forgotPasswordResponse: Response<ForgotPasswordResponse>? = null
+    var resetPasswordResponse: Response<ResetPasswordResponse>? = null
+
+    override suspend fun forgotPassword(body: ForgotPasswordRequest): Response<ForgotPasswordResponse> {
+        forgotPasswordBodies += body
+        return forgotPasswordResponse ?: Response.success(ForgotPasswordResponse(sent = true))
+    }
+
+    override suspend fun resetPassword(body: ResetPasswordRequest): Response<ResetPasswordResponse> {
+        resetPasswordBodies += body
+        return resetPasswordResponse ?: Response.success(ResetPasswordResponse(success = true))
     }
 
     override suspend fun mobileSyllabus(): Response<MobileSyllabusResponse> {

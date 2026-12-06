@@ -152,5 +152,41 @@
       "**NEB 2024 (verified PYQ): Find the area of the parallelogram with adjacent sides a = 2î + ĵ and b = î + 3ĵ. (3m)** — **2D shortcut:** with no k̂ components, the cross product reduces to its k̂ part: a × b = (a₁b₂ − a₂b₁)k̂ = (2·3 − 1·1)k̂ = **5k̂**. **Area theorem:** the parallelogram spanned by a and b has area |a × b| = |5k̂| = **5 square units**. (The corresponding triangle would have area 5/2 — the half factor belongs to triangles only.)",
       "**NEB 2020 (verified PYQ): Find a unit vector perpendicular to the plane containing a = î + ĵ and b = ĵ + k̂. (4m with part ii)** — **Key fact:** a × b is perpendicular to **both** a and b, hence to their plane. **Compute:** a × b = î[(1)(1) − (0)(1)] − ĵ[(1)(1) − (0)(1)] + k̂[(1)(1) − (1)(1)] = î(1) − ĵ(1) + k̂(0) = **î − ĵ**. **Normalise:** |î − ĵ| = √2, so the required unit vector is **(î − ĵ)/√2** — or its negative (î − ĵ)(−1)/√2; both directions are perpendicular to the plane, and either answer is accepted unless a handedness is specified."
     ]
-  }
+  },
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define the vector (cross) product and its direction.",
+      "steps": [
+        "a×b = |a||b|sinθ n̂",
+        "Direction by right-hand rule — perpendicular to both",
+        "Anti-commutative: a×b = −b×a"
+      ],
+      "answer": "Vector product with magnitude |a||b|sinθ."
+    },
+    {
+      "id": "2",
+      "question": "Compute i×j, j×k, k×i.",
+      "steps": [
+        "Right-hand cyclic order",
+        "i×j = k, j×k = i, k×i = j",
+        "Reversed order gives minus"
+      ],
+      "answer": "k, i, j respectively."
+    },
+    {
+      "id": "3",
+      "question": "Find a×b for a = (1,2,3), b = (2,1,2) and its magnitude.",
+      "steps": [
+        "a×b = |i j k; 1 2 3; 2 1 2| = i(4−3) − j(2−6) + k(1−4)",
+        "= (1, 4, −3)",
+        "|a×b| = √26"
+      ],
+      "answer": "(1, 4, −3), magnitude √26."
+    }
+  ],
+  "numericals": [
+    "Area of parallelogram from a, b: |a×b| — area of triangle = ½|a×b|.",
+    "Parallel test: a×b = 0 ⇔ sinθ = 0 ⇔ parallel — contrast with dot-product perpendicular test."
+  ]
 }

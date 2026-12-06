@@ -24,7 +24,6 @@
     "```svg Chain rule: outer rate × inner rate\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"90\" y=\"70\" width=\"130\" height=\"55\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"155\" y=\"102\" fill=\"#1d4ed8\">x</text><rect x=\"260\" y=\"70\" width=\"130\" height=\"55\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"325\" y=\"102\" fill=\"#a16207\">u = g(x)</text><rect x=\"430\" y=\"70\" width=\"130\" height=\"55\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"495\" y=\"102\" fill=\"#166534\">y = f(u)</text><path d=\"M220 97 L 255 97\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M390 97 L 425 97\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"320\" y=\"55\" fill=\"#374151\">dy/dx = dy/du &#183; du/dx</text></g></svg>\n```"
   ],
   "confusion": [
-    "❌ treat \"Derivatives\" as one blob → ✅ split into: derivatives, derivative of a function, derivatives of algebraic.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result.",
     "❌ skip the key fact → ✅ derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain.."
@@ -61,9 +60,8 @@
     "chain: d/dx F(u) = F′(u)·u′"
   ],
   "numericals": [
-    "Use  f'(x) = lim [f(x+h)−f(x)]/h  — pick reasonable values, solve, and check the units.",
-    "Use  (fg)' = f'g + fg'  — pick reasonable values, solve, and check the units.",
-    "Use  d/dx xⁿ = nx^{n−1}  — pick reasonable values, solve, and check the units."
+    "Implicit: x² + y² = 25 → 2x + 2y·y′ = 0 → y′ = −x/y (slope of the circle at a point).",
+    "Second derivative of x³ − 3x²: 6x − 6; use for concavity at x = 1 (−ve → concave)."
   ],
   "keyPoints": [
     "Inverse trig derivatives: (sin^-1 x)' = 1/sqrt(1-x^2); (cos^-1 x)' = -1/sqrt(1-x^2); (tan^-1 x)' = 1/(1+x^2); (cot^-1 x)' = -1/(1+x^2); (sec^-1 x)' = 1/(|x| sqrt(x^2-1)); (cosec^-1 x)' = -1/(|x| sqrt(x^2-1)). Co-functions carry minus signs. Inverse-engine theorem: (f^-1)'(y) = 1/f'(x) at y = f(x) - derives the whole set. Exp/log: (e^x)' = e^x (from (e^h-1)/h -> 1); (a^x)' = a^x ln a; (ln x)' = 1/x; (log_a x)' = 1/(x ln a). Base e kills the constant; general bases pay ln a. Chain rule wraps everything: d/dx sin^-1(u) = u'/sqrt(1-u^2), d/dx ln(u) = u'/u, d/dx e^u = e^u u'."
@@ -165,5 +163,87 @@
   ],
   "examNotes": [
     "For MCQs on log_a(sin x)-type derivatives, compute the chain rule fully then match - do not pattern-match partially differentiated options."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Differentiate y = x²·sin x.",
+      "steps": [
+        "Product rule: (uv)′ = u′v + uv′",
+        "u = x², v = sin x",
+        "2x·sin x + x²·cos x"
+      ],
+      "answer": "2x sin x + x² cos x."
+    },
+    {
+      "id": "2",
+      "question": "Differentiate y = sin(x²) — state the rule used.",
+      "steps": [
+        "Chain rule: outer′ × inner′",
+        "cos(x²) · 2x"
+      ],
+      "answer": "2x cos(x²)."
+    },
+    {
+      "id": "3",
+      "question": "Differentiate y = x/(x+1).",
+      "steps": [
+        "Quotient rule: (u′v − uv′)/v²",
+        "[1·(x+1) − x·1]/(x+1)²"
+      ],
+      "answer": "1/(x+1)²."
+    },
+    {
+      "id": "4",
+      "question": "If x = t², y = 2t, find dy/dx.",
+      "steps": [
+        "dy/dt = 2, dx/dt = 2t",
+        "dy/dx = (dy/dt)/(dx/dt) = 2/(2t) = 1/t"
+      ],
+      "answer": "1/t (parametric rule)."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The chain rule gives d/dx f(g(x)) =",
+      "options": [
+        "f′(x)g′(x)",
+        "f′(g(x))·g′(x)",
+        "f(g′(x))",
+        "g′(f(x))"
+      ],
+      "answer": "B",
+      "explanation": "Differentiate the outer at the inner value, times the inner derivative."
+    },
+    {
+      "question": "d/dx (u/v) is:",
+      "options": [
+        "u′/v",
+        "(u′v − uv′)/v²",
+        "(uv′ − u′v)/v²",
+        "u′v′"
+      ],
+      "answer": "B",
+      "explanation": "Quotient rule — order matters in the numerator."
+    },
+    {
+      "question": "For parametric curves, dy/dx =",
+      "options": [
+        "dy/dt × dx/dt",
+        "(dy/dt)/(dx/dt)",
+        "dx/dy",
+        "dt/dx"
+      ],
+      "answer": "B",
+      "explanation": "Chain through the parameter."
+    }
+  ],
+  "specialNotes": [
+    "Product/quotient/chain order of application: simplify first — rewriting x/(x+1) as 1 − 1/(x+1) makes differentiation trivial.",
+    "Implicit differentiation: differentiate every term, attaching y′ to y-terms, then solve for y′."
+  ],
+  "importantTasks": [
+    "Differentiate five functions covering product, quotient, chain, parametric and implicit cases.",
+    "Find the second derivative of one function and interpret its sign (concavity)."
   ]
 }

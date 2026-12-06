@@ -18,8 +18,7 @@
   "practice": [
     "Solve at least 5 problems on alkynes from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the chemistry curriculum and appears consistently in examinations.",
@@ -55,11 +54,8 @@
   ],
   "summary": "Alkynes is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Alkynes applies",
-    "Note 2: Alkynes connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Alkynes",
-    "Note 4: Remember the units and dimensions involved in Alkynes",
-    "Note 5: Alkynes frequently appears in examination questions"
+    "Ethyne burns with a very luminous sooty flame (oxy-acetylene ~3000 °C for welding) — an applied-use line for long answers.",
+    "Preparation routes: CaC₂ + water and dehydrohalogenation — quote both with equations."
   ],
   "importantStatements": [
     "Statement 1: Definition of Alkynes",
@@ -69,11 +65,8 @@
     "Statement 5: Corollary or consequence of Alkynes"
   ],
   "importantNotes": [
-    "Note 1: Alkynes is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Alkynes",
-    "Note 3: Alkynes has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Alkynes",
-    "Note 5: Cross-check your answers using alternative methods for Alkynes"
+    "Terminal ≡C–H is acidic (sp, 50% s-character) — acetylides form with Ag⁺, Cu⁺, Na.",
+    "Kucherov hydration: enol → keto tautomerism gives acetaldehyde from ethyne."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Alkynes formula",
@@ -90,34 +83,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Alkynes is in:",
+      "question": "Terminal alkynes react with ammoniacal AgNO₃ giving:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Red ppt",
+        "White ppt of silver acetylide",
+        "No reaction",
+        "Blue solution"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Acidic ≡C–H forms AgC≡C–Ag."
     },
     {
-      "question": "For Alkynes, which condition is necessary?",
+      "question": "Hydration of ethyne gives:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "Ethanol",
+        "Acetaldehyde",
+        "Acetic acid",
+        "Ethylene glycol"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Enol intermediate tautomerises to CH₃CHO (Kucherov)."
     },
     {
-      "question": "What is the unit/dimension used in Alkynes?",
+      "question": "The high acidity of ethyne is due to:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Low pKa of water",
+        "50% s-character of sp carbon",
+        "Weak C–C bond",
+        "Presence of two H"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "More s-character holds electrons closer to carbon."
     },
     {
       "question": "Which statement about Alkynes is FALSE?",
@@ -138,10 +134,43 @@
     "Concept 5: Connection between Alkynes and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Alkynes",
-    "Task 2: Derive the main formula for Alkynes",
-    "Task 3: Create a concept map for Alkynes",
-    "Task 4: Practice previous year exam questions on Alkynes",
-    "Task 5: Explain Alkynes to a peer or study group"
+    "Write three addition reactions of ethyne (Br₂, HCl ×2, H₂O) with conditions.",
+    "Explain why ethyne but not ethene reacts with sodium metal."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Explain the acidic character of terminal alkynes.",
+      "steps": [
+        "sp carbon (50% s-character) holds σ electrons tightly",
+        "C–H bond strongly polarised",
+        "Forms acetylides with Na/NH₃, AgNO₃, Cu₂Cl₂"
+      ],
+      "answer": "Terminal ≡C–H is proton-like — precipitates Ag₂C₂ (white) and Cu₂C₂ (red)."
+    },
+    {
+      "id": "2",
+      "question": "Write the hydration of ethyne (Kucherov reaction).",
+      "steps": [
+        "Ethyne + H₂O --HgSO₄/H₂SO₄--> vinyl alcohol (enol)",
+        "Enol tautomerises to acetaldehyde",
+        "Internal alkynes give ketones (Markovnikov)"
+      ],
+      "answer": "CH≡CH + H₂O → CH₃CHO (via enol tautomerism)."
+    },
+    {
+      "id": "3",
+      "question": "Contrast addition to alkynes vs alkenes.",
+      "steps": [
+        "Alkynes add 2 equivalents (alkene then alkane)",
+        "First addition trans-dihaloalkene (anti)",
+        "Electrophilic addition slightly slower (vinyl cation unstable)"
+      ],
+      "answer": "Two-stage addition; watch intermediate stereochemistry and stoichiometry (2 X₂)."
+    }
+  ],
+  "numericals": [
+    "Ethyne + 2 Br₂: 26 g C₂H₄Br₂... — 1 mol C₂H₂ absorbs 2 mol Br₂ (320 g) vs alkene's 1 mol — stoichiometry test question.",
+    "Acidity order: CH≡CH (pKₐ 25) > CH₂=CH₂ (44) > CH₄ (50) — quote the s-character link."
   ]
 }

@@ -23,7 +23,6 @@
     "**Concentration units — classified**\n\n| Unit | Definition | T-independent? |\n|---|---|---|\n| Molarity | mol/L solution | No |\n| Molality | mol/kg solvent | Yes |\n| Mole fraction | ratio | Yes |"
   ],
   "confusion": [
-    "❌ treat \"Types of solutions\" as one blob → ✅ split into: types of solutions, expression of concentration.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ colligative properties depend on number of solute particles: relative lowering of vapour pressure δp/p = x₂ (raoult).."
@@ -58,9 +57,8 @@
     "Δp/p = x₂ (Raoult)"
   ],
   "numericals": [
-    "Use  ΔT_b = K_b m  — pick reasonable values, solve, and check the units.",
-    "Use  π = CRT  — pick reasonable values, solve, and check the units.",
-    "Use  Δp/p = x₂ (Raoult)  — pick reasonable values, solve, and check the units."
+    "58.5 g NaCl dissolved to make 1 L solution: molarity = 58.5/58.5 ÷ 1 = 1.0 M; if instead dissolved in 1 kg water, molality = 1.0 mol kg⁻¹.",
+    "A 2 M solution is diluted from 250 mL to 1 L: M₁V₁ = M₂V₂ → M₂ = 2 × 250/1000 = 0.5 M."
   ],
   "keyPoints": [
     "• Types of solutions",
@@ -83,5 +81,109 @@
     "Trick 2: Concentration conversions — mole fraction x = nA/(nA+nB); molarity M = moles/L solution (temperature-dependent); molality m = moles/kg solvent (temperature-INDEPENDENT, the exam favourite distinction).",
     "Trick 3: ppm for trace concentrations: ppm = (mass solute/mass solution) × 10^6 — used for pollutants; state the unit pair.",
     "Trick 4: Molarity ↔ molality bridge: m = M/(d − M·Ms/1000)... quote 'need density to convert' — the conceptual 1-marker."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Calculate the molarity of a solution containing 4 g of NaOH in 500 mL (Na = 23, O = 16, H = 1).",
+      "steps": [
+        "Moles NaOH = 4/40 = 0.1 mol",
+        "Volume = 0.5 L",
+        "M = n/V = 0.1/0.5"
+      ],
+      "answer": "0.2 M."
+    },
+    {
+      "id": "2",
+      "question": "Convert 10% (w/W) NaCl solution to molality if the solvent mass is 90 g (Na = 23, Cl = 35.5).",
+      "steps": [
+        "NaCl = 10 g in 90 g water",
+        "n = 10/58.5 = 0.171 mol",
+        "molality = 0.171/0.090 kg"
+      ],
+      "answer": "1.90 mol kg⁻¹."
+    },
+    {
+      "id": "3",
+      "question": "State the difference between molarity and molality and which is temperature-independent.",
+      "steps": [
+        "Molarity — mol per litre of solution (volume changes with T)",
+        "Molality — mol per kg of solvent (mass constant)",
+        "Mass does not expand on heating"
+      ],
+      "answer": "Molality is temperature-independent."
+    },
+    {
+      "id": "4",
+      "question": "Define an ideal solution with one example.",
+      "steps": [
+        "Obey Raoult's law at all compositions",
+        "ΔH_mix = 0, ΔV_mix = 0",
+        "A–A and B–B interactions ≈ A–B"
+      ],
+      "answer": "Benzene + toluene (n-hexane + n-heptane)."
+    }
+  ],
+  "examNotes": [
+    "Concentration-unit conversions (M ↔ m ↔ mole fraction) appear every year — practise mol → volume vs mol → mass switches explicitly.",
+    "Normality = molarity × basicity/valence factor; state the factor you used — silent factors lose marks."
+  ],
+  "mcs": [
+    {
+      "question": "Which concentration unit is temperature-independent?",
+      "options": [
+        "Molarity",
+        "Molality",
+        "Normality",
+        "% v/v"
+      ],
+      "answer": "B",
+      "explanation": "Molality uses mass of solvent, which does not change with temperature."
+    },
+    {
+      "question": "Mole fraction of solute + mole fraction of solvent equals:",
+      "options": [
+        "100",
+        "1",
+        "Depends on temperature",
+        "Molar mass"
+      ],
+      "answer": "B",
+      "explanation": "x₁ + x₂ = 1 by definition."
+    },
+    {
+      "question": "An ideal solution is characterised by:",
+      "options": [
+        "ΔH_mix ≠ 0",
+        "ΔV_mix = 0 and Raoult's law obeyed",
+        "Positive deviation always",
+        "Minimum boiling azeotrope"
+      ],
+      "answer": "B",
+      "explanation": "No volume or enthalpy change; obeys Raoult's law at every composition."
+    },
+    {
+      "question": "10 g of glucose in 90 g water (M = 180) has molality:",
+      "options": [
+        "0.62 m",
+        "1.11 m",
+        "0.10 m",
+        "6.2 m"
+      ],
+      "answer": "A",
+      "explanation": "0.0556 mol ÷ 0.090 kg = 0.62 m."
+    }
+  ],
+  "specialNotes": [
+    "Molality and mole fraction survive temperature changes; molarity and %v/v do not — examiners test exactly this distinction.",
+    "For electrolytes, van't Hoff factor multiplies the particle count — carry it into every colligative formula."
+  ],
+  "importantTasks": [
+    "Rehearse M ↔ m ↔ mole-fraction conversions for one glucose and one NaCl example until automatic.",
+    "Memorise the four colligative-property formulas and which way each property shifts on adding solute."
+  ],
+  "importantNotes": [
+    "Molality and mole fraction are temperature-independent; molarity is not — choose the unit the question implies.",
+    "Every colligative-property formula carries the van't Hoff factor i for electrolytes."
   ]
 }

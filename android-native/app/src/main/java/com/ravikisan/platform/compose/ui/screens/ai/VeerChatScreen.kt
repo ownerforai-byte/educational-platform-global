@@ -177,6 +177,27 @@ fun VeerChatScreen(
         if (messages.isNotEmpty()) listState.animateScrollToItem(messages.lastIndex)
     }
 
+    // Include Veer's reply in the notification feed once a stream finishes:
+    // the completed answer (every subject) is posted with a short excerpt.
+    var wasStreaming by remember { mutableStateOf(false) }
+    LaunchedEffect(isStreaming) {
+        if (wasStreaming && !isStreaming) {
+            val reply = messages.lastOrNull { it.role == ChatRole.ASSISTANT && !it.isStreaming }
+            if (reply != null && reply.text.isNotBlank()) {
+                com.ravikisan.platform.compose.data.fcm.AppNotificationHelper.showSequenceNotification(
+                    context = context,
+                    id = 5500,
+                    kind = "ai_reply",
+                    title = "Veer answered",
+                    body = reply.text.lineSequence().filter { it.isNotBlank() }
+                        .take(4).joinToString(" ").take(280),
+                    navigateTo = "/chat",
+                )
+            }
+        }
+        wasStreaming = isStreaming
+    }
+
     Column(Modifier.fillMaxSize()) {
         // ── Gradient Header Strip ─────────────────────────────────────────
         Row(

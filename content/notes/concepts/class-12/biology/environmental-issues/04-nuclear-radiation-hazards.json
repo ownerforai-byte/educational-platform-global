@@ -23,7 +23,7 @@
     "**Summary.** Ionising radiation damages DNA; hazard = type × dose × duration; protection = time, distance, shielding. Alpha in, gamma out — remember that pairing. **Self-check:** can you match each radiation to its stopping material?"
   ],
   "confusion": [
-    "❌ treat \"Nuclear radiation hazards\" as one blob → ✅ split into: nuclear radiation hazards.",
+    "❌ Alpha radiation is most dangerous externally. ✅ Alpha is barely penetrating but lethal if inhaled/ingested — context decides danger.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ mass defect δm = z m_p + n m_n − m; binding energy be = δm c²; be per nucleon peaks near fe-56 (~8.8 mev).."
@@ -58,9 +58,7 @@
     "t_½ = ln2 / λ"
   ],
   "numericals": [
-    "Use  BE = Δm c²  — pick reasonable values, solve, and check the units.",
-    "Use  N = N₀ e^(−λt)  — pick reasonable values, solve, and check the units.",
-    "Use  t_½ = ln2 / λ  — pick reasonable values, solve, and check the units."
+    "Protection-drill: state the three protection principles with one example each."
   ],
   "keyPoints": [
     "• Nuclear radiation hazards"
@@ -82,5 +80,55 @@
     "Trick 2: Effects: somatic (cancer, burns, leukaemia in the exposed person) vs genetic (mutations in offspring) — the two-class division.",
     "Trick 3: Case studies: Chernobyl (1986), Fukushima (2011), Hiroshima/Nagasaki — quote one with its lesson.",
     "Trick 4: Radioactive waste disposal: shielded storage, deep burial, vitrification — the three strategies; half-life governs storage time."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Discuss nuclear and radiation hazards.",
+      "steps": [
+        "Sources — accidents (Chernobyl, Fukushima), weapons, medical/industrial waste",
+        "Radiation types — alpha, beta, gamma with penetration",
+        "Effects — somatic (cancer, burns) and genetic (mutation) damage",
+        "Protection — shielding, distance, time; waste storage protocols"
+      ],
+      "answer": "Ionising radiation causes somatic and genetic damage; protection relies on shielding, distance and time."
+    }
+  ],
+  "examNotes": [
+    "Name the two accident case studies with years — concrete anchors earn marks."
+  ],
+  "mcs": [
+    {
+      "question": "The most penetrating radiation is:",
+      "options": [
+        "Alpha",
+        "Beta",
+        "Gamma",
+        "Delta"
+      ],
+      "answer": "C",
+      "explanation": "Requires lead/concrete."
+    },
+    {
+      "question": "Genetic radiation damage affects:",
+      "options": [
+        "Only the exposed person",
+        "Future generations via germ cells",
+        "No one",
+        "Plants only"
+      ],
+      "answer": "B",
+      "explanation": "Gonadal dose."
+    }
+  ],
+  "specialNotes": [
+    "Half-life concept explains storage duration — define it in one line."
+  ],
+  "importantNotes": [
+    "Hazards: accidents, waste, weapons.",
+    "Effects: somatic + genetic; protection: time-distance-shielding."
+  ],
+  "importantTasks": [
+    "State the three protection principles and compare three radiation types."
   ]
 }

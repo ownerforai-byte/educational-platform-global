@@ -19,7 +19,6 @@
     "**LPP outcomes — classified**\n\n| Outcome | When | Meaning |\n|---|---|---|\n| Unique | One vertex | Standard |\n| Multiple | An edge | Segment optimal |\n| Unbounded | Open region | Check reality |"
   ],
   "confusion": [
-    "❌ treat \"Maximization\" as one blob → ✅ split into: maximization, minimization problems.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -67,5 +66,88 @@
       "answer": "True",
       "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
     }
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Maximise Z = 5x + 4y subject to x ≤ 4, y ≤ 6, x + y ≤ 9, x,y ≥ 0.",
+      "steps": [
+        "Vertices: (0,0), (4,0), (4,5), (3,6), (0,6)",
+        "Z: 0, 20, 40, 39, 24",
+        "Max at (4,5)"
+      ],
+      "answer": "Z = 40 at x = 4, y = 5."
+    },
+    {
+      "id": "2",
+      "question": "How do you minimise with a lower-bound constraint set?",
+      "steps": [
+        "Same method — corner evaluation",
+        "Minimum of Z at a vertex",
+        "Feasible region often unbounded below-left"
+      ],
+      "answer": "Same corner-point procedure; pick the smallest Z."
+    },
+    {
+      "id": "3",
+      "question": "What does a diet problem minimise?",
+      "steps": [
+        "Cost objective",
+        "Subject to nutrition minimums",
+        "Classic minimisation LPP"
+      ],
+      "answer": "Cost subject to ≥ nutrient constraints."
+    }
+  ],
+  "examNotes": [
+    " Maximisation and minimisation share the machinery — only the choice of best vertex flips.",
+    "For minimisation with ≥ constraints, the origin is usually infeasible — the region sits away from O."
+  ],
+  "mcs": [
+    {
+      "question": "In a minimisation LPP the best vertex has:",
+      "options": [
+        "Largest Z",
+        "Smallest Z",
+        "Z = 0",
+        "No Z"
+      ],
+      "answer": "B",
+      "explanation": "Minimise = smallest objective value."
+    },
+    {
+      "question": "Multiple optimal solutions appear when:",
+      "options": [
+        "Region is a point",
+        "Objective is parallel to a binding edge",
+        "Z is negative",
+        "Constraints are equalities"
+      ],
+      "answer": "B",
+      "explanation": "Constant Z along that edge."
+    },
+    {
+      "question": "Diet problems typically:",
+      "options": [
+        "Maximise nutrients",
+        "Minimise cost",
+        "Maximise weight",
+        "Ignore constraints"
+      ],
+      "answer": "B",
+      "explanation": "Cheapest way to meet nutrition."
+    }
+  ],
+  "specialNotes": [
+    "Read the question's direction (max profit vs min cost) before choosing the vertex — misreading flips the answer.",
+    "Binding constraints (through the optimal vertex) identify which resources are exhausted — the managerial reading."
+  ],
+  "importantTasks": [
+    "Solve one maximisation and one minimisation LPP completely.",
+    "Identify the binding constraints at an optimum and interpret them."
+  ],
+  "importantNotes": [
+    "Same corner-point method for max and min; direction decides which vertex wins.",
+    "Binding constraints pass through the optimal vertex — interpret them as exhausted resources."
   ]
 }

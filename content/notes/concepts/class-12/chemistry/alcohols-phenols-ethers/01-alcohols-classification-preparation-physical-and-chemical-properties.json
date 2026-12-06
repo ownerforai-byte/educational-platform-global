@@ -26,7 +26,6 @@
     "**Alcohols — preparation routes classified**\n\n| Route | Reagents | Product |\n|---|---|---|\n| Haloalkane | aq. KOH | Alcohol |\n| Alkene hydration | H2O/H+ | Markovnikov alcohol |\n| Reduction | LiAlH4 of RCHO/RCOOR | 1-ary alcohol |\n| Grignard | RMgX + aldehyde then H2O | 2-ary (or 3-ary) alcohol |"
   ],
   "confusion": [
-    "❌ treat \"Alcohols\" as one blob → ✅ split into: alcohols, classification, preparation.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list.",
     "❌ skip the key fact → ✅ force on moving charge f = q(v×b); on a wire f = bil sinθ.."
@@ -62,9 +61,8 @@
     "L = NΦ/I"
   ],
   "numericals": [
-    "Use  F = qvB sinθ  — pick reasonable values, solve, and check the units.",
-    "Use  ε = −N dΦ/dt  — pick reasonable values, solve, and check the units.",
-    "Use  F = BIL  — pick reasonable values, solve, and check the units."
+    "Victor Meyer test logic: nitroalkane → nitronic acid → red with HNO₂ = 1°, blue = 2°, colourless = 3° — classify given isomers.",
+    "Dehydration temperature: ethanol → ether at 140 °C but ethene at 170 °C — same reagent, temperature decides."
   ],
   "keyPoints": [
     "• Alcohols",
@@ -101,5 +99,98 @@
     "Trick 2: Preparation bank: hydration of alkenes (Markovnikov, H2SO4), hydroboration (anti-Markovnikov), reduction of carbonyls (NaBH4/LiAlH4), Grignard + aldehyde/ketone, alkyl halide + aq. KOH.",
     "Trick 3: b.p. order: 3° < 2° < 1° (branching lowers surface area); alcohols >> alkanes of similar mass (H-bonding) — the two comparison lines.",
     "Trick 4: Lucas test: 3° immediate cloudiness, 2° in minutes, 1° no reaction at room temperature — the identification test to quote."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Classify alcohols and give one preparation route each for 1°, 2° and 3°.",
+      "steps": [
+        "1°/2°/3° by the carbon bearing –OH",
+        "1° — hydroboration or Grignard + HCHO",
+        "2° — Grignard + aldehyde; 3° — Grignard + ketone (or hydration of alkene)"
+      ],
+      "answer": "Classified by α-carbon substitution; Grignard additions give each class."
+    },
+    {
+      "id": "2",
+      "question": "Contrast the reactions of 1°, 2° and 3° alcohols with Luca's reagent.",
+      "steps": [
+        "Conc. HCl + anhydrous ZnCl₂",
+        "3° — immediate turbidity",
+        "2° — minutes; 1° — no turbidity at room T"
+      ],
+      "answer": "Turbidity speed = carbocation stability order 3° > 2° > 1°."
+    },
+    {
+      "id": "3",
+      "question": "Write the dehydration of alcohols and its order of ease.",
+      "steps": [
+        "conc. H₂SO₄/Al₂O₃, heat → alkene",
+        "Ease: 3° > 2° > 1° (carbocation stability)",
+        "Saytzeff product major"
+      ],
+      "answer": "3° dehydrates easiest; E1 via carbocation."
+    },
+    {
+      "id": "4",
+      "question": "Distinguish oxidation products of 1° and 2° alcohols.",
+      "steps": [
+        "1° + K₂Cr₂O₇ → aldehyde → acid (distil off aldehyde to stop)",
+        "2° → ketone (stops)",
+        "3° — resistant (no α-H)"
+      ],
+      "answer": "1°→RCHO/RCOOH; 2°→R₂CO; 3° resists mild oxidation."
+    }
+  ],
+  "examNotes": [
+    "Classification tests: Luca's (3 fastest) and Victor Meyer (colour code) — quote both with the reason (carbocation/radical stability).",
+    "Preparation answers: Grignard + carbonyl type determines alcohol class — state the pairing table."
+  ],
+  "mcs": [
+    {
+      "question": "Luca's reagent is:",
+      "options": [
+        "Conc. HCl + ZnCl₂",
+        "HNO₃",
+        "KMnO₄",
+        "NaOH"
+      ],
+      "answer": "A",
+      "explanation": "Anhydrous ZnCl₂ in conc. HCl — tests alcohol class by turbidity speed."
+    },
+    {
+      "question": "Tertiary alcohols on oxidation give:",
+      "options": [
+        "Aldehydes",
+        "Ketones",
+        "Acids",
+        "Resist mild oxidation"
+      ],
+      "answer": "D",
+      "explanation": "No α-H on the carbinol carbon."
+    },
+    {
+      "question": "Ethanol + conc. H₂SO₄ at 140 °C gives:",
+      "options": [
+        "Ethene",
+        "Diethyl ether",
+        "Ethyl hydrogen sulphate only",
+        "Acetaldehyde"
+      ],
+      "answer": "B",
+      "explanation": "Two alcohol molecules condense — ether formation."
+    }
+  ],
+  "specialNotes": [
+    "Glycerol (trihydric) tests: CuO/heat turns bismuth nitrate white and the acrolein smell distinguishes it — the polyhydric special case.",
+    "Hydroboration gives anti-Markovnikov alcohol (1°) while direct hydration gives 2°/3° — the contrast pair to quote."
+  ],
+  "importantTasks": [
+    "Tabulate 1°/2°/3° against Luca's, Victor Meyer and oxidation product columns.",
+    "Write Grignard routes to 2-butanol and 2-methyl-2-propanol."
+  ],
+  "importantNotes": [
+    "Luca's test speed (3° instant) tracks carbocation stability; Victor Meyer colour codes 1°/2°/3°.",
+    "Dehydration ease and oxidation products both follow 1°/2°/3° — one order, two consequences."
   ]
 }

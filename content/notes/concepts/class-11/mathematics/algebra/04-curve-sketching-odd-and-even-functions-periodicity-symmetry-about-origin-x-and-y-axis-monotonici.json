@@ -21,7 +21,6 @@
     "```svg Even: mirror in y-axis; odd: rotate 180°\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><line x1=\"80\" y1=\"120\" x2=\"280\" y2=\"120\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"40\" x2=\"180\" y2=\"200\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><path d=\"M110 80 Q 180 40 250 80\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M110 160 Q 180 200 250 160\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"180\" y=\"230\" fill=\"#1d4ed8\">even: f(&#8722;x) = f(x)</text><line x1=\"380\" y1=\"120\" x2=\"580\" y2=\"120\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><line x1=\"480\" y1=\"40\" x2=\"480\" y2=\"200\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><path d=\"M410 170 C 440 170, 450 120, 480 120 C 510 120, 520 70, 550 70\" fill=\"none\" stroke=\"#166534\" stroke-width=\"2.5\"/><text x=\"480\" y=\"230\" fill=\"#166534\">odd: f(&#8722;x) = &#8722;f(x)</text></g></svg>\n```"
   ],
   "confusion": [
-    "❌ treat \"Curve sketching\" as one blob → ✅ split into: curve sketching, even functions, periodicity.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ answer with no steps → ✅ show each step and box the result."
   ],
@@ -149,5 +148,89 @@
   ],
   "examNotes": [
     "For odd/even questions, write the comparison chain f(-x) -> simplify -> equals f(x) or -f(x) or neither - the verdict needs the simplified middle step."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the domain of f(x) = 1/(x² − 4).",
+      "steps": [
+        "Denominator ≠ 0",
+        "x² ≠ 4 → x ≠ ±2"
+      ],
+      "answer": "ℝ − {−2, 2}."
+    },
+    {
+      "id": "2",
+      "question": "Find the range of f(x) = x² + 1.",
+      "steps": [
+        "x² ≥ 0 for all real x",
+        "x² + 1 ≥ 1",
+        "Every value ≥ 1 attained"
+      ],
+      "answer": "[1, ∞)."
+    },
+    {
+      "id": "3",
+      "question": "If f(x) = 2x + 3 and g(x) = x², find (f∘g)(x) and (g∘f)(x).",
+      "steps": [
+        "f∘g: f(g(x)) = 2x² + 3",
+        "g∘f: g(f(x)) = (2x+3)²",
+        "They differ — composition is not commutative"
+      ],
+      "answer": "(f∘g)(x) = 2x²+3; (g∘f)(x) = (2x+3)²."
+    },
+    {
+      "id": "4",
+      "question": "Show f(x) = 2x + 5 is one-one and onto (bijective) on ℝ.",
+      "steps": [
+        "One-one: f(a)=f(b) → 2a+5=2b+5 → a=b",
+        "Onto: y = 2x+5 → x = (y−5)/2 exists for every y",
+        "Both hold → bijection"
+      ],
+      "answer": "Bijective; f⁻¹(x) = (x−5)/2."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The domain of √(x − 3) is:",
+      "options": [
+        "ℝ",
+        "[3, ∞)",
+        "(3, ∞)",
+        "(−∞, 3]"
+      ],
+      "answer": "B",
+      "explanation": "Radical needs x − 3 ≥ 0; the endpoint is allowed."
+    },
+    {
+      "question": "f is one-one if:",
+      "options": [
+        "f(a) = f(b) ⇒ a = b",
+        "Every y has a pre-image",
+        "f is continuous",
+        "f(0) = 0"
+      ],
+      "answer": "A",
+      "explanation": "Distinct inputs give distinct outputs."
+    },
+    {
+      "question": "(f∘g)(x) means:",
+      "options": [
+        "f(x)·g(x)",
+        "f(g(x))",
+        "g(f(x))",
+        "f(x) + g(x)"
+      ],
+      "answer": "B",
+      "explanation": "Composition applies g first, then f."
+    }
+  ],
+  "specialNotes": [
+    "Domain blockers: division by zero, even roots of negatives, log of non-positives — scan for all three before answering.",
+    "Inverse exists only for bijections; graph of f⁻¹ is the mirror of f in y = x."
+  ],
+  "importantTasks": [
+    "Compute domain and range for one rational and one radical function.",
+    "Verify one inverse function by composing both ways."
   ]
 }

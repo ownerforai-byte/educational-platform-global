@@ -23,7 +23,6 @@
     "**Proteins — structure levels classified**\n\n| Level | Stabiliser | Loss means |\n|---|---|---|\n| Primary | Peptide bonds | Sequence |\n| Secondary | H-bonds | Helix/sheet |\n| Tertiary | All forces | 3D fold |\n| Denaturation | Heat/pH disrupts | Function lost |"
   ],
   "confusion": [
-    "❌ treat \"Proteins\" as one blob → ✅ split into: proteins, amino acids, peptide bond.",
     "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
     "❌ no diagram → ✅ add one labelled figure / structured list."
   ],
@@ -83,5 +82,102 @@
     "Trick 2: Zwitterion: at the isoelectric point the amino acid carries both NH3+ and COO− — explains high melting points and amphoteric behaviour.",
     "Trick 3: Essential amino acids: cannot be synthesised by the body (valine, leucine, lysine...) — quote 3 names for the 1-marker.",
     "Trick 4: Denaturation destroys secondary/tertiary structure (heat, acid, urea) but NOT the primary sequence — coagulation of egg white is the example."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Describe the structure levels of proteins.",
+      "steps": [
+        "Primary — amino-acid sequence (peptide bonds)",
+        "Secondary — α-helix/β-sheet (H-bonds)",
+        "Tertiary — 3-D folding; Quaternary — multi-subunit assembly"
+      ],
+      "answer": "Primary → secondary → tertiary → quaternary."
+    },
+    {
+      "id": "2",
+      "question": "Write the peptide bond formation reaction.",
+      "steps": [
+        "–COOH of one amino acid + –NH₂ of next",
+        "Condensation loses H₂O",
+        "–CO–NH– amide linkage (partial double-bond character, planar)"
+      ],
+      "answer": "Two amino acids → dipeptide + H₂O via the peptide (amide) bond."
+    },
+    {
+      "id": "3",
+      "question": "Define denaturation with examples.",
+      "steps": [
+        "Heat/pH disrupts secondary/tertiary structure",
+        "Primary structure (sequence) intact",
+        "Boiled egg, curdled milk, alcohol disinfection"
+      ],
+      "answer": "Loss of 3-D structure (and function) without bond-sequence change."
+    },
+    {
+      "id": "4",
+      "question": "State the zwitterion behaviour of amino acids.",
+      "steps": [
+        "–NH₂ protonated to –NH₃⁺, –COOH deprotonated to –COO⁻",
+        "Net zero at the isoelectric point",
+        "High m.p. and water solubility follow"
+      ],
+      "answer": "Dipolar ions around pH 6; behaviour changes with pH."
+    }
+  ],
+  "examNotes": [
+    "Bond-stability answers: peptide bond has partial double-bond character (resonance) → rigid, planar — the structural consequence is the mark.",
+    "Denaturation questions: always state 'primary structure intact' — that clause separates denaturation from hydrolysis."
+  ],
+  "mcs": [
+    {
+      "question": "The peptide bond is:",
+      "options": [
+        "An ester",
+        "An amide (–CO–NH–)",
+        "An ether",
+        "An anhydride"
+      ],
+      "answer": "B",
+      "explanation": "Formed by condensation of –COOH with –NH₂."
+    },
+    {
+      "question": "Denaturation destroys:",
+      "options": [
+        "Primary structure",
+        "Secondary and tertiary structure",
+        "Peptide bonds",
+        "Amino acids"
+      ],
+      "answer": "B",
+      "explanation": "Folding unravels; sequence remains."
+    },
+    {
+      "question": "At its isoelectric point an amino acid exists as:",
+      "options": [
+        "Cation",
+        "Anion",
+        "Zwitterion",
+        "Neutral molecule"
+      ],
+      "answer": "C",
+      "explanation": "Both charges present, net zero."
+    }
+  ],
+  "specialNotes": [
+    "Essential amino acids (8 for adults) cannot be synthesised — lysine, tryptophan etc.; a standard 2-mark list.",
+    "Fibrous (keratin, collagen) vs globular (haemoglobin, enzymes) proteins tie structure class to function — one contrast line."
+  ],
+  "importantTasks": [
+    "Draw the four structure levels schematically with the forces holding each.",
+    "Write the dipeptide formation between glycine and alanine, naming the bond."
+  ],
+  "numericals": [
+    "Peptide-bond count: a 100-residue protein has 99 peptide bonds (linear chain) — sequence arithmetic.",
+    "Isoelectric point: glycine pI ≈ 6.0 — neutral zwitterion at pH 6, cation below, anion above."
+  ],
+  "importantNotes": [
+    "The peptide bond is a planar, resonance-stiffened amide — it fixes the backbone geometry.",
+    "Denaturation unravels secondary/tertiary structure only; the primary sequence survives."
   ]
 }

@@ -20,7 +20,11 @@
     "**NEB 2022 (verified PYQ): What happens when but-2-ene is treated with ozone followed by zinc and water? Give the equations involved and identify the products. (3m)** — **Step 1 — ozonide formation (at ~195 K):** CH₃–CH=CH–CH₃ + O₃ → **but-2-ene ozonide** (a cyclic peroxide across the double bond). **Step 2 — reductive cleavage (Zn/H₂O):** the ozonide decomposes to carbonyl fragments: **CH₃–CH=CH–CH₃ → 2 CH₃CHO** — **two molecules of ethanal (acetaldehyde)**. Because but-2-ene is symmetrical, both fragments are identical; an unsymmetrical alkene would give two different carbonyls, letting the original C=C position be reconstructed.",
     "```svg Markovnikov vs peroxide (anti-Markovnikov) addition of HBr\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">CH&#8323;CH=CH&#8322; + HBr:</text><text x=\"60\" y=\"105\">no peroxide: 2-bromobutane (Markovnikov)</text><text x=\"60\" y=\"135\">with peroxide: 1-bromobutane (anti-Markovnikov)</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">peroxide effect only for HBr — HCl and HI ignore it</text></svg>\n```"
   ],
-  "confusion": [],
+  "confusion": [
+    "❌ Markovnikov's rule puts H on the carbon with fewer hydrogens. ✅ The negative part (Br⁻) goes to the H-poorer carbon; H⁺ goes to the H-richer one — backwards is the classic error.",
+    "❌ Peroxide effect changes the product by changing the rule. ✅ It changes the mechanism — radical chain instead of carbocation — so the anti-Markovnikov product forms.",
+    "❌ Markovnikov addition is irrelevant to water addition. ✅ It applies equally: propene + H₂O (H₂SO₄) gives propan-2-ol, not propan-1-ol."
+  ],
   "bounds": [
     "Covers only: chemical properties of alkenes: addition reaction with hx, markovnikov's addition, peroxide effect, h2so4 only (within Hydrocarbons).",
     "Out of scope here: topics of neighbouring units in Chemistry — don't mix them.",

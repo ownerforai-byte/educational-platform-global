@@ -5,7 +5,9 @@ import { logger } from "firebase-functions";
 const communityBotApiBase = defineString("COMMUNITY_BOT_API_BASE", { default: "" });
 const communityBotCronKey = defineString("COMMUNITY_BOT_CRON_KEY", { default: "" });
 
-async function postCommunityBotCron(path: "daily-public" | "profile-discovery" | "reminders"): Promise<void> {
+async function postCommunityBotCron(
+  path: "daily-public" | "profile-discovery" | "reminders" | "pyq-reminders",
+): Promise<void> {
   const base = communityBotApiBase.value().replace(/\/+$/, "");
   const key = communityBotCronKey.value();
   if (!base || !key) {
@@ -55,6 +57,23 @@ export const studyRemindersCron = onSchedule(
   },
   async () => {
     await postCommunityBotCron("reminders");
+  },
+);
+
+/**
+ * Every 30 minutes — pre-generate Veer's full answer for a previous-year
+ * question and push it, walking the subjects one by one (subject = slot %
+ * subject count, so each subject gets a turn in rotation).
+ */
+export const pyqAwareReminderCron = onSchedule(
+  {
+    schedule: "*/30 * * * *",
+    timeZone: "Asia/Kathmandu",
+    retryCount: 0,
+    timeoutSeconds: 540,
+  },
+  async () => {
+    await postCommunityBotCron("pyq-reminders");
   },
 );
 

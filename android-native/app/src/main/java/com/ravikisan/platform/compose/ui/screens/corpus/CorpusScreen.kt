@@ -1,5 +1,7 @@
 package com.ravikisan.platform.compose.ui.screens.corpus
 
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -125,7 +127,15 @@ fun CorpusScreen(
                     else CorpusReader(item)
                 } else {
                     val all = corpusItems(catalog, data)
-                    val filtered = all.filter {
+                    // Subject filter chips (the website's per-subject tabs) -
+                    // only when the catalog's rows carry a subject-ish section.
+                    val subjects = all.map { it.section.substringBefore(" · ") }
+                        .filter { it.isNotBlank() }
+                        .distinct()
+                    var subjectFilter by remember(catalog) { mutableStateOf<String?>(null) }
+                    val bySubject = if (subjectFilter == null) all
+                        else all.filter { it.section.substringBefore(" · ") == subjectFilter }
+                    val filtered = bySubject.filter {
                         query.isBlank() || listOf(it.title, it.subtitle, it.section).any { text -> text.contains(query, ignoreCase = true) }
                     }
                     if (all.size > 8) {
@@ -146,6 +156,27 @@ fun CorpusScreen(
                         contentPadding = PaddingValues(bottom = 24.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
+                        if (subjects.size > 2) {
+                            item(key = "subject-chips") {
+                                Row(
+                                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    androidx.compose.material3.FilterChip(
+                                        selected = subjectFilter == null,
+                                        onClick = { subjectFilter = null },
+                                        label = { Text("All") },
+                                    )
+                                    subjects.forEach { s ->
+                                        androidx.compose.material3.FilterChip(
+                                            selected = subjectFilter == s,
+                                            onClick = { subjectFilter = if (subjectFilter == s) null else s },
+                                            label = { Text(s) },
+                                        )
+                                    }
+                                }
+                            }
+                        }
                         items(filtered, key = { it.id }) { item ->
                             Card(onClick = { onOpenItem(item) }, modifier = Modifier.fillMaxWidth(), shape = RnShapes.xl) {
                                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {

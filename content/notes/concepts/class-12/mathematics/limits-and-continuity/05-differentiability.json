@@ -26,7 +26,6 @@
     "Solve at least 5 problems on differentiability from your textbook.",
     "Try to derive the key formulas from first principles.",
     "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type.",
     "one worked example for \"Differentiability and its relation with continuity\" — check units / edge cases.",
     "recall card: definition → formula → limit → one error to avoid."
   ],
@@ -68,11 +67,8 @@
   ],
   "summary": "Differentiability is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Differentiability applies",
-    "Note 2: Differentiability connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Differentiability",
-    "Note 4: Remember the units and dimensions involved in Differentiability",
-    "Note 5: Differentiability frequently appears in examination questions"
+    "Vertical tangents (y = x^(1/3) at 0) are continuous with infinite slope — a third failure mode besides corners.",
+    "Piecewise differentiability checks happen at the joints only — interior pieces are smooth by construction."
   ],
   "importantStatements": [
     "Statement 1: Definition of Differentiability",
@@ -82,11 +78,8 @@
     "Statement 5: Corollary or consequence of Differentiability"
   ],
   "importantNotes": [
-    "Note 1: Differentiability is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Differentiability",
-    "Note 3: Differentiability has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Differentiability",
-    "Note 5: Cross-check your answers using alternative methods for Differentiability"
+    "Differentiable ⇔ one-sided derivatives exist and agree — the operational test.",
+    "differentiable ⊂ continuous (strict): |x| is the canonical counterexample."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Differentiability formula",
@@ -96,41 +89,44 @@
     "Trick 5: Time-saving approach for Differentiability problems"
   ],
   "examNotes": [
-    "Focus on numerical problems from Differentiability",
+    "Differentiability checks: compute both one-sided derivatives at the joint — unequal means non-differentiable.",
     "Practice previous year questions on Differentiability",
     "Learn the derivations for Differentiability thoroughly",
     "Review common mistakes related to Differentiability"
   ],
   "mcs": [
     {
-      "question": "The primary application of Differentiability is in:",
+      "question": "Differentiability implies:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Discontinuity",
+        "Continuity",
+        "Uniform continuity only",
+        "Nothing"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Smoothness forces no gaps."
     },
     {
-      "question": "For Differentiability, which condition is necessary?",
+      "question": "A corner point has:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "No limit",
+        "One-sided slopes that differ",
+        "Infinite slope",
+        "No value"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Left ≠ right derivative."
     },
     {
-      "question": "What is the unit/dimension used in Differentiability?",
+      "question": "If f is differentiable at a, the derivative equals:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "The left derivative",
+        "The right derivative",
+        "Both (they agree)",
+        "Zero"
       ],
-      "answer": "A"
+      "answer": "C",
+      "explanation": "Common value of the one-sided derivatives."
     },
     {
       "question": "Which statement about Differentiability is FALSE?",
@@ -151,15 +147,12 @@
     "Concept 5: Connection between Differentiability and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Differentiability",
-    "Task 2: Derive the main formula for Differentiability",
-    "Task 3: Create a concept map for Differentiability",
-    "Task 4: Practice previous year exam questions on Differentiability",
-    "Task 5: Explain Differentiability to a peer or study group"
+    "Test differentiability of three piecewise functions at their joints.",
+    "Prove differentiable ⇒ continuous in four lines."
   ],
   "numericals": [
-    "Use  lim sin x/x = 1 (x→0, rad)  — pick reasonable values, solve, and check the units.",
-    "Use  (1+x)^{1/x} → e as x→0  — pick reasonable values, solve, and check the units."
+    "f(x) = x² for x ≤ 1, 2x−1 for x > 1: continuous at 1 (1 = 1); left derivative 2 = right derivative 2 → differentiable.",
+    "f(x) = x|x| is differentiable everywhere (smoothing the corner) — a contrast to |x|."
   ],
   "mcqs": [
     {
@@ -179,5 +172,37 @@
     "Out of scope here: topics of neighbouring units in Mathematics — don't mix them.",
     "State the limit / condition where a formula or rule stops being valid before applying it.",
     "Limit to remember: indeterminate forms 0/0, ∞/∞, 0·∞ → l'hôpital: lim f/g = lim f'/g' (when applicable)."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Define differentiability at a point via one-sided derivatives.",
+      "steps": [
+        "Left derivative: lim(h→0⁻) [f(a+h) − f(a)]/h",
+        "Right derivative similarly",
+        "Equal ⇒ differentiable"
+      ],
+      "answer": "Left and right derivative exist and agree."
+    },
+    {
+      "id": "2",
+      "question": "Show |x| is not differentiable at 0.",
+      "steps": [
+        "Right derivative: +1",
+        "Left derivative: −1",
+        "Disagree → no derivative"
+      ],
+      "answer": "One-sided slopes ±1 differ — corner."
+    },
+    {
+      "id": "3",
+      "question": "State the relation between differentiability and continuity.",
+      "steps": [
+        "Differentiable ⇒ continuous (proof via limit algebra)",
+        "Continuous ⇏ differentiable (|x| counterexample)",
+        "One-way implication"
+      ],
+      "answer": "Differentiability is strictly stronger."
+    }
   ]
 }

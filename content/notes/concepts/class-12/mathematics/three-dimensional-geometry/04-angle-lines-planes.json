@@ -17,8 +17,7 @@
   "practice": [
     "Solve at least 5 problems on angle between lines and planes from your textbook.",
     "Try to derive the key formulas from first principles.",
-    "Create a summary sheet with all important formulas and theorems.",
-    "Practice identifying which method/formula to apply in each problem type."
+    "Create a summary sheet with all important formulas and theorems."
   ],
   "universalFacts": [
     "This topic is a cornerstone of the mathematics curriculum and appears consistently in examinations.",
@@ -54,11 +53,8 @@
   ],
   "summary": "Angle Between Lines and Planes is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
   "specialNotes": [
-    "Note 1: Pay attention to the conditions under which Angle Between Lines and Planes applies",
-    "Note 2: Angle Between Lines and Planes connects to multiple other topics in Science",
-    "Note 3: Practice numerical problems regularly for mastery of Angle Between Lines and Planes",
-    "Note 4: Remember the units and dimensions involved in Angle Between Lines and Planes",
-    "Note 5: Angle Between Lines and Planes frequently appears in examination questions"
+    "Line–plane angle is the complement of the line–normal angle — hence the sine formula.",
+    "Absolute values keep angles in [0, π/2] — state the convention."
   ],
   "importantStatements": [
     "Statement 1: Definition of Angle Between Lines and Planes",
@@ -68,11 +64,8 @@
     "Statement 5: Corollary or consequence of Angle Between Lines and Planes"
   ],
   "importantNotes": [
-    "Note 1: Angle Between Lines and Planes is based on fundamental principles",
-    "Note 2: Remember the distinction between different types in Angle Between Lines and Planes",
-    "Note 3: Angle Between Lines and Planes has both theoretical and practical significance",
-    "Note 4: Study the derivations step by step for Angle Between Lines and Planes",
-    "Note 5: Cross-check your answers using alternative methods for Angle Between Lines and Planes"
+    "Line-line: cosθ = d₁·d₂/(|d₁||d₂|); plane-plane: normals; line-plane: sinθ = |d·n|/(|d||n|).",
+    "Dot product zero tests: perpendicularity of lines, parallelism of line-plane."
   ],
   "examShortTricks": [
     "Trick 1: Quick method to identify applicable Angle Between Lines and Planes formula",
@@ -89,34 +82,37 @@
   ],
   "mcs": [
     {
-      "question": "The primary application of Angle Between Lines and Planes is in:",
+      "question": "Angle between two planes equals the angle between their:",
       "options": [
-        "Field A",
-        "Field B",
-        "Field C",
-        "Field D"
+        "Traces",
+        "Normals",
+        "Intercepts",
+        "Distances"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "Normal directions encode orientation."
     },
     {
-      "question": "For Angle Between Lines and Planes, which condition is necessary?",
+      "question": "Line parallel to plane when:",
       "options": [
-        "Condition A",
-        "Condition B",
-        "Condition C",
-        "Condition D"
+        "DR·normal = 0",
+        "DR ∥ normal",
+        "d = 0",
+        "Slopes equal"
       ],
-      "answer": "A"
+      "answer": "A",
+      "explanation": "Direction lies in the plane."
     },
     {
-      "question": "What is the unit/dimension used in Angle Between Lines and Planes?",
+      "question": "cosθ between lines uses:",
       "options": [
-        "Unit A",
-        "Unit B",
-        "Unit C",
-        "Unit D"
+        "Sine",
+        "Dot product of DRs normalised",
+        "Cross product only",
+        "Areas"
       ],
-      "answer": "A"
+      "answer": "B",
+      "explanation": "cosθ = (d₁·d₂)/(|d₁||d₂|)."
     },
     {
       "question": "Which statement about Angle Between Lines and Planes is FALSE?",
@@ -137,10 +133,43 @@
     "Concept 5: Connection between Angle Between Lines and Planes and other topics"
   ],
   "importantTasks": [
-    "Task 1: Solve 10 numerical problems on Angle Between Lines and Planes",
-    "Task 2: Derive the main formula for Angle Between Lines and Planes",
-    "Task 3: Create a concept map for Angle Between Lines and Planes",
-    "Task 4: Practice previous year exam questions on Angle Between Lines and Planes",
-    "Task 5: Explain Angle Between Lines and Planes to a peer or study group"
+    "Compute two line-line, two plane-plane and one line-plane angle.",
+    "Classify three line-plane pairs as parallel, perpendicular or oblique."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Find the angle between two lines with DRs (1,1,2) and (2,−1,1).",
+      "steps": [
+        "cosθ = (a₁a₂+b₁b₂+c₁c₂)/(mag·mag)",
+        "= (2−1+2)/(√6·√6) = 3/6",
+        "θ = 60°"
+      ],
+      "answer": "60°."
+    },
+    {
+      "id": "2",
+      "question": "Find the angle between planes 2x−y+z=3 and x+y−2z=1.",
+      "steps": [
+        "Cosine of angle between NORMALS = cos of angle between planes",
+        "Normals (2,−1,1), (1,1,−2): dot = 2−1−2 = −1",
+        "cosθ = 1/6 (absolute)"
+      ],
+      "answer": "cosθ = |−1|/6 → θ ≈ 80.4°."
+    },
+    {
+      "id": "3",
+      "question": "State when a line is parallel to a plane.",
+      "steps": [
+        "Line DRs ⊥ plane normal",
+        "a₁a₂ + b₁b₂ + c₁c₂ = 0",
+        "Angle between them = 90°... line lies in/parallel"
+      ],
+      "answer": "DR·normal = 0."
+    }
+  ],
+  "numericals": [
+    "Line-plane angle: sinθ = |DR·n|/(|DR||n|) — note the sine, not cosine, for line-to-plane.",
+    "Perpendicular line-plane: DR ∥ normal — the dot product maximal case."
   ]
 }
