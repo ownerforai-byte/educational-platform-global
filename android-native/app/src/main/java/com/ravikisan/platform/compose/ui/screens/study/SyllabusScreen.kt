@@ -3,8 +3,10 @@ package com.ravikisan.platform.compose.ui.screens.study
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -126,12 +128,14 @@ private fun LowerSubjectList(
     onPickSubject: (String) -> Unit,
 ) {
     ScreenScaffold(title = klass.name, subtitle = "Choose a subject", onBack = onBack) {
-        items(klass.subjects, key = { it.slug }) { subject ->
-            ListCard(
-                title = "${CurriculumSurfaceMeta.subjectGlyph(subject.slug)} ${subject.name}",
-                subtitle = CurriculumSurfaceMeta.subjectTagline(subject.name) ?: "${subject.units.size} units",
-                onClick = { onPickSubject(subject.slug) },
-            )
+        items(klass.subjects.chunked(2), key = { pair -> pair.joinToString("|") { it.slug } }) { pair ->
+            SubjectCardRow(pair) { subject ->
+                SubjectCard(
+                    title = "${CurriculumSurfaceMeta.subjectGlyph(subject.slug)} ${subject.name}",
+                    subtitle = CurriculumSurfaceMeta.subjectTagline(subject.name) ?: "${subject.units.size} units",
+                    onClick = { onPickSubject(subject.slug) },
+                )
+            }
         }
     }
 }
@@ -209,13 +213,16 @@ private fun SubjectList(
         subtitle = "Choose a subject",
         onBack = onBack,
     ) {
-        items(klass.subjects, key = { it.slug }) { subject ->
-            // Web class-hub subject cards carry the glyph + tagline identity.
-            ListCard(
-                title = "${CurriculumSurfaceMeta.subjectGlyph(subject.slug)} ${subject.name}",
-                subtitle = CurriculumSurfaceMeta.subjectTagline(subject.name) ?: "Open units",
-                onClick = { onPickSubject(subject.slug) },
-            )
+        // Two cards per row, like the web Learn grid.
+        items(klass.subjects.chunked(2), key = { pair -> pair.joinToString("|") { it.slug } }) { pair ->
+            SubjectCardRow(pair) { subject ->
+                // Web class-hub subject cards carry the glyph + tagline identity.
+                SubjectCard(
+                    title = "${CurriculumSurfaceMeta.subjectGlyph(subject.slug)} ${subject.name}",
+                    subtitle = CurriculumSurfaceMeta.subjectTagline(subject.name) ?: "Open units",
+                    onClick = { onPickSubject(subject.slug) },
+                )
+            }
         }
     }
 }
@@ -386,6 +393,67 @@ private fun ListCard(
                 Icons.AutoMirrored.Filled.ArrowForward,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+/** Two cards side by side; an odd last card keeps half the row. */
+@Composable
+private fun <T> SubjectCardRow(
+    pair: List<T>,
+    card: @Composable (T) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        pair.forEach { item ->
+            Column(Modifier.weight(1f).fillMaxHeight()) { card(item) }
+        }
+        if (pair.size == 1) Spacer(Modifier.weight(1f))
+    }
+}
+
+/**
+ * Compact subject card for the two-column Learn grid. The old full-width
+ * ListCard stayed readable side by side; this keeps it short (title, tagline,
+ * arrow) so long NEB subject names still wrap cleanly in half width.
+ */
+@Composable
+private fun SubjectCard(
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit,
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .fillMaxHeight()
+            .clickable(onClick = onClick),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+    ) {
+        Column(Modifier.padding(12.dp)) {
+            Text(
+                title,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 2,
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+            )
+            Spacer(Modifier.height(6.dp))
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowForward,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.height(16.dp),
             )
         }
     }
