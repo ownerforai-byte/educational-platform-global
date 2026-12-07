@@ -19,6 +19,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -214,6 +215,16 @@ internal fun withNativeThemeHint(url: String, isDark: Boolean): String {
 }
 
 /**
+ * Marks a path with its SENDER so the website identifies the app instantly:
+ * `from=app` for links the app hands to the website (the mirror of the
+ * website's `?app=1` verified links that hand off to the app).
+ */
+internal fun withSourceMarker(path: String, source: String): String {
+    val sep = if (path.contains('?')) "&" else "?"
+    return "$path${sep}from=$source"
+}
+
+/**
  * Resolves a fresh Firebase ID token for the natively signed-in account (the
  * 60-minute JWT is renewed by the Firebase SDK when needed), persists it, and
  * writes it as the website session cookie. Must complete BEFORE a page loads so
@@ -324,6 +335,19 @@ fun WebContentScreen(
             title = title,
             subtitle = "harindrasah.com.np$normalizedPath",
             showBackButton = showBackButton,
+            onOpenInWebsite = {
+                // App → website sender: the bridge URL carries `from=app`, so the
+                // website identifies the app as the sender instantly.
+                scope.launch {
+                    val targetUrl = AppWebBridgeHandoff.buildAuthenticatedWebUrl(
+                        context,
+                        withSourceMarker(normalizedPath, "app"),
+                    )
+                    runCatching {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(targetUrl)))
+                    }
+                }
+            },
             onBack = {
                 if (!destroyed[0] && canGoBack && !showOffline) {
                     webViewRef?.goBack()
@@ -396,6 +420,7 @@ private fun WebActionStrip(
     title: String,
     subtitle: String,
     showBackButton: Boolean,
+    onOpenInWebsite: () -> Unit,
     onBack: () -> Unit,
     onReload: () -> Unit,
     onOpenExternal: () -> Unit,
@@ -431,6 +456,7 @@ private fun WebActionStrip(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.clickable(onClick = onOpenInWebsite),
                 )
             }
             IconButton(onClick = onReload) {

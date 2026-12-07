@@ -419,7 +419,6 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
         val notification = NotificationCompat.Builder(this, channelId)
             .setSmallIcon(R.drawable.ic_notification)
             .setColor(AppNotificationHelper.BRAND_TEAL)
-            .setSubText(AppNotificationHelper.OFFICIAL_NAME)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))

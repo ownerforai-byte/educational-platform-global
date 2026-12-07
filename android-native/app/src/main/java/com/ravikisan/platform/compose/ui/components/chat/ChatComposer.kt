@@ -3,11 +3,16 @@ package com.ravikisan.platform.compose.ui.components.chat
 import android.content.ContentResolver
 import android.net.Uri
 import android.util.Base64
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
@@ -105,7 +110,21 @@ fun ChatComposer(
     onVoiceInput: (() -> Unit)? = null,
 ) {
     val canSend = enabled && (value.isNotBlank() || attachments.isNotEmpty())
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    // Follow the keyboard instead of snapping over it: the IME inset height is
+    // animated, so the composer glides up as the keyboard opens and back down
+    // as it closes (adjustResize keeps the content above it).
+    val imeBottom = WindowInsets.ime.getBottom(LocalDensity.current)
+    val keyboardPad by animateDpAsState(
+        targetValue = with(LocalDensity.current) { imeBottom.toDp() },
+        animationSpec = tween(durationMillis = 320, easing = FastOutSlowInEasing),
+        label = "composerKeyboardPad",
+    )
+    Column(
+        modifier
+            .fillMaxWidth()
+            .padding(bottom = keyboardPad),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
         if (attachments.isNotEmpty()) {
             Row(
                 Modifier

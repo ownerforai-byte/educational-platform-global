@@ -220,6 +220,7 @@ fun SignupScreen(
             enabled = !busy,
             loading = googleBusy,
             modifier = Modifier.fillMaxWidth(),
+            mode = "signup",
         )
 
         AuthFeedback(message = googleError ?: if (lastAuthViaGoogle) state.error else null)

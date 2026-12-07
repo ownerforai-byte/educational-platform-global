@@ -26,6 +26,11 @@ internal data class PostLoginNotificationSpec(
 /**
  * Local notification dispatcher using official Verner branding,
  * notification icon (`ic_notification`), and launcher large icon (`ic_launcher`).
+ *
+ * The app name appears ONCE per notification, in the title. [OFFICIAL_NAME]
+ * survives only as the brand constant for [BRAND_TEAL]-style styling and is
+ * deliberately NOT set as the notification sub-text (that printed a second
+ * "Verner" under the title).
  */
 object AppNotificationHelper {
 
@@ -217,7 +222,6 @@ object AppNotificationHelper {
             val builder = NotificationCompat.Builder(appContext, channelId)
                 .setSmallIcon(R.drawable.ic_notification)
                 .setColor(BRAND_TEAL)
-                .setSubText(OFFICIAL_NAME)
                 .setContentTitle(title)
                 .setContentText(body)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(body))

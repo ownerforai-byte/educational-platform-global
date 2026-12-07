@@ -9,11 +9,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.lifecycle.lifecycleScope
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import com.ravikisan.platform.compose.core.network.WebAppBridge
 import com.ravikisan.platform.compose.data.auth.GoogleSignInManager
 import com.ravikisan.platform.compose.data.fcm.FcmRegistrar
 import com.ravikisan.platform.compose.navigation.PendingRoute
@@ -22,6 +24,7 @@ import com.ravikisan.platform.compose.navigation.Routes
 import com.ravikisan.platform.compose.ui.screens.auth.LocalGoogleSignInManager
 import com.ravikisan.platform.compose.ui.theme.RnTheme
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 val LocalFcmRegistrar = compositionLocalOf<FcmRegistrar?> { null }
@@ -105,10 +108,19 @@ class MainActivity : ComponentActivity() {
      * FCM tap-through deep links: handles both foreground notification intents
      * from [com.ravikisan.platform.compose.data.fcm.RnFirebaseMessagingService]
      * (`navigateTo`) and background system-tray FCM payloads (`kind` / `deepLink`).
+     *
+     * Web → app handoff links (`rn://app/open?code=VN1.…`) are identified here
+     * by shape alone and redeemed before navigating: a verified code carries its
+     * own authorization, so the destination opens without a tier re-check.
      */
     private fun handleIntent(intent: Intent?) {
         try {
             if (intent == null) return
+            val handoffCode = intentHandoffCode(intent)
+            if (handoffCode != null) {
+                lifecycleScope.launch { redeemHandoffAndNavigate(handoffCode) }
+                return
+            }
             val navigateTo = intent.getStringExtra(EXTRA_NAVIGATE_TO)
                 ?: intent.getStringExtra(EXTRA_DEEP_LINK)
                 ?: intent.getStringExtra(EXTRA_KIND)
@@ -159,6 +171,37 @@ class MainActivity : ComponentActivity() {
         } catch (e: Exception) {
             android.util.Log.e("MainActivity", "Failed to handle intent", e)
         }
+    }
+
+    /** `rn://app/open?code=…` (any entry point) → the raw code, else null. */
+    private fun intentHandoffCode(intent: Intent): String? {
+        val data = intent.data ?: return null
+        val looksLikeHandoff =
+            data.scheme == "rn" && (data.path == "/open" || data.host == "open")
+        if (!looksLikeHandoff) return null
+        val code = data.getQueryParameter("code")
+        val parsed = WebAppBridge.parse(code)
+        if (parsed == null || !parsed.isWebToApp || parsed.isExpired()) return null
+        return code
+    }
+
+    /**
+     * Redeems a web → app code and opens its destination. The code already
+     * proved direction + expiry locally; the backend then verifies the signed
+     * MAC against its stored record and burns it, returning the real tier.
+     * That verified tier is the authorization, so no tier gate applies here.
+     */
+    private suspend fun redeemHandoffAndNavigate(code: String) {
+        val redeemed = WebAppBridge.redeem(code)
+        val path = redeemed?.path?.takeIf { it.startsWith("/") } ?: "/formulas"
+        val title = when {
+            path.startsWith("/formulas") -> "Formula Sheets"
+            else -> path.trim('/').substringAfterLast('/')
+                .replace('-', ' ')
+                .replaceFirstChar { it.uppercase() }
+                .ifBlank { "Study View" }
+        }
+        PendingRoute.post(Routes.webPage(path, title))
     }
 
     companion object {

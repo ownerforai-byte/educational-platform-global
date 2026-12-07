@@ -5,9 +5,13 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -25,19 +29,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ravikisan.platform.compose.R
 import com.ravikisan.platform.compose.ui.components.common.CalmSpinner
-import com.ravikisan.platform.compose.ui.theme.RnShapes
 import com.ravikisan.platform.compose.ui.theme.RnTheme
 
 /**
- * A Google Sign-In button following Google's brand guidelines.
- *
- * White background with colored Google "G" logo and "Continue with Google" text.
- * Matches the existing auth UI style in the app.
- *
- * @param onClick Callback invoked when the button is clicked
- * @param enabled Whether the button is enabled (defaults to true)
- * @param loading Whether to show a loading indicator instead of the Google logo
- * @param modifier Optional modifier for custom styling
+ * The website's Google button (`social-auth-buttons.tsx`): a full-width,
+ * fully-rounded outlined pill, 52dp tall, with the multicolor G and bold
+ * "Continue with Google" label. `mode` mirrors the web's login/signup wording.
  */
 @Composable
 fun GoogleSignInButton(
@@ -45,75 +42,84 @@ fun GoogleSignInButton(
     enabled: Boolean = true,
     loading: Boolean = false,
     modifier: Modifier = Modifier,
+    mode: String = "login",
 ) {
     val isDark = isSystemInDarkTheme()
-    
+
     // Button colors - white in light mode, dark surface in dark mode
     val containerColor = if (isDark) {
         MaterialTheme.colorScheme.surfaceVariant
     } else {
         Color.White
     }
-    
+
     val contentColor = if (isDark) {
         MaterialTheme.colorScheme.onSurface
     } else {
         Color(0xFF1F1F1F) // Google's recommended text color
     }
-    
+
     val borderColor = if (isDark) {
         MaterialTheme.colorScheme.outline
     } else {
         Color(0xFFDADCE0) // Google's recommended border color
     }
-    
+
+    val actionText = if (mode == "signup") "Sign up" else "Continue"
+
     Surface(
         onClick = onClick,
         enabled = enabled && !loading,
-        shape = RnShapes.lg,
+        shape = CircleShape,
         color = containerColor,
         contentColor = contentColor,
         modifier = modifier
-            .clip(RnShapes.lg)
+            .fillMaxWidth()
+            .height(52.dp)
+            .clip(CircleShape)
             .border(
                 width = 1.dp,
                 color = if (enabled) borderColor else borderColor.copy(alpha = 0.5f),
-                shape = RnShapes.lg
+                shape = CircleShape,
             )
-            .semantics { 
-                contentDescription = if (loading) "Signing in with Google" else "Continue with Google"
-            }
+            .semantics {
+                contentDescription = if (loading) "Signing in with Google" else "$actionText with Google"
+            },
     ) {
         Row(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)
+            modifier = Modifier.fillMaxSize(),
         ) {
-            // Google "G" logo or loading indicator
             if (loading) {
                 CalmSpinner(
-                    size = 18.dp,
+                    size = 20.dp,
                     strokeWidth = 2.dp,
                     color = MaterialTheme.colorScheme.primary,
                     contentDescription = "Signing in with Google",
+                )
+                Spacer(Modifier.width(10.dp))
+                Text(
+                    text = "Connecting securely…",
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = contentColor.copy(alpha = 0.7f),
                 )
             } else {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_google_logo),
                     contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                    tint = Color.Unspecified
+                    modifier = Modifier.size(20.dp),
+                    tint = Color.Unspecified,
+                )
+                Spacer(Modifier.width(10.dp))
+                Text(
+                    text = "$actionText with Google",
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = if (enabled) contentColor else contentColor.copy(alpha = 0.5f),
                 )
             }
-            
-            Spacer(Modifier.width(12.dp))
-            
-            Text(
-                text = if (loading) "Signing in..." else "Continue with Google",
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium,
-                color = if (enabled) contentColor else contentColor.copy(alpha = 0.5f)
-            )
         }
     }
 }
