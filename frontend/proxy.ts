@@ -227,6 +227,50 @@ function isCitablePublicPath(pathname: string): boolean {
   return CITABLE_PUBLIC_PATHS.some((p) => p === path || path.startsWith(`${p}/`));
 }
 
+/**
+ * Spaces behind a tier gate (Plus/Pro/…): a crawler gets the same page shell a
+ * signed-out visitor does, so indexing it only adds thin, empty results
+ * (Search Console: "Excluded by 'noindex' tag" / duplicate shells). Their
+ * sub-routes are noindexed too; the public marketing pages stay indexable.
+ */
+const TIER_GATED_SPACES = [
+  "/class-11-notes",
+  "/class-12-notes",
+  "/dashboard",
+  "/profile",
+  "/settings",
+  "/planner",
+  "/analytics",
+  "/quiz",
+  "/practice",
+  "/pyqs",
+  "/formulas",
+  "/legend",
+  "/lab",
+  "/mindmap",
+  "/pdfs",
+  "/knowledge",
+  "/loksewa",
+  "/mock-exams",
+  "/journal",
+  "/srs",
+  "/community",
+  "/chat",
+  "/ai-quiz",
+  "/my-notes",
+  "/report-card",
+  "/downloads",
+  "/billing",
+  "/referrals",
+  "/notice",
+  "/exam-countdown",
+] as const;
+
+function isTierGatedSpace(pathname: string): boolean {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return TIER_GATED_SPACES.some((p) => path === p || path.startsWith(`${p}/`));
+}
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const userAgent = request.headers.get("user-agent");
@@ -346,6 +390,10 @@ export function proxy(request: NextRequest) {
   // does not override any per-route `noindex` (those routes are not citable).
   if (isCitablePublicPath(request.nextUrl.pathname)) {
     response.headers.set("x-robots-tag", "index, follow");
+  } else if (isTierGatedSpace(request.nextUrl.pathname)) {
+    // Signed-out crawlers only ever see the gate, not the content: keep these
+    // shells out of search results instead of indexing empty pages.
+    response.headers.set("x-robots-tag", "noindex, follow");
   }
 
   // AI chat is unlimited by design (2026-09-20): skip the generic per-IP cap

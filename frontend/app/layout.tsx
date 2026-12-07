@@ -38,11 +38,13 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   manifest: "/manifest.json",
-  alternates: { canonical: "/" },
+  // No site-wide `alternates.canonical` here: metadata is inherited, so a
+  // canonical of "/" made EVERY page declare the homepage as canonical
+  // (Search Console: "Alternative page with proper canonical tag"). Each page
+  // sets its own canonical, or Next emits the page's own path automatically.
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    url: "/",
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
     locale: "en_US",

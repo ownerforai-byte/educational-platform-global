@@ -135,6 +135,19 @@ describe("automated client access", () => {
     }
   });
 
+  it("marks tier-gated spaces noindex but keeps public pages indexable", () => {
+    for (const path of ["/class-11-notes", "/class-11-notes/physics/chapters/dynamics", "/loksewa", "/pdfs"]) {
+      const response = proxy(new NextRequest(`${APEX}${path}`));
+      expect(response.headers.get("x-robots-tag"), path).toBe("noindex, follow");
+    }
+    for (const path of ["/about", "/how-it-works", "/blog/newtons-laws-of-motion-class-11"]) {
+      const response = proxy(new NextRequest(`${APEX}${path}`));
+      expect(response.headers.get("x-robots-tag"), path).toBe("index, follow");
+    }
+    // Not in either list: no explicit hint (per-route metadata decides).
+    expect(proxy(new NextRequest(`${APEX}/login`)).headers.get("x-robots-tag")).toBeNull();
+  });
+
   it.each([
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
     "node", "undici", "Googlebot/2.1", "NotClaude/1.0",
