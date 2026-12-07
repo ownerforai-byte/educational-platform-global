@@ -363,6 +363,54 @@ RULES:
 - One <svg> per item, at most ${MAX_DIAGRAM_CHARS} characters.`;
 
 /**
+ * Ask Veer for ONLY the question groups a set is missing (e.g. it wrote MCQs
+ * but no short or long answers) and append them, instead of discarding a
+ * partly-valid set and paying for a whole regeneration. Existing questions
+ * are kept and passed in so the fill complements rather than repeats them.
+ */
+async function fillMissingGroups(
+  questions: ChapterPostQuestion[],
+  input: PostInput,
+): Promise<void> {
+  const has = (format: ChapterPostQuestion["format"]) =>
+    questions.some((question) => question.format === format);
+
+  for (const format of ["short-answer", "long-answer"] as const) {
+    if (has(format)) continue;
+    const marks = format === "short-answer" ? 5 : 10;
+    const wanted = format === "short-answer" ? 6 : 2;
+    const prompt = `You are Veer, the NEB (+2) exam-setter. The chapter set below is missing its ${format} questions. Write ${wanted} ${format} questions (${marks} marks each) for THIS chapter only, each with a complete NEB-style modelAnswer.
+
+Respond with ONLY valid JSON, no markdown fences:
+{ "questions": [ { "format": "${format}", "prompt": "…", "modelAnswer": "complete answer with working and units", "marks": ${marks}, "diagrams": [ { "caption": "…", "svg": "<svg viewBox=\\"0 0 640 400\\">…</svg>" } ] } ] }
+
+Chapter: ${input.chapterTitle} (${input.unitId}) · ${input.subjectSlug}
+Topics: ${input.topics.slice(0, 30).join("; ") || "the full official NEB scope of this chapter"}
+Already in the set (do not repeat): ${questions.map((question) => question.prompt.slice(0, 80)).join(" | ") || "none"}
+Diagrams use only shape/text SVG primitives (no script, style, defs or external references).`;
+
+    try {
+      const raw = await getService().chat(getWorkLaneProvider("quiz-generate"), [
+        { role: "system", content: SET_SYSTEM_PROMPT },
+        { role: "user", content: prompt },
+      ]);
+      const json = extractJsonObject(raw);
+      if (!json) continue;
+      const parsed = JSON.parse(json) as { questions?: unknown };
+      const filled = normalizeQuestions(parsed.questions);
+      questions.push(
+        ...filled.questions.filter((question) => question.format === format),
+      );
+    } catch (err) {
+      logger.warn("[chapter-post] group fill skipped", {
+        format,
+        error: err instanceof Error ? err.message : String(err),
+      });
+    }
+  }
+}
+
+/**
  * Top up a set that came back with fewer than ${MIN_SET_DIAGRAMS} drawings,
  * one short request at a time, so a diagram-poor reply never costs a full
  * regeneration. Only safe, allowlisted SVGs are kept.
@@ -482,6 +530,10 @@ async function generateChapterPaper(
     );
     result = await askVeer(messages);
   }
+
+  // Missing groups are filled in place rather than discarding the set.
+  await fillMissingGroups(result.questions, input);
+  repairMarks(result.questions);
 
   const structuralProblems = validatePaper(result.questions, subjectSlug).filter(
     (problem) => !problem.startsWith("only ") && !problem.includes("Biology written answers need"),
