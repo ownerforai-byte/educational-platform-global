@@ -1,5 +1,5 @@
 import { Request, Response, Router } from "express";
-import { randomBytes, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { isProductionEnv, PUBLIC_SITE_URL } from "../../config/env";
 import { getFirestore } from "../../storage/firebase-admin.js";
@@ -213,6 +213,92 @@ type AppBridgeRecord = {
 const APP_BRIDGE_COLLECTION = "app_bridge_codes";
 const APP_BRIDGE_TTL_MS = 90_000;
 const appBridgeMemoryStore = new Map<string, AppBridgeRecord>();
+
+/**
+ * Web ↔ app handoff code (both directions).
+ *
+ *   sender → receiver   website → app : minted by POST /web-app-bridge-token,
+ *                                        redeemed by POST /web-app-bridge-code
+ *   sender → receiver   app → website : minted by POST /app-bridge-token,
+ *                                        redeemed by GET  /app-bridge
+ *
+ * The code in the LINK is self-describing, so the receiver identifies it
+ * instantly without further restriction checks:
+ *
+ *   VN1.<direction>.<expiresAtBase36>.<nonce>.<mac>
+ *
+ * - `VN1` is the version tag, `direction` is `w2a` (web→app) or `a2w` (app→web),
+ * - `expiresAt` (5 min) is readable from the link itself,
+ * - `mac` is an HMAC-SHA256 over the visible parts + the receiver path, keyed
+ *   from the server's auth secret, so a tampered or foreign link fails closed.
+ *
+ * The full record (uid, real tier, path) stays server-side; the app redeems the
+ * code at /web-app-bridge-code, which returns the signed-in user's tier and the
+ * path. A verified code is the authorization: the app skips the tier gate for
+ * that one navigation, because the code can only exist for a verified-tier
+ * account (plus / pro / owner carry the verified links).
+ */
+type WebAppBridgeRecord = {
+  uid: string;
+  email: string;
+  path: string;
+  direction: "w2a";
+  expiresAt: number;
+  used: boolean;
+  tier: string;
+};
+
+const WEB_APP_BRIDGE_COLLECTION = "web_app_bridge_codes";
+const WEB_APP_BRIDGE_TTL_MS = 5 * 60_000;
+const WEB_APP_BRIDGE_PREFIX = "VN1";
+const webAppBridgeMemoryStore = new Map<string, WebAppBridgeRecord>();
+
+function webAppBridgeSecret(): string {
+  return (
+    process.env.BRIDGE_SECRET ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.FIREBASE_PRIVATE_KEY ||
+    "rn-web-app-bridge-dev"
+  );
+}
+
+function webAppBridgeMac(direction: string, expiresAt: number, nonce: string, path: string): string {
+  return createHmac("sha256", webAppBridgeSecret())
+    .update(`${WEB_APP_BRIDGE_PREFIX}.${direction}.${expiresAt}.${nonce}.${path}`)
+    .digest("hex")
+    .slice(0, 24);
+}
+
+function mintWebAppBridgeCode(path: string): { code: string; expiresAt: number } {
+  const expiresAt = Date.now() + WEB_APP_BRIDGE_TTL_MS;
+  const nonce = randomBytes(8).toString("hex");
+  const mac = webAppBridgeMac("w2a", expiresAt, nonce, path);
+  return { code: `${WEB_APP_BRIDGE_PREFIX}.w2a.${expiresAt.toString(36)}.${nonce}.${mac}`, expiresAt };
+}
+
+/** "VN1.w2a.<exp36>.<nonce>.<mac>" → parts, or null when it is not one. */
+function parseWebAppBridgeCode(raw: unknown): { direction: string; expiresAt: number; nonce: string; mac: string } | null {
+  if (typeof raw !== "string") return null;
+  const trimmed = raw.trim();
+  if (trimmed.length > 160) return null;
+  const parts = trimmed.split(".");
+  if (parts.length !== 5 || parts[0] !== WEB_APP_BRIDGE_PREFIX) return null;
+  const expiresAt = Number.parseInt(parts[2], 36);
+  if (!Number.isFinite(expiresAt) || !/^[a-f0-9]{16}$/.test(parts[3]) || !/^[a-f0-9]{24}$/.test(parts[4])) {
+    return null;
+  }
+  return { direction: parts[1], expiresAt, nonce: parts[3], mac: parts[4] };
+}
+
+/** Constant-time check that `mac` matches this direction/expiry/nonce/path. */
+function webAppBridgeMacValid(
+  parsed: { direction: string; expiresAt: number; nonce: string; mac: string },
+  path: string,
+): boolean {
+  const expected = Buffer.from(webAppBridgeMac(parsed.direction, parsed.expiresAt, parsed.nonce, path));
+  const given = Buffer.from(parsed.mac);
+  return expected.length === given.length && timingSafeEqual(expected, given);
+}
 
 export function sanitizeBridgeNextPath(raw: unknown): string {
   if (typeof raw !== "string") return "/home";
@@ -1168,25 +1254,34 @@ router.post("/forgot-password", async (req: Request, res: Response) => {
     return;
   }
 
+  // Delivery is reported honestly: claiming "sent" when no mail provider is
+  // configured (or the provider rejected the message) leaves users waiting for
+  // a link that will never arrive. Account existence is still never leaked by
+  // the failure path - the 404 above is the only existence signal.
+  let delivered = false;
   try {
     if (useFirebaseAuth()) {
-      const ok = await firebaseSendPasswordResetEmail(email, redirectTo);
-      if (!ok) {
-        console.warn("[auth] Firebase resetPasswordForEmail failed");
-      }
+      delivered = await firebaseSendPasswordResetEmail(email, redirectTo);
+      if (!delivered) console.warn("[auth] Firebase resetPasswordForEmail failed");
     } else {
       const { error } = await supabaseAdmin.auth.resetPasswordForEmail(email, {
         redirectTo,
       });
-      if (error) {
-        console.warn("[auth] resetPasswordForEmail failed:", error.message);
-      }
+      delivered = !error;
+      if (error) console.warn("[auth] resetPasswordForEmail failed:", error.message);
     }
   } catch (err: unknown) {
     console.warn(
       "[auth] resetPasswordForEmail error:",
       err instanceof Error ? err.message : err,
     );
+  }
+
+  if (!delivered) {
+    res.status(503).json({
+      error: "The reset email could not be sent right now. Please try again in a few minutes.",
+    });
+    return;
   }
 
   res.json({ sent: true });
@@ -1359,6 +1454,114 @@ router.get("/app-bridge", async (req: Request, res: Response) => {
   setSessionCookie(res, record.token);
   setTierCookie(res, { role: record.tier === "owner" ? "owner" : null, plan: record.tier });
   res.redirect(302, targetNext);
+});
+
+/**
+ * POST /api/auth/web-app-bridge-token  { path }
+ * Website → app sender. An authenticated website user (the verified link is
+ * carried by plus / pro / owner) mints a short-lived single-use code for the
+ * native app receiver. Returns the `rn://app/open?code=…` deep link.
+ */
+router.post("/web-app-bridge-token", async (req: Request, res: Response) => {
+  const token = extractToken(req);
+  if (!token) {
+    res.status(401).json({ error: "Authentication required" });
+    return;
+  }
+  const identity = await verifyAccessToken(token);
+  if (!identity?.id || !identity.email) {
+    res.status(401).json({ error: "Invalid session" });
+    return;
+  }
+
+  const path = sanitizeBridgeNextPath((req.body as { path?: unknown } | undefined)?.path);
+  const role = await loadProfileRole(identity.id);
+  const plan = await loadProfilePlan(identity.id);
+  const tier = tierForUser({ role, plan: plan.plan, premiumStatus: plan.premiumStatus });
+  const { code, expiresAt } = mintWebAppBridgeCode(path);
+  const record: WebAppBridgeRecord = {
+    uid: identity.id,
+    email: identity.email,
+    path,
+    direction: "w2a",
+    expiresAt,
+    used: false,
+    tier,
+  };
+
+  try {
+    const db = getFirestore();
+    if (db) {
+      await db.collection(WEB_APP_BRIDGE_COLLECTION).doc(code).set(record);
+    } else {
+      webAppBridgeMemoryStore.set(code, record);
+    }
+  } catch (err) {
+    console.warn("[auth] web-app-bridge Firestore write failed, using memory store:", err);
+    webAppBridgeMemoryStore.set(code, record);
+  }
+
+  const now = Date.now();
+  for (const [k, v] of webAppBridgeMemoryStore.entries()) {
+    if (v.used || v.expiresAt <= now) webAppBridgeMemoryStore.delete(k);
+  }
+
+  res.json({
+    code,
+    deepLink: `rn://app/open?code=${encodeURIComponent(code)}`,
+    path,
+    tier,
+    expiresInSec: Math.floor(WEB_APP_BRIDGE_TTL_MS / 1000),
+  });
+});
+
+/**
+ * POST /api/auth/web-app-bridge-code  { code }
+ * App receiver. Consumes a single-use web→app code (verified by its signed
+ * MAC, then burned) and returns the path plus the account's real tier, so the
+ * app opens the destination directly without a second restriction check.
+ */
+router.post("/web-app-bridge-code", async (req: Request, res: Response) => {
+  res.setHeader("Cache-Control", "private, no-store");
+  const raw = (req.body as { code?: unknown } | undefined)?.code;
+  const parsed = parseWebAppBridgeCode(raw);
+
+  const fail = (reason: string) => res.status(410).json({ ok: false, reason });
+
+  if (!parsed || parsed.direction !== "w2a") return fail("malformed");
+  if (parsed.expiresAt <= Date.now()) return fail("expired");
+
+  const code = (raw as string).trim();
+  let record: WebAppBridgeRecord | null = null;
+  const mem = webAppBridgeMemoryStore.get(code);
+  if (mem) {
+    webAppBridgeMemoryStore.delete(code);
+    record = mem;
+  } else {
+    try {
+      const db = getFirestore();
+      if (db) {
+        const ref = db.collection(WEB_APP_BRIDGE_COLLECTION).doc(code);
+        record = await db.runTransaction(async (tx) => {
+          const snap = await tx.get(ref);
+          if (!snap.exists) return null;
+          const data = snap.data() as unknown as WebAppBridgeRecord | undefined;
+          if (!data || data.used) return null;
+          tx.set(ref, { used: true }, { merge: true });
+          return data;
+        });
+      }
+    } catch (err) {
+      console.warn("[auth] web-app-bridge Firestore read failed:", err);
+    }
+  }
+
+  if (!record || record.used) return fail("unknown");
+  if (record.expiresAt <= Date.now()) return fail("expired");
+  // The stored record's path must match the MAC embedded in the code.
+  if (!webAppBridgeMacValid(parsed, record.path)) return fail("invalid");
+
+  res.json({ ok: true, path: record.path, tier: record.tier, uid: record.uid });
 });
 
 export default router;

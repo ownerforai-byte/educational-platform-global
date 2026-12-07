@@ -56,6 +56,8 @@ export interface FcmSendResult {
 export interface FcmNotificationSender extends NotificationSender {
   /** Read the live FCM token for a uid from `fcm_tokens` (null when absent/empty). */
   readToken(userId: string): Promise<string | null>;
+  /** Uids with a registered device token, capped at `limit` (cron fan-out). */
+  listUserIds(limit: number): Promise<string[]>;
   /**
    * Contract upsert: `{ userId, token, platform?, createdAt, updatedAt }`.
    * `createdAt` is set on first write and preserved afterwards; pass
@@ -212,6 +214,24 @@ async function readToken(userId: string): Promise<string | null> {
   if (typeof token !== "string") return null;
   const trimmed = token.trim();
   return trimmed ? trimmed : null;
+}
+
+/**
+ * Bounded list of uids that have a registered device token (cron fan-out
+ * targets). Returns [] when Admin is unconfigured or the read fails, so a
+ * caller can degrade instead of throwing.
+ */
+async function listTokenUserIds(limit: number): Promise<string[]> {
+  const db = getFirestore();
+  if (!db) return [];
+  const cap = Math.min(Math.max(Math.trunc(limit), 1), 1000);
+  try {
+    const snap = await db.collection(FCM_TOKENS_COLLECTION).limit(cap).get();
+    return snap.docs.map((doc: { id: string }) => doc.id);
+  } catch (err) {
+    logger.warn("[fcm] listTokenUserIds failed", { detail: errorMessageOf(err) });
+    return [];
+  }
 }
 
 /**
@@ -397,6 +417,7 @@ function resolveAndroidChannelId(kind: string | undefined): string {
 export const fcmNotificationSender: FcmNotificationSender = {
   isConfigured: () => isFirebaseAdminConfigured(),
   readToken,
+  listUserIds: listTokenUserIds,
   upsertToken,
   sendPush,
 };

@@ -9,6 +9,7 @@ import {
   rotateBatch,
   CHAPTER_POST_TOTAL_MARKS,
 } from "../../src/api/ai/chapter-post.service.js";
+import { repairMarks } from "../../src/api/ai/chapter-post.controller.js";
 
 describe("chapter-post scope safety", () => {
   test("builds a private per-chapter R2 key", () => {
@@ -92,6 +93,50 @@ describe("diagram SVG guard", () => {
     ["unclosed", '<svg viewBox="0 0 1 1"><rect width="1" height="1"/>'],
   ])("refuses %s", (_name, svg) => {
     expect(isSafeSvg(svg)).toBe(false);
+  });
+});
+
+describe("mark repair", () => {
+  const q = (marks: number, format: "mcq" | "short-answer" | "long-answer" = "short-answer") => ({
+    id: `q-${marks}-${format}`,
+    format,
+    prompt: "p",
+    marks,
+    options: [],
+    correctAnswer: "",
+    explanation: "",
+    modelAnswer: "a",
+    diagrams: [],
+  });
+
+  test("tops a short set up to exactly 75", () => {
+    const questions = [q(1, "mcq"), q(5), q(64, "long-answer")];
+    repairMarks(questions);
+    expect(questions.reduce((sum, question) => sum + question.marks, 0)).toBe(75);
+  });
+
+  test("trims an over-total set down to exactly 75", () => {
+    const questions = [q(1, "mcq"), q(5), q(80, "long-answer")];
+    repairMarks(questions);
+    expect(questions.reduce((sum, question) => sum + question.marks, 0)).toBe(75);
+  });
+
+  test("never raises one question past the 20-mark cap", () => {
+    const questions = [q(1, "mcq"), q(5), q(60, "long-answer")];
+    repairMarks(questions);
+    expect(Math.max(...questions.map((question) => question.marks))).toBeLessThanOrEqual(20);
+    expect(questions.reduce((sum, question) => sum + question.marks, 0)).toBe(75);
+  });
+
+  test("leaves an exact set untouched", () => {
+    const questions = [q(15, "mcq"), q(20), q(20), q(20, "long-answer")];
+    const before = questions.map((question) => question.marks);
+    repairMarks(questions);
+    expect(questions.map((question) => question.marks)).toEqual(before);
+  });
+
+  test("an empty set is a no-op", () => {
+    expect(() => repairMarks([])).not.toThrow();
   });
 });
 

@@ -252,6 +252,57 @@ function normalizeQuestions(raw: unknown): { questions: ChapterPostQuestion[]; p
   return { questions, problems };
 }
 
+/**
+ * Force the set to exactly 75 marks when it is close (a whole-set rewrite for
+ * a 5-mark slip wasted a full generation). Shortfall: the last long answer
+ * absorbs it, or a high-mark question is split so no single item exceeds the
+ * NEB long-answer cap. Excess: extra marks come off the highest-mark items.
+ * The questions themselves are untouched.
+ */
+const MAX_QUESTION_MARKS = 20;
+
+export function repairMarks(questions: ChapterPostQuestion[]): void {
+  if (questions.length === 0) return;
+
+  // A question worth more than the cap is split into equal-mark parts (the
+  // model sometimes writes one 60-mark essay); the prompt is kept so the
+  // solver still knows what each part asks.
+  for (let index = questions.length - 1; index >= 0; index -= 1) {
+    const question = questions[index];
+    if (question.marks <= MAX_QUESTION_MARKS) continue;
+    const parts = Math.ceil(question.marks / MAX_QUESTION_MARKS);
+    const base = Math.floor(question.marks / parts);
+    const remainder = question.marks - base * parts;
+    const pieces: ChapterPostQuestion[] = Array.from({ length: parts }, (_, part) => ({
+      ...question,
+      id: `${question.id}-${part + 1}`,
+      prompt: parts > 1 ? `${question.prompt} (Part ${part + 1} of ${parts})` : question.prompt,
+      marks: base + (part < remainder ? 1 : 0),
+    }));
+    questions.splice(index, 1, ...pieces);
+  }
+
+  let total = questions.reduce((sum, question) => sum + question.marks, 0);
+
+  while (total < CHAPTER_POST_TOTAL_MARKS) {
+    const shortfall = CHAPTER_POST_TOTAL_MARKS - total;
+    const target = [...questions].reverse().find((question) => question.marks < MAX_QUESTION_MARKS);
+    if (!target) break;
+    const raise = Math.min(shortfall, MAX_QUESTION_MARKS - target.marks);
+    target.marks += raise;
+    total += raise;
+  }
+
+  while (total > CHAPTER_POST_TOTAL_MARKS) {
+    const excess = total - CHAPTER_POST_TOTAL_MARKS;
+    const target = [...questions].sort((a, b) => b.marks - a.marks)[0];
+    const drop = Math.min(excess, target.marks - 1);
+    if (drop <= 0) break;
+    target.marks -= drop;
+    total -= drop;
+  }
+}
+
 function validatePaper(questions: ChapterPostQuestion[], subjectSlug: string): string[] {
   const problems: string[] = [];
   const total = questions.reduce((sum, question) => sum + question.marks, 0);
@@ -295,7 +346,9 @@ async function askVeer(
   } catch {
     return { questions: [], problems: ["the JSON was malformed"] };
   }
-  return normalizeQuestions(parsed?.questions);
+  const normalized = normalizeQuestions(parsed?.questions);
+  repairMarks(normalized.questions);
+  return normalized;
 }
 
 const DIAGRAM_LIBRARY_PROMPT = `You are drawing the missing diagrams for an NEB model question set. For EACH requested item draw ONE accurate, detailed, labelled static SVG diagram that truly explains it.

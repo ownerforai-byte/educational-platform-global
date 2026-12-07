@@ -71,11 +71,21 @@ type FirebaseTransaction = {
   set: (ref: FirebaseDocRef, data: object, opts?: { merge?: boolean }) => void;
 };
 
+type FirebaseQuerySnap = {
+  docs: Array<{ id: string; data: () => Record<string, unknown> }>;
+};
+
+type FirebaseQuery = {
+  limit: (count: number) => FirebaseQuery;
+  get: () => Promise<FirebaseQuerySnap>;
+};
+
 type FirebaseFirestore = {
   runTransaction: <T>(update: (transaction: FirebaseTransaction) => Promise<T>) => Promise<T>;
   collection: (name: string) => {
     doc: (id: string) => FirebaseDocRef;
     add: (data: object) => Promise<{ id: string }>;
+    limit: (count: number) => FirebaseQuery;
   };
 };
 

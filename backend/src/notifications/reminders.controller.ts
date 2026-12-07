@@ -1,11 +1,16 @@
 import { Router, Request, Response } from "express";
-import { supabaseAdmin } from "../db/supabase.js";
 import { serverError } from "../middleware/error-handler.js";
 import { sendSuccess } from "../lib/response.js";
 import { logger } from "../lib/logger.js";
 import { evaluateAndDispatchAllEligible } from "./notification.service.js";
 import { sendPyqAwareReminder } from "./pyq-reminder.service.js";
+import { fcmNotificationSender } from "../storage/adapters/fcm.js";
 import type { UserNotificationContext } from "./notification.types.js";
+import {
+  journeyTimestamps,
+  listTokenHolderIds,
+  loadUserStatePayloads,
+} from "../db/repositories/reminders.repository.js";
 
 /**
  * POST /api/community/cron/reminders — daily study-reminder / streak push.
@@ -21,9 +26,7 @@ import type { UserNotificationContext } from "./notification.types.js";
  */
 const router = Router();
 
-const TOKENS = "fcm_tokens";
 const GOALS_NAMESPACE = "study-goals";
-const JOURNEY = "user_journey";
 const STREAK_KINDS = ["streak_milestone"] as const;
 const REMINDER_KINDS = ["study_reminder"] as const;
 
@@ -61,18 +64,8 @@ function preferencesOf(payload: unknown): Preferences {
 }
 
 async function streakFor(userId: string): Promise<number> {
-  const { data, error } = await supabaseAdmin
-    .from(JOURNEY)
-    .select("last_viewed_at, started_at, completed_at, updated_at")
-    .eq("user_id", userId)
-    .limit(1000);
-  if (error) return 0;
   const days = new Set<string>();
-  for (const row of data ?? []) {
-    for (const ts of [row.last_viewed_at, row.started_at, row.completed_at, row.updated_at]) {
-      if (typeof ts === "string" && ts) days.add(ts.slice(0, 10));
-    }
-  }
+  for (const ts of await journeyTimestamps(userId)) days.add(ts.slice(0, 10));
   return streakFromDays(days);
 }
 
@@ -85,26 +78,15 @@ router.post("/reminders", async (req: Request, res: Response) => {
     const limit = Math.min(Math.max(Number(req.query.limit) || 500, 1), 2000);
 
     // Users with a live device token are the only possible push targets.
-    const { data: tokens, error: tokenError } = await supabaseAdmin
-      .from(TOKENS)
-      .select("id")
-      .limit(limit);
-    if (tokenError) throw tokenError;
-
-    const ids = (tokens ?? []).map((row) => row.id as string);
+    const ids = await listTokenHolderIds(limit);
     if (ids.length === 0) {
       sendSuccess(res, { scanned: 0, dispatched: [] });
       return;
     }
 
-    const { data: states } = await supabaseAdmin
-      .from("user_state")
-      .select("user_id, payload")
-      .eq("namespace", GOALS_NAMESPACE)
-      .in("user_id", ids);
     const prefsByUser = new Map<string, Preferences>();
-    for (const row of states ?? []) {
-      prefsByUser.set(row.user_id as string, preferencesOf(row.payload));
+    for (const row of await loadUserStatePayloads(ids, GOALS_NAMESPACE)) {
+      prefsByUser.set(row.userId, preferencesOf(row.payload));
     }
 
     // Hour in Nepal time decides which nudge is due: evening reminder,
@@ -169,12 +151,11 @@ router.post("/pyq-reminders", async (req: Request, res: Response) => {
       return;
     }
     const limit = Math.min(Math.max(Number(req.query.limit) || 50, 1), 500);
-    const { data: tokens, error: tokenError } = await supabaseAdmin
-      .from(TOKENS)
-      .select("id")
-      .limit(limit);
-    if (tokenError) throw tokenError;
-    const ids = (tokens ?? []).map((row) => row.id as string);
+    // Device tokens live in Firestore `fcm_tokens/{uid}` (see storage/adapters/
+    // fcm.ts). The old Supabase query 500'd because no such table exists there;
+    // the Supabase table is only read when Firestore returns nothing.
+    let ids = await fcmNotificationSender.listUserIds(limit);
+    if (ids.length === 0) ids = await listTokenHolderIds(limit);
     void (async () => {
       for (const userId of ids) {
         await sendPyqAwareReminder(userId).catch((err) =>
