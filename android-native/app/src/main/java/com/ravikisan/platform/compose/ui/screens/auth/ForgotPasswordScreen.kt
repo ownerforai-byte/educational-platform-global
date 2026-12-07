@@ -17,7 +17,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Mail
 import androidx.compose.material.icons.filled.MarkEmailRead
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -37,6 +36,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ravikisan.platform.compose.ui.components.common.CalmSpinner
 
 /**
  * Forgot password, mirroring the web `forgot-password-form.tsx`: the server
@@ -138,7 +138,7 @@ fun ForgotPasswordScreen(
             modifier = Modifier.fillMaxWidth(),
         ) {
             if (state.loading) {
-                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                CalmSpinner(size = 20.dp, strokeWidth = 2.dp)
             } else {
                 Text("Send reset link")
             }

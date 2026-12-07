@@ -80,10 +80,8 @@ class SettingsViewModel @Inject constructor(
     fun signOut() {
         if (_state.value.signingOut) return
         _state.value = _state.value.copy(signingOut = true)
-        viewModelScope.launch {
-            fcmRegistrar.unregisterAndSignOut(authRepository)
-            _state.value = SettingsUiState(user = null, message = "Signed out")
-        }
+        fcmRegistrar.unregisterAndSignOut(authRepository)
+        _state.value = SettingsUiState(user = null, message = "Signed out")
     }
 
     fun clearMessage() {

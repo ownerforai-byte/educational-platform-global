@@ -67,17 +67,6 @@ class SyllabusSearchIndexSource(
                                 snippet = "${klass.name} · ${subject.name} · ${unit.topicCount} topics",
                             ),
                         )
-                        add(
-                            SearchEntry(
-                                kind = ResultKind.CHAPTER,
-                                unitId = unitId,
-                                className = klass.name,
-                                subjectName = subject.name,
-                                unitTitle = unit.title,
-                                matchText = unit.title,
-                                snippet = "Chapter · ${subject.name} · ${klass.name}",
-                            ),
-                        )
                         addNoteSections(
                             unitId = unitId,
                             klassName = klass.name,
@@ -114,6 +103,17 @@ class SyllabusSearchIndexSource(
         } ?: return
 
         for (note in notes) {
+            add(
+                SearchEntry(
+                    kind = ResultKind.CHAPTER,
+                    unitId = unitId,
+                    className = klassName,
+                    subjectName = subjectName,
+                    unitTitle = unitTitle,
+                    matchText = note.title,
+                    snippet = "Chapter · $subjectName · $klassName",
+                ),
+            )
             val content = when (val result = repository.loadNoteContent(note.id)) {
                 is SyllabusRepository.Result.Fresh -> result.payload as? SyllabusRepository.Payload.NoteContent
                 is SyllabusRepository.Result.Cached -> result.payload as? SyllabusRepository.Payload.NoteContent

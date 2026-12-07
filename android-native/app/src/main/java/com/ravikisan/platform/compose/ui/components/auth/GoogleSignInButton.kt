@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -25,6 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ravikisan.platform.compose.R
+import com.ravikisan.platform.compose.ui.components.common.CalmSpinner
 import com.ravikisan.platform.compose.ui.theme.RnShapes
 import com.ravikisan.platform.compose.ui.theme.RnTheme
 
@@ -91,10 +91,11 @@ fun GoogleSignInButton(
         ) {
             // Google "G" logo or loading indicator
             if (loading) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(18.dp),
+                CalmSpinner(
+                    size = 18.dp,
                     strokeWidth = 2.dp,
-                    color = MaterialTheme.colorScheme.primary
+                    color = MaterialTheme.colorScheme.primary,
+                    contentDescription = "Signing in with Google",
                 )
             } else {
                 Icon(

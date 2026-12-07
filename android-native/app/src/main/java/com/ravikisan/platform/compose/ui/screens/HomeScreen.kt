@@ -31,7 +31,6 @@ import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.EventAvailable
 import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.School
@@ -103,7 +102,6 @@ import java.time.LocalTime
 fun HomeScreen(
     onOpenSearch: () -> Unit = {},
     onOpenUnit: (unitId: String) -> Unit = {},
-    onOpenNotifications: () -> Unit = {},
     onOpenLearn: () -> Unit = {},
     onOpenPractice: () -> Unit = {},
     onOpenAiTutor: () -> Unit = {},
@@ -147,7 +145,6 @@ fun HomeScreen(
                 GuestHeader(
                     onOpenSearch = onOpenSearch,
                     onOpenAuth = onOpenAuth,
-                    onOpenNotifications = onOpenNotifications,
                 )
             }
         }
@@ -203,11 +200,14 @@ fun HomeScreen(
 
         // The website's six continuous subject rails (knowledge cards streamed
         // per subject, with pause/play and swipe held exactly like the web).
-        item {
-            com.ravikisan.platform.compose.ui.screens.rails.SubjectRailsSection(
-                onNavigatePath = open,
-                modifier = Modifier.padding(top = 4.dp),
-            )
+        // Owner-only, matching the web: only `/home/owner` renders them.
+        if (access == StudyAccessLevel.OWNER) {
+            item {
+                com.ravikisan.platform.compose.ui.screens.rails.SubjectRailsSection(
+                    onNavigatePath = open,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+            }
         }
     }
 }
@@ -222,7 +222,6 @@ fun HomeScreen(
 private fun GuestHeader(
     onOpenSearch: () -> Unit,
     onOpenAuth: () -> Unit,
-    onOpenNotifications: () -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
 
@@ -250,25 +249,10 @@ private fun GuestHeader(
                 color = colors.onSurface,
             )
 
-            // Right: Notification and Sign in icons
+            // Right: Sign in icon (notifications live in Community)
             Row(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                IconButton(
-                    onClick = onOpenNotifications,
-                    modifier = Modifier
-                        .size(44.dp)
-                        .clip(CircleShape)
-                        .background(colors.surfaceVariant.copy(alpha = 0.5f)),
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.Notifications,
-                        contentDescription = "Notifications",
-                        tint = colors.onSurfaceVariant,
-                        modifier = Modifier.size(22.dp),
-                    )
-                }
-
                 IconButton(
                     onClick = onOpenAuth,
                     modifier = Modifier

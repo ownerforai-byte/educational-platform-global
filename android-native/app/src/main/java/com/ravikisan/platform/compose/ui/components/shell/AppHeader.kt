@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -24,7 +23,6 @@ import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Science
@@ -80,7 +78,6 @@ fun AppHeader(
     state: AppShellUiState,
     onOpenHome: () -> Unit,
     onOpenSearch: () -> Unit,
-    onOpenNotifications: () -> Unit,
     onOpenCredits: () -> Unit,
     onOpenProfile: () -> Unit,
     onOpenProgress: () -> Unit,
@@ -138,8 +135,6 @@ fun AppHeader(
                     label = if (isDark) "Switch to light theme" else "Switch to dark theme",
                     onClick = onToggleTheme,
                 )
-                Spacer(Modifier.width(6.dp))
-                NotificationBell(unread = state.unreadCount, onClick = onOpenNotifications)
                 // Sparks stay a background process: the balance is still fetched
                 // (AppShellViewModel), but no spark pill is shown on screen.
                 Spacer(Modifier.width(6.dp))
@@ -255,36 +250,6 @@ private fun IconActionButton(icon: ImageVector, label: String, onClick: () -> Un
             tint = colors.onSurfaceVariant,
             modifier = Modifier.size(16.dp),
         )
-    }
-}
-
-/** Web `notification-bell.tsx` — bell + unread chip that hides at zero. */
-@Composable
-private fun NotificationBell(unread: Int, onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    Box(contentAlignment = Alignment.TopEnd) {
-        IconActionButton(
-            icon = Icons.Filled.Notifications,
-            label = if (unread > 0) "Notifications, $unread new" else "Notifications",
-            onClick = onClick,
-        )
-        if (unread > 0) {
-            Box(
-                modifier = Modifier
-                    .offset(x = 4.dp, y = (-4).dp)
-                    .heightIn(min = 16.dp)
-                    .clip(CircleShape)
-                    .background(colors.primary)
-                    .padding(horizontal = 4.dp, vertical = 1.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = if (unread > 99) "99+" else unread.toString(),
-                    style = MaterialTheme.typography.labelSmall.tabular(),
-                    color = colors.onPrimary,
-                )
-            }
-        }
     }
 }
 

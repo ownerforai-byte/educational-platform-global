@@ -12,16 +12,22 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,24 +49,63 @@ import com.ravikisan.platform.compose.core.contract.MobileCommunityPostDto
  * through [CommunityViewModel], with the Room cache serving airplane mode.
  * Likes/replies counters arrive with the write-path contract; posting stays
  * on the website for now.
+ *
+ * Notifications belong to Community (owner directive): the header entry opens
+ * the in-app notification feed, the same screen the web's community
+ * "Notifications" subnav destination renders.
  */
 @Composable
-fun CommunityScreen(viewModel: CommunityViewModel = hiltViewModel()) {
+fun CommunityScreen(
+    unreadCount: Int = 0,
+    onOpenNotifications: () -> Unit = {},
+    viewModel: CommunityViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     Column(Modifier.fillMaxSize()) {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
-            Text("Community", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text(
-                when {
-                    state.loading -> "Loading feed…"
-                    state.fromCache -> "Offline — showing saved posts"
-                    else -> "Study feed"
-                },
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text("Community", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(
+                    when {
+                        state.loading -> "Loading feed…"
+                        state.fromCache -> "Offline — showing saved posts"
+                        else -> "Study feed"
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            IconButton(onClick = onOpenNotifications) {
+                Box(contentAlignment = Alignment.TopEnd) {
+                    Icon(
+                        Icons.Filled.Notifications,
+                        contentDescription = if (unreadCount > 0) "Notifications, $unreadCount new" else "Notifications",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    if (unreadCount > 0) {
+                        Box(
+                            modifier = Modifier
+                                .offset(x = 6.dp, y = (-4).dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.primary)
+                                .padding(horizontal = 4.dp, vertical = 1.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = if (unreadCount > 99) "99+" else unreadCount.toString(),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onPrimary,
+                            )
+                        }
+                    }
+                }
+            }
         }
+        Spacer(Modifier.height(4.dp))
         when {
             state.error != null -> Column(Modifier.padding(32.dp)) {
                 Text(state.error.orEmpty(), style = MaterialTheme.typography.titleMedium)

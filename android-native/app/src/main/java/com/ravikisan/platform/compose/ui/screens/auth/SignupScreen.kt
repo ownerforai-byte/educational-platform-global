@@ -24,7 +24,6 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -57,6 +56,7 @@ import com.ravikisan.platform.compose.ui.components.auth.AuthFeedback
 import com.ravikisan.platform.compose.ui.components.auth.AuthFeedbackTone
 import com.ravikisan.platform.compose.ui.components.auth.GoogleSignInButton
 import com.ravikisan.platform.compose.ui.components.auth.PasswordStrength
+import com.ravikisan.platform.compose.ui.components.common.CalmSpinner
 import kotlinx.coroutines.launch
 
 @Composable
@@ -311,7 +311,7 @@ fun SignupScreen(
             modifier = Modifier.fillMaxWidth(),
         ) {
             if (state.loading) {
-                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                CalmSpinner(size = 20.dp, strokeWidth = 2.dp)
             } else {
                 Text("Create account")
             }

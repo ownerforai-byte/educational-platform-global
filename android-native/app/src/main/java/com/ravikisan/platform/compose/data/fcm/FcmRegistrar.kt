@@ -149,19 +149,27 @@ class FcmRegistrar(
         }
     }
 
-    /** Sign-out: best-effort server-side deregistration, unsubscribe tier topics, then local session wipe. */
-    suspend fun unregisterAndSignOut(authRepository: AuthRepository) {
-        runCatching {
-            val messaging = FirebaseMessaging.getInstance()
-            messaging.unsubscribeFromTopic(TOPIC_LOGGED_IN_USERS)
-            for (tierTopic in ALL_TIER_TOPICS) {
-                messaging.unsubscribeFromTopic(tierTopic)
+    /**
+     * Sign-out: wipe the local session synchronously FIRST so every screen
+     * resolves to guest on its next refresh (no waiting on network), then do
+     * the best-effort server deregistration and topic unsubscribes in the
+     * background. Failures there never block or undo the sign-out.
+     */
+    fun unregisterAndSignOut(authRepository: AuthRepository) {
+        val token = session.getAccessToken()
+        authRepository.signOut()
+        CoroutineScope(SupervisorJob() + Dispatchers.IO + safeCoroutineExceptionHandler).launch {
+            runCatching {
+                val messaging = FirebaseMessaging.getInstance()
+                messaging.unsubscribeFromTopic(TOPIC_LOGGED_IN_USERS)
+                for (tierTopic in ALL_TIER_TOPICS) {
+                    messaging.unsubscribeFromTopic(tierTopic)
+                }
+            }
+            token?.let {
+                runCatching { api.unregisterFcmToken("Bearer $it") }
             }
         }
-        session.getAccessToken()?.let { token ->
-            runCatching { api.unregisterFcmToken("Bearer $token") }
-        }
-        authRepository.signOut()
     }
 
     private fun saveCachedFcmToken(token: String) {

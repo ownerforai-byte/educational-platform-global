@@ -234,6 +234,9 @@ open class FakeRnApi : RnApi {
         )
     }
 
+    override suspend fun profileMe(): Response<com.ravikisan.platform.compose.core.contract.ProfileHubMeResponse> =
+        Response.success(com.ravikisan.platform.compose.core.contract.ProfileHubMeResponse())
+
     override suspend fun markNotificationsRead(
         body: com.ravikisan.platform.compose.core.contract.MarkNotificationsReadRequest,
     ): Response<Unit> {

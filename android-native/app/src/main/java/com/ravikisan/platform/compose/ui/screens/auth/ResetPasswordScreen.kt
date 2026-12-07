@@ -20,7 +20,6 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -44,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.ui.components.auth.PasswordStrength
+import com.ravikisan.platform.compose.ui.components.common.CalmSpinner
 
 /**
  * Reset password landing, mirroring the web `reset-password-form.tsx`.
@@ -216,7 +216,7 @@ fun ResetPasswordScreen(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     if (state.loading) {
-                        CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                        CalmSpinner(size = 20.dp, strokeWidth = 2.dp)
                     } else {
                         Text("Update password")
                     }

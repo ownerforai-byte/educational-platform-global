@@ -28,7 +28,6 @@ import androidx.compose.material.icons.filled.Mail
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -60,6 +59,7 @@ import com.ravikisan.platform.compose.data.auth.GoogleSignInResult
 import com.ravikisan.platform.compose.ui.components.auth.AuthCard
 import com.ravikisan.platform.compose.ui.components.auth.AuthFeedback
 import com.ravikisan.platform.compose.ui.components.auth.GoogleSignInButton
+import com.ravikisan.platform.compose.ui.components.common.CalmSpinner
 import com.ravikisan.platform.compose.ui.theme.RnAccent
 import kotlinx.coroutines.launch
 
@@ -305,7 +305,7 @@ fun LoginScreen(
             modifier = Modifier.fillMaxWidth(),
         ) {
             if (state.loading) {
-                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                CalmSpinner(size = 20.dp, strokeWidth = 2.dp)
             } else {
                 Text("Log in")
             }

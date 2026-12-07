@@ -74,8 +74,14 @@ class AppShellViewModel @Inject constructor(
         }
         _state.value = _state.value.copy(identifying = true)
         viewModelScope.launch {
-            kotlinx.coroutines.withTimeoutOrNull(IDENTIFY_TIMEOUT_MS) {
-                runCatching { auth.refreshMe() }
+            val check = kotlinx.coroutines.withTimeoutOrNull(IDENTIFY_TIMEOUT_MS) {
+                runCatching { auth.refreshMe() }.getOrNull()
+            }
+            // Only an auth rejection (401/403) means the session is dead; a
+            // network failure or timeout keeps the cached identity and tier
+            // instead of flashing "Guest" until the next successful refresh.
+            if (check is AuthRepository.Result.Failure && (check.status == 401 || check.status == 403)) {
+                _state.value = _state.value.copy(user = null, access = StudyAccessLevel.GUEST)
             }
             lastProfileSyncAtMs = System.currentTimeMillis()
             refresh()
@@ -146,6 +152,6 @@ class AppShellViewModel @Inject constructor(
         const val PROFILE_SYNC_INTERVAL_MS = 60_000L
 
         /** Cold-start identity check bound; cached session opens past it. */
-        const val IDENTIFY_TIMEOUT_MS = 4_000L
+        const val IDENTIFY_TIMEOUT_MS = 2_000L
     }
 }

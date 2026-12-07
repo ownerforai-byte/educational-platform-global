@@ -91,13 +91,17 @@ class ProfileViewModel @Inject constructor(
         }
     }
 
-    /** Sign out from the profile footer: deregister FCM, then wipe the session. */
-    fun signOut() {
+    /**
+     * Sign out from the profile footer. The local session is wiped
+     * synchronously (FCM cleanup continues in the background), the profile
+     * resets to the guest card at once, and [onSignedOut] lets the shell
+     * re-resolve the tier immediately so every screen shows guest instantly.
+     */
+    fun signOut(onSignedOut: () -> Unit = {}) {
         if (_state.value.signingOut) return
         _state.value = _state.value.copy(signingOut = true)
-        viewModelScope.launch {
-            fcmRegistrar.unregisterAndSignOut(authRepository)
-            _state.value = ProfileUiState(user = null, unreadCount = null)
-        }
+        fcmRegistrar.unregisterAndSignOut(authRepository)
+        _state.value = ProfileUiState(user = null, unreadCount = null)
+        onSignedOut()
     }
 }

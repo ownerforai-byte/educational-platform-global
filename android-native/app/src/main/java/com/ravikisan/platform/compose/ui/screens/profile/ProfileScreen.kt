@@ -25,7 +25,6 @@ import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
 import com.ravikisan.platform.compose.ui.icons.Award
@@ -75,8 +74,8 @@ import com.ravikisan.platform.compose.ui.theme.RnAccent
  */
 @Composable
 fun ProfileScreen(
-    onOpenNotifications: () -> Unit = {},
     onOpenAuth: () -> Unit = {},
+    onSignedOut: () -> Unit = {},
     viewModel: ProfileViewModel = hiltViewModel(),
     onNavigatePath: (String) -> Unit = {},
     onOpenRecord: (() -> Unit)? = null,
@@ -258,7 +257,7 @@ fun ProfileScreen(
                     .clip(RoundedCornerShape(12.dp))
                     .border(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.3f), RoundedCornerShape(12.dp))
                     .background(MaterialTheme.colorScheme.surface)
-                    .clickable(enabled = !state.signingOut, onClick = viewModel::signOut)
+                    .clickable(enabled = !state.signingOut, onClick = { viewModel.signOut(onSignedOut) })
                     .padding(12.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -376,10 +375,9 @@ private fun OverviewTab(
             StatCell(state.posts, "Posts", Modifier.weight(1f)) { onNavigatePath("/ai/community") }
         }
 
-        // Details · Settings · Notifications shortcuts
+        // Details · Settings shortcuts (Notifications lives in Community)
         MenuList {
             MenuRow(Icons.Filled.Person, "Profile details", "Name, bio and public fields") { onNavigatePath("/profile/details") }
-            MenuRow(Icons.Filled.Notifications, "Notifications", "Likes, replies and mentions") { onNavigatePath("/notifications") }
             MenuRow(Icons.Filled.Settings, "Settings", "Preferences and app options") { onNavigatePath("/settings") }
         }
 
