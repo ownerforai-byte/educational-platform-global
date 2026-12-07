@@ -898,7 +898,16 @@ export function TopicVerticalNotes({
 
   return (
     <A4DocumentSurface className="mt-0" innerClassName="a4-notebook-flow">
-      <div id="topic-notes" className="scroll-mt-24">
+      <article aria-label={`${topicTitle} study notes`}>
+        {/* Post-style paper masthead — notes read like the chapter Post paper. */}
+        <header className="mb-8 border-b-2 border-slate-800 pb-5 text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.2em]">NEB Study Notes</p>
+          <h1 className="mt-3 text-2xl font-extrabold">{topicTitle}</h1>
+          <p className="mt-1 text-sm text-slate-600">
+            {classSlug.replace(/-notes$/, "").replace(/-/g, " ")} · {subjectSlug} · Unit: {unitId.replace(/-/g, " ")}
+          </p>
+        </header>
+        <div id="topic-notes" className="scroll-mt-24">
         {(subjectSlug.toLowerCase().includes("chem") ||
           topicTitle.toLowerCase().includes("element") ||
           topicTitle.toLowerCase().includes("atom")) && (
@@ -923,6 +932,9 @@ export function TopicVerticalNotes({
           />
         )}
 
+        <NoteBlocks blocks={activeData?.blocks} formulaSpecs={activeData?.formulaSpecs} />
+        {hasHighYieldTopicData(highYield) && <FactBank factBank={factBank} />}
+
         <VisualWorkspace
           notebook
           classSlug={classSlug}
@@ -933,9 +945,11 @@ export function TopicVerticalNotes({
           concepts={activeData ? [activeData] : []}
         />
 
-        {hasHighYieldTopicData(highYield) && <FactBank factBank={factBank} />}
-        <NoteBlocks blocks={activeData?.blocks} formulaSpecs={activeData?.formulaSpecs} />
-      </div>
+        <p className="mt-8 border-t border-slate-300 pt-3 text-center text-xs text-slate-500">
+          Source: {`${classSlug} · ${subjectSlug} · ${unitId} · ${topicSlug}`}
+        </p>
+        </div>
+      </article>
     </A4DocumentSurface>
   );
 }
