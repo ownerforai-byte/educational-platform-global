@@ -1,12 +1,13 @@
 "use client";
 
 /**
- * Floating revision notice shown every time the app opens: study material is
- * for REVISION and a teacher should be consulted first.
+ * Floating revision notice: study material is for REVISION and a teacher
+ * should be consulted first.
  *
- * State lives in React state (not storage), so a fresh page load / app open
- * shows it again. Auto-appears shortly after mount, dismissible, and offers
- * the full disclaimer page.
+ * Shown ONCE per account (mirrors the Android RevisionNoticePopup): a device-
+ * local localStorage record keyed by the account id marks the acknowledgement,
+ * so the same account never sees it again on this device. A different account
+ * on the same device still gets its own first-time notice.
  */
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -15,6 +16,7 @@ import { useSession } from "@/features/auth/hooks/use-session";
 import { hasLevel } from "@/lib/core/access-level";
 
 const AUTO_SHOW_MS = 900;
+const SEEN_STORAGE_PREFIX = "rn_revision_notice_seen:";
 
 export function RevisionNoticePopup() {
   const { user, isLoading } = useSession();
@@ -22,11 +24,34 @@ export function RevisionNoticePopup() {
   const [dismissed, setDismissed] = useState(false);
   // Member and above only (Member, Plus, Pro, Owner) - guests never see it.
   const allowed = !isLoading && hasLevel(user, "member");
+  // Per-account seen key, device-local (same semantics as the Android app).
+  const seenKey = user ? `${SEEN_STORAGE_PREFIX}${user.id}` : null;
+
   useEffect(() => {
-    if (!allowed) return;
+    if (!allowed || !seenKey) return;
+    let alreadySeen = false;
+    try {
+      alreadySeen = window.localStorage.getItem(seenKey) === "1";
+    } catch {
+      alreadySeen = false;
+    }
+    if (alreadySeen) return;
     const id = window.setTimeout(() => setVisible(true), AUTO_SHOW_MS);
     return () => window.clearTimeout(id);
-  }, [allowed]);
+  }, [allowed, seenKey]);
+
+  /** Records the acknowledgement device-locally for this account. */
+  const acknowledge = () => {
+    setDismissed(true);
+    setVisible(false);
+    if (seenKey) {
+      try {
+        window.localStorage.setItem(seenKey, "1");
+      } catch {
+        // Storage unavailable (private mode etc.) - notice just behaves as before.
+      }
+    }
+  };
 
   if (!allowed || !visible || dismissed) return null;
 
@@ -57,14 +82,14 @@ export function RevisionNoticePopup() {
         <div className="mt-2 flex items-center justify-end gap-1">
           <Link
             href="/official-sources"
-            onClick={() => setDismissed(true)}
+            onClick={acknowledge}
             className="rounded-lg px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/10"
           >
             Full disclaimer
           </Link>
           <button
             type="button"
-            onClick={() => setDismissed(true)}
+            onClick={acknowledge}
             className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
           >
             Got it
