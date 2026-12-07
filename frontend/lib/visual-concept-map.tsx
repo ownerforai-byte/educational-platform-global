@@ -508,6 +508,274 @@ export const UNIT_CONCEPTS: Record<string, UnitConcept> = {
     ],
   },
 
+  "chemistry-of-non-metals": {
+    name: "Non-metals: H, O, N, S, Halogens & C",
+    summary: "Preparations, properties and tests of the non-metal families in NEB order",
+    annotations: [
+      { id: "h", label: "Hydrogen & its isotopes", formulaOrValue: "¹H protium · ²H D · ³H T", examNote: "NEB: Nascent hydrogen reduces faster than molecular H₂; heavy water D₂O moderates neutrons.", labelX: 130, labelY: 90, targetX: 330, targetY: 190, controlX: 220, controlY: 140, color: C.blue },
+      { id: "o", label: "Oxygen & ozone", formulaOrValue: "O₂ ⇌ O₃ · oxides: acidic/basic/amphoteric", examNote: "CEE: O₃ is bent (117°); H₂O₂ acts as both oxidising and reducing agent.", labelX: 660, labelY: 90, targetX: 500, targetY: 190, controlX: 590, controlY: 140, color: C.green },
+      { id: "n", label: "Nitrogen family", formulaOrValue: "NH₃ · HNO₃ oxidiser · oxy-acids", examNote: "NEB: N₂ inert from triple bond; NH₃ gives brown ring test with nitrates.", labelX: 120, labelY: 360, targetX: 340, targetY: 290, controlX: 210, controlY: 350, color: C.amber },
+      { id: "s", label: "Sulphur family", formulaOrValue: "SO₂ reducing · H₂SO₄ dehydrating", examNote: "CEE: Conc. H₂SO₄ dehydrates sugar to black carbon; SO₂ bleaches by reduction.", labelX: 660, labelY: 360, targetX: 520, targetY: 290, controlX: 600, controlY: 350, color: C.red },
+      { id: "hal", label: "Halogens & haloacids", formulaOrValue: "Cl₂ > Br₂ > I₂ oxidising power", examNote: "NEB: Bleaching by Cl₂ is oxidation (permanent), by SO₂ reduction (temporary).", labelX: 430, labelY: 460, targetX: 440, targetY: 350, controlX: 435, controlY: 410, color: C.purple },
+    ],
+    renderSvg: () => (
+      <g>
+        <rect x="330" y="150" width="240" height="80" rx="10" fill={C.gray} fillOpacity="0.08" stroke={C.slate} strokeWidth="2.5" />
+        <text x="450" y="185" fill="#e2e8f0" textAnchor="middle" fontSize="13" fontWeight="bold">NON-METALS</text>
+        <text x="450" y="206" fill={C.gray} textAnchor="middle" fontSize="10">gain electrons → anions</text>
+        {[[330, 240, C.blue, "H"], [520, 240, C.green, "O / O₃"], [330, 320, C.amber, "N"], [520, 320, C.red, "S"], [430, 300, C.purple, "X₂"]].map(([x, y, col, t], i) => (
+          <g key={i}>
+            <circle cx={x as number} cy={y as number} r="24" fill={String(col)} fillOpacity="0.18" stroke={String(col)} strokeWidth="2.5" />
+            <text x={x as number} y={(y as number) + 5} fill="#e2e8f0" textAnchor="middle" fontSize="12" fontWeight="bold">{String(t)}</text>
+          </g>
+        ))}
+      </g>
+    ),
+    branches: [
+      br("uc-nm-h", "Hydrogen & Oxygen", C.blue, -60, 1, [
+        sub("uc-nm-1", "Isotopes, Oxides & H₂O₂", "The reducing agent families.", [
+          leaf("uc-nm-1a", "Isotopes of H", "Same protons, different neutrons", "¹H, ²H(D), ³H(T)", "NEB: D₂O is 'heavy water' used in nuclear moderators.", 1),
+          leaf("uc-nm-1b", "Types of oxides", "Acidic, basic, amphoteric, neutral", "Al₂O₃ amphoteric", "CEE: CO and NO are neutral oxides.", 2),
+          leaf("uc-nm-1c", "H₂O₂ dual nature", "Oxidises or reduces depending on partner", "O⁻¹ → O⁻² or O⁰", "NEB: Disproportionates: 2H₂O₂ → 2H₂O + O₂.", 3),
+        ]),
+      ]),
+      br("uc-nm-n", "Nitrogen Family", C.amber, 0, 2, [
+        sub("uc-nm-2", "Ammonia & Nitric Acid", "From Haber gas to the brown-ring test.", [
+          leaf("uc-nm-2a", "Ammonia", "Weak base, lone pair on N", "NH₃ + H⁺ → NH₄⁺", "CEE: Gives white fumes with HCl; CuSO₄ turns deep blue.", 1),
+          leaf("uc-nm-2b", "Nitric acid", "Strong oxidiser (conc.)", "Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂ + 2H₂O", "NEB: Ring test: FeSO₄ + conc. H₂SO₄ → brown ring.", 2),
+        ]),
+      ]),
+      br("uc-nm-s", "Sulphur & Halogens", C.red, 60, 3, [
+        sub("uc-nm-3", "SO₂, H₂SO₄ and Halogen Tests", "Bleaching, dehydration and identification.", [
+          leaf("uc-nm-3a", "Bleaching mechanisms", "Cl₂ oxidises; SO₂ reduces", "Permanent vs temporary", "CEE: SO₂-bleaching reverses on exposure to air.", 1),
+          leaf("uc-nm-3b", "Halogen tests", "Colour and starch-iodide test", "I₂ + starch → blue", "NEB: Oxidising power Cl₂ > Br₂ > I₂; reducing power reverses.", 2),
+        ]),
+      ]),
+    ],
+  },
+
+  "floral-diversity": {
+    name: "Plant Diversity: Algae → Angiosperms",
+    summary: "The evolutionary ladder of plants, their reproduction and economic importance",
+    annotations: [
+      { id: "algae", label: "Algae (Spirogyra)", formulaOrValue: "Thalloid, no vascular tissue", examNote: "NEB: Algae are the simplest chlorophyllous plants; Spirogyra reproduces by conjugation.", labelX: 130, labelY: 90, targetX: 330, targetY: 190, controlX: 220, controlY: 140, color: C.green },
+      { id: "bryo", label: "Bryophyta (Marchantia)", formulaOrValue: "Amphibians of the plant kingdom", examNote: "CEE: Gametophyte dominant; dependent sporophyte; water needed for fertilisation.", labelX: 660, labelY: 90, targetX: 500, targetY: 190, controlX: 590, controlY: 140, color: C.amber },
+      { id: "pteri", label: "Pteridophyta (Dryopteris)", formulaOrValue: "First true vascular plants", examNote: "NEB: Sporophyte dominant; shows alternation of generations.", labelX: 120, labelY: 360, targetX: 340, targetY: 290, controlX: 210, controlY: 350, color: C.blue },
+      { id: "gymno", label: "Gymnosperm (Pinus)", formulaOrValue: "Naked seeds, cones", examNote: "CEE: No fruit; endospermic seed is haploid.", labelX: 660, labelY: 360, targetX: 520, targetY: 290, controlX: 600, controlY: 350, color: C.purple },
+      { id: "angio", label: "Angiosperm flowers", formulaOrValue: "Double fertilisation → fruit + seed", examNote: "NEB: Brassicaceae (tetradynamous), Fabaceae (papilionaceous), Solanaceae, Liliaceae are the key families.", labelX: 430, labelY: 460, targetX: 440, targetY: 350, controlX: 435, controlY: 410, color: C.red },
+    ],
+    renderSvg: () => (
+      <g>
+        <path d="M 130 400 Q 250 300 320 240 Q 400 180 450 160 Q 520 150 610 170" fill="none" stroke={C.gray} strokeWidth="3" strokeDasharray="6 4" />
+        {[[160, 360, C.green, "Algae"], [300, 290, C.amber, "Bryo"], [420, 220, C.blue, "Pteri"], [530, 180, C.purple, "Gymno"], [630, 170, C.red, "Angio"]].map(([x, y, col, t], i) => (
+          <g key={i}>
+            <circle cx={x as number} cy={y as number} r="26" fill={String(col)} fillOpacity="0.16" stroke={String(col)} strokeWidth="2.5" />
+            <text x={x as number} y={(y as number) + 4} fill="#e2e8f0" textAnchor="middle" fontSize="10" fontWeight="bold">{String(t)}</text>
+          </g>
+        ))}
+        <text x="450" y="450" fill={C.gray} fontSize="10" textAnchor="middle">increasing complexity: thallus → vascular → seed → flower</text>
+      </g>
+    ),
+    branches: [
+      br("uc-fd-evo", "Evolutionary Ladder", C.green, -60, 1, [
+        sub("uc-fd-1", "Thallus to Flower", "Each group adds one structure.", [
+          leaf("uc-fd-1a", "Dominant generation flips", "Gametophyte (bryo) → sporophyte (pteri+)", "2n sporophyte", "CEE: Bryophytes are gametophyte-dominant; pteridophytes and above sporophyte-dominant.", 1),
+          leaf("uc-fd-1b", "Seed evolution", "Ovule exposed (gymno) → enclosed (angio)", "Gymno: naked · Angio: in ovary", "NEB: Angiosperms added flowers and double fertilisation.", 2),
+        ]),
+      ]),
+      br("uc-fd-repro", "Reproduction", C.blue, 0, 2, [
+        sub("uc-fd-2", "Alternation of Generations", "Haploid and diploid phases.", [
+          leaf("uc-fd-2a", "Algal conjugation", "Zygospore in Spirogyra", "2 filaments fuse", "NEB: Conjugation is isogamous; no vascular tissue anywhere.", 1),
+          leaf("uc-fd-2b", "Angiosperm double fertilisation", "Two male nuclei fuse", "Egg → embryo · Polar → 3n endosperm", "CEE: Endosperm is triploid (3n) only in angiosperms.", 2),
+        ]),
+      ]),
+      br("uc-fd-fam", "Angiosperm Families", C.red, 60, 3, [
+        sub("uc-fd-3", "Family Signatures", "Floral formula fingerprints.", [
+          leaf("uc-fd-3a", "Brassicaceae & Fabaceae", "Mustard and pea", "Tetradynamous · papilionaceous", "NEB: Fabaceae fixes nitrogen via root nodules.", 1),
+          leaf("uc-fd-3b", "Solanaceae & Liliaceae", "Potato/tomato and onion/lily", "Actinomorphic · trimerous", "CEE: Solanaceae: axile placentation; Liliaceae: superior ovary.", 2),
+        ]),
+      ]),
+    ],
+  },
+
+  "faunal-diversity": {
+    name: "Animal Diversity: Protozoa → Vertebrates",
+    summary: "Phylum-level body plans, Earthworm and Frog anatomy",
+    annotations: [
+      { id: "protista", label: "Protozoa (Protista)", formulaOrValue: "Paramecium · Plasmodium", examNote: "NEB: P. falciparum causes malaria; binary fission vs conjugation in Paramecium.", labelX: 130, labelY: 90, targetX: 330, targetY: 190, controlX: 220, controlY: 140, color: C.green },
+      { id: "phyla", label: "Invertebrate phyla", formulaOrValue: "Porifera → Echinodermata", examNote: "CEE: Water-vascular system = Echinodermata; canal system = Porifera; metamerism = Annelida.", labelX: 660, labelY: 90, targetX: 500, targetY: 190, controlX: 590, controlY: 140, color: C.blue },
+      { id: "symm", label: "Body plan traits", formulaOrValue: "Symmetry · coelom · segmentation", examNote: "NEB: Acoelomate → pseudocoelomate → coelomate is the classic exam sequence.", labelX: 120, labelY: 360, targetX: 340, targetY: 290, controlX: 210, controlY: 350, color: C.amber },
+      { id: "worm", label: "Earthworm (Pheretima)", formulaOrValue: "Nephridia · clitellum · closed circulation", examNote: "CEE: Excretory organs are nephridia; circulatory system is closed and blood is red.", labelX: 660, labelY: 360, targetX: 520, targetY: 290, controlX: 600, controlY: 350, color: C.red },
+      { id: "frog", label: "Frog (Rana tigrina)", formulaOrValue: "3-chambered heart · mixed blood", examNote: "NEB: Amphibian with a 3-chambered heart; cutaneous respiration matters in water.", labelX: 430, labelY: 460, targetX: 440, targetY: 350, controlX: 435, controlY: 410, color: C.purple },
+    ],
+    renderSvg: () => (
+      <g>
+        <line x1="110" y1="300" x2="790" y2="300" stroke={C.gray} strokeWidth="2" strokeDasharray="6 4" />
+        {[[150, "Protozoa", C.green], [300, "Invertebrates", C.blue], [450, "Annelida", C.amber], [600, "Amphibia", C.red], [720, "Frog", C.purple]].map(([x, t, col], i) => (
+          <g key={i}>
+            <circle cx={x as number} cy="300" r="9" fill={String(col)} />
+            <text x={x as number} y="275" fill="#e2e8f0" textAnchor="middle" fontSize="10" fontWeight="bold">{String(t)}</text>
+          </g>
+        ))}
+        <text x="450" y="350" fill={C.gray} fontSize="10" textAnchor="middle">increasing organisation: unicellular → tissues → organs → organ systems</text>
+      </g>
+    ),
+    branches: [
+      br("uc-fa-phyla", "Classification", C.blue, -60, 1, [
+        sub("uc-fa-1", "Phylum Signatures", "One defining trait each.", [
+          leaf("uc-fa-1a", "Porifera & Coelenterata", "Sponges and jellyfish", "Canal system · nematocysts", "NEB: Choanocytes drive water through sponges.", 1),
+          leaf("uc-fa-1b", "Annelida & Arthropoda", "Earthworm and insects", "Metamerism · jointed legs", "CEE: Arthropoda is the largest phylum (exoskeleton of chitin).", 2),
+        ]),
+      ]),
+      br("uc-fa-worm", "Earthworm Anatomy", C.amber, 0, 2, [
+        sub("uc-fa-2", "Systems of Pheretima", "Digest to excrete.", [
+          leaf("uc-fa-2a", "Excretory system", "Nephridia (3 types)", "Pharyngeal · integumentary · septal", "CEE: Nephrostome filters coelomic fluid; open to exterior, not the gut.", 1),
+          leaf("uc-fa-2b", "Reproduction", "Hermaphrodite, cross-fertilisation", "Male pores 18th · female 14th segment", "NEB: Clitellum forms the cocoon; spermathecae store sperm.", 2),
+        ]),
+      ]),
+      br("uc-fa-frog", "Frog Anatomy", C.purple, 60, 3, [
+        sub("uc-fa-3", "Rana tigrina", "Amphibian body plan.", [
+          leaf("uc-fa-3a", "Circulation", "3-chambered heart", "2 atria + 1 ventricle", "NEB: Mixed blood in the single ventricle limits oxygen delivery.", 1),
+          leaf("uc-fa-3b", "Reproduction", "Separate sexes, external fertilisation", "Male · female organs", "CEE: Fertilisation is external in water; development is indirect (tadpole).", 2),
+        ]),
+      ]),
+    ],
+  },
+
+  "chemistry-of-metals": {
+    name: "Metals: Metallurgy, s-Block & Extraction",
+    summary: "Ore → metal chain, alkali/alkaline earth properties and key industrial compounds",
+    annotations: [
+      { id: "ore", label: "Ore & Gangue", formulaOrValue: "Ore = metal compound + gangue (matrix)", examNote: "NEB: Flux + gangue → slag; slag is light and removed, metal sinks.", labelX: 130, labelY: 90, targetX: 330, targetY: 190, controlX: 220, controlY: 140, color: C.amber },
+      { id: "conc", label: "Concentration → Roasting → Reduction", formulaOrValue: "Froth flotation · Roasting · Smelting", examNote: "CEE: Carbon reduction for ZnO/Fe₂O₃; thermite for high-melting metals.", labelX: 660, labelY: 90, targetX: 500, targetY: 190, controlX: 590, controlY: 140, color: C.red },
+      { id: "refine", label: "Refining", formulaOrValue: "Poling · Electrolytic refining", examNote: "NEB: Electro-refining uses impure metal as anode in its own salt solution.", labelX: 120, labelY: 360, targetX: 340, targetY: 290, controlX: 210, controlY: 350, color: C.purple },
+      { id: "alkali", label: "Alkali metals", formulaOrValue: "Down's process · Na + H₂O exothermic", examNote: "CEE: Alkali metals are soft, low-density and give characteristic flame colours.", labelX: 660, labelY: 360, targetX: 520, targetY: 290, controlX: 600, controlY: 350, color: C.blue },
+      { id: "ae", label: "Alkaline earth & compounds", formulaOrValue: "Quick lime CaO · slaked lime Ca(OH)₂", examNote: "NEB: CaO + H₂O is highly exothermic; bleaching powder = Ca(OCl)Cl.", labelX: 430, labelY: 460, targetX: 440, targetY: 350, controlX: 435, controlY: 410, color: C.green },
+    ],
+    renderSvg: () => (
+      <g>
+        {[[160, 240, "ORE"], [360, 240, "CONCENTRATE"], [560, 240, "CRUDE METAL"], [760, 240, "PURE METAL"]].map(([x, y, t], i) => (
+          <g key={i}>
+            <rect x={(x as number) - 70} y={(y as number) - 22} width="140" height="44" rx="8" fill={C.amber} fillOpacity="0.1" stroke={C.amber} strokeWidth="2" />
+            <text x={x as number} y={(y as number) + 4} fill="#e2e8f0" textAnchor="middle" fontSize="11" fontWeight="bold">{String(t)}</text>
+            {i < 3 && <line x1={(x as number) + 70} y1={y as number} x2={(x as number) + 130} y2={y as number} stroke={C.gray} strokeWidth="2.5" markerEnd="url(#arrow)" />}
+          </g>
+        ))}
+        <text x="450" y="320" fill={C.gray} fontSize="10" textAnchor="middle">concentration · roasting/calcination · reduction · refining</text>
+      </g>
+    ),
+    branches: [
+      br("uc-met-ext", "Metallurgy", C.amber, -60, 1, [
+        sub("uc-met-1", "From Ore to Metal", "Each step removes impurities.", [
+          leaf("uc-met-1a", "Concentration", "Remove gangue physically", "Froth flotation", "NEB: Sulphide ores froth best; magnetic separation for iron ore.", 1),
+          leaf("uc-met-1b", "Roasting vs calcination", "Heat with air vs without", "Roasting = oxide + SO₂", "CEE: Carbonate ores are calcined; sulphide ores are roasted.", 2),
+        ]),
+      ]),
+      br("uc-met-s", "s-Block Elements", C.blue, 0, 2, [
+        sub("uc-met-2", "Alkali & Alkaline Earth", "Group 1 and 2 trends.", [
+          leaf("uc-met-2a", "Group trends", "Reactivity increases down the group", "Ionisation energy ↓", "CEE: Na is extracted by electrolysis of molten NaCl (Down's).", 1),
+          leaf("uc-met-2b", "Key compounds", "NaOH, Na₂CO₃, CaO", "Solvay process", "NEB: NaOH absorbs CO₂; Na₂CO₃ is a buffer base.", 2),
+        ]),
+      ]),
+      br("uc-met-cmp", "Industrial Compounds", C.green, 60, 3, [
+        sub("uc-met-3", "Uses in Daily Life", "From cement to bleaching powder.", [
+          leaf("uc-met-3a", "Bleaching powder", "Ca(OCl)Cl by Cl₂ on slaked lime", "Ca(OH)₂ + Cl₂", "CEE: It bleaches by releasing HOCl (oxidation).", 1),
+          leaf("uc-met-3b", "Plaster of Paris", "CaSO₄·½H₂O from gypsum", "CaSO₄·2H₂O → 373 K", "NEB: Sets by re-hydration; used in casts and moulds.", 2),
+        ]),
+      ]),
+    ],
+  },
+
+  "basic-concept-of-organic-chemistry": {
+    name: "Organic Chemistry Foundations",
+    summary: "Tetravalency, functional groups, homologous series and structural formulas",
+    annotations: [
+      { id: "tetra", label: "Tetravalency of Carbon", formulaOrValue: "C forms 4 covalent bonds", examNote: "NEB: Carbon's small size + 4 valence electrons give stable strong bonds.", labelX: 130, labelY: 90, targetX: 330, targetY: 190, controlX: 220, controlY: 140, color: C.blue },
+      { id: "cat", label: "Catenation", formulaOrValue: "C–C chains, rings, branches", examNote: "CEE: Catenation is why organic compounds number in the millions.", labelX: 660, labelY: 90, targetX: 500, targetY: 190, controlX: 590, controlY: 140, color: C.green },
+      { id: "fg", label: "Functional Groups", formulaOrValue: "–OH · –CHO · –COOH · –NH₂ · –X", examNote: "NEB: The functional group decides the chemical properties; the hydrocarbon tail decides solubility.", labelX: 120, labelY: 360, targetX: 340, targetY: 290, controlX: 210, controlY: 350, color: C.amber },
+      { id: "homo", label: "Homologous Series", formulaOrValue: "Same FG, differ by –CH₂–", examNote: "CEE: Successive members differ by 14 u (CH₂); physical properties vary gradually.", labelX: 660, labelY: 360, targetX: 520, targetY: 290, controlX: 600, controlY: 350, color: C.red },
+      { id: "struct", label: "Structural formulas", formulaOrValue: "Full · condensed · bond-line", examNote: "NEB: Bond-line hides C and its H; each vertex is a carbon.", labelX: 430, labelY: 460, targetX: 440, targetY: 350, controlX: 435, controlY: 410, color: C.purple },
+    ],
+    renderSvg: () => (
+      <g>
+        <circle cx="450" cy="270" r="34" fill={C.blue} fillOpacity="0.2" stroke={C.blue} strokeWidth="2.5" />
+        <text x="450" y="276" fill="#e2e8f0" textAnchor="middle" fontSize="18" fontWeight="bold">C</text>
+        {[[450, 180, "–OH"], [450, 360, "–COOH"], [360, 270, "–CHO"], [540, 270, "–NH₂"]].map(([x, y, t], i) => (
+          <g key={i}>
+            <line x1="450" y1="270" x2={x as number} y2={y as number} stroke={C.gray} strokeWidth="2.5" />
+            <rect x={(x as number) - 30} y={(y as number) - 13} width="60" height="26" rx="7" fill={C.amber} fillOpacity="0.12" stroke={C.amber} strokeWidth="1.8" />
+            <text x={x as number} y={(y as number) + 4} fill="#e2e8f0" textAnchor="middle" fontSize="11" fontWeight="bold">{String(t)}</text>
+          </g>
+        ))}
+      </g>
+    ),
+    branches: [
+      br("uc-org-c", "Carbon's Uniqueness", C.blue, -60, 1, [
+        sub("uc-org-1", "Why Organic is Separate", "Tetravalency + catenation.", [
+          leaf("uc-org-1a", "Tetravalency", "Four covalent bonds", "CH₄, C₂H₆", "NEB: Carbon shares, never donates, electrons.", 1),
+          leaf("uc-org-1b", "Catenation", "Self-linking into chains/rings", "–C–C–", "CEE: Compare Si (weaker Si–Si bonds) to explain why Si chains are short.", 2),
+        ]),
+      ]),
+      br("uc-org-fg", "Functional Groups", C.amber, 0, 2, [
+        sub("uc-org-2", "The Reactive Centres", "Name by the group, not the carbon.", [
+          leaf("uc-org-2a", "Oxygenated groups", "Alcohol, aldehyde, ketone, acid", "–OH, –CHO, –CO–, –COOH", "CEE: Priority order decides the suffix in IUPAC names.", 1),
+          leaf("uc-org-2b", "Nitrogen & halogen groups", "Amine and halo", "–NH₂, –X", "NEB: Haloalkanes are reactive toward substitution/elimination.", 2),
+        ]),
+      ]),
+      br("uc-org-hs", "Homologous Series", C.red, 60, 3, [
+        sub("uc-org-3", "Families of Compounds", "General formulas.", [
+          leaf("uc-org-3a", "Alkanes/Alkenes", "Saturated vs unsaturated", "CₙH₂ₙ₊₂ / CₙH₂ₙ", "NEB: General formula reveals the degree of saturation.", 1),
+          leaf("uc-org-3b", "Gradient in properties", "Physical change gradually", "ΔM = 14 per CH₂", "CEE: Boiling point rises with chain length; solubility falls.", 2),
+        ]),
+      ]),
+    ],
+  },
+
+  "environmental-issues": {
+    name: "Environmental Pollution & Global Change",
+    summary: "Pollutant sources, their effects and control, plus greenhouse and ozone chemistry",
+    annotations: [
+      { id: "air", label: "Air pollution", formulaOrValue: "CO · SO₂ · NOₓ · PM · O₃", examNote: "NEB: CO binds haemoglobin far stronger than O₂; SO₂ + NOₓ cause acid rain.", labelX: 130, labelY: 90, targetX: 330, targetY: 190, controlX: 220, controlY: 140, color: C.red },
+      { id: "water", label: "Water pollution", formulaOrValue: "BOD · eutrophication · heavy metals", examNote: "CEE: High BOD means heavy organic load; nitrates cause algal blooms.", labelX: 660, labelY: 90, targetX: 500, targetY: 190, controlX: 590, controlY: 140, color: C.blue },
+      { id: "ghg", label: "Greenhouse effect", formulaOrValue: "CO₂ · CH₄ · H₂O · N₂O", examNote: "NEB: Radiative forcing traps IR; not the same as ozone depletion.", labelX: 120, labelY: 360, targetX: 340, targetY: 290, controlX: 210, controlY: 350, color: C.amber },
+      { id: "ozone", label: "Ozone depletion", formulaOrValue: "CFCs → Cl radical destroys O₃", examNote: "CEE: 1 Cl atom destroys thousands of O₃; Montreal Protocol phased out CFCs.", labelX: 660, labelY: 360, targetX: 520, targetY: 290, controlX: 600, controlY: 350, color: C.purple },
+      { id: "control", label: "Control measures", formulaOrValue: "Scrubbers · catalytic converters · treatment", examNote: "NEB: Precipitators and catalytic converters are the standard exam examples.", labelX: 430, labelY: 460, targetX: 440, targetY: 350, controlX: 435, controlY: 410, color: C.green },
+    ],
+    renderSvg: () => (
+      <g>
+        <circle cx="450" cy="250" r="120" fill={C.blue} fillOpacity="0.05" stroke={C.slate} strokeWidth="2.5" />
+        <text x="450" y="245" fill="#e2e8f0" textAnchor="middle" fontSize="13" fontWeight="bold">EARTH</text>
+        <text x="450" y="265" fill={C.gray} textAnchor="middle" fontSize="10">atmosphere + hydrosphere</text>
+        {[[330, 170, C.red, "SO₂/NOₓ"], [570, 170, C.purple, "CFC→Cl"], [330, 330, C.amber, "CO₂/CH₄"], [570, 330, C.blue, "effluent"]].map(([x, y, col, t], i) => (
+          <g key={i}>
+            <line x1={x as number} y1={y as number} x2="450" y2="250" stroke={String(col)} strokeWidth="2" strokeDasharray="4 3" markerEnd="url(#arrow)" />
+            <text x={x as number} y={(y as number) - 10} fill={String(col)} textAnchor="middle" fontSize="10" fontWeight="bold">{String(t)}</text>
+          </g>
+        ))}
+      </g>
+    ),
+    branches: [
+      br("uc-env-air", "Air Pollution", C.red, -60, 1, [
+        sub("uc-env-1", "Pollutant → Effect → Control", "The three-column exam table.", [
+          leaf("uc-env-1a", "CO & SO₂", "Toxic gas, acid rain precursor", "CO binds Hb; SO₂ → H₂SO₄", "NEB: Catalytic converters oxidise CO and NOₓ to CO₂ and N₂.", 1),
+          leaf("uc-env-1b", "Particulates", "PM₂.₅ lodges in the alveoli", "Respiratory disease", "CEE: Electrostatic precipitators collect dust from smokestacks.", 2),
+        ]),
+      ]),
+      br("uc-env-water", "Water & Soil", C.blue, 0, 2, [
+        sub("uc-env-2", "Contamination and Clean-up", "From BOD to biocontrol.", [
+          leaf("uc-env-2a", "Eutrophication", "Nutrients → algae → O₂ crash", "BOD ↑", "NEB: Excess N and P from fertilizers drive algal blooms.", 1),
+          leaf("uc-env-2b", "Solid waste", "Reduce, reuse, recycle, recover", "Landfill → compost", "CEE: Segregation at source is the first control step.", 2),
+        ]),
+      ]),
+      br("uc-env-global", "Global Change", C.purple, 60, 3, [
+        sub("uc-env-3", "Greenhouse vs Ozone", "Two different problems.", [
+          leaf("uc-env-3a", "Greenhouse effect", "Traps outgoing IR → warming", "CO₂, CH₄, N₂O", "CEE: More greenhouse gas = warmer mean surface temperature.", 1),
+          leaf("uc-env-3b", "Ozone hole", "O₃ shield reduced in the stratosphere", "Cl· radical chain", "NEB: Ozone in the stratosphere protects; at ground level it is a pollutant.", 2),
+        ]),
+      ]),
+    ],
+  },
+
   /* ═══════════════ MATHEMATICS ═══════════════ */
 
   "calculus": {
@@ -608,6 +876,12 @@ const UNIT_SUBJECTS: Record<string, string> = {
   'physical-quantities': 'physics', vectors: 'physics', 'work-energy-and-power': 'physics',
   'dc-circuits': 'physics', stoichiometry: 'chemistry',
   'chemical-bonding-and-shapes-of-molecules': 'chemistry',
+  'chemistry-of-non-metals': 'chemistry',
+  'floral-diversity': 'biology',
+  'faunal-diversity': 'biology',
+  'chemistry-of-metals': 'chemistry',
+  'basic-concept-of-organic-chemistry': 'chemistry',
+  'environmental-issues': 'biology',
   'biomolecules-and-cell-biology': 'biology', 'heredity-and-evolution': 'biology',
   calculus: 'mathematics', trigonometry: 'mathematics',
 };
