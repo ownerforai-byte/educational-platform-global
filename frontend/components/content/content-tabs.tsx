@@ -65,6 +65,7 @@ import { ACCESS_LABELS, hasLevel, type AccessLevel } from "@/lib/core/access-lev
 import { A4DocumentSurface } from "@/features/docs/academic-doc-layout";
 import { isStandaloneReaderChrome } from "@/lib/standalone-reader";
 import { renderNoteHtml } from "@/lib/content/pipeline";
+import { ensureMathDelimiters } from "@/lib/content/katex";
 
 export type CompanionTabProfile =
   | "default"
@@ -550,7 +551,10 @@ function PostDiagram({ diagram }: { diagram: ChapterPostDiagram }) {
 
 /** Rendered inline: `$…$` becomes KaTeX, ``` fences stay code, text stays text. */
 function PostText({ content, className = "" }: { content: string; className?: string }) {
-  const html = useMemo(() => renderNoteHtml(content), [content]);
+  // Agent-solution safety net: Veer occasionally writes LaTeX commands bare
+  // (no $...$). ensureMathDelimiters wraps those runs so every solution
+  // renders, while already-delimited math goes through unchanged.
+  const html = useMemo(() => renderNoteHtml(ensureMathDelimiters(content)), [content]);
   return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
@@ -644,7 +648,7 @@ function ChapterPostPaper({ paper }: { paper: ChapterExamPaper }) {
             <p><strong>Q{index + 1}.</strong> <PostText content={q.prompt} className="inline [&_p]:inline" /></p>
             {q.format === "mcq" ? (
               <>
-                <p className="pl-5"><strong>Answer;</strong> &apos;{q.correctAnswer}&apos;</p>
+                <p className="pl-5"><strong>Answer;</strong> &apos;<PostText content={q.correctAnswer} className="inline [&_p]:inline" />&apos;</p>
                 <PostText content={q.explanation} className="pl-5 [&_p]:my-0" />
               </>
             ) : (

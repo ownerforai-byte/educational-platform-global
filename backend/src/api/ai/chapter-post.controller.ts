@@ -115,7 +115,7 @@ HARD RULES:
 - Mix conceptual, numerical, application and comparison questions; balance easy, medium and exam-hard items.
 - MCQ options are exactly four, parallel in grammar, and exactly one is defensibly correct.
 - Written model answers must be complete enough to score full marks: show the formula, substitution, calculation and units for numericals; define and explain for theory.
-- Use $...$ LaTeX for mathematics, chemistry formulae and equations.
+- Use $...$ LaTeX for mathematics, chemistry formulae and equations. NEVER write LaTeX commands outside the delimiters: every \\frac, \\sqrt, \\sin, \\alpha and similar command must sit inside $...$ (inline) or $$...$$ (display). Prose stays outside the delimiters.
 - Do not copy a question verbatim from the AVOID list or from the provided context.
 
 DIAGRAM RULES:

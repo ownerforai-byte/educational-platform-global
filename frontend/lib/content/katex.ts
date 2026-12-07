@@ -227,3 +227,113 @@ export function renderKatexHtml(expression: string, displayMode = false): string
     throwOnError: false,
   });
 }
+
+/** LaTeX commands whose presence signals "this run is math, not prose". */
+const MATH_COMMAND_RE =
+  /\\(?:frac|dfrac|tfrac|sqrt|int|oint|sum|prod|lim|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|pi|rho|sigma|tau|phi|psi|omega|Delta|Omega|Sigma|Phi|Theta|Pi|Lambda|nabla|partial|hbar|ell|sin|cos|tan|cot|sec|csc|arcsin|arccos|arctan|log|ln|exp|cdot|times|div|pm|mp|leq|geq|neq|approx|equiv|infty|to|rightarrow|leftarrow|Rightarrow|implies|triangle|square|angle|perp|parallel|degree|circ|therefore|because|forall|exists|emptyset|subset|subseteq|cup|cap|in|notin|langle|rangle|vec|hat|bar|dot|overline|underline|mathbb|mathbf|text|begin|end|left|right|binom)/;
+
+/**
+ * Characters allowed inside a math run between commands: digits, operators,
+ * brackets/braces, primes, sub/superscript markers, units like m/s, and spaces
+ * separating them. Prose words (2+ letters after a space) terminate a run.
+ */
+const MATH_RUN_CORE = /[0-9+\-*/^_=<>≈(),{}\[\]|\s]/;
+
+/**
+ * Safety net for agent-written solutions that contain LaTeX commands but no
+ * math delimiters (the model occasionally writes `\frac{a}{b}` bare). Each
+ * maximal math-ish run containing a command is wrapped in `$...$` so the
+ * KaTeX pipeline renders it; surrounding prose is left untouched. Runs never
+ * cross a newline. Applied ONLY to agent-solution surfaces (chapter Post),
+ * never to the global note pipeline, so authored notes keep full control.
+ */
+export function ensureMathDelimiters(text: string): string {
+  if (!text) return text;
+  // Already delimited (any real math delimiter present) → pipeline handles it.
+  if (/\$|\\\(|\\\[/.test(text)) return text;
+
+  const lines = text.split("\n");
+  return lines
+    .map((line) => {
+      if (!MATH_COMMAND_RE.test(line)) return line;
+      let out = "";
+      let i = 0;
+      while (i < line.length) {
+        const command = /\\[A-Za-z]+/.exec(line.slice(i));
+        if (!command || command.index !== 0 || !MATH_COMMAND_RE.test(command[0])) {
+          out += line[i];
+          i += 1;
+          continue;
+        }
+        // A command starts a candidate run; extend left over math-ish chars.
+        let start = i;
+        while (start > 0 && MATH_RUN_CORE.test(line[start - 1])) start -= 1;
+        // Extend right: commands with balanced-brace args, single-letter
+        // variables, digits, operators; stop at prose words (2+ letters).
+        let end = i;
+        let guard = 0;
+        while (end < line.length && guard < 2000) {
+          guard += 1;
+          const ch = line[end];
+          if (ch === "\\") {
+            const next = /\\[A-Za-z]+/.exec(line.slice(end));
+            if (next && MATH_COMMAND_RE.test(next[0])) {
+              end += next[0].length;
+              continue;
+            }
+            break;
+          }
+          if (MATH_RUN_CORE.test(ch)) {
+            end += 1;
+            continue;
+          }
+          if (/[A-Za-z]/.test(ch)) {
+            // Single letter directly attached (mc, mgh, x2) or a one-letter
+            // variable after a command is math; a 2+ letter word following
+            // whitespace is prose and terminates the run — except ALL-CAPS
+            // labels (\triangle ABC), which are math identifiers.
+            let j = end;
+            while (j < line.length && /[A-Za-z]/.test(line[j])) j += 1;
+            const word = line.slice(end, j);
+            const previousChar = line[end - 1] ?? "";
+            const attachedToRun = end === i || !/\s/.test(previousChar);
+            const allCapsLabel = /^[A-Z]{2,5}$/.test(word);
+            if (word.length === 1 || attachedToRun || allCapsLabel) {
+              end = j;
+              continue;
+            }
+            break;
+          }
+          break;
+        }
+        const raw = line.slice(start, end);
+        const leadSpace = (/^\s*/.exec(raw) ?? [""])[0];
+        const trailSpace = (/\s*$/.exec(raw) ?? [""])[0];
+        let run = raw.trim();
+        // Keep separators that slipped into the run edges as plain text.
+        let leadExtra = "";
+        const leadPunct = /^[,;]+/.exec(run);
+        if (leadPunct) {
+          leadExtra = leadPunct[0];
+          run = run.slice(leadPunct[0].length);
+        }
+        let trailExtra = "";
+        const trailPunct = /[,;]+$/.exec(run);
+        if (trailPunct) {
+          trailExtra = trailPunct[0];
+          run = run.slice(0, run.length - trailPunct[0].length);
+        }
+        if (run) {
+          // Drop the characters the left-extension overlaps — they are already
+          // in `out` (spaces, commas) or they would be emitted twice.
+          out = out.slice(0, out.length - (i - start)) + leadSpace + leadExtra + "$" + run + "$" + trailExtra + trailSpace;
+          i = end;
+        } else {
+          out += line.slice(i, i + command[0].length);
+          i += command[0].length;
+        }
+      }
+      return out;
+    })
+    .join("\n");
+}
