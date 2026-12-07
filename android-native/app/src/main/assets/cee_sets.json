@@ -1,0 +1,32 @@
+{
+  "_comment": "200-mark CEE set templates shown in the app Community screen. Add one entry per set — no code change needed. Set 'practiceSlug' to a practice-exam slug (opens natively with questions + explanations via GET /api/practice/exams/:slug) OR 'webPath' to an in-platform page path (opens in the in-app Study View). Leave the other null. 'sections' describes the mark split.",
+  "sets": [
+    {
+      "id": "cee-physics-model",
+      "title": "CEE Model Questions — Physics",
+      "marks": 200,
+      "sections": ["Physics"],
+      "webPath": "/exams/cee/physics/model-questions",
+      "practiceSlug": null,
+      "note": "Entrance-style MCQs with solving tricks"
+    },
+    {
+      "id": "cee-chemistry-model",
+      "title": "CEE Model Questions — Chemistry",
+      "marks": 200,
+      "sections": ["Chemistry"],
+      "webPath": "/exams/cee/chemistry/model-questions",
+      "practiceSlug": null,
+      "note": "Entrance-style MCQs with solving tricks"
+    },
+    {
+      "id": "cee-biology-model",
+      "title": "CEE Model Questions — Biology",
+      "marks": 200,
+      "sections": ["Biology"],
+      "webPath": "/exams/cee/biology/model-questions",
+      "practiceSlug": null,
+      "note": "Entrance-style MCQs with solving tricks"
+    }
+  ]
+}

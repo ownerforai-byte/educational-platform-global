@@ -1258,6 +1258,18 @@ fun RnNavHost() {
                 CommunityScreen(
                     unreadCount = shellState.unreadCount,
                     onOpenNotifications = { navController.navigateSafely(Routes.NOTIFICATIONS) },
+                    onOpenCeeSet = { set ->
+                        // Practice slug → native quiz runner (questions + explanations);
+                        // web path → in-app Study View.
+                        val slug = set.practiceSlug?.trim().orEmpty()
+                        val webPath = set.webPath?.trim().orEmpty()
+                        when {
+                            slug.isNotEmpty() -> navController.navigateSafely(Routes.quiz(slug))
+                            webPath.isNotEmpty() -> navController.navigateSafely(
+                                Routes.webPage(webPath, set.title),
+                            )
+                        }
+                    },
                 )
             }
             composable(Routes.PROFILE) {

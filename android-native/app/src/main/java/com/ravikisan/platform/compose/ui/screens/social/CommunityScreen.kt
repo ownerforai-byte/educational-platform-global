@@ -53,14 +53,23 @@ import com.ravikisan.platform.compose.core.contract.MobileCommunityPostDto
  * Notifications belong to Community (owner directive): the header entry opens
  * the in-app notification feed, the same screen the web's community
  * "Notifications" subnav destination renders.
+ *
+ * App-unique CEE section: bundled 200-mark set templates (`assets/cee_sets.json`)
+ * render above the feed via one data-driven card template; a tap opens the
+ * questions-with-solutions destination natively or in the Study View.
  */
 @Composable
 fun CommunityScreen(
     unreadCount: Int = 0,
     onOpenNotifications: () -> Unit = {},
+    onOpenCeeSet: (CeeSetEntry) -> Unit = {},
     viewModel: CommunityViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    // App-unique: 200-mark CEE set templates from bundled assets (data-driven,
+    // one card template for every set). Empty assets simply hide the section.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val ceeSets = androidx.compose.runtime.remember { loadCeeSets(context) }
 
     Column(Modifier.fillMaxSize()) {
         Row(
@@ -106,6 +115,9 @@ fun CommunityScreen(
             }
         }
         Spacer(Modifier.height(4.dp))
+        if (ceeSets.isNotEmpty()) {
+            CeeSetsSection(sets = ceeSets, onOpen = onOpenCeeSet)
+        }
         when {
             state.error != null -> Column(Modifier.padding(32.dp)) {
                 Text(state.error.orEmpty(), style = MaterialTheme.typography.titleMedium)
