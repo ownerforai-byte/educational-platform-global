@@ -37,9 +37,12 @@ export async function generateMetadata({
 }
 
 const HEADER_COLORS: Record<string, string> = {
+  biology: "from-emerald-500 to-green-600",
   physics: "from-sky-500 to-blue-600",
-  mathematics: "from-violet-500 to-purple-600",
   chemistry: "from-amber-500 to-orange-600",
+  mathematics: "from-violet-500 to-purple-600",
+  english: "from-blue-500 to-indigo-600",
+  nepali: "from-rose-500 to-red-600",
 };
 
 function UnitCard({

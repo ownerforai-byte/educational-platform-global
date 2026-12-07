@@ -10,15 +10,18 @@ import { FORMULA_SUBJECTS, getFormulaSheetSummaries } from "@/lib/formula-sheet"
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Formula Sheets — Physics, Math & Chemistry · Ravikisan's Platform",
+  title: "Formula Sheets — Every Subject · Ravikisan's Platform",
   description:
-    "Every formula of the Class 11 Physics, Mathematics and Chemistry syllabus, extracted from the authored notes and arranged unit by unit in official NEB order.",
+    "Every formula of the Class 11 syllabus across all six subjects, extracted from the authored notes and arranged unit by unit in official NEB order.",
 };
 
 const CARD_COLORS: Record<string, string> = {
+  biology: "from-emerald-500 to-green-600",
   physics: "from-sky-500 to-blue-600",
-  mathematics: "from-violet-500 to-purple-600",
   chemistry: "from-amber-500 to-orange-600",
+  mathematics: "from-violet-500 to-purple-600",
+  english: "from-blue-500 to-indigo-600",
+  nepali: "from-rose-500 to-red-600",
 };
 
 export default async function FormulasHubPage() {
@@ -37,13 +40,14 @@ export default async function FormulasHubPage() {
           Formula Sheets
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          Every formula the authored notes carry for Physics, Mathematics and
-          Chemistry — extracted unit by unit from the same notes the platform
-          teaches, and listed in official NEB curriculum order.{" "}
+          Every formula the authored notes carry, for all six subjects — Biology,
+          Physics, Chemistry, Mathematics, English and Nepali — extracted unit by
+          unit from the same notes the platform teaches, and listed in official
+          NEB curriculum order.{" "}
           <span className="font-semibold text-foreground/80">
             {totalFormulas.toLocaleString()} formulas
           </span>{" "}
-          across the three subjects, each on its own unit sheet.
+          across the six subjects, each on its own unit sheet.
         </p>
       </header>
 

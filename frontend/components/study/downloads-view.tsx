@@ -79,7 +79,7 @@ function formatDate(iso: string): string {
 }
 
 // ─── Mirrors FORMULA_SUBJECTS (lib/formula-sheet.ts is server-only) ──────────
-const FORMULA_SLUGS: string[] = ["physics", "mathematics", "chemistry"];
+const FORMULA_SLUGS: string[] = ["biology", "physics", "chemistry", "mathematics", "english", "nepali"];
 
 // ─── OfflineReader — shows a saved pack inline ────────────────────────────────
 function OfflineReader({ pack, onClose }: { pack: StoredPack; onClose: () => void }) {

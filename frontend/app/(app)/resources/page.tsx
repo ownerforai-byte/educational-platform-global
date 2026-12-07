@@ -331,11 +331,14 @@ export default function ResourcesPage() {
         )}
       </div>
 
-      {/* ── Formulas & Derivations (wired for the science subjects) ─────── */}
+      {/* ── Formulas & Derivations (every subject with a formula sheet) ─── */}
       {(selectedSubject === "All" ||
+        selectedSubject === "Biology" ||
         selectedSubject === "Physics" ||
+        selectedSubject === "Chemistry" ||
         selectedSubject === "Mathematics" ||
-        selectedSubject === "Chemistry") && (
+        selectedSubject === "English" ||
+        selectedSubject === "Nepali") && (
         <ResourcesFormulasPanel subject={selectedSubject} />
       )}
 

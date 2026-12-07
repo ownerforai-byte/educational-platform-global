@@ -8,8 +8,8 @@ import { isGeneratorJunkLine } from "@/lib/content/generator-junk";
 import { getSubjectVisual } from "@/lib/ui/subject-visuals";
 
 /**
- * formula-sheet — the Class 11 formula sheets for Physics, Mathematics and
- * Chemistry.
+ * formula-sheet — the Class 11 formula sheets for every subject the platform
+ * teaches (Biology, Physics, Chemistry, Mathematics, English, Nepali).
  *
  * The page is built in two halves, both from existing single sources of truth:
  *   1. the *structure* comes from `lib/syllabus.ts` (official NEB unit order),
@@ -72,7 +72,7 @@ const CORPUS_ROOTS: readonly string[] = (() => {
   return existing.length > 0 ? existing : deduped;
 })();
 
-export type FormulaSubjectSlug = "physics" | "mathematics" | "chemistry";
+export type FormulaSubjectSlug = "biology" | "physics" | "chemistry" | "mathematics" | "english" | "nepali";
 
 export interface FormulaSheetMeta {
   slug: FormulaSubjectSlug;
@@ -80,11 +80,18 @@ export interface FormulaSheetMeta {
   emoji: string;
 }
 
-/** The three subjects that have a formula sheet. Class 11 is the shipped corpus. */
+/**
+ * Every subject the platform teaches gets a formula sheet. Order follows the
+ * resources catalog (`SUBJECT_ORDER` in `lib/streams/docs-catalog.ts`).
+ * Class 11 is the shipped corpus.
+ */
 export const FORMULA_SUBJECTS: FormulaSheetMeta[] = [
+  { slug: "biology", name: "Biology", emoji: getSubjectVisual("biology").glyph },
   { slug: "physics", name: "Physics", emoji: getSubjectVisual("physics").glyph },
-  { slug: "mathematics", name: "Mathematics", emoji: getSubjectVisual("mathematics").glyph },
   { slug: "chemistry", name: "Chemistry", emoji: getSubjectVisual("chemistry").glyph },
+  { slug: "mathematics", name: "Mathematics", emoji: getSubjectVisual("mathematics").glyph },
+  { slug: "english", name: "English", emoji: getSubjectVisual("english").glyph },
+  { slug: "nepali", name: "Nepali", emoji: getSubjectVisual("nepali").glyph },
 ];
 
 /** One source note and the formulas it contributes to its unit. */

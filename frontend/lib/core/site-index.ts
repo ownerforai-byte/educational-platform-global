@@ -468,14 +468,28 @@ export function buildSiteIndex(): SiteIndexGroup[] {
     id: "formulas",
     name: "Formula sheets",
     opening:
-      "Every Physics, Mathematics and Chemistry formula the Class 11 notes carry, unit by unit in official syllabus order — one sheet per unit, grouped by source note.",
+      "Every formula the Class 11 notes carry across all six subjects, unit by unit in official syllabus order — one sheet per unit, grouped by source note.",
     href: "/formulas",
     entries: [
+      {
+        name: "Biology Formula Sheet",
+        opening:
+          "Biomolecules to ecology: every formula and pattern of the Class 11 biology syllabus, unit by unit.",
+        href: "/formulas/biology",
+        meta: "Class 11",
+      },
       {
         name: "Physics Formula Sheet",
         opening:
           "Mechanics to nuclear physics: every formula of the Class 11 physics syllabus, unit by unit.",
         href: "/formulas/physics",
+        meta: "Class 11",
+      },
+      {
+        name: "Chemistry Formula Sheet",
+        opening:
+          "Atomic structure to applied chemistry: every formula of the Class 11 chemistry syllabus, unit by unit.",
+        href: "/formulas/chemistry",
         meta: "Class 11",
       },
       {
@@ -486,10 +500,17 @@ export function buildSiteIndex(): SiteIndexGroup[] {
         meta: "Class 11",
       },
       {
-        name: "Chemistry Formula Sheet",
+        name: "English Formula Sheet",
         opening:
-          "Atomic structure to applied chemistry: every formula of the Class 11 chemistry syllabus, unit by unit.",
-        href: "/formulas/chemistry",
+          "Writing patterns, argument frames and grammar formulas of the Class 11 English syllabus, unit by unit.",
+        href: "/formulas/english",
+        meta: "Class 11",
+      },
+      {
+        name: "Nepali Formula Sheet",
+        opening:
+          "भाषा र व्याकरणका सूत्र, लेखन ढाँचा र साहित्यका विशेषता — Class 11 Nepali syllabus, unit by unit.",
+        href: "/formulas/nepali",
         meta: "Class 11",
       },
     ],

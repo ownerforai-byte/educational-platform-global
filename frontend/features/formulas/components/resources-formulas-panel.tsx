@@ -2,7 +2,8 @@
 
 /**
  * resources-formulas-panel — the "Formulas & Derivations" block shown inside
- * the Resource Vault's subject tabs for Physics, Mathematics and Chemistry.
+ * the Resource Vault's subject tabs for every subject with a formula sheet
+ * (all six Class 11 subjects).
  *
  * Data arrives from `/api/formula-resources` (server-side fs + derivations
  * bank stay out of this client bundle); the panel renders after the fetch
@@ -24,7 +25,7 @@ interface UnitSummary {
 }
 
 interface SubjectSummary {
-  slug: "physics" | "mathematics" | "chemistry";
+  slug: "biology" | "physics" | "chemistry" | "mathematics" | "english" | "nepali";
   name: string;
   emoji: string;
   formulaCount: number;
@@ -34,9 +35,12 @@ interface SubjectSummary {
 }
 
 const CARD_GRADIENTS: Record<string, string> = {
+  biology: "from-emerald-500 to-green-600",
   physics: "from-sky-500 to-blue-600",
-  mathematics: "from-violet-500 to-purple-600",
   chemistry: "from-amber-500 to-orange-600",
+  mathematics: "from-violet-500 to-purple-600",
+  english: "from-blue-500 to-indigo-600",
+  nepali: "from-rose-500 to-red-600",
 };
 
 export function ResourcesFormulasPanel({ subject }: { subject: string }) {

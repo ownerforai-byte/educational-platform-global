@@ -44,8 +44,8 @@ type RailStats = Record<string, string>;
 async function collectRailStats(): Promise<RailStats> {
   const stats: RailStats = {};
 
-  // Formula sheets (physics, mathematics, chemistry) — already read by the
-  // intro on this same page, so loadData's module cache makes this cheap.
+  // Formula sheets (all six subjects) — already read by the intro on this
+  // same page, so loadData's module cache makes this cheap.
   try {
     const summaries = await getFormulaSheetSummaries();
     for (const summary of summaries) {

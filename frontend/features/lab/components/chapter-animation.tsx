@@ -914,7 +914,7 @@ const KEYWORD_ROUTES: Array<{ keys: string[]; scene: SceneRender; title: string;
 
   // Biology
   { keys: ["biomolecule", "carbohydrate", "protein", "lipid", "nucleic acid", "enzyme", "mineral"], scene: MoleculeScene, title: "Biomolecules", description: "Molecule model — rotate with mouse." },
-  { keys: ["cell", "prokaryotic", "eukaryotic", "cell wall", "cell membrane", "mitochondri", "plastid", "endoplasmic reticulum", "golgi", "lysosome", "ribosome", "nucleus", "chromosome", "cilia", "flagella", "cell inclusions"], scene: CellScene, title: "Cell Biology", description: "Rotating eukaryotic cell." },
+  { keys: ["cell", "prokaryotic", "eukaryotic", "cell wall", "cell membrane", "mitochondri", "plastid", "endoplasmic reticulum", "golgi", "lysosome", "ribosome", "nucleus", "cilia", "flagella", "cell inclusions"], scene: CellScene, title: "Cell Biology", description: "Rotating eukaryotic cell." },
   { keys: ["cell division", "amitosis", "mitosis", "meiosis", "cell cycle", "significances"], scene: MitosisScene, title: "Cell Division", description: "Stages of mitosis with chromosomes." },
   { keys: ["floral diversity", "five kingdom", "binomial", "three domains", "fungi", "algae", "bryophyt", "pteridophyt", "gymnosperm", "angiosperm", "mucor", "yeast", "mushroom", "lichen", "spirogyra", "marchantia", "dryopteris", "pinus", "taxonomic", "angiosperm families", "brassicaceae", "fabaceae", "solanaceae", "liliaceae", "status of flora", "flora in nepal", "conservation status", "economic importance of flora"], scene: EcosystemScene, title: "Floral Diversity", description: "Ecosystem network." },
   { keys: ["microbiology", "monera", "bacteria", "bacterial cell", "cyanobacteria", "virus", "bacteriophage", "biotechnology"], scene: CellScene, title: "Microbiology", description: "Rotating cell model." },
@@ -939,6 +939,36 @@ const KEYWORD_ROUTES: Array<{ keys: string[]; scene: SceneRender; title: string;
 ];
 
 /**
+ * Biology-only scene routes.
+ *
+ * The shared KEYWORD_ROUTES table is generous: it reuses one generic scene for
+ * whole unit families (8 units showed the same ecosystem pyramid, 6 the same
+ * cell, 3 the same heart), so "Faunal Diversity" rendered a heart and
+ * "Food Production" a rotating cell. Biology is therefore subject-scoped like
+ * the language subjects: a topic gets 3D ONLY when one of these routes is
+ * genuinely about it. Everything else returns null and the topic's own
+ * concept schematic (built from its concept records) is shown instead.
+ */
+const BIOLOGY_SCENE_ROUTES: { keys: string[]; scene: SceneRender; title: string; description: string }[] = [
+  { keys: ["cell division", "mitosis", "meiosis", "amitosis", "cell cycle"], scene: MitosisScene, title: "Cell Division", description: "Stages of mitosis with chromosomes." },
+  { keys: ["cell membrane", "cell wall", "prokaryotic", "eukaryotic", "mitochondri", "plastid", "endoplasmic reticulum", "golgi", "lysosome", "ribosome", "nucleus", "cilia", "flagella", "organelle", "chromosome"], scene: CellScene, title: "Cell Biology", description: "Rotating eukaryotic cell." },
+  { keys: ["biomolecule", "carbohydrate", "protein", "lipid", "nucleic acid", "enzyme", "mineral"], scene: MoleculeScene, title: "Biomolecules", description: "Molecule model — rotate with mouse." },
+  { keys: ["mendel", "monohybrid", "dihybrid", "incomplete dominance", "codominance", "linkage", "crossing over", "sex determination", "sex-linked", "chromosome theory", "molecular basis", "dna structure", "dna replication", "transcription", "translation", "gene regulation", "human genome", "hardy-weinberg", "heredity", "recombinant", "restriction enzyme", "pcr", "gel electrophoresis", "gene transfer", "bt cotton", "transgenic", "gene therapy", "biopiracy"], scene: DNAScene, title: "Heredity & Biotechnology", description: "DNA double helix rotating." },
+  { keys: ["heart", "cardiac", "circulatory", "blood vascular"], scene: HeartScene, title: "Heart & Circulation", description: "Beating heart." },
+  { keys: ["oparin", "haldane", "miller", "urey", "lamarckism", "darwinism", "evidences of evolution", "theories of evolution", "origin of life", "human evolution", "anthropoid", "apes"], scene: EvolutionScene, title: "Evolutionary Biology", description: "Phylogenetic tree." },
+  { keys: ["food chain", "food web", "trophic", "ecological pyramid", "energy flow", "biogeochemical", "productivity", "ecosystem"], scene: EcosystemScene, title: "Ecosystem Concepts", description: "Trophic pyramid with flow arrows." },
+];
+
+function pickBiologyScene(haystack: string) {
+  for (const entry of BIOLOGY_SCENE_ROUTES) {
+    if (entry.keys.some((k) => haystack.includes(k))) {
+      return { scene: entry.scene, title: entry.title, description: entry.description };
+    }
+  }
+  return null;
+}
+
+/**
  * Pick the 3D scene for a topic.
  *
  * SUBJECT SCOPING (2026-11-11): English and Nepali topics are routed through
@@ -961,6 +991,15 @@ function pickScene(
   if (subjectSlug && LANGUAGE_SUBJECT_SLUGS.includes(subjectSlug as never)) {
     const language = pickLanguageScene(haystack, title);
     if (language) return language;
+    if (fallback) return { scene: fallback, title: fallbackTitle ?? "3D Animation", description: "" };
+    return null;
+  }
+
+  // Biology is scoped to its own honest routes (see BIOLOGY_SCENE_ROUTES):
+  // an unmatched biology topic gets NO 3D and keeps its concept schematic.
+  if (subjectSlug === "biology") {
+    const biology = pickBiologyScene(haystack);
+    if (biology) return biology;
     if (fallback) return { scene: fallback, title: fallbackTitle ?? "3D Animation", description: "" };
     return null;
   }

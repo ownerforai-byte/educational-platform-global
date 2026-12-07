@@ -33,7 +33,12 @@ export interface UnitDerivationLink {
   href: string;
 }
 
-const DERIVATION_SUBJECTS = new Set<FormulaSubjectSlug>(["physics", "mathematics", "chemistry"]);
+const DERIVATION_SUBJECTS = new Set<FormulaSubjectSlug>([
+  "biology",
+  "physics",
+  "chemistry",
+  "mathematics",
+]);
 
 function toLink(derivation: DerivationOrTheorem, classSlug = "class-11"): UnitDerivationLink {
   const badges: string[] = [];

@@ -73,11 +73,35 @@ describe("formula-sheet — subject sheets", () => {
     }
   });
 
+  it("covers every Class 11 Biology unit with formulas", async () => {
+    const sheet = await getSubjectFormulaSheet("biology");
+    const syllabus = getSubjectSyllabus(CLASS_SLUG, "biology")!;
+    expect(sheet).not.toBeNull();
+    expect(sheet!.units.map((u) => u.id)).toEqual(syllabus.units.map((u) => u.id));
+    expect(sheet!.formulaCount).toBeGreaterThan(100);
+  });
+
+  it("covers every Class 11 English unit with formulas", async () => {
+    const sheet = await getSubjectFormulaSheet("english");
+    const syllabus = getSubjectSyllabus(CLASS_SLUG, "english")!;
+    expect(sheet).not.toBeNull();
+    expect(sheet!.units.map((u) => u.id)).toEqual(syllabus.units.map((u) => u.id));
+    expect(sheet!.formulaCount).toBeGreaterThan(50);
+  });
+
+  it("covers every Class 11 Nepali unit with formulas", async () => {
+    const sheet = await getSubjectFormulaSheet("nepali");
+    const syllabus = getSubjectSyllabus(CLASS_SLUG, "nepali")!;
+    expect(sheet).not.toBeNull();
+    expect(sheet!.units.map((u) => u.id)).toEqual(syllabus.units.map((u) => u.id));
+    expect(sheet!.formulaCount).toBeGreaterThan(50);
+  });
+
   it("returns null for subjects without a formula sheet", async () => {
-    expect(await getSubjectFormulaSheet("biology")).toBeNull();
-    expect(await getSubjectFormulaSheet("english")).toBeNull();
+    expect(await getSubjectFormulaSheet("geography")).toBeNull();
     expect(isFormulaSubjectSlug("physics")).toBe(true);
-    expect(isFormulaSubjectSlug("biology")).toBe(false);
+    expect(isFormulaSubjectSlug("biology")).toBe(true);
+    expect(isFormulaSubjectSlug("geography")).toBe(false);
   });
 
   it("auto-surfaces classified notes (conditions, solved PYQs, exam tricks, hints)"
@@ -144,7 +168,7 @@ describe("formula-sheet — subject sheets", () => {
 });
 
 describe("formula-sheet — summaries and unit lookup", () => {
-  it("summarises all three subjects with real counts", async () => {
+  it("summarises every subject with real counts", async () => {
     const summaries = await getFormulaSheetSummaries();
     expect(summaries.map((s) => s.slug).sort()).toEqual(
       FORMULA_SUBJECTS.map((s) => s.slug).sort(),

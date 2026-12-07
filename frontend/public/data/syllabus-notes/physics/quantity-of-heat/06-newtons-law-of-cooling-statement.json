@@ -114,7 +114,11 @@
   "animation3D": "quantity-of-heat",
   "motionGraphics": "quantity-of-heat",
   "visualType": "newtons-law-cooling",
-  "keyPoints": [],
+  "keyPoints": [
+    "The decay is exponential, not linear: T − T_s shrinks by a constant ratio in equal time steps, so cooling is fastest at the start.",
+    "Check the limit: as t → ∞ the body approaches the surroundings, T → T_s, never crossing it.",
+    "k depends on the body (surface, mass, material) and is measured from two (t, T) readings: k = ln((T₀ − T_s)/(T − T_s)) / t."
+  ],
   "importantStatements": [
     "Newton's law of cooling states that the rate of loss of heat of a body is proportional to the difference between its temperature and that of its surroundings.",
     "The law holds accurately for small excess temperatures, where it approximates the fourth-power radiation law."
