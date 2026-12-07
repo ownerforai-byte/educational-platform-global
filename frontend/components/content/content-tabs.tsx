@@ -559,13 +559,19 @@ function PostText({ content, className = "" }: { content: string; className?: st
 }
 
 function ChapterPostPaper({ paper }: { paper: ChapterExamPaper }) {
-  const ordered = [
-    ...paper.questions.filter((question) => question.format === "mcq"),
-    ...paper.questions.filter((question) => question.format === "short-answer"),
-    ...paper.questions.filter((question) => question.format === "long-answer"),
-  ];
-  const mcqCount = ordered.filter((question) => question.format === "mcq").length;
-  const shortCount = ordered.filter((question) => question.format === "short-answer").length;
+  // MCQs first (Group A), then short and long answers mixed one after
+  // another (owner request: "a mix of short and long … one after another"),
+  // with the answer key following the same order.
+  const mcqs = paper.questions.filter((question) => question.format === "mcq");
+  const shorts = paper.questions.filter((question) => question.format === "short-answer");
+  const longs = paper.questions.filter((question) => question.format === "long-answer");
+  const written: ChapterPostQuestion[] = [];
+  for (let i = 0; i < Math.max(shorts.length, longs.length); i += 1) {
+    if (shorts[i]) written.push(shorts[i]);
+    if (longs[i]) written.push(longs[i]);
+  }
+  const ordered = [...mcqs, ...written];
+  const mcqCount = mcqs.length;
 
   return (
     <article aria-label="Chapter NEB question paper and answer key">
@@ -604,30 +610,14 @@ function ChapterPostPaper({ paper }: { paper: ChapterExamPaper }) {
           </section>
         )}
 
-        {shortCount > 0 && (
+        {written.length > 0 && (
           <section className="space-y-4">
-            <h3 className="text-base font-bold">Group B · Short Answer Questions</h3>
-            {ordered.slice(mcqCount, mcqCount + shortCount).map((q, index) => (
+            <h3 className="text-base font-bold">
+              Group B · Short and Long Answer Questions <span className="font-normal">(short and long alternate)</span>
+            </h3>
+            {written.map((q, index) => (
               <div key={q.id} className="break-inside-avoid">
                 <p><strong>Q{mcqCount + index + 1}.</strong> <PostText content={q.prompt} className="inline [&_p]:inline" /> <span>({q.marks})</span></p>
-                {q.diagrams.length > 0 && (
-                  <div className="mt-2 space-y-2 pl-6">
-                    {q.diagrams.map((diagram, diagramIndex) => (
-                      <PostDiagram key={diagramIndex} diagram={diagram} />
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-          </section>
-        )}
-
-        {ordered.length > mcqCount + shortCount && (
-          <section className="space-y-4">
-            <h3 className="text-base font-bold">Group C · Long Answer Questions</h3>
-            {ordered.slice(mcqCount + shortCount).map((q, index) => (
-              <div key={q.id} className="break-inside-avoid">
-                <p><strong>Q{mcqCount + shortCount + index + 1}.</strong> <PostText content={q.prompt} className="inline [&_p]:inline" /> <span>({q.marks})</span></p>
                 {q.diagrams.length > 0 && (
                   <div className="mt-2 space-y-2 pl-6">
                     {q.diagrams.map((diagram, diagramIndex) => (

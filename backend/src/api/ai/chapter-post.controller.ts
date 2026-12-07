@@ -110,6 +110,8 @@ OUTPUT FORMAT — return ONLY valid JSON, no markdown fences and no commentary:
 HARD RULES:
 - The sum of every question's "marks" MUST be EXACTLY ${CHAPTER_POST_TOTAL_MARKS}.
 - Include all three groups: MCQ (1 mark each), short-answer (5 marks each) and long-answer (10 marks each). A balanced split is 15 MCQs + 8 short answers + 2 long answers = ${CHAPTER_POST_TOTAL_MARKS}.
+- After the MCQs, INTERLEAVE the short and long answers one after another (short, long, short, long …) in NEB paper style, not all shorts then all longs.
+- Vary each question's form (define, derive, numerical, compare, explain-with-example) so consecutive questions never test the same concept.
 - EVERY question must be about THIS chapter's listed topics only. Never pull a question from another unit.
 - Cover the chapter widely: each major topic appears at least once, and no concept is repeated with only cosmetic rewording.
 - Mix conceptual, numerical, application and comparison questions; balance easy, medium and exam-hard items.
