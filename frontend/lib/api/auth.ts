@@ -285,3 +285,21 @@ export async function resetPassword(data: {
     body: JSON.stringify({ password: data.password, code: data.code }),
   });
 }
+
+/**
+ * Website → app handoff: mint a short-lived, single-use code for `path` so the
+ * native app can open it directly (verified links carry this for plus / pro /
+ * owner accounts). Returns the `rn://app/open?code=…` deep link.
+ */
+export async function mintWebAppHandoff(path: string): Promise<{
+  code: string;
+  deepLink: string;
+  path: string;
+  tier: string;
+  expiresInSec: number;
+}> {
+  return apiFetch("/api/auth/web-app-bridge-token", {
+    method: "POST",
+    body: JSON.stringify({ path }),
+  });
+}

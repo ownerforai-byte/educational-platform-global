@@ -9,6 +9,8 @@ import {
   type FormulaSheetUnit,
 } from "@/lib/formula-sheet";
 import { getSubjectDerivationCounts } from "@/features/formulas/derivation-links";
+import { OpenInAppButton } from "@/features/formulas/components/open-in-app-button";
+import { FromAppNote } from "@/features/formulas/components/from-app-note";
 
 /**
  * Prerendered at build (the extraction reads the shipped note tree, present in
@@ -166,6 +168,10 @@ export default async function SubjectFormulaPage({
                 <ArrowLeft className="h-3 w-3" />
                 All formula sheets
               </Link>
+            </div>
+            <div className="mt-3">
+              <FromAppNote />
+              <OpenInAppButton path={`/formulas/${sheet.slug}`} />
             </div>
           </div>
         </div>

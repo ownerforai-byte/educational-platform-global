@@ -969,6 +969,145 @@ function pickBiologyScene(haystack: string) {
 }
 
 /**
+ * Chemistry-only scene routes, consulted BEFORE the shared table.
+ *
+ * The shared KEYWORD_ROUTES table is physics/maths-flavoured, so chemistry
+ * topics were claimed by it first: "Resonance" → AC Circuits, "Galvanic cell"
+ * → Gravitation & Satellites, "Gas laws" → Nuclear Physics. Chemistry is
+ * therefore subject-scoped: these routes use chemistry-specific keys (never
+ * bare "carbon"/"state"/"bond"), and an unmatched chemistry topic returns
+ * null so the topic keeps its concept schematic instead of a wrong scene.
+ */
+const CHEMISTRY_SCENE_ROUTES: { keys: string[]; scene: SceneRender; title: string; description: string }[] = [
+  { keys: ["atomic structure", "rutherford", "bohr", "quantum number", "orbital", "aufbau", "pauli", "hund", "de broglie", "uncertainty", "schrodinger", "wave function", "electron configuration"], scene: AtomScene, title: "Atomic Structure", description: "Atom with orbiting electrons." },
+  { keys: ["periodic table", "periodic law", "periodicity", "ionization energy", "electron affinity", "electronegativity", "effective nuclear", "blocks and periods", "classification of elements"], scene: PeriodicTableScene, title: "Periodic Table", description: "3D periodic-table grid." },
+  { keys: ["bonding", "ionic bond", "covalent", "coordinate covalent", "lewis dot", "resonance", "vsepr", "hybridization", "valence bond", "bond length", "dipole moment", "vander waal", "hydrogen bonding", "metallic bonding"], scene: MoleculeScene, title: "Chemical Bonding", description: "Molecular model." },
+  { keys: ["redox", "oxidation number", "oxidation and reduction", "electrolysis", "faraday", "electrode"], scene: ElectrolysisScene, title: "Redox & Electrolysis", description: "Beaker with ion particles." },
+  { keys: ["gas laws", "kinetic theory", "ideal gas", "boyle", "charles", "avogadro's law", "liquid state", "solid state", "liquid crystal", "crystalline", "unit cell", "crystal lattice", "vapour pressure"], scene: CrystalScene, title: "States of Matter", description: "Crystal lattice model." },
+  { keys: ["chemical equilibrium", "law of mass action", "le chatelier", "kp and kc"], scene: ReactionScene, title: "Chemical Equilibrium", description: "Reactant–product flow." },
+  { keys: ["stoichiometry", "mole concept", "limiting reactant", "empirical formula", "percentage composition", "theoretical yield", "law of conservation"], scene: ReactionScene, title: "Stoichiometry", description: "Reactant–product flow." },
+  { keys: ["chemical kinetics", "rate of reaction", "rate law", "arrhenius", "activation energy", "order of reaction"], scene: ReactionScene, title: "Chemical Kinetics", description: "Collision model." },
+  { keys: ["electrochemistry", "galvanic", "nernst", "conductance", "battery", "fuel cell", "cell potential"], scene: ElectrolysisScene, title: "Electrochemistry", description: "Beaker with ions." },
+  { keys: ["solutions", "solubility", "raoult", "colligative", "osmotic", "vant hoff", "concentration"], scene: MoleculeScene, title: "Solutions", description: "Solvent + solute particles." },
+  { keys: ["hydrocarbon", "alkane", "alkene", "alkyne", "haloalkane", "markovnikov", "wurtz", "kolbe", "test of unsaturation"], scene: MoleculeScene, title: "Hydrocarbons", description: "Molecule model." },
+  { keys: ["aromatic", "benzene", "huckel", "kekule", "friedel-crafts"], scene: MoleculeScene, title: "Aromatic Hydrocarbons", description: "Benzene ring model." },
+  { keys: ["alcohol", "phenol", "ether", "reimer", "tiemann"], scene: MoleculeScene, title: "Alcohols/Phenols/Ethers", description: "Molecule model." },
+  { keys: ["aldehyde", "ketone", "carboxylic acid", "aldol", "cannizzaro"], scene: MoleculeScene, title: "Aldehydes/Ketones/Acids", description: "Molecule model." },
+  { keys: ["amine", "diazotization", "hinsberg"], scene: MoleculeScene, title: "Amines", description: "Molecule model." },
+  { keys: ["isomerism", "iupac nomenclature", "reaction mechanism", "electrophile", "nucleophile", "inductive effect", "resonance effect", "hyperconjugation"], scene: MoleculeScene, title: "Organic Fundamentals", description: "Molecule model." },
+  { keys: ["carbohydrate", "amino acid", "peptide", "vitamin", "hormone", "biomolecule"], scene: MoleculeScene, title: "Biomolecules", description: "Molecule model." },
+  { keys: ["coordination", "werner", "crystal field", "ligand", "p-block", "d-block", "lanthanoid", "actinoid"], scene: CrystalScene, title: "Chemistry of Elements", description: "Crystal lattice model." },
+  { keys: ["metallurgy", "ore", "gangue", "flux", "slag", "roasting", "calcination", "alloy", "amalgam", "refining"], scene: CrystalScene, title: "Metals & Metallurgy", description: "Crystal lattice model." },
+  { keys: ["haber", "ostwald", "contact process", "solvay", "diaphragm", "fertilizer"], scene: ReactionScene, title: "Modern Chemical Manufacture", description: "Continuous flow diagram." },
+  { keys: ["chemical industry", "cash flow", "continuous processing", "batch processing"], scene: BarChartScene, title: "Applied Chemistry", description: "Production-cycle bars." },
+  { keys: ["soap", "detergent", "analgesic", "antibiotic", "antacid", "preservative"], scene: MoleculeScene, title: "Chemistry in Everyday Life", description: "Molecule model." },
+  { keys: ["bio-inorganic", "micro nutrient", "macro nutrient", "metal ion", "ion pump", "metal toxicity"], scene: MoleculeScene, title: "Bio-inorganic Chemistry", description: "Molecular model." },
+];
+
+function pickChemistryScene(haystack: string) {
+  for (const entry of CHEMISTRY_SCENE_ROUTES) {
+    if (entry.keys.some((k) => haystack.includes(k))) {
+      return { scene: entry.scene, title: entry.title, description: entry.description };
+    }
+  }
+  return null;
+}
+
+/**
+ * Physics-only scene routes, consulted BEFORE the shared table.
+ *
+ * The shared table's physics keys are broad ("force", "newton", "potential",
+ * "angular", "wave"), so topics were claimed by the wrong scene: "Work done by
+ * a constant force" → Magnetic Field, "Application of Newton's laws" →
+ * Gravitation. These routes use specific keys, most-specific first. An
+ * unmatched physics topic returns null and keeps its concept schematic.
+ */
+const PHYSICS_SCENE_ROUTES: { keys: string[]; scene: SceneRender; title: string; description: string }[] = [
+  { keys: ["projectile", "kinematics", "freely falling", "free fall", "instantaneous velocity", "relative velocity", "equation of motion", "uniform acceleration", "velocity-time"], scene: ProjectileScene, title: "Kinematics / Projectile", description: "Mouse-rotates trajectory, velocity arrow, and trail." },
+  { keys: ["linear momentum", "impulse", "conservation of momentum", "newton's laws", "newtons laws", "solid friction", "friction"], scene: VectorScene, title: "Dynamics & Momentum", description: "Force vectors on a body." },
+  { keys: ["work done", "work-energy theorem", "kinetic energy", "conservation of energy", "conservative and non-conservative", "elastic collision", "inelastic collision", "power"], scene: SurfaceScene, title: "Work, Energy & Power", description: "Energy surface model." },
+  { keys: ["angular displacement", "angular and linear velocity"], scene: CircularMotionScene, title: "Circular & Rotational Motion", description: "Body orbiting with centripetal arrow following the mouse view." },
+  { keys: ["poisson's ratio", "poisson ratio"], scene: SHMScene, title: "Elasticity", description: "Spring model of elastic deformation." },
+  { keys: ["molecular properties of matter", "pressure exerted by gas", "kinetic energy of gas molecule"], scene: MoleculeScene, title: "Gas Laws", description: "Molecular motion model." },
+  { keys: ["pure spectrum", "dispersive power", "achromatism"], scene: PrismScene, title: "Chromatic Aberration & Dispersion", description: "White light splitting into the visible spectrum." },
+  { keys: ["charging by induction", "induced charge"], scene: EMFieldScene, title: "Electric Field", description: "Field around a positive charge." },
+  { keys: ["potential divider", "work and power in electrical"], scene: CircuitScene, title: "Current Electricity", description: "Live circuit with flowing electron." },
+  { keys: ["nuclear density", "mass number", "atomic number", "isotope", "mass-energy", "annihilation"], scene: NuclearScene, title: "Nuclear Physics", description: "Nucleus with protons/neutrons and orbital electron." },
+  { keys: ["series and parallel combination of resistors", "combination of resistors"], scene: CircuitScene, title: "Current Electricity", description: "Live circuit with flowing electron." },
+  { keys: ["ampere's circuital", "amperes circuital", "parallel current-carrying conductors"], scene: EMFieldScene, title: "Magnetic Field & Induction", description: "Current loop with B-field arrows." },
+  { keys: ["lr circuit", "growing and decaying"], scene: EMFieldScene, title: "Magnetic Field & Induction", description: "Current loop with B-field arrows." },
+  { keys: ["brewster", "polaroid"], scene: WaveScene, title: "Waves & Sound", description: "Live 1D wave with interference harmonics." },
+  { keys: ["pendulum"], scene: PendulumScene, title: "Pendulum", description: "Bob swinging with trace path." },
+  { keys: ["simple harmonic", "shm", "oscillation", "spring constant", "hooke", "elastic potential"], scene: SHMScene, title: "Simple Harmonic Motion", description: "Spring + mass oscillating under Hooke's law." },
+  { keys: ["young's modulus", "bulk modulus", "shear modulus", "modulus of elasticity", "stress-strain", "strain energy"], scene: SHMScene, title: "Elasticity", description: "Spring model of elastic deformation." },
+  { keys: ["circular motion", "centripetal", "banking", "vertical circle", "conical pendulum", "angular velocity", "angular acceleration", "moment of inertia", "rotational", "radius of gyration", "torque"], scene: CircularMotionScene, title: "Circular & Rotational Motion", description: "Body orbiting with centripetal arrow following the mouse view." },
+  { keys: ["standing wave", "stationary wave", "interference", "diffraction", "polarization of light", "huygens", "wavefront", "young's double", "doppler", "beat", "resonance tube", "vibration of air column", "sound wave", "speed of sound"], scene: WaveScene, title: "Waves & Sound", description: "Live 1D wave with interference harmonics." },
+  { keys: ["vector", "triangle law", "parallelogram law", "polygon law", "resolution of", "scalar product", "dot product", "cross product", "dimension", "significant figure", "precision", "unit of"], scene: VectorScene, title: "Vectors & Units", description: "A + B = R arrow diagram." },
+  { keys: ["magnetic field", "biot", "ampere's law", "amperes law", "lorentz", "solenoid", "moving coil", "galvanometer", "toroid", "electromagnetic induction", "faraday's law", "faradays law", "lenz", "self-inductance", "mutual inductance", "eddy current"], scene: EMFieldScene, title: "Magnetic Field & Induction", description: "Current loop with B-field arrows." },
+  { keys: ["capacitance", "capacitor", "dielectric", "parallel plate"], scene: CapacitorScene, title: "Capacitors", description: "Parallel-plate capacitor with field arrow and charges." },
+  { keys: ["current electricity", "ohm's law", "ohms law", "resistance", "resistivity", "drift velocity", "kirchhoff", "wheatstone", "potentiometer", "emf", "superconduct", "thermoelectric", "internal resistance"], scene: CircuitScene, title: "Current Electricity", description: "Live circuit with flowing electron." },
+  { keys: ["nuclear physics", "nucleus", "binding energy", "nuclear fission", "nuclear fusion", "mass defect", "radioactiv", "half-life", "alpha particle", "beta particle", "gamma ray"], scene: NuclearScene, title: "Nuclear Physics", description: "Nucleus with protons/neutrons and orbital electron." },
+  { keys: ["semiconductor", "energy band", "intrinsic", "extrinsic", "diode", "transistor", "logic gate", "p-n junction", "rectifier", "zener"], scene: CrystalScene, title: "Solids & Semiconductors", description: "Crystal lattice rotation." },
+  { keys: ["universe", "big bang", "hubble", "dark matter", "black hole", "gravitational wave", "cosmology"], scene: BigBangScene, title: "Cosmology", description: "Expanding particle cloud — Big Bang." },
+  { keys: ["particle physics", "quark", "baryon", "meson", "lepton", "neutrino", "antiparticle", "standard model"], scene: LHCScene, title: "Particle Physics", description: "LHC-style collision ring with protons." },
+  { keys: ["heat", "temperature", "thermal", "calorimetry", "specific heat", "latent heat", "change of phase", "triple point", "heat capacity", "newton's law of cooling", "hygrometer", "dew point"], scene: MoleculeScene, title: "Heat & Temperature", description: "Molecular vibration model." },
+  { keys: ["ideal gas", "boyle", "charles", "avogadro", "graham", "dalton's law", "kinetic theory", "root mean square", "boltzmann"], scene: MoleculeScene, title: "Gas Laws", description: "Molecular motion model." },
+  { keys: ["conduction", "convection", "radiation", "stefan", "black body", "thermal conductivity"], scene: MoleculeScene, title: "Heat Transfer", description: "Energy propagation between molecules." },
+  { keys: ["thermal expansion", "linear expansion", "cubical expansion", "superficial expansion", "expansivity"], scene: BarChartScene, title: "Thermal Expansion", description: "Bar-chart length comparison." },
+  { keys: ["electric field", "gauss", "coulomb", "electric charge", "field lines", "point charge", "electric flux"], scene: EMFieldScene, title: "Electric Field", description: "Field around a positive charge." },
+  { keys: ["electric potential", "equipotential", "potential gradient", "electron volt"], scene: SurfaceScene, title: "Electric Potential", description: "3D potential surface." },
+  { keys: ["satellite", "orbital velocity", "escape velocity", "geostationary", "gravitation", "gravity", "kepler", "gravitational potential", "acceleration due to gravity"], scene: SatelliteScene, title: "Gravitation & Satellites", description: "Earth + orbiting satellite, fully rotatable." },
+  { keys: ["refraction", "total internal reflection", "lateral shift", "snell", "refractive index", "critical angle", "optical fibre", "dispersion of light", "deviation", "aberration", "prism", "lens", "mirror", "magnification", "microscope", "telescope", "magnifying"], scene: OpticsScene, title: "Geometrical Optics", description: "Light rays through lenses and mirrors." },
+  { keys: ["alternating current", "ac voltage", "lc oscillation", "lcr", "transformer", "power factor", "reactance", "impedance"], scene: WaveScene, title: "AC Circuits", description: "Sinusoidal voltage representation." },
+  { keys: ["photoelectric", "de broglie", "bohr", "hydrogen spectrum", "quantum", "photon"], scene: AtomScene, title: "Modern Physics & Quantum", description: "Bohr-style atom model." },
+  { keys: ["communication", "modulation", "bandwidth"], scene: WaveScene, title: "Communication Systems", description: "AM/FM wave demonstration." },
+];
+
+function pickPhysicsScene(haystack: string) {
+  for (const entry of PHYSICS_SCENE_ROUTES) {
+    if (entry.keys.some((k) => haystack.includes(k))) {
+      return { scene: entry.scene, title: entry.title, description: entry.description };
+    }
+  }
+  return null;
+}
+
+/**
+ * Mathematics-only scene routes, consulted BEFORE the shared table.
+ *
+ * Same reason as physics: the shared keys are broad ("function", "matrix",
+ * "roots", "particle"), so maths topics were claimed by physics/chemistry
+ * scenes: "Limits and continuity" → Metals, "Measure of dispersion" →
+ * Chromatic Aberration, "Inverse circular functions" → Circular Motion.
+ */
+const MATHEMATICS_SCENE_ROUTES: { keys: string[]; scene: SceneRender; title: string; description: string }[] = [
+  { keys: ["matrix", "determinant", "transpose", "minor", "cofactor", "adjoint"], scene: MatrixScene, title: "Matrices & Determinants", description: "3D rotating matrix grid." },
+  { keys: ["inverse circular", "trigonometric equation", "general value", "trigonometric ratio", "trigonometric identity"], scene: TrigScene, title: "Trigonometry", description: "Unit circle with wave trace." },
+  { keys: ["straight line", "pair of straight lines", "second degree", "homogenous", "coordinates in space", "direction cosine", "direction ratio", "equation of a plane", "conic", "circle", "ellipse", "parabola", "hyperbola"], scene: Vector3DScene, title: "Analytic Geometry", description: "3D coordinate frame with vector arrows." },
+  { keys: ["collinear", "coplanar", "linear combination", "linearly dependent", "vector", "scalar triple", "dot product", "cross product"], scene: Vector3DScene, title: "Vectors", description: "3D vector arrows." },
+  { keys: ["measure of dispersion", "standard deviation", "variance", "coefficient of variation", "skewness", "karl pearson", "correlation", "regression"], scene: BarChartScene, title: "Statistics", description: "Bar chart of dispersion." },
+  { keys: ["probability", "conditional", "bayes", "random variable", "binomial distribution", "poisson"], scene: BarChartScene, title: "Probability", description: "Distribution bars." },
+  { keys: ["sequence", "series", "arithmetic", "geometric", "harmonic"], scene: BarChartScene, title: "Sequences & Series", description: "Bar representation of terms." },
+  { keys: ["quadratic equation", "symmetric roots", "complex number", "imaginary", "modulus", "conjugate"], scene: FunctionScene, title: "Quadratics & Complex", description: "Curve crossing the axis." },
+  { keys: ["limit", "continuity", "indeterminate", "differentiab"], scene: FunctionScene, title: "Limits & Continuity", description: "Curve with tangent marker." },
+  { keys: ["derivative", "differentiation", "tangent", "normal", "maxima", "minima", "rate of change", "parametric", "implicit"], scene: FunctionScene, title: "Differentiation", description: "Curve with moving tangent." },
+  { keys: ["integral", "integration", "antiderivative", "definite integral", "area under", "area between"], scene: SurfaceScene, title: "Integration", description: "3D surface under integration." },
+  { keys: ["differential equation", "variable separable", "linear differential", "growth and decay", "population dynamics"], scene: FunctionScene, title: "Differential Equations", description: "Curve growth model." },
+  { keys: ["function", "domain", "range", "composite", "curve sketching", "odd and even", "monotonicity", "quadratic", "cubic", "rational function", "exponential", "logarithmic", "real number", "absolute value", "interval"], scene: FunctionScene, title: "Functions & Graphs", description: "Function curve with moving tangent point." },
+  { keys: ["linear programming", "lpp", "maximization", "minimization", "graphical method"], scene: BarChartScene, title: "Linear Programming", description: "Bar chart of objective values." },
+  { keys: ["numerical computation", "bisection", "newton-raphson", "trapezoidal", "simpson", "statics", "resultant force"], scene: SurfaceScene, title: "Computational Methods", description: "3D surface model." },
+];
+
+function pickMathematicsScene(haystack: string) {
+  for (const entry of MATHEMATICS_SCENE_ROUTES) {
+    if (entry.keys.some((k) => haystack.includes(k))) {
+      return { scene: entry.scene, title: entry.title, description: entry.description };
+    }
+  }
+  return null;
+}
+
+/**
  * Pick the 3D scene for a topic.
  *
  * SUBJECT SCOPING (2026-11-11): English and Nepali topics are routed through
@@ -1000,6 +1139,33 @@ function pickScene(
   if (subjectSlug === "biology") {
     const biology = pickBiologyScene(haystack);
     if (biology) return biology;
+    if (fallback) return { scene: fallback, title: fallbackTitle ?? "3D Animation", description: "" };
+    return null;
+  }
+
+  // Chemistry is scoped the same way (see CHEMISTRY_SCENE_ROUTES): the shared
+  // table below is physics/maths-flavoured and would otherwise claim
+  // chemistry topics ("Resonance" → AC Circuits, "Galvanic cell" → Gravitation).
+  if (subjectSlug === "chemistry") {
+    const chemistry = pickChemistryScene(haystack);
+    if (chemistry) return chemistry;
+    if (fallback) return { scene: fallback, title: fallbackTitle ?? "3D Animation", description: "" };
+    return null;
+  }
+
+  // Physics and mathematics own their routes too (see PHYSICS_SCENE_ROUTES /
+  // MATHEMATICS_SCENE_ROUTES): broad shared keys like "force", "newton" or
+  // "function" otherwise send topics to another subject's scene.
+  if (subjectSlug === "physics") {
+    const physics = pickPhysicsScene(haystack);
+    if (physics) return physics;
+    if (fallback) return { scene: fallback, title: fallbackTitle ?? "3D Animation", description: "" };
+    return null;
+  }
+
+  if (subjectSlug === "mathematics") {
+    const mathematics = pickMathematicsScene(haystack);
+    if (mathematics) return mathematics;
     if (fallback) return { scene: fallback, title: fallbackTitle ?? "3D Animation", description: "" };
     return null;
   }

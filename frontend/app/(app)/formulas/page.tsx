@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ListTree, Sigma } from "lucide-react";
 import { FORMULA_SUBJECTS, getFormulaSheetSummaries } from "@/lib/formula-sheet";
+import { OpenInAppButton } from "@/features/formulas/components/open-in-app-button";
+import { FromAppNote } from "@/features/formulas/components/from-app-note";
 
 /**
  * Prerendered at build: the extraction reads the shipped note tree, which is
@@ -39,6 +41,8 @@ export default async function FormulasHubPage() {
         <h1 className="text-3xl font-black tracking-tight text-foreground">
           Formula Sheets
         </h1>
+        <FromAppNote />
+        <OpenInAppButton path="/formulas" />
         <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
           Every formula the authored notes carry, for all six subjects — Biology,
           Physics, Chemistry, Mathematics, English and Nepali — extracted unit by
