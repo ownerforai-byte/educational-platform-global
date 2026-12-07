@@ -5,25 +5,29 @@ import { logger } from "firebase-functions";
 const communityBotApiBase = defineString("COMMUNITY_BOT_API_BASE", { default: "" });
 const communityBotCronKey = defineString("COMMUNITY_BOT_CRON_KEY", { default: "" });
 
-async function postCommunityBotCron(
-  path: "daily-public" | "profile-discovery" | "reminders" | "pyq-reminders",
-): Promise<void> {
+async function postCron(urlPath: string): Promise<void> {
   const base = communityBotApiBase.value().replace(/\/+$/, "");
   const key = communityBotCronKey.value();
   if (!base || !key) {
-    logger.warn("[communityBotCron] skipped — set COMMUNITY_BOT_API_BASE and COMMUNITY_BOT_CRON_KEY");
+    logger.warn("[cron] skipped — set COMMUNITY_BOT_API_BASE and COMMUNITY_BOT_CRON_KEY");
     return;
   }
-  const url = `${base}/api/community/cron/${path}`;
+  const url = `${base}${urlPath}`;
   const res = await fetch(url, {
     method: "POST",
     headers: { "x-community-bot-cron-key": key },
   });
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new Error(`community bot cron ${path} failed: ${res.status} ${text.slice(0, 200)}`);
+    throw new Error(`cron ${urlPath} failed: ${res.status} ${text.slice(0, 200)}`);
   }
-  logger.info(`[communityBotCron] ${path}`, { status: res.status });
+  logger.info(`[cron] ${urlPath}`, { status: res.status });
+}
+
+async function postCommunityBotCron(
+  path: "daily-public" | "profile-discovery" | "reminders" | "pyq-reminders",
+): Promise<void> {
+  await postCron(`/api/community/cron/${path}`);
 }
 
 /**
@@ -74,6 +78,27 @@ export const pyqAwareReminderCron = onSchedule(
   },
   async () => {
     await postCommunityBotCron("pyq-reminders");
+  },
+);
+
+/**
+ * Every day at 02:00 Asia/Kathmandu (owner request) — Veer writes the next
+ * batch of chapter Post sets (75-mark NEB paper + answer key + diagrams) for
+ * the chapter Post tab and saves each privately in R2. The backend walks the
+ * chapter catalogue with a stored cursor, so every chapter is covered in
+ * turn; `limit` bounds one run to the Function's time budget.
+ */
+export const chapterPostDaily = onSchedule(
+  {
+    schedule: "0 2 * * *",
+    timeZone: "Asia/Kathmandu",
+    retryCount: 1,
+    timeoutSeconds: 540,
+  },
+  async () => {
+    // One 75-mark set with diagrams can take a couple of minutes; 3 keeps a
+    // run inside timeoutSeconds, and the cursor continues tomorrow's batch.
+    await postCron("/api/ai/chapter-post/cron?limit=3");
   },
 );
 

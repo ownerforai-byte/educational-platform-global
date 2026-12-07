@@ -17,6 +17,14 @@ type Change = {
 
 const CHANGES: Change[] = [
   {
+    version: "2.6.0",
+    date: "Dec 2026",
+    type: "feature",
+    entries: [
+      "Chapter Post tab: every chapter gets a fresh Veer-written 75-mark NEB-style model set every day at 2 a.m. (Nepal time) — MCQs, short answers and long answers with a full solved answer key and labelled diagrams (at least five per set; Biology written answers carry at least two) on one printable A4 paper. Each set stays inside that chapter's topics and avoids repeating earlier questions. Owner accounts only; sets are saved privately and never published.",
+    ],
+  },
+  {
     version: "2.5.0",
     date: "Dec 2026",
     type: "feature",

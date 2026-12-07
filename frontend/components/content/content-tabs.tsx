@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentType, ReactNode } from "react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -14,6 +14,7 @@ import {
   FileText,
   Link2,
   ListChecks,
+  FileQuestion,
   Loader2,
   NotebookPen,
   Plus,
@@ -63,6 +64,7 @@ import { useSession } from "@/features/auth/hooks/use-session";
 import { ACCESS_LABELS, hasLevel, type AccessLevel } from "@/lib/core/access-level";
 import { A4DocumentSurface } from "@/features/docs/academic-doc-layout";
 import { isStandaloneReaderChrome } from "@/lib/standalone-reader";
+import { renderNoteHtml } from "@/lib/content/pipeline";
 
 export type CompanionTabProfile =
   | "default"
@@ -266,7 +268,7 @@ function renderUnitResources(
   );
 }
 
-type TabKind = "learning" | "field" | "journal" | "resources" | "curated";
+type TabKind = "learning" | "field" | "journal" | "resources" | "curated" | "post";
 
 type ContentTab = {
   id: string;
@@ -306,6 +308,7 @@ const ALL_COMPANION_TABS: ContentTab[] = [
   { id: "exam-tips", label: "Exam Tips", icon: BookMarked, minTier: "plus", kind: "field", field: "examNotes", description: "How the exam asks — and how to answer." },
   { id: "journal", label: "Journal", icon: NotebookPen, minTier: "plus", kind: "journal", description: "Your private study journal for this topic." },
   { id: "resources", label: "Resources & Docs", icon: FileText, minTier: "member", kind: "resources", description: "All documents, added PDFs and unit resources." },
+  { id: "post", label: "Post", icon: FileQuestion, minTier: "owner", kind: "post", description: "Daily AI-written 75-mark NEB model question paper and solved answer key for this chapter." },
 ];
 
 export function buildCompanionTabs(profile: CompanionTabProfile = "default"): ContentTab[] {
@@ -450,6 +453,269 @@ function DocumentsAndPdfs({
   );
 }
 
+function ChapterPostPanel({
+  classSlug,
+  subjectSlug,
+  unitId,
+  chapterTitle,
+  topics,
+}: {
+  classSlug: string;
+  subjectSlug: string;
+  unitId: string;
+  chapterTitle: string;
+  topics: string[];
+}) {
+  const [paper, setPaper] = useState<ChapterExamPaper | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const { user } = useSession();
+
+  const scope = `${classSlug}/${subjectSlug}/${unitId}`;
+  useEffect(() => {
+    let active = true;
+    setIsLoading(true);
+    setError(null);
+    getChapterPost(scope)
+      .then((result) => {
+        if (active) setPaper(result.paper);
+      })
+      .catch((loadError: unknown) => {
+        if (active) {
+          setError(loadError instanceof Error ? loadError.message : "Could not load the saved paper.");
+        }
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [scope]);
+
+  const isOwner = hasLevel(user, "owner");
+
+  const generate = async () => {
+    setIsGenerating(true);
+    setError(null);
+    try {
+      const result = await generateChapterPost({ classSlug, subjectSlug, unitId, chapterTitle, topics });
+      setPaper(result.paper);
+    } catch (generationError) {
+      setError(generationError instanceof Error ? generationError.message : "Could not generate the chapter paper.");
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
+        <p className="text-xs text-muted-foreground">Veer-generated NEB model paper · 75 marks · refreshed daily at 2:00 a.m. (Nepal time) · saved privately</p>
+        {isOwner && (
+          <Button type="button" size="sm" onClick={generate} disabled={isGenerating}>
+            {isGenerating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
+            {isGenerating ? "Veer is writing the set…" : paper ? "Generate a new set" : "Generate the 75-mark set"}
+          </Button>
+        )}
+      </div>
+      {error && <p role="alert" className="rounded-lg border border-rose-300 bg-rose-50 p-3 text-sm text-rose-700 print:hidden">{error}</p>}
+      {isLoading ? (
+        <p className="text-sm text-muted-foreground print:hidden">Loading the saved chapter paper…</p>
+      ) : paper ? (
+        <ChapterPostPaper paper={paper} />
+      ) : (
+        <p className="rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground print:hidden">
+          No set is saved for this chapter yet. Generate one with Veer above.
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** One model diagram: the SVG goes through the same sanitizing pipeline as notes. */
+function PostDiagram({ diagram }: { diagram: ChapterPostDiagram }) {
+  const html = useMemo(() => {
+    const captionLine = diagram.caption ? ` ${diagram.caption.replace(/[`\n]/g, " ")}` : "";
+    return renderNoteHtml("```svg" + captionLine + "\n" + diagram.svg + "\n```");
+  }, [diagram]);
+  return (
+    <div
+      className="edu-visual mx-auto max-w-md [&_svg]:h-auto [&_svg]:w-full"
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
+}
+
+/** Rendered inline: `$…$` becomes KaTeX, ``` fences stay code, text stays text. */
+function PostText({ content, className = "" }: { content: string; className?: string }) {
+  const html = useMemo(() => renderNoteHtml(content), [content]);
+  return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
+function ChapterPostPaper({ paper }: { paper: ChapterExamPaper }) {
+  const ordered = [
+    ...paper.questions.filter((question) => question.format === "mcq"),
+    ...paper.questions.filter((question) => question.format === "short-answer"),
+    ...paper.questions.filter((question) => question.format === "long-answer"),
+  ];
+  const mcqCount = ordered.filter((question) => question.format === "mcq").length;
+  const shortCount = ordered.filter((question) => question.format === "short-answer").length;
+
+  return (
+    <article aria-label="Chapter NEB question paper and answer key">
+      <header className="mb-8 border-b-2 border-slate-800 pb-5 text-center">
+        <p className="text-xs font-bold uppercase tracking-[0.2em]">National Examination Board</p>
+        <h1 className="mt-3 text-2xl font-extrabold">{paper.subjectName}</h1>
+        <p className="mt-1 text-lg font-semibold">{paper.chapterTitle}</p>
+        <p className="mt-3 text-sm">Model Question Set · Full Marks: {paper.totalMarks} · Time: 3 Hours</p>
+        <p className="mt-1 text-xs">Date: {new Date(paper.generatedAt).toLocaleDateString("en-GB", { timeZone: "Asia/Kathmandu" })}</p>
+      </header>
+
+      <section className="space-y-4">
+        <h2 className="border-b border-slate-400 pb-2 text-lg font-bold">Question Paper</h2>
+        <p className="text-sm"><strong>Instructions:</strong> Attempt all questions. Show necessary steps in numerical answers. Marks are indicated beside each question.</p>
+
+        {mcqCount > 0 && (
+          <section className="space-y-4">
+            <h3 className="text-base font-bold">Group A · Multiple Choice Questions <span className="font-normal">(attempt all)</span></h3>
+            {ordered.slice(0, mcqCount).map((q, index) => (
+              <div key={q.id} className="break-inside-avoid">
+                <p><strong>Q{index + 1}.</strong> <PostText content={q.prompt} className="inline [&_p]:inline" /> <span>({q.marks})</span></p>
+                <div className="mt-1 grid grid-cols-2 gap-x-6 gap-y-1 pl-6">
+                  {q.options.map((option, optionIndex) => (
+                    <p key={optionIndex}>{String.fromCharCode(97 + optionIndex)}. <PostText content={option} className="inline [&_p]:inline" /></p>
+                  ))}
+                </div>
+                {q.diagrams.length > 0 && (
+                  <div className="mt-2 space-y-2 pl-6">
+                    {q.diagrams.map((diagram, diagramIndex) => (
+                      <PostDiagram key={diagramIndex} diagram={diagram} />
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </section>
+        )}
+
+        {shortCount > 0 && (
+          <section className="space-y-4">
+            <h3 className="text-base font-bold">Group B · Short Answer Questions</h3>
+            {ordered.slice(mcqCount, mcqCount + shortCount).map((q, index) => (
+              <div key={q.id} className="break-inside-avoid">
+                <p><strong>Q{mcqCount + index + 1}.</strong> <PostText content={q.prompt} className="inline [&_p]:inline" /> <span>({q.marks})</span></p>
+                {q.diagrams.length > 0 && (
+                  <div className="mt-2 space-y-2 pl-6">
+                    {q.diagrams.map((diagram, diagramIndex) => (
+                      <PostDiagram key={diagramIndex} diagram={diagram} />
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </section>
+        )}
+
+        {ordered.length > mcqCount + shortCount && (
+          <section className="space-y-4">
+            <h3 className="text-base font-bold">Group C · Long Answer Questions</h3>
+            {ordered.slice(mcqCount + shortCount).map((q, index) => (
+              <div key={q.id} className="break-inside-avoid">
+                <p><strong>Q{mcqCount + shortCount + index + 1}.</strong> <PostText content={q.prompt} className="inline [&_p]:inline" /> <span>({q.marks})</span></p>
+                {q.diagrams.length > 0 && (
+                  <div className="mt-2 space-y-2 pl-6">
+                    {q.diagrams.map((diagram, diagramIndex) => (
+                      <PostDiagram key={diagramIndex} diagram={diagram} />
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </section>
+        )}
+      </section>
+
+      <section className="mt-10 space-y-4 border-t-2 border-slate-800 pt-6">
+        <h2 className="text-xl font-extrabold">Solved Answer Key</h2>
+        {ordered.map((q, index) => (
+          <section key={q.id} className="break-inside-avoid space-y-1">
+            <p><strong>Q{index + 1}.</strong> <PostText content={q.prompt} className="inline [&_p]:inline" /></p>
+            {q.format === "mcq" ? (
+              <>
+                <p className="pl-5"><strong>Answer;</strong> &apos;{q.correctAnswer}&apos;</p>
+                <PostText content={q.explanation} className="pl-5 [&_p]:my-0" />
+              </>
+            ) : (
+              <div className="pl-5">
+                <span className="font-semibold">--&gt; </span>
+                <PostText content={q.modelAnswer} className="[&_p]:my-0" />
+              </div>
+            )}
+            {q.diagrams.length > 0 && (
+              <div className="space-y-2 pl-5">
+                {q.diagrams.map((diagram, diagramIndex) => (
+                  <PostDiagram key={diagramIndex} diagram={diagram} />
+                ))}
+              </div>
+            )}
+          </section>
+        ))}
+        <p className="mt-8 border-t border-slate-300 pt-3 text-xs">Generated by Veer AI · Set ID: {paper.setId}</p>
+      </section>
+    </article>
+  );
+}
+
+type ChapterPostDiagram = {
+  svg: string;
+  caption: string;
+};
+
+type ChapterPostQuestion = {
+  id: string;
+  format: "mcq" | "short-answer" | "long-answer";
+  prompt: string;
+  marks: number;
+  options: string[];
+  correctAnswer: string;
+  explanation: string;
+  modelAnswer: string;
+  diagrams: ChapterPostDiagram[];
+};
+
+type ChapterExamPaper = {
+  setId: string;
+  classSlug: string;
+  subjectSlug: string;
+  unitId: string;
+  subjectName: string;
+  chapterTitle: string;
+  generatedAt: string;
+  totalMarks: 75;
+  questions: ChapterPostQuestion[];
+};
+
+async function getChapterPost(scope: string): Promise<{ paper: ChapterExamPaper | null }> {
+  const response = await fetch(`/api/ai/chapter-post?scope=${encodeURIComponent(scope)}`, { credentials: "include" });
+  const body = await response.json();
+  if (!response.ok) throw new Error(body.error ?? "Could not load the saved paper.");
+  return body;
+}
+
+async function generateChapterPost(input: { classSlug: string; subjectSlug: string; unitId: string; chapterTitle: string; topics: string[] }): Promise<{ paper: ChapterExamPaper }> {
+  const response = await fetch("/api/ai/chapter-post/generate", {
+    method: "POST",
+    credentials: "include",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  const body = await response.json();
+  if (!response.ok) throw new Error(body.error ?? "Could not generate the chapter paper.");
+  return body;
+}
+
 function TabPanel({
   tab,
   classSlug,
@@ -457,6 +723,8 @@ function TabPanel({
   unitId,
   topicSlug,
   topicTitle,
+  chapterTitle,
+  unitTopics,
   topicPath,
   onOpenNotes,
 }: {
@@ -466,6 +734,8 @@ function TabPanel({
   unitId: string;
   topicSlug: string;
   topicTitle: string;
+  chapterTitle: string;
+  unitTopics: string[];
   topicPath: string;
   onOpenNotes: () => void;
 }) {
@@ -512,6 +782,18 @@ function TabPanel({
         subjectSlug={subjectSlug}
         unitId={unitId}
         topicTitle={topicTitle}
+      />
+    );
+  }
+
+  if (tab.kind === "post") {
+    return (
+      <ChapterPostPanel
+        classSlug={classSlug}
+        subjectSlug={subjectSlug}
+        unitId={unitId}
+        chapterTitle={chapterTitle}
+        topics={unitTopics}
       />
     );
   }
@@ -633,6 +915,8 @@ export function ContentTabs({
                 unitId={unitId}
                 topicSlug={topicSlug}
                 topicTitle={topicTitle}
+                chapterTitle={unit?.title ?? unitId}
+                unitTopics={unit?.topics ?? []}
                 topicPath={topicPath}
                 onOpenNotes={() => setActiveTab("notes")}
               />

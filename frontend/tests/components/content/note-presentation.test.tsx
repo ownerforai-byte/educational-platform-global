@@ -61,9 +61,11 @@ describe("note presentation classification", () => {
       "exam-tips",
       "journal",
       "resources",
+      "post",
     ]);
     expect(new Set(ids).size).toBe(ids.length);
     expect(tabs[0]).toMatchObject({ id: "notes", kind: "learning", learningSection: "notes" });
+    expect(tabs.find((tab) => tab.id === "post")).toMatchObject({ minTier: "owner", kind: "post" });
     expect(tabs.filter((tab) => tab.kind === "learning").map((tab) => tab.learningSection)).toEqual([
       "notes",
       "mcq",

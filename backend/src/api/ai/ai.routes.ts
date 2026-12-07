@@ -1,4 +1,5 @@
 import { Router } from "express";
+import chapterPostRouter from "./chapter-post.controller.js";
 import chatRouter from "./chat.controller.js";
 import curateNotesRouter from "./curate-notes.controller.js";
 import deepDiveRouter from "./deep-dive.controller.js";
@@ -37,6 +38,8 @@ router.use("/curate-notes", curateNotesRouter);
 // Owner-only four-model comparison desk — mounted before the default chat
 // router so "/quad" cannot fall through to the chat POST.
 router.use("/quad", quadRouter);
+// Owner-only chapter Post papers (mounted before the default chat router).
+router.use("/chapter-post", chapterPostRouter);
 router.use("/", chatRouter);
 
 export { quizHistoryRouter };

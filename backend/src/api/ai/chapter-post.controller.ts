@@ -1,0 +1,600 @@
+import { randomUUID } from "node:crypto";
+import { Router, type Request, type Response } from "express";
+import { serverError } from "../../middleware/error-handler.js";
+import { rateLimit } from "../../middleware/rateLimit.js";
+import { requireAuth, requireOwnerEmail } from "../../middleware/auth.js";
+import { createAIService, type AIChatMessage } from "../../ai/service.js";
+import { getWorkLaneProvider } from "../../ai/config.js";
+import { logger } from "../../lib/logger.js";
+import { listProgressCatalogRows } from "../../db/repositories/progress-catalog.repository.js";
+import { extractJsonObject } from "./generate.controller.js";
+import {
+  CHAPTER_POST_TOTAL_MARKS,
+  MAX_DIAGRAM_CAPTION,
+  chapterClassSlug,
+  chapterPostKey,
+  isSafeSvg,
+  parseChapterScope,
+  readChapterPost,
+  readNightlyCursor,
+  rotateBatch,
+  writeChapterPost,
+  writeNightlyCursor,
+  type ChapterExamPaper,
+  type ChapterPostDiagram,
+  type ChapterPostQuestion,
+} from "./chapter-post.service.js";
+
+/**
+ * Chapter Post papers.
+ *
+ * GET  /api/ai/chapter-post?scope=class-11-notes/physics/kinematics  (owner)
+ * POST /api/ai/chapter-post/generate                                 (owner)
+ * POST /api/ai/chapter-post/cron?limit=&cursor=                      (cron key)
+ *
+ * Each chapter gets one 75-mark NEB-style set (MCQ + short + long answers)
+ * with a solved answer key and labelled SVG diagrams. Veer writes it from the
+ * chapter's topics, a live web search for past-year questions and the
+ * already-saved set (which it must not repeat). The finished paper is stored
+ * privately in R2. The cron route is the 2 a.m. Asia/Kathmandu walk over every
+ * active chapter (stateless cursor rotation, bounded batch per run).
+ */
+
+const router = Router();
+
+let _service: ReturnType<typeof createAIService> | null = null;
+function getService() {
+  if (!_service) _service = createAIService();
+  return _service;
+}
+
+const MAX_TOPICS = 60;
+const MAX_CHAPTER_TITLE = 200;
+/** Cap per drawing so a paper with a dozen diagrams stays small. */
+const MAX_DIAGRAM_CHARS = 14_000;
+const MIN_SET_DIAGRAMS = 5;
+const MIN_BIOLOGY_WRITTEN_DIAGRAMS = 2;
+
+function cleanTopics(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((topic): topic is string => typeof topic === "string" && topic.trim().length > 0)
+    .map((topic) => topic.trim().slice(0, 300))
+    .slice(0, MAX_TOPICS);
+}
+
+function searchContext(results: { title: string; snippet?: string; url?: string }[]): string {
+  return results
+    .slice(0, 6)
+    .map((result, index) => `${index + 1}. ${result.title}${result.url ? ` (${result.url})` : ""}\n${result.snippet ?? ""}`)
+    .join("\n\n");
+}
+
+function cronKeyOk(req: Request): boolean {
+  const expected = process.env.COMMUNITY_BOT_CRON_KEY?.trim();
+  if (!expected) return false;
+  return req.get("x-community-bot-cron-key") === expected;
+}
+
+const SET_SYSTEM_PROMPT = `You are Veer, the NEB (+2) exam-setter for the Ravikishan platform. You write ONE complete model question set for ONE chapter only, in the official NEB board-exam style, with a fully solved answer key and labelled diagrams.
+
+OUTPUT FORMAT — return ONLY valid JSON, no markdown fences and no commentary:
+{
+  "questions": [
+    {
+      "format": "mcq",
+      "prompt": "question text",
+      "options": ["option a", "option b", "option c", "option d"],
+      "correctIndex": 0,
+      "explanation": "why the correct option is right and the others are wrong",
+      "marks": 1,
+      "diagrams": [{ "caption": "what the drawing shows", "svg": "<svg viewBox=\\"0 0 640 400\\">…</svg>" }]
+    },
+    {
+      "format": "short-answer",
+      "prompt": "question text",
+      "modelAnswer": "complete NEB-style answer with working, units and final result",
+      "marks": 5,
+      "diagrams": [{ "caption": "…", "svg": "…" }]
+    },
+    {
+      "format": "long-answer",
+      "prompt": "question text",
+      "modelAnswer": "complete structured answer: given data, formula, numbered steps with reasons, result with units, conclusion",
+      "marks": 10,
+      "diagrams": [{ "caption": "…", "svg": "…" }]
+    }
+  ]
+}
+
+HARD RULES:
+- The sum of every question's "marks" MUST be EXACTLY ${CHAPTER_POST_TOTAL_MARKS}.
+- Include all three groups: MCQ (1 mark each), short-answer (5 marks each) and long-answer (10 marks each). A balanced split is 15 MCQs + 8 short answers + 2 long answers = ${CHAPTER_POST_TOTAL_MARKS}.
+- EVERY question must be about THIS chapter's listed topics only. Never pull a question from another unit.
+- Cover the chapter widely: each major topic appears at least once, and no concept is repeated with only cosmetic rewording.
+- Mix conceptual, numerical, application and comparison questions; balance easy, medium and exam-hard items.
+- MCQ options are exactly four, parallel in grammar, and exactly one is defensibly correct.
+- Written model answers must be complete enough to score full marks: show the formula, substitution, calculation and units for numericals; define and explain for theory.
+- Use $...$ LaTeX for mathematics, chemistry formulae and equations.
+- Do not copy a question verbatim from the AVOID list or from the provided context.
+
+DIAGRAM RULES:
+- The whole set carries AT LEAST ${MIN_SET_DIAGRAMS} detailed SVG diagrams, attached to the questions they explain. Add more whenever a drawing teaches better than words (apparatus, ray diagrams, circuits, cycles, anatomy, graphs, chemical structures).
+- BIOLOGY: every short-answer and long-answer question carries AT LEAST ${MIN_BIOLOGY_WRITTEN_DIAGRAMS} diagrams (e.g. the structure plus the process). An MCQ gets one whenever a diagram helps.
+- Each "svg" is ONE complete static <svg viewBox="0 0 640 400">…</svg> drawing: labelled shapes (rect, circle, ellipse, path, line, polygon, polyline, text) with clean geometry, readable <text> labels, and no script, style, defs, gradients, markers, images or external references.
+- Drawings must be accurate to the concept, detailed (multiple labelled parts), and no longer than ${MAX_DIAGRAM_CHARS} characters each.`;
+
+function buildUserPrompt(input: {
+  classSlug: string;
+  subjectSlug: string;
+  unitId: string;
+  chapterTitle: string;
+  topics: string[];
+  today: string;
+  variation: string;
+  web: string;
+  previousPrompts: string[];
+}): string {
+  return `Write today's chapter Post set.
+
+Class: ${input.classSlug}
+Subject: ${input.subjectSlug}
+Chapter: ${input.chapterTitle} (${input.unitId})
+Nepal date: ${input.today}
+Variation token (guarantees a fresh paper): ${input.variation}
+
+CHAPTER TOPICS (authoritative scope):
+${input.topics.length > 0 ? input.topics.map((topic, index) => `${index + 1}. ${topic}`).join("\n") : "Use the full official NEB scope of this chapter."}
+
+LIVE SEARCH CONTEXT (web, may be incomplete; verify every claim against the syllabus):
+${input.web || "No web context was available. Use the NEB curriculum and your own verified knowledge."}
+
+AVOID REPEATING THESE ALREADY-SAVED QUESTIONS:
+${input.previousPrompts.length > 0 ? input.previousPrompts.map((prompt, index) => `${index + 1}. ${prompt}`).join("\n") : "No saved set for this chapter yet."}
+
+Return ONLY the JSON object described in the system prompt. Verify before answering that the marks add up to exactly ${CHAPTER_POST_TOTAL_MARKS} and that the set carries at least ${MIN_SET_DIAGRAMS} diagrams.`;
+}
+
+interface RawQuestion {
+  format?: string;
+  prompt?: unknown;
+  options?: unknown;
+  correctIndex?: unknown;
+  explanation?: unknown;
+  modelAnswer?: unknown;
+  marks?: unknown;
+  diagrams?: unknown;
+}
+
+function normalizeDiagrams(raw: unknown): ChapterPostDiagram[] {
+  if (!Array.isArray(raw)) return [];
+  const diagrams: ChapterPostDiagram[] = [];
+  for (const item of raw) {
+    const d = (item ?? {}) as { svg?: unknown; caption?: unknown };
+    if (typeof d.svg !== "string") continue;
+    const svg = d.svg.trim();
+    if (svg.length > MAX_DIAGRAM_CHARS || !isSafeSvg(svg)) continue;
+    const caption =
+      typeof d.caption === "string" ? d.caption.trim().slice(0, MAX_DIAGRAM_CAPTION) : "";
+    diagrams.push({ svg, caption });
+    if (diagrams.length >= 4) break;
+  }
+  return diagrams;
+}
+
+function normalizeQuestions(raw: unknown): { questions: ChapterPostQuestion[]; problems: string[] } {
+  const problems: string[] = [];
+  const list = Array.isArray(raw) ? raw : [];
+  const questions: ChapterPostQuestion[] = [];
+
+  list.forEach((item, index) => {
+    const q = (item ?? {}) as RawQuestion;
+    const label = `Q${index + 1}`;
+    const problemsBefore = problems.length;
+    const prompt = typeof q.prompt === "string" ? q.prompt.trim() : "";
+    const marks = Number(q.marks);
+    if (!prompt) {
+      problems.push(`${label}: missing prompt`);
+      return;
+    }
+    if (!Number.isInteger(marks) || marks < 1 || marks > 20) {
+      problems.push(`${label}: marks must be a whole number from 1 to 20`);
+      return;
+    }
+
+    if (q.format === "mcq") {
+      const options = Array.isArray(q.options)
+        ? q.options.map((option) => String(option).trim()).filter(Boolean).slice(0, 4)
+        : [];
+      const correctIndex = Number(q.correctIndex);
+      if (options.length !== 4) problems.push(`${label}: MCQ needs exactly four options`);
+      if (!Number.isInteger(correctIndex) || correctIndex < 0 || correctIndex >= options.length) {
+        problems.push(`${label}: MCQ correctIndex is out of range`);
+      }
+      if (problems.length > problemsBefore) return;
+      questions.push({
+        id: `q${index + 1}-${randomUUID().slice(0, 8)}`,
+        format: "mcq",
+        prompt,
+        marks,
+        options,
+        correctAnswer: String.fromCharCode(97 + correctIndex),
+        explanation: typeof q.explanation === "string" ? q.explanation.trim() : "",
+        modelAnswer: "",
+        diagrams: normalizeDiagrams(q.diagrams),
+      });
+      return;
+    }
+
+    if (q.format === "short-answer" || q.format === "long-answer") {
+      const modelAnswer = typeof q.modelAnswer === "string" ? q.modelAnswer.trim() : "";
+      if (!modelAnswer) {
+        problems.push(`${label}: ${q.format} needs a modelAnswer`);
+        return;
+      }
+      questions.push({
+        id: `q${index + 1}-${randomUUID().slice(0, 8)}`,
+        format: q.format,
+        prompt,
+        marks,
+        options: [],
+        correctAnswer: "",
+        explanation: "",
+        modelAnswer,
+        diagrams: normalizeDiagrams(q.diagrams),
+      });
+      return;
+    }
+
+    problems.push(`${label}: format must be mcq, short-answer or long-answer`);
+  });
+
+  return { questions, problems };
+}
+
+function validatePaper(questions: ChapterPostQuestion[], subjectSlug: string): string[] {
+  const problems: string[] = [];
+  const total = questions.reduce((sum, question) => sum + question.marks, 0);
+  if (total !== CHAPTER_POST_TOTAL_MARKS) {
+    problems.push(`marks add up to ${total}, not ${CHAPTER_POST_TOTAL_MARKS}`);
+  }
+  for (const format of ["mcq", "short-answer", "long-answer"] as const) {
+    if (!questions.some((question) => question.format === format)) {
+      problems.push(`missing ${format} questions`);
+    }
+  }
+  const diagrams = questions.reduce((sum, question) => sum + question.diagrams.length, 0);
+  if (diagrams < MIN_SET_DIAGRAMS) {
+    problems.push(`only ${diagrams} diagrams; at least ${MIN_SET_DIAGRAMS} are required`);
+  }
+  if (subjectSlug.toLowerCase().includes("biology")) {
+    for (const question of questions) {
+      if (
+        question.format !== "mcq" &&
+        question.diagrams.length < MIN_BIOLOGY_WRITTEN_DIAGRAMS
+      ) {
+        problems.push(
+          `${question.format} "${question.prompt.slice(0, 60)}" has ${question.diagrams.length} diagrams; Biology written answers need at least ${MIN_BIOLOGY_WRITTEN_DIAGRAMS}`,
+        );
+      }
+    }
+  }
+  return problems;
+}
+
+async function askVeer(
+  messages: AIChatMessage[],
+): Promise<{ questions: ChapterPostQuestion[]; problems: string[] }> {
+  const aiService = getService();
+  const raw = await aiService.chat(getWorkLaneProvider("quiz-generate"), messages);
+  const json = extractJsonObject(raw);
+  if (!json) return { questions: [], problems: ["the reply contained no JSON object"] };
+  let parsed: { questions?: unknown } | null = null;
+  try {
+    parsed = JSON.parse(json) as { questions?: unknown };
+  } catch {
+    return { questions: [], problems: ["the JSON was malformed"] };
+  }
+  return normalizeQuestions(parsed?.questions);
+}
+
+const DIAGRAM_LIBRARY_PROMPT = `You are drawing the missing diagrams for an NEB model question set. For EACH requested item draw ONE accurate, detailed, labelled static SVG diagram that truly explains it.
+
+Respond with ONLY valid JSON:
+{ "diagrams": [ { "index": 1, "caption": "short caption", "svg": "<svg viewBox=\\"0 0 640 400\\">…</svg>" } ] }
+
+RULES:
+- Use only shape and text primitives (svg, g, title, desc, path, rect, circle, ellipse, line, polyline, polygon, text, tspan) with plain attributes.
+- No script, style, defs, gradients, markers, clip paths, masks, images, <use> or external references.
+- Label every important part with <text>; make the geometry clean and the drawing recognisable.
+- One <svg> per item, at most ${MAX_DIAGRAM_CHARS} characters.`;
+
+/**
+ * Top up a set that came back with fewer than ${MIN_SET_DIAGRAMS} drawings,
+ * one short request at a time, so a diagram-poor reply never costs a full
+ * regeneration. Only safe, allowlisted SVGs are kept.
+ */
+async function fillDiagramGap(
+  questions: ChapterPostQuestion[],
+  subjectSlug: string,
+  chapterTitle: string,
+): Promise<void> {
+  const countDiagrams = () =>
+    questions.reduce((sum, question) => sum + question.diagrams.length, 0);
+  let missing = MIN_SET_DIAGRAMS - countDiagrams();
+  if (missing <= 0) return;
+
+  const aiService = getService();
+  const captions = questions.map(
+    (question, index) => `${index + 1}. [${question.format}] ${question.prompt.slice(0, 180)}`,
+  );
+  const request = `${DIAGRAM_LIBRARY_PROMPT}\n\nSubject: ${subjectSlug}\nChapter: ${chapterTitle}\nDraw ${missing} diagram(s), one for each of these items (use their number as "index"):\n${captions.join("\n")}`;
+
+  try {
+    const raw = await aiService.chat(getWorkLaneProvider("quiz-generate"), [
+      { role: "system", content: DIAGRAM_LIBRARY_PROMPT },
+      { role: "user", content: request },
+    ]);
+    const json = extractJsonObject(raw);
+    if (!json) return;
+    const parsed = JSON.parse(json) as { diagrams?: unknown };
+    if (!Array.isArray(parsed.diagrams)) return;
+    for (const item of parsed.diagrams) {
+      if (missing <= 0) break;
+      const entry = (item ?? {}) as { index?: unknown; svg?: unknown; caption?: unknown };
+      const target = questions[Number(entry.index) - 1];
+      if (!target || typeof entry.svg !== "string") continue;
+      const svg = entry.svg.trim();
+      if (svg.length > MAX_DIAGRAM_CHARS || !isSafeSvg(svg)) continue;
+      target.diagrams.push({
+        svg,
+        caption: typeof entry.caption === "string" ? entry.caption.trim().slice(0, MAX_DIAGRAM_CAPTION) : "",
+      });
+      missing -= 1;
+    }
+  } catch (err) {
+    logger.warn("[chapter-post] diagram top-up skipped", {
+      error: err instanceof Error ? err.message : String(err),
+    });
+  }
+}
+
+interface PostInput {
+  classSlug: string;
+  subjectSlug: string;
+  unitId: string;
+  chapterTitle: string;
+  topics: string[];
+}
+
+/**
+ * One paper, start to finish: web context → Veer → validate → top up
+ * diagrams → save. Shared by the owner button and the nightly cron so both
+ * produce exactly the same kind of set.
+ */
+async function generateChapterPaper(
+  input: PostInput,
+): Promise<{ paper?: ChapterExamPaper; error?: string; status: number; saved: boolean }> {
+  const { classSlug, subjectSlug, unitId } = input;
+  const key = chapterPostKey(classSlug, subjectSlug, unitId);
+  const title = input.chapterTitle.trim().slice(0, MAX_CHAPTER_TITLE) || unitId;
+  const existing = await readChapterPost(key);
+  const aiService = getService();
+
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kathmandu",
+    dateStyle: "full",
+  }).format(new Date());
+  const classDigits = classSlug.match(/class-(\d+)/)?.[1] ?? "";
+
+  let web = "";
+  try {
+    const search = await aiService.search(
+      getWorkLaneProvider("search"),
+      `${subjectSlug} ${title} NEB${classDigits ? ` class ${classDigits}` : ""} past year questions`,
+    );
+    web = searchContext(search.results);
+  } catch {
+    web = "";
+  }
+
+  const messages: AIChatMessage[] = [
+    { role: "system", content: SET_SYSTEM_PROMPT },
+    {
+      role: "user",
+      content: buildUserPrompt({
+        classSlug,
+        subjectSlug,
+        unitId,
+        chapterTitle: title,
+        topics: input.topics,
+        today,
+        variation: randomUUID(),
+        web,
+        previousPrompts: existing?.questions.map((question) => question.prompt) ?? [],
+      }),
+    },
+  ];
+
+  let result = await askVeer(messages);
+  // An invalid paper gets one corrective round; a valid paper short of
+  // diagrams is topped up instead of being thrown away.
+  if (result.problems.length > 0) {
+    messages.push(
+      { role: "assistant", content: JSON.stringify({ questions: result.questions }) },
+      {
+        role: "user",
+        content: `Your set has these problems: ${result.problems.join("; ")}. Rewrite the COMPLETE set and return only the corrected JSON object. Every question must stay inside this chapter, every diagram must be a safe static SVG, and the marks must add up to exactly ${CHAPTER_POST_TOTAL_MARKS}.`,
+      },
+    );
+    result = await askVeer(messages);
+  }
+
+  const structuralProblems = validatePaper(result.questions, subjectSlug).filter(
+    (problem) => !problem.startsWith("only ") && !problem.includes("Biology written answers need"),
+  );
+  if (result.problems.length > 0 || structuralProblems.length > 0) {
+    const problems = [...result.problems, ...structuralProblems];
+    return {
+      status: 502,
+      saved: false,
+      error: `Veer could not produce a valid 75-mark set: ${problems.join("; ")}`,
+    };
+  }
+
+  await fillDiagramGap(result.questions, subjectSlug, title);
+
+  const diagramProblems = validatePaper(result.questions, subjectSlug).filter(
+    (problem) => problem.startsWith("only ") || problem.includes("Biology written answers need"),
+  );
+  if (diagramProblems.length > 0) {
+    return {
+      status: 502,
+      saved: false,
+      error: `Veer's set is short of diagrams: ${diagramProblems.join("; ")}`,
+    };
+  }
+
+  const paper: ChapterExamPaper = {
+    setId: randomUUID(),
+    classSlug,
+    subjectSlug,
+    unitId,
+    subjectName: subjectSlug,
+    chapterTitle: title,
+    generatedAt: new Date().toISOString(),
+    totalMarks: CHAPTER_POST_TOTAL_MARKS,
+    questions: result.questions,
+  };
+
+  const saved = await writeChapterPost(key, paper);
+  if (!saved) {
+    return { paper, status: 200, saved: false, error: "Cloud storage is not configured, so the set could not be saved." };
+  }
+  return { paper, status: 201, saved: true };
+}
+
+router.get("/", requireAuth, requireOwnerEmail, rateLimit, async (req: Request, res: Response) => {
+  try {
+    const scope = typeof req.query.scope === "string" ? req.query.scope : "";
+    const parsed = parseChapterScope(scope);
+    if (!parsed) {
+      res.status(400).json({ error: "scope must be class/subject/chapter" });
+      return;
+    }
+    const paper = await readChapterPost(
+      chapterPostKey(parsed.classSlug, parsed.subjectSlug, parsed.unitId),
+    );
+    res.json({ paper });
+  } catch (err) {
+    serverError(res, err);
+  }
+});
+
+router.post("/generate", requireAuth, requireOwnerEmail, rateLimit, async (req: Request, res: Response) => {
+  try {
+    const { classSlug, subjectSlug, unitId, chapterTitle, topics } = req.body as {
+      classSlug?: string;
+      subjectSlug?: string;
+      unitId?: string;
+      chapterTitle?: string;
+      topics?: unknown;
+    };
+    if (!classSlug || !subjectSlug || !unitId) {
+      res.status(400).json({ error: "classSlug, subjectSlug and unitId are required" });
+      return;
+    }
+    const outcome = await generateChapterPaper({
+      classSlug,
+      subjectSlug,
+      unitId,
+      chapterTitle: chapterTitle ?? unitId,
+      topics: cleanTopics(topics),
+    });
+    if (!outcome.saved) {
+      res.status(outcome.status === 502 ? 502 : 503).json({ error: outcome.error ?? "Could not save the set." });
+      return;
+    }
+    res.status(201).json({ paper: outcome.paper });
+  } catch (err) {
+    serverError(res, err);
+  }
+});
+
+/**
+ * POST /api/ai/chapter-post/cron?limit=&cursor=  (x-community-bot-cron-key)
+ *
+ * The 2 a.m. Asia/Kathmandu job (firebase/functions chapterPostDaily). Walks
+ * the active chapter catalogue with a stateless cursor: `limit` chapters per
+ * run, each one generated by the same routine as the owner button. Failures
+ * are reported per chapter and never stop the batch. Optional `scope=a/b/c`
+ * targets exactly one chapter.
+ */
+router.post("/cron", async (req: Request, res: Response) => {
+  if (!cronKeyOk(req)) {
+    res.status(401).json({ ok: false, error: "Unauthorized" });
+    return;
+  }
+  try {
+    const limit = Math.min(Math.max(Number(req.query.limit) || 3, 1), 10);
+    const cursorParam = Number(req.query.cursor);
+    const cursor = Number.isInteger(cursorParam) && cursorParam >= 0 ? cursorParam : await readNightlyCursor();
+    const single = typeof req.query.scope === "string" ? parseChapterScope(req.query.scope) : null;
+
+    let targets: PostInput[];
+    let nextCursor = cursor;
+
+    if (single) {
+      targets = [{ ...single, chapterTitle: single.unitId, topics: [] }];
+    } else {
+      const { classes, subjects, chapters, topics } = await listProgressCatalogRows();
+      const classById = new Map(classes.map((row) => [row.id, row]));
+      const subjectById = new Map(subjects.map((row) => [row.id, row]));
+      const topicsByChapter = new Map<string, string[]>();
+      for (const topic of topics) {
+        const list = topicsByChapter.get(topic.chapter_id) ?? [];
+        list.push(topic.title);
+        topicsByChapter.set(topic.chapter_id, list);
+      }
+      const catalogue: PostInput[] = [];
+      for (const chapter of chapters) {
+        const subject = subjectById.get(chapter.subject_id);
+        const cls = subject ? classById.get(subject.class_id) : undefined;
+        if (!subject || !cls) continue;
+        catalogue.push({
+          classSlug: chapterClassSlug(cls.slug),
+          subjectSlug: subject.slug,
+          unitId: chapter.slug,
+          chapterTitle: chapter.title,
+          topics: topicsByChapter.get(chapter.id) ?? [],
+        });
+      }
+      const rotated = rotateBatch(catalogue, cursor, limit);
+      targets = rotated.batch;
+      nextCursor = rotated.nextCursor;
+    }
+
+    const results: Array<{ scope: string; ok: boolean; error?: string }> = [];
+    for (const target of targets) {
+      const scope = `${target.classSlug}/${target.subjectSlug}/${target.unitId}`;
+      try {
+        const outcome = await generateChapterPaper(target);
+        results.push(outcome.saved ? { scope, ok: true } : { scope, ok: false, error: outcome.error });
+      } catch (err) {
+        results.push({ scope, ok: false, error: err instanceof Error ? err.message : String(err) });
+      }
+    }
+
+    if (!single) await writeNightlyCursor(nextCursor);
+    logger.info("[chapter-post] cron batch done", {
+      generated: results.filter((result) => result.ok).length,
+      failed: results.filter((result) => !result.ok).length,
+      nextCursor,
+    });
+    res.json({ ok: true, data: { results, nextCursor } });
+  } catch (err) {
+    serverError(res, err);
+  }
+});
+
+export default router;
