@@ -35,15 +35,25 @@ data class GoalsUiState(
 )
 
 @HiltViewModel
-class GoalsViewModel @Inject constructor(
+class GoalsViewModel private constructor(
     private val store: GoalsStore,
     private val syllabus: SyllabusRepository,
+    private val rnApi: com.ravikisan.platform.compose.data.api.RnApi?,
+    private val sessionStore: com.ravikisan.platform.compose.data.session.SessionStore?,
 ) : ViewModel() {
 
     /** Injectable coroutine scope — tests pass Dispatchers.Unconfined (no Main on JVM). */
     internal var scope: CoroutineScope = viewModelScope
 
-    constructor(store: GoalsStore, syllabus: SyllabusRepository, scope: CoroutineScope) : this(store, syllabus) {
+    @Inject
+    constructor(
+        store: GoalsStore,
+        syllabus: SyllabusRepository,
+        sessionStore: com.ravikisan.platform.compose.data.session.SessionStore,
+        rnApi: com.ravikisan.platform.compose.data.api.RnApi,
+    ) : this(store, syllabus, rnApi, sessionStore)
+
+    constructor(store: GoalsStore, syllabus: SyllabusRepository, scope: CoroutineScope) : this(store, syllabus, null, null) {
         this.scope = scope
     }
 
@@ -131,6 +141,13 @@ class GoalsViewModel @Inject constructor(
      * (mirrors `writeGoals` — the normalizer is the contract, and both
      * screens write through it).
      */
+    /** Persist one field change (exam date) without the full onboarding flow. */
+    fun updateExamDate(iso: String) {
+        val current = _state.value.goals ?: return
+        if (current.examDate == iso) return
+        saveRecord(current.copy(examDate = iso))
+    }
+
     fun save(onboarded: Boolean = false): StudyGoals? {
         val goals = _state.value.goals ?: return null
         return saveRecord(goals.copy(onboarded = onboarded || goals.onboarded))
@@ -176,6 +193,26 @@ class GoalsViewModel @Inject constructor(
                 _state.value = _state.value.copy(
                     catalogError = "Couldn't save — device storage refused the write.",
                 )
+            }
+            // Owner 2026-12-08: exam-date notifications need the server to know
+            // the goals — push the record best-effort to the account's
+            // user_state (the reminder cron reads it). Signed in only; failures
+            // stay silent (the device copy is the source of truth).
+            val api = rnApi
+            val sessions = sessionStore
+            if (api != null && sessions != null && sessions.isSignedIn) {
+                val token = com.ravikisan.platform.compose.core.network.FreshTokenResolver
+                    .resolveAsync(sessions)
+                if (token != null) {
+                    runCatching {
+                        api.syncStudyGoals(
+                            com.ravikisan.platform.compose.data.api.StudyGoalsSyncRequest(
+                                kotlinx.serialization.json.Json.parseToJsonElement(encodeGoals(normalized)) as kotlinx.serialization.json.JsonObject,
+                            ),
+                            "Bearer $token",
+                        )
+                    }
+                }
             }
         }
         return normalized

@@ -65,6 +65,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -269,10 +270,31 @@ fun SettingsScreen(
 
             // ── Study goals ────────────────────────────────────────────
             GroupCard(Icons.Filled.Target, RnAccent.emerald, "Study goals") {
+                // Owner 2026-12-08: exam-date improvement — the date persists to
+                // the device goals record (and syncs to the account so the
+                // reminder cron can send exam-date notifications), instead of
+                // being lost on every app restart.
+                val goalsViewModel: com.ravikisan.platform.compose.ui.screens.studyplan.GoalsViewModel = hiltViewModel()
+                val goalsState by goalsViewModel.state.collectAsState()
+                LaunchedEffect(goalsState.goals?.examDate) {
+                    if (examDate.isBlank() && !goalsState.goals?.examDate.isNullOrBlank()) {
+                        examDate = goalsState.goals?.examDate.orEmpty()
+                    }
+                }
                 SettingsRow(Icons.Filled.Calendar, RnAccent.sky, "Exam date") {
                     OutlinedTextField(
                         value = examDate,
-                        onValueChange = { examDate = it },
+                        onValueChange = { entered ->
+                            examDate = entered
+                            val iso = entered.trim()
+                            val valid = Regex("^\\d{4}-\\d{2}-\\d{2}$").matches(iso)
+                            if (valid) {
+                                val current = goalsState.goals
+                                if (current != null && current.examDate != iso) {
+                                    goalsViewModel.updateExamDate(iso)
+                                }
+                            }
+                        },
                         placeholder = { Text("YYYY-MM-DD") },
                         singleLine = true,
                         textStyle = MaterialTheme.typography.labelMedium,

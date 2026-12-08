@@ -28,11 +28,21 @@ import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST
 import retrofit2.http.PATCH
+import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.Query
 
 /** Retrofit surface over the backend auth + mobile content contracts. */
 interface RnApi {
+
+    /** `PUT /api/user-state/study-goals` — push device study goals (exam date,
+     *  preferences) to the account so the server-side reminder cron can schedule
+     *  exam-date notifications. Best-effort; signed in only. */
+    @PUT("api/user-state/study-goals")
+    suspend fun syncStudyGoals(
+        @Body body: StudyGoalsSyncRequest,
+        @Header("Authorization") authorization: String?,
+    ): Response<StudyGoalsSyncResponse>
 
     @POST("api/auth/login")
     suspend fun login(@Body body: LoginRequest): Response<AuthResponse>
@@ -291,3 +301,13 @@ interface RnApi {
         throw UnsupportedOperationException("Fake must override createAppBridgeToken")
     }
 }
+
+/** Payload for [RnApi.syncStudyGoals] — the device goals record verbatim. */
+data class StudyGoalsSyncRequest(val payload: kotlinx.serialization.json.JsonObject)
+
+@kotlinx.serialization.Serializable
+data class StudyGoalsSyncResponse(
+    val ok: Boolean? = null,
+    val namespace: String? = null,
+    val version: Int? = null,
+)

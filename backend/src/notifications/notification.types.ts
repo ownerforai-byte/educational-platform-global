@@ -28,6 +28,7 @@ export type NotificationKind =
   | "new_content"
   | "feature_notes_streams"
   | "feature_practice_exams"
+  | "exam_countdown"
   | "feature_periodic_labs"
   // AI & Veer Tutor
   | "ai_insight_ready"

@@ -169,6 +169,30 @@ export const NOTIFICATION_RULES: Record<NotificationKind, NotificationRule> = {
     }),
   },
 
+  /**
+   * Exam-date countdown (owner 2026-12-08): fires at 7 / 3 / 1 / 0 days
+   * before the exam date the student set in their study goals. The reminders
+   * cron computes examInDays from the study-goals user_state payload and
+   * passes it through context.metadata.
+   */
+  exam_countdown: {
+    kind: "exam_countdown",
+    category: "curriculum",
+    cooldownMs: 24 * 60 * 60 * 1000, // one push per day at most
+    condition: (ctx) =>
+      [7, 3, 1, 0].includes(Number(ctx.metadata?.examInDays)),
+    buildPayload: (ctx) => {
+      const days = Number(ctx.metadata?.examInDays);
+      const title =
+        days === 0 ? "🎯 Your exam is TODAY" : `🎯 ${days} day${days === 1 ? "" : "s"} to your exam`;
+      const body =
+        days === 0
+          ? "Stay calm, eat well, and revise only your short notes today. You prepared for this."
+          : `Your exam is in ${days} day${days === 1 ? "" : "s"}. Revise your short notes and past questions — you have prepared for this.`;
+      return { title, body, deepLink: "/settings", actionLabel: "Open exam date" };
+    },
+  },
+
   streak_milestone: {
     kind: "streak_milestone",
     category: "curriculum",

@@ -53,14 +53,37 @@ type Preferences = {
   studyReminders?: boolean;
   notifyDailyReminder?: boolean;
   notifyStreakAlerts?: boolean;
+  /** ISO exam date (YYYY-MM-DD) from the study-goals record. */
+  examDate?: string;
 };
 
 function preferencesOf(payload: unknown): Preferences {
   const prefs = (payload as { preferences?: Record<string, unknown> } | null)?.preferences;
+  // The exam date sits at the payload root (the StudyGoals record), not under
+  // preferences — the web and native clients both write it there.
+  const examDate = (payload as { examDate?: unknown } | null)?.examDate;
   return {
     studyReminders: prefs?.notifyDailyReminder as boolean | undefined,
     notifyStreakAlerts: prefs?.notifyStreakAlerts as boolean | undefined,
+    examDate: typeof examDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(examDate)
+      ? examDate
+      : undefined,
   };
+}
+
+/**
+ * Whole days until the exam date, counted in Nepal local time (UTC+05:45) so
+ * the countdown flips at the student's midnight, not UTC's. Past dates read 0
+ * only on the exam day itself; anything earlier is negative → no push.
+ */
+function examInDaysFrom(examDate: string, nowUtc: Date): number | null {
+  const exam = Date.parse(`${examDate}T00:00:00+05:45`);
+  if (Number.isNaN(exam)) return null;
+  const nowNepal = new Date(nowUtc.getTime() + 5.75 * 60 * 60 * 1000);
+  const todayNepal = Date.parse(
+    `${nowNepal.toISOString().slice(0, 10)}T00:00:00+05:45`,
+  );
+  return Math.round((exam - todayNepal) / (24 * 60 * 60 * 1000));
 }
 
 async function streakFor(userId: string): Promise<number> {
@@ -104,22 +127,32 @@ router.post("/reminders", async (req: Request, res: Response) => {
         : isMorning
           ? prefs.notifyStreakAlerts !== false
           : false;
-      if (!enabled) continue;
+
+      // Exam-date countdown (owner 2026-12-08): independent of the evening/
+      // morning gating — an exam 7/3/1/0 days away is announced whatever the
+      // hour, as long as the student has a date set.
+      const examInDays = prefs.examDate ? examInDaysFrom(prefs.examDate, nowUtc) : null;
+      const examDue = examInDays !== null && [7, 3, 1, 0].includes(examInDays);
+      if (!enabled && !examDue) continue;
 
       const context: UserNotificationContext = {
         userId,
         streakDays: isMorning ? await streakFor(userId) : undefined,
+        metadata: examDue && examInDays !== null ? { examInDays } : undefined,
         preferences: {
           studyReminders: prefs.studyReminders,
           pushNotifications: true,
         },
       };
-      const results = await evaluateAndDispatchAllEligible(
-        context,
-        isEvening ? [...REMINDER_KINDS] : [...STREAK_KINDS],
-      );
-      const kinds = results.filter((r) => r.sent).map((r) => r.kind);
-      if (kinds.length) dispatched.push({ userId, kinds });
+      const kinds = [
+        ...(isEvening ? [...REMINDER_KINDS] : []),
+        ...(isMorning ? [...STREAK_KINDS] : []),
+        ...(examDue ? ["exam_countdown" as const] : []),
+      ];
+      if (!kinds.length) continue;
+      const results = await evaluateAndDispatchAllEligible(context, kinds);
+      const sent = results.filter((r) => r.sent).map((r) => r.kind);
+      if (sent.length) dispatched.push({ userId, kinds: sent });
     }
 
     logger.info("[reminders] cron done", { scanned: ids.length, dispatched: dispatched.length });
