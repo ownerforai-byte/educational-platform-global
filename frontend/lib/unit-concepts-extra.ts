@@ -20,12 +20,30 @@ import { CLASS11_PHYSICS_B, CLASS11_PHYSICS_B_SUBJECTS } from "./unit-concepts-c
 import { CLASS11_PHYSICS_C, CLASS11_PHYSICS_C_SUBJECTS } from "./unit-concepts-c11-physics-c";
 import { CONCEPTS as C11_C2, SUBJECTS as C11_C2_SUBJECTS, DEPTH as C11_C2_DEPTH } from "./unit-concepts-c11-physics-c2";
 import { CLASS11_CHEMISTRY_A, CLASS11_CHEMISTRY_A_SUBJECTS } from "./unit-concepts-c11-chemistry-a";
+import { CONCEPTS as C11_C1, SUBJECTS as C11_C1_SUBJECTS, DEPTH as C11_C1_DEPTH } from "./unit-concepts-c11-physics-c1";
+import { CONCEPTS as C11_C3, SUBJECTS as C11_C3_SUBJECTS, DEPTH as C11_C3_DEPTH } from "./unit-concepts-c11-physics-c3";
+import { CLASS11_CHEMISTRY_B, CLASS11_CHEMISTRY_B_SUBJECTS } from "./unit-concepts-c11-chemistry-b";
+import { CONCEPTS as C12_S4, SUBJECTS as C12_S4_SUBJECTS, DEPTH as C12_S4_DEPTH } from "./unit-concepts-c12-physics-s4";
+import { CONCEPTS as C12_S3, SUBJECTS as C12_S3_SUBJECTS, DEPTH as C12_S3_DEPTH } from "./unit-concepts-c12-physics-s3";
+import { CONCEPTS as C12_S1, SUBJECTS as C12_S1_SUBJECTS, DEPTH as C12_S1_DEPTH } from "./unit-concepts-c12-physics-s1";
+import { CONCEPTS as C12_S2, SUBJECTS as C12_S2_SUBJECTS, DEPTH as C12_S2_DEPTH } from "./unit-concepts-c12-physics-s2";
+import { CLASS11_CHEMISTRY_C, CLASS11_CHEMISTRY_C_SUBJECTS } from "./unit-concepts-c11-chemistry-c";
+import { CLASS11_CHEMISTRY_D, CLASS11_CHEMISTRY_D_SUBJECTS } from "./unit-concepts-c11-chemistry-d";
 
 export const EXTRA_UNIT_CONCEPTS: Record<string, UnitConcept> = {
   ...CLASS11_PHYSICS_B,
   ...CLASS11_PHYSICS_C,
   ...C11_C2,
   ...CLASS11_CHEMISTRY_A,
+  ...C11_C1,
+  ...C11_C3,
+  ...CLASS11_CHEMISTRY_B,
+  ...C12_S4,
+  ...C12_S3,
+  ...C12_S1,
+  ...C12_S2,
+  ...CLASS11_CHEMISTRY_C,
+  ...CLASS11_CHEMISTRY_D,
 };
 
 export const EXTRA_UNIT_SUBJECTS: Record<string, string> = {
@@ -33,6 +51,15 @@ export const EXTRA_UNIT_SUBJECTS: Record<string, string> = {
   ...CLASS11_PHYSICS_C_SUBJECTS,
   ...C11_C2_SUBJECTS,
   ...CLASS11_CHEMISTRY_A_SUBJECTS,
+  ...C11_C1_SUBJECTS,
+  ...C11_C3_SUBJECTS,
+  ...CLASS11_CHEMISTRY_B_SUBJECTS,
+  ...C12_S4_SUBJECTS,
+  ...C12_S3_SUBJECTS,
+  ...C12_S1_SUBJECTS,
+  ...C12_S2_SUBJECTS,
+  ...CLASS11_CHEMISTRY_C_SUBJECTS,
+  ...CLASS11_CHEMISTRY_D_SUBJECTS,
 };
 
-export const EXTRA_UNIT_DEPTH = { ...C11_C2_DEPTH };
+export const EXTRA_UNIT_DEPTH = { ...C11_C2_DEPTH, ...C11_C1_DEPTH, ...C11_C3_DEPTH, ...C12_S4_DEPTH, ...C12_S3_DEPTH, ...C12_S1_DEPTH, ...C12_S2_DEPTH };

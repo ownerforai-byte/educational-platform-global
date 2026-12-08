@@ -1838,7 +1838,15 @@ fun RnNavHost() {
             }
             composable(
                 route = Routes.LEGEND_SUBJECT,
-                arguments = listOf(navArgument("subject") { type = NavType.StringType }),
+                                arguments = listOf(
+                    navArgument("subject") { type = NavType.StringType },
+                    // Optional handoff from the AI history screen: opens a saved
+                    // classroom conversation directly (owner 2026-12-08).
+                    navArgument("session") {
+                        type = NavType.StringType
+                        defaultValue = ""
+                    },
+                ),
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legend/{subject}" }),
             ) { entry ->
                 LegendScreen(

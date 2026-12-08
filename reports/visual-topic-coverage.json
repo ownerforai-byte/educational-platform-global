@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T09:37:46.850Z",
+  "generatedAt": "2026-12-08T12:31:07.470Z",
   "units": 343,
   "summary": {
     "branchOk": 343,
@@ -9,7 +9,7 @@
     "legacyTotal": 59,
     "high": 0,
     "medium": 0,
-    "low": 44
+    "low": 40
   },
   "schematicCoverage": [
     {
@@ -7700,9 +7700,9 @@
     },
     {
       "topic": "class-11-notes/physics/electric-charges",
-      "source": "topic-derived",
-      "name": "Electric charges — Relation map sheet",
-      "parts": 6
+      "source": "authored-unit",
+      "name": "Electric Charges & Fields",
+      "parts": 5
     },
     {
       "topic": "class-11-notes/physics/charging-by-induction",
@@ -9731,12 +9731,6 @@
     {
       "kind": "CROSS_SUBJECT_TREE",
       "severity": "low",
-      "where": "class-11-notes/chemistry/classification-of-elements-and-periodic-table",
-      "detail": "tree matches 82% of class-10-notes/science-10/atomic-bonding (another subject) while the units' own syllabus vocabularies overlap only 27% — low-severity observation: review whether the shared vocabulary is generic to the topic"
-    },
-    {
-      "kind": "CROSS_SUBJECT_TREE",
-      "severity": "low",
       "where": "class-11-notes/english/writing-and-composition",
       "detail": "tree matches 78% of class-7-notes/english-7/letter-email-writing (another subject) while the units' own syllabus vocabularies overlap only 44% — low-severity observation: review whether the shared vocabulary is generic to the topic"
     },
@@ -9757,24 +9751,6 @@
       "severity": "low",
       "where": "class-11-notes/mathematics/vectors",
       "detail": "tree shares 78% of class-11-notes/physics/vectors's vocabulary — same-named sibling unit in another subject (the NEB vectors units share core terminology by design); tree resolved subject-scoped from this unit's own material"
-    },
-    {
-      "kind": "CROSS_SUBJECT_TREE",
-      "severity": "low",
-      "where": "class-11-notes/physics/dynamics",
-      "detail": "tree matches 75% of class-7-notes/science-7/motion-force (another subject) while the units' own syllabus vocabularies overlap only 33% — low-severity observation: review whether the shared vocabulary is generic to the topic"
-    },
-    {
-      "kind": "CROSS_SUBJECT_TREE",
-      "severity": "low",
-      "where": "class-11-notes/physics/heat-and-temperature",
-      "detail": "tree matches 100% of class-8-notes/science-8/heat-thermodynamics (another subject) while the units' own syllabus vocabularies overlap only 44% — low-severity observation: review whether the shared vocabulary is generic to the topic"
-    },
-    {
-      "kind": "CROSS_SUBJECT_TREE",
-      "severity": "low",
-      "where": "class-11-notes/physics/thermal-expansion",
-      "detail": "tree matches 100% of class-8-notes/science-8/heat-thermodynamics (another subject) while the units' own syllabus vocabularies overlap only 22% — low-severity observation: review whether the shared vocabulary is generic to the topic"
     },
     {
       "kind": "CROSS_SUBJECT_TREE",

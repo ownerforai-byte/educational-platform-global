@@ -181,8 +181,18 @@ describe("doc concept map", () => {
       ],
     });
     expect(map.branches.length).toBeGreaterThanOrEqual(2);
-    const points = map.branches.reduce((n, b) => n + (b.details?.length ?? 0), 0);
+    // Points may sit as flat details OR as subtree leaves (term → points), so
+    // count both: the map must carry at least three readable points.
+    const points = map.branches.reduce(
+      (n, b) =>
+        n +
+        (b.details?.length ?? 0) +
+        (b.subtopics ?? []).reduce((m, leaf) => m + leaf.points.length, 0),
+      0,
+    );
     expect(points).toBeGreaterThanOrEqual(3);
+    const hasTree = map.branches.some((b) => (b.subtopics?.length ?? 0) > 0);
+    expect(hasTree, "notes with bold leads should branch into subtrees").toBe(true);
   });
 });
 

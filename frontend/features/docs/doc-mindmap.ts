@@ -73,10 +73,10 @@ export interface MindMapInput {
   languageStudy?: LanguageStudy;
 }
 
-const MAX_DETAILS = 5;
-const MAX_BRANCHES = 6;
-const MAX_SUBTOPICS = 4;
-const MAX_LEAF_POINTS = 4;
+const MAX_DETAILS = 10;
+const MAX_BRANCHES = 10;
+const MAX_SUBTOPICS = 8;
+const MAX_LEAF_POINTS = 6;
 
 /**
  * Canonical branch order. Each entry pulls from a distinct concept-JSON field,
@@ -100,6 +100,48 @@ const BRANCH_FALLBACKS: Array<{ topic: string; pick: (i: MindMapInput) => string
   { topic: "Universal facts", pick: (i) => i.universalFacts },
   { topic: "Numericals", pick: (i) => i.numericals },
 ];
+
+/**
+ * `**Term:** body` detail → a subtopic whose name is the term and whose points
+ * are the body (plus any extra lines). This is what turns a flat detail list
+ * into a real tree: formula and concept lines carry their own children.
+ */
+function detailToLeaf(detail: string): MindMapLeaf | null {
+  const match = detail.match(/^\s*\*\*(.+?)\*\*\s*[:：]?\s*([\s\S]*)$/);
+  if (!match) return null;
+  const name = match[1].replace(/[:：]\s*$/, "").trim();
+  if (!name) return null;
+  const points = match[2]
+    .split("\n")
+    .map((line) => line.replace(/^\s*[-•]\s*/, "").trim())
+    .filter(Boolean)
+    .map((line) => shorten(line))
+    .slice(0, MAX_LEAF_POINTS);
+  return { name, points };
+}
+
+/**
+ * Branch details → subtrees. Details with a bold lead become named subtopics;
+ * plain details stay as flat points under a per-branch fallback name. Never
+ * drops a detail: a branch keeps all of its points, some now nested.
+ */
+function detailsToTree(topic: string, details: string[] | undefined): MindMapBranch | null {
+  if (!details || details.length === 0) return null;
+  const leaves: MindMapLeaf[] = [];
+  const plain: string[] = [];
+  for (const detail of details) {
+    const leaf = detailToLeaf(detail);
+    if (leaf) leaves.push(leaf);
+    else plain.push(shorten(detail));
+  }
+  if (plain.length > 0) {
+    leaves.push({ name: topic, points: plain.slice(0, MAX_LEAF_POINTS) });
+  }
+  if (leaves.length === 0) return null;
+  return leaves.length === 1 && leaves[0].points.length === 0
+    ? { topic, details }
+    : { topic, subtopics: leaves.slice(0, MAX_SUBTOPICS) };
+}
 
 function strList(value: unknown, limit = MAX_DETAILS): string[] {
   if (!Array.isArray(value)) return [];
@@ -298,7 +340,12 @@ export function deriveMindmap(input: MindMapInput): DocConceptMap {
   }
 
   const label = central || "Topic overview";
-  return { centralConcept: label, branches, source: "derived" };
+  // Last step: every branch's flat details become subtrees (term → body), so
+  // the map is a complete tree at every level rather than a two-storey list.
+  const deepened = branches
+    .map((branch) => detailsToTree(branch.topic, branch.details) ?? branch)
+    .filter((branch) => (branch.subtopics?.length ?? 0) > 0 || (branch.details?.length ?? 0) > 0);
+  return { centralConcept: label, branches: deepened, source: "derived" };
 }
 
 /** Group notes under their bold heading so each heading becomes a branch. */

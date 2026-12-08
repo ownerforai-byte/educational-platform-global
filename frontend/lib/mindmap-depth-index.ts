@@ -14,6 +14,9 @@ import { C11_PHYSICS_B_DEPTH } from "./mindmap-depth-c11-physics-b";
 import { C11_PHYSICS_C_DEPTH } from "./mindmap-depth-c11-physics-c";
 import { EXTRA_UNIT_DEPTH } from "./unit-concepts-extra";
 import { C11_CHEMISTRY_A_DEPTH } from "./mindmap-depth-c11-chemistry-a";
+import { C11_CHEMISTRY_B_DEPTH } from "./mindmap-depth-c11-chemistry-b";
+import { C11_CHEMISTRY_C_DEPTH } from "./mindmap-depth-c11-chemistry-c";
+import { C11_CHEMISTRY_D_DEPTH } from "./mindmap-depth-c11-chemistry-d";
 import { FALLBACK_PHYSICS_A } from "./mindmap-depth-fb-physics";
 import { FALLBACK_PHYSICS_B } from "./mindmap-depth-fb-physics2";
 import { FALLBACK_CHEM_A } from "./mindmap-depth-fb-chem";
@@ -37,6 +40,9 @@ for (const pack of [
   C11_PHYSICS_C_DEPTH,
   EXTRA_UNIT_DEPTH,
   C11_CHEMISTRY_A_DEPTH,
+  C11_CHEMISTRY_B_DEPTH,
+  C11_CHEMISTRY_C_DEPTH,
+  C11_CHEMISTRY_D_DEPTH,
 ]) {
   for (const [unitId, depth] of Object.entries(pack)) registerDepth(unitId, depth);
 }

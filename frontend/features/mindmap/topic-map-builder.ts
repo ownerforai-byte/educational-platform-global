@@ -27,13 +27,13 @@ export interface TopicMapInput extends MindMapInput {
 
 /** Guard rails: a map stays navigable even for the densest topic.
  *  2026-11-17 (owner: "improve the mindmaps — more detailed"): the caps were
- *  cutting real content off dense topics — 16 branches / 14 children / depth
- *  4 and 3 retained lines per item. Raised so every syllabus field unfolds,
- *  while the folding tree keeps its shape. */
+ *  cutting real content off dense topics. 2026-12-08 (owner: "add branching
+ *  details … like complete tree everywhere"): raised again so every authored
+ *  field unfolds to its full tree, and no branch is a dead end. */
 export const TOPIC_MAP_LIMITS = {
-  branches: 24,
-  children: 20,
-  depth: 5,
+  branches: 32,
+  children: 24,
+  depth: 6,
 } as const;
 
 type Draft = { label: string; children: Draft[] };
@@ -75,7 +75,7 @@ function remainingLines(text: string): string[] {
     .split("\n")
     .map((l) => l.replace(/^\s*[-•]\s*/, "").trim())
     .filter(Boolean);
-  return lines.slice(1, 6).map((l) => shorten(l, 110));
+  return lines.slice(1, 10).map((l) => shorten(l, 110));
 }
 
 /** Split a NEB topic title into its syllabus parts. */
@@ -198,9 +198,12 @@ function docBranchToDraft(branch: DocConceptMap["branches"][number]): Draft | nu
   const children: Draft[] = [];
 
   for (const sub of branch.subtopics ?? []) {
+    const points = (sub.points ?? []).slice(0, 10);
+    // Each point with a bold lead opens its own child, so a subtopic is a
+    // mini-tree (name → point → body) instead of a flat row of chips.
     children.push({
       label: shorten(sub.name, 60),
-      children: (sub.points ?? []).slice(0, 8).map((point) => ({ label: shorten(point, 110), children: [] })),
+      children: points.map((point) => itemToDraft(point) ?? { label: shorten(point, 110), children: [] }),
     });
   }
 
