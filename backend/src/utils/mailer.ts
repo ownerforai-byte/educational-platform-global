@@ -82,14 +82,32 @@ async function postJson(
 }
 
 /**
- * Gmail OAuth access token from an App Password (owner setup:
- * `GMAIL_USER` + `GMAIL_APP_PASSWORD`), cached until shortly before expiry.
- * This is Google's documented "OAuth2 for IMAP/SMTP/POP" flow; the token is
- * only ever held in memory and never logged.
+ * Every configured Gmail sender, in order: `GMAIL_USER` +
+ * `GMAIL_APP_PASSWORD`, then `GMAIL_USER_2` + `GMAIL_APP_PASSWORD_2`, and so
+ * on (any `<BASE>_N` pair). App Password spaces are stripped.
  */
-let gmailToken: { value: string; expiresAt: number } | null = null;
+function gmailAccounts(): Array<{ user: string; password: string }> {
+  const accounts: Array<{ user: string; password: string }> = [];
+  for (let index = 1; index <= 9; index += 1) {
+    const suffix = index === 1 ? "" : `_${index}`;
+    const user = process.env[`GMAIL_USER${suffix}`]?.trim();
+    const password = process.env[`GMAIL_APP_PASSWORD${suffix}`]?.trim()?.replace(/\s+/g, "");
+    if (user && password) accounts.push({ user, password });
+  }
+  return accounts;
+}
+
+/**
+ * Gmail OAuth access token from an App Password, cached per sender until
+ * shortly before expiry. This is Google's documented "OAuth2 for
+ * IMAP/SMTP/POP" flow; tokens are only ever held in memory, never logged.
+ */
+const gmailTokens = new Map<string, { value: string; expiresAt: number }>();
+/** Rotates the sender across accounts so one Gmail quota isn't the only one used. */
+let gmailSendCount = 0;
 
 async function gmailAccessToken(user: string, appPassword: string): Promise<string> {
+  const gmailToken = gmailTokens.get(user);
   if (gmailToken && Date.now() < gmailToken.expiresAt - 60_000) return gmailToken.value;
   const res = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
@@ -109,11 +127,12 @@ async function gmailAccessToken(user: string, appPassword: string): Promise<stri
   if (!res.ok || !body.access_token) {
     throw new Error(`gmail token ${res.status}: ${body.error ?? "no access token"}`);
   }
-  gmailToken = {
+  const token = {
     value: body.access_token,
     expiresAt: Date.now() + (Number(body.expires_in) || 3600) * 1000,
   };
-  return gmailToken.value;
+  gmailTokens.set(user, token);
+  return token.value;
 }
 
 /** RFC 2047 header encoding for non-ASCII subjects/names. */
@@ -157,23 +176,30 @@ function buildMimeMessage(from: string, payload: MailPayload): string {
 export async function sendMail(payload: MailPayload): Promise<SendResult> {
   const resendKey = process.env.RESEND_API_KEY?.trim();
   const sendgridKey = process.env.SENDGRID_API_KEY?.trim();
-  const gmailUser = process.env.GMAIL_USER?.trim();
-  const gmailPassword = process.env.GMAIL_APP_PASSWORD?.trim()?.replace(/\s+/g, "");
+  const gmail = gmailAccounts();
 
   try {
     // Gmail first when configured: the owner's own inbox as sender, through
     // Gmail's HTTPS API with an App Password (no SMTP port to block, and the
     // same raw MIME over the wire as nodemailer's `service: 'gmail'`).
-    if (gmailUser && gmailPassword) {
-      const mime = buildMimeMessage(gmailUser, payload);
-      const result = await postJson(
-        "https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
-        { Authorization: `Bearer ${await gmailAccessToken(gmailUser, gmailPassword)}` },
-        { raw: Buffer.from(mime).toString("base64url") },
-      );
-      return result.ok
-        ? { sent: true }
-        : { sent: false, error: `gmail ${result.status}: ${result.detail}` };
+    // Senders rotate; if the chosen account fails, the next one is tried.
+    if (gmail.length > 0) {
+      let lastError = "";
+      for (let attempt = 0; attempt < gmail.length; attempt += 1) {
+        const account = gmail[(gmailSendCount + attempt) % gmail.length];
+        const mime = buildMimeMessage(account.user, payload);
+        const result = await postJson(
+          "https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
+          { Authorization: `Bearer ${await gmailAccessToken(account.user, account.password)}` },
+          { raw: Buffer.from(mime).toString("base64url") },
+        );
+        if (result.ok) {
+          gmailSendCount += 1;
+          return { sent: true };
+        }
+        lastError = `gmail ${result.status}: ${result.detail}`;
+      }
+      return { sent: false, error: lastError };
     }
 
     if (resendKey) {

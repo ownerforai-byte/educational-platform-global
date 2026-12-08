@@ -133,9 +133,10 @@ describe("sendPyqAwareReminder", () => {
     expect(pushed).not.toHaveBeenCalled();
   });
 
-  test("the owner gets the FULL answer by Gmail instead of the short push", async () => {
-    const original = process.env.OWNER_EMAIL;
+  test("every configured address gets the FULL answer by Gmail, not a push", async () => {
+    const original = { owner: process.env.OWNER_EMAIL, list: process.env.PYQ_ANSWER_EMAILS };
     process.env.OWNER_EMAIL = "owner@example.com";
+    process.env.PYQ_ANSWER_EMAILS = "second@example.com, OWNER@example.com";
     try {
       pushed.mockClear();
       mailed.mockClear();
@@ -144,15 +145,19 @@ describe("sendPyqAwareReminder", () => {
       });
       expect(result.sent).toBe(true);
       expect(pushed).not.toHaveBeenCalled();
-      expect(mailed).toHaveBeenCalledTimes(1);
-      const mail = mailed.mock.calls[0][0] as { to: string; html: string; text: string };
-      expect(mail.to).toBe("owner@example.com");
-      // Untruncated: the whole generated answer is in the email.
+      // Two unique addresses (the duplicate owner entry is folded).
+      expect(mailed).toHaveBeenCalledTimes(2);
+      const sentTo = mailed.mock.calls.map((call) => (call[0] as { to: string }).to);
+      expect([...sentTo].sort()).toEqual(["owner@example.com", "second@example.com"]);
+      // Untruncated: the whole generated answer is in each email.
+      const mail = mailed.mock.calls[0][0] as { html: string; text: string };
       expect(mail.text).toContain("Newton's second law: F = ma. Full worked answer …");
       expect(mail.html).toContain("F = ma");
     } finally {
-      if (original === undefined) delete process.env.OWNER_EMAIL;
-      else process.env.OWNER_EMAIL = original;
+      for (const [key, value] of [["OWNER_EMAIL", original.owner], ["PYQ_ANSWER_EMAILS", original.list]] as const) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
     }
   });
 

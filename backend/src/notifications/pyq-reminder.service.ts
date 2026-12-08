@@ -175,18 +175,22 @@ export async function sendPyqAwareReminder(
   const subjectLabel = subject.charAt(0).toUpperCase() + subject.slice(1);
   const sessionId = `${SESSION_PREFIX}-${subject}-${day}-${slot}`;
 
-  // Owner request: a push is word-limited, so the full Veer answer goes to
-  // the owner's Gmail instead. Only the verified owner address receives it
-  // for now; anyone else keeps the (short) push until emails are verified.
-  const ownerEmail = process.env.OWNER_EMAIL?.trim() || process.env.GMAIL_USER?.trim() || "";
-  if (ownerEmail && userId.toLowerCase() === ownerEmail.toLowerCase()) {
-    const mail = await sendMail({
-      to: ownerEmail,
-      subject: `Veer solved a ${subjectLabel} PYQ`,
-      html: answerHtml(subjectLabel, picked, answer),
-      text: `Question:\n${picked.question}\n\nAnswer:\n${answer}`,
-    });
-    return { sent: mail.sent, subject, questionKey: picked.key, sessionId };
+  // Owner request: a push is word-limited, so the full Veer answer goes by
+  // Gmail instead. Recipients come from PYQ_ANSWER_EMAILS (comma-separated,
+  // no website/app account needed), falling back to the owner address.
+  const recipients = answerRecipients();
+  if (recipients.length > 0 && recipients.some((email) => email === userId.toLowerCase())) {
+    const results = await Promise.all(
+      recipients.map((to) =>
+        sendMail({
+          to,
+          subject: `Veer solved a ${subjectLabel} PYQ`,
+          html: answerHtml(subjectLabel, picked, answer),
+          text: `Question:\n${picked.question}\n\nAnswer:\n${answer}`,
+        }),
+      ),
+    );
+    return { sent: results.some((mail) => mail.sent), subject, questionKey: picked.key, sessionId };
   }
 
   const preview = answer
@@ -214,6 +218,23 @@ export async function sendPyqAwareReminder(
   });
 
   return { sent: result.sent, subject, questionKey: picked.key, sessionId };
+}
+
+/**
+ * Every address that receives the full answer by email: PYQ_ANSWER_EMAILS
+ * (comma-separated, deduplicated, lowercased) plus the owner address when set.
+ */
+export function answerRecipients(): string[] {
+  const raw = [
+    process.env.PYQ_ANSWER_EMAILS ?? "",
+    process.env.OWNER_EMAIL ?? "",
+  ].join(",");
+  const seen = new Set<string>();
+  for (const part of raw.split(",")) {
+    const email = part.trim().toLowerCase();
+    if (email && email.includes("@")) seen.add(email);
+  }
+  return [...seen];
 }
 
 function escapeHtmlText(value: string): string {
