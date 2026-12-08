@@ -171,7 +171,11 @@ function figureMarkdown(
   if (google.length) {
     lines.push(`**More ${subjectLabel} diagrams (Google Images).**`);
     for (const image of google) {
-      lines.push(`![${image.title}](https://www.google.com/search?tbm=isch&q=${encodeURIComponent(image.title)})`);
+      // The direct image URL from Google CSE renders as the picture itself;
+      // the source page is credited underneath.
+      lines.push(`![${image.title}](${image.url})`);
+      const source = image.page ? ` · <sub>source: ${image.page}</sub>` : "";
+      lines.push(`<sub>${image.title}${source}</sub>`);
     }
   }
   return lines.join("\n\n");

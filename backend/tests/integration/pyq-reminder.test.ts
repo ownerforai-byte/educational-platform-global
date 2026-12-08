@@ -193,7 +193,9 @@ describe("sendSubjectAnswerDigest", () => {
       // Diagrams: Veer's SVG plus the Commons file plus the Google reference.
       expect(result.diagrams).toBeGreaterThanOrEqual(MIN_DIAGRAMS_PER_SUBJECT);
       expect(mail.text).toContain("upload.wikimedia.org");
-      expect(mail.text).toContain("google.com/search?tbm=isch");
+      // Google references embed the real image URL, not a search-page link.
+      expect(mail.text).toContain("https://example.org/g0.png");
+      expect(mail.text).toContain("Google Images");
     } finally {
       for (const [key, value] of [["OWNER_EMAIL", original.owner], ["PYQ_ANSWER_EMAILS", original.list]] as const) {
         if (value === undefined) delete process.env[key];
