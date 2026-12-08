@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -95,15 +97,41 @@ fun AiWorkspaceScreen(
         AI_WORKSPACE_GROUPS.forEach { group ->
             val tools = AI_WORKSPACE_TOOLS.filter { it.group == group && (!it.ownerOnly || isOwner) }
             if (tools.isEmpty()) return@forEach
-            Text(
-                "$group · ${AI_WORKSPACE_GROUP_COPY[group]}",
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    "$group · ${AI_WORKSPACE_GROUP_COPY[group]}",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                )
+                // Owner 2026-12-08: complete app interface — each tool is a
+                // full-width card with its description, not a naked button.
                 tools.forEach { tool ->
-                    OutlinedButton(onClick = { AiClusterNav.routeForWebHref(tool.href)?.let(onNavigate) }) {
-                        Text(tool.label)
+                    val route = AiClusterNav.routeForWebHref(tool.href)
+                    if (route != null) {
+                        androidx.compose.material3.Card(
+                            onClick = { onNavigate(route) },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Row(
+                                Modifier.padding(horizontal = 14.dp, vertical = 12.dp).fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                            ) {
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Text(tool.label, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+                                    Text(
+                                        tool.blurb,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                                androidx.compose.material3.Icon(
+                                    Icons.Filled.ChevronRight,
+                                    contentDescription = "Open ${tool.label}",
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
                     }
                 }
             }
