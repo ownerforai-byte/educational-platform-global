@@ -6,7 +6,7 @@ import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
 /**
  * The AI tools registries — verbatim ports of the website's two lists:
  *  - `ai-tools-directory.tsx` CORE_TOOLS (the /ai hub grid, category pills,
- *    minLevel gates, Popular/New badges);
+ *    minLevel gates); badges were removed (owner 2026-12-08).
  *  - `ai-tools-registry.ts` AI_TOOLS (the /ai/workspace deck, grouped by
  *    Study / Solve / Create / Review).
  * Both stay data-only so a tool can never appear on one surface with a
@@ -25,27 +25,27 @@ data class AiDirectoryTool(
 val AI_DIRECTORY_TABS = listOf("All", "Learning", "Language", "Math & Science", "Visual Learning", "Study Tools")
 
 val AI_DIRECTORY_TOOLS = listOf(
-    AiDirectoryTool("/chat", "Veer Study Assistant", "Learning", "Ask NEB study questions and get curriculum-aligned answers instantly.", AccessLevel.MEMBER, "Popular"),
-    AiDirectoryTool("/ask", "Quick Answer", "Learning", "One focused question — direct tutor answer, no back-and-forth.", AccessLevel.MEMBER, "Popular"),
-    AiDirectoryTool("/ai/math", "Math & Derivation Solver", "Math & Science", "Step-by-step numericals, derivations and formula proofs.", AccessLevel.PLUS, "Popular"),
-    AiDirectoryTool("/ai-quiz", "Adaptive Quiz Generator", "Learning", "Syllabus-grounded quizzes at any difficulty, auto-evaluated.", AccessLevel.PLUS, "Popular"),
-    AiDirectoryTool("/chat/nepali", "Nepali Language Tutor", "Language", "Vyakaran, rachana and sahitya — taught in Nepali.", AccessLevel.MEMBER, "Popular"),
+    AiDirectoryTool("/chat", "Veer Study Assistant", "Learning", "Ask NEB study questions and get curriculum-aligned answers instantly.", AccessLevel.MEMBER),
+    AiDirectoryTool("/ask", "Quick Answer", "Learning", "One focused question — direct tutor answer, no back-and-forth.", AccessLevel.MEMBER),
+    AiDirectoryTool("/ai/math", "Math & Derivation Solver", "Math & Science", "Step-by-step numericals, derivations and formula proofs.", AccessLevel.PLUS),
+    AiDirectoryTool("/ai-quiz", "Adaptive Quiz Generator", "Learning", "Syllabus-grounded quizzes at any difficulty, auto-evaluated.", AccessLevel.PLUS),
+    AiDirectoryTool("/chat/nepali", "Nepali Language Tutor", "Language", "Vyakaran, rachana and sahitya — taught in Nepali.", AccessLevel.MEMBER),
     AiDirectoryTool("/chat/grammar", "English Grammar Console", "Language", "Grammar rules, writing skill and language development.", AccessLevel.MEMBER),
     AiDirectoryTool("/ai/deep-dive", "Deep Concept Studio", "Math & Science", "Unpack hard topics from first principles — exam-focused depth.", AccessLevel.PLUS),
     AiDirectoryTool("/ai/tutor", "Tutor Console", "Learning", "Multi-subject tutor with saved conversation history.", AccessLevel.PLUS),
     AiDirectoryTool("/ai/diagrams", "Diagram & Figure Studio", "Visual Learning", "Generate clear labelled academic diagrams on demand.", AccessLevel.PLUS),
-    AiDirectoryTool("/ai/subjects", "Subject Classrooms", "Learning", "Dedicated classroom per subject — each with its own chat history.", AccessLevel.PLUS, "New"),
+    AiDirectoryTool("/ai/subjects", "Subject Classrooms", "Learning", "Dedicated classroom per subject — each with its own chat history.", AccessLevel.PLUS),
     AiDirectoryTool("/search", "Curriculum Search", "Study Tools", "Find notes, labs, diagrams and past questions in one search.", AccessLevel.PLUS),
     AiDirectoryTool("/ai/workspace", "AI Workspace", "Study Tools", "Tutor chat, quiz and search together in one workspace.", AccessLevel.PLUS),
     AiDirectoryTool("/practice", "Practice Hub", "Study Tools", "Quiz bank, past questions, drills and mock papers — opened from AI Tools.", AccessLevel.PLUS),
-    AiDirectoryTool("/ai/community", "Community", "Study Tools", "Read study posts as a guest. Verified members and above can publish.", AccessLevel.GUEST, "New"),
+    AiDirectoryTool("/ai/community", "Community", "Study Tools", "Read study posts as a guest. Verified members and above can publish.", AccessLevel.GUEST),
     AiDirectoryTool("/ai/history", "Conversation History", "Study Tools", "Search and revisit every saved Veer conversation.", AccessLevel.PLUS),
     AiDirectoryTool("/ai-quiz/history", "Quiz History", "Study Tools", "Review your quiz attempts, answers and AI feedback.", AccessLevel.PLUS),
     // Owner-only surfaces: the cards stay visible (as on the website) but the
     // owner console cluster owns their native destinations; until it lands
     // they render at the Owner+ rung and never navigate to a fake screen.
     AiDirectoryTool("/mind-studio", "Image Hub", "Visual Learning", "Generate academic figures and images from a written prompt.", AccessLevel.OWNER),
-    AiDirectoryTool("/ai/quad", "Model Quad", "Study Tools", "One prompt, four AI models answering in four squares — owner depth, one history per subject.", AccessLevel.OWNER, "New"),
+    AiDirectoryTool("/ai/quad", "Model Quad", "Study Tools", "One prompt, four AI models answering in four squares — owner depth, one history per subject.", AccessLevel.OWNER),
 )
 
 /** One workspace chip (AI_TOOLS port). */

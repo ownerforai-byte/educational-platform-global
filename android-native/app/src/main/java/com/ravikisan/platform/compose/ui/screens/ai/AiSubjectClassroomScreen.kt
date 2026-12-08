@@ -108,6 +108,13 @@ class AiSubjectClassroomViewModel @Inject constructor(
                 spark = loadSparkStrip(repository, sessionStore.getUser()),
             )
             refreshSessions()
+            // Owner 2026-12-08: "all AI to their place" — the history screen
+            // hands a classroom thread over through the optional ?session nav
+            // argument, so the saved conversation opens in ITS classroom.
+            val handedSession = savedStateHandle.get<String>("session").orEmpty()
+            if (handedSession.startsWith(subjectSessionPrefix(slug))) {
+                openChat(handedSession)
+            }
         }
     }
 

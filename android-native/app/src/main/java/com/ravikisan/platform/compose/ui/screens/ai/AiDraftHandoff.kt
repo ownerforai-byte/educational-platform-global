@@ -22,6 +22,26 @@ object AiDraftHandoff {
     @Volatile
     private var pendingQuizSeed: QuizSeed? = null
 
+    @Volatile
+    private var pendingOpenSession: String? = null
+
+    /**
+     * Owner 2026-12-08: "conversations saved in history open properly — not
+     * only Veer chat but all AI to their place". The history screen hands the
+     * tapped session here; the Veer tutor consumes it on arrival and loads
+     * that conversation (subject classrooms receive it through a nav argument
+     * instead, so each classroom only ever opens its own thread).
+     */
+    fun setOpenSession(session: String) {
+        pendingOpenSession = session.trim().takeIf { it.isNotEmpty() }
+    }
+
+    fun consumeOpenSession(): String? {
+        val current = pendingOpenSession
+        pendingOpenSession = null
+        return current
+    }
+
     fun setChatPrompt(prompt: String) {
         pendingChatPrompt = prompt.trim().takeIf { it.isNotEmpty() }
     }

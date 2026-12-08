@@ -155,6 +155,9 @@ fun VeerChatScreen(
     LaunchedEffect(Unit) {
         viewModel.refresh()
         AiDraftHandoff.consumeChatPrompt()?.let { viewModel.send(it) }
+        // History handoff: opening a saved conversation from the history screen
+        // lands here and loads that thread (owner 2026-12-08).
+        AiDraftHandoff.consumeOpenSession()?.let { viewModel.openSession(it) }
     }
 
     val lifecycleOwner = LocalLifecycleOwner.current
