@@ -12,7 +12,7 @@ export default function CeeLandingPage() {
   return (
     <EntranceLandingPage
       exam="CEE"
-      title="NEB Study Platform"
+      title="CEE Portal"
       eyebrow="Medical entrance · Public guide"
       intro="From cell biology to dose of confidence: build the science base, then sharpen it under time."
       description="The Common Entrance Examination for health science seats rewards breadth kept in order. This page maps the free study hubs, model questions and practice tools built on the NEB Class 11 and 12 science syllabus."

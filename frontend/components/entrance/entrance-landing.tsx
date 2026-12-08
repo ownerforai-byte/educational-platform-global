@@ -83,8 +83,8 @@ function WordsWall() {
 /** The three landing platforms; each page's footer shows the other two. */
 const PLATFORM_LANDINGS = [
   { id: "neb", label: "NEB Study Platform", href: "/home" },
-  { id: "cee", label: "CEE", href: "/cee-entrance" },
-  { id: "ioe", label: "IOE", href: "/ioe-entrance" },
+  { id: "cee", label: "CEE Portal", href: "/cee-entrance" },
+  { id: "ioe", label: "IOE Portal", href: "/ioe-entrance" },
 ] as const;
 
 function EntranceFooter({ exam }: { exam: string }) {

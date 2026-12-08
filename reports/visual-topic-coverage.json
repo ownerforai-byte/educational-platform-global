@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T14:15:02.315Z",
+  "generatedAt": "2026-12-08T09:37:46.850Z",
   "units": 343,
   "summary": {
     "branchOk": 343,
@@ -9,7 +9,7 @@
     "legacyTotal": 59,
     "high": 0,
     "medium": 0,
-    "low": 46
+    "low": 44
   },
   "schematicCoverage": [
     {
@@ -9727,18 +9727,6 @@
       "severity": "low",
       "where": "class-10-notes/science-10/modern-physics",
       "detail": "tree shares 100% of class-12-notes/physics/modern-physics's vocabulary — same-named sibling unit in another subject (the NEB vectors units share core terminology by design); tree resolved subject-scoped from this unit's own material"
-    },
-    {
-      "kind": "CROSS_SUBJECT_TREE",
-      "severity": "low",
-      "where": "class-11-notes/biology/floral-diversity",
-      "detail": "tree matches 75% of class-8-notes/science-8/reproduction-8 (another subject) while the units' own syllabus vocabularies overlap only 38% — low-severity observation: review whether the shared vocabulary is generic to the topic"
-    },
-    {
-      "kind": "CROSS_SUBJECT_TREE",
-      "severity": "low",
-      "where": "class-11-notes/biology/introduction-to-biology",
-      "detail": "tree matches 75% of class-9-notes/science-9/cell-9 (another subject) while the units' own syllabus vocabularies overlap only 0% — low-severity observation: review whether the shared vocabulary is generic to the topic"
     },
     {
       "kind": "CROSS_SUBJECT_TREE",

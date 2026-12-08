@@ -9,8 +9,8 @@ import {
 import { SOCIAL_LINKS } from "@/lib/core/social-links";
 
 /**
- * The one public footer: the NEB Study Platform footer, reused by the CEE and
- * IOE entrance portals so every public page ends identically. `exam` adds the
+ * The one public footer: the NEB Study Platform footer, reused by the CEE
+ * Portal and IOE Portal so every public page ends identically. `exam` adds the
  * per-portal non-affiliation line for that examination authority.
  */
 
@@ -77,7 +77,8 @@ export function PublicFooter({
   examBlurb?: string;
   /**
    * Landing-page mode: render exactly these two platform links (the other two
-   * of NEB Study Platform / CEE / IOE) instead of the full site directory.
+   * of NEB Study Platform / CEE Portal / IOE Portal) instead of the full site
+   * directory.
    */
   links?: Array<{ label: string; href: string }>;
 }) {
