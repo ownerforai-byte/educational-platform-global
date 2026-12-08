@@ -1590,12 +1590,16 @@ export class AIService {
       // The Model Quad's SECOND NVIDIA lane (owner 2026-11-18: "keep 2 free
       // models from nvidia and call both from same key — wire it to 2
       // place"): the SAME NVIDIA key on a second free NIM model (NVIDIA_MODEL_2).
-      // Best free NIM models through this key, live-verified 2026-11-20:
+      // Best free NIM models through this key, live-verified 2026-12-08:
       //   · nvidia/nemotron-3-ultra-550b-a55b — flagship, real prose (lane 1)
-      //   · google/gemma-4-31b-it — second model that returns real prose (lane 2)
-      // The earlier pick mistral-large-4 cannot finish a deep quad answer (times
-      // out), and kimi/step/minimax/glm/nemotron-3.5-* are reasoning models that
-      // return EMPTY content — all unusable on a square. NVIDIA_MODEL_2 overrides.
+      //   · nvidia/nemotron-3.5-lightning-30b-a3b — fast, real prose (lane 2,
+      //     200 + content on two probes; the earlier 3.5-* null-content warning
+      //     no longer applies to this id)
+      // google/gemma-4-31b-it is RETIRED (HTTP 410 Gone, verified 2026-12-08;
+      // google/gemma-3-12b-it 404s despite listing) — the previous lane-2 pick
+      // could no longer answer at all. mistralai/mistral-large-4-1t-a52b and
+      // minimaxai/minimax-m3.1-flash also answer 200 with content if
+      // NVIDIA_MODEL_2 needs an alternative.
       // Quad-only: registered outside AI_CHAIN_ORDER, so it answers ONLY
       // when a route names it explicitly (POST /api/ai/quad).
       if (spec.name === "nvidia") {
@@ -1603,7 +1607,7 @@ export class AIService {
           "nvidia-2",
           new OpenAICompatProvider(spec, apiKey, {
             name: "nvidia-2",
-            model: process.env.NVIDIA_MODEL_2 || "google/gemma-4-31b-it",
+            model: process.env.NVIDIA_MODEL_2 || "nvidia/nemotron-3.5-lightning-30b-a3b",
           }),
         );
       }

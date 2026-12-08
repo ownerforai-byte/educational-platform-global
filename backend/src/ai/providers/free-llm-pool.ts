@@ -256,24 +256,29 @@ export const FREE_LLM_PROVIDERS: readonly FreeLlmProviderSpec[] = [
     // Permanent free Flash tier (owner 2026-11-20: "just aion api key and z ai
     // api key"). The Flash ids are the free ones; GLM-5/5.2 and plain glm-4.7
     // bill per token.
-    // DEFAULT IS glm-5.3-flash (owner 2026-11-21: "suggest models like this from
-    // which providers we can use free forever" — this is the exact model asked
-    // for, and it is free on the permanent Flash tier; verified 200 + correct
-    // answer through this key). It reasons before it answers, so it needs
+    // DEFAULT IS glm-4.7-flash (owner 2026-12-08: "use glm 4.6V flash free,
+    // glm 4.7 flash free" — live-verified 2026-12-08: glm-4.7-flash answers
+    // 200 + correct reply through this key on api.z.ai/api/paas/v4;
+    // glm-4.6v-flash answered 429 (transient overload) on the same probe).
+    // It reasons before it answers, so it needs
     // max_tokens headroom; the transport's 8192 ceiling leaves ample room.
     //
     // History: glm-4.7-flash returned 429/empty under contention and
     // glm-4.6-flash is not permitted on this key (403 code 1220), so the older
-    // default was the non-reasoning glm-4-flash. Same caveat applies to any
-    // reasoning id reached by pinning ZAI_MODEL.
+    // default was the non-reasoning glm-4-flash, then glm-5.3-flash (also
+    // verified 200 on 2026-12-08). Same caveat applies to any reasoning id
+    // reached by pinning ZAI_MODEL.
     //
+    // NOTE (2026-12-08): the /api/v1 portal denies this key for EVERY model
+    // (403 model_access_denied on glm-5.3-flash/-turbo/4.7-flash/4.6v-flash) —
+    // this key is a paas/v4 key; keep the /api/paas/v4 base.
     // TWO portals, TWO base urls: z.ai (email only) uses api.z.ai; the Chinese
     // open.bigmodel.cn uses its own host. ZAI_API_URL picks whichever is issued.
     baseUrl: "https://api.z.ai/api/paas/v4",
     baseUrlEnv: "ZAI_API_URL",
     envVars: ["ZAI_API_KEY", "ZHIPU_API_KEY", "GLM_API_KEY"],
     modelEnv: "ZAI_MODEL",
-    defaultModel: "glm-5.3-flash",
+    defaultModel: "glm-4.7-flash",
     timeoutEnv: "ZAI_TIMEOUT_MS",
     docsUrl: "https://z.ai/manage-apikey/apikey-list",
   },
