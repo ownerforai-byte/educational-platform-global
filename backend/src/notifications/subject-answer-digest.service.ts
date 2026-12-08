@@ -198,7 +198,13 @@ function addDays(isoDate: string, days: number): string {
  */
 export async function sendSubjectAnswerDigest(
   userId: string,
-  opts: { alreadySent?: boolean; now?: Date } = {},
+  opts: {
+    alreadySent?: boolean;
+    now?: Date;
+    /** Email the configured recipients even when userId is not one of them
+     *  (unattended cron runs; the owner list, not the account id, decides). */
+    forceEmail?: boolean;
+  } = {},
 ): Promise<DigestResult> {
   if (opts.alreadySent) return { sent: false, reason: "Already sent this slot" };
   // No quiet-hours skip: this digest is delivered by email, not a push, so it
@@ -243,8 +249,11 @@ export async function sendSubjectAnswerDigest(
   }
 
   const recipients = answerRecipients();
+  const emailAllowed =
+    recipients.length > 0 &&
+    (opts.forceEmail || recipients.some((email) => email === userId.toLowerCase()));
   let sent = false;
-  if (recipients.length > 0 && recipients.some((email) => email === userId.toLowerCase())) {
+  if (emailAllowed) {
     const html = await answerHtml(
       subjectLabel,
       `Solved ${subjectLabel} set — ${QUESTIONS_PER_SUBJECT} × ${MARKS_PER_QUESTION} marks`,

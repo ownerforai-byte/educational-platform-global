@@ -208,4 +208,22 @@ describe("sendSubjectAnswerDigest", () => {
     expect(result.sent).toBe(false);
     expect(mailed).not.toHaveBeenCalled();
   });
+
+  test("unattended runs email the owner list even when the holder id is not an address", async () => {
+    const original = { owner: process.env.OWNER_EMAIL, list: process.env.PYQ_ANSWER_EMAILS };
+    process.env.OWNER_EMAIL = "owner@example.com";
+    delete process.env.PYQ_ANSWER_EMAILS;
+    try {
+      mailed.mockClear();
+      // A device-token uid, not an email address.
+      const result = await sendSubjectAnswerDigest("firebase-uid-123", { forceEmail: true });
+      expect(result.sent).toBe(true);
+      expect(mailed).toHaveBeenCalledTimes(1);
+      expect((mailed.mock.calls[0][0] as { to: string }).to).toBe("owner@example.com");
+    } finally {
+      if (original.owner === undefined) delete process.env.OWNER_EMAIL;
+      else process.env.OWNER_EMAIL = original.owner;
+      if (original.list !== undefined) process.env.PYQ_ANSWER_EMAILS = original.list;
+    }
+  });
 });

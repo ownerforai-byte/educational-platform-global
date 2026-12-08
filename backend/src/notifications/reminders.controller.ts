@@ -190,9 +190,15 @@ router.post("/pyq-reminders", async (req: Request, res: Response) => {
     // the Supabase table is only read when Firestore returns nothing.
     let ids = await fcmNotificationSender.listUserIds(limit);
     if (ids.length === 0) ids = await listTokenHolderIds(limit);
+    // The digest is emailed to the configured addresses on EVERY slot, not
+    // only when a token holder happens to be one of those addresses (that
+    // match never fired for uid-based holders, so scheduled runs sent no
+    // mail). Unattended runs are one per 15-minute slot, so run it once for
+    // the first holder; extra holders would only duplicate the same slot.
+    const runOnce = ids.slice(0, 1);
     void (async () => {
-      for (const userId of ids) {
-        await sendSubjectAnswerDigest(userId).catch((err) =>
+      for (const userId of runOnce) {
+        await sendSubjectAnswerDigest(userId, { forceEmail: true }).catch((err) =>
           logger.warn("[answer-digest] user failed", {
             userId,
             error: err instanceof Error ? err.message : String(err),
@@ -200,7 +206,7 @@ router.post("/pyq-reminders", async (req: Request, res: Response) => {
         );
       }
     })();
-    sendSuccess(res, { queued: ids.length });
+    sendSuccess(res, { queued: runOnce.length });
   } catch (err) {
     serverError(res, err);
   }
