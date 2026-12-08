@@ -270,64 +270,94 @@ class VeerChatViewModel private constructor(
 
         val sessionId = _activeSession.value
         streamJob = scope.launch {
+            // Owner report 2026-12-08: "ai in app not working first error then
+            // worked" — the first attempt often dies on a cold function or a
+            // transient gateway drop while a retry succeeds. Retry ONCE, silently,
+            // on transient failures (no HTTP status, or 5xx) before surfacing
+            // any error. Auth/plan failures (401/403/429) never retry.
+            var attempt = 0
             try {
-                try {
-                    repo.streamChat(
-                        turns = outbound,
-                        console = modeDef.console,
-                        session = sessionId,
-                    ).collect { chunk ->
-                        when (chunk) {
-                            is AiStreamChunk.Content -> {
-                                acc += chunk.text
-                                _phase.value = null
-                                paint()
-                            }
-                            is AiStreamChunk.Phase -> _phase.value = chunk.label
-                            is AiStreamChunk.Continuing -> _phase.value = chunk.label ?: "Continuing the answer…"
-                            is AiStreamChunk.ImageStart -> {
-                                figs[chunk.id] = FigState(chunk.caption)
-                                paint()
-                            }
-                            is AiStreamChunk.ImageSuccess -> {
-                                figs[chunk.id]?.let { existing ->
-                                    figs[chunk.id] = existing.copy(
-                                        done = true,
-                                        url = chunk.url,
-                                        svg = chunk.svg,
-                                        caption = existing.caption ?: chunk.caption,
-                                    )
+                while (true) {
+                    attempt += 1
+                    figs.clear()
+                    acc = ""
+                    try {
+                    try {
+                        repo.streamChat(
+                            turns = outbound,
+                            console = modeDef.console,
+                            session = sessionId,
+                        ).collect { chunk ->
+                            when (chunk) {
+                                is AiStreamChunk.Content -> {
+                                    acc += chunk.text
+                                    _phase.value = null
+                                    paint()
                                 }
-                                paint()
+                                is AiStreamChunk.Phase -> _phase.value = chunk.label
+                                is AiStreamChunk.Continuing -> _phase.value = chunk.label ?: "Continuing the answer…"
+                                is AiStreamChunk.ImageStart -> {
+                                    figs[chunk.id] = FigState(chunk.caption)
+                                    paint()
+                                }
+                                is AiStreamChunk.ImageSuccess -> {
+                                    figs[chunk.id]?.let { existing ->
+                                        figs[chunk.id] = existing.copy(
+                                            done = true,
+                                            url = chunk.url,
+                                            svg = chunk.svg,
+                                            caption = existing.caption ?: chunk.caption,
+                                        )
+                                    }
+                                    paint()
+                                }
+                                is AiStreamChunk.ImageFailed -> {
+                                    figs[chunk.id]?.let { existing -> figs[chunk.id] = existing.copy(failed = true) }
+                                }
+                                is AiStreamChunk.Done -> Unit
                             }
-                            is AiStreamChunk.ImageFailed -> {
-                                figs[chunk.id]?.let { existing -> figs[chunk.id] = existing.copy(failed = true) }
-                            }
-                            is AiStreamChunk.Done -> Unit
+                        }
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (t: Throwable) {
+                        if (acc.isBlank()) throw t
+                    }
+
+                    val finalText = acc + figureBlocks()
+                    paint()
+                    if (finalText.isBlank()) {
+                        throw IllegalStateException("No reply received from the AI. Please try again.")
+                    }
+                    if (sessionStore?.isSignedIn == true) {
+                        repo.saveChatTurns(
+                            sessionId,
+                            listOf(
+                                AiChatHistoryMessageDto(role = "user", content = trimmed),
+                                AiChatHistoryMessageDto(role = "assistant", content = finalText),
+                            ),
+                        )
+                        _spark.value = loadSparkStrip(repo, sessionStore.getUser())
+                        repo.chatSessions().onSuccess { res ->
+                            _sessions.value = res.sessions.filter { !it.session.startsWith("subj:") }
                         }
                     }
-                } catch (cancelled: CancellationException) {
-                    throw cancelled
-                } catch (t: Throwable) {
-                    if (acc.isBlank()) throw t
-                }
-
-                val finalText = acc + figureBlocks()
-                paint()
-                if (finalText.isBlank()) {
-                    throw IllegalStateException("No reply received from the AI. Please try again.")
-                }
-                if (sessionStore?.isSignedIn == true) {
-                    repo.saveChatTurns(
-                        sessionId,
-                        listOf(
-                            AiChatHistoryMessageDto(role = "user", content = trimmed),
-                            AiChatHistoryMessageDto(role = "assistant", content = finalText),
-                        ),
-                    )
-                    _spark.value = loadSparkStrip(repo, sessionStore.getUser())
-                    repo.chatSessions().onSuccess { res ->
-                        _sessions.value = res.sessions.filter { !it.session.startsWith("subj:") }
+                    break
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (t: Throwable) {
+                        val status = (t as? HttpException)?.status
+                        val transient = status == null || status in 500..599
+                        if (attempt == 1 && transient) {
+                            _messages.value = _messages.value
+                                .filterNot { it.isStreaming && it.text.isEmpty() } +
+                                ChatMessage(role = ChatRole.ASSISTANT, text = "", isStreaming = true)
+                            _error.value = null
+                            _errorStatus.value = null
+                            _phase.value = "Retrying…"
+                            kotlinx.coroutines.delay(1200)
+                            continue
+                        }
+                        throw t
                     }
                 }
             } catch (cancelled: CancellationException) {

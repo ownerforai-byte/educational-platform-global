@@ -219,6 +219,7 @@ class ProgressViewModel @Inject constructor(
     fun subjectGroups(): List<ProgressGroupLite> = groupProgress(_state.value.entries, _state.value.names)
 }
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun ProgressScreen(
     onNavigate: (String) -> Unit = {},
@@ -287,7 +288,13 @@ fun ProgressScreen(
                         Text("Syllabus journey", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
                         Text("${state.summary.completed} / ${state.summary.total} completed", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                         // Web status pills: completed primary/10 · in progress amber · not started muted.
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        // FlowRow: pills wrap as whole units on narrow screens — a plain Row
+                        // squeezed them to letter-per-line vertical text (owner report 2026-12-08:
+                        // "6 notes started" reading one letter at a time).
+                        androidx.compose.foundation.layout.FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
                             ProgressStatusPill(
                                 "${state.summary.completed} completed",
                                 MaterialTheme.colorScheme.primary.copy(alpha = 0.1f),

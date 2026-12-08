@@ -1739,6 +1739,9 @@ fun RnNavHost() {
                     onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
                     onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
                     onBrowseSubjects = { navController.navigateSafely(Routes.SUBJECTS) },
+                    onOpenLocalBookmark = { local ->
+                        navController.navigateSafely(Routes.studyUnit(local.id))
+                    },
                     onOpenBookmark = { bookmark ->
                         // The resource detail page renders the bookmarked content;
                         // topic_id is only a filter key, so the resource is the target.

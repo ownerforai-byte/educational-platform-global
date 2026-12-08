@@ -46,6 +46,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -659,8 +660,11 @@ private fun SubjectsSurface(
     val notesSlug = CurriculumSurfaceMeta.notesSlugForFilter(classFilter)
     val klass = state.tree.firstOrNull { matchesClassTrack(it.slug, notesSlug) }
     val liveSubjects = klass?.subjects.orEmpty()
-    val lowerGrade = CurriculumSurfaceMeta.lowerGradeSubjects[classFilter].orEmpty()
-    val totalSubjects = if (notesSlug == null) lowerGrade.size else liveSubjects.size
+    val lowerTrack = "class-" + classFilter.removePrefix("Class ").trim() + "-notes"
+    val lowerSubjects = remember(lowerTrack) {
+        LowerGradeSyllabus.classFor(lowerTrack)?.subjects.orEmpty()
+    }
+    val totalSubjects = if (notesSlug == null) lowerSubjects.size else liveSubjects.size
 
     SurfaceScaffold(
         title = "My Subjects",
@@ -687,18 +691,34 @@ private fun SubjectsSurface(
             state.loading && notesSlug != null -> item { LoadingMessage() }
             state.error != null && notesSlug != null -> item { ErrorMessage(state.error.orEmpty(), viewModel::loadTree) }
             notesSlug == null -> {
-                items(lowerGrade, key = { it }) { name ->
-                    // Web `LowerGradeSubjectCard`: accent-tinted glyph circle,
-                    // name + class badge, honest "being written" line — no links.
-                    SubjectPickerCard(
-                        glyph = CurriculumSurfaceMeta.subjectGlyph(name),
-                        name = name,
-                        accentKey = name,
-                        classLabel = classFilter,
-                        detail = "Notes are being written — on the way.",
-                        enabled = false,
-                        onClick = {},
-                    )
+                // Owner report 2026-12-08: "in navigation other classes notes are
+                // opening but not in 'learn'" — the drawer's class hubs opened
+                // classes 6-10 while the Learn tab showed dead "being written"
+                // cards. Both now open the same bundled lower-grade syllabus.
+                if (lowerSubjects.isEmpty()) {
+                    items(listOf(classFilter), key = { it }) { name ->
+                        SubjectPickerCard(
+                            glyph = CurriculumSurfaceMeta.subjectGlyph(name),
+                            name = name,
+                            accentKey = name,
+                            classLabel = classFilter,
+                            detail = "Notes are being written — on the way.",
+                            enabled = false,
+                            onClick = {},
+                        )
+                    }
+                } else {
+                    items(lowerSubjects, key = { it.slug }) { subject ->
+                        SubjectPickerCard(
+                            glyph = CurriculumSurfaceMeta.subjectGlyph(subject.name),
+                            name = subject.name,
+                            accentKey = subject.name,
+                            classLabel = classFilter,
+                            detail = null,
+                            enabled = true,
+                            onClick = { onNavigatePath("/$lowerTrack/${subject.slug}") },
+                        )
+                    }
                 }
             }
             else -> {

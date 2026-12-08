@@ -256,21 +256,28 @@ fun ChatComposer(
                     }
                 }
                 if (isStreaming) {
+                    // After send: red stop square inside a subtle progress ring —
+                    // the ring shows the reply is still streaming, the square stops it.
                     IconButton(
                         onClick = onStop,
-                        modifier = Modifier
-                            .size(36.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.error),
-                        colors = IconButtonDefaults.iconButtonColors(contentColor = MaterialTheme.colorScheme.onError),
+                        modifier = Modifier.size(36.dp),
+                        colors = IconButtonDefaults.iconButtonColors(contentColor = MaterialTheme.colorScheme.error),
                     ) {
+                        androidx.compose.material3.CircularProgressIndicator(
+                            modifier = Modifier.size(34.dp),
+                            strokeWidth = 2.dp,
+                            color = MaterialTheme.colorScheme.error.copy(alpha = 0.5f),
+                            trackColor = MaterialTheme.colorScheme.error.copy(alpha = 0.1f),
+                        )
                         Icon(
                             Icons.Filled.Square,
                             contentDescription = "Stop reply",
-                            modifier = Modifier.size(14.dp),
+                            modifier = Modifier.size(12.dp),
                         )
                     }
                 } else {
+                    // Before send: gradient arrow (system ripple handles the press
+                    // state); disabled stays visibly dimmed at 40% alpha.
                     IconButton(
                         onClick = onSend,
                         enabled = canSend,
@@ -369,9 +376,11 @@ fun ChatThinkingBubble(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                // Owner 2026-12-08: "make those three dots of thinking animation
+                // slow" — 400ms bounces became 850ms with wider stagger.
                 BouncingDot(0, MaterialTheme.colorScheme.primary)
-                BouncingDot(150, RnAccent.violet)
-                BouncingDot(300, RnAccent.amber)
+                BouncingDot(280, RnAccent.violet)
+                BouncingDot(560, RnAccent.amber)
             }
             Text(
                 phase ?: THINKING_LINES[thinkIdx],
@@ -390,7 +399,7 @@ private fun BouncingDot(delayMs: Int, color: androidx.compose.ui.graphics.Color)
         initialValue = 0f,
         targetValue = -4f,
         animationSpec = infiniteRepeatable(
-            animation = tween(400, delayMillis = delayMs),
+            animation = tween(850, delayMillis = delayMs, easing = androidx.compose.animation.core.FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse,
         ),
         label = "offset",

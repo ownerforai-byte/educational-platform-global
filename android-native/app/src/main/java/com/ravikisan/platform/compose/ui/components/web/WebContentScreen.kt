@@ -603,6 +603,9 @@ private fun WebsiteWebView(
                 isVerticalScrollBarEnabled = true
                 isHorizontalScrollBarEnabled = false
                 overScrollMode = WebView.OVER_SCROLL_NEVER
+                // Compose parents must hand vertical drags through to the WebView
+                // (owner report 2026-12-08: the Study View opens but cannot scroll).
+                androidx.core.view.ViewCompat.setNestedScrollingEnabled(this, true)
                 // When this WebView sits inside a Compose scroll container it
                 // must not swallow vertical drags it cannot consume - a
                 // WebView at its scroll edge hands the gesture back.
@@ -616,6 +619,9 @@ private fun WebsiteWebView(
                                 (dy > 0 && view.canScrollVertically(-1))
                             if (!webConsumes) return@setOnTouchListener false
                         }
+                        // Reset the anchor on UP/CANCEL so a stale downY can never
+                        // distort the next gesture's dy (tap-then-scroll edge case).
+                        android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> downY = 0f
                     }
                     false
                 }

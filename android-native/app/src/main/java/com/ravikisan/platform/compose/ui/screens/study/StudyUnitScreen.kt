@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -26,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -100,6 +103,29 @@ fun StudyUnitScreen(
                     }
                 },
                 actions = {
+                    // Owner 2026-12-08: bookmark icon on every content screen —
+                    // one tap saves the unit to the device-local bookmark list
+                    // (the server bookmark table only accepts resources ids).
+                    val localContext = androidx.compose.ui.platform.LocalContext.current
+                    var bookmarked by remember(unitId) {
+                        mutableStateOf(
+                            com.ravikisan.platform.compose.data.local.BookmarkStore.isSaved(localContext, unitId),
+                        )
+                    }
+                    IconButton(onClick = {
+                        bookmarked = com.ravikisan.platform.compose.data.local.BookmarkStore.toggle(
+                            localContext,
+                            unitId,
+                            displayTitle,
+                            state.subjectSlug,
+                        )
+                    }) {
+                        Icon(
+                            imageVector = if (bookmarked) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+                            contentDescription = if (bookmarked) "Remove bookmark" else "Bookmark this chapter",
+                            tint = if (bookmarked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     if (state.webPath.isNotBlank() && state.sections.isNotEmpty()) {
                         FilterChip(
                             selected = !showNativeReader,

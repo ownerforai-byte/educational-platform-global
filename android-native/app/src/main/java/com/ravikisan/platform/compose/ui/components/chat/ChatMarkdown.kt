@@ -519,7 +519,10 @@ fun ChatMarkdown(
     modifier: Modifier = Modifier,
 ) {
     val blocks = remember(content) { parseBlocks(content) }
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    // Owner 2026-12-08: "use the gap in answers of ai (skip of line to make
+    // its look pure and understandable" — 10dp block gaps became 16dp so every
+    // paragraph, step and list reads as its own clear block.
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         blocks.forEach { block ->
             when (block) {
                 is MdBlock.Heading -> ChatHeading(block)

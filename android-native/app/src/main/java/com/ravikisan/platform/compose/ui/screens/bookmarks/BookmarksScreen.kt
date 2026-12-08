@@ -28,6 +28,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -228,9 +231,17 @@ fun BookmarksScreen(
     onGoHome: () -> Unit = {},
     onBrowseSubjects: () -> Unit = {},
     onOpenBookmark: (MobileBookmarkDto) -> Unit = {},
+    onOpenLocalBookmark: (com.ravikisan.platform.compose.data.local.LocalBookmark) -> Unit = {},
     viewModel: BookmarksViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+    // Device-local saved chapters (BookmarkStore) — shown above the server list.
+    val localContext = androidx.compose.ui.platform.LocalContext.current
+    var localBookmarks by remember {
+        mutableStateOf(
+            com.ravikisan.platform.compose.data.local.BookmarkStore.all(localContext),
+        )
+    }
     val refreshState = androidx.compose.material3.pulltorefresh.rememberPullToRefreshState()
     androidx.compose.material3.pulltorefresh.PullToRefreshBox(
         isRefreshing = state.loading,
@@ -268,6 +279,64 @@ fun BookmarksScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            }
+        }
+        if (localBookmarks.isNotEmpty()) {
+            item {
+                Text(
+                    "Saved on this device",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            }
+            items(localBookmarks, key = { "local-${it.id}" }) { local ->
+                Card(onClick = { onOpenLocalBookmark(local) }, modifier = Modifier.fillMaxWidth()) {
+                    androidx.compose.foundation.layout.Row(
+                        Modifier.padding(16.dp).fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            Modifier
+                                .size(40.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                Icons.Filled.BookOpen,
+                                contentDescription = null,
+                                modifier = Modifier.size(20.dp),
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                local.title,
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.Medium,
+                                maxLines = 1,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            Text(
+                                local.subtitle?.takeIf { it.isNotBlank() } ?: "chapter",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        IconButton(onClick = {
+                            com.ravikisan.platform.compose.data.local.BookmarkStore.remove(localContext, local.id)
+                            localBookmarks = com.ravikisan.platform.compose.data.local.BookmarkStore.all(localContext)
+                        }) {
+                            Icon(
+                                Icons.Filled.Delete,
+                                contentDescription = "Remove saved chapter",
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
             }
         }
         when {
