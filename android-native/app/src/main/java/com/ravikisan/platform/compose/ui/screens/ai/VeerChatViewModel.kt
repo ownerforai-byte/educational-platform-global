@@ -42,6 +42,7 @@ class VeerChatViewModel private constructor(
     private val sessionStore: SessionStore?,
     private val prefs: AiConsolePrefs?,
     overrideScope: CoroutineScope?,
+    private val appContext: android.content.Context? = null,
 ) : ViewModel() {
 
     @Inject
@@ -50,7 +51,8 @@ class VeerChatViewModel private constructor(
         repository: AiChatRepository,
         sessionStore: SessionStore,
         prefs: AiConsolePrefs,
-    ) : this(stream, repository, sessionStore, prefs, null) {
+        @dagger.hilt.android.qualifiers.ApplicationContext appContext: android.content.Context,
+    ) : this(stream, repository, sessionStore, prefs, null, appContext) {
         refresh()
     }
 
@@ -123,6 +125,14 @@ class VeerChatViewModel private constructor(
             prefs?.read(PREF_CONSOLE_MODE)?.takeIf { saved ->
                 AI_CONSOLE_MODES.any { it.id == saved }
             }?.let { _mode.value = it }
+                ?: run {
+                    // No explicit mode chosen yet → honour the Settings language
+                    // choice (owner 2026-12-08: language translation of the AI).
+                    val appLanguage = appContext
+                        ?.getSharedPreferences("rn_appearance", android.content.Context.MODE_PRIVATE)
+                        ?.getString("language", "en")
+                    if (appLanguage == "ne") _mode.value = "नेपाली"
+                }
             if (store.isSignedIn) {
                 repo.chatSessions().onSuccess { res ->
                     _sessions.value = res.sessions.filter { !it.session.startsWith("subj:") }

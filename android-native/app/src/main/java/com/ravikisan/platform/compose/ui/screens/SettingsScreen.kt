@@ -124,6 +124,13 @@ fun SettingsScreen(
     // until the device preferences store lands (see report).
     var largeText by rememberSaveable { mutableStateOf(false) }
     var language by rememberSaveable { mutableStateOf("en") }
+    // Applied app-wide by MainActivity (see rn_appearance/font_scale).
+    var appFontScale by rememberSaveable {
+        mutableStateOf(
+            context.getSharedPreferences("rn_appearance", android.content.Context.MODE_PRIVATE)
+                .getFloat("font_scale", 1f),
+        )
+    }
     var examDate by rememberSaveable { mutableStateOf("") }
     var targetPercent by rememberSaveable { mutableStateOf("") }
     var dailyMinutes by rememberSaveable { mutableStateOf("60") }
@@ -219,16 +226,44 @@ fun SettingsScreen(
                     }
                 }
                 SettingsRow(Icons.Filled.Type, RnAccent.blue, "Text Size") {
+                    // Owner 2026-12-08: make Text Size actually work — the chosen
+                    // scale persists to device prefs and MainActivity applies it
+                    // to the whole app via LocalDensity font scale.
+                    val currentLabel = when (appFontScale) {
+                        1.3f -> "Largest"
+                        1.15f -> "Large"
+                        else -> "Default"
+                    }
                     DropdownValue(
-                        label = if (largeText) "Large" else "Default",
-                        options = listOf("Default", "Large"),
-                    ) { chosen -> largeText = chosen == "Large" }
+                        label = currentLabel,
+                        options = listOf("Default", "Large", "Largest"),
+                    ) { chosen ->
+                        appFontScale = when (chosen) {
+                            "Largest" -> 1.3f
+                            "Large" -> 1.15f
+                            else -> 1f
+                        }
+                        context
+                            .getSharedPreferences("rn_appearance", android.content.Context.MODE_PRIVATE)
+                            .edit()
+                            .putFloat("font_scale", appFontScale)
+                            .apply()
+                    }
                 }
                 SettingsRow(Icons.Filled.Languages, RnAccent.emerald, "Language", "Language for AI tutor and Ask AI answers") {
                     DropdownValue(
                         label = if (language == "ne") "नेपाली" else "English",
                         options = listOf("English", "नेपाली"),
-                    ) { chosen -> language = if (chosen == "नेपाली") "ne" else "en" }
+                    ) { chosen ->
+                        language = if (chosen == "नेपाली") "ne" else "en"
+                        // Persist app-wide: the tutor console opens in the chosen
+                        // language when no explicit mode was picked (owner 2026-12-08).
+                        context
+                            .getSharedPreferences("rn_appearance", android.content.Context.MODE_PRIVATE)
+                            .edit()
+                            .putString("language", language)
+                            .apply()
+                    }
                 }
             }
 

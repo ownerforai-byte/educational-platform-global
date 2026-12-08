@@ -30,6 +30,9 @@ data class ProfileUiState(
     val quizzes: Int = 0,
     val chapters: Int = 0,
     val rank: Int? = null,
+    /** Uploaded identity images (profile hub). Null = not loaded / not set. */
+    val avatarUrl: String? = null,
+    val coverUrl: String? = null,
 )
 
 @HiltViewModel
@@ -39,6 +42,7 @@ class ProfileViewModel @Inject constructor(
     private val authRepository: com.ravikisan.platform.compose.data.api.AuthRepository,
     private val fcmRegistrar: com.ravikisan.platform.compose.data.fcm.FcmRegistrar,
     private val progressRepository: com.ravikisan.platform.compose.data.repository.ProgressRepository,
+    private val profileEditRepository: com.ravikisan.platform.compose.data.repository.ClusterEProfileEditRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ProfileUiState())
@@ -60,7 +64,15 @@ class ProfileViewModel @Inject constructor(
             val hub = runCatching { api.profileMe() }.getOrNull()
                 ?.takeIf { it.isSuccessful }
                 ?.body()
-                ?.stats
+            val stats = hub?.stats
+            // Owner 2026-12-08: show the real uploaded photo and banner — the
+            // avatar/cover live on the profile hub (ClusterE), not the stats hub.
+            val identity = runCatching { profileEditRepository.loadProfile() }.getOrNull()
+                ?.getOrNull()?.profile
+            _state.value = _state.value.copy(
+                avatarUrl = identity?.avatarUrl?.takeIf { it.isNotBlank() },
+                coverUrl = identity?.coverUrl?.takeIf { it.isNotBlank() },
+            )
             val progress = runCatching { progressRepository.loadProgress() }.getOrNull()
             val entries = when (progress) {
                 is com.ravikisan.platform.compose.data.repository.ProgressRepository.Result.Fresh ->
@@ -71,9 +83,9 @@ class ProfileViewModel @Inject constructor(
             }.orEmpty()
             val summary = com.ravikisan.platform.compose.data.repository.summarizeProgress(entries)
             _state.value = _state.value.copy(
-                followers = hub?.followers,
-                following = hub?.following,
-                posts = hub?.posts,
+                followers = stats?.followers,
+                following = stats?.following,
+                posts = stats?.posts,
                 chapters = summary.completed,
                 quizzes = entries.count { it.completedAt != null },
                 streak = 0,

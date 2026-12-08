@@ -11,6 +11,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
@@ -76,7 +78,21 @@ class MainActivity : ComponentActivity() {
                     LocalFcmRegistrar provides if (::fcmRegistrar.isInitialized) fcmRegistrar else null,
                 ) {
                     RnTheme(themeMode = themeMode) {
-                        RnNavHost()
+                        // Owner 2026-12-08: the Text Size setting must actually apply
+                        // everywhere — scale the font through LocalDensity so every
+                        // sp-sized text in the app grows with it.
+                        val baseDensity = LocalDensity.current
+                        val fontScale = runCatching {
+                            getSharedPreferences("rn_appearance", MODE_PRIVATE).getFloat("font_scale", 1f)
+                        }.getOrDefault(1f)
+                        val scaledDensity = if (fontScale != 1f) {
+                            Density(baseDensity.density, baseDensity.fontScale * fontScale)
+                        } else {
+                            baseDensity
+                        }
+                        CompositionLocalProvider(LocalDensity provides scaledDensity) {
+                            RnNavHost()
+                        }
                     }
                 }
             }
