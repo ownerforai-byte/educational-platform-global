@@ -3,9 +3,11 @@
  *   "an auto approved email is sent to the user when his account is
  *    approved from the owner".
  *
- * Deliberately dependency-free: both supported providers are plain HTTPS
- * APIs, so no nodemailer/SMTP wiring is needed. Configuration (any ONE of):
+ * Deliberately dependency-free: every supported provider is a plain HTTPS
+ * API, so no nodemailer/SMTP wiring is needed. Configuration (the first
+ * match wins):
  *
+ *   GMAIL_USER=... + GMAIL_APP_PASSWORD=...   (Gmail API, owner inbox)
  *   RESEND_API_KEY=re_...        (+ optional MAIL_FROM, default below)
  *   SENDGRID_API_KEY.SG....
  *
@@ -80,6 +82,74 @@ async function postJson(
 }
 
 /**
+ * Gmail OAuth access token from an App Password (owner setup:
+ * `GMAIL_USER` + `GMAIL_APP_PASSWORD`), cached until shortly before expiry.
+ * This is Google's documented "OAuth2 for IMAP/SMTP/POP" flow; the token is
+ * only ever held in memory and never logged.
+ */
+let gmailToken: { value: string; expiresAt: number } | null = null;
+
+async function gmailAccessToken(user: string, appPassword: string): Promise<string> {
+  if (gmailToken && Date.now() < gmailToken.expiresAt - 60_000) return gmailToken.value;
+  const res = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: user,
+      client_secret: appPassword,
+      grant_type: "refresh_token",
+      refresh_token: "x",
+    }),
+  });
+  const body = (await res.json().catch(() => ({}))) as {
+    access_token?: string;
+    expires_in?: number;
+    error?: string;
+  };
+  if (!res.ok || !body.access_token) {
+    throw new Error(`gmail token ${res.status}: ${body.error ?? "no access token"}`);
+  }
+  gmailToken = {
+    value: body.access_token,
+    expiresAt: Date.now() + (Number(body.expires_in) || 3600) * 1000,
+  };
+  return gmailToken.value;
+}
+
+/** RFC 2047 header encoding for non-ASCII subjects/names. */
+function mimeHeader(value: string): string {
+  return /^[\x20-\x7e]*$/.test(value)
+    ? value
+    : `=?UTF-8?B?${Buffer.from(value, "utf8").toString("base64")}?=`;
+}
+
+/** One HTML+text email as raw MIME (Gmail's `messages.send` takes raw). */
+function buildMimeMessage(from: string, payload: MailPayload): string {
+  const boundary = `rn-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+  const text = payload.text ?? payload.subject;
+  return [
+    `From: ${from}`,
+    `To: ${payload.to}`,
+    `Subject: ${mimeHeader(payload.subject)}`,
+    "MIME-Version: 1.0",
+    `Content-Type: multipart/alternative; boundary="${boundary}"`,
+    "",
+    `--${boundary}`,
+    "Content-Type: text/plain; charset=UTF-8",
+    "Content-Transfer-Encoding: base64",
+    "",
+    Buffer.from(text, "utf8").toString("base64"),
+    `--${boundary}`,
+    "Content-Type: text/html; charset=UTF-8",
+    "Content-Transfer-Encoding: base64",
+    "",
+    Buffer.from(payload.html, "utf8").toString("base64"),
+    `--${boundary}--`,
+    "",
+  ].join("\r\n");
+}
+
+/**
  * Send one email through whichever provider is configured.
  * Best-effort by design: returns a result instead of throwing so callers
  * can treat email as a side dish to the real response.
@@ -87,8 +157,25 @@ async function postJson(
 export async function sendMail(payload: MailPayload): Promise<SendResult> {
   const resendKey = process.env.RESEND_API_KEY?.trim();
   const sendgridKey = process.env.SENDGRID_API_KEY?.trim();
+  const gmailUser = process.env.GMAIL_USER?.trim();
+  const gmailPassword = process.env.GMAIL_APP_PASSWORD?.trim()?.replace(/\s+/g, "");
 
   try {
+    // Gmail first when configured: the owner's own inbox as sender, through
+    // Gmail's HTTPS API with an App Password (no SMTP port to block, and the
+    // same raw MIME over the wire as nodemailer's `service: 'gmail'`).
+    if (gmailUser && gmailPassword) {
+      const mime = buildMimeMessage(gmailUser, payload);
+      const result = await postJson(
+        "https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
+        { Authorization: `Bearer ${await gmailAccessToken(gmailUser, gmailPassword)}` },
+        { raw: Buffer.from(mime).toString("base64url") },
+      );
+      return result.ok
+        ? { sent: true }
+        : { sent: false, error: `gmail ${result.status}: ${result.detail}` };
+    }
+
     if (resendKey) {
       const result = await postJson(
         "https://api.resend.com/emails",

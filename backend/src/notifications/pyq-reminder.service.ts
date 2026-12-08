@@ -3,6 +3,7 @@ import path from "node:path";
 import { resolveDataPath } from "../utils/paths.js";
 import { agnesComplete, type AIChatMessage } from "../ai/service.js";
 import { sendNotification } from "./notification.service.js";
+import { sendMail } from "../utils/mailer.js";
 import { logger } from "../lib/logger.js";
 
 /**
@@ -173,6 +174,21 @@ export async function sendPyqAwareReminder(
 
   const subjectLabel = subject.charAt(0).toUpperCase() + subject.slice(1);
   const sessionId = `${SESSION_PREFIX}-${subject}-${day}-${slot}`;
+
+  // Owner request: a push is word-limited, so the full Veer answer goes to
+  // the owner's Gmail instead. Only the verified owner address receives it
+  // for now; anyone else keeps the (short) push until emails are verified.
+  const ownerEmail = process.env.OWNER_EMAIL?.trim() || process.env.GMAIL_USER?.trim() || "";
+  if (ownerEmail && userId.toLowerCase() === ownerEmail.toLowerCase()) {
+    const mail = await sendMail({
+      to: ownerEmail,
+      subject: `Veer solved a ${subjectLabel} PYQ`,
+      html: answerHtml(subjectLabel, picked, answer),
+      text: `Question:\n${picked.question}\n\nAnswer:\n${answer}`,
+    });
+    return { sent: mail.sent, subject, questionKey: picked.key, sessionId };
+  }
+
   const preview = answer
     .split(/\n+/)
     .map((line) => line.trim())
@@ -198,4 +214,49 @@ export async function sendPyqAwareReminder(
   });
 
   return { sent: result.sent, subject, questionKey: picked.key, sessionId };
+}
+
+function escapeHtmlText(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/**
+ * The full answer as plain email HTML: paragraphs are preserved exactly as
+ * Veer wrote them (no truncation), with headings bolded. Kept deliberately
+ * simple so LaTeX-heavy answers stay readable as text.
+ */
+function answerHtml(
+  subjectLabel: string,
+  picked: PyqQuestion,
+  answer: string,
+): string {
+  const paragraphs = answer
+    .split(/\n{2,}/)
+    .map((block) => block.trim())
+    .filter(Boolean)
+    .map((block) =>
+      block.length < 80 && !/[.!?;:,]$/.test(block)
+        ? `<h3 style="margin:18px 0 6px;font-size:15px;">${escapeHtmlText(block)}</h3>`
+        : `<p style="margin:0 0 12px;line-height:1.7;white-space:pre-wrap;">${escapeHtmlText(block)}</p>`,
+    )
+    .join("\n");
+  return `<!doctype html>
+<html>
+  <body style="margin:0;padding:24px;background:#f4f6fb;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#111827;">
+    <div style="max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:14px;padding:26px 30px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2563eb;">
+        Veer · ${escapeHtmlText(subjectLabel)} · NEB previous-year question
+      </div>
+      <h2 style="margin:10px 0 16px;font-size:18px;line-height:1.5;">${escapeHtmlText(picked.question)}</h2>
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:16px 0;"/>
+      ${paragraphs}
+      <p style="margin:22px 0 0;font-size:12px;color:#9ca3af;">Full answer written by Veer and delivered by email because a notification only fits a couple of lines.</p>
+    </div>
+  </body>
+</html>`;
 }
