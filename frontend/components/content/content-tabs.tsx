@@ -469,66 +469,55 @@ function ChapterPostPanel({
 }) {
   const [paper, setPaper] = useState<ChapterExamPaper | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const { user } = useSession();
 
   const scope = `${classSlug}/${subjectSlug}/${unitId}`;
+
+  // Generation runs continuously in the background (the deployed nightly
+  // walk plus the running batches), so there is nothing to press here: the
+  // tab just reads the saved set from R2 and keeps checking for the next one.
   useEffect(() => {
     let active = true;
-    setIsLoading(true);
-    setError(null);
-    getChapterPost(scope)
-      .then((result) => {
-        if (active) setPaper(result.paper);
-      })
-      .catch((loadError: unknown) => {
-        if (active) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const load = async (first: boolean) => {
+      if (first) setIsLoading(true);
+      try {
+        const result = await getChapterPost(scope);
+        if (!active) return;
+        setError(null);
+        setPaper(result.paper);
+      } catch (loadError) {
+        if (active && first) {
           setError(loadError instanceof Error ? loadError.message : "Could not load the saved paper.");
         }
-      })
-      .finally(() => {
+      } finally {
         if (active) setIsLoading(false);
-      });
+      }
+      if (active) timer = setTimeout(() => void load(false), 60_000);
+    };
+
+    void load(true);
     return () => {
       active = false;
+      if (timer) clearTimeout(timer);
     };
   }, [scope]);
 
-  const isOwner = hasLevel(user, "owner");
-
-  const generate = async () => {
-    setIsGenerating(true);
-    setError(null);
-    try {
-      const result = await generateChapterPost({ classSlug, subjectSlug, unitId, chapterTitle, topics });
-      setPaper(result.paper);
-    } catch (generationError) {
-      setError(generationError instanceof Error ? generationError.message : "Could not generate the chapter paper.");
-    } finally {
-      setIsGenerating(false);
-    }
-  };
-
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <p className="text-xs text-muted-foreground">Veer-generated NEB model paper · 75 marks · refreshed daily at 2:00 a.m. (Nepal time) · saved privately</p>
-        {isOwner && (
-          <Button type="button" size="sm" onClick={generate} disabled={isGenerating}>
-            {isGenerating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
-            {isGenerating ? "Veer is writing the set…" : paper ? "Generate a new set" : "Generate the 75-mark set"}
-          </Button>
-        )}
-      </div>
+      <p className="text-xs text-muted-foreground print:hidden">
+        Veer-generated NEB model paper · 75 marks · written continuously, one chapter after another, and saved
+        privately in R2 · this page refreshes itself every minute
+      </p>
       {error && <p role="alert" className="rounded-lg border border-rose-300 bg-rose-50 p-3 text-sm text-rose-700 print:hidden">{error}</p>}
-      {isLoading ? (
+      {isLoading && !paper ? (
         <p className="text-sm text-muted-foreground print:hidden">Loading the saved chapter paper…</p>
       ) : paper ? (
         <ChapterPostPaper paper={paper} />
       ) : (
         <p className="rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground print:hidden">
-          No set is saved for this chapter yet. Generate one with Veer above.
+          Veer has not written this chapter&apos;s set yet. It appears here automatically once it is saved.
         </p>
       )}
     </div>
@@ -695,18 +684,6 @@ async function getChapterPost(scope: string): Promise<{ paper: ChapterExamPaper 
   const response = await fetch(`/api/ai/chapter-post?scope=${encodeURIComponent(scope)}`, { credentials: "include" });
   const body = await response.json();
   if (!response.ok) throw new Error(body.error ?? "Could not load the saved paper.");
-  return body;
-}
-
-async function generateChapterPost(input: { classSlug: string; subjectSlug: string; unitId: string; chapterTitle: string; topics: string[] }): Promise<{ paper: ChapterExamPaper }> {
-  const response = await fetch("/api/ai/chapter-post/generate", {
-    method: "POST",
-    credentials: "include",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(input),
-  });
-  const body = await response.json();
-  if (!response.ok) throw new Error(body.error ?? "Could not generate the chapter paper.");
   return body;
 }
 
