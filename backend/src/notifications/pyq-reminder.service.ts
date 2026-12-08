@@ -108,13 +108,55 @@ async function renderTex(tex: string, displayMode: boolean): Promise<string> {
   }
 }
 
-/** Inline markdown (bold, italics, code, links) with math left untouched. */
+/**
+ * Short bold terms (≤4 words) in a table cell are the exam's key terms, so
+ * they get a highlight chip; long bold phrases stay plain bold. Runs on the
+ * already-markdown-rendered cell (inlineMarkdown produced the <strong>).
+ */
+function highlightTerms(html: string): string {
+  return html.replace(/<strong>([^<]+)<\/strong>/g, (match, inner: string) =>
+    inner.trim().split(/\s+/).length <= 4
+      ? `<strong style="background:#fef3c7;padding:0 3px;border-radius:3px;">${inner}</strong>`
+      : match,
+  );
+}
+
+/** Inline markdown (bold, italics, code, links, ==highlight==) with math left untouched. */
 function inlineMarkdown(text: string): string {
   return escapeHtmlText(text)
     .replace(/`([^`]+)`/g, "<code style=\"background:#f3f4f6;border-radius:4px;padding:1px 5px;font-family:Consolas,Menlo,monospace;font-size:12px;\">$1</code>")
+    .replace(/==([^=]+)==/g, "<mark style=\"background:#fef08a;padding:0 3px;border-radius:3px;\">$1</mark>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>")
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, "<a href=\"$2\" style=\"color:#2563eb;\">$1</a>");
+}
+
+/** Cells of one markdown table row (outer pipes ignored). */
+function tableCells(line: string): string[] {
+  const inner = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+  return inner.split("|").map((cell) => cell.trim());
+}
+
+/** A markdown table (header + `---` separator + rows) → styled HTML. */
+function renderTable(header: string, rows: string[]): string {
+  const head = tableCells(header)
+    .map(
+      (cell) =>
+        `<th style="padding:7px 10px;text-align:left;font-size:12px;background:#eff6ff;border:1px solid #dbeafe;color:#1e3a8a;">${inlineMarkdown(cell)}</th>`,
+    )
+    .join("");
+  const body = rows
+    .map((row) => {
+      const cells = tableCells(row)
+        .map(
+          (cell) =>
+            `<td style="padding:7px 10px;font-size:13px;border:1px solid #e5e7eb;vertical-align:top;">${highlightTerms(inlineMarkdown(cell))}</td>`,
+        )
+        .join("");
+      return `<tr>${cells}</tr>`;
+    })
+    .join("");
+  return `<div style="margin:12px 0;overflow-x:auto;"><table style="border-collapse:collapse;width:100%;"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 /**
@@ -155,6 +197,7 @@ async function renderProse(prose: string): Promise<string> {
   const html: string[] = [];
   let paragraph: string[] = [];
   let list: { ordered: boolean; items: string[] } | null = null;
+  let table: { header: string; rows: string[] } | null = null;
 
   const flushParagraph = async () => {
     if (paragraph.length === 0) return;
@@ -172,6 +215,11 @@ async function renderProse(prose: string): Promise<string> {
     );
     list = null;
   };
+  const flushTable = () => {
+    if (!table) return;
+    html.push(renderTable(table.header, table.rows));
+    table = null;
+  };
 
   for (const rawLine of lines) {
     const line = rawLine.trimEnd();
@@ -180,22 +228,39 @@ async function renderProse(prose: string): Promise<string> {
     const numbered = /^\s*\d+[.)]\s+(.*)$/.exec(line);
     const rule = /^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line);
     const image = /^\s*!\[([^\]]*)\]\(([^)\s]+)\)\s*$/.exec(line);
+    const isTableRow = /^\s*\|.*\|\s*$/.test(line);
+    const isTableRule = /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(line);
 
     if (!line.trim()) {
       await flushParagraph();
       flushList();
+      flushTable();
+    } else if (isTableRow || isTableRule) {
+      await flushParagraph();
+      flushList();
+      if (isTableRule) {
+        // Separator only: it confirms the row already held as header.
+      } else if (table) {
+        table.rows.push(line);
+      } else {
+        // First row starts the table; the separator retargets it as header.
+        table = { header: line, rows: [] };
+      }
     } else if (heading) {
       await flushParagraph();
       flushList();
+      flushTable();
       const size = heading[1].length <= 2 ? 16 : 14;
       html.push(`<h3 style="margin:18px 0 6px;font-size:${size}px;line-height:1.4;">${inlineMarkdown(heading[2])}</h3>`);
     } else if (rule) {
       await flushParagraph();
       flushList();
+      flushTable();
       html.push('<hr style="border:none;border-top:1px solid #e5e7eb;margin:14px 0;"/>');
     } else if (image) {
       await flushParagraph();
       flushList();
+      flushTable();
       const [, alt, src] = image;
       const safeAlt = escapeHtmlText(alt || "Diagram");
       if (/^https?:\/\//i.test(src) && /\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(src)) {
@@ -206,6 +271,7 @@ async function renderProse(prose: string): Promise<string> {
       }
     } else if (bullet || numbered) {
       await flushParagraph();
+      flushTable();
       const ordered = Boolean(numbered);
       if (!list || list.ordered !== ordered) flushList();
       list ??= { ordered, items: [] };
@@ -213,24 +279,36 @@ async function renderProse(prose: string): Promise<string> {
     } else if (line.trimStart().startsWith(">")) {
       await flushParagraph();
       flushList();
+      flushTable();
       html.push(`<blockquote style="margin:12px 0;padding:8px 14px;border-left:3px solid #93c5fd;background:#f8fafc;color:#374151;">${inlineMarkdown(line.replace(/^\s*>\s?/, ""))}</blockquote>`);
     } else {
       flushList();
+      flushTable();
       paragraph.push(line.trim());
     }
   }
   await flushParagraph();
   flushList();
+  flushTable();
   return html.join("\n");
 }
 
-/** Inline text: `$…$` math via KaTeX, everything else as markdown. */
+/**
+ * Inline text with ALL common LaTeX delimiters turned into KaTeX:
+ * `$$…$$` and `\[…\]` display, `$…$` and `\(…\)` inline. Everything else
+ * is markdown.
+ */
 async function inlineWithMath(text: string): Promise<string> {
-  const parts = text.split(/(\$\$[^$]+\$\$|\$[^$\n]+\$)/g);
+  const parts = text.split(/(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\$[^$\n]+\$|\\\([\s\S]+?\\\))/g);
   const rendered: string[] = [];
   for (const part of parts) {
+    if (!part) continue;
     if (part.startsWith("$$") && part.endsWith("$$") && part.length > 4) {
       rendered.push(`<span style="display:block;margin:8px 0;text-align:center;">${await renderTex(part.slice(2, -2), true)}</span>`);
+    } else if (part.startsWith("\\[") && part.endsWith("\\]")) {
+      rendered.push(`<span style="display:block;margin:8px 0;text-align:center;">${await renderTex(part.slice(2, -2), true)}</span>`);
+    } else if (part.startsWith("\\(") && part.endsWith("\\)")) {
+      rendered.push(await renderTex(part.slice(2, -2), false));
     } else if (part.startsWith("$") && part.endsWith("$") && part.length > 2) {
       rendered.push(await renderTex(part.slice(1, -1), false));
     } else {

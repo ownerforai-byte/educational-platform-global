@@ -117,6 +117,25 @@ describe("renderAnswerHtml", () => {
     expect(html).toContain('<img src="https://example.com/ray.png"');
     expect(html).toContain('href="https://www.google.com/search?tbm=isch&amp;q=ray+diagram"');
   });
+
+  test("renders tables with highlighted key terms, ==marks== and \\(…\\) math", async () => {
+    const answer = [
+      "| Quantity | Symbol |",
+      "| --- | --- |",
+      "| Force | **F** |",
+      "| Acceleration | **a = dv/dt** |",
+      "",
+      "The ==key result== is \\(F = ma\\).",
+    ].join("\n");
+
+    const html = await renderAnswerHtml(answer);
+    expect(html).toContain("<table");
+    expect(html).toContain("<th");
+    // A short bold term becomes a highlighted chip; a long one stays plain bold.
+    expect(html).toContain("background:#fef3c7");
+    expect(html).toContain("<mark");
+    expect(html).toContain('class="katex"');
+  });
 });
 
 describe("quiet hours (23:00–03:30 Nepal)", () => {
