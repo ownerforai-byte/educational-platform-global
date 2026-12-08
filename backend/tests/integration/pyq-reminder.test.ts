@@ -56,10 +56,38 @@ vi.mock("../../src/utils/mailer", () => ({
 
 import {
   isQuietHours,
+  renderAnswerHtml,
   sendPyqAwareReminder,
   slotOf,
   subjectForSlot,
 } from "../../src/notifications/pyq-reminder.service";
+
+describe("renderAnswerHtml", () => {
+  test("renders math with KaTeX, keeps safe SVG, and turns figures into real visuals", async () => {
+    const answer = [
+      "## Worked answer",
+      "Force is $F = ma$ with **mass** $m$.",
+      "```svg Diagram\n<svg viewBox=\"0 0 10 10\"><circle cx=\"5\" cy=\"5\" r=\"4\"/></svg>\n```",
+      "```svg Bad\n<svg><script>alert(1)</script></svg>\n```",
+      "![Ray diagram](https://example.com/ray.png)",
+      "![More diagrams](https://www.google.com/search?tbm=isch&q=ray+diagram)",
+    ].join("\n\n");
+
+    const html = await renderAnswerHtml(answer);
+    // KaTeX output carries its own class, so the TeX was typeset (the
+    // expression itself is split across KaTeX spans).
+    expect(html).toContain('class="katex"');
+    expect(html).toContain("mrel");
+    expect(html).toContain("mathnormal");
+    expect(html).toContain("<strong>mass</strong>");
+    expect(html).toContain("<circle");
+    // A drawing with a script never reaches the email.
+    expect(html).not.toContain("<script>");
+    // A direct image file becomes an <img>; a search link becomes a button.
+    expect(html).toContain('<img src="https://example.com/ray.png"');
+    expect(html).toContain('href="https://www.google.com/search?tbm=isch&amp;q=ray+diagram"');
+  });
+});
 
 describe("quiet hours (23:00–03:30 Nepal)", () => {
   test("blocks the window and allows the edges", () => {
