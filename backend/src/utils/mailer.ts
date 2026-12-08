@@ -97,42 +97,109 @@ function gmailAccounts(): Array<{ user: string; password: string }> {
   return accounts;
 }
 
-/**
- * Gmail OAuth access token from an App Password, cached per sender until
- * shortly before expiry. This is Google's documented "OAuth2 for
- * IMAP/SMTP/POP" flow; tokens are only ever held in memory, never logged.
- */
-const gmailTokens = new Map<string, { value: string; expiresAt: number }>();
 /** Rotates the sender across accounts so one Gmail quota isn't the only one used. */
 let gmailSendCount = 0;
 
-async function gmailAccessToken(user: string, appPassword: string): Promise<string> {
-  const gmailToken = gmailTokens.get(user);
-  if (gmailToken && Date.now() < gmailToken.expiresAt - 60_000) return gmailToken.value;
-  const res = await fetch("https://oauth2.googleapis.com/token", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      client_id: user,
-      client_secret: appPassword,
-      grant_type: "refresh_token",
-      refresh_token: "x",
-    }),
+/**
+ * Send one raw MIME message over Gmail SMTP (smtp.gmail.com:587, STARTTLS,
+ * AUTH LOGIN) with an App Password. This is exactly what nodemailer's
+ * `service: 'gmail'` does, done with node:net/node:tls so no dependency is
+ * added. Resolves with the SMTP status of the final DATA reply.
+ */
+function smtpSend(user: string, appPassword: string, payload: MailPayload): Promise<{ ok: boolean; detail: string }> {
+  return new Promise((resolve, reject) => {
+    let socket: import("node:net").Socket | import("node:tls").TLSSocket | undefined;
+    const timer = setTimeout(() => {
+      socket?.destroy();
+      reject(new Error("gmail smtp timed out"));
+    }, 20_000);
+
+    const finish = (result: { ok: boolean; detail: string }) => {
+      clearTimeout(timer);
+      socket?.destroy();
+      resolve(result);
+    };
+
+    const mime = buildMimeMessage(user, payload)
+      // SMTP wants dot-stuffing for lines that start with a period.
+      .replace(/^\./gm, "..")
+      .replace(/\r?\n/g, "\r\n");
+
+    const run = async () => {
+      const net = await import("node:net");
+      const tls = await import("node:tls");
+
+      const raw = net.connect(587, "smtp.gmail.com");
+      socket = raw;
+      let secure: import("node:tls").TLSSocket | undefined;
+
+      // One line at a time: SMTP is request/response and replies can span
+      // several lines, so read until a final "NNN " line arrives.
+      const readReply = (target: import("node:net").Socket) =>
+        new Promise<string>((done, fail) => {
+          let buffer = "";
+          const onData = (chunk: Buffer) => {
+            buffer += chunk.toString();
+            const lines = buffer.split(/\r?\n/).filter(Boolean);
+            const last = lines[lines.length - 1];
+            if (last && /^\d{3} /.test(last)) {
+              target.off("data", onData);
+              done(last);
+            }
+          };
+          target.on("data", onData);
+          target.once("error", fail);
+        });
+
+      const command = async (target: import("node:net").Socket, line: string) => {
+        target.write(`${line}\r\n`);
+        return readReply(target);
+      };
+
+      try {
+        const greeting = await readReply(raw);
+        if (!greeting.startsWith("220")) return finish({ ok: false, detail: greeting });
+        await command(raw, "EHLO mailer");
+        const starttls = await command(raw, "STARTTLS");
+        if (!starttls.startsWith("220")) return finish({ ok: false, detail: starttls });
+
+        secure = tls.connect({ socket: raw, servername: "smtp.gmail.com" });
+        socket = secure;
+        await new Promise<void>((done, fail) => {
+          secure!.once("secureConnect", () => done());
+          secure!.once("error", fail);
+        });
+
+        await command(secure, "EHLO mailer");
+        const auth = await command(secure, "AUTH LOGIN");
+        if (!auth.startsWith("334")) return finish({ ok: false, detail: auth });
+        await command(secure, Buffer.from(user).toString("base64"));
+        const login = await command(secure, Buffer.from(appPassword).toString("base64"));
+        if (!login.startsWith("235")) return finish({ ok: false, detail: login });
+
+        await command(secure, `MAIL FROM:<${user}>`);
+        const rcpt = await command(secure, `RCPT TO:<${payload.to}>`);
+        if (!rcpt.startsWith("25")) return finish({ ok: false, detail: rcpt });
+        const data = await command(secure, "DATA");
+        if (!data.startsWith("354")) return finish({ ok: false, detail: data });
+
+        secure.write(`${mime}\r\n.\r\n`);
+        const sent = await readReply(secure);
+        await command(secure, "QUIT").catch(() => "");
+        finish({ ok: sent.startsWith("250"), detail: sent });
+      } catch {
+        // The socket may have died mid-conversation; report the failure.
+        const reason = raw.readableEnded ? "connection closed" : "smtp error";
+        finish({ ok: false, detail: reason });
+      }
+    };
+
+    run().catch((err: unknown) => {
+      clearTimeout(timer);
+      socket?.destroy();
+      reject(err instanceof Error ? err : new Error(String(err)));
+    });
   });
-  const body = (await res.json().catch(() => ({}))) as {
-    access_token?: string;
-    expires_in?: number;
-    error?: string;
-  };
-  if (!res.ok || !body.access_token) {
-    throw new Error(`gmail token ${res.status}: ${body.error ?? "no access token"}`);
-  }
-  const token = {
-    value: body.access_token,
-    expiresAt: Date.now() + (Number(body.expires_in) || 3600) * 1000,
-  };
-  gmailTokens.set(user, token);
-  return token.value;
 }
 
 /** RFC 2047 header encoding for non-ASCII subjects/names. */
@@ -179,25 +246,18 @@ export async function sendMail(payload: MailPayload): Promise<SendResult> {
   const gmail = gmailAccounts();
 
   try {
-    // Gmail first when configured: the owner's own inbox as sender, through
-    // Gmail's HTTPS API with an App Password (no SMTP port to block, and the
-    // same raw MIME over the wire as nodemailer's `service: 'gmail'`).
+    // Gmail first when configured (the owner inbox as sender, App Password).
     // Senders rotate; if the chosen account fails, the next one is tried.
     if (gmail.length > 0) {
       let lastError = "";
       for (let attempt = 0; attempt < gmail.length; attempt += 1) {
         const account = gmail[(gmailSendCount + attempt) % gmail.length];
-        const mime = buildMimeMessage(account.user, payload);
-        const result = await postJson(
-          "https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
-          { Authorization: `Bearer ${await gmailAccessToken(account.user, account.password)}` },
-          { raw: Buffer.from(mime).toString("base64url") },
-        );
+        const result = await smtpSend(account.user, account.password, payload);
         if (result.ok) {
           gmailSendCount += 1;
           return { sent: true };
         }
-        lastError = `gmail ${result.status}: ${result.detail}`;
+        lastError = `gmail smtp: ${result.detail}`;
       }
       return { sent: false, error: lastError };
     }
