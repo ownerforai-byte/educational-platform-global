@@ -515,7 +515,7 @@ export function ConceptFieldPanel({ field, inHostPaper = false, ...props }: Conc
     return (
       <article className="doc-view" aria-label={`Summary for ${props.topicTitle ?? props.topicSlug}`}>
         <DocToolbar
-          badge="Docs Viewer · Executive Summary"
+          badge="Details · Executive Summary"
           title={`${props.topicTitle ?? props.topicSlug} — Summary`}
           metadata={[
             { label: props.subjectSlug, tone: "primary" },
@@ -552,7 +552,7 @@ export function ConceptFieldPanel({ field, inHostPaper = false, ...props }: Conc
   return (
     <article className="doc-view" aria-label={`${def.label} for ${props.topicTitle ?? props.topicSlug}`}>
       <DocToolbar
-        badge="Docs Viewer · Knowledge Document"
+        badge="Details · Knowledge Document"
         title={`${props.topicTitle ?? props.topicSlug} — ${def.label}`}
         metadata={[
           { label: props.subjectSlug, tone: "primary" },

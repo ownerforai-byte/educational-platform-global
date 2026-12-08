@@ -83,6 +83,8 @@ export interface RichTopicConcept {
   importantNotes?: string[];
   examShortTricks?: string[];
   examNotes?: string[];
+  /** Authored worked exercises: question → steps (the working) → answer. */
+  exercises?: Array<{ id?: string; question?: string; steps?: string[]; answer?: string }>;
   mcs?: Array<{ question: string; options: string[]; answer: string }>;
   importantConcepts?: string[];
   importantTasks?: string[];
@@ -170,6 +172,48 @@ function isBoilerplate(text: string): boolean {
     /^Key Point \d+:/i.test(text) ||
     /^Example \d+:/i.test(text) ||
     /^Q\d+\.\s*(Define and explain|Solve problems|Differentiate between|Derive the key formula|What are the applications)/i.test(text)
+  );
+}
+
+/** One paper-style Details section: heading rule + MathMarkdown items. */
+function PaperDetailSection({ title, items, ordered = false }: { title: string; items: string[]; ordered?: boolean }) {
+  if (!items.length) return null;
+  return (
+    <section className="break-inside-avoid space-y-2">
+      <h3 className="border-b border-slate-400 pb-2 text-base font-bold">{title}</h3>
+      <ol className="space-y-2">
+        {items.map((item, index) => (
+          <li key={`${title}-${index}`} className="flex items-start gap-2 text-sm leading-relaxed">
+            <span className="mt-0.5 shrink-0 font-bold text-primary">{ordered ? `${index + 1}.` : "•"}</span>
+            <MathMarkdown content={item} className="min-w-0 flex-1" />
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/** A worked exercise: question, then the full working, then the answer. */
+function WorkedExercise({ exercise, index }: { exercise: NonNullable<RichTopicConcept["exercises"]>[number]; index: number }) {
+  const steps = exercise.steps ?? [];
+  return (
+    <section className="break-inside-avoid space-y-1 rounded-lg border border-slate-200 bg-slate-50/60 p-3">
+      <p className="text-sm font-bold">Exercise {index + 1}. <MathMarkdown content={exercise.question ?? ""} className="inline [&_p]:inline" /></p>
+      {steps.length > 0 && (
+        <div className="space-y-1 pl-4">
+          <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Working</p>
+          {steps.map((step, stepIndex) => (
+            <div key={stepIndex} className="flex items-start gap-2 text-sm leading-relaxed">
+              <span className="mt-0.5 shrink-0 font-bold text-slate-400">{stepIndex + 1}.</span>
+              <MathMarkdown content={step} className="min-w-0 flex-1" />
+            </div>
+          ))}
+        </div>
+      )}
+      {exercise.answer ? (
+        <p className="pl-4 text-sm"><strong>Answer:</strong> <MathMarkdown content={exercise.answer} className="inline [&_p]:inline" /></p>
+      ) : null}
+    </section>
   );
 }
 
@@ -673,6 +717,14 @@ export function TopicVerticalNotes({
   const rawImportantConcepts = activeData?.importantConcepts ?? [];
   const rawImportantNotes = activeData?.importantNotes ?? [];
   const rawImportantStatements = activeData?.importantStatements ?? [];
+  const rawExamNotes = activeData?.examNotes ?? [];
+  // Worked exercises carry the full working (question → steps → answer) and
+  // previously rendered nowhere; the Details sheet shows all of them.
+  const workedExercises = useMemo(
+    () => (activeData?.exercises ?? []).filter((exercise) => exercise.question?.trim()),
+    [activeData],
+  );
+  const hasBlocks = Array.isArray(activeData?.blocks) && (activeData?.blocks as unknown[]).length > 0;
   const summary = activeData?.summary;
   const rawUniversalFacts = activeData?.universalFacts ?? [];
   const rawSpecialNotes = activeData?.specialNotes ?? [];
@@ -932,7 +984,72 @@ export function TopicVerticalNotes({
           />
         )}
 
+        {/* When a topic ships no structured blocks, its raw note lines are the body. */}
+        {!hasBlocks && rawNotes.length > 0 && (
+          <div className="space-y-2">
+            {rawNotes.map((note, index) => (
+              <MathMarkdown key={`note-${index}`} content={note} className="text-sm leading-relaxed" />
+            ))}
+          </div>
+        )}
         <NoteBlocks blocks={activeData?.blocks} formulaSpecs={activeData?.formulaSpecs} />
+
+        {/*
+         * Details completion: every concept-JSON field that no other surface
+         * renders appears here, so the Details sheet is truly complete.
+         * Everything goes through MathMarkdown, so KaTeX/LaTeX works in all.
+         */}
+        <div className="mt-6 space-y-6">
+          {populatedKeyPoints.length > 0 && (
+            <PaperDetailSection title="Key points" items={populatedKeyPoints} />
+          )}
+          {summary ? (
+            <section className="break-inside-avoid space-y-2">
+              <h3 className="border-b border-slate-400 pb-2 text-base font-bold">In summary</h3>
+              <MathMarkdown content={summary} className="text-sm leading-relaxed" />
+            </section>
+          ) : null}
+          {rawImportantConcepts.length > 0 && (
+            <PaperDetailSection title="Important concepts" items={rawImportantConcepts} />
+          )}
+          {rawImportantNotes.length > 0 && (
+            <PaperDetailSection title="Important notes" items={rawImportantNotes} />
+          )}
+          {rawImportantStatements.length > 0 && (
+            <PaperDetailSection title="Key statements" items={rawImportantStatements} />
+          )}
+          {(rawExamNotes.length > 0 || rawExamShortTricks.length > 0) && (
+            <PaperDetailSection
+              title="Exam notes and short tricks"
+              items={[...rawExamNotes, ...rawExamShortTricks]}
+            />
+          )}
+          {rawConfusion.length > 0 && (
+            <PaperDetailSection title="Common confusions" items={rawConfusion} />
+          )}
+          {rawUniversalFacts.length > 0 && (
+            <PaperDetailSection title="Universal facts" items={rawUniversalFacts} />
+          )}
+          {rawSpecialNotes.length > 0 && (
+            <PaperDetailSection title="Special notes" items={rawSpecialNotes} />
+          )}
+          {rawPracticeQuestions.length > 0 && (
+            <PaperDetailSection title="Practice questions" items={rawPracticeQuestions} ordered />
+          )}
+          {workedExercises.length > 0 && (
+            <section className="break-inside-avoid space-y-2">
+              <h3 className="border-b border-slate-400 pb-2 text-base font-bold">
+                Worked exercises — with the working
+              </h3>
+              <div className="space-y-3">
+                {workedExercises.map((exercise, index) => (
+                  <WorkedExercise key={exercise.id ?? index} exercise={exercise} index={index} />
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+
         {hasHighYieldTopicData(highYield) && <FactBank factBank={factBank} />}
 
         <VisualWorkspace
