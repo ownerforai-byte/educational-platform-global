@@ -38,9 +38,11 @@ export const NOTIFICATION_RULES: Record<NotificationKind, NotificationRule> = {
     category: "account",
     cooldownMs: 5 * 60 * 1000,
     condition: () => true,
+    // One brand mention only: the title names Verner once, and the body opens
+    // with the welcome instead of repeating "Signed in".
     buildPayload: () => ({
-      title: "Welcome to Verner",
-      body: "Signed in. Your study space is ready - notes, PYQs, labs and Veer AI are one tap away.",
+      title: "Verner",
+      body: "Welcome to Verner. Your study space is ready - notes, PYQs, labs and Veer AI are one tap away.",
       deepLink: "/home",
       actionLabel: "Open Home",
     }),

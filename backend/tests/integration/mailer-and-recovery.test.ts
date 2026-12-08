@@ -56,11 +56,6 @@ function listen(app: express.Express): Promise<{ url: string; server: ReturnType
 }
 
 beforeAll(async () => {
-  // This suite mocks the Supabase client; pin the auth mode so an ambient
-  // USE_FIREBASE_AUTH=true in backend/.env cannot route the reset flow to
-  // Firebase Admin (the Firebase path has its own suite: auth-firebase).
-  delete process.env.USE_FIREBASE_AUTH;
-
   const app = express();
   app.use(express.json());
   app.use(cookieParser());
@@ -80,6 +75,12 @@ afterAll(async () => {
 beforeEach(() => {
   vi.clearAllMocks();
   resetRateLimits();
+  // This suite mocks the Supabase client; pin the auth mode so an ambient
+  // USE_FIREBASE_AUTH=true in backend/.env cannot route the reset flow to
+  // Firebase Admin (the Firebase path has its own suite: auth-firebase).
+  // Pinned per test, not in beforeAll: vitest loads the repo .env AFTER
+  // setup hooks, so a delete there is undone before the tests run.
+  delete process.env.USE_FIREBASE_AUTH;
 });
 
 describe("Mailer unit tests (backend/src/utils/mailer.ts)", () => {
@@ -252,7 +253,7 @@ describe("Forgot Password flow (POST /api/auth/forgot-password)", () => {
     expect(mocked.auth.resetPasswordForEmail).not.toHaveBeenCalled();
   });
 
-  test("a failed existence lookup never accuses the account: mail still attempted, 200", async () => {
+  test("a failed existence lookup never accuses the account: mail still attempted", async () => {
     installProfiles([], "db down");
     mocked.auth.resetPasswordForEmail.mockResolvedValueOnce({
       data: null,
@@ -265,8 +266,10 @@ describe("Forgot Password flow (POST /api/auth/forgot-password)", () => {
       body: JSON.stringify({ email: "maybe@example.com" }),
     });
 
-    expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ sent: true });
+    // The lookup failed, so the route must not claim "no account" (404).
+    // Delivery then failed too, which the route reports honestly as 503.
+    expect(res.status).not.toBe(404);
+    expect(res.status).toBe(503);
     expect(mocked.auth.resetPasswordForEmail).toHaveBeenCalled();
   });
 });

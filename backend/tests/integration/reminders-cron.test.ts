@@ -111,12 +111,20 @@ describe("POST /api/community/cron/reminders", () => {
   });
 
   test("dispatches the due rule for a user with default preferences", async () => {
-    const res = await post({ "x-community-bot-cron-key": "test-cron-key" });
-    expect(res.status).toBe(200);
-    expect(dispatched).toHaveBeenCalledTimes(1);
-    const [context, kinds] = dispatched.mock.calls[0];
-    expect(context.userId).toBe("user-a");
-    // Evening (>=17:00 Nepal) → reminder; morning → streak. Either one is due.
-    expect(kinds.length === 1 && ["study_reminder", "streak_milestone"].includes(kinds[0])).toBe(true);
+    // The route only dispatches in the evening (>=17:00 Nepal) or the morning
+    // (<11:00), so pin the clock instead of depending on when the suite runs.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-08T12:30:00Z")); // 18:15 Nepal
+    try {
+      const res = await post({ "x-community-bot-cron-key": "test-cron-key" });
+      expect(res.status).toBe(200);
+      expect(dispatched).toHaveBeenCalledTimes(1);
+      const [context, kinds] = dispatched.mock.calls[0];
+      expect(context.userId).toBe("user-a");
+      // 18:15 Nepal is evening → the study reminder.
+      expect(kinds).toEqual(["study_reminder"]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
