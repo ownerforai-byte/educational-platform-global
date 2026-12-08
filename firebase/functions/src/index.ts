@@ -81,27 +81,6 @@ export const pyqAwareReminderCron = onSchedule(
   },
 );
 
-/**
- * Every day at 02:00 Asia/Kathmandu (owner request) — Veer writes the next
- * batch of chapter Post sets (75-mark NEB paper + answer key + diagrams) for
- * the chapter Post tab and saves each privately in R2. The backend walks the
- * chapter catalogue with a stored cursor, so every chapter is covered in
- * turn; `limit` bounds one run to the Function's time budget.
- */
-export const chapterPostDaily = onSchedule(
-  {
-    schedule: "0 2 * * *",
-    timeZone: "Asia/Kathmandu",
-    retryCount: 1,
-    timeoutSeconds: 540,
-  },
-  async () => {
-    // One 75-mark set with diagrams can take a couple of minutes; 3 keeps a
-    // run inside timeoutSeconds, and the cursor continues tomorrow's batch.
-    await postCron("/api/ai/chapter-post/cron?limit=3");
-  },
-);
-
 export { sendChatPushNotification } from "./chat-notifications";
 export { translateChatMessage } from "./translate-message";
 // Re-export once Firebase Storage is initialized in the Firebase Console (Storage -> Get Started):

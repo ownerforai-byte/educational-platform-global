@@ -741,7 +741,27 @@ router.post("/cron", async (req: Request, res: Response) => {
       failed: results.filter((result) => !result.ok).length,
       nextCursor,
     });
-    res.json({ ok: true, data: { results, nextCursor } });
+
+    // Chain mode: as soon as this batch is done, start the next one for the
+    // following subject(s), so generation continues across every subject
+    // without a schedule. The cursor in R2 is the only state, so the chain
+    // resumes exactly where it stopped after a crash or redeploy.
+    const chained = req.query.chain === "1";
+    if (chained && !single) {
+      const base = (process.env.COMMUNITY_BOT_API_BASE ?? `${req.protocol}://${req.get("host")}`).replace(/\/+$/, "");
+      const key = process.env.COMMUNITY_BOT_CRON_KEY?.trim() ?? "";
+      void fetch(`${base}/api/ai/chapter-post/cron?limit=${limit}&chain=1`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-community-bot-cron-key": key },
+        body: "{}",
+      }).catch((err: unknown) => {
+        logger.warn("[chapter-post] chain hand-off failed", {
+          error: err instanceof Error ? err.message : String(err),
+        });
+      });
+    }
+
+    res.json({ ok: true, data: { results, nextCursor, chained } });
   } catch (err) {
     serverError(res, err);
   }
