@@ -96,7 +96,7 @@ class VeerChatViewModel private constructor(
     private val _sessions = MutableStateFlow<List<ChatSessionSummaryDto>>(emptyList())
     val sessions: StateFlow<List<ChatSessionSummaryDto>> = _sessions.asStateFlow()
 
-    private val _activeSession = MutableStateFlow("default")
+    private val _activeSession = MutableStateFlow(AiHistorySessions.VEER)
     val activeSession: StateFlow<String> = _activeSession.asStateFlow()
 
     private val _enhancing = MutableStateFlow(false)
@@ -135,7 +135,9 @@ class VeerChatViewModel private constructor(
                 }
             if (store.isSignedIn) {
                 repo.chatSessions().onSuccess { res ->
-                    _sessions.value = res.sessions.filter { !it.session.startsWith("subj:") }
+                    // Only Veer's own threads (legacy `default` + `c-*`). Other AI
+                    // surfaces namespace under `tool:*` / `subj:*` and list their own.
+                    _sessions.value = res.sessions.filter { AiHistorySessions.isVeer(it.session) }
                 }
             } else {
                 _sessions.value = emptyList()
@@ -348,7 +350,7 @@ class VeerChatViewModel private constructor(
                         )
                         _spark.value = loadSparkStrip(repo, sessionStore.getUser())
                         repo.chatSessions().onSuccess { res ->
-                            _sessions.value = res.sessions.filter { !it.session.startsWith("subj:") }
+                            _sessions.value = res.sessions.filter { AiHistorySessions.isVeer(it.session) }
                         }
                     }
                     break

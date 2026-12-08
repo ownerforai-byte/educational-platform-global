@@ -83,7 +83,21 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
-private const val WEB_ORIGIN = WebSessionCookieSync.WEB_ORIGIN
+/** Website origin the WebView loads — the live site, or the local dev server in a debug build. */
+private val WEB_ORIGIN: String = WebSessionCookieSync.WEB_ORIGIN
+
+/** Hosts treated as "our site" for in-WebView navigation (the dev host differs from production). */
+private val WEB_HOSTS: Set<String> = buildSet {
+    val host = runCatching { android.net.Uri.parse(WEB_ORIGIN).host.orEmpty() }.getOrDefault("")
+    if (host.isNotBlank()) {
+        add(host)
+        if (!host.startsWith("www.")) add("www.$host")
+    }
+}
+
+/** Shown under the page title so it is obvious which site the WebView is loading. */
+private val WEB_HOST_LABEL: String =
+    runCatching { android.net.Uri.parse(WEB_ORIGIN).host.orEmpty() }.getOrDefault(WEB_ORIGIN)
 
 /**
  * UA token the website keys its "native chrome" mode on (see
@@ -291,6 +305,12 @@ private class NativeAuthBridge(
  * leaving only the page content with the website's full CSS.
  *
  * @param offlineFallback optional native content shown when the page cannot load.
+ * @param showBackButton draw the Back control inside the page action strip.
+ * @param showActionBar draw the page action strip (title + reload + open-in-browser).
+ *   Defaults to [showBackButton]: the persistent shell AppHeader already supplies
+ *   back/menu/title on shell routes, so a route that deliberately does NOT own its
+ *   back button must not draw this strip either - otherwise two bars stack over the
+ *   page and the embedded site reads as "a website in a box".
  */
 @Composable
 fun WebContentScreen(
@@ -300,6 +320,7 @@ fun WebContentScreen(
     onNavigatePath: ((String) -> Boolean)? = null,
     offlineFallback: (@Composable () -> Unit)? = null,
     showBackButton: Boolean = true,
+    showActionBar: Boolean = showBackButton,
 ) {
     val context = LocalContext.current
     val normalizedPath = if (path.startsWith("/")) path else "/$path"
@@ -331,9 +352,9 @@ fun WebContentScreen(
     }
 
     Column(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        WebActionStrip(
+        if (showActionBar) WebActionStrip(
             title = title,
-            subtitle = "harindrasah.com.np$normalizedPath",
+            subtitle = "$WEB_HOST_LABEL$normalizedPath",
             showBackButton = showBackButton,
             onOpenInWebsite = {
                 // App → website sender: the bridge URL carries `from=app`, so the
@@ -645,7 +666,13 @@ private fun WebsiteWebView(
                     javaScriptCanOpenWindowsAutomatically = false
                     mediaPlaybackRequiresUserGesture = true
                     loadsImagesAutomatically = true
-                    cacheMode = WebSettings.LOAD_DEFAULT
+                    // Live-reload mode (debug build pointed at the local dev server):
+                    // never serve a cached document, so a website edit appears on reload.
+                    cacheMode = if (BuildConfig.WEB_LIVE_RELOAD) {
+                        WebSettings.LOAD_NO_CACHE
+                    } else {
+                        WebSettings.LOAD_DEFAULT
+                    }
                     mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                     allowFileAccess = false
                     allowContentAccess = false
@@ -715,7 +742,7 @@ private fun WebsiteWebView(
                         if (request?.isForMainFrame != true) return false
                         val target = request.url ?: return false
                         val host = target.host.orEmpty()
-                        if (host == "harindrasah.com.np" || host == "www.harindrasah.com.np") {
+                        if (host in WEB_HOSTS) {
                             val targetPath = target.path.orEmpty().ifBlank { "/" }
                             if (targetPath != initialPath && onNavigatePath?.invoke(targetPath) == true) {
                                 return true
@@ -727,6 +754,11 @@ private fun WebsiteWebView(
                         }
                         return true
                     }
+                }
+                if (BuildConfig.WEB_LIVE_RELOAD) {
+                    // Stale Chromium cache is the usual reason a local website edit
+                    // "does not show up"; drop it on every WebView construction.
+                    runCatching { clearCache(true) }
                 }
                 if (sessionReady) {
                     loadedUrl[0] = url

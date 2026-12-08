@@ -99,17 +99,20 @@ fun ChatComposer(
     onStop: () -> Unit,
     isStreaming: Boolean,
     modifier: Modifier = Modifier,
-    placeholder: String = "Ask me anything…",
+    placeholder: String? = null,
     onEnhance: (() -> Unit)? = null,
     enhancing: Boolean = false,
     enabled: Boolean = true,
     footerHint: String? = null,
     attachments: List<String> = emptyList(),
-    onAttachImage: (() -> Unit)? = null,
+    onAttach: (() -> Unit)? = null, // camera / gallery / files sheet (owner 2026-12-08)
     onRemoveAttachment: ((Int) -> Unit)? = null,
     onVoiceInput: (() -> Unit)? = null,
 ) {
     val canSend = enabled && (value.isNotBlank() || attachments.isNotEmpty())
+    // Nepali/English shell strings (see core/i18n/RnStrings.kt).
+    val strings = com.ravikisan.platform.compose.core.i18n.LocalStrings.current
+    val hint = placeholder ?: strings.askAnything
     // Follow the keyboard instead of snapping over it: the IME inset height is
     // animated, so the composer glides up as the keyboard opens and back down
     // as it closes (adjustResize keeps the content above it).
@@ -145,7 +148,7 @@ fun ChatComposer(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            "Photo ${index + 1}",
+                            "${strings.photo} ${index + 1}",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
@@ -156,7 +159,7 @@ fun ChatComposer(
                             ) {
                                 Icon(
                                     Icons.Filled.Close,
-                                    contentDescription = "Remove photo",
+                                    contentDescription = strings.removePhoto,
                                     modifier = Modifier.size(12.dp),
                                 )
                             }
@@ -173,23 +176,27 @@ fun ChatComposer(
             Row(
                 Modifier
                     .weight(1f)
-                    .clip(RoundedCornerShape(16.dp))
-                    .border(2.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.8f), RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(18.dp))
+                    .border(
+                        1.5.dp,
+                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.9f),
+                        RoundedCornerShape(18.dp),
+                    )
                     .background(MaterialTheme.colorScheme.surface)
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                    .padding(horizontal = 6.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.Bottom,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                if (onAttachImage != null) {
+                if (onAttach != null) {
                     IconButton(
-                        onClick = onAttachImage,
+                        onClick = onAttach,
                         enabled = enabled && !isStreaming && attachments.size < 4,
-                        modifier = Modifier.size(34.dp),
+                        modifier = Modifier.size(36.dp),
                     ) {
                         Icon(
                             Icons.Filled.AttachFile,
-                            contentDescription = "Attach photo",
-                            modifier = Modifier.size(18.dp),
+                            contentDescription = "Add a source",
+                            modifier = Modifier.size(20.dp),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
@@ -202,7 +209,7 @@ fun ChatComposer(
                 ) {
                     if (value.isEmpty()) {
                         Text(
-                            placeholder,
+                            hint,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                         )
@@ -222,12 +229,12 @@ fun ChatComposer(
                     IconButton(
                         onClick = onVoiceInput,
                         enabled = enabled && !isStreaming,
-                        modifier = Modifier.size(34.dp),
+                        modifier = Modifier.size(36.dp),
                     ) {
                         Icon(
                             Icons.Filled.Mic,
-                            contentDescription = "Voice input",
-                            modifier = Modifier.size(18.dp),
+                            contentDescription = strings.voiceInput,
+                            modifier = Modifier.size(20.dp),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
@@ -238,19 +245,19 @@ fun ChatComposer(
                         onClick = onEnhance,
                         enabled = enabled && !enhancing && value.isNotBlank(),
                         modifier = Modifier
-                            .size(36.dp)
+                            .size(38.dp)
                             .clip(RoundedCornerShape(12.dp))
                             .border(
                                 1.dp,
-                                RnAccent.violet.copy(alpha = 0.4f),
+                                RnAccent.violet.copy(alpha = 0.45f),
                                 RoundedCornerShape(12.dp),
                             )
-                            .background(RnAccent.violet.copy(alpha = 0.1f)),
+                            .background(RnAccent.violet.copy(alpha = 0.12f)),
                     ) {
                         Icon(
                             Icons.Filled.AutoAwesome,
-                            contentDescription = "Enhance prompt",
-                            modifier = Modifier.size(16.dp),
+                            contentDescription = strings.enhancePrompt,
+                            modifier = Modifier.size(17.dp),
                             tint = RnAccent.violet,
                         )
                     }
@@ -271,7 +278,7 @@ fun ChatComposer(
                         )
                         Icon(
                             Icons.Filled.Square,
-                            contentDescription = "Stop reply",
+                            contentDescription = strings.stopReply,
                             modifier = Modifier.size(12.dp),
                         )
                     }
@@ -282,7 +289,7 @@ fun ChatComposer(
                         onClick = onSend,
                         enabled = canSend,
                         modifier = Modifier
-                            .size(36.dp)
+                            .size(40.dp)
                             .clip(CircleShape)
                             .background(
                                 Brush.horizontalGradient(
@@ -294,8 +301,8 @@ fun ChatComposer(
                     ) {
                         Icon(
                             Icons.Filled.ArrowUpward,
-                            contentDescription = "Send message",
-                            modifier = Modifier.size(16.dp),
+                            contentDescription = strings.send,
+                            modifier = Modifier.size(18.dp),
                         )
                     }
                 }
@@ -306,11 +313,12 @@ fun ChatComposer(
                 footerHint,
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
                 textAlign = TextAlign.Center,
+                maxLines = 2,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 2.dp),
+                    .padding(top = 6.dp, start = 16.dp, end = 16.dp),
             )
         }
     }

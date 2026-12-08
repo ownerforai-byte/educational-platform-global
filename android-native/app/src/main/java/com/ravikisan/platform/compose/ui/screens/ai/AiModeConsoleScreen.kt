@@ -62,6 +62,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.ravikisan.platform.compose.ui.components.chat.rememberChatAttachments
+import com.ravikisan.platform.compose.ui.components.chat.rememberVoiceInput
 
 /**
  * The mode console — native port of `TutorConsole`
@@ -336,7 +338,7 @@ class AiModeConsoleViewModel @Inject constructor(
     }
 
     private fun newConsoleSessionId(): String =
-        "t-${System.currentTimeMillis().toString(36)}${(0..999).random().toString(36)}"
+        AiHistorySessions.newThread(AiHistorySessions.CONSOLE)
 }
 
 /**
@@ -366,21 +368,20 @@ fun AiModeConsoleScreen(
     val listState = rememberLazyListState()
     val context = LocalContext.current
 
-    val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) {
-            encodeImageUriToDataUrl(uri, context.contentResolver).fold(
-                onSuccess = { viewModel.addAttachment(it) },
-                onFailure = { err -> viewModel.setLocalError(err.message ?: "Couldn't read image.") },
-            )
-        }
-    }
-
-    val voiceLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
-            val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
-            if (!spoken.isNullOrBlank()) input = if (input.isBlank()) spoken else "${input.trimEnd()} $spoken"
-        }
-    }
+    // Owner 2026-12-08: rich attachment sources (camera / gallery / files) +
+    // a working mic (SpeechRecognizer with runtime permission, intent fallback).
+    val attachSources = rememberChatAttachments(
+        onImages = { urls -> urls.forEach(viewModel::addAttachment) },
+        onText = { fileName, content ->
+            input = ("$input\n\n[Attached file: $fileName]\n$content").trim()
+        },
+        onError = viewModel::setLocalError,
+    )
+    val voiceInput = rememberVoiceInput(
+        langTag = if (mode == "नेपाली") "ne-NP" else "en-US",
+        onResult = { spoken -> input = if (input.isBlank()) spoken else "${input.trimEnd()} $spoken" },
+        onError = viewModel::setLocalError,
+    )
 
     LaunchedEffect(enhancedDraft) {
         enhancedDraft?.let {
@@ -534,19 +535,9 @@ fun AiModeConsoleScreen(
             onEnhance = { viewModel.enhance(input) },
             enhancing = enhancing,
             attachments = attachments,
-            onAttachImage = {
-                imagePicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-            },
+            onAttach = attachSources.open,
             onRemoveAttachment = viewModel::removeAttachment,
-            onVoiceInput = {
-                val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-                    putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                    putExtra(RecognizerIntent.EXTRA_LANGUAGE, if (mode == "नेपाली") "ne-NP" else "en-US")
-                }
-                runCatching { voiceLauncher.launch(intent) }.onFailure {
-                    viewModel.setLocalError("Speech input is not available on this device.")
-                }
-            },
+            onVoiceInput = voiceInput,
         )
     }
 }

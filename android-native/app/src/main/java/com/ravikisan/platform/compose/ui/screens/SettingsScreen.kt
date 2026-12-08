@@ -257,13 +257,14 @@ fun SettingsScreen(
                         options = listOf("English", "नेपाली"),
                     ) { chosen ->
                         language = if (chosen == "नेपाली") "ne" else "en"
-                        // Persist app-wide: the tutor console opens in the chosen
-                        // language when no explicit mode was picked (owner 2026-12-08).
-                        context
-                            .getSharedPreferences("rn_appearance", android.content.Context.MODE_PRIVATE)
-                            .edit()
-                            .putString("language", language)
-                            .apply()
+                        // Persist app-wide AND publish the change to the UI tree
+                        // (RnLocale drives LocalStrings, so every shell string
+                        // re-renders immediately — the plain prefs write alone
+                        // only applied after a restart).
+                        com.ravikisan.platform.compose.core.i18n.RnLocale.set(
+                            context,
+                            com.ravikisan.platform.compose.core.i18n.RnLanguage.of(language),
+                        )
                     }
                 }
             }

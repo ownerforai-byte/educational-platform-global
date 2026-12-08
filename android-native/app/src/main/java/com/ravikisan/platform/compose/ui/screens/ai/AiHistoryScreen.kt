@@ -260,51 +260,43 @@ fun AiHistoryScreen(
             else -> {
                 // Owner 2026-12-08: "conversations saved in history open
                 // properly — not only Veer chat but all AI to their place".
-                // Sessions are grouped by the AI surface that owns them, each
-                // card opens the thread in ITS tool: classroom threads return
-                // to their classroom, tutor threads to the tutor console.
-                val classrooms = state.sessions.filter { it.session.startsWith("subj:") }
-                val tutorChats = state.sessions.filterNot { it.session.startsWith("subj:") }
-                if (classrooms.isNotEmpty()) {
+                // Every saved thread is grouped under the AI that OWNS it (see
+                // AiHistorySessions), so each console's history is readable on its
+                // own, and a card reopens the thread in that same tool.
+                val grouped = state.sessions.groupBy { AiHistorySessions.label(it.session) }
+                grouped.forEach { (surfaceName, threads) ->
                     Text(
-                        "Subject classrooms",
+                        surfaceName,
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary,
                     )
-                    classrooms.forEach { s ->
-                        val slug = s.session.removePrefix("subj:").substringBefore(":")
-                        val name = aiSubjectClassroom(slug)?.subject ?: slug.replaceFirstChar { it.uppercase() }
-                        HistorySessionCard(
-                            title = name,
-                            preview = s.preview.ifBlank { "Classroom conversation" },
-                            meta = "${s.messages} message${if (s.messages == 1) "" else "s"} · opens in the classroom",
-                            onClick = {
-                                onNavigate(
-                                    "ai/subjects/" + slug + "?session=" +
-                                        android.net.Uri.encode(s.session),
-                                )
-                            },
-                        )
-                    }
-                }
-                if (tutorChats.isNotEmpty()) {
-                    Text(
-                        "Veer tutor conversations",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                    tutorChats.forEach { s ->
-                        HistorySessionCard(
-                            title = s.preview.ifBlank { "Conversation" },
-                            preview = s.lastMessageAt.takeIf { it.isNotBlank() } ?: "Veer tutor",
-                            meta = "${s.messages} message${if (s.messages == 1) "" else "s"} · opens in the tutor console",
-                            onClick = {
-                                AiDraftHandoff.setOpenSession(s.session)
-                                AiClusterNav.routeForWebHref("/ai/tutor")?.let(onNavigate)
-                            },
-                        )
+                    threads.forEach { s ->
+                        if (AiHistorySessions.isClassroom(s.session)) {
+                            val slug = s.session.removePrefix("subj:").substringBefore(":")
+                            val name = aiSubjectClassroom(slug)?.subject ?: slug.replaceFirstChar { it.uppercase() }
+                            HistorySessionCard(
+                                title = name,
+                                preview = s.preview.ifBlank { "Classroom conversation" },
+                                meta = "${s.messages} message${if (s.messages == 1) "" else "s"} · opens in the classroom",
+                                onClick = {
+                                    onNavigate(
+                                        "ai/subjects/" + slug + "?session=" +
+                                            android.net.Uri.encode(s.session),
+                                    )
+                                },
+                            )
+                        } else {
+                            HistorySessionCard(
+                                title = s.preview.ifBlank { "Conversation" },
+                                preview = s.lastMessageAt.takeIf { it.isNotBlank() } ?: surfaceName,
+                                meta = "${s.messages} message${if (s.messages == 1) "" else "s"} · $surfaceName",
+                                onClick = {
+                                    AiDraftHandoff.setOpenSession(s.session)
+                                    onNavigate(AiHistorySessions.routeFor(s.session))
+                                },
+                            )
+                        }
                     }
                 }
             }

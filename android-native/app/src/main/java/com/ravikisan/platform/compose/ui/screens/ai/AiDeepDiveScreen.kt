@@ -267,7 +267,7 @@ class AiDeepDiveViewModel @Inject constructor(
                     )
                     if (sessionStore.isSignedIn) {
                         repository.saveChatTurns(
-                            "tool:deep-dive",
+                            AiHistorySessions.DEEP_DIVE,
                             listOf(
                                 AiChatHistoryMessageDto(role = "user", content = topic),
                                 AiChatHistoryMessageDto(role = "assistant", content = response.explanation),

@@ -112,7 +112,10 @@ fun AppBottomBar(
                             )
                         }
                         Text(
-                            text = tab.label,
+                            // Nepali/English via the shell string table; the APP_TABS
+                            // label stays as the fallback for tabs added later.
+                            text = com.ravikisan.platform.compose.core.i18n.LocalStrings.current
+                                .tabLabel(tab.route, tab.label),
                             // Web tab labels: `text-[10px] font-semibold tracking-tight`.
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontSize = 10.sp,

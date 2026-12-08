@@ -11,12 +11,17 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import com.ravikisan.platform.compose.core.i18n.LocalStrings
+import com.ravikisan.platform.compose.core.i18n.RnLocale
+import com.ravikisan.platform.compose.core.i18n.RnStrings
 import com.ravikisan.platform.compose.core.network.WebAppBridge
 import com.ravikisan.platform.compose.data.auth.GoogleSignInManager
 import com.ravikisan.platform.compose.data.fcm.FcmRegistrar
@@ -73,9 +78,16 @@ class MainActivity : ComponentActivity() {
                     com.ravikisan.platform.compose.core.theme.ThemePreference(applicationContext)
                 }
                 val themeMode by themePref.observeThemeMode().collectAsState()
+                // Nepali/English: seeded from prefs once, then driven by a flow so
+                // the Settings toggle re-renders the whole tree without a restart.
+                val stringsContext = LocalContext.current
+                LaunchedEffect(Unit) { RnLocale.seed(stringsContext) }
+                val language by RnLocale.language.collectAsState()
+                val strings = remember(language) { RnStrings(language) }
                 CompositionLocalProvider(
                     LocalGoogleSignInManager provides googleSignInManager,
                     LocalFcmRegistrar provides if (::fcmRegistrar.isInitialized) fcmRegistrar else null,
+                    LocalStrings provides strings,
                 ) {
                     RnTheme(themeMode = themeMode) {
                         // Owner 2026-12-08: the Text Size setting must actually apply

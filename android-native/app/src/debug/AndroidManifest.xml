@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug-only overlay: allows cleartext HTTP so a debug build can load the local
+  Next.js dev server (http://10.0.2.2:5173 on an emulator, or http://<lan-ip>:5173
+  on a real device). Release builds keep android:usesCleartextTraffic="false" and
+  the pinned release network security config from src/main.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:networkSecurityConfig="@xml/network_security_config_debug"
+        android:usesCleartextTraffic="true"
+        tools:replace="android:networkSecurityConfig,android:usesCleartextTraffic" />
+
+</manifest>

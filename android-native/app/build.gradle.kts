@@ -26,6 +26,32 @@ if (googleServicesJson.exists()) {
     logger.warn("app/google-services.json missing — FCM/config disabled until generated via Firebase CLI.")
 }
 
+/**
+ * Website origin the embedded WebView loads.
+ *
+ * Production builds always use the live site. A DEBUG build can point at the local
+ * Next.js dev server so website edits show up in the app without a deploy:
+ *
+ *   1. add  rn.webRoot=http://10.0.2.2:5173   (emulator)  to android-native/local.properties
+ *      or  rn.webRoot=http://192.168.1.20:5173  (real device on the same Wi-Fi)
+ *   2. npm run dev:frontend:lan
+ *   3. ./gradlew :app:assembleDebug
+ *
+ * Omitting rn.webRoot leaves the debug build on production too.
+ */
+val prodWebRoot = "https://harindrasah.com.np"
+val devWebRoot: String? = run {
+    val propsFile = rootProject.file("local.properties")
+    val fromFile = if (propsFile.exists()) {
+        Properties().apply { propsFile.inputStream().use { load(it) } }.getProperty("rn.webRoot")
+    } else {
+        null
+    }
+    (fromFile ?: project.findProperty("rn.webRoot") as String?)
+        ?.trim()
+        ?.takeIf { it.isNotEmpty() }
+}
+
 android {
     namespace = "com.ravikisan.platform.compose"
     compileSdk = 36
@@ -65,9 +91,13 @@ android {
                 ?: System.getenv("FPNV_TEST_TOKEN")
                 ?: ""
             buildConfigField("String", "FPNV_TEST_TOKEN", "\"$fpnvTestToken\"")
+            buildConfigField("String", "WEB_ROOT", "\"${devWebRoot ?: prodWebRoot}\"")
+            buildConfigField("boolean", "WEB_LIVE_RELOAD", "${devWebRoot != null}")
         }
         release {
             buildConfigField("String", "FPNV_TEST_TOKEN", "\"\"")
+            buildConfigField("String", "WEB_ROOT", "\"$prodWebRoot\"")
+            buildConfigField("boolean", "WEB_LIVE_RELOAD", "false")
             signingConfigs.findByName("release")?.let { signingConfig = it }
             isMinifyEnabled = true
             isShrinkResources = false

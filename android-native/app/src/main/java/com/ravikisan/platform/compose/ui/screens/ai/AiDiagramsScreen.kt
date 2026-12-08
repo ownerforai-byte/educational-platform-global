@@ -83,7 +83,7 @@ class AiDiagramsViewModel @Inject constructor(
     val spark: StateFlow<SparkStripState> = _spark.asStateFlow()
 
     /** Fresh conversation id — its own saved history, like the website's. */
-    private var sessionId: String = "diagram:${System.currentTimeMillis().toString(36)}"
+    private var sessionId: String = AiHistorySessions.newThread(AiHistorySessions.DIAGRAMS)
 
     fun refresh() {
         val user = sessionStore.getUser()

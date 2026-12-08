@@ -1,6 +1,7 @@
 package com.ravikisan.platform.compose.core.network
 
 import android.webkit.CookieManager
+import com.ravikisan.platform.compose.BuildConfig
 
 /**
  * Synchronizes the native app's Firebase ID token into Android WebView's
@@ -9,8 +10,11 @@ import android.webkit.CookieManager
  */
 object WebSessionCookieSync {
 
-    const val WEB_ORIGIN = "https://harindrasah.com.np"
+    val WEB_ORIGIN = BuildConfig.WEB_ROOT.trimEnd('/')
     private const val WWW_WEB_ORIGIN = "https://www.harindrasah.com.np"
+    /** Origins that receive the session cookie — dev origin only when it is not production. */
+    private val origins: List<String>
+        get() = listOf(WEB_ORIGIN, WWW_WEB_ORIGIN).distinct()
     private const val SESSION_COOKIE_NAME = "sb-access-token"
     private const val TIER_COOKIE_NAME = "rn-tier"
     private const val SESSION_COOKIE_MAX_AGE_SEC = 3600
@@ -42,7 +46,7 @@ object WebSessionCookieSync {
             } else {
                 "$TIER_COOKIE_NAME=; Path=/; Max-Age=0; Secure; SameSite=Lax"
             }
-            for (origin in listOf(WEB_ORIGIN, WWW_WEB_ORIGIN)) {
+            for (origin in origins) {
                 cookieManager.setCookie(origin, cookieValue)
                 cookieManager.setCookie(origin, tierValue)
             }

@@ -3,6 +3,8 @@ package com.ravikisan.platform.compose.ui.screens.ai
 import android.app.Activity
 import android.content.Intent
 import android.speech.RecognizerIntent
+import com.ravikisan.platform.compose.ui.components.chat.rememberChatAttachments
+import com.ravikisan.platform.compose.ui.components.chat.rememberVoiceInput
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -136,14 +138,20 @@ fun VeerChatScreen(
         }
     }
 
-    val voiceLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
-            val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
-            if (!spoken.isNullOrBlank()) {
-                input = if (input.isBlank()) spoken else "${input.trimEnd()} $spoken"
-            }
-        }
-    }
+    // Owner 2026-12-08: rich attachment sources (camera / gallery / files) +
+    // a working mic (SpeechRecognizer with runtime permission, intent fallback).
+    val attachSources = rememberChatAttachments(
+        onImages = { urls -> urls.forEach(viewModel::addAttachment) },
+        onText = { fileName, content ->
+            input = ("$input\n\n[Attached file: $fileName]\n$content").trim()
+        },
+        onError = viewModel::setLocalError,
+    )
+    val voiceInput = rememberVoiceInput(
+        langTag = if (mode == "नेपाली") "ne-NP" else "en-US",
+        onResult = { spoken -> input = if (input.isBlank()) spoken else "${input.trimEnd()} $spoken" },
+        onError = viewModel::setLocalError,
+    )
 
     LaunchedEffect(enhancedDraft) {
         enhancedDraft?.let {
@@ -545,19 +553,9 @@ fun VeerChatScreen(
             onEnhance = { viewModel.enhance(input) },
             enhancing = enhancing,
             attachments = attachments,
-            onAttachImage = {
-                imagePicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-            },
+            onAttach = attachSources.open,
             onRemoveAttachment = viewModel::removeAttachment,
-            onVoiceInput = {
-                val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-                    putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                    putExtra(RecognizerIntent.EXTRA_LANGUAGE, if (mode == "नेपाली") "ne-NP" else "en-US")
-                }
-                runCatching { voiceLauncher.launch(intent) }.onFailure {
-                    viewModel.setLocalError("Speech input is not available on this device.")
-                }
-            },
+            onVoiceInput = voiceInput,
             footerHint = "Each conversation is saved as its own chat history.",
         )
     }

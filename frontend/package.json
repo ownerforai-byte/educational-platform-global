@@ -6,6 +6,7 @@
   "scripts": {
     "predev": "node scripts/bump-deploy-version.mjs",
     "dev": "next dev --webpack -p 5173",
+    "dev:lan": "next dev --webpack -p 5173 -H 0.0.0.0",
     "prebuild": "node scripts/bump-deploy-version.mjs",
     "build": "next build",
     "postbuild": "node scripts/copy-standalone-assets.mjs",

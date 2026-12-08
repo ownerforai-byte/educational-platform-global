@@ -190,7 +190,7 @@ class AiMathViewModel @Inject constructor(
                     // (session `tool:math`) so they show up in AI History.
                     if (sessionStore.isSignedIn) {
                         repository.saveChatTurns(
-                            "tool:math",
+                            AiHistorySessions.MATH,
                             listOf(
                                 AiChatHistoryMessageDto(role = "user", content = problem),
                                 AiChatHistoryMessageDto(role = "assistant", content = response.solution),

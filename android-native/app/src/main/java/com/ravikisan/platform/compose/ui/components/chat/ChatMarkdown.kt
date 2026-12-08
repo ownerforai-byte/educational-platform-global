@@ -3,6 +3,7 @@ package com.ravikisan.platform.compose.ui.components.chat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,13 +31,16 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -74,6 +78,19 @@ private val ORDERED = Regex("^\\s*\\d+[.)]\\s+(.*)$")
 private val BULLET = Regex("^\\s*[-*•]\\s+(.*)$")
 private val HEADING = Regex("^#{1,6}\\s+(.*)$")
 private val IMAGE = Regex("!\\[([^]]*)]\\(([^)\\s]+)\\)")
+
+/**
+ * The "Graphs & diagrams" bullet the AI layer appends:
+ * `- [caption](<https://…/diagram.png>) — via example.com`.
+ *
+ * It points at a REAL image file (Google / Wikimedia direct image URLs), so it
+ * must be drawn as a picture — as bullet text the student could only see a link
+ * they never could open.
+ */
+private val DIAGRAM_BULLET = Regex(
+    """^\s*[-*•]\s*\[([^\]]+)]\(<?(https?://[^)\s]+?\.(?:svg|png|jpe?g|gif|webp)(?:\?[^)\s]*)?)>?\).*$""",
+    RegexOption.IGNORE_CASE,
+)
 private val TABLE_SEPARATOR = Regex("^\\s*\\|?\\s*:?-{3,}:?\\s*(\\|\\s*:?-{3,}:?\\s*)+\\|?\\s*$")
 private val ENV_BEGIN_LINE = Regex("^\\s*\\\\begin\\{([A-Za-z]+\\*?)\\}")
 
@@ -216,6 +233,14 @@ internal fun parseBlocks(content: String): List<MdBlock> {
                 flushPara()
                 flushLists()
                 quote.add(trimmed.removePrefix(">").trim())
+            }
+            // Draw the AI's own diagram references as pictures (see DIAGRAM_BULLET).
+            DIAGRAM_BULLET.containsMatchIn(trimmed) -> {
+                val match = DIAGRAM_BULLET.find(trimmed)
+                flushAll()
+                if (match != null) {
+                    blocks.add(MdBlock.Image(match.groupValues[1].trim(), match.groupValues[2]))
+                }
             }
             BULLET.matches(line) -> {
                 flushPara()
@@ -380,16 +405,33 @@ internal fun AnnotatedString.Builder.appendChatAnnotated(
                 val paren = text.indexOf('(', close + 1)
                 val end = text.indexOf(')', paren + 1)
                 if (close > i + 1 && paren == close + 1 && end > paren + 1) {
-                    withStyle(
-                        SpanStyle(
-                            color = linkColor,
-                            textDecoration = TextDecoration.Underline,
-                            fontWeight = FontWeight.Medium,
-                        ),
-                    ) {
-                        pushStringAnnotation("link", text.substring(paren + 1, end))
-                        append(text.substring(i + 1, close))
-                        pop()
+                    // The AI layer emits autolink targets — `[label](<https://…>)`.
+                    // Keeping the angle brackets made the tapped URL literally
+                    // "<https://…>", so reference links in answers never opened.
+                    val target = text.substring(paren + 1, end)
+                        .trim()
+                        .removePrefix("<")
+                        .removeSuffix(">")
+                        .trim()
+                    val label = text.substring(i + 1, close)
+                    val linkStyle = SpanStyle(
+                        color = linkColor,
+                        textDecoration = TextDecoration.Underline,
+                        fontWeight = FontWeight.Medium,
+                    )
+                    if (target.startsWith("http://") || target.startsWith("https://")) {
+                        // withLink, not pushStringAnnotation: a plain `Text` only
+                        // makes a link tappable when it carries a LinkAnnotation.
+                        withLink(
+                            LinkAnnotation.Url(
+                                url = target,
+                                styles = TextLinkStyles(style = linkStyle),
+                            ),
+                        ) { append(label) }
+                    } else {
+                        // Relative/malformed target: keep the words, drop a tap
+                        // that would open nothing.
+                        withStyle(linkStyle) { append(label) }
                     }
                     i = end + 1
                 } else {
@@ -746,13 +788,18 @@ private fun ChatCodeBlock(code: String) {
 /** Web figure block — the rendered image with its caption below. */
 @Composable
 private fun ChatImage(image: MdBlock.Image) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         coil.compose.AsyncImage(
             model = image.url,
             contentDescription = image.caption.ifEmpty { null },
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp)),
+                .clip(RoundedCornerShape(12.dp))
+                // A diagram is tappable: opens the full-size source image.
+                .clickable {
+                    runCatching { uriHandler.openUri(image.url) }
+                },
         )
         if (image.caption.isNotEmpty()) {
             Text(

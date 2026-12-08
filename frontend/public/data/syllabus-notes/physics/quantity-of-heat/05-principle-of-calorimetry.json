@@ -49,11 +49,7 @@
   "animation3D": "quantity-of-heat",
   "motionGraphics": "quantity-of-heat",
   "visualType": "calorimetry",
-  "keyPoints": [
-    "Always include the calorimeter: its heat capacity (or water equivalent W) joins the cold side, or the final temperature comes out too high.",
-    "Write each side as ΣmcΔT with ΔT positive for the hot body and negative for the cold ones, then solve for T.",
-    "If a phase change is possible, first test whether the mixture reaches 0 °C or 100 °C before assuming a single final T."
-  ],
+  "keyPoints": [],
   "importantStatements": [
     "The principle of calorimetry states that in an isolated system the total heat lost by hot bodies equals the total heat gained by cold ones.",
     "Latent heat must be included in heat balances whenever a change of state occurs during the mixing."

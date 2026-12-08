@@ -7,6 +7,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -363,6 +364,7 @@ private fun MessageActions(
 ) {
     var copied by remember { mutableStateOf(false) }
     val clipboard = LocalClipboardManager.current
+    val strings = com.ravikisan.platform.compose.core.i18n.LocalStrings.current
     LaunchedEffect(copied) {
         if (copied) {
             kotlinx.coroutines.delay(2000)
@@ -373,48 +375,80 @@ private fun MessageActions(
         Modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
-            .padding(horizontal = 8.dp, vertical = 2.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        TextButton(onClick = {
-            // Links stay out of the clipboard — the website's clean-copy rule.
-            clipboard.setText(AnnotatedString(messageText.replace(LINK_URL, "$1")))
-            copied = true
-        }) {
+        MessageActionChip(
+            label = if (copied) strings.copied else strings.copy,
+            onClick = {
+                // Links stay out of the clipboard — the website's clean-copy rule.
+                clipboard.setText(AnnotatedString(messageText.replace(LINK_URL, "$1")))
+                copied = true
+            },
+        ) {
             Icon(
                 if (copied) Icons.Filled.Check else Icons.Filled.ContentCopy,
                 contentDescription = null,
-                modifier = Modifier.size(14.dp),
+                modifier = it,
             )
-            Text(if (copied) "Copied" else "Copy")
         }
         onRegenerate?.let {
-            TextButton(onClick = it) {
-                Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(14.dp))
-                Text("Regenerate")
+            MessageActionChip(label = strings.regenerate, emphasised = true, onClick = it) {
+                Icon(Icons.Filled.Refresh, contentDescription = null, modifier = it)
             }
         }
-        onDeeper?.let {
-            TextButton(onClick = it) {
-                Text("Go deeper")
-            }
-        }
-        onShorter?.let {
-            TextButton(onClick = it) {
-                Text("Keep it short")
-            }
-        }
-        onSummarize?.let {
-            TextButton(onClick = it) {
-                Text("Summarize")
-            }
-        }
-        onQuizMe?.let {
-            TextButton(onClick = it) {
-                Text("Quiz me")
-            }
-        }
+        onDeeper?.let { MessageActionChip(label = strings.goDeeper, onClick = it) }
+        onShorter?.let { MessageActionChip(label = strings.keepItShort, onClick = it) }
+        onSummarize?.let { MessageActionChip(label = strings.summarize, onClick = it) }
+        onQuizMe?.let { MessageActionChip(label = strings.quizMe, onClick = it) }
+    }
+}
+
+/**
+ * One follow-up pill under an answer.
+ *
+ * The old row was five bare [TextButton]s of identical weight: nothing told the
+ * student which one continued the conversation (Regenerate) and which were
+ * side doors, and the tap targets sat flush against the card edge. These pills
+ * share one shape, one height and one border, so the row reads as a toolbar.
+ */
+@Composable
+private fun MessageActionChip(
+    label: String,
+    onClick: () -> Unit,
+    emphasised: Boolean = false,
+    icon: (@Composable (Modifier) -> Unit)? = null,
+) {
+    val shape = RoundedCornerShape(999.dp)
+    val content = if (emphasised) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+    Row(
+        Modifier
+            .height(32.dp)
+            .clip(shape)
+            .background(
+                if (emphasised) MaterialTheme.colorScheme.primary.copy(alpha = 0.10f)
+                else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.40f),
+            )
+            .border(
+                1.dp,
+                if (emphasised) MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
+                else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f),
+                shape,
+            )
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        icon?.invoke(Modifier.size(14.dp))
+        Text(
+            label,
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.Medium,
+            maxLines = 1,
+            color = content,
+        )
     }
 }
 
