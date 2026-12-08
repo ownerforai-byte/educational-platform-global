@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegalDoc } from "../legal-doc";
+import { ConfidentialBlur } from "@/components/platform/confidential-blur";
 import { LegalBlurGate } from "../legal-blur-gate";
 
 export const metadata: Metadata = {
@@ -66,9 +67,9 @@ export default function DataSafety() {
         <h2>5. Contact</h2>
         <p>
           Questions about data safety:{" "}
-          <a className="font-medium" href="mailto:sahrocky81@gmail.com">
-            sahrocky81@gmail.com
-          </a>
+          <ConfidentialBlur>
+            <ConfidentialBlur>sahrocky81@gmail.com</ConfidentialBlur>
+          </ConfidentialBlur>
         </p>
       </section>
     </LegalDoc>

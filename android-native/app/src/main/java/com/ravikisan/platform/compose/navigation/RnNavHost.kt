@@ -138,6 +138,7 @@ import com.ravikisan.platform.compose.ui.screens.mindmap.MindmapScreen
 import com.ravikisan.platform.compose.ui.screens.exams.ExamHubScreen
 import com.ravikisan.platform.compose.ui.screens.exams.ExamTrackScreen
 import com.ravikisan.platform.compose.ui.screens.quiz.QuizBankScreen
+import com.ravikisan.platform.compose.ui.components.policy.PolicyScreen
 import com.ravikisan.platform.compose.ui.components.web.WebContentScreen
 
 /**
@@ -2307,7 +2308,7 @@ fun RnNavHost() {
                 )
             }
             composable(route = Routes.CONTACT, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/contact" })) {
-                WebContentScreen("/contact", "Contact", { navController.popBackSafely() }, openWebOrNative)
+                PolicyScreen("contact")
             }
             composable(route = Routes.HELP, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/help" })) {
                 WebContentScreen("/help", "Help Center", { navController.popBackSafely() }, openWebOrNative)
@@ -2316,10 +2317,10 @@ fun RnNavHost() {
                 WebContentScreen("/sitemap-page", "Site Directory", { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.LEGAL_PRIVACY, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/privacy" })) {
-                WebContentScreen("/legal/privacy", "Privacy Policy", { navController.popBackSafely() }, openWebOrNative)
+                PolicyScreen("privacy")
             }
             composable(route = Routes.LEGAL_TERMS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/terms" })) {
-                WebContentScreen("/legal/terms", "Terms of Service", { navController.popBackSafely() }, openWebOrNative)
+                PolicyScreen("terms")
             }
             composable(route = Routes.LEGAL_COOKIES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/cookies" })) {
                 WebContentScreen("/legal/cookies", "Cookie Policy", { navController.popBackSafely() }, openWebOrNative)

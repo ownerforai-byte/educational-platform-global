@@ -1,0 +1,244 @@
+{
+ "pages": [
+  {
+   "id": "contact",
+   "title": "Contact",
+   "updated": null,
+   "intro": "Tell us what happened and where. A specific report makes it easier to understand the issue and fix the right thing.",
+   "sections": [
+    {
+     "heading": "The direct route",
+     "paragraphs": [
+      "For account, access, corrections and enquiries, leave a message to the owner's support email — [confidential: talk with the owner]. Create your account and sign in to open your study home. Contact details are also on the notice board.",
+      "This page does not submit or store messages. There is no support form pretending to send a request, and no guaranteed response time."
+     ]
+    },
+    {
+     "heading": "Account or access",
+     "paragraphs": [
+      "Include the account email you used, the section you cannot open, and a short description of the problem. Do not send a password, one-time code, or access token."
+     ]
+    },
+    {
+     "heading": "Content correction",
+     "paragraphs": [
+      "Include the class, subject, chapter, exact page URL, and the sentence or calculation that needs review. Add a trusted reference and your suggested correction when possible."
+     ]
+    },
+    {
+     "heading": "Technical problem",
+     "paragraphs": [
+      "Include your device, browser, the steps that reproduce the problem, and the visible error. A screenshot can help after you remove private information."
+     ]
+    },
+    {
+     "heading": "Partnership or content request",
+     "paragraphs": [
+      "Explain your organisation or role, the intended audience, the topic, and what you are proposing. Do not assume that institutional access or a commercial arrangement is already available."
+     ]
+    },
+    {
+     "heading": "A useful message checklist",
+     "paragraphs": [
+      "• A short subject: access request, correction, bug report, or enquiry.",
+      "• The page URL and relevant class or topic.",
+      "• What you expected and what actually happened.",
+      "• Steps to reproduce, or the evidence behind a correction.",
+      "• Only the personal details needed to resolve your request.",
+      "Never send payment-card details, passwords, private student records, or session tokens. For privacy or purchase questions, read the corresponding policy in the footer first."
+     ]
+    },
+    {
+     "heading": "You might not need to wait",
+     "paragraphs": [
+      "The Help Center covers accounts, disabled sections, the difference between AI and content sparks, and common loading problems."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "privacy",
+   "title": "Privacy Policy",
+   "updated": "14 October 2026",
+   "intro": null,
+   "sections": [
+    {
+     "heading": "1. Who we are",
+     "paragraphs": [
+      "Ravikisan's Platform is a free, offline-capable study service for NEB Class 11 & 12 (Nepali +2) students in Nepal. It provides curriculum-aligned notes, interactive labs, past-year questions, and an AI study assistant (“Veer”).",
+      "Operator: Ravikisan",
+      "Country: Nepal",
+      "Support email: sahrocky81@gmail.com",
+      "▸ Independence disclaimer",
+      "Disclaimer: {INDEPENDENCE_DISCLAIMER}",
+      "The curriculum and examination standards the content is aligned to are published by Government of Nepal bodies —"
+     ]
+    },
+    {
+     "heading": "2. Information we collect",
+     "paragraphs": [
+      "▸ Account information",
+      "Full name (optional), email address (required), and a password (stored only as a one-way hash). Create your account and sign in to open your study home.",
+      "▸ Usage & learning data (with an account)",
+      "Study progress, completed topics, statistics, bookmarks, AI chat history and generated figures, uploaded files, and lab/quiz activity.",
+      "▸ AI-assistant data",
+      "When you use the AI tutor, your prompts and the AI responses are sent to a third-party AI provider to produce answers and figures. We do not sell your prompts.",
+      "▸ Device & technical data",
+      "Browser/app type, device & OS version, screen size, and crash/error logs (technical only)."
+     ]
+    },
+    {
+     "heading": "3. How we use it",
+     "paragraphs": [
+      "To create and manage your account, provide study content and AI features, track progress, keep bookmarks, and secure the service (rate-limiting, abuse blocking)."
+     ]
+    },
+    {
+     "heading": "4. How we protect it",
+     "paragraphs": [
+      "Data is stored on Supabase (PostgreSQL, auth, storage) under our processor agreement. The back-end API runs on Google Firebase Cloud Functions (United States, us-central1). We use HTTPS/TLS, hashed passwords, per-user row-level security, strict CORS, per-IP rate limiting, and secure, httpOnly session cookies in production."
+     ]
+    },
+    {
+     "heading": "5. Who we share it with (processors)",
+     "paragraphs": [
+      "We do not sell personal data. We use these service providers: Provider Handles Role",
+      "Data may be processed in Nepal and in provider regions including the United States (API) and India/US/EU data centers."
+     ]
+    },
+    {
+     "heading": "6. Cookies",
+     "paragraphs": [
+      "Two httpOnly session cookies (sb-access-token, sb-refresh-token) keep you signed in. No advertising or analytics cookies. See the Cookie Policy."
+     ]
+    },
+    {
+     "heading": "7. What we do NOT collect",
+     "paragraphs": [
+      "No advertising identifiers, no third-party trackers, no precise GPS, and we do not sell data."
+     ]
+    },
+    {
+     "heading": "8. Your rights",
+     "paragraphs": [
+      "You can access, correct, delete, or export your data. Email sahrocky81@gmail.com"
+     ]
+    },
+    {
+     "heading": "9. Children's privacy",
+     "paragraphs": [
+      "For +2 secondary students. We do not knowingly collect data from under-13 children. Contact us to delete any by mistake."
+     ]
+    },
+    {
+     "heading": "10. Retention & security",
+     "paragraphs": [
+      "Account data kept while active; deleted on request. AI history kept with your account. Uploaded files kept until removed. Reasonable safeguards apply; no transmission is 100% secure."
+     ]
+    },
+    {
+     "heading": "11. Changes & contact",
+     "paragraphs": [
+      "Changes are posted with a new “Last updated” date. Email: sahrocky81@gmail.com",
+      "Address: Kalaiya-25, Bara, Madhesh Province, Nepal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "terms",
+   "title": "Terms of Service",
+   "updated": "14 October 2026",
+   "intro": null,
+   "sections": [
+    {
+     "heading": "1. The service",
+     "paragraphs": [
+      "Ravikisan's Platform is an educational study platform for NEB Class 11 & 12 (+2) students. It is a learning aid, not a substitute for your syllabus, textbooks, teachers, or exam-authority guidance."
+     ]
+    },
+    {
+     "heading": "2. Eligibility & accounts",
+     "paragraphs": [
+      "You must be able to form a binding contract or have parental consent.",
+      "Create your account and sign in to open your study home.",
+      "Provide a valid email and keep credentials confidential; you are responsible for account activity."
+     ]
+    },
+    {
+     "heading": "3. Content",
+     "paragraphs": [
+      "Content is for educational purposes only. AI answers and figures are aids, not exam guarantees — verify against the official NEB syllabus. We do not guarantee completeness or error-free content."
+     ]
+    },
+    {
+     "heading": "4. Acceptable use",
+     "paragraphs": [
+      "Do not use the Service for fraud, unlawful acts, harassment, hacking, reverse-engineering, circumventing rate/credit limits or approvals, uploading malicious/infringing files, or harming others."
+     ]
+    },
+    {
+     "heading": "5. AI features & credits",
+     "paragraphs": [
+      "[Confidential details are hidden — talk with the owner to receive them.]"
+     ]
+    },
+    {
+     "heading": "6. Purchases & premium",
+     "paragraphs": [
+      "Paid features are governed by the Purchase & Refund Policy"
+     ]
+    },
+    {
+     "heading": "7. Intellectual property",
+     "paragraphs": [
+      "The Service, design, and our original content are owned by the operator; you get a limited, non-exclusive, revocable license for personal, non-commercial study. You own your uploads; you license us to store/display them to run the Service."
+     ]
+    },
+    {
+     "heading": "8. Disclaimers",
+     "paragraphs": [
+      "Independence: {INDEPENDENCE_DISCLAIMER} Official government sources",
+      "The Service is provided “as is” and “as available” without warranties, including fitness for a particular exam. We do not guarantee uninterrupted service."
+     ]
+    },
+    {
+     "heading": "9. Limitation of liability",
+     "paragraphs": [
+      "To the maximum extent permitted, we are not liable for indirect, incidental, or consequential damages or losses from relying on AI/study content. Total liability is limited to amounts paid in the preceding 3 months (or as required by law)."
+     ]
+    },
+    {
+     "heading": "10. Indemnity",
+     "paragraphs": [
+      "You agree to defend and hold us harmless from claims arising from your breach or misuse."
+     ]
+    },
+    {
+     "heading": "11. Termination",
+     "paragraphs": [
+      "We may suspend or terminate your account at any time for breach or at our discretion; data may be deleted after notice."
+     ]
+    },
+    {
+     "heading": "12. Changes",
+     "paragraphs": [
+      "We may update the Service and these Terms; material changes are posted with a new date. Continued use means acceptance."
+     ]
+    },
+    {
+     "heading": "13. Governing law",
+     "paragraphs": [
+      "Governed by the laws of Nepal. Disputes first by discussion, then by the courts of Nepal."
+     ]
+    },
+    {
+     "heading": "14. Contact",
+     "paragraphs": [
+      "Email: sahrocky81@gmail.com"
+     ]
+    }
+   ]
+  }
+ ]
+}

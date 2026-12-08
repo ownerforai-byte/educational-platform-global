@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { INDEPENDENCE_DISCLAIMER } from "@/components/platform/independence-disclaimer";
+import { ConfidentialBlur } from "@/components/platform/confidential-blur";
 import { OFFICIAL_GOVERNMENT_SOURCES } from "@/lib/official-government-sources";
 import { LegalDoc } from "../legal-doc";
 
@@ -32,7 +33,7 @@ export default function PrivacyPolicy() {
         <ul>
           <li>Operator: <code>Ravikisan</code></li>
           <li>Country: Nepal</li>
-          <li>Support email: <a className="font-medium" href="mailto:sahrocky81@gmail.com">sahrocky81@gmail.com</a></li>
+          <li>Support email: <ConfidentialBlur><ConfidentialBlur>sahrocky81@gmail.com</ConfidentialBlur></ConfidentialBlur></li>
         </ul>
         <h3>Independence disclaimer</h3>
         <p>
@@ -148,7 +149,7 @@ export default function PrivacyPolicy() {
         <h2>8. Your rights</h2>
         <p>
           You can access, correct, delete, or export your data. Email{" "}
-          <a className="font-medium" href="mailto:sahrocky81@gmail.com">sahrocky81@gmail.com</a> from your
+          <ConfidentialBlur><ConfidentialBlur>sahrocky81@gmail.com</ConfidentialBlur></ConfidentialBlur> from your
           account address.
         </p>
       </section>
@@ -174,7 +175,7 @@ export default function PrivacyPolicy() {
         <h2>11. Changes &amp; contact</h2>
         <p>
           Changes are posted with a new “Last updated” date. Email:{" "}
-          <a className="font-medium" href="mailto:sahrocky81@gmail.com">sahrocky81@gmail.com</a>
+          <ConfidentialBlur><ConfidentialBlur>sahrocky81@gmail.com</ConfidentialBlur></ConfidentialBlur>
         </p>
         <p>
           Address: <code>Kalaiya-25, Bara, Madhesh Province, Nepal</code>

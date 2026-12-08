@@ -284,7 +284,10 @@ fun CreditsScreen(
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            "Leave a message to this email; sahrocky81@gmail.com for premium status and full access.",
+                            // Owner 2026-12-08: blur confidential details — the
+                            // support email is no longer printed in the UI; the
+                            // notice board carries the official contact channels.
+                            "Want premium access? Talk with the owner — contact channels are on the notice board.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

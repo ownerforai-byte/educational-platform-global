@@ -225,8 +225,7 @@ private fun BrandMark(
                 letterSpacing = (-0.25).sp,
             ),
             color = colors.onBackground,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            
         )
     }
 }

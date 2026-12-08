@@ -246,8 +246,6 @@ fun AppDrawerSheet(
                         text = "Verner",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
                     )
                     Text(
                         text = state.user?.email ?: "${accessLabel(state.access)} Mode",
