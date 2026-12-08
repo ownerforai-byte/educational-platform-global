@@ -65,13 +65,14 @@ export const studyRemindersCron = onSchedule(
 );
 
 /**
- * Every 30 minutes — pre-generate Veer's full answer for a previous-year
- * question and push it, walking the subjects one by one (subject = slot %
- * subject count, so each subject gets a turn in rotation).
+ * Every 15 minutes (owner request) — Veer writes six solved 8-mark NEB
+ * questions with diagrams for the next subject in rotation, saves the set as
+ * a chat session and emails the full answer. Subject = 15-minute slot %
+ * subject count, so every subject comes up one by one.
  */
 export const pyqAwareReminderCron = onSchedule(
   {
-    schedule: "*/30 * * * *",
+    schedule: "*/15 * * * *",
     timeZone: "Asia/Kathmandu",
     retryCount: 0,
     timeoutSeconds: 540,

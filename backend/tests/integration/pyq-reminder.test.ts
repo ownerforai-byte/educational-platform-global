@@ -1,9 +1,9 @@
 import { describe, expect, test, vi } from "vitest";
 
 /**
- * PYQ-aware Veer reminder: every 30 minutes, pick one previous-year question
- * from the current subject in rotation, pre-generate the answer with Veer,
- * THEN push it. The push must always carry an answer that already exists.
+ * 15-minute Veer answer digest: one subject per slot in rotation, six solved
+ * 8-mark NEB questions with diagrams, saved as a chat session and emailed in
+ * full to the configured addresses.
  */
 
 vi.mock("node:fs/promises", () => ({
@@ -24,7 +24,7 @@ vi.mock("node:fs/promises", () => ({
     const subject = String(file).includes("biology") ? "biology" : "physics";
     return JSON.stringify({
       title: "NEB 2023",
-      questions: [{ question: `${subject}: State and explain Newton's second law.`, marks: 4 }],
+      questions: [{ question: `${subject}: State and explain Newton's second law.`, marks: 8 }],
     });
   }),
 }));
@@ -33,17 +33,42 @@ vi.mock("../../src/utils/paths", () => ({
   resolveDataPath: (...parts: string[]) => parts.join("/"),
 }));
 
-const agnes = vi.fn(async (_messages: unknown) => "Newton's second law: F = ma. Full worked answer …");
+const agnes = vi.fn(
+  async (_messages: unknown) =>
+    "## Q1. (8 marks) Explain Newton's second law.\n**Answer.** F = ma (mass in kg).\n```svg Force diagram\n<svg viewBox=\"0 0 10 10\"><circle cx=\"5\" cy=\"5\" r=\"4\"/></svg>\n```",
+);
 vi.mock("../../src/ai/service", () => ({
   agnesComplete: (messages: unknown) => agnes(messages),
 }));
 
-const pushed = vi.fn();
-vi.mock("../../src/notifications/notification.service", () => ({
-  sendNotification: (userId: string, payload: unknown) => {
-    pushed(userId, payload);
-    return Promise.resolve({ sent: true, kind: "study_reminder" });
-  },
+vi.mock("../../src/ai/media/diagram-search", () => ({
+  fetchDiagrams: vi.fn(async (_question: string, limit: number) =>
+    Array.from({ length: Math.min(limit, 2) }, (_, i) => ({
+      url: `https://upload.wikimedia.org/x${i}.png`,
+      file: `File:Force diagram ${i}.svg`,
+      license: "CC BY-SA 4.0",
+      width: 900,
+      height: 600,
+    })),
+  ),
+}));
+vi.mock("../../src/ai/media/google-diagrams", () => ({
+  fetchGoogleDiagrams: vi.fn(async (_query: string, _terms: string[], limit: number) =>
+    Array.from({ length: Math.min(limit, 2) }, (_, i) => ({
+      url: `https://example.org/g${i}.png`,
+      page: "",
+      title: `force diagram ${i}`,
+      snippet: "",
+      width: 800,
+      height: 600,
+    })),
+  ),
+}));
+
+const saved = vi.fn(async (_userId: string, _session: string, _messages: unknown) => ({ migrated: true as const, saved: 2 }));
+vi.mock("../../src/services/chat-history.service", () => ({
+  saveChatBatch: (userId: string, session: string, messages: unknown) =>
+    saved(userId, session, messages),
 }));
 
 const mailed = vi.fn();
@@ -57,10 +82,15 @@ vi.mock("../../src/utils/mailer", () => ({
 import {
   isQuietHours,
   renderAnswerHtml,
-  sendPyqAwareReminder,
-  slotOf,
   subjectForSlot,
 } from "../../src/notifications/pyq-reminder.service";
+import {
+  MIN_DIAGRAMS_PER_SUBJECT,
+  QUESTIONS_PER_SUBJECT,
+  SLOT_MINUTES,
+  sendSubjectAnswerDigest,
+  slotOf15,
+} from "../../src/notifications/subject-answer-digest.service";
 
 describe("renderAnswerHtml", () => {
   test("renders math with KaTeX, keeps safe SVG, and turns figures into real visuals", async () => {
@@ -101,12 +131,13 @@ describe("quiet hours (23:00–03:30 Nepal)", () => {
     expect(isQuietHours(new Date("2026-12-05T10:00:00Z"))).toBe(false); // 15:45
   });
 
-  test("sendPyqAwareReminder sends nothing during quiet hours", async () => {
-    pushed.mockClear();
-    const result = await sendPyqAwareReminder("user-a", { now: new Date("2026-12-05T19:45:00Z") });
+  test("the digest sends nothing during quiet hours", async () => {
+    saved.mockClear();
+    mailed.mockClear();
+    const result = await sendSubjectAnswerDigest("user-a", { now: new Date("2026-12-05T19:45:00Z") });
     expect(result.sent).toBe(false);
     expect(result.reason).toContain("Quiet hours");
-    expect(pushed).not.toHaveBeenCalled();
+    expect(mailed).not.toHaveBeenCalled();
   });
 });
 
@@ -118,69 +149,51 @@ describe("subject rotation", () => {
     expect(subjectForSlot(subjects, 2)).toBe("biology");
   });
 
-  test("a 30-minute slot changes twice per hour", () => {
-    expect(slotOf(new Date("2026-12-05T07:00:00Z"))).toBe(14);
-    expect(slotOf(new Date("2026-12-05T07:29:59Z"))).toBe(14);
-    expect(slotOf(new Date("2026-12-05T07:30:00Z"))).toBe(15);
+  test("the slot advances every 15 minutes", () => {
+    expect(SLOT_MINUTES).toBe(15);
+    expect(slotOf15(new Date("2026-12-05T07:00:00Z"))).toBe(28);
+    expect(slotOf15(new Date("2026-12-05T07:14:59Z"))).toBe(28);
+    expect(slotOf15(new Date("2026-12-05T07:15:00Z"))).toBe(29);
   });
 });
 
-describe("sendPyqAwareReminder", () => {
-  test("pre-generates the answer, then pushes it with the question and subject", async () => {
-    agnes.mockClear();
-    pushed.mockClear();
-    const result = await sendPyqAwareReminder("user-a", { now: new Date("2026-12-05T07:00:00Z") });
-    expect(result.sent).toBe(true);
-    expect(result.subject).toBe("biology");
-    expect(result.questionKey).toBeTruthy();
-    // The AI ran BEFORE the push, and the push carries its exact output.
-    expect(agnes).toHaveBeenCalledTimes(1);
-    expect(pushed).toHaveBeenCalledTimes(1);
-    const [userId, payload] = pushed.mock.calls[0] as [
-      string,
-      { title: string; body: string; deepLink: string; metadata: { answer: string; question: string; subject: string } },
-    ];
-    expect(userId).toBe("user-a");
-    expect(payload.title).toContain("Biology");
-    expect(payload.metadata.subject).toBe("biology");
-    expect(payload.metadata.answer).toContain("F = ma");
-    expect(payload.metadata.question).toContain("Newton");
-    expect(payload.deepLink).toContain("/chat?session=pyq-aware-biology-2026-12-05-14");
-  });
-
-  test("the next 30-minute slot moves to the next subject", async () => {
-    pushed.mockClear();
-    const result = await sendPyqAwareReminder("user-a", { now: new Date("2026-12-05T07:30:00Z") });
-    expect(result.subject).toBe("physics");
-  });
-
-  test("is idempotent per user+slot when the caller says it already sent", async () => {
-    pushed.mockClear();
-    const result = await sendPyqAwareReminder("user-a", { alreadySent: true });
-    expect(result.sent).toBe(false);
-    expect(pushed).not.toHaveBeenCalled();
-  });
-
-  test("every configured address gets the FULL answer by Gmail, not a push", async () => {
+describe("sendSubjectAnswerDigest", () => {
+  test("writes six 8-mark questions, saves the session and emails it", async () => {
     const original = { owner: process.env.OWNER_EMAIL, list: process.env.PYQ_ANSWER_EMAILS };
     process.env.OWNER_EMAIL = "owner@example.com";
     process.env.PYQ_ANSWER_EMAILS = "second@example.com, OWNER@example.com";
     try {
-      pushed.mockClear();
+      agnes.mockClear();
+      saved.mockClear();
       mailed.mockClear();
-      const result = await sendPyqAwareReminder("owner@example.com", {
+      const result = await sendSubjectAnswerDigest("owner@example.com", {
         now: new Date("2026-12-05T07:00:00Z"),
       });
+
       expect(result.sent).toBe(true);
-      expect(pushed).not.toHaveBeenCalled();
-      // Two unique addresses (the duplicate owner entry is folded).
+      expect(result.subject).toBe("biology"); // slot 28 → sorted list picks biology
+      // Veer was asked for the six-question 8-mark set.
+      const prompt = JSON.stringify(agnes.mock.calls[0][0]);
+      expect(prompt).toContain(`${QUESTIONS_PER_SUBJECT} questions`);
+      expect(prompt).toContain("8 marks");
+
+      // Saved as a real chat session so the app and website can open it.
+      expect(saved).toHaveBeenCalledTimes(1);
+      const [userId, session] = saved.mock.calls[0] as [string, string];
+      expect(userId).toBe("owner@example.com");
+      expect(session).toContain("veer-answer-biology-");
+
+      // Emailed in full to both unique addresses.
       expect(mailed).toHaveBeenCalledTimes(2);
-      const sentTo = mailed.mock.calls.map((call) => (call[0] as { to: string }).to);
-      expect([...sentTo].sort()).toEqual(["owner@example.com", "second@example.com"]);
-      // Untruncated: the whole generated answer is in each email.
+      const sentTo = mailed.mock.calls.map((call) => (call[0] as { to: string }).to).sort();
+      expect(sentTo).toEqual(["owner@example.com", "second@example.com"]);
       const mail = mailed.mock.calls[0][0] as { html: string; text: string };
-      expect(mail.text).toContain("Newton's second law: F = ma. Full worked answer …");
-      expect(mail.html).toContain("F = ma");
+      expect(mail.text).toContain("Newton's second law");
+      expect(mail.html).toContain("katex");
+      // Diagrams: Veer's SVG plus the Commons file plus the Google reference.
+      expect(result.diagrams).toBeGreaterThanOrEqual(MIN_DIAGRAMS_PER_SUBJECT);
+      expect(mail.text).toContain("upload.wikimedia.org");
+      expect(mail.text).toContain("google.com/search?tbm=isch");
     } finally {
       for (const [key, value] of [["OWNER_EMAIL", original.owner], ["PYQ_ANSWER_EMAILS", original.list]] as const) {
         if (value === undefined) delete process.env[key];
@@ -189,12 +202,10 @@ describe("sendPyqAwareReminder", () => {
     }
   });
 
-  test("never pushes without an answer", async () => {
-    pushed.mockClear();
-    agnes.mockRejectedValueOnce(new Error("AI down"));
-    const result = await sendPyqAwareReminder("user-b", { now: new Date("2026-12-05T07:00:00Z") });
-    // The bank has no authored solution for this question, so nothing is sent.
+  test("is idempotent per user+slot when the caller says it already sent", async () => {
+    mailed.mockClear();
+    const result = await sendSubjectAnswerDigest("user-a", { alreadySent: true });
     expect(result.sent).toBe(false);
-    expect(pushed).not.toHaveBeenCalled();
+    expect(mailed).not.toHaveBeenCalled();
   });
 });

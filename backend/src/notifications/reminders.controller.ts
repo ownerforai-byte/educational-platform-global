@@ -3,7 +3,7 @@ import { serverError } from "../middleware/error-handler.js";
 import { sendSuccess } from "../lib/response.js";
 import { logger } from "../lib/logger.js";
 import { evaluateAndDispatchAllEligible } from "./notification.service.js";
-import { sendPyqAwareReminder } from "./pyq-reminder.service.js";
+import { sendSubjectAnswerDigest } from "./subject-answer-digest.service.js";
 import { fcmNotificationSender } from "../storage/adapters/fcm.js";
 import type { UserNotificationContext } from "./notification.types.js";
 import {
@@ -163,13 +163,14 @@ router.post("/reminders", async (req: Request, res: Response) => {
 });
 
 /**
- * POST /api/community/cron/pyq-reminders?limit=&userId= — pre-warmed Veer
- * answer for a previous-year question (see ../notifications/pyq-reminder).
+ * POST /api/community/cron/pyq-reminders?limit=&userId= — the 15-minute Veer
+ * answer digest (see ../notifications/subject-answer-digest): every 15 minutes
+ * one subject comes up in rotation and Veer writes six solved 8-mark NEB
+ * questions with diagrams, saved as a chat session and emailed in full.
+ * The route name is kept so the deployed scheduler keeps calling it.
  *
  * `userId` runs one user synchronously (device testing); without it every
- * token holder runs in the background, one question per user per day, so the
- * request returns before the Function timeout and the answer still exists
- * before its notification is pushed.
+ * token holder runs in the background.
  */
 router.post("/pyq-reminders", async (req: Request, res: Response) => {
   if (!cronKeyOk(req)) {
@@ -179,7 +180,7 @@ router.post("/pyq-reminders", async (req: Request, res: Response) => {
   try {
     const single = typeof req.query.userId === "string" ? req.query.userId.trim() : "";
     if (single) {
-      const result = await sendPyqAwareReminder(single);
+      const result = await sendSubjectAnswerDigest(single);
       sendSuccess(res, { queued: 0, results: [{ userId: single, ...result }] });
       return;
     }
@@ -191,8 +192,8 @@ router.post("/pyq-reminders", async (req: Request, res: Response) => {
     if (ids.length === 0) ids = await listTokenHolderIds(limit);
     void (async () => {
       for (const userId of ids) {
-        await sendPyqAwareReminder(userId).catch((err) =>
-          logger.warn("[pyq-reminder] user failed", {
+        await sendSubjectAnswerDigest(userId).catch((err) =>
+          logger.warn("[answer-digest] user failed", {
             userId,
             error: err instanceof Error ? err.message : String(err),
           }),
