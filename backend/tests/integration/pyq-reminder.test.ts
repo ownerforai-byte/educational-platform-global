@@ -131,13 +131,13 @@ describe("quiet hours (23:00–03:30 Nepal)", () => {
     expect(isQuietHours(new Date("2026-12-05T10:00:00Z"))).toBe(false); // 15:45
   });
 
-  test("the digest sends nothing during quiet hours", async () => {
-    saved.mockClear();
-    mailed.mockClear();
-    const result = await sendSubjectAnswerDigest("user-a", { now: new Date("2026-12-05T19:45:00Z") });
-    expect(result.sent).toBe(false);
-    expect(result.reason).toContain("Quiet hours");
-    expect(mailed).not.toHaveBeenCalled();
+  test("the digest keeps running inside quiet hours (email, not a push)", async () => {
+    agnes.mockClear();
+    const result = await sendSubjectAnswerDigest("user-a", {
+      now: new Date("2026-12-05T19:45:00Z"), // 01:30 Nepal
+    });
+    expect(result.reason ?? "").not.toContain("Quiet hours");
+    expect(agnes).toHaveBeenCalledTimes(1);
   });
 });
 

@@ -7,12 +7,7 @@ import { fetchGoogleDiagrams, type GoogleDiagram } from "../ai/media/google-diag
 import { saveChatBatch } from "../services/chat-history.service.js";
 import { sendMail } from "../utils/mailer.js";
 import { logger } from "../lib/logger.js";
-import {
-  answerHtml,
-  answerRecipients,
-  isQuietHours,
-  subjectForSlot,
-} from "./pyq-reminder.service.js";
+import { answerHtml, answerRecipients, subjectForSlot } from "./pyq-reminder.service.js";
 
 /**
  * 15-minute Veer answer digest.
@@ -206,8 +201,10 @@ export async function sendSubjectAnswerDigest(
   opts: { alreadySent?: boolean; now?: Date } = {},
 ): Promise<DigestResult> {
   if (opts.alreadySent) return { sent: false, reason: "Already sent this slot" };
+  // No quiet-hours skip: this digest is delivered by email, not a push, so it
+  // runs around the clock (owner request). The push-based daily reminders
+  // still respect quiet hours.
   const now = opts.now ?? new Date();
-  if (isQuietHours(now)) return { sent: false, reason: "Quiet hours (23:00–03:30 Nepal)" };
 
   const subjects = await listAnswerSubjects();
   const subject = subjectForSlot(subjects, slotOf15(now));
