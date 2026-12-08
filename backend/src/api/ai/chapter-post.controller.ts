@@ -413,25 +413,41 @@ Diagrams use only shape/text SVG primitives (no script, style, defs or external 
 }
 
 /**
- * Top up a set that came back with fewer than ${MIN_SET_DIAGRAMS} drawings,
- * one short request at a time, so a diagram-poor reply never costs a full
- * regeneration. Only safe, allowlisted SVGs are kept.
+ * Top up diagrams so a set reaches the set-wide minimum AND, for Biology,
+ * every written answer reaches its own 2-diagram requirement. Requested per
+ * question, so one request covers all the deficits; only safe, allowlisted
+ * SVGs are kept.
  */
 async function fillDiagramGap(
   questions: ChapterPostQuestion[],
   subjectSlug: string,
   chapterTitle: string,
 ): Promise<void> {
+  const isBiology = subjectSlug.toLowerCase().includes("biology");
+  const wantedFor = (question: ChapterPostQuestion) =>
+    isBiology && question.format !== "mcq"
+      ? Math.max(1, MIN_BIOLOGY_WRITTEN_DIAGRAMS - question.diagrams.length)
+      : 0;
+
   const countDiagrams = () =>
     questions.reduce((sum, question) => sum + question.diagrams.length, 0);
-  let missing = MIN_SET_DIAGRAMS - countDiagrams();
-  if (missing <= 0) return;
+  let setWideMissing = MIN_SET_DIAGRAMS - countDiagrams();
+
+  const requests: string[] = [];
+  questions.forEach((question, index) => {
+    const wanted = wantedFor(question);
+    if (wanted > 0) {
+      requests.push(`${index + 1}. [${question.format}] needs ${wanted} more diagram(s): ${question.prompt.slice(0, 180)}`);
+    }
+  });
+  if (setWideMissing > 0 && requests.length === 0) {
+    const first = questions[0];
+    if (first) requests.push(`1. [${first.format}] add ${setWideMissing} diagram(s): ${first.prompt.slice(0, 180)}`);
+  }
+  if (requests.length === 0) return;
 
   const aiService = getService();
-  const captions = questions.map(
-    (question, index) => `${index + 1}. [${question.format}] ${question.prompt.slice(0, 180)}`,
-  );
-  const request = `${DIAGRAM_LIBRARY_PROMPT}\n\nSubject: ${subjectSlug}\nChapter: ${chapterTitle}\nDraw ${missing} diagram(s), one for each of these items (use their number as "index"):\n${captions.join("\n")}`;
+  const request = `${DIAGRAM_LIBRARY_PROMPT}\n\nSubject: ${subjectSlug}\nChapter: ${chapterTitle}\nDraw the missing diagram(s) for each item below (use its number as "index"; you may return several entries for one index):\n${requests.join("\n")}`;
 
   try {
     const raw = await aiService.chat(getWorkLaneProvider("quiz-generate"), [
@@ -443,17 +459,18 @@ async function fillDiagramGap(
     const parsed = JSON.parse(json) as { diagrams?: unknown };
     if (!Array.isArray(parsed.diagrams)) return;
     for (const item of parsed.diagrams) {
-      if (missing <= 0) break;
       const entry = (item ?? {}) as { index?: unknown; svg?: unknown; caption?: unknown };
       const target = questions[Number(entry.index) - 1];
       if (!target || typeof entry.svg !== "string") continue;
+      // Respect each question's own need so the extras never pile onto one.
+      if (target.diagrams.length >= Math.max(MIN_BIOLOGY_WRITTEN_DIAGRAMS, wantedFor(target))) continue;
       const svg = entry.svg.trim();
       if (svg.length > MAX_DIAGRAM_CHARS || !isSafeSvg(svg)) continue;
       target.diagrams.push({
         svg,
         caption: typeof entry.caption === "string" ? entry.caption.trim().slice(0, MAX_DIAGRAM_CAPTION) : "",
       });
-      missing -= 1;
+      if (target.diagrams.length === 1) setWideMissing -= 1;
     }
   } catch (err) {
     logger.warn("[chapter-post] diagram top-up skipped", {
