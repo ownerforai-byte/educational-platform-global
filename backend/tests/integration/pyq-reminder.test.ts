@@ -35,7 +35,7 @@ vi.mock("../../src/utils/paths", () => ({
 
 const agnes = vi.fn(
   async (_messages: unknown) =>
-    "## Q1. (8 marks) Explain Newton's second law.\n**Answer.** F = ma (mass in kg).\n```svg Force diagram\n<svg viewBox=\"0 0 10 10\"><circle cx=\"5\" cy=\"5\" r=\"4\"/></svg>\n```",
+    "## Q1. (8 marks) Explain Newton's second law.\n**Answer.** F = ma (mass in kg).",
 );
 vi.mock("../../src/ai/service", () => ({
   agnesComplete: (messages: unknown) => agnes(messages),
@@ -43,7 +43,7 @@ vi.mock("../../src/ai/service", () => ({
 
 vi.mock("../../src/ai/media/diagram-search", () => ({
   fetchDiagrams: vi.fn(async (_question: string, limit: number) =>
-    Array.from({ length: Math.min(limit, 2) }, (_, i) => ({
+    Array.from({ length: limit }, (_, i) => ({
       url: `https://upload.wikimedia.org/x${i}.png`,
       file: `File:Force diagram ${i}.svg`,
       license: "CC BY-SA 4.0",
@@ -54,7 +54,7 @@ vi.mock("../../src/ai/media/diagram-search", () => ({
 }));
 vi.mock("../../src/ai/media/google-diagrams", () => ({
   fetchGoogleDiagrams: vi.fn(async (_query: string, _terms: string[], limit: number) =>
-    Array.from({ length: Math.min(limit, 2) }, (_, i) => ({
+    Array.from({ length: limit }, (_, i) => ({
       url: `https://example.org/g${i}.png`,
       page: "",
       title: `force diagram ${i}`,
@@ -209,9 +209,10 @@ describe("sendSubjectAnswerDigest", () => {
       const mail = mailed.mock.calls[0][0] as { html: string; text: string };
       expect(mail.text).toContain("Newton's second law");
       expect(mail.html).toContain("katex");
-      // Diagrams: Veer's SVG plus the Commons file plus the Google reference.
+      // Diagrams: Veer's SVG plus the Commons file plus the 
       expect(result.diagrams).toBeGreaterThanOrEqual(MIN_DIAGRAMS_PER_SUBJECT);
-      expect(mail.text).toContain("upload.wikimedia.org");
+      // Google fills the quota first; Commons is the fallback below it.
+      expect(mail.text).not.toContain("upload.wikimedia.org");
       // Google references embed the real image URL, not a search-page link.
       expect(mail.text).toContain("https://example.org/g0.png");
       expect(mail.text).toContain("Google Images");

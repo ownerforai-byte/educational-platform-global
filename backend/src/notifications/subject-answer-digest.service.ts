@@ -108,20 +108,15 @@ Respond in Markdown. For EACH of the six questions use exactly this shape:
 ## Q1. (8 marks) <question text>
 **Answer.**
 <A full NEB-style answer: define the key terms, state the law/theory, derive or solve with numbered steps and a reason per step, show substitution and units for numericals, and end with the final result. Aim for everything a full-marks answer needs.>
-**Diagram.**
-\`\`\`svg <short caption>
-<svg viewBox="0 0 640 400">…</svg>
-\`\`\`
-<Repeat the Diagram block as many times as needed.>
 
 RULES:
 - Exactly ${QUESTIONS_PER_SUBJECT} questions, each worth ${MARKS_PER_QUESTION} marks.
 - Mix conceptual questions and NEB past-year style questions; vary the chapter within the subject.
 - Write almost every detail: in brackets add the short justification or the value used, e.g. "F = ma (Newton's second law, m in kg, a in m/s²)".
-- Every answer carries AT LEAST ONE detailed, fully labelled SVG drawing of its own; the whole set carries at least ${MIN_DIAGRAMS_PER_SUBJECT}.
-- The SVG is static markup: svg, g, title, desc, path, rect, circle, ellipse, line, polyline, polygon, text, tspan with plain attributes. No script, style, defs, gradients, markers, images or external references.
 - Use $...$ LaTeX for mathematics and chemical equations, and \`\`\`math fences for display equations.
-- Never invent a fact, formula or unit; if a figure reference is attached, draw your own accurate figure instead of embedding it.`;
+- Markdown tables (with the key terms in bold) are welcome wherever a comparison is clearer than prose.
+- Never invent a fact, formula or unit.
+- Do NOT write SVG or any diagram code: real diagrams are attached from Google Images / Wikimedia Commons by the platform.`;
 
 function buildDigestPrompt(subject: string, pyqPrompts: string[]): string {
   return `Write today's solved NEB answer set for the subject: ${subject}.
@@ -131,30 +126,30 @@ ${QUESTIONS_PER_SUBJECT} questions, ${MARKS_PER_QUESTION} marks each, covering d
 Real past-year questions from this subject (style and scope; do not copy them verbatim):
 ${pyqPrompts.length ? pyqPrompts.map((prompt, index) => `${index + 1}. ${prompt}`).join("\n") : "Use the official NEB syllabus and standard board questions."}
 
-Return the Markdown described in the system prompt, with a fully solved answer and at least one labelled SVG diagram per question.`;
+Return the Markdown described in the system prompt, with a fully solved answer for every question. No SVG or diagram code.`;
 }
 
 /**
- * Diagram hunt for one question: Veer's own SVGs stay; Commons files and
- * Google Images references are fetched to top the subject up to its minimum.
+ * Diagram hunt: real images only (Google Images first, Wikimedia Commons as
+ * the fallback), never model-written SVG code.
  */
-async function diagramFallbacks(
-  question: string,
+async function findDiagrams(
+  subject: string,
+  subjectLabel: string,
   wanted: number,
 ): Promise<{ commons: DiagramImage[]; google: GoogleDiagram[] }> {
   if (wanted <= 0) return { commons: [], google: [] };
-  const [commons, google] = await Promise.all([
-    fetchDiagrams(question, wanted).catch(() => [] as DiagramImage[]),
-    fetchGoogleDiagrams(question, [], wanted).catch(() => [] as GoogleDiagram[]),
-  ]);
+  const query = `${subject} NEB diagram`;
+  const google = await fetchGoogleDiagrams(query, [subject, subjectLabel.toLowerCase()], wanted).catch(
+    () => [] as GoogleDiagram[],
+  );
+  const remaining = wanted - google.length;
+  const commons =
+    remaining > 0 ? await fetchDiagrams(query, remaining).catch(() => [] as DiagramImage[]) : [];
   return { commons, google };
 }
 
-function svgCount(markdown: string): number {
-  return (markdown.match(/```svg/gi) ?? []).length;
-}
-
-/** The real-image references appended after Veer's own drawings. */
+/** The real-image references that illustrate the set. */
 function figureMarkdown(
   subjectLabel: string,
   commons: DiagramImage[],
@@ -230,8 +225,7 @@ export async function sendSubjectAnswerDigest(
   if (!generated) return { sent: false, subject, reason: "No answer could be produced" };
 
   const subjectLabel = subject.charAt(0).toUpperCase() + subject.slice(1);
-  const shortfall = Math.max(0, MIN_DIAGRAMS_PER_SUBJECT - svgCount(generated));
-  const { commons, google } = await diagramFallbacks(`${subject} NEB diagram`, shortfall);
+  const { commons, google } = await findDiagrams(subject, subjectLabel, MIN_DIAGRAMS_PER_SUBJECT);
   const withFigures = [generated, figureMarkdown(subjectLabel, commons, google)]
     .filter(Boolean)
     .join("\n\n");
@@ -280,6 +274,6 @@ export async function sendSubjectAnswerDigest(
     sent,
     subject,
     sessionId,
-    diagrams: svgCount(withFigures) + commons.length + google.length,
+    diagrams: commons.length + google.length,
   };
 }
