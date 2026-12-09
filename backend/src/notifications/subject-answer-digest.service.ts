@@ -37,6 +37,85 @@ export function slotOf15(now = new Date()): number {
   return Math.floor((now.getUTCHours() * 60 + now.getUTCMinutes()) / SLOT_MINUTES);
 }
 
+/**
+ * Which chapters each subject may use for now (owner request). "all" walks
+ * every chapter; a list restricts the walk to those chapter folders, in the
+ * listed order's spirit but still sorted by the tree (grade 11 first).
+ */
+export const DIGEST_SCOPE: Record<string, "all" | string[]> = {
+  biology: [
+    // cell biology, floral diversity, microbiology, faunal diversity
+    "biomolecules-and-cell-biology",
+    "floral-diversity",
+    "introductory-microbiology",
+    "faunal-diversity",
+  ],
+  physics: [
+    // physical quantity, vectors, kinematics, dynamics
+    "physical-quantities",
+    "vectors",
+    "kinematics",
+    "dynamics",
+    // the complete heat portion
+    "heat-and-temperature",
+    "quantity-of-heat",
+    "rate-of-heat-flow",
+    "thermal-expansion",
+    "thermodynamics",
+    "ideal-gas",
+    // optics: reflection, refraction, lenses, prisms, dispersion
+    "reflection-at-curved-mirror",
+    "refraction-at-plane-surfaces",
+    "lenses",
+    "refraction-through-prisms",
+    "dispersion",
+    // electrostatics — all
+    "electric-charges",
+    "electric-field",
+    "potential-potential-difference-and-potential-energy",
+    "capacitor",
+    "electrostatics",
+  ],
+  chemistry: [
+    // unit 1 foundations, atomic structure, periodic table, bonding
+    "foundation-and-fundamentals",
+    "atomic-structure",
+    "classification-of-elements",
+    "classification-of-elements-and-periodic-table",
+    "chemical-bonding-and-shapes-of-molecules",
+    // oxidation and reduction, states of matter, equilibrium, organic
+    "oxidation-and-reduction",
+    "oxidation-reduction",
+    "states-of-matter",
+    "chemical-equilibrium",
+    "basic-concept-of-organic-chemistry",
+    "fundamental-principles-of-organic-chemistry",
+    "fundamental-principles-organic",
+    "hydrocarbons",
+    "aromatic-hydrocarbons",
+  ],
+  mathematics: [
+    // matrices, quadratic equations, complex numbers, sequences & series
+    "algebra",
+    // analytical geometry (all three chapters) + inverse trigonometry
+    "analytic-geometry",
+    "trigonometry",
+    "three-dimensional-geometry",
+    // calculus: limits, continuity, derivatives
+    "calculus",
+    "limits-and-continuity",
+    "differentiation",
+  ],
+  english: "all",
+  nepali: "all",
+};
+
+/** The scope for a subject (unlisted subjects keep every chapter). */
+export function scopeFor(subject: string): "all" | string[] {
+  const key = Object.keys(DIGEST_SCOPE).find((name) => subject.toLowerCase().includes(name));
+  return key ? DIGEST_SCOPE[key] : "all";
+}
+
 const CHAPTER_CURSOR_KEY = "answer-digest/chapter-cursor.json";
 
 type ChapterCursor = Record<string, number>;
@@ -89,8 +168,13 @@ async function chaptersOf(subject: string): Promise<string[]> {
         const chapterEntries = await readdir(path.join(root, classDir, subjectEntry.name), {
           withFileTypes: true,
         });
+        // Owner scope: only the listed chapters for now (English/Nepali: all).
+        const scope = scopeFor(subject);
+        const allowed = scope === "all" ? null : new Set(scope);
         for (const chapter of chapterEntries.sort((a, b) => a.name.localeCompare(b.name))) {
-          if (chapter.isDirectory() && !found.includes(chapter.name)) found.push(chapter.name);
+          if (!chapter.isDirectory()) continue;
+          if (allowed && !allowed.has(chapter.name)) continue;
+          if (!found.includes(chapter.name)) found.push(chapter.name);
         }
       }
     } catch {

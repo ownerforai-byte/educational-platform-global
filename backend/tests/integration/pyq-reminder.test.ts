@@ -17,13 +17,14 @@ vi.mock("node:fs/promises", () => ({
     }
     if (d.endsWith("biology") || d.endsWith("physics")) {
       // The content tree (chapter cursor) and the PYQ bank share these folders.
+      // Real scoped chapter ids, so the owner scope lets them through.
       return [
         { name: "01-neb-2023.json", isDirectory: () => false, isFile: () => true },
-        { name: "first-chapter", isDirectory: () => true, isFile: () => false },
-        { name: "second-chapter", isDirectory: () => true, isFile: () => false },
+        { name: "kinematics", isDirectory: () => true, isFile: () => false },
+        { name: "floral-diversity", isDirectory: () => true, isFile: () => false },
       ];
     }
-    if (d.endsWith("first-chapter") || d.endsWith("second-chapter")) return [];
+    if (d.endsWith("kinematics") || d.endsWith("floral-diversity")) return [];
     if (d.endsWith("notes/concepts")) {
       return [{ name: "class-11", isDirectory: () => true, isFile: () => false }];
     }
