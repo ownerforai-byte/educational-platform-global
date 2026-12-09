@@ -85,8 +85,7 @@ import {
   subjectForSlot,
 } from "../../src/notifications/pyq-reminder.service";
 import {
-  MIN_DIAGRAMS_PER_SUBJECT,
-  QUESTIONS_PER_SUBJECT,
+  MIN_DIAGRAMS_PER_SET,
   SLOT_MINUTES,
   sendSubjectAnswerDigest,
   slotOf15,
@@ -190,17 +189,20 @@ describe("sendSubjectAnswerDigest", () => {
       });
 
       expect(result.sent).toBe(true);
-      expect(result.subject).toBe("biology"); // slot 28 → sorted list picks biology
-      // Veer was asked for the six-question 8-mark set.
+      // One question per subject: the test catalogue has biology + physics.
+      expect(result.subject).toBe("biology+physics");
+      // Veer was asked for one 8-mark question from each subject.
       const prompt = JSON.stringify(agnes.mock.calls[0][0]);
-      expect(prompt).toContain(`${QUESTIONS_PER_SUBJECT} questions`);
-      expect(prompt).toContain("8 marks");
+      expect(prompt).toContain("ONE 8-mark question from EACH");
+      expect(prompt).toContain("1. biology");
+      expect(prompt).toContain("2. physics");
+      expect(prompt).toContain("grade 11 first");
 
       // Saved as a real chat session so the app and website can open it.
       expect(saved).toHaveBeenCalledTimes(1);
       const [userId, session] = saved.mock.calls[0] as [string, string];
       expect(userId).toBe("owner@example.com");
-      expect(session).toContain("veer-answer-biology-");
+      expect(session).toContain("veer-answer-mixed-");
 
       // Emailed in full to both unique addresses.
       expect(mailed).toHaveBeenCalledTimes(2);
@@ -209,8 +211,8 @@ describe("sendSubjectAnswerDigest", () => {
       const mail = mailed.mock.calls[0][0] as { html: string; text: string };
       expect(mail.text).toContain("Newton's second law");
       expect(mail.html).toContain("katex");
-      // Diagrams: Veer's SVG plus the Commons file plus the 
-      expect(result.diagrams).toBeGreaterThanOrEqual(MIN_DIAGRAMS_PER_SUBJECT);
+      // Diagrams: real image sources for the subjects in the set.
+      expect(result.diagrams).toBeGreaterThanOrEqual(MIN_DIAGRAMS_PER_SET);
       // Google fills the quota first; Commons is the fallback below it.
       expect(mail.text).not.toContain("upload.wikimedia.org");
       // Google references embed the real image URL, not a search-page link.

@@ -12,18 +12,19 @@ import { answerHtml, answerRecipients, subjectForSlot } from "./pyq-reminder.ser
 /**
  * 15-minute Veer answer digest.
  *
- * Every 15 minutes, one subject comes up in rotation. For it Veer writes SIX
- * 8-mark questions (conceptual + past-year style) and a full NEB-exam answer
- * for each, illustrated with at least FIVE diagrams (self-drawn SVG first,
- * then real Wikimedia Commons files, then Google Images references when the
- * CSE is configured). The answer is saved as a chat session (so it opens in
+ * Every 15 minutes Veer writes SIX 8-mark questions, ONE from each of the six
+ * subjects (ordered by chapter, prioritising the most important, conceptual
+ * and past-year questions; grade 11 first). Each gets a full NEB-exam answer,
+ * and real diagram images are attached from Google Images (when configured)
+ * or Wikimedia Commons. The set is saved as a chat session (so it opens in
  * the app and on the website) and emailed in full to the configured Gmail
  * recipients, since a push can only carry a couple of lines.
  */
 
-export const QUESTIONS_PER_SUBJECT = 6;
+/** Six subjects → six questions, one each. */
+export const QUESTIONS_PER_SET = 6;
 export const MARKS_PER_QUESTION = 8;
-export const MIN_DIAGRAMS_PER_SUBJECT = 5;
+export const MIN_DIAGRAMS_PER_SET = 5;
 /** The 15-minute cadence: slot = minutes of the UTC day / 15. */
 export const SLOT_MINUTES = 15;
 
@@ -60,15 +61,21 @@ export async function listAnswerSubjects(): Promise<string[]> {
   return [...subjects].sort();
 }
 
-/** A few real past-year questions of one subject, as prompts to model on. */
-async function samplePyqPrompts(subject: string, limit = 6): Promise<string[]> {
+/**
+ * Real past-year questions of one subject, as prompts to model on. Class
+ * folders are visited in increasing order (grade 11 before 12) and files in
+ * the order they appear in the bank (roughly chapter order), so the first
+ * prompts are grade-11, chapter-ordered questions.
+ */
+async function samplePyqPrompts(subject: string, limit = 4): Promise<string[]> {
   const prompts: string[] = [];
   const root = resolveDataPath(PYQ_ROOT);
   let classDirs: string[] = [];
   try {
     classDirs = (await readdir(root, { withFileTypes: true }))
       .filter((entry) => entry.isDirectory())
-      .map((entry) => entry.name);
+      .map((entry) => entry.name)
+      .sort();
   } catch {
     return prompts;
   }
@@ -77,7 +84,7 @@ async function samplePyqPrompts(subject: string, limit = 6): Promise<string[]> {
     const subjectDir = path.join(root, classDir, subject);
     let files: string[] = [];
     try {
-      files = (await readdir(subjectDir)).filter((name) => name.endsWith(".json")).slice(0, MAX_BANK_FILES);
+      files = (await readdir(subjectDir)).filter((name) => name.endsWith(".json")).sort().slice(0, MAX_BANK_FILES);
     } catch {
       continue;
     }
@@ -101,31 +108,48 @@ async function samplePyqPrompts(subject: string, limit = 6): Promise<string[]> {
   return prompts;
 }
 
-const DIGEST_SYSTEM_PROMPT = `You are Veer, the NEB (+2) exam-setter and examiner for the Ravikishan platform. You write a complete solved answer set for ONE subject in the official NEB board-exam style.
+const DIGEST_SYSTEM_PROMPT = `You are Veer, the NEB (+2) exam-setter and examiner for the Ravikishan platform. You write one complete solved 8-mark question for EACH of the six subjects, in the official NEB board-exam style.
 
-Respond in Markdown. For EACH of the six questions use exactly this shape:
-
-## Q1. (8 marks) <question text>
+Respond in Markdown, one block per subject in the order given:
+## Q1. (8 marks) <subject>: <question text>
 **Answer.**
 <A full NEB-style answer: define the key terms, state the law/theory, derive or solve with numbered steps and a reason per step, show substitution and units for numericals, and end with the final result. Aim for everything a full-marks answer needs.>
 
+CHOOSING EACH QUESTION (one per subject):
+- Pick it from that subject's chapters IN INCREASING chapter order, from the earliest chapter not yet covered by the earlier items of this set.
+- Give MORE PRIORITY to the most important, conceptual and past-year questions: a core concept or a real NEB/PYQ-style question beats a trivial one-liner.
+- Grade 11 (class 11) questions come first for now; use grade 12 only when grade 11 has nothing suitable for that subject.
+- If past-year questions are supplied for a subject, model yours on them (never copy verbatim).
+
 RULES:
-- Exactly ${QUESTIONS_PER_SUBJECT} questions, each worth ${MARKS_PER_QUESTION} marks.
-- Mix conceptual questions and NEB past-year style questions; vary the chapter within the subject.
+- Exactly ${QUESTIONS_PER_SET} questions, one per subject, each worth ${MARKS_PER_QUESTION} marks.
 - Write almost every detail: in brackets add the short justification or the value used, e.g. "F = ma (Newton's second law, m in kg, a in m/s²)".
 - Use $...$ LaTeX for mathematics and chemical equations, and \`\`\`math fences for display equations.
 - Markdown tables (with the key terms in bold) are welcome wherever a comparison is clearer than prose.
 - Never invent a fact, formula or unit.
 - Do NOT write SVG or any diagram code: real diagrams are attached from Google Images / Wikimedia Commons by the platform.`;
 
-function buildDigestPrompt(subject: string, pyqPrompts: string[]): string {
-  return `Write today's solved NEB answer set for the subject: ${subject}.
+function buildDigestPrompt(
+  subjects: string[],
+  pyqBySubject: Record<string, string[]>,
+): string {
+  const subjectLines = subjects
+    .map((subject, index) => {
+      const prompts = pyqBySubject[subject] ?? [];
+      return [
+        `${index + 1}. ${subject}`,
+        prompts.length
+          ? `   past-year questions (style and scope; do not copy): ${prompts.join(" | ")}`
+          : `   no past-year sample available; use the NEB syllabus and standard board questions.`,
+      ].join("\n");
+    })
+    .join("\n");
 
-${QUESTIONS_PER_SUBJECT} questions, ${MARKS_PER_QUESTION} marks each, covering different chapters of ${subject}.
+  return `Write today's solved NEB answer set: ONE ${MARKS_PER_QUESTION}-mark question from EACH of these ${subjects.length} subjects, in this order:
 
-Real past-year questions from this subject (style and scope; do not copy them verbatim):
-${pyqPrompts.length ? pyqPrompts.map((prompt, index) => `${index + 1}. ${prompt}`).join("\n") : "Use the official NEB syllabus and standard board questions."}
+${subjectLines}
 
+For each subject: choose a chapter in increasing order, prioritising important, conceptual and past-year questions, grade 11 first.
 Return the Markdown described in the system prompt, with a fully solved answer for every question. No SVG or diagram code.`;
 }
 
@@ -211,33 +235,54 @@ export async function sendSubjectAnswerDigest(
   // still respect quiet hours.
   const now = opts.now ?? new Date();
 
-  const subjects = await listAnswerSubjects();
-  const subject = subjectForSlot(subjects, slotOf15(now));
-  if (!subject) return { sent: false, reason: "No subjects available" };
+  // One question from each of the six subjects, in the catalogue's order.
+  const allSubjects = await listAnswerSubjects();
+  if (allSubjects.length === 0) return { sent: false, reason: "No subjects available" };
+  const subjects = allSubjects.slice(0, QUESTIONS_PER_SET);
 
-  const pyqPrompts = await samplePyqPrompts(subject);
+  const pyqEntries = await Promise.all(
+    subjects.map(async (subject) => [subject, await samplePyqPrompts(subject)] as const),
+  );
+  const pyqBySubject = Object.fromEntries(pyqEntries);
+
   const generated = (
     await agnesComplete([
       { role: "system", content: DIGEST_SYSTEM_PROMPT },
-      { role: "user", content: buildDigestPrompt(subject, pyqPrompts) },
+      { role: "user", content: buildDigestPrompt(subjects, pyqBySubject) },
     ] satisfies AIChatMessage[])
   ).trim();
-  if (!generated) return { sent: false, subject, reason: "No answer could be produced" };
+  if (!generated) return { sent: false, reason: "No answer could be produced" };
 
-  const subjectLabel = subject.charAt(0).toUpperCase() + subject.slice(1);
-  const { commons, google } = await findDiagrams(subject, subjectLabel, MIN_DIAGRAMS_PER_SUBJECT);
-  const withFigures = [generated, figureMarkdown(subjectLabel, commons, google)]
-    .filter(Boolean)
-    .join("\n\n");
+  // Real diagram images (Google first, Commons fallback) for each subject.
+  const perSubject = Math.max(1, Math.ceil(MIN_DIAGRAMS_PER_SET / subjects.length));
+  const found = await Promise.all(
+    subjects.map((subject) =>
+      findDiagrams(
+        subject,
+        subject.charAt(0).toUpperCase() + subject.slice(1),
+        perSubject,
+      ).then((result) => ({ subject, ...result })),
+    ),
+  );
+  const diagrams = found.reduce(
+    (total, entry) => total + entry.commons.length + entry.google.length,
+    0,
+  );
+  const figureBlocks = found
+    .map((entry) =>
+      figureMarkdown(entry.subject.charAt(0).toUpperCase() + entry.subject.slice(1), entry.commons, entry.google),
+    )
+    .filter(Boolean);
+  const withFigures = [generated, ...figureBlocks].filter(Boolean).join("\n\n");
 
   const day = now.toISOString().slice(0, 10);
-  const sessionId = `${SESSION_PREFIX}-${subject}-${day}-${slotOf15(now)}`;
+  const sessionId = `${SESSION_PREFIX}-mixed-${day}-${slotOf15(now)}`;
 
   // Saved like a real chat session, so the same answer opens in the app and
   // on the website (both read the user's chat history).
   try {
     await saveChatBatch(userId, sessionId, [
-      { role: "user", content: `Give me 6 solved 8-mark NEB questions with diagrams for ${subject}.` },
+      { role: "user", content: `Give me one solved 8-mark NEB question with diagrams from each of: ${subjects.join(", ")}.` },
       { role: "assistant", content: withFigures },
     ]);
   } catch (err) {
@@ -253,15 +298,15 @@ export async function sendSubjectAnswerDigest(
   let sent = false;
   if (emailAllowed) {
     const html = await answerHtml(
-      subjectLabel,
-      `Solved ${subjectLabel} set — ${QUESTIONS_PER_SUBJECT} × ${MARKS_PER_QUESTION} marks`,
+      "Mixed subjects",
+      `Solved NEB set — ${subjects.length} × ${MARKS_PER_QUESTION} marks, one per subject`,
       withFigures,
     );
     const results = await Promise.all(
       recipients.map((to) =>
         sendMail({
           to,
-          subject: `Veer's ${subjectLabel} answer set (6 × 8 marks, solved)`,
+          subject: `Veer's NEB answer set (${subjects.length} × 8 marks, solved)`,
           html,
           text: withFigures,
         }),
@@ -272,8 +317,8 @@ export async function sendSubjectAnswerDigest(
 
   return {
     sent,
-    subject,
+    subject: subjects.join("+"),
     sessionId,
-    diagrams: commons.length + google.length,
+    diagrams,
   };
 }
