@@ -118,6 +118,12 @@ class RnStrings(val language: RnLanguage) {
         t("No saved conversations yet.", "अहिलेसम्म कुनै वार्तालाप सुरक्षित छैन।")
     val messages get() = t("messages", "सन्देशहरू")
 
+    /* ── Help & directory ─────────────────────────────────────────────── */
+    val helpCenter get() = t("Help Center", "सहयोग केन्द्र")
+    val searchHelp get() = t("Search help", "सहयोग खोज्नुहोस्")
+    val noResults get() = t("No answer matches that search.", "त्यो खोजसँग मिल्ने उत्तर भेटिएन।")
+    val siteDirectory get() = t("Site Directory", "साइट निर्देशिका")
+
     /* ── Support ──────────────────────────────────────────────────────── */
     val supportEmail get() = "sahrocky81@gmail.com"
 

@@ -2286,17 +2286,31 @@ fun RnNavHost() {
             composable(route = Routes.MIND_STUDIO, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/mind-studio" })) {
                 WebContentScreen("/mind-studio", "Diagram Studio", { navController.popBackSafely() }, openWebOrNative)
             }
+            // Static product pages render natively (Phase B). Prose copy lives in
+            // NativeInfoPages; /features is generated from the website's SECTIONS
+            // + access ladder. No WebView on any of these routes.
             composable(route = Routes.ABOUT, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/about" })) {
-                WebContentScreen("/about", "About", { navController.popBackSafely() }, openWebOrNative)
+                com.ravikisan.platform.compose.ui.screens.info.InfoPageScreen(
+                    page = com.ravikisan.platform.compose.ui.screens.info.NativeInfoPages.about,
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
             }
             composable(route = Routes.WHAT_IT_HAS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/what-it-has" })) {
-                WebContentScreen("/what-it-has", "What It Has", { navController.popBackSafely() }, openWebOrNative)
+                com.ravikisan.platform.compose.ui.screens.info.InfoPageScreen(
+                    page = com.ravikisan.platform.compose.ui.screens.info.NativeInfoPages.whatItHas,
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
             }
             composable(route = Routes.FEATURES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/features" })) {
-                WebContentScreen("/features", "Features", { navController.popBackSafely() }, openWebOrNative)
+                com.ravikisan.platform.compose.ui.screens.info.FeaturesScreen(
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
             }
             composable(route = Routes.HOW_IT_WORKS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/how-it-works" })) {
-                WebContentScreen("/how-it-works", "How It Works", { navController.popBackSafely() }, openWebOrNative)
+                com.ravikisan.platform.compose.ui.screens.info.InfoPageScreen(
+                    page = com.ravikisan.platform.compose.ui.screens.info.NativeInfoPages.howItWorks,
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
             }
             composable(route = Routes.BLOG, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/blog" })) {
                 WebContentScreen("/blog", "Blog", { navController.popBackSafely() }, openWebOrNative)
@@ -2318,11 +2332,19 @@ fun RnNavHost() {
             composable(route = Routes.CONTACT, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/contact" })) {
                 PolicyScreen("contact")
             }
+            // Help Center and the Site Directory render natively (Phase B): the
+            // FAQ copy comes from assets/info/help.json, generated from the
+            // website's platform-content.ts, and the directory lists real app
+            // routes — no WebView on either screen.
             composable(route = Routes.HELP, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/help" })) {
-                WebContentScreen("/help", "Help Center", { navController.popBackSafely() }, openWebOrNative)
+                com.ravikisan.platform.compose.ui.screens.info.HelpCenterScreen(
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
             }
             composable(route = Routes.SITEMAP_PAGE, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/sitemap-page" })) {
-                WebContentScreen("/sitemap-page", "Site Directory", { navController.popBackSafely() }, openWebOrNative)
+                com.ravikisan.platform.compose.ui.screens.info.NativeSitemapScreen(
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
             }
             composable(route = Routes.LEGAL_PRIVACY, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/privacy" })) {
                 PolicyScreen("privacy")
@@ -2355,13 +2377,22 @@ fun RnNavHost() {
                 PolicyScreen("delete-account")
             }
             composable(route = Routes.SCHOOL, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/school" })) {
-                WebContentScreen("/school", "For Schools", { navController.popBackSafely() }, openWebOrNative)
+                com.ravikisan.platform.compose.ui.screens.info.InfoPageScreen(
+                    page = com.ravikisan.platform.compose.ui.screens.info.NativeInfoPages.school,
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
             }
             composable(route = Routes.TEACHERS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/teachers" })) {
-                WebContentScreen("/teachers", "For Teachers", { navController.popBackSafely() }, openWebOrNative)
+                com.ravikisan.platform.compose.ui.screens.info.InfoPageScreen(
+                    page = com.ravikisan.platform.compose.ui.screens.info.NativeInfoPages.teachers,
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
             }
             composable(route = Routes.PARENTS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/parents" })) {
-                WebContentScreen("/parents", "For Parents", { navController.popBackSafely() }, openWebOrNative)
+                com.ravikisan.platform.compose.ui.screens.info.InfoPageScreen(
+                    page = com.ravikisan.platform.compose.ui.screens.info.NativeInfoPages.parents,
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
             }
             composable(route = Routes.PLANS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/plans" })) {
                 WebContentScreen("/plans", "Plans & Pricing", { navController.popBackSafely() }, openWebOrNative)

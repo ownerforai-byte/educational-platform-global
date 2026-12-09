@@ -1,0 +1,313 @@
+{
+ "tiers": [
+  {
+   "id": "guest",
+   "rank": 0,
+   "label": "Guest"
+  },
+  {
+   "id": "member",
+   "rank": 1,
+   "label": "Member"
+  },
+  {
+   "id": "plus",
+   "rank": 2,
+   "label": "Plus"
+  },
+  {
+   "id": "pro",
+   "rank": 3,
+   "label": "Pro"
+  },
+  {
+   "id": "owner",
+   "rank": 4,
+   "label": "Owner"
+  }
+ ],
+ "sections": [
+  {
+   "id": "guest-home-chat",
+   "title": "Chat with AI",
+   "description": "Free on the guest home: a text box and a send button. It explains the platform and does not teach the syllabus.",
+   "minTier": "guest"
+  },
+  {
+   "id": "visuals-mindmaps",
+   "title": "Visuals & Mindmaps",
+   "description": "HD visuals, concept maps and legend sheets. Opens at Plus.",
+   "minTier": "plus"
+  },
+  {
+   "id": "ad-p-table",
+   "title": "Ad P Table",
+   "description": "The 118-element Ad P table and CEE entrance hub. Opens at Plus.",
+   "minTier": "plus"
+  },
+  {
+   "id": "labs-3d",
+   "title": "3D Labs & Videos",
+   "description": "Interactive labs across physics, chemistry, biology and math. Opens at Plus.",
+   "minTier": "plus"
+  },
+  {
+   "id": "diagram-hub",
+   "title": "Diagram Hub",
+   "description": "The drawing studio — every diagram, editable. Opens at Plus.",
+   "minTier": "plus"
+  },
+  {
+   "id": "ai-quiz",
+   "title": "AI Quiz",
+   "description": "Adaptive quizzes. Opens at Plus.",
+   "minTier": "plus"
+  },
+  {
+   "id": "veer-chat",
+   "title": "Veer AI Chat",
+   "description": "Study, Nepali, and Grammar consoles. Opens at Plus (25 sparks/day).",
+   "minTier": "plus"
+  },
+  {
+   "id": "veer-studio",
+   "title": "Veer Studio",
+   "description": "Math, diagrams, deep-dive, search, and the tutor console. Opens at Plus.",
+   "minTier": "plus"
+  },
+  {
+   "id": "community-feed",
+   "title": "Community",
+   "description": "Open to all: read posts and use Community Chat. Members read bot answers; guests see a sign-in gate on replies.",
+   "minTier": "guest"
+  },
+  {
+   "id": "veer-math",
+   "title": "Veer Math Solver",
+   "description": "Step-by-step calculus, algebra and formula derivations solver.",
+   "minTier": "plus"
+  },
+  {
+   "id": "veer-deep-dive",
+   "title": "Deep Concept Studio",
+   "description": "Syllabus breakdowns, conceptual visualizers and exam deep-dives.",
+   "minTier": "plus"
+  },
+  {
+   "id": "search",
+   "title": "Search",
+   "description": "Search the whole library.",
+   "minTier": "plus"
+  },
+  {
+   "id": "class-11-notes",
+   "title": "Class 11 Notes",
+   "description": "Theory notes for all six CDC subjects.",
+   "minTier": "plus"
+  },
+  {
+   "id": "formula-sheets",
+   "title": "Formula Sheets",
+   "description": "One-page formula rails per unit.",
+   "minTier": "plus"
+  },
+  {
+   "id": "resources-reference",
+   "title": "Resources & Reference",
+   "description": "Extra references and practical notebooks.",
+   "minTier": "plus"
+  },
+  {
+   "id": "progress-profile",
+   "title": "Progress, Profile & Credits",
+   "description": "Profile, progress, bookmarks, and the credits wallet. Opens at Plus.",
+   "minTier": "plus"
+  },
+  {
+   "id": "formula-sheets-library",
+   "title": "Formula Sheets",
+   "description": "Formula sheets. Opens at Plus.",
+   "minTier": "plus"
+  },
+  {
+   "id": "practice-basics",
+   "title": "Practice basics",
+   "description": "Topic practice sets. Opens at Plus.",
+   "minTier": "plus"
+  },
+  {
+   "id": "notice-board",
+   "title": "Notice board",
+   "description": "Standing notices. Opens at Plus.",
+   "minTier": "plus"
+  },
+  {
+   "id": "class-12-notes",
+   "title": "Class 12 Notes",
+   "description": "Advanced theory notes and board-exam depth.",
+   "minTier": "plus"
+  },
+  {
+   "id": "journal",
+   "title": "Journal",
+   "description": "Your study journal — private entries, one per day.",
+   "minTier": "pro"
+  },
+  {
+   "id": "worked-numericals",
+   "title": "Worked Numericals",
+   "description": "Numerical Physics & Chemistry worked-problem hubs.",
+   "minTier": "pro"
+  },
+  {
+   "id": "practice-pyq",
+   "title": "Practice & PYQ",
+   "description": "Topic practice and past-year question banks — from the past.",
+   "minTier": "plus"
+  },
+  {
+   "id": "cee-entrance",
+   "title": "CEE Medical Entrance",
+   "description": "CEE-pattern MCQs, traps and high-yield facts.",
+   "minTier": "pro"
+  },
+  {
+   "id": "board-suite",
+   "title": "Board Exam Suite",
+   "description": "Exam countdown, grand tests and CDC syllabi.",
+   "minTier": "pro"
+  },
+  {
+   "id": "derivations-theorems",
+   "title": "Derivations & Theorems",
+   "description": "Step-by-step proofs with diagrams.",
+   "minTier": "pro"
+  },
+  {
+   "id": "engineering-entrance",
+   "title": "Engineering (IOE) Entrance",
+   "description": "Entrance numericals and pattern sets.",
+   "minTier": "pro"
+  },
+  {
+   "id": "loksewa",
+   "title": "Loksewa",
+   "description": "Loksewa GK and paper-pattern preparation.",
+   "minTier": "pro"
+  },
+  {
+   "id": "graph-bank",
+   "title": "Graph Bank",
+   "description": "Science graph bank and plotted explorables.",
+   "minTier": "pro"
+  },
+  {
+   "id": "pdf-library",
+   "title": "PDF Library",
+   "description": "Reference documents, each opening in the viewer.",
+   "minTier": "pro"
+  },
+  {
+   "id": "knowledge-hubs",
+   "title": "Knowledge Hubs",
+   "description": "World Knowledge, General Knowledge, writing & vocabulary.",
+   "minTier": "pro"
+  },
+  {
+   "id": "onboarding",
+   "title": "Set Your Study Goals",
+   "description": "Pick subjects, exam date, target and daily study time. Open to everyone.",
+   "minTier": "guest"
+  },
+  {
+   "id": "dashboard",
+   "title": "Dashboard",
+   "description": "Today hub: streak, exam countdown, daily plan and what to open next. Opens at Member.",
+   "minTier": "member"
+  },
+  {
+   "id": "settings",
+   "title": "Settings",
+   "description": "Language, theme, study goals, notifications and accessibility. Opens at Member.",
+   "minTier": "member"
+  },
+  {
+   "id": "report-card",
+   "title": "Report Card",
+   "description": "A printable progress snapshot to share. Opens at Plus.",
+   "minTier": "plus"
+  },
+  {
+   "id": "planner",
+   "title": "Weekly Planner",
+   "description": "A week-by-week plan from your goals, exam date and unfinished topics. Opens at Plus.",
+   "minTier": "plus"
+  },
+  {
+   "id": "srs",
+   "title": "Spaced Repetition",
+   "description": "Flashcards from concept notes and past questions on an SM-2 schedule. Opens at Plus.",
+   "minTier": "plus"
+  },
+  {
+   "id": "mock-exams",
+   "title": "Mock Exams",
+   "description": "Timed mock papers with an OMR sheet, auto scoring and answer key. Opens at Pro.",
+   "minTier": "pro"
+  },
+  {
+   "id": "analytics",
+   "title": "Analytics",
+   "description": "Accuracy by subject and topic, unit progress and weekly trends. Opens at Pro.",
+   "minTier": "pro"
+  },
+  {
+   "id": "streaks",
+   "title": "Streaks and Badges",
+   "description": "Your study streak, badges and the next milestone. Opens at Member.",
+   "minTier": "member"
+  },
+  {
+   "id": "community",
+   "title": "Study Spaces",
+   "description": "Subject study spaces with a link to the Ask board. Opens at Plus.",
+   "minTier": "plus"
+  },
+  {
+   "id": "ask",
+   "title": "Ask",
+   "description": "Private Veer tutor channel. Opens at Plus — members ask in Community instead.",
+   "minTier": "plus"
+  },
+  {
+   "id": "my-notes",
+   "title": "My Notes",
+   "description": "Your own notes and annotations, kept apart from the curriculum. Opens at Member.",
+   "minTier": "member"
+  },
+  {
+   "id": "downloads",
+   "title": "Offline Study",
+   "description": "Save units offline inside the app — notes, past questions, drills and formulas stored on your device. Owner only.",
+   "minTier": "owner"
+  },
+  {
+   "id": "billing",
+   "title": "Billing",
+   "description": "Spark balance and transaction history; online payments are coming soon. Opens at Member.",
+   "minTier": "member"
+  },
+  {
+   "id": "referrals",
+   "title": "Referrals",
+   "description": "Referral and reward tracking is coming soon. Opens at Plus.",
+   "minTier": "plus"
+  },
+  {
+   "id": "owner-console",
+   "title": "Owner Console & Control",
+   "description": "Users, tiers, grants, content control and platform settings.",
+   "minTier": "owner"
+  }
+ ]
+}

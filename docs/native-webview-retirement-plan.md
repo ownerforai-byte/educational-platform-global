@@ -38,8 +38,8 @@ Rules for every conversion:
 | 12 | `/school` | Marketing | authored registry | B | planned |
 | 13 | `/teachers` | Marketing | authored registry | B | planned |
 | 14 | `/parents` | Marketing | authored registry | B | planned |
-| 15 | `/help` | Support prose | authored registry | B | planned |
-| 16 | `/sitemap-page` | Navigation | native nav index | B | planned |
+| 15 | `/help` | Support prose | generated from `platform-content.ts` | B | **done** |
+| 16 | `/sitemap-page` | Navigation | native route directory | B | **done** |
 | 17 | `/plans` | Commerce | native cards + web checkout | C | planned |
 | 18 | `/periodic-table` | Tool | native screen exists | C | parity check |
 | 19 | `/ad-p-table` | Tool | native screen exists | C | parity check |
@@ -77,10 +77,26 @@ rebuild. Never hand-edit `assets/policy/pages.json`.
 
 ---
 
-## Phase B — Marketing and support pages (NEXT)
+## Phase B — Marketing and support pages (IN PROGRESS)
 
 Component-driven pages (`features` has zero `<p>` tags) cannot be extracted; their copy
-lives inside mapped arrays. So Phase B introduces an authored registry:
+lives inside mapped arrays. So Phase B introduces an authored registry.
+
+**Delivered so far:**
+
+- `HelpCenterScreen` — FAQ searchable and expandable, grouped by category, with three
+  shortcut cards. Data is generated, not hand-copied:
+  `content-tools/native-info-pages.ts` imports `helpItems` from
+  `frontend/lib/platform-content.ts` (via `tsx`, so a data-shape change fails the
+  generator instead of silently shipping an empty screen) and writes
+  `android-native/app/src/main/assets/info/help.json` (12 items, 7 categories).
+- `NativeSitemapScreen` — a directory of **86 real app routes** in 6 groups. The web
+  page lists web routes; a phone user needs the routes the app can actually open.
+  Every route was checked against `composable(...)` registrations in `RnNavHost`.
+- `RnStrings` gained `helpCenter`, `searchHelp`, `noResults`, `siteDirectory` (EN + NE).
+- `npm run native:info` regenerates the help asset.
+
+The renderer/registry design for the remaining marketing pages:
 
 ```
 ui/screens/info/InfoPageScreen.kt      // renderer: hero, sections, bullet lists, CTA row
@@ -101,11 +117,11 @@ sealed interface InfoBlock {
 
 Order of work (each one is an independent, shippable commit):
 
-1. `InfoPageScreen` + registry skeleton.
-2. `/sitemap-page` — cheapest: it is a list of links, so it becomes a native
-   navigation index generated from `frontend/lib/navigation.ts` plus
-   `RnNavHost` routes. High value, removes a fake directory page.
-3. `/help` — FAQ accordion; the highest-traffic support screen.
+1. ~~`/sitemap-page`~~ — **done** (`NativeSitemapScreen`, authored from the app's own
+   route registry; the web version lists web routes a phone cannot open).
+2. ~~`/help`~~ — **done** (`HelpCenterScreen`, generated FAQ).
+3. `InfoPageScreen` + `NativeInfoPages` registry skeleton (renderer for the
+   remaining five pages).
 4. `/about`, `/features`, `/how-it-works`, `/what-it-has` — copy lifted from the
    Next.js sources into the registry.
 5. `/school`, `/teachers`, `/parents` — same, with CTA to `/contact` (native

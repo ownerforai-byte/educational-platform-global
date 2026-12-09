@@ -124,7 +124,8 @@
     "cf:whoami": "wrangler whoami",
     "cf:zones": "wrangler zones list",
     "cf:deploy": "wrangler deploy",
-    "native:policy": "node content-tools/native-policy-pages.mjs"
+    "native:policy": "node content-tools/native-policy-pages.mjs",
+    "native:info": "tsx content-tools/native-info-pages.ts"
   },
   "overrides": {
     "body-parser": "1.20.9",
