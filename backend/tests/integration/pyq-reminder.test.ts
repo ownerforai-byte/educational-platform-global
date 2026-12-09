@@ -117,6 +117,14 @@ describe("renderAnswerHtml", () => {
     expect(html).toContain('href="https://www.google.com/search?tbm=isch&amp;q=ray+diagram"');
   });
 
+  test("chemistry and macro math render: \\ce and \\R", async () => {
+    const html = await renderAnswerHtml("Water is $\\ce{H2O}$ and $\\R$ is the reals.");
+    expect(html).toContain('class="katex"');
+    // mhchem writes the formula as text; the macro expands to a blackboard R.
+    expect(html).toContain("H");
+    expect(html).toContain("mathbb");
+  });
+
   test("renders tables with highlighted key terms, ==marks== and \\(…\\) math", async () => {
     const answer = [
       "| Quantity | Symbol |",

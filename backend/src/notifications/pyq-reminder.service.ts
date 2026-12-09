@@ -93,7 +93,42 @@ export function katexCss(): string {
   return cachedKatexCss;
 }
 
-/** KaTeX when available (workspace dependency); the raw TeX otherwise. */
+/**
+ * Shared math macros (mirror of frontend/lib/content/katex.ts KATEX_MACROS):
+ * terse, consistent authoring across subjects. Kept in sync by the renderer
+ * test, which checks a few of them render.
+ */
+export const TEX_MACROS: Record<string, string> = {
+  "\\R": "\\mathbb{R}",
+  "\\N": "\\mathbb{N}",
+  "\\Z": "\\mathbb{Z}",
+  "\\Q": "\\mathbb{Q}",
+  "\\C": "\\mathbb{C}",
+  "\\oo": "\\infty",
+  "\\abs": "\\left|#1\\right|",
+  "\\norm": "\\left\\lVert#1\\right\\rVert",
+  "\\ve": "\\vec{#1}",
+  "\\vv": "\\boldsymbol{#1}",
+  "\\dotp": "\\cdot",
+  "\\cross": "\\times",
+  "\\degree": "^{\\circ}",
+  "\\half": "\\tfrac{1}{2}",
+  "\\ee": "\\mathrm{e}",
+  "\\ii": "\\mathrm{i}",
+  "\\eps": "\\varepsilon",
+  "\\ddt": "\\frac{\\mathrm{d}}{\\mathrm{d}t}",
+  "\\ddx": "\\frac{\\mathrm{d}}{\\mathrm{d}x}",
+  "\\ket": "\\left|#1\\right\\rangle",
+  "\\bra": "\\left\\langle#1\\right|",
+};
+
+let mhchemLoaded = false;
+
+/**
+ * KaTeX with mhchem (chemistry: \ce{H2SO4}, \pu{...}) and the shared macros.
+ * Errors render in red instead of throwing, so one bad fragment never costs
+ * the whole answer.
+ */
 async function renderTex(tex: string, displayMode: boolean): Promise<string> {
   try {
     const katex = (await import("katex")) as unknown as {
@@ -102,7 +137,20 @@ async function renderTex(tex: string, displayMode: boolean): Promise<string> {
     };
     const render = katex.renderToString ?? katex.default?.renderToString;
     if (!render) return escapeHtmlText(tex);
-    return render(tex, { displayMode, throwOnError: false, output: "html", strict: "ignore" });
+    if (!mhchemLoaded) {
+      // Registers \ce / \pu on the shared KaTeX instance (chemistry).
+      await import("katex/contrib/mhchem" as string).catch(() => undefined);
+      mhchemLoaded = true;
+    }
+    return render(tex, {
+      displayMode,
+      throwOnError: false,
+      errorColor: "#ef4444",
+      output: "html",
+      strict: "ignore",
+      trust: false,
+      macros: TEX_MACROS,
+    });
   } catch {
     return escapeHtmlText(tex);
   }
