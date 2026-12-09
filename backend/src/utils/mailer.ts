@@ -15,11 +15,19 @@
  * flows must never fail or hang because email has not been wired yet.
  */
 
+export interface MailAttachment {
+  filename: string;
+  contentType: string;
+  content: Buffer;
+}
+
 export interface MailPayload {
   to: string;
   subject: string;
   html: string;
   text?: string;
+  /** Files sent alongside the HTML body (e.g. the solved-answer PDF). */
+  attachments?: MailAttachment[];
 }
 
 export interface SendResult {
@@ -209,27 +217,51 @@ function mimeHeader(value: string): string {
     : `=?UTF-8?B?${Buffer.from(value, "utf8").toString("base64")}?=`;
 }
 
-/** One HTML+text email as raw MIME (Gmail's `messages.send` takes raw). */
+/** One HTML+text email (optionally with attachments) as raw MIME. */
 function buildMimeMessage(from: string, payload: MailPayload): string {
   const boundary = `rn-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+  const altBoundary = `${boundary}-alt`;
   const text = payload.text ?? payload.subject;
-  return [
-    `From: ${from}`,
-    `To: ${payload.to}`,
-    `Subject: ${mimeHeader(payload.subject)}`,
-    "MIME-Version: 1.0",
-    `Content-Type: multipart/alternative; boundary="${boundary}"`,
-    "",
-    `--${boundary}`,
+  const body = [
+    `--${altBoundary}`,
     "Content-Type: text/plain; charset=UTF-8",
     "Content-Transfer-Encoding: base64",
     "",
     Buffer.from(text, "utf8").toString("base64"),
-    `--${boundary}`,
+    `--${altBoundary}`,
     "Content-Type: text/html; charset=UTF-8",
     "Content-Transfer-Encoding: base64",
     "",
     Buffer.from(payload.html, "utf8").toString("base64"),
+    `--${altBoundary}--`,
+  ];
+  const attachments = (payload.attachments ?? []).flatMap((attachment) => [
+    `--${boundary}`,
+    `Content-Type: ${attachment.contentType}; name="${attachment.filename}"`,
+    "Content-Transfer-Encoding: base64",
+    `Content-Disposition: attachment; filename="${attachment.filename}"`,
+    "",
+    attachment.content.toString("base64"),
+  ]);
+  const headers = [
+    `From: ${from}`,
+    `To: ${payload.to}`,
+    `Subject: ${mimeHeader(payload.subject)}`,
+    "MIME-Version: 1.0",
+    attachments.length
+      ? `Content-Type: multipart/mixed; boundary="${boundary}"`
+      : `Content-Type: multipart/alternative; boundary="${altBoundary}"`,
+    "",
+  ];
+  if (attachments.length === 0) return [...headers, ...body, ""].join("\r\n");
+  // mixed: the alternative body first, then each attachment.
+  return [
+    ...headers,
+    `--${boundary}`,
+    `Content-Type: multipart/alternative; boundary="${altBoundary}"`,
+    "",
+    ...body,
+    ...attachments,
     `--${boundary}--`,
     "",
   ].join("\r\n");

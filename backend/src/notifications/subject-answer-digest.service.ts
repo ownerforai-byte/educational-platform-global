@@ -6,6 +6,7 @@ import { fetchDiagrams, type DiagramImage } from "../ai/media/diagram-search.js"
 import { fetchGoogleDiagrams, type GoogleDiagram } from "../ai/media/google-diagrams.js";
 import { saveChatBatch } from "../services/chat-history.service.js";
 import { sendMail } from "../utils/mailer.js";
+import { buildAnswerPdf } from "./answer-pdf.js";
 import { logger } from "../lib/logger.js";
 import { answerHtml, answerRecipients, subjectForSlot } from "./pyq-reminder.service.js";
 
@@ -297,11 +298,24 @@ export async function sendSubjectAnswerDigest(
     (opts.forceEmail || recipients.some((email) => email === userId.toLowerCase()));
   let sent = false;
   if (emailAllowed) {
-    const html = await answerHtml(
-      "Mixed subjects",
-      `Solved NEB set — ${subjects.length} × ${MARKS_PER_QUESTION} marks, one per subject`,
-      withFigures,
-    );
+    const subtitle = `Solved NEB set — ${subjects.length} × ${MARKS_PER_QUESTION} marks, one per subject`;
+    const html = await answerHtml("Mixed subjects", subtitle, withFigures);
+    // Answers first, diagrams with them, then the document: a small PDF of
+    // the same set is attached (an unavailable PDF never blocks the email).
+    const attachments = await buildAnswerPdf({
+      title: "Veer NEB Answer Set",
+      subtitle: `${subtitle} · ${day}`,
+      markdown: withFigures,
+    })
+      .then((pdf) => [
+        { filename: `veer-answer-set-${day}.pdf`, contentType: "application/pdf", content: pdf },
+      ])
+      .catch((err: unknown) => {
+        logger.warn("[answer-digest] PDF not built", {
+          error: err instanceof Error ? err.message : String(err),
+        });
+        return [];
+      });
     const results = await Promise.all(
       recipients.map((to) =>
         sendMail({
@@ -309,6 +323,7 @@ export async function sendSubjectAnswerDigest(
           subject: `Veer's NEB answer set (${subjects.length} × 8 marks, solved)`,
           html,
           text: withFigures,
+          attachments,
         }),
       ),
     );
