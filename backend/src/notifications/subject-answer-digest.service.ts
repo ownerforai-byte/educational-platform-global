@@ -81,6 +81,8 @@ async function chaptersOf(subject: string): Promise<string[]> {
     classDirs = [];
   }
   for (const classDir of classDirs) {
+    // Grade 11 leads for now; grade 12 joins the same walk afterwards.
+    if (!/^class-(11|12)$/.test(classDir)) continue;
     try {
       const subjectEntries = await readdir(path.join(root, classDir), { withFileTypes: true });
       for (const subjectEntry of subjectEntries) {
@@ -97,6 +99,57 @@ async function chaptersOf(subject: string): Promise<string[]> {
     }
   }
   return found;
+}
+
+/**
+ * The chapter's own syllabus content as grounding text (bounded): the
+ * authored note JSON under the chapter folder, so the question is built on
+ * what the app itself teaches. Empty when nothing is authored yet.
+ */
+async function chapterContent(subject: string, chapter: string): Promise<string> {
+  const root = resolveDataPath("notes/concepts");
+  const snippets: string[] = [];
+  let budget = 3500;
+  for (const classDir of ["class-11", "class-12"]) {
+    let subjectDirs: string[] = [];
+    try {
+      subjectDirs = (await readdir(path.join(root, classDir), { withFileTypes: true }))
+        .filter((entry) => entry.isDirectory() && entry.name.includes(subject))
+        .map((entry) => entry.name);
+    } catch {
+      continue;
+    }
+    for (const subjectDir of subjectDirs) {
+      const chapterDir = path.join(root, classDir, subjectDir, chapter);
+      let files: string[] = [];
+      try {
+        files = (await readdir(chapterDir)).filter((name) => name.endsWith(".json")).sort();
+      } catch {
+        continue;
+      }
+      for (const file of files) {
+        if (budget <= 0) break;
+        try {
+          const parsed = JSON.parse(await readFile(path.join(chapterDir, file), "utf8")) as {
+            title?: unknown;
+            notes?: unknown;
+          };
+          const title = typeof parsed.title === "string" ? parsed.title : file.replace(/\.json$/, "");
+          const notes = Array.isArray(parsed.notes)
+            ? parsed.notes.filter((note): note is string => typeof note === "string").join(" ")
+            : "";
+          const text = `${title}: ${notes}`.slice(0, Math.min(900, budget));
+          if (text.trim().length > title.length + 2) {
+            snippets.push(text);
+            budget -= text.length;
+          }
+        } catch {
+          // A broken note file is skipped, never fatal.
+        }
+      }
+    }
+  }
+  return snippets.join("\n").slice(0, 4000);
 }
 
 /** Every subject the answer bank covers (folder names under practice/questions). */
@@ -196,13 +249,18 @@ function buildDigestPrompt(
   subjects: string[],
   pyqBySubject: Record<string, string[]>,
   chapterBySubject: Record<string, string | null>,
+  contentBySubject: Record<string, string>,
 ): string {
   const subjectLines = subjects
     .map((subject, index) => {
       const prompts = pyqBySubject[subject] ?? [];
       const chapter = chapterBySubject[subject];
+      const content = contentBySubject[subject] ?? "";
       return [
         `${index + 1}. ${subject}${chapter ? ` — this time cover the chapter: ${chapter}` : ""}`,
+        content
+          ? `   chapter content from the app (ground the question in this): ${content.slice(0, 700).replace(/\s+/g, " ")}`
+          : `   no authored chapter content yet; use the official NEB syllabus.`,
         prompts.length
           ? `   past-year questions (style and scope; do not copy): ${prompts.join(" | ")}`
           : `   no past-year sample available; use the NEB syllabus and standard board questions.`,
@@ -214,7 +272,7 @@ function buildDigestPrompt(
 
 ${subjectLines}
 
-For each subject: stay inside the named chapter when one is given, and within it prioritise the most important, conceptual and past-year questions; grade 11 first.
+For each subject: stay inside the named chapter when one is given, ground the question in the app's chapter content above, and enrich it with the syllabus and web/Google knowledge (official NEB sources, standard textbooks); within the chapter prioritise the most important, conceptual and past-year questions; grade 11 first. Write everything in ENGLISH only, even for Nepali-language subjects (quote Nepali text only when the question itself requires it).
 Return the Markdown described in the system prompt, with a fully solved answer for every question. No SVG or diagram code.`;
 }
 
@@ -429,9 +487,19 @@ export async function sendSubjectAnswerDigest(
     nextCursor[subject] = (position + 1) % chapters.length;
   });
 
+  // The chapter's own app content grounds each question (syllabus first,
+  // then web/Google enrichment inside the prompt).
+  const contentBySubject: Record<string, string> = {};
+  await Promise.all(
+    subjects.map(async (subject) => {
+      const chapter = chapterBySubject[subject];
+      contentBySubject[subject] = chapter ? await chapterContent(subject, chapter) : "";
+    }),
+  );
+
   const generated = await writeReviewedSet(
     subjects,
-    buildDigestPrompt(subjects, pyqBySubject, chapterBySubject),
+    buildDigestPrompt(subjects, pyqBySubject, chapterBySubject, contentBySubject),
   );
   if (!generated) return { sent: false, reason: "No answer could be produced" };
 
