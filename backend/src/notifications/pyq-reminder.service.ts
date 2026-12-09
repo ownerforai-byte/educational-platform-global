@@ -179,9 +179,13 @@ function inlineMarkdown(text: string): string {
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, "<a href=\"$2\" style=\"color:#2563eb;\">$1</a>");
 }
 
-/** Cells of one markdown table row (outer pipes ignored). */
+/** Cells of one table row: pipe-delimited, or tab-delimited when unpiped. */
 function tableCells(line: string): string[] {
-  const inner = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+  const trimmed = line.trim();
+  if (!trimmed.includes("|") && trimmed.includes("\t")) {
+    return trimmed.split("\t").map((cell) => cell.trim());
+  }
+  const inner = trimmed.replace(/^\|/, "").replace(/\|$/, "");
   return inner.split("|").map((cell) => cell.trim());
 }
 
@@ -276,8 +280,11 @@ async function renderProse(prose: string): Promise<string> {
     const numbered = /^\s*\d+[.)]\s+(.*)$/.exec(line);
     const rule = /^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line);
     const image = /^\s*!\[([^\]]*)\]\(([^)\s]+)\)\s*$/.exec(line);
-    const isTableRow = /^\s*\|.*\|\s*$/.test(line);
-    const isTableRule = /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(line);
+    // Pipe tables, plus tab-separated rows (Veer often pastes those).
+    const isTableRow = /^\s*\|.*\|\s*$/.test(line) || (line.includes("\t") && line.split("\t").filter((c) => c.trim()).length >= 2);
+    const isTableRule =
+      /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(line) ||
+      /^\s*(-{2,}\s*\t\s*)+-{0,}\s*$/.test(line);
 
     if (!line.trim()) {
       await flushParagraph();
