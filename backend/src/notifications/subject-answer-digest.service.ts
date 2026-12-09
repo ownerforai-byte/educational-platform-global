@@ -382,13 +382,26 @@ function getService() {
   return _service;
 }
 
+/**
+ * Per-stage ceiling: a free NIM endpoint can stall for minutes, and the whole
+ * run must fit inside the function timeout, so a slow stage is skipped (the
+ * next stage or the draft still ships) instead of hanging the set.
+ */
+const NIM_STAGE_TIMEOUT_MS = Number(process.env.ANSWER_DIGEST_NIM_TIMEOUT_MS) || 75_000;
+
 async function nimAsk(provider: string, system: string, user: string): Promise<string> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     const service = getService();
-    const reply = await service.chat(provider, [
-      { role: "system", content: system },
-      { role: "user", content: user },
-    ] satisfies AIChatMessage[]);
+    const reply = await Promise.race([
+      service.chat(provider, [
+        { role: "system", content: system },
+        { role: "user", content: user },
+      ] satisfies AIChatMessage[]),
+      new Promise<string>((resolve) => {
+        timer = setTimeout(() => resolve(""), NIM_STAGE_TIMEOUT_MS);
+      }),
+    ]);
     return reply.trim();
   } catch (err) {
     logger.warn("[answer-digest] NIM stage skipped", {
@@ -396,6 +409,8 @@ async function nimAsk(provider: string, system: string, user: string): Promise<s
       error: err instanceof Error ? err.message : String(err),
     });
     return "";
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }
 
