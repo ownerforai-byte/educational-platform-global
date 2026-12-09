@@ -120,7 +120,6 @@ class RnStrings(val language: RnLanguage) {
 
     /* ── Support ──────────────────────────────────────────────────────── */
     val supportEmail get() = "sahrocky81@gmail.com"
-    val supportPhone get() = "+977 9763335302"
 
     /**
      * Bottom-tab label for a route. `APP_TABS` keeps the English label as the

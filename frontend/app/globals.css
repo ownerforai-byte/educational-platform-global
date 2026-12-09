@@ -2709,6 +2709,24 @@ pre {
     padding-top: 12px;
     padding-bottom: max(env(safe-area-inset-bottom, 0px), 20px);
   }
+  /*
+   * Scroll unlock (owner report: website pages could not be scrolled in the
+   * app). The shell is a 100dvh flex column whose inner panel owns the
+   * scrollbar — inside a WebView that lock leaves nothing scrollable. Hand the
+   * scroll back to the document, which the WebView always scrolls correctly.
+   */
+  html.rn-native-chrome,
+  html.rn-native-chrome body {
+    height: auto !important;
+    min-height: 100% !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+  html.rn-native-chrome #main-content {
+    height: auto !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
 
   :root.dark .a4-desk,
   .dark .a4-desk {

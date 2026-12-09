@@ -189503,7 +189503,8 @@
       "title": "Key Equations â€” Thermodynamics",
       "unitSlug": "heat-and-temperature",
       "topicSlug": "meaning-of-thermal-equilibrium-and-zeroth-law-of-thermodynamics",
-      "source": "ravikishan",
+      "topicTitle": "Meaning of thermal equilibrium and Zeroth law of thermodynamics",
+      "relevance": 73,
       "notes": [
         "$$Î”U = Q âˆ’ W$$",
         "$$PV = nRT$$",
@@ -189511,11 +189512,24 @@
         "$$\\Delta S = \\frac{Q_{rev}}{T}$$",
         "$$W = P\\Delta V$$"
       ],
+      "latex": true,
       "confusion": [
         "Do not confuse this concept with similar-sounding terms. Check definitions carefully.",
         "Always verify the conditions under which the formula applies — many formulas have restricted domains.",
         "Sign conventions matter. Define your coordinate system before applying equations."
-      ]
+      ],
+      "practice": [
+        "Solve one basic problem using the key formula from this topic.",
+        "Try a numerical problem where you must choose the correct formula from two similar options.",
+        "Apply this concept to a real-world situation and explain each step."
+      ],
+      "universalFacts": [
+        "This concept is fundamental and appears in multiple contexts across the subject.",
+        "Understanding the derivation helps more than memorizing the final formula.",
+        "Always check units and dimensions when applying this concept."
+      ],
+      "animation3D": "heat-and-temperature",
+      "motionGraphics": "heat-and-temperature"
     }
   },
   {
@@ -218125,7 +218139,8 @@
       "title": "Limits and Continuity — Formula Sheet",
       "unitSlug": "calculus",
       "topicSlug": "limits-and-continuity-limits-of-a-function-indeterminate-forms-algebraic-properties-of-limits-without-proof-basic-theorems-on-limits-of-algebraic-trigonometric-exponential-and-logarithmic-functions",
-      "source": "ravikishan",
+      "topicTitle": "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
+      "relevance": 100,
       "notes": [
         "**Existence of limit:** $\\lim_{x \\to a} f(x) = L \\iff \\lim_{x \\to a^-} f(x) = \\lim_{x \\to a^+} f(x) = L$",
         "**Sum rule:** $\\lim_{x \\to a}[f(x) \\pm g(x)] = \\lim_{x \\to a} f(x) \\pm \\lim_{x \\to a} g(x)$",
@@ -218878,9 +218893,7 @@
     "path": "formulas/class-11/physics/thermodynamics/01-key-equations.json",
     "data": {
       "title": "Key Equations — Thermodynamics",
-      "unitSlug": "",
-      "topicSlug": "",
-      "source": "ravikishan",
+      "latex": true,
       "notes": [
         "$$ΔU = Q − W$$",
         "$$PV = nRT$$",
@@ -219932,9 +219945,6 @@
     "path": "formulas/class-11/physics/physical-quantities/01-dimensional-formulas.json",
     "data": {
       "title": "Dimensional Formulas — Quick Reference Table",
-      "unitSlug": "",
-      "topicSlug": "",
-      "source": "ravikishan",
       "notes": [
         "- **Area** — [L²]",
         "- **Volume** — [L³]",
@@ -221974,9 +221984,6 @@
     "path": "formulas/class-11/physics/vectors/01-vectors-key-equations.json",
     "data": {
       "title": "Key Equations — Vectors",
-      "unitSlug": "",
-      "topicSlug": "",
-      "source": "ravikishan",
       "notes": [
         "- **Magnitude:** $|\\vec{A}| = \\sqrt{A_x^2 + A_y^2 + A_z^2}$",
         "- **Parallelogram resultant:** $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$; $\\tan\\alpha = \\dfrac{Q\\sin\\theta}{P+Q\\cos\\theta}$",
@@ -222524,9 +222531,6 @@
     "path": "formulas/class-11/physics/kinematics/01-kinematics-key-equations.json",
     "data": {
       "title": "Key Equations — Kinematics",
-      "unitSlug": "",
-      "topicSlug": "",
-      "source": "ravikishan",
       "notes": [
         "- **v = u + at** (velocity after time t)",
         "- **s = ut + ½at²** (displacement after time t)",
@@ -223536,9 +223540,6 @@
     "path": "formulas/class-11/physics/dynamics/01-dynamics-key-equations.json",
     "data": {
       "title": "Key Equations — Dynamics",
-      "unitSlug": "",
-      "topicSlug": "",
-      "source": "ravikishan",
       "notes": [
         "- **Newton's second law:** F_net = ma = dp/dt",
         "- **Linear momentum:** p = mv (kg·m/s)",
@@ -223558,9 +223559,6 @@
     "path": "formulas/class-11/physics/dynamics/02-mechanics-key-equations.json",
     "data": {
       "title": "Key Equations — Mechanics Foundations (Kinematics + Dynamics)",
-      "unitSlug": "",
-      "topicSlug": "",
-      "source": "ravikishan",
       "notes": [
         "- **Kinematics:** v = u + at; s = ut + ½at²; v² = u² + 2as; v = dx/dt; a = dv/dt",
         "- **Relative velocity:** v_AB = v_A − v_B",
@@ -224006,7 +224004,8 @@
       "title": "Projectile motion — master formulas",
       "unitSlug": "kinematics",
       "topicSlug": "projectile-motion-and-its-applications",
-      "source": "ravikishan",
+      "topicTitle": "Projectile motion and its applications",
+      "relevance": 82,
       "notes": [
         "**Setup:** projectile launched from ground level with speed $u$ at angle $\\theta$ to the horizontal; $g$ is the acceleration due to gravity.",
         "**Horizontal motion** (no acceleration): $x = u\\cos\\theta \\cdot t$,  $u_x = u\\cos\\theta$ (constant).",
@@ -224023,8 +224022,6 @@
         "**Trajectory (parabola):** $y = x\\tan\\theta - \\dfrac{gx^2}{2u^2\\cos^2\\theta}$.",
         "**At the apex:** vertical velocity is zero; the total velocity equals the horizontal component $u\\cos\\theta$."
       ],
-      "topicTitle": "Projectile motion and its applications",
-      "relevance": 82,
       "type": "formula",
       "order": 1,
       "noteType": 2
@@ -224288,9 +224285,6 @@
     "path": "formulas/class-11/physics/kinematics/02-projectile-formulas-type2.json",
     "data": {
       "title": "Projectile motion — master formulas",
-      "unitSlug": "",
-      "topicSlug": "",
-      "source": "ravikishan",
       "notes": [
         "**Setup:** projectile launched from ground level with speed $u$ at angle $\\theta$; air resistance ignored, $g$ constant.",
         "**Components:** $u_x = u\\cos\\theta$ (constant),  $u_y = u\\sin\\theta - gt$.",
@@ -224300,7 +224294,10 @@
         "**Range:** $R = \\dfrac{u^2\\sin 2\\theta}{g}$, maximum when $\\theta = 45°$.",
         "**Trajectory (parabola):** $y = x\\tan\\theta - \\dfrac{gx^2}{2u^2\\cos^2\\theta}$.",
         "**At the apex:** vertical velocity is zero; the total velocity equals the horizontal component $u\\cos\\theta$."
-      ]
+      ],
+      "type": "formula",
+      "order": 1,
+      "noteType": 2
     }
   },
   {
@@ -477864,28 +477861,6 @@
     }
   },
   {
-    "path": "formulas/class-11/biology/biotechnology-applications/01-applications-in-agriculture-and-medicine.json",
-    "data": {
-      "title": "Biology Formulas — Applications in agriculture and medicine",
-      "notes": [
-        "**Applications in agriculture and medicine**",
-        "- Agricultural biotechnology changes a crop or uses a microbe so the farm needs fewer sprays or yields more from the same land.",
-        "- Bt cotton carries a bacterial gene, and the protein from that gene kills certain caterpillars that would otherwise eat the crop."
-      ]
-    }
-  },
-  {
-    "path": "formulas/class-11/biology/biotechnology-principles/01-principles-of-biotechnology.json",
-    "data": {
-      "title": "Biology Formulas — Principles of biotechnology",
-      "notes": [
-        "**Principles of biotechnology**",
-        "- Biotechnology here means using a living system, or an enzyme taken from one, to make or change a product that people use.",
-        "- A restriction enzyme cuts DNA at a short recognition site and can open a plasmid at that same site."
-      ]
-    }
-  },
-  {
     "path": "formulas/class-11/biology/conservation-biology/01-biodiversity-and-conservation.json",
     "data": {
       "title": "Biology Formulas — Biodiversity and Conservation",
@@ -477993,17 +477968,6 @@
         "- 10% rule: only ~10% of energy transfers between trophic levels",
         "- GPP = total photosynthesis; NPP = GPP − plant respiration (R)",
         "- Pyramid of energy: always upright; each level < the one below"
-      ]
-    }
-  },
-  {
-    "path": "formulas/class-11/biology/environmental-issues/01-air-water-and-solid-waste-pollution.json",
-    "data": {
-      "title": "Biology Formulas — Air, water, and solid waste pollution",
-      "notes": [
-        "**Air, water, and solid waste pollution**",
-        "- Air pollution comes from burning fuel, industry and dust. It harms lungs and can acidify rain.",
-        "- Water pollution comes from sewage, factory effluent and farm runoff. It spreads cholera and kills fish."
       ]
     }
   },
@@ -479715,6 +479679,81 @@
         "- लिङ्ग र जातसम्बन्धी परिवर्तन — पात्रको संघर्षले घरेलु श्रम वा जातभेदको सामाजिक प्रभाव देखाउँछ।",
         "- प्रवास र सामाजिक सम्बन्ध — शहरमा काम गर्न जाने गाउँका युवाको कथा फाइदा र दुःख दुवै देखाउँछ।",
         "- साहित्यको सक्रिय भूमिका — कथाको पात्रबाट समाजका सीमित सदस्यको अनुभव बुझेर नीतिको प्रश्न उठ्न सक्छ।"
+      ]
+    }
+  },
+  {
+    "path": "formulas/class-11/biology/biotechnology-applications/01-biotechnology-applications.json",
+    "data": {
+      "title": "Biology Formulas — Biotechnology Applications",
+      "notes": [
+        "**Applications in agriculture and medicine**",
+        "- Agricultural biotechnology changes a crop or uses a microbe so the farm needs fewer sprays or yields more from the same land.",
+        "- Bt cotton carries a bacterial gene, and the protein from that gene kills certain caterpillars that would otherwise eat the crop.",
+        "**Key points**",
+        "- Agricultural applications: Bt cotton, Bt corn, Golden Rice, herbicide-resistant crops, delayed-ripening tomato (Flavr Savr) and drought-resistant crops.",
+        "- Medical applications: insulin, growth hormone for dwarfism, hepatitis B vaccine made in a yeast expression system, gene therapy, monoclonal antibodies and CRISPR-Cas9.",
+        "- Flavr Savr, engineered to delay softening of tomatoes, was the first commercial GM food approved for sale, in 1994 in the United States.",
+        "- CRISPR-Cas9 is a gene-editing tool in which a guide RNA directs a nuclease to a chosen DNA sequence, so that sequence can then be changed precisely.",
+        "- Transgenic animals: GloFish (fluorescent zebrafish, a novelty and research organism), transgenic mice as disease models, and pharming animals that secrete therapeutic proteins in milk.",
+        "- Bioremediation uses microbes such as Pseudomonas putida to degrade oil hydrocarbons, while other organisms bioaccumulate or biosorb heavy metals.",
+        "**Important statements**",
+        "- Bt cotton contains the cry gene from Bacillus thuringiensis, whose toxin protein kills insect larvae that feed on the plant.",
+        "- Golden Rice is engineered to accumulate beta-carotene (provitamin A) in the grain so that it can help combat vitamin A deficiency.",
+        "- Human insulin made by recombinant DNA technology in Escherichia coli has the same biological activity as natural human insulin.",
+        "- Monoclonal antibodies are produced by the fusion of a single antibody-producing B cell with a myeloma cell to form a hybridoma, and are used in cancer therapy and in diagnostic tests.",
+        "- Gene therapy aims to correct a faulty gene by replacing, removing or silencing it using a suitable vector delivered to the affected tissue.",
+        "- Biopiracy is the unauthorised commercial appropriation of biological resources and traditional knowledge without permission or benefit sharing, and it threatens national sovereignty."
+      ]
+    }
+  },
+  {
+    "path": "formulas/class-11/biology/biotechnology-principles/01-biotechnology-principles.json",
+    "data": {
+      "title": "Biology Formulas — Biotechnology Principles",
+      "notes": [
+        "**Principles of biotechnology**",
+        "- Biotechnology here means using a living system, or an enzyme taken from one, to make or change a product that people use.",
+        "- A restriction enzyme cuts DNA at a short recognition site and can open a plasmid at that same site.",
+        "**Key points**",
+        "- DNA ligase seals the sugar-phosphate backbone after complementary sticky ends pair, forming the recombinant plasmid.",
+        "- EcoRI cuts 5'-GAATTC-3' to leave 5' AATT overhangs, and HindIII cuts 5'-AAGCTT-3' to leave 5' AGCT overhangs.",
+        "- The rDNA steps are: isolation of DNA, cutting with restriction enzymes, separation by gel electrophoresis, insertion into a vector, transformation of the host, and expression of the gene.",
+        "- PCR components are template DNA, forward and reverse primers, the four dNTPs, Taq polymerase and a buffer containing Mg2+ ions.",
+        "- Bands are visualised after staining with ethidium bromide under UV light; smaller fragments travel furthest from the wells.",
+        "- Gene cloning in a vector produces many identical copies, that is clones, of a single DNA fragment.",
+        "**Important statements**",
+        "- Only specific restriction enzymes cut DNA, and each recognises its own sequence; a random nuclease such as DNase I cannot be used for rDNA work.",
+        "- Sticky ends produced by the same restriction enzyme are complementary, so they base-pair with each other and DNA ligase then seals the backbone.",
+        "- Each cycle of PCR approximately doubles the target DNA, so amplification is exponential but becomes limited by reagent quantity and primer exhaustion.",
+        "- DNA carries a net negative charge on its phosphate backbone, so in an electric field it migrates towards the anode, the positive electrode.",
+        "- Taq polymerase is used in PCR because it is thermostable and survives the 94-95 °C denaturation step that would denature an ordinary enzyme.",
+        "- A good vector needs an origin of replication so it multiplies in the host, a selectable marker, and a cloning site containing single sites for the restriction enzymes used."
+      ]
+    }
+  },
+  {
+    "path": "formulas/class-11/biology/environmental-issues/01-environmental-issues.json",
+    "data": {
+      "title": "Biology Formulas — Environmental Issues",
+      "notes": [
+        "**Air, water, and solid waste pollution**",
+        "- Air pollution comes from burning fuel, industry and dust. It harms lungs and can acidify rain.",
+        "- Water pollution comes from sewage, factory effluent and farm runoff. It spreads cholera and kills fish.",
+        "**Key points**",
+        "- Sources of air pollution are vehicles, industries, the burning of fossil fuels, brick kilns and volcanic eruptions.",
+        "- Control of air pollution uses catalytic converters (CO to CO2 and NOx to N2), scrubbers that remove SO2, low-sulphur fuels, afforestation and renewable energy.",
+        "- Eutrophication sequence: nutrient enrichment leads to an algal bloom, which blocks light, and the dead algae are decomposed by bacteria, raising BOD and lowering dissolved oxygen until fish die.",
+        "- Heavy-metal pollutants are mercury, which caused Minamata disease, lead, which is neurotoxic, and cadmium, which damages the kidney; all are bioaccumulated along the food chain.",
+        "- The 3Rs, Reduce, Reuse and Recycle, are preferred to landfilling, and composting of biodegradable waste returns nutrients to the soil.",
+        "- E-waste contains lead, mercury and cadmium, so it must be collected and treated separately from ordinary municipal solid waste.",
+        "**Important statements**",
+        "- Acid rain forms when SO2 and NOx react with water vapour and oxygen in the atmosphere to give sulfuric and nitric acids; rain with a pH below 5.6 is classified as acid rain.",
+        "- Stratospheric ozone absorbs harmful UV-B radiation and protects life, but ground-level ozone is a harmful pollutant and a component of smog.",
+        "- Global warming and ozone depletion are different problems with different causes; neither is responsible for the other.",
+        "- CO2 is not the only greenhouse gas — CH4, N2O, CFCs and water vapour also absorb outgoing infrared radiation.",
+        "- Eutrophication is aggravated by fertiliser and detergent phosphate runoff from agriculture and households, and it eventually causes fish kills.",
+        "- The Montreal Protocol has been more successful than the Kyoto Protocol because it controlled specific, substitutable chemicals rather than a diffuse gas."
       ]
     }
   }

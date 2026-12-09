@@ -123,7 +123,8 @@
     "cf:logout": "wrangler logout",
     "cf:whoami": "wrangler whoami",
     "cf:zones": "wrangler zones list",
-    "cf:deploy": "wrangler deploy"
+    "cf:deploy": "wrangler deploy",
+    "native:policy": "node content-tools/native-policy-pages.mjs"
   },
   "overrides": {
     "body-parser": "1.20.9",

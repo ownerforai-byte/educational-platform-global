@@ -182,6 +182,45 @@ const pages = [
     title: "Terms of Service",
     updated: "14 October 2026",
   }),
+
+  // ── Remaining legal pages (owner directive: stop opening the website in a
+  // WebView for policy text). Same source of truth — edit the Next.js page,
+  // re-run this script, rebuild the app.
+  extract(resolve(root, "frontend/app/legal/cookies/page.tsx"), {
+    pageId: "cookies",
+    title: "Cookie & Session Policy",
+    updated: "14 October 2026",
+  }),
+  extract(resolve(root, "frontend/app/legal/purchases/page.tsx"), {
+    pageId: "purchases",
+    title: "Purchase & Refund Policy",
+    updated: "14 October 2026",
+  }),
+  extract(resolve(root, "frontend/app/legal/data-safety/page.tsx"), {
+    pageId: "data-safety",
+    title: "Data Safety",
+    updated: "16 November 2026",
+  }),
+  extract(resolve(root, "frontend/app/legal/content-rating/page.tsx"), {
+    pageId: "content-rating",
+    title: "Content Rating",
+    updated: "14 October 2026",
+  }),
+  extract(resolve(root, "frontend/app/legal/attribution/page.tsx"), {
+    pageId: "attribution",
+    title: "Attribution and content licences",
+    updated: "7 November 2026",
+  }),
+  extract(resolve(root, "frontend/app/legal/takedown/page.tsx"), {
+    pageId: "takedown",
+    title: "Content takedown and rights requests",
+    updated: "7 November 2026",
+  }),
+  extract(resolve(root, "frontend/app/legal/delete-account/page.tsx"), {
+    pageId: "delete-account",
+    title: "Account and data deletion",
+    updated: "1 November 2026",
+  }),
 ];
 
 mkdirSync(dirname(out), { recursive: true });

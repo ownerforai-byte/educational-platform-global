@@ -350,7 +350,6 @@ fun AiSubjectClassroomScreen(
             onEnhance = { viewModel.enhance(input) },
             enhancing = state.enhancing,
             attachments = state.attachments,
-            attachments = attachments,
             onAttach = attachSources.open,
             onRemoveAttachment = viewModel::removeAttachment,
             onVoiceInput = voiceInput,

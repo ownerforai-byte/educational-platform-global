@@ -122,6 +122,15 @@ header.sticky.top-0.z-40 > div.mx-auto.flex.max-w-6xl{display:none!important}
 .pb-tabbar{padding-bottom:max(env(safe-area-inset-bottom,0px),16px)!important}
 #main-content{-webkit-overflow-scrolling:touch}
 html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain;max-width:100%;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+/*
+ * Scroll unlock. The app shell is a 100dvh flex column whose inner panel owns
+ * the scrollbar; inside a WebView that lock makes the visible area unscrollable
+ * (owner report: "the website pages cannot be scrolled"). Hand scrolling back to
+ * the document itself, which the WebView always scrolls correctly.
+ */
+html,body{height:auto!important;min-height:100%!important;max-height:none!important;overflow-y:visible!important}
+#main-content{height:auto!important;min-height:0!important;max-height:none!important;overflow-y:visible!important}
+[class*="h-screen"],[class*="h-dvh"],[class*="h-[100"],[class*="overflow-hidden"]{height:auto!important;max-height:none!important;overflow:visible!important}
 img,svg,video,canvas,iframe{max-width:100%}
 table{max-width:100%}
 """.trimIndent().replace("\n", "")
@@ -624,25 +633,15 @@ private fun WebsiteWebView(
                 isVerticalScrollBarEnabled = true
                 isHorizontalScrollBarEnabled = false
                 overScrollMode = WebView.OVER_SCROLL_NEVER
-                // Compose parents must hand vertical drags through to the WebView
-                // (owner report 2026-12-08: the Study View opens but cannot scroll).
-                androidx.core.view.ViewCompat.setNestedScrollingEnabled(this, true)
-                // When this WebView sits inside a Compose scroll container it
-                // must not swallow vertical drags it cannot consume - a
-                // WebView at its scroll edge hands the gesture back.
-                var downY = 0f
+                // The WebView owns its own gestures. This used to enable nested
+                // scrolling and forward drags by hand, which made a Compose
+                // ancestor swallow the move stream — the page then looked frozen.
+                // Disabling nested scrolling plus asking every ancestor not to
+                // intercept on ACTION_DOWN is the reliable hand-off.
+                isNestedScrollingEnabled = false
                 setOnTouchListener { view, event ->
-                    when (event.actionMasked) {
-                        android.view.MotionEvent.ACTION_DOWN -> downY = event.y
-                        android.view.MotionEvent.ACTION_MOVE -> {
-                            val dy = event.y - downY
-                            val webConsumes = (dy < 0 && view.canScrollVertically(1)) ||
-                                (dy > 0 && view.canScrollVertically(-1))
-                            if (!webConsumes) return@setOnTouchListener false
-                        }
-                        // Reset the anchor on UP/CANCEL so a stale downY can never
-                        // distort the next gesture's dy (tap-then-scroll edge case).
-                        android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> downY = 0f
+                    if (event.actionMasked == android.view.MotionEvent.ACTION_DOWN) {
+                        view.parent?.requestDisallowInterceptTouchEvent(true)
                     }
                     false
                 }
@@ -673,6 +672,9 @@ private fun WebsiteWebView(
                     } else {
                         WebSettings.LOAD_DEFAULT
                     }
+                    // Pre-raster tiles: noticeably smoother flings on long note
+                    // pages (API 23+, and minSdk here is 30).
+                    offscreenPreRaster = true
                     mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                     allowFileAccess = false
                     allowContentAccess = false
