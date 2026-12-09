@@ -129,6 +129,16 @@ describe("renderAnswerHtml", () => {
     expect(html).toContain('href="https://www.google.com/search?tbm=isch&amp;q=ray+diagram"');
   });
 
+  test("bare LaTeX without delimiters is still typeset, not shown as text", async () => {
+    // The unreadable case reported from a real email: a fraction of roots.
+    const html = await renderAnswerHtml(
+      "Distance is \\frac{\\sqrt{a_1^2 + b_1^2}}{\\sqrt{a_2^2 + b_2^2}} (in units).",
+    );
+    expect(html).toContain('class="katex"');
+    // No raw command leaked into the visible text.
+    expect(html).not.toContain("\\frac");
+  });
+
   test("chemistry and macro math render: \\ce and \\R", async () => {
     const html = await renderAnswerHtml("Water is $\\ce{H2O}$ and $\\R$ is the reals.");
     expect(html).toContain('class="katex"');

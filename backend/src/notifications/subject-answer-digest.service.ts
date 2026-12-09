@@ -6,7 +6,6 @@ import { fetchDiagrams, type DiagramImage } from "../ai/media/diagram-search.js"
 import { fetchGoogleDiagrams, type GoogleDiagram } from "../ai/media/google-diagrams.js";
 import { saveChatBatch } from "../services/chat-history.service.js";
 import { sendMail } from "../utils/mailer.js";
-import { buildAnswerPdf } from "./answer-pdf.js";
 import { logger } from "../lib/logger.js";
 import { isR2StorageActive, r2Download, r2Upload } from "../storage/r2.js";
 import { answerHtml, answerRecipients } from "./pyq-reminder.service.js";
@@ -551,23 +550,9 @@ export async function sendSubjectAnswerDigest(
   let sent = false;
   if (emailAllowed) {
     const subtitle = `Solved NEB set — ${subjects.length} × ${MARKS_PER_QUESTION} marks, one per subject`;
+    // HTML is the document (owner: the PDF mangled the math): KaTeX typesets
+    // every formula, diagrams travel inline, and nothing is flattened.
     const html = await answerHtml("Mixed subjects", subtitle, withFigures);
-    // Answers first, diagrams with them, then the document: a small PDF of
-    // the same set is attached (an unavailable PDF never blocks the email).
-    const attachments = await buildAnswerPdf({
-      title: "Veer NEB Answer Set",
-      subtitle: `${subtitle} · ${day}`,
-      markdown: withFigures,
-    })
-      .then((pdf) => [
-        { filename: `veer-answer-set-${day}.pdf`, contentType: "application/pdf", content: pdf },
-      ])
-      .catch((err: unknown) => {
-        logger.warn("[answer-digest] PDF not built", {
-          error: err instanceof Error ? err.message : String(err),
-        });
-        return [];
-      });
     const results = await Promise.all(
       recipients.map((to) =>
         sendMail({
@@ -575,7 +560,6 @@ export async function sendSubjectAnswerDigest(
           subject: `Veer's NEB answer set (${subjects.length} × 8 marks, solved)`,
           html,
           text: withFigures,
-          attachments,
         }),
       ),
     );
