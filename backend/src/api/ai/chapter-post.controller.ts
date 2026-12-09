@@ -665,19 +665,29 @@ router.post("/cron", async (req: Request, res: Response) => {
     const cursor = Number.isInteger(cursorParam) && cursorParam >= 0 ? cursorParam : await readNightlyCursor();
     const single = typeof req.query.scope === "string" ? parseChapterScope(req.query.scope) : null;
 
-    // One unit of work = one subject. When a subject is selected, ALL of its
-    // chapters are generated at once (bounded by the function timeout), so a
-    // whole subject lands together.
-    type SubjectTarget = { classSlug: string; subjectSlug: string; chapters: PostInput[] };
-    let targets: SubjectTarget[];
-    let nextCursor = cursor;
+    // One unit of work = one chapter. Chapters run in a rolling window of
+    // PARALLEL_CHAPTERS, refilled as each finishes: generation never sits on
+    // one chapter and never waits between batches.
+    const PARALLEL_CHAPTERS = Math.min(Math.max(Number(req.query.parallel) || 5, 1), 8);
+    // How long this request keeps the window running (the scheduler allows
+    // ~9 minutes; 0 = just one window, for tests).
+    const budgetMs = Math.min(Math.max(Number(req.query.budgetMs) || 0, 0), 8 * 60_000);
+    const startedAt = Date.now();
+    const results: Array<{ scope: string; ok: boolean; error?: string }> = [];
+    const runChapter = async (chapter: PostInput): Promise<void> => {
+      const scope = `${chapter.classSlug}/${chapter.subjectSlug}/${chapter.unitId}`;
+      try {
+        const outcome = await generateChapterPaper(chapter);
+        results.push(outcome.saved ? { scope, ok: true } : { scope, ok: false, error: outcome.error });
+      } catch (err) {
+        results.push({ scope, ok: false, error: err instanceof Error ? err.message : String(err) });
+      }
+    };
 
+    let nextCursor = cursor;
     if (single) {
-      targets = [{
-        classSlug: single.classSlug,
-        subjectSlug: single.subjectSlug,
-        chapters: [{ ...single, chapterTitle: single.unitId, topics: [] }],
-      }];
+      await runChapter({ ...single, chapterTitle: single.unitId, topics: [] });
+      nextCursor = cursor + 1;
     } else {
       const { classes, subjects, chapters, topics } = await listProgressCatalogRows();
       const classById = new Map(classes.map((row) => [row.id, row]));
@@ -688,51 +698,39 @@ router.post("/cron", async (req: Request, res: Response) => {
         list.push(topic.title);
         topicsByChapter.set(topic.chapter_id, list);
       }
-      const bySubject = new Map<string, SubjectTarget>();
+      const catalogue: PostInput[] = [];
       for (const chapter of chapters) {
         const subject = subjectById.get(chapter.subject_id);
         const cls = subject ? classById.get(subject.class_id) : undefined;
         if (!subject || !cls) continue;
-        const key = `${cls.slug}/${subject.slug}`;
-        const entry = bySubject.get(key) ?? {
-          classSlug: chapterClassSlug(cls.slug),
-          subjectSlug: subject.slug,
-          chapters: [],
-        };
-        entry.chapters.push({
+        catalogue.push({
           classSlug: chapterClassSlug(cls.slug),
           subjectSlug: subject.slug,
           unitId: chapter.slug,
           chapterTitle: chapter.title,
           topics: topicsByChapter.get(chapter.id) ?? [],
         });
-        bySubject.set(key, entry);
       }
-      // `limit` counts subjects per run (1 keeps a whole subject inside the
-      // function timeout).
-      const rotated = rotateBatch([...bySubject.values()], cursor, limit);
-      targets = rotated.batch;
-      nextCursor = rotated.nextCursor;
-    }
 
-    const results: Array<{ scope: string; ok: boolean; error?: string }> = [];
-    for (const target of targets) {
-      // All chapters of this subject generate in parallel; each saves its own
-      // R2 object, and one failing chapter never stops the others.
-      const settled = await Promise.allSettled(
-        target.chapters.map((chapter) => generateChapterPaper(chapter)),
-      );
-      settled.forEach((outcome, index) => {
-        const chapter = target.chapters[index];
-        const scope = `${chapter.classSlug}/${chapter.subjectSlug}/${chapter.unitId}`;
-        if (outcome.status === "rejected") {
-          results.push({ scope, ok: false, error: outcome.reason instanceof Error ? outcome.reason.message : String(outcome.reason) });
-        } else if (outcome.value.saved) {
-          results.push({ scope, ok: true });
-        } else {
-          results.push({ scope, ok: false, error: outcome.value.error });
+      if (catalogue.length > 0) {
+        const running = new Set<Promise<void>>();
+        let position = cursor % catalogue.length;
+        let withinBudget = true;
+        const startNext = (): void => {
+          if (!withinBudget) return;
+          const chapter = catalogue[position % catalogue.length];
+          position += 1;
+          const task = runChapter(chapter).finally(() => running.delete(task));
+          running.add(task);
+        };
+        for (let slot = 0; slot < PARALLEL_CHAPTERS; slot += 1) startNext();
+        while (running.size > 0) {
+          await Promise.race(running);
+          if (budgetMs > 0 && Date.now() - startedAt > budgetMs) withinBudget = false;
+          startNext();
         }
-      });
+        nextCursor = position % catalogue.length;
+      }
     }
 
     if (!single) await writeNightlyCursor(nextCursor);
