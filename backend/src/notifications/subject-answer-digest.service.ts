@@ -637,6 +637,15 @@ export async function sendSubjectAnswerDigest(
     // HTML is the document (owner: the PDF mangled the math): KaTeX typesets
     // every formula, diagrams travel inline, and nothing is flattened.
     const html = await answerHtml("Mixed subjects", subtitle, withFigures);
+    // The same rendered document also travels as a file (owner request:
+    // "send html also"), so it can be opened and printed outside the email.
+    const htmlAttachment = [
+      {
+        filename: `veer-answer-set-${day}.html`,
+        contentType: "text/html",
+        content: Buffer.from(html, "utf8"),
+      },
+    ];
     const results = await Promise.all(
       recipients.map((to) =>
         sendMail({
@@ -644,6 +653,7 @@ export async function sendSubjectAnswerDigest(
           subject: `Veer's NEB answer set (${subjects.length} × 8 marks, solved)`,
           html,
           text: withFigures,
+          attachments: htmlAttachment,
         }),
       ),
     );
