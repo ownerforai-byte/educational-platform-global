@@ -22,7 +22,8 @@ export interface MailAttachment {
 }
 
 export interface MailPayload {
-  to: string;
+  /** One address, or several (the MIME To header joins them). */
+  to: string | string[];
   subject: string;
   html: string;
   text?: string;
@@ -243,9 +244,10 @@ function buildMimeMessage(from: string, payload: MailPayload): string {
     "",
     attachment.content.toString("base64"),
   ]);
+  const to = Array.isArray(payload.to) ? payload.to.join(", ") : payload.to;
   const headers = [
     `From: ${from}`,
-    `To: ${payload.to}`,
+    `To: ${to}`,
     `Subject: ${mimeHeader(payload.subject)}`,
     "MIME-Version: 1.0",
     attachments.length

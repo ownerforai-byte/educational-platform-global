@@ -1,7 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { resolveDataPath } from "../utils/paths.js";
-import { agnesComplete, type AIChatMessage } from "../ai/service.js";
+import { agnesComplete, createAIService, type AIChatMessage } from "../ai/service.js";
 import { fetchDiagrams, type DiagramImage } from "../ai/media/diagram-search.js";
 import { fetchGoogleDiagrams, type GoogleDiagram } from "../ai/media/google-diagrams.js";
 import { saveChatBatch } from "../services/chat-history.service.js";
@@ -218,6 +218,108 @@ For each subject: stay inside the named chapter when one is given, and within it
 Return the Markdown described in the system prompt, with a fully solved answer for every question. No SVG or diagram code.`;
 }
 
+/*
+ * Multi-agent quality pipeline (owner request: divide the work among free
+ * NVIDIA NIM agents, then one NIM review at the end, then send).
+ *
+ *   draft     → NIM A writes the six-subject set
+ *   accuracy  → NIM B checks facts, marks total, units, completeness
+ *   polish    → NIM C checks emphasis, tables, formatting and guidance
+ *   review    → NIM D merges the corrections into the final set
+ *
+ * Each stage degrades safely: a failed stage keeps the previous text, so a
+ * flaky free endpoint never costs the whole set.
+ */
+const NIM_DRAFT = "nvidia";
+const NIM_REVIEW_A = "nvidia-2";
+const NIM_REVIEW_B = "nvidia";
+const NIM_FINAL = "nvidia-2";
+
+let _service: ReturnType<typeof createAIService> | null = null;
+function getService() {
+  _service ??= createAIService();
+  return _service;
+}
+
+async function nimAsk(provider: string, system: string, user: string): Promise<string> {
+  try {
+    const service = getService();
+    const reply = await service.chat(provider, [
+      { role: "system", content: system },
+      { role: "user", content: user },
+    ] satisfies AIChatMessage[]);
+    return reply.trim();
+  } catch (err) {
+    logger.warn("[answer-digest] NIM stage skipped", {
+      provider,
+      error: err instanceof Error ? err.message : String(err),
+    });
+    return "";
+  }
+}
+
+const ACCURACY_REVIEW_PROMPT = `You are a strict NEB examiner reviewing a solved question set. Return the COMPLETE revised set (same Markdown structure), fixing:
+- factual or conceptual errors, wrong laws, formulas, units or final results;
+- missing working steps or missing final answers;
+- the 8-mark total per question (marks shown match the depth of the answer);
+- invented facts (remove or replace them with the correct syllabus content).
+Keep everything that is already correct. No commentary, only the revised set.`;
+
+const POLISH_REVIEW_PROMPT = `You are an NEB paper editor. Return the COMPLETE revised set (same Markdown structure), improving:
+- EMPHASIS: key terms in **bold** at first use; the examinable phrase of each definition highlighted with ==...==;
+- TABLES: wherever two or more things are compared, convert the prose into a markdown table with the key terms bold;
+- FORMATTING: clean headings, numbered steps, $...$ LaTeX for all math and \\ce{...} for chemical equations;
+- GUIDANCE: one short "Exam tip" line at the end of each answer (how it is marked / what students lose marks for);
+- WORD ACCURACY: precise NEB terminology, no filler.
+Keep the content and marks intact. No commentary, only the revised set.`;
+
+const FINAL_REVIEW_PROMPT = `You are the final NEB examiner approving a set for students. You receive the set and two review reports. Return the FINAL COMPLETE set in the same Markdown structure, applying every correction that is right and rejecting any that is wrong, then verify:
+- exactly one question per subject, 8 marks each, fully solved;
+- emphasis (**bold** terms, ==highlights==), tables where a comparison belongs, LaTeX math;
+- an exam tip per answer.
+Output only the final set.`;
+
+/**
+ * Draft with NIM A, review with NIM B and NIM C, then merge under NIM D's
+ * final review. Falls back to the Agnes draft if every NIM stage is down.
+ */
+async function writeReviewedSet(subjects: string[], digestPrompt: string): Promise<string> {
+  const fallbackDraft = async () =>
+    (
+      await agnesComplete([
+        { role: "system", content: DIGEST_SYSTEM_PROMPT },
+        { role: "user", content: digestPrompt },
+      ] satisfies AIChatMessage[])
+    ).trim();
+
+  const draft =
+    (await nimAsk(NIM_DRAFT, DIGEST_SYSTEM_PROMPT, digestPrompt)) || (await fallbackDraft());
+  if (!draft) return "";
+
+  const [accuracyReport, polishReport] = await Promise.all([
+    nimAsk(NIM_REVIEW_A, ACCURACY_REVIEW_PROMPT, draft),
+    nimAsk(NIM_REVIEW_B, POLISH_REVIEW_PROMPT, draft),
+  ]);
+
+  const final = await nimAsk(
+    NIM_FINAL,
+    FINAL_REVIEW_PROMPT,
+    `SUBJECTS: ${subjects.join(", ")}
+
+SET:
+${draft}
+
+ACCURACY REVIEW:
+${accuracyReport || "(unavailable)"}
+
+PRESENTATION REVIEW:
+${polishReport || "(unavailable)"}`,
+  );
+
+  // Prefer the reviewed merge; else the polished text; else the draft.
+  return final || polishReport || accuracyReport || draft;
+}
+
 /**
  * Diagram hunt: real images only (Google Images first, Wikimedia Commons as
  * the fallback), never model-written SVG code.
@@ -327,12 +429,10 @@ export async function sendSubjectAnswerDigest(
     nextCursor[subject] = (position + 1) % chapters.length;
   });
 
-  const generated = (
-    await agnesComplete([
-      { role: "system", content: DIGEST_SYSTEM_PROMPT },
-      { role: "user", content: buildDigestPrompt(subjects, pyqBySubject, chapterBySubject) },
-    ] satisfies AIChatMessage[])
-  ).trim();
+  const generated = await writeReviewedSet(
+    subjects,
+    buildDigestPrompt(subjects, pyqBySubject, chapterBySubject),
+  );
   if (!generated) return { sent: false, reason: "No answer could be produced" };
 
   // Real diagram images (Google first, Commons fallback) for each subject.
