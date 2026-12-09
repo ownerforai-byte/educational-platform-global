@@ -16,7 +16,19 @@ vi.mock("node:fs/promises", () => ({
       return ["biology", "physics"].map((name) => ({ name, isDirectory: () => true, isFile: () => false }));
     }
     if (d.endsWith("biology") || d.endsWith("physics")) {
-      return [{ name: "01-neb-2023.json", isDirectory: () => false, isFile: () => true }];
+      // The content tree (chapter cursor) and the PYQ bank share these folders.
+      return [
+        { name: "01-neb-2023.json", isDirectory: () => false, isFile: () => true },
+        { name: "first-chapter", isDirectory: () => true, isFile: () => false },
+        { name: "second-chapter", isDirectory: () => true, isFile: () => false },
+      ];
+    }
+    if (d.endsWith("first-chapter") || d.endsWith("second-chapter")) return [];
+    if (d.endsWith("notes/concepts")) {
+      return [{ name: "class-11", isDirectory: () => true, isFile: () => false }];
+    }
+    if (d.endsWith("notes/concepts/class-11")) {
+      return ["biology", "physics"].map((name) => ({ name, isDirectory: () => true, isFile: () => false }));
     }
     return [];
   }),
@@ -205,6 +217,8 @@ describe("sendSubjectAnswerDigest", () => {
       expect(prompt).toContain("1. biology");
       expect(prompt).toContain("2. physics");
       expect(prompt).toContain("grade 11 first");
+      // The chapter cursor advances: this slot's chapter is named per subject.
+      expect(prompt).toContain("this time cover the chapter:");
 
       // Saved as a real chat session so the app and website can open it.
       expect(saved).toHaveBeenCalledTimes(1);

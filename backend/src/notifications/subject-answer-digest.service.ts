@@ -8,7 +8,8 @@ import { saveChatBatch } from "../services/chat-history.service.js";
 import { sendMail } from "../utils/mailer.js";
 import { buildAnswerPdf } from "./answer-pdf.js";
 import { logger } from "../lib/logger.js";
-import { answerHtml, answerRecipients, subjectForSlot } from "./pyq-reminder.service.js";
+import { isR2StorageActive, r2Download, r2Upload } from "../storage/r2.js";
+import { answerHtml, answerRecipients } from "./pyq-reminder.service.js";
 
 /**
  * 15-minute Veer answer digest.
@@ -35,6 +36,67 @@ const SESSION_PREFIX = "veer-answer";
 
 export function slotOf15(now = new Date()): number {
   return Math.floor((now.getUTCHours() * 60 + now.getUTCMinutes()) / SLOT_MINUTES);
+}
+
+const CHAPTER_CURSOR_KEY = "answer-digest/chapter-cursor.json";
+
+type ChapterCursor = Record<string, number>;
+
+/** Persisted per-subject chapter position (0-based), so each set moves on. */
+async function readChapterCursor(): Promise<ChapterCursor> {
+  if (!isR2StorageActive()) return {};
+  const object = await r2Download(CHAPTER_CURSOR_KEY);
+  if (!object) return {};
+  try {
+    const parsed = JSON.parse(object.buffer.toString("utf8")) as ChapterCursor;
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+async function writeChapterCursor(cursor: ChapterCursor): Promise<void> {
+  if (!isR2StorageActive()) return;
+  await r2Upload(CHAPTER_CURSOR_KEY, Buffer.from(JSON.stringify(cursor)), "application/json", {
+    cacheControl: "private, no-store",
+  });
+}
+
+/**
+ * Chapters of one subject in curriculum order, grade 11 first. Read from the
+ * content tree (`content/notes/concepts/<class>/<subject>/<chapter>/`), so it
+ * is the same order students see on the website; the PYQ bank is the fallback
+ * when a subject has no content tree (e.g. a language folder naming).
+ */
+async function chaptersOf(subject: string): Promise<string[]> {
+  const root = resolveDataPath("notes/concepts");
+  const found: string[] = [];
+  let classDirs: string[] = [];
+  try {
+    classDirs = (await readdir(root, { withFileTypes: true }))
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name)
+      .sort();
+  } catch {
+    classDirs = [];
+  }
+  for (const classDir of classDirs) {
+    try {
+      const subjectEntries = await readdir(path.join(root, classDir), { withFileTypes: true });
+      for (const subjectEntry of subjectEntries) {
+        if (!subjectEntry.isDirectory() || !subjectEntry.name.includes(subject)) continue;
+        const chapterEntries = await readdir(path.join(root, classDir, subjectEntry.name), {
+          withFileTypes: true,
+        });
+        for (const chapter of chapterEntries.sort((a, b) => a.name.localeCompare(b.name))) {
+          if (chapter.isDirectory() && !found.includes(chapter.name)) found.push(chapter.name);
+        }
+      }
+    } catch {
+      // One unreadable class folder must not hide the others.
+    }
+  }
+  return found;
 }
 
 /** Every subject the answer bank covers (folder names under practice/questions). */
@@ -117,8 +179,8 @@ Respond in Markdown, one block per subject in the order given:
 <A full NEB-style answer: define the key terms, state the law/theory, derive or solve with numbered steps and a reason per step, show substitution and units for numericals, and end with the final result. Aim for everything a full-marks answer needs.>
 
 CHOOSING EACH QUESTION (one per subject):
-- Pick it from that subject's chapters IN INCREASING chapter order, from the earliest chapter not yet covered by the earlier items of this set.
-- Give MORE PRIORITY to the most important, conceptual and past-year questions: a core concept or a real NEB/PYQ-style question beats a trivial one-liner.
+- The prompt names the chapter to cover for each subject: cover THAT chapter, and within it prioritise the most important, conceptual and past-year questions.
+- When no chapter is named, pick that subject's earliest chapter in increasing order.
 - Grade 11 (class 11) questions come first for now; use grade 12 only when grade 11 has nothing suitable for that subject.
 - If past-year questions are supplied for a subject, model yours on them (never copy verbatim).
 
@@ -133,12 +195,14 @@ RULES:
 function buildDigestPrompt(
   subjects: string[],
   pyqBySubject: Record<string, string[]>,
+  chapterBySubject: Record<string, string | null>,
 ): string {
   const subjectLines = subjects
     .map((subject, index) => {
       const prompts = pyqBySubject[subject] ?? [];
+      const chapter = chapterBySubject[subject];
       return [
-        `${index + 1}. ${subject}`,
+        `${index + 1}. ${subject}${chapter ? ` — this time cover the chapter: ${chapter}` : ""}`,
         prompts.length
           ? `   past-year questions (style and scope; do not copy): ${prompts.join(" | ")}`
           : `   no past-year sample available; use the NEB syllabus and standard board questions.`,
@@ -150,7 +214,7 @@ function buildDigestPrompt(
 
 ${subjectLines}
 
-For each subject: choose a chapter in increasing order, prioritising important, conceptual and past-year questions, grade 11 first.
+For each subject: stay inside the named chapter when one is given, and within it prioritise the most important, conceptual and past-year questions; grade 11 first.
 Return the Markdown described in the system prompt, with a fully solved answer for every question. No SVG or diagram code.`;
 }
 
@@ -246,10 +310,27 @@ export async function sendSubjectAnswerDigest(
   );
   const pyqBySubject = Object.fromEntries(pyqEntries);
 
+  // Each set takes the NEXT chapter of every subject, wrapping to the first
+  // chapter once a subject is complete (owner request).
+  const cursor = await readChapterCursor();
+  const chapterLists = await Promise.all(subjects.map((subject) => chaptersOf(subject)));
+  const chapterBySubject: Record<string, string | null> = {};
+  const nextCursor: ChapterCursor = { ...cursor };
+  subjects.forEach((subject, index) => {
+    const chapters = chapterLists[index];
+    if (chapters.length === 0) {
+      chapterBySubject[subject] = null;
+      return;
+    }
+    const position = (cursor[subject] ?? 0) % chapters.length;
+    chapterBySubject[subject] = chapters[position];
+    nextCursor[subject] = (position + 1) % chapters.length;
+  });
+
   const generated = (
     await agnesComplete([
       { role: "system", content: DIGEST_SYSTEM_PROMPT },
-      { role: "user", content: buildDigestPrompt(subjects, pyqBySubject) },
+      { role: "user", content: buildDigestPrompt(subjects, pyqBySubject, chapterBySubject) },
     ] satisfies AIChatMessage[])
   ).trim();
   if (!generated) return { sent: false, reason: "No answer could be produced" };
@@ -275,6 +356,9 @@ export async function sendSubjectAnswerDigest(
     )
     .filter(Boolean);
   const withFigures = [generated, ...figureBlocks].filter(Boolean).join("\n\n");
+
+  // The chapter positions advance only once the set for them exists.
+  await writeChapterCursor(nextCursor);
 
   const day = now.toISOString().slice(0, 10);
   const sessionId = `${SESSION_PREFIX}-mixed-${day}-${slotOf15(now)}`;
