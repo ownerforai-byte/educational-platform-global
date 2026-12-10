@@ -669,9 +669,12 @@ router.post("/cron", async (req: Request, res: Response) => {
     // PARALLEL_CHAPTERS, refilled as each finishes: generation never sits on
     // one chapter and never waits between batches.
     const PARALLEL_CHAPTERS = Math.min(Math.max(Number(req.query.parallel) || 5, 1), 8);
-    // How long this request keeps the window running (the scheduler allows
-    // ~9 minutes; 0 = just one window, for tests).
-    const budgetMs = Math.min(Math.max(Number(req.query.budgetMs) || 0, 0), 8 * 60_000);
+    // How long this request keeps refilling the window. The default keeps the
+    // run inside the function's 540s timeout so the cursor is always saved
+    // and the chain hand-off always fires (0 = just one window, for tests).
+    const budgetMs = req.query.budgetMs === "0"
+      ? 0
+      : Math.min(Math.max(Number(req.query.budgetMs) || 6 * 60_000, 0), 8 * 60_000);
     const startedAt = Date.now();
     const results: Array<{ scope: string; ok: boolean; error?: string }> = [];
     const runChapter = async (chapter: PostInput): Promise<void> => {
@@ -724,10 +727,14 @@ router.post("/cron", async (req: Request, res: Response) => {
           running.add(task);
         };
         for (let slot = 0; slot < PARALLEL_CHAPTERS; slot += 1) startNext();
+        // Rolling window: refill while inside the budget, then let the running
+        // chapters drain so this request finishes and saves its cursor.
         while (running.size > 0) {
           await Promise.race(running);
-          if (budgetMs > 0 && Date.now() - startedAt > budgetMs) withinBudget = false;
-          startNext();
+          if (withinBudget && budgetMs > 0 && Date.now() - startedAt > budgetMs) {
+            withinBudget = false;
+          }
+          if (withinBudget) startNext();
         }
         nextCursor = position % catalogue.length;
       }
