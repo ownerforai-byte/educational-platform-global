@@ -1,0 +1,86 @@
+{
+ "cards": [
+  {
+   "id": "guest",
+   "name": "Guest",
+   "who": "Signed-out guests",
+   "features": [
+    "Only the chat widget on the guest home — a text box and a send button",
+    "It explains the platform. It does not teach the syllabus",
+    "No notes, labs, videos, or Veer"
+   ],
+   "ctaLabel": "Start exploring",
+   "ctaHref": "/home"
+  },
+  {
+   "id": "member",
+   "name": "Member",
+   "who": "Standard accounts",
+   "features": [
+    "Everything guests see on Community",
+    "Publish and comment on public study posts",
+    "Community Chat — talk with everyone on the platform",
+    "Read Community bot answers (guests see a sign-in gate)",
+    "Ask study questions publicly on the board"
+   ],
+   "ctaLabel": "Create an account",
+   "ctaHref": "/signup"
+  },
+  {
+   "id": "plus",
+   "name": "Plus",
+   "who": "Available plan",
+   "features": [
+    "Everything in Member, plus:",
+    "Search the whole library",
+    "Student Desk: profile, progress, credits wallet",
+    "Class 11 core notes + formula sheets",
+    "Practice basics (topic practice sets)",
+    "Notice board",
+    "Class 12 portal + all subject notes",
+    "PYQ banks & past-paper practice",
+    "Labs, videos, visuals, and the Diagram Hub",
+    "Ad P Table — the 118-element suite with the CEE entrance hub",
+    "Veer Study, Nepali, and Grammar chats",
+    "Veer studio (math, diagrams, deep-dive, quiz)",
+    "Private Ask Veer channel"
+   ],
+   "ctaLabel": null,
+   "ctaHref": null
+  },
+  {
+   "id": "pro",
+   "name": "Pro",
+   "who": "Available plan",
+   "features": [
+    "Everything in Plus, plus:",
+    "Study Journal — private entries, yours",
+    "Worked Numericals hubs (Physics, Chemistry)",
+    "CEE Medical Entrance track · Board exam suite",
+    "Original periodic table — filters, blocks, and CEE (Plus can unlock it with the password)",
+    "All indexes — every subject, every hub",
+    "Derivations & Theorems (full proofs)",
+    "PDF library · Graph bank · Science graph bank",
+    "World Knowledge, General Knowledge, Loksewa",
+    "Engineering (IOE) & Loksewa entrance tracks",
+    "Veer AI chat — priority queue"
+   ],
+   "ctaLabel": null,
+   "ctaHref": null
+  },
+  {
+   "id": "owner",
+   "name": "Owner",
+   "who": "Full access",
+   "features": [
+    "Everything in Pro, unlimited Veer sparks",
+    "Full access to every study section",
+    "Priority AI assistance",
+    "Advanced study and practice tools",
+    "All available learning resources"
+   ],
+   "ctaLabel": null,
+   "ctaHref": null
+  }
+ ]
+}

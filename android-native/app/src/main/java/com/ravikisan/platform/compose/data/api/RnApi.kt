@@ -42,7 +42,9 @@ interface RnApi {
     suspend fun syncStudyGoals(
         @Body body: StudyGoalsSyncRequest,
         @Header("Authorization") authorization: String?,
-    ): Response<StudyGoalsSyncResponse>
+    ): Response<StudyGoalsSyncResponse> = throw UnsupportedOperationException(
+        "syncStudyGoals is best-effort sync; fakes need not implement it",
+    )
 
     @POST("api/auth/login")
     suspend fun login(@Body body: LoginRequest): Response<AuthResponse>
@@ -140,8 +142,8 @@ interface RnApi {
         @Query("cursor") cursor: String? = null,
     ): Response<MobilePracticeResponse>
 
-    /** `GET /api/practice/exams/:slug` — full exam with questions (existing route, reused). */
-    @GET("api/practice/exams/{slug}")
+    /** `GET /api/mobile/practice/exams/:slug` — full exam with questions. */
+    @GET("api/mobile/practice/exams/{slug}")
     suspend fun practiceExam(@Path("slug") slug: String): Response<ExamDto>
 
     /** `GET /api/mobile/community` — public feed, cursor-paginated (mobile-v1, read-only). */

@@ -108,8 +108,7 @@ fun FeaturesScreen(
         if (data.sections.isEmpty()) {
             item {
                 Text(
-                    "The feature list could not be loaded. Rebuild the app with an updated " +
-                        "features asset.",
+                    "The feature list isn't available right now. Please try again shortly.",
                     style = MaterialTheme.typography.bodySmall,
                     color = scheme.onSurfaceVariant,
                 )

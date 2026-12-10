@@ -78,4 +78,40 @@ describe("DirectStreamPdfBlocks", () => {
     expect(frames[0].getAttribute("title")).toBe("Future Unit Solution PDF");
     expect(container.querySelectorAll('[data-stream-slot="coming"]')).toHaveLength(9);
   });
+
+  it("labels each stream as Book, Exercise or Note from its own title", () => {
+    const mixed: ChapterStreamPdf[] = [
+      { ...makePdfs(1)[0], id: "ex", title: "Physics Exercise Solutions" },
+      { ...makePdfs(1)[0], id: "bk", title: "Physics Grade 11 CDC Textbook" },
+      { ...makePdfs(1)[0], id: "nt", title: "Ideal & Real Gases Notes" },
+    ];
+    const { container } = render(<DirectStreamPdfBlocks pdfs={mixed} />);
+
+    const labels = [...container.querySelectorAll("[data-stream-kind]")].map((el) =>
+      el.getAttribute("data-stream-kind"),
+    );
+    expect(labels).toEqual(["book", "exercise", "note"]);
+  });
+
+  it("puts every book first and marks where books end before exercises", () => {
+    const mixed: ChapterStreamPdf[] = [
+      { ...makePdfs(1)[0], id: "ex1", title: "Chapter Exercise Set" },
+      { ...makePdfs(1)[0], id: "bk1", title: "CDC Textbook" },
+      { ...makePdfs(1)[0], id: "nt1", title: "Concept Notes" },
+      { ...makePdfs(1)[0], id: "bk2", title: "Teacher Guide" },
+    ];
+    const { container } = render(<DirectStreamPdfBlocks pdfs={mixed} />);
+
+    const iframeTitles = [...container.querySelectorAll("iframe")].map((el) => el.getAttribute("title"));
+    expect(iframeTitles.slice(0, 2)).toEqual(["CDC Textbook", "Teacher Guide"]);
+
+    const separator = container.querySelector('[role="separator"]');
+    expect(separator).not.toBeNull();
+    expect(separator?.textContent).toMatch(/Books end here/);
+    // The boundary sits directly after the last book block.
+    const blocks = [...container.querySelectorAll("iframe")];
+    const separatorIndex = [...container.querySelectorAll("iframe, [role=separator]")].indexOf(separator!);
+    expect(separatorIndex).toBe(2);
+    expect(blocks).toHaveLength(4);
+  });
 });

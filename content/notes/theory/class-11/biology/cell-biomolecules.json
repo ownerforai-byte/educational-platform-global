@@ -183,5 +183,121 @@
   "bounds": [
     "Stay inside this class 11 topic.",
     "Do not add an unsupported count."
+  ],
+  "tables": [
+    {
+      "caption": "Prokaryotic vs eukaryotic cells",
+      "headers": [
+        "Feature",
+        "Prokaryotic",
+        "Eukaryotic"
+      ],
+      "rows": [
+        [
+          "Nucleus",
+          "No true nucleus; DNA lies in a nucleoid",
+          "True nucleus bounded by a nuclear envelope"
+        ],
+        [
+          "Membrane-bound organelles",
+          "Absent",
+          "Present (mitochondria, ER, Golgi, plastids)"
+        ],
+        [
+          "Ribosomes",
+          "70S",
+          "80S (70S inside mitochondria and chloroplasts)"
+        ],
+        [
+          "Cell wall",
+          "Peptidoglycan in bacteria",
+          "Cellulose in plants, chitin in fungi, absent in animals"
+        ],
+        [
+          "Typical size",
+          "1-10 micrometre",
+          "10-100 micrometre"
+        ],
+        [
+          "Site of aerobic respiration",
+          "Plasma membrane",
+          "Mitochondria"
+        ]
+      ]
+    },
+    {
+      "caption": "The four biomolecule classes",
+      "headers": [
+        "Class",
+        "Building unit",
+        "Main role",
+        "Example"
+      ],
+      "rows": [
+        [
+          "Carbohydrate",
+          "Monosaccharide",
+          "Quick energy, structural support",
+          "Glucose, starch, cellulose"
+        ],
+        [
+          "Protein",
+          "Amino acid",
+          "Enzymes, structure, transport, defence",
+          "Enzymes, haemoglobin, collagen"
+        ],
+        [
+          "Lipid",
+          "Glycerol + fatty acids",
+          "Membranes, long-term energy store, hormones",
+          "Phospholipids, cholesterol"
+        ],
+        [
+          "Nucleic acid",
+          "Nucleotide",
+          "Storing and transferring information",
+          "DNA, RNA"
+        ]
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Prokaryotic vs eukaryotic cell structure",
+      "searchQuery": "prokaryotic vs eukaryotic cell diagram NEB class 11 biology"
+    },
+    {
+      "caption": "Biomolecule classification chart",
+      "searchQuery": "biomolecules classification chart class 11 biology"
+    }
+  ],
+  "flows": [
+    {
+      "label": "Identify an unknown biomolecule",
+      "steps": [
+        "Note the physical state and solubility: most carbohydrates and proteins dissolve in water, most lipids do not.",
+        "Run the group test: Benedict's for reducing sugar, iodine for starch, Biuret for protein, Sudan III for lipid.",
+        "Confirm the building unit the test implies (monosaccharide, amino acid, glycerol and fatty acid).",
+        "Lock the answer with the molecule's function in the cell, so the identification is not based on one test alone."
+      ]
+    },
+    {
+      "label": "Compare two cell types",
+      "steps": [
+        "Check for a nuclear envelope first, because that single feature separates prokaryotes from eukaryotes.",
+        "List the membrane-bound organelles present and name one consequence of each.",
+        "Compare ribosome size (70S vs 80S) as the confirming difference.",
+        "Compare cell-wall composition, then state the conclusion in one sentence."
+      ]
+    },
+    {
+      "label": "Defend a statement of cell theory",
+      "steps": [
+        "Quote the claim exactly as the theory states it.",
+        "Give the observation that supports it: cells seen in every living tissue studied.",
+        "Name the awkward case honestly (viruses are not cellular; mature red blood cells lack a nucleus).",
+        "State the scope of the claim, so the answer shows where the theory applies and where it needs care."
+      ]
+    }
   ]
 }

@@ -12,9 +12,9 @@ const GREETING = "Hi — I'm Veer AI, and this platform's guide. Ask me anything
 
 const SUGGESTIONS = [
   "What can I study here?",
-  "How do the plans work?",
   "Explain Newton's second law simply",
-  "What are Veer sparks?",
+  "How do I solve quadratic equations?",
+  "Give me a trick to balance chemical equations",
 ];
 
 /**

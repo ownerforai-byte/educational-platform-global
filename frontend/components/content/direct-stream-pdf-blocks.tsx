@@ -18,7 +18,7 @@
  * ═══════════════════════════════════════════════════════════════════════════
  */
 
-import { Clock, FileText, Radio } from "lucide-react";
+import { BookOpen, Clock, FileText, NotebookPen, PencilLine, Radio } from "lucide-react";
 import { type ChapterStreamPdf } from "@/lib/chapter-resources";
 import { frameSrcFor } from "@/lib/pdf-src";
 import { SHOW_SOURCE_BADGE } from "@/lib/stream-sources";
@@ -27,6 +27,32 @@ import {
   type ReservedStreamSlot,
   resolveUpcomingStreamSlots,
 } from "@/lib/streams/upcoming-stream-slots";
+
+/**
+ * What a streamed document is, read only from its own title/source label
+ * (the catalog carries no type field, so nothing is invented): textbooks and
+ * guides are BOOK; exercise/worked-solution/question material is EXERCISE;
+ * the fallback is NOTE.
+ */
+type StreamKind = "book" | "exercise" | "note";
+
+const STREAM_KIND_ORDER: readonly StreamKind[] = ["book", "exercise", "note"];
+
+const STREAM_KIND_META: Record<
+  StreamKind,
+  { label: string; icon: typeof BookOpen }
+> = {
+  book: { label: "Book", icon: BookOpen },
+  exercise: { label: "Exercise", icon: PencilLine },
+  note: { label: "Note", icon: NotebookPen },
+};
+
+export function streamKindOf(pdf: Pick<ChapterStreamPdf, "title" | "sourceLabel">): StreamKind {
+  const text = `${pdf.title} ${pdf.sourceLabel}`.toLowerCase();
+  if (/(textbook|book|guide|exam cram|hub|masterclass)/.test(text)) return "book";
+  if (/(exercise|solution|solved|probable|question|mcq|test|workbook|exam)/.test(text)) return "exercise";
+  return "note";
+}
 
 export function DirectStreamPdfBlocks({
   pdfs,
@@ -60,7 +86,13 @@ export function DirectStreamPdfBlocks({
       source: "platform",
     }));
 
-  const livePdfs = [...pdfs, ...promotedStreams];
+  // Books first, then exercises, then notes - each group keeps its source
+  // order, so the boundary row below always marks where books end.
+  const livePdfs = [...pdfs, ...promotedStreams]
+    .map((pdf) => ({ pdf, kind: streamKindOf(pdf) }))
+    .sort((a, b) => STREAM_KIND_ORDER.indexOf(a.kind) - STREAM_KIND_ORDER.indexOf(b.kind))
+    .map(({ pdf, kind }) => ({ ...pdf, kind }));
+  const bookCount = livePdfs.filter((pdf) => pdf.kind === "book").length;
   const comingSlots = resolvedSlots.filter((slot) => slot.src.trim().length === 0);
 
   // All sources are live. If neither live PDFs nor reserved upcoming slots
@@ -82,43 +114,63 @@ export function DirectStreamPdfBlocks({
       </div>
 
       <div className="space-y-4">
-        {livePdfs.map((pdf, index) => (
-          <div
-            key={pdf.id}
-            className="overflow-hidden rounded-2xl border border-border/70 bg-background"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-muted/40 px-4 py-2.5">
-              <div className="flex min-w-0 items-center gap-2">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
-                <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  Stream {index + 1}
-                </span>
-                <FileText className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
-                <span className="truncate text-sm font-medium text-foreground" title={pdf.title}>
-                  {pdf.title}
-                </span>
+        {livePdfs.map((pdf, index) => {
+          const meta = STREAM_KIND_META[pdf.kind];
+          const KindIcon = meta.icon;
+          return (
+            <div key={pdf.id} data-stream-kind={pdf.kind}>
+              {/* Small boundary: books end here, exercises and notes start. */}
+              {index === bookCount && bookCount > 0 && bookCount < livePdfs.length ? (
+                <div
+                  className="mb-4 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground"
+                  role="separator"
+                >
+                  <span className="h-px flex-1 bg-border" aria-hidden="true" />
+                  <span className="rounded-full border border-border/70 bg-muted/40 px-3 py-0.5">
+                    Books end here · exercises &amp; notes below
+                  </span>
+                  <span className="h-px flex-1 bg-border" aria-hidden="true" />
+                </div>
+              ) : null}
+              <div className="overflow-hidden rounded-2xl border border-border/70 bg-background">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-muted/40 px-4 py-2.5">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
+                    <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      Stream {index + 1}
+                    </span>
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+                      <KindIcon className="h-3 w-3" aria-hidden="true" />
+                      {meta.label}
+                    </span>
+                    <FileText className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+                    <span className="truncate text-sm font-medium text-foreground" title={pdf.title}>
+                      {pdf.title}
+                    </span>
+                  </div>
+                  <span className="shrink-0 rounded-full border border-border/60 px-2 py-0.5 text-[11px] text-muted-foreground">
+                    {pdf.scope === "chapter" ? "This chapter" : "Subject reference"}
+                  </span>
+                </div>
+
+                <iframe
+                  src={pdf.src}
+                  title={pdf.title}
+                  loading="lazy"
+                  allow="fullscreen"
+                  className="block h-[60vh] min-h-[480px] w-full border-0 bg-white sm:h-[72vh] sm:min-h-[620px]"
+                />
+
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 px-4 py-2 text-[11px] text-muted-foreground">
+                  {/* ⚠️ Only this source label is hidden for now (owner 2026-11-08).
+                      Retained markup — flip SHOW_SOURCE_BADGE to show it again. */}
+                  {SHOW_SOURCE_BADGE ? <span>{pdf.sourceLabel}</span> : <span />}
+                  <span>Direct stream · read in place</span>
+                </div>
               </div>
-              <span className="shrink-0 rounded-full border border-border/60 px-2 py-0.5 text-[11px] text-muted-foreground">
-                {pdf.scope === "chapter" ? "This chapter" : "Subject reference"}
-              </span>
             </div>
-
-            <iframe
-              src={pdf.src}
-              title={pdf.title}
-              loading="lazy"
-              allow="fullscreen"
-              className="block h-[60vh] min-h-[480px] w-full border-0 bg-white sm:h-[72vh] sm:min-h-[620px]"
-            />
-
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 px-4 py-2 text-[11px] text-muted-foreground">
-              {/* ⚠️ Only this source label is hidden for now (owner 2026-11-08).
-                  Retained markup — flip SHOW_SOURCE_BADGE to show it again. */}
-              {SHOW_SOURCE_BADGE ? <span>{pdf.sourceLabel}</span> : <span />}
-              <span>Direct stream · read in place</span>
-            </div>
-          </div>
-        ))}
+          );
+        })}
 
         {comingSlots.map((slot, index) => (
           <div

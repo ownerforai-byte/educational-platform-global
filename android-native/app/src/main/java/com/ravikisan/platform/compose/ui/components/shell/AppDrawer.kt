@@ -114,8 +114,8 @@ private val DRAWER_GROUPS: List<DrawerGroup> = listOf(
             DrawerNavItem("AI Tools Hub", "/ai", Icons.Filled.AutoAwesome),
             DrawerNavItem("Veer Study Chat", "/chat", Icons.Filled.SmartToy),
             DrawerNavItem("Math & Derivation Solver", "/ai/math", Icons.Filled.Calculate),
-            DrawerNavItem("Deep Concept Studio", "/ai/deep-dive", Icons.Filled.Psychology),
-            DrawerNavItem("Diagram & Figure Studio", "/ai/diagrams", Icons.Filled.Science),
+            DrawerNavItem("Detail", "/ai/deep-dive", Icons.Filled.Psychology),
+            DrawerNavItem("Diagram", "/ai/diagrams", Icons.Filled.Science),
             DrawerNavItem("Adaptive AI Quiz", "/ai-quiz", Icons.Filled.Quiz),
             DrawerNavItem("Subject Classrooms", "/ai/subjects", Icons.Filled.School),
             DrawerNavItem("Nepali Language Tutor", "/chat/nepali", Icons.Filled.MenuBook),
@@ -243,9 +243,11 @@ fun AppDrawerSheet(
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
-                        text = "Verner",
+                        text = "verner",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        softWrap = false,
                     )
                     Text(
                         text = state.user?.email ?: "${accessLabel(state.access)} Mode",

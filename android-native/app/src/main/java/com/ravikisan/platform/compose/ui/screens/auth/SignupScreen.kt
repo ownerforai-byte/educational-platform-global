@@ -52,6 +52,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.data.auth.GoogleSignInManager
 import com.ravikisan.platform.compose.data.auth.GoogleSignInResult
 import com.ravikisan.platform.compose.ui.components.auth.AuthCard
+import com.ravikisan.platform.compose.ui.components.auth.AuthConsent
 import com.ravikisan.platform.compose.ui.components.auth.AuthFeedback
 import com.ravikisan.platform.compose.ui.components.auth.AuthFeedbackTone
 import com.ravikisan.platform.compose.ui.components.auth.GoogleSignInButton
@@ -63,6 +64,8 @@ import kotlinx.coroutines.launch
 fun SignupScreen(
     onSignedUp: () -> Unit,
     onLogin: () -> Unit,
+    onOpenTerms: () -> Unit = {},
+    onOpenPrivacy: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: AuthViewModel = hiltViewModel(),
     googleSignInManager: GoogleSignInManager = LocalGoogleSignInManager.current,
@@ -317,6 +320,12 @@ fun SignupScreen(
                 Text("Create account")
             }
         }
+        AuthConsent(
+            onOpenTerms = onOpenTerms,
+            onOpenPrivacy = onOpenPrivacy,
+            leadingText = "By creating an account, you agree to our",
+        )
+
         TextButton(onClick = onLogin, modifier = Modifier.fillMaxWidth()) {
             Text("Already have an account? Log in")
         }

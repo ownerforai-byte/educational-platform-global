@@ -118,6 +118,29 @@ const SITE_TIMEOUT_MS = Number(process.env.AI_SEARCH_TIMEOUT_MS) || 4000;
  * Everything below rides on this constant, so a new academic rule is added once,
  * in ./academic-intelligence.ts (or its sibling module when it is a new layer).
  */
+/**
+ * Reasoning flows — alternative solution paths rendered as numbered chains.
+ *
+ * The wire format below is what `android-native/.../common/ReasoningFlow.kt`
+ * parses into a `FLOW n · label` chain (1 → 2 → 3 …). Changing the format here
+ * without changing that parser means the app silently falls back to plain text.
+ */
+export const REASONING_FLOW_RULES = `[REASONING FLOWS]
+For questions that are solved, derived or decided (numericals, proofs, mechanisms, "how do I" procedures), you may show alternative solution paths. Write each path as its own block, exactly in this shape:
+
+FLOW 1 · Conceptual: identify what is given → choose the governing relation → substitute → solve → sanity-check the unit
+FLOW 2 · Formula-first
+- write the governing equation
+- rearrange for the unknown
+- substitute the values
+- solve and state the answer with units
+
+Rules for flows:
+· Label each flow with the strategy it uses: Conceptual, Formula-first, Exam shortcut, Error check, Graph/Visual, or another genuinely distinct name.
+· Every step must be a real ordered action a student can perform. Never write placeholders such as "step 2" or "continue here".
+· Never repeat the same strategy twice, and never pad the answer with a flow that adds no new route.
+· Flows come in addition to the explanation, not instead of it: the main answer still stands on its own.`;
+
 export const MASTER_ACADEMIC_PROMPT = [
   PROFESSOR_STYLE_RULES,
   ANSWER_GUIDE_RULES,
@@ -128,6 +151,7 @@ export const MASTER_ACADEMIC_PROMPT = [
   CLASS_SCOPE_RULES,
   COMPLETE_REVEAL_RULES,
   SOURCE_REGISTRY_RULES,
+  REASONING_FLOW_RULES,
 ].join("\n\n");
 
 /**
@@ -138,7 +162,7 @@ export const MASTER_ACADEMIC_PROMPT = [
 export function answerTierRules(tier: AiSparkTier): string {
   const boundary = `[VERIFIED ANSWER DEPTH — ${tier.toUpperCase()} TIER]\nThis server-verified account tier controls answer depth and add-on sections. These rules override any broader depth, completeness, checklist, key-term or follow-up instructions above.`;
   if (tier === "owner") {
-    return `${boundary}\nOWNER: use the full, unabridged teaching depth in the main prompt when the question warrants it. For academic answers only, include all directly relevant related terms and meaningful contrasts in two clearly labelled lists: **Related —** term, term, term. **Contrasts —** A vs B (state the exact difference), C vs D (state the exact difference). Include all genuinely related terms and meaningful contrasts for the asked surface, not unrelated syllabus vocabulary; never add filler. The answer card's **Key terms**, **Check yourself**, and **Take it further** sections are owner-only. Make every chip a concise follow-up question/instruction that the student can click to send as their next message. Do not force these sections on identity, casual, emotional or non-academic replies.`;
+    return `${boundary}\nOWNER: use the full, unabridged teaching depth in the main prompt when the question warrants it. For every solvable question, show AT LEAST FOUR alternative reasoning flows with genuinely different strategies (Conceptual, Formula-first, Exam shortcut, Error check, …); add a fifth or more only when another distinct route really exists — never pad with a duplicate. For academic answers only, include all directly relevant related terms and meaningful contrasts in two clearly labelled lists: **Related —** term, term, term. **Contrasts —** A vs B (state the exact difference), C vs D (state the exact difference). Include all genuinely related terms and meaningful contrasts for the asked surface, not unrelated syllabus vocabulary; never add filler. The answer card's **Key terms**, **Check yourself**, and **Take it further** sections are owner-only. Make every chip a concise follow-up question/instruction that the student can click to send as their next message. Do not force these sections on identity, casual, emotional or non-academic replies.`;
   }
   if (tier === "guest") {
     return `${boundary}\nPUBLIC: give a direct, approachable explanation with a little useful depth—usually the core idea, one short reason, and one simple example. Avoid exhaustive coverage and unnecessary lists. The standalone **Key terms/Key words**, **Check yourself**, and **Take it further** answer-card sections, plus **Related —** and **Contrasts —** lists, are reserved for the verified Owner tier. Do not output those sections or lists for public answers; include only a comparison essential to understanding directly in the prose. The three add-on sections and lists must not appear for any non-owner tier.`;

@@ -71,6 +71,11 @@ internal sealed class MdBlock {
     data class Code(val code: String) : MdBlock()
     data class Image(val caption: String, val url: String) : MdBlock()
     data class Table(val headers: List<String>, val rows: List<List<String>>) : MdBlock()
+
+    /** Labelled reasoning chains (1 -> 2 -> 3 ...), see ReasoningFlow. */
+    data class Flows(
+        val flows: List<com.ravikisan.platform.compose.ui.components.common.ReasoningFlow>,
+    ) : MdBlock()
     object Divider : MdBlock()
 }
 
@@ -168,6 +173,38 @@ internal fun parseBlocks(content: String): List<MdBlock> {
             }
             if (code.isNotEmpty()) blocks.add(MdBlock.Code(code.joinToString("\n")))
             i += 1
+            continue
+        }
+
+        // 1b. Labelled reasoning flows. Consume the contiguous run of flow
+        // headers, steps and wrapped lines, then hand it to the parser in
+        // ReasoningFlow.kt — one parser shared with the notes library.
+        if (com.ravikisan.platform.compose.ui.components.common.looksLikeFlowHeader(trimmed)) {
+            flushAll()
+            val run = mutableListOf<String>()
+            while (i < lines.size) {
+                val current = lines[i].trim()
+                if (current.isEmpty()) break
+                val isFlowLine =
+                    com.ravikisan.platform.compose.ui.components.common.looksLikeFlowHeader(current) ||
+                        current.startsWith("- ") || current.startsWith("* ") ||
+                        current.startsWith("• ") || current.firstOrNull()?.isDigit() == true
+                if (!isFlowLine) {
+                    if (run.isEmpty()) break
+                    // Wrapped continuation of the previous step.
+                    run[run.lastIndex] = run.last() + " " + current
+                    i += 1
+                    continue
+                }
+                run.add(current)
+                i += 1
+            }
+            val parsed = com.ravikisan.platform.compose.ui.components.common
+                .parseReasoningFlows(run.joinToString("\n"))
+            when {
+                parsed.isNotEmpty() -> blocks.add(MdBlock.Flows(parsed))
+                run.isNotEmpty() -> blocks.add(MdBlock.Para(run.joinToString(" ")))
+            }
             continue
         }
 
@@ -581,6 +618,8 @@ fun ChatMarkdown(
                 is MdBlock.Code -> ChatCodeBlock(block.code)
                 is MdBlock.Image -> ChatImage(block)
                 is MdBlock.Table -> ChatTable(block.headers, block.rows)
+                is MdBlock.Flows -> com.ravikisan.platform.compose.ui.components.common
+                    .FlowChainGroup(block.flows)
                 is MdBlock.Divider -> HorizontalDivider(
                     color = MaterialTheme.colorScheme.outlineVariant,
                 )

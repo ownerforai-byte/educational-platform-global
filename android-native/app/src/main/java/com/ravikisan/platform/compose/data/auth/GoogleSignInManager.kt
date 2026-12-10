@@ -245,6 +245,32 @@ class GoogleSignInManager @Inject constructor(
     }
 
     internal companion object {
+        /**
+         * Turn a raw Play-services code into something a student can act on.
+         *
+         * `DEVELOPER_ERROR` (10) almost always means the certificate that signed
+         * *this* build is not registered for Google sign-in in the Firebase
+         * project — typical when installing from Play, because Play re-signs with
+         * its own app-signing certificate. Showing "code 10" told the user
+         * nothing; this says what to do instead.
+         */
+        internal fun friendlyMessage(raw: String?): String? {
+            if (raw.isNullOrBlank()) return null
+            val lower = raw.lowercase()
+            return when {
+                lower.contains("code 10") ||
+                    lower.contains("developer_error") ||
+                    lower.contains("developer error") ->
+                    "Google sign-in isn't configured for this build. Use email and password for now, " +
+                        "or contact support so the signing certificate can be registered."
+                lower.contains("code 12500") || lower.contains("code 12502") ->
+                    "Google sign-in is temporarily unavailable. Try again, or use email and password."
+                lower.contains("code 7") || lower.contains("network") ->
+                    "Couldn't reach Google. Check your connection and try again."
+                else -> raw
+            }
+        }
+
         internal fun mapGoogleApiStatusCode(statusCode: Int): GoogleSignInResult = when (statusCode) {
             CommonStatusCodes.CANCELED, 12501 -> GoogleSignInResult.Cancelled
             12502, 12500, CommonStatusCodes.DEVELOPER_ERROR ->

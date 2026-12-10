@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Ravikishan's Platform — an open NEB Class 11/12 study platform: an AI tutor (Veer) grounded in real curriculum + live web + drawn figures, plus notes, labs, quizzes and PYQs for Nepali +2 students.",
+  "description": "Ravikishan's Platform \u2014 an open NEB Class 11/12 study platform: an AI tutor (Veer) grounded in real curriculum + live web + drawn figures, plus notes, labs, quizzes and PYQs for Nepali +2 students.",
   "author": {
     "name": "ownerforai"
   },
@@ -125,7 +125,8 @@
     "cf:zones": "wrangler zones list",
     "cf:deploy": "wrangler deploy",
     "native:policy": "node content-tools/native-policy-pages.mjs",
-    "native:info": "tsx content-tools/native-info-pages.ts"
+    "native:info": "tsx content-tools/native-info-pages.ts",
+    "native:notes": "node content-tools/native-note-library.mjs"
   },
   "overrides": {
     "body-parser": "1.20.9",

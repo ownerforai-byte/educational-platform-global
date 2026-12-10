@@ -85,7 +85,7 @@ val HOME_SECTIONS: List<NavSection> = listOf(
     NavSection("veer-studio", "Veer Studio", "Math, diagrams, deep-dive, search, and the tutor console. Opens at Plus.", "/ai", PLUS, Icons.Filled.AutoAwesome),
     NavSection("community-feed", "Community", "The public study board — ask, answer, and read bot replies.", "/ai/community", GUEST, Icons.Filled.Forum),
     NavSection("veer-math", "Veer Math Solver", "Step-by-step calculus, algebra and formula derivations solver.", "/ai/math", PLUS, Icons.Filled.Calculate),
-    NavSection("veer-deep-dive", "Deep Concept Studio", "Syllabus breakdowns, conceptual visualizers and exam deep-dives.", "/ai/deep-dive", PLUS, Icons.Filled.Psychology),
+    NavSection("veer-deep-dive", "Detail", "Syllabus breakdowns, conceptual visualizers and exam deep-dives.", "/ai/deep-dive", PLUS, Icons.Filled.Psychology),
     NavSection("search", "Search", "Search the whole library.", "/search", PLUS, Icons.Filled.Search),
     NavSection("class-11-notes", "Class 11 Notes", "Theory notes for all six CDC subjects.", "/class-11-notes", PLUS, Icons.Filled.MenuBook),
     NavSection("formula-sheets", "Formula Sheets", "One-page formula rails per unit.", "/legend", PLUS, Icons.Filled.Functions),

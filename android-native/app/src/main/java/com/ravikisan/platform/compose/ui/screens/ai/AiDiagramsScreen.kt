@@ -161,7 +161,7 @@ fun AiDiagramsScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             AiToolShellHeader(
-                title = "Diagram hub",
+                title = "Diagram",
                 description = "Detailed, labelled diagrams — drawn as sharp vector figures, researched from real references and always in English.",
                 online = online,
             )

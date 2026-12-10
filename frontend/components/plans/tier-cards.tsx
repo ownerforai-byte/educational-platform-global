@@ -1,5 +1,4 @@
 import {
-  Crown,
   Eye,
   GraduationCap,
   Rocket,
@@ -108,22 +107,6 @@ export const TIER_CARDS: TierCard[] = [
     ],
     cta: null,
   },
-  {
-    id: "owner",
-    name: "Owner",
-    icon: Crown,
-    accent: "border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-card to-card",
-    chip: "bg-amber-500/15 text-amber-500",
-    who: "Full access",
-    features: [
-      "Everything in Pro, unlimited Veer sparks",
-      "Full access to every study section",
-      "Priority AI assistance",
-      "Advanced study and practice tools",
-      "All available learning resources",
-    ],
-    cta: null,
-  },
 ];
 
 /** One plan card — identical markup on /plans and the landing page. */
@@ -140,7 +123,7 @@ export function TierCardView({ tier }: { tier: TierCard }) {
             <CardTitle className="text-lg">{tier.name}</CardTitle>
           </div>
           <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${tier.chip}`}>
-            {tier.id === "guest" ? "Free" : tier.id === "owner" ? "Full" : "Plan"}
+            {tier.id === "guest" ? "Free" : "Plan"}
           </span>
         </div>
         <CardDescription className="text-xs">
@@ -165,9 +148,7 @@ export function TierCardView({ tier }: { tier: TierCard }) {
           </Link>
         ) : (
           <p className="rounded-full border border-border/60 bg-background/60 px-3 py-2 text-center text-[11px] text-muted-foreground">
-            {tier.id === "owner"
-              ? "Full access to the platform."
-              : "Available with a signed-in account."}
+            Available with a signed-in account.
           </p>
         )}
       </CardContent>

@@ -137,7 +137,10 @@ class VeerChatViewModel private constructor(
                 repo.chatSessions().onSuccess { res ->
                     // Only Veer's own threads (legacy `default` + `c-*`). Other AI
                     // surfaces namespace under `tool:*` / `subj:*` and list their own.
-                    _sessions.value = res.sessions.filter { AiHistorySessions.isVeer(it.session) }
+                    val mine = res.sessions.filter { AiHistorySessions.isVeer(it.session) }
+                    _sessions.value = mine
+                    // `prefs.read` is suspend, so the restore hops onto the scope.
+                    launch { restoreActiveSession(store, mine.map { it.session }) }
                 }
             } else {
                 _sessions.value = emptyList()
@@ -186,6 +189,33 @@ class VeerChatViewModel private constructor(
         _messages.value = listOf(INITIAL_GREETING)
         _attachments.value = emptyList()
         clearError()
+        persistActiveSession(id)
+    }
+
+    /**
+     * Active-thread memory, keyed per account.
+     *
+     * Without this the screen always came back on the shared `default` bucket
+     * after an exit, so the conversation the student was in the middle of looked
+     * lost even though the turns had been saved. Keying by user id also keeps two
+     * accounts on one device from resuming each other's thread.
+     */
+    private fun activeSessionKey(userId: String?): String =
+        "ai_active_session_${userId ?: "anon"}"
+
+    private fun persistActiveSession(session: String) {
+        val userId = sessionStore?.getUser()?.id
+        scope.launch { prefs?.write(activeSessionKey(userId), session) }
+    }
+
+    private suspend fun restoreActiveSession(store: SessionStore, available: List<String>) {
+        val saved = prefs?.read(activeSessionKey(store.getUser()?.id))
+        val target = when {
+            saved != null && available.contains(saved) -> saved
+            available.isNotEmpty() -> available.first()
+            else -> null
+        }
+        if (target != null && target != _activeSession.value) openSession(target)
     }
 
     fun openSession(session: String) {
@@ -193,6 +223,7 @@ class VeerChatViewModel private constructor(
         if (_isStreaming.value) return
         _activeSession.value = session
         clearError()
+        persistActiveSession(session)
         scope.launch {
             repo.chatHistory(session, 200).onSuccess { history ->
                 val mapped = history.messages.mapNotNull { m ->
@@ -341,13 +372,22 @@ class VeerChatViewModel private constructor(
                         throw IllegalStateException("No reply received from the AI. Please try again.")
                     }
                     if (sessionStore?.isSignedIn == true) {
-                        repo.saveChatTurns(
+                        val saved = repo.saveChatTurns(
                             sessionId,
                             listOf(
                                 AiChatHistoryMessageDto(role = "user", content = trimmed),
                                 AiChatHistoryMessageDto(role = "assistant", content = finalText),
                             ),
                         )
+                        // Never lose a reply silently: if the history write fails
+                        // the student is told, instead of finding an empty history
+                        // later and reporting "it didn't save".
+                        if (saved.isFailure) {
+                            setLocalError(
+                                "This reply is on screen but could not be saved to history. " +
+                                    "Check your connection — it will not appear in AI History.",
+                            )
+                        }
                         _spark.value = loadSparkStrip(repo, sessionStore.getUser())
                         repo.chatSessions().onSuccess { res ->
                             _sessions.value = res.sessions.filter { AiHistorySessions.isVeer(it.session) }

@@ -28,14 +28,18 @@ const decode = (s) =>
 const stripTags = (s) =>
   decode(
     s
+      // Nested JSX components must go FIRST. `legal/delete-account` puts one
+      // inside an href (`mailto:<ConfidentialBlur>…</ConfidentialBlur>?subject=…`),
+      // so stripping `<a [^>]*>` first stopped at the inner `>` and left the
+      // raw attributes ("?subject=Account%20deletion%20request\">") in the text.
+      .replace(/<ConfidentialBlur[^>]*>/g, "").replace(/<\/ConfidentialBlur>/g, "")
       .replace(/<LegalBlurGate[^>]*>/g, "")
       .replace(/<\/LegalBlurGate>/g, "")
       .replace(/<strong>/g, "").replace(/<\/strong>/g, "")
       .replace(/<em>/g, "").replace(/<\/em>/g, "")
-      .replace(/<a [^>]*>/g, "").replace(/<\/a>/g, "")
+      .replace(/<a\s[^>]*>/g, "").replace(/<\/a>/g, "")
       .replace(/<Link[^>]*>/g, "").replace(/<\/Link>/g, "")
       .replace(/<code>/g, "").replace(/<\/code>/g, "")
-      .replace(/<ConfidentialBlur>/g, "").replace(/<\/ConfidentialBlur>/g, "")
       .replace(/<[^>]+>/g, " "),
   );
 
@@ -45,13 +49,29 @@ function extract(file, { title, pageId, updated, intro }) {
   // Normalise: put every tag on its own line so single-line JSX (the contact
   // page renders one long <Panel> line) parses with the same state machine.
   const returnAt = raw.indexOf("return");
-  const body = raw.slice(returnAt === -1 ? 0 : returnAt).replace(/>\s*</g, ">\n<");
+  // Tables must be flattened BEFORE the tag normalisation below, because that
+  // step puts every tag on its own line — after it, a cell (`<td><code>x</code></td>`)
+  // no longer sits on one line and the name column was silently lost.
+  const withTables = raw
+    .slice(returnAt === -1 ? 0 : returnAt)
+    .replace(/<table[\s\S]*?<\/table>/g, (table) =>
+      [...table.matchAll(/<tr[\s\S]*?<\/tr>/g)]
+        .map((row) =>
+          [...row[0].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)]
+            .map((cell) => stripTags(cell[1]))
+            .filter(Boolean)
+            .join(" \u00b7 "),
+        )
+        .filter(Boolean)
+        .map((line) => "<p>" + line + "</p>")
+        .join("\n"),
+    );
+  const body = withTables.replace(/>\s*</g, ">\n<");
   const lines = body.split("\n");
   const sections = [];
   let current = { heading: null, paragraphs: [] };
   let buffer = "";
   let inParagraph = false;
-  let inBlur = false;
 
   const flushParagraph = () => {
     const text = stripTags(buffer);
@@ -67,16 +87,13 @@ function extract(file, { title, pageId, updated, intro }) {
 
   for (const lineRaw of lines) {
     const line = lineRaw.trim();
-    if (line.includes("<LegalBlurGate")) {
-      flushParagraph();
-      current.paragraphs.push("[Confidential details are hidden — talk with the owner to receive them.]");
-      inBlur = true;
-      continue;
-    }
-    if (inBlur) {
-      if (line.includes("</LegalBlurGate>")) inBlur = false;
-      continue;
-    }
+    // `<LegalBlurGate>` only hides policy text from signed-out visitors on the
+    // website. The app is the authenticated product surface, so the inner text
+    // is rendered instead of a redaction note — the owner asked for the public
+    // policy text and contact email to be visible, and the note was the bug.
+    if (line.includes("<LegalBlurGate")) continue;
+    if (line.includes("</LegalBlurGate>")) continue;
+
     if (line.startsWith("<h2>") || line.startsWith("<h2 ")) {
       pushSection();
       current.heading = stripTags(line.replace(/<\/?h2[^>]*>/g, ""));
@@ -123,6 +140,17 @@ function extract(file, { title, pageId, updated, intro }) {
   };
 }
 
+/** Fail loudly on leftover JSX attributes rather than shipping mangled legal text. */
+const assertClean = (page) => {
+  const text = page.sections.flatMap((s) => s.paragraphs).join(" ");
+  const bad = /\?subject=|href=|">|\{" "\}/.exec(text);
+  if (bad) {
+    throw new Error(
+      `${page.id}: extracted text still contains markup (${bad[0]}) — fix stripTags before writing the asset.`,
+    );
+  }
+};
+
 const pages = [
   // The contact page renders its panels through mapped arrays (`{[...]}` JSX),
   // which a text extractor cannot resolve — transcribe it directly from source.
@@ -135,7 +163,7 @@ const pages = [
       {
         heading: "The direct route",
         paragraphs: [
-          "For account, access, corrections and enquiries, leave a message to the owner's support email — [confidential: talk with the owner]. Create your account and sign in to open your study home. Contact details are also on the notice board.",
+          "For account, access, corrections and enquiries, email sahrocky81@gmail.com. Create your account and sign in to open your study home. The same address is used on the notice board.",
           "This page does not submit or store messages. There is no support form pretending to send a request, and no guaranteed response time.",
         ],
       },
@@ -222,6 +250,8 @@ const pages = [
     updated: "1 November 2026",
   }),
 ];
+
+pages.forEach(assertClean);
 
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, JSON.stringify({ pages }, null, 1));

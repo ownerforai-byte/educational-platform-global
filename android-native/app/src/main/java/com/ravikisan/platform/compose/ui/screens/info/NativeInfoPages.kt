@@ -337,7 +337,7 @@ object NativeInfoPages {
                 cta = listOf(InfoCta("Leave a message to this email", Routes.CONTACT)),
             ),
             InfoBlock.Body(
-                "Already have a school code? The school dashboard opens from the website.",
+                "Already have a school code? Open your school dashboard from your account.",
             ),
         ),
     )
@@ -450,6 +450,84 @@ object NativeInfoPages {
         ),
     )
 
+    val nebUpdates = InfoPage(
+        id = "neb-updates",
+        eyebrow = "Verify before you act",
+        title = "Exam information deserves a clear source.",
+        intro = "A practical guide to checking NEB examination notices and CDC curriculum " +
+            "changes. This page is not a live feed and does not claim to publish official " +
+            "announcements.",
+        blocks = listOf(
+            InfoBlock.Card(
+                title = "No verified live notices are connected here",
+                paragraphs = listOf(
+                    "No exam dates, result dates, application deadlines, or syllabus changes " +
+                        "have been invented for this page. This does not mean that no official " +
+                        "notices exist. Check the original issuing authority and your school " +
+                        "before making a decision.",
+                ),
+            ),
+            InfoBlock.Card(
+                title = "Examination notices",
+                eyebrow = "NEB",
+                paragraphs = listOf(
+                    "For schedules, registration instructions, results-related notices, and " +
+                        "examination corrections, locate the original notice from the National " +
+                        "Examinations Board or obtain the official copy through your school.",
+                ),
+                bullets = listOf(
+                    "Match the class, subject, and examination type.",
+                    "Check the academic year and publication date.",
+                    "Look for a later amendment or corrected schedule.",
+                    "Confirm the date calendar and time zone rather than guessing a conversion.",
+                ),
+            ),
+            InfoBlock.Card(
+                title = "Curriculum and syllabus",
+                eyebrow = "CDC",
+                paragraphs = listOf(
+                    "For subject coverage, learning outcomes, teaching hours, and curriculum " +
+                        "documents, use the relevant Curriculum Development Centre publication " +
+                        "and your school's guidance.",
+                ),
+                bullets = listOf(
+                    "Match the subject, class, and document edition.",
+                    "Check whether a change applies to your cohort.",
+                    "Separate a sample question from a binding instruction.",
+                    "Ask your subject teacher about conflicting copies.",
+                ),
+            ),
+            InfoBlock.Card(
+                title = "A five-point notice check",
+                ordered = true,
+                bullets = listOf(
+                    "Source: Can you identify the issuing authority and the original document?",
+                    "Scope: Does it apply to your class, year, school, and exam category?",
+                    "Date: Is it current, and has a correction superseded it?",
+                    "Action: What must you submit, where, and by which stated deadline?",
+                    "Confirmation: Has your school confirmed any local process you must follow?",
+                ),
+            ),
+            InfoBlock.Card(
+                title = "Found a notice that students should know about?",
+                paragraphs = listOf(
+                    "Send the original document link or official copy, the issuing authority, " +
+                        "publication date, and affected class through the contact route. A " +
+                        "cropped screenshot or forwarded message without its source should not " +
+                        "be presented as a verified update.",
+                ),
+                cta = listOf(InfoCta("Share a source for review", Routes.CONTACT)),
+            ),
+            InfoBlock.Card(
+                title = "Study journal",
+                paragraphs = listOf(
+                    "Open study guides and subject explainers live in the journal.",
+                ),
+                cta = listOf(InfoCta("Read the journal", Routes.BLOG)),
+            ),
+        ),
+    )
+
     private val byId: Map<String, InfoPage> = listOf(
         about,
         howItWorks,
@@ -457,6 +535,7 @@ object NativeInfoPages {
         school,
         teachers,
         parents,
+        nebUpdates,
     ).associateBy { it.id }
 
     fun page(id: String): InfoPage? = byId[id]

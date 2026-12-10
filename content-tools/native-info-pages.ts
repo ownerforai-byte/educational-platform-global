@@ -13,7 +13,7 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { helpItems } from "../frontend/lib/platform-content";
+import { guides, helpItems } from "../frontend/lib/platform-content";
 
 interface HelpItem {
   category: string;
@@ -117,3 +117,107 @@ writeFileSync(
 );
 
 console.log(`${rows.length} feature sections × ${tiers.length} tiers →`, featuresOut);
+
+/*
+ * `/periodic-table` — the full 118-element dataset already lives in
+ * `frontend/features/lab/components/chemistry-lab.tsx`. Reading it from there
+ * means the app shows the same numbers as the website instead of a hand-typed
+ * subset. Parsed from source text because that file is a React component.
+ */
+const labSrc = readFileSync(
+  resolve(root, "frontend/features/lab/components/chemistry-lab.tsx"),
+  "utf8",
+).replace(/\r\n/g, "\n");
+
+const ELEMENT_RE =
+  /number:\s*(\d+),\s*symbol:\s*"([^"]+)",\s*name:\s*"([^"]+)",\s*mass:\s*([\d.]+),\s*category:\s*"([^"]+)",\s*electronConfig:\s*"([^"]*)",\s*phase:\s*"([^"]+)",\s*summary:\s*"([^"]*)",\s*row:\s*(\d+),\s*col:\s*(\d+)/g;
+
+const elements = [...labSrc.matchAll(ELEMENT_RE)].map((m) => ({
+  number: Number(m[1]),
+  symbol: m[2],
+  name: m[3],
+  mass: Number(m[4]),
+  category: m[5],
+  electronConfig: m[6],
+  phase: m[7],
+  summary: m[8],
+  row: Number(m[9]),
+  col: Number(m[10]),
+}));
+
+if (elements.length < 110) {
+  throw new Error("Parsed only " + elements.length + " elements — the periodic table asset would be incomplete.");
+}
+
+const elementsOut = resolve(root, "android-native/app/src/main/assets/info/elements.json");
+writeFileSync(elementsOut, JSON.stringify({ elements }, null, 1));
+console.log(elements.length + " elements →", elementsOut);
+
+/*
+ * `/plans` — the tier cards (name, audience, feature bullets, CTA label) come
+ * from `frontend/components/plans/tier-cards.tsx`. No prices are involved: the
+ * page describes access levels only.
+ */
+const tierSrc = readFileSync(resolve(root, "frontend/components/plans/tier-cards.tsx"), "utf8")
+  .replace(/\r\n/g, "\n");
+const tierStart = tierSrc.indexOf("export const TIER_CARDS");
+if (tierStart < 0) throw new Error("TIER_CARDS not found");
+
+const tierCards = [];
+for (const block of tierSrc.slice(tierStart).split(/\n  \{\n/).slice(1)) {
+  const id = /id:\s*"([^"]+)"/.exec(block)?.[1];
+  const name = /name:\s*"([^"]+)"/.exec(block)?.[1];
+  const who = /who:\s*"([^"]*)"/.exec(block)?.[1];
+  const featuresBlock = /features:\s*\[([\s\S]*?)\]/.exec(block)?.[1] ?? "";
+  const features = [...featuresBlock.matchAll(/"([^"]*)"/g)].map((m) => m[1]);
+  const ctaLabel = /cta:\s*\{[^}]*label:\s*"([^"]*)"/.exec(block)?.[1] ?? null;
+  const ctaHref = /cta:\s*\{[^}]*href:\s*"([^"]*)"/.exec(block)?.[1] ?? null;
+  if (!id || !name) continue;
+  tierCards.push({ id, name, who: who ?? "", features, ctaLabel, ctaHref });
+}
+if (tierCards.length === 0) throw new Error("No tier cards parsed — aborting.");
+
+const plansOut = resolve(root, "android-native/app/src/main/assets/info/plans.json");
+writeFileSync(plansOut, JSON.stringify({ cards: tierCards }, null, 1));
+console.log(tierCards.length + " plan cards →", plansOut);
+
+/*
+ * `/blog` — the study journal. `guides` is the same array the website renders,
+ * so titles, summaries and full section bodies stay identical. The app shows the
+ * list and the article natively; there is no per-article fetch.
+ */
+interface GuideSectionRow {
+  title: string;
+  paragraphs: string[];
+}
+
+interface GuideRow {
+  slug: string;
+  category: string;
+  title: string;
+  summary: string;
+  description: string;
+  updated: string;
+  sections: GuideSectionRow[];
+}
+
+const guideRows: GuideRow[] = guides.map((g) => ({
+  slug: g.slug,
+  category: g.category,
+  title: g.title,
+  summary: g.summary,
+  description: g.description,
+  updated: g.updated,
+  sections: (g.sections ?? []).map((s) => ({
+    title: s.title,
+    paragraphs: s.paragraphs ?? [],
+  })),
+}));
+
+if (guideRows.length === 0 || guideRows.some((g) => !g.slug || !g.title)) {
+  throw new Error("guides parsed incorrectly — refusing to write an empty journal asset.");
+}
+
+const guidesOut = resolve(root, "android-native/app/src/main/assets/info/guides.json");
+writeFileSync(guidesOut, JSON.stringify({ guides: guideRows }, null, 1));
+console.log(guideRows.length + " journal guides →", guidesOut);

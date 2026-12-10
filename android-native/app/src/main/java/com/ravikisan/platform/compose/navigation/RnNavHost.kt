@@ -195,6 +195,9 @@ object Routes {
     const val PRACTICAL = "practical?subject={subject}&experiment={experiment}"
     const val LEGEND = "legend"
     const val NOTES_ARCHIVE = "notes"
+
+    /** Indexed note library: bundled theory notes + searchable concept index. */
+    const val NOTE_LIBRARY = "note-library"
     const val PROFILE_EDIT = "profile/edit"
     const val USERS = "users"
     const val PROGRESS = "progress"
@@ -398,6 +401,7 @@ object WebParity {
         "/my-notes" to Routes.MY_NOTES,
         "/downloads" to Routes.DOWNLOADS,
         "/notes" to Routes.NOTES_ARCHIVE,
+        "/note-library" to Routes.NOTE_LIBRARY,
         "/revision" to Routes.REVISION,
         "/mock-exams" to Routes.MOCK_EXAMS,
         "/class-11-notes" to Routes.CLASS_HUB,
@@ -1089,6 +1093,9 @@ fun RnNavHost() {
                 )
             }
         },
+        // Canvas token: the lowest surface sits under every screen so cards
+        // (surface) read as elevated instead of blending into the background.
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
     ) { innerPadding ->
         com.ravikisan.platform.compose.ui.components.effects.RnAnimatedBackground(
             modifier = Modifier.padding(innerPadding),
@@ -1159,6 +1166,9 @@ fun RnNavHost() {
                     },
                     onSignup = { navController.navigateSafely(Routes.AUTH_SIGNUP) },
                     onForgotPassword = { navController.navigateSafely(Routes.FORGOT_PASSWORD) },
+                    // Consent links open the app's own legal screens.
+                    onOpenTerms = { navController.navigateSafely(Routes.LEGAL_TERMS) },
+                    onOpenPrivacy = { navController.navigateSafely(Routes.LEGAL_PRIVACY) },
                 )
             }
             composable(
@@ -1207,6 +1217,8 @@ fun RnNavHost() {
                         }
                     },
                     onLogin = { navController.popBackSafely() },
+                    onOpenTerms = { navController.navigateSafely(Routes.LEGAL_TERMS) },
+                    onOpenPrivacy = { navController.navigateSafely(Routes.LEGAL_PRIVACY) },
                 )
             }
             composable(Routes.LEARN) {
@@ -1350,13 +1362,10 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ad-p-table" }),
             ) {
                 tierGate(Routes.AD_P_TABLE, "Ad P Table & CEE") {
-                    WebContentScreen(
-                        path = "/ad-p-table",
-                        title = "Ad P Table & CEE",
-                        onBack = { navController.popBackSafely() },
-                        onNavigatePath = openWebOrNative,
-                        offlineFallback = { PeriodicTableScreen(isAdvanced = true) },
-                        showBackButton = false,
+                    // Native, fully local 118-element table (Phase C). The web
+                    // version is still one tap away from inside the screen.
+                    com.ravikisan.platform.compose.ui.screens.info.PeriodicTable118Screen(
+                        isAdvanced = true,
                     )
                 }
             }
@@ -1365,13 +1374,8 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/periodic-table" }),
             ) {
                 tierGate(Routes.PERIODIC_TABLE, "Periodic Table & CEE") {
-                    WebContentScreen(
-                        path = "/periodic-table",
-                        title = "Periodic Table & CEE",
-                        onBack = { navController.popBackSafely() },
-                        onNavigatePath = openWebOrNative,
-                        offlineFallback = { PeriodicTableScreen(isAdvanced = false) },
-                        showBackButton = false,
+                    com.ravikisan.platform.compose.ui.screens.info.PeriodicTable118Screen(
+                        isAdvanced = false,
                     )
                 }
             }
@@ -1531,6 +1535,16 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/notes" }),
             ) {
                 NotesArchiveScreen(onOpenPractical = { navController.navigateSafely(Routes.PRACTICAL) })
+            }
+            composable(
+                route = Routes.NOTE_LIBRARY,
+                deepLinks = listOf(
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/note-library" },
+                ),
+            ) {
+                // Task 2: indexed library. Bundled theory notes read offline;
+                // the concept corpus stays indexed-only (106 MB is not shippable).
+                com.ravikisan.platform.compose.ui.screens.notes.NoteLibraryScreen()
             }
             composable(
                 route = Routes.REVISION,
@@ -2313,10 +2327,14 @@ fun RnNavHost() {
                 )
             }
             composable(route = Routes.BLOG, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/blog" })) {
-                WebContentScreen("/blog", "Blog", { navController.popBackSafely() }, openWebOrNative)
+                // Native journal: list + full article, generated from `guides`.
+                com.ravikisan.platform.compose.ui.screens.info.BlogScreen()
             }
             composable(route = Routes.NEB_UPDATES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/neb-updates" })) {
-                WebContentScreen("/neb-updates", "NEB Updates", { navController.popBackSafely() }, openWebOrNative)
+                com.ravikisan.platform.compose.ui.screens.info.InfoPageScreen(
+                    page = com.ravikisan.platform.compose.ui.screens.info.NativeInfoPages.nebUpdates,
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
             }
             composable(route = Routes.OFFICIAL_SOURCES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/official-sources" })) {
                 val context = androidx.compose.ui.platform.LocalContext.current
@@ -2374,7 +2392,12 @@ fun RnNavHost() {
                 PolicyScreen("takedown")
             }
             composable(route = Routes.LEGAL_DELETE_ACCOUNT, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/delete-account" })) {
-                PolicyScreen("delete-account")
+                // Bespoke structured page: security callout, scope list, actions.
+                // Generic PolicyScreen was a wall of paragraphs.
+                com.ravikisan.platform.compose.ui.screens.legal.AccountDeletionScreen(
+                    user = shellState.user,
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
             }
             composable(route = Routes.SCHOOL, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/school" })) {
                 com.ravikisan.platform.compose.ui.screens.info.InfoPageScreen(
@@ -2395,7 +2418,12 @@ fun RnNavHost() {
                 )
             }
             composable(route = Routes.PLANS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/plans" })) {
-                WebContentScreen("/plans", "Plans & Pricing", { navController.popBackSafely() }, openWebOrNative)
+                // Native access-level cards + generated coverage counts. Selling
+                // digital goods stays on the website (Play policy), so the CTA
+                // opens the browser instead of any in-app checkout.
+                com.ravikisan.platform.compose.ui.screens.info.PlansScreen(
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
             }
             composable(route = Routes.AI_QUAD, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/quad" })) {
                 WebContentScreen("/ai/quad", "Model Quad", { navController.popBackSafely() }, openWebOrNative)

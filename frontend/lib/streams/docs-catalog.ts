@@ -45,6 +45,51 @@ export const MAT_DIR = "/materials";
 /** Class-track slug for documents filed under class 12 (mirrors
  *  chapter-resources.ts's CLASS_12; kept local to avoid an import cycle). */
 const CLASS_12_NOTES = "class-12-notes";
+
+/**
+ * Old is Gold (Asmita Publication) Class 11 solution banks, hosted on Google
+ * Drive. Only the verified Drive file ids are recorded here - the ids were
+ * resolved from the publisher-mirror download pages, never invented:
+ *   physics     1FY3cSHGlZetFhzUZU8hOJGWWuSWSASEk  (186 pages)
+ *   chemistry   1CqSra69Tn_D9iFLKFEIPhIRjC2PHMSjr  (387 pages)
+ *   mathematics 1n4-6ryBzVQLCWvIWqzsaym8bUuRzTJg1  (314 pages)
+ * `frameSrcFor` turns each into its Drive /preview URL for the Direct stream.
+ */
+const driveDoc = (id: string) => `https://drive.google.com/file/d/${id}/view`;
+
+export const OLD_IS_GOLD_DOCS: Doc[] = [
+  {
+    key: "old-is-gold-physics-11",
+    title: "Old is Gold Solutions — Physics (Class 11)",
+    subject: "Physics",
+    topic: "Class 11 · Old is Gold question bank",
+    description:
+      "Solved past-year question bank for Grade 11 Physics by Asmita Publication, streamed from Google Drive.",
+    href: driveDoc("1FY3cSHGlZetFhzUZU8hOJGWWuSWSASEk"),
+    kind: "pdf",
+  },
+  {
+    key: "old-is-gold-chemistry-11",
+    title: "Old is Gold Solutions — Chemistry (Class 11)",
+    subject: "Chemistry",
+    topic: "Class 11 · Old is Gold question bank",
+    description:
+      "Solved past-year question bank for Grade 11 Chemistry by Asmita Publication, streamed from Google Drive.",
+    href: driveDoc("1CqSra69Tn_D9iFLKFEIPhIRjC2PHMSjr"),
+    kind: "pdf",
+  },
+  {
+    key: "old-is-gold-mathematics-11",
+    title: "Old is Gold Solutions — Mathematics (Class 11)",
+    subject: "Mathematics",
+    topic: "Class 11 · Old is Gold question bank",
+    description:
+      "Solved past-year question bank for Grade 11 Mathematics by Asmita Publication, streamed from Google Drive.",
+    href: driveDoc("1n4-6ryBzVQLCWvIWqzsaym8bUuRzTJg1"),
+    kind: "pdf",
+  },
+];
+
 export const DOCS: Doc[] = [
   // ── Biology ───────────────────────────────────────────────────────────
   {

@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { WORDS } from "@/lib/core/words-collection";
+import { WORDS_TO_CARRY } from "@/lib/core/words-collection";
 
 /**
- * Rotating "Some words" strip. The line bank lives in lib/core/words-collection.ts
- * so the landing pages share it; every entry has an author and only shows a
- * Source link when a real source text is recorded.
+ * Rotating "Some words" footer box: one owner-curated line every 4 seconds,
+ * with its author below. The bank lives in lib/core/words-collection.ts
+ * (WORDS_TO_CARRY) so the landing pages can share it; a Source link appears
+ * only when a real source text is recorded.
  */
-const QUOTES = WORDS;
+const QUOTES = WORDS_TO_CARRY;
 
 export function FooterQuote() {
   const [quoteIndex, setQuoteIndex] = useState(0);

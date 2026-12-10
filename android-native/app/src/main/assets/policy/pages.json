@@ -9,7 +9,7 @@
     {
      "heading": "The direct route",
      "paragraphs": [
-      "For account, access, corrections and enquiries, leave a message to the owner's support email — [confidential: talk with the owner]. Create your account and sign in to open your study home. Contact details are also on the notice board.",
+      "For account, access, corrections and enquiries, email sahrocky81@gmail.com. Create your account and sign in to open your study home. The same address is used on the notice board.",
       "This page does not submit or store messages. There is no support form pretending to send a request, and no guaranteed response time."
      ]
     },
@@ -102,7 +102,12 @@
     {
      "heading": "5. Who we share it with (processors)",
      "paragraphs": [
-      "We do not sell personal data. We use these service providers: Provider Handles Role",
+      "We do not sell personal data. We use these service providers:",
+      "Provider · Handles · Role",
+      "Supabase · Accounts, learning data, uploads, password emails · Processor / host",
+      "Vercel · Front-end hosting · Host",
+      "Google Firebase (Cloud Functions) · Back-end API hosting · Host",
+      "AI provider (Veer) · AI prompt/response processing · Third-party AI",
       "Data may be processed in Nepal and in provider regions including the United States (API) and India/US/EU data centers."
      ]
     },
@@ -180,7 +185,7 @@
     {
      "heading": "5. AI features & credits",
      "paragraphs": [
-      "[Confidential details are hidden — talk with the owner to receive them.]"
+      "“Veer” runs on third-party AI providers; output may be inaccurate. Some AI actions consume credits from your daily pool; when empty, the feature is unavailable until reset or top-up. We may adjust costs or availability."
      ]
     },
     {
@@ -249,7 +254,12 @@
     {
      "heading": "Cookies set",
      "paragraphs": [
-      "[Confidential details are hidden — talk with the owner to receive them.]"
+      "Cookie · Purpose · Type · Lifetime",
+      "sb-access-token · Short-lived session (keeps you logged in) · Essential · httpOnly · Secure in production · SameSite=Lax · ~1 hour, auto-refreshed",
+      "sb-refresh-token · Long-lived token to stay signed in · Essential · httpOnly · Secure · SameSite=Lax · 30 days, rotated on refresh",
+      "Both are httpOnly (not readable by page scripts).",
+      "In production both are flagged Secure (HTTPS only).",
+      "SameSite=Lax limits cross-site sending (reduces CSRF risk)."
      ]
     },
     {
@@ -269,7 +279,7 @@
     {
      "heading": "Protection & changes",
      "paragraphs": [
-      "[Confidential details are hidden — talk with the owner to receive them.]"
+      "Sessions are protected in transit (HTTPS) and at rest (Supabase). We never read or log full passwords. We may update this policy; changes are marked with a new date."
      ]
     }
    ]
@@ -338,7 +348,10 @@
       "User ID — Yes (account ID)",
       "Other content — Yes (study progress, bookmarks, AI chat/figure history, uploaded files, AI prompts)",
       "App interaction — Yes (features used, errors/crashes)",
-      "[Confidential details are hidden — talk with the owner to receive them.]"
+      "▸ Data shared with third parties",
+      "Supabase — Name, Email, User ID, Other content",
+      "Vercel / Google Firebase (Cloud Functions) — App interaction / technical logs",
+      "AI provider (Veer) — Prompts, generated content, and User ID (for logged-in users)"
      ]
     },
     {
@@ -527,7 +540,7 @@
     {
      "heading": null,
      "paragraphs": [
-      "For Ravikisan's Platform (com.ravikisan.platform), sign in and use the request form below, or email sahrocky81@gmail.com?subject=Account%20deletion%20request\"> sahrocky81@gmail.com from your account email with the subject “Account deletion request”. You do not need to reinstall the app or obtain premium access.",
+      "For Ravikisan's Platform (com.ravikisan.platform), sign in and use the request form below, or email sahrocky81@gmail.com from your account email with the subject “Account deletion request”. You do not need to reinstall the app or obtain premium access.",
       "Support verifies account ownership before acting. Never send a password. Requests cover your authentication account, profile, learning progress, bookmarks, AI history and uploaded files. Support confirms completion or explains any data that must be retained for a legal or security obligation, its purpose and retention period. Provider backups may expire on their separate retention schedule.",
       "Contact support for request status. Sign in to send a request using your existing account."
      ]

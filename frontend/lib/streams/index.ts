@@ -1,4 +1,5 @@
 export * from "./chapter-resources";
+export * from "./nebeducation-catalog";
 export * from "./stream-sources";
 export * from "./nepalenotes-streams";
 export * from "./webnotee-catalog";

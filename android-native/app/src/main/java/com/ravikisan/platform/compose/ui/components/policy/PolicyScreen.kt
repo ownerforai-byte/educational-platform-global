@@ -67,9 +67,13 @@ fun PolicyScreen(pageId: String, modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxSize()) {
         if (page == null) {
             Column(Modifier.padding(24.dp)) {
-                Text("This page could not be loaded offline.", style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "Open the website to read it, or rebuild the app with an updated policy asset.",
+                    "This page isn't available right now.",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Text(
+                    "Please try again in a moment. If it keeps happening, contact support.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

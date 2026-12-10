@@ -11,6 +11,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.ime
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.background
@@ -113,19 +114,20 @@ fun ChatComposer(
     // Nepali/English shell strings (see core/i18n/RnStrings.kt).
     val strings = com.ravikisan.platform.compose.core.i18n.LocalStrings.current
     val hint = placeholder ?: strings.askAnything
-    // Follow the keyboard instead of snapping over it: the IME inset height is
-    // animated, so the composer glides up as the keyboard opens and back down
-    // as it closes (adjustResize keeps the content above it).
-    val imeBottom = WindowInsets.ime.getBottom(LocalDensity.current)
-    val keyboardPad by animateDpAsState(
-        targetValue = with(LocalDensity.current) { imeBottom.toDp() },
-        animationSpec = tween(durationMillis = 320, easing = FastOutSlowInEasing),
-        label = "composerKeyboardPad",
-    )
+    // Keyboard inset, counted exactly once.
+    //
+    // The manifest uses adjustResize, so the window already resizes for the IME.
+    // Reading `WindowInsets.ime.getBottom()` and adding it as padding therefore
+    // paid for the same inset twice and left the empty keyboard-height gap the
+    // owner reported. `imePadding()` uses the *unconsumed* inset, so it lands at
+    // ~0 when the window already resized and still lifts the composer on devices
+    // where the IME genuinely overlaps. The system animates the IME itself, which
+    // is the smooth up/down glide; the extra 6.dp is breathing room only.
     Column(
         modifier
             .fillMaxWidth()
-            .padding(bottom = keyboardPad),
+            .imePadding()
+            .padding(bottom = 6.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         if (attachments.isNotEmpty()) {
@@ -285,24 +287,43 @@ fun ChatComposer(
                 } else {
                     // Before send: gradient arrow (system ripple handles the press
                     // state); disabled stays visibly dimmed at 40% alpha.
+                    // Send button.
+                    //
+                    // The arrow used to rely on IconButton tinting only. Once the
+                    // field had text the button became enabled and, on themes where
+                    // `onPrimary` sits close to the gradient, the arrow vanished
+                    // against its own background. The tint is now explicit in both
+                    // states and the disabled fill is a real colour, not just alpha.
+                    val sendGradient = Brush.horizontalGradient(
+                        listOf(MaterialTheme.colorScheme.primary, RnAccent.violet),
+                    )
                     IconButton(
                         onClick = onSend,
                         enabled = canSend,
                         modifier = Modifier
-                            .size(40.dp)
+                            .size(42.dp)
                             .clip(CircleShape)
                             .background(
-                                Brush.horizontalGradient(
-                                    listOf(MaterialTheme.colorScheme.primary, RnAccent.violet),
-                                ),
-                            )
-                            .alpha(if (canSend) 1f else 0.4f),
-                        colors = IconButtonDefaults.iconButtonColors(contentColor = MaterialTheme.colorScheme.onPrimary),
+                                if (canSend) {
+                                    sendGradient
+                                } else {
+                                    SolidColor(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f))
+                                },
+                            ),
+                        colors = IconButtonDefaults.iconButtonColors(
+                            contentColor = MaterialTheme.colorScheme.onPrimary,
+                            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        ),
                     ) {
                         Icon(
                             Icons.Filled.ArrowUpward,
                             contentDescription = strings.send,
-                            modifier = Modifier.size(18.dp),
+                            modifier = Modifier.size(19.dp),
+                            tint = if (canSend) {
+                                MaterialTheme.colorScheme.onPrimary
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
                         )
                     }
                 }
@@ -384,11 +405,11 @@ fun ChatThinkingBubble(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                // Owner 2026-12-08: "make those three dots of thinking animation
-                // slow" — 400ms bounces became 850ms with wider stagger.
+                // Slower and clearly sequential: 1.1s bounce with a 360ms stagger,
+                // so the dots read as one-after-another instead of moving together.
                 BouncingDot(0, MaterialTheme.colorScheme.primary)
-                BouncingDot(280, RnAccent.violet)
-                BouncingDot(560, RnAccent.amber)
+                BouncingDot(360, RnAccent.violet)
+                BouncingDot(720, RnAccent.amber)
             }
             Text(
                 phase ?: THINKING_LINES[thinkIdx],
@@ -407,7 +428,11 @@ private fun BouncingDot(delayMs: Int, color: androidx.compose.ui.graphics.Color)
         initialValue = 0f,
         targetValue = -4f,
         animationSpec = infiniteRepeatable(
-            animation = tween(850, delayMillis = delayMs, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+            animation = tween(
+                durationMillis = 1100,
+                delayMillis = delayMs,
+                easing = androidx.compose.animation.core.FastOutSlowInEasing,
+            ),
             repeatMode = RepeatMode.Reverse,
         ),
         label = "offset",

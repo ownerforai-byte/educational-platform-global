@@ -3,6 +3,7 @@ package com.ravikisan.platform.compose.ui.screens.ai
 import android.annotation.SuppressLint
 import android.webkit.WebView
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
@@ -37,6 +38,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -233,12 +235,26 @@ fun AiStatusDot(
     online: Boolean?,
     modifier: Modifier = Modifier,
 ) {
+    // Slow blink (2.4 s per direction) with a HARD glow: the halo stays opaque
+    // and only swells slightly, so the edge reads crisp instead of hazy.
     val transition = rememberInfiniteTransition(label = "aiStatusPulse")
     val pulseAlpha by transition.animateFloat(
         initialValue = 1f,
-        targetValue = 0.35f,
-        animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
+        targetValue = 0.6f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 2400, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
         label = "pulseAlpha",
+    )
+    val glowScale by transition.animateFloat(
+        initialValue = 1f,
+        targetValue = 1.45f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 2400, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "glowScale",
     )
     val dotColor = when (online) {
         true -> RnAccent.emerald
@@ -259,13 +275,28 @@ fun AiStatusDot(
         horizontalArrangement = Arrangement.spacedBy(5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            Modifier
-                .size(7.dp)
-                .clip(CircleShape)
-                .alpha(if (online == true) pulseAlpha else 1f)
-                .background(dotColor),
-        )
+        Box(contentAlignment = Alignment.Center) {
+            if (online == true) {
+                Box(
+                    Modifier
+                        .size(7.dp)
+                        .graphicsLayer {
+                            scaleX = glowScale
+                            scaleY = glowScale
+                        }
+                        .alpha(pulseAlpha * 0.75f)
+                        .clip(CircleShape)
+                        .background(dotColor),
+                )
+            }
+            Box(
+                Modifier
+                    .size(7.dp)
+                    .clip(CircleShape)
+                    .alpha(if (online == true) pulseAlpha else 1f)
+                    .background(dotColor),
+            )
+        }
         Text(
             label,
             style = MaterialTheme.typography.labelSmall,

@@ -9,31 +9,24 @@ afterEach(() => {
 });
 
 describe("FooterQuote", () => {
-  it("rotates the quote and its attribution together every four seconds", () => {
+  it("shows one curated line at a time with its author, rotating every four seconds", () => {
     vi.useFakeTimers();
     render(<FooterQuote />);
 
     expect(screen.getByRole("heading", { name: "Some words" })).toBeTruthy();
-    expect(screen.getByText(/And though much is taken, much abides\./)).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Source" }).getAttribute("href"))
-      .toBe("https://en.wikisource.org/wiki/Ulysses_(Tennyson)");
+    expect(screen.getByText(/The most beautiful thing we can experience is the mysterious\./)).toBeTruthy();
+    expect(screen.getByText(/Albert Einstein/)).toBeTruthy();
 
     act(() => {
       vi.advanceTimersByTime(3999);
     });
-    expect(screen.getByText(/And though much is taken, much abides\./)).toBeTruthy();
+    expect(screen.getByText(/The most beautiful thing we can experience is the mysterious\./)).toBeTruthy();
 
     act(() => {
       vi.advanceTimersByTime(1);
     });
-    expect(screen.getByText(/That which we are, we are\./)).toBeTruthy();
-
-    act(() => {
-      vi.advanceTimersByTime(8000);
-    });
-    expect(screen.getByText(/We are all in the gutter, but some of us are looking at the stars\./)).toBeTruthy();
-    expect(screen.getByText(/Oscar Wilde/)).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Source" }).getAttribute("href"))
-      .toBe("https://en.wikisource.org/wiki/Lady_Windermere%27s_Fan");
+    expect(screen.getByText(/Two things fill the mind with ever new and increasing admiration and awe/)).toBeTruthy();
+    expect(screen.getByText(/Immanuel Kant/)).toBeTruthy();
+    expect(screen.queryByText(/Albert Einstein/)).toBeNull();
   });
 });

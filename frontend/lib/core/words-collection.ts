@@ -135,6 +135,48 @@ export const WORDS: readonly WordEntry[] = [
   { text: "I am still learning.", author: "Attributed to Michelangelo", category: "wisdom" },
 ];
 
+/**
+ * "Words to carry" - the owner-curated subset shown one line at a time in the
+ * footer box. Same entry format as [WORDS]; order is the owner's list:
+ * mysteries, motivation, philosophy, advice, poetry, science, wisdom.
+ */
+export const WORDS_TO_CARRY: readonly WordEntry[] = [
+  { text: "The most beautiful thing we can experience is the mysterious.", author: "Albert Einstein", category: "mystery" },
+  { text: "Two things fill the mind with ever new and increasing admiration and awe: the starry heavens above me and the moral law within me.", author: "Immanuel Kant", category: "mystery" },
+  { text: "The eternal silence of these infinite spaces frightens me.", author: "Blaise Pascal", category: "mystery" },
+  { text: "We are a way for the cosmos to know itself.", author: "Carl Sagan", category: "mystery" },
+
+  { text: "To strive, to seek, to find, and not to yield.", author: "Alfred, Lord Tennyson", category: "motivation", source: ULYSSES },
+  { text: "We are all in the gutter, but some of us are looking at the stars.", author: "Oscar Wilde", category: "motivation", source: LADY_WINDERMERE },
+  { text: "I am the master of my fate: I am the captain of my soul.", author: "William Ernest Henley", category: "motivation", source: INVICTUS },
+  { text: "Arise, awake, and stop not till the goal is reached.", author: "Swami Vivekananda, on the Katha Upanishad", category: "motivation" },
+
+  { text: "That which we are, we are.", author: "Alfred, Lord Tennyson", category: "philosophy", source: ULYSSES },
+  { text: "The unexamined life is not worth living.", author: "Socrates, in Plato's Apology", category: "philosophy" },
+  { text: "Wonder is the beginning of wisdom.", author: "Socrates, quoted by Plato", category: "philosophy" },
+  { text: "No man ever steps in the same river twice.", author: "Heraclitus (traditional paraphrase)", category: "philosophy" },
+
+  { text: "You have a right to your actions, never to their fruits.", author: "Bhagavad Gita 2.47 (translated)", category: "advice" },
+  { text: "A journey of a thousand miles begins with a single step.", author: "Laozi, Tao Te Ching", category: "advice" },
+  { text: "First say to yourself what you would be; then do what you have to do.", author: "Epictetus", category: "advice" },
+  { text: "It is not that we have a short time to live, but that we waste much of it.", author: "Seneca", category: "advice" },
+
+  { text: "And though much is taken, much abides.", author: "Alfred, Lord Tennyson", category: "poetry", source: ULYSSES },
+  { text: "Beauty is truth, truth beauty,—that is all ye know on earth, and all ye need to know.", author: "John Keats", category: "poetry" },
+  { text: "Hope is the thing with feathers that perches in the soul.", author: "Emily Dickinson", category: "poetry" },
+  { text: "All the world's a stage, and all the men and women merely players.", author: "William Shakespeare", category: "poetry" },
+
+  { text: "If I have seen further it is by standing on the shoulders of Giants.", author: "Isaac Newton", category: "science" },
+  { text: "Nothing in life is to be feared, it is only to be understood.", author: "Marie Curie", category: "science" },
+  { text: "Ignorance more frequently begets confidence than does knowledge.", author: "Charles Darwin", category: "science" },
+  { text: "The first principle is that you must not fool yourself and you are the easiest person to fool.", author: "Richard Feynman", category: "science" },
+
+  { text: "Lead me from the unreal to the real; from darkness to light; from death to immortality.", author: "Brihadaranyaka Upanishad", category: "wisdom" },
+  { text: "The mind is everything. What you think, you become.", author: "Proverb attributed to the Buddha", category: "wisdom" },
+  { text: "Peace comes from within. Do not seek it without.", author: "Attributed to the Buddha", category: "wisdom" },
+  { text: "Where there is love there is life.", author: "Attributed to Mahatma Gandhi", category: "wisdom" },
+];
+
 /** Deterministic daily pick: same day, same line; never repeats within a day. */
 export function wordOfTheDay(date: Date, pool: readonly WordEntry[] = WORDS): WordEntry {
   const day = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000);

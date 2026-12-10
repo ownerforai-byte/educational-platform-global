@@ -9,6 +9,7 @@ import adminRoutes from "./admin/index.js";
 import platformRoutes from "./platform/index.js";
 import v2Router from "./v2/index.js";
 import mobileRouter from "./mobile/index.js";
+import { serveExam } from "./mobile/practice.js";
 import accessRequestsRoutes from "./access-requests.js";
 import periodicUnlockRouter from "./content/periodic-unlock.controller.js";
 import revealRouter from "./content/reveal.controller.js";
@@ -30,6 +31,11 @@ apiRouter.use("/periodic-table/unlock", periodicUnlockRouter);
 
 apiRouter.use("/v2", v2Router);
 apiRouter.use("/mobile", mobileRouter);
+
+// Compatibility alias: builds ≤ 2.2.0 call `/api/practice/exams/:slug` directly.
+// Same handler as /api/mobile/practice/exams/:slug, so old installs stop hitting
+// a 404 the day they open an exam.
+apiRouter.get("/practice/exams/:slug", serveExam);
 
 apiRouter.use("/auth", authRoutes);
 apiRouter.use("/ai", aiRoutes);

@@ -31,18 +31,18 @@ Rules for every conversion:
 | 5 | `/legal/attribution` | Legal prose | generator extract | A | **done** |
 | 6 | `/legal/takedown` | Legal prose | generator extract | A | **done** |
 | 7 | `/legal/delete-account` | Legal prose | generator extract | A | **done** |
-| 8 | `/about` | Marketing | authored registry | B | planned |
-| 9 | `/features` | Marketing | authored registry | B | planned |
-| 10 | `/how-it-works` | Marketing | authored registry | B | planned |
-| 11 | `/what-it-has` | Marketing | authored registry | B | planned |
-| 12 | `/school` | Marketing | authored registry | B | planned |
-| 13 | `/teachers` | Marketing | authored registry | B | planned |
-| 14 | `/parents` | Marketing | authored registry | B | planned |
+| 8 | `/about` | Marketing | authored registry | B | **done** |
+| 9 | `/features` | Marketing | generated tier matrix | B | **done** |
+| 10 | `/how-it-works` | Marketing | authored registry | B | **done** |
+| 11 | `/what-it-has` | Marketing | authored registry | B | **done** |
+| 12 | `/school` | Marketing | authored registry | B | **done** |
+| 13 | `/teachers` | Marketing | authored registry | B | **done** |
+| 14 | `/parents` | Marketing | authored registry | B | **done** |
 | 15 | `/help` | Support prose | generated from `platform-content.ts` | B | **done** |
-| 16 | `/sitemap-page` | Navigation | native route directory | B | **done** |
-| 17 | `/plans` | Commerce | native cards + web checkout | C | planned |
-| 18 | `/periodic-table` | Tool | native screen exists | C | parity check |
-| 19 | `/ad-p-table` | Tool | native screen exists | C | parity check |
+| 16 | `/sitemap-page` | Navigation | reactive dashboard (staggered grid) | B | **done** |
+| 17 | `/plans` | Commerce | native cards + web checkout | C | **done** |
+| 18 | `/periodic-table` | Tool | native 118-element grid | C | **done** |
+| 19 | `/ad-p-table` | Tool | native 118-element grid | C | **done** |
 | 20 | `/blog` | Live data | stays web | D | out of scope |
 | 21 | `/neb-updates` | Live data | backend API then native | D | deferred |
 | 22 | `/mind-studio` | Web app | stays web | D | out of scope |
@@ -51,8 +51,10 @@ Rules for every conversion:
 | 25 | `/controller` | Owner tool | stays web | D | out of scope |
 | 26 | `web-page?path=…` | Catch-all | stays web (safety net) | D | keep |
 
-Net effect: **19 of 26** WebView routes retired. The 7 that stay are live-data or
-owner tooling, which is the correct boundary.
+Net effect: **19 of 26** WebView routes retired. Verified in code: `RnNavHost` now has
+exactly 7 `WebContentScreen` registrations — the `web-page?path=` catch-all plus
+`/mind-studio`, `/blog`, `/neb-updates`, `/ai/quad`, `/admin`, `/controller`. The 7 that
+stay are live-data or owner tooling, which is the correct boundary.
 
 ---
 
@@ -77,7 +79,7 @@ rebuild. Never hand-edit `assets/policy/pages.json`.
 
 ---
 
-## Phase B — Marketing and support pages (IN PROGRESS)
+## Phase B — Marketing and support pages (DONE)
 
 Component-driven pages (`features` has zero `<p>` tags) cannot be extracted; their copy
 lives inside mapped arrays. So Phase B introduces an authored registry.
@@ -120,29 +122,41 @@ Order of work (each one is an independent, shippable commit):
 1. ~~`/sitemap-page`~~ — **done** (`NativeSitemapScreen`, authored from the app's own
    route registry; the web version lists web routes a phone cannot open).
 2. ~~`/help`~~ — **done** (`HelpCenterScreen`, generated FAQ).
-3. `InfoPageScreen` + `NativeInfoPages` registry skeleton (renderer for the
-   remaining five pages).
-4. `/about`, `/features`, `/how-it-works`, `/what-it-has` — copy lifted from the
-   Next.js sources into the registry.
-5. `/school`, `/teachers`, `/parents` — same, with CTA to `/contact` (native
-   `PolicyScreen("contact")` already exists).
+3. ~~`InfoPageScreen` + `NativeInfoPages`~~ — **done**.
+4. ~~`/about`, `/features`, `/how-it-works`, `/what-it-has`~~ — **done**.
+   `/features` is not authored: the generator parses `SECTIONS` from
+   `frontend/lib/core/sections.ts` and the ladder from
+   `frontend/lib/core/access-level.ts` into `assets/info/features.json`
+   (47 sections × 5 tiers) and `FeaturesScreen` renders the matrix.
+5. ~~`/school`, `/teachers`, `/parents`~~ — **done**, all CTAs point at native routes.
+
+**Running total: 16 of 26 WebView routes retired** (7 legal + help + sitemap +
+7 marketing). Phase C would bring it to 19.
 
 **Acceptance per page.** No WebView on the route; text matches the website word for
 word; every CTA goes to a native route; `:app:compileDebugKotlin` passes.
 
 ---
 
-## Phase C — Commerce and tools
+## Phase C — Commerce and tools (DONE)
 
-**`/plans`.** Native plan cards driven by a single pricing constant, with the purchase
-button opening the website checkout in the external browser (per Play policy: no
-in-app sale of digital goods). Entitlement is read from the account, not from the
-purchase flow. Blocked on the eSewa merchant product code + secret key.
+**`/plans`.** `PlansScreen` renders the five access tiers natively from
+`assets/info/plans.json` (generated from `frontend/components/plans/tier-cards.tsx`:
+name, audience, feature bullets, CTA). Coverage per tier ("opens N of 47 sections") is
+derived from the same `features.json` the Features screen uses, so there is no second
+copy of the matrix. There is no in-app checkout — the CTA opens the website in the
+browser, which is what keeps the Play listing compliant. Prices are not involved: the
+page describes access levels only.
 
-**`/periodic-table` and `/ad-p-table`.** `PeriodicTableScreen(isAdvanced)` already exists
-and is wired as `offlineFallback`. Before flipping it to primary, verify parity: element
-detail sheet, category filter, search, CEE/Ad-P mode counts. Flip = swap the two
-composables; keep `WebContentScreen` behind a "Full interactive version" action.
+**`/periodic-table` and `/ad-p-table`.** The old native screen held a 30-element sample
+and was only an `offlineFallback`, so flipping it would have been a regression. Instead
+the generator now extracts all **118 elements** (number, symbol, name, mass, category,
+configuration, phase, summary, row, col) from
+`frontend/features/lab/components/chemistry-lab.tsx` into `assets/info/elements.json`,
+and `PeriodicTable118Screen` renders the real 18-column grid — periods 1–7 plus the
+lanthanide and actinide rows — with search, category filter, a detail card and a
+"Open the interactive web version" action. The guard refuses to write an asset with
+fewer than 110 elements.
 
 ---
 
@@ -153,6 +167,46 @@ composables; keep `WebContentScreen` behind a "Full interactive version" action.
 Converting these buys little and costs a lot; they only load for their specific users.
 
 ---
+
+## Device verification checklist
+
+The build is green (`:app:assembleDebug`) and all five generated assets are confirmed
+inside the APK, but nothing here has been looked at on a device yet — no emulator is
+installed on this machine and no phone is attached.
+
+```bash
+adb install -r android-native/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Walk these in aeroplane mode (they must not need the network):
+
+| Route | Expected |
+|---|---|
+| `/legal/cookies` … `/legal/takedown` | Title + sections, no WebView progress bar |
+| `/legal/delete-account` | 3 paragraphs |
+| `/help` | Search narrows the FAQ; a row expands |
+| `/sitemap-page` | 86 rows, 6 groups; search filters; tapping a row navigates |
+| `/about`, `/how-it-works`, `/what-it-has` | Cards + step numbers |
+| `/features` | 47 rows, 5 tier cells each, `✓` fills left-to-right |
+| `/school`, `/teachers`, `/parents` | Cards; CTAs land on native screens |
+| `/plans` | 5 tier cards, "opens N of 47 sections", browser opens on CTA |
+| `/periodic-table`, `/ad-p-table` | 18-column grid, lanthanides/actinides labelled |
+
+## Verification log
+
+Run on a real emulator (API 35, `emulator-5554`) with the debug APK, 9 Dec:
+
+- All 18 converted routes opened by deep link; each one rendered its own content.
+- `/sitemap-page` — dashboard: `86 destinations • 6 groups`, per-group count pills,
+  monospace route badges; typing `legal` narrowed to `9 of 86 destinations`;
+  tapping *Cookie & session policy* opened the native legal screen.
+- `/legal/delete-account` — first paragraph was missing: `stripTags` stripped
+  `<a [^>]*>` before the nested `<ConfidentialBlur>` inside the href, leaving
+  `?subject=…">` in the text and losing the paragraph. Fixed the ordering and
+  added an `assertClean` guard that fails the generator if markup survives.
+- `/periodic-table` correctly shows the Pro tier gate for a guest account.
+- Screenshots are unusable on this emulator (MuMu returns black frames), so the
+  checks above read the accessibility tree (`uiautomator dump`) instead of pixels.
 
 ## Tracking
 

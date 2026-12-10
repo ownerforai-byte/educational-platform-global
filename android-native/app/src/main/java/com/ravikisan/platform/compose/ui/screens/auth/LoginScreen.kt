@@ -6,7 +6,10 @@ import android.content.ContextWrapper
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,7 +20,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -25,6 +30,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Mail
+import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
@@ -46,6 +52,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -57,6 +65,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.data.auth.GoogleSignInManager
 import com.ravikisan.platform.compose.data.auth.GoogleSignInResult
 import com.ravikisan.platform.compose.ui.components.auth.AuthCard
+import com.ravikisan.platform.compose.core.design.RnDesign
+import com.ravikisan.platform.compose.ui.components.auth.AuthConsent
 import com.ravikisan.platform.compose.ui.components.auth.AuthFeedback
 import com.ravikisan.platform.compose.ui.components.auth.GoogleSignInButton
 import com.ravikisan.platform.compose.ui.components.common.CalmSpinner
@@ -72,6 +82,8 @@ fun LoginScreen(
     onSignedIn: () -> Unit,
     onSignup: () -> Unit,
     onForgotPassword: () -> Unit = {},
+    onOpenTerms: () -> Unit = {},
+    onOpenPrivacy: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: AuthViewModel = hiltViewModel(),
     googleSignInManager: GoogleSignInManager = LocalGoogleSignInManager.current,
@@ -204,26 +216,51 @@ fun LoginScreen(
 
     val busy = state.loading || googleBusy
 
-    Column(
+    Box(
         modifier = modifier
             .fillMaxSize()
             .statusBarsPadding()
             .imePadding()
-            .verticalScroll(rememberScrollState())
-            .padding(24.dp),
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest),
+        contentAlignment = Alignment.TopCenter,
     ) {
-        AuthKicker()
-        Spacer(Modifier.height(12.dp))
-        Text("Welcome back", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-        Spacer(Modifier.height(4.dp))
-        Text(
-            "Log in to open your study home.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(20.dp))
+        Column(
+            modifier = Modifier
+                .widthIn(max = 480.dp)
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(
+                    horizontal = RnDesign.ScreenPadding,
+                    vertical = RnDesign.SectionSpacing,
+                ),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            AuthBrandMark()
+            Spacer(Modifier.height(14.dp))
+            Text(
+                "YOUR NEB STUDY SPACE",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.Bold,
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                "Welcome back",
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                "Log in to open your study home.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(RnDesign.SectionSpacing))
 
-        AuthCard {
+            AuthCard {
         GoogleSignInButton(
             onClick = startGoogleSignIn,
             enabled = !busy,
@@ -302,21 +339,67 @@ fun LoginScreen(
                 viewModel.login(email, password)
             },
             enabled = !busy && email.isNotBlank() && password.isNotBlank(),
-            modifier = Modifier.fillMaxWidth(),
+            shape = RnDesign.ButtonShape,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp),
         ) {
             if (state.loading) {
                 CalmSpinner(size = 20.dp, strokeWidth = 2.dp)
             } else {
-                Text("Log in")
+                Text(
+                    "Log in",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                )
             }
         }
-        TextButton(onClick = onSignup, modifier = Modifier.fillMaxWidth()) {
-            Text("No account? Create one")
-        }
-        }
 
-        Spacer(Modifier.height(16.dp))
-        AuthTrustFooter()
+        AuthConsent(onOpenTerms = onOpenTerms, onOpenPrivacy = onOpenPrivacy)
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                "New here?",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            TextButton(onClick = onSignup) {
+                Text(
+                    "Create an account",
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
+        }
+            }
+
+            Spacer(Modifier.height(16.dp))
+            AuthTrustFooter()
+        }
+    }
+}
+
+/** Small circular brand mark — gives the screen a designed anchor instead of raw text. */
+@Composable
+private fun AuthBrandMark() {
+    val scheme = MaterialTheme.colorScheme
+    Box(
+        modifier = Modifier
+            .size(56.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .background(scheme.primaryContainer)
+            .border(RnDesign.Hairline, scheme.outlineVariant, RoundedCornerShape(18.dp)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = Icons.Filled.School,
+            contentDescription = null,
+            tint = scheme.onPrimaryContainer,
+            modifier = Modifier.size(26.dp),
+        )
     }
 }
 

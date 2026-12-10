@@ -92,6 +92,7 @@ describe("chapter resource classification", () => {
       "nepalenotes",
       "noteswift",
       "nepalieducate",
+      "nebeducation",
     ]);
     expect(DIRECT_STREAM_ENABLED).toBe(true);
     expect(SHOW_SOURCE_BADGE).toBe(false);

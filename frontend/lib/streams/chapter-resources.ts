@@ -34,7 +34,7 @@
  */
 
 import { SYLLABUS } from "@/lib/core/syllabus";
-import { DOCS, type Kind, type Subject } from "@/lib/docs-catalog";
+import { DOCS, OLD_IS_GOLD_DOCS, type Kind, type Subject } from "@/lib/docs-catalog";
 import { WEBNOTEE_DOCS } from "@/lib/webnotee-catalog";
 import { frameSrcFor } from "@/lib/pdf-src";
 import {
@@ -298,7 +298,9 @@ function streamPool(): PoolEntry[] {
   const entries: PoolEntry[] = [];
 
   if (isStreamSourceEnabled("platform")) {
-    for (const doc of DOCS) {
+    // Old is Gold solution banks are subject-wide references (filed under no
+    // unit), so every chapter of their subject streams them beside its own docs.
+    for (const doc of [...OLD_IS_GOLD_DOCS, ...DOCS]) {
       if (doc.kind !== "pdf" && doc.kind !== "html") continue;
       const units = DOC_LOCATIONS[doc.key] ?? [];
       const targetUnitIds = units.length > 0 ? units : [null];

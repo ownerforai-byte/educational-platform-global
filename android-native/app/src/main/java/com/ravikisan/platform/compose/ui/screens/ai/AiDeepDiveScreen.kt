@@ -49,7 +49,7 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 /**
- * /ai/deep-dive — Deep Concept Studio. Verbatim port of
+ * /ai/deep-dive — Detail. Verbatim port of
  * `frontend/app/(app)/ai/deep-dive/page.tsx`: five subjects, class 11/12, the
  * three target depths, five presets, one optional photo (≤4MB, data URL) and
  * the live `POST /api/ai/deep-dive` call. Signed-in dives persist to the
@@ -309,7 +309,7 @@ fun AiDeepDiveScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         AiToolShellHeader(
-            title = "Deep dive",
+            title = "Detail",
             description = "Exhaustive first-principles breakdown, intuitive analogies, multimodal diagram parsing, and board exam trap alerts.",
             online = state.online,
         )

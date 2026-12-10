@@ -31,7 +31,8 @@ export type StreamSourceId =
   | "platform"
   | "nepalenotes"
   | "noteswift"
-  | "nepalieducate";
+  | "nepalieducate"
+  | "nebeducation";
 
 export type StreamSourceFlag = {
   /** true = this source's PDFs stream normally. Must stay true. */
@@ -72,6 +73,12 @@ export const STREAM_SOURCES: Readonly<Record<StreamSourceId, StreamSourceFlag>> 
     label: "Nepali Educate exercise PDFs",
     registry: "lib/streams/nepalieducate-catalog.ts",
     note: "nepalieducate.com class 11 exercise and chapter solution PDFs on Google Drive; separate emerald stream block on Resources tabs (NoteSwift-style, not duplicated in the direct-stream pool).",
+  },
+  nebeducation: {
+    enabled: true,
+    label: "NEB Education books & notes",
+    registry: "lib/streams/nebeducation-catalog.ts",
+    note: "nebeducation.com class 11 textbook, all-subject model-question and chapter-notes PDFs on Google Drive (Drive ids crawled from the provider's own pages); separate labelled stream block on Resources tabs, subject-scoped.",
   },
 };
 

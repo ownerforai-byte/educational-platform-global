@@ -218,14 +218,17 @@ private fun BrandMark(
         }
         Spacer(Modifier.width(8.dp))
         Text(
-            text = "Verner",
+            text = "verner",
             style = MaterialTheme.typography.titleSmall.copy(
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 14.sp,
                 letterSpacing = (-0.25).sp,
             ),
             color = colors.onBackground,
-            
+            // Lowercase and single-line: the brand must never break into a
+            // vertical letter stack when the header runs out of width.
+            maxLines = 1,
+            softWrap = false,
         )
     }
 }

@@ -8,3 +8,4 @@ export {
   getChapterNepalieducateStreamPdfs,
   nepalieducateClassifiedUnitIds,
 } from "./streams/nepalieducate-catalog";
+export { getChapterNebEducationStreamPdfs } from "./streams/nebeducation-catalog";
