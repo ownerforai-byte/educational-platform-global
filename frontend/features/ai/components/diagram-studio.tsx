@@ -58,6 +58,16 @@ const SUBJECTS = [
   "English",
 ] as const;
 
+/** One Google image streamed by the fetch agent. */
+type AgentImage = {
+  index: number;
+  url: string;
+  page: string;
+  title: string;
+  width: number;
+  height: number;
+};
+
 export function DiagramStudio() {
   const [topic, setTopic] = useState("");
   const [subject, setSubject] = useState<(typeof SUBJECTS)[number]>("Physics");
@@ -69,6 +79,78 @@ export function DiagramStudio() {
   const [enhancing, setEnhancing] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const sessionRef = useRef(`diagram:${Date.now().toString(36)}`);
+  // Two-agent output: the draw agent's figure and the fetch agent's images
+  // arriving one by one (shown vertically under it).
+  const [agentSvg, setAgentSvg] = useState<string | null>(null);
+  const [agentCaption, setAgentCaption] = useState("");
+  const [agentImages, setAgentImages] = useState<AgentImage[]>([]);
+  const [agentTarget, setAgentTarget] = useState(7);
+
+  /**
+   * The two-agent stream: NIM A draws, NIM B streams related Google images
+   * (NDJSON, one JSON per line) which are appended as they arrive.
+   */
+  const handleAgents = async () => {
+    const brief = topic.trim();
+    if (!brief || sending) return;
+    setTopic("");
+    setSending(true);
+    setError(null);
+    setAgentSvg(null);
+    setAgentCaption("");
+    setAgentImages([]);
+    const controller = new AbortController();
+    abortRef.current = controller;
+    try {
+      const response = await fetch("/api/ai/figure/agents", {
+        method: "POST",
+        credentials: "include",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ prompt: `${subject}: ${brief}` }),
+        signal: controller.signal,
+      });
+      if (!response.ok || !response.body) throw new Error("The diagram agents are unavailable right now.");
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let finished = false;
+      while (!finished) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        let newline = buffer.indexOf("\n");
+        while (newline !== -1) {
+          const line = buffer.slice(0, newline).trim();
+          buffer = buffer.slice(newline + 1);
+          newline = buffer.indexOf("\n");
+          if (!line) continue;
+          const event = JSON.parse(line) as
+            | { type: "diagram"; svg?: string; caption?: string; reason?: string }
+            | ({ type: "image" } & AgentImage)
+            | { type: "done"; images: number; target: number };
+          if (event.type === "diagram") {
+            if (event.svg) {
+              setAgentSvg(event.svg);
+              setAgentCaption(event.caption ?? "");
+            }
+          } else if (event.type === "image") {
+            setAgentImages((prev) => [...prev, event]);
+          } else if (event.type === "done") {
+            setAgentTarget(event.target);
+            finished = true;
+          }
+        }
+      }
+      recordAiSparkUse();
+    } catch (err: unknown) {
+      if (!controller.signal.aborted) {
+        setError(err instanceof Error && err.message ? err.message : "Couldn't run the diagram agents.");
+      }
+    } finally {
+      if (abortRef.current === controller) abortRef.current = null;
+      setSending(false);
+    }
+  };
 
   const handleEnhance = async () => {
     const text = topic.trim();
@@ -231,15 +313,27 @@ export function DiagramStudio() {
           className="mt-3 w-full resize-none rounded-2xl border-2 border-border/80 bg-background px-4 py-3 text-[13px] sm:text-[13px] placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none"
         />
         <div className="mt-2 flex items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={handleEnhance}
-            disabled={enhancing || !topic.trim()}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border-2 border-border/80 px-3 text-[11px] font-semibold text-muted-foreground transition hover:border-primary/50 hover:text-foreground disabled:opacity-50"
-          >
-            <Wand2 className="h-3.5 w-3.5" />
-            {enhancing ? "Enhancing…" : "Enhance brief"}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleEnhance}
+              disabled={enhancing || !topic.trim()}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border-2 border-border/80 px-3 text-[11px] font-semibold text-muted-foreground transition hover:border-primary/50 hover:text-foreground disabled:opacity-50"
+            >
+              <Wand2 className="h-3.5 w-3.5" />
+              {enhancing ? "Enhancing…" : "Enhance brief"}
+            </button>
+            {/* The two-agent run: one NIM agent draws, one streams Google images. */}
+            <button
+              type="button"
+              onClick={() => void handleAgents()}
+              disabled={!topic.trim() || sending}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border-2 border-emerald-500/40 bg-emerald-500/10 px-3 text-[11px] font-bold text-emerald-600 transition hover:border-emerald-500 disabled:opacity-50 dark:text-emerald-400"
+            >
+              <Shapes className="h-3.5 w-3.5" />
+              Draw + image stream
+            </button>
+          </div>
           {sending ? (
             <button
               type="button"
@@ -271,6 +365,50 @@ export function DiagramStudio() {
         >
           {error}
         </p>
+      )}
+
+      {/* Two-agent output: the drawn figure, then the Google images stacked
+          vertically as they streamed in (at least 7 per question). */}
+      {(agentSvg || agentImages.length > 0) && (
+        <section aria-label="Two-agent diagram output" className="space-y-4 rounded-3xl border-2 border-border/80 bg-card p-4 sm:p-5">
+          {agentSvg && (
+            <div className="space-y-1">
+              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                Drawn by the NIM draw agent
+              </p>
+              <MathMarkdown content={"```svg " + agentCaption.replace(/[`\n]/g, " ") + "\n" + agentSvg + "\n```"} className="chat-reading" />
+            </div>
+          )}
+          {agentImages.length > 0 && (
+            <div className="space-y-3">
+              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                From Google, streamed by the fetch agent · {agentImages.length} of at least {agentTarget}
+              </p>
+              {agentImages.map((image) => (
+                <figure key={`${image.index}-${image.url}`} className="overflow-hidden rounded-xl border border-border/80 bg-background">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={image.url}
+                    alt={image.title}
+                    loading="lazy"
+                    className="mx-auto max-h-[420px] w-full object-contain"
+                  />
+                  <figcaption className="border-t border-border/70 px-3 py-1.5 text-[10px] text-muted-foreground">
+                    {image.index + 1}. {image.title}
+                    {image.page ? (
+                      <>
+                        {" · "}
+                        <a href={image.page} target="_blank" rel="noreferrer noopener" className="text-primary hover:underline">
+                          source
+                        </a>
+                      </>
+                    ) : null}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+        </section>
       )}
 
       <div ref={scrollRef} className="space-y-5">

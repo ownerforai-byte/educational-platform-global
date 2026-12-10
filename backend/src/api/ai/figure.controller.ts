@@ -3,6 +3,7 @@ import { requireAuth, requireOwnerEmail } from "../../middleware/auth";
 import { drawAcademicFigure } from "../../ai/figure-draw";
 import { classifyFigureKind, type FigureKind } from "../../ai/academic-figures";
 import { saveImageHistoryRow } from "./image-history.controller";
+import { fetchGoogleDiagrams } from "../../ai/media/google-diagrams";
 import { asyncHandler } from "../../middleware/asyncHandler";
 
 /**
@@ -87,6 +88,75 @@ router.post("/", requireAuth, requireOwnerEmail, asyncHandler(async (req: Reques
     reason: result.reason ?? "the figure writer failed",
     kind: result.kind ?? classifyFigureKind(prompt),
   });
+}));
+
+/** How many related Google images one question streams by default. */
+const AGENT_STREAM_MIN = 7;
+const AGENT_STREAM_MAX = 40;
+
+/**
+ * POST /api/ai/figure/agents  { prompt }  →  NDJSON stream
+ *
+ * Owner request: two free NVIDIA NIM agents behind the Diagram Studio.
+ *   · DRAW agent  (NIM A) writes the detailed labelled SVG figure;
+ *   · FETCH agent (NIM B) streams the most detailed related Google images
+ *     continuously, one by one, vertical-ready, at least 7 per question
+ *     (more when Google has them).
+ *
+ * Lines: {"type":"diagram","svg","caption"} once, then
+ *        {"type":"image","index","url","page","title","width","height"} per
+ *        image, then {"type":"done","images"} (or {"type":"error",…}).
+ * Owner-gated like the figure route; nothing is persisted here.
+ */
+router.post("/agents", requireAuth, requireOwnerEmail, asyncHandler(async (req: Request, res: Response) => {
+  const prompt = typeof req.body?.prompt === "string" ? req.body.prompt.trim().slice(0, 500) : "";
+  if (!prompt) {
+    res.status(400).json({ error: "Prompt required" });
+    return;
+  }
+  const wanted = Math.min(
+    Math.max(Number(req.body?.count) || AGENT_STREAM_MIN, AGENT_STREAM_MIN),
+    AGENT_STREAM_MAX,
+  );
+
+  res.setHeader("Content-Type", "application/x-ndjson; charset=utf-8");
+  res.setHeader("Cache-Control", "private, no-store");
+  let closed = false;
+  req.on("close", () => {
+    closed = true;
+  });
+  const emit = (event: unknown) => {
+    if (!closed) res.write(`${JSON.stringify(event)}\n`);
+  };
+
+  // DRAW agent (NIM A): the detailed labelled figure.
+  const drawn = await drawAcademicFigure(prompt).catch(() => null);
+  if (drawn?.svg) {
+    emit({ type: "diagram", svg: drawn.svg, caption: drawn.caption, kind: drawn.kind });
+  } else {
+    emit({ type: "diagram", reason: drawn?.reason ?? "the draw agent returned nothing" });
+  }
+
+  // FETCH agent (NIM B): related Google images, most detailed first,
+  // streamed one at a time as each is resolved.
+  const terms = prompt.toLowerCase().split(/[^a-z0-9]+/).filter((word: string) => word.length >= 4);
+  const images = await fetchGoogleDiagrams(prompt, terms, wanted).catch(() => []);
+  let sent = 0;
+  for (const image of images) {
+    if (closed || sent >= wanted) break;
+    emit({
+      type: "image",
+      index: sent,
+      url: image.url,
+      page: image.page,
+      title: image.title,
+      width: image.width,
+      height: image.height,
+    });
+    sent += 1;
+  }
+  emit({ type: "done", images: sent, target: wanted });
+  res.end();
 }));
 
 export default router;
