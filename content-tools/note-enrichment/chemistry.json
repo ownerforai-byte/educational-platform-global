@@ -1,0 +1,285 @@
+{
+  "chemistry/atomic-structure": {
+    "tables": [
+      {
+        "caption": "Atomic models and what each one added",
+        "headers": ["Model", "Main idea", "What it could not explain"],
+        "rows": [
+          ["Dalton", "Atoms are indivisible particles", "Subatomic particles"],
+          ["Thomson", "Electrons embedded in a positive sphere", "The nucleus and scattering"],
+          ["Rutherford", "Small dense nucleus with electrons outside", "Stability of the orbiting electron"],
+          ["Bohr", "Electrons occupy fixed energy shells", "Fine structure and multi-electron spectra"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Write the electron configuration for any element",
+        "steps": [
+          "Find the atomic number, which equals the electron count for a neutral atom.",
+          "Fill orbitals in order of increasing energy: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p.",
+          "Apply the Aufbau rule, Pauli exclusion and Hund's rule before finalising.",
+          "Check the exceptions where a half-filled or fully filled d subshell is preferred, such as Cr and Cu."
+        ]
+      },
+      {
+        "label": "Work out the number of unpaired electrons",
+        "steps": [
+          "Write the correct electron configuration first.",
+          "Look only at the outermost and the d subshell in use.",
+          "Fill each orbital in the subshell singly before pairing (Hund's rule).",
+          "Count the singly occupied orbitals; that number is the unpaired electrons."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "Bohr model and orbital energy levels",
+        "searchQuery": "bohr model energy levels diagram class 11 chemistry"
+      }
+    ]
+  },
+  "chemistry/chemical-bonding": {
+    "tables": [
+      {
+        "caption": "VSEPR shapes by electron pairs around the central atom",
+        "headers": ["Electron pairs", "Shape", "Example"],
+        "rows": [
+          ["2", "Linear", "BeCl₂"],
+          ["3", "Trigonal planar", "BF₃"],
+          ["4", "Tetrahedral", "CH₄"],
+          ["5", "Trigonal bipyramidal", "PCl₅"],
+          ["6", "Octahedral", "SF₆"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Predict the shape of a molecule",
+        "steps": [
+          "Draw the Lewis structure and count the bond pairs and lone pairs on the central atom.",
+          "Add them to get the total electron pairs, which sets the parent geometry.",
+          "Place lone pairs in the positions that minimise repulsion.",
+          "Name the molecular shape from the atom positions only, not the lone pairs."
+        ]
+      },
+      {
+        "label": "Decide which of two species has the shorter bond",
+        "steps": [
+          "Compare the bond order or the number of electron pairs shared.",
+          "Higher bond order means a shorter and stronger bond.",
+          "Check whether one species has resonance, which spreads the order over several bonds.",
+          "State the bond order alongside the conclusion so the reasoning is visible."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "VSEPR geometries of common molecules",
+        "searchQuery": "VSEPR shapes molecules diagram class 11 chemistry"
+      }
+    ]
+  },
+  "chemistry/equilibrium-organic": {
+    "tables": [
+      {
+        "caption": "Shifts predicted by Le Chatelier's principle",
+        "headers": ["Change", "Effect on equilibrium"],
+        "rows": [
+          ["Increase pressure", "Shifts towards the side with fewer gas molecules"],
+          ["Increase temperature", "Shifts in the endothermic direction"],
+          ["Add a reactant", "Shifts towards products"],
+          ["Add a catalyst", "No shift; both rates rise equally"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Predict the effect of a change on equilibrium",
+        "steps": [
+          "Write the balanced equation and note the number of gas molecules on each side.",
+          "Identify which of the changes applies: concentration, pressure or temperature.",
+          "Apply Le Chatelier's principle in that order of reasoning.",
+          "State the shift and, separately, the effect on the equilibrium constant (only temperature changes K)."
+        ]
+      },
+      {
+        "label": "Name an organic compound from its structure",
+        "steps": [
+          "Identify the principal functional group, which decides the suffix.",
+          "Find the longest carbon chain containing that group.",
+          "Number the chain to give the principal group the lowest locant.",
+          "Add substituent prefixes alphabetically, then assemble the full IUPAC name."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "Le Chatelier shift direction chart",
+        "searchQuery": "le chatelier principle equilibrium shift diagram chemistry"
+      }
+    ]
+  },
+  "chemistry/oxidation-reduction": {
+    "tables": [
+      {
+        "caption": "Oxidation, reduction and the identities that decide them",
+        "headers": ["Term", "Change in oxidation number", "Happens to electrons"],
+        "rows": [
+          ["Oxidation", "Increases", "Lost by the species"],
+          ["Reduction", "Decreases", "Gained by the species"],
+          ["Oxidising agent", "Itself reduced", "Accepts electrons"],
+          ["Reducing agent", "Itself oxidised", "Donates electrons"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Balance a redox equation in acidic medium",
+        "steps": [
+          "Assign oxidation numbers and identify the two half-reactions.",
+          "Balance each half-reaction for atoms other than O and H.",
+          "Balance oxygen with H₂O and hydrogen with H⁺, then charge with electrons.",
+          "Equalise the electrons, add the halves, and cancel species that appear on both sides."
+        ]
+      },
+      {
+        "label": "Identify the oxidising and reducing agents",
+        "steps": [
+          "Write oxidation numbers for every element that changes.",
+          "Note which element's number rises and which falls.",
+          "The species whose element rises is oxidised and is the reducing agent.",
+          "State the conclusion with both roles named explicitly."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "Electron transfer in a redox reaction",
+        "searchQuery": "redox reaction electron transfer diagram chemistry"
+      }
+    ]
+  },
+  "chemistry/periodic-table": {
+    "tables": [
+      {
+        "caption": "Trends across a period and down a group",
+        "headers": ["Property", "Across a period (left to right)", "Down a group"],
+        "rows": [
+          ["Atomic radius", "Decreases", "Increases"],
+          ["Ionisation energy", "Increases", "Decreases"],
+          ["Electronegativity", "Increases", "Decreases"],
+          ["Metallic character", "Decreases", "Increases"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Explain a periodic trend",
+        "steps": [
+          "State the trend in the correct direction before explaining it.",
+          "Identify the two competing factors: nuclear charge and distance/screening.",
+          "Say which factor dominates in that direction.",
+          "Name a clear exception, such as the dip from group 2 to group 13, and account for it."
+        ]
+      },
+      {
+        "label": "Rank elements by ionisation energy",
+        "steps": [
+          "Place the elements by group and period position.",
+          "Within a group, the lower element has the lower value.",
+          "Within a period, the further right element has the higher value.",
+          "Check for half-filled or fully filled stability, which can reorder two neighbours."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "Periodic trends across periods and groups",
+        "searchQuery": "periodic table trends atomic radius ionisation energy diagram"
+      }
+    ]
+  },
+  "chemistry/states-of-matter": {
+    "tables": [
+      {
+        "caption": "Gas laws and what each one fixes",
+        "headers": ["Law", "Relation", "Held constant"],
+        "rows": [
+          ["Boyle", "P ∝ 1/V", "temperature and amount"],
+          ["Charles", "V ∝ T", "pressure and amount"],
+          ["Gay-Lussac", "P ∝ T", "volume and amount"],
+          ["Avogadro", "V ∝ n", "temperature and pressure"],
+          ["Ideal gas", "PV = nRT", "nothing"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Solve a gas-law problem",
+        "steps": [
+          "List the given state quantities and mark which ones stay fixed.",
+          "Choose the law whose variables match that set of fixed quantities.",
+          "Convert temperatures to kelvin and pressures to one consistent unit.",
+          "Substitute and solve, then check the answer's sign and magnitude."
+        ]
+      },
+      {
+        "label": "Rank gases by diffusion rate",
+        "steps": [
+          "Recall that the rate is inversely proportional to the square root of molar mass.",
+          "Find each molar mass from the formula.",
+          "Rank by increasing molar mass.",
+          "State the ranking with the Graham's law relation attached so the reasoning shows."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "Boyle's law and Charles's law graphs",
+        "searchQuery": "boyle law charles law graph diagram chemistry class 11"
+      }
+    ]
+  },
+  "chemistry/stoichiometry": {
+    "tables": [
+      {
+        "caption": "What one mole means for different quantities",
+        "headers": ["Quantity", "One mole equals", "Bridge used"],
+        "rows": [
+          ["Particles", "6.022 × 10²³ particles", "Avogadro constant"],
+          ["Mass", "Molar mass in grams", "n = m / M"],
+          ["Gas volume", "22.4 L at STP", "n = V / 22.4"],
+          ["Moles", "Base counting unit", "n = N / Nᴀ"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Solve a stoichiometry calculation",
+        "steps": [
+          "Write and balance the chemical equation.",
+          "Convert every given quantity into moles first.",
+          "Use the mole ratio from the balanced equation to find moles of the target.",
+          "Convert those moles back into the unit the question asks for.",
+          "Identify the limiting reagent before reporting a product amount."
+        ]
+      },
+      {
+        "label": "Find the limiting reagent",
+        "steps": [
+          "Divide the moles of each reactant by its coefficient in the balanced equation.",
+          "The smallest quotient belongs to the limiting reagent.",
+          "State that the other reactant is in excess.",
+          "Base every product calculation on the limiting reagent only."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "Mole concept conversion map",
+        "searchQuery": "mole concept conversion chart mass volume particles diagram"
+      }
+    ]
+  }
+}

@@ -12,5 +12,58 @@
     "**Equilibrium constant K_c** = [products]^coeff / [reactants]^coeff. For gas reactions K_p = K_c(RT)^Δn.",
     "**Acids & bases (Bronsted-Lowry):** acid = proton donor, base = proton acceptor. pH = −log[H⁺]; pH + pOH = 14.",
     "**Organic chemistry basics:** catenation, tetravalency of carbon, homologous series, functional groups, isomerism (chain, position, functional), IUPAC nomenclature rules for alkanes/alkenes/alkynes and simple derivatives."
+  ],
+  "tables": [
+    {
+      "caption": "Shifts predicted by Le Chatelier's principle",
+      "headers": [
+        "Change",
+        "Effect on equilibrium"
+      ],
+      "rows": [
+        [
+          "Increase pressure",
+          "Shifts towards the side with fewer gas molecules"
+        ],
+        [
+          "Increase temperature",
+          "Shifts in the endothermic direction"
+        ],
+        [
+          "Add a reactant",
+          "Shifts towards products"
+        ],
+        [
+          "Add a catalyst",
+          "No shift; both rates rise equally"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Predict the effect of a change on equilibrium",
+      "steps": [
+        "Write the balanced equation and note the number of gas molecules on each side.",
+        "Identify which of the changes applies: concentration, pressure or temperature.",
+        "Apply Le Chatelier's principle in that order of reasoning.",
+        "State the shift and, separately, the effect on the equilibrium constant (only temperature changes K)."
+      ]
+    },
+    {
+      "label": "Name an organic compound from its structure",
+      "steps": [
+        "Identify the principal functional group, which decides the suffix.",
+        "Find the longest carbon chain containing that group.",
+        "Number the chain to give the principal group the lowest locant.",
+        "Add substituent prefixes alphabetically, then assemble the full IUPAC name."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Le Chatelier shift direction chart",
+      "searchQuery": "le chatelier principle equilibrium shift diagram chemistry"
+    }
   ]
 }

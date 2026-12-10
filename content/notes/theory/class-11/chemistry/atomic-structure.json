@@ -12,5 +12,63 @@
     "**Bohr's model:** electrons revolve in fixed circular orbits (stationary states) with quantised angular momentum mvr = nh/2π; energy is emitted/absorbed only when an electron jumps between orbits: ΔE = hν. Radius rₙ = 0.529 n²/Z Å; energy E_n = −13.6 Z²/n² eV.",
     "**Defects of Bohr's model:** cannot explain spectra of multi-electron atoms, fine structure (splitting of spectral lines), Zeeman and Stark effects, and the dual nature/wave character of the electron (de Broglie) or Heisenberg's uncertainty principle.",
     "**Quantum numbers:** principal (n), azimuthal (l = 0 … n−1: s, p, d, f), magnetic (m_l = −l … +l) and spin (m_s = ±½). **Pauli exclusion:** no two electrons in an atom have identical sets of four quantum numbers. **Hund's rule** and Aufbau principle govern filling order."
+  ],
+  "tables": [
+    {
+      "caption": "Atomic models and what each one added",
+      "headers": [
+        "Model",
+        "Main idea",
+        "What it could not explain"
+      ],
+      "rows": [
+        [
+          "Dalton",
+          "Atoms are indivisible particles",
+          "Subatomic particles"
+        ],
+        [
+          "Thomson",
+          "Electrons embedded in a positive sphere",
+          "The nucleus and scattering"
+        ],
+        [
+          "Rutherford",
+          "Small dense nucleus with electrons outside",
+          "Stability of the orbiting electron"
+        ],
+        [
+          "Bohr",
+          "Electrons occupy fixed energy shells",
+          "Fine structure and multi-electron spectra"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Write the electron configuration for any element",
+      "steps": [
+        "Find the atomic number, which equals the electron count for a neutral atom.",
+        "Fill orbitals in order of increasing energy: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p.",
+        "Apply the Aufbau rule, Pauli exclusion and Hund's rule before finalising.",
+        "Check the exceptions where a half-filled or fully filled d subshell is preferred, such as Cr and Cu."
+      ]
+    },
+    {
+      "label": "Work out the number of unpaired electrons",
+      "steps": [
+        "Write the correct electron configuration first.",
+        "Look only at the outermost and the d subshell in use.",
+        "Fill each orbital in the subshell singly before pairing (Hund's rule).",
+        "Count the singly occupied orbitals; that number is the unpaired electrons."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Bohr model and orbital energy levels",
+      "searchQuery": "bohr model energy levels diagram class 11 chemistry"
+    }
   ]
 }

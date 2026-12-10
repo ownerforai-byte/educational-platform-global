@@ -13,5 +13,64 @@
     "**Empirical formula** gives the simplest whole-number ratio of atoms; **molecular formula** = n × empirical formula where n = molecular mass / empirical formula mass.",
     "**Limiting reagent:** the reactant that is completely consumed first and therefore limits the amount of product formed.",
     "**Percentage yield:** (actual yield / theoretical yield) × 100."
+  ],
+  "tables": [
+    {
+      "caption": "What one mole means for different quantities",
+      "headers": [
+        "Quantity",
+        "One mole equals",
+        "Bridge used"
+      ],
+      "rows": [
+        [
+          "Particles",
+          "6.022 × 10²³ particles",
+          "Avogadro constant"
+        ],
+        [
+          "Mass",
+          "Molar mass in grams",
+          "n = m / M"
+        ],
+        [
+          "Gas volume",
+          "22.4 L at STP",
+          "n = V / 22.4"
+        ],
+        [
+          "Moles",
+          "Base counting unit",
+          "n = N / Nᴀ"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve a stoichiometry calculation",
+      "steps": [
+        "Write and balance the chemical equation.",
+        "Convert every given quantity into moles first.",
+        "Use the mole ratio from the balanced equation to find moles of the target.",
+        "Convert those moles back into the unit the question asks for.",
+        "Identify the limiting reagent before reporting a product amount."
+      ]
+    },
+    {
+      "label": "Find the limiting reagent",
+      "steps": [
+        "Divide the moles of each reactant by its coefficient in the balanced equation.",
+        "The smallest quotient belongs to the limiting reagent.",
+        "State that the other reactant is in excess.",
+        "Base every product calculation on the limiting reagent only."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Mole concept conversion map",
+      "searchQuery": "mole concept conversion chart mass volume particles diagram"
+    }
   ]
 }

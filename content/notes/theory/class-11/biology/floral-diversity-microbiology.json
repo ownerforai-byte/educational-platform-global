@@ -188,5 +188,63 @@
   "bounds": [
     "Stay on this class 11 topic.",
     "Counts you cannot defend stay out."
+  ],
+  "tables": [
+    {
+      "caption": "Groups of microbes and their key features",
+      "headers": [
+        "Group",
+        "Key feature",
+        "Example"
+      ],
+      "rows": [
+        [
+          "Bacteria",
+          "Prokaryotic, peptidoglycan wall",
+          "Rhizobium, Escherichia coli"
+        ],
+        [
+          "Cyanobacteria",
+          "Photosynthetic prokaryotes",
+          "Oscillatoria, Nostoc"
+        ],
+        [
+          "Fungi",
+          "Eukaryotic, chitin wall, heterotrophic",
+          "Aspergillus, yeast"
+        ],
+        [
+          "Viruses",
+          "Acellular, obligate parasite",
+          "Tobacco mosaic virus"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Classify an unknown microbe",
+      "steps": [
+        "Check whether a nucleus is present, which separates prokaryotes from eukaryotes.",
+        "If it is acellular and reproduces only inside a host, it is a virus.",
+        "Look at the cell wall composition and mode of nutrition to place it among bacteria or fungi.",
+        "Confirm with one described structure or life cycle feature before naming it."
+      ]
+    },
+    {
+      "label": "Explain the importance of a named microbe",
+      "steps": [
+        "State what the organism does that matters.",
+        "Place that action in the right field: agriculture, medicine, food or industry.",
+        "Add one concrete example where the effect is observable.",
+        "Mention one harmful counterpart so the answer is balanced."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Bacterial cell and virus structure comparison",
+      "searchQuery": "bacterial cell vs virus structure diagram microbiology"
+    }
   ]
 }

@@ -12,5 +12,68 @@
     "**Kinetic theory of gases:** molecules are in continuous random motion; collisions are perfectly elastic; volume of molecules is negligible compared with the container; no intermolecular attraction; average KE ∝ absolute temperature.",
     "**Graham's law of diffusion:** rate of diffusion ∝ 1/√(molar mass).",
     "**Real gases** deviate from ideal behaviour at high pressure and low temperature; van der Waals equation corrects for molecular volume and attraction."
+  ],
+  "tables": [
+    {
+      "caption": "Gas laws and what each one fixes",
+      "headers": [
+        "Law",
+        "Relation",
+        "Held constant"
+      ],
+      "rows": [
+        [
+          "Boyle",
+          "P ∝ 1/V",
+          "temperature and amount"
+        ],
+        [
+          "Charles",
+          "V ∝ T",
+          "pressure and amount"
+        ],
+        [
+          "Gay-Lussac",
+          "P ∝ T",
+          "volume and amount"
+        ],
+        [
+          "Avogadro",
+          "V ∝ n",
+          "temperature and pressure"
+        ],
+        [
+          "Ideal gas",
+          "PV = nRT",
+          "nothing"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve a gas-law problem",
+      "steps": [
+        "List the given state quantities and mark which ones stay fixed.",
+        "Choose the law whose variables match that set of fixed quantities.",
+        "Convert temperatures to kelvin and pressures to one consistent unit.",
+        "Substitute and solve, then check the answer's sign and magnitude."
+      ]
+    },
+    {
+      "label": "Rank gases by diffusion rate",
+      "steps": [
+        "Recall that the rate is inversely proportional to the square root of molar mass.",
+        "Find each molar mass from the formula.",
+        "Rank by increasing molar mass.",
+        "State the ranking with the Graham's law relation attached so the reasoning shows."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Boyle's law and Charles's law graphs",
+      "searchQuery": "boyle law charles law graph diagram chemistry class 11"
+    }
   ]
 }

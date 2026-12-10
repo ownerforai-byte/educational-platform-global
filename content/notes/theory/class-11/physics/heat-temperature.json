@@ -11,5 +11,54 @@
     "**Heat** is the energy transferred due to temperature difference. Specific heat capacity c: Q = mcΔt. Latent heat L: Q = mL.",
     "**Newton's law of cooling:** rate of cooling ∝ temperature excess above surroundings (small excess).",
     "**Thermal expansion:** linear ΔL = L₀αΔT, areal ΔA = A₀βΔT, volumetric ΔV = V₀γΔT with α:β:γ = 1:2:3."
+  ],
+  "tables": [
+    {
+      "caption": "Temperature scale conversions",
+      "headers": [
+        "Conversion",
+        "Relation"
+      ],
+      "rows": [
+        [
+          "Celsius to Fahrenheit",
+          "F = (9/5)C + 32"
+        ],
+        [
+          "Celsius to Kelvin",
+          "K = C + 273.15"
+        ],
+        [
+          "Fahrenheit to Celsius",
+          "C = (5/9)(F - 32)"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Handle a thermal expansion problem",
+      "steps": [
+        "Identify the material and pick its coefficient: linear, areal or volume.",
+        "Note that the areal and volume coefficients are about twice and three times the linear one.",
+        "Apply ΔL = L α ΔT, keeping ΔT as a difference so scale offsets cancel.",
+        "Check that the expansion is a small fraction of the original length, not a multiple of it."
+      ]
+    },
+    {
+      "label": "Convert a temperature between scales",
+      "steps": [
+        "Decide which scale you are starting from.",
+        "Convert to Celsius first if two conversions are needed.",
+        "Apply the offset only where it belongs (273.15 for Kelvin).",
+        "Report with a sensible number of significant figures."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Thermal expansion of a bimetallic strip",
+      "searchQuery": "bimetallic strip thermal expansion diagram physics"
+    }
   ]
 }

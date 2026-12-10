@@ -1,0 +1,204 @@
+{
+  "mathematics/sets-and-numbers": {
+    "tables": [
+      {
+        "caption": "Set operations",
+        "headers": ["Operation", "Notation", "Meaning"],
+        "rows": [
+          ["Union", "A ∪ B", "Elements in A, in B, or in both"],
+          ["Intersection", "A ∩ B", "Elements in both sets"],
+          ["Difference", "A - B", "Elements in A but not in B"],
+          ["Complement", "A'", "Elements of the universal set not in A"],
+          ["Cardinality", "n(A ∪ B) = n(A) + n(B) - n(A ∩ B)", "Counts both sets once each"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Solve a two-set word problem",
+        "steps": [
+          "Draw two overlapping circles inside the universal set.",
+          "Fill the overlap first, because it is counted in both totals.",
+          "Subtract the overlap from each total to get the exclusive parts.",
+          "Check that every requested number, including 'neither', is accounted for."
+        ]
+      },
+      {
+        "label": "Prove two sets are equal",
+        "steps": [
+          "Take an arbitrary element x of the left set.",
+          "Show by logical steps that x must belong to the right set.",
+          "Repeat the argument in the opposite direction.",
+          "Conclude equality, because each set contains the other."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "Two-set Venn diagram with labelled regions",
+        "searchQuery": "two set venn diagram labelled regions mathematics"
+      }
+    ]
+  },
+  "mathematics/algebra": {
+    "tables": [
+      {
+        "caption": "Sequence and series formulas",
+        "headers": ["Quantity", "Arithmetic progression", "Geometric progression"],
+        "rows": [
+          ["nth term", "aₙ = a + (n-1)d", "aₙ = a r^(n-1)"],
+          ["Sum of n terms", "Sₙ = (n/2)[2a + (n-1)d]", "Sₙ = a(rⁿ - 1)/(r - 1) for r ≠ 1"],
+          ["Sum to infinity", "Only meaningful when d = 0", "S∞ = a/(1-r) when |r| < 1"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Identify whether a sequence is AP or GP",
+        "steps": [
+          "Subtract consecutive terms and check whether the difference is constant.",
+          "Divide consecutive terms and check whether the ratio is constant.",
+          "A constant difference means AP; a constant ratio means GP.",
+          "If neither holds, look for a recursive or mixed pattern before assuming a standard series."
+        ]
+      },
+      {
+        "label": "Verify a matrix inverse",
+        "steps": [
+          "Compute the determinant and confirm it is non-zero.",
+          "Find the adjoint by transposing the cofactor matrix.",
+          "Divide the adjoint by the determinant.",
+          "Multiply A by your candidate and confirm the product is the identity matrix."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "Cofactor expansion layout for a 3x3 matrix",
+        "searchQuery": "cofactor expansion 3x3 matrix diagram mathematics"
+      }
+    ]
+  },
+  "mathematics/trigonometry": {
+    "tables": [
+      {
+        "caption": "Values at standard angles",
+        "headers": ["Angle", "sin", "cos", "tan"],
+        "rows": [
+          ["0°", "0", "1", "0"],
+          ["30°", "1/2", "√3/2", "1/√3"],
+          ["45°", "1/√2", "1/√2", "1"],
+          ["60°", "√3/2", "1/2", "√3"],
+          ["90°", "1", "0", "not defined"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Prove a trigonometric identity",
+        "steps": [
+          "Start from the more complicated side and simplify towards the simpler one.",
+          "Convert everything into sine and cosine when you get stuck.",
+          "Use sin²θ + cos²θ = 1 to remove squared pairs.",
+          "Stop only when both sides are written identically, then state any domain restriction."
+        ]
+      },
+      {
+        "label": "Solve a trigonometric equation in a given range",
+        "steps": [
+          "Reduce the equation to one trigonometric function of one angle.",
+          "Find the principal solution with the inverse function.",
+          "Write the general solution using the period of that function.",
+          "Keep only the values inside the required range."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "Unit circle with quadrant signs",
+        "searchQuery": "unit circle quadrant signs diagram trigonometry"
+      }
+    ]
+  },
+  "mathematics/calculus": {
+    "tables": [
+      {
+        "caption": "Derivative rules",
+        "headers": ["Rule", "Formula"],
+        "rows": [
+          ["Power", "d/dx (xⁿ) = n xⁿ⁻¹"],
+          ["Product", "(uv)' = u'v + uv'"],
+          ["Quotient", "(u/v)' = (u'v - uv')/v²"],
+          ["Chain", "d/dx f(g(x)) = f'(g(x)) g'(x)"],
+          ["Standard", "d/dx (sin x) = cos x, d/dx (eˣ) = eˣ, d/dx (ln x) = 1/x"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Evaluate a limit that gives 0/0",
+        "steps": [
+          "Substitute first and confirm the indeterminate form.",
+          "Try factorising or rationalising the expression.",
+          "If the form persists, apply L'Hopital once and evaluate again.",
+          "State the limit only when substitution finally gives a finite value."
+        ]
+      },
+      {
+        "label": "Differentiate a composite function",
+        "steps": [
+          "Name the outer function and the inner function.",
+          "Differentiate the outer function, leaving the inner function untouched.",
+          "Multiply by the derivative of the inner function.",
+          "Simplify, then check the result numerically at one easy point."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "Secant approaching the tangent (derivative limit)",
+        "searchQuery": "secant tangent limit derivative diagram calculus"
+      }
+    ]
+  },
+  "mathematics/geometry-vectors": {
+    "tables": [
+      {
+        "caption": "Forms of a straight line",
+        "headers": ["Form", "Equation", "Use when"],
+        "rows": [
+          ["Slope-intercept", "y = mx + c", "slope and y-intercept are known"],
+          ["Point-slope", "y - y₁ = m(x - x₁)", "one point and the slope are known"],
+          ["Two-point", "(y - y₁)/(y₂ - y₁) = (x - x₁)/(x₂ - x₁)", "two points are known"],
+          ["Intercept", "x/a + y/b = 1", "both intercepts are known"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Find the angle between two lines",
+        "steps": [
+          "Write both equations in slope-intercept form to read m₁ and m₂.",
+          "Use tan θ = |(m₁ - m₂)/(1 + m₁m₂)|.",
+          "Check the special case m₁m₂ = -1, which means the lines are perpendicular.",
+          "Report the acute angle unless the question asks for the obtuse one."
+        ]
+      },
+      {
+        "label": "Find the distance from a point to a line",
+        "steps": [
+          "Write the line in the form ax + by + c = 0.",
+          "Substitute the point into ax + by + c and take the absolute value.",
+          "Divide by the square root of a² + b².",
+          "State that the distance is measured perpendicular to the line."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "Angle between two straight lines",
+        "searchQuery": "angle between two straight lines coordinate geometry diagram"
+      }
+    ]
+  }
+}

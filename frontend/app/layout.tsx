@@ -25,6 +25,14 @@ import {
 import { CANONICAL_SITE_URL } from "@/lib/site-url";
 
 const SITE_NAME = "Ravikisan's Platform";
+/** The names students actually search for (Ravikisan study, notes, NEB…). */
+const SITE_ALTERNATE_NAMES = [
+  "Ravikisan",
+  "Ravikisan Study",
+  "Ravikisan Study Platform",
+  "Ravikisan Notes",
+  "Ravikisan NEB",
+];
 const SITE_DESCRIPTION =
   "Syllabus-first learning for NEB +2 students in Nepal. Notes, mind maps, interactive labs, and PYQs aligned to the official curriculum.";
 
@@ -37,6 +45,28 @@ export const metadata: Metadata = {
   title: SITE_NAME,
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  // The name variants students type into search, declared as one site.
+  keywords: [
+    "Ravikisan",
+    "Ravikisan Study",
+    "Ravikisan Study Platform",
+    "Ravikisan Notes",
+    "Ravikisan NEB",
+    "NEB Class 11 notes",
+    "NEB Class 12 notes",
+    "NEB notes Nepal",
+    "Class 11 notes Nepal",
+    "Class 12 notes Nepal",
+    "NEB syllabus notes",
+    "NEB PYQ",
+    "NEB entrance preparation",
+    "personalized learning Nepal",
+    "Veer AI tutor",
+  ],
+  authors: [{ name: "Ravikisan" }],
+  creator: "Ravikisan",
+  publisher: "Ravikisan",
+  category: "education",
   manifest: "/manifest.json",
   // No site-wide `alternates.canonical` here: metadata is inherited, so a
   // canonical of "/" made EVERY page declare the homepage as canonical
@@ -94,6 +124,42 @@ export default async function RootLayout({
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Ravikisan's Platform" />
+    {/* Organization + WebSite identity: one site, every searched name. */}
+    <script
+      type="application/ld+json"
+      nonce={nonce}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${CANONICAL_SITE_URL}/#organization`,
+              name: "Ravikisan",
+              alternateName: SITE_ALTERNATE_NAMES,
+              url: CANONICAL_SITE_URL,
+              description: SITE_DESCRIPTION,
+              areaServed: "NP",
+              knowsAbout: [
+                "NEB Class 11 curriculum",
+                "NEB Class 12 curriculum",
+                "Science, Mathematics, Biology, Chemistry, Physics, English and Nepali",
+              ],
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${CANONICAL_SITE_URL}/#website`,
+              name: SITE_NAME,
+              alternateName: SITE_ALTERNATE_NAMES,
+              url: CANONICAL_SITE_URL,
+              description: SITE_DESCRIPTION,
+              inLanguage: "en",
+              publisher: { "@id": `${CANONICAL_SITE_URL}/#organization` },
+            },
+          ],
+        }),
+      }}
+    />
   </head>
       <body className="min-h-screen bg-background text-foreground antialiased">
         <ThemeProvider defaultTheme="system" storageKey="neb-theme">

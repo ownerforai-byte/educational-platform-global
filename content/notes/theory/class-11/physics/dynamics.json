@@ -21,5 +21,58 @@
     "2. Draw all external forces acting on it (Gravity, Normal, Tension, Friction, Applied Forces).",
     "3. Do NOT include reaction forces acting on OTHER bodies.",
     "4. Apply $\\sum F_x = ma_x$ and $\\sum F_y = ma_y$."
+  ],
+  "tables": [
+    {
+      "caption": "Newton's three laws",
+      "headers": [
+        "Law",
+        "Statement",
+        "Everyday consequence"
+      ],
+      "rows": [
+        [
+          "First",
+          "A body keeps its state of rest or motion unless a net external force acts",
+          "Seat belts; a puck sliding to rest on rough ice"
+        ],
+        [
+          "Second",
+          "F = ma; acceleration points along the net force",
+          "The same push accelerates a lighter trolley more"
+        ],
+        [
+          "Third",
+          "Every action has an equal and opposite reaction",
+          "A rocket pushes gas down and rises"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Draw a correct free-body diagram",
+      "steps": [
+        "Choose one body and isolate it mentally from everything else.",
+        "Mark weight downwards and each contact force at the point of contact.",
+        "Add friction opposing relative motion and tension along the string.",
+        "Resolve forces along and perpendicular to the motion, then apply F = ma."
+      ]
+    },
+    {
+      "label": "Solve a connected-bodies or pulley problem",
+      "steps": [
+        "Write the equation of motion for each body separately.",
+        "Keep one sign convention for the whole system.",
+        "Use the shared acceleration and the single tension an ideal string carries.",
+        "Solve the simultaneous equations and check the limiting case where one mass becomes negligible."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Free-body diagram of a block on an incline",
+      "searchQuery": "free body diagram block on inclined plane class 11 physics"
+    }
   ]
 }

@@ -12,5 +12,68 @@
     "**De Morgan's laws:** (A ∪ B)′ = A′ ∩ B′ and (A ∩ B)′ = A′ ∪ B′.",
     "**Number of elements:** n(A ∪ B) = n(A) + n(B) − n(A ∩ B); for three sets subtract all pairwise intersections and add back the triple intersection.",
     "**Real numbers:** natural ⊂ whole ⊂ integer ⊂ rational ⊂ real. Irrational numbers cannot be written as p/q. Properties of order, intervals, absolute value |x|."
+  ],
+  "tables": [
+    {
+      "caption": "Set operations",
+      "headers": [
+        "Operation",
+        "Notation",
+        "Meaning"
+      ],
+      "rows": [
+        [
+          "Union",
+          "A ∪ B",
+          "Elements in A, in B, or in both"
+        ],
+        [
+          "Intersection",
+          "A ∩ B",
+          "Elements in both sets"
+        ],
+        [
+          "Difference",
+          "A - B",
+          "Elements in A but not in B"
+        ],
+        [
+          "Complement",
+          "A'",
+          "Elements of the universal set not in A"
+        ],
+        [
+          "Cardinality",
+          "n(A ∪ B) = n(A) + n(B) - n(A ∩ B)",
+          "Counts both sets once each"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve a two-set word problem",
+      "steps": [
+        "Draw two overlapping circles inside the universal set.",
+        "Fill the overlap first, because it is counted in both totals.",
+        "Subtract the overlap from each total to get the exclusive parts.",
+        "Check that every requested number, including 'neither', is accounted for."
+      ]
+    },
+    {
+      "label": "Prove two sets are equal",
+      "steps": [
+        "Take an arbitrary element x of the left set.",
+        "Show by logical steps that x must belong to the right set.",
+        "Repeat the argument in the opposite direction.",
+        "Conclude equality, because each set contains the other."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Two-set Venn diagram with labelled regions",
+      "searchQuery": "two set venn diagram labelled regions mathematics"
+    }
   ]
 }

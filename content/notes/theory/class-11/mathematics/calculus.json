@@ -11,5 +11,62 @@
     "**Derivative:** dy/dx = lim(h→0) [f(x+h) − f(x)]/h. Rules: power rule d(xⁿ)/dx = nxⁿ⁻¹; product rule; quotient rule; chain rule. Derivatives of sin x = cos x, cos x = −sin x, eˣ = eˣ, ln x = 1/x.",
     "**Applications:** rate of change, increasing/decreasing functions, maxima and minima (dy/dx = 0 with second-derivative test), tangents and normals.",
     "**Integration:** antiderivative; ∫xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ −1); definite integral ∫ₐᵇf(x)dx = F(b) − F(a) — area under the curve."
+  ],
+  "tables": [
+    {
+      "caption": "Derivative rules",
+      "headers": [
+        "Rule",
+        "Formula"
+      ],
+      "rows": [
+        [
+          "Power",
+          "d/dx (xⁿ) = n xⁿ⁻¹"
+        ],
+        [
+          "Product",
+          "(uv)' = u'v + uv'"
+        ],
+        [
+          "Quotient",
+          "(u/v)' = (u'v - uv')/v²"
+        ],
+        [
+          "Chain",
+          "d/dx f(g(x)) = f'(g(x)) g'(x)"
+        ],
+        [
+          "Standard",
+          "d/dx (sin x) = cos x, d/dx (eˣ) = eˣ, d/dx (ln x) = 1/x"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Evaluate a limit that gives 0/0",
+      "steps": [
+        "Substitute first and confirm the indeterminate form.",
+        "Try factorising or rationalising the expression.",
+        "If the form persists, apply L'Hopital once and evaluate again.",
+        "State the limit only when substitution finally gives a finite value."
+      ]
+    },
+    {
+      "label": "Differentiate a composite function",
+      "steps": [
+        "Name the outer function and the inner function.",
+        "Differentiate the outer function, leaving the inner function untouched.",
+        "Multiply by the derivative of the inner function.",
+        "Simplify, then check the result numerically at one easy point."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Secant approaching the tangent (derivative limit)",
+      "searchQuery": "secant tangent limit derivative diagram calculus"
+    }
   ]
 }

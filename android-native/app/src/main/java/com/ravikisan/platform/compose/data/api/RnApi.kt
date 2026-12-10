@@ -104,6 +104,17 @@ interface RnApi {
         @Query("cursor") cursor: String? = null,
     ): Response<MobileNotesResponse>
 
+    /**
+     * `GET /api/mobile/diagram` — real licensed diagram files (Wikimedia
+     * Commons) for a note's diagram slot. Resolved at read time, never baked in.
+     */
+    @GET("api/mobile/diagram")
+    suspend fun mobileDiagrams(
+        @Query("q") q: String,
+        @Query("limit") limit: Int? = null,
+    ): Response<com.ravikisan.platform.compose.core.contract.MobileDiagramResponse> =
+        throw UnsupportedOperationException("Diagram lookup is optional; fakes need not implement it")
+
     /** `POST /api/search` — Veer semantic search over the whole curriculum. */
     @POST("api/search")
     suspend fun search(

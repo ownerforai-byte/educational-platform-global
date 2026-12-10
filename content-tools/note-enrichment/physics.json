@@ -1,0 +1,284 @@
+{
+  "physics/physical-quantities": {
+    "tables": [
+      {
+        "caption": "Seven SI base quantities",
+        "headers": ["Base quantity", "SI unit", "Symbol"],
+        "rows": [
+          ["Length", "metre", "m"],
+          ["Mass", "kilogram", "kg"],
+          ["Time", "second", "s"],
+          ["Electric current", "ampere", "A"],
+          ["Thermodynamic temperature", "kelvin", "K"],
+          ["Amount of substance", "mole", "mol"],
+          ["Luminous intensity", "candela", "cd"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Check whether an equation is dimensionally correct",
+        "steps": [
+          "Write the dimensions of every term using M, L and T (add A, K, mol, cd only if the quantity needs them).",
+          "Reduce each side to its simplest dimension.",
+          "Compare the two sides; a mismatch proves the equation is wrong.",
+          "A match supports the equation but does not prove it, because dimensionless constants stay invisible."
+        ]
+      },
+      {
+        "label": "Read a measurement with the right uncertainty",
+        "steps": [
+          "Identify the smallest division of the instrument.",
+          "Record the value to that division plus one estimated digit.",
+          "For a single reading, take half the smallest division as the absolute uncertainty.",
+          "Keep the same number of decimal places in the value and its uncertainty."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "Vernier calliper and screw gauge reading",
+        "searchQuery": "vernier calliper screw gauge least count diagram class 11 physics"
+      }
+    ]
+  },
+  "physics/vectors": {
+    "tables": [
+      {
+        "caption": "Adding two vectors",
+        "headers": ["Method", "When to use", "What gives the resultant"],
+        "rows": [
+          ["Triangle law", "Two vectors placed head to tail", "The third side of the triangle"],
+          ["Parallelogram law", "Two vectors from a common point", "The diagonal from that point"],
+          ["Component method", "Three or more vectors", "Sum of the x parts and sum of the y parts"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Add any number of vectors by components",
+        "steps": [
+          "Fix the axes and measure every angle from the positive x-axis.",
+          "Write each vector as (v cos θ, v sin θ).",
+          "Add all x components, then all y components.",
+          "Get the magnitude from the square root of the sum of squares and the direction from tan θ = Ry/Rx.",
+          "Compare with a rough sketch before writing the answer."
+        ]
+      },
+      {
+        "label": "Find the angle between two vectors",
+        "steps": [
+          "Write both vectors in component form.",
+          "Evaluate the dot product and both magnitudes.",
+          "Use cos θ = (a·b)/(|a||b|).",
+          "Take the inverse cosine and say whether the angle is acute or obtuse."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "Triangle and parallelogram law of vector addition",
+        "searchQuery": "triangle law parallelogram law vector addition diagram physics"
+      }
+    ]
+  },
+  "physics/kinematics": {
+    "tables": [
+      {
+        "caption": "Equations for uniform acceleration",
+        "headers": ["Equation", "Quantity it omits"],
+        "rows": [
+          ["v = u + at", "displacement s"],
+          ["s = ut + ½at²", "final velocity v"],
+          ["v² = u² + 2as", "time t"],
+          ["s = ((u + v)/2) t", "acceleration a"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Solve any uniform-acceleration problem",
+        "steps": [
+          "List u, v, a, s and t, and mark the one the question does not mention.",
+          "Choose the equation that leaves that quantity out.",
+          "Substitute with consistent signs, taking one direction as positive throughout.",
+          "Solve, then check the unit and whether the size is physically plausible."
+        ]
+      },
+      {
+        "label": "Split a projectile into two independent motions",
+        "steps": [
+          "Resolve the launch velocity into u cos θ horizontally and u sin θ vertically.",
+          "Use constant horizontal velocity to relate range to time of flight.",
+          "Use vertical acceleration g to find time of flight and maximum height.",
+          "Combine both results for the speed or direction at a given instant."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "Projectile trajectory with velocity components",
+        "searchQuery": "projectile motion trajectory components diagram class 11 physics"
+      }
+    ]
+  },
+  "physics/dynamics": {
+    "tables": [
+      {
+        "caption": "Newton's three laws",
+        "headers": ["Law", "Statement", "Everyday consequence"],
+        "rows": [
+          ["First", "A body keeps its state of rest or motion unless a net external force acts", "Seat belts; a puck sliding to rest on rough ice"],
+          ["Second", "F = ma; acceleration points along the net force", "The same push accelerates a lighter trolley more"],
+          ["Third", "Every action has an equal and opposite reaction", "A rocket pushes gas down and rises"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Draw a correct free-body diagram",
+        "steps": [
+          "Choose one body and isolate it mentally from everything else.",
+          "Mark weight downwards and each contact force at the point of contact.",
+          "Add friction opposing relative motion and tension along the string.",
+          "Resolve forces along and perpendicular to the motion, then apply F = ma."
+        ]
+      },
+      {
+        "label": "Solve a connected-bodies or pulley problem",
+        "steps": [
+          "Write the equation of motion for each body separately.",
+          "Keep one sign convention for the whole system.",
+          "Use the shared acceleration and the single tension an ideal string carries.",
+          "Solve the simultaneous equations and check the limiting case where one mass becomes negligible."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "Free-body diagram of a block on an incline",
+        "searchQuery": "free body diagram block on inclined plane class 11 physics"
+      }
+    ]
+  },
+  "physics/work-energy-power": {
+    "tables": [
+      {
+        "caption": "Work, energy and power in one place",
+        "headers": ["Quantity", "Formula", "Unit"],
+        "rows": [
+          ["Work by a constant force", "W = F s cos θ", "joule (J)"],
+          ["Kinetic energy", "½ m v²", "joule (J)"],
+          ["Gravitational potential energy", "m g h", "joule (J)"],
+          ["Power", "P = W / t = F v", "watt (W)"],
+          ["Work-energy theorem", "Net work = change in kinetic energy", "joule (J)"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Solve with the work-energy theorem instead of forces",
+        "steps": [
+          "Choose the two states you care about and find the kinetic energy of each.",
+          "List every force that does work between them: gravity, friction, applied force, normal.",
+          "Sum the work with correct signs; friction is negative and a perpendicular normal does none.",
+          "Equate net work to the change in kinetic energy and solve for the unknown."
+        ]
+      },
+      {
+        "label": "Decide whether mechanical energy is conserved",
+        "steps": [
+          "List the forces that do work during the motion.",
+          "If only conservative forces act, mechanical energy is conserved.",
+          "If friction or an applied push acts, use the work-energy theorem with those terms instead.",
+          "State the reasoning in the answer, not just the final number."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "Energy conversion along a curved track",
+        "searchQuery": "energy conservation curved track diagram physics class 11"
+      }
+    ]
+  },
+  "physics/heat-temperature": {
+    "tables": [
+      {
+        "caption": "Temperature scale conversions",
+        "headers": ["Conversion", "Relation"],
+        "rows": [
+          ["Celsius to Fahrenheit", "F = (9/5)C + 32"],
+          ["Celsius to Kelvin", "K = C + 273.15"],
+          ["Fahrenheit to Celsius", "C = (5/9)(F - 32)"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Handle a thermal expansion problem",
+        "steps": [
+          "Identify the material and pick its coefficient: linear, areal or volume.",
+          "Note that the areal and volume coefficients are about twice and three times the linear one.",
+          "Apply ΔL = L α ΔT, keeping ΔT as a difference so scale offsets cancel.",
+          "Check that the expansion is a small fraction of the original length, not a multiple of it."
+        ]
+      },
+      {
+        "label": "Convert a temperature between scales",
+        "steps": [
+          "Decide which scale you are starting from.",
+          "Convert to Celsius first if two conversions are needed.",
+          "Apply the offset only where it belongs (273.15 for Kelvin).",
+          "Report with a sensible number of significant figures."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "Thermal expansion of a bimetallic strip",
+        "searchQuery": "bimetallic strip thermal expansion diagram physics"
+      }
+    ]
+  },
+  "physics/thermodynamics": {
+    "tables": [
+      {
+        "caption": "The laws of thermodynamics",
+        "headers": ["Law", "Statement", "Consequence"],
+        "rows": [
+          ["Zeroth", "Bodies in equilibrium with a third body are in equilibrium with each other", "Temperature is a well-defined quantity"],
+          ["First", "ΔU = Q - W", "Energy is conserved across heat and work"],
+          ["Second", "Heat cannot flow spontaneously from cold to hot", "No heat engine reaches 100% efficiency"],
+          ["Third", "Entropy approaches a minimum as temperature approaches absolute zero", "Absolute zero is unattainable"]
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "label": "Apply the first law to a gas process",
+        "steps": [
+          "Identify the process: isochoric, isobaric, isothermal or adiabatic.",
+          "Write what happens to Q and W in that process.",
+          "Use ΔU = Q - W, watching the sign of work done by the gas.",
+          "Cross-check with the ideal gas relation whenever temperature changes."
+        ]
+      },
+      {
+        "label": "Judge whether a proposed process is possible",
+        "steps": [
+          "Check energy conservation with the first law.",
+          "Check the direction of heat flow with the second law.",
+          "Compare the claimed efficiency with the Carnot limit rather than with 100%.",
+          "Name the law that rules the process out if it fails."
+        ]
+      }
+    ],
+    "diagrams": [
+      {
+        "caption": "pV diagram for isothermal and adiabatic processes",
+        "searchQuery": "pV diagram isothermal adiabatic process physics class 11"
+      }
+    ]
+  }
+}

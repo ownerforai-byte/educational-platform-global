@@ -12,5 +12,63 @@
     "**Oxidation number rules:** free element = 0; monatomic ion = its charge; O is usually −2 (−1 in peroxides); H is +1 with non-metals and −1 with metals; the sum of oxidation numbers in a neutral molecule is 0.",
     "**Balancing redox equations** — ion-electron (half-reaction) method or oxidation-number method; in acidic medium balance O with H₂O and H with H⁺.",
     "**Applications:** electrochemical cells, electrolysis, corrosion, bleaching and titrations (redox titrations of KMnO₄/K₂Cr₂O₇)."
+  ],
+  "tables": [
+    {
+      "caption": "Oxidation, reduction and the identities that decide them",
+      "headers": [
+        "Term",
+        "Change in oxidation number",
+        "Happens to electrons"
+      ],
+      "rows": [
+        [
+          "Oxidation",
+          "Increases",
+          "Lost by the species"
+        ],
+        [
+          "Reduction",
+          "Decreases",
+          "Gained by the species"
+        ],
+        [
+          "Oxidising agent",
+          "Itself reduced",
+          "Accepts electrons"
+        ],
+        [
+          "Reducing agent",
+          "Itself oxidised",
+          "Donates electrons"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Balance a redox equation in acidic medium",
+      "steps": [
+        "Assign oxidation numbers and identify the two half-reactions.",
+        "Balance each half-reaction for atoms other than O and H.",
+        "Balance oxygen with H₂O and hydrogen with H⁺, then charge with electrons.",
+        "Equalise the electrons, add the halves, and cancel species that appear on both sides."
+      ]
+    },
+    {
+      "label": "Identify the oxidising and reducing agents",
+      "steps": [
+        "Write oxidation numbers for every element that changes.",
+        "Note which element's number rises and which falls.",
+        "The species whose element rises is oxidised and is the reducing agent.",
+        "State the conclusion with both roles named explicitly."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Electron transfer in a redox reaction",
+      "searchQuery": "redox reaction electron transfer diagram chemistry"
+    }
   ]
 }

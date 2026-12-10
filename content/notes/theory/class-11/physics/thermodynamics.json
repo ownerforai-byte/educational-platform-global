@@ -11,5 +11,63 @@
     "**Work in isothermal expansion:** W = nRT ln(V₂/V₁). In an isothermal process (constant T), ΔU = 0. In an adiabatic process (no heat exchange), ΔQ = 0.",
     "**Second law / entropy:** entropy of the universe always increases in a spontaneous process; ΔS = ΔQ/T.",
     "**Carnot engine:** efficiency η = 1 − T₂/T₁. Ideal efficiency depends only on the temperatures of source and sink."
+  ],
+  "tables": [
+    {
+      "caption": "The laws of thermodynamics",
+      "headers": [
+        "Law",
+        "Statement",
+        "Consequence"
+      ],
+      "rows": [
+        [
+          "Zeroth",
+          "Bodies in equilibrium with a third body are in equilibrium with each other",
+          "Temperature is a well-defined quantity"
+        ],
+        [
+          "First",
+          "ΔU = Q - W",
+          "Energy is conserved across heat and work"
+        ],
+        [
+          "Second",
+          "Heat cannot flow spontaneously from cold to hot",
+          "No heat engine reaches 100% efficiency"
+        ],
+        [
+          "Third",
+          "Entropy approaches a minimum as temperature approaches absolute zero",
+          "Absolute zero is unattainable"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Apply the first law to a gas process",
+      "steps": [
+        "Identify the process: isochoric, isobaric, isothermal or adiabatic.",
+        "Write what happens to Q and W in that process.",
+        "Use ΔU = Q - W, watching the sign of work done by the gas.",
+        "Cross-check with the ideal gas relation whenever temperature changes."
+      ]
+    },
+    {
+      "label": "Judge whether a proposed process is possible",
+      "steps": [
+        "Check energy conservation with the first law.",
+        "Check the direction of heat flow with the second law.",
+        "Compare the claimed efficiency with the Carnot limit rather than with 100%.",
+        "Name the law that rules the process out if it fails."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "pV diagram for isothermal and adiabatic processes",
+      "searchQuery": "pV diagram isothermal adiabatic process physics class 11"
+    }
   ]
 }

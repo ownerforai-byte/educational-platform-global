@@ -18,6 +18,7 @@ import usersRouter from "./users.js";
 import mindmapsRouter from "./mindmaps.js";
 import corpusRouter from "./corpus.js";
 import syncRouter from "./sync.js";
+import diagramRouter from "./diagram.js";
 
 /**
  * Mobile-only, ADDITIVE API surface for the native Android client
@@ -38,6 +39,8 @@ mobileRouter.use((_req, res, next) => {
 mobileRouter.use("/syllabus", syllabusRouter);
 mobileRouter.use("/units", unitsRouter);
 mobileRouter.use("/notes", notesRouter);
+// Real licensed diagrams for note slots and answers (Wikimedia Commons).
+mobileRouter.use("/diagram", diagramRouter);
 mobileRouter.use("/practice", practiceRouter);
 mobileRouter.use("/community", communityRouter);
 mobileRouter.use("/pyqs", pyqsRouter);

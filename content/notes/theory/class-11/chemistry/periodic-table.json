@@ -59,5 +59,63 @@
     "3. Electronegativity: Fluorine (4.0) > Oxygen (3.5) > Nitrogen (3.0) ≈ Chlorine (3.0) on Pauling Scale.",
     "4. Isoelectronic Radii: N³⁻ (1.71 Å) > O²⁻ (1.40 Å) > F⁻ (1.36 Å) > Na⁺ (1.02 Å) > Mg²⁺ (0.72 Å) > Al³⁺ (0.54 Å) — higher nuclear charge pulls identical 10 electrons tighter.",
     "5. Amphoteric Oxides: React with both acids and bases: ZnO + 2HCl → ZnCl₂ + H₂O; ZnO + 2NaOH + H₂O → Na₂[Zn(OH)₄] (Sodium Zincate)."
+  ],
+  "tables": [
+    {
+      "caption": "Trends across a period and down a group",
+      "headers": [
+        "Property",
+        "Across a period (left to right)",
+        "Down a group"
+      ],
+      "rows": [
+        [
+          "Atomic radius",
+          "Decreases",
+          "Increases"
+        ],
+        [
+          "Ionisation energy",
+          "Increases",
+          "Decreases"
+        ],
+        [
+          "Electronegativity",
+          "Increases",
+          "Decreases"
+        ],
+        [
+          "Metallic character",
+          "Decreases",
+          "Increases"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Explain a periodic trend",
+      "steps": [
+        "State the trend in the correct direction before explaining it.",
+        "Identify the two competing factors: nuclear charge and distance/screening.",
+        "Say which factor dominates in that direction.",
+        "Name a clear exception, such as the dip from group 2 to group 13, and account for it."
+      ]
+    },
+    {
+      "label": "Rank elements by ionisation energy",
+      "steps": [
+        "Place the elements by group and period position.",
+        "Within a group, the lower element has the lower value.",
+        "Within a period, the further right element has the higher value.",
+        "Check for half-filled or fully filled stability, which can reorder two neighbours."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Periodic trends across periods and groups",
+      "searchQuery": "periodic table trends atomic radius ionisation energy diagram"
+    }
   ]
 }

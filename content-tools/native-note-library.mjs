@@ -29,26 +29,34 @@ const titleCase = (slug) =>
 const asList = (value) => (Array.isArray(value) ? value.filter((v) => v != null) : []);
 const asText = (value) => (typeof value === "string" ? value.trim() : "");
 
-/** Every field the note detail screen can render, kept in a stable order. */
+/**
+ * Every field the note detail screen can render, kept in a stable order, with
+ * the website tab it belongs to.
+ *
+ * The website's topic page lists six content tabs — Notes, Concepts, Formula,
+ * Examples, PYQs, Mindmap. Each one is backed by these source fields, so the app
+ * filters real content instead of showing empty placeholders.
+ */
 const SECTIONS = [
-  ["notes", "Notes"],
-  ["keyPoints", "Key points"],
-  ["importantConcepts", "Important concepts"],
-  ["importantStatements", "Important statements"],
-  ["formulas", "Formulas"],
-  ["examples", "Examples"],
-  ["universalFacts", "Universal facts"],
-  ["examNotes", "Exam notes"],
-  ["examShortTricks", "Short tricks"],
-  ["specialNotes", "Special notes"],
-  ["importantNotes", "Important notes"],
-  ["importantTasks", "Important tasks"],
-  ["confusion", "Common confusion"],
-  ["practice", "Practice"],
-  ["practiceQuestions", "Practice questions"],
-  ["mcqs", "MCQs"],
-  ["exercises", "Exercises"],
-  ["bounds", "Scope"],
+  ["notes", "Notes", "Notes"],
+  ["keyPoints", "Key points", "Concepts"],
+  ["importantConcepts", "Important concepts", "Concepts"],
+  ["importantStatements", "Important statements", "Concepts"],
+  ["universalFacts", "Universal facts", "Concepts"],
+  ["confusion", "Common confusion", "Concepts"],
+  ["formulas", "Formulas", "Formula"],
+  ["examples", "Examples", "Examples"],
+  ["practice", "Practice", "PYQs"],
+  ["practiceQuestions", "Practice questions", "PYQs"],
+  ["mcqs", "MCQs", "PYQs"],
+  ["exercises", "Exercises", "PYQs"],
+  ["mindmap", "Mindmap", "Mindmap"],
+  ["examNotes", "Exam notes", "Notes"],
+  ["examShortTricks", "Short tricks", "Notes"],
+  ["specialNotes", "Special notes", "Notes"],
+  ["importantNotes", "Important notes", "Notes"],
+  ["importantTasks", "Important tasks", "Notes"],
+  ["bounds", "Scope", "Notes"],
 ];
 
 function walkTheory(dir) {
@@ -79,9 +87,10 @@ for (const file of walkTheory(theoryRoot)) {
   const subject = parts[1] ?? "";
   const slug = (parts[parts.length - 1] ?? "").replace(/\.json$/, "");
 
-  const sections = SECTIONS.map(([key, heading]) => ({
+  const sections = SECTIONS.map(([key, heading, tab]) => ({
     key,
     heading,
+    tab,
     items: asList(data[key]).map((v) => (typeof v === "string" ? v : JSON.stringify(v))),
   })).filter((s) => s.items.length > 0);
 
@@ -119,6 +128,8 @@ for (const file of walkTheory(theoryRoot)) {
     title: asText(data.title) || titleCase(slug),
     summary: asText(data.summary),
     sections,
+    // Which website content tabs this note can actually fill.
+    tabs: [...new Set(sections.map((s) => s.tab))],
     tables,
     diagrams,
     flows,

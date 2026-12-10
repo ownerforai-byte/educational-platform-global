@@ -11,5 +11,58 @@
     "**Geometric progression (GP):** aₙ = arⁿ⁻¹; Sₙ = a(rⁿ − 1)/(r − 1); S∞ = a/(1 − r) for |r| < 1. AM ≥ GM.",
     "**Matrices:** order m × n, addition, scalar multiplication, matrix multiplication (row × column). Determinant of 2×2 and 3×3; singular if det = 0; inverse A⁻¹ = adj(A)/|A| for solving simultaneous equations (Cramer's rule).",
     "**Complex numbers:** i² = −1; z = x + iy with modulus |z| = √(x² + y²) and conjugate z̄. Multiplication/division in polar form uses r(cos θ + i sin θ)."
+  ],
+  "tables": [
+    {
+      "caption": "Sequence and series formulas",
+      "headers": [
+        "Quantity",
+        "Arithmetic progression",
+        "Geometric progression"
+      ],
+      "rows": [
+        [
+          "nth term",
+          "aₙ = a + (n-1)d",
+          "aₙ = a r^(n-1)"
+        ],
+        [
+          "Sum of n terms",
+          "Sₙ = (n/2)[2a + (n-1)d]",
+          "Sₙ = a(rⁿ - 1)/(r - 1) for r ≠ 1"
+        ],
+        [
+          "Sum to infinity",
+          "Only meaningful when d = 0",
+          "S∞ = a/(1-r) when |r| < 1"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Identify whether a sequence is AP or GP",
+      "steps": [
+        "Subtract consecutive terms and check whether the difference is constant.",
+        "Divide consecutive terms and check whether the ratio is constant.",
+        "A constant difference means AP; a constant ratio means GP.",
+        "If neither holds, look for a recursive or mixed pattern before assuming a standard series."
+      ]
+    },
+    {
+      "label": "Verify a matrix inverse",
+      "steps": [
+        "Compute the determinant and confirm it is non-zero.",
+        "Find the adjoint by transposing the cofactor matrix.",
+        "Divide the adjoint by the determinant.",
+        "Multiply A by your candidate and confirm the product is the identity matrix."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Cofactor expansion layout for a 3x3 matrix",
+      "searchQuery": "cofactor expansion 3x3 matrix diagram mathematics"
+    }
   ]
 }

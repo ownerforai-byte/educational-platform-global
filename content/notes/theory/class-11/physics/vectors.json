@@ -12,5 +12,59 @@
     "**Resolution:** a vector can be split into components along chosen axes: A_x = A cos θ, A_y = A sin θ.",
     "**Scalar (dot) product:** A·B = AB cos θ = A_xB_x + A_yB_y + A_zB_z. Work is a dot product. Vectors perpendicular ⇒ dot product = 0.",
     "**Vector (cross) product:** A×B = AB sin θ (direction by right-hand rule). Torque and angular momentum are cross products. Parallel vectors ⇒ cross product = 0."
+  ],
+  "tables": [
+    {
+      "caption": "Adding two vectors",
+      "headers": [
+        "Method",
+        "When to use",
+        "What gives the resultant"
+      ],
+      "rows": [
+        [
+          "Triangle law",
+          "Two vectors placed head to tail",
+          "The third side of the triangle"
+        ],
+        [
+          "Parallelogram law",
+          "Two vectors from a common point",
+          "The diagonal from that point"
+        ],
+        [
+          "Component method",
+          "Three or more vectors",
+          "Sum of the x parts and sum of the y parts"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Add any number of vectors by components",
+      "steps": [
+        "Fix the axes and measure every angle from the positive x-axis.",
+        "Write each vector as (v cos θ, v sin θ).",
+        "Add all x components, then all y components.",
+        "Get the magnitude from the square root of the sum of squares and the direction from tan θ = Ry/Rx.",
+        "Compare with a rough sketch before writing the answer."
+      ]
+    },
+    {
+      "label": "Find the angle between two vectors",
+      "steps": [
+        "Write both vectors in component form.",
+        "Evaluate the dot product and both magnitudes.",
+        "Use cos θ = (a·b)/(|a||b|).",
+        "Take the inverse cosine and say whether the angle is acute or obtuse."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Triangle and parallelogram law of vector addition",
+      "searchQuery": "triangle law parallelogram law vector addition diagram physics"
+    }
   ]
 }

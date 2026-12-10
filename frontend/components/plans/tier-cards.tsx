@@ -33,15 +33,15 @@ export interface TierCard {
 export const TIER_CARDS: TierCard[] = [
   {
     id: "guest",
-    name: "Guest",
+    name: "Free",
     icon: Eye,
     accent: "border-slate-500/30 bg-gradient-to-br from-slate-500/10 via-card to-card",
     chip: "bg-slate-500/15 text-slate-500",
-    who: "Signed-out guests",
+    who: "Signed-out visitors",
     features: [
       "Only the chat widget on the guest home — a text box and a send button",
       "It explains the platform. It does not teach the syllabus",
-      "No notes, labs, videos, or Veer",
+      "No notes, labs, or Veer",
     ],
     cta: { label: "Start exploring", href: "/home" },
   },

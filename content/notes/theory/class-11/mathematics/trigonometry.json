@@ -12,5 +12,74 @@
     "**Multiple angles:** sin 2A = 2 sin A cos A; cos 2A = cos²A − sin²A = 2cos²A − 1 = 1 − 2sin²A; tan 2A = 2tan A/(1 − tan²A).\n\n**Half angle:** sin²(A/2) = (1 − cos A)/2, cos²(A/2) = (1 + cos A)/2.",
     "**Transformation formulas:** product ↔ sum — 2 sin A cos B = sin(A+B) + sin(A−B), etc. Conditional identities when A + B + C = π: sin 2A + sin 2B + sin 2C = 4 sin A sin B sin C.",
     "**Solutions of trigonometric equations:** general solutions of sin x = a, cos x = a and tan x = a."
+  ],
+  "tables": [
+    {
+      "caption": "Values at standard angles",
+      "headers": [
+        "Angle",
+        "sin",
+        "cos",
+        "tan"
+      ],
+      "rows": [
+        [
+          "0°",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "30°",
+          "1/2",
+          "√3/2",
+          "1/√3"
+        ],
+        [
+          "45°",
+          "1/√2",
+          "1/√2",
+          "1"
+        ],
+        [
+          "60°",
+          "√3/2",
+          "1/2",
+          "√3"
+        ],
+        [
+          "90°",
+          "1",
+          "0",
+          "not defined"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Prove a trigonometric identity",
+      "steps": [
+        "Start from the more complicated side and simplify towards the simpler one.",
+        "Convert everything into sine and cosine when you get stuck.",
+        "Use sin²θ + cos²θ = 1 to remove squared pairs.",
+        "Stop only when both sides are written identically, then state any domain restriction."
+      ]
+    },
+    {
+      "label": "Solve a trigonometric equation in a given range",
+      "steps": [
+        "Reduce the equation to one trigonometric function of one angle.",
+        "Find the principal solution with the inverse function.",
+        "Write the general solution using the period of that function.",
+        "Keep only the values inside the required range."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Unit circle with quadrant signs",
+      "searchQuery": "unit circle quadrant signs diagram trigonometry"
+    }
   ]
 }

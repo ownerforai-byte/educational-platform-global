@@ -30,6 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.unit.dp
 import com.ravikisan.platform.compose.core.design.RnDesign
 import com.ravikisan.platform.compose.ui.components.chat.ChatMarkdown
@@ -65,7 +67,13 @@ import kotlinx.serialization.json.Json
  * by class → subject, which is what "highly indexed" has to mean in practice.
  */
 @Serializable
-data class NoteSectionRow(val key: String = "", val heading: String = "", val items: List<String> = emptyList())
+data class NoteSectionRow(
+    val key: String = "",
+    val heading: String = "",
+    /** Website content tab this section belongs to: Notes, Concepts, Formula, … */
+    val tab: String = "",
+    val items: List<String> = emptyList(),
+)
 
 /** A real table from the note source: header row + body rows. */
 @Serializable
@@ -103,6 +111,8 @@ data class NoteEntry(
     val title: String = "",
     val summary: String = "",
     val sections: List<NoteSectionRow> = emptyList(),
+    /** Which content tabs this note can fill (Notes, Concepts, Formula, …). */
+    val tabs: List<String> = emptyList(),
     val tables: List<NoteTable> = emptyList(),
     val diagrams: List<NoteDiagram> = emptyList(),
     val flows: List<NoteFlow> = emptyList(),
@@ -453,20 +463,43 @@ private fun NoteDataTable(table: NoteTable) {
 private fun NoteDiagramCard(diagram: NoteDiagram) {
     val scheme = MaterialTheme.colorScheme
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+
+    // Resolve the stored query into a real licensed file. A note may already
+    // carry a direct imageUrl; otherwise the backend looks it up on Wikimedia
+    // Commons and the licence is shown underneath.
+    val diagramViewModel: NoteDiagramViewModel = androidx.hilt.navigation.compose.hiltViewModel()
+    val resolved by diagramViewModel.images.collectAsStateWithLifecycle()
+    val loading by diagramViewModel.loading.collectAsStateWithLifecycle()
+    LaunchedEffect(diagram.searchQuery) { diagramViewModel.load(diagram.searchQuery) }
+
+    val fetched = resolved[diagram.searchQuery.trim()]?.firstOrNull()
+    val imageUrl = diagram.imageUrl?.takeIf { it.isNotBlank() } ?: fetched?.url
+    val license = if (diagram.imageUrl.isNullOrBlank()) fetched?.license else null
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RnDesign.CardShape)
             .border(RnDesign.Hairline, scheme.outlineVariant, RnDesign.CardShape),
     ) {
-        val image = diagram.imageUrl
-        if (!image.isNullOrBlank()) {
+        if (!imageUrl.isNullOrBlank()) {
             coil.compose.AsyncImage(
-                model = image,
+                model = imageUrl,
                 contentDescription = diagram.caption,
                 contentScale = androidx.compose.ui.layout.ContentScale.Fit,
                 modifier = Modifier.fillMaxWidth().height(220.dp),
             )
+        } else if (diagram.searchQuery.trim() in loading) {
+            Box(
+                modifier = Modifier.fillMaxWidth().height(96.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    "Finding a licensed diagram…",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = scheme.onSurfaceVariant,
+                )
+            }
         }
         Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
@@ -474,6 +507,13 @@ private fun NoteDiagramCard(diagram: NoteDiagram) {
                 style = MaterialTheme.typography.bodySmall,
                 color = scheme.onSurface,
             )
+            if (!license.isNullOrBlank()) {
+                Text(
+                    "Wikimedia Commons · $license",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = scheme.onSurfaceVariant,
+                )
+            }
             if (diagram.searchQuery.isNotBlank()) {
                 val encoded = android.net.Uri.encode(diagram.searchQuery)
                 Text(
@@ -496,6 +536,17 @@ private fun NoteDiagramCard(diagram: NoteDiagram) {
 @Composable
 private fun NoteReader(note: NoteEntry, onBack: () -> Unit, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
+
+    // The website's topic page exposes Notes / Concepts / Formula / Examples /
+    // PYQs / Mindmap as tabs. Same tabs here, filled only where the note has
+    // content for them, so a tab never opens an empty panel.
+    val availableTabs = remember(note) {
+        note.sections.map { it.tab }.filter { it.isNotBlank() }.distinct()
+    }
+    var activeTab by rememberSaveable(note.id) { mutableStateOf("") }
+    val visibleSections = remember(note, activeTab) {
+        if (activeTab.isBlank()) note.sections else note.sections.filter { it.tab == activeTab }
+    }
     Box(
         modifier = modifier.fillMaxSize().background(scheme.surfaceContainerLowest),
         contentAlignment = Alignment.TopCenter,
@@ -543,7 +594,29 @@ private fun NoteReader(note: NoteEntry, onBack: () -> Unit, modifier: Modifier =
                     HorizontalDivider(modifier = Modifier.padding(top = 4.dp))
                 }
             }
-            if (note.flows.isNotEmpty()) {
+
+            if (availableTabs.isNotEmpty()) {
+                item(key = "tabs") {
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        item {
+                            FilterChip(
+                                selected = activeTab.isBlank(),
+                                onClick = { activeTab = "" },
+                                label = { Text("All", style = MaterialTheme.typography.labelSmall) },
+                            )
+                        }
+                        items(availableTabs) { tab ->
+                            FilterChip(
+                                selected = activeTab == tab,
+                                onClick = { activeTab = if (activeTab == tab) "" else tab },
+                                label = { Text(tab, style = MaterialTheme.typography.labelSmall) },
+                            )
+                        }
+                    }
+                }
+            }
+
+            if (note.flows.isNotEmpty() && activeTab.isBlank()) {
                 item(key = "flows-h") {
                     Text(
                         "REASONING FLOWS",
@@ -565,13 +638,13 @@ private fun NoteReader(note: NoteEntry, onBack: () -> Unit, modifier: Modifier =
                 }
             }
 
-            if (note.tables.isNotEmpty()) {
+            if (note.tables.isNotEmpty() && (activeTab.isBlank() || activeTab == "Notes")) {
                 items(note.tables, key = { it.caption }) { table ->
                     NoteDataTable(table)
                 }
             }
 
-            if (note.diagrams.isNotEmpty()) {
+            if (note.diagrams.isNotEmpty() && (activeTab.isBlank() || activeTab == "Concepts")) {
                 item(key = "diagrams-h") {
                     Text(
                         "DIAGRAMS",
@@ -585,7 +658,7 @@ private fun NoteReader(note: NoteEntry, onBack: () -> Unit, modifier: Modifier =
                 }
             }
 
-            items(note.sections, key = { it.key }) { section ->
+            items(visibleSections, key = { it.key }) { section ->
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         section.heading.uppercase(),

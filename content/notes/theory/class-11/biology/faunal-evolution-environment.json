@@ -190,5 +190,63 @@
   "bounds": [
     "Stay on this class 11 topic.",
     "Counts you cannot defend stay out."
+  ],
+  "tables": [
+    {
+      "caption": "Evidence for evolution",
+      "headers": [
+        "Evidence",
+        "What it shows",
+        "Example"
+      ],
+      "rows": [
+        [
+          "Palaeontology",
+          "Change of forms over geological time",
+          "Fossil series of horse limbs"
+        ],
+        [
+          "Comparative anatomy",
+          "Shared structure with different function",
+          "Forelimbs of bat, whale and human"
+        ],
+        [
+          "Embryology",
+          "Shared early development",
+          "Gill slits in vertebrate embryos"
+        ],
+        [
+          "Molecular biology",
+          "Shared genetic code across life",
+          "Universal codons"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Explain how natural selection changes a population",
+      "steps": [
+        "Start with variation in a trait that already exists in the population.",
+        "Identify the selection pressure acting on that trait in the environment.",
+        "Show how the pressure favours one variant and removes others over generations.",
+        "Conclude with the change in allele frequency, not in an individual."
+      ]
+    },
+    {
+      "label": "Distinguish a homologous from an analogous structure",
+      "steps": [
+        "Identify whether the structure shares a developmental origin.",
+        "Shared origin with different function is homology.",
+        "Different origin with a similar function is analogy.",
+        "State which conclusion follows about the relationship between the organisms."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Homologous forelimbs across vertebrates",
+      "searchQuery": "homologous forelimbs bat whale human diagram biology"
+    }
   ]
 }

@@ -12,5 +12,68 @@
     "**Coordinate (dative) bond:** shared pair donated by one atom only (e.g. NH₄⁺, H₃O⁺).",
     "**VSEPR theory:** electron pairs around the central atom repel each other and arrange to be as far apart as possible. Repulsion order: lone pair–lone pair > lone pair–bond pair > bond pair–bond pair.\n\nShapes: AX₂ linear (BeCl₂), AX₃ trigonal planar (BF₃), AX₄ tetrahedral (CH₄), AX₃E pyramidal (NH₃, 107°), AX₂E₂ bent (H₂O, 104.5°), AX₅ trigonal bipyramidal (PCl₅), AX₆ octahedral (SF₆).",
     "**Hybridisation:** intermixing of orbitals of comparable energy to form equivalent hybrid orbitals — sp (linear, 180°), sp² (trigonal planar, 120°), sp³ (tetrahedral, 109.5°), sp³d (trigonal bipyramidal), sp³d² (octahedral)."
+  ],
+  "tables": [
+    {
+      "caption": "VSEPR shapes by electron pairs around the central atom",
+      "headers": [
+        "Electron pairs",
+        "Shape",
+        "Example"
+      ],
+      "rows": [
+        [
+          "2",
+          "Linear",
+          "BeCl₂"
+        ],
+        [
+          "3",
+          "Trigonal planar",
+          "BF₃"
+        ],
+        [
+          "4",
+          "Tetrahedral",
+          "CH₄"
+        ],
+        [
+          "5",
+          "Trigonal bipyramidal",
+          "PCl₅"
+        ],
+        [
+          "6",
+          "Octahedral",
+          "SF₆"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Predict the shape of a molecule",
+      "steps": [
+        "Draw the Lewis structure and count the bond pairs and lone pairs on the central atom.",
+        "Add them to get the total electron pairs, which sets the parent geometry.",
+        "Place lone pairs in the positions that minimise repulsion.",
+        "Name the molecular shape from the atom positions only, not the lone pairs."
+      ]
+    },
+    {
+      "label": "Decide which of two species has the shorter bond",
+      "steps": [
+        "Compare the bond order or the number of electron pairs shared.",
+        "Higher bond order means a shorter and stronger bond.",
+        "Check whether one species has resonance, which spreads the order over several bonds.",
+        "State the bond order alongside the conclusion so the reasoning is visible."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "VSEPR geometries of common molecules",
+      "searchQuery": "VSEPR shapes molecules diagram class 11 chemistry"
+    }
   ]
 }

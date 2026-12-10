@@ -12,5 +12,63 @@
     "**Pair of straight lines** through origin: ax² + 2hxy + by² = 0.",
     "**Circle:** (x − h)² + (y − k)² = r²; general form x² + y² + 2gx + 2fy + c = 0 with centre (−g, −f), radius √(g² + f² − c).",
     "**Vectors:** position vector, magnitude |a|, unit vector â = a/|a|. Dot product a·b = ab cos θ (perpendicular if zero); cross product a × b = ab sin θ n̂ (parallel if zero)."
+  ],
+  "tables": [
+    {
+      "caption": "Forms of a straight line",
+      "headers": [
+        "Form",
+        "Equation",
+        "Use when"
+      ],
+      "rows": [
+        [
+          "Slope-intercept",
+          "y = mx + c",
+          "slope and y-intercept are known"
+        ],
+        [
+          "Point-slope",
+          "y - y₁ = m(x - x₁)",
+          "one point and the slope are known"
+        ],
+        [
+          "Two-point",
+          "(y - y₁)/(y₂ - y₁) = (x - x₁)/(x₂ - x₁)",
+          "two points are known"
+        ],
+        [
+          "Intercept",
+          "x/a + y/b = 1",
+          "both intercepts are known"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Find the angle between two lines",
+      "steps": [
+        "Write both equations in slope-intercept form to read m₁ and m₂.",
+        "Use tan θ = |(m₁ - m₂)/(1 + m₁m₂)|.",
+        "Check the special case m₁m₂ = -1, which means the lines are perpendicular.",
+        "Report the acute angle unless the question asks for the obtuse one."
+      ]
+    },
+    {
+      "label": "Find the distance from a point to a line",
+      "steps": [
+        "Write the line in the form ax + by + c = 0.",
+        "Substitute the point into ax + by + c and take the absolute value.",
+        "Divide by the square root of a² + b².",
+        "State that the distance is measured perpendicular to the line."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Angle between two straight lines",
+      "searchQuery": "angle between two straight lines coordinate geometry diagram"
+    }
   ]
 }

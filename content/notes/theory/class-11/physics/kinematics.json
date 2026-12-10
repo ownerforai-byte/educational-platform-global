@@ -11,5 +11,58 @@
     "**Relative velocity** of A with respect to B: v_AB = v_A − v_B.",
     "**Free fall:** acceleration g ≈ 9.8 m s⁻² toward the Earth's centre, independent of mass (Galileo).",
     "**Projectile motion:** u at angle θ — T = 2u sin θ / g, H = u² sin² θ / (2g), R = u² sin 2θ / g, max range at θ = 45°. Path is a parabola."
+  ],
+  "tables": [
+    {
+      "caption": "Equations for uniform acceleration",
+      "headers": [
+        "Equation",
+        "Quantity it omits"
+      ],
+      "rows": [
+        [
+          "v = u + at",
+          "displacement s"
+        ],
+        [
+          "s = ut + ½at²",
+          "final velocity v"
+        ],
+        [
+          "v² = u² + 2as",
+          "time t"
+        ],
+        [
+          "s = ((u + v)/2) t",
+          "acceleration a"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Solve any uniform-acceleration problem",
+      "steps": [
+        "List u, v, a, s and t, and mark the one the question does not mention.",
+        "Choose the equation that leaves that quantity out.",
+        "Substitute with consistent signs, taking one direction as positive throughout.",
+        "Solve, then check the unit and whether the size is physically plausible."
+      ]
+    },
+    {
+      "label": "Split a projectile into two independent motions",
+      "steps": [
+        "Resolve the launch velocity into u cos θ horizontally and u sin θ vertically.",
+        "Use constant horizontal velocity to relate range to time of flight.",
+        "Use vertical acceleration g to find time of flight and maximum height.",
+        "Combine both results for the speed or direction at a given instant."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Projectile trajectory with velocity components",
+      "searchQuery": "projectile motion trajectory components diagram class 11 physics"
+    }
   ]
 }

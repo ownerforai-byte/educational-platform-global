@@ -11,5 +11,78 @@
     "**SI base units** in NEB syllabus: metre (m), kilogram (kg), second (s), ampere (A), kelvin (K), mole (mol), candela (cd). Prefixes: kilo (10³), centi (10⁻²), milli (10⁻³), micro (10⁻⁶), nano (10⁻⁹), pico (10⁻¹²).",
     "**Dimensions:** the powers to which fundamental quantities are raised. Homogeneity principle — every term of a physically correct equation has identical dimensions. Use: checking correctness of equations, deriving relations, converting units.",
     "**Error analysis:** absolute error, relative error, percentage error. Accuracy = closeness to true value; precision = reproducibility of measurement. Significant figures — rules for counting and arithmetic."
+  ],
+  "tables": [
+    {
+      "caption": "Seven SI base quantities",
+      "headers": [
+        "Base quantity",
+        "SI unit",
+        "Symbol"
+      ],
+      "rows": [
+        [
+          "Length",
+          "metre",
+          "m"
+        ],
+        [
+          "Mass",
+          "kilogram",
+          "kg"
+        ],
+        [
+          "Time",
+          "second",
+          "s"
+        ],
+        [
+          "Electric current",
+          "ampere",
+          "A"
+        ],
+        [
+          "Thermodynamic temperature",
+          "kelvin",
+          "K"
+        ],
+        [
+          "Amount of substance",
+          "mole",
+          "mol"
+        ],
+        [
+          "Luminous intensity",
+          "candela",
+          "cd"
+        ]
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "label": "Check whether an equation is dimensionally correct",
+      "steps": [
+        "Write the dimensions of every term using M, L and T (add A, K, mol, cd only if the quantity needs them).",
+        "Reduce each side to its simplest dimension.",
+        "Compare the two sides; a mismatch proves the equation is wrong.",
+        "A match supports the equation but does not prove it, because dimensionless constants stay invisible."
+      ]
+    },
+    {
+      "label": "Read a measurement with the right uncertainty",
+      "steps": [
+        "Identify the smallest division of the instrument.",
+        "Record the value to that division plus one estimated digit.",
+        "For a single reading, take half the smallest division as the absolute uncertainty.",
+        "Keep the same number of decimal places in the value and its uncertainty."
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "caption": "Vernier calliper and screw gauge reading",
+      "searchQuery": "vernier calliper screw gauge least count diagram class 11 physics"
+    }
   ]
 }
