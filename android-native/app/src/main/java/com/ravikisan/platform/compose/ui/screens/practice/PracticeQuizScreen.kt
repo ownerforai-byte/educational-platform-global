@@ -58,6 +58,20 @@ fun PracticeQuizScreen(
     val questions by viewModel.questions.collectAsState()
 
     androidx.compose.runtime.LaunchedEffect(setId) { viewModel.load() }
+    androidx.compose.runtime.LaunchedEffect(setId, index, questions.size, finished) {
+        val activeQ = questions.getOrNull(index)
+        val summary = when {
+            finished -> "Completed ${viewModel.examTitle} ($correctCount/${questions.size})"
+            activeQ != null -> "Q${index + 1}/${questions.size}: ${activeQ.stem.take(160)}"
+            else -> viewModel.examTitle
+        }
+        com.ravikisan.platform.compose.ui.components.agent.PageAgentContextBus.updateFrame(
+            routePattern = com.ravikisan.platform.compose.navigation.Routes.QUIZ,
+            frameSummary = summary,
+            topicOverride = activeQ?.stem?.take(90) ?: viewModel.examTitle,
+            titleOverride = viewModel.examTitle.ifBlank { "Practice Quiz" },
+        )
+    }
 
     when {
         error != null -> EmptyQuiz(message = error.orEmpty(), onExit = onExit, onRetry = viewModel::retry)

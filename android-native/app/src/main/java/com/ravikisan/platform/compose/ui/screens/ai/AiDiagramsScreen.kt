@@ -33,8 +33,12 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.repository.AiChatTurn
 import com.ravikisan.platform.compose.data.session.SessionStore
+import com.ravikisan.platform.compose.ui.components.chat.AttachmentChipsStrip
 import com.ravikisan.platform.compose.ui.components.chat.ChatBubble
 import com.ravikisan.platform.compose.ui.components.chat.ChatThinkingBubble
+import com.ravikisan.platform.compose.ui.components.chat.StudioToolInputRow
+import com.ravikisan.platform.compose.ui.components.chat.rememberChatAttachments
+import com.ravikisan.platform.compose.ui.components.chat.rememberVoiceInput
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -82,6 +86,9 @@ class AiDiagramsViewModel @Inject constructor(
     private val _spark = MutableStateFlow(SparkStripState())
     val spark: StateFlow<SparkStripState> = _spark.asStateFlow()
 
+    private val _attachments = MutableStateFlow<List<String>>(emptyList())
+    val attachments: StateFlow<List<String>> = _attachments.asStateFlow()
+
     /** Fresh conversation id — its own saved history, like the website's. */
     private var sessionId: String = AiHistorySessions.newThread(AiHistorySessions.DIAGRAMS)
 
@@ -95,6 +102,22 @@ class AiDiagramsViewModel @Inject constructor(
 
     fun updateTopic(value: String) {
         _topic.value = value
+    }
+
+    fun addAttachment(dataUrl: String) {
+        val current = _attachments.value
+        if (current.size < 4) _attachments.value = current + dataUrl
+    }
+
+    fun removeAttachment(index: Int) {
+        val current = _attachments.value
+        if (index in current.indices) {
+            _attachments.value = current.filterIndexed { i, _ -> i != index }
+        }
+    }
+
+    fun setLocalError(msg: String) {
+        _error.value = msg
     }
 
     fun selectSubject(subject: String) {
@@ -115,12 +138,16 @@ class AiDiagramsViewModel @Inject constructor(
     }
 
     fun draw() {
-        val brief = _topic.value.trim()
+        val pendingImages = _attachments.value
+        val brief = _topic.value.trim().ifEmpty {
+            if (pendingImages.isNotEmpty()) VeerChatViewModel.PHOTO_ONLY_PROMPT else ""
+        }
         if (brief.isEmpty() || isStreaming.value) return
         val content = "Draw the detailed diagram for this ${_subject.value} topic, in English:\n\n$brief"
         _topic.value = ""
+        _attachments.value = emptyList()
         streamReply(
-            turns = listOf(AiChatTurn(role = "user", content = content)),
+            turns = listOf(AiChatTurn(role = "user", content = content, images = pendingImages)),
             userText = content,
             task = "diagram",
             subject = _subject.value,
@@ -145,8 +172,24 @@ fun AiDiagramsScreen(
     val enhancing by viewModel.enhancing.collectAsState()
     val online by viewModel.online.collectAsState()
     val spark by viewModel.spark.collectAsState()
+    val attachments by viewModel.attachments.collectAsState()
     val listState = rememberLazyListState()
     val clipboard = LocalClipboardManager.current
+
+    val attachSources = rememberChatAttachments(
+        onImages = { urls -> urls.forEach(viewModel::addAttachment) },
+        onText = { fileName, content ->
+            viewModel.updateTopic(("$topic\n\n[Attached file: $fileName]\n$content").trim())
+        },
+        onError = viewModel::setLocalError,
+    )
+    val voiceInput = rememberVoiceInput(
+        langTag = "en-US",
+        onResult = { spoken ->
+            viewModel.updateTopic(if (topic.isBlank()) spoken else "${topic.trimEnd()} $spoken")
+        },
+        onError = viewModel::setLocalError,
+    )
 
     LaunchedEffect(Unit) { viewModel.refresh() }
     LaunchedEffect(messages.size, messages.lastOrNull()?.text?.length) {
@@ -188,6 +231,16 @@ fun AiDiagramsScreen(
                 placeholder = { Text("Name the diagram — e.g. 'labelled human heart with chambers and vessels' or 'ray diagram for a concave mirror'") },
                 minLines = 2,
             )
+            AttachmentChipsStrip(
+                attachments = attachments,
+                onRemove = viewModel::removeAttachment,
+            )
+            StudioToolInputRow(
+                enabled = !isStreaming,
+                attachmentCount = attachments.size,
+                onAttach = attachSources.open,
+                onVoiceInput = voiceInput,
+            )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
                     onClick = viewModel::enhanceBrief,
@@ -196,7 +249,10 @@ fun AiDiagramsScreen(
                 if (isStreaming) {
                     Button(onClick = viewModel::stopStreaming) { Text("Stop") }
                 } else {
-                    Button(onClick = viewModel::draw, enabled = topic.isNotBlank()) { Text("Draw diagram") }
+                    Button(
+                        onClick = viewModel::draw,
+                        enabled = topic.isNotBlank() || attachments.isNotEmpty(),
+                    ) { Text("Draw diagram") }
                 }
             }
             error?.let { AiErrorState(message = it, onRetry = viewModel::clearError) }

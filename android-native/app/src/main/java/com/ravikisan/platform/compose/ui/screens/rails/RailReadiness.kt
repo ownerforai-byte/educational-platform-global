@@ -15,6 +15,19 @@ object RailReadiness {
     /** Row text starting with this marker counts as unwritten. */
     const val TODO_MARKER: String = "TODO"
 
+    /**
+     * Filler text a seeding pass left behind ("… भर्ने चरणमा", "to be filled").
+     * The marker sits mid-sentence, so these are matched as SUBSTRINGS, and a
+     * row that still holds one counts as unwritten exactly like a TODO row —
+     * a promise must never stream on a rail.
+     */
+    val SCAFFOLD_MARKERS: List<String> = listOf(
+        "भर्ने चरणमा",
+        "to be filled",
+        "coming soon",
+        "placeholder",
+    )
+
     private val STEM_ROWS = listOf(
         "Concept", "Formula", "Conditions", "Special cases", "Solved",
         "Limitation", "Derivation", "Shortcut", "Board question",
@@ -43,6 +56,15 @@ object RailReadiness {
         return trimmed.isEmpty() || trimmed.startsWith(TODO_MARKER)
     }
 
+    /** True when the text still carries filler left by a seeding pass. */
+    fun isScaffold(text: String?): Boolean {
+        val body = text?.lowercase() ?: return false
+        return SCAFFOLD_MARKERS.any { body.contains(it.lowercase()) }
+    }
+
+    /** A row is usable only when it is written AND free of filler. */
+    fun isWritten(text: String?): Boolean = !isTodo(text) && !isScaffold(text)
+
     /**
      * Readiness reasons for one parsed card file. Empty list = ready.
      * Same checks, same wording as the website's `railReadiness`.
@@ -55,6 +77,7 @@ object RailReadiness {
             when {
                 row == null -> out += "missing row \"$want\""
                 isTodo(row.text) -> out += "row \"$want\" is unwritten"
+                isScaffold(row.text) -> out += "row \"$want\" still holds filler text"
             }
         }
         if (isTodo(record.card?.title)) out += "card.title is unwritten"
@@ -74,7 +97,7 @@ object RailReadiness {
         val card = record.card ?: return null
         if (!isReady(record)) return null
         val rows = record.rows.mapNotNull { row ->
-            if (isTodo(row.text)) return@mapNotNull null
+            if (!isWritten(row.text)) return@mapNotNull null
             RailSlideRow(
                 label = row.label,
                 text = row.text,

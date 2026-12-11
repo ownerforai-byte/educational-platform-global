@@ -2,6 +2,7 @@ package com.ravikisan.platform.compose.navigation
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -138,6 +139,9 @@ import com.ravikisan.platform.compose.ui.screens.mindmap.MindmapScreen
 import com.ravikisan.platform.compose.ui.screens.exams.ExamHubScreen
 import com.ravikisan.platform.compose.ui.screens.exams.ExamTrackScreen
 import com.ravikisan.platform.compose.ui.screens.quiz.QuizBankScreen
+import com.ravikisan.platform.compose.ui.components.agent.PageAgentContextBus
+import com.ravikisan.platform.compose.ui.components.agent.PageAgentContextResolver
+import com.ravikisan.platform.compose.ui.components.agent.PageAgentOverlay
 import com.ravikisan.platform.compose.ui.components.policy.PolicyScreen
 import com.ravikisan.platform.compose.ui.components.web.WebContentScreen
 
@@ -315,6 +319,14 @@ object Routes {
         val cleanPath = if (path.startsWith("/")) path else "/$path"
         return "web-page?path=${android.net.Uri.encode(cleanPath)}&title=${android.net.Uri.encode(title)}"
     }
+
+    /**
+     * Route of the FULL home-rail card reader, addressed by the corpus path the
+     * card was loaded from (`visuals/rails/<class>/<subject>/<unit>/<file>`).
+     */
+    const val RAIL_CARD = "rail-card?path={path}"
+
+    fun railCard(path: String): String = "rail-card?path=${android.net.Uri.encode(path)}"
 
     fun classTheory(classSlug: String, subjectSlug: String): String {
         val track = android.net.Uri.encode(classSlug)
@@ -503,6 +515,8 @@ object WebParity {
         "/practice/history" to Routes.PRACTICE_HISTORY,
         // Wave 3 Cluster B — manifest corpus and native math (12)
         "/pyqs" to Routes.PYQS,
+        // Bare route: destination declares subject arg with default "" —
+        // the template would pass the literal "{subject}" through.
         "/formulas" to Routes.FORMULAS,
         "/practical" to Routes.PRACTICAL,
         "/legend" to Routes.LEGEND,
@@ -543,6 +557,9 @@ object WebParity {
         "/credits" to Routes.CREDITS,
         "/users" to Routes.USERS,
         "/profile/edit" to Routes.PROFILE_EDIT,
+        // Web Info "Details" tab — native record editor shows every public field.
+        "/profile/details" to Routes.PROFILE_EDIT,
+        // Bare route, same reason as /formulas above.
         "/mindmap" to Routes.MINDMAP,
         "/exams" to Routes.EXAMS,
         "/exams/neb" to Routes.EXAM_NEB,
@@ -731,11 +748,11 @@ fun RnNavHost() {
             href == "/" -> Routes.HOME
             parts.size == 4 && parts[2] == "chapters" -> Routes.studyUnit(android.net.Uri.encode("${parts[0]}:${parts[1]}:${parts[3]}"))
             href.startsWith("/lab/") -> Routes.LAB_TOPIC.replace("{id}", android.net.Uri.encode(href.removePrefix("/lab/")))
-            href == "/mindmap" -> Routes.MINDMAP
+            href == "/mindmap" -> "mindmap"
             // /<track>/<subject>/mindmap opens the hub filtered to that subject.
             href.endsWith("/mindmap") -> {
                 val subject = href.trim('/').split('/').getOrNull(1)
-                if (subject.isNullOrBlank()) Routes.MINDMAP
+                if (subject.isNullOrBlank()) "mindmap"
                 else Routes.MINDMAP.replace("{subject}", android.net.Uri.encode(subject))
             }
             // Subject sub-pages that have a native bank surface: open the
@@ -814,11 +831,16 @@ fun RnNavHost() {
     }
     val goTopLevel: (String) -> Unit = { route ->
         if (currentDestination?.route != route) {
+            // Standard tab behaviour: save/restore each tab's stack + scroll
+            // so Learn → Unit → Home → Learn returns to the unit, not the root.
             navController.navigateSafely(route) {
-                popUpTo(navController.graph.startDestinationId) { saveState = false }
+                popUpTo(navController.graph.startDestinationId) { saveState = true }
                 launchSingleTop = true
-                restoreState = false
+                restoreState = true
             }
+        } else {
+            // Tapping the already-active tab pops back to that tab's root.
+            navController.popBackStack(route, inclusive = false)
         }
     }
 
@@ -992,6 +1014,12 @@ fun RnNavHost() {
 
     val currentRoute = currentDestination?.route
     val showShellChrome = currentRoute == null || currentRoute !in ownTopBarRoutes
+    // Bottom bar stays one tap away on deep screens (study unit, web, legal);
+    // only the auth flow hides it (own full-screen intro/forms).
+    val showBottomBar = currentRoute == null || currentRoute !in setOf(
+        Routes.AUTH, Routes.AUTH_LOGIN, Routes.AUTH_SIGNUP,
+        Routes.FORGOT_PASSWORD, Routes.RESET_PASSWORD,
+    )
     val canNavigateBack = !onTopLevelTab && navController.previousBackStackEntry != null
     val activeBottomTabRoute = remember(currentRoute) {
         when {
@@ -1024,7 +1052,8 @@ fun RnNavHost() {
                 currentRoute.startsWith("lessons") ||
                 currentRoute.startsWith("loksewa") ||
                 currentRoute.startsWith("world-knowledge") -> Routes.SUBJECTS
-            else -> Routes.PROFILE
+            // Unmapped utility pages (search/settings/dashboard…) light no tab.
+            else -> null
         }
     }
 
@@ -1075,6 +1104,7 @@ fun RnNavHost() {
                     onOpenSettings = { openNativeRoute(Routes.SETTINGS) },
                     onSignIn = { openNativeRoute(Routes.AUTH_LOGIN) },
                     onOpenPeriodicTable = { openNativeRoute(Routes.PERIODIC_TABLE) },
+                    onOpenNotifications = { openNativeRoute(Routes.NOTIFICATIONS) },
                     onOpenDrawer = { coroutineScope.launch { drawerState.open() } },
                     canNavigateBack = canNavigateBack,
                     onNavigateBack = { navController.popBackSafely() },
@@ -1084,7 +1114,7 @@ fun RnNavHost() {
             }
         },
         bottomBar = {
-            if (showShellChrome) {
+            if (showBottomBar) {
                 AppBottomBar(
                     tabs = topDestinations,
                     currentRoute = activeBottomTabRoute,
@@ -1098,7 +1128,9 @@ fun RnNavHost() {
         containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
     ) { innerPadding ->
         com.ravikisan.platform.compose.ui.components.effects.RnAnimatedBackground(
-            modifier = Modifier.padding(innerPadding),
+            modifier = Modifier
+                .padding(innerPadding)
+                .consumeWindowInsets(innerPadding),
         ) {
         NavHost(
             navController = navController,
@@ -1128,6 +1160,20 @@ fun RnNavHost() {
                     // Registry-driven rail targets (quick links, spotlights and
                     // the section rails carry website hrefs, not native routes).
                     onOpenRoute = openPath,
+                    // A streamed rail card is a preview; this opens the whole card.
+                    onOpenRailCard = { path -> navController.navigateSafely(Routes.railCard(path)) },
+                )
+            }
+            composable(
+                route = Routes.RAIL_CARD,
+                arguments = listOf(
+                    navArgument("path") { type = NavType.StringType; defaultValue = "" },
+                ),
+            ) { entry ->
+                com.ravikisan.platform.compose.ui.screens.rails.RailCardDetail(
+                    path = entry.arguments?.getString("path").orEmpty(),
+                    onBack = { navController.popBackSafely() },
+                    onOpenWeb = openPath,
                 )
             }
             composable(Routes.SETTINGS) {
@@ -2522,5 +2568,51 @@ fun RnNavHost() {
                 onOpenDisclaimer = { openNativeRoute(Routes.OFFICIAL_SOURCES) },
             )
         }
+
+        // Global context-aware AI Page Agent floating widget — updates
+        // automatically whenever the active route or frame context changes.
+        val frameOverride by PageAgentContextBus.overrideState.collectAsStateWithLifecycle()
+        LaunchedEffect(currentRoute) {
+            PageAgentContextBus.clearForRouteChange(currentRoute)
+        }
+        val routeArgs = remember(backStackEntry) {
+            val bundle = backStackEntry?.arguments
+            if (bundle == null) {
+                emptyMap()
+            } else {
+                listOf(
+                    "unitId",
+                    "quizId",
+                    "subject",
+                    "slug",
+                    "id",
+                    "title",
+                    "path",
+                    "chapter",
+                    "topic",
+                    "experiment",
+                ).associateWith { key -> bundle.getString(key) }
+            }
+        }
+        val pageAgentContext = remember(currentRoute, routeArgs, frameOverride) {
+            PageAgentContextResolver.resolve(
+                route = currentRoute,
+                args = routeArgs,
+                frameOverride = frameOverride,
+            )
+        }
+        val agentHiddenRoutes = remember {
+            setOf(
+                Routes.AUTH,
+                Routes.AUTH_LOGIN,
+                Routes.AUTH_SIGNUP,
+                Routes.FORGOT_PASSWORD,
+                Routes.RESET_PASSWORD,
+            )
+        }
+        PageAgentOverlay(
+            currentContext = pageAgentContext,
+            visible = !showOpeningSplash && currentRoute !in agentHiddenRoutes,
+        )
     }
 }

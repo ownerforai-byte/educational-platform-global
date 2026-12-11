@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.study
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -77,16 +78,31 @@ fun SyllabusScreen(
     val selectedClass = state.tree.firstOrNull { it.slug == selectedClassSlug }
     val selectedSubject = selectedClass?.subjects?.firstOrNull { it.slug == selectedSubjectSlug }
 
-    // Load units when entering level 3; clear them on the way back.
+    // Load class-scoped units when entering level 3; clear them on the way back.
     val pendingSubjectSlug = selectedSubjectSlug
-    LaunchedEffect(pendingSubjectSlug) {
-        if (pendingSubjectSlug != null && lowerSubject == null) viewModel.loadUnits(pendingSubjectSlug)
+    val pendingClassSlug = selectedClassSlug
+    LaunchedEffect(pendingSubjectSlug, pendingClassSlug) {
+        if (pendingSubjectSlug != null && pendingClassSlug != null && lowerSubject == null) {
+            viewModel.loadUnits(pendingSubjectSlug, pendingClassSlug)
+        }
+    }
+
+    BackHandler(enabled = selectedClassSlug != null) {
+        if (selectedSubjectSlug != null) {
+            selectedSubjectSlug = null
+            viewModel.closeUnits()
+        } else {
+            selectedClassSlug = null
+        }
     }
 
     when {
         lowerClass != null && lowerSubject == null -> LowerSubjectList(
             klass = lowerClass,
-            onBack = { selectedClassSlug = null },
+            onBack = {
+                selectedSubjectSlug = null
+                selectedClassSlug = null
+            },
             onPickSubject = { selectedSubjectSlug = it },
         )
         lowerClass != null && lowerSubject != null -> LowerUnitList(
@@ -97,12 +113,16 @@ fun SyllabusScreen(
         )
         selectedClass == null -> ClassList(
             state = state,
-            onPickClass = { selectedClassSlug = it },
+            onPickClass = {
+                selectedSubjectSlug = null
+                selectedClassSlug = it
+            },
             onRetry = viewModel::loadTree,
         )
         selectedSubject == null -> SubjectList(
             klass = selectedClass,
             onBack = {
+                selectedSubjectSlug = null
                 selectedClassSlug = null
             },
             onPickSubject = { selectedSubjectSlug = it },
@@ -116,6 +136,7 @@ fun SyllabusScreen(
                 viewModel.closeUnits()
             },
             onOpenUnit = onOpenUnit,
+            onRetry = { viewModel.loadUnits(selectedSubject.slug, selectedClass.slug) },
         )
     }
 }
@@ -172,32 +193,32 @@ private fun ClassList(
     onRetry: () -> Unit,
 ) {
     ScreenScaffold(title = "Syllabus", subtitle = "Choose a class") {
-        when {
-            state.loading -> item {
-                LoadingRow()
-            }
-            state.error != null -> item {
-                ErrorCard(message = state.error.orEmpty(), onRetry = onRetry)
-            }
-            else -> {
-                if (state.fromCache) item { OfflineBanner() }
-                items(state.tree, key = { it.slug }) { klass ->
-                    ListCard(
-                        title = klass.name,
-                        subtitle = "${klass.subjects.size} subjects",
-                        onClick = { onPickClass(klass.slug) },
-                    )
-                }
-                // Classes 6–10 are served from the bundled static syllabus, not
-                // the DB tree, so they are appended after the live tracks.
-                items(LowerGradeSyllabus.file.classes, key = { it.slug }) { klass ->
-                    ListCard(
-                        title = klass.name,
-                        subtitle = "${klass.subjects.size} subjects",
-                        onClick = { onPickClass(klass.slug) },
-                    )
-                }
-            }
+        if (state.loading) item { LoadingRow() }
+        if (state.error != null) item {
+            ErrorCard(message = state.error.orEmpty(), onRetry = onRetry)
+        }
+        if (state.fromCache) item { OfflineBanner() }
+
+        // Keep the full website syllabus browsable when the live 11–12 feed is
+        // unavailable, and present grades in canonical 6 → 12 order.
+        val bundledClasses = LowerGradeSyllabus.file.classes
+        val bundledSlugs = bundledClasses.mapTo(mutableSetOf()) { it.slug }
+        items(bundledClasses, key = { it.slug }) { klass ->
+            ListCard(
+                title = klass.name,
+                subtitle = "${klass.subjects.size} subjects",
+                onClick = { onPickClass(klass.slug) },
+            )
+        }
+        items(state.tree.filterNot { it.slug in bundledSlugs }, key = { it.slug }) { klass ->
+            ListCard(
+                title = klass.name,
+                subtitle = "${klass.subjects.size} subjects",
+                onClick = { onPickClass(klass.slug) },
+            )
+        }
+        if (!state.loading && state.error == null && bundledClasses.isEmpty() && state.tree.isEmpty()) {
+            item { EmptyMessage("Syllabus unavailable", "No classes are available right now. Check your connection and retry.") }
         }
     }
 }
@@ -214,6 +235,9 @@ private fun SubjectList(
         onBack = onBack,
     ) {
         // Two cards per row, like the web Learn grid.
+        if (klass.subjects.isEmpty()) item {
+            EmptyMessage("No subjects published", "No subjects are available for this class in the current syllabus feed.")
+        }
         items(klass.subjects.chunked(2), key = { pair -> pair.joinToString("|") { it.slug } }) { pair ->
             SubjectCardRow(pair) { subject ->
                 // Web class-hub subject cards carry the glyph + tagline identity.
@@ -234,6 +258,7 @@ private fun UnitList(
     subject: MobileSubjectDto,
     onBack: () -> Unit,
     onOpenUnit: (String) -> Unit,
+    onRetry: () -> Unit,
 ) {
     ScreenScaffold(
         title = subject.name,
@@ -242,7 +267,10 @@ private fun UnitList(
     ) {
         when {
             state.unitsLoading -> item { LoadingRow() }
-            state.error != null -> item { ErrorCard(message = state.error.orEmpty(), onRetry = null) }
+            state.error != null -> item { ErrorCard(message = state.error.orEmpty(), onRetry = onRetry) }
+            state.units.isEmpty() -> item {
+                EmptyMessage("No units published", "No units are available for this subject in the current syllabus feed.")
+            }
             else -> {
                 if (state.unitsFromCache) item { OfflineBanner() }
                 items(state.units, key = { it.id }) { unit ->
@@ -251,10 +279,24 @@ private fun UnitList(
                         title = "Unit ${unit.order} · ${unit.title}",
                         subtitle = "${unit.topicCount} Topic${if (unit.topicCount == 1) "" else "s"}",
                         action = "Open Unit Chapters & Topics",
-                        onClick = { onOpenUnit("${subject.slug}:${unit.slug}") },
+                        onClick = { onOpenUnit("${klass.slug}:${subject.slug}:${unit.slug}") },
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun EmptyMessage(title: String, message: String) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(4.dp))
+            Text(message, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

@@ -47,7 +47,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.ravikisan.platform.compose.ui.screens.ai.SvgFigure
 import com.ravikisan.platform.compose.ui.screens.ai.isGuardedSvg
 import com.ravikisan.platform.compose.ui.theme.RnMotion
 import com.ravikisan.platform.compose.ui.theme.RnShapes
@@ -66,8 +65,10 @@ import kotlinx.coroutines.isActive
  * has no cut. A swipe holds the rail where the reader dropped it and the
  * cycle resumes after [RailMotion.RAIL_IDLE_RESUME_MS] of no interaction;
  * flings snap to card boundaries, so a quick flick steps one card.
- * Pause/Play is independent per rail. Tapping a card reports its
- * `card.href` through [onNavigatePath].
+ * Pause/Play is independent per rail. Tapping a card reports the corpus path
+ * it was loaded from through [onOpenCard], so the shell can open the complete
+ * card in [RailCardDetail]; [onNavigatePath] stays the fallback (and is what a
+ * caller gets when it passes no `onOpenCard`).
  *
  * [motionEnabled] is the native `prefers-reduced-motion` equivalent: false
  * renders static, scrollable rails with no auto-scroll.
@@ -77,6 +78,14 @@ fun SubjectRailsSection(
     onNavigatePath: (String) -> Unit,
     modifier: Modifier = Modifier,
     motionEnabled: Boolean = true,
+    /**
+     * Opens ONE card in the full reader ([RailCardDetail]) by the corpus path
+     * it came from. A rail card is a PREVIEW — it renders the first
+     * [CARD_PREVIEW_ROWS] sections only — so this is how a reader reaches the
+     * complete card (every row, every figure) instead of leaving the app for
+     * the website.
+     */
+    onOpenCard: (String) -> Unit = onNavigatePath,
     viewModel: SubjectRailsViewModel = hiltViewModel(),
 ) {
     val rails by viewModel.rails.collectAsStateWithLifecycle()
@@ -88,7 +97,7 @@ fun SubjectRailsSection(
             SubjectRailRow(
                 state = rail,
                 motionEnabled = motionEnabled,
-                onNavigatePath = onNavigatePath,
+                onOpenCard = onOpenCard,
                 onRetry = viewModel::refresh,
             )
         }
@@ -100,7 +109,7 @@ fun SubjectRailsSection(
 private fun SubjectRailRow(
     state: SubjectRailState,
     motionEnabled: Boolean,
-    onNavigatePath: (String) -> Unit,
+    onOpenCard: (String) -> Unit,
     onRetry: () -> Unit,
 ) {
     // Independent per-rail on/off - pausing one rail never touches the others.
@@ -210,7 +219,7 @@ private fun SubjectRailRow(
                             slide = slide,
                             railName = state.subject.name,
                             accent = accent,
-                            onNavigatePath = onNavigatePath,
+                            onOpenCard = onOpenCard,
                         )
                     }
                 }
@@ -314,24 +323,34 @@ private fun RailStatusRow(
 
 /**
  * One knowledge card: tag chip, title, ordered rows (formula rows styled in
- * monospace) with a guarded figure under any row that carries one, and the
+ * monospace) and a LABELLED figure under any row that carries one, plus the
  * footer that opens the card's href.
+ *
+ * Diagrams are first-class here (owner request: "well labelled diagram"): the
+ * card header counts them, and every drawing is titled `Figure n · <row label>`
+ * in the same accent as its rail, with the drawing's own caption underneath —
+ * so a reader always knows which row the picture explains.
  */
 @Composable
 private fun RailSlideCard(
     slide: RailSlide,
     railName: String,
     accent: Color,
-    onNavigatePath: (String) -> Unit,
+    onOpenCard: (String) -> Unit,
 ) {
+    val diagramCount = slide.rows.count { row ->
+        row.figure?.svg?.let { isGuardedSvg(it) } == true
+    }
     Column(
         modifier = Modifier
-            .width(300.dp)
-            .heightIn(min = 240.dp)
+            .width(320.dp)
+            .heightIn(min = 260.dp)
             .clip(RnShapes.xl)
             .border(1.dp, accent.copy(alpha = 0.3f), RnShapes.xl)
             .background(MaterialTheme.colorScheme.surface)
-            .clickable { if (slide.href.isNotEmpty()) onNavigatePath(slide.href) }
+            // A card tap opens the FULL card (every row, every figure) in the
+            // native reader; the website link lives on that screen's footer.
+            .clickable { onOpenCard(slide.path) }
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -349,12 +368,29 @@ private fun RailSlideCard(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false),
             )
-            slide.statKey?.let {
-                Text(
-                    it.substringAfter(':').replaceFirstChar { c -> c.uppercase() },
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (diagramCount > 0) {
+                    Text(
+                        "$diagramCount diagram${if (diagramCount == 1) "" else "s"}",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = accent,
+                        modifier = Modifier
+                            .clip(RnShapes.sm)
+                            .background(accent.copy(alpha = 0.12f))
+                            .padding(horizontal = 6.dp, vertical = 2.dp),
+                    )
+                }
+                slide.statKey?.let {
+                    Text(
+                        it.substringAfter(':').replaceFirstChar { c -> c.uppercase() },
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
         Text(
@@ -376,7 +412,7 @@ private fun RailSlideCard(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        slide.rows.take(MAX_CARD_ROWS).forEachIndexed { index, row ->
+        slide.rows.take(CARD_PREVIEW_ROWS).forEachIndexed { index, row ->
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
                     "${(index + 1).toString().padStart(2, '0')} / " +
@@ -402,21 +438,22 @@ private fun RailSlideCard(
                 )
                 val svg = row.figure?.svg
                 if (svg != null && isGuardedSvg(svg)) {
-                    SvgFigure(svg, modifier = Modifier.height(160.dp))
-                    row.figure.caption?.let { caption ->
-                        Text(
-                            caption,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
+                    RailFigureBlock(
+                        svg = svg,
+                        caption = row.figure.caption,
+                        rowLabel = row.label,
+                        index = figureIndex(slide, index),
+                        accent = accent,
+                    )
                 }
             }
         }
         Text(
-            "Open $railName →",
+            if (slide.rows.size > CARD_PREVIEW_ROWS) {
+                "Read all ${slide.rows.size} sections →"
+            } else {
+                "Read the full card →"
+            },
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
             color = accent,
@@ -424,5 +461,20 @@ private fun RailSlideCard(
     }
 }
 
-/** Rows rendered per card before the stream moves on (kept bounded). */
-private const val MAX_CARD_ROWS = 9
+/**
+ * 1-based number of the figure carried by row [rowIndex] — counts only the rows
+ * above it that actually render a drawing, so the labels read 1, 2, 3 … with no
+ * gaps when a row's figure is dropped by the guard.
+ */
+internal fun figureIndex(slide: RailSlide, rowIndex: Int): Int =
+    slide.rows.take(rowIndex + 1).count { row ->
+        row.figure?.svg?.let { isGuardedSvg(it) } == true
+    }
+
+/**
+ * Rows a streamed card PREVIEWS. The card is a preview by design (the stream
+ * must keep moving); the remaining rows are read in [RailCardDetail], which
+ * renders the card whole — the corpus cards run 10 to 24 sections, so a
+ * preview must never be the only place they appear.
+ */
+private const val CARD_PREVIEW_ROWS = 9

@@ -17,8 +17,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -31,9 +33,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.outlined.Warning
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -55,6 +60,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -126,6 +132,7 @@ fun VeerChatScreen(
     val enhancedDraft by viewModel.enhancedDraft.collectAsState()
     val attachments by viewModel.attachments.collectAsState()
     var input by remember { mutableStateOf("") }
+    var pendingDeleteSession by remember { mutableStateOf<String?>(null) }
     val listState = rememberLazyListState()
     val context = LocalContext.current
 
@@ -184,7 +191,8 @@ fun VeerChatScreen(
         messages.lastOrNull()?.let { it.role == ChatRole.ASSISTANT && it.text.isEmpty() } == true || phase != null
         )
 
-    LaunchedEffect(messages.size, messages.lastOrNull()?.text?.length) {
+    val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+    LaunchedEffect(messages.size, messages.lastOrNull()?.text?.length, imeVisible) {
         if (messages.isNotEmpty()) listState.animateScrollToItem(messages.lastIndex)
     }
 
@@ -267,6 +275,18 @@ fun VeerChatScreen(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+            }
+            if (hasConversation && !isStreaming && spark.signedIn) {
+                IconButton(
+                    onClick = { pendingDeleteSession = viewModel.activeSession.value },
+                    enabled = !isStreaming,
+                ) {
+                    Icon(
+                        Icons.Filled.DeleteOutline,
+                        contentDescription = "Delete conversation",
+                        tint = MaterialTheme.colorScheme.error,
+                    )
+                }
             }
             IconButton(
                 onClick = viewModel::newConversation,
@@ -363,8 +383,8 @@ fun VeerChatScreen(
                                             )
                                             .background(MaterialTheme.colorScheme.surface)
                                             .clickable { viewModel.openSession(s.session) }
-                                            .padding(horizontal = 12.dp, vertical = 10.dp),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                            .padding(start = 12.dp, end = 6.dp, top = 8.dp, bottom = 8.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp),
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
                                         Column(Modifier.weight(1f)) {
@@ -379,6 +399,18 @@ fun VeerChatScreen(
                                                 "${s.messages} message${if (s.messages == 1) "" else "s"}",
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        }
+                                        IconButton(
+                                            onClick = { pendingDeleteSession = s.session },
+                                            enabled = !isStreaming,
+                                            modifier = Modifier.size(32.dp),
+                                        ) {
+                                            Icon(
+                                                Icons.Filled.DeleteOutline,
+                                                contentDescription = "Delete conversation",
+                                                modifier = Modifier.size(18.dp),
+                                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             )
                                         }
                                         Icon(
@@ -558,5 +590,25 @@ fun VeerChatScreen(
             onVoiceInput = voiceInput,
             footerHint = "Each conversation is saved as its own chat history.",
         )
+
+        pendingDeleteSession?.let { targetSession ->
+            AlertDialog(
+                onDismissRequest = { pendingDeleteSession = null },
+                title = { Text("Delete conversation?") },
+                text = { Text("This removes the saved conversation from your account history.") },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            pendingDeleteSession = null
+                            viewModel.deleteSession(targetSession)
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                    ) { Text("Delete") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { pendingDeleteSession = null }) { Text("Cancel") }
+                },
+            )
+        }
     }
 }

@@ -540,6 +540,13 @@ function SlideCardView({  rail,
 }) {
   const Icon = resolveRailIcon(slide.icon);
   const stat = slide.statKey ? stats[slide.statKey] : undefined;
+  /** Diagrams this card actually renders (a figure the guard drops is not counted). */
+  const diagramCount = slide.rows.reduce(
+    (total, row) =>
+      total +
+      (row.figure && prepareRailFigure(row.figure) ? 1 : 0),
+    0,
+  );
 
   // Unit divider: the slim section header that opens each syllabus-unit
   // group in the stream (same loop mechanics, same duplicate treatment).
@@ -629,10 +636,17 @@ function SlideCardView({  rail,
           {slide.title}
         </h4>
 
-        {/* More info: rail context, card position, and section count — one
-            full-width line so the idea finishes instead of truncating. */}
-        <p className="relative w-full min-w-0 truncate text-[11px] font-semibold text-muted-foreground">
-          {rail.name} • Card {cardIndex + 1}{totalCards > 0 ? ` of ${totalCards}` : ""} • {slide.rows.length} sections in order • {slide.tag}
+        {/* More info: rail context, card position, section and diagram counts —
+            one full-width line so the idea finishes instead of truncating. */}
+        <p className="relative flex w-full min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold text-muted-foreground">
+          <span className="truncate">
+            {rail.name} • Card {cardIndex + 1}{totalCards > 0 ? ` of ${totalCards}` : ""} • {slide.rows.length} sections • {slide.tag}
+          </span>
+          {diagramCount > 0 ? (
+            <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${rail.accent.chip}`}>
+              {diagramCount} diagram{diagramCount === 1 ? "" : "s"}
+            </span>
+          ) : null}
         </p>
 
         {/* Academic essentials in every rail: concept, academic fact, topic
@@ -678,7 +692,11 @@ function SlideCardView({  rail,
                 </dt>
                 <dd className="w-full min-w-0 whitespace-pre-wrap break-words rounded-lg border border-border/60 bg-background/60 px-3 py-2 font-mono text-[13px] leading-[1.75] text-foreground/90">
                   {row.text}
-                  <RailFigureBox figure={row.figure} />
+                  <RailFigureBox
+                    figure={row.figure}
+                    index={figureNumber(slide.rows, rowIndex)}
+                    rowLabel={row.label}
+                  />
                 </dd>
               </div>
             ) : (
@@ -694,7 +712,11 @@ function SlideCardView({  rail,
                 </dt>
                 <dd className="w-full min-w-0 break-words text-sm leading-[1.8] text-muted-foreground">
                   {row.text}
-                  <RailFigureBox figure={row.figure} />
+                  <RailFigureBox
+                    figure={row.figure}
+                    index={figureNumber(slide.rows, rowIndex)}
+                    rowLabel={row.label}
+                  />
                 </dd>
               </div>
             ),
@@ -750,11 +772,50 @@ function guardedRailFigure(figure: SubjectSlideFigure) {
   return prepared;
 }
 
-function RailFigureBox({ figure }: { figure?: SubjectSlideFigure }) {
+/**
+ * 1-based number of the figure carried by `rowIndex` — counts the rows up to
+ * and including it that actually ship a drawing, so the labels read 1, 2, 3 …
+ * and always name the row the picture belongs to.
+ */
+function figureNumber(
+  rows: HomeSubjectSlide["rows"],
+  rowIndex: number,
+): number {
+  return rows
+    .slice(0, rowIndex + 1)
+    .filter((row) => typeof row.figure?.svg === "string" && row.figure.svg.trim())
+    .length;
+}
+
+/**
+ * A labelled diagram: a `Figure n · <row label>` kicker, the guarded drawing in
+ * its white "paper" box, then the caption. The label is what makes the picture
+ * self-explanatory — a reader always knows which row it belongs to, even when
+ * the card is paused mid-stream.
+ */
+function RailFigureBox({
+  figure,
+  index,
+  rowLabel,
+}: {
+  figure?: SubjectSlideFigure;
+  index?: number;
+  rowLabel?: string;
+}) {
   const prepared = figure ? guardedRailFigure(figure) : null;
   if (!prepared) return null;
   return (
     <figure className="rail-figure">
+      {index && rowLabel ? (
+        <p className="mb-1.5 flex items-baseline gap-2">
+          <span className="rounded bg-slate-900 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white">
+            Figure {index}
+          </span>
+          <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500">
+            {rowLabel}
+          </span>
+        </p>
+      ) : null}
       <div
         className="rail-figure__canvas"
         // Guard-checked twice before it reaches this raw-HTML pass: on the

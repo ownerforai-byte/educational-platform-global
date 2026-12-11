@@ -25,6 +25,35 @@ object AiDraftHandoff {
     @Volatile
     private var pendingOpenSession: String? = null
 
+    @Volatile
+    private var pendingClassroomSession: Pair<String, String>? = null
+
+    /**
+     * History → classroom handoff. The classroom route declares only
+     * `{subject}`, so a saved thread cannot ride a `?session=` query — the
+     * history console hands it here instead, keyed by slug so the RIGHT
+     * classroom consumes it (mirrors the Veer-tutor [setOpenSession] flow).
+     */
+    fun setClassroomSession(slug: String, session: String) {
+        val cleanSlug = slug.trim().lowercase()
+        val cleanSession = session.trim()
+        if (cleanSlug.isNotEmpty() && cleanSession.isNotEmpty()) {
+            pendingClassroomSession = cleanSlug to cleanSession
+        }
+    }
+
+    /**
+     * Consumed only by the classroom whose slug matches, so a Physics thread
+     * can never open inside another console. A stale handoff for a different
+     * slug is left untouched (the matching classroom still picks it up).
+     */
+    fun consumeClassroomSession(slug: String): String? {
+        val current = pendingClassroomSession ?: return null
+        if (current.first != slug.trim().lowercase()) return null
+        pendingClassroomSession = null
+        return current.second
+    }
+
     /**
      * Owner 2026-12-08: "conversations saved in history open properly — not
      * only Veer chat but all AI to their place". The history screen hands the

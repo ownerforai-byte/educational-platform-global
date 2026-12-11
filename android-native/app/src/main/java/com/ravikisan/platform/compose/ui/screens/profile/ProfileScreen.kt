@@ -23,27 +23,42 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Assessment
+import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Help
+import androidx.compose.material.icons.filled.HistoryEdu
+import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.SpaceDashboard
+import androidx.compose.material.icons.filled.TrendingUp
 import com.ravikisan.platform.compose.ui.icons.Award
 import com.ravikisan.platform.compose.ui.icons.BarChart3
-import com.ravikisan.platform.compose.ui.icons.BookOpen
+import com.ravikisan.platform.compose.ui.icons.Bell
+import com.ravikisan.platform.compose.ui.icons.Coins
+import com.ravikisan.platform.compose.ui.icons.Gift
 import com.ravikisan.platform.compose.ui.icons.MessagesSquare
+import com.ravikisan.platform.compose.ui.icons.NotebookPen
 import com.ravikisan.platform.compose.ui.icons.PenLine
+import com.ravikisan.platform.compose.ui.icons.ShieldCheck
+import com.ravikisan.platform.compose.ui.icons.Target
 import com.ravikisan.platform.compose.ui.icons.Users
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -53,7 +68,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -61,16 +75,18 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
 import com.ravikisan.platform.compose.ui.screens.mynotes.accessLevelFor
+import com.ravikisan.platform.compose.ui.screens.profile.local.SubjectMastery
 import com.ravikisan.platform.compose.ui.theme.RnAccent
 
 /**
  * /profile in the app's own layout: identity hero (avatar · name · level chip ·
- * XP bar), the Overview / Progress / Saved / More pill tabs, an Overview board
- * (bio · edit · profile fields · stat strip · subject mastery) and a grouped
- * More menu. Sign out exists exactly once, at the bottom of the page.
+ * scholar XP bar), the Overview / Progress / Saved / More pill tabs, an
+ * Overview board (details · social counts · stat strip · subject mastery) and
+ * grouped menus. Every row opens a NATIVE screen — the web fallback is never
+ * the answer when the app already has the surface. Sign out exists exactly
+ * once, at the bottom of the page.
  */
 @Composable
 fun ProfileScreen(
@@ -96,7 +112,8 @@ fun ProfileScreen(
 
     val user = state.user
     val tier = accessLevelFor(user)
-    val displayName = user?.fullName
+    val displayName = state.profileName
+        ?: user?.fullName
         ?: user?.email?.substringBefore('@')
         ?: "Student"
     val initials = displayName.split(' ')
@@ -104,6 +121,10 @@ fun ProfileScreen(
         .joinToString("")
         .take(2)
         .uppercase()
+
+    // The profile record editor is native (/profile/edit). The shell passes the
+    // destination it already knows; the path is the fallback.
+    val openEditor: () -> Unit = { onOpenRecord?.invoke() ?: onNavigatePath("/profile/edit") }
 
     var tab by rememberSaveable { mutableIntStateOf(0) }
 
@@ -166,12 +187,14 @@ fun ProfileScreen(
                             )
                         }
                     }
+                    // The photo badge opens the record editor (avatar + cover).
                     Box(
                         Modifier
                             .size(22.dp)
                             .clip(CircleShape)
                             .background(MaterialTheme.colorScheme.surface)
-                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
+                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
+                            .clickable(onClick = openEditor),
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
@@ -218,22 +241,30 @@ fun ProfileScreen(
                     }
                 }
             }
-            // XP bar + level line (100 XP per rung, the frozen scholar ladder).
+            // Scholar XP bar — the website's ladder (100 XP per completed topic).
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 LinearProgressIndicator(
-                    progress = { 0.1f },
+                    progress = { (state.level.progressPercent / 100f).coerceIn(0f, 1f) },
                     modifier = Modifier.fillMaxWidth().height(6.dp).clip(CircleShape),
                     color = RnAccent.amber,
                     trackColor = MaterialTheme.colorScheme.surfaceVariant,
                 )
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(
-                        "Lv 1 · ${state.chapters} chapters",
+                        "Level ${state.level.level} · ${state.level.title}",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
                     )
+                    Spacer(Modifier.width(8.dp))
                     Text(
-                        "Keep studying to level up",
+                        if (state.level.level >= 6) {
+                            "${state.level.currentXp} XP · top level"
+                        } else {
+                            "${state.level.currentXp} XP · ${state.level.nextXp - state.level.currentXp} to next level"
+                        },
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -266,12 +297,21 @@ fun ProfileScreen(
             }
         }
 
+        // A quiet refresh indicator — the record is already on screen.
+        if (state.refreshing) {
+            LinearProgressIndicator(
+                modifier = Modifier.fillMaxWidth().height(2.dp).clip(CircleShape),
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = MaterialTheme.colorScheme.surfaceVariant,
+            )
+        }
+
         // ── Tab content ───────────────────────────────────────────────
         when (tab) {
-            0 -> OverviewTab(user, initials, state, tier, onNavigatePath, onOpenRecord)
-            1 -> ProgressTab(state, onNavigatePath)
-            2 -> SavedTab(onNavigatePath)
-            else -> MoreTab(onNavigatePath)
+            0 -> OverviewTab(state, user?.email, onNavigatePath, openEditor, viewModel::refresh)
+            1 -> ProgressTab(state, tier, onNavigatePath)
+            2 -> SavedTab(tier, onNavigatePath)
+            else -> MoreTab(tier, onNavigatePath, openEditor)
         }
 
         // ── Sign out (the only one in the app) ─────────────────────────
@@ -350,34 +390,92 @@ fun ProfileScreen(
 
 @Composable
 private fun OverviewTab(
-    user: UserDto?,
-    initials: String,
     state: ProfileUiState,
-    tier: AccessLevel,
+    email: String?,
     onNavigatePath: (String) -> Unit,
-    onOpenRecord: (() -> Unit)?,
+    openEditor: () -> Unit,
+    onRetry: () -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        // Bio placeholder
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
-                .padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        // Load failure — honest strip with a retry, never a blank page.
+        state.error?.let { err ->
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .border(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.4f), RoundedCornerShape(12.dp))
+                    .background(MaterialTheme.colorScheme.error.copy(alpha = 0.06f))
+                    .padding(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    err,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.weight(1f),
+                )
+                TextButton(onClick = onRetry) { Text("Try again") }
+            }
+        }
+
+        // Details board — the website's /profile/details grid, native.
+        Card(
+            Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         ) {
-            Icon(Icons.Filled.PenLine, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(
-                "Add a bio",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Column(
+                Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        "Your details",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    TextButton(onClick = openEditor) { Text("Edit") }
+                }
+                DetailRow("Full name", state.profileName)
+                DetailRow("Username", state.username?.let { "@$it" })
+                DetailRow("Email", email)
+                DetailRow("Location", state.location)
+                DetailRow("Website", state.website)
+                DetailRow("Bio", state.bio)
+                // The bio row is the "Add a bio" affordance — it opens the editor.
+                if (state.bio.isNullOrBlank()) {
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable(onClick = openEditor)
+                            .padding(vertical = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            Icons.Filled.PenLine,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp),
+                            tint = MaterialTheme.colorScheme.primary,
+                        )
+                        Text(
+                            "Add a bio",
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                }
+            }
         }
 
         Button(
-            onClick = { onNavigatePath("/profile/edit") },
+            onClick = openEditor,
             modifier = Modifier.fillMaxWidth().height(48.dp),
         ) {
             Icon(Icons.Filled.PenLine, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -399,14 +497,21 @@ private fun OverviewTab(
             StatDivider()
             StatCell(state.posts, "Posts", Modifier.weight(1f)) { onNavigatePath("/ai/community") }
         }
+        Text(
+            "Followers and following open the Students directory · posts open the community board.",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 4.dp),
+        )
 
-        // Details · Settings shortcuts (Notifications lives in Community)
+        // Details · Settings shortcuts
         MenuList {
-            MenuRow(Icons.Filled.Person, "Profile details", "Name, bio and public fields") { onNavigatePath("/profile/details") }
+            MenuRow(Icons.Filled.Person, "Profile details", "Name, bio and public fields", onClick = openEditor)
+            MenuRow(Icons.Filled.Bell, "Notifications", "Everything new on your account") { onNavigatePath("/notifications") }
             MenuRow(Icons.Filled.Settings, "Settings", "Preferences and app options") { onNavigatePath("/settings") }
         }
 
-        // Stat strip: streak · quizzes · chapters · rank
+        // Stat strip: streak · topics · rank · sparks
         Row(
             Modifier
                 .fillMaxWidth()
@@ -416,50 +521,102 @@ private fun OverviewTab(
         ) {
             MiniStat("${state.streak}", "Streak", Modifier.weight(1f))
             StatDivider()
-            MiniStat("${state.quizzes}", "Quizzes", Modifier.weight(1f))
-            StatDivider()
-            MiniStat("${state.chapters}", "Chapters", Modifier.weight(1f))
+            MiniStat("${state.topicsCompleted}", "Topics", Modifier.weight(1f))
             StatDivider()
             MiniStat(state.rank?.let { "#$it" } ?: "—", "Rank", Modifier.weight(1f))
+            StatDivider()
+            MiniStat(state.sparks?.toString() ?: "—", "Sparks", Modifier.weight(1f))
         }
 
-        // Subject mastery
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text("Subject Mastery", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+        // Subject mastery — real completion per subject.
+        SubjectMasteryBoard(
+            mastery = state.mastery,
+            loading = state.loading,
+            completed = state.topicsCompleted,
+            total = state.topicsTotal,
+            onOpenProgress = { onNavigatePath("/progress") },
+            onOpenSubjects = { onNavigatePath("/subjects") },
+        )
+    }
+}
+
+/** Per-subject completion rings + the honest empty state. */
+@Composable
+private fun SubjectMasteryBoard(
+    mastery: List<SubjectMastery>,
+    loading: Boolean,
+    completed: Int,
+    total: Int,
+    onOpenProgress: () -> Unit,
+    onOpenSubjects: () -> Unit,
+) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("Subject Mastery", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            Text(
+                if (total > 0) "$completed of $total topics" else "No record yet",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        when {
+            loading -> Text(
+                "Reading your record…",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            mastery.isEmpty() -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    "${state.chapters} completed",
-                    style = MaterialTheme.typography.labelSmall,
+                    "No topics tracked yet. Open a chapter and every subject you touch appears here with its completion share.",
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = onOpenSubjects) { Text("Open subjects") }
+                    TextButton(onClick = onOpenProgress) { Text("Learning progress") }
+                }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("English", "Physics", "Maths", "Nepali").forEach { subject ->
-                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+            else -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                mastery.forEach { row ->
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         Box(
                             Modifier
-                                .size(56.dp)
+                                .size(44.dp)
                                 .clip(CircleShape)
-                                .border(3.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
+                                .border(3.dp, RnAccent.blue.copy(alpha = 0.5f), CircleShape),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Text("0%", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                            Text(
+                                "${row.percent}%",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                            )
                         }
-                        Spacer(Modifier.height(4.dp))
-                        Text(
-                            subject,
-                            style = MaterialTheme.typography.labelSmall,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            textAlign = TextAlign.Center,
-                        )
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                row.subjectName,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.Medium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Text(
+                                "${row.completed} of ${row.total} topics",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                 }
             }
@@ -470,27 +627,45 @@ private fun OverviewTab(
 // ── Progress / Saved ─────────────────────────────────────────────────────
 
 @Composable
-private fun ProgressTab(state: ProfileUiState, onNavigatePath: (String) -> Unit) {
+private fun ProgressTab(state: ProfileUiState, tier: AccessLevel, onNavigatePath: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         BoardHeader("Progress", "Your journey, streaks and the record of finished work.")
         MenuList {
-            MenuRow(Icons.Filled.Award, "Learning Progress", "${state.chapters} chapters completed") { onNavigatePath("/progress") }
-            MenuRow(Icons.Filled.Award, "Streaks & badges", "What you have already earned") { onNavigatePath("/streaks") }
+            MenuRow(Icons.Filled.SpaceDashboard, "Dashboard", "Your study day in one view") { onNavigatePath("/dashboard") }
+            MenuRow(Icons.Filled.Target, "Study goals", "Subjects, exam date and daily target") { onNavigatePath("/goals") }
+            MenuRow(Icons.Filled.TrendingUp, "Learning progress", "${state.topicsCompleted} topics completed") { onNavigatePath("/progress") }
+            MenuRow(Icons.Filled.LocalFireDepartment, "Streaks & badges", "What you have already earned") { onNavigatePath("/streaks") }
             MenuRow(Icons.Filled.Award, "Achievements", "Milestones across the platform") { onNavigatePath("/achievements") }
-            MenuRow(Icons.Filled.BarChart3, "Analytics", "How you have been studying") { onNavigatePath("/analytics") }
-            MenuRow(Icons.Filled.Award, "Report Card", "Your term-level summary") { onNavigatePath("/report-card") }
+            MenuRow(Icons.Filled.Assessment, "Report Card", "Your term-level summary") { onNavigatePath("/report-card") }
+            MenuRow(
+                Icons.Filled.BarChart3,
+                "Analytics",
+                "How you have been studying",
+                badge = tierBadge(AccessLevel.PRO, tier),
+            ) { onNavigatePath("/analytics") }
+            MenuRow(
+                Icons.Filled.Badge,
+                "Certificates",
+                "Course certificates you earned",
+                badge = tierBadge(AccessLevel.PLUS, tier),
+            ) { onNavigatePath("/certificates") }
         }
     }
 }
 
 @Composable
-private fun SavedTab(onNavigatePath: (String) -> Unit) {
+private fun SavedTab(tier: AccessLevel, onNavigatePath: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         BoardHeader("Saved", "Everything you kept for later.")
         MenuList {
             MenuRow(Icons.Filled.Bookmark, "Bookmarks", "Pages and questions you saved") { onNavigatePath("/bookmarks") }
-            MenuRow(Icons.Filled.Download, "Offline packs", "Downloads saved on this device") { onNavigatePath("/downloads") }
-            MenuRow(Icons.Filled.BookOpen, "My notes", "What you wrote while studying") { onNavigatePath("/my-notes") }
+            MenuRow(
+                Icons.Filled.Download,
+                "Offline packs",
+                "Downloads saved on this device",
+                badge = tierBadge(AccessLevel.OWNER, tier),
+            ) { onNavigatePath("/downloads") }
+            MenuRow(Icons.Filled.NotebookPen, "My notes", "What you wrote while studying") { onNavigatePath("/my-notes") }
         }
     }
 }
@@ -498,27 +673,47 @@ private fun SavedTab(onNavigatePath: (String) -> Unit) {
 // ── More ─────────────────────────────────────────────────────────────────
 
 @Composable
-private fun MoreTab(onNavigatePath: (String) -> Unit) {
+private fun MoreTab(tier: AccessLevel, onNavigatePath: (String) -> Unit, openEditor: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         MoreGroup("Learning") {
-            MenuRow(Icons.Filled.Download, "Downloads") { onNavigatePath("/downloads") }
-            MenuRow(Icons.Filled.Award, "AI Memory") { onNavigatePath("/ai") }
+            MenuRow(
+                Icons.Filled.Download,
+                "Downloads",
+                "Offline study packs",
+                badge = tierBadge(AccessLevel.OWNER, tier),
+            ) { onNavigatePath("/downloads") }
+            MenuRow(Icons.Filled.HistoryEdu, "Veer history", "Everything you asked Veer") { onNavigatePath("/ai/history") }
         }
         MoreGroup("Customise") {
-            MenuRow(Icons.Filled.Person, "Profile Frame") { onNavigatePath("/profile/details") }
-            MenuRow(Icons.Filled.Award, "Achievements") { onNavigatePath("/achievements") }
+            MenuRow(Icons.Filled.Person, "Profile details", "Name, bio, photo and links", onClick = openEditor)
+            MenuRow(Icons.Filled.Coins, "Sparks wallet", "Your balance and spark history") { onNavigatePath("/credits") }
+            MenuRow(Icons.Filled.Settings, "Settings", "Preferences and app options") { onNavigatePath("/settings") }
+        }
+        MoreGroup("Account") {
+            MenuRow(Icons.Filled.Payments, "Plan & receipts", "Your plan, billing and receipts") { onNavigatePath("/billing") }
+            MenuRow(
+                Icons.Filled.Gift,
+                "Referrals",
+                "Invite a friend, earn sparks",
+                badge = tierBadge(AccessLevel.PLUS, tier),
+            ) { onNavigatePath("/referrals") }
         }
         MoreGroup("Privacy") {
-            MenuRow(Icons.Filled.Settings, "Privacy Policy") { onNavigatePath("/legal/privacy") }
+            MenuRow(Icons.Filled.ShieldCheck, "Privacy Policy", "What we store and why") { onNavigatePath("/legal/privacy") }
         }
         MoreGroup("Support us") {
-            MenuRow(Icons.Filled.MessagesSquare, "Send Feedback") { onNavigatePath("/contact") }
-            MenuRow(Icons.Filled.Users, "Support") { onNavigatePath("/help") }
+            MenuRow(Icons.Filled.MessagesSquare, "Send Feedback", "Tell us what to build next") { onNavigatePath("/feedback") }
+            MenuRow(Icons.Filled.Users, "Contact us", "Reach the team directly") { onNavigatePath("/contact") }
+            MenuRow(Icons.Filled.Help, "Help centre", "Answers and walkthroughs") { onNavigatePath("/help") }
         }
     }
 }
 
 // ── Building blocks ──────────────────────────────────────────────────────
+
+/** The rung a row needs above the viewer's tier — null when it is open. */
+private fun tierBadge(required: AccessLevel, current: AccessLevel): String? =
+    if (required.rank > current.rank) required.label else null
 
 /** Bordered single list of rows with 1dp separators. */
 @Composable
@@ -533,12 +728,13 @@ private fun MenuList(content: @Composable () -> Unit) {
     }
 }
 
-/** One row: icon · title (· detail) · chevron. */
+/** One row: icon · title (· detail) · (· rung chip) · chevron. */
 @Composable
 private fun MenuRow(
     icon: ImageVector,
     title: String,
     detail: String? = null,
+    badge: String? = null,
     onClick: () -> Unit,
 ) {
     Row(
@@ -561,11 +757,49 @@ private fun MenuRow(
                 Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+        badge?.let {
+            Box(
+                Modifier
+                    .clip(CircleShape)
+                    .border(1.dp, RnAccent.amber.copy(alpha = 0.5f), CircleShape)
+                    .padding(horizontal = 8.dp, vertical = 2.dp),
+            ) {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = RnAccent.amberDark,
+                )
+            }
+        }
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
             modifier = Modifier.size(16.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+        )
+    }
+}
+
+/** One labelled field of the details board. */
+@Composable
+private fun DetailRow(label: String, value: String?) {
+    Row(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.width(96.dp),
+        )
+        Text(
+            value?.takeIf { it.isNotBlank() } ?: "—",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f),
         )
     }
 }

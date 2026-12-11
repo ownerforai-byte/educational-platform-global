@@ -6,14 +6,18 @@ import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -21,8 +25,14 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -34,8 +44,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.SavedStateHandle
@@ -116,6 +128,10 @@ class AiSubjectClassroomViewModel @Inject constructor(
             val handedSession = savedStateHandle.get<String>("session").orEmpty()
             if (handedSession.startsWith(subjectSessionPrefix(slug))) {
                 openChat(handedSession)
+            } else {
+                // History console handoff (slug-keyed): the tapped classroom
+                // thread opens in ITS classroom on arrival.
+                AiDraftHandoff.consumeClassroomSession(slug)?.let(::openChat)
             }
         }
     }
@@ -185,6 +201,32 @@ class AiSubjectClassroomViewModel @Inject constructor(
         _state.value = _state.value.copy(activeSession = newSubjectSession())
     }
 
+    /** Deletes one saved classroom conversation for the signed-in user. */
+    fun deleteSession(session: String) {
+        if (isStreaming.value) return
+        val previous = _state.value.sessions
+        val remaining = previous.filterNot { it.session == session }
+        _state.value = _state.value.copy(sessions = remaining)
+        if (_state.value.activeSession == session) {
+            _messages.value = emptyList()
+            val fallback = remaining.firstOrNull()?.session
+            if (fallback != null) {
+                openChat(fallback)
+            } else {
+                _state.value = _state.value.copy(activeSession = newSubjectSession())
+            }
+        }
+        scope.launch {
+            repository.clearChatHistory(session).fold(
+                onSuccess = { refreshSessions() },
+                onFailure = { err ->
+                    _state.value = _state.value.copy(sessions = previous)
+                    _error.value = err.message?.takeIf { it.isNotBlank() } ?: "Could not delete conversation."
+                },
+            )
+        }
+    }
+
     fun send(text: String) {
         val pendingImages = _state.value.attachments
         val content = text.trim().ifEmpty {
@@ -222,6 +264,7 @@ fun AiSubjectClassroomScreen(
     val phase by viewModel.phase.collectAsState()
     val error by viewModel.error.collectAsState()
     var input by remember { mutableStateOf("") }
+    var pendingDeleteSession by remember { mutableStateOf<String?>(null) }
     val listState = rememberLazyListState()
     val context = LocalContext.current
 
@@ -247,7 +290,8 @@ fun AiSubjectClassroomScreen(
         }
     }
 
-    LaunchedEffect(messages.size, messages.lastOrNull()?.text?.length) {
+    val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+    LaunchedEffect(messages.size, messages.lastOrNull()?.text?.length, imeVisible) {
         if (messages.isNotEmpty()) listState.animateScrollToItem(messages.lastIndex)
     }
 
@@ -271,10 +315,24 @@ fun AiSubjectClassroomScreen(
                 state = state.spark,
                 onSignIn = { AiClusterNav.routeForWebHref("/login")?.let(onNavigate) },
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 OutlinedButton(onClick = viewModel::newConversation) {
                     Icon(Icons.Filled.Add, contentDescription = null)
                     Text("New conversation")
+                }
+                if (viewModel.signedIn && !isStreaming &&
+                    (state.sessions.any { it.session == state.activeSession } || messages.isNotEmpty())
+                ) {
+                    IconButton(onClick = { pendingDeleteSession = state.activeSession }) {
+                        Icon(
+                            Icons.Filled.DeleteOutline,
+                            contentDescription = "Delete conversation",
+                            tint = MaterialTheme.colorScheme.error,
+                        )
+                    }
                 }
             }
             if (state.sessions.isNotEmpty()) {
@@ -287,6 +345,17 @@ fun AiSubjectClassroomScreen(
                             selected = s.session == state.activeSession,
                             onClick = { viewModel.openChat(s.session) },
                             label = { Text(s.preview.ifBlank { s.session }.take(20)) },
+                            trailingIcon = {
+                                Icon(
+                                    Icons.Filled.Close,
+                                    contentDescription = "Delete conversation",
+                                    modifier = Modifier
+                                        .size(16.dp)
+                                        .clickable(enabled = !isStreaming) {
+                                            pendingDeleteSession = s.session
+                                        },
+                                )
+                            },
                         )
                     }
                 }
@@ -354,5 +423,25 @@ fun AiSubjectClassroomScreen(
             onRemoveAttachment = viewModel::removeAttachment,
             onVoiceInput = voiceInput,
         )
+
+        pendingDeleteSession?.let { targetSession ->
+            AlertDialog(
+                onDismissRequest = { pendingDeleteSession = null },
+                title = { Text("Delete conversation?") },
+                text = { Text("This deletes the saved classroom conversation from your account.") },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            pendingDeleteSession = null
+                            viewModel.deleteSession(targetSession)
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                    ) { Text("Delete") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { pendingDeleteSession = null }) { Text("Cancel") }
+                },
+            )
+        }
     }
 }

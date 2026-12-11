@@ -17,6 +17,8 @@ import com.ravikisan.platform.compose.core.contract.HistorySearchRequestDto
 import com.ravikisan.platform.compose.core.contract.HistorySearchResponseDto
 import com.ravikisan.platform.compose.core.contract.MathSolveRequestDto
 import com.ravikisan.platform.compose.core.contract.MathSolveResponseDto
+import com.ravikisan.platform.compose.core.contract.PageAgentRequestDto
+import com.ravikisan.platform.compose.core.contract.PageAgentResponseDto
 import com.ravikisan.platform.compose.core.contract.QuizHistoryDetailDto
 import com.ravikisan.platform.compose.core.contract.QuizHistoryListResponseDto
 import com.ravikisan.platform.compose.core.contract.SaveChatHistoryRequestDto
@@ -67,6 +69,8 @@ class AiChatRepositoryTest {
             Response.success(MathSolveResponseDto())
         override suspend fun deepDive(body: DeepDiveRequestDto, authorization: String?): Response<DeepDiveResponseDto> =
             Response.success(DeepDiveResponseDto())
+        override suspend fun pageAgent(body: PageAgentRequestDto, authorization: String?): Response<PageAgentResponseDto> =
+            Response.success(PageAgentResponseDto())
         override suspend fun generateQuestions(body: GenerateQuestionsRequestDto, authorization: String?): Response<GenerateQuestionsResponseDto> =
             Response.success(GenerateQuestionsResponseDto())
         override suspend fun evaluateAnswers(body: EvaluateAnswersRequestDto, authorization: String?): Response<EvaluateAnswersResponseDto> =

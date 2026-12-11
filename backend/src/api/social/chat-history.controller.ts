@@ -3,7 +3,7 @@ import { z } from "zod";
 import { requireAuth } from "../../middleware/auth";
 import { asyncHandler } from "../../middleware/asyncHandler";
 import * as chatHistory from "../../services/chat-history.service.js";
-import { saveChatMessage, getChatHistory, type ChatMessage } from "../../services/firestore-chat.service.js";
+import { saveChatMessage, getChatHistory, deleteChatHistory, type ChatMessage } from "../../services/firestore-chat.service.js";
 import { logger } from "../../lib/logger.js";
 import { initializeListenerRegistry, cleanupListeners } from "../../services/firestore-client.js";
 import { v4 as uuidv4 } from "uuid";
@@ -77,13 +77,12 @@ router.get("/", requireAuth, asyncHandler(async (req: Request, res: Response) =>
     // Try Firestore first
     try {
       const firestoreMessages = await getChatHistory(uid, conversationId, { limit, startAfter }, requestId);
-      if (firestoreMessages.length > 0 || !startAfter) {
-        // If we got results or this is the first page, return Firestore results
+      if (firestoreMessages.length > 0) {
         res.set("x-request-id", requestId);
-        res.json({ 
+        res.json({
           messages: firestoreMessages,
           source: "firestore",
-          migrated: true 
+          migrated: true,
         });
         return;
       }
@@ -97,19 +96,25 @@ router.get("/", requireAuth, asyncHandler(async (req: Request, res: Response) =>
       });
     }
 
-    // Fallback to Postgres
+    // Fallback to Postgres/R2 whenever Firestore had no messages (e.g. when
+    // Firestore is unconfigured or a thread was persisted in Postgres/R2).
     const result = await chatHistory.loadChatSession(uid, conversationId, limit);
     if ("error" in result) {
+      if (!startAfter) {
+        res.set("x-request-id", requestId);
+        res.json({ messages: [], source: "firestore", migrated: true });
+        return;
+      }
       res.set("x-request-id", requestId);
       res.status(500).json({ error: result.error });
       return;
     }
 
     res.set("x-request-id", requestId);
-    res.json({ 
-      messages: result.messages, 
-      source: "postgres",
-      migrated: result.migrated 
+    res.json({
+      messages: result.messages,
+      source: result.messages.length === 0 && !startAfter ? "firestore" : "postgres",
+      migrated: result.migrated,
     });
   } finally {
     // Clean up all listeners registered for this request
@@ -207,11 +212,19 @@ router.delete("/", requireAuth, asyncHandler(async (req: Request, res: Response)
   initializeListenerRegistry(requestId);
 
   try {
+    const knownSessions = session
+      ? []
+      : await chatHistory
+          .listChatSessions(user.id, "")
+          .then((r) => ("sessions" in r ? r.sessions.map((s) => s.session) : []))
+          .catch(() => [] as string[]);
+
     const result = await chatHistory.clearChatHistory(user.id, session);
     if ("error" in result) {
       res.status(500).json({ error: result.error });
       return;
     }
+    await deleteChatHistory(user.id, session, requestId, knownSessions);
     res.json({ cleared: result.cleared, migrated: result.migrated });
   } finally {
     // Clean up all listeners registered for this request

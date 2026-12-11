@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.NoteAlt
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Quiz
@@ -163,6 +164,7 @@ private val DRAWER_GROUPS: List<DrawerGroup> = listOf(
             DrawerNavItem("Learning Progress", "/progress", Icons.Filled.TrendingUp),
             DrawerNavItem("Streaks & Badges", "/streaks", Icons.Filled.LocalFireDepartment),
             DrawerNavItem("Saved Bookmarks", "/bookmarks", Icons.Filled.Bookmark),
+            DrawerNavItem("Notifications", "/notifications", Icons.Filled.Notifications),
             DrawerNavItem("Spark Wallet", "/credits", Icons.Filled.Toll),
             DrawerNavItem("Settings", "/settings", Icons.Filled.Settings),
         ),

@@ -79,7 +79,7 @@
     "check:content": "node scripts/build/content-health-check.mjs && npm run check:schema",
     "check:schema": "cd frontend && npm run test:run -- tests/lib/content/schema-corpus.test.ts",
     "content:build": "npx tsx frontend/scripts/content/build.ts && node scripts/build/build-content-corpus.mjs && node scripts/build/build-practical-corpus.mjs",
-    "content:build:check": "npx tsx frontend/scripts/content/build.ts --check && node scripts/build/build-content-corpus.mjs --check && node scripts/build/build-practical-corpus.mjs --check",
+    "content:build:check": "npx tsx frontend/scripts/content/build.ts --check && node scripts/build/build-content-corpus.mjs --check && node scripts/build/build-practical-corpus.mjs --check && node content-tools/native-note-library.mjs --check",
     "content:corpus": "node scripts/build/build-content-corpus.mjs",
     "content:corpus:check": "node scripts/build/build-content-corpus.mjs --check",
     "content:practical": "node scripts/build/build-practical-corpus.mjs",
@@ -127,6 +127,9 @@
     "native:policy": "node content-tools/native-policy-pages.mjs",
     "native:info": "tsx content-tools/native-info-pages.ts",
     "native:notes": "node content-tools/native-note-library.mjs",
+    "native:notes:check": "node content-tools/native-note-library.mjs --check",
+    "native:rails": "node content-tools/native-rails-catalog.mjs",
+    "native:rails:check": "node content-tools/native-rails-catalog.mjs --check",
     "notes:enrich": "node content-tools/apply-note-enrichment.mjs"
   },
   "overrides": {

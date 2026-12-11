@@ -117,8 +117,12 @@ object RailSubjects {
     /** Rail classes in website order: Class 11 first, Class 12 after. */
     val CLASS_SLUGS: List<String> = listOf("class-11", "class-12")
 
-    /** Home surface shows at most six ready cards per subject. */
-    const val MAX_HOME_CARDS_PER_SUBJECT: Int = 6
+    /**
+     * Home surface shows at most eight ready cards per subject — one from each
+     * of eight different syllabus units, so a rail walks the subject instead of
+     * repeating one unit (see `content-tools/native-rails-catalog.mjs`).
+     */
+    const val MAX_HOME_CARDS_PER_SUBJECT: Int = 8
 
     fun bySlug(slug: String): RailSubject? = ALL.firstOrNull { it.slug == slug }
 }

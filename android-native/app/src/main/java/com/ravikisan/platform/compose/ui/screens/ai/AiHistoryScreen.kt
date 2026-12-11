@@ -6,28 +6,41 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.ravikisan.platform.compose.core.contract.ChatSessionSummaryDto
 import com.ravikisan.platform.compose.core.contract.HistorySearchResponseDto
 import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
@@ -69,6 +82,8 @@ data class AiHistoryState(
     val error: String? = null,
     val sessions: List<ChatSessionSummaryDto> = emptyList(),
     val migrated: Boolean = true,
+    val deletingSession: String? = null,
+    val clearingAll: Boolean = false,
     val spark: SparkStripState = SparkStripState(),
 )
 
@@ -87,16 +102,79 @@ class AiHistoryViewModel @Inject constructor(
     private val _state = MutableStateFlow(AiHistoryState())
     val state: StateFlow<AiHistoryState> = _state.asStateFlow()
 
+    private var lastUserId: String? = null
+    private var hasRefreshedUser: Boolean = false
+
     init {
         refresh()
     }
 
     fun refresh() {
         val user = sessionStore.getUser()
-        _state.value = _state.value.copy(user = user)
+        val newUserId = user?.id
+        if (hasRefreshedUser && newUserId != lastUserId) {
+            _state.value = AiHistoryState(user = user)
+        } else {
+            _state.value = _state.value.copy(user = user)
+        }
+        hasRefreshedUser = true
+        lastUserId = newUserId
         scope.launch {
             _state.value = _state.value.copy(spark = loadSparkStrip(repository, user))
-            if (user != null) loadSessions()
+            if (user != null) loadSessions() else _state.value = _state.value.copy(sessions = emptyList())
+        }
+    }
+
+    /** Deletes one saved conversation for the signed-in user. */
+    fun deleteSession(session: String) {
+        if (_state.value.deletingSession != null || _state.value.clearingAll) return
+        val previous = _state.value.sessions
+        _state.value = _state.value.copy(
+            deletingSession = session,
+            sessions = previous.filterNot { it.session == session },
+            error = null,
+        )
+        scope.launch {
+            repository.clearChatHistory(session).fold(
+                onSuccess = {
+                    _state.value = _state.value.copy(deletingSession = null)
+                    loadSessions()
+                },
+                onFailure = { err ->
+                    _state.value = _state.value.copy(
+                        deletingSession = null,
+                        sessions = previous,
+                        error = err.message?.takeIf { it.isNotBlank() }
+                            ?: "Could not delete conversation.",
+                    )
+                },
+            )
+        }
+    }
+
+    /** Clears all saved conversations for the signed-in user. */
+    fun clearAllHistory() {
+        if (_state.value.clearingAll || _state.value.sessions.isEmpty()) return
+        val previous = _state.value.sessions
+        _state.value = _state.value.copy(clearingAll = true, error = null)
+        scope.launch {
+            repository.clearChatHistory(null).fold(
+                onSuccess = {
+                    _state.value = _state.value.copy(
+                        clearingAll = false,
+                        sessions = emptyList(),
+                        answer = null,
+                    )
+                },
+                onFailure = { err ->
+                    _state.value = _state.value.copy(
+                        clearingAll = false,
+                        sessions = previous,
+                        error = err.message?.takeIf { it.isNotBlank() }
+                            ?: "Could not clear chat history.",
+                    )
+                },
+            )
         }
     }
 
@@ -138,6 +216,17 @@ fun AiHistoryScreen(
     viewModel: AiHistoryViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+    var pendingDeleteSession by remember { mutableStateOf<String?>(null) }
+    var confirmClearAll by remember { mutableStateOf(false) }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) viewModel.refresh()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     Column(
         Modifier
@@ -241,11 +330,28 @@ fun AiHistoryScreen(
             }
         }
 
-        Text(
-            "Saved conversations",
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-        )
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                "Saved conversations",
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+            )
+            if (state.sessions.isNotEmpty()) {
+                TextButton(
+                    onClick = { confirmClearAll = true },
+                    enabled = !state.clearingAll,
+                ) {
+                    Text(
+                        if (state.clearingAll) "Clearing…" else "Clear all",
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            }
+        }
         when {
             !state.migrated -> Text(
                 "History storage is not enabled on this deployment, so nothing is being saved yet. Your live conversation still works — it just is not searchable here.",
@@ -272,6 +378,7 @@ fun AiHistoryScreen(
                         color = MaterialTheme.colorScheme.primary,
                     )
                     threads.forEach { s ->
+                        val deletingThis = state.deletingSession == s.session
                         if (AiHistorySessions.isClassroom(s.session)) {
                             val slug = s.session.removePrefix("subj:").substringBefore(":")
                             val name = aiSubjectClassroom(slug)?.subject ?: slug.replaceFirstChar { it.uppercase() }
@@ -279,11 +386,16 @@ fun AiHistoryScreen(
                                 title = name,
                                 preview = s.preview.ifBlank { "Classroom conversation" },
                                 meta = "${s.messages} message${if (s.messages == 1) "" else "s"} · opens in the classroom",
+                                deleting = deletingThis,
+                                onDelete = { pendingDeleteSession = s.session },
                                 onClick = {
-                                    onNavigate(
-                                        "ai/subjects/" + slug + "?session=" +
-                                            android.net.Uri.encode(s.session),
-                                    )
+                                    // The classroom route declares only {subject},
+                                    // so the tapped thread is handed over through
+                                    // AiDraftHandoff (slug-keyed) — a ?session= query
+                                    // would never match the route and the tap would
+                                    // silently do nothing.
+                                    AiDraftHandoff.setClassroomSession(slug, s.session)
+                                    onNavigate("ai/subjects/" + slug)
                                 },
                             )
                         } else {
@@ -291,6 +403,8 @@ fun AiHistoryScreen(
                                 title = s.preview.ifBlank { "Conversation" },
                                 preview = s.lastMessageAt.takeIf { it.isNotBlank() } ?: surfaceName,
                                 meta = "${s.messages} message${if (s.messages == 1) "" else "s"} · $surfaceName",
+                                deleting = deletingThis,
+                                onDelete = { pendingDeleteSession = s.session },
                                 onClick = {
                                     AiDraftHandoff.setOpenSession(s.session)
                                     onNavigate(AiHistorySessions.routeFor(s.session))
@@ -301,22 +415,81 @@ fun AiHistoryScreen(
                 }
             }
         }
+
+        pendingDeleteSession?.let { targetSession ->
+            AlertDialog(
+                onDismissRequest = { pendingDeleteSession = null },
+                title = { Text("Delete conversation?") },
+                text = { Text("This permanently deletes this saved conversation from your account.") },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            pendingDeleteSession = null
+                            viewModel.deleteSession(targetSession)
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                    ) { Text("Delete") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { pendingDeleteSession = null }) { Text("Cancel") }
+                },
+            )
+        }
+
+        if (confirmClearAll) {
+            AlertDialog(
+                onDismissRequest = { confirmClearAll = false },
+                title = { Text("Clear all chat history?") },
+                text = { Text("This deletes all saved AI conversations for your account and cannot be undone.") },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            confirmClearAll = false
+                            viewModel.clearAllHistory()
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                    ) { Text("Clear all") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { confirmClearAll = false }) { Text("Cancel") }
+                },
+            )
+        }
     }
 }
 
 /** One tappable saved-conversation card of the redesigned history list. */
 @Composable
-private fun HistorySessionCard(title: String, preview: String, meta: String, onClick: () -> Unit) {
+private fun HistorySessionCard(
+    title: String,
+    preview: String,
+    meta: String,
+    deleting: Boolean,
+    onDelete: () -> Unit,
+    onClick: () -> Unit,
+) {
     Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
         Row(
-            Modifier.padding(horizontal = 14.dp, vertical = 12.dp).fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            Modifier.padding(start = 14.dp, end = 8.dp, top = 12.dp, bottom = 12.dp).fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(title, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(preview, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(meta, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f))
+            }
+            IconButton(
+                onClick = onDelete,
+                enabled = !deleting,
+                modifier = Modifier.size(34.dp),
+            ) {
+                Icon(
+                    Icons.Filled.DeleteOutline,
+                    contentDescription = "Delete conversation",
+                    modifier = Modifier.size(18.dp),
+                    tint = MaterialTheme.colorScheme.error,
+                )
             }
             Icon(
                 Icons.Filled.ChevronRight,

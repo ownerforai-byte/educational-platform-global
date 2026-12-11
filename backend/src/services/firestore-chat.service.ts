@@ -1,5 +1,6 @@
 import { logger } from "../lib/logger.js";
-import { saveDocument, getDocument, batchWrite, query } from "./firestore-client.js";
+import { getFirestore } from "../storage/firebase-admin.js";
+import { saveDocument, getDocument, batchWrite, query, deleteDocument } from "./firestore-client.js";
 
 /**
  * Represents a single AI chat message with metadata.
@@ -107,6 +108,7 @@ export async function getChatHistory(
 
     // Sort by createdAt (oldest first) and limit
     const messages: ChatMessage[] = docs
+      .filter((doc) => !doc.deleted && typeof doc.content === "string" && doc.content.length > 0)
       .map((doc) => ({
         messageId: doc.messageId,
         role: doc.role as "user" | "assistant",
@@ -261,5 +263,82 @@ export async function batchSaveChatMessages(
       ...(requestId ? { requestId } : {}),
     });
     throw error;
+  }
+}
+
+/**
+ * Delete saved chat messages in Firestore for one conversation (or all
+ * conversations for `uid` when `conversationId` is null). Degrades gracefully
+ * so Postgres/R2 deletion still completes if Firestore is unconfigured.
+ */
+export async function deleteChatHistory(
+  uid: string,
+  conversationId: string | null,
+  requestId?: string,
+  knownSessions: string[] = [],
+): Promise<number> {
+  let deletedCount = 0;
+
+  const deleteSingleConversation = async (convId: string): Promise<number> => {
+    const collPath = `users/${uid}/conversations/${convId}/messages`;
+    let count = 0;
+    const db = getFirestore() as any;
+    const colRef = db?.collection?.(collPath);
+
+    if (colRef && typeof colRef.listDocuments === "function") {
+      const docRefs: any[] = await colRef.listDocuments();
+      for (const ref of docRefs) {
+        if (typeof ref.delete === "function") {
+          await ref.delete();
+        } else {
+          await saveDocument(collPath, ref.id, { deleted: true, content: "" }, requestId);
+        }
+        count += 1;
+      }
+      const parentDocRef = db?.collection?.(`users/${uid}/conversations`)?.doc?.(convId);
+      if (parentDocRef && typeof parentDocRef.delete === "function") {
+        await parentDocRef.delete().catch(() => undefined);
+      }
+      return count;
+    }
+
+    // Fallback for test mocks or wrappers without listDocuments():
+    const docs = await query(collPath, [], 500, requestId);
+    for (const doc of docs) {
+      const id = String(doc.id ?? doc.messageId ?? "");
+      if (!id) continue;
+      await deleteDocument(collPath, id, requestId);
+      count += 1;
+    }
+    return count;
+  };
+
+  try {
+    if (conversationId) {
+      deletedCount = await deleteSingleConversation(conversationId);
+    } else {
+      const targets = new Set<string>(knownSessions.filter(Boolean));
+      const db = getFirestore() as any;
+      const convCol = db?.collection?.(`users/${uid}/conversations`);
+      if (convCol && typeof convCol.listDocuments === "function") {
+        const refs: any[] = await convCol.listDocuments();
+        for (const ref of refs) {
+          if (ref?.id) targets.add(String(ref.id));
+        }
+      }
+      if (targets.size === 0) targets.add("default");
+      for (const convId of targets) {
+        deletedCount += await deleteSingleConversation(convId);
+      }
+    }
+    return deletedCount;
+  } catch (err) {
+    logger.warn("[FirestoreChat] Failed to delete chat history from Firestore", {
+      userId: uid,
+      conversationId: conversationId ?? "*",
+      error: err instanceof Error ? err.message : String(err),
+      ...(requestId ? { requestId } : {}),
+    });
+    return deletedCount;
   }
 }

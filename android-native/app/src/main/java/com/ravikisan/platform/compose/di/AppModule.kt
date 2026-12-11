@@ -24,6 +24,8 @@ import com.ravikisan.platform.compose.data.repository.AccountScopedStudyCache
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.repository.CommunityRepository
 import com.ravikisan.platform.compose.data.repository.PracticeRepository
+import com.ravikisan.platform.compose.data.repository.NetworkPageAgentRepository
+import com.ravikisan.platform.compose.data.repository.PageAgentRepository
 import com.ravikisan.platform.compose.data.repository.PersonalStoreRepository
 import com.ravikisan.platform.compose.data.repository.RecentUnitsStore
 import com.ravikisan.platform.compose.data.repository.RoomStudyCache
@@ -230,6 +232,14 @@ object AppModule {
         session: SessionStore,
         json: Json,
     ): ChatEventStream = SseChatStream(sseClient, session, json)
+
+    @Provides
+    @Singleton
+    fun providePageAgentRepository(
+        api: AiApi,
+        sessionStore: SessionStore,
+        json: Json,
+    ): PageAgentRepository = NetworkPageAgentRepository(api, sessionStore, json)
 
     @Provides
     @Singleton

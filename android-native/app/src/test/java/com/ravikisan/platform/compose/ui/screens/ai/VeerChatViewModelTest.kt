@@ -1,9 +1,15 @@
 package com.ravikisan.platform.compose.ui.screens.ai
 
+import com.ravikisan.platform.compose.core.contract.ChatHistoryResponseDto
+import com.ravikisan.platform.compose.core.contract.ChatSessionSummaryDto
+import com.ravikisan.platform.compose.core.contract.ChatSessionsResponseDto
+import com.ravikisan.platform.compose.core.contract.AiChatHistoryMessageDto
 import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.core.stream.FakeSseClient
 import com.ravikisan.platform.compose.core.stream.SseParser
 import com.ravikisan.platform.compose.data.FakeSessionStore
+import com.ravikisan.platform.compose.ui.screens.ai.local.FakeAiChatRepository
+import com.ravikisan.platform.compose.ui.screens.ai.local.FakeAiConsolePrefs
 import com.ravikisan.platform.compose.ui.screens.ai.local.FakeChatStream
 import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
 import com.ravikisan.platform.compose.ui.screens.mynotes.accessLevelFor
@@ -108,5 +114,122 @@ class VeerChatViewModelTest {
         assertEquals(StudyAccessLevel.PLUS, studyAccessLevelFor(plusUser))
         assertEquals(AccessLevel.PRO, accessLevelFor(proFlagUser))
         assertEquals(StudyAccessLevel.PRO, studyAccessLevelFor(proFlagUser))
+    }
+
+    @Test
+    fun `deleteSession clears history on server and resets active greeting`() {
+        val repo = FakeAiChatRepository().apply {
+            sessionsResult = Result.success(
+                ChatSessionsResponseDto(
+                    sessions = listOf(
+                        ChatSessionSummaryDto(session = "c-1", messages = 2, preview = "Kinematics"),
+                    ),
+                ),
+            )
+            historyResult = Result.success(
+                ChatHistoryResponseDto(
+                    messages = listOf(
+                        AiChatHistoryMessageDto(role = "user", content = "What is velocity?"),
+                        AiChatHistoryMessageDto(role = "assistant", content = "Rate of change of displacement."),
+                    ),
+                ),
+            )
+        }
+        val session = FakeSessionStore().apply {
+            storedToken = "tok-a"
+            storedUser = UserDto(id = "user-a", role = "member", plan = "plus")
+        }
+        val vm = VeerChatViewModel(
+            stream = FakeChatStream(chunkDelayMs = 0),
+            repository = repo,
+            sessionStore = session,
+            prefs = FakeAiConsolePrefs(),
+            scope = CoroutineScope(Dispatchers.Unconfined),
+        )
+        assertEquals("c-1", vm.activeSession.value)
+        assertEquals(2, vm.messages.value.size)
+
+        // Ensure subsequent refresh reflects deletion.
+        repo.sessionsResult = Result.success(ChatSessionsResponseDto(sessions = emptyList()))
+        vm.deleteSession("c-1")
+
+        assertEquals(listOf("c-1"), repo.clearedSessions)
+        assertTrue(vm.sessions.value.isEmpty())
+        assertEquals(listOf(VeerChatViewModel.INITIAL_GREETING), vm.messages.value)
+    }
+
+    @Test
+    fun `switching signed-in user clears previous user's messages and sessions`() {
+        val repo = FakeAiChatRepository().apply {
+            sessionsResult = Result.success(
+                ChatSessionsResponseDto(
+                    sessions = listOf(
+                        ChatSessionSummaryDto(session = "c-user-a", messages = 2, preview = "User A note"),
+                    ),
+                ),
+            )
+            historyResult = Result.success(
+                ChatHistoryResponseDto(
+                    messages = listOf(
+                        AiChatHistoryMessageDto(role = "user", content = "Private A"),
+                        AiChatHistoryMessageDto(role = "assistant", content = "Reply A"),
+                    ),
+                ),
+            )
+        }
+        val session = FakeSessionStore().apply {
+            storedToken = "tok-a"
+            storedUser = UserDto(id = "user-a", role = "member", plan = "plus")
+        }
+        val vm = VeerChatViewModel(
+            stream = FakeChatStream(chunkDelayMs = 0),
+            repository = repo,
+            sessionStore = session,
+            prefs = FakeAiConsolePrefs(),
+            scope = CoroutineScope(Dispatchers.Unconfined),
+        )
+        assertEquals(2, vm.messages.value.size)
+
+        // Account B signs in on the same device with no chats yet.
+        session.storedToken = "tok-b"
+        session.storedUser = UserDto(id = "user-b", role = "member", plan = "plus")
+        repo.sessionsResult = Result.success(ChatSessionsResponseDto(sessions = emptyList()))
+        repo.historyResult = Result.success(ChatHistoryResponseDto(messages = emptyList()))
+        vm.refresh()
+
+        assertTrue(vm.sessions.value.isEmpty())
+        assertEquals(listOf(VeerChatViewModel.INITIAL_GREETING), vm.messages.value)
+    }
+
+    @Test
+    fun `AiHistoryViewModel deleteSession and clearAllHistory call repository clearChatHistory`() {
+        val repo = FakeAiChatRepository().apply {
+            sessionsResult = Result.success(
+                ChatSessionsResponseDto(
+                    sessions = listOf(
+                        ChatSessionSummaryDto(session = "c-1", messages = 2, preview = "One"),
+                        ChatSessionSummaryDto(session = "c-2", messages = 4, preview = "Two"),
+                    ),
+                ),
+            )
+        }
+        val session = FakeSessionStore().apply {
+            storedToken = "tok"
+            storedUser = UserDto(id = "user-1", role = "member", plan = "plus")
+        }
+        val historyVm = AiHistoryViewModel(repo, session, CoroutineScope(Dispatchers.Unconfined))
+        assertEquals(2, historyVm.state.value.sessions.size)
+
+        repo.sessionsResult = Result.success(
+            ChatSessionsResponseDto(
+                sessions = listOf(ChatSessionSummaryDto(session = "c-2", messages = 4, preview = "Two")),
+            ),
+        )
+        historyVm.deleteSession("c-1")
+        assertEquals(listOf("c-2"), historyVm.state.value.sessions.map { it.session })
+
+        historyVm.clearAllHistory()
+        assertTrue(historyVm.state.value.sessions.isEmpty())
+        assertEquals(listOf("c-1", null), repo.clearedSessions)
     }
 }

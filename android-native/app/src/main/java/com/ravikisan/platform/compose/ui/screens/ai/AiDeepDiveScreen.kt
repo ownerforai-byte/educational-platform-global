@@ -36,6 +36,10 @@ import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
+import com.ravikisan.platform.compose.ui.components.chat.AttachmentChipsStrip
+import com.ravikisan.platform.compose.ui.components.chat.StudioToolInputRow
+import com.ravikisan.platform.compose.ui.components.chat.rememberChatAttachments
+import com.ravikisan.platform.compose.ui.components.chat.rememberVoiceInput
 import android.util.Base64
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
@@ -78,6 +82,7 @@ data class AiDeepDiveState(
     val classLevel: String = "12",
     val depth: String = "exam-mastery",
     val imagePreview: String? = null,
+    val attachments: List<String> = emptyList(),
     /** Name of the text document appended to [topic] (null when none). */
     val attachedDocName: String? = null,
     val loading: Boolean = false,
@@ -235,19 +240,48 @@ class AiDeepDiveViewModel @Inject constructor(
         _state.value = _state.value.copy(imagePreview = null)
     }
 
+    fun addAttachment(dataUrl: String) {
+        val current = _state.value.attachments
+        if (current.size < 4) {
+            _state.value = _state.value.copy(attachments = current + dataUrl, error = null)
+        }
+    }
+
+    fun removeAttachment(index: Int) {
+        val current = _state.value.attachments
+        if (index in current.indices) {
+            _state.value = _state.value.copy(attachments = current.filterIndexed { i, _ -> i != index })
+        }
+    }
+
+    fun setLocalError(msg: String) {
+        _state.value = _state.value.copy(error = msg)
+    }
+
     fun clear() {
-        _state.value = _state.value.copy(topic = "", response = null, error = null, notice = null, imagePreview = null)
+        _state.value = _state.value.copy(
+            topic = "",
+            response = null,
+            error = null,
+            notice = null,
+            imagePreview = null,
+            attachments = emptyList(),
+            attachedDocName = null,
+        )
     }
 
     fun deepDive() {
         val current = _state.value
-        val topic = current.topic.trim()
+        val allImages = (listOfNotNull(current.imagePreview) + current.attachments).distinct().take(4)
+        val topic = current.topic.trim().ifEmpty {
+            if (allImages.isNotEmpty()) VeerChatViewModel.PHOTO_ONLY_PROMPT else ""
+        }
         if (topic.isEmpty()) {
             _state.value = current.copy(error = "Please enter a concept or question to deep-dive into.")
             return
         }
         if (current.loading) return
-        _state.value = current.copy(loading = true, error = null, notice = null)
+        _state.value = current.copy(loading = true, attachments = emptyList(), error = null, notice = null)
         scope.launch {
             val result = repository.deepDive(
                 DeepDiveRequestDto(
@@ -255,7 +289,7 @@ class AiDeepDiveViewModel @Inject constructor(
                     subject = current.subject,
                     classLevel = current.classLevel,
                     depth = current.depth,
-                    images = current.imagePreview?.let { listOf(it) },
+                    images = allImages.takeIf { it.isNotEmpty() },
                 ),
             )
             result.fold(
@@ -300,6 +334,22 @@ fun AiDeepDiveScreen(
     val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         viewModel.attachImage(uri, context.contentResolver)
     }
+
+    val attachSources = rememberChatAttachments(
+        onImages = { urls -> urls.forEach(viewModel::addAttachment) },
+        onText = { fileName, content ->
+            viewModel.updateTopic(("${state.topic}\n\n[Attached file: $fileName]\n$content").trim())
+        },
+        onError = viewModel::setLocalError,
+    )
+    val voiceInput = rememberVoiceInput(
+        langTag = "en-US",
+        onResult = { spoken ->
+            val current = state.topic
+            viewModel.updateTopic(if (current.isBlank()) spoken else "${current.trimEnd()} $spoken")
+        },
+        onError = viewModel::setLocalError,
+    )
 
     Column(
         Modifier
@@ -369,35 +419,32 @@ fun AiDeepDiveScreen(
             minLines = 4,
         )
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = {
+        AttachmentChipsStrip(
+            attachments = state.attachments,
+            onRemove = viewModel::removeAttachment,
+        )
+        StudioToolInputRow(
+            enabled = !state.loading,
+            attachmentCount = state.attachments.size,
+            onAttach = {
                 if (onPickImage != null) onPickImage()
-                else imagePicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-            }) {
-                Text(if (state.imagePreview != null) "Photo attached ✓" else "Attach photo / diagram")
-            }
-            if (state.imagePreview != null) {
-                OutlinedButton(onClick = viewModel::removeImage) { Text("Remove") }
-            }
-        }
-
-        // Text documents (.txt/.md/.csv/.json) - the website accepts these too.
-        val docPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            viewModel.attachDocument(uri, context.contentResolver)
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = {
-                docPicker.launch(arrayOf("text/*", "application/json", "application/csv", "application/octet-stream"))
-            }) {
-                Text(state.attachedDocName?.let { "Document: $it" } ?: "Attach document")
-            }
-            if (state.attachedDocName != null) {
-                OutlinedButton(onClick = viewModel::removeDocument) { Text("Remove doc") }
+                else attachSources.open()
+            },
+            onVoiceInput = voiceInput,
+        )
+        if (state.imagePreview != null || state.attachedDocName != null) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (state.imagePreview != null) {
+                    OutlinedButton(onClick = viewModel::removeImage) { Text("Remove photo") }
+                }
+                if (state.attachedDocName != null) {
+                    OutlinedButton(onClick = viewModel::removeDocument) { Text("Remove ${state.attachedDocName}") }
+                }
             }
         }
 
         Text(
-            "Veer parses textbook diagrams, equations & curves",
+            "Veer parses textbook diagrams, equations, PDFs & study files",
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -408,12 +455,12 @@ fun AiDeepDiveScreen(
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (state.topic.isNotEmpty()) {
+            if (state.topic.isNotEmpty() || state.attachments.isNotEmpty() || state.imagePreview != null) {
                 OutlinedButton(onClick = viewModel::clear) { Text("Clear") }
             }
             Button(
                 onClick = viewModel::deepDive,
-                enabled = !state.loading && state.topic.isNotBlank(),
+                enabled = !state.loading && (state.topic.isNotBlank() || state.attachments.isNotEmpty() || state.imagePreview != null),
             ) {
                 Text(if (state.loading) "Synthesizing concept…" else "Deep-Dive Concept")
             }

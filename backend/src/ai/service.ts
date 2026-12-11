@@ -64,6 +64,8 @@ export type SupportedProvider =
   | "agnes-2"
   // Second NVIDIA NIM model on the same key (Model Quad's fourth square).
   | "nvidia-2"
+  // Third NVIDIA NIM model on the same key (Page Agent floating widget).
+  | "nvidia-3"
   | "groq"
   | "cloudflare"
   | "cerebras"
@@ -1610,6 +1612,13 @@ export class AIService {
             model: process.env.NVIDIA_MODEL_2 || "nvidia/nemotron-3.5-lightning-30b-a3b",
           }),
         );
+        this.providers.set(
+          "nvidia-3",
+          new OpenAICompatProvider(spec, apiKey, {
+            name: "nvidia-3",
+            model: process.env.NVIDIA_MODEL_3 || "mistralai/mistral-large-4-1t-a52b",
+          }),
+        );
       }
     }
 
@@ -1735,6 +1744,7 @@ export class AIService {
       DIAGRAM_HUB_PROVIDER,
       "deepai",
       "nvidia-2",
+      "nvidia-3",
       "agnes-2",
       editorName,
       ...NOT_DURABLE,

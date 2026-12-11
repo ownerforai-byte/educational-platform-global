@@ -195,12 +195,34 @@ describe("home rail corpus", () => {
     );
     const stemLabels = new Set(HOME_RAIL_ROWS.map((row) => row.label));
     expect(entries.length).toBeGreaterThan(0);
+
+    const filler = /भर्ने चरणमा|to be filled|coming soon|placeholder/iu;
+    const ready: typeof entries = [];
     for (const entry of entries) {
+      // A card whose rows still hold filler text is NOT ready (it reads as a
+      // promise), so it must never stream — same rule as a TODO row.
+      const holdsFiller = entry.record.rows.some((row) => filler.test(row.text ?? ""));
+      if (holdsFiller) {
+        expect(entry.ready, `${entry.file} must not stream`).toBe(false);
+        continue;
+      }
       expect(entry.ready, `${entry.file}: ${entry.reasons.join("; ")}`).toBe(true);
+      ready.push(entry);
+    }
+
+    // Both language rails must actually have cards to stream, in both classes.
+    for (const subjectSlug of ["english", "nepali"]) {
+      const ofSubject = ready.filter((entry) => entry.subjectSlug === subjectSlug);
+      expect(
+        ofSubject.length,
+        `${subjectSlug} rail has no ready cards`,
+      ).toBeGreaterThanOrEqual(20);
+    }
+
+    for (const entry of ready) {
       for (const row of entry.record.rows) {
         expect(stemLabels.has(row.label), `${entry.file}: ${row.label}`).toBe(false);
         expect(row.kind).not.toBe("formula");
-        expect(row.text).not.toMatch(/भर्ने चरणमा|to be filled|coming soon|placeholder/iu);
       }
     }
   }, 60_000);

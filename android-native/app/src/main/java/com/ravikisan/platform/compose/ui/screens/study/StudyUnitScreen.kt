@@ -60,12 +60,23 @@ fun StudyUnitScreen(
 
     LaunchedEffect(unitId) { viewModel.load(unitId) }
 
+    val showOfflineNotes = state.noteFromCache && state.sections.isNotEmpty()
     // Default to native Kotlin NoteReader + JLaTeXMath whenever native sections are loaded
     // (or still loading); fall back to full interactive web chapter if no r-notes row exists.
-    val showNativeReader = !preferInteractiveWeb &&
-        (state.loading || state.sections.isNotEmpty() || state.webPath.isBlank())
+    val showNativeReader = showOfflineNotes || (!preferInteractiveWeb &&
+        (state.loading || state.error != null || state.sections.isNotEmpty() || state.webPath.isBlank()))
     val displayTitle = state.unit?.title
         ?: state.unitSlug.replace('-', ' ').replaceFirstChar { it.uppercase() }.ifBlank { "Study Unit" }
+
+    LaunchedEffect(unitId, displayTitle, state.subjectSlug, preferInteractiveWeb) {
+        val readerLabel = if (showNativeReader) "Native Study Notes" else "Interactive Web Chapter"
+        com.ravikisan.platform.compose.ui.components.agent.PageAgentContextBus.updateFrame(
+            routePattern = com.ravikisan.platform.compose.navigation.Routes.STUDY_UNIT,
+            frameSummary = "$readerLabel — ${state.subjectSlug}: $displayTitle",
+            topicOverride = displayTitle,
+            titleOverride = displayTitle,
+        )
+    }
 
     Scaffold(
         topBar = {
@@ -103,9 +114,6 @@ fun StudyUnitScreen(
                     }
                 },
                 actions = {
-                    // Owner 2026-12-08: bookmark icon on every content screen —
-                    // one tap saves the unit to the device-local bookmark list
-                    // (the server bookmark table only accepts resources ids).
                     val localContext = androidx.compose.ui.platform.LocalContext.current
                     var bookmarked by remember(unitId) {
                         mutableStateOf(
@@ -126,7 +134,7 @@ fun StudyUnitScreen(
                             tint = if (bookmarked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    if (state.webPath.isNotBlank() && state.sections.isNotEmpty()) {
+                    if (state.webPath.isNotBlank() && state.sections.isNotEmpty() && !showOfflineNotes) {
                         FilterChip(
                             selected = !showNativeReader,
                             onClick = { preferInteractiveWeb = showNativeReader },
@@ -216,7 +224,7 @@ fun StudyUnitScreen(
                         item {
                             Column(modifier = Modifier.fillMaxWidth()) {
                                 Text(
-                                    "No offline summary saved for this unit yet.",
+                                    "No native notes are published for this unit yet.",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -237,6 +245,16 @@ fun StudyUnitScreen(
                                     NoteSection(heading = section.heading, paragraphs = section.paragraphs)
                                 },
                             )
+                        }
+                    }
+                    if (onNavigatePath != null) {
+                        item {
+                            Button(
+                                onClick = { onNavigatePath.invoke("/downloads") },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text("Open Offline Study Packs")
+                            }
                         }
                     }
                 }

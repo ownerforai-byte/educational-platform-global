@@ -113,20 +113,29 @@ router.post(
         classLevel = "11",
         stepByStep = true,
         verification = true,
+        images,
       } = req.body as {
         problem?: string;
         subject?: "mathematics" | "physics" | "chemistry";
         classLevel?: "11" | "12" | "general";
         stepByStep?: boolean;
         verification?: boolean;
+        images?: unknown;
       };
 
-      if (!problem || typeof problem !== "string" || !problem.trim()) {
+      const validImages = Array.isArray(images)
+        ? images
+            .filter((img): img is string => typeof img === "string" && img.startsWith("data:image/"))
+            .slice(0, 4)
+        : [];
+
+      if ((!problem || typeof problem !== "string" || !problem.trim()) && validImages.length === 0) {
         res.status(400).json({ error: "A mathematical problem or derivation prompt is required." });
         return;
       }
 
-      const cleanProblem = problem.trim().slice(0, 4000);
+      const rawProblem = typeof problem === "string" ? problem.trim() : "";
+      const cleanProblem = (rawProblem || "Read the mathematical problem or derivation in the attached image(s) carefully and solve it step by step.").slice(0, 4000);
       const aiService = getService();
 
       const userPrompt = `Please solve the following ${subject.toUpperCase()} problem for Class ${classLevel}:
@@ -144,7 +153,11 @@ Format with clean KaTeX LaTeX syntax for all equations and expressions.`;
 
       const messages: AIChatMessage[] = [
         { role: "system", content: `${MATH_SOLVER_SYSTEM_PROMPT}\n\n${ANSWER_GUIDE_RULES}` },
-        { role: "user", content: userPrompt },
+        {
+          role: "user",
+          content: userPrompt,
+          ...(validImages.length > 0 ? { images: validImages } : {}),
+        },
       ];
 
       // Primary provider: Cerebras (qwen-3.8-27b) — industry-leading open-source math reasoning,

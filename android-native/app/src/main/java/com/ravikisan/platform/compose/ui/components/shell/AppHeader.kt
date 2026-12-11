@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -23,6 +24,7 @@ import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Science
@@ -89,6 +91,9 @@ fun AppHeader(
     canNavigateBack: Boolean = false,
     onNavigateBack: () -> Unit = {},
     onToggleTheme: () -> Unit = {},
+    // Null until the shell route is wired (RnNavHost), so an unwired header
+    // never renders a bell that does nothing.
+    onOpenNotifications: (() -> Unit)? = null,
     showExpandedSearchRow: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
@@ -128,6 +133,16 @@ fun AppHeader(
 
                 if (!showSearchRow) {
                     IconActionButton(Icons.Filled.Search, "Search the platform", onOpenSearch)
+                    Spacer(Modifier.width(6.dp))
+                }
+                // Web `notification-bell.tsx`: signed-in only, badge hidden at
+                // zero — the same `unreadCount` the app shell already fetches.
+                if (onOpenNotifications != null && state.user != null) {
+                    val openNotifications = onOpenNotifications
+                    NotificationBell(
+                        unreadCount = state.unreadCount,
+                        onClick = openNotifications,
+                    )
                     Spacer(Modifier.width(6.dp))
                 }
                 IconActionButton(
@@ -252,6 +267,37 @@ private fun IconActionButton(icon: ImageVector, label: String, onClick: () -> Un
             tint = colors.onSurfaceVariant,
             modifier = Modifier.size(16.dp),
         )
+    }
+}
+
+/** Web `notification-bell.tsx` — bell with the unread badge, hidden at zero. */
+@Composable
+private fun NotificationBell(unreadCount: Int, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Box {
+        IconActionButton(Icons.Filled.Notifications, "Notifications", onClick)
+        if (unreadCount > 0) {
+            val count = if (unreadCount > 9) "9+" else unreadCount.toString()
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .offset(x = 4.dp, y = (-4).dp)
+                    .clip(CircleShape)
+                    .background(colors.error)
+                    .padding(horizontal = 4.dp, vertical = 1.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = count,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                    ),
+                    color = colors.onError,
+                    maxLines = 1,
+                )
+            }
+        }
     }
 }
 

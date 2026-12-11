@@ -64,5 +64,28 @@
       "caption": "Projectile trajectory with velocity components",
       "searchQuery": "projectile motion trajectory components diagram class 11 physics"
     }
+  ],
+  "keyPoints": [
+    "Distance is scalar, displacement is vector; they are equal only for straight-line one-way motion.",
+    "Acceleration is the rate of change of velocity, not of speed.",
+    "A projectile has constant horizontal velocity and constant vertical acceleration g."
+  ],
+  "formulas": [
+    "v = u + at",
+    "s = ut + ½at²",
+    "v² = u² + 2as",
+    "Range of a projectile: R = u² sin 2θ / g",
+    "Maximum height: H = u² sin²θ / (2g)",
+    "Time of flight: T = 2u sin θ / g"
+  ],
+  "examples": [
+    "A body starts from rest with a = 2 m/s²; after 5 s, v = 10 m/s and s = 25 m.",
+    "A ball thrown at 20 m/s at 30° reaches H = (400 × 0.25)/19.6 ≈ 5.1 m.",
+    "For the same launch speed, range is maximum at 45° because sin 2θ peaks there."
+  ],
+  "mcqs": [
+    "A body thrown vertically upward has zero velocity but non-zero acceleration at: (a) the ground (b) half the height (c) the highest point (d) never — Answer: (c).",
+    "For a projectile, the horizontal component of velocity: (a) changes with time (b) stays constant (c) becomes zero at the top (d) reverses — Answer: (b).",
+    "The slope of a velocity-time graph gives: (a) displacement (b) acceleration (c) distance (d) speed — Answer: (b)."
   ]
 }

@@ -33,8 +33,14 @@ export const HOME_RAIL_CLASS_SLUGS = [
   HOME_RAIL_CLASS_12_SLUG,
 ] as const;
 export const HOME_RAIL_SCHEMA = "home-rail/v1";
-/** The home page shows one featured card from a few units per class/subject. */
-export const HOME_RAIL_MAX_HOME_CARDS_PER_SUBJECT = 6;
+/**
+ * The home page shows one featured card from each of eight units per
+ * class/subject — breadth over repetition, so a rail reads as a tour of the
+ * subject instead of eight cards about the same chapter. Matches
+ * `RailSubjects.MAX_HOME_CARDS_PER_SUBJECT` in the native app, which is
+ * generated from the same corpus by content-tools/native-rails-catalog.mjs.
+ */
+export const HOME_RAIL_MAX_HOME_CARDS_PER_SUBJECT = 8;
 export const HOME_RAIL_MAX_HOME_CARDS_PER_UNIT = 1;
 export const RAIL_FILE_SUFFIX = ".rail.json";
 /**
@@ -237,6 +243,29 @@ function isTodo(text: unknown): boolean {
   );
 }
 
+/**
+ * Scaffolding markers: text a filler pass left behind, i.e. "to be filled".
+ *
+ * `scripts/build-note-interfaces.mjs` seeds language notes with sentences such
+ * as "… घोषणा तालिका भर्ने चरणमा (english-plan.md §3b)". A card whose row is one
+ * of those is NOT written — it reads as a promise, so it must never stream on
+ * a rail, exactly like a `TODO` row. Substring (not prefix) matching matters:
+ * the marker sits mid-sentence.
+ */
+export const RAIL_SCAFFOLD_MARKERS: readonly string[] = [
+  "भर्ने चरणमा",
+  "to be filled",
+  "coming soon",
+  "placeholder",
+];
+
+/** True when a row (or any part of a card) still holds filler text. */
+export function hasScaffoldText(text: unknown): boolean {
+  if (typeof text !== "string") return false;
+  const lower = text.toLowerCase();
+  return RAIL_SCAFFOLD_MARKERS.some((marker) => lower.includes(marker.toLowerCase()));
+}
+
 /** Minimal shape check for a parsed rails file (the strict gate ignores `rails/` by path). */
 export function checkRailShape(value: unknown): string[] {
   const problems: string[] = [];
@@ -295,6 +324,8 @@ export function railReadiness(record: HomeRailFile): string[] {
       reasons.push(`missing row "${want.label}"`);
     } else if (isTodo(row.text)) {
       reasons.push(`row "${want.label}" is unwritten`);
+    } else if (hasScaffoldText(row.text)) {
+      reasons.push(`row "${want.label}" still holds filler text`);
     }
   }
   if (isTodo(record.card?.title)) reasons.push("card.title is unwritten");
@@ -336,12 +367,54 @@ export function buildRailSkeleton(
   };
 }
 
+/** How many conceptual figures a card carries — its diagram weight. */
+function railFigureCount(record: HomeRailFile): number {
+  return (Array.isArray(record.rows) ? record.rows : []).filter(
+    (row) => typeof row?.figure?.svg === "string" && row.figure.svg.trim().length > 0,
+  ).length;
+}
+
+/**
+ * Home-mode file order for one unit: the card that carries the most
+ * conceptual diagrams first, then the canonical unit card, then by name.
+ *
+ * Without this the shortlist always took `<unit>.rail.json` — the unit's
+ * overview card, which is authored without drawings — so the home rails
+ * streamed text-only cards even though 2 270 figures sit in the corpus.
+ * Picking the illustrated card keeps every streamed card a labelled diagram
+ * (see `RailFigureBox`), which is the whole point of the rail.
+ */
+function rankFilesForHome(railsDir: string, files: string[], unitId: string): string[] {
+  const canonical = `${unitId}${RAIL_FILE_SUFFIX}`;
+  const scored = files.map((file) => {
+    let figures = 0;
+    try {
+      figures = railFigureCount(
+        JSON.parse(fs.readFileSync(path.join(railsDir, file), "utf8")) as HomeRailFile,
+      );
+    } catch {
+      figures = 0;
+    }
+    return { file, figures };
+  });
+  scored.sort((a, b) => {
+    if (b.figures !== a.figures) return b.figures - a.figures;
+    if (a.file === canonical) return -1;
+    if (b.file === canonical) return 1;
+    return a.file.localeCompare(b.file);
+  });
+  return scored.map((entry) => entry.file);
+}
+
 /**
  * Load `rails/*.rail.json` cards in syllabus order. By default this scans the
  * full corpus for authoring tools and tests; the home page can pass a per-
  * subject ready-card limit to avoid reading the entire corpus on each request.
  * Never throws: missing dirs contribute no entries and broken files are
  * reported as unreadable entries (the rail itself only renders ready cards).
+ *
+ * In home mode (a finite per-unit cap) each unit offers its most-illustrated
+ * card first, so the streamed cards carry their conceptual diagrams.
  */
 export function loadHomeRailCorpus(
   corpusRoot = findCorpusRoot(),
@@ -376,7 +449,10 @@ export function loadHomeRailCorpus(
             if (b === canonical) return 1;
             return a.localeCompare(b);
           });
-        for (const file of files) {
+        const ordered = Number.isFinite(maxReadyEntriesPerUnit)
+          ? rankFilesForHome(railsDir, files, unit.id)
+          : files;
+        for (const file of ordered) {
           const abs = path.join(railsDir, file);
           const rel = path
             .relative(corpusRoot, abs)

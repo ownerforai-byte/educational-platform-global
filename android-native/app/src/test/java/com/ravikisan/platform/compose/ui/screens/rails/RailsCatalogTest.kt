@@ -59,6 +59,53 @@ class RailsCatalogTest {
         }
     }
 
+    /**
+     * Every rail must actually stream. English and Nepali used to come out of
+     * the generator empty (their cards were filed under STEM row labels and
+     * rejected by readiness), so the two language rails showed "being
+     * authored" on the Home surface while the corpus had hundreds of cards.
+     */
+    @Test
+    fun `every subject has a populated home shortlist`() {
+        RailSubjects.ALL.forEach { subject ->
+            val home = RailsCatalog.homePathsFor(subject.slug)
+            assertTrue(
+                "${subject.slug} has no home cards",
+                home.size >= RailSubjects.MAX_HOME_CARDS_PER_SUBJECT,
+            )
+        }
+    }
+
+    /**
+     * Breadth: at most one shortlisted card per unit, so a rail walks through
+     * many units instead of repeating the first one alphabetically.
+     */
+    @Test
+    fun `home shortlist takes at most one card per unit`() {
+        RailSubjects.ALL.forEach { subject ->
+            // class + unit: a unit slug exists once per class (class-11 and
+            // class-12 both have `language-development`, `sahitya-adhyayan`, …)
+            val units = RailsCatalog.homePathsFor(subject.slug)
+                .map { path ->
+                    val parts = path.removePrefix("visuals/rails/").split('/')
+                    "${parts[0]}/${parts[2]}"
+                }
+            assertEquals("${subject.slug} repeats a unit", units.distinct(), units)
+        }
+    }
+
+    /** The rails carry diagrams, so no shortlisted card may be figure-less. */
+    @Test
+    fun `every home card is a rails card file`() {
+        RailSubjects.ALL.forEach { subject ->
+            RailsCatalog.homePathsFor(subject.slug).forEach { path ->
+                assertTrue(path, path.startsWith("visuals/rails/"))
+                assertTrue(path, path.endsWith(".rail.json"))
+                assertTrue(path, path.contains("/${subject.slug}/"))
+            }
+        }
+    }
+
     @Test
     fun `unknown subject yields empty lists`() {
         assertTrue(RailsCatalog.pathsFor("astronomy").isEmpty())
@@ -152,5 +199,33 @@ class RailReadinessTest {
         assertTrue(RailReadiness.isTodo("   "))
         assertTrue(RailReadiness.isTodo(" TODO later"))
         assertFalse(RailReadiness.isTodo("Written"))
+    }
+
+    /**
+     * Filler left by a seeding pass ("… घोषणा तालिका भर्ने चरणमा") sits
+     * mid-sentence, so it is matched as a SUBSTRING and must keep the card off
+     * the rail — a promise is not a written row.
+     */
+    @Test
+    fun `filler text keeps a card off the rail`() {
+        assertTrue(RailReadiness.isScaffold("## २. सारांश — नियम तालिका भर्ने चरणमा (§3b)।"))
+        assertTrue(RailReadiness.isScaffold("This row is still to be filled in."))
+        assertTrue(RailReadiness.isScaffold("Placeholder for the derivation"))
+        assertFalse(RailReadiness.isScaffold("Benzene has equal C-C bonds of 1.39 Å."))
+        assertFalse(RailReadiness.isScaffold(null))
+
+        assertFalse(RailReadiness.isWritten("TODO: later"))
+        assertFalse(RailReadiness.isWritten("   "))
+        assertTrue(RailReadiness.isWritten("Written content"))
+
+        val filler = readyPhysics.copy(
+            rows = readyPhysics.rows.map {
+                if (it.label == "Solved") it.copy(text = "Exercise set — भर्ने चरणमा (§3b)") else it
+            },
+        )
+        assertTrue(
+            RailReadiness.reasons(filler).contains("row \"Solved\" still holds filler text"),
+        )
+        assertNull(RailReadiness.toSlide(filler, "visuals/rails/x.rail.json"))
     }
 }

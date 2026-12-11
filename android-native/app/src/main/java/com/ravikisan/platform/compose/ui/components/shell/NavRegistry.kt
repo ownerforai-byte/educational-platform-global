@@ -152,7 +152,8 @@ val QUICK_LINKS: List<QuickLink> = listOf(
     QuickLink("/home", "Home", MEMBER),
     QuickLink("/class-11-notes", "Class 11", PLUS),
     QuickLink("/class-12-notes", "Class 12", PLUS),
-    QuickLink("/subjects", "Subjects", MEMBER),
+    // PLUS rung matches web navMinLevel + tab rung + tierGate(SUBJECTS).
+    QuickLink("/subjects", "Subjects", PLUS),
     QuickLink("/lab", "Labs", PLUS),
     QuickLink("/quiz", "Quiz", PLUS),
     QuickLink("/chat", "AI", PLUS),
@@ -179,10 +180,12 @@ data class AppTab(
  */
 val APP_TABS: List<AppTab> = listOf(
     AppTab("home", "/home", "Home", Icons.Filled.Home, MEMBER),
-    AppTab("subjects", "/subjects", "Learn", Icons.Filled.MenuBook, MEMBER),
+    // PLUS rung matches the destination tierGate(SUBJECTS) + web quickLinkMinTier.
+    AppTab("subjects", "/subjects", "Learn", Icons.Filled.MenuBook, PLUS),
     AppTab("ai", "/ai", "AI Tools", Icons.Filled.SmartToy, PLUS),
     AppTab("community", "/ai/community", "Community", Icons.Filled.Groups, GUEST),
-    AppTab("profile", "/profile", "Info", Icons.Filled.Info, PLUS),
+    // MEMBER rung matches the ungated profile destination + webTier("profile").
+    AppTab("profile", "/profile", "Info", Icons.Filled.Info, MEMBER),
 )
 
 /** Website `ACCESS_LABELS` — the rung chip text on cards and menus. */

@@ -66,5 +66,26 @@
       "caption": "Triangle and parallelogram law of vector addition",
       "searchQuery": "triangle law parallelogram law vector addition diagram physics"
     }
+  ],
+  "keyPoints": [
+    "A vector needs both magnitude and direction; a scalar needs magnitude only.",
+    "Only vectors of the same kind can be added; the result is a single vector.",
+    "The dot product gives a scalar, the cross product gives a vector perpendicular to both."
+  ],
+  "formulas": [
+    "Resultant of two vectors: R = √(A² + B² + 2AB cos θ)",
+    "Dot product: A·B = AB cos θ = AₓBₓ + A_yB_y + A_zB_z",
+    "Cross product magnitude: |A × B| = AB sin θ",
+    "Unit vector along A: Â = A / |A|"
+  ],
+  "examples": [
+    "Two forces of 3 N and 4 N act at 90°: R = √(9 + 16) = 5 N, at tan⁻¹(4/3) = 53° to the 3 N force.",
+    "For A = 2i + 3j and B = i - j, A·B = 2 - 3 = -1, so the angle is obtuse.",
+    "The component of a 10 N force along a 30° incline is 10 cos 30° = 8.66 N."
+  ],
+  "mcqs": [
+    "Two equal vectors have a resultant equal to either of them. The angle between them is: (a) 60° (b) 90° (c) 120° (d) 180° — Answer: (c) 120°.",
+    "If A·B = 0 and neither vector is zero, the vectors are: (a) parallel (b) antiparallel (c) perpendicular (d) equal — Answer: (c).",
+    "Which is a vector quantity? (a) work (b) torque (c) energy (d) power — Answer: (b) torque."
   ]
 }

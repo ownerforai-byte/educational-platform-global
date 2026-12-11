@@ -56,7 +56,7 @@ class StudyUnitViewModel @Inject constructor(
 
     /**
      * Resolve the unit metadata (units endpoint, offline-tolerant) and then the
-     * note content chain: catalog (`/api/mobile/notes?chapter=<unit title>`)
+     * note content chain: catalog (`/api/mobile/notes?subject=<subject slug>&chapter=<unit title>`)
      * → content (`/api/r-notes/:id`). Every hop serves the Room cache offline.
      */
     fun load(routeArg: String) {
@@ -135,7 +135,7 @@ class StudyUnitViewModel @Inject constructor(
             }
             // 2. Notes catalog for this chapter (unit title == chapter name).
             val unit = _state.value.unit ?: return@launch
-            when (val catalogResult = repository.loadNotes(subject = null, chapter = unit.title)) {
+            when (val catalogResult = repository.loadNotes(subject = subjectSlug, chapter = unit.title)) {
                 is SyllabusRepository.Result.Unavailable -> {
                     _state.value = _state.value.copy(error = catalogResult.message)
                     return@launch

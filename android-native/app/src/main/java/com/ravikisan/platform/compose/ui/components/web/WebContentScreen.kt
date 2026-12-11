@@ -420,6 +420,19 @@ fun WebContentScreen(
                     onPageFinished = { view ->
                         isLoading = false
                         canGoBack = view.canGoBack()
+                        val webTitle = view.title?.trim()
+                            ?.takeIf { it.isNotEmpty() && !it.startsWith("http", ignoreCase = true) }
+                            ?: title
+                        val webPath = view.url?.substringBefore('?')
+                            ?.removePrefix("https://harindrasah.com.np")
+                            ?.ifBlank { "/" }
+                            ?: path
+                        com.ravikisan.platform.compose.ui.components.agent.PageAgentContextBus.updateFrame(
+                            routePattern = "web-page?path={path}&title={title}",
+                            frameSummary = "Web view: $webPath",
+                            topicOverride = webTitle,
+                            titleOverride = webTitle,
+                        )
                     },
                     onMainFrameError = { desc ->
                         isLoading = false

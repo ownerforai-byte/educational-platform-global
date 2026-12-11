@@ -371,7 +371,8 @@ fun SettingsScreen(
                     onNavigatePath("/profile")
                 }
                 SettingsLink(Icons.Filled.Trash2, RnAccent.rose, "Request account deletion", "Verified by support before deletion") {
-                    openUrl(context, "https://harindrasah.com.np/legal/delete-account")
+                    // Native legal screen (Routes.LEGAL_DELETE_ACCOUNT) — stay in-app.
+                    onNavigatePath("/legal/delete-account")
                 }
                 // Sign out lives ONLY on the Profile page (owner direction);
                 // Settings just shows who is signed in on this device.

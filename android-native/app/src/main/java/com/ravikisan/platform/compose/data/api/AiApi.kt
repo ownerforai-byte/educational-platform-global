@@ -17,6 +17,8 @@ import com.ravikisan.platform.compose.core.contract.HistorySearchRequestDto
 import com.ravikisan.platform.compose.core.contract.HistorySearchResponseDto
 import com.ravikisan.platform.compose.core.contract.MathSolveRequestDto
 import com.ravikisan.platform.compose.core.contract.MathSolveResponseDto
+import com.ravikisan.platform.compose.core.contract.PageAgentRequestDto
+import com.ravikisan.platform.compose.core.contract.PageAgentResponseDto
 import com.ravikisan.platform.compose.core.contract.QuizHistoryDetailDto
 import com.ravikisan.platform.compose.core.contract.QuizHistoryListResponseDto
 import com.ravikisan.platform.compose.core.contract.SaveChatHistoryRequestDto
@@ -71,6 +73,13 @@ interface AiApi {
         @Body body: DeepDiveRequestDto,
         @Header("Authorization") authorization: String? = null,
     ): Response<DeepDiveResponseDto>
+
+    /** `POST /api/ai/page-agent` — Context-aware floating Page Agent backed by 3 NIM models + web search. */
+    @POST("api/ai/page-agent")
+    suspend fun pageAgent(
+        @Body body: PageAgentRequestDto,
+        @Header("Authorization") authorization: String? = null,
+    ): Response<PageAgentResponseDto>
 
     /** `POST /api/ai/generate-questions` — quiz generation, five formats. */
     @POST("api/ai/generate-questions")

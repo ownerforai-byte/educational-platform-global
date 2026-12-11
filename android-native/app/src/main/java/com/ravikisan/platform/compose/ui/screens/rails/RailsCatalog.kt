@@ -1,26 +1,31 @@
 package com.ravikisan.platform.compose.ui.screens.rails
 
 /**
- * Static manifest of home-rail card paths, generated from the authored
- * corpus under content/visuals/rails (class-11 first, then class-12; unit
- * directories alphabetical, a unit's canonical card before its extras).
+ * Static manifest of home-rail card paths, GENERATED from the authored corpus
+ * under content/visuals/rails by `content-tools/native-rails-catalog.mjs`.
+ * Do not hand-edit — regenerate it when rail files are added, renamed or
+ * removed:
  *
- * The app cannot list a content directory at runtime, so this manifest is
- * the path list the rails repository fetches through
+ *     node content-tools/native-rails-catalog.mjs
+ *
+ * The app cannot list a content directory at runtime, so this manifest is the
+ * path list the rails repository fetches through
  * SyllabusRepository.loadContentFile ("visuals/rails/..." is served by
- * GET /api/ravikishan-notes). REGENERATE IT when rail files are added,
- * renamed or removed: the corpus is the source of truth, this file is a port.
+ * GET /api/ravikishan-notes).
  *
- *  - pathsBySubject: EVERY rail file, for any surface that needs all cards.
- *  - homePathsBySubject: the Home surface shortlist - the first
- *    RailSubjects.MAX_HOME_CARDS_PER_SUBJECT ready cards per subject,
- *    computed with the same readiness rules RailReadiness applies at
- *    runtime (draft, TODO rows, unwritten tag/title skipped). English and
- *    Nepali are empty until their canonical cards are regenerated from
- *    validated concept records (website: topic-rails.ts).
+ *  - pathsBySubject: EVERY rail file, in the order a student reads it —
+ *    class 11 before class 12, subjects in website order, units in official
+ *    syllabus order (frontend/lib/core/syllabus.ts), a unit's canonical card
+ *    before its extra topic cards.
+ *  - homePathsBySubject: the Home shortlist — up to
+ *    RailSubjects.MAX_HOME_CARDS_PER_SUBJECT ready cards per subject, at most
+ *    ONE per unit, so a rail walks through many units instead of repeating
+ *    one. The card carrying the most conceptual figures wins its unit, six
+ *    cards come from class 11 and two from class 12, and readiness follows
+ *    RailReadiness at generation time as well as at runtime.
  *
- * Counts: 1290 rail files (physics 381, chemistry 290, biology 193, mathematics 178, english 146, nepali 102);
- * home shortlist physics 6, chemistry 6, biology 6, mathematics 6, english 0, nepali 0.
+ * Coverage: 1290 rail files (physics 381, chemistry 290, biology 193, mathematics 178, english 146, nepali 102);
+ * home shortlist physics 8, chemistry 8, biology 8, mathematics 8, english 8, nepali 8.
  */
 object RailsCatalog {
 
@@ -1331,40 +1336,64 @@ object RailsCatalog {
 
     val homePathsBySubject: Map<String, List<String>> = mapOf(
         "physics" to listOf(
-            "visuals/rails/class-11/physics/capacitor/capacitor.rail.json",
-            "visuals/rails/class-11/physics/capacitor/capacitor--01-capacitance-and-capacitor.rail.json",
-            "visuals/rails/class-11/physics/capacitor/capacitor--02-parallel-plate-capacitor.rail.json",
-            "visuals/rails/class-11/physics/capacitor/capacitor--03-combination-of-capacitors.rail.json",
             "visuals/rails/class-11/physics/capacitor/capacitor--03-energy-of-a-charged-capacitor.rail.json",
-            "visuals/rails/class-11/physics/capacitor/capacitor--04-energy-of-charged-capacitor.rail.json",
+            "visuals/rails/class-11/physics/circular-motion/circular-motion--01-angular-displacement-velocity-and-acceleration.rail.json",
+            "visuals/rails/class-11/physics/dc-circuits/dc-circuits--01-electric-current-drift-velocity.rail.json",
+            "visuals/rails/class-11/physics/dispersion/dispersion--01-dispersive-power.rail.json",
+            "visuals/rails/class-11/physics/dynamics/dynamics--02-conservation-linear-momentum.rail.json",
+            "visuals/rails/class-11/physics/elasticity/elasticity--01-hooke-law-force-constant.rail.json",
+            "visuals/rails/class-12/physics/alternating-current/alternating-current--01-ac-voltage-resistor-inductor-capacitor.rail.json",
+            "visuals/rails/class-12/physics/communication-systems/communication-systems--01-communication-elements.rail.json",
         ),
         "chemistry" to listOf(
-            "visuals/rails/class-11/chemistry/aromatic-hydrocarbons/aromatic-hydrocarbons.rail.json",
-            "visuals/rails/class-11/chemistry/aromatic-hydrocarbons/aromatic-hydrocarbons--01-aromatic-compounds.rail.json",
             "visuals/rails/class-11/chemistry/aromatic-hydrocarbons/aromatic-hydrocarbons--01-introduction-and-characteristics-of-arom-1ed9ja.rail.json",
-            "visuals/rails/class-11/chemistry/aromatic-hydrocarbons/aromatic-hydrocarbons--02-benzene.rail.json",
-            "visuals/rails/class-11/chemistry/aromatic-hydrocarbons/aromatic-hydrocarbons--02-huckel-s-rule-of-aromaticity.rail.json",
-            "visuals/rails/class-11/chemistry/aromatic-hydrocarbons/aromatic-hydrocarbons--02-kekule-structure-of-benzene-resonance-an-1vq5mm.rail.json",
+            "visuals/rails/class-11/chemistry/atomic-structure/atomic-structure--03-spectrum-of-hydrogen-atom.rail.json",
+            "visuals/rails/class-11/chemistry/basic-concept-of-organic-chemistry/basic-concept-of-organic-chemistry--01-introduction-to-organic-chemistry-and-or-mn3612.rail.json",
+            "visuals/rails/class-11/chemistry/bio-inorganic-chemistry/bio-inorganic-chemistry--01-bio-inorganic-intro.rail.json",
+            "visuals/rails/class-11/chemistry/chemical-bonding-and-shapes-of-molecules/chemical-bonding-and-shapes-of-molecules--01-ionic-covalent-bond.rail.json",
+            "visuals/rails/class-11/chemistry/chemical-equilibrium/chemical-equilibrium--01-dynamic-equilibrium.rail.json",
+            "visuals/rails/class-12/chemistry/alcohols-phenols-ethers/alcohols-phenols-ethers--01-alcohols-classification-preparation-phys-8m9kjb.rail.json",
+            "visuals/rails/class-12/chemistry/aldehydes-ketones-carboxylic-acids/aldehydes-ketones-carboxylic-acids--01-aldehydes-and-ketones-preparation-physic-k8zyrt.rail.json",
         ),
         "biology" to listOf(
-            "visuals/rails/class-11/biology/biomolecules-and-cell-biology/biomolecules-and-cell-biology.rail.json",
-            "visuals/rails/class-11/biology/biomolecules-and-cell-biology/biomolecules-and-cell-biology--00-biotechnology-applications-and-ethical-c-djwr0t.rail.json",
-            "visuals/rails/class-11/biology/biomolecules-and-cell-biology/biomolecules-and-cell-biology--00-cell-structure-and-organelles.rail.json",
-            "visuals/rails/class-11/biology/biomolecules-and-cell-biology/biomolecules-and-cell-biology--00-ecology-and-ecosystems.rail.json",
-            "visuals/rails/class-11/biology/biomolecules-and-cell-biology/biomolecules-and-cell-biology--00-environmental-science-and-sustainability.rail.json",
-            "visuals/rails/class-11/biology/biomolecules-and-cell-biology/biomolecules-and-cell-biology--00-evolution-and-natural-selection.rail.json",
+            "visuals/rails/class-11/biology/biomolecules-and-cell-biology/biomolecules-and-cell-biology--01-biomolecules-functions.rail.json",
+            "visuals/rails/class-11/biology/biota-and-environment/biota-and-environment--01-animal-adaptation-aquatic-terrestrial-an-rhn9ss.rail.json",
+            "visuals/rails/class-11/biology/conservation-biology/conservation-biology--01-biodiversity-conservation.rail.json",
+            "visuals/rails/class-11/biology/ecology/ecology--01-ecosystem-ecology.rail.json",
+            "visuals/rails/class-11/biology/evolutionary-biology/evolutionary-biology--01-origin-life.rail.json",
+            "visuals/rails/class-11/biology/faunal-diversity/faunal-diversity--01-protista-outline-classification-protozoa-vgtu40.rail.json",
+            "visuals/rails/class-12/biology/biodiversity-and-conservation/biodiversity-and-conservation--02-patterns-of-biodiversity-global-and-nepal.rail.json",
+            "visuals/rails/class-12/biology/biotechnology-applications/biotechnology-applications--01-biotechnological-applications-in-agricul-18tgwh.rail.json",
         ),
         "mathematics" to listOf(
-            "visuals/rails/class-11/mathematics/algebra/algebra.rail.json",
-            "visuals/rails/class-11/mathematics/algebra/algebra--00-minors-cofactors-determinants.rail.json",
             "visuals/rails/class-11/mathematics/algebra/algebra--01-function-domain-and-range-of-a-function--4h3mgy.rail.json",
-            "visuals/rails/class-11/mathematics/algebra/algebra--01-logic-and-set-statements-logical-connect-thpgwm.rail.json",
-            "visuals/rails/class-11/mathematics/algebra/algebra--02-real-numbers-geometric-representation-of-1tv9zm.rail.json",
-            "visuals/rails/class-11/mathematics/algebra/algebra--02-sequence-and-series-arithmetic-geometric-sbnqzx.rail.json",
+            "visuals/rails/class-11/mathematics/analytic-geometry/analytic-geometry--01-straight-line-length-of-perpendicular-fr-grk2m4.rail.json",
+            "visuals/rails/class-11/mathematics/calculus/calculus--00-limits-and-continuity.rail.json",
+            "visuals/rails/class-11/mathematics/computational-methods-or-mechanics/computational-methods-or-mechanics--01-numerical-computation-roots-of-algebraic-o0f4c4.rail.json",
+            "visuals/rails/class-11/mathematics/statistics-and-probability/statistics-and-probability--01-measure-of-dispersion-standard-deviation-dd60ed.rail.json",
+            "visuals/rails/class-11/mathematics/trigonometry/trigonometry--06-trigonometric-ratios-and-identities.rail.json",
+            "visuals/rails/class-12/mathematics/differential-equations/differential-equations--01-formation-differential-equations.rail.json",
+            "visuals/rails/class-12/mathematics/differentiation/differentiation--01-derivatives-algebraic-trig.rail.json",
         ),
         "english" to listOf(
+            "visuals/rails/class-11/english/critical-thinking/critical-thinking--01-critical-thinking.rail.json",
+            "visuals/rails/class-11/english/language-and-grammar/language-and-grammar--01-grammar-and-usage.rail.json",
+            "visuals/rails/class-11/english/language-development/language-development--01-unit-1-education-and-humanity.rail.json",
+            "visuals/rails/class-11/english/literature-essays-plays/literature-essays-plays--01-essay-1-sharing-tradition-frank-lapena.rail.json",
+            "visuals/rails/class-11/english/reading-and-comprehension/reading-and-comprehension--01-reading-comprehension.rail.json",
+            "visuals/rails/class-11/english/writing-and-composition/writing-and-composition--06-essay-writing.rail.json",
+            "visuals/rails/class-12/english/grammar/grammar--01-tenses-and-their-uses.rail.json",
+            "visuals/rails/class-12/english/language-development/language-development--01-unit-1-critical-thinking.rail.json",
         ),
         "nepali" to listOf(
+            "visuals/rails/class-11/nepali/bhasha-ra-vyakarana/bhasha-ra-vyakarana--00-shabda-srot.rail.json",
+            "visuals/rails/class-11/nepali/katha-natak-ra-sanskriti/katha-natak-ra-sanskriti--01-कथासाहित्य.rail.json",
+            "visuals/rails/class-11/nepali/lekhan-ra-rachana/lekhan-ra-rachana--01-निबन्ध-लेखन.rail.json",
+            "visuals/rails/class-11/nepali/sahitya-adhyayan/sahitya-adhyayan--01-साहित्यिक-रूप-र-शैली.rail.json",
+            "visuals/rails/class-12/nepali/bhasha-tatha-vyakaran/bhasha-tatha-vyakaran--03-बहुव्रीहि-कर्मधारय-द्वन्द्व-समास.rail.json",
+            "visuals/rails/class-12/nepali/lekhan-koushal/lekhan-koushal--02-पत्र-लेखन-आधिकारिक-र-अनौपचारिक.rail.json",
+            "visuals/rails/class-12/nepali/sahitya-adhyayan/sahitya-adhyayan--01-कविता-र-गीत-रस-अलङ्कार-छन्द.rail.json",
+            "visuals/rails/class-12/nepali/sanskriti-tatha-samaj/sanskriti-tatha-samaj--01-नेपाली-संस्कृति-र-परम्परा.rail.json",
         ),
     )
 

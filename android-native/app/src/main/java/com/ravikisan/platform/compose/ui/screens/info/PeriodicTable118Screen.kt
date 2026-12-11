@@ -23,7 +23,9 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -114,6 +116,22 @@ private val PERIOD_ROWS = listOf(1, 2, 3, 4, 5, 6, 7, 9, 10)
 private const val GRID_COLS = 18
 
 @Composable
+private fun PeriodicModeRow(mode: Int, onMode: (Int) -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FilterChip(
+            selected = mode == 0,
+            onClick = { onMode(0) },
+            label = { Text("Element table", style = MaterialTheme.typography.labelSmall) },
+        )
+        FilterChip(
+            selected = mode == 1,
+            onClick = { onMode(1) },
+            label = { Text("Blocks & CEE", style = MaterialTheme.typography.labelSmall) },
+        )
+    }
+}
+
+@Composable
 fun PeriodicTable118Screen(
     isAdvanced: Boolean = false,
     modifier: Modifier = Modifier,
@@ -124,6 +142,10 @@ fun PeriodicTable118Screen(
     var search by remember { mutableStateOf("") }
     var category by remember { mutableStateOf("all") }
     var selected by remember { mutableStateOf<ChemElement?>(null) }
+    // 0 = the element table, 1 = the s/p/d/f block explorer with CEE facts.
+    // Without the second mode the app showed the grid but none of the website's
+    // exam traps, trend statements or CEE high-frequency content.
+    var mode by rememberSaveable { mutableStateOf(0) }
     val scheme = MaterialTheme.colorScheme
 
     val filtered = remember(elements, search, category) {
@@ -138,11 +160,51 @@ fun PeriodicTable118Screen(
     val filtering = search.isNotBlank() || category != "all"
     val shown = selected ?: filtered.firstOrNull()
 
+    LaunchedEffect(selected?.number, category, mode, isAdvanced) {
+        val routeKey = if (isAdvanced) {
+            com.ravikisan.platform.compose.navigation.Routes.AD_P_TABLE
+        } else {
+            com.ravikisan.platform.compose.navigation.Routes.PERIODIC_TABLE
+        }
+        val activeElement = selected
+        val (topicLabel, summary) = when {
+            mode == 1 -> "s/p/d/f Block Explorer" to "Exploring s, p, d, f blocks & CEE periodic table trends"
+            activeElement != null -> "${activeElement.name} (${activeElement.symbol}, Z=${activeElement.number})" to
+                "Element ${activeElement.name} (${activeElement.symbol}, Z=${activeElement.number}, ${activeElement.category}, row ${activeElement.row}, col ${activeElement.col})"
+            category != "all" -> "Periodic Table: $category" to "Filtered element category: $category"
+            else -> "Periodic Table (118 Elements)" to "118 elements table & CEE periodic trends overview"
+        }
+        com.ravikisan.platform.compose.ui.components.agent.PageAgentContextBus.updateFrame(
+            routePattern = routeKey,
+            frameSummary = summary,
+            topicOverride = topicLabel,
+            titleOverride = if (activeElement != null) {
+                "${activeElement.name} (${activeElement.symbol}) — Periodic Table"
+            } else if (isAdvanced) {
+                "Ad P Table & CEE"
+            } else {
+                "Periodic Table & CEE"
+            },
+        )
+    }
+
+    if (mode == 1) {
+        Column(modifier = modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp)) {
+            PeriodicModeRow(mode = mode, onMode = { mode = it })
+            Spacer(Modifier.height(10.dp))
+            PeriodicBlockExplorer(modifier = Modifier.weight(1f))
+        }
+        return
+    }
+
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 16.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        item(key = "mode") {
+            PeriodicModeRow(mode = mode, onMode = { mode = it })
+        }
         item(key = "head") {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(

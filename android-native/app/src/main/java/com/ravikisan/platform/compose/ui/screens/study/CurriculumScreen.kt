@@ -11,9 +11,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -22,6 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
@@ -255,7 +258,9 @@ fun CurriculumScreen(
     // Classes 6–10 have no owning section on the website, so SparkGate leaves
     // them open above sign-in (CurriculumSections.forTrack returns null for them).
     val section = CurriculumSections.forTrack(entry.classSlug)
-    val needsSignIn = access == StudyAccessLevel.GUEST
+    // A guest may browse the Learn index and bundled lower-grade syllabus;
+    // class 11/12 tracks retain their sign-in + tier policy via [section].
+    val needsSignIn = access == StudyAccessLevel.GUEST && section != null
     val locked = section?.let { !hasStudyLevel(access, it.minTier) } == true
 
     Column(Modifier.fillMaxSize()) {
@@ -318,7 +323,8 @@ private fun LowerClassHubSurface(
             ?: "Every subject structured in official board syllabus sequence.",
     ) {
         item { StatPillRow(stats = listOf("Subjects" to klass.subjects.size.toString())) }
-        items(klass.subjects, key = { it.slug }) { row ->
+        subjectPairs("lower:" + entry.classSlug, klass.subjects.size) { index, modifier ->
+            val row = klass.subjects[index]
             SubjectIdentityCard(
                 glyph = CurriculumSurfaceMeta.subjectGlyph(row.slug),
                 name = row.name,
@@ -328,6 +334,7 @@ private fun LowerClassHubSurface(
                 meta = "${row.units.size} Units",
                 dock = emptyList(),
                 action = "Open Subject",
+                modifier = modifier,
                 onClick = { onNavigatePath("/${entry.classSlug}/${row.slug}") },
             )
         }
@@ -413,7 +420,8 @@ private fun ClassHubSurface(
                 // subject count is in the mobile syllabus contract — Units and
                 // Hours totals need the syllabus payload to carry them (REPORTED).
                 item { StatPillRow(stats = listOf("Subjects" to klass.subjects.size.toString())) }
-                items(klass.subjects, key = { it.slug }) { row ->
+                subjectPairs("class:" + entry.classSlug, klass.subjects.size) { index, modifier ->
+                    val row = klass.subjects[index]
                     SubjectIdentityCard(
                         glyph = CurriculumSurfaceMeta.subjectGlyph(row.slug),
                         name = row.name,
@@ -442,6 +450,7 @@ private fun ClassHubSurface(
                             }
                         },
                         action = "Open Complete Subject Hub",
+                        modifier = modifier,
                         onClick = { onNavigatePath("/${entry.classSlug}/${row.slug}") },
                     )
                 }
@@ -614,7 +623,9 @@ private fun SyllabusSurface(
                 // Aggregate UNIQUE subjects across the class tracks (website subjectMap).
                 val aggregated = state.tree.flatMap { row -> row.subjects.map { row to it } }
                     .groupBy { it.second.slug }
-                items(aggregated.keys.toList(), key = { it }) { slug ->
+                val subjectSlugs = aggregated.keys.toList()
+                subjectPairs("syllabus", subjectSlugs.size) { index, modifier ->
+                    val slug = subjectSlugs[index]
                     val offerings = aggregated[slug].orEmpty()
                     val label = offerings.firstOrNull()?.second?.name ?: slug
                     SubjectIdentityCard(
@@ -635,6 +646,7 @@ private fun SyllabusSurface(
                             }
                         },
                         action = "Theory Syllabus",
+                        modifier = modifier,
                         onClick = {
                             offerings.firstOrNull()?.let { (offeredClass, offeredSubject) ->
                                 val trackSlug = "${offeredClass.slug.removeSuffix("-notes")}-notes"
@@ -687,6 +699,14 @@ private fun SubjectsSurface(
             }
         }
         item { Text("$totalSubjects subjects", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        item {
+            CrossLinkBanner(
+                title = "Keep a unit ready offline",
+                detail = "Build and save an offline study pack for a subject unit on this device.",
+                action = "Open Offline Study",
+                onClick = { onNavigatePath("/downloads") },
+            )
+        }
         when {
             state.loading && notesSlug != null -> item { LoadingMessage() }
             state.error != null && notesSlug != null -> item { ErrorMessage(state.error.orEmpty(), viewModel::loadTree) }
@@ -696,19 +716,21 @@ private fun SubjectsSurface(
                 // classes 6-10 while the Learn tab showed dead "being written"
                 // cards. Both now open the same bundled lower-grade syllabus.
                 if (lowerSubjects.isEmpty()) {
-                    items(listOf(classFilter), key = { it }) { name ->
+                    subjectPairs("empty:" + classFilter, 1) { _, modifier ->
                         SubjectPickerCard(
-                            glyph = CurriculumSurfaceMeta.subjectGlyph(name),
-                            name = name,
-                            accentKey = name,
+                            glyph = CurriculumSurfaceMeta.subjectGlyph(classFilter),
+                            name = classFilter,
+                            accentKey = classFilter,
                             classLabel = classFilter,
                             detail = "Notes are being written — on the way.",
                             enabled = false,
+                            modifier = modifier,
                             onClick = {},
                         )
                     }
                 } else {
-                    items(lowerSubjects, key = { it.slug }) { subject ->
+                    subjectPairs("lower:" + classFilter, lowerSubjects.size) { index, modifier ->
+                        val subject = lowerSubjects[index]
                         SubjectPickerCard(
                             glyph = CurriculumSurfaceMeta.subjectGlyph(subject.name),
                             name = subject.name,
@@ -716,6 +738,7 @@ private fun SubjectsSurface(
                             classLabel = classFilter,
                             detail = null,
                             enabled = true,
+                            modifier = modifier,
                             onClick = { onNavigatePath("/$lowerTrack/${subject.slug}") },
                         )
                     }
@@ -729,7 +752,8 @@ private fun SubjectsSurface(
                         "When the curriculum for this grade is added, its subjects will appear here. Class 11 and 12 are live today.",
                     )
                 }
-                items(liveSubjects, key = { it.slug }) { row ->
+                subjectPairs("live:" + classFilter, liveSubjects.size) { index, modifier ->
+                    val row = liveSubjects[index]
                     // Web `SubjectCard` shows a progress ring + percent bar; both
                     // need the live-progress journey store (REPORTED). Until then
                     // the card carries the same identity without fabricated numbers.
@@ -740,6 +764,7 @@ private fun SubjectsSurface(
                         classLabel = classFilter,
                         detail = null,
                         enabled = true,
+                        modifier = modifier,
                         onClick = { onNavigatePath("/$notesSlug/${row.slug}") },
                     )
                 }
@@ -845,6 +870,37 @@ private fun StatPillRow(stats: List<Pair<String, String>>) {
 private data class DockLink(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val onClick: () -> Unit)
 
 /**
+ * Two subject cards side by side — the web's `class-subjects-grid` is a grid
+ * (`grid gap-6 sm:grid-cols-2 lg:grid-cols-3`), so a phone shows two per row,
+ * not one card per screen. An odd last card keeps its half-width slot instead of
+ * stretching across the row.
+ *
+ * A phone is narrower than the site's `sm` breakpoint, so growing to three
+ * columns would truncate the card names; two is the honest floor.
+ */
+private fun LazyListScope.subjectPairs(
+    keyPrefix: String,
+    count: Int,
+    card: @Composable (index: Int, modifier: Modifier) -> Unit,
+) {
+    val rows = (count + 1) / 2
+    items(rows, key = { "$keyPrefix:row:$it" }) { rowIndex ->
+        Row(
+            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            val first = rowIndex * 2
+            card(first, Modifier.weight(1f).fillMaxHeight())
+            if (first + 1 < count) {
+                card(first + 1, Modifier.weight(1f).fillMaxHeight())
+            } else {
+                Spacer(Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+/**
  * Web subject card (`class-subjects-grid`): accent-tinted glyph badge, name,
  * units/hours meta line, tagline, cross-link dock and the primary footer action.
  */
@@ -858,13 +914,14 @@ private fun SubjectIdentityCard(
     meta: String?,
     dock: List<DockLink>,
     action: String,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     // Accent = theme token (ui/theme/AccentColors.kt, light/dark aware);
     // glyph comes from CurriculumSurfaceMeta, whose port covers every subject
     // the class tracks list (the theme map is still growing — peer-owned).
     val accent = subjectVisual(accentKey).accent
-    Card(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick)) {
+    Card(modifier = modifier.fillMaxWidth().clickable(onClick = onClick)) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
@@ -932,13 +989,14 @@ private fun SubjectPickerCard(
     classLabel: String,
     detail: String?,
     enabled: Boolean,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     // Accent = theme token (ui/theme/AccentColors.kt, light/dark aware);
     // glyph from CurriculumSurfaceMeta (full subject coverage).
     val accent = subjectVisual(accentKey).accent
     Card(
-        modifier = Modifier.fillMaxWidth().clickable(enabled = enabled, onClick = onClick),
+        modifier = modifier.fillMaxWidth().clickable(enabled = enabled, onClick = onClick),
     ) {
         Column {
             Box(

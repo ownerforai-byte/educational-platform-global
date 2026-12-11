@@ -10,25 +10,27 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.ime
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.AttachFile
@@ -36,6 +38,7 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Square
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -45,17 +48,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.ravikisan.platform.compose.ui.theme.LocalRnDarkTheme
 import com.ravikisan.platform.compose.ui.theme.RnAccent
 
 /**
@@ -111,24 +122,20 @@ fun ChatComposer(
     onVoiceInput: (() -> Unit)? = null,
 ) {
     val canSend = enabled && (value.isNotBlank() || attachments.isNotEmpty())
+    val darkTheme = LocalRnDarkTheme.current
+    var isFocused by remember { mutableStateOf(false) }
+    val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     // Nepali/English shell strings (see core/i18n/RnStrings.kt).
     val strings = com.ravikisan.platform.compose.core.i18n.LocalStrings.current
     val hint = placeholder ?: strings.askAnything
-    // Keyboard inset, counted exactly once.
-    //
-    // The manifest uses adjustResize, so the window already resizes for the IME.
-    // Reading `WindowInsets.ime.getBottom()` and adding it as padding therefore
-    // paid for the same inset twice and left the empty keyboard-height gap the
-    // owner reported. `imePadding()` uses the *unconsumed* inset, so it lands at
-    // ~0 when the window already resized and still lifts the composer on devices
-    // where the IME genuinely overlaps. The system animates the IME itself, which
-    // is the smooth up/down glide; the extra 6.dp is breathing room only.
+    // Keyboard inset, counted once: RnAnimatedBackground calls consumeWindowInsets(innerPadding),
+    // so imePadding() absorbs max(0, ime - bottomBarHeight) frame-by-frame with the IME.
     Column(
         modifier
             .fillMaxWidth()
             .imePadding()
-            .padding(bottom = 6.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(bottom = if (imeVisible) 2.dp else 6.dp),
+        verticalArrangement = Arrangement.spacedBy(if (imeVisible) 4.dp else 6.dp),
     ) {
         if (attachments.isNotEmpty()) {
             Row(
@@ -181,19 +188,26 @@ fun ChatComposer(
                     .clip(RoundedCornerShape(18.dp))
                     .border(
                         1.5.dp,
-                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.9f),
+                        if (isFocused) {
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.85f)
+                        } else {
+                            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.9f)
+                        },
                         RoundedCornerShape(18.dp),
                     )
                     .background(MaterialTheme.colorScheme.surface)
                     .padding(horizontal = 6.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.Bottom,
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 if (onAttach != null) {
+                    val attachEnabled = enabled && !isStreaming && attachments.size < 4
                     IconButton(
                         onClick = onAttach,
-                        enabled = enabled && !isStreaming && attachments.size < 4,
-                        modifier = Modifier.size(36.dp),
+                        enabled = attachEnabled,
+                        modifier = Modifier
+                            .size(36.dp)
+                            .alpha(if (attachEnabled) 1f else 0.4f),
                     ) {
                         Icon(
                             Icons.Filled.AttachFile,
@@ -208,11 +222,12 @@ fun ChatComposer(
                         .weight(1f)
                         .defaultMinSize(minHeight = 36.dp)
                         .padding(vertical = 8.dp, horizontal = 6.dp),
+                    contentAlignment = Alignment.CenterStart,
                 ) {
                     if (value.isEmpty()) {
                         Text(
                             hint,
-                            style = MaterialTheme.typography.bodySmall,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                         )
                     }
@@ -220,18 +235,28 @@ fun ChatComposer(
                         value = value,
                         onValueChange = onValueChange,
                         enabled = enabled,
-                        textStyle = MaterialTheme.typography.bodySmall.copy(
+                        maxLines = 5,
+                        keyboardOptions = KeyboardOptions(
+                            capitalization = KeyboardCapitalization.Sentences,
+                            imeAction = ImeAction.Default,
+                        ),
+                        textStyle = MaterialTheme.typography.bodyMedium.copy(
                             color = MaterialTheme.colorScheme.onSurface,
                         ),
                         cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .onFocusChanged { isFocused = it.isFocused },
                     )
                 }
                 if (onVoiceInput != null) {
+                    val micEnabled = enabled && !isStreaming
                     IconButton(
                         onClick = onVoiceInput,
-                        enabled = enabled && !isStreaming,
-                        modifier = Modifier.size(36.dp),
+                        enabled = micEnabled,
+                        modifier = Modifier
+                            .size(36.dp)
+                            .alpha(if (micEnabled) 1f else 0.4f),
                     ) {
                         Icon(
                             Icons.Filled.Mic,
@@ -243,12 +268,14 @@ fun ChatComposer(
                 }
                 if (onEnhance != null) {
                     // "Enhance my prompt" — violet square button (web composer).
+                    val enhanceEnabled = enabled && !enhancing && value.isNotBlank()
                     IconButton(
                         onClick = onEnhance,
-                        enabled = enabled && !enhancing && value.isNotBlank(),
+                        enabled = enhanceEnabled,
                         modifier = Modifier
                             .size(38.dp)
                             .clip(RoundedCornerShape(12.dp))
+                            .alpha(if (enhanceEnabled || enhancing) 1f else 0.45f)
                             .border(
                                 1.dp,
                                 RnAccent.violet.copy(alpha = 0.45f),
@@ -256,12 +283,20 @@ fun ChatComposer(
                             )
                             .background(RnAccent.violet.copy(alpha = 0.12f)),
                     ) {
-                        Icon(
-                            Icons.Filled.AutoAwesome,
-                            contentDescription = strings.enhancePrompt,
-                            modifier = Modifier.size(17.dp),
-                            tint = RnAccent.violet,
-                        )
+                        if (enhancing) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(15.dp),
+                                strokeWidth = 2.dp,
+                                color = RnAccent.violet,
+                            )
+                        } else {
+                            Icon(
+                                Icons.Filled.AutoAwesome,
+                                contentDescription = strings.enhancePrompt,
+                                modifier = Modifier.size(17.dp),
+                                tint = RnAccent.violet,
+                            )
+                        }
                     }
                 }
                 if (isStreaming) {
@@ -285,51 +320,47 @@ fun ChatComposer(
                         )
                     }
                 } else {
-                    // Before send: gradient arrow (system ripple handles the press
-                    // state); disabled stays visibly dimmed at 40% alpha.
-                    // Send button.
-                    //
-                    // The arrow used to rely on IconButton tinting only. Once the
-                    // field had text the button became enabled and, on themes where
-                    // `onPrimary` sits close to the gradient, the arrow vanished
-                    // against its own background. The tint is now explicit in both
-                    // states and the disabled fill is a real colour, not just alpha.
-                    val sendGradient = Brush.horizontalGradient(
-                        listOf(MaterialTheme.colorScheme.primary, RnAccent.violet),
-                    )
-                    IconButton(
-                        onClick = onSend,
-                        enabled = canSend,
+                    // High-contrast fixed-size send button that stays visible in both
+                    // light and dark themes and can never squeeze off-screen as text grows.
+                    val sendBg = if (canSend) {
+                        if (darkTheme) Color(0xFF3B82F6) else Color(0xFF0B64F4)
+                    } else {
+                        MaterialTheme.colorScheme.surfaceVariant
+                    }
+                    val sendBorder = if (canSend) {
+                        Color.White.copy(alpha = 0.24f)
+                    } else {
+                        MaterialTheme.colorScheme.outlineVariant
+                    }
+                    val sendTint = if (canSend) {
+                        Color.White
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f)
+                    }
+                    Box(
                         modifier = Modifier
-                            .size(42.dp)
+                            .requiredSize(40.dp)
                             .clip(CircleShape)
-                            .background(
-                                if (canSend) {
-                                    sendGradient
-                                } else {
-                                    SolidColor(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f))
-                                },
+                            .background(sendBg)
+                            .border(1.dp, sendBorder, CircleShape)
+                            .clickable(
+                                enabled = canSend,
+                                role = Role.Button,
+                                onClick = onSend,
                             ),
-                        colors = IconButtonDefaults.iconButtonColors(
-                            contentColor = MaterialTheme.colorScheme.onPrimary,
-                            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        ),
+                        contentAlignment = Alignment.Center,
                     ) {
                         Icon(
                             Icons.Filled.ArrowUpward,
                             contentDescription = strings.send,
-                            modifier = Modifier.size(19.dp),
-                            tint = if (canSend) {
-                                MaterialTheme.colorScheme.onPrimary
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            },
+                            modifier = Modifier.size(20.dp),
+                            tint = sendTint,
                         )
                     }
                 }
             }
         }
-        if (footerHint != null) {
+        if (footerHint != null && !imeVisible) {
             Text(
                 footerHint,
                 style = MaterialTheme.typography.labelSmall,

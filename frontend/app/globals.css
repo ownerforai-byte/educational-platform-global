@@ -2754,6 +2754,38 @@ pre {
     hyphens: auto;
     -webkit-hyphens: auto;
   }
+  /* The sheet is always light paper, so its ink must not follow the app
+     theme: in dark mode `.prose` (and anything else reading --foreground)
+     would paint near-white text onto the white page. Pin the readable paper
+     palette for every text surface rendered inside the document. */
+  .a4-paper,
+  .a4-paper .prose,
+  .a4-paper .prose h1,
+  .a4-paper .prose h2,
+  .a4-paper .prose h3,
+  .a4-paper .prose h4,
+  .a4-paper .prose h5,
+  .a4-paper .prose h6,
+  .a4-paper .prose strong,
+  .a4-paper .prose li,
+  .a4-paper .prose td,
+  .a4-paper .prose th {
+    color: #1f2937;
+  }
+  .a4-paper .prose a {
+    color: #1d4ed8;
+  }
+  .a4-paper .prose code {
+    color: #111827;
+    background: rgb(0 0 0 / 0.05);
+  }
+  .a4-paper .prose blockquote {
+    color: #374151;
+  }
+  .a4-paper .prose .katex,
+  .a4-paper .prose .katex-display {
+    color: #111827;
+  }
   .a4-paper p {
     margin-block: 0.55em;
   }

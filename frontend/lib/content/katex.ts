@@ -3,6 +3,32 @@ import katex from "katex";
 import "katex/contrib/mhchem";
 
 /**
+ * Common LaTeX commands used by the stream repair in [sanitizeMathContent]:
+ * only a fragment that completes into one of these (or is exactly one of
+ * these) is glued back together; anything unknown is left for KaTeX.
+ */
+const LATEX_COMMANDS = new Set<string>([
+  "frac", "dfrac", "tfrac", "sqrt", "text", "textbf", "textit", "mathrm",
+  "mathbf", "mathit", "mathsf", "mathbb", "mathcal", "operatorname", "left",
+  "right", "begin", "end", "cdot", "times", "div", "pm", "mp", "cup", "cap",
+  "subset", "subseteq", "supset", "supseteq", "in", "notin", "ni", "infty",
+  "alpha", "beta", "gamma", "delta", "epsilon", "varepsilon", "zeta", "eta",
+  "theta", "iota", "kappa", "lambda", "mu", "nu", "xi", "pi", "rho", "sigma",
+  "tau", "upsilon", "phi", "varphi", "chi", "psi", "omega", "Gamma", "Delta",
+  "Theta", "Lambda", "Xi", "Pi", "Sigma", "Upsilon", "Phi", "Psi", "Omega",
+  "sum", "prod", "int", "oint", "lim", "log", "ln", "exp", "sin", "cos", "tan",
+  "sec", "csc", "cot", "arcsin", "arccos", "arctan", "sinh", "cosh", "tanh",
+  "le", "leq", "ge", "geq", "ne", "neq", "approx", "equiv", "sim", "propto",
+  "to", "rightarrow", "leftarrow", "Rightarrow", "Leftarrow", "leftrightarrow",
+  "Leftrightarrow", "implies", "mapsto", "forall", "exists", "neg", "land",
+  "lor", "therefore", "because", "vec", "hat", "bar", "tilde", "dot", "ddot",
+  "overline", "underline", "overbrace", "underbrace", "quad", "qquad",
+  "partial", "nabla", "circ", "degree", "langle", "rangle", "lvert", "rvert",
+  "lVert", "rVert", "binom", "choose", "overline", "boxed", "cancel", "color",
+  "space", "hspace", "vspace", "nonumber", "notag", "tag",
+]);
+
+/**
  * Shared KaTeX macros available to every math expression on the platform.
  * Keeps authoring terse and consistent across subjects.
  */
@@ -115,6 +141,22 @@ export function normalizeLatexExpression(expression: string): string {
 export function sanitizeMathContent(content: string): string {
   // 1. Normalize backslashes first
   let cleanContent = normalizeLatexExpression(content);
+
+  // 1b. Repair a command cut in half by streaming, e.g. `\tfra` + `c{...}`
+  // (a partial chunk glued onto the rest of its own command): the shorter
+  // prefix must be a prefix of the longer word, and the longer word must be a
+  // real LaTeX command. Unknown fragments are left alone for KaTeX to report.
+  cleanContent = cleanContent.replace(
+    /\\([a-zA-Z]{2,})\s*([a-zA-Z])(?![a-zA-Z])/g,
+    (whole, head: string, next: string) => {
+      // Never split a command that is already complete (`\dotp` must not
+      // become `\dot`); only glue a fragment that continues into a real one.
+      if (LATEX_COMMANDS.has(head)) return whole;
+      const joined = head + next;
+      if (!LATEX_COMMANDS.has(joined)) return whole;
+      return `\\${joined}`;
+    },
+  );
   
   // 2. Remove stray caret signs (^) that are not followed by a valid argument
   // In LaTeX, ^ is a superscript operator. It usually needs { } or a char after it.

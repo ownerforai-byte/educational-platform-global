@@ -138,6 +138,13 @@ vi.mock("../../src/services/chat-history.service", () => {
       return { sessions: ["default"], migrated: true };
     }),
     clearChatHistory: vi.fn(async (uid: string, session: string | null) => {
+      if (session) {
+        delete postgresData[`${uid}:${session}`];
+      } else {
+        for (const k of Object.keys(postgresData)) {
+          if (k.startsWith(`${uid}:`)) delete postgresData[k];
+        }
+      }
       return { cleared: 1, migrated: true };
     }),
   };
@@ -730,6 +737,68 @@ describe("[Integration] Chat Persistence API", () => {
         "default",
         50,
       );
+    });
+
+    it("should fallback to Postgres when Firestore returns empty and Postgres has saved messages", async () => {
+      (chatHistoryService.loadChatSession as Mock).mockResolvedValueOnce({
+        messages: [
+          {
+            role: "user",
+            content: "Postgres-only question",
+            createdAt: new Date(),
+          },
+        ],
+        migrated: true,
+      });
+
+      const response = await fetch(`${baseUrl()}/api/chat-history?session=pg-only`, {
+        headers: {
+          Authorization: "Bearer valid-token",
+        },
+      });
+
+      expect(response.status).toBe(200);
+      const body = await response.json();
+      expect(body.source).toBe("postgres");
+      expect(body.messages).toHaveLength(1);
+      expect(body.messages[0].content).toBe("Postgres-only question");
+    });
+  });
+
+  describe("DELETE /api/chat-history — Delete Session", () => {
+    it("should delete saved messages from both Postgres/R2 and Firestore scoped to the authenticated user", async () => {
+      await fetch(`${baseUrl()}/api/chat-history`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer valid-token",
+        },
+        body: JSON.stringify({
+          session: "c-delete-me",
+          messages: [
+            { role: "user", content: "To be deleted" },
+            { role: "assistant", content: "Reply to delete" },
+          ],
+        }),
+      });
+
+      const delResponse = await fetch(`${baseUrl()}/api/chat-history?session=c-delete-me`, {
+        method: "DELETE",
+        headers: {
+          Authorization: "Bearer valid-token",
+        },
+      });
+
+      expect(delResponse.status).toBe(200);
+      expect(chatHistoryService.clearChatHistory).toHaveBeenCalledWith("test-user-123", "c-delete-me");
+
+      const afterGet = await fetch(`${baseUrl()}/api/chat-history?session=c-delete-me`, {
+        headers: {
+          Authorization: "Bearer valid-token",
+        },
+      });
+      const afterBody = await afterGet.json();
+      expect(afterBody.messages).toEqual([]);
     });
   });
 

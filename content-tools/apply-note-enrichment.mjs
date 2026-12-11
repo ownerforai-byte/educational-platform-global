@@ -31,6 +31,7 @@ let applied = 0;
 let tableCount = 0;
 let flowCount = 0;
 let diagramCount = 0;
+let sectionCount = 0;
 const problems = [];
 
 for (const file of readdirSync(dataDir).filter((f) => f.endsWith(".json"))) {
@@ -59,6 +60,19 @@ for (const file of readdirSync(dataDir).filter((f) => f.endsWith(".json"))) {
       }
     }
 
+    // Section fields (formulas, examples, mcqs, keyPoints, mindmap …) are merged
+    // into the note exactly like the website reads them, so the same enrichment
+    // shows up on the web page and in the app.
+    const sections = enrichment.sections ?? {};
+    for (const [field, items] of Object.entries(sections)) {
+      if (!Array.isArray(items) || items.length === 0) {
+        problems.push(`${file}: section "${field}" in ${rel} is empty`);
+        continue;
+      }
+      note[field] = items;
+      sectionCount += items.length;
+    }
+
     if (tables.length) {
       note.tables = tables;
       tableCount += tables.length;
@@ -83,5 +97,8 @@ if (problems.length) {
   process.exit(1);
 }
 
-console.log(`${applied} notes enriched: ${tableCount} tables, ${flowCount} flows, ${diagramCount} diagrams`);
+console.log(
+  `${applied} notes enriched: ${tableCount} tables, ${flowCount} flows, ` +
+    `${diagramCount} diagrams, ${sectionCount} section entries`,
+);
 console.log("Next: npm run native:notes   (rebuild the app asset)");

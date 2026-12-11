@@ -17,6 +17,14 @@ type Change = {
 
 const CHANGES: Change[] = [
   {
+    version: "2.7.0",
+    date: "Dec 2026",
+    type: "feature",
+    entries: [
+      "Native app: a guided first look before you sign in — three quick pages introducing the study library, Veer AI help and studying together, shown once on a new device.",
+    ],
+  },
+  {
     version: "2.6.0",
     date: "Dec 2026",
     type: "feature",

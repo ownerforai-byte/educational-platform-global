@@ -71,12 +71,12 @@ function UnitCard({
         <h2 className="min-w-0 flex-1 text-[15px] font-semibold leading-snug text-foreground">
           {unit.title}
         </h2>
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
+        <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-primary">
           <FileText className="h-3 w-3" />
           {unit.formulaCount} formulas
         </span>
         {derivationCount > 0 && (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+          <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-primary/90">
             <FlaskConical className="h-3 w-3" />
             {derivationCount} derivation{derivationCount !== 1 ? "s" : ""} · {solvedCount} solved
           </span>

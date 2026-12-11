@@ -69,5 +69,28 @@
       "caption": "pV diagram for isothermal and adiabatic processes",
       "searchQuery": "pV diagram isothermal adiabatic process physics class 11"
     }
+  ],
+  "keyPoints": [
+    "The first law is energy conservation written for heat and work.",
+    "Work done by a gas equals the area under the pV curve.",
+    "No real engine reaches the Carnot efficiency set by the two reservoir temperatures."
+  ],
+  "formulas": [
+    "ΔU = Q - W",
+    "Work in an isobaric process: W = pΔV",
+    "Isothermal work: W = nRT ln(V₂/V₁)",
+    "Carnot efficiency: η = 1 - T₂/T₁",
+    "Cp - Cv = R for an ideal gas",
+    "Adiabatic relation: pV^γ = constant"
+  ],
+  "examples": [
+    "A gas absorbs 500 J and does 200 J of work: ΔU = 300 J.",
+    "An engine between 500 K and 300 K cannot exceed η = 1 - 300/500 = 40%.",
+    "Compressing a gas adiabatically raises its temperature with no heat exchange."
+  ],
+  "mcqs": [
+    "In an isothermal process for an ideal gas: (a) ΔU = 0 (b) Q = 0 (c) W = 0 (d) ΔT is large — Answer: (a).",
+    "The efficiency of a Carnot engine depends on: (a) the working substance (b) the two reservoir temperatures (c) the engine size (d) the pressure — Answer: (b).",
+    "For an adiabatic process: (a) Q = 0 (b) W = 0 (c) ΔU = 0 (d) ΔT = 0 — Answer: (a)."
   ]
 }

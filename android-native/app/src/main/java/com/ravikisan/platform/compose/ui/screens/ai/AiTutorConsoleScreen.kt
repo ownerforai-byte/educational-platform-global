@@ -6,6 +6,7 @@ import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,13 +17,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -112,6 +118,9 @@ class AiTutorConsoleViewModel @Inject constructor(
     val accessLevel: AccessLevel get() = accessLevelFor(_state.value.user)
     val unlocked: Boolean get() = hasLevel(accessLevel, AccessLevel.PLUS)
 
+    private fun tutorSessionPrefKey(userId: String?): String =
+        "ai_cluster_tutor_active_session_${userId ?: "anon"}"
+
     init {
         val user = sessionStore.getUser()
         _state.value = _state.value.copy(user = user)
@@ -121,10 +130,9 @@ class AiTutorConsoleViewModel @Inject constructor(
                 spark = loadSparkStrip(repository, user),
             )
             if (hasLevel(accessLevelFor(user), AccessLevel.PLUS)) {
-                // Migrate the legacy shared `default` thread id off this console:
-                // Veer owns `default`, so an old prefs value must not re-attach
-                // the tutor console to the main chat's transcript.
-                val stored = prefs.read("ai_cluster_tutor_active_session")
+                // Migrate legacy shared `default` or pre-per-user key cleanly.
+                val stored = (prefs.read(tutorSessionPrefKey(user?.id))
+                    ?: prefs.read("ai_cluster_tutor_active_session"))
                     ?.takeUnless { it.isBlank() || it == AiHistorySessions.VEER }
                     ?: AiHistorySessions.TUTOR
                 refreshSessions()
@@ -151,7 +159,7 @@ class AiTutorConsoleViewModel @Inject constructor(
         if (isStreaming.value) return
         _state.value = _state.value.copy(activeSession = session)
         scope.launch {
-            prefs.write("ai_cluster_tutor_active_session", session)
+            prefs.write(tutorSessionPrefKey(sessionStore.getUser()?.id), session)
             repository.chatHistory(session, 200).onSuccess { history ->
                 _messages.value = history.messages.mapNotNull { m ->
                     when (m.role) {
@@ -176,17 +184,31 @@ class AiTutorConsoleViewModel @Inject constructor(
             sessions = listOf(ChatSessionSummaryDto(session = session, messages = 0, lastMessageAt = "", preview = "")) +
                 _state.value.sessions.filter { it.session != session },
         )
-        scope.launch { prefs.write("ai_cluster_tutor_active_session", session) }
+        scope.launch { prefs.write(tutorSessionPrefKey(sessionStore.getUser()?.id), session) }
     }
 
     fun deleteChat(session: String) {
-        scope.launch {
-            repository.clearChatHistory(session)
-            val remaining = _state.value.sessions.filter { it.session != session }
-            _state.value = _state.value.copy(sessions = remaining)
-            if (_state.value.activeSession == session) {
-                openChat(remaining.firstOrNull()?.session ?: AiHistorySessions.TUTOR)
+        if (isStreaming.value) return
+        val previous = _state.value.sessions
+        val remaining = previous.filter { it.session != session }
+        _state.value = _state.value.copy(sessions = remaining)
+        if (_state.value.activeSession == session) {
+            _messages.value = emptyList()
+            val fallback = remaining.firstOrNull()?.session
+            if (fallback != null) {
+                openChat(fallback)
+            } else {
+                _state.value = _state.value.copy(activeSession = AiHistorySessions.TUTOR, recentPrompts = emptyList())
             }
+        }
+        scope.launch {
+            repository.clearChatHistory(session).fold(
+                onSuccess = { refreshSessions() },
+                onFailure = { err ->
+                    _state.value = _state.value.copy(sessions = previous)
+                    _error.value = err.message?.takeIf { it.isNotBlank() } ?: "Could not delete conversation."
+                },
+            )
         }
     }
 
@@ -256,6 +278,7 @@ fun AiTutorConsoleScreen(
     val phase by viewModel.phase.collectAsState()
     val error by viewModel.error.collectAsState()
     var input by remember { mutableStateOf("") }
+    var pendingDeleteSession by remember { mutableStateOf<String?>(null) }
     val listState = rememberLazyListState()
     val context = LocalContext.current
 
@@ -328,9 +351,19 @@ fun AiTutorConsoleScreen(
                 Icon(Icons.Filled.Add, contentDescription = null)
                 Text("New conversation")
             }
-            if (state.activeSession != AiHistorySessions.TUTOR) {
-                IconButton(onClick = { viewModel.deleteChat(state.activeSession) }) {
-                    Icon(Icons.Filled.Delete, contentDescription = "Delete conversation")
+            if (state.activeSession != AiHistorySessions.TUTOR ||
+                state.sessions.any { it.session == state.activeSession } ||
+                messages.isNotEmpty()
+            ) {
+                IconButton(
+                    onClick = { pendingDeleteSession = state.activeSession },
+                    enabled = !isStreaming,
+                ) {
+                    Icon(
+                        Icons.Filled.Delete,
+                        contentDescription = "Delete conversation",
+                        tint = MaterialTheme.colorScheme.error,
+                    )
                 }
             }
         }
@@ -347,6 +380,17 @@ fun AiTutorConsoleScreen(
                         selected = s.session == state.activeSession,
                         onClick = { viewModel.openChat(s.session) },
                         label = { Text(s.preview.ifBlank { s.session }.take(24)) },
+                        trailingIcon = {
+                            Icon(
+                                Icons.Filled.Close,
+                                contentDescription = "Delete conversation",
+                                modifier = Modifier
+                                    .size(16.dp)
+                                    .clickable(enabled = !isStreaming) {
+                                        pendingDeleteSession = s.session
+                                    },
+                            )
+                        },
                     )
                 }
             }
@@ -439,28 +483,51 @@ fun AiTutorConsoleScreen(
         )
 
         // The console ANSWERS; the history console SEARCHES what was already
-        // discussed. Linking them is the point of having both.
-        Card(
-            Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-        ) {
-            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(
-                    "Looking for something you already discussed?",
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text(
-                    "The history console searches your saved conversations and presents them back.",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                OutlinedButton(onClick = { AiClusterNav.routeForWebHref("/ai/history")?.let(onNavigate) }) {
-                    Text("Search history")
+        // discussed. Linking them is the point of having both. Hide while the
+        // keyboard is up so the input stays directly above the keyboard.
+        if (!imeVisible) {
+            Card(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+            ) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        "Looking for something you already discussed?",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        "The history console searches your saved conversations and presents them back.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    OutlinedButton(onClick = { AiClusterNav.routeForWebHref("/ai/history")?.let(onNavigate) }) {
+                        Text("Search history")
+                    }
                 }
             }
+        }
+
+        pendingDeleteSession?.let { targetSession ->
+            AlertDialog(
+                onDismissRequest = { pendingDeleteSession = null },
+                title = { Text("Delete conversation?") },
+                text = { Text("This deletes the saved conversation from your account.") },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            pendingDeleteSession = null
+                            viewModel.deleteChat(targetSession)
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                    ) { Text("Delete") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { pendingDeleteSession = null }) { Text("Cancel") }
+                },
+            )
         }
     }
 }

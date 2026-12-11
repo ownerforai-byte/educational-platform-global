@@ -73,6 +73,8 @@ class SyllabusViewModel @Inject constructor(
 
     private val _state = MutableStateFlow(SyllabusUiState())
     val state: StateFlow<SyllabusUiState> = _state.asStateFlow()
+    private var unitsJob: Job? = null
+    private var unitsRequestId = 0L
     private var notesJob: Job? = null
     private var theoryJob: Job? = null
 
@@ -110,10 +112,18 @@ class SyllabusViewModel @Inject constructor(
 
     /** Load the units of one subject (drill-down level 3), class-scoped. */
     fun loadUnits(subjectSlug: String, classSlug: String? = null) {
-        if (_state.value.unitsLoading) return
-        _state.value = _state.value.copy(unitsLoading = true, error = null, units = emptyList())
-        scope.launch {
-            when (val result = repository.loadUnits(subjectSlug, classSlug)) {
+        unitsJob?.cancel()
+        val requestId = ++unitsRequestId
+        _state.value = _state.value.copy(
+            unitsLoading = true,
+            unitsFromCache = false,
+            error = null,
+            units = emptyList(),
+        )
+        unitsJob = scope.launch {
+            val result = repository.loadUnits(subjectSlug, classSlug)
+            if (requestId != unitsRequestId) return@launch
+            when (result) {
                 is SyllabusRepository.Result.Fresh -> {
                     val units = result.payload as SyllabusRepository.Payload.Units
                     _state.value = _state.value.copy(unitsLoading = false, units = units.units, unitsFromCache = false)
@@ -312,7 +322,15 @@ class SyllabusViewModel @Inject constructor(
 
     /** Leaving a curriculum level clears its transient lists. */
     fun closeUnits() {
-        _state.value = _state.value.copy(units = emptyList(), unitsFromCache = false, error = null)
+        unitsRequestId++
+        unitsJob?.cancel()
+        unitsJob = null
+        _state.value = _state.value.copy(
+            units = emptyList(),
+            unitsLoading = false,
+            unitsFromCache = false,
+            error = null,
+        )
     }
 
     fun closeNotes() {
@@ -333,6 +351,7 @@ class SyllabusViewModel @Inject constructor(
     }
 
     override fun onCleared() {
+        unitsJob?.cancel()
         notesJob?.cancel()
         theoryJob?.cancel()
         super.onCleared()

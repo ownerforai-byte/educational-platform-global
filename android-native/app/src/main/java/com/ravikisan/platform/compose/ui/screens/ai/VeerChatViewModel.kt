@@ -60,6 +60,17 @@ class VeerChatViewModel private constructor(
     constructor(stream: ChatEventStream, scope: CoroutineScope) :
         this(stream, null, null, null, scope)
 
+    /** Test constructor for repository + account-isolation tests. */
+    internal constructor(
+        stream: ChatEventStream,
+        repository: AiChatRepository,
+        sessionStore: SessionStore,
+        prefs: AiConsolePrefs?,
+        scope: CoroutineScope,
+    ) : this(stream, repository, sessionStore, prefs, scope, null) {
+        refresh()
+    }
+
     internal var scope: CoroutineScope =
         overrideScope ?: CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + safeCoroutineExceptionHandler)
 
@@ -109,6 +120,9 @@ class VeerChatViewModel private constructor(
     val attachments: StateFlow<List<String>> = _attachments.asStateFlow()
 
     private var streamJob: Job? = null
+    private var lastUserId: String? = null
+    private var hasRefreshedUser: Boolean = false
+    private var manualNewChat: Boolean = false
 
     init {
         _messages.value = listOf(INITIAL_GREETING)
@@ -118,6 +132,18 @@ class VeerChatViewModel private constructor(
         val repo = repository ?: return
         val store = sessionStore ?: return
         val currentUser = store.getUser()
+        val newUserId = currentUser?.id
+        if (hasRefreshedUser && newUserId != lastUserId) {
+            stopStreaming()
+            manualNewChat = false
+            _messages.value = listOf(INITIAL_GREETING)
+            _sessions.value = emptyList()
+            _activeSession.value = AiHistorySessions.VEER
+            _attachments.value = emptyList()
+            clearError()
+        }
+        hasRefreshedUser = true
+        lastUserId = newUserId
         _user.value = currentUser
         scope.launch {
             _online.value = repo.status().online
@@ -185,11 +211,56 @@ class VeerChatViewModel private constructor(
     fun newConversation() {
         if (_isStreaming.value) return
         val id = "c-${System.currentTimeMillis().toString(36)}${(0..999).random().toString(36)}"
+        manualNewChat = true
         _activeSession.value = id
         _messages.value = listOf(INITIAL_GREETING)
         _attachments.value = emptyList()
         clearError()
         persistActiveSession(id)
+    }
+
+    /** Deletes one saved Veer thread for the signed-in user and refreshes the session list. */
+    fun deleteSession(session: String) {
+        val repo = repository ?: return
+        if (_isStreaming.value) return
+        val previousSessions = _sessions.value
+        val remaining = previousSessions.filterNot { it.session == session }
+        _sessions.value = remaining
+        clearError()
+        if (session == _activeSession.value) {
+            val fallback = remaining.firstOrNull()?.session
+            if (fallback != null) {
+                openSession(fallback)
+            } else {
+                val fresh = "c-${System.currentTimeMillis().toString(36)}${(0..999).random().toString(36)}"
+                manualNewChat = true
+                _activeSession.value = fresh
+                _messages.value = listOf(INITIAL_GREETING)
+                _attachments.value = emptyList()
+                persistActiveSession(fresh)
+            }
+        }
+        scope.launch {
+            repo.clearChatHistory(session).fold(
+                onSuccess = {
+                    repo.chatSessions().onSuccess { res ->
+                        _sessions.value = res.sessions.filter { AiHistorySessions.isVeer(it.session) }
+                    }
+                },
+                onFailure = { err ->
+                    _sessions.value = previousSessions
+                    setLocalError(
+                        err.message?.takeIf { it.isNotBlank() }
+                            ?: "Could not delete conversation. Please try again.",
+                    )
+                },
+            )
+        }
+    }
+
+    /** Deletes the active Veer conversation. */
+    fun deleteCurrentConversation() {
+        deleteSession(_activeSession.value)
     }
 
     /**
@@ -209,10 +280,11 @@ class VeerChatViewModel private constructor(
     }
 
     private suspend fun restoreActiveSession(store: SessionStore, available: List<String>) {
+        if (manualNewChat) return
         val saved = prefs?.read(activeSessionKey(store.getUser()?.id))
         val target = when {
             saved != null && available.contains(saved) -> saved
-            available.isNotEmpty() -> available.first()
+            saved == null && available.isNotEmpty() -> available.first()
             else -> null
         }
         if (target != null && target != _activeSession.value) openSession(target)
@@ -221,6 +293,7 @@ class VeerChatViewModel private constructor(
     fun openSession(session: String) {
         val repo = repository ?: return
         if (_isStreaming.value) return
+        manualNewChat = false
         _activeSession.value = session
         clearError()
         persistActiveSession(session)

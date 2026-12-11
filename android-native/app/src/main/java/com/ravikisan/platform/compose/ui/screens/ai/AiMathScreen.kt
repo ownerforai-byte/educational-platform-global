@@ -32,6 +32,10 @@ import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
 import com.ravikisan.platform.compose.core.contract.UserDto
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.session.SessionStore
+import com.ravikisan.platform.compose.ui.components.chat.AttachmentChipsStrip
+import com.ravikisan.platform.compose.ui.components.chat.StudioToolInputRow
+import com.ravikisan.platform.compose.ui.components.chat.rememberChatAttachments
+import com.ravikisan.platform.compose.ui.components.chat.rememberVoiceInput
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -92,6 +96,7 @@ data class AiMathState(
     val problem: String = "",
     val subject: String = "mathematics",
     val classLevel: String = "11",
+    val attachments: List<String> = emptyList(),
     val loading: Boolean = false,
     val response: MathSolveResponseDto? = null,
     val error: String? = null,
@@ -152,8 +157,32 @@ class AiMathViewModel @Inject constructor(
         _state.value = _state.value.copy(problem = _state.value.problem + insert)
     }
 
+    fun addAttachment(dataUrl: String) {
+        val current = _state.value.attachments
+        if (current.size < 4) {
+            _state.value = _state.value.copy(attachments = current + dataUrl, error = null)
+        }
+    }
+
+    fun removeAttachment(index: Int) {
+        val current = _state.value.attachments
+        if (index in current.indices) {
+            _state.value = _state.value.copy(attachments = current.filterIndexed { i, _ -> i != index })
+        }
+    }
+
+    fun setLocalError(msg: String) {
+        _state.value = _state.value.copy(error = msg)
+    }
+
     fun clear() {
-        _state.value = _state.value.copy(problem = "", response = null, error = null, notice = null)
+        _state.value = _state.value.copy(
+            problem = "",
+            attachments = emptyList(),
+            response = null,
+            error = null,
+            notice = null,
+        )
     }
 
     fun dismissNotice() {
@@ -162,13 +191,16 @@ class AiMathViewModel @Inject constructor(
 
     fun solve() {
         val current = _state.value
-        val problem = current.problem.trim()
+        val pendingImages = current.attachments
+        val problem = current.problem.trim().ifEmpty {
+            if (pendingImages.isNotEmpty()) VeerChatViewModel.PHOTO_ONLY_PROMPT else ""
+        }
         if (problem.isEmpty()) {
             _state.value = current.copy(error = "Please enter a math problem or derivation prompt.")
             return
         }
         if (current.loading) return
-        _state.value = current.copy(loading = true, error = null, notice = null)
+        _state.value = current.copy(loading = true, attachments = emptyList(), error = null, notice = null)
         scope.launch {
             val result = repository.solveMath(
                 MathSolveRequestDto(
@@ -177,6 +209,7 @@ class AiMathViewModel @Inject constructor(
                     classLevel = current.classLevel,
                     stepByStep = true,
                     verification = true,
+                    images = pendingImages.takeIf { it.isNotEmpty() },
                 ),
             )
             result.fold(
@@ -218,6 +251,22 @@ fun AiMathScreen(
     val state by viewModel.state.collectAsState()
     val clipboard = LocalClipboardManager.current
     androidx.compose.runtime.LaunchedEffect(Unit) { viewModel.refresh() }
+
+    val attachSources = rememberChatAttachments(
+        onImages = { urls -> urls.forEach(viewModel::addAttachment) },
+        onText = { fileName, content ->
+            viewModel.updateProblem(("${state.problem}\n\n[Attached file: $fileName]\n$content").trim())
+        },
+        onError = viewModel::setLocalError,
+    )
+    val voiceInput = rememberVoiceInput(
+        langTag = "en-US",
+        onResult = { spoken ->
+            val current = state.problem
+            viewModel.updateProblem(if (current.isBlank()) spoken else "${current.trimEnd()} $spoken")
+        },
+        onError = viewModel::setLocalError,
+    )
 
     Column(
         Modifier
@@ -285,18 +334,29 @@ fun AiMathScreen(
             minLines = 4,
         )
 
+        AttachmentChipsStrip(
+            attachments = state.attachments,
+            onRemove = viewModel::removeAttachment,
+        )
+        StudioToolInputRow(
+            enabled = !state.loading,
+            attachmentCount = state.attachments.size,
+            onAttach = attachSources.open,
+            onVoiceInput = voiceInput,
+        )
+
         state.error?.let { AiErrorState(message = it) }
         state.notice?.let {
             Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (state.problem.isNotEmpty()) {
+            if (state.problem.isNotEmpty() || state.attachments.isNotEmpty()) {
                 OutlinedButton(onClick = viewModel::clear) { Text("Clear") }
             }
             Button(
                 onClick = viewModel::solve,
-                enabled = !state.loading && state.problem.isNotBlank(),
+                enabled = !state.loading && (state.problem.isNotBlank() || state.attachments.isNotEmpty()),
             ) {
                 Text(if (state.loading) "Solving step by step…" else "Solve Step-by-Step")
             }

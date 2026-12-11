@@ -86,15 +86,15 @@ export function ResourcesFormulasPanel({ subject }: { subject: string }) {
           {visible.map((s) => (
             <div
               key={s.slug}
-              className="flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm"
+              className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm"
             >
               <div
-                className={`flex items-center gap-3 bg-gradient-to-r ${CARD_GRADIENTS[s.slug] ?? "from-primary to-primary/70"} px-4 py-3 text-white`}
+                className={`flex min-w-0 items-center gap-3 bg-gradient-to-r ${CARD_GRADIENTS[s.slug] ?? "from-primary to-primary/70"} px-4 py-3 text-white`}
               >
-                <span className="text-xl">{s.emoji}</span>
+                <span className="shrink-0 text-xl">{s.emoji}</span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-bold leading-tight">{s.name}</p>
-                  <p className="text-[11px] text-white/80">
+                  <p className="truncate text-sm font-bold leading-tight" title={s.name}>{s.name}</p>
+                  <p className="truncate text-[11px] text-white/80">
                     {s.formulaCount} formulas · {s.derivationCount} derivations ·{" "}
                     {s.solvedCount} solved examples
                   </p>
@@ -105,14 +105,14 @@ export function ResourcesFormulasPanel({ subject }: { subject: string }) {
                   <Link
                     key={u.id}
                     href={`/formulas/${s.slug}/${u.id}`}
-                    className="group flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs transition-colors hover:bg-muted/60"
+                    className="group flex min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 text-xs transition-colors hover:bg-muted/60"
                   >
                     <Sigma className="h-3 w-3 shrink-0 text-muted-foreground group-hover:text-primary" />
                     <span className="min-w-0 flex-1 truncate font-medium text-foreground/85 group-hover:text-foreground">
                       {u.title}
                     </span>
                     {u.derivationCount > 0 && (
-                      <span className="shrink-0 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-1.5 py-0.5 text-[9px] font-bold text-emerald-700 dark:text-emerald-300">
+                      <span className="shrink-0 text-[10px] font-semibold tabular-nums text-primary/90">
                         {u.derivationCount} deriv · {u.solvedCount} solved
                       </span>
                     )}

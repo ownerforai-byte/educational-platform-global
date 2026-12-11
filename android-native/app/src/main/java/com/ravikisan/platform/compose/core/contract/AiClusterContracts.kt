@@ -74,6 +74,7 @@ data class MathSolveRequestDto(
     val classLevel: String = "11",
     val stepByStep: Boolean = true,
     val verification: Boolean = true,
+    val images: List<String>? = null,
 )
 
 @Serializable

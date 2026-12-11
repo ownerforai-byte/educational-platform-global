@@ -71,6 +71,7 @@ import com.ravikisan.platform.compose.ui.components.shell.spotlightsFor
 import com.ravikisan.platform.compose.ui.components.shell.tierBlurb
 import com.ravikisan.platform.compose.ui.components.shell.tierHeadline
 import com.ravikisan.platform.compose.ui.components.shell.tierSparks
+import com.ravikisan.platform.compose.ui.screens.study.CurriculumRouteMap
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
 import com.ravikisan.platform.compose.ui.theme.RnAccent
 import com.ravikisan.platform.compose.ui.theme.RnShapes
@@ -108,6 +109,8 @@ fun HomeScreen(
     onOpenCommunity: () -> Unit = {},
     onOpenAuth: () -> Unit = {},
     onOpenRoute: (webHref: String) -> Unit = {},
+    /** Opens ONE home-rail card in the full native reader, by its corpus path. */
+    onOpenRailCard: (corpusPath: String) -> Unit = onOpenRoute,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -118,8 +121,16 @@ fun HomeScreen(
     val open: (String) -> Unit = { href ->
         when (href) {
             "/search" -> onOpenSearch()
-            "/quiz" -> onOpenPractice()
+            "/quiz", "/practice" -> onOpenPractice()
             "/chat", "/ask" -> onOpenAiTutor()
+            // The registry's "/" row is the website's guest-home chat widget. In
+            // the app this desk IS "/", so the href would silently re-open the
+            // screen the reader is already on; the row's own promise ("Chat with
+            // AI") is the native chat surface, which gates itself below Plus.
+            "/" -> onOpenAiTutor()
+            // /subjects is the Learn tab: switch tabs single-top instead of
+            // pushing a second copy of the library over the desk.
+            "/subjects" -> onOpenLearn()
             "/ai/community", "/community" -> onOpenCommunity()
             else -> onOpenRoute(href)
         }
@@ -205,6 +216,8 @@ fun HomeScreen(
             item {
                 com.ravikisan.platform.compose.ui.screens.rails.SubjectRailsSection(
                     onNavigatePath = open,
+                    // A streamed card is a preview; the reader gets the whole card.
+                    onOpenCard = onOpenRailCard,
                     modifier = Modifier.padding(top = 4.dp),
                 )
             }
@@ -340,7 +353,7 @@ private fun SyllabusCoverageBar(summary: ProgressSummaryLite, onContinue: () -> 
             modifier = Modifier
                 .clip(RnShapes.sm)
                 .clickable(onClick = onContinue)
-                .padding(horizontal = 2.dp, vertical = 2.dp),
+                .padding(horizontal = 8.dp, vertical = 6.dp),
         )
     }
 }
@@ -660,7 +673,10 @@ private fun QuickLinksRail(access: StudyAccessLevel, onOpenRoute: (String) -> Un
             QUICK_LINKS.forEach { link: QuickLink ->
                 val unlocked = access.rank >= link.minTier.rank
                 Text(
-                    text = link.label,
+                    // The web carries the rung in a chip tooltip; a phone has no
+                    // hover, so a muted chip names its own unlock rung instead of
+                    // just looking broken.
+                    text = if (unlocked) link.label else "${link.label} · ${accessLabel(link.minTier)}",
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                     color = if (unlocked) colors.onSurface else colors.onSurfaceVariant.copy(alpha = 0.5f),
                     modifier = Modifier
@@ -863,17 +879,28 @@ private fun SubjectsRail(
                         SubjectCard(
                             klass = klass,
                             subject = subject,
-                            onOpenLearn = onOpenLearn,
                             onOpenRoute = onOpenRoute,
                         )
                     }
                     if (rows.isEmpty()) {
                         item {
-                            Text(
-                                text = "No subjects are cached yet — open the syllabus to sync them.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = colors.onSurfaceVariant,
-                            )
+                            Column {
+                                Text(
+                                    text = "No subjects are cached yet — sync the syllabus to fill this rail.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = colors.onSurfaceVariant,
+                                )
+                                Spacer(Modifier.height(6.dp))
+                                Text(
+                                    text = "Open Learn →",
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = colors.primary,
+                                    modifier = Modifier
+                                        .clip(RnShapes.sm)
+                                        .clickable(onClick = onOpenLearn)
+                                        .padding(horizontal = 4.dp, vertical = 4.dp),
+                                )
+                            }
                         }
                     }
                 }
@@ -886,13 +913,23 @@ private fun SubjectsRail(
 private fun SubjectCard(
     klass: MobileClassDto,
     subject: MobileSubjectDto,
-    onOpenLearn: () -> Unit,
     onOpenRoute: (String) -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
     val visual = subjectVisual(subject.slug)
     val classDir = klass.slug.removeSuffix("-notes")
-    val href = "/$classDir-notes/${subject.slug}"
+    val classHref = "/$classDir-notes"
+    // Open the DEEPEST native surface the curriculum route map actually knows.
+    // A syllabus subject outside that map (the API can carry more than the six
+    // CDC tracks) has no native hub, and handing its bare href to the shell drops
+    // the reader into the generic web view — so fall back to the class hub, and
+    // for an unknown class to the Learn tab.
+    val subjectHref = "$classHref/${subject.slug}"
+    val href = when {
+        CurriculumRouteMap.nativeRouteForPath(subjectHref) != null -> subjectHref
+        CurriculumRouteMap.nativeRouteForPath(classHref) != null -> classHref
+        else -> "/subjects"
+    }
 
     Column(
         modifier = Modifier
@@ -939,7 +976,6 @@ private fun SubjectCard(
             text = "Open →",
             style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
             color = colors.primary,
-            modifier = Modifier.clickable { onOpenRoute(href) },
         )
     }
 }
