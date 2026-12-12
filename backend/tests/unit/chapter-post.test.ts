@@ -12,6 +12,7 @@ import {
   CHAPTER_POST_EXTRA_MARKS,
   CHAPTER_POST_NEB_MARKS,
   CHAPTER_POST_TOTAL_MARKS,
+  shapeNebPart,
   validateNebStructure,
 } from "../../src/api/ai/chapter-post.service.js";
 import { repairMarks } from "../../src/api/ai/chapter-post.controller.js";
@@ -61,16 +62,32 @@ describe("NEB paper structure", () => {
     ...Array.from({ length: long }, () => ({ format: "long-answer", marks: 8 })),
   ];
 
-  test("the official board groups pass (11×1 + 8×5 + 4×8 + 2×10)", () => {
-    const questions = [...neb(11, 8, 4), { format: "long-answer", marks: 10 }, { format: "long-answer", marks: 10 }];
-    expect(validateNebStructure(questions)).toEqual([]);
+  test("the official board groups pass (11×1 + 8×5 + 3×8 = 75)", () => {
+    expect(validateNebStructure(neb(11, 8, 3))).toEqual([]);
+    expect(neb(11, 8, 3).reduce((sum, q) => sum + q.marks, 0)).toBe(75);
+  });
+
+  test("shaping assigns the exact board marks and keeps the extra part", () => {
+    const questions = [
+      ...Array.from({ length: 12 }, (_, i) => ({ id: `m${i}`, format: "mcq", marks: 2 })),
+      ...Array.from({ length: 9 }, (_, i) => ({ id: `s${i}`, format: "short-answer", marks: 6 })),
+      ...Array.from({ length: 7 }, (_, i) => ({ id: `l${i}`, format: "long-answer", marks: 9 })),
+    ];
+    const { neb, extra } = shapeNebPart(questions);
+    expect(validateNebStructure(neb)).toEqual([]);
+    // 22 board items (11 + 8 + 3), each with its exact NEB marks.
+    expect(neb).toHaveLength(22);
+    expect(neb.reduce((sum, q) => sum + q.marks, 0)).toBe(75);
+    // Unused items keep their original marks as extra.
+    expect(extra).toHaveLength(6);
+    expect(extra.find((q) => q.id === "l6")?.marks).toBe(9);
   });
 
   test("a wrong NEB part is rejected with the group that drifted", () => {
-    const problems = validateNebStructure(neb(15, 3, 2));
-    expect(problems.length).toBeGreaterThan(0);
-    expect(problems.join(" ")).toContain("Group A");
-    expect(problems.join(" ")).toContain("Group B");
+    const problems = validateNebStructure(neb(15, 3, 2)).join(" ");
+    expect(problems).toContain("Group B");
+    expect(problems).toContain("Group C");
+    expect(problems).toContain("not 75");
   });
 });
 

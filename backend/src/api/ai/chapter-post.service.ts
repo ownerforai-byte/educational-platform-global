@@ -25,26 +25,60 @@ export const CHAPTER_POST_TOTAL_MARKS =
  * requested in the prompt.
  */
 export const NEB_PAPER_STRUCTURE = [
+  // Group A = 11 × 1 is the verified board structure for the 75-mark paper;
+  // B and C carry the remaining 64 marks (8 × 5 + 3 × 8 = 75).
   { group: "A", format: "mcq", count: 11, marks: 1 },
   { group: "B", format: "short-answer", count: 8, marks: 5 },
-  { group: "C", format: "long-answer", count: 4, marks: 8 },
-  { group: "D", format: "long-answer", count: 2, marks: 10 },
+  { group: "C", format: "long-answer", count: 3, marks: 8 },
 ] as const;
 
-/** Group totals found in the first 75 marks worth of questions. */
+/**
+ * Group totals of the NEB part, counted per group with the board's caps
+ * (11 MCQ, 8 short, 3 long) so extra-practice questions are never counted.
+ */
 export function nebGroupTotals(
   questions: Array<{ format: string; marks: number }>,
 ): { mcqMarks: number; shortMarks: number; longMarks: number; total: number } {
-  let mcqMarks = 0;
-  let shortMarks = 0;
-  let longMarks = 0;
-  for (const question of questions) {
-    if (question.format === "mcq") mcqMarks += question.marks;
-    else if (question.format === "short-answer") shortMarks += question.marks;
-    else longMarks += question.marks;
-    if (mcqMarks + shortMarks + longMarks >= CHAPTER_POST_NEB_MARKS) break;
-  }
+  const sum = (format: string, cap: number) =>
+    questions
+      .filter((question) => question.format === format)
+      .slice(0, cap)
+      .reduce((total, question) => total + question.marks, 0);
+  const mcqMarks = sum("mcq", 11);
+  const shortMarks = sum("short-answer", 8);
+  const longMarks = sum("long-answer", 3);
   return { mcqMarks, shortMarks, longMarks, total: mcqMarks + shortMarks + longMarks };
+}
+
+/**
+ * Deterministic NEB structure: reshapes ONLY the board part to exactly
+ * 11×1 + 8×5 + 3×8 = 75, and keeps everything after it (the Extra
+ * Practice part) untouched. Counts come from the model; the exact marks are
+ * assigned here so a drifting answer can never fail the paper.
+ */
+export function shapeNebPart<T extends { format: string; marks: number }>(
+  questions: T[],
+): { neb: T[]; extra: T[] } {
+  const mcq = questions.filter((question) => question.format === "mcq");
+  const short = questions.filter((question) => question.format === "short-answer");
+  const long = questions.filter((question) => question.format === "long-answer");
+
+  const usedMcq = mcq.slice(0, 11);
+  const usedShort = short.slice(0, 8);
+  const usedLong = long.slice(0, 3);
+
+  const neb = [
+    ...usedMcq.map((question) => ({ ...question, marks: 1 })),
+    ...usedShort.map((question) => ({ ...question, marks: 5 })),
+    ...[8, 8, 8]
+      .map((marks, index) => (usedLong[index] ? { ...usedLong[index], marks } : null))
+      .filter((question): question is T => question !== null),
+  ];
+
+  // Everything the board part did not use stays as extra, marks unchanged.
+  const used = new Set<unknown>([...usedMcq, ...usedShort, ...usedLong]);
+  const extra = questions.filter((question) => !used.has(question));
+  return { neb, extra };
 }
 
 /** Problems with the NEB part of a set (empty array = it matches the board). */
@@ -55,7 +89,7 @@ export function validateNebStructure(
   const problems: string[] = [];
   if (totals.mcqMarks !== 11) problems.push(`Group A (MCQ) is ${totals.mcqMarks} marks, NEB has 11 × 1`);
   if (totals.shortMarks !== 40) problems.push(`Group B (short) is ${totals.shortMarks} marks, NEB has 8 × 5`);
-  if (totals.longMarks !== 24) problems.push(`Groups C+D (long) are ${totals.longMarks} marks, NEB has 4 × 8 + 2 × 10`);
+  if (totals.longMarks !== 24) problems.push(`Group C (long) is ${totals.longMarks} marks, NEB has 3 × 8`);
   if (totals.total !== CHAPTER_POST_NEB_MARKS) problems.push(`NEB part is ${totals.total} marks, not ${CHAPTER_POST_NEB_MARKS}`);
   return problems;
 }
