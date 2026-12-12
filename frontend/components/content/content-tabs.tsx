@@ -547,6 +547,86 @@ function PostText({ content, className = "" }: { content: string; className?: st
   return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
+/**
+ * The filled template: each question is its own rectangular box, with an
+ * answer box and diagram boxes directly underneath and a side box holding the
+ * hint / shortcut / trick. The corrections close the paper.
+ */
+function ChapterPostTemplateView({ template, header }: { template: ChapterPostTemplate; header: ReactNode }) {
+  return (
+    <article aria-label="Chapter NEB Post template">
+      {header}
+      <p className="mb-4 text-center text-xs text-muted-foreground">
+        Template of {template.day} · boxes stay, contents change with each set (filled{" "}
+        {new Date(template.filledAt).toLocaleString("en-GB", { timeZone: "Asia/Kathmandu" })})
+      </p>
+      <div className="space-y-8">
+        {template.sections.map((section) => (
+          <section key={section.id} className="space-y-5">
+            <h2 className="border-b-2 border-slate-700 pb-1.5 text-base font-extrabold uppercase tracking-wide">{section.title}</h2>
+            {section.items.map((item, index) => (
+              <div key={item.id} className="break-inside-avoid rounded-xl border-2 border-slate-700 p-3 sm:p-4">
+                <div className="grid gap-3 lg:grid-cols-[1fr_15rem]">
+                  <div className="space-y-3">
+                    {/* Question box */}
+                    <div className="rounded-lg border border-slate-400 p-3">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Question {index + 1}</p>
+                      <PostText content={item.question} className="mt-1" />
+                      {item.options.length > 0 && (
+                        <div className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1">
+                          {item.options.map((option, optionIndex) => (
+                            <p key={optionIndex}>{String.fromCharCode(97 + optionIndex)}. <PostText content={option} className="inline [&_p]:inline" /></p>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    {/* Answer box */}
+                    <div className="rounded-lg border border-emerald-500/60 bg-emerald-50/50 p-3">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Answer</p>
+                      {item.correctAnswer && <p className="mt-0.5 font-semibold">Correct option: ({item.correctAnswer})</p>}
+                      <PostText content={item.answer} className="mt-1 [&_p]:my-1" />
+                    </div>
+                    {/* Diagram boxes, one per diagram */}
+                    {item.diagrams.length > 0 && (
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        {item.diagrams.map((diagram, diagramIndex) => (
+                          <div key={diagramIndex} className="rounded-lg border border-dashed border-sky-500/60 p-2">
+                            <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-sky-700">Diagram {diagramIndex + 1}</p>
+                            <PostDiagram diagram={diagram} />
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  {/* Side box: hint / shortcut / trick / what to remember */}
+                  <aside className="rounded-lg border border-amber-500/60 bg-amber-50/60 p-3 lg:self-start">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-amber-700">Hint · Shortcut · Trick</p>
+                    {item.hint ? (
+                      <PostText content={item.hint} className="mt-1 [&_p]:my-1 [&_p]:text-sm" />
+                    ) : (
+                      <p className="mt-1 text-sm text-muted-foreground">Written by the hint agent for this box.</p>
+                    )}
+                  </aside>
+                </div>
+              </div>
+            ))}
+          </section>
+        ))}
+      </div>
+      {template.corrections.length > 0 && (
+        <section className="mt-8 rounded-xl border-2 border-violet-500/50 bg-violet-50/50 p-4">
+          <h2 className="text-sm font-extrabold uppercase tracking-wide text-violet-700">Corrections &amp; guidance</h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+            {template.corrections.map((correction, index) => (
+              <li key={index}><PostText content={correction} className="inline [&_p]:inline" /></li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </article>
+  );
+}
+
 function ChapterPostPaper({ paper }: { paper: ChapterExamPaper }) {
   // MCQs first (Group A), then short and long answers mixed one after
   // another (owner request: "a mix of short and long … one after another"),
@@ -562,15 +642,24 @@ function ChapterPostPaper({ paper }: { paper: ChapterExamPaper }) {
   const ordered = [...mcqs, ...written];
   const mcqCount = mcqs.length;
 
+  const header = (
+    <header className="mb-8 border-b-2 border-slate-800 pb-5 text-center">
+      <p className="text-xs font-bold uppercase tracking-[0.2em]">National Examination Board</p>
+      <h1 className="mt-3 text-2xl font-extrabold">{paper.subjectName}</h1>
+      <p className="mt-1 text-lg font-semibold">{paper.chapterTitle}</p>
+      <p className="mt-3 text-sm">Model Question Set · Full Marks: {paper.totalMarks} · Time: 3 Hours</p>
+      <p className="mt-1 text-xs">Date: {new Date(paper.generatedAt).toLocaleDateString("en-GB", { timeZone: "Asia/Kathmandu" })}</p>
+    </header>
+  );
+
+  // A paper with a filled template renders as the boxed layout.
+  if (paper.template) {
+    return <ChapterPostTemplateView template={paper.template} header={header} />;
+  }
+
   return (
     <article aria-label="Chapter NEB question paper and answer key">
-      <header className="mb-8 border-b-2 border-slate-800 pb-5 text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.2em]">National Examination Board</p>
-        <h1 className="mt-3 text-2xl font-extrabold">{paper.subjectName}</h1>
-        <p className="mt-1 text-lg font-semibold">{paper.chapterTitle}</p>
-        <p className="mt-3 text-sm">Model Question Set · Full Marks: {paper.totalMarks} · Time: 3 Hours</p>
-        <p className="mt-1 text-xs">Date: {new Date(paper.generatedAt).toLocaleDateString("en-GB", { timeZone: "Asia/Kathmandu" })}</p>
-      </header>
+      {header}
 
       <section className="space-y-4">
         <h2 className="border-b border-slate-400 pb-2 text-lg font-bold">Question Paper · Solved</h2>
@@ -651,6 +740,30 @@ type ChapterPostQuestion = {
   diagrams: ChapterPostDiagram[];
 };
 
+/** One question slot of the filled template (mirrors the backend shape). */
+type ChapterPostTemplateItem = {
+  id: string;
+  question: string;
+  answer: string;
+  options: string[];
+  correctAnswer: string;
+  explanation: string;
+  hint: string;
+  diagrams: ChapterPostDiagram[];
+};
+
+type ChapterPostTemplate = {
+  day: string;
+  filledAt: string;
+  templateId: string;
+  sections: Array<{
+    id: "mcq" | "short" | "long";
+    title: string;
+    items: ChapterPostTemplateItem[];
+  }>;
+  corrections: string[];
+};
+
 type ChapterExamPaper = {
   setId: string;
   classSlug: string;
@@ -659,8 +772,9 @@ type ChapterExamPaper = {
   subjectName: string;
   chapterTitle: string;
   generatedAt: string;
-  totalMarks: 75;
+  totalMarks: number;
   questions: ChapterPostQuestion[];
+  template?: ChapterPostTemplate;
 };
 
 async function getChapterPost(scope: string): Promise<{ paper: ChapterExamPaper | null }> {

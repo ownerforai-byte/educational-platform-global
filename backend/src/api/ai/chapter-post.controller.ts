@@ -1,4 +1,6 @@
 import { randomUUID } from "node:crypto";
+import { readdir, readFile } from "node:fs/promises";
+import path from "node:path";
 import { Router, type Request, type Response } from "express";
 import { serverError } from "../../middleware/error-handler.js";
 import { rateLimit } from "../../middleware/rateLimit.js";
@@ -6,20 +8,22 @@ import { requireAuth, requireOwnerEmail } from "../../middleware/auth.js";
 import { createAIService, type AIChatMessage } from "../../ai/service.js";
 import { getWorkLaneProvider } from "../../ai/config.js";
 import { logger } from "../../lib/logger.js";
+import { resolveDataPath } from "../../utils/paths.js";
 import { listProgressCatalogRows } from "../../db/repositories/progress-catalog.repository.js";
 import { extractJsonObject } from "./generate.controller.js";
 import {
   CHAPTER_POST_TOTAL_MARKS,
   MAX_DIAGRAM_CAPTION,
+  advanceRoundPosition,
+  buildRoundCatalogue,
   chapterClassSlug,
   chapterPostKey,
   isSafeSvg,
   parseChapterScope,
   readChapterPost,
-  readNightlyCursor,
-  rotateBatch,
+  readRoundState,
   writeChapterPost,
-  writeNightlyCursor,
+  writeRoundState,
   type ChapterExamPaper,
   type ChapterPostDiagram,
   type ChapterPostQuestion,
@@ -591,11 +595,340 @@ async function generateChapterPaper(
     questions: result.questions,
   };
 
+  // The template layout is written once per day and stored with the paper;
+  // each new set refills the same boxes with non-repeated content (agents).
+  try {
+    await attachTemplate(paper, input, existing);
+  } catch (err) {
+    logger.warn("[chapter-post] template skipped", {
+      error: err instanceof Error ? err.message : String(err),
+    });
+  }
+
   const saved = await writeChapterPost(key, paper);
   if (!saved) {
     return { paper, status: 200, saved: false, error: "Cloud storage is not configured, so the set could not be saved." };
   }
   return { paper, status: 201, saved: true };
+}
+
+/** Per-agent ceiling: a free endpoint must never stall the whole chapter. */
+const AGENT_TIMEOUT_MS = Number(process.env.CHAPTER_POST_AGENT_TIMEOUT_MS) || 80_000;
+
+/** One agent call with a hard ceiling; "" means the stage was skipped. */
+async function askAgent(provider: string, system: string, user: string): Promise<string> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const reply = await Promise.race([
+      getService().chat(provider, [
+        { role: "system", content: system },
+        { role: "user", content: user },
+      ] satisfies AIChatMessage[]),
+      new Promise<string>((resolve) => {
+        timer = setTimeout(() => resolve(""), AGENT_TIMEOUT_MS);
+      }),
+    ]);
+    return reply.trim();
+  } catch (err) {
+    logger.warn("[chapter-post] agent skipped", {
+      provider,
+      error: err instanceof Error ? err.message : String(err),
+    });
+    return "";
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+const TEMPLATE_AGENT_PROMPT = `You design today's NEB "Post" template for one chapter of one subject. The layout is fixed (one question box, one answer box, one diagram box per question, plus a side box and corrections); you write today's framing.
+
+Return ONLY JSON:
+{ "mcqTitle": "…", "shortTitle": "…", "longTitle": "…", "corrections": ["what to write / when / think like this / act like this — 4-8 short student suggestions"] }
+
+Rules: titles are short NEB section names; corrections are concrete exam guidance for THIS chapter (no generic filler, no repetition from earlier days).`;
+
+const FILL_AGENT_PROMPT = (kind: "MCQ" | "short" | "long") => `You fill the ${kind} section of an NEB Post template. For every item write the side-box guidance and sharpen the answer.
+
+Return ONLY JSON: { "items": [ { "id": "…", "hint": "shortcut / trick / key formula / what to remember (2-3 short lines)", "answer": "the full answer, NEB/CEE-grade, with every step" } ] }
+
+Rules:
+- Keep the same ids, in the same order, one entry per item.
+- Base everything on NEB and CEE reality (board style, standard marks, real shortcuts).
+- Never repeat a fact, idea or example used by another item; use $...$ LaTeX and \\ce{...} for chemistry.
+- The answer must be complete and self-contained (definition, working, units, final result where relevant).`;
+
+const VERIFY_AGENT_PROMPT = `You are the verifier that runs AFTER every section of an NEB Post template is filled. Reviews the whole filled template and upgrades it toward NEB, CEE and reality.
+
+Return ONLY JSON:
+{ "corrections": ["…"], "overrides": [ { "id": "…", "hint": "…", "answer": "…" } ] }
+
+Rules:
+- Change anything repeated (same fact, example or figure twice), wrong, or below NEB standard.
+- Overrides replace only the fields you include for that id; omit ids that are already correct.
+- corrections are the final student-facing notes (keep them short).`;
+
+/**
+ * Attach the filled template to a paper:
+ *   1. template agent writes today's layout framing + corrections (stored),
+ *   2. three fill agents (MCQ, short, long) run in parallel,
+ *   3. the verifier runs only after all three filled sections complete.
+ * Every stage is bounded and optional: a failure keeps the previous text.
+ */
+async function attachTemplate(
+  paper: ChapterExamPaper,
+  input: PostInput,
+  previous: ChapterExamPaper | null,
+): Promise<void> {
+  const day = new Date().toISOString().slice(0, 10);
+  const sections = (["mcq", "short", "long"] as const).map((kind) => {
+    const format = kind === "mcq" ? "mcq" : kind === "short" ? "short-answer" : "long-answer";
+    const items = paper.questions
+      .filter((question) => question.format === format)
+      .map((question) => ({
+        id: question.id,
+        question: question.prompt,
+        answer: question.format === "mcq" ? question.explanation : question.modelAnswer,
+        options: question.options,
+        correctAnswer: question.correctAnswer,
+        explanation: question.explanation,
+        hint: "",
+        diagrams: question.diagrams,
+      }));
+    return { id: kind, title: "", items };
+  });
+
+  const avoided = (previous?.questions ?? []).map((question) => question.prompt).join(" | ").slice(0, 1500);
+  const chapterLine = `Chapter: ${paper.chapterTitle} (${input.unitId}) · Subject: ${input.subjectSlug} · Class: ${input.classSlug}\nTopics: ${input.topics.slice(0, 20).join("; ") || "official NEB scope"}\nAlready used in earlier sets (never repeat): ${avoided || "none"}`;
+
+  // 1. Template agent.
+  const templateRaw = await askAgent("nvidia", TEMPLATE_AGENT_PROMPT, chapterLine);
+  let corrections: string[] = [];
+  const templateJson = extractJsonObject(templateRaw);
+  if (templateJson) {
+    try {
+      const parsed = JSON.parse(templateJson) as {
+        mcqTitle?: unknown; shortTitle?: unknown; longTitle?: unknown; corrections?: unknown;
+      };
+      const titles: Record<string, unknown> = { mcq: parsed.mcqTitle, short: parsed.shortTitle, long: parsed.longTitle };
+      for (const section of sections) {
+        if (typeof titles[section.id] === "string" && (titles[section.id] as string).trim()) {
+          section.title = (titles[section.id] as string).trim().slice(0, 80);
+        }
+      }
+      corrections = Array.isArray(parsed.corrections)
+        ? parsed.corrections.filter((c): c is string => typeof c === "string" && c.trim().length > 0).slice(0, 8)
+        : [];
+    } catch {
+      // Keep the defaults.
+    }
+  }
+  sections.forEach((section, index) => {
+    section.title ||= index === 0 ? "Group A · MCQs" : index === 1 ? "Group B · Short Answer Questions" : "Group C · Long Answer Questions";
+  });
+
+  // 2. Fill agents, one per section, in parallel.
+  const profiles = ["nvidia", "nvidia-2", "nvidia"] as const;
+  const filled = await Promise.all(
+    sections.map(async (section, index) => {
+      if (section.items.length === 0) return "";
+      const kind = (["MCQ", "short", "long"] as const)[index];
+      const items = section.items
+        .map((item, itemIndex) =>
+          `${itemIndex + 1}. id=${item.id} | ${item.question}${item.options.length ? ` | options: ${item.options.join(" / ")}` : ""} | current answer: ${item.answer.slice(0, 300)}`,
+        )
+        .join("\n");
+      return askAgent(profiles[index], FILL_AGENT_PROMPT(kind), `${chapterLine}\n\n${section.title} items:\n${items}`);
+    }),
+  );
+
+  filled.forEach((raw, index) => {
+    const json = extractJsonObject(raw);
+    if (!json) return;
+    try {
+      const parsed = JSON.parse(json) as { items?: Array<{ id?: unknown; hint?: unknown; answer?: unknown }> };
+      for (const entry of parsed.items ?? []) {
+        const target = sections[index].items.find((item) => item.id === entry.id);
+        if (!target) continue;
+        if (typeof entry.hint === "string" && entry.hint.trim()) target.hint = entry.hint.trim().slice(0, 600);
+        if (typeof entry.answer === "string" && entry.answer.trim().length > target.answer.length / 2) {
+          target.answer = entry.answer.trim().slice(0, 6000);
+        }
+      }
+    } catch {
+      // A malformed fill keeps the paper's own answers.
+    }
+  });
+
+  // 3. Verifier, only after all fill agents completed.
+  const verifyInput = sections
+    .map((section) =>
+      `${section.title}:\n${section.items
+        .map((item) => `id=${item.id} | Q: ${item.question.slice(0, 200)}\n  hint: ${item.hint.slice(0, 200)}\n  answer: ${item.answer.slice(0, 400)}`)
+        .join("\n")}`,
+    )
+    .join("\n\n");
+  const verifyRaw = await askAgent("nvidia-2", VERIFY_AGENT_PROMPT, `${chapterLine}\n\n${verifyInput}`);
+  const verifyJson = extractJsonObject(verifyRaw);
+  if (verifyJson) {
+    try {
+      const parsed = JSON.parse(verifyJson) as {
+        corrections?: unknown;
+        overrides?: Array<{ id?: unknown; hint?: unknown; answer?: unknown }>;
+      };
+      if (Array.isArray(parsed.corrections)) {
+        const extra = parsed.corrections.filter((c): c is string => typeof c === "string" && c.trim().length > 0);
+        corrections = [...new Set([...corrections, ...extra])].slice(0, 10);
+      }
+      for (const override of parsed.overrides ?? []) {
+        for (const section of sections) {
+          const target = section.items.find((item) => item.id === override.id);
+          if (!target) continue;
+          if (typeof override.hint === "string" && override.hint.trim()) target.hint = override.hint.trim().slice(0, 600);
+          if (typeof override.answer === "string" && override.answer.trim()) target.answer = override.answer.trim().slice(0, 6000);
+        }
+      }
+    } catch {
+      // Verification is an upgrade; a malformed report changes nothing.
+    }
+  }
+
+  paper.template = {
+    day,
+    filledAt: new Date().toISOString(),
+    templateId: randomUUID(),
+    sections,
+    corrections,
+  };
+}
+
+/**
+ * Fallback catalogue loader walking `content/notes/concepts/<class>/<subject>/<chapter>`
+ * when Supabase catalog rows are empty or unreachable.
+ */
+async function loadCatalogueFromContentTree(): Promise<PostInput[]> {
+  const root = resolveDataPath("notes/concepts");
+  const list: PostInput[] = [];
+  let classDirs: string[] = [];
+  try {
+    classDirs = (await readdir(root, { withFileTypes: true }))
+      .filter((entry) => entry.isDirectory() && /^class-\d+/.test(entry.name))
+      .map((entry) => entry.name)
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  } catch {
+    return [];
+  }
+
+  for (const classDir of classDirs) {
+    const classPath = path.join(root, classDir);
+    let subjectDirs: string[] = [];
+    try {
+      subjectDirs = (await readdir(classPath, { withFileTypes: true }))
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => entry.name)
+        .sort();
+    } catch {
+      continue;
+    }
+
+    for (const subjectSlug of subjectDirs) {
+      const subjectPath = path.join(classPath, subjectSlug);
+      let chapterDirs: string[] = [];
+      try {
+        chapterDirs = (await readdir(subjectPath, { withFileTypes: true }))
+          .filter((entry) => entry.isDirectory())
+          .map((entry) => entry.name)
+          .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      } catch {
+        continue;
+      }
+
+      for (const unitId of chapterDirs) {
+        const chapterPath = path.join(subjectPath, unitId);
+        const topicTitles: string[] = [];
+        try {
+          const files = (await readdir(chapterPath))
+            .filter((name) => name.endsWith(".json"))
+            .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+          for (const file of files.slice(0, MAX_TOPICS)) {
+            const raw = await readFile(path.join(chapterPath, file), "utf8").catch(() => "");
+            if (!raw) continue;
+            try {
+              const parsed = JSON.parse(raw) as { topicTitle?: unknown; title?: unknown };
+              const title =
+                typeof parsed.topicTitle === "string" && parsed.topicTitle.trim()
+                  ? parsed.topicTitle.trim()
+                  : typeof parsed.title === "string" && parsed.title.trim()
+                    ? parsed.title.trim()
+                    : file.replace(/\.json$/, "");
+              topicTitles.push(title);
+            } catch {
+              // Skip unreadable topic JSON files.
+            }
+          }
+        } catch {
+          // Proceed even without topic metadata.
+        }
+        list.push({
+          classSlug: chapterClassSlug(classDir),
+          subjectSlug,
+          unitId,
+          chapterTitle: unitId.replace(/-/g, " "),
+          topics: cleanTopics(topicTitles),
+        });
+      }
+    }
+  }
+  return list;
+}
+
+/**
+ * Loads the active chapter catalogue (DB first, content-tree fallback when DB is
+ * empty or unavailable) and orders it into round-robin lesson passes across subjects.
+ */
+async function loadOrderedRoundCatalogue(): Promise<PostInput[]> {
+  let rawCatalogue: PostInput[] = [];
+  try {
+    const { classes, subjects, chapters, topics } = await listProgressCatalogRows();
+    const classOrder = new Map(classes.map((row, idx) => [row.id, idx]));
+    const classById = new Map(classes.map((row) => [row.id, row]));
+    const subjectOrder = new Map(subjects.map((row, idx) => [row.id, idx]));
+    const subjectById = new Map(subjects.map((row) => [row.id, row]));
+    const topicsByChapter = new Map<string, string[]>();
+    for (const topic of topics) {
+      const list = topicsByChapter.get(topic.chapter_id) ?? [];
+      list.push(topic.title);
+      topicsByChapter.set(topic.chapter_id, list);
+    }
+
+    const dbList: Array<PostInput & { _c: number; _s: number; _u: number }> = [];
+    chapters.forEach((chapter, chIdx) => {
+      const subject = subjectById.get(chapter.subject_id);
+      const cls = subject ? classById.get(subject.class_id) : undefined;
+      if (!subject || !cls) return;
+      dbList.push({
+        classSlug: chapterClassSlug(cls.slug),
+        subjectSlug: subject.slug,
+        unitId: chapter.slug,
+        chapterTitle: chapter.title,
+        topics: cleanTopics(topicsByChapter.get(chapter.id) ?? []),
+        _c: classOrder.get(cls.id) ?? 0,
+        _s: subjectOrder.get(subject.id) ?? 0,
+        _u: chIdx,
+      });
+    });
+
+    dbList.sort((a, b) => a._c - b._c || a._s - b._s || a._u - b._u);
+    rawCatalogue = dbList.map(({ _c, _s, _u, ...rest }) => rest);
+  } catch (err) {
+    logger.warn("[chapter-post] DB catalog unavailable, falling back to content tree", {
+      error: err instanceof Error ? err.message : String(err),
+    });
+  }
+
+  if (rawCatalogue.length === 0) {
+    rawCatalogue = await loadCatalogueFromContentTree();
+  }
+  return buildRoundCatalogue(rawCatalogue);
 }
 
 router.get("/", requireAuth, requireOwnerEmail, rateLimit, async (req: Request, res: Response) => {
@@ -610,6 +943,15 @@ router.get("/", requireAuth, requireOwnerEmail, rateLimit, async (req: Request, 
       chapterPostKey(parsed.classSlug, parsed.subjectSlug, parsed.unitId),
     );
     res.json({ paper });
+  } catch (err) {
+    serverError(res, err);
+  }
+});
+
+router.get("/status", requireAuth, requireOwnerEmail, rateLimit, async (_req: Request, res: Response) => {
+  try {
+    const status = await readRoundState();
+    res.json({ status });
   } catch (err) {
     serverError(res, err);
   }
@@ -661,22 +1003,26 @@ router.post("/cron", async (req: Request, res: Response) => {
   }
   try {
     const limit = Math.min(Math.max(Number(req.query.limit) || 3, 1), 10);
+    const savedState = await readRoundState();
     const cursorParam = Number(req.query.cursor);
-    const cursor = Number.isInteger(cursorParam) && cursorParam >= 0 ? cursorParam : await readNightlyCursor();
+    const roundParam = Number(req.query.round);
+    const cursor =
+      Number.isInteger(cursorParam) && cursorParam >= 0 ? cursorParam : savedState.cursor;
+    const round =
+      Number.isInteger(roundParam) && roundParam >= 1 ? roundParam : savedState.round;
     const single = typeof req.query.scope === "string" ? parseChapterScope(req.query.scope) : null;
 
     // One unit of work = one chapter. Chapters run in a rolling window of
-    // PARALLEL_CHAPTERS, refilled as each finishes: generation never sits on
-    // one chapter and never waits between batches.
+    // PARALLEL_CHAPTERS across round-interleaved subjects (Lesson 1 of each
+    // subject, then Lesson 2, ..., until every chapter finishes 1 round and wraps).
     const PARALLEL_CHAPTERS = Math.min(Math.max(Number(req.query.parallel) || 5, 1), 8);
-    // How long this request keeps refilling the window. The default keeps the
-    // run inside the function's 540s timeout so the cursor is always saved
-    // and the chain hand-off always fires (0 = just one window, for tests).
     const budgetMs = req.query.budgetMs === "0"
       ? 0
       : Math.min(Math.max(Number(req.query.budgetMs) || 6 * 60_000, 0), 8 * 60_000);
     const startedAt = Date.now();
     const results: Array<{ scope: string; ok: boolean; error?: string }> = [];
+    let processedCount = 0;
+    let lastScope: string | null = savedState.lastScope;
     const runChapter = async (chapter: PostInput): Promise<void> => {
       const scope = `${chapter.classSlug}/${chapter.subjectSlug}/${chapter.unitId}`;
       try {
@@ -684,51 +1030,42 @@ router.post("/cron", async (req: Request, res: Response) => {
         results.push(outcome.saved ? { scope, ok: true } : { scope, ok: false, error: outcome.error });
       } catch (err) {
         results.push({ scope, ok: false, error: err instanceof Error ? err.message : String(err) });
+      } finally {
+        processedCount += 1;
+        lastScope = scope;
       }
     };
 
     let nextCursor = cursor;
+    let nextRound = round;
+    let roundsCompleted = 0;
+    let totalChapters = savedState.totalChapters;
+
     if (single) {
       await runChapter({ ...single, chapterTitle: single.unitId, topics: [] });
       nextCursor = cursor + 1;
     } else {
-      const { classes, subjects, chapters, topics } = await listProgressCatalogRows();
-      const classById = new Map(classes.map((row) => [row.id, row]));
-      const subjectById = new Map(subjects.map((row) => [row.id, row]));
-      const topicsByChapter = new Map<string, string[]>();
-      for (const topic of topics) {
-        const list = topicsByChapter.get(topic.chapter_id) ?? [];
-        list.push(topic.title);
-        topicsByChapter.set(topic.chapter_id, list);
-      }
-      const catalogue: PostInput[] = [];
-      for (const chapter of chapters) {
-        const subject = subjectById.get(chapter.subject_id);
-        const cls = subject ? classById.get(subject.class_id) : undefined;
-        if (!subject || !cls) continue;
-        catalogue.push({
-          classSlug: chapterClassSlug(cls.slug),
-          subjectSlug: subject.slug,
-          unitId: chapter.slug,
-          chapterTitle: chapter.title,
-          topics: topicsByChapter.get(chapter.id) ?? [],
-        });
-      }
+      const catalogue = await loadOrderedRoundCatalogue();
+      totalChapters = catalogue.length;
 
       if (catalogue.length > 0) {
+        const startCursor = cursor % catalogue.length;
+        const maxChaptersThisRun = budgetMs === 0 ? Math.min(limit, catalogue.length) : catalogue.length;
         const running = new Set<Promise<void>>();
-        let position = cursor % catalogue.length;
+        let scheduledCount = 0;
         let withinBudget = true;
+
         const startNext = (): void => {
-          if (!withinBudget) return;
-          const chapter = catalogue[position % catalogue.length];
-          position += 1;
+          if (!withinBudget || scheduledCount >= maxChaptersThisRun) return;
+          const chapter = catalogue[(startCursor + scheduledCount) % catalogue.length];
+          scheduledCount += 1;
           const task = runChapter(chapter).finally(() => running.delete(task));
           running.add(task);
         };
-        for (let slot = 0; slot < PARALLEL_CHAPTERS; slot += 1) startNext();
-        // Rolling window: refill while inside the budget, then let the running
-        // chapters drain so this request finishes and saves its cursor.
+
+        const initialWorkers = Math.min(PARALLEL_CHAPTERS, maxChaptersThisRun);
+        for (let slot = 0; slot < initialWorkers; slot += 1) startNext();
+
         while (running.size > 0) {
           await Promise.race(running);
           if (withinBudget && budgetMs > 0 && Date.now() - startedAt > budgetMs) {
@@ -736,26 +1073,44 @@ router.post("/cron", async (req: Request, res: Response) => {
           }
           if (withinBudget) startNext();
         }
-        nextCursor = position % catalogue.length;
+
+        const advanced = advanceRoundPosition(startCursor, round, catalogue.length, processedCount);
+        nextCursor = advanced.nextCursor;
+        nextRound = advanced.nextRound;
+        roundsCompleted = advanced.roundsCompleted;
       }
     }
 
-    if (!single) await writeNightlyCursor(nextCursor);
+    if (!single && totalChapters > 0) {
+      await writeRoundState({
+        cursor: nextCursor,
+        round: nextRound,
+        totalChapters,
+        completedInRound: nextCursor,
+        lastScope,
+        updatedAt: new Date().toISOString(),
+      });
+    }
+
+    const generatedCount = results.filter((result) => result.ok).length;
+    const failedCount = results.filter((result) => !result.ok).length;
     logger.info("[chapter-post] cron batch done", {
-      generated: results.filter((result) => result.ok).length,
-      failed: results.filter((result) => !result.ok).length,
+      generated: generatedCount,
+      failed: failedCount,
+      round: nextRound,
+      roundsCompleted,
       nextCursor,
+      totalChapters,
     });
 
-    // Chain mode: as soon as this batch is done, start the next one for the
-    // following subject(s), so generation continues across every subject
-    // without a schedule. The cursor in R2 is the only state, so the chain
-    // resumes exactly where it stopped after a crash or redeploy.
+    // Chain mode: continue seamlessly through every subject until the round completes
+    // and wraps back to Round N+1 Lesson 1 of each subject. Guard on generatedCount > 0
+    // so total storage/AI outages cannot trigger an unbounded tight retry loop.
     const chained = req.query.chain === "1";
-    if (chained && !single) {
+    if (chained && !single && totalChapters > 0 && generatedCount > 0) {
       const base = (process.env.COMMUNITY_BOT_API_BASE ?? `${req.protocol}://${req.get("host")}`).replace(/\/+$/, "");
       const key = process.env.COMMUNITY_BOT_CRON_KEY?.trim() ?? "";
-      void fetch(`${base}/api/ai/chapter-post/cron?limit=${limit}&chain=1`, {
+      void fetch(`${base}/api/ai/chapter-post/cron?limit=${limit}&parallel=${PARALLEL_CHAPTERS}&chain=1`, {
         method: "POST",
         headers: { "content-type": "application/json", "x-community-bot-cron-key": key },
         body: "{}",
@@ -766,7 +1121,17 @@ router.post("/cron", async (req: Request, res: Response) => {
       });
     }
 
-    res.json({ ok: true, data: { results, nextCursor, chained } });
+    res.json({
+      ok: true,
+      data: {
+        results,
+        round: nextRound,
+        roundsCompleted,
+        nextCursor,
+        totalChapters,
+        chained,
+      },
+    });
   } catch (err) {
     serverError(res, err);
   }

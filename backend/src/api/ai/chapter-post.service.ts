@@ -36,6 +36,41 @@ export interface ChapterPostQuestion {
   diagrams: ChapterPostDiagram[];
 }
 
+/**
+ * One question slot of the filled template: the question, its answer, the
+ * diagram boxes, and the side panel (hint / shortcut / trick / what to write).
+ */
+export interface ChapterPostSectionItem {
+  id: string;
+  question: string;
+  answer: string;
+  options: string[];
+  correctAnswer: string;
+  explanation: string;
+  hint: string;
+  diagrams: ChapterPostDiagram[];
+}
+
+/** One rectangular section of the template (MCQ / short / long). */
+export interface ChapterPostSection {
+  id: "mcq" | "short" | "long";
+  title: string;
+  items: ChapterPostSectionItem[];
+}
+
+/**
+ * The filled Post template. The layout (boxes per section, hint sidebar,
+ * corrections) is written once per day and stays; only the contents change
+ * with each new set (`filledAt` / `sourceDay` say which).
+ */
+export interface ChapterPostTemplate {
+  day: string;
+  filledAt: string;
+  templateId: string;
+  sections: ChapterPostSection[];
+  corrections: string[];
+}
+
 export interface ChapterExamPaper {
   setId: string;
   classSlug: string;
@@ -46,6 +81,8 @@ export interface ChapterExamPaper {
   generatedAt: string;
   totalMarks: typeof CHAPTER_POST_TOTAL_MARKS;
   questions: ChapterPostQuestion[];
+  /** Filled template layout (absent on older papers). */
+  template?: ChapterPostTemplate;
 }
 
 /*
@@ -157,23 +194,145 @@ export function rotateBatch<T>(
 
 const CURSOR_KEY = "chapter-posts/.cursor.json";
 
-/** Where the nightly walk resumes (0 when nothing is stored yet). */
-export async function readNightlyCursor(): Promise<number> {
-  if (!isR2StorageActive()) return 0;
+export interface ChapterPostRoundState {
+  cursor: number;
+  round: number;
+  totalChapters: number;
+  completedInRound: number;
+  lastScope: string | null;
+  updatedAt: string | null;
+}
+
+const DEFAULT_ROUND_STATE: ChapterPostRoundState = {
+  cursor: 0,
+  round: 1,
+  totalChapters: 0,
+  completedInRound: 0,
+  lastScope: null,
+  updatedAt: null,
+};
+
+/**
+ * Interleaves chapters across `(classSlug, subjectSlug)` buckets by lesson index:
+ * Pass 0 takes Lesson 1 of every subject, Pass 1 takes Lesson 2 of every subject
+ * that has one, and so on until all subjects' longest chapter list finishes.
+ * Unequal unit counts are handled cleanly without repeating or dropping any unit,
+ * so 1 full pass through the returned array equals 1 complete round across all
+ * chapters of every subject.
+ */
+export function buildRoundCatalogue<
+  T extends { classSlug: string; subjectSlug: string; unitId: string },
+>(items: readonly T[]): T[] {
+  if (items.length === 0) return [];
+  const buckets = new Map<string, T[]>();
+  const seenScopes = new Set<string>();
+
+  for (const item of items) {
+    const scopeKey = `${item.classSlug}/${item.subjectSlug}/${item.unitId}`;
+    if (seenScopes.has(scopeKey)) continue;
+    seenScopes.add(scopeKey);
+    const bucketKey = `${item.classSlug}/${item.subjectSlug}`;
+    const list = buckets.get(bucketKey);
+    if (list) list.push(item);
+    else buckets.set(bucketKey, [item]);
+  }
+
+  const orderedBuckets = Array.from(buckets.values());
+  const maxUnits = orderedBuckets.reduce((max, list) => Math.max(max, list.length), 0);
+  const interleaved: T[] = [];
+
+  for (let pass = 0; pass < maxUnits; pass += 1) {
+    for (const bucket of orderedBuckets) {
+      if (pass < bucket.length) {
+        interleaved.push(bucket[pass]);
+      }
+    }
+  }
+  return interleaved;
+}
+
+/**
+ * Advances the round cursor by `steps` modulo `total`, incrementing `round`
+ * each time the walk wraps past the end of a full round back to index 0
+ * (Lesson 1 of each subject).
+ */
+export function advanceRoundPosition(
+  cursor: number,
+  round: number,
+  total: number,
+  steps: number,
+): { nextCursor: number; nextRound: number; roundsCompleted: number } {
+  const safeRound = Number.isInteger(round) && round >= 1 ? round : 1;
+  if (total <= 0) return { nextCursor: 0, nextRound: safeRound, roundsCompleted: 0 };
+  const start = ((Math.trunc(cursor) % total) + total) % total;
+  const delta = Math.max(0, Math.trunc(steps));
+  const rawEnd = start + delta;
+  const roundsCompleted = Math.floor(rawEnd / total);
+  return {
+    nextCursor: rawEnd % total,
+    nextRound: safeRound + roundsCompleted,
+    roundsCompleted,
+  };
+}
+
+/** Reads persisted round progress (backwards-compatible with legacy `{ cursor }`). */
+export async function readRoundState(): Promise<ChapterPostRoundState> {
+  if (!isR2StorageActive()) return { ...DEFAULT_ROUND_STATE };
   const object = await r2Download(CURSOR_KEY);
-  if (!object) return 0;
+  if (!object) return { ...DEFAULT_ROUND_STATE };
   try {
-    const parsed = JSON.parse(object.buffer.toString("utf8")) as { cursor?: unknown };
-    return Number.isInteger(parsed.cursor) && (parsed.cursor as number) >= 0 ? (parsed.cursor as number) : 0;
+    const parsed = JSON.parse(object.buffer.toString("utf8")) as Partial<ChapterPostRoundState>;
+    const cursor =
+      typeof parsed.cursor === "number" && Number.isInteger(parsed.cursor) && parsed.cursor >= 0
+        ? parsed.cursor
+        : 0;
+    const round =
+      typeof parsed.round === "number" && Number.isInteger(parsed.round) && parsed.round >= 1
+        ? parsed.round
+        : 1;
+    const totalChapters =
+      typeof parsed.totalChapters === "number" &&
+      Number.isInteger(parsed.totalChapters) &&
+      parsed.totalChapters >= 0
+        ? parsed.totalChapters
+        : 0;
+    const completedInRound =
+      typeof parsed.completedInRound === "number" &&
+      Number.isInteger(parsed.completedInRound) &&
+      parsed.completedInRound >= 0
+        ? parsed.completedInRound
+        : cursor;
+    return {
+      cursor,
+      round,
+      totalChapters,
+      completedInRound,
+      lastScope: typeof parsed.lastScope === "string" ? parsed.lastScope : null,
+      updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : null,
+    };
   } catch {
-    return 0;
+    return { ...DEFAULT_ROUND_STATE };
   }
 }
 
-export async function writeNightlyCursor(cursor: number): Promise<void> {
+export async function writeRoundState(state: ChapterPostRoundState): Promise<void> {
   if (!isR2StorageActive()) return;
-  await r2Upload(CURSOR_KEY, Buffer.from(JSON.stringify({ cursor })), "application/json", {
+  await r2Upload(CURSOR_KEY, Buffer.from(JSON.stringify(state)), "application/json", {
     cacheControl: "private, no-store",
+  });
+}
+
+/** Where the nightly walk resumes (0 when nothing is stored yet). */
+export async function readNightlyCursor(): Promise<number> {
+  return (await readRoundState()).cursor;
+}
+
+export async function writeNightlyCursor(cursor: number): Promise<void> {
+  const current = await readRoundState();
+  await writeRoundState({
+    ...current,
+    cursor: Math.max(0, Math.trunc(cursor)),
+    updatedAt: new Date().toISOString(),
   });
 }
 
