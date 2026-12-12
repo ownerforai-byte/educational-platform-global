@@ -2,11 +2,15 @@ import { describe, expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import {
+  advanceRoundPosition,
+  buildRoundCatalogue,
   chapterClassSlug,
   chapterPostKey,
   isSafeSvg,
   parseChapterScope,
   rotateBatch,
+  CHAPTER_POST_EXTRA_MARKS,
+  CHAPTER_POST_NEB_MARKS,
   CHAPTER_POST_TOTAL_MARKS,
 } from "../../src/api/ai/chapter-post.service.js";
 import { repairMarks } from "../../src/api/ai/chapter-post.controller.js";
@@ -42,8 +46,10 @@ describe("chapter-post scope safety", () => {
     expect(chapterClassSlug("class-11-notes")).toBe("class-11-notes");
   });
 
-  test("75 is the one paper total", () => {
-    expect(CHAPTER_POST_TOTAL_MARKS).toBe(75);
+  test("100 is the one paper total (75 NEB + 25 extra)", () => {
+    expect(CHAPTER_POST_NEB_MARKS).toBe(75);
+    expect(CHAPTER_POST_EXTRA_MARKS).toBe(25);
+    expect(CHAPTER_POST_TOTAL_MARKS).toBe(100);
   });
 });
 
@@ -109,27 +115,27 @@ describe("mark repair", () => {
     diagrams: [],
   });
 
-  test("tops a short set up to exactly 75", () => {
+  test("tops a short set up to exactly 100", () => {
     const questions = [q(1, "mcq"), q(5), q(64, "long-answer")];
     repairMarks(questions);
-    expect(questions.reduce((sum, question) => sum + question.marks, 0)).toBe(75);
+    expect(questions.reduce((sum, question) => sum + question.marks, 0)).toBe(100);
   });
 
-  test("trims an over-total set down to exactly 75", () => {
+  test("trims an over-total set down to exactly 100", () => {
     const questions = [q(1, "mcq"), q(5), q(80, "long-answer")];
     repairMarks(questions);
-    expect(questions.reduce((sum, question) => sum + question.marks, 0)).toBe(75);
+    expect(questions.reduce((sum, question) => sum + question.marks, 0)).toBe(100);
   });
 
   test("never raises one question past the 20-mark cap", () => {
     const questions = [q(1, "mcq"), q(5), q(60, "long-answer")];
     repairMarks(questions);
     expect(Math.max(...questions.map((question) => question.marks))).toBeLessThanOrEqual(20);
-    expect(questions.reduce((sum, question) => sum + question.marks, 0)).toBe(75);
+    expect(questions.reduce((sum, question) => sum + question.marks, 0)).toBe(100);
   });
 
   test("leaves an exact set untouched", () => {
-    const questions = [q(15, "mcq"), q(20), q(20), q(20, "long-answer")];
+    const questions = [q(20, "mcq"), q(20), q(20), q(20), q(20, "long-answer")];
     const before = questions.map((question) => question.marks);
     repairMarks(questions);
     expect(questions.map((question) => question.marks)).toEqual(before);
@@ -172,5 +178,64 @@ describe("chapter-post route pins", () => {
     expect(postIdx).toBeGreaterThan(-1);
     expect(chatIdx).toBeGreaterThan(-1);
     expect(postIdx).toBeLessThan(chatIdx);
+  });
+
+  test("firebase functions exports chapterPostDaily pointing at /api/ai/chapter-post/cron", () => {
+    const fnSrc = readFileSync(
+      path.resolve(__dirname, "../../../firebase/functions/src/index.ts"),
+      "utf8",
+    );
+    expect(fnSrc).toContain("export const chapterPostDaily = onSchedule(");
+    expect(fnSrc).toContain("/api/ai/chapter-post/cron");
+  });
+});
+
+describe("round-based chapter scheduling (unequal subject lengths)", () => {
+  const item = (classSlug: string, subjectSlug: string, unitId: string) => ({
+    classSlug,
+    subjectSlug,
+    unitId,
+  });
+
+  test("interleaves Lesson 1 of every subject, skips finished shorter subjects, and finishes all chapters in 1 round", () => {
+    const raw = [
+      item("class-11-notes", "biology", "bio-1"),
+      item("class-11-notes", "biology", "bio-2"),
+      item("class-11-notes", "physics", "phy-1"),
+      item("class-11-notes", "physics", "phy-2"),
+      item("class-11-notes", "physics", "phy-3"),
+      item("class-11-notes", "physics", "phy-4"),
+      item("class-11-notes", "chemistry", "chem-1"),
+      item("class-11-notes", "chemistry", "chem-2"),
+      item("class-11-notes", "chemistry", "chem-3"),
+      // Duplicate scope should be ignored cleanly.
+      item("class-11-notes", "biology", "bio-1"),
+    ];
+
+    const roundOrder = buildRoundCatalogue(raw);
+    expect(roundOrder.map((x) => x.unitId)).toEqual([
+      "bio-1",
+      "phy-1",
+      "chem-1",
+      "bio-2",
+      "phy-2",
+      "chem-2",
+      "phy-3",
+      "chem-3",
+      "phy-4",
+    ]);
+  });
+
+  test("re-continues from Lesson 1 of each subject and increments round after completing all chapters", () => {
+    const total = 9;
+    const step1 = advanceRoundPosition(0, 1, total, 5);
+    expect(step1).toEqual({ nextCursor: 5, nextRound: 1, roundsCompleted: 0 });
+
+    const step2 = advanceRoundPosition(step1.nextCursor, step1.nextRound, total, 4);
+    expect(step2).toEqual({ nextCursor: 0, nextRound: 2, roundsCompleted: 1 });
+
+    // Even an uneven batch crossing the round boundary wraps cleanly into Round 3 Lesson 1..2.
+    const step3 = advanceRoundPosition(7, 2, total, 4);
+    expect(step3).toEqual({ nextCursor: 2, nextRound: 3, roundsCompleted: 1 });
   });
 });

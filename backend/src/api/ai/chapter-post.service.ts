@@ -12,7 +12,11 @@ import { isR2StorageActive, r2Download, r2Upload } from "../../storage/r2.js";
  * paper small.
  */
 
-export const CHAPTER_POST_TOTAL_MARKS = 75;
+/** The full NEB paper (75) plus the extra-practice part (25) = 100. */
+export const CHAPTER_POST_NEB_MARKS = 75;
+export const CHAPTER_POST_EXTRA_MARKS = 25;
+export const CHAPTER_POST_TOTAL_MARKS =
+  CHAPTER_POST_NEB_MARKS + CHAPTER_POST_EXTRA_MARKS;
 
 /** Longest caption accepted, in characters. */
 export const MAX_DIAGRAM_CAPTION = 140;
@@ -79,7 +83,7 @@ export interface ChapterExamPaper {
   subjectName: string;
   chapterTitle: string;
   generatedAt: string;
-  totalMarks: typeof CHAPTER_POST_TOTAL_MARKS;
+  totalMarks: number;
   questions: ChapterPostQuestion[];
   /** Filled template layout (absent on older papers). */
   template?: ChapterPostTemplate;

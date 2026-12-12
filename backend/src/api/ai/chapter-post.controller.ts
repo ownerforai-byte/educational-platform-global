@@ -12,6 +12,8 @@ import { resolveDataPath } from "../../utils/paths.js";
 import { listProgressCatalogRows } from "../../db/repositories/progress-catalog.repository.js";
 import { extractJsonObject } from "./generate.controller.js";
 import {
+  CHAPTER_POST_EXTRA_MARKS,
+  CHAPTER_POST_NEB_MARKS,
   CHAPTER_POST_TOTAL_MARKS,
   MAX_DIAGRAM_CAPTION,
   advanceRoundPosition,
@@ -113,7 +115,8 @@ OUTPUT FORMAT — return ONLY valid JSON, no markdown fences and no commentary:
 
 HARD RULES:
 - The sum of every question's "marks" MUST be EXACTLY ${CHAPTER_POST_TOTAL_MARKS}.
-- Include all three groups: MCQ (1 mark each), short-answer (5 marks each) and long-answer (10 marks each). A balanced split is 15 MCQs + 8 short answers + 2 long answers = ${CHAPTER_POST_TOTAL_MARKS}.
+- The NEB paper is the first ${CHAPTER_POST_NEB_MARKS} marks, in the real board structure: Group A MCQs (1 mark each), Group B short answers (5 marks each), Group C long answers (10 marks each) and Group D applied/numerical long answers (10 marks each).
+- Then add the EXTRA PRACTICE part worth ${CHAPTER_POST_EXTRA_MARKS} marks (marked "Extra Practice · ${CHAPTER_POST_EXTRA_MARKS} marks" in the prompt of each of its questions): more short answers (5 marks each) and long answers (10 marks each), so a student who finished the board paper keeps practising.
 - After the MCQs, INTERLEAVE the short and long answers one after another (short, long, short, long …) in NEB paper style, not all shorts then all longs.
 - Vary each question's form (define, derive, numerical, compare, explain-with-example) so consecutive questions never test the same concept.
 - EVERY question must be about THIS chapter's listed topics only. Never pull a question from another unit.
@@ -726,22 +729,10 @@ async function attachTemplate(
     section.title ||= index === 0 ? "Group A · MCQs" : index === 1 ? "Group B · Short Answer Questions" : "Group C · Long Answer Questions";
   });
 
-  // 2. Fill agents, one per section, in parallel.
+  // 2. Fill agents, one per section, in parallel. Every item must end up
+  // with a hint, so items an agent skipped are retried (up to two rounds).
   const profiles = ["nvidia", "nvidia-2", "nvidia"] as const;
-  const filled = await Promise.all(
-    sections.map(async (section, index) => {
-      if (section.items.length === 0) return "";
-      const kind = (["MCQ", "short", "long"] as const)[index];
-      const items = section.items
-        .map((item, itemIndex) =>
-          `${itemIndex + 1}. id=${item.id} | ${item.question}${item.options.length ? ` | options: ${item.options.join(" / ")}` : ""} | current answer: ${item.answer.slice(0, 300)}`,
-        )
-        .join("\n");
-      return askAgent(profiles[index], FILL_AGENT_PROMPT(kind), `${chapterLine}\n\n${section.title} items:\n${items}`);
-    }),
-  );
-
-  filled.forEach((raw, index) => {
+  const applyFill = (raw: string, index: number): void => {
     const json = extractJsonObject(raw);
     if (!json) return;
     try {
@@ -757,7 +748,25 @@ async function attachTemplate(
     } catch {
       // A malformed fill keeps the paper's own answers.
     }
-  });
+  };
+  const fillSection = async (index: number): Promise<void> => {
+    const section = sections[index];
+    if (section.items.length === 0) return;
+    const kind = (["MCQ", "short", "long"] as const)[index];
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const pending = section.items.filter((item) => !item.hint);
+      if (pending.length === 0) return;
+      const items = pending
+        .map(
+          (item, itemIndex) =>
+            `${itemIndex + 1}. id=${item.id} | ${item.question}${item.options.length ? ` | options: ${item.options.join(" / ")}` : ""} | current answer: ${item.answer.slice(0, 300)}`,
+        )
+        .join("\n");
+      const raw = await askAgent(profiles[index], FILL_AGENT_PROMPT(kind), `${chapterLine}\n\n${section.title} items (every one needs a hint):\n${items}`);
+      applyFill(raw, index);
+    }
+  };
+  await Promise.all(sections.map((_, index) => fillSection(index)));
 
   // 3. Verifier, only after all fill agents completed.
   const verifyInput = sections

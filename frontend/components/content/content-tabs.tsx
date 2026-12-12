@@ -516,9 +516,14 @@ function ChapterPostPanel({
       ) : paper ? (
         <ChapterPostPaper paper={paper} />
       ) : (
-        <p className="rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground print:hidden">
-          Veer has not written this chapter&apos;s set yet. It appears here automatically once it is saved.
-        </p>
+        <div className="space-y-1 rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground print:hidden">
+          <p className="font-semibold text-foreground">This chapter is still in the queue.</p>
+          <p>
+            Veer writes the chapter sets continuously, one chapter after another, and saves each in
+            R2. This one has not been reached yet; the page re-checks every minute, so the set
+            appears here by itself once it is written.
+          </p>
+        </div>
       )}
     </div>
   );
