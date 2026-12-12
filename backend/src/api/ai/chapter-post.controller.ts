@@ -960,8 +960,16 @@ async function loadOrderedRoundCatalogue(): Promise<PostInput[]> {
     });
   }
 
-  if (rawCatalogue.length === 0) {
-    rawCatalogue = await loadCatalogueFromContentTree();
+  // The DB catalogue is incomplete (87 chapters vs 156 in the content tree),
+  // so the tree is merged in too: every real chapter gets a turn, and a scope
+  // present in both keeps the DB row's title/topics.
+  const treeCatalogue = await loadCatalogueFromContentTree();
+  const seen = new Set(rawCatalogue.map((entry) => `${entry.classSlug}/${entry.subjectSlug}/${entry.unitId}`));
+  for (const entry of treeCatalogue) {
+    const scope = `${entry.classSlug}/${entry.subjectSlug}/${entry.unitId}`;
+    if (seen.has(scope)) continue;
+    seen.add(scope);
+    rawCatalogue.push(entry);
   }
   return buildRoundCatalogue(rawCatalogue);
 }
