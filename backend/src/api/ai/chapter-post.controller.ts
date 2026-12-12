@@ -26,6 +26,7 @@ import {
   readChapterIndex,
   readChapterPost,
   reserveChapterSlots,
+  NEB_PAPER_STRUCTURE,
   validateNebStructure,
   readRoundState,
   writeChapterPost,
@@ -128,7 +129,8 @@ OUTPUT FORMAT — return ONLY valid JSON, no markdown fences and no commentary:
 
 HARD RULES:
 - The sum of every question's "marks" MUST be EXACTLY ${CHAPTER_POST_TOTAL_MARKS}.
-- The NEB paper is the first ${CHAPTER_POST_NEB_MARKS} marks, in the real board structure: Group A MCQs (1 mark each), Group B short answers (5 marks each), Group C long answers (10 marks each) and Group D applied/numerical long answers (10 marks each).
+- The NEB paper is the first ${CHAPTER_POST_NEB_MARKS} marks with EXACTLY this structure (counts are checked, a different split is rejected):
+${NEB_PAPER_STRUCTURE.map((group) => `  · Group ${group.group}: ${group.count} × ${group.format} at ${group.marks} mark${group.marks === 1 ? "" : "s"} = ${group.count * group.marks} marks`).join("\n")}
 - Then add the EXTRA PRACTICE part worth ${CHAPTER_POST_EXTRA_MARKS} marks (marked "Extra Practice · ${CHAPTER_POST_EXTRA_MARKS} marks" in the prompt of each of its questions): more short answers (5 marks each) and long answers (10 marks each), so a student who finished the board paper keeps practising.
 - After the MCQs, INTERLEAVE the short and long answers one after another (short, long, short, long …) in NEB paper style, not all shorts then all longs.
 - Vary each question's form (define, derive, numerical, compare, explain-with-example) so consecutive questions never test the same concept.
@@ -580,6 +582,43 @@ async function generateChapterPaper(
   // Missing groups are filled in place rather than discarding the set.
   await fillMissingGroups(result.questions, input);
   repairMarks(result.questions);
+
+  // The NEB part drifted from the board groups → ask for ONLY that part in
+  // the exact structure and keep the rest, instead of failing the chapter.
+  if (validateNebStructure(result.questions).length > 0) {
+    const structureLines = NEB_PAPER_STRUCTURE.map(
+      (group) => `Group ${group.group}: ${group.count} × ${group.format} at ${group.marks} mark${group.marks === 1 ? "" : "s"}`,
+    ).join("; ");
+    const raw = await askAgent(
+      getWorkLaneProvider("quiz-generate") || "nvidia",
+      `You are Veer, the NEB exam-setter. Write ONLY the ${CHAPTER_POST_NEB_MARKS}-mark NEB board part for ONE chapter, in exactly this structure: ${structureLines}. Total = ${CHAPTER_POST_NEB_MARKS} marks.
+
+Return ONLY JSON: { "questions": [ { "format": "mcq"|"short-answer"|"long-answer", "prompt": "…", "options": ["a","b","c","d"] (mcq only), "correctIndex": 0 (mcq only), "explanation": "…" (mcq only), "modelAnswer": "…" (written only), "marks": n } ] }`,
+      `Chapter: ${title} (${unitId}) · ${subjectSlug}
+Topics: ${input.topics.slice(0, 30).join("; ") || "official NEB scope"}
+Already used (never repeat): ${(existing?.questions ?? []).map((question) => question.prompt.slice(0, 80)).join(" | ") || "none"}`,
+    );
+    const json = extractJsonObject(raw);
+    if (json) {
+      try {
+        const parsed = JSON.parse(json) as { questions?: unknown };
+        const neb = normalizeQuestions(parsed.questions).questions;
+        if (neb.length > 0) {
+          // Replace the NEB part, keep the extra-practice questions.
+          let running = 0;
+          const keep: ChapterPostQuestion[] = [];
+          for (const question of result.questions) {
+            if (running >= CHAPTER_POST_NEB_MARKS) keep.push(question);
+            running += question.marks;
+          }
+          result.questions = [...neb, ...keep];
+          repairMarks(result.questions);
+        }
+      } catch {
+        // A malformed repair keeps the original set; the hard check below decides.
+      }
+    }
+  }
 
   // The NEB part must match the board's group structure (hard check), on
   // top of the generic paper checks.
