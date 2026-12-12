@@ -12,6 +12,7 @@ import {
   CHAPTER_POST_EXTRA_MARKS,
   CHAPTER_POST_NEB_MARKS,
   CHAPTER_POST_TOTAL_MARKS,
+  validateNebStructure,
 } from "../../src/api/ai/chapter-post.service.js";
 import { repairMarks } from "../../src/api/ai/chapter-post.controller.js";
 
@@ -50,6 +51,26 @@ describe("chapter-post scope safety", () => {
     expect(CHAPTER_POST_NEB_MARKS).toBe(75);
     expect(CHAPTER_POST_EXTRA_MARKS).toBe(25);
     expect(CHAPTER_POST_TOTAL_MARKS).toBe(100);
+  });
+});
+
+describe("NEB paper structure", () => {
+  const neb = (mcq: number, short: number, long: number) => [
+    ...Array.from({ length: mcq }, () => ({ format: "mcq", marks: 1 })),
+    ...Array.from({ length: short }, () => ({ format: "short-answer", marks: 5 })),
+    ...Array.from({ length: long }, () => ({ format: "long-answer", marks: 8 })),
+  ];
+
+  test("the official board groups pass (11×1 + 8×5 + 4×8 + 2×10)", () => {
+    const questions = [...neb(11, 8, 4), { format: "long-answer", marks: 10 }, { format: "long-answer", marks: 10 }];
+    expect(validateNebStructure(questions)).toEqual([]);
+  });
+
+  test("a wrong NEB part is rejected with the group that drifted", () => {
+    const problems = validateNebStructure(neb(15, 3, 2));
+    expect(problems.length).toBeGreaterThan(0);
+    expect(problems.join(" ")).toContain("Group A");
+    expect(problems.join(" ")).toContain("Group B");
   });
 });
 

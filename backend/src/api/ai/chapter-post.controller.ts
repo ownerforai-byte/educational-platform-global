@@ -25,6 +25,7 @@ import {
   parseChapterScope,
   readChapterPost,
   reserveChapterSlots,
+  validateNebStructure,
   readRoundState,
   writeChapterPost,
   writeRoundState,
@@ -58,6 +59,15 @@ function getService() {
 
 const MAX_TOPICS = 60;
 const MAX_CHAPTER_TITLE = 200;
+
+/**
+ * CEE (MEC Common Entrance for health sciences) reference for the prompt:
+ * the official format is 200 single-best-response MCQs in 3 hours with four
+ * options and a recall:understanding:application ratio of 30:50:20. For
+ * Biology, Physics and Chemistry the CEE weightage is 40 questions each.
+ */
+const CEE_REFERENCE = `CEE (MEC Common Entrance) format: 200 single-best-response MCQs, 3 hours, four options (A-D), recall:understanding:application = 30:50:20. Biology (Zoology 40 + Botany 40), Physics 40 and Chemistry 40 questions.`;
+const CEE_SUBJECTS = new Set(["biology", "physics", "chemistry"]);
 /** Cap per drawing so a paper with a dozen diagrams stays small. */
 const MAX_DIAGRAM_CHARS = 14_000;
 const MIN_SET_DIAGRAMS = 5;
@@ -162,6 +172,13 @@ ${input.web || "No web context was available. Use the NEB curriculum and your ow
 
 AVOID REPEATING THESE ALREADY-SAVED QUESTIONS:
 ${input.previousPrompts.length > 0 ? input.previousPrompts.map((prompt, index) => `${index + 1}. ${prompt}`).join("\n") : "No saved set for this chapter yet."}
+
+${CEE_SUBJECTS.has(input.subjectSlug.toLowerCase())
+    ? `CEE GROUNDING (this subject is on the CEE entrance):
+${CEE_REFERENCE}
+- Where the chapter overlaps CEE, include the CEE-level fact, formula or numerical in the answer (mark it "(CEE)"), with the standard CEE-style distractor trap in the explanation.
+- Cover the chapter's CEE-high-yield points, not only the board ones.`
+    : ""}
 
 Return ONLY the JSON object described in the system prompt. Verify before answering that the marks add up to exactly ${CHAPTER_POST_TOTAL_MARKS} and that the set carries at least ${MIN_SET_DIAGRAMS} diagrams.`;
 }
@@ -563,9 +580,14 @@ async function generateChapterPaper(
   await fillMissingGroups(result.questions, input);
   repairMarks(result.questions);
 
-  const structuralProblems = validatePaper(result.questions, subjectSlug).filter(
-    (problem) => !problem.startsWith("only ") && !problem.includes("Biology written answers need"),
-  );
+  // The NEB part must match the board's group structure (hard check), on
+  // top of the generic paper checks.
+  const structuralProblems = [
+    ...validatePaper(result.questions, subjectSlug).filter(
+      (problem) => !problem.startsWith("only ") && !problem.includes("Biology written answers need"),
+    ),
+    ...validateNebStructure(result.questions),
+  ];
   if (result.problems.length > 0 || structuralProblems.length > 0) {
     const problems = [...result.problems, ...structuralProblems];
     return {

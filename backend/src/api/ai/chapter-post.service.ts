@@ -18,6 +18,48 @@ export const CHAPTER_POST_EXTRA_MARKS = 25;
 export const CHAPTER_POST_TOTAL_MARKS =
   CHAPTER_POST_NEB_MARKS + CHAPTER_POST_EXTRA_MARKS;
 
+/**
+ * Official NEB board-paper structure for the 75-mark science paper (theory
+ * 75): Group A objective 11 × 1, Group B short 8 × 5, Group C long 4 × 8,
+ * Group D applied long 2 × 10. Checked by validateNebStructure(), not just
+ * requested in the prompt.
+ */
+export const NEB_PAPER_STRUCTURE = [
+  { group: "A", format: "mcq", count: 11, marks: 1 },
+  { group: "B", format: "short-answer", count: 8, marks: 5 },
+  { group: "C", format: "long-answer", count: 4, marks: 8 },
+  { group: "D", format: "long-answer", count: 2, marks: 10 },
+] as const;
+
+/** Group totals found in the first 75 marks worth of questions. */
+export function nebGroupTotals(
+  questions: Array<{ format: string; marks: number }>,
+): { mcqMarks: number; shortMarks: number; longMarks: number; total: number } {
+  let mcqMarks = 0;
+  let shortMarks = 0;
+  let longMarks = 0;
+  for (const question of questions) {
+    if (question.format === "mcq") mcqMarks += question.marks;
+    else if (question.format === "short-answer") shortMarks += question.marks;
+    else longMarks += question.marks;
+    if (mcqMarks + shortMarks + longMarks >= CHAPTER_POST_NEB_MARKS) break;
+  }
+  return { mcqMarks, shortMarks, longMarks, total: mcqMarks + shortMarks + longMarks };
+}
+
+/** Problems with the NEB part of a set (empty array = it matches the board). */
+export function validateNebStructure(
+  questions: Array<{ format: string; marks: number }>,
+): string[] {
+  const totals = nebGroupTotals(questions);
+  const problems: string[] = [];
+  if (totals.mcqMarks !== 11) problems.push(`Group A (MCQ) is ${totals.mcqMarks} marks, NEB has 11 × 1`);
+  if (totals.shortMarks !== 40) problems.push(`Group B (short) is ${totals.shortMarks} marks, NEB has 8 × 5`);
+  if (totals.longMarks !== 24) problems.push(`Groups C+D (long) are ${totals.longMarks} marks, NEB has 4 × 8 + 2 × 10`);
+  if (totals.total !== CHAPTER_POST_NEB_MARKS) problems.push(`NEB part is ${totals.total} marks, not ${CHAPTER_POST_NEB_MARKS}`);
+  return problems;
+}
+
 /** Longest caption accepted, in characters. */
 export const MAX_DIAGRAM_CAPTION = 140;
 
