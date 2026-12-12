@@ -365,3 +365,80 @@ export async function writeChapterPost(key: string, paper: ChapterExamPaper): Pr
   });
   return true;
 }
+
+const INDEX_KEY = "chapter-posts/.index.json";
+
+export interface ChapterIndexEntry {
+  scope: string;
+  key: string;
+  subjectSlug: string;
+  unitId: string;
+  chapterTitle: string;
+  /** Last day a set was written here (null = slot reserved, not written yet). */
+  savedDay: string | null;
+  updatedAt: string | null;
+}
+
+export interface ChapterPostIndex {
+  day: string;
+  reservedAt: string;
+  entries: ChapterIndexEntry[];
+}
+
+export async function readChapterIndex(): Promise<ChapterPostIndex | null> {
+  if (!isR2StorageActive()) return null;
+  const object = await r2Download(INDEX_KEY);
+  if (!object) return null;
+  try {
+    return JSON.parse(object.buffer.toString("utf8")) as ChapterPostIndex;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Reserve a slot for every chapter before the day's writing starts: the
+ * index lists each chapter with the exact R2 key its set will live at, so a
+ * chapter can never be silently skipped for lack of a place. Existing
+ * entries keep their savedDay; a chapter's set overwrites its entry on save.
+ */
+export async function reserveChapterSlots(
+  chapters: Array<{ classSlug: string; subjectSlug: string; unitId: string; chapterTitle: string }>,
+  day: string,
+): Promise<ChapterPostIndex | null> {
+  if (!isR2StorageActive()) return null;
+  const previous = await readChapterIndex();
+  const byKey = new Map((previous?.entries ?? []).map((entry) => [entry.key, entry]));
+  const entries: ChapterIndexEntry[] = chapters.map((chapter) => {
+    const key = chapterPostKey(chapter.classSlug, chapter.subjectSlug, chapter.unitId);
+    const old = byKey.get(key);
+    return {
+      scope: `${chapter.classSlug}/${chapter.subjectSlug}/${chapter.unitId}`,
+      key,
+      subjectSlug: chapter.subjectSlug,
+      unitId: chapter.unitId,
+      chapterTitle: chapter.chapterTitle,
+      savedDay: old?.savedDay ?? null,
+      updatedAt: old?.updatedAt ?? null,
+    };
+  });
+  const index: ChapterPostIndex = { day, reservedAt: new Date().toISOString(), entries };
+  await r2Upload(INDEX_KEY, Buffer.from(JSON.stringify(index)), "application/json", {
+    cacheControl: "private, no-store",
+  });
+  return index;
+}
+
+/** Record that one chapter's set was written (keeps the reserved index current). */
+export async function markChapterSaved(key: string, day: string): Promise<void> {
+  if (!isR2StorageActive()) return;
+  const index = await readChapterIndex();
+  if (!index) return;
+  const entry = index.entries.find((candidate) => candidate.key === key);
+  if (!entry) return;
+  entry.savedDay = day;
+  entry.updatedAt = new Date().toISOString();
+  await r2Upload(INDEX_KEY, Buffer.from(JSON.stringify(index)), "application/json", {
+    cacheControl: "private, no-store",
+  });
+}

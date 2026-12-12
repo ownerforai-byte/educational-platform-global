@@ -21,8 +21,10 @@ import {
   chapterClassSlug,
   chapterPostKey,
   isSafeSvg,
+  markChapterSaved,
   parseChapterScope,
   readChapterPost,
+  reserveChapterSlots,
   readRoundState,
   writeChapterPost,
   writeRoundState,
@@ -612,6 +614,8 @@ async function generateChapterPaper(
   if (!saved) {
     return { paper, status: 200, saved: false, error: "Cloud storage is not configured, so the set could not be saved." };
   }
+  // Keep the reserved index honest: this chapter's slot now holds today's set.
+  await markChapterSaved(key, paper.generatedAt.slice(0, 10)).catch(() => undefined);
   return { paper, status: 201, saved: true };
 }
 
@@ -1056,6 +1060,28 @@ router.post("/cron", async (req: Request, res: Response) => {
     } else {
       const catalogue = await loadOrderedRoundCatalogue();
       totalChapters = catalogue.length;
+
+      // At the start of a round (cursor 0) reserve every chapter's R2 slot
+      // first, so the day's writing can never leave a chapter without a place.
+      if (catalogue.length > 0 && cursor === 0) {
+        try {
+          const day = new Date().toISOString().slice(0, 10);
+          await reserveChapterSlots(
+            catalogue.map(({ classSlug, subjectSlug, unitId, chapterTitle }) => ({
+              classSlug,
+              subjectSlug,
+              unitId,
+              chapterTitle,
+            })),
+            day,
+          );
+          logger.info("[chapter-post] reserved R2 slots", { chapters: catalogue.length, day });
+        } catch (err) {
+          logger.warn("[chapter-post] slot reservation failed", {
+            error: err instanceof Error ? err.message : String(err),
+          });
+        }
+      }
 
       if (catalogue.length > 0) {
         const startCursor = cursor % catalogue.length;
