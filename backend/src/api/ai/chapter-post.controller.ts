@@ -904,10 +904,14 @@ async function loadCatalogueFromContentTree(): Promise<PostInput[]> {
         } catch {
           // Proceed even without topic metadata.
         }
+        // Folder names can carry non-ASCII look-alikes (a Cyrillic "о" in
+        // class-7 vyakarana-gahirоkaran); the R2 key must stay ASCII-safe.
+        const safeUnitId =
+          unitId.replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") || "chapter";
         list.push({
           classSlug: chapterClassSlug(classDir),
           subjectSlug,
-          unitId,
+          unitId: safeUnitId,
           chapterTitle: unitId.replace(/-/g, " "),
           topics: cleanTopics(topicTitles),
         });

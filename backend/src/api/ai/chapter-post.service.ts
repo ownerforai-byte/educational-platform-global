@@ -451,10 +451,18 @@ export async function reserveChapterSlots(
   if (!isR2StorageActive()) return null;
   const previous = await readChapterIndex();
   const byKey = new Map((previous?.entries ?? []).map((entry) => [entry.key, entry]));
-  const entries: ChapterIndexEntry[] = chapters.map((chapter) => {
-    const key = chapterPostKey(chapter.classSlug, chapter.subjectSlug, chapter.unitId);
+  const entries: ChapterIndexEntry[] = [];
+  for (const chapter of chapters) {
+    let key: string;
+    try {
+      key = chapterPostKey(chapter.classSlug, chapter.subjectSlug, chapter.unitId);
+    } catch {
+      // One unformable scope (e.g. a non-ASCII folder name) must not abort
+      // the reservation for every other chapter.
+      continue;
+    }
     const old = byKey.get(key);
-    return {
+    entries.push({
       scope: `${chapter.classSlug}/${chapter.subjectSlug}/${chapter.unitId}`,
       key,
       subjectSlug: chapter.subjectSlug,
@@ -462,8 +470,8 @@ export async function reserveChapterSlots(
       chapterTitle: chapter.chapterTitle,
       savedDay: old?.savedDay ?? null,
       updatedAt: old?.updatedAt ?? null,
-    };
-  });
+    });
+  }
   const index: ChapterPostIndex = { day, reservedAt: new Date().toISOString(), entries };
   await r2Upload(INDEX_KEY, Buffer.from(JSON.stringify(index)), "application/json", {
     cacheControl: "private, no-store",
