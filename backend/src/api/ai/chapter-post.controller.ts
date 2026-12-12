@@ -23,6 +23,7 @@ import {
   isSafeSvg,
   markChapterSaved,
   parseChapterScope,
+  readChapterIndex,
   readChapterPost,
   reserveChapterSlots,
   validateNebStructure,
@@ -952,7 +953,13 @@ async function loadOrderedRoundCatalogue(): Promise<PostInput[]> {
       });
     });
 
-    dbList.sort((a, b) => a._c - b._c || a._s - b._s || a._u - b._u);
+    // Grade 11 leads (owner request): the class number orders classes, then
+    // the DB's own subject/chapter order within a class.
+    const classNum = (slug: string) => Number(slug.match(/\d+/)?.[0] ?? 99);
+    dbList.sort(
+      (a, b) =>
+        classNum(a.classSlug) - classNum(b.classSlug) || a._s - b._s || a._u - b._u,
+    );
     rawCatalogue = dbList.map(({ _c, _s, _u, ...rest }) => rest);
   } catch (err) {
     logger.warn("[chapter-post] DB catalog unavailable, falling back to content tree", {
@@ -1091,21 +1098,34 @@ router.post("/cron", async (req: Request, res: Response) => {
       const catalogue = await loadOrderedRoundCatalogue();
       totalChapters = catalogue.length;
 
-      // At the start of a round (cursor 0) reserve every chapter's R2 slot
-      // first, so the day's writing can never leave a chapter without a place.
-      if (catalogue.length > 0 && cursor === 0) {
+      // Reserve every chapter's R2 slot before writing, so no chapter can be
+      // left without a place. Checked on every run (cheap: one small object),
+      // so a catalogue that grew after the round started is still covered.
+      if (catalogue.length > 0) {
         try {
           const day = new Date().toISOString().slice(0, 10);
-          await reserveChapterSlots(
-            catalogue.map(({ classSlug, subjectSlug, unitId, chapterTitle }) => ({
-              classSlug,
-              subjectSlug,
-              unitId,
-              chapterTitle,
-            })),
-            day,
+          const existing = await readChapterIndex();
+          const reserved = new Set((existing?.entries ?? []).map((entry) => entry.scope));
+          const missing = catalogue.filter(
+            (chapter) =>
+              !reserved.has(`${chapter.classSlug}/${chapter.subjectSlug}/${chapter.unitId}`),
           );
-          logger.info("[chapter-post] reserved R2 slots", { chapters: catalogue.length, day });
+          if (existing === null || missing.length > 0) {
+            await reserveChapterSlots(
+              catalogue.map(({ classSlug, subjectSlug, unitId, chapterTitle }) => ({
+                classSlug,
+                subjectSlug,
+                unitId,
+                chapterTitle,
+              })),
+              day,
+            );
+            logger.info("[chapter-post] reserved R2 slots", {
+              chapters: catalogue.length,
+              added: missing.length,
+              day,
+            });
+          }
         } catch (err) {
           logger.warn("[chapter-post] slot reservation failed", {
             error: err instanceof Error ? err.message : String(err),
