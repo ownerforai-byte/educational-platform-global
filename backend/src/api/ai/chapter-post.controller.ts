@@ -584,18 +584,8 @@ async function generateChapterPaper(
   await fillMissingGroups(result.questions, input);
   repairMarks(result.questions);
 
-  // Exact marks are assigned deterministically when the counts exist
-  // (11 MCQ, 8 short, 6 long): the board part becomes exactly 75 and the
-  // rest stays as Extra Practice, untouched.
-  {
-    const shaped = shapeNebPart(result.questions);
-    if (shaped.neb.length >= 25) {
-      result.questions = [...shaped.neb, ...shaped.extra];
-    }
-  }
-
-  // Still short of a group (e.g. no long answers at all) → ask for ONLY the
-  // NEB part in the exact structure instead of failing the chapter.
+  // Board part missing a group (e.g. no long answers at all) → ask for ONLY
+  // the NEB part in the exact structure instead of failing the chapter.
   if (validateNebStructure(result.questions).length > 0) {
     const structureLines = NEB_PAPER_STRUCTURE.map(
       (group) => `Group ${group.group}: ${group.count} × ${group.format} at ${group.marks} mark${group.marks === 1 ? "" : "s"}`,
@@ -629,6 +619,14 @@ Already used (never repeat): ${(existing?.questions ?? []).map((question) => que
         // A malformed repair keeps the original set; the hard check below decides.
       }
     }
+  }
+
+  // Last, deterministic: the board part is rebuilt to exactly
+  // 11×1 + 8×5 + 3×8 = 75 and every other question stays as Extra Practice.
+  // Runs after the repair so a drifting rewrite cannot undo it.
+  {
+    const shaped = shapeNebPart(result.questions);
+    result.questions = [...shaped.neb, ...shaped.extra];
   }
 
   // The NEB part must match the board's group structure (hard check), on
