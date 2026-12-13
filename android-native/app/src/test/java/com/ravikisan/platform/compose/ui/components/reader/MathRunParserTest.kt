@@ -1,6 +1,9 @@
 package com.ravikisan.platform.compose.ui.components.reader
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
@@ -236,6 +239,27 @@ class MathRunParserTest {
         assertEquals(
             listOf(MathRun.Display("\nx = 1 \\\\\ny = 2\n")),
             splitMathRuns("\\[\nx = 1 \\\\\ny = 2\n\\]"),
+        )
+    }
+
+    @Test
+    fun `study note highlighter pills bold key terms and lead-in definitions`() {
+        val highlightBg = Color(0xFFDBEAFE)
+        val highlightFg = Color(0xFF1E3A8A)
+        val annotated = buildNoteHighlightedAnnotatedString(
+            "Inertia: Tendency to resist **state of rest** or `v = 0`.",
+            highlightBg = highlightBg,
+            highlightFg = highlightFg,
+        )
+        assertEquals("Inertia: Tendency to resist state of rest or v = 0.", annotated.text)
+        assertTrue(
+            "expected highlighted span styles for lead-in term, bold key term, and inline code",
+            annotated.spanStyles.count { it.item.background != Color.Unspecified } >= 3,
+        )
+        assertTrue(
+            annotated.spanStyles.any {
+                it.start == 0 && it.end == "Inertia".length && it.item.fontWeight == FontWeight.Bold
+            },
         )
     }
 }

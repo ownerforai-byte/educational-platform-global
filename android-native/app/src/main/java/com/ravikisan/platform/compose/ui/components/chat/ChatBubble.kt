@@ -198,7 +198,7 @@ private fun AssistantCard(
             ) {
                 splitAiReplySegments(message.text).forEach { segment ->
                     when (segment) {
-                        is AiReplySegment.Prose -> ChatMarkdown(segment.text)
+                        is AiReplySegment.Prose -> ChatMarkdown(segment.text, classificationTree = true)
                         is AiReplySegment.Steps -> segment.steps.forEachIndexed { index, step ->
                             StepCard(step = step, index = index)
                         }
@@ -327,7 +327,7 @@ private fun StepCard(step: AiStepCard, index: Int) {
             }
         }
         if (step.body.isNotEmpty()) {
-            ChatMarkdown(step.body)
+            ChatMarkdown(step.body, classificationTree = true, highlightKeyTerms = true)
         }
     }
 }

@@ -163,7 +163,7 @@ const pages = [
       {
         heading: "The direct route",
         paragraphs: [
-          "For account, access, corrections and enquiries, email sahrocky81@gmail.com. Create your account and sign in to open your study home. The same address is used on the notice board.",
+          "For account, access, corrections and enquiries, email ravikisan1814@gmail.com. Create your account and sign in to open your study home. The same address is used on the notice board.",
           "This page does not submit or store messages. There is no support form pretending to send a request, and no guaranteed response time.",
         ],
       },

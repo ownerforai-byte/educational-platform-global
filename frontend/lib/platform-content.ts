@@ -329,7 +329,7 @@ export const guides: Guide[] = [
 ];
 
 export const helpItems = [
-  { category: "Accounts", question: "Why can I sign in but not open the study library?", answer: "Use the same sign-in account you registered with, and leave a message to this email; sahrocky81@gmail.com if you need clarification." },
+  { category: "Accounts", question: "Why can I sign in but not open the study library?", answer: "Use the same sign-in account you registered with, and leave a message to this email; ravikisan1814@gmail.com if you need clarification." },
   { category: "Accounts", question: "How does access work for a new account?", answer: "Create your account and sign in to open your study home. Your current plan determines which study sections are available." },
   { category: "Accounts", question: "How do I create an account?", answer: "Choose Create account, enter your details, and follow the on-screen steps. If you already have an account, sign in instead." },
   { category: "Access", question: "Why is a section greyed out?", answer: "Some sections are included only in certain plans. Check Plans in the footer and the access message on the section. Sparks and plans are separate." },
@@ -339,6 +339,6 @@ export const helpItems = [
   { category: "Learning", question: "Is Veer an official NEB answer service?", answer: "No. Treat AI output as learning assistance, not an official NEB answer or marking scheme. Check calculations, sources, and syllabus details with your class material and teacher. Never rely on an AI response for an unverified examination date." },
   { category: "Troubleshooting", question: "A page is not loading. What should I try?", answer: "Check your connection, reload once, and confirm that you are signed in with the intended account. If the issue persists, record the page URL, the visible message, your device/browser, and what you did just before the problem. Do not send passwords or session tokens." },
   { category: "Troubleshooting", question: "Where do I report a wrong answer or broken diagram?", answer: "Use the Contact page's reporting checklist and the contact details on the notice board. Include the class, subject, chapter, page URL, the incorrect step, and a trusted reference when available. Remove personal information from screenshots." },
-  { category: "Privacy", question: "Where can I read the privacy and purchase policies?", answer: "The footer links to Privacy, Terms, Cookies, Purchases, Data safety, and Content rating. Read the relevant policy before sharing information or making a payment. For an account-specific privacy request, leave a message to this email; sahrocky81@gmail.com." },
+  { category: "Privacy", question: "Where can I read the privacy and purchase policies?", answer: "The footer links to Privacy, Terms, Cookies, Purchases, Data safety, and Content rating. Read the relevant policy before sharing information or making a payment. For an account-specific privacy request, leave a message to this email; ravikisan1814@gmail.com." },
   { category: "Exams", question: "Where should I check an exam date or syllabus change?", answer: "Use the NEB Updates verification guide and check the original notice from the relevant authority or your school. Match the class, examination type, year, and any later correction. An old social-media post is not confirmation of a current deadline." },
 ];

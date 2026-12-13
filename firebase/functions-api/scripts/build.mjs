@@ -38,6 +38,19 @@ const backendDir = path.join(repoRoot, "backend");
 
 const CLEAN_ONLY = process.argv.includes("--clean");
 
+function assertDependencyParity() {
+  const backendPkg = JSON.parse(fs.readFileSync(path.join(backendDir, "package.json"), "utf8"));
+  const fnPkg = JSON.parse(fs.readFileSync(path.join(bundleDir, "package.json"), "utf8"));
+  const backendDeps = Object.keys(backendPkg.dependencies ?? {}).filter((d) => !d.startsWith("@types/"));
+  const fnDeps = fnPkg.dependencies ?? {};
+  const missing = backendDeps.filter((d) => !fnDeps[d]);
+  if (missing.length > 0) {
+    console.error(`[functions-api] dependency parity check failed — missing from package.json: ${missing.join(", ")}`);
+    process.exit(1);
+  }
+  console.log(`[functions-api] dependency parity check passed (${backendDeps.length} runtime deps).`);
+}
+
 /** Staged dirs, relative to the bundle root. */
 const STAGED_DIRS = ["lib", "content", "public", "backend"];
 
@@ -107,6 +120,9 @@ if (
   process.exit(0);
 }
 
+// 0. Enforce runtime dependency parity with backend/package.json.
+assertDependencyParity();
+
 // 1. Build the backend so lib/dist is a current backend/dist copy.
 if (process.env.FUNCTIONS_API_SKIP_BACKEND_BUILD === "1") {
   console.log("[functions-api] skipping backend build (FUNCTIONS_API_SKIP_BACKEND_BUILD=1)");
@@ -135,7 +151,38 @@ if (t.status !== 0) {
 
 // 4. Stage the payloads the backend reads at request time.
 console.log("[functions-api] staging backend/dist → lib/dist…");
-copyDir(path.join(backendDir, "dist"), path.join(bundleDir, "lib", "dist"));
+const stagedDistDir = path.join(bundleDir, "lib", "dist");
+copyDir(path.join(backendDir, "dist"), stagedDistDir);
+
+console.log("[functions-api] ensuring ESM extensions in lib/dist…");
+const esmFix = run("node", [path.join(backendDir, "scripts", "fix-esm-imports.mjs"), stagedDistDir], {
+  cwd: backendDir,
+  stdio: "inherit",
+});
+if (esmFix.status !== 0) {
+  console.error("[functions-api] fix-esm-imports failed — aborting staging.");
+  process.exit(esmFix.status ?? 1);
+}
+
+if (fs.existsSync(path.join(bundleDir, "node_modules"))) {
+  console.log("[functions-api] smoke-importing ./lib/dist/utils/function-entry.js…");
+  const smoke = WIN
+    ? spawnSync('node --input-type=module -e "await import(\'./lib/dist/utils/function-entry.js\')"', {
+        cwd: bundleDir,
+        stdio: "inherit",
+        shell: true,
+      })
+    : spawnSync("node", ["--input-type=module", "-e", "await import('./lib/dist/utils/function-entry.js')"], {
+        cwd: bundleDir,
+        stdio: "inherit",
+        shell: false,
+      });
+  if (smoke.status !== 0) {
+    console.error("[functions-api] smoke-import failed — aborting staging.");
+    process.exit(smoke.status ?? 1);
+  }
+  console.log("[functions-api] smoke-import passed.");
+}
 
 console.log("[functions-api] staging content/…");
 copyDir(path.join(repoRoot, "content"), path.join(bundleDir, "content"));

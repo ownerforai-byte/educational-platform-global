@@ -63,7 +63,7 @@ const HELP_ARTICLES: Record<string, { title: string; sections: { heading: string
       },
       {
         heading: "401 Unauthorized",
-        body: "If you see 'Unauthorized' on a page you should have access to, your session may have expired. Sign out and sign back in. If the problem persists, leave a message to this email; sahrocky81@gmail.com.",
+        body: "If you see 'Unauthorized' on a page you should have access to, your session may have expired. Sign out and sign back in. If the problem persists, leave a message to this email; ravikisan1814@gmail.com.",
       },
       {
         heading: "Content looks wrong",
@@ -138,7 +138,7 @@ export default async function HelpArticlePage({
             >
               <Mail className="h-5 w-5 text-primary" />
               <div>
-                <p className="font-medium text-foreground">Leave a message to this email; sahrocky81@gmail.com</p>
+                <p className="font-medium text-foreground">Leave a message to this email; ravikisan1814@gmail.com</p>
                 <p className="text-sm text-muted-foreground">Get a direct answer</p>
               </div>
             </Link>

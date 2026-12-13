@@ -25,12 +25,14 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ravikisan.platform.compose.ui.theme.LocalRnPalette
 import com.ravikisan.platform.compose.ui.theme.RnShapes
 
 /**
@@ -55,18 +57,28 @@ fun AppOpeningSplash(
         )
     }
 
-    val primary = MaterialTheme.colorScheme.primary
-    val tertiary = MaterialTheme.colorScheme.tertiary
-    val background = MaterialTheme.colorScheme.background
-    val onPrimary = MaterialTheme.colorScheme.onPrimary
+    val palette = LocalRnPalette.current
+    val useRich = palette.themesEnabled
+    val fg = if (useRich) Color.White else MaterialTheme.colorScheme.onBackground
+    val glassBg = if (useRich) Color.White.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surface.copy(alpha = 0.90f)
+    val glassBorder = if (useRich) Color.White.copy(alpha = 0.30f) else MaterialTheme.colorScheme.outline
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(background)
+            .background(Brush.linearGradient(palette.welcomeGradient))
             .padding(32.dp),
         contentAlignment = Alignment.Center,
     ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(fg.copy(alpha = 0.12f), Color.Transparent),
+                    center = center,
+                    radius = size.minDimension * 0.48f,
+                ),
+            )
+        }
         Column(
             modifier = Modifier
                 .scale(scale.value)
@@ -79,14 +91,12 @@ fun AppOpeningSplash(
                 modifier = Modifier
                     .size(92.dp)
                     .background(
-                        brush = Brush.linearGradient(
-                            colors = listOf(primary, tertiary),
-                        ),
+                        color = glassBg,
                         shape = RnShapes.xxl,
                     )
                     .border(
                         width = 1.5.dp,
-                        color = primary.copy(alpha = 0.25f),
+                        color = glassBorder,
                         shape = RnShapes.xxl,
                     ),
                 contentAlignment = Alignment.Center,
@@ -94,12 +104,12 @@ fun AppOpeningSplash(
                 Canvas(modifier = Modifier.size(64.dp)) {
                     val stroke = Stroke(width = 3.2f, cap = StrokeCap.Round)
                     drawCircle(
-                        color = onPrimary.copy(alpha = 0.28f),
+                        color = fg.copy(alpha = 0.28f),
                         radius = size.minDimension * 0.44f,
                         style = stroke,
                     )
                     drawLine(
-                        color = onPrimary.copy(alpha = 0.45f),
+                        color = fg.copy(alpha = 0.45f),
                         start = Offset(size.width * 0.16f, size.height * 0.84f),
                         end = Offset(size.width * 0.84f, size.height * 0.16f),
                         strokeWidth = 2.5f,
@@ -110,7 +120,7 @@ fun AppOpeningSplash(
                     text = "R",
                     style = MaterialTheme.typography.displaySmall,
                     fontWeight = FontWeight.ExtraBold,
-                    color = onPrimary,
+                    color = fg,
                 )
             }
 
@@ -122,7 +132,7 @@ fun AppOpeningSplash(
                     letterSpacing = 2.sp,
                 ),
                 fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = fg.copy(alpha = 0.80f),
                 textAlign = TextAlign.Center,
             )
 
@@ -132,7 +142,7 @@ fun AppOpeningSplash(
                 text = "Ravikishan",
                 style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground,
+                color = fg,
                 textAlign = TextAlign.Center,
             )
         }

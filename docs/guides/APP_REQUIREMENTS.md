@@ -20,7 +20,7 @@ Footer on the web app links all of these. Android **Settings** opens the same UR
 
 | Requirement | Value |
 |-------------|--------|
-| Support email | `sahrocky81@gmail.com` |
+| Support email | `ravikisan1814@gmail.com` |
 | Security contact (RFC 9116) | `https://harindrasah.com.np/.well-known/security.txt` |
 
 ## Health & versioning

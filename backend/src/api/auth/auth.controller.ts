@@ -1,5 +1,5 @@
 import { Request, Response, Router } from "express";
-import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { randomBytes, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { isProductionEnv, PUBLIC_SITE_URL } from "../../config/env";
 import { getFirestore } from "../../storage/firebase-admin.js";
@@ -27,7 +27,6 @@ import {
   firebaseCreateUser,
   firebaseSendPasswordResetEmail,
   firebaseSendEmailVerificationEmail,
-  firebaseUserExistsByEmail,
   isFirebaseAuthReady,
   revokeFirebaseSessions,
   firebaseSessionEmail,
@@ -41,16 +40,12 @@ import {
   AuthProviderError,
 } from "../../auth/supabase";
 import { alignNonOwnerToMemberBaseline, ensureAuthProfile } from "../../services/auth-profile.js";
-import { initializeProfile } from "../../services/firestore-profile.service.js";
 import {
   sendConditionalNotification,
   sendNotification,
 } from "../../notifications/notification.service.js";
 import {
   SESSION_COOKIE,
-  setTierCookie,
-  clearTierCookie,
-  tierForUser,
   extractToken,
   getUserFromRequest,
   loadProfileRole,
@@ -199,106 +194,19 @@ const oauthSessionSchema = z.object({
   state: z.string().regex(/^[a-f0-9]{64}$/),
 });
 
-type AppBridgeRecord = {
-  uid: string;
-  email: string;
-  token: string;
-  next: string;
-  expiresAt: number;
-  used: boolean;
-  /** Tier hint for the rn-tier cookie, carried from the minting app session. */
-  tier?: string;
-};
-
 const APP_BRIDGE_COLLECTION = "app_bridge_codes";
 const APP_BRIDGE_TTL_MS = 90_000;
-const appBridgeMemoryStore = new Map<string, AppBridgeRecord>();
-
-/**
- * Web ↔ app handoff code (both directions).
- *
- *   sender → receiver   website → app : minted by POST /web-app-bridge-token,
- *                                        redeemed by POST /web-app-bridge-code
- *   sender → receiver   app → website : minted by POST /app-bridge-token,
- *                                        redeemed by GET  /app-bridge
- *
- * The code in the LINK is self-describing, so the receiver identifies it
- * instantly without further restriction checks:
- *
- *   VN1.<direction>.<expiresAtBase36>.<nonce>.<mac>
- *
- * - `VN1` is the version tag, `direction` is `w2a` (web→app) or `a2w` (app→web),
- * - `expiresAt` (5 min) is readable from the link itself,
- * - `mac` is an HMAC-SHA256 over the visible parts + the receiver path, keyed
- *   from the server's auth secret, so a tampered or foreign link fails closed.
- *
- * The full record (uid, real tier, path) stays server-side; the app redeems the
- * code at /web-app-bridge-code, which returns the signed-in user's tier and the
- * path. A verified code is the authorization: the app skips the tier gate for
- * that one navigation, because the code can only exist for a verified-tier
- * account (plus / pro / owner carry the verified links).
- */
-type WebAppBridgeRecord = {
-  uid: string;
-  email: string;
-  path: string;
-  direction: "w2a";
-  expiresAt: number;
-  used: boolean;
-  tier: string;
-};
-
-const WEB_APP_BRIDGE_COLLECTION = "web_app_bridge_codes";
-const WEB_APP_BRIDGE_TTL_MS = 5 * 60_000;
-const WEB_APP_BRIDGE_PREFIX = "VN1";
-const webAppBridgeMemoryStore = new Map<string, WebAppBridgeRecord>();
-
-function webAppBridgeSecret(): string {
-  return (
-    process.env.BRIDGE_SECRET ||
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.FIREBASE_PRIVATE_KEY ||
-    "rn-web-app-bridge-dev"
-  );
-}
-
-function webAppBridgeMac(direction: string, expiresAt: number, nonce: string, path: string): string {
-  return createHmac("sha256", webAppBridgeSecret())
-    .update(`${WEB_APP_BRIDGE_PREFIX}.${direction}.${expiresAt}.${nonce}.${path}`)
-    .digest("hex")
-    .slice(0, 24);
-}
-
-function mintWebAppBridgeCode(path: string): { code: string; expiresAt: number } {
-  const expiresAt = Date.now() + WEB_APP_BRIDGE_TTL_MS;
-  const nonce = randomBytes(8).toString("hex");
-  const mac = webAppBridgeMac("w2a", expiresAt, nonce, path);
-  return { code: `${WEB_APP_BRIDGE_PREFIX}.w2a.${expiresAt.toString(36)}.${nonce}.${mac}`, expiresAt };
-}
-
-/** "VN1.w2a.<exp36>.<nonce>.<mac>" → parts, or null when it is not one. */
-function parseWebAppBridgeCode(raw: unknown): { direction: string; expiresAt: number; nonce: string; mac: string } | null {
-  if (typeof raw !== "string") return null;
-  const trimmed = raw.trim();
-  if (trimmed.length > 160) return null;
-  const parts = trimmed.split(".");
-  if (parts.length !== 5 || parts[0] !== WEB_APP_BRIDGE_PREFIX) return null;
-  const expiresAt = Number.parseInt(parts[2], 36);
-  if (!Number.isFinite(expiresAt) || !/^[a-f0-9]{16}$/.test(parts[3]) || !/^[a-f0-9]{24}$/.test(parts[4])) {
-    return null;
+const appBridgeMemoryStore = new Map<
+  string,
+  {
+    uid: string;
+    email: string;
+    token: string;
+    next: string;
+    expiresAt: number;
+    used: boolean;
   }
-  return { direction: parts[1], expiresAt, nonce: parts[3], mac: parts[4] };
-}
-
-/** Constant-time check that `mac` matches this direction/expiry/nonce/path. */
-function webAppBridgeMacValid(
-  parsed: { direction: string; expiresAt: number; nonce: string; mac: string },
-  path: string,
-): boolean {
-  const expected = Buffer.from(webAppBridgeMac(parsed.direction, parsed.expiresAt, parsed.nonce, path));
-  const given = Buffer.from(parsed.mac);
-  return expected.length === given.length && timingSafeEqual(expected, given);
-}
+>();
 
 export function sanitizeBridgeNextPath(raw: unknown): string {
   if (typeof raw !== "string") return "/home";
@@ -354,25 +262,6 @@ function accessDenied(res: Response, _status: AccessStatus, userId?: string): vo
   });
 }
 
-/** Run a non-essential login step; log and continue instead of failing the request. */
-async function bestEffort(label: string, block: () => Promise<unknown>): Promise<void> {
-  try {
-    await block();
-  } catch (err) {
-    console.warn(`[auth] ${label} failed (continuing):`, err instanceof Error ? err.message : err);
-  }
-}
-
-/** Like [bestEffort] but returns a value (or the fallback on failure). */
-async function bestEffortValue<T>(label: string, fallback: T, block: () => Promise<T>): Promise<T> {
-  try {
-    return await block();
-  } catch (err) {
-    console.warn(`[auth] ${label} failed (using fallback):`, err instanceof Error ? err.message : err);
-    return fallback;
-  }
-}
-
 async function resolveSessionUser(userId: string, email: string): Promise<SessionUser> {
   const role = await loadProfileRole(userId);
   return buildSessionUser(userId, email, role);
@@ -409,23 +298,13 @@ async function buildExtendedUser(
 
   const { data: profile } = await getProfileById(
     userId,
-    "full_name, credits, credits_limit, premium_status, premium_approved_at, profile_extras",
+    "full_name, credits, credits_limit, premium_status, premium_approved_at",
   );
 
   const persistedName =
     typeof profile?.full_name === "string" && profile.full_name.trim()
       ? profile.full_name.trim()
       : null;
-
-  // Owner-assigned badges (teacher/special/honorary) live in profile_extras;
-  // the app renders its verified tick from this list.
-  const extras =
-    profile?.profile_extras && typeof profile.profile_extras === "object"
-      ? (profile.profile_extras as Record<string, unknown>)
-      : {};
-  const assignedBadgeIds = Array.isArray(extras.assignedBadgeIds)
-    ? (extras.assignedBadgeIds as unknown[]).filter((v): v is string => typeof v === "string")
-    : [];
 
   return {
     id: session.id,
@@ -441,7 +320,6 @@ async function buildExtendedUser(
     premiumApprovedAt: isOwner
       ? ((profile?.premium_approved_at as string | null) ?? new Date().toISOString())
       : ((profile?.premium_approved_at as string | null) ?? null),
-    assignedBadgeIds,
   };
 }
 
@@ -560,7 +438,6 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
       identity.fullName,
     );
     setSessionCookie(res, parsed.data.accessToken);
-    setTierCookie(res, user);
     if (!useFirebaseAuth() && parsed.data.refreshToken) {
       setRefreshCookie(res, parsed.data.refreshToken);
     }
@@ -569,8 +446,8 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
       void sendNotification(identity.id, {
         kind: "login_success",
         category: "account",
-        title: "Welcome to Verner",
-        body: "Signed in. Your study space is ready - notes, PYQs, labs and Veer AI are one tap away.",
+        title: "Successfully logged in",
+        body: "Welcome back to Ravikisan's Platform. Your study space is ready.",
         deepLink: "/home",
         actionLabel: "Open Home",
       }).catch(() => { });
@@ -578,7 +455,7 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
         userId: identity.id,
         email: identity.email,
         metadata: { plan: user.plan, role: user.role },
-      }).catch(() => {});
+      }).catch(() => { });
     }
     res.json({ user, accessToken: parsed.data.accessToken });
   } catch (err) {
@@ -633,48 +510,22 @@ router.post("/login", async (req: Request, res: Response) => {
       });
       return;
     }
-    // Post-verification profile work must never 500 a valid sign-in: each
-    // step is best-effort and logged, not fatal (a Firestore/Supabase hiccup
-    // here previously surfaced as the generic "Something went wrong.").
-    await bestEffort("ensureAuthProfile", () =>
-      ensureAuthProfile(verified.uid, { email: accountEmail, fullName: verified.displayName }),
-    );
-    // Initialize Firestore profile on first login
-    await bestEffort("initializeProfile", () =>
-      initializeProfile(verified.uid, accountEmail, verified.displayName || ""),
-    );
+    await ensureAuthProfile(verified.uid, { email: accountEmail, fullName: verified.displayName });
     const accessStatus = await readAccessStatus(verified.uid);
     if (accessStatus === "REJECTED") {
       accessDenied(res, accessStatus, verified.uid);
       return;
     }
-    await bestEffort("alignNonOwnerToMemberBaseline", () =>
-      alignNonOwnerToMemberBaseline(verified.uid, accountEmail),
-    );
-    const user = await bestEffortValue(
-      "resolveSessionUser",
-      buildSessionUser(verified.uid, accountEmail, null),
-      () => resolveSessionUser(verified.uid, accountEmail),
-    );
-    const extended = (await bestEffortValue<ExtendedSessionUser | null>(
-      "buildExtendedUser",
-      null,
-      () => buildExtendedUser(user.id, user.email, user.role, verified.displayName),
-    )) ?? {
-      ...user,
-      credits: 0,
-      creditsLimit: 0,
-      premiumStatus: false,
-      premiumApprovedAt: null,
-    };
+    await alignNonOwnerToMemberBaseline(verified.uid, accountEmail);
+    const user = await resolveSessionUser(verified.uid, accountEmail);
+    const extended = await buildExtendedUser(user.id, user.email, user.role, verified.displayName);
     setSessionCookie(res, idToken);
-    setTierCookie(res, extended);
     if (process.env.NODE_ENV !== "test") {
       void sendNotification(verified.uid, {
         kind: "login_success",
         category: "account",
-        title: "Welcome to Verner",
-        body: "Signed in. Your study space is ready - notes, PYQs, labs and Veer AI are one tap away.",
+        title: "Successfully logged in",
+        body: "Welcome back to Ravikisan's Platform. Your study space is ready.",
         deepLink: "/home",
         actionLabel: "Open Home",
       }).catch(() => { });
@@ -682,7 +533,7 @@ router.post("/login", async (req: Request, res: Response) => {
         userId: verified.uid,
         email: accountEmail,
         metadata: { plan: extended.plan, role: extended.role },
-      }).catch(() => {});
+      }).catch(() => { });
     }
     const body: LoginResponse = { user: extended, accessToken: idToken };
     res.json(body);
@@ -719,12 +570,13 @@ router.post("/login", async (req: Request, res: Response) => {
   const extended = await buildExtendedUser(user.id, user.email, user.role);
 
   setSessionCookie(res, data.session.access_token, data.session.expires_in);
-  setTierCookie(res, extended);
   if (data.session.refresh_token) setRefreshCookie(res, data.session.refresh_token);
 
   const body: LoginResponse = { user: extended, accessToken: data.session.access_token };
   res.json(body);
 });
+
+
 
 /**
  * POST /api/auth/signup
@@ -844,7 +696,6 @@ router.post("/signup", async (req: Request, res: Response) => {
       return;
     }
     setSessionCookie(res, accessToken);
-    setTierCookie(res, extended);
     if (process.env.NODE_ENV !== "test") {
       void sendNotification(uid, {
         kind: "welcome",
@@ -953,7 +804,6 @@ router.post("/signup", async (req: Request, res: Response) => {
     );
 
     setSessionCookie(res, result.session.access_token, result.session.expires_in);
-    setTierCookie(res, extended);
     if (result.session.refresh_token) setRefreshCookie(res, result.session.refresh_token);
 
     const body: SignupResponse = { user: extended, accessToken: result.session.access_token };
@@ -1018,7 +868,6 @@ router.post("/refresh", async (req: Request, res: Response) => {
     }
     const extended = await buildExtendedUser(user.id, user.email, user.role);
     setSessionCookie(res, token);
-    setTierCookie(res, extended);
     const body: RefreshResponse = { user: extended, accessToken: token };
     res.json(body);
     return;
@@ -1048,7 +897,6 @@ router.post("/refresh", async (req: Request, res: Response) => {
         }
         const extended = await buildExtendedUser(user.id, user.email, user.role);
         setSessionCookie(res, session.access_token, session.expires_in);
-        setTierCookie(res, extended);
         // Supabase rotates refresh tokens on use — persist the new one.
         if (session.refresh_token) setRefreshCookie(res, session.refresh_token);
 
@@ -1112,7 +960,6 @@ router.post("/logout", async (req: Request, res: Response) => {
     }
   }
   clearSessionCookie(res);
-  clearTierCookie(res);
   const body: LogoutResponse = { ok: true };
   res.json(body);
 });
@@ -1212,11 +1059,9 @@ const forgotPasswordSchema = z.object({ email: z.string().trim().email() });
 
 /**
  * POST /api/auth/forgot-password — { email }
- * Owner direction (2026-12-05): a reset link goes ONLY to existing accounts;
- * any other address gets an explicit "no registered account" answer (404)
- * instead of a silent success. A failed existence lookup never claims the
- * account is missing: the mail attempt still runs and the response stays
- * generic. Rate-limited by middleware (password-reset tier, 3/hour).
+ * 200 always (anti-enumeration): Supabase emails the recovery link when the
+ * account exists; the response is identical when it does not. Rate-limited
+ * by middleware (password-reset tier, 3/hour).
  */
 router.post("/forgot-password", async (req: Request, res: Response) => {
   const parsed = forgotPasswordSchema.safeParse(req.body);
@@ -1225,7 +1070,6 @@ router.post("/forgot-password", async (req: Request, res: Response) => {
     return;
   }
 
-  const email = parsed.data.email.trim().toLowerCase();
   const base = (
     process.env.FRONTEND_URL ||
     process.env.NEXT_PUBLIC_SITE_URL ||
@@ -1233,55 +1077,26 @@ router.post("/forgot-password", async (req: Request, res: Response) => {
   ).replace(/\/+$/, "");
   const redirectTo = `${base}/reset-password`;
 
-  // Existence gate: true / false / null (lookup failed → do not accuse).
-  let exists: boolean | null = null;
   try {
     if (useFirebaseAuth()) {
-      exists = await firebaseUserExistsByEmail(email);
+      const ok = await firebaseSendPasswordResetEmail(parsed.data.email, redirectTo);
+      if (!ok) {
+        console.warn("[auth] Firebase resetPasswordForEmail failed");
+      }
     } else {
-      const { data: profile, error: profileError } = await supabaseAdmin
-        .from("profiles")
-        .select("id")
-        .ilike("email", email)
-        .limit(1);
-      if (!profileError) exists = (profile ?? []).length > 0;
-    }
-  } catch (err: unknown) {
-    console.warn("[auth] account lookup failed:", err instanceof Error ? err.message : err);
-  }
-  if (exists === false) {
-    res.status(404).json({ error: "There is no registered account with this email" });
-    return;
-  }
-
-  // Delivery is reported honestly: claiming "sent" when no mail provider is
-  // configured (or the provider rejected the message) leaves users waiting for
-  // a link that will never arrive. Account existence is still never leaked by
-  // the failure path - the 404 above is the only existence signal.
-  let delivered = false;
-  try {
-    if (useFirebaseAuth()) {
-      delivered = await firebaseSendPasswordResetEmail(email, redirectTo);
-      if (!delivered) console.warn("[auth] Firebase resetPasswordForEmail failed");
-    } else {
-      const { error } = await supabaseAdmin.auth.resetPasswordForEmail(email, {
+      const { error } = await supabaseAdmin.auth.resetPasswordForEmail(parsed.data.email, {
         redirectTo,
       });
-      delivered = !error;
-      if (error) console.warn("[auth] resetPasswordForEmail failed:", error.message);
+      if (error) {
+        // Never leak whether the address exists; log for ops instead.
+        console.warn("[auth] resetPasswordForEmail failed:", error.message);
+      }
     }
   } catch (err: unknown) {
     console.warn(
       "[auth] resetPasswordForEmail error:",
       err instanceof Error ? err.message : err,
     );
-  }
-
-  if (!delivered) {
-    res.status(503).json({
-      error: "The reset email could not be sent right now. Please try again in a few minutes.",
-    });
-    return;
   }
 
   res.json({ sent: true });
@@ -1360,9 +1175,6 @@ router.post("/app-bridge-token", async (req: Request, res: Response) => {
   const next = sanitizeBridgeNextPath((req.body as { next?: unknown } | undefined)?.next);
   const code = randomBytes(32).toString("hex");
   const expiresAt = Date.now() + APP_BRIDGE_TTL_MS;
-  // Resolve the tier server-side from the profile, never from the client body.
-  const bridgeRole = await loadProfileRole(identity.id);
-  const bridgePlan = await loadProfilePlan(identity.id);
   const record = {
     uid: identity.id,
     email: identity.email,
@@ -1370,7 +1182,6 @@ router.post("/app-bridge-token", async (req: Request, res: Response) => {
     next,
     expiresAt,
     used: false,
-    tier: tierForUser({ role: bridgeRole, plan: bridgePlan.plan, premiumStatus: bridgePlan.premiumStatus }),
   };
 
   try {
@@ -1414,6 +1225,15 @@ router.get("/app-bridge", async (req: Request, res: Response) => {
     return;
   }
 
+  type AppBridgeRecord = {
+    uid: string;
+    email: string;
+    token: string;
+    next: string;
+    expiresAt: number;
+    used: boolean;
+  };
+
   let record: AppBridgeRecord | null = null;
 
   const mem = appBridgeMemoryStore.get(code);
@@ -1452,116 +1272,7 @@ router.get("/app-bridge", async (req: Request, res: Response) => {
   }
 
   setSessionCookie(res, record.token);
-  setTierCookie(res, { role: record.tier === "owner" ? "owner" : null, plan: record.tier });
   res.redirect(302, targetNext);
-});
-
-/**
- * POST /api/auth/web-app-bridge-token  { path }
- * Website → app sender. An authenticated website user (the verified link is
- * carried by plus / pro / owner) mints a short-lived single-use code for the
- * native app receiver. Returns the `rn://app/open?code=…` deep link.
- */
-router.post("/web-app-bridge-token", async (req: Request, res: Response) => {
-  const token = extractToken(req);
-  if (!token) {
-    res.status(401).json({ error: "Authentication required" });
-    return;
-  }
-  const identity = await verifyAccessToken(token);
-  if (!identity?.id || !identity.email) {
-    res.status(401).json({ error: "Invalid session" });
-    return;
-  }
-
-  const path = sanitizeBridgeNextPath((req.body as { path?: unknown } | undefined)?.path);
-  const role = await loadProfileRole(identity.id);
-  const plan = await loadProfilePlan(identity.id);
-  const tier = tierForUser({ role, plan: plan.plan, premiumStatus: plan.premiumStatus });
-  const { code, expiresAt } = mintWebAppBridgeCode(path);
-  const record: WebAppBridgeRecord = {
-    uid: identity.id,
-    email: identity.email,
-    path,
-    direction: "w2a",
-    expiresAt,
-    used: false,
-    tier,
-  };
-
-  try {
-    const db = getFirestore();
-    if (db) {
-      await db.collection(WEB_APP_BRIDGE_COLLECTION).doc(code).set(record);
-    } else {
-      webAppBridgeMemoryStore.set(code, record);
-    }
-  } catch (err) {
-    console.warn("[auth] web-app-bridge Firestore write failed, using memory store:", err);
-    webAppBridgeMemoryStore.set(code, record);
-  }
-
-  const now = Date.now();
-  for (const [k, v] of webAppBridgeMemoryStore.entries()) {
-    if (v.used || v.expiresAt <= now) webAppBridgeMemoryStore.delete(k);
-  }
-
-  res.json({
-    code,
-    deepLink: `rn://app/open?code=${encodeURIComponent(code)}`,
-    path,
-    tier,
-    expiresInSec: Math.floor(WEB_APP_BRIDGE_TTL_MS / 1000),
-  });
-});
-
-/**
- * POST /api/auth/web-app-bridge-code  { code }
- * App receiver. Consumes a single-use web→app code (verified by its signed
- * MAC, then burned) and returns the path plus the account's real tier, so the
- * app opens the destination directly without a second restriction check.
- */
-router.post("/web-app-bridge-code", async (req: Request, res: Response) => {
-  res.setHeader("Cache-Control", "private, no-store");
-  const raw = (req.body as { code?: unknown } | undefined)?.code;
-  const parsed = parseWebAppBridgeCode(raw);
-
-  const fail = (reason: string) => res.status(410).json({ ok: false, reason });
-
-  if (!parsed || parsed.direction !== "w2a") return fail("malformed");
-  if (parsed.expiresAt <= Date.now()) return fail("expired");
-
-  const code = (raw as string).trim();
-  let record: WebAppBridgeRecord | null = null;
-  const mem = webAppBridgeMemoryStore.get(code);
-  if (mem) {
-    webAppBridgeMemoryStore.delete(code);
-    record = mem;
-  } else {
-    try {
-      const db = getFirestore();
-      if (db) {
-        const ref = db.collection(WEB_APP_BRIDGE_COLLECTION).doc(code);
-        record = await db.runTransaction(async (tx) => {
-          const snap = await tx.get(ref);
-          if (!snap.exists) return null;
-          const data = snap.data() as unknown as WebAppBridgeRecord | undefined;
-          if (!data || data.used) return null;
-          tx.set(ref, { used: true }, { merge: true });
-          return data;
-        });
-      }
-    } catch (err) {
-      console.warn("[auth] web-app-bridge Firestore read failed:", err);
-    }
-  }
-
-  if (!record || record.used) return fail("unknown");
-  if (record.expiresAt <= Date.now()) return fail("expired");
-  // The stored record's path must match the MAC embedded in the code.
-  if (!webAppBridgeMacValid(parsed, record.path)) return fail("invalid");
-
-  res.json({ ok: true, path: record.path, tier: record.tier, uid: record.uid });
 });
 
 export default router;

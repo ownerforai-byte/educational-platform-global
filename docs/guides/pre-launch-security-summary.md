@@ -4,7 +4,7 @@ Actionable items applied or verified for this app ahead of production. Full thir
 
 ## Identity separation
 
-- **Owner** (`sahrocky81@gmail.com`, display `Sahrocky81`) is the human operator — not the community bot.
+- **Owner** (`ravikisan1814@gmail.com`, display `Sahrocky81`) is the human operator — not the community bot.
 - **Community bot** (`community-bot`, display `Community bot`, role `assistant`) handles automated feed replies only.
 
 ## Secrets hygiene

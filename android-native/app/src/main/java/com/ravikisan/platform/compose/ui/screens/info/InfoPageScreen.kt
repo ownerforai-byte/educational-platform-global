@@ -89,7 +89,7 @@ fun InfoPageScreen(
                         it.uppercase(),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        color = scheme.primary,
+                        color = scheme.onSurface,
                     )
                 }
                 Text(
@@ -128,7 +128,7 @@ fun InfoPageScreen(
                             "STEP ${block.number.toString().padStart(2, '0')}",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
-                            color = scheme.primary,
+                            color = scheme.onSurface,
                         )
                         Text(
                             block.title,
@@ -150,7 +150,7 @@ fun InfoPageScreen(
                                 it.uppercase(),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
-                                color = scheme.primary,
+                                color = scheme.onSurface,
                             )
                         }
                         Text(
@@ -213,8 +213,8 @@ private fun CardSurface(content: @Composable () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .background(scheme.surfaceVariant.copy(alpha = 0.35f))
-            .border(1.dp, scheme.outlineVariant.copy(alpha = 0.4f), RoundedCornerShape(14.dp))
+            .background(scheme.surface)
+            .border(1.dp, scheme.outlineVariant, RoundedCornerShape(14.dp))
             .padding(14.dp),
     ) {
         content()

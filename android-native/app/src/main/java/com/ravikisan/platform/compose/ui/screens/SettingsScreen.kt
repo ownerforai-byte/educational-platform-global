@@ -86,6 +86,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.BuildConfig
+import com.ravikisan.platform.compose.core.theme.ThemeIntensity
 import com.ravikisan.platform.compose.core.theme.ThemeMode
 import com.ravikisan.platform.compose.ui.theme.RnAccent
 
@@ -216,14 +217,67 @@ fun SettingsScreen(
 
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // ── Appearance ─────────────────────────────────────────────
-            if (shows("Appearance") || shows("Theme") || shows("Text") || shows("Language"))
+            if (shows("Appearance") || shows("Theme") || shows("Text") || shows("Language") || shows("Plain") || shows("Intensity"))
             GroupCard(Icons.Filled.Palette, RnAccent.violet, "Appearance") {
-                SettingsRow(Icons.Filled.Sun, RnAccent.amber, "Theme") {
+                SettingsRow(
+                    icon = Icons.Filled.Palette,
+                    tint = RnAccent.violet,
+                    label = "Highlight Theme",
+                    subtitle = if (state.themesEnabled) "Active on Welcome & highlighted areas only" else "Disabled — pure Plain White look",
+                ) {
+                    Switch(
+                        checked = state.themesEnabled,
+                        onCheckedChange = { viewModel.setThemesEnabled(it) },
+                    )
+                }
+                SettingsRow(
+                    icon = Icons.Filled.Sun,
+                    tint = RnAccent.teal,
+                    label = "Intensity",
+                    subtitle = "Light, Mid, or Dark on highlighted areas",
+                ) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        ThemeIntensity.values().forEach { level ->
+                            val selected = state.themesEnabled && state.themeIntensity == level
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(
+                                        if (selected) MaterialTheme.colorScheme.primary
+                                        else MaterialTheme.colorScheme.surface,
+                                    )
+                                    .border(
+                                        1.dp,
+                                        if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                                        RoundedCornerShape(8.dp),
+                                    )
+                                    .clickable {
+                                        if (!state.themesEnabled) viewModel.setThemesEnabled(true)
+                                        viewModel.setThemeIntensity(level)
+                                    }
+                                    .padding(horizontal = 8.dp, vertical = 5.dp),
+                            ) {
+                                Text(
+                                    text = level.displayLabel,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                    color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                                )
+                            }
+                        }
+                    }
+                }
+                SettingsRow(Icons.Filled.Sun, RnAccent.amber, "Theme Palette") {
                     DropdownValue(
-                        label = state.themeMode.name.lowercase().replaceFirstChar { it.uppercase() },
-                        options = listOf("System", "Light", "Dark"),
+                        label = if (state.themesEnabled) state.themeMode.displayLabel else "Plain (Off)",
+                        options = listOf("Plain (Disable Theme)") + ThemeMode.values().map { it.displayLabel },
                     ) { chosen ->
-                        viewModel.setThemeMode(ThemeMode.from(chosen))
+                        if (chosen == "Plain (Disable Theme)") {
+                            viewModel.setThemesEnabled(false)
+                        } else {
+                            if (!state.themesEnabled) viewModel.setThemesEnabled(true)
+                            viewModel.setThemeMode(ThemeMode.from(chosen))
+                        }
                     }
                 }
                 SettingsRow(Icons.Filled.Type, RnAccent.blue, "Text Size") {
@@ -499,10 +553,10 @@ fun SettingsScreen(
 
             // ── For institutions ───────────────────────────────────────
             GroupCard(Icons.Filled.Building2, RnAccent.indigo, "For institutions") {
-                SettingsRow(Icons.Filled.School, RnAccent.sky, "For Schools", "Enterprise · Email: sahrocky81@gmail.com") {
+                SettingsRow(Icons.Filled.School, RnAccent.sky, "For Schools", "Enterprise · Email: ravikisan1814@gmail.com") {
                     ConfidentialBadge()
                 }
-                SettingsRow(Icons.Filled.Users, RnAccent.emerald, "For Teachers", "Enterprise · Email: sahrocky81@gmail.com") {
+                SettingsRow(Icons.Filled.Users, RnAccent.emerald, "For Teachers", "Enterprise · Email: ravikisan1814@gmail.com") {
                     ConfidentialBadge()
                 }
             }
@@ -786,7 +840,10 @@ private fun SettingsLink(
 /** Web `ThemeToggle variant="inline"` — System / Light / Dark segmented. */
 @Composable
 private fun ThemeSegmented(current: ThemeMode, onSelect: (ThemeMode) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    Row(
+        modifier = Modifier.horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
         ThemeMode.values().forEach { mode ->
             val active = current == mode
             Box(
@@ -805,7 +862,7 @@ private fun ThemeSegmented(current: ThemeMode, onSelect: (ThemeMode) -> Unit) {
                     .padding(horizontal = 8.dp, vertical = 6.dp),
             ) {
                 Text(
-                    mode.name.lowercase().replaceFirstChar { it.uppercase() },
+                    mode.displayLabel,
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Medium,
                     color = if (active) MaterialTheme.colorScheme.surface

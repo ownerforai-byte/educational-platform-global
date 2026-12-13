@@ -152,7 +152,7 @@ export default function TermsOfService() {
       <section>
         <h2>14. Contact</h2>
         <p>
-          Email: <ConfidentialBlur><ConfidentialBlur>sahrocky81@gmail.com</ConfidentialBlur></ConfidentialBlur>{" "}
+          Email: <ConfidentialBlur><ConfidentialBlur>ravikisan1814@gmail.com</ConfidentialBlur></ConfidentialBlur>{" "}
           · Operator: <code>Ravikisan</code>
         </p>
       </section>

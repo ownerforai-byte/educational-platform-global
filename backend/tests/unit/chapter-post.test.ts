@@ -15,7 +15,28 @@ import {
   shapeNebPart,
   validateNebStructure,
 } from "../../src/api/ai/chapter-post.service.js";
-import { repairMarks } from "../../src/api/ai/chapter-post.controller.js";
+import { parseJsonLeniently, repairMarks } from "../../src/api/ai/chapter-post.controller.js";
+
+describe("lenient JSON parsing", () => {
+  test("a complete reply parses as-is", () => {
+    const parsed = parseJsonLeniently('```json\n{"questions": [{"prompt": "a"}, {"prompt": "b"}]}\n```') as {
+      questions: Array<{ prompt: string }>;
+    };
+    expect(parsed.questions).toHaveLength(2);
+  });
+
+  test("a truncated reply keeps its complete entries", () => {
+    // Cut off mid-way through the third entry.
+    const parsed = parseJsonLeniently(
+      '{"questions": [{"prompt": "a", "marks": 1}, {"prompt": "b", "marks": 5}, {"prompt": "c", "mar',
+    ) as { questions: Array<{ prompt: string }> };
+    expect(parsed.questions.map((q) => q.prompt)).toEqual(["a", "b"]);
+  });
+
+  test("garbage without an object is null", () => {
+    expect(parseJsonLeniently("Sorry, I cannot write that.")).toBeNull();
+  });
+});
 
 describe("chapter-post scope safety", () => {
   test("builds a private per-chapter R2 key", () => {

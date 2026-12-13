@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.corpus
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -178,10 +180,16 @@ fun CorpusScreen(
                             }
                         }
                         items(filtered, key = { it.id }) { item ->
-                            Card(onClick = { onOpenItem(item) }, modifier = Modifier.fillMaxWidth(), shape = RnShapes.xl) {
+                            Card(
+                                onClick = { onOpenItem(item) },
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RnShapes.xl,
+                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                            ) {
                                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                                    if (item.section.isNotBlank()) Text(item.section, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-                                    Text(item.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                                    if (item.section.isNotBlank()) Text(item.section, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                                    Text(item.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
                                     if (item.subtitle.isNotBlank()) Text(item.subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
@@ -207,15 +215,15 @@ private fun CorpusReader(item: CorpusItem) {
     ) {
         items(lines.size) { index ->
             when (val line = lines[index]) {
-                is CorpusLine.Heading -> Text(line.text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp))
-                is CorpusLine.Math -> MathText(line.text, modifier = Modifier.fillMaxWidth())
-                is CorpusLine.Body -> MathText(line.text, style = MaterialTheme.typography.bodyMedium)
+                is CorpusLine.Heading -> Text(line.text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(top = 12.dp))
+                is CorpusLine.Math -> MathText(line.text, modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.onSurface, highlightTerms = true, highlightBackground = MaterialTheme.colorScheme.surfaceVariant, highlightTextColor = MaterialTheme.colorScheme.onSurface)
+                is CorpusLine.Body -> MathText(line.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, highlightTerms = true, highlightBackground = MaterialTheme.colorScheme.surfaceVariant, highlightTextColor = MaterialTheme.colorScheme.onSurface)
                 is CorpusLine.Label -> Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text(line.label, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
-                    MathText(line.text, style = MaterialTheme.typography.bodyMedium)
+                    Text(line.label, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                    MathText(line.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, highlightTerms = true, highlightBackground = MaterialTheme.colorScheme.surfaceVariant, highlightTextColor = MaterialTheme.colorScheme.onSurface)
                 }
                 is CorpusLine.Link -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text(line.label, style = MaterialTheme.typography.bodySmall)
+                    Text(line.label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
                     TextButton(onClick = { uriHandler.openUri(line.url) }) { Text("Open") }
                 }
             }

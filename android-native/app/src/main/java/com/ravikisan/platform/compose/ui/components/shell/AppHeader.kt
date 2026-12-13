@@ -17,14 +17,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Science
@@ -32,6 +35,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Toll
 import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -53,7 +57,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ravikisan.platform.compose.core.theme.ThemeIntensity
+import com.ravikisan.platform.compose.core.theme.ThemeMode
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
+import com.ravikisan.platform.compose.ui.theme.LocalRnPalette
 import com.ravikisan.platform.compose.ui.theme.RnAccent
 import com.ravikisan.platform.compose.ui.theme.RnShapes
 import com.ravikisan.platform.compose.ui.theme.tabular
@@ -90,6 +97,12 @@ fun AppHeader(
     onOpenDrawer: () -> Unit = {},
     canNavigateBack: Boolean = false,
     onNavigateBack: () -> Unit = {},
+    themeMode: ThemeMode = ThemeMode.SYSTEM,
+    themesEnabled: Boolean = true,
+    themeIntensity: ThemeIntensity = ThemeIntensity.MID,
+    onToggleThemesEnabled: (() -> Unit)? = null,
+    onSelectIntensity: ((ThemeIntensity) -> Unit)? = null,
+    onSelectTheme: ((ThemeMode) -> Unit)? = null,
     onToggleTheme: () -> Unit = {},
     // Null until the shell route is wired (RnNavHost), so an unwired header
     // never renders a bell that does nothing.
@@ -98,11 +111,13 @@ fun AppHeader(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
-    val isDark = colors.background.luminance() < 0.5f
+    val palette = LocalRnPalette.current
     val showSearchRow = showExpandedSearchRow &&
         (state.user != null || state.access.rank >= StudyAccessLevel.PLUS.rank)
+    var themeMenuOpen by remember { mutableStateOf(false) }
+
     Surface(
-        color = colors.background.copy(alpha = 0.96f),
+        color = colors.surfaceContainerLowest.copy(alpha = if (palette.isDarkCanvas) 0.72f else 0.92f),
         contentColor = colors.onBackground,
         modifier = modifier.fillMaxWidth(),
     ) {
@@ -145,11 +160,30 @@ fun AppHeader(
                     )
                     Spacer(Modifier.width(6.dp))
                 }
-                IconActionButton(
-                    icon = if (isDark) Icons.Filled.LightMode else Icons.Filled.DarkMode,
-                    label = if (isDark) "Switch to light theme" else "Switch to dark theme",
-                    onClick = onToggleTheme,
-                )
+                Box {
+                    IconActionButton(
+                        icon = Icons.Filled.Palette,
+                        label = "Choose theme",
+                        onClick = {
+                            if (onSelectTheme != null) themeMenuOpen = true else onToggleTheme()
+                        },
+                    )
+                    DropdownMenu(
+                        expanded = themeMenuOpen,
+                        onDismissRequest = { themeMenuOpen = false },
+                        modifier = Modifier.width(248.dp),
+                    ) {
+                        ThemeMenuContent(
+                            themeMode = themeMode,
+                            themesEnabled = themesEnabled,
+                            themeIntensity = themeIntensity,
+                            onToggleThemesEnabled = { onToggleThemesEnabled?.invoke() },
+                            onSelectIntensity = { intensity -> onSelectIntensity?.invoke(intensity) },
+                            onSelectTheme = { mode -> onSelectTheme?.invoke(mode) },
+                            onDismiss = { themeMenuOpen = false },
+                        )
+                    }
+                }
                 // Sparks stay a background process: the balance is still fetched
                 // (AppShellViewModel), but no spark pill is shown on screen.
                 Spacer(Modifier.width(6.dp))
@@ -192,7 +226,7 @@ fun AppHeader(
                 }
             }
 
-            HorizontalDivider(color = colors.outline.copy(alpha = 0.6f))
+            HorizontalDivider(color = palette.cardBorder)
         }
     }
 }
@@ -211,15 +245,13 @@ private fun BrandMark(
             .clickable(onClick = onClick)
             .padding(horizontal = 4.dp, vertical = 4.dp),
     ) {
+        val palette = LocalRnPalette.current
         Box(
             modifier = Modifier
                 .size(28.dp)
                 .clip(RnShapes.md)
-                .background(
-                    Brush.linearGradient(
-                        listOf(colors.primary, colors.primary.copy(alpha = 0.72f)),
-                    ),
-                ),
+                .background(Brush.linearGradient(palette.pillGradient))
+                .border(1.dp, palette.cardBorder, RnShapes.md),
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -228,7 +260,7 @@ private fun BrandMark(
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 14.sp,
                 ),
-                color = colors.onPrimary,
+                color = Color.White,
             )
         }
         Spacer(Modifier.width(8.dp))
@@ -252,19 +284,20 @@ private fun BrandMark(
 @Composable
 private fun IconActionButton(icon: ImageVector, label: String, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val palette = LocalRnPalette.current
     Box(
         modifier = Modifier
             .size(32.dp)
             .clip(RnShapes.lg)
-            .background(colors.surface)
-            .border(1.dp, colors.outline.copy(alpha = 0.8f), RnShapes.lg)
+            .background(palette.cardFill)
+            .border(1.dp, palette.cardBorder, RnShapes.lg)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             imageVector = icon,
             contentDescription = label,
-            tint = colors.onSurfaceVariant,
+            tint = colors.onSurface,
             modifier = Modifier.size(16.dp),
         )
     }
@@ -308,13 +341,14 @@ private fun SearchEntry(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
+    val palette = LocalRnPalette.current
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .heightIn(min = 40.dp)
             .clip(RnShapes.lg)
-            .background(colors.surfaceVariant.copy(alpha = 0.5f))
-            .border(1.dp, colors.outline.copy(alpha = 0.7f), RnShapes.lg)
+            .background(palette.cardFill)
+            .border(1.dp, palette.cardBorder, RnShapes.lg)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp),
     ) {
@@ -338,28 +372,29 @@ private fun SearchEntry(
 /** Web header `Periodic Table CEE` pill (`app-shell.tsx` lines 146-155). */
 @Composable
 private fun PeriodicTableCeePill(onClick: () -> Unit) {
-    val teal = RnAccent.teal
+    val colors = MaterialTheme.colorScheme
+    val palette = LocalRnPalette.current
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         modifier = Modifier
             .heightIn(min = 40.dp)
             .clip(RnShapes.lg)
-            .background(teal.copy(alpha = 0.10f))
-            .border(1.dp, teal.copy(alpha = 0.30f), RnShapes.lg)
+            .background(palette.cardFill)
+            .border(1.dp, palette.cardBorder, RnShapes.lg)
             .clickable(onClick = onClick)
             .padding(horizontal = 10.dp),
     ) {
         Icon(
             imageVector = Icons.Filled.Science,
             contentDescription = "Periodic table and CEE chemistry question bank",
-            tint = teal,
+            tint = colors.onSurface,
             modifier = Modifier.size(15.dp),
         )
         Box(
             modifier = Modifier
                 .clip(RnShapes.xs)
-                .background(teal.copy(alpha = 0.20f))
+                .background(colors.primaryContainer)
                 .padding(horizontal = 6.dp, vertical = 3.dp),
             contentAlignment = Alignment.Center,
         ) {
@@ -370,7 +405,7 @@ private fun PeriodicTableCeePill(onClick: () -> Unit) {
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 0.4.sp,
                 ),
-                color = teal,
+                color = colors.onPrimaryContainer,
             )
         }
     }

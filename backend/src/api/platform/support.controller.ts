@@ -42,7 +42,7 @@ router.post("/", requireAuth, supportRequestLimit, async (req, res) => {
   const user = (req as AuthedRequest).user;
   const text = `Type: ${parsed.data.kind}\nAccount: ${user.id}\nEmail: ${user.email}\n\n${parsed.data.message}`;
   const result = await sendMail({
-    to: "sahrocky81@gmail.com",
+    to: "ravikisan1814@gmail.com",
     subject:
       parsed.data.kind === "account_deletion"
         ? "Account deletion request"
@@ -53,7 +53,7 @@ router.post("/", requireAuth, supportRequestLimit, async (req, res) => {
   if (!result.sent) {
     res.status(503).json({
       error:
-        "Request delivery is unavailable. Please retry or contact sahrocky81@gmail.com.",
+        "Request delivery is unavailable. Please retry or contact ravikisan1814@gmail.com.",
     });
     return;
   }

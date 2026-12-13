@@ -26,7 +26,6 @@ val AI_DIRECTORY_TABS = listOf("All", "Learning", "Language", "Math & Science", 
 
 val AI_DIRECTORY_TOOLS = listOf(
     AiDirectoryTool("/chat", "Veer Study Assistant", "Learning", "Ask NEB study questions and get curriculum-aligned answers instantly.", AccessLevel.MEMBER),
-    AiDirectoryTool("/ask", "Quick Answer", "Learning", "One focused question — direct tutor answer, no back-and-forth.", AccessLevel.MEMBER),
     AiDirectoryTool("/ai/math", "Math & Derivation Solver", "Math & Science", "Step-by-step numericals, derivations and formula proofs.", AccessLevel.PLUS),
     AiDirectoryTool("/ai-quiz", "Adaptive Quiz Generator", "Learning", "Syllabus-grounded quizzes at any difficulty, auto-evaluated.", AccessLevel.PLUS),
     AiDirectoryTool("/chat/nepali", "Nepali Language Tutor", "Language", "Vyakaran, rachana and sahitya — taught in Nepali.", AccessLevel.MEMBER),
@@ -36,8 +35,6 @@ val AI_DIRECTORY_TOOLS = listOf(
     AiDirectoryTool("/ai/diagrams", "Diagram", "Visual Learning", "Generate clear labelled academic diagrams on demand.", AccessLevel.PLUS),
     AiDirectoryTool("/ai/subjects", "Subject Classrooms", "Learning", "Dedicated classroom per subject — each with its own chat history.", AccessLevel.PLUS),
     AiDirectoryTool("/search", "Curriculum Search", "Study Tools", "Find notes, labs, diagrams and past questions in one search.", AccessLevel.PLUS),
-    AiDirectoryTool("/ai/workspace", "AI Workspace", "Study Tools", "Tutor chat, quiz and search together in one workspace.", AccessLevel.PLUS),
-    AiDirectoryTool("/practice", "Practice Hub", "Study Tools", "Quiz bank, past questions, drills and mock papers — opened from AI Tools.", AccessLevel.PLUS),
     AiDirectoryTool("/ai/community", "Community", "Study Tools", "Read study posts as a guest. Verified members and above can publish.", AccessLevel.GUEST),
     AiDirectoryTool("/ai/history", "Conversation History", "Study Tools", "Search and revisit every saved Veer conversation.", AccessLevel.PLUS),
     AiDirectoryTool("/ai-quiz/history", "Quiz History", "Study Tools", "Review your quiz attempts, answers and AI feedback.", AccessLevel.PLUS),
@@ -45,7 +42,6 @@ val AI_DIRECTORY_TOOLS = listOf(
     // owner console cluster owns their native destinations; until it lands
     // they render at the Owner+ rung and never navigate to a fake screen.
     AiDirectoryTool("/mind-studio", "Image Hub", "Visual Learning", "Generate academic figures and images from a written prompt.", AccessLevel.OWNER),
-    AiDirectoryTool("/ai/quad", "Model Quad", "Study Tools", "One prompt, four AI models answering in four squares — owner depth, one history per subject.", AccessLevel.OWNER),
 )
 
 /** One workspace chip (AI_TOOLS port). */
@@ -67,13 +63,11 @@ val AI_WORKSPACE_GROUP_COPY = mapOf(
 )
 
 val AI_WORKSPACE_TOOLS = listOf(
-    AiWorkspaceTool("/ai/workspace", "Workspace", "Every tool in one place, grouped by what you are trying to do.", "Study"),
     AiWorkspaceTool("/ai/tutor", "Tutor console", "Long-form teaching with saved conversations and a prompt enhancer.", "Study"),
     AiWorkspaceTool("/ai-quiz", "Quiz studio", "Generate MCQ or writing sets and get them graded with feedback.", "Study"),
     AiWorkspaceTool("/chat", "Quick chat", "One-off questions with subject modes — no saved thread needed.", "Study"),
     AiWorkspaceTool("/ai/math", "Math solver", "Step-by-step solutions for numericals and derivations.", "Solve"),
     AiWorkspaceTool("/ai/deep-dive", "Deep dive", "Take one topic apart at the depth you choose.", "Solve"),
-    AiWorkspaceTool("/ai/quad", "Model Quad", "One prompt answered by four models in four squares — owner depth, per-subject history.", "Solve", ownerOnly = true),
     AiWorkspaceTool("/search", "Curriculum search", "Ask in plain language; get notes, labs and PYQs with links.", "Solve"),
     AiWorkspaceTool("/ai/diagrams", "Diagram hub", "Researched, labelled figures rendered as sharp vectors.", "Create"),
     AiWorkspaceTool("/ai/subjects", "Subject classrooms", "One classroom per subject, each with its own closed history.", "Study"),

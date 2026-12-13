@@ -88,16 +88,22 @@ data class AiHistoryState(
 )
 
 @HiltViewModel
-class AiHistoryViewModel @Inject constructor(
+class AiHistoryViewModel private constructor(
     private val repository: AiChatRepository,
     private val sessionStore: SessionStore,
+    overrideScope: CoroutineScope?,
+    @Suppress("UNUSED_PARAMETER") marker: Int,
 ) : ViewModel() {
 
-    constructor(repository: AiChatRepository, sessionStore: SessionStore, scope: CoroutineScope) : this(repository, sessionStore) {
-        this.scope = scope
-    }
+    @Inject
+    constructor(repository: AiChatRepository, sessionStore: SessionStore) :
+        this(repository, sessionStore, null, 0)
 
-    internal var scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + safeCoroutineExceptionHandler)
+    constructor(repository: AiChatRepository, sessionStore: SessionStore, scope: CoroutineScope) :
+        this(repository, sessionStore, scope, 0)
+
+    internal var scope: CoroutineScope =
+        overrideScope ?: CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + safeCoroutineExceptionHandler)
 
     private val _state = MutableStateFlow(AiHistoryState())
     val state: StateFlow<AiHistoryState> = _state.asStateFlow()

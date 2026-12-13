@@ -8,31 +8,29 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.unit.dp
+import com.ravikisan.platform.compose.ui.theme.LocalRnPalette
 
 /**
- * The auth form card, mirroring the web AuthShell panel: rounded 28dp surface
- * with a hairline border, soft shadow and a warm top accent line.
+ * The auth form card matching the unified single-family tonal surface.
  */
 @Composable
 fun AuthCard(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val palette = LocalRnPalette.current
     val shape = RoundedCornerShape(28.dp)
     Column(
         modifier
             .fillMaxWidth()
-            .shadow(elevation = 12.dp, shape = shape, clip = false)
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), shape)
-            .padding(20.dp),
+            .background(palette.cardFill)
+            .border(1.dp, palette.cardBorder, shape)
+            .padding(22.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
         content = content,
     )

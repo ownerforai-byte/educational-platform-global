@@ -31,8 +31,8 @@ export default function PlansPage() {
         <p className="mx-auto max-w-2xl text-sm leading-relaxed text-foreground">
           Create your account and sign in to open your study home.
           Questions: email{" "}
-          <a className="font-semibold text-primary hover:underline" href="mailto:sahrocky81@gmail.com">
-            sahrocky81@gmail.com
+          <a className="font-semibold text-primary hover:underline" href="mailto:ravikisan1814@gmail.com">
+            ravikisan1814@gmail.com
           </a>
           .
         </p>

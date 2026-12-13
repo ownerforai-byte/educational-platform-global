@@ -78,6 +78,8 @@ class MainActivity : ComponentActivity() {
                     com.ravikisan.platform.compose.core.theme.ThemePreference(applicationContext)
                 }
                 val themeMode by themePref.observeThemeMode().collectAsState()
+                val themesEnabled by themePref.observeThemesEnabled().collectAsState()
+                val themeIntensity by themePref.observeThemeIntensity().collectAsState()
                 // Nepali/English: seeded from prefs once, then driven by a flow so
                 // the Settings toggle re-renders the whole tree without a restart.
                 val stringsContext = LocalContext.current
@@ -89,7 +91,11 @@ class MainActivity : ComponentActivity() {
                     LocalFcmRegistrar provides if (::fcmRegistrar.isInitialized) fcmRegistrar else null,
                     LocalStrings provides strings,
                 ) {
-                    RnTheme(themeMode = themeMode) {
+                    RnTheme(
+                        themeMode = themeMode,
+                        themesEnabled = themesEnabled,
+                        themeIntensity = themeIntensity,
+                    ) {
                         // Owner 2026-12-08: the Text Size setting must actually apply
                         // everywhere — scale the font through LocalDensity so every
                         // sp-sized text in the app grows with it.

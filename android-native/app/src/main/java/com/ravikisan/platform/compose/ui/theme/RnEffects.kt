@@ -227,15 +227,15 @@ fun RnShimmer(
  * `globals.css` `.bg-mesh` (light) and `.dark .bg-mesh` radial gradients.
  */
 object RnBackgroundField {
-    /** Web `.bg-mesh`: primary 0.06, cyan 0.05, violet 0.04. */
-    const val LIGHT_PRIMARY_ALPHA: Float = 0.06f
-    const val LIGHT_CYAN_ALPHA: Float = 0.05f
-    const val LIGHT_VIOLET_ALPHA: Float = 0.04f
+    /** Light aurora mesh alphas: Royal Indigo 0.13, Rose-Orchid 0.09, Electric Amethyst 0.11. */
+    const val LIGHT_PRIMARY_ALPHA: Float = 0.13f
+    const val LIGHT_CYAN_ALPHA: Float = 0.09f
+    const val LIGHT_VIOLET_ALPHA: Float = 0.11f
 
-    /** Web `.dark .bg-mesh`: primary 0.12, cyan 0.08, violet 0.06. */
-    const val DARK_PRIMARY_ALPHA: Float = 0.12f
-    const val DARK_CYAN_ALPHA: Float = 0.08f
-    const val DARK_VIOLET_ALPHA: Float = 0.06f
+    /** Dark aurora mesh alphas: Periwinkle 0.22, Rose-Pink 0.15, Orchid 0.18. */
+    const val DARK_PRIMARY_ALPHA: Float = 0.22f
+    const val DARK_CYAN_ALPHA: Float = 0.15f
+    const val DARK_VIOLET_ALPHA: Float = 0.18f
 
     /** Web `.bg-mesh` ellipse centres: (10%, 15%), (90%, 10%), (50%, 85%). */
     val PRIMARY_CENTER = Offset(0.10f, 0.15f)

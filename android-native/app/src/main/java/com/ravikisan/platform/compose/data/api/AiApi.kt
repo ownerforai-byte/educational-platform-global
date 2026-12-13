@@ -1,5 +1,7 @@
 package com.ravikisan.platform.compose.data.api
 
+import com.ravikisan.platform.compose.core.contract.AiChatJsonResponseDto
+import com.ravikisan.platform.compose.core.contract.AiClusterChatRequestDto
 import com.ravikisan.platform.compose.core.contract.AiSparkUsageDto
 import com.ravikisan.platform.compose.core.contract.AiStatusDto
 import com.ravikisan.platform.compose.core.contract.ChatHistoryResponseDto
@@ -73,6 +75,13 @@ interface AiApi {
         @Body body: DeepDiveRequestDto,
         @Header("Authorization") authorization: String? = null,
     ): Response<DeepDiveResponseDto>
+
+    /** `POST /api/ai` (`stream = false`) — JSON completion with server web grounding & citations. */
+    @POST("api/ai")
+    suspend fun chatCompletion(
+        @Body body: AiClusterChatRequestDto,
+        @Header("Authorization") authorization: String? = null,
+    ): Response<AiChatJsonResponseDto>
 
     /** `POST /api/ai/page-agent` — Context-aware floating Page Agent backed by 3 NIM models + web search. */
     @POST("api/ai/page-agent")

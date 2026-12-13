@@ -65,8 +65,8 @@ internal sealed class MdBlock {
     data class Heading(val level: Int, val text: String) : MdBlock()
     data class Para(val text: String) : MdBlock()
     data class MathBlock(val latex: String) : MdBlock()
-    data class Bullets(val items: List<String>) : MdBlock()
-    data class Numbers(val items: List<String>) : MdBlock()
+    data class Bullets(val items: List<String>, val indents: List<Int> = emptyList()) : MdBlock()
+    data class Numbers(val items: List<String>, val indents: List<Int> = emptyList()) : MdBlock()
     data class Quote(val text: String) : MdBlock()
     data class Code(val code: String) : MdBlock()
     data class Image(val caption: String, val url: String) : MdBlock()
@@ -118,11 +118,25 @@ private val MATH_BLOCK_ENVS = setOf(
     "matrix",
 )
 
+private fun leadingIndent(line: String): Int {
+    var count = 0
+    for (ch in line) {
+        when (ch) {
+            ' ' -> count += 1
+            '\t' -> count += 2
+            else -> return count
+        }
+    }
+    return count
+}
+
 internal fun parseBlocks(content: String): List<MdBlock> {
     val blocks = mutableListOf<MdBlock>()
     val para = mutableListOf<String>()
     val bullets = mutableListOf<String>()
+    val bulletIndents = mutableListOf<Int>()
     val numbers = mutableListOf<String>()
+    val numberIndents = mutableListOf<Int>()
     val quote = mutableListOf<String>()
 
     fun flushPara() {
@@ -134,12 +148,14 @@ internal fun parseBlocks(content: String): List<MdBlock> {
 
     fun flushLists() {
         if (bullets.isNotEmpty()) {
-            blocks.add(MdBlock.Bullets(bullets.toList()))
+            blocks.add(MdBlock.Bullets(bullets.toList(), bulletIndents.toList()))
             bullets.clear()
+            bulletIndents.clear()
         }
         if (numbers.isNotEmpty()) {
-            blocks.add(MdBlock.Numbers(numbers.toList()))
+            blocks.add(MdBlock.Numbers(numbers.toList(), numberIndents.toList()))
             numbers.clear()
+            numberIndents.clear()
         }
     }
 
@@ -284,12 +300,14 @@ internal fun parseBlocks(content: String): List<MdBlock> {
                 flushQuote()
                 val item = BULLET.find(line)?.groupValues?.getOrNull(1)?.trim() ?: trimmed
                 bullets.add(item)
+                bulletIndents.add(leadingIndent(line))
             }
             ORDERED.matches(line) -> {
                 flushPara()
                 flushQuote()
                 val item = ORDERED.find(line)?.groupValues?.getOrNull(1)?.trim() ?: trimmed
                 numbers.add(item)
+                numberIndents.add(leadingIndent(line))
             }
             trimmed.isEmpty() -> flushAll()
             IMAGE.containsMatchIn(trimmed) -> {
@@ -391,6 +409,9 @@ internal fun AnnotatedString.Builder.appendChatAnnotated(
     text: String,
     inlineCodeBackground: Color = Color.Unspecified,
     linkColor: Color = Color.Unspecified,
+    highlightKeyTerms: Boolean = false,
+    termHighlightBackground: Color = Color.Unspecified,
+    termHighlightColor: Color = Color.Unspecified,
 ) {
     var i = 0
     while (i < text.length) {
@@ -399,7 +420,16 @@ internal fun AnnotatedString.Builder.appendChatAnnotated(
             c == '*' && text.getOrNull(i + 1) == '*' -> {
                 val end = text.indexOf("**", i + 2)
                 if (end > i + 2) {
-                    withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                    val boldStyle = if (highlightKeyTerms && termHighlightBackground != Color.Unspecified) {
+                        SpanStyle(
+                            fontWeight = FontWeight.Bold,
+                            background = termHighlightBackground,
+                            color = termHighlightColor,
+                        )
+                    } else {
+                        SpanStyle(fontWeight = FontWeight.SemiBold)
+                    }
+                    withStyle(boldStyle) {
                         append(text.substring(i + 2, end))
                     }
                     i = end + 2
@@ -492,8 +522,18 @@ fun chatAnnotated(
     text: String,
     inlineCodeBackground: Color = Color.Unspecified,
     linkColor: Color = Color.Unspecified,
+    highlightKeyTerms: Boolean = false,
+    termHighlightBackground: Color = Color.Unspecified,
+    termHighlightColor: Color = Color.Unspecified,
 ): AnnotatedString = buildAnnotatedString {
-    appendChatAnnotated(text, inlineCodeBackground, linkColor)
+    appendChatAnnotated(
+        text = text,
+        inlineCodeBackground = inlineCodeBackground,
+        linkColor = linkColor,
+        highlightKeyTerms = highlightKeyTerms,
+        termHighlightBackground = termHighlightBackground,
+        termHighlightColor = termHighlightColor,
+    )
 }
 
 private fun Char?.isWhitespaceOrNullOrEmpty(): Boolean = this == null || this.isWhitespace()
@@ -513,6 +553,9 @@ fun ChatRichText(
     uppercasePlain: Boolean = false,
     inlineCodeBackground: Color = inlineCodeColor(),
     linkTextColor: Color = linkColor(),
+    highlightKeyTerms: Boolean = false,
+    termHighlightBackground: Color = com.ravikisan.platform.compose.ui.theme.LocalRnPalette.current.termHighlightBg,
+    termHighlightColor: Color = com.ravikisan.platform.compose.ui.theme.LocalRnPalette.current.termHighlightFg,
 ) {
     val resolvedColor = when {
         color != Color.Unspecified -> color
@@ -529,6 +572,9 @@ fun ChatRichText(
                 text = if (uppercasePlain) plain.uppercase() else plain,
                 inlineCodeBackground = inlineCodeBackground,
                 linkColor = linkTextColor,
+                highlightKeyTerms = highlightKeyTerms,
+                termHighlightBackground = termHighlightBackground,
+                termHighlightColor = termHighlightColor,
             ),
             modifier = modifier,
             style = style,
@@ -562,6 +608,9 @@ fun ChatRichText(
                             text = if (uppercasePlain) plain.uppercase() else plain,
                             inlineCodeBackground = inlineCodeBackground,
                             linkColor = linkTextColor,
+                            highlightKeyTerms = highlightKeyTerms,
+                            termHighlightBackground = termHighlightBackground,
+                            termHighlightColor = termHighlightColor,
                         )
                     },
                 )
@@ -591,13 +640,29 @@ fun Modifier.dashedBorder(
     )
 }
 
-/** The website's `.chat-reading` report body. */
+/**
+ * The website's `.chat-reading` report body.
+ *
+ * [classificationTree] = true (AI replies) draws structured answers as a tree
+ * of small connected cards with tiny bullet notes (see ClassificationTree.kt);
+ * replies without classifiable structure keep the normal report body.
+ */
 @Composable
 fun ChatMarkdown(
     content: String,
     modifier: Modifier = Modifier,
+    classificationTree: Boolean = false,
+    treeTitle: String? = null,
+    highlightKeyTerms: Boolean = classificationTree,
 ) {
     val blocks = remember(content) { parseBlocks(content) }
+    if (classificationTree) {
+        val tree = remember(blocks, treeTitle) { buildClassificationTree(blocks, treeTitle) }
+        if (tree != null) {
+            ClassificationTree(tree, modifier)
+            return
+        }
+    }
     // Owner 2026-12-08: "use the gap in answers of ai (skip of line to make
     // its look pure and understandable" — 10dp block gaps became 16dp so every
     // paragraph, step and list reads as its own clear block.
@@ -609,12 +674,13 @@ fun ChatMarkdown(
                     text = block.text,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurface,
+                    highlightKeyTerms = highlightKeyTerms,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 is MdBlock.MathBlock -> ChatDisplayMathBlock(block.latex)
-                is MdBlock.Bullets -> ChatList(block.items, ordered = false)
-                is MdBlock.Numbers -> ChatList(block.items, ordered = true)
-                is MdBlock.Quote -> ChatQuote(block.text)
+                is MdBlock.Bullets -> ChatList(block.items, ordered = false, highlightKeyTerms = highlightKeyTerms)
+                is MdBlock.Numbers -> ChatList(block.items, ordered = true, highlightKeyTerms = highlightKeyTerms)
+                is MdBlock.Quote -> ChatQuote(block.text, highlightKeyTerms = highlightKeyTerms)
                 is MdBlock.Code -> ChatCodeBlock(block.code)
                 is MdBlock.Image -> ChatImage(block)
                 is MdBlock.Table -> ChatTable(block.headers, block.rows)
@@ -629,7 +695,7 @@ fun ChatMarkdown(
 }
 
 @Composable
-private fun ChatDisplayMathBlock(latex: String) {
+internal fun ChatDisplayMathBlock(latex: String) {
     val style = MaterialTheme.typography.bodySmall
     val color = MaterialTheme.colorScheme.onSurface
     val density = LocalDensity.current
@@ -677,7 +743,7 @@ private fun ChatHeading(heading: MdBlock.Heading) {
 
 /** ol/ul — dashed rounded-xl box with spaced items (website report body). */
 @Composable
-private fun ChatList(items: List<String>, ordered: Boolean) {
+private fun ChatList(items: List<String>, ordered: Boolean, highlightKeyTerms: Boolean = false) {
     Column(
         Modifier
             .fillMaxWidth()
@@ -699,6 +765,7 @@ private fun ChatList(items: List<String>, ordered: Boolean) {
                     text = item,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurface,
+                    highlightKeyTerms = highlightKeyTerms,
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -708,7 +775,7 @@ private fun ChatList(items: List<String>, ordered: Boolean) {
 
 /** blockquote — rounded-xl, muted fill, 3px primary left bar. */
 @Composable
-private fun ChatQuote(text: String) {
+private fun ChatQuote(text: String, highlightKeyTerms: Boolean = false) {
     val barColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
     Column(
         Modifier
@@ -730,6 +797,7 @@ private fun ChatQuote(text: String) {
             text = text,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurface,
+            highlightKeyTerms = highlightKeyTerms,
             modifier = Modifier.fillMaxWidth(),
         )
     }
@@ -737,7 +805,7 @@ private fun ChatQuote(text: String) {
 
 /** Horizontally scrollable GFM table with math-enabled cells. */
 @Composable
-private fun ChatTable(headers: List<String>, rows: List<List<String>>) {
+internal fun ChatTable(headers: List<String>, rows: List<List<String>>) {
     val colCount = maxOf(headers.size, rows.maxOfOrNull { it.size } ?: 0)
     if (colCount == 0) return
 
@@ -807,7 +875,7 @@ fun linkColor(): Color = MaterialTheme.colorScheme.primary
 
 /** Fenced code — muted rounded-xl monospace block. */
 @Composable
-private fun ChatCodeBlock(code: String) {
+internal fun ChatCodeBlock(code: String) {
     Column(
         Modifier
             .fillMaxWidth()
@@ -826,7 +894,7 @@ private fun ChatCodeBlock(code: String) {
 
 /** Web figure block — the rendered image with its caption below. */
 @Composable
-private fun ChatImage(image: MdBlock.Image) {
+internal fun ChatImage(image: MdBlock.Image) {
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         coil.compose.AsyncImage(

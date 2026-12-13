@@ -3,6 +3,8 @@ package com.ravikisan.platform.compose.ui.components.shell
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
@@ -79,6 +82,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.ravikisan.platform.compose.core.theme.ThemeIntensity
 import com.ravikisan.platform.compose.core.theme.ThemeMode
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
 import com.ravikisan.platform.compose.ui.theme.RnShapes
@@ -207,6 +211,10 @@ private val DRAWER_OWNER_GROUP: DrawerGroup = DrawerGroup(
 fun AppDrawerSheet(
     state: AppShellUiState,
     themeMode: ThemeMode,
+    themesEnabled: Boolean = true,
+    themeIntensity: ThemeIntensity = ThemeIntensity.MID,
+    onToggleThemesEnabled: () -> Unit = {},
+    onSelectIntensity: (ThemeIntensity) -> Unit = {},
     onSelectTheme: (ThemeMode) -> Unit,
     onNavigateHref: (String) -> Unit,
     onSignIn: () -> Unit,
@@ -264,49 +272,16 @@ fun AppDrawerSheet(
                 }
             }
 
-            // Instant Theme Switcher Bar
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 6.dp)
-                    .clip(RnShapes.lg)
-                    .background(colors.surfaceVariant.copy(alpha = 0.5f))
-                    .border(1.dp, colors.outline.copy(alpha = 0.5f), RnShapes.lg)
-                    .padding(4.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                listOf(
-                    Triple(ThemeMode.LIGHT, "Light", Icons.Filled.LightMode),
-                    Triple(ThemeMode.DARK, "Dark", Icons.Filled.DarkMode),
-                    Triple(ThemeMode.SYSTEM, "Auto", Icons.Filled.SettingsBrightness),
-                ).forEach { (mode, label, icon) ->
-                    val selected = themeMode == mode
-                    Row(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RnShapes.md)
-                            .background(if (selected) colors.primary else colors.surface.copy(alpha = 0f))
-                            .clickable { onSelectTheme(mode) }
-                            .padding(vertical = 6.dp),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(
-                            imageVector = icon,
-                            contentDescription = null,
-                            modifier = Modifier.size(14.dp),
-                            tint = if (selected) colors.onPrimary else colors.onSurfaceVariant,
-                        )
-                        Spacer(Modifier.width(4.dp))
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            color = if (selected) colors.onPrimary else colors.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
+            // Theme Enable/Disable + Intensity (Light/Mid/Dark) + Palette Mix Strip
+            ThemeQuickControls(
+                themeMode = themeMode,
+                themesEnabled = themesEnabled,
+                themeIntensity = themeIntensity,
+                onToggleThemesEnabled = onToggleThemesEnabled,
+                onSelectIntensity = onSelectIntensity,
+                onSelectTheme = onSelectTheme,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+            )
 
             if (state.user == null) {
                 Row(

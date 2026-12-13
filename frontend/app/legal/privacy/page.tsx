@@ -33,7 +33,7 @@ export default function PrivacyPolicy() {
         <ul>
           <li>Operator: <code>Ravikisan</code></li>
           <li>Country: Nepal</li>
-          <li>Support email: <ConfidentialBlur><ConfidentialBlur>sahrocky81@gmail.com</ConfidentialBlur></ConfidentialBlur></li>
+          <li>Support email: <ConfidentialBlur><ConfidentialBlur>ravikisan1814@gmail.com</ConfidentialBlur></ConfidentialBlur></li>
         </ul>
         <h3>Independence disclaimer</h3>
         <p>
@@ -149,7 +149,7 @@ export default function PrivacyPolicy() {
         <h2>8. Your rights</h2>
         <p>
           You can access, correct, delete, or export your data. Email{" "}
-          <ConfidentialBlur><ConfidentialBlur>sahrocky81@gmail.com</ConfidentialBlur></ConfidentialBlur> from your
+          <ConfidentialBlur><ConfidentialBlur>ravikisan1814@gmail.com</ConfidentialBlur></ConfidentialBlur> from your
           account address.
         </p>
       </section>
@@ -175,7 +175,7 @@ export default function PrivacyPolicy() {
         <h2>11. Changes &amp; contact</h2>
         <p>
           Changes are posted with a new “Last updated” date. Email:{" "}
-          <ConfidentialBlur><ConfidentialBlur>sahrocky81@gmail.com</ConfidentialBlur></ConfidentialBlur>
+          <ConfidentialBlur><ConfidentialBlur>ravikisan1814@gmail.com</ConfidentialBlur></ConfidentialBlur>
         </p>
         <p>
           Address: <code>Kalaiya-25, Bara, Madhesh Province, Nepal</code>

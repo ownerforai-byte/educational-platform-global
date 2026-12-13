@@ -347,6 +347,24 @@ data class SaveQuizHistoryResponseDto(
     val verified: Boolean? = null,
 )
 
+// ── Non-streaming JSON chat response (`POST /api/ai {stream:false}`) ────────
+
+@Serializable
+data class AiAnswerCitationDto(
+    val kind: String = "note",
+    val id: String = "",
+    val title: String = "",
+    val subject: String = "",
+    val unit: String = "",
+    val href: String? = null,
+)
+
+@Serializable
+data class AiChatJsonResponseDto(
+    val response: String = "",
+    val citations: List<AiAnswerCitationDto> = emptyList(),
+)
+
 // ── Shared error envelope ───────────────────────────────────────────────────
 
 /** Non-2xx JSON body across the AI family (`error` + optional human `message`). */

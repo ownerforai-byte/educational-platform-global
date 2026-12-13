@@ -106,8 +106,8 @@ const NOTICES: Notice[] = [
     title: "Corrections, requests and access",
     body:
       "Found a mistake in a note, want a topic covered, or need help with access? Create your account and sign in to open your study home. Contact details are on this page.",
-    href: "mailto:sahrocky81@gmail.com",
-    linkLabel: "sahrocky81@gmail.com",
+    href: "mailto:ravikisan1814@gmail.com",
+    linkLabel: "ravikisan1814@gmail.com",
   },
 ];
 

@@ -108,7 +108,7 @@ private const val FALLBACK_GLYPH = "📘"
  * and display names (`"General Knowledge"`).
  */
 @Composable
-fun subjectVisual(slug: String?, darkTheme: Boolean = isSystemInDarkTheme()): SubjectVisual {
+fun subjectVisual(slug: String?, darkTheme: Boolean = LocalRnDarkTheme.current): SubjectVisual {
     val raw = slug?.trim()?.lowercase().orEmpty()
     val tail = if (raw.contains('/')) raw.substring(raw.lastIndexOf('/') + 1) else raw
     val key = tail.replace('-', ' ').replace('_', ' ')
@@ -126,7 +126,7 @@ fun subjectVisual(slug: String?, darkTheme: Boolean = isSystemInDarkTheme()): Su
 /** Hero gradient seed for a rung — the web's `from-<hue>-500/10 via-card`. */
 @Composable
 fun tierAccent(level: com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel): Color {
-    val dark = isSystemInDarkTheme()
+    val dark = LocalRnDarkTheme.current
     return when (level) {
         com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.GUEST ->
             if (dark) Slate400 else Slate500

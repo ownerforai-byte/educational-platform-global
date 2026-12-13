@@ -48,7 +48,7 @@ export default function LegalLayout({ children }: { children: React.ReactNode })
           ← Back to home
         </Link>
         <span className="mx-2">·</span>
-        Support:{" "}<ConfidentialBlur>sahrocky81@gmail.com</ConfidentialBlur>
+        Support:{" "}<ConfidentialBlur>ravikisan1814@gmail.com</ConfidentialBlur>
       </p>
     </main>
   );

@@ -68,17 +68,27 @@ fun StudyUnitScreen(
     val displayTitle = state.unit?.title
         ?: state.unitSlug.replace('-', ' ').replaceFirstChar { it.uppercase() }.ifBlank { "Study Unit" }
 
-    LaunchedEffect(unitId, displayTitle, state.subjectSlug, preferInteractiveWeb) {
+    LaunchedEffect(unitId, displayTitle, state.subjectSlug, preferInteractiveWeb, state.noteIntro, state.sections) {
         val readerLabel = if (showNativeReader) "Native Study Notes" else "Interactive Web Chapter"
+        val headings = state.sections.mapNotNull { it.heading.trim().takeIf { h -> h.isNotEmpty() } }.take(6)
+        val excerpt = state.noteIntro.trim().ifBlank {
+            state.sections.firstOrNull()?.paragraphs?.firstOrNull()?.trim().orEmpty()
+        }.replace(Regex("\\s+"), " ").take(200)
+        val digest = buildString {
+            append(readerLabel).append(" — ").append(state.subjectSlug).append(": ").append(displayTitle)
+            if (headings.isNotEmpty()) append(" | Sections: ").append(headings.joinToString(", "))
+            if (excerpt.isNotEmpty()) append(" | ").append(excerpt)
+        }.take(480)
         com.ravikisan.platform.compose.ui.components.agent.PageAgentContextBus.updateFrame(
             routePattern = com.ravikisan.platform.compose.navigation.Routes.STUDY_UNIT,
-            frameSummary = "$readerLabel — ${state.subjectSlug}: $displayTitle",
+            frameSummary = digest,
             topicOverride = displayTitle,
             titleOverride = displayTitle,
         )
     }
 
     Scaffold(
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
         topBar = {
             TopAppBar(
                 title = {

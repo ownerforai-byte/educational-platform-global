@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -53,17 +54,48 @@ fun NoteReader(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val paperScheme = MaterialTheme.colorScheme.copy(
+        background = androidx.compose.ui.graphics.Color.White,
+        onBackground = androidx.compose.ui.graphics.Color(0xFF09090B),
+        surface = androidx.compose.ui.graphics.Color.White,
+        onSurface = androidx.compose.ui.graphics.Color(0xFF09090B),
+        surfaceVariant = androidx.compose.ui.graphics.Color(0xFFF5F5F6),
+        onSurfaceVariant = androidx.compose.ui.graphics.Color(0xFF3F3F46),
+        surfaceContainerLowest = androidx.compose.ui.graphics.Color.White,
+        outlineVariant = androidx.compose.ui.graphics.Color(0xFFE4E4E7),
+        primary = androidx.compose.ui.graphics.Color(0xFF09090B),
+    )
     var activeTab by rememberSaveable(note.id) { mutableStateOf(note.tabs.firstOrNull().orEmpty()) }
 
     val sections = remember(note, activeTab) {
         note.sections.filter { it.tab == activeTab }
     }
 
-    Box(
-        modifier = modifier.fillMaxSize().background(scheme.surfaceContainerLowest),
-        contentAlignment = Alignment.TopCenter,
-    ) {
+    LaunchedEffect(note.id, activeTab, sections) {
+        val headings = sections.mapNotNull { it.heading.trim().takeIf { h -> h.isNotEmpty() } }.take(6)
+        val excerpt = note.summary.trim().ifBlank {
+            sections.firstOrNull()?.items?.firstOrNull()?.trim().orEmpty()
+        }.replace(Regex("\\s+"), " ").take(180)
+        val digest = buildString {
+            append("Tab: ").append(activeTab.ifBlank { "Notes" })
+            if (note.unitTitle.isNotBlank()) append(" · ").append(note.unitTitle)
+            if (headings.isNotEmpty()) append(" | Sections: ").append(headings.joinToString(", "))
+            if (excerpt.isNotEmpty()) append(" | ").append(excerpt)
+        }.take(480)
+        com.ravikisan.platform.compose.ui.components.agent.PageAgentContextBus.updateFrame(
+            routePattern = null,
+            frameSummary = digest,
+            topicOverride = note.title.takeIf { it.isNotBlank() },
+            titleOverride = note.title.takeIf { it.isNotBlank() },
+        )
+    }
+
+    MaterialTheme(colorScheme = paperScheme) {
+        val scheme = MaterialTheme.colorScheme
+        Box(
+            modifier = modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color.White),
+            contentAlignment = Alignment.TopCenter,
+        ) {
         LazyColumn(
             modifier = Modifier.widthIn(max = RnDesign.ProseMaxWidth).fillMaxSize(),
             contentPadding = PaddingValues(
@@ -179,10 +211,11 @@ fun NoteReader(
                                     Row(
                                         Modifier
                                             .fillMaxWidth()
-                                            .background(scheme.surfaceVariant.copy(alpha = 0.28f), RnDesign.RowShape)
-                                            .padding(10.dp),
+                                            .border(RnDesign.Hairline, scheme.outlineVariant, RnDesign.RowShape)
+                                            .background(androidx.compose.ui.graphics.Color.White, RnDesign.RowShape)
+                                            .padding(12.dp),
                                     ) {
-                                        ChatMarkdown(content = line, modifier = Modifier.fillMaxWidth())
+                                        ChatMarkdown(content = line, highlightKeyTerms = true, modifier = Modifier.fillMaxWidth())
                                     }
                                 }
                             }
@@ -198,6 +231,7 @@ fun NoteReader(
                     color = scheme.onSurfaceVariant,
                 )
             }
+        }
         }
     }
 }
@@ -362,6 +396,7 @@ private fun MindmapCard(mindmap: NoteMindmap) {
                         leaf.points.forEach { point ->
                             ChatMarkdown(
                                 content = "– $point",
+                                highlightKeyTerms = true,
                                 modifier = Modifier.padding(start = 8.dp).fillMaxWidth(),
                             )
                         }

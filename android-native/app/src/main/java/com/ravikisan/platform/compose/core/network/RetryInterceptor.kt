@@ -25,6 +25,16 @@ class RetryInterceptor(
 ) : Interceptor {
 
     override fun intercept(chain: Interceptor.Chain): Response {
+        val request = chain.request()
+        // AI generation POST calls already handle multi-provider failover and
+        // streaming fallbacks at the repository/ViewModel layer; retrying 3x on
+        // 500/504 would stall the UI for 90-120s instead of failing over cleanly.
+        val skipAiPostRetry = request.method.equals("POST", ignoreCase = true) &&
+            (request.url.encodedPath.startsWith("/api/ai") || request.header("X-No-Retry") == "1")
+        if (skipAiPostRetry) {
+            return chain.proceed(request)
+        }
+
         var lastException: IOException? = null
 
         for (attempt in 0..maxRetries) {
@@ -32,7 +42,7 @@ class RetryInterceptor(
                 throw lastException ?: IOException("Canceled")
             }
             try {
-                val response = chain.proceed(chain.request())
+                val response = chain.proceed(request)
                 if (!isRetryable(response.code) || attempt == maxRetries) {
                     return response
                 }

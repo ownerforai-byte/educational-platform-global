@@ -47,9 +47,10 @@ fun AuthFeedback(
         exit = fadeOut() + shrinkVertically(),
         modifier = modifier,
     ) {
+        val palette = com.ravikisan.platform.compose.ui.theme.LocalRnPalette.current
         val accent = when (tone) {
             AuthFeedbackTone.ERROR -> MaterialTheme.colorScheme.error
-            AuthFeedbackTone.SUCCESS -> com.ravikisan.platform.compose.ui.theme.RnAccent.emerald
+            AuthFeedbackTone.SUCCESS -> MaterialTheme.colorScheme.primary
             AuthFeedbackTone.INFO -> MaterialTheme.colorScheme.primary
         }
         val icon = when (tone) {
@@ -61,8 +62,11 @@ fun AuthFeedback(
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
-                .background(accent.copy(alpha = 0.1f))
-                .border(1.dp, accent.copy(alpha = 0.3f), RoundedCornerShape(16.dp))
+                .background(
+                    if (tone == AuthFeedbackTone.ERROR) accent.copy(alpha = 0.14f)
+                    else palette.cardFill,
+                )
+                .border(1.dp, accent.copy(alpha = 0.45f), RoundedCornerShape(16.dp))
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {

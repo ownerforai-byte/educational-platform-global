@@ -1,4 +1,4 @@
-package com.ravikisan.platform.compose.data.fcm
+﻿package com.ravikisan.platform.compose.data.fcm
 
 import android.app.PendingIntent
 import android.content.Intent
@@ -16,7 +16,7 @@ import javax.inject.Inject
 
 /**
  * Native FCM entry point. Handles incoming push notifications from Cloud Functions
- * and shows system-tray notifications with official Verner branding
+ * and shows system-tray notifications with official Ravikisan's Platform branding
  * and deep links to relevant screens.
  */
 @AndroidEntryPoint
@@ -95,10 +95,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
             "achievement" -> showAchievementNotification(message, data)
             "social", "community_activity" -> showSocialNotification(message, data)
             "announcement" -> showAnnouncementNotification(message, data)
-            // Owner decisions (approve / reject / re-tier / sparks) all land on
-            // the account channel; the deep link decides the screen on tap.
-            "account_approved", "account_rejected", "account_suspended",
-            "tier_changed", "sparks_granted" -> showAccountApprovedNotification(message, data)
+            "account_approved" -> showAccountApprovedNotification(message, data)
             else -> showGenericNotification(message)
         }
     }
@@ -106,7 +103,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
     // ── Account welcome & login confirmations ───────────────────────────
 
     private fun showWelcomeNotification(message: RemoteMessage, data: Map<String, String>) {
-        val title = message.notification?.title ?: data["title"] ?: "Welcome to Verner!"
+        val title = message.notification?.title ?: data["title"] ?: "Welcome to Ravikisan's Platform!"
         val body = message.notification?.body ?: data["body"]
             ?: "Your account is ready. Explore NEB notes, PYQs, labs, and Veer AI."
         val intent = Intent(this, MainActivity::class.java).apply {
@@ -125,9 +122,9 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
     }
 
     private fun showLoginSuccessNotification(message: RemoteMessage, data: Map<String, String>) {
-        val title = message.notification?.title ?: data["title"] ?: "Welcome to Verner"
+        val title = message.notification?.title ?: data["title"] ?: "Successfully logged in"
         val body = message.notification?.body ?: data["body"]
-            ?: "Signed in. Your study space is ready."
+            ?: "Welcome back to Ravikisan's Platform. Your study space is ready."
         val intent = Intent(this, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             putExtra(MainActivity.EXTRA_NAVIGATE_TO, "login_success")
@@ -323,7 +320,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
 
     private fun showAnnouncementNotification(message: RemoteMessage, data: Map<String, String>) {
         val title = message.notification?.title ?: data["title"] ?: "Announcement"
-        val body = message.notification?.body ?: data["message"] ?: "New announcement from Verner."
+        val body = message.notification?.body ?: data["message"] ?: "New announcement from Ravikisan's Platform."
         val announcementId = data["announcementId"]
 
         val intent = Intent(this, MainActivity::class.java).apply {
@@ -346,20 +343,17 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
 
     private fun showAccountApprovedNotification(message: RemoteMessage, data: Map<String, String>) {
         val title = message.notification?.title ?: data["title"] ?: "Your account is active"
-        val body = message.notification?.body ?: data["body"] ?: "Sign in to start learning on Verner."
-        // The deep link is the destination when present (approval → home,
-        // tier → billing, sparks → wallet); the kind is the fallback.
-        val target = data["deepLink"]?.takeIf { it.isNotBlank() }
-            ?: data["kind"]?.takeIf { it.isNotBlank() }
-            ?: "account_approved"
+        val body = message.notification?.body ?: data["body"] ?: "Sign in to start learning on Ravikisan's Platform."
+        val deepLink = data["deepLink"]
 
         val intent = Intent(this, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            putExtra("navigateTo", target)
+            putExtra("navigateTo", "account_approved")
+            if (!deepLink.isNullOrBlank()) putExtra("deepLink", deepLink)
         }
 
         showNotification(
-            id = target.hashCode(),
+            id = "account_approved".hashCode(),
             title = title,
             body = body,
             channelId = RnApp.CHANNEL_ACCOUNT,
@@ -419,6 +413,7 @@ class RnFirebaseMessagingService : FirebaseMessagingService() {
         val notification = NotificationCompat.Builder(this, channelId)
             .setSmallIcon(R.drawable.ic_notification)
             .setColor(AppNotificationHelper.BRAND_TEAL)
+            .setSubText(AppNotificationHelper.OFFICIAL_NAME)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))

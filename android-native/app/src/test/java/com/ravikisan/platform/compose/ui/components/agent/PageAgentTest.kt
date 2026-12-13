@@ -1,12 +1,47 @@
 package com.ravikisan.platform.compose.ui.components.agent
 
+import com.ravikisan.platform.compose.core.contract.AiChatHistoryMessageDto
+import com.ravikisan.platform.compose.core.contract.AiChatJsonResponseDto
+import com.ravikisan.platform.compose.core.contract.AiClusterChatRequestDto
+import com.ravikisan.platform.compose.core.contract.AiQuizQuestionDto
+import com.ravikisan.platform.compose.core.contract.AiSparkUsageDto
+import com.ravikisan.platform.compose.core.contract.AiStatusDto
+import com.ravikisan.platform.compose.core.contract.ChatHistoryResponseDto
+import com.ravikisan.platform.compose.core.contract.ChatSessionsResponseDto
+import com.ravikisan.platform.compose.core.contract.ClearChatHistoryResponseDto
+import com.ravikisan.platform.compose.core.contract.DeepDiveRequestDto
+import com.ravikisan.platform.compose.core.contract.DeepDiveResponseDto
+import com.ravikisan.platform.compose.core.contract.EnhancePromptRequestDto
+import com.ravikisan.platform.compose.core.contract.EnhancePromptResponseDto
+import com.ravikisan.platform.compose.core.contract.EvaluateAnswersRequestDto
+import com.ravikisan.platform.compose.core.contract.EvaluateAnswersResponseDto
+import com.ravikisan.platform.compose.core.contract.GenerateQuestionsRequestDto
+import com.ravikisan.platform.compose.core.contract.GenerateQuestionsResponseDto
+import com.ravikisan.platform.compose.core.contract.HistorySearchRequestDto
+import com.ravikisan.platform.compose.core.contract.HistorySearchResponseDto
+import com.ravikisan.platform.compose.core.contract.MathSolveRequestDto
+import com.ravikisan.platform.compose.core.contract.MathSolveResponseDto
 import com.ravikisan.platform.compose.core.contract.PageAgentFactDto
 import com.ravikisan.platform.compose.core.contract.PageAgentLaneDto
 import com.ravikisan.platform.compose.core.contract.PageAgentModelDto
 import com.ravikisan.platform.compose.core.contract.PageAgentQuestionDto
 import com.ravikisan.platform.compose.core.contract.PageAgentRequestDto
 import com.ravikisan.platform.compose.core.contract.PageAgentResponseDto
+import com.ravikisan.platform.compose.core.contract.QuizHistoryDetailDto
+import com.ravikisan.platform.compose.core.contract.QuizHistoryListResponseDto
+import com.ravikisan.platform.compose.core.contract.SaveChatHistoryRequestDto
+import com.ravikisan.platform.compose.core.contract.SaveChatHistoryResponseDto
+import com.ravikisan.platform.compose.core.contract.SaveQuizHistoryRequestDto
+import com.ravikisan.platform.compose.core.contract.SaveQuizHistoryResponseDto
+import com.ravikisan.platform.compose.core.theme.ThemeMode
+import com.ravikisan.platform.compose.data.FakeSessionStore
+import com.ravikisan.platform.compose.data.api.AiApi
+import com.ravikisan.platform.compose.data.repository.NetworkPageAgentRepository
 import com.ravikisan.platform.compose.data.repository.PageAgentRepository
+import kotlinx.serialization.json.Json
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.ResponseBody.Companion.toResponseBody
+import retrofit2.Response
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
@@ -257,5 +292,194 @@ class PageAgentTest {
         // Changing page clears followUps cleanly for the new context
         vm.onContextChanged(PageAgentContextResolver.resolve("practice"))
         assertEquals(0, vm.state.value.followUps.size)
+    }
+
+    @Test
+    fun `unauthenticated user shows login prompt instead of fetching or showing error`() = runTest {
+        val dispatcher = UnconfinedTestDispatcher(testScheduler)
+        val repo = FakePageAgentRepository { req ->
+            Result.success(
+                PageAgentResponseDto(
+                    template = req.template ?: "general",
+                    headline = req.pageTitle,
+                    summary = "Loaded after login.",
+                ),
+            )
+        }
+        val session = FakeSessionStore().apply { storedToken = null }
+        val vm = PageAgentViewModel(repo, session, CoroutineScope(SupervisorJob() + dispatcher))
+
+        vm.onContextChanged(PageAgentContextResolver.resolve("home"))
+        vm.open()
+
+        assertEquals(0, repo.requests.size)
+        assertTrue(vm.state.value.requiresLogin)
+        assertNull(vm.state.value.error)
+
+        session.storedToken = "tok-123"
+        vm.onAuthChanged(true)
+
+        assertFalse(vm.state.value.requiresLogin)
+        assertEquals(1, repo.requests.size)
+        assertEquals("Loaded after login.", vm.state.value.summary)
+    }
+
+    @Test
+    fun `network repository falls back to parallel live AI routes when page-agent returns 404`() = runTest {
+        val fakeApi = object : AiApi {
+            var chatCalls = 0
+            override suspend fun sparkUsage(authorization: String?): Response<AiSparkUsageDto> =
+                Response.success(AiSparkUsageDto())
+            override suspend fun aiStatus(): Response<AiStatusDto> =
+                Response.success(AiStatusDto())
+            override suspend fun solveMath(body: MathSolveRequestDto, authorization: String?): Response<MathSolveResponseDto> =
+                Response.success(MathSolveResponseDto())
+            override suspend fun deepDive(body: DeepDiveRequestDto, authorization: String?): Response<DeepDiveResponseDto> =
+                Response.success(DeepDiveResponseDto())
+            override suspend fun chatCompletion(body: AiClusterChatRequestDto, authorization: String?): Response<AiChatJsonResponseDto> {
+                chatCalls++
+                val text = if (chatCalls == 1) {
+                    """{"headline":"Electrostatics Brief","summary":"Gauss law links flux to enclosed charge.","keyFacts":[{"label":"Flux","detail":"phi = q / e0"}],"questions":[]}""" +
+                        "\n---\n[MIT Notes](https://ocw.mit.edu/electrostatics)"
+                } else {
+                    "- **Trap**: Zero net flux does not guarantee zero electric field.\n- **Unit**: N m^2 / C"
+                }
+                return Response.success(AiChatJsonResponseDto(response = text))
+            }
+            override suspend fun pageAgent(body: PageAgentRequestDto, authorization: String?): Response<PageAgentResponseDto> =
+                Response.error(404, """{"error":"Not found"}""".toResponseBody("application/json".toMediaType()))
+            override suspend fun generateQuestions(body: GenerateQuestionsRequestDto, authorization: String?): Response<GenerateQuestionsResponseDto> =
+                Response.success(
+                    GenerateQuestionsResponseDto(
+                        topic = body.topic,
+                        questions = listOf(
+                            AiQuizQuestionDto(
+                                prompt = "SI unit of electric flux?",
+                                options = listOf("N m^2 C^-1", "N C^-1", "V m^-1", "C m"),
+                                correctIndex = 0,
+                                explanation = "Flux = E * A = (N/C) * m^2.",
+                            ),
+                        ),
+                    ),
+                )
+            override suspend fun evaluateAnswers(body: EvaluateAnswersRequestDto, authorization: String?): Response<EvaluateAnswersResponseDto> =
+                Response.success(EvaluateAnswersResponseDto())
+            override suspend fun enhancePrompt(body: EnhancePromptRequestDto, authorization: String?): Response<EnhancePromptResponseDto> =
+                Response.success(EnhancePromptResponseDto())
+            override suspend fun historySearch(body: HistorySearchRequestDto, authorization: String?): Response<HistorySearchResponseDto> =
+                Response.success(HistorySearchResponseDto())
+            override suspend fun chatSessions(prefix: String?, authorization: String?): Response<ChatSessionsResponseDto> =
+                Response.success(ChatSessionsResponseDto())
+            override suspend fun chatHistory(session: String, limit: Int, authorization: String?): Response<ChatHistoryResponseDto> =
+                Response.success(ChatHistoryResponseDto())
+            override suspend fun saveChatHistory(body: SaveChatHistoryRequestDto, authorization: String?): Response<SaveChatHistoryResponseDto> =
+                Response.success(SaveChatHistoryResponseDto())
+            override suspend fun clearChatHistory(session: String?, authorization: String?): Response<ClearChatHistoryResponseDto> =
+                Response.success(ClearChatHistoryResponseDto())
+            override suspend fun quizHistory(limit: Int?, authorization: String?): Response<QuizHistoryListResponseDto> =
+                Response.success(QuizHistoryListResponseDto())
+            override suspend fun quizHistoryDetail(id: String, authorization: String?): Response<QuizHistoryDetailDto> =
+                Response.success(QuizHistoryDetailDto())
+            override suspend fun saveQuizHistory(body: SaveQuizHistoryRequestDto, authorization: String?): Response<SaveQuizHistoryResponseDto> =
+                Response.success(SaveQuizHistoryResponseDto())
+            override suspend fun clearQuizHistory(authorization: String?): Response<ClearChatHistoryResponseDto> =
+                Response.success(ClearChatHistoryResponseDto())
+        }
+
+        val session = FakeSessionStore().apply { storedToken = "tok-abc" }
+        val repo = NetworkPageAgentRepository(fakeApi, session, Json { ignoreUnknownKeys = true })
+        val result = repo.fetch(
+            PageAgentRequestDto(
+                route = "study/electrostatics",
+                template = "study_notes",
+                pageTitle = "Electrostatics",
+                subject = "Physics",
+            ),
+        )
+
+        assertTrue(result.isSuccess)
+        val payload = result.getOrThrow()
+        assertEquals("Electrostatics Brief", payload.headline)
+        assertTrue(payload.summary.contains("Gauss law"))
+        assertTrue(payload.keyFacts.any { it.label == "Flux" })
+        assertTrue(payload.keyFacts.any { it.label == "Trap" })
+        assertEquals(1, payload.questions.size)
+        assertEquals(1, payload.sources.size)
+        assertEquals("https://ocw.mit.edu/electrostatics", payload.sources.first().url)
+        assertEquals(3, payload.agents.size)
+    }
+
+    @Test
+    fun `global theme mode exposes all 20 palettes including White, Black and Mixes`() {
+        assertEquals(20, ThemeMode.values().size)
+        assertEquals(ThemeMode.PURE_WHITE, ThemeMode.from("White"))
+        assertEquals(ThemeMode.PURE_BLACK, ThemeMode.from("Black"))
+        assertEquals(ThemeMode.AURORA_MIX, ThemeMode.from("Aurora Mix"))
+        assertEquals(ThemeMode.OCEAN_SAPPHIRE, ThemeMode.from("Ocean Sapphire"))
+        assertEquals(ThemeMode.TEAL_LAGOON, ThemeMode.from("Teal Lagoon"))
+        assertEquals(ThemeMode.EMERALD_FOREST, ThemeMode.from("emerald_forest"))
+        assertEquals(ThemeMode.ROYAL_INDIGO, ThemeMode.from("Royal Indigo"))
+    }
+
+    @Test
+    fun `network repository falls back to parallel live AI routes when page-agent returns 500`() = runTest {
+        val fakeApi = object : AiApi {
+            override suspend fun sparkUsage(authorization: String?): Response<AiSparkUsageDto> =
+                Response.success(AiSparkUsageDto())
+            override suspend fun aiStatus(): Response<AiStatusDto> =
+                Response.success(AiStatusDto())
+            override suspend fun solveMath(body: MathSolveRequestDto, authorization: String?): Response<MathSolveResponseDto> =
+                Response.success(MathSolveResponseDto())
+            override suspend fun deepDive(body: DeepDiveRequestDto, authorization: String?): Response<DeepDiveResponseDto> =
+                Response.success(DeepDiveResponseDto())
+            override suspend fun chatCompletion(body: AiClusterChatRequestDto, authorization: String?): Response<AiChatJsonResponseDto> =
+                Response.success(
+                    AiChatJsonResponseDto(
+                        response = """{"headline":"Periodic Table Brief","summary":"Trends vary periodically.","keyFacts":[{"label":"Radius","detail":"Decreases across a period"}],"questions":[]}""",
+                    ),
+                )
+            override suspend fun pageAgent(body: PageAgentRequestDto, authorization: String?): Response<PageAgentResponseDto> =
+                Response.error(500, """{"error":"AI Page Agent is temporarily unavailable"}""".toResponseBody("application/json".toMediaType()))
+            override suspend fun generateQuestions(body: GenerateQuestionsRequestDto, authorization: String?): Response<GenerateQuestionsResponseDto> =
+                Response.success(GenerateQuestionsResponseDto())
+            override suspend fun evaluateAnswers(body: EvaluateAnswersRequestDto, authorization: String?): Response<EvaluateAnswersResponseDto> =
+                Response.success(EvaluateAnswersResponseDto())
+            override suspend fun enhancePrompt(body: EnhancePromptRequestDto, authorization: String?): Response<EnhancePromptResponseDto> =
+                Response.success(EnhancePromptResponseDto())
+            override suspend fun historySearch(body: HistorySearchRequestDto, authorization: String?): Response<HistorySearchResponseDto> =
+                Response.success(HistorySearchResponseDto())
+            override suspend fun chatSessions(prefix: String?, authorization: String?): Response<ChatSessionsResponseDto> =
+                Response.success(ChatSessionsResponseDto())
+            override suspend fun chatHistory(session: String, limit: Int, authorization: String?): Response<ChatHistoryResponseDto> =
+                Response.success(ChatHistoryResponseDto())
+            override suspend fun saveChatHistory(body: SaveChatHistoryRequestDto, authorization: String?): Response<SaveChatHistoryResponseDto> =
+                Response.success(SaveChatHistoryResponseDto())
+            override suspend fun clearChatHistory(session: String?, authorization: String?): Response<ClearChatHistoryResponseDto> =
+                Response.success(ClearChatHistoryResponseDto())
+            override suspend fun quizHistory(limit: Int?, authorization: String?): Response<QuizHistoryListResponseDto> =
+                Response.success(QuizHistoryListResponseDto())
+            override suspend fun quizHistoryDetail(id: String, authorization: String?): Response<QuizHistoryDetailDto> =
+                Response.success(QuizHistoryDetailDto())
+            override suspend fun saveQuizHistory(body: SaveQuizHistoryRequestDto, authorization: String?): Response<SaveQuizHistoryResponseDto> =
+                Response.success(SaveQuizHistoryResponseDto())
+            override suspend fun clearQuizHistory(authorization: String?): Response<ClearChatHistoryResponseDto> =
+                Response.success(ClearChatHistoryResponseDto())
+        }
+
+        val session = FakeSessionStore().apply { storedToken = "tok-500" }
+        val repo = NetworkPageAgentRepository(fakeApi, session, Json { ignoreUnknownKeys = true })
+        val result = repo.fetch(
+            PageAgentRequestDto(
+                route = "periodic-table",
+                template = "periodic_table",
+                pageTitle = "Periodic Table",
+                subject = "Chemistry",
+            ),
+        )
+
+        assertTrue(result.isSuccess)
+        val payload = result.getOrThrow()
+        assertEquals("Periodic Table Brief", payload.headline)
+        assertTrue(payload.keyFacts.any { it.label == "Radius" })
     }
 }

@@ -1,5 +1,7 @@
 package com.ravikisan.platform.compose.data
 
+import com.ravikisan.platform.compose.core.contract.AiChatJsonResponseDto
+import com.ravikisan.platform.compose.core.contract.AiClusterChatRequestDto
 import com.ravikisan.platform.compose.core.contract.AiSparkUsageDto
 import com.ravikisan.platform.compose.core.contract.AiStatusDto
 import com.ravikisan.platform.compose.core.contract.ChatHistoryResponseDto
@@ -69,6 +71,8 @@ class AiChatRepositoryTest {
             Response.success(MathSolveResponseDto())
         override suspend fun deepDive(body: DeepDiveRequestDto, authorization: String?): Response<DeepDiveResponseDto> =
             Response.success(DeepDiveResponseDto())
+        override suspend fun chatCompletion(body: AiClusterChatRequestDto, authorization: String?): Response<AiChatJsonResponseDto> =
+            Response.success(AiChatJsonResponseDto())
         override suspend fun pageAgent(body: PageAgentRequestDto, authorization: String?): Response<PageAgentResponseDto> =
             Response.success(PageAgentResponseDto())
         override suspend fun generateQuestions(body: GenerateQuestionsRequestDto, authorization: String?): Response<GenerateQuestionsResponseDto> =

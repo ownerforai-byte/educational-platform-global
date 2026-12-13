@@ -46,6 +46,14 @@ router.get("/announcements", (_req: Request, res: Response) => {
 // ── Changelog ───────────────────────────────────────────────────────────────
 const CHANGES = [
   {
+    version: "2.8.0",
+    date: "Dec 2026",
+    type: "feature",
+    entries: [
+      "Native app: the bottom tabs now simply work — Learn opens in syllabus order with offline packs from any unit, every AI Tools entry opens natively, Home links land on real screens, Info shows your real streak and mastery, and the tab bar stays one tap away everywhere (except sign-in).",
+    ],
+  },
+  {
     version: "2.7.0",
     date: "Dec 2026",
     type: "feature",

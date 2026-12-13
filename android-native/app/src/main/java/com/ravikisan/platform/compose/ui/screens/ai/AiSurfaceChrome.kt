@@ -527,7 +527,7 @@ fun AiBriefingCard(
             ) {
                 splitAiReplySegments(content).forEach { segment ->
                     when (segment) {
-                        is AiReplySegment.Prose -> ChatMarkdown(segment.text)
+                        is AiReplySegment.Prose -> ChatMarkdown(segment.text, classificationTree = true, treeTitle = label)
                         is AiReplySegment.Steps -> segment.steps.forEachIndexed { index, step ->
                             Column(
                                 Modifier
@@ -543,7 +543,7 @@ fun AiBriefingCard(
                                     color = MaterialTheme.colorScheme.onSurface,
                                 )
                                 if (step.body.isNotEmpty()) {
-                                    ChatMarkdown(step.body)
+                                    ChatMarkdown(step.body, classificationTree = true, highlightKeyTerms = true)
                                 }
                             }
                         }

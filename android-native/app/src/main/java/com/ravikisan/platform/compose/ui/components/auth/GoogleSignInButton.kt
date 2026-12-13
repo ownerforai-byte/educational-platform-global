@@ -28,7 +28,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ravikisan.platform.compose.R
+import com.ravikisan.platform.compose.core.theme.ThemeMode
 import com.ravikisan.platform.compose.ui.components.common.CalmSpinner
+import com.ravikisan.platform.compose.ui.theme.LocalRnPalette
 import com.ravikisan.platform.compose.ui.theme.RnTheme
 
 /**
@@ -44,23 +46,29 @@ fun GoogleSignInButton(
     modifier: Modifier = Modifier,
     mode: String = "login",
 ) {
-    val isDark = isSystemInDarkTheme()
+    val palette = LocalRnPalette.current
+    val scheme = MaterialTheme.colorScheme
+    val systemDark = isSystemInDarkTheme()
+    val useDarkPill = palette.mode == ThemeMode.OLED ||
+        palette.mode == ThemeMode.DARK ||
+        palette.mode == ThemeMode.MIDNIGHT_NAVY ||
+        (palette.mode == ThemeMode.SYSTEM && systemDark)
 
-    // Button colors - white in light mode, dark surface in dark mode
-    val containerColor = if (isDark) {
-        MaterialTheme.colorScheme.surfaceVariant
+    // White elevated Google pill on tonal & light canvases; dark elevated pill on Midnight/Slate/OLED.
+    val containerColor = if (useDarkPill) {
+        scheme.surfaceVariant
     } else {
         Color.White
     }
 
-    val contentColor = if (isDark) {
-        MaterialTheme.colorScheme.onSurface
+    val contentColor = if (useDarkPill) {
+        scheme.onSurface
     } else {
         Color(0xFF1F1F1F) // Google's recommended text color
     }
 
-    val borderColor = if (isDark) {
-        MaterialTheme.colorScheme.outline
+    val borderColor = if (useDarkPill) {
+        palette.cardBorder
     } else {
         Color(0xFFDADCE0) // Google's recommended border color
     }

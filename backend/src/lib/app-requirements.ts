@@ -1,7 +1,7 @@
 import { PUBLIC_SITE_URL } from "../config/env.js";
 
 /** Play Console + in-app support contact (must match play-store/*.md). */
-export const APP_SUPPORT_EMAIL = "sahrocky81@gmail.com";
+export const APP_SUPPORT_EMAIL = "ravikisan1814@gmail.com";
 
 export const ANDROID_PACKAGE_ID = "com.ravikisan.platform";
 

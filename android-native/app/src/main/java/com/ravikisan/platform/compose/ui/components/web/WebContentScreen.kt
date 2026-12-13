@@ -131,6 +131,10 @@ html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain;
 html,body{height:auto!important;min-height:100%!important;max-height:none!important;overflow-y:visible!important}
 #main-content{height:auto!important;min-height:0!important;max-height:none!important;overflow-y:visible!important}
 [class*="h-screen"],[class*="h-dvh"],[class*="h-[100"],[class*="overflow-hidden"]{height:auto!important;max-height:none!important;overflow:visible!important}
+/* Study notes: plain white reading sheet with monochrome black highlighted key terms */
+body:has(article),main .prose{background:#ffffff!important;color:#09090b!important}
+article, .prose, .chat-reading{background:#ffffff!important;color:#09090b!important;border-radius:14px;padding:12px}
+article strong, article b, article mark, .prose strong, .prose b, .prose mark{background:#f1f5f9;color:#09090b;border:1px solid #e4e4e7;padding:1px 5px;border-radius:5px;font-weight:700}
 img,svg,video,canvas,iframe{max-width:100%}
 table{max-width:100%}
 """.trimIndent().replace("\n", "")
@@ -427,12 +431,36 @@ fun WebContentScreen(
                             ?.removePrefix("https://harindrasah.com.np")
                             ?.ifBlank { "/" }
                             ?: path
-                        com.ravikisan.platform.compose.ui.components.agent.PageAgentContextBus.updateFrame(
-                            routePattern = "web-page?path={path}&title={title}",
-                            frameSummary = "Web view: $webPath",
-                            topicOverride = webTitle,
-                            titleOverride = webTitle,
-                        )
+                        val js = """
+                            (function(){try{
+                              var hs=[];var els=document.querySelectorAll('h1,h2,h3');
+                              for(var i=0;i<els.length&&hs.length<6;i++){var t=(els[i].innerText||'').trim();if(t)hs.push(t);}
+                              var txt=(document.body&&document.body.innerText?document.body.innerText:'').replace(/\s+/g,' ').trim().slice(0,240);
+                              return (hs.length?'Headings: '+hs.join(', ')+' | ':'')+txt;
+                            }catch(e){return '';}})()
+                        """.trimIndent()
+                        view.evaluateJavascript(js) { raw ->
+                            val decoded = raw?.trim()
+                                ?.takeIf { it != "null" && it.length >= 2 && it.startsWith('"') && it.endsWith('"') }
+                                ?.drop(1)?.dropLast(1)
+                                ?.replace("\\n", " ")
+                                ?.replace("\\t", " ")
+                                ?.replace("\\\"", "\"")
+                                ?.replace("\\\\", "\\")
+                                ?.trim()
+                                .orEmpty()
+                            val summary = if (decoded.isNotEmpty()) {
+                                "Web view: $webPath. $decoded".take(480)
+                            } else {
+                                "Web view: $webPath"
+                            }
+                            com.ravikisan.platform.compose.ui.components.agent.PageAgentContextBus.updateFrame(
+                                routePattern = "web-page?path={path}&title={title}",
+                                frameSummary = summary,
+                                topicOverride = webTitle,
+                                titleOverride = webTitle,
+                            )
+                        }
                     },
                     onMainFrameError = { desc ->
                         isLoading = false

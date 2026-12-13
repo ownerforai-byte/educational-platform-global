@@ -1,4 +1,5 @@
 import { Router, Request, Response } from "express";
+import { requireAuth } from "../../middleware/auth.js";
 import { rateLimit } from "../../middleware/rateLimit.js";
 import { runPageAgent, type PageAgentChatTurn } from "../../ai/page-agent.service.js";
 import { serverError } from "../../middleware/error-handler.js";
@@ -12,7 +13,7 @@ function cleanBounded(value: unknown, maxLen: number): string | undefined {
   return trimmed.slice(0, maxLen);
 }
 
-router.post("/", rateLimit, async (req: Request, res: Response) => {
+router.post("/", requireAuth, rateLimit, async (req: Request, res: Response) => {
   try {
     const body = (req.body ?? {}) as Record<string, unknown>;
     const route = cleanBounded(body.route, 200) || "/home";

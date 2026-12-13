@@ -75,7 +75,7 @@ export default function SchoolPage() {
           className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 transition-all duration-200 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <Mail className="h-4 w-4" />
-          Leave a message to this email; sahrocky81@gmail.com
+          Leave a message to this email; ravikisan1814@gmail.com
           <ArrowRight className="h-4 w-4" />
         </Link>
       </div>

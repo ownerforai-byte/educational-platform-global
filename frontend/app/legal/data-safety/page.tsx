@@ -68,7 +68,7 @@ export default function DataSafety() {
         <p>
           Questions about data safety:{" "}
           <ConfidentialBlur>
-            <ConfidentialBlur>sahrocky81@gmail.com</ConfidentialBlur>
+            <ConfidentialBlur>ravikisan1814@gmail.com</ConfidentialBlur>
           </ConfidentialBlur>
         </p>
       </section>

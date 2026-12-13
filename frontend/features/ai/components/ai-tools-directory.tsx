@@ -18,7 +18,6 @@ import {
   ChevronRight,
   Dna,
   FlaskConical,
-  Grid2x2,
   History,
   Languages,
   Lightbulb,
@@ -26,7 +25,6 @@ import {
   Search,
   Shapes,
   Sparkles,
-  Target,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -71,16 +69,6 @@ const CORE_TOOLS: Tool[] = [
     minLevel: "member",
     icon: MessageCircle,
     iconBg: "bg-violet-100 text-violet-600 dark:bg-violet-900/30 dark:text-violet-400",
-    badge: "Popular",
-  },
-  {
-    href: "/ask",
-    title: "Quick Answer",
-    category: "Learning",
-    description: "One focused question — direct tutor answer, no back-and-forth.",
-    minLevel: "member",
-    icon: Sparkles,
-    iconBg: "bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400",
     badge: "Popular",
   },
   {
@@ -169,24 +157,6 @@ const CORE_TOOLS: Tool[] = [
     iconBg: "bg-teal-100 text-teal-600 dark:bg-teal-900/30 dark:text-teal-400",
   },
   {
-    href: "/ai/workspace",
-    title: "AI Workspace",
-    category: "Study Tools",
-    description: "Tutor chat, quiz and search together in one workspace.",
-    minLevel: "plus",
-    icon: Target,
-    iconBg: "bg-sky-100 text-sky-600 dark:bg-sky-900/30 dark:text-sky-400",
-  },
-  {
-    href: "/practice",
-    title: "Practice Hub",
-    category: "Study Tools",
-    description: "Quiz bank, past questions, drills and mock papers — opened from AI Tools.",
-    minLevel: "plus",
-    icon: Target,
-    iconBg: "bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400",
-  },
-  {
     href: "/ai/community",
     title: "Community",
     category: "Study Tools",
@@ -222,17 +192,6 @@ const CORE_TOOLS: Tool[] = [
     minLevel: "owner",
     icon: Shapes,
     iconBg: "bg-pink-100 text-pink-600 dark:bg-pink-900/30 dark:text-pink-400",
-  },
-  {
-    href: "/ai/quad",
-    title: "Model Quad",
-    category: "Study Tools",
-    description:
-      "One prompt, four AI models answering in four squares — owner depth, one history per subject.",
-    minLevel: "owner",
-    icon: Grid2x2,
-    iconBg: "bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400",
-    badge: "New",
   },
 ];
 

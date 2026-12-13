@@ -20,6 +20,7 @@ import { CreditBadge } from "./credit-badge";
 import { UserNav } from "./user-nav";
 import { PlatformGuideWidget } from "@/components/home/platform-guide-widget";
 import { AIWidget } from "./ai-widget";
+import { PageAgentOverlay } from "@/features/page-agent";
 import { QuickToolsLauncher } from "@/features/shell/quick-tools-launcher";
 import { Footer } from "./footer";
 import { useMediaQuery } from "@/lib/use-media-query";
@@ -254,6 +255,7 @@ export function AppShell({ children, breadcrumbs }: AppShellProps) {
       {!isChatRoom && !inNativeApp && <BackButton />}
 
       {!isChatRoom && !inNativeApp && <PlatformGuideWidget />}
+      {!isChatRoom && !inNativeApp && <PageAgentOverlay />}
       {!inNativeApp && <AIWidget />}
       {!inNativeApp && <QuickToolsLauncher />}
       <RevisionNoticePopup />

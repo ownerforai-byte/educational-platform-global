@@ -3,9 +3,12 @@ package com.ravikisan.platform.compose.ui.screens.auth
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -21,6 +25,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -28,12 +33,12 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Psychology
+import androidx.compose.material.icons.filled.School
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -41,37 +46,29 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.ravikisan.platform.compose.core.design.RnDesign
 import com.ravikisan.platform.compose.data.local.WelcomeIntroStore
 import com.ravikisan.platform.compose.ui.components.auth.AuthCard
-import com.ravikisan.platform.compose.ui.theme.RnAccent
+import com.ravikisan.platform.compose.ui.theme.LocalRnPalette
 import com.ravikisan.platform.compose.ui.theme.RnShapes
+import com.ravikisan.platform.compose.ui.theme.RnWelcomeThemeScope
 import kotlinx.coroutines.launch
 
-/**
- * One first-look page of the native welcome intro: a numbered step in our own
- * study space (study library → Veer AI help → studying together), shown the
- * first time a student opens the auth entry. Copy names only features the
- * native app already ships (syllabus study, Veer AI tools, community spaces,
- * streaks/dashboard) — in Verner's own words, on the light theme surface.
- */
 internal data class WelcomeIntroPage(
     val step: String,
     val kicker: String,
     val title: String,
     val body: String,
     val icon: ImageVector,
-    val accent: Color,
     val highlights: List<String>,
 )
 
-/** The three intro pages in visit order; the fourth pager page is sign-in itself. */
 internal val WELCOME_INTRO_PAGES: List<WelcomeIntroPage> = listOf(
     WelcomeIntroPage(
         step = "01",
@@ -79,7 +76,6 @@ internal val WELCOME_INTRO_PAGES: List<WelcomeIntroPage> = listOf(
         title = "Every NEB chapter, in syllabus order",
         body = "Move class by class and subject by subject through notes, units and past papers — then save a chapter pack to keep revising when you are offline.",
         icon = Icons.Filled.MenuBook,
-        accent = RnAccent.blue,
         highlights = listOf(
             "Notes mapped to your class and subject",
             "Past-paper questions with worked answers",
@@ -92,7 +88,6 @@ internal val WELCOME_INTRO_PAGES: List<WelcomeIntroPage> = listOf(
         title = "Help arrives mid-topic",
         body = "Open Veer AI Tools from any chapter for step-by-step explanations, writing support and instant answers — in plain language, without leaving your notes.",
         icon = Icons.Filled.Psychology,
-        accent = RnAccent.emeraldDeep,
         highlights = listOf(
             "Step-by-step guidance for tough questions",
             "Writing, grammar and translation help",
@@ -105,7 +100,6 @@ internal val WELCOME_INTRO_PAGES: List<WelcomeIntroPage> = listOf(
         title = "Keep pace with your class",
         body = "Ask questions in your class and subject discussion spaces, message your study group, and watch your streak and points grow on your dashboard.",
         icon = Icons.Filled.Groups,
-        accent = RnAccent.violet,
         highlights = listOf(
             "Discussion spaces for every class and subject",
             "Group chats and direct messages",
@@ -114,29 +108,20 @@ internal val WELCOME_INTRO_PAGES: List<WelcomeIntroPage> = listOf(
     ),
 )
 
-/** Pager page index of the sign-in choices (the original welcome card). */
 private const val WELCOME_SIGN_IN_PAGE = 3
 
-/**
- * Welcome / landing screen of the auth flow. Route wiring lives in `RnNavHost`.
- *
- * First visit on a device: a three-page swipeable intro (numbered steps on the
- * light theme surface, with Skip / Back / Continue) that ends at our existing
- * sign-in card — "up to sign-in", in the app's own look. Once finished or
- * skipped, [WelcomeIntroStore] remembers it and later visits land directly on
- * the sign-in choices. The card itself is unchanged from the previous welcome
- * screen: brand, kicker, tagline, trust footer and the two auth actions.
- */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun WelcomeScreen(
     onLogin: () -> Unit,
     onSignup: () -> Unit,
+    onBack: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    // Returning students skip the intro entirely and open on the sign-in card.
+    val palette = LocalRnPalette.current
+    val colors = MaterialTheme.colorScheme
     val startPage = remember { if (WelcomeIntroStore.hasSeen(context)) WELCOME_SIGN_IN_PAGE else 0 }
     val pagerState = rememberPagerState(initialPage = startPage) { WELCOME_INTRO_PAGES.size + 1 }
     val page = pagerState.currentPage
@@ -146,97 +131,319 @@ fun WelcomeScreen(
         if (page == WELCOME_SIGN_IN_PAGE) WelcomeIntroStore.markSeen(context)
     }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .statusBarsPadding()
-            .imePadding()
-            .padding(horizontal = RnDesign.ScreenPadding, vertical = 16.dp),
-    ) {
-        // Brand row + Skip (intro pages only; the sign-in card needs no escape).
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
+    RnWelcomeThemeScope(modifier = modifier) {
+        val welcomePalette = LocalRnPalette.current
+        val welcomeColors = MaterialTheme.colorScheme
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .imePadding()
+                .padding(horizontal = RnDesign.ScreenPadding, vertical = 16.dp),
         ) {
-            BrandMark()
-            Spacer(Modifier.weight(1f))
+            AuthTopBar(
+                onBack = onBack,
+                trailingAction = if (onIntro) {
+                    {
+                        Box(
+                            modifier = Modifier
+                                .clip(CircleShape)
+                                .background(welcomePalette.cardFill)
+                                .border(1.dp, welcomePalette.cardBorder, CircleShape)
+                                .clickable {
+                                    scope.launch { pagerState.animateScrollToPage(WELCOME_SIGN_IN_PAGE) }
+                                }
+                                .padding(horizontal = 16.dp, vertical = 7.dp),
+                        ) {
+                            Text(
+                                text = "Skip",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold,
+                                color = welcomeColors.onBackground,
+                            )
+                        }
+                    }
+                } else {
+                    null
+                },
+            )
+            Spacer(Modifier.height(14.dp))
+            // Segment progress
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                repeat(WELCOME_INTRO_PAGES.size + 1) { index ->
+                    val filled = index <= page
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(4.dp)
+                            .clip(RnDesign.PillShape)
+                            .background(
+                                if (filled) welcomeColors.primary
+                                else welcomeColors.onBackground.copy(alpha = 0.25f),
+                            ),
+                    )
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+            ) { index ->
+                if (index < WELCOME_INTRO_PAGES.size) {
+                    WelcomeIntroContent(page = WELCOME_INTRO_PAGES[index])
+                } else {
+                    WelcomeSignInContent(onLogin = onLogin, onSignup = onSignup)
+                }
+            }
+
             if (onIntro) {
-                TextButton(onClick = {
-                    scope.launch { pagerState.animateScrollToPage(WELCOME_SIGN_IN_PAGE) }
-                }) {
-                    Text("Skip")
+                Spacer(Modifier.height(14.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (page > 0) {
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 52.dp)
+                                .clip(CircleShape)
+                                .background(welcomePalette.cardFill)
+                                .border(1.dp, welcomePalette.cardBorder, CircleShape)
+                                .clickable {
+                                    scope.launch { pagerState.animateScrollToPage(page - 1) }
+                                },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                "Back",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = welcomeColors.onBackground,
+                            )
+                        }
+                    }
+                    Button(
+                        onClick = {
+                            scope.launch { pagerState.animateScrollToPage(page + 1) }
+                        },
+                        modifier = Modifier
+                            .weight(if (page > 0) 1.5f else 1f)
+                            .heightIn(min = 52.dp),
+                        shape = CircleShape,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = welcomeColors.primary,
+                            contentColor = welcomeColors.onPrimary,
+                        ),
+                    ) {
+                        Text(
+                            if (page == WELCOME_INTRO_PAGES.lastIndex) "Continue to sign in" else "Continue",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowForward,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
                 }
             }
         }
-        Spacer(Modifier.height(14.dp))
-        // Segment progress: three intro steps + the sign-in step.
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+    }
+}
+
+@Composable
+private fun WelcomeIntroContent(page: WelcomeIntroPage) {
+    val palette = LocalRnPalette.current
+    val colors = MaterialTheme.colorScheme
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(vertical = 18.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(86.dp)
+                .clip(CircleShape)
+                .background(palette.cardFill),
+            contentAlignment = Alignment.Center,
         ) {
-            repeat(WELCOME_INTRO_PAGES.size + 1) { index ->
-                val filled = index <= page
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(4.dp)
-                        .clip(RnDesign.PillShape)
-                        .background(
-                            if (filled) MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
-                        ),
+            Box(
+                modifier = Modifier
+                    .size(64.dp)
+                    .clip(CircleShape)
+                    .background(colors.primaryContainer)
+                    .border(1.dp, palette.cardBorder, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = page.icon,
+                    contentDescription = null,
+                    tint = colors.onPrimaryContainer,
+                    modifier = Modifier.size(30.dp),
                 )
             }
         }
-        Spacer(Modifier.height(8.dp))
-
-        HorizontalPager(
-            state = pagerState,
+        Spacer(Modifier.height(14.dp))
+        Box(
+            modifier = Modifier
+                .clip(CircleShape)
+                .background(palette.cardFill)
+                .border(1.dp, palette.cardBorder, CircleShape)
+                .padding(horizontal = 14.dp, vertical = 5.dp),
+        ) {
+            Text(
+                text = page.kicker,
+                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.8.sp),
+                fontWeight = FontWeight.Bold,
+                color = colors.onBackground,
+            )
+        }
+        Spacer(Modifier.height(12.dp))
+        Text(
+            page.title,
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.ExtraBold,
+            color = colors.onBackground,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.widthIn(max = RnDesign.ProseMaxWidth),
+        )
+        Spacer(Modifier.height(10.dp))
+        Text(
+            page.body,
+            style = MaterialTheme.typography.bodyLarge,
+            lineHeight = RnDesign.BodyLargeLineHeight,
+            color = colors.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.widthIn(max = RnDesign.ProseMaxWidth),
+        )
+        Spacer(Modifier.height(20.dp))
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f),
-        ) { index ->
-            if (index < WELCOME_INTRO_PAGES.size) {
-                WelcomeIntroContent(page = WELCOME_INTRO_PAGES[index])
-            } else {
-                WelcomeSignInContent(onLogin = onLogin, onSignup = onSignup)
+                .widthIn(max = 520.dp)
+                .clip(RnShapes.xxl)
+                .background(palette.cardFill)
+                .border(1.dp, palette.cardBorder, RnShapes.xxl)
+                .padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                text = "Highlights · ${page.step}",
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = colors.onSurface,
+            )
+            page.highlights.forEach { highlight ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        Icons.Filled.CheckCircle,
+                        contentDescription = null,
+                        tint = colors.primary,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(Modifier.width(10.dp))
+                    Text(
+                        highlight,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Medium,
+                        color = colors.onSurface,
+                    )
+                }
             }
         }
+    }
+}
 
-        if (onIntro) {
-            Spacer(Modifier.height(16.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun WelcomeSignInContent(
+    onLogin: () -> Unit,
+    onSignup: () -> Unit,
+) {
+    val palette = LocalRnPalette.current
+    val colors = MaterialTheme.colorScheme
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.TopCenter,
+    ) {
+        Column(
+            modifier = Modifier
+                .widthIn(max = 460.dp)
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(top = 18.dp, bottom = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            AuthHeroHeader(
+                icon = Icons.Filled.School,
+                kicker = "YOUR NEB STUDY SPACE",
+                title = "Ready to start studying?",
+                subtitle = "Notes, past-paper practice, and Veer AI — built for Nepali students.",
+            )
+            Spacer(Modifier.height(14.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                // No Back on the first page — Continue takes the full width there.
-                if (page > 0) {
-                    OutlinedButton(
-                        onClick = {
-                            scope.launch { pagerState.animateScrollToPage(page - 1) }
-                        },
+                listOf("NEB Notes", "Past Papers", "Veer AI").forEach { tag ->
+                    Box(
                         modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = 52.dp),
-                        shape = RnDesign.ButtonShape,
+                            .clip(CircleShape)
+                            .background(palette.cardFill)
+                            .border(1.dp, palette.cardBorder, CircleShape)
+                            .padding(horizontal = 12.dp, vertical = 5.dp),
                     ) {
-                        Text("Back")
+                        Text(
+                            text = tag,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colors.onBackground,
+                        )
                     }
                 }
+            }
+            Spacer(Modifier.height(22.dp))
+            AuthCard {
+                Text(
+                    "Get started",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.onSurface,
+                )
+                Text(
+                    "Sign in to sync progress, bookmarks, and AI sessions across phone and web.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                )
                 Button(
-                    onClick = {
-                        scope.launch { pagerState.animateScrollToPage(page + 1) }
-                    },
+                    onClick = onLogin,
+                    shape = CircleShape,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = colors.primary,
+                        contentColor = colors.onPrimary,
+                    ),
                     modifier = Modifier
-                        .weight(if (page > 0) 1.5f else 1f)
-                        .heightIn(min = 52.dp),
-                    shape = RnDesign.ButtonShape,
+                        .fillMaxWidth()
+                        .height(52.dp),
                 ) {
                     Text(
-                        if (page == WELCOME_INTRO_PAGES.lastIndex) "Continue to sign in" else "Continue",
+                        "Sign in",
                         style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                     )
                     Spacer(Modifier.width(8.dp))
                     Icon(
@@ -245,168 +452,26 @@ fun WelcomeScreen(
                         modifier = Modifier.size(18.dp),
                     )
                 }
-            }
-        }
-    }
-}
-
-/** Compact brand row pinned above the pager — the web AuthShell logo chip + wordmark. */
-@Composable
-private fun BrandMark() {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            modifier = Modifier
-                .size(40.dp)
-                .background(MaterialTheme.colorScheme.primary, RnShapes.xl),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                "V",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onPrimary,
-            )
-        }
-        Spacer(Modifier.width(10.dp))
-        Text(
-            "Verner",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary,
-        )
-    }
-}
-
-/**
- * One intro page. The column scrolls internally so every line — highlights
- * included — stays reachable on short (e.g. landscape) screens instead of
- * being clipped behind the bottom buttons.
- */
-@Composable
-private fun WelcomeIntroContent(page: WelcomeIntroPage) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(top = 28.dp, bottom = 8.dp),
-    ) {
-        // Accent tile marking the step (tinted surface + glyph, theme-adaptive).
-        Box(
-            modifier = Modifier
-                .size(72.dp)
-                .clip(RnDesign.CardShape)
-                .background(page.accent.copy(alpha = 0.14f))
-                .border(RnDesign.Hairline, page.accent.copy(alpha = 0.35f), RnDesign.CardShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = page.icon,
-                contentDescription = null,
-                tint = page.accent,
-                modifier = Modifier.size(34.dp),
-            )
-        }
-        Spacer(Modifier.height(20.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                page.step,
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
-                color = page.accent,
-            )
-            Text(
-                "  ·  ${page.kicker}",
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
-            )
-        }
-        Spacer(Modifier.height(10.dp))
-        Text(
-            page.title,
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.widthIn(max = RnDesign.ProseMaxWidth),
-        )
-        Spacer(Modifier.height(10.dp))
-        Text(
-            page.body,
-            style = MaterialTheme.typography.bodyLarge,
-            lineHeight = RnDesign.BodyLargeLineHeight,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.widthIn(max = RnDesign.ProseMaxWidth),
-        )
-        Spacer(Modifier.height(24.dp))
-        // Highlights as plain check rows — everything visible, nothing clipped.
-        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            page.highlights.forEach { highlight ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        Icons.Filled.CheckCircle,
-                        contentDescription = null,
-                        tint = page.accent,
-                        modifier = Modifier.size(20.dp),
-                    )
-                    Spacer(Modifier.width(10.dp))
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
+                        .clip(CircleShape)
+                        .background(colors.surfaceVariant.copy(alpha = 0.45f))
+                        .border(1.dp, palette.cardBorder, CircleShape)
+                        .clickable(onClick = onSignup),
+                    contentAlignment = Alignment.Center,
+                ) {
                     Text(
-                        highlight,
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        "Create an account",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.onSurface,
                     )
                 }
             }
+            Spacer(Modifier.height(18.dp))
+            AuthTrustFooter()
         }
-    }
-}
-
-/**
- * The final pager page: the original welcome card, unchanged — kicker,
- * tagline, "Welcome back" card with the two auth actions, and the trust
- * footer. Sign-in and account creation continue from here exactly as before.
- */
-@Composable
-private fun WelcomeSignInContent(
-    onLogin: () -> Unit,
-    onSignup: () -> Unit,
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(top = 24.dp, bottom = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        AuthKicker()
-        Spacer(Modifier.height(8.dp))
-        Text(
-            "Notes, practice and Veer — for Nepali students.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(28.dp))
-        AuthCard {
-            Text(
-                "Welcome back",
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold,
-            )
-            Text(
-                "Sign in to track progress, save bookmarks and manage credits.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Button(onClick = onLogin, modifier = Modifier.fillMaxWidth()) {
-                Text("Sign in")
-            }
-            OutlinedButton(onClick = onSignup, modifier = Modifier.fillMaxWidth()) {
-                Text("Create an account")
-            }
-        }
-        Spacer(Modifier.height(20.dp))
-        AuthTrustFooter()
     }
 }

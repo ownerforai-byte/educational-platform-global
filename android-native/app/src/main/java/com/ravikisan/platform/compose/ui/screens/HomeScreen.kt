@@ -37,6 +37,7 @@ import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.TrendingUp
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -73,6 +74,7 @@ import com.ravikisan.platform.compose.ui.components.shell.tierHeadline
 import com.ravikisan.platform.compose.ui.components.shell.tierSparks
 import com.ravikisan.platform.compose.ui.screens.study.CurriculumRouteMap
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
+import com.ravikisan.platform.compose.ui.theme.LocalRnPalette
 import com.ravikisan.platform.compose.ui.theme.RnAccent
 import com.ravikisan.platform.compose.ui.theme.RnShapes
 import com.ravikisan.platform.compose.ui.theme.tabular
@@ -236,77 +238,115 @@ private fun GuestHeader(
     onOpenSearch: () -> Unit,
     onOpenAuth: () -> Unit,
 ) {
+    val palette = LocalRnPalette.current
     val colors = MaterialTheme.colorScheme
+    val vibrant = palette.isHeroVibrant
+    val shape = RoundedCornerShape(26.dp)
+    val fg = if (vibrant) Color.White else colors.onSurface
+    val mutedFg = if (vibrant) Color.White.copy(alpha = 0.84f) else colors.onSurfaceVariant
+    val pillFill = if (vibrant) Color.White.copy(alpha = 0.18f) else colors.surfaceVariant.copy(alpha = 0.65f)
+    val pillBorder = if (vibrant) Color.White.copy(alpha = 0.30f) else palette.cardBorder
 
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(bottom = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .clip(shape)
+            .background(
+                if (vibrant) Brush.linearGradient(palette.highlightGradient)
+                else Brush.linearGradient(listOf(palette.cardFill, palette.cardFill)),
+            )
+            .border(1.dp, pillBorder, shape),
     ) {
-        // Top row: Title on left, icons on right
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(56.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
+                .padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            // Left: App title
-            Text(
-                text = "Verner",
-                style = MaterialTheme.typography.titleLarge.copy(
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = 0.5.sp
-                ),
-                color = colors.onSurface,
-            )
-
-            // Right: Sign in icon (notifications live in Community)
             Row(
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
             ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(42.dp)
+                            .clip(RnShapes.lg)
+                            .background(
+                                if (vibrant) Brush.linearGradient(listOf(Color.White.copy(alpha = 0.24f), Color.White.copy(alpha = 0.14f)))
+                                else Brush.linearGradient(palette.pillGradient),
+                            )
+                            .border(1.dp, pillBorder, RnShapes.lg),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = "V",
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
+                            color = Color.White,
+                        )
+                    }
+                    Column {
+                        Text(
+                            text = "Verner",
+                            style = MaterialTheme.typography.titleLarge.copy(
+                                fontWeight = FontWeight.ExtraBold,
+                                letterSpacing = 0.4.sp,
+                            ),
+                            color = fg,
+                        )
+                        Text(
+                            text = "NEB notes, past papers & Veer AI",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = mutedFg,
+                        )
+                    }
+                }
+
                 IconButton(
                     onClick = onOpenAuth,
                     modifier = Modifier
                         .size(44.dp)
                         .clip(CircleShape)
-                        .background(colors.primary.copy(alpha = 0.1f)),
+                        .background(if (vibrant) Color.White.copy(alpha = 0.20f) else colors.primaryContainer)
+                        .border(1.dp, pillBorder, CircleShape),
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Person,
                         contentDescription = "Sign in",
-                        tint = colors.primary,
+                        tint = if (vibrant) Color.White else colors.onPrimaryContainer,
                         modifier = Modifier.size(22.dp),
                     )
                 }
             }
-        }
 
-        // Middle row: Search bar
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp)
-                .clip(RoundedCornerShape(28.dp))
-                .background(colors.surfaceVariant.copy(alpha = 0.6f))
-                .border(1.dp, colors.outline.copy(alpha = 0.5f), RoundedCornerShape(28.dp))
-                .clickable { onOpenSearch() }
-                .padding(horizontal = 20.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Icon(
-                imageVector = Icons.Filled.Search,
-                contentDescription = null,
-                tint = colors.onSurfaceVariant,
-                modifier = Modifier.size(22.dp),
-            )
-            Text(
-                text = "Search notes, topics, PYQs...",
-                style = MaterialTheme.typography.bodyLarge,
-                color = colors.onSurfaceVariant.copy(alpha = 0.7f),
-            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp)
+                    .clip(RoundedCornerShape(25.dp))
+                    .background(pillFill)
+                    .border(1.dp, pillBorder, RoundedCornerShape(25.dp))
+                    .clickable { onOpenSearch() }
+                    .padding(horizontal = 18.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Search,
+                    contentDescription = null,
+                    tint = fg,
+                    modifier = Modifier.size(20.dp),
+                )
+                Text(
+                    text = "Search notes, topics, PYQs...",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = mutedFg,
+                )
+            }
         }
     }
 }
@@ -374,8 +414,14 @@ private fun dateLabel(today: LocalDate): String =
 
 @Composable
 private fun TierHero(state: HomeUiState, onOpenAuth: () -> Unit) {
+    val palette = LocalRnPalette.current
     val colors = MaterialTheme.colorScheme
-    val accent = tierAccent(state.access)
+    val vibrant = palette.isHeroVibrant
+    val heroFg = if (vibrant) Color.White else colors.onSurface
+    val heroMuted = if (vibrant) Color.White.copy(alpha = 0.84f) else colors.onSurfaceVariant
+    val heroBadgeBg = if (vibrant) Color.White.copy(alpha = 0.18f) else colors.primaryContainer
+    val heroBadgeFg = if (vibrant) Color.White else colors.onPrimaryContainer
+    val heroBorder = if (vibrant) Color.White.copy(alpha = 0.28f) else palette.cardBorder
     val name = state.user?.fullName?.takeIf { it.isNotBlank() }
         ?: state.user?.email?.substringBefore('@')
         ?: "there"
@@ -386,32 +432,15 @@ private fun TierHero(state: HomeUiState, onOpenAuth: () -> Unit) {
             .fillMaxWidth()
             .clip(RnShapes.xxl)
             .background(
-                Brush.linearGradient(listOf(accent.copy(alpha = 0.10f), colors.surface, colors.surface)),
+                if (vibrant) Brush.linearGradient(palette.highlightGradient)
+                else Brush.linearGradient(listOf(palette.cardFill, palette.cardFill)),
             )
-            .border(2.dp, colors.outline.copy(alpha = 0.8f), RnShapes.xxl),
+            .border(1.dp, heroBorder, RnShapes.xxl),
     ) {
-        // Cover accents — the web's two translucent primary discs.
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .offset(x = 40.dp, y = (-40).dp)
-                .size(160.dp)
-                .clip(CircleShape)
-                .background(colors.primary.copy(alpha = 0.05f)),
-        )
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .offset(x = (-96).dp, y = 56.dp)
-                .size(144.dp)
-                .clip(CircleShape)
-                .background(colors.primary.copy(alpha = 0.05f)),
-        )
-
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(24.dp),
+                .padding(20.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Column(Modifier.weight(1f)) {
@@ -422,23 +451,25 @@ private fun TierHero(state: HomeUiState, onOpenAuth: () -> Unit) {
                     Box(
                         modifier = Modifier
                             .clip(RnShapes.xl)
-                            .background(colors.primary.copy(alpha = 0.1f))
+                            .background(heroBadgeBg)
+                            .border(1.dp, heroBorder, RnShapes.xl)
                             .padding(8.dp),
                     ) {
                         Icon(
                             imageVector = tierIcon(state.access),
                             contentDescription = null,
-                            tint = colors.primary,
+                            tint = heroBadgeFg,
                             modifier = Modifier.size(20.dp),
                         )
                     }
                     Text(
                         text = "${accessLabel(state.access)} interface".uppercase(),
                         style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.5.sp),
-                        color = colors.primary,
+                        color = heroBadgeFg,
                         modifier = Modifier
                             .clip(CircleShape)
-                            .background(colors.primary.copy(alpha = 0.1f))
+                            .background(heroBadgeBg)
+                            .border(1.dp, heroBorder, CircleShape)
                             .padding(horizontal = 10.dp, vertical = 4.dp),
                     )
                     if (state.streak > 0) {
@@ -447,20 +478,20 @@ private fun TierHero(state: HomeUiState, onOpenAuth: () -> Unit) {
                             horizontalArrangement = Arrangement.spacedBy(4.dp),
                             modifier = Modifier
                                 .clip(CircleShape)
-                                .background(RnAccent.orange.copy(alpha = 0.1f))
-                                .border(1.dp, RnAccent.orange.copy(alpha = 0.3f), CircleShape)
+                                .background(heroBadgeBg)
+                                .border(1.dp, heroBorder, CircleShape)
                                 .padding(horizontal = 10.dp, vertical = 4.dp),
                         ) {
                             Icon(
                                 imageVector = Icons.Filled.LocalFireDepartment,
                                 contentDescription = null,
-                                tint = RnAccent.orange,
+                                tint = heroBadgeFg,
                                 modifier = Modifier.size(12.dp),
                             )
                             Text(
                                 text = "${state.streak}-day streak",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = RnAccent.orange,
+                                color = heroBadgeFg,
                             )
                         }
                     }
@@ -469,7 +500,7 @@ private fun TierHero(state: HomeUiState, onOpenAuth: () -> Unit) {
                 Text(
                     text = now?.let { dateLabel(LocalDate.now()) }.orEmpty(),
                     style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.6.sp),
-                    color = colors.onSurfaceVariant,
+                    color = heroMuted,
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
@@ -479,19 +510,19 @@ private fun TierHero(state: HomeUiState, onOpenAuth: () -> Unit) {
                         tierHeadline(state.access)
                     },
                     style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold),
-                    color = colors.onSurface,
+                    color = heroFg,
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
                     text = tierHeadline(state.access),
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = colors.onSurface,
+                    color = heroFg,
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = tierBlurb(state.access),
                     style = MaterialTheme.typography.bodySmall,
-                    color = colors.onSurfaceVariant,
+                    color = heroMuted,
                 )
             }
 
@@ -499,35 +530,41 @@ private fun TierHero(state: HomeUiState, onOpenAuth: () -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .clip(RnShapes.xl)
-                    .background(colors.background.copy(alpha = 0.7f))
-                    .border(2.dp, colors.outline.copy(alpha = 0.8f), RnShapes.xl)
+                    .background(if (vibrant) Color.White.copy(alpha = 0.16f) else colors.surfaceVariant.copy(alpha = 0.55f))
+                    .border(1.dp, heroBorder, RnShapes.xl)
                     .padding(horizontal = 16.dp, vertical = 12.dp),
             ) {
                 if (state.user == null && state.sessionChecked) {
                     Text(
                         text = "Sign in",
                         style = MaterialTheme.typography.labelSmall,
-                        color = colors.onSurfaceVariant,
+                        color = heroMuted,
                     )
                     Spacer(Modifier.height(6.dp))
-                    Button(onClick = onOpenAuth) { Text("Sign in") }
+                    Button(
+                        onClick = onOpenAuth,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (vibrant) Color.White else colors.primary,
+                            contentColor = if (vibrant) palette.termHighlightFg else colors.onPrimary,
+                        ),
+                    ) { Text("Sign in", fontWeight = FontWeight.Bold) }
                 } else {
                     Text(
                         text = "Veer sparks".uppercase(),
                         style = MaterialTheme.typography.labelSmall,
-                        color = colors.onSurfaceVariant,
+                        color = heroMuted,
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
                         text = tierSparks(state.access),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold).tabular(),
-                        color = colors.primary,
+                        color = heroFg,
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = "notes 1 spark · labs ${accessLabel(StudyAccessLevel.PLUS)}",
                         style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
-                        color = colors.onSurfaceVariant,
+                        color = heroMuted,
                     )
                 }
             }
@@ -601,6 +638,8 @@ private fun DeskPulse(
         ),
     )
 
+    val palette = LocalRnPalette.current
+    val colors = MaterialTheme.colorScheme
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         tiles.forEach { tile ->
             Row(
@@ -608,8 +647,8 @@ private fun DeskPulse(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RnShapes.xl)
-                    .background(MaterialTheme.colorScheme.surface)
-                    .border(2.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.8f), RnShapes.xl)
+                    .background(palette.cardFill)
+                    .border(1.dp, palette.cardBorder, RnShapes.xl)
                     .clickable {
                         if (tile.href == null) onContinue() else onOpenRoute(tile.href)
                     }
@@ -623,20 +662,20 @@ private fun DeskPulse(
                         Icon(
                             imageVector = tile.icon,
                             contentDescription = null,
-                            tint = tile.accent,
+                            tint = colors.primary,
                             modifier = Modifier.size(16.dp),
                         )
                         Text(
                             text = tile.label.uppercase(),
                             style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.6.sp),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = colors.onSurfaceVariant,
                         )
                     }
                     Spacer(Modifier.height(6.dp))
                     Text(
                         text = tile.value,
                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.ExtraBold).tabular(),
-                        color = MaterialTheme.colorScheme.onSurface,
+                        color = colors.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -644,7 +683,7 @@ private fun DeskPulse(
                     Text(
                         text = tile.hint,
                         style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = colors.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -699,6 +738,7 @@ private fun QuickLinksRail(access: StudyAccessLevel, onOpenRoute: (String) -> Un
 
 @Composable
 private fun SpotlightRow(spotlights: List<Spotlight>, onOpenRoute: (String) -> Unit) {
+    val palette = LocalRnPalette.current
     val colors = MaterialTheme.colorScheme
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         spotlights.forEach { spotlight ->
@@ -707,8 +747,8 @@ private fun SpotlightRow(spotlights: List<Spotlight>, onOpenRoute: (String) -> U
                     .fillMaxWidth()
                     .heightIn(min = 88.dp)
                     .clip(RnShapes.xl)
-                    .background(colors.surface)
-                    .border(2.dp, colors.outline.copy(alpha = 0.8f), RnShapes.xl)
+                    .background(palette.cardFill)
+                    .border(1.dp, palette.cardBorder, RnShapes.xl)
                     .clickable { onOpenRoute(spotlight.href) }
                     .padding(16.dp),
             ) {
@@ -719,13 +759,13 @@ private fun SpotlightRow(spotlights: List<Spotlight>, onOpenRoute: (String) -> U
                     Box(
                         modifier = Modifier
                             .clip(RnShapes.lg)
-                            .background(colors.primary.copy(alpha = 0.1f))
+                            .background(colors.primaryContainer)
                             .padding(8.dp),
                     ) {
                         Icon(
                             imageVector = spotlight.icon,
                             contentDescription = null,
-                            tint = colors.primary,
+                            tint = colors.onPrimaryContainer,
                             modifier = Modifier.size(16.dp),
                         )
                     }
@@ -746,7 +786,7 @@ private fun SpotlightRow(spotlights: List<Spotlight>, onOpenRoute: (String) -> U
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = "Open →",
-                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
+                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold),
                     color = colors.primary,
                 )
             }
@@ -758,6 +798,7 @@ private fun SpotlightRow(spotlights: List<Spotlight>, onOpenRoute: (String) -> U
 
 @Composable
 private fun OpenSectionsRail(access: StudyAccessLevel, onOpenRoute: (String) -> Unit) {
+    val palette = LocalRnPalette.current
     val colors = MaterialTheme.colorScheme
     val open = openSectionsFor(access)
     Column {
@@ -772,8 +813,8 @@ private fun OpenSectionsRail(access: StudyAccessLevel, onOpenRoute: (String) -> 
                     modifier = Modifier
                         .width(190.dp)
                         .clip(RnShapes.xl)
-                        .background(colors.surface)
-                        .border(2.dp, colors.outline.copy(alpha = 0.8f), RnShapes.xl)
+                        .background(palette.cardFill)
+                        .border(1.dp, palette.cardBorder, RnShapes.xl)
                         .clickable { onOpenRoute(section.href) }
                         .padding(14.dp),
                 ) {
@@ -785,13 +826,13 @@ private fun OpenSectionsRail(access: StudyAccessLevel, onOpenRoute: (String) -> 
                         Box(
                             modifier = Modifier
                                 .clip(RnShapes.lg)
-                                .background(colors.primary.copy(alpha = 0.1f))
+                                .background(colors.primaryContainer)
                                 .padding(6.dp),
                         ) {
                             Icon(
                                 imageVector = section.icon,
                                 contentDescription = null,
-                                tint = colors.primary,
+                                tint = colors.onPrimaryContainer,
                                 modifier = Modifier.size(14.dp),
                             )
                         }
@@ -931,12 +972,13 @@ private fun SubjectCard(
         else -> "/subjects"
     }
 
+    val palette = LocalRnPalette.current
     Column(
         modifier = Modifier
             .width(210.dp)
             .clip(RnShapes.xl)
-            .background(colors.surface)
-            .border(2.dp, visual.accent.copy(alpha = 0.3f), RnShapes.xl)
+            .background(palette.cardFill)
+            .border(1.dp, palette.cardBorder, RnShapes.xl)
             .clickable { onOpenRoute(href) }
             .padding(16.dp),
     ) {
@@ -948,7 +990,7 @@ private fun SubjectCard(
             Box(
                 modifier = Modifier
                     .clip(RnShapes.lg)
-                    .background(visual.accent.copy(alpha = 0.15f))
+                    .background(colors.primaryContainer)
                     .padding(8.dp),
             ) {
                 Text(text = visual.glyph, style = MaterialTheme.typography.bodyMedium)
@@ -956,10 +998,10 @@ private fun SubjectCard(
             Text(
                 text = klass.name,
                 style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
-                color = visual.accent,
+                color = colors.onPrimaryContainer,
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(visual.accent.copy(alpha = 0.12f))
+                    .background(colors.primaryContainer)
                     .padding(horizontal = 6.dp, vertical = 2.dp),
             )
         }

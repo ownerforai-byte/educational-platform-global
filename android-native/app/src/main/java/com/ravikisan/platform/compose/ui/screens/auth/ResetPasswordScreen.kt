@@ -44,6 +44,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.ui.components.auth.PasswordStrength
 import com.ravikisan.platform.compose.ui.components.common.CalmSpinner
+import com.ravikisan.platform.compose.ui.theme.RnWelcomeThemeScope
 
 /**
  * Reset password landing, mirroring the web `reset-password-form.tsx`.
@@ -66,14 +67,15 @@ fun ResetPasswordScreen(
     var mismatch by remember { mutableStateOf(false) }
     val hasProof = !code.isNullOrBlank() || !oobCode.isNullOrBlank()
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .statusBarsPadding()
-            .imePadding()
-            .verticalScroll(rememberScrollState())
-            .padding(24.dp),
-    ) {
+    RnWelcomeThemeScope(modifier = modifier) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .imePadding()
+                .verticalScroll(rememberScrollState())
+                .padding(24.dp),
+        ) {
         AuthKicker()
         Spacer(Modifier.height(12.dp))
         Text("Set a new password", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
@@ -230,5 +232,6 @@ fun ResetPasswordScreen(
 
         Spacer(Modifier.height(16.dp))
         AuthTrustFooter()
+        }
     }
 }

@@ -2,7 +2,10 @@ package com.ravikisan.platform.compose.ui.theme
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.ravikisan.platform.compose.core.theme.ThemeIntensity
+import com.ravikisan.platform.compose.core.theme.ThemeMode
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -36,16 +39,13 @@ class ThemeParityTest {
     }
 
     @Test
-    fun `brand hex values match the current globals_css HSL tokens`() {
-        // --primary: 217 91% 50% → #0B64F4 ; .dark --primary: 217 91% 60% → #3C83F6
-        assertEquals(Color(0xFF0B64F4), RnPrimary)
-        assertEquals(Color(0xFF3C83F6), RnPrimaryDark)
-        // --background: 210 40% 98% → #F8FAFC ; .dark --background: 222 47% 10% → #0E1525
-        assertEquals(Color(0xFFF8FAFC), RnBackground)
-        assertEquals(Color(0xFF0E1525), RnBackgroundDark)
-        // --radius card surface: --card 0 0% 100% ; .dark --card 217 33% 15% → #1A2333
+    fun `brand hex values match the current single-family Sapphire and Slate tokens`() {
+        assertEquals(Color(0xFF1565C0), RnPrimary)
+        assertEquals(Color(0xFF60A5FA), RnPrimaryDark)
+        assertEquals(Color(0xFFEAF3FF), RnBackground)
+        assertEquals(Color(0xFF0B1324), RnBackgroundDark)
         assertEquals(Color(0xFFFFFFFF), RnSurface)
-        assertEquals(Color(0xFF1A2333), RnSurfaceDark)
+        assertEquals(Color(0xFF172642), RnSurfaceDark)
     }
 
     // ── Radius ladder ──────────────────────────────────────────────────────
@@ -110,14 +110,13 @@ class ThemeParityTest {
     }
 
     @Test
-    fun `mesh alphas mirror bg-mesh light and dark rules`() {
-        // .bg-mesh: primary .06 / cyan .05 / violet .04 ; .dark: .12 / .08 / .06
-        assertEquals(0.06f, RnBackgroundField.LIGHT_PRIMARY_ALPHA, 0f)
-        assertEquals(0.05f, RnBackgroundField.LIGHT_CYAN_ALPHA, 0f)
-        assertEquals(0.04f, RnBackgroundField.LIGHT_VIOLET_ALPHA, 0f)
-        assertEquals(0.12f, RnBackgroundField.DARK_PRIMARY_ALPHA, 0f)
-        assertEquals(0.08f, RnBackgroundField.DARK_CYAN_ALPHA, 0f)
-        assertEquals(0.06f, RnBackgroundField.DARK_VIOLET_ALPHA, 0f)
+    fun `mesh alphas mirror aurora light and dark rules`() {
+        assertEquals(0.13f, RnBackgroundField.LIGHT_PRIMARY_ALPHA, 0f)
+        assertEquals(0.09f, RnBackgroundField.LIGHT_CYAN_ALPHA, 0f)
+        assertEquals(0.11f, RnBackgroundField.LIGHT_VIOLET_ALPHA, 0f)
+        assertEquals(0.22f, RnBackgroundField.DARK_PRIMARY_ALPHA, 0f)
+        assertEquals(0.15f, RnBackgroundField.DARK_CYAN_ALPHA, 0f)
+        assertEquals(0.18f, RnBackgroundField.DARK_VIOLET_ALPHA, 0f)
         assertTrue(RnBackgroundField.DARK_PRIMARY_ALPHA > RnBackgroundField.LIGHT_PRIMARY_ALPHA)
     }
 
@@ -131,5 +130,66 @@ class ThemeParityTest {
         assertEquals(0.10f, RnBackgroundField.CYAN_CENTER.y, 0f)
         assertEquals(0.50f, RnBackgroundField.VIOLET_CENTER.x, 0f)
         assertEquals(0.85f, RnBackgroundField.VIOLET_CENTER.y, 0f)
+    }
+
+    @Test
+    fun `disabled plain mode forces neutral white cards and clears colour blobs`() {
+        val plain = paletteForThemeMode(
+            mode = ThemeMode.AURORA_MIX,
+            systemDark = false,
+            themesEnabled = false,
+            intensity = ThemeIntensity.MID,
+        )
+        assertFalse(plain.themesEnabled)
+        assertFalse(plain.isDarkCanvas)
+        assertFalse(plain.isHeroVibrant)
+        assertEquals(Color.White, plain.cardFill)
+        assertTrue(plain.ambientBlobs.isEmpty())
+    }
+
+    @Test
+    fun `enabled multi-colour mix modes apply intensity to highlights while keeping main canvas pure White or Black`() {
+        val lightMix = paletteForThemeMode(ThemeMode.AURORA_MIX, systemDark = false, themesEnabled = true, intensity = ThemeIntensity.LIGHT)
+        val midMix = paletteForThemeMode(ThemeMode.SUNSET_MIX, systemDark = false, themesEnabled = true, intensity = ThemeIntensity.MID)
+        val darkMix = paletteForThemeMode(ThemeMode.PRISM_MIX, systemDark = false, themesEnabled = true, intensity = ThemeIntensity.DARK)
+
+        assertTrue(lightMix.isHeroVibrant)
+        assertFalse(lightMix.isDarkCanvas)
+        assertEquals(Color.White, lightMix.cardFill)
+        assertEquals(Color.White, lightMix.colorScheme.background)
+        assertEquals(Color.White, midMix.cardFill)
+        assertEquals(Color.White, midMix.colorScheme.surface)
+        assertTrue(lightMix.ambientBlobs.isEmpty())
+        assertTrue(midMix.ambientBlobs.isEmpty())
+        assertTrue(darkMix.ambientBlobs.isEmpty())
+        assertTrue(midMix.welcomeBlobs.isNotEmpty())
+        assertTrue(darkMix.isDarkCanvas)
+        assertEquals(Color.Black, darkMix.colorScheme.background)
+        assertEquals(Color(0xFF0A0A0C), darkMix.colorScheme.surface)
+        assertTrue(midMix.welcomeGradient.size >= 3)
+        assertTrue(midMix.highlightGradient.size >= 3)
+        assertEquals(ThemeIntensity.LIGHT, ThemeIntensity.from("light"))
+        assertEquals(ThemeIntensity.DARK, ThemeIntensity.from("DARK"))
+        assertEquals(ThemeMode.AURORA_MIX, ThemeMode.from("Aurora Mix"))
+    }
+
+    @Test
+    fun `explicit White and Black themes lock neutral canvases and specific highlight accents`() {
+        val pureWhite = paletteForThemeMode(ThemeMode.PURE_WHITE, systemDark = true, themesEnabled = true, intensity = ThemeIntensity.MID)
+        val pureBlack = paletteForThemeMode(ThemeMode.PURE_BLACK, systemDark = false, themesEnabled = true, intensity = ThemeIntensity.MID)
+
+        assertFalse(pureWhite.isDarkCanvas)
+        assertFalse(pureWhite.isWelcomeDark)
+        assertEquals(Color.White, pureWhite.cardFill)
+        assertEquals(Color.White, pureWhite.colorScheme.surface)
+        assertTrue(pureWhite.ambientBlobs.isEmpty())
+        assertEquals(ThemeMode.PURE_WHITE, ThemeMode.from("White"))
+
+        assertTrue(pureBlack.isDarkCanvas)
+        assertTrue(pureBlack.isWelcomeDark)
+        assertTrue(pureBlack.isHeroVibrant)
+        assertEquals(Color.Black, pureBlack.colorScheme.background)
+        assertTrue(pureBlack.ambientBlobs.isEmpty())
+        assertEquals(ThemeMode.PURE_BLACK, ThemeMode.from("Black"))
     }
 }

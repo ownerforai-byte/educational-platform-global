@@ -37,8 +37,10 @@ import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
@@ -404,6 +406,110 @@ internal fun rememberMathDrawables(
     return drawables
 }
 
+private val NOTE_LEAD_TERM = Regex("""^(\s*(?:[-•*]|\d+[.)])?\s*)([A-Z\u0900-\u097F][A-Za-z0-9\u0900-\u097F\s/()\-]{1,38})(\s*[:—–]\s+)""")
+
+/**
+ * Formats plain note text for plain-white academic paper cards, highlighting
+ * `**key terms**`, `` `formulas/units` ``, and leading `Definition:` terms with
+ * crisp soft-tinted pill backgrounds. Pure JVM-testable helper.
+ */
+internal fun AnnotatedString.Builder.appendNoteHighlighted(
+    text: String,
+    highlightBg: Color,
+    highlightFg: Color,
+) {
+    val lines = text.split('\n')
+    lines.forEachIndexed { lineIdx, rawLine ->
+        if (lineIdx > 0) append('\n')
+        var remainder = rawLine
+        val trimmed = rawLine.trimStart()
+        if (!trimmed.startsWith("**") && !trimmed.contains("http://") && !trimmed.contains("https://")) {
+            val match = NOTE_LEAD_TERM.find(rawLine)
+            if (match != null && !match.groupValues[2].contains('*')) {
+                append(match.groupValues[1])
+                withStyle(
+                    SpanStyle(
+                        background = highlightBg,
+                        color = highlightFg,
+                        fontWeight = FontWeight.Bold,
+                    ),
+                ) {
+                    append(match.groupValues[2].trimEnd())
+                }
+                append(match.groupValues[3])
+                remainder = rawLine.substring(match.range.last + 1)
+            }
+        }
+        var i = 0
+        while (i < remainder.length) {
+            val c = remainder[i]
+            when {
+                c == '*' && remainder.getOrNull(i + 1) == '*' -> {
+                    val end = remainder.indexOf("**", i + 2)
+                    if (end > i + 2) {
+                        withStyle(
+                            SpanStyle(
+                                background = highlightBg,
+                                color = highlightFg,
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ) {
+                            append(remainder.substring(i + 2, end))
+                        }
+                        i = end + 2
+                    } else {
+                        append("**")
+                        i += 2
+                    }
+                }
+                c == '`' -> {
+                    val end = remainder.indexOf('`', i + 1)
+                    if (end > i + 1) {
+                        withStyle(
+                            SpanStyle(
+                                fontFamily = FontFamily.Monospace,
+                                background = highlightBg.copy(alpha = 0.7f),
+                                color = highlightFg,
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                        ) {
+                            append(remainder.substring(i + 1, end))
+                        }
+                        i = end + 1
+                    } else {
+                        append(c)
+                        i += 1
+                    }
+                }
+                c == '*' && remainder.getOrNull(i + 1)?.isWhitespace() == false -> {
+                    val end = remainder.indexOf('*', i + 1)
+                    if (end > i + 1 && !remainder[end - 1].isWhitespace()) {
+                        withStyle(SpanStyle(fontStyle = FontStyle.Italic)) {
+                            append(remainder.substring(i + 1, end))
+                        }
+                        i = end + 1
+                    } else {
+                        append(c)
+                        i += 1
+                    }
+                }
+                else -> {
+                    append(c)
+                    i += 1
+                }
+            }
+        }
+    }
+}
+
+internal fun buildNoteHighlightedAnnotatedString(
+    text: String,
+    highlightBg: Color = Color(0xFFDBEAFE),
+    highlightFg: Color = Color(0xFF1E3A8A),
+): AnnotatedString = buildAnnotatedString {
+    appendNoteHighlighted(text, highlightBg, highlightFg)
+}
+
 /**
  * Math-aware text for the native readers. Plain runs render with [Text];
  * inline math (`$...$`) flows inside the paragraph via [InlineTextContent]
@@ -416,16 +522,29 @@ fun MathText(
     modifier: Modifier = Modifier,
     style: TextStyle = MaterialTheme.typography.bodyMedium,
     color: Color = Color.Unspecified,
+    highlightTerms: Boolean = false,
+    highlightBackground: Color = Color(0xFFDBEAFE),
+    highlightTextColor: Color = Color(0xFF1E3A8A),
 ) {
     val runs = remember(text) { splitMathRuns(text) }
     if (runs.isEmpty()) return
     if (runs.all { it is MathRun.Plain }) {
-        Text(
-            text = runs.joinToString("") { (it as MathRun.Plain).text },
-            modifier = modifier,
-            style = style,
-            color = color,
-        )
+        val plain = runs.joinToString("") { (it as MathRun.Plain).text }
+        if (highlightTerms) {
+            Text(
+                text = buildNoteHighlightedAnnotatedString(plain, highlightBackground, highlightTextColor),
+                modifier = modifier,
+                style = style,
+                color = color,
+            )
+        } else {
+            Text(
+                text = plain,
+                modifier = modifier,
+                style = style,
+                color = color,
+            )
+        }
         return
     }
 
@@ -455,6 +574,13 @@ fun MathText(
                     style = style,
                     color = textColor,
                     modifier = Modifier.fillMaxWidth(),
+                    appendPlain = { plain ->
+                        if (highlightTerms) {
+                            appendNoteHighlighted(plain, highlightBackground, highlightTextColor)
+                        } else {
+                            append(plain)
+                        }
+                    },
                 )
             }
         }

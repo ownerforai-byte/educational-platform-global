@@ -8,14 +8,21 @@ import com.ravikisan.platform.compose.core.contract.PageAgentModelDto
 import com.ravikisan.platform.compose.core.contract.PageAgentQuestionDto
 import com.ravikisan.platform.compose.core.contract.PageAgentRequestDto
 import com.ravikisan.platform.compose.core.contract.PageAgentSourceDto
+import com.ravikisan.platform.compose.core.network.HttpException
 import com.ravikisan.platform.compose.core.safeCoroutineExceptionHandler
+import com.ravikisan.platform.compose.data.repository.AiChatRepository
+import com.ravikisan.platform.compose.data.repository.AiChatTurn
+import com.ravikisan.platform.compose.data.repository.AiStreamChunk
 import com.ravikisan.platform.compose.data.repository.PageAgentRepository
+import com.ravikisan.platform.compose.data.session.SessionStore
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,6 +32,8 @@ import javax.inject.Inject
 data class PageAgentFollowUpEntry(
     val userPrompt: String,
     val loading: Boolean = false,
+    /** True while the live chat stream is still painting [summary]. */
+    val streaming: Boolean = false,
     val headline: String = "",
     val summary: String = "",
     val facts: List<PageAgentFactDto> = emptyList(),
@@ -44,6 +53,10 @@ data class PageAgentUiState(
     ),
     val loading: Boolean = false,
     val loadingMore: Boolean = false,
+    /** True while the live page overview is still being written token-by-token. */
+    val streaming: Boolean = false,
+    /** True while practice questions / facts / sources are still loading beside the stream. */
+    val structuredPending: Boolean = false,
     val askingFollowUp: Boolean = false,
     val stale: Boolean = true,
     val hasFetchedCurrentContext: Boolean = false,
@@ -64,24 +77,52 @@ data class PageAgentUiState(
     val customQuery: String = "",
     val lastUserQuery: String? = null,
     val batch: Int = 1,
+    val requiresLogin: Boolean = false,
     val error: String? = null,
 )
 
 @HiltViewModel
-class PageAgentViewModel @Inject constructor(
+class PageAgentViewModel private constructor(
     private val repository: PageAgentRepository,
+    private val sessionStore: SessionStore?,
+    overrideScope: CoroutineScope?,
+    private val chatRepository: AiChatRepository?,
+    @Suppress("UNUSED_PARAMETER") marker: Int,
 ) : ViewModel() {
+
+    @Inject
+    constructor(
+        repository: PageAgentRepository,
+        sessionStore: SessionStore,
+        chatRepository: AiChatRepository,
+    ) : this(repository, sessionStore, null, chatRepository, 0)
 
     constructor(
         repository: PageAgentRepository,
         scope: CoroutineScope,
-    ) : this(repository) {
-        this.scope = scope
+    ) : this(repository, null, scope, null, 0) {
+        this.ownsScope = false
+    }
+
+    internal constructor(
+        repository: PageAgentRepository,
+        sessionStore: SessionStore,
+        scope: CoroutineScope,
+    ) : this(repository, sessionStore, scope, null, 0) {
+        this.ownsScope = false
+    }
+
+    /** Test seam: live chat streaming for follow-ups. */
+    internal constructor(
+        repository: PageAgentRepository,
+        chatRepository: AiChatRepository,
+        scope: CoroutineScope,
+    ) : this(repository, null, scope, chatRepository, 0) {
         this.ownsScope = false
     }
 
     internal var scope: CoroutineScope =
-        CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + safeCoroutineExceptionHandler)
+        overrideScope ?: CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + safeCoroutineExceptionHandler)
     private var ownsScope: Boolean = true
 
     private val _state = MutableStateFlow(PageAgentUiState())
@@ -89,6 +130,30 @@ class PageAgentViewModel @Inject constructor(
 
     private var fetchJob: Job? = null
     private var followUpJob: Job? = null
+
+    private fun isUserSignedIn(): Boolean = sessionStore?.isSignedIn ?: true
+
+    fun onAuthChanged(signedIn: Boolean) {
+        val current = _state.value
+        if (!signedIn) {
+            fetchJob?.cancel()
+            followUpJob?.cancel()
+            _state.value = current.copy(
+                requiresLogin = true,
+                loading = false,
+                loadingMore = false,
+                streaming = false,
+                structuredPending = false,
+                askingFollowUp = false,
+                error = null,
+            )
+        } else if (current.requiresLogin) {
+            _state.value = current.copy(requiresLogin = false, error = null)
+            if (current.isOpen) {
+                fetch(reset = true)
+            }
+        }
+    }
 
     fun onContextChanged(newContext: PageAgentContext) {
         val current = _state.value
@@ -101,6 +166,8 @@ class PageAgentViewModel @Inject constructor(
             context = newContext,
             loading = false,
             loadingMore = false,
+            streaming = false,
+            structuredPending = false,
             askingFollowUp = false,
             stale = !shouldFetchNow,
             hasFetchedCurrentContext = false,
@@ -170,6 +237,14 @@ class PageAgentViewModel @Inject constructor(
         val trimmed = rawQuery.trim()
         val snapshot = _state.value
         if (trimmed.isEmpty() || snapshot.askingFollowUp) return
+        if (!isUserSignedIn()) {
+            _state.value = snapshot.copy(
+                requiresLogin = true,
+                askingFollowUp = false,
+                error = null,
+            )
+            return
+        }
 
         val history = buildConversationHistory(snapshot)
         val targetContext = snapshot.context
@@ -202,6 +277,22 @@ class PageAgentViewModel @Inject constructor(
                 history = history,
             )
 
+            // Combined mode: stream live tree overview while fetching structured
+            // facts, MCQs, and web sources in parallel.
+            val streamer = chatRepository
+            if (streamer != null) {
+                askFollowUpCombined(
+                    streamer = streamer,
+                    request = request,
+                    targetContext = targetContext,
+                    history = history,
+                    prompt = trimmed,
+                    targetSignature = targetSignature,
+                    entryIndex = entryIndex,
+                )
+                return@launch
+            }
+
             val result = repository.fetch(request)
             val latest = _state.value
             if (latest.context.signature != targetSignature || entryIndex !in latest.followUps.indices) {
@@ -229,19 +320,172 @@ class PageAgentViewModel @Inject constructor(
                     )
                 },
                 onFailure = { err ->
-                    val failedEntry = pendingEntry.copy(
-                        loading = false,
-                        error = err.message?.takeIf { it.isNotBlank() }
-                            ?: "Could not get follow-up reply. Try again.",
-                    )
-                    val updatedList = latest.followUps.toMutableList().apply { set(entryIndex, failedEntry) }
-                    _state.value = latest.copy(
-                        askingFollowUp = false,
-                        followUps = updatedList,
-                    )
+                    if ((err as? HttpException)?.status == 401) {
+                        val updatedList = latest.followUps.dropLast(1)
+                        _state.value = latest.copy(
+                            requiresLogin = true,
+                            askingFollowUp = false,
+                            followUps = updatedList,
+                            error = null,
+                        )
+                    } else {
+                        val failedEntry = pendingEntry.copy(
+                            loading = false,
+                            error = err.message?.takeIf { it.isNotBlank() }
+                                ?: "Could not get follow-up reply. Try again.",
+                        )
+                        val updatedList = latest.followUps.toMutableList().apply { set(entryIndex, failedEntry) }
+                        _state.value = latest.copy(
+                            askingFollowUp = false,
+                            followUps = updatedList,
+                        )
+                    }
                 },
             )
         }
+    }
+
+    /**
+     * Runs live SSE streaming + structured Page Agent fetch in combination for a
+     * follow-up question: the classification-tree explanation streams live
+     * token-by-token while facts, MCQs, and web sources load concurrently and
+     * merge without overwriting streamed prose.
+     */
+    private suspend fun askFollowUpCombined(
+        streamer: AiChatRepository,
+        request: PageAgentRequestDto,
+        targetContext: PageAgentContext,
+        history: List<PageAgentChatTurnDto>,
+        prompt: String,
+        targetSignature: String,
+        entryIndex: Int,
+    ) {
+        val turns = history.map { AiChatTurn(role = it.role, content = it.content) } +
+            AiChatTurn(role = "user", content = buildStreamPrompt(targetContext, prompt))
+        var acc = ""
+        var streamError: Throwable? = null
+        var structuredError: Throwable? = null
+        var streamSaw401 = false
+        var structuredSaw401 = false
+
+        fun updateEntry(transform: (PageAgentFollowUpEntry) -> PageAgentFollowUpEntry) {
+            val latest = _state.value
+            if (latest.context.signature != targetSignature || entryIndex !in latest.followUps.indices) return
+            val updated = latest.followUps.toMutableList().apply {
+                set(entryIndex, transform(get(entryIndex)))
+            }
+            _state.value = latest.copy(followUps = updated)
+        }
+
+        coroutineScope {
+            launch {
+                try {
+                    streamer.streamChat(turns = turns, subject = targetContext.subject).collect { chunk ->
+                        if (chunk is AiStreamChunk.Content && chunk.text.isNotEmpty()) {
+                            acc += chunk.text
+                            updateEntry { entry ->
+                                entry.copy(
+                                    loading = false,
+                                    streaming = true,
+                                    headline = entry.headline.ifBlank { prompt },
+                                    summary = acc,
+                                    error = null,
+                                )
+                            }
+                        }
+                    }
+                    if (acc.isNotBlank()) {
+                        updateEntry { entry ->
+                            entry.copy(
+                                loading = false,
+                                streaming = false,
+                                headline = entry.headline.ifBlank { prompt },
+                                summary = acc,
+                                error = null,
+                            )
+                        }
+                    }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (t: Throwable) {
+                    streamError = t
+                    if ((t as? HttpException)?.status == 401) streamSaw401 = true
+                    updateEntry { it.copy(streaming = false) }
+                }
+            }
+
+            launch {
+                val result = repository.fetch(request)
+                result.fold(
+                    onSuccess = { response ->
+                        updateEntry { entry ->
+                            entry.copy(
+                                loading = false,
+                                headline = response.headline.ifBlank { entry.headline.ifBlank { prompt } },
+                                summary = if (entry.summary.isBlank()) response.summary else entry.summary,
+                                facts = response.keyFacts,
+                                questions = response.questions,
+                                agents = response.agents,
+                                sources = response.sources,
+                                webSearchUsed = response.webSearchUsed || entry.webSearchUsed,
+                                error = null,
+                            )
+                        }
+                    },
+                    onFailure = { err ->
+                        structuredError = err
+                        if ((err as? HttpException)?.status == 401) structuredSaw401 = true
+                    },
+                )
+            }
+        }
+
+        val latest = _state.value
+        if (latest.context.signature != targetSignature || entryIndex !in latest.followUps.indices) {
+            return
+        }
+        val entry = latest.followUps[entryIndex]
+        val isEmpty = entry.summary.isBlank() && entry.facts.isEmpty() && entry.questions.isEmpty()
+        if (isEmpty && (streamSaw401 || structuredSaw401)) {
+            _state.value = latest.copy(
+                requiresLogin = true,
+                askingFollowUp = false,
+                followUps = latest.followUps.take(entryIndex),
+                error = null,
+            )
+            return
+        }
+        val finalEntry = if (isEmpty) {
+            val errMsg = structuredError?.message?.takeIf { it.isNotBlank() }
+                ?: streamError?.message?.takeIf { it.isNotBlank() }
+                ?: "Could not get follow-up reply. Try again."
+            entry.copy(loading = false, streaming = false, error = errMsg)
+        } else {
+            entry.copy(loading = false, streaming = false)
+        }
+        val finalList = latest.followUps.toMutableList().apply { set(entryIndex, finalEntry) }
+        _state.value = latest.copy(
+            askingFollowUp = false,
+            followUps = finalList,
+        )
+    }
+
+    private fun buildStreamPrompt(context: PageAgentContext, question: String): String = buildString {
+        append("Active page: \"").append(context.pageTitle).append('"')
+        append(" (route: ").append(context.route).append(", mode: ").append(context.template.badge).append(')')
+        context.subject?.takeIf { it.isNotBlank() }?.let { append(" | Subject: ").append(it) }
+        context.topic?.takeIf { it.isNotBlank() }?.let { append(" | Topic: ").append(it) }
+        context.frameSummary?.takeIf { it.isNotBlank() }?.let {
+            append("\nVisible page content: ").append(it.take(500))
+        }
+        append("\n\nQuestion: ").append(question)
+        append(
+            "\n\nReply as a deep, well-organized classification tree that teaches maximum detail concisely:\n" +
+                "- Start with `# <Head Topic>`.\n" +
+                "- Use numbered primary branches `## 1. <Branch>`, `## 2. <Branch>`, `## 3. <Branch>` (add as many natural branches as the topic needs, e.g. 3 to 6+).\n" +
+                "- Break sub-concepts deeper using `### <Secondary Branch>`, `#### <Tertiary Branch>`, `##### <Tetra Branch>`, and `###### <Penta Branch>` wherever sub-classification clarifies.\n" +
+                "- Under every branch write compact, dense `- ` bullet notes (one clear fact per bullet: definitions, formulas with units, rules, worked examples, contrasts, exceptions, and exam traps). Avoid long paragraphs.",
+        )
     }
 
     fun fetchMore() {
@@ -316,6 +560,16 @@ class PageAgentViewModel @Inject constructor(
 
     private fun fetch(reset: Boolean, userQuery: String? = null) {
         val snapshot = _state.value
+        if (!isUserSignedIn()) {
+            fetchJob?.cancel()
+            _state.value = snapshot.copy(
+                requiresLogin = true,
+                loading = false,
+                loadingMore = false,
+                error = null,
+            )
+            return
+        }
         val targetContext = snapshot.context
         val targetSignature = targetContext.signature
         val targetBatch = if (reset) 1 else snapshot.batch + 1
@@ -329,9 +583,25 @@ class PageAgentViewModel @Inject constructor(
         _state.value = snapshot.copy(
             loading = reset,
             loadingMore = !reset,
+            streaming = false,
+            structuredPending = false,
             error = null,
             lastUserQuery = userQuery,
         )
+
+        val streamer = chatRepository
+        if (reset && streamer != null) {
+            fetchJob = scope.launch {
+                fetchCombined(
+                    streamer = streamer,
+                    targetContext = targetContext,
+                    userQuery = userQuery,
+                    targetSignature = targetSignature,
+                    targetBatch = targetBatch,
+                )
+            }
+            return
+        }
 
         fetchJob = scope.launch {
             val request = PageAgentRequestDto(
@@ -399,15 +669,205 @@ class PageAgentViewModel @Inject constructor(
                     )
                 },
                 onFailure = { err ->
-                    _state.value = latest.copy(
-                        loading = false,
-                        loadingMore = false,
-                        error = err.message?.takeIf { it.isNotBlank() }
-                            ?: "Could not reach the AI Page Agent. Tap Retry.",
-                    )
+                    val status = (err as? HttpException)?.status
+                    if (status == 401) {
+                        _state.value = latest.copy(
+                            requiresLogin = true,
+                            loading = false,
+                            loadingMore = false,
+                            error = null,
+                        )
+                    } else {
+                        _state.value = latest.copy(
+                            loading = false,
+                            loadingMore = false,
+                            error = err.message?.takeIf { it.isNotBlank() }
+                                ?: "Could not reach the AI Page Agent. Tap Retry.",
+                        )
+                    }
                 },
             )
         }
+    }
+
+    /**
+     * Combined initial page load: runs live SSE tree streaming and structured
+     * `/api/ai/page-agent` fetch concurrently. The classification tree streams
+     * immediately word-by-word while facts, MCQs, and web sources arrive in
+     * parallel and merge without overwriting streamed content.
+     */
+    private suspend fun fetchCombined(
+        streamer: AiChatRepository,
+        targetContext: PageAgentContext,
+        userQuery: String?,
+        targetSignature: String,
+        targetBatch: Int,
+    ) {
+        val question = userQuery?.takeIf { it.isNotBlank() }
+            ?: "Build a complete, deep multi-level classification tree of key concepts, formulas, rules, examples, and exam traps for this active page."
+        val turns = listOf(AiChatTurn(role = "user", content = buildStreamPrompt(targetContext, question)))
+        val request = PageAgentRequestDto(
+            route = targetContext.route,
+            template = targetContext.template.wireValue,
+            pageTitle = targetContext.pageTitle,
+            subject = targetContext.subject,
+            topic = targetContext.topic,
+            frameSummary = targetContext.frameSummary,
+            userQuery = userQuery,
+            batch = targetBatch,
+            excludePrompts = emptyList(),
+        )
+
+        val initial = _state.value
+        if (initial.context.signature == targetSignature) {
+            _state.value = initial.copy(structuredPending = true)
+        }
+
+        var acc = ""
+        var streamError: Throwable? = null
+        var structuredError: Throwable? = null
+        var streamSaw401 = false
+        var structuredSaw401 = false
+
+        coroutineScope {
+            launch {
+                try {
+                    streamer.streamChat(turns = turns, subject = targetContext.subject).collect { chunk ->
+                        if (chunk is AiStreamChunk.Content && chunk.text.isNotEmpty()) {
+                            acc += chunk.text
+                            val latest = _state.value
+                            if (latest.context.signature == targetSignature) {
+                                _state.value = latest.copy(
+                                    loading = false,
+                                    streaming = true,
+                                    hasFetchedCurrentContext = true,
+                                    headline = latest.headline.ifBlank { targetContext.pageTitle },
+                                    summary = acc,
+                                    batch = targetBatch,
+                                    error = null,
+                                )
+                            }
+                        }
+                    }
+                    if (acc.isNotBlank()) {
+                        val latest = _state.value
+                        if (latest.context.signature == targetSignature) {
+                            _state.value = latest.copy(
+                                loading = false,
+                                streaming = false,
+                                stale = false,
+                                hasFetchedCurrentContext = true,
+                                headline = latest.headline.ifBlank { targetContext.pageTitle },
+                                summary = acc,
+                                batch = targetBatch,
+                                error = null,
+                            )
+                        }
+                    }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (t: Throwable) {
+                    streamError = t
+                    if ((t as? HttpException)?.status == 401) streamSaw401 = true
+                    val latest = _state.value
+                    if (latest.context.signature == targetSignature) {
+                        if (acc.isNotBlank()) {
+                            _state.value = latest.copy(
+                                loading = false,
+                                streaming = false,
+                                stale = false,
+                                hasFetchedCurrentContext = true,
+                                summary = acc,
+                            )
+                        } else if (streamSaw401) {
+                            _state.value = latest.copy(
+                                requiresLogin = true,
+                                loading = false,
+                                streaming = false,
+                                structuredPending = false,
+                                error = null,
+                            )
+                        } else {
+                            _state.value = latest.copy(streaming = false)
+                        }
+                    }
+                }
+            }
+
+            launch {
+                val result = repository.fetch(request)
+                val latest = _state.value
+                if (latest.context.signature != targetSignature) return@launch
+                result.fold(
+                    onSuccess = { response ->
+                        _state.value = latest.copy(
+                            loading = false,
+                            loadingMore = false,
+                            structuredPending = false,
+                            stale = false,
+                            hasFetchedCurrentContext = true,
+                            assignedModel = response.assignedModel,
+                            headline = response.headline.ifBlank { latest.headline.ifBlank { targetContext.pageTitle } },
+                            summary = if (latest.summary.isBlank()) response.summary else latest.summary,
+                            facts = response.keyFacts,
+                            questions = response.questions,
+                            sources = response.sources,
+                            agents = response.agents,
+                            selectedAgentId = null,
+                            webSearchUsed = response.webSearchUsed || latest.webSearchUsed,
+                            selectedOptions = emptyMap(),
+                            revealedAnswers = emptySet(),
+                            batch = targetBatch,
+                            error = null,
+                        )
+                    },
+                    onFailure = { err ->
+                        structuredError = err
+                        if ((err as? HttpException)?.status == 401) {
+                            structuredSaw401 = true
+                            _state.value = latest.copy(
+                                requiresLogin = true,
+                                loading = false,
+                                streaming = false,
+                                structuredPending = false,
+                                error = null,
+                            )
+                        } else {
+                            _state.value = latest.copy(structuredPending = false)
+                        }
+                    },
+                )
+            }
+        }
+
+        val latest = _state.value
+        if (latest.context.signature != targetSignature) return
+        val nothingLoaded = latest.summary.isBlank() && latest.facts.isEmpty() && latest.questions.isEmpty()
+        if (!latest.requiresLogin && nothingLoaded && (streamSaw401 || structuredSaw401)) {
+            _state.value = latest.copy(
+                requiresLogin = true,
+                loading = false,
+                loadingMore = false,
+                streaming = false,
+                structuredPending = false,
+                error = null,
+            )
+            return
+        }
+        val finalError = if (!latest.requiresLogin && nothingLoaded) {
+            structuredError?.message?.takeIf { it.isNotBlank() }
+                ?: streamError?.message?.takeIf { it.isNotBlank() }
+                ?: "Could not reach the AI Page Agent. Tap Retry."
+        } else {
+            null
+        }
+        _state.value = latest.copy(
+            loading = false,
+            loadingMore = false,
+            streaming = false,
+            structuredPending = false,
+            error = finalError,
+        )
     }
 
     private fun mergeFacts(

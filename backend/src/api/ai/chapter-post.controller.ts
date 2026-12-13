@@ -365,20 +365,72 @@ function validatePaper(questions: ChapterPostQuestion[], subjectSlug: string): s
   return problems;
 }
 
+/**
+ * Parse a JSON object from a model reply, repairing a truncated one instead
+ * of discarding it: a cut-off reply usually ends mid-array, so the parse is
+ * retried after dropping the last incomplete entry and closing the brackets.
+ * Returns null only when no object can be recovered.
+ */
+export function parseJsonLeniently(text: string): unknown | null {
+  const start = text.indexOf("{");
+  if (start === -1) return null;
+  const body = text.slice(start);
+
+  // Attempt 1: the complete object as written.
+  const complete = extractJsonObject(body);
+  if (complete) {
+    try {
+      return JSON.parse(complete);
+    } catch {
+      // Fall through to the repair below.
+    }
+  }
+
+  // Attempt 2: keep only the array entries that are fully closed. The end of
+  // the last complete entry is the last position where the stack is back to
+  // "inside the questions array", so a half-written entry is dropped while
+  // every complete one before it is kept.
+  const stack: string[] = [];
+  let inString = false;
+  let escaped = false;
+  let lastCompleteEntryEnd = -1;
+  let closersAtCut: string[] = [];
+  for (let i = 0; i < body.length; i += 1) {
+    const ch = body[i];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (ch === "\\") escaped = true;
+      else if (ch === '"') inString = false;
+      continue;
+    }
+    if (ch === '"') inString = true;
+    else if (ch === "{" || ch === "[") stack.push(ch === "{" ? "}" : "]");
+    else if (ch === "}" || ch === "]") {
+      stack.pop();
+      // Just closed an entry object directly inside an array: everything
+      // open at this point is a container the repair must close.
+      if (ch === "}" && stack[stack.length - 1] === "]") {
+        lastCompleteEntryEnd = i;
+        closersAtCut = [...stack];
+      }
+    }
+  }
+  if (lastCompleteEntryEnd <= 0) return null;
+  try {
+    return JSON.parse(body.slice(0, lastCompleteEntryEnd + 1) + closersAtCut.reverse().join(""));
+  } catch {
+    return null;
+  }
+}
+
 async function askVeer(
   messages: AIChatMessage[],
 ): Promise<{ questions: ChapterPostQuestion[]; problems: string[] }> {
   const aiService = getService();
   const raw = await aiService.chat(getWorkLaneProvider("quiz-generate"), messages);
-  const json = extractJsonObject(raw);
-  if (!json) return { questions: [], problems: ["the reply contained no JSON object"] };
-  let parsed: { questions?: unknown } | null = null;
-  try {
-    parsed = JSON.parse(json) as { questions?: unknown };
-  } catch {
-    return { questions: [], problems: ["the JSON was malformed"] };
-  }
-  const normalized = normalizeQuestions(parsed?.questions);
+  const parsed = parseJsonLeniently(raw) as { questions?: unknown } | null;
+  if (!parsed) return { questions: [], problems: ["the reply contained no recoverable JSON"] };
+  const normalized = normalizeQuestions(parsed.questions);
   repairMarks(normalized.questions);
   return normalized;
 }

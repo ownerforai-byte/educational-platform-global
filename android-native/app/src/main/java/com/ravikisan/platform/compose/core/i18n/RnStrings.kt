@@ -125,7 +125,7 @@ class RnStrings(val language: RnLanguage) {
     val siteDirectory get() = t("Site Directory", "साइट निर्देशिका")
 
     /* ── Support ──────────────────────────────────────────────────────── */
-    val supportEmail get() = "sahrocky81@gmail.com"
+    val supportEmail get() = "ravikisan1814@gmail.com"
 
     /**
      * Bottom-tab label for a route. `APP_TABS` keeps the English label as the

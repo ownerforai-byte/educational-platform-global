@@ -51,7 +51,7 @@ const NAV_ITEMS: NavItemConfig[] = [
   },
   {
     label: "Contact",
-    href: "mailto:sahrocky81@gmail.com",
+    href: "mailto:ravikisan1814@gmail.com",
     isExternal: true,
   },
   {

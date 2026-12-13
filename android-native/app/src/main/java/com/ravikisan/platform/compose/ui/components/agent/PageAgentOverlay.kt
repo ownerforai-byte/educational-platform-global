@@ -10,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,23 +37,21 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AttachFile
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -67,6 +66,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -76,33 +79,73 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.ravikisan.platform.compose.core.contract.PageAgentFactDto
 import com.ravikisan.platform.compose.core.contract.PageAgentQuestionDto
 import com.ravikisan.platform.compose.core.contract.PageAgentSourceDto
+import com.ravikisan.platform.compose.core.theme.ThemeIntensity
+import com.ravikisan.platform.compose.core.theme.ThemeMode
+import com.ravikisan.platform.compose.core.theme.ThemePreference
 import com.ravikisan.platform.compose.ui.components.chat.ChatMarkdown
 import com.ravikisan.platform.compose.ui.components.chat.ChatRichText
 import com.ravikisan.platform.compose.ui.components.chat.rememberChatAttachments
 import com.ravikisan.platform.compose.ui.components.chat.rememberVoiceInput
+import com.ravikisan.platform.compose.ui.components.shell.ThemeQuickControls
+import com.ravikisan.platform.compose.ui.theme.LocalRnPalette
 import com.ravikisan.platform.compose.ui.theme.RnAccent
 
 /**
- * Unified single-widget 3-Agent AI Page Agent overlay.
+ * Unified single-widget Page Agent overlay.
  *
- * - Collapsed: compact "3 AI Agents" pill clearing AppBottomBar.
- * - Opening triggers live web search + all 3 NVIDIA NIM free models in parallel
- *   strictly for the active page & frame where the user opened it.
- * - Supports interactive MCQs/Q&A with explanations & answers, unlimited
- *   "Fetch More", one-tap follow-up on any question, and normal multi-turn chat
- *   with all 3 NVIDIA NIM agents inside this same single widget.
+ * - Collapsed: compact "Agent" pill clearing AppBottomBar.
+ * - Opening runs 3 background models + live web search in parallel strictly for
+ *   the active page & frame where the user opened it, merging and presenting
+ *   the result directly without exposing backend model details.
+ * - Supports interactive MCQs/Q&A with explanations & answers, one-tap follow-up
+ *   on any question, and multi-turn follow-up chat with attachment & voice inputs.
  */
 @Composable
 fun PageAgentOverlay(
     currentContext: PageAgentContext,
     visible: Boolean,
     modifier: Modifier = Modifier,
+    isSignedIn: Boolean = true,
+    themeMode: ThemeMode = ThemeMode.SYSTEM,
+    themesEnabled: Boolean = true,
+    themeIntensity: ThemeIntensity = ThemeIntensity.MID,
+    onToggleThemesEnabled: (() -> Unit)? = null,
+    onSelectIntensity: ((ThemeIntensity) -> Unit)? = null,
+    onSelectTheme: ((ThemeMode) -> Unit)? = null,
+    onSignIn: (() -> Unit)? = null,
     viewModel: PageAgentViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+    val context = LocalContext.current
+    val palette = LocalRnPalette.current
+    val selectGlobalTheme: (ThemeMode) -> Unit = { chosen ->
+        if (onSelectTheme != null) {
+            onSelectTheme(chosen)
+        } else {
+            ThemePreference(context).setThemeMode(chosen)
+        }
+    }
+    val toggleGlobalThemesEnabled: () -> Unit = {
+        if (onToggleThemesEnabled != null) {
+            onToggleThemesEnabled()
+        } else {
+            ThemePreference(context).toggleThemesEnabled()
+        }
+    }
+    val selectGlobalIntensity: (ThemeIntensity) -> Unit = { level ->
+        if (onSelectIntensity != null) {
+            onSelectIntensity(level)
+        } else {
+            ThemePreference(context).setThemeIntensity(level)
+        }
+    }
 
     LaunchedEffect(currentContext.signature) {
         viewModel.onContextChanged(currentContext)
+    }
+
+    LaunchedEffect(isSignedIn) {
+        viewModel.onAuthChanged(isSignedIn)
     }
 
     if (!visible) return
@@ -119,37 +162,38 @@ fun PageAgentOverlay(
             Surface(
                 onClick = viewModel::open,
                 shape = RoundedCornerShape(999.dp),
-                color = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                shadowElevation = 6.dp,
-                border = BorderStroke(
-                    1.dp,
-                    MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
-                ),
+                color = Color.Transparent,
+                contentColor = Color.White,
+                shadowElevation = 8.dp,
+                border = BorderStroke(1.dp, palette.cardBorder),
                 modifier = Modifier
                     .navigationBarsPadding()
                     .padding(end = 14.dp, bottom = 78.dp),
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                    modifier = Modifier
+                        .background(Brush.horizontalGradient(palette.highlightGradient.takeIf { palette.isHeroVibrant } ?: palette.pillGradient))
+                        .padding(horizontal = 15.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Icon(
                         imageVector = Icons.Filled.AutoAwesome,
-                        contentDescription = "Open 3 AI Agents",
+                        contentDescription = "Open Agent",
+                        tint = Color.White,
                         modifier = Modifier.size(16.dp),
                     )
                     Text(
-                        text = "3 AI Agents",
+                        text = "Agent",
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
+                        color = Color.White,
                     )
                     Box(
                         modifier = Modifier
                             .size(7.dp)
                             .clip(CircleShape)
-                            .background(RnAccent.emerald),
+                            .background(Color.White.copy(alpha = 0.9f)),
                     )
                 }
             }
@@ -170,7 +214,14 @@ fun PageAgentOverlay(
             ) {
                 PageAgentPanel(
                     state = state,
-                    onSelectAgent = viewModel::selectAgent,
+                    activeThemeMode = themeMode,
+                    themesEnabled = themesEnabled,
+                    themeIntensity = themeIntensity,
+                    onToggleThemesEnabled = toggleGlobalThemesEnabled,
+                    onSelectIntensity = selectGlobalIntensity,
+                    onSelectTheme = selectGlobalTheme,
+                    needsLogin = !isSignedIn || state.requiresLogin,
+                    onSignIn = onSignIn,
                     onRefresh = viewModel::refresh,
                     onClose = viewModel::close,
                     onSelectOption = viewModel::selectMcqOption,
@@ -180,7 +231,6 @@ fun PageAgentOverlay(
                     onFollowUpToggleReveal = viewModel::toggleFollowUpReveal,
                     onQueryChange = viewModel::updateCustomQuery,
                     onAskCustom = { viewModel.askCustom() },
-                    onFetchMore = viewModel::fetchMore,
                 )
             }
         }
@@ -191,7 +241,14 @@ fun PageAgentOverlay(
 @Composable
 private fun PageAgentPanel(
     state: PageAgentUiState,
-    onSelectAgent: (String?) -> Unit,
+    activeThemeMode: ThemeMode,
+    themesEnabled: Boolean,
+    themeIntensity: ThemeIntensity,
+    onToggleThemesEnabled: () -> Unit,
+    onSelectIntensity: (ThemeIntensity) -> Unit,
+    onSelectTheme: (ThemeMode) -> Unit,
+    needsLogin: Boolean,
+    onSignIn: (() -> Unit)?,
     onRefresh: () -> Unit,
     onClose: () -> Unit,
     onSelectOption: (Int, Int) -> Unit,
@@ -201,11 +258,13 @@ private fun PageAgentPanel(
     onFollowUpToggleReveal: (Int, Int) -> Unit,
     onQueryChange: (String) -> Unit,
     onAskCustom: () -> Unit,
-    onFetchMore: () -> Unit,
 ) {
+    val palette = LocalRnPalette.current
     val scrollState = rememberScrollState()
     val uriHandler = LocalUriHandler.current
     var inputToolNotice by remember { mutableStateOf<String?>(null) }
+    var themePickerOpen by remember { mutableStateOf(false) }
+    val maxPanelHeight = (LocalConfiguration.current.screenHeightDp.dp * 0.78f).coerceIn(300.dp, 560.dp)
     val attachSources = rememberChatAttachments(
         onImages = { urls ->
             inputToolNotice = null
@@ -228,45 +287,48 @@ private fun PageAgentPanel(
         onError = { msg -> inputToolNotice = msg },
     )
 
-    LaunchedEffect(state.followUps.size, state.followUps.lastOrNull()?.loading) {
+    LaunchedEffect(
+        state.followUps.size,
+        state.followUps.lastOrNull()?.loading,
+        state.followUps.lastOrNull()?.summary?.length,
+    ) {
         if (state.followUps.isNotEmpty()) {
             scrollState.animateScrollTo(scrollState.maxValue)
         }
     }
 
-    val activeLane = state.selectedAgentId?.let { id ->
-        state.agents.find { it.agentId == id }
-    }
-    val displayHeadline = activeLane?.headline?.takeIf { it.isNotBlank() }
-        ?: state.headline.ifBlank { state.context.pageTitle }
-    val displaySummary = activeLane?.summary ?: state.summary
-    val displayFacts = activeLane?.keyFacts ?: state.facts
-    val displayQuestions = activeLane?.questions ?: state.questions
-    val displaySources = activeLane?.sources ?: state.sources
-    val displayWebUsed = activeLane?.webSearchUsed ?: state.webSearchUsed
-    val displayModelLabel = activeLane?.assignedModel?.role?.takeIf { it.isNotBlank() }
-        ?: if (state.agents.isNotEmpty()) {
-            "${state.agents.size} NVIDIA NIM Agents Active"
-        } else {
-            defaultRoleLabelForTemplate(state.context.template)
-        }
+    val displayHeadline = state.headline.ifBlank { state.context.pageTitle }
+    val displaySummary = state.summary
+    val displayFacts = state.facts
+    val displayQuestions = state.questions
+    val displaySources = state.sources
+    val displayWebUsed = state.webSearchUsed
 
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 280.dp, max = 590.dp),
+            .heightIn(min = 260.dp, max = maxPanelHeight),
         shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surface,
         tonalElevation = 4.dp,
         shadowElevation = 12.dp,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        border = BorderStroke(1.dp, palette.cardBorder),
     ) {
         Column(Modifier.fillMaxWidth()) {
+            // Top highlight accent strip when custom themes are enabled
+            if (palette.themesEnabled) {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(3.dp)
+                        .background(Brush.horizontalGradient(palette.highlightGradient)),
+                )
+            }
             // ── Header ──
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+                    .background(palette.cardFill)
                     .padding(horizontal = 14.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
@@ -304,17 +366,25 @@ private fun PageAgentPanel(
                             )
                         }
                     }
-                    IconButton(onClick = onRefresh, enabled = !state.loading && !state.loadingMore) {
+                    IconButton(onClick = { themePickerOpen = !themePickerOpen }) {
+                        Icon(
+                            imageVector = Icons.Filled.Palette,
+                            contentDescription = "Change Agent theme",
+                            tint = if (themePickerOpen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                    IconButton(onClick = onRefresh, enabled = !state.loading && !state.loadingMore && !state.streaming) {
                         Icon(
                             imageVector = Icons.Filled.Refresh,
-                            contentDescription = "Refresh agents for current page",
+                            contentDescription = "Refresh for current page",
                             modifier = Modifier.size(18.dp),
                         )
                     }
                     IconButton(onClick = onClose) {
                         Icon(
                             imageVector = Icons.Filled.Close,
-                            contentDescription = "Close AI Agent",
+                            contentDescription = "Close Agent",
                             modifier = Modifier.size(18.dp),
                         )
                     }
@@ -325,36 +395,21 @@ private fun PageAgentPanel(
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     AgentBadge(text = state.context.template.badge, highlight = true)
-                    AgentBadge(text = displayModelLabel)
                     if (displayWebUsed) {
                         AgentBadge(text = "Live Web", isWeb = true)
                     }
                 }
 
-                if (state.agents.isNotEmpty()) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        FilterChip(
-                            selected = state.selectedAgentId == null,
-                            onClick = { onSelectAgent(null) },
-                            label = {
-                                Text("All 3 Agents", style = MaterialTheme.typography.labelSmall)
-                            },
-                        )
-                        state.agents.forEachIndexed { idx, lane ->
-                            FilterChip(
-                                selected = state.selectedAgentId == lane.agentId,
-                                onClick = { onSelectAgent(lane.agentId) },
-                                label = {
-                                    Text("${idx + 1} · ${lane.lensTitle}", style = MaterialTheme.typography.labelSmall)
-                                },
-                            )
-                        }
-                    }
+                AnimatedVisibility(visible = themePickerOpen) {
+                    ThemeQuickControls(
+                        themeMode = activeThemeMode,
+                        themesEnabled = themesEnabled,
+                        themeIntensity = themeIntensity,
+                        onToggleThemesEnabled = onToggleThemesEnabled,
+                        onSelectIntensity = onSelectIntensity,
+                        onSelectTheme = onSelectTheme,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
                 }
             }
 
@@ -370,6 +425,39 @@ private fun PageAgentPanel(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 when {
+                    needsLogin -> {
+                        Card(
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                            ),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Column(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                Text(
+                                    text = "Please login",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                )
+                                if (onSignIn != null) {
+                                    Button(
+                                        onClick = {
+                                            onClose()
+                                            onSignIn()
+                                        },
+                                    ) {
+                                        Text("Sign in")
+                                    }
+                                }
+                            }
+                        }
+                    }
+
                     state.loading -> {
                         Row(
                             modifier = Modifier
@@ -380,14 +468,14 @@ private fun PageAgentPanel(
                         ) {
                             CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                             Text(
-                                text = "Searching web & running 3 NVIDIA NIM agents for \"${state.context.pageTitle}\"…",
+                                text = "Loading insights for \"${state.context.pageTitle}\"…",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                     }
 
-                    state.error != null && displayFacts.isEmpty() && displayQuestions.isEmpty() -> {
+                    state.error != null && displaySummary.isBlank() && displayFacts.isEmpty() && displayQuestions.isEmpty() -> {
                         Card(
                             colors = CardDefaults.cardColors(
                                 containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f),
@@ -419,11 +507,17 @@ private fun PageAgentPanel(
                             )
                         }
 
-                        if (displaySummary.isNotBlank()) {
-                            ChatMarkdown(content = displaySummary)
-                        }
-
                         if (state.context.template == PageAgentTemplate.MCQ) {
+                            AgentKnowledgeTree(
+                                title = displayHeadline,
+                                summary = displaySummary,
+                                factsHeading = "Exam Traps & Quick Facts",
+                                facts = displayFacts,
+                            )
+                            LiveCombinationStatus(
+                                streaming = state.streaming,
+                                structuredPending = state.structuredPending,
+                            )
                             QuestionsSection(
                                 questions = displayQuestions,
                                 selectedOptions = state.selectedOptions,
@@ -432,21 +526,22 @@ private fun PageAgentPanel(
                                 onToggleReveal = onToggleReveal,
                                 onAskFollowUp = onAskQuestionFollowUp,
                             )
-                            FactsSection(
-                                title = "Exam Traps & Quick Facts",
-                                facts = displayFacts,
-                            )
                         } else {
                             val factsHeading = when {
-                                activeLane != null -> activeLane.lensTitle
-                                state.context.template == PageAgentTemplate.PERIODIC_TABLE -> "Periodic Trends & Element Data (3 Agents)"
+                                state.context.template == PageAgentTemplate.PERIODIC_TABLE -> "Periodic Trends & Element Data"
                                 state.context.template == PageAgentTemplate.FORMULAS -> "Core Formulas, Units & Cases"
                                 state.context.template == PageAgentTemplate.LAB -> "Principle, Apparatus & Precautions"
                                 else -> "Live Knowledge & Key Facts"
                             }
-                            FactsSection(
-                                title = factsHeading,
+                            AgentKnowledgeTree(
+                                title = displayHeadline,
+                                summary = displaySummary,
+                                factsHeading = factsHeading,
                                 facts = displayFacts,
+                            )
+                            LiveCombinationStatus(
+                                streaming = state.streaming,
+                                structuredPending = state.structuredPending,
                             )
                             QuestionsSection(
                                 questions = displayQuestions,
@@ -468,7 +563,7 @@ private fun PageAgentPanel(
                         if (state.followUps.isNotEmpty()) {
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                             Text(
-                                text = "Follow-Up & 3-Agent Chat",
+                                text = "Follow-Up",
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary,
@@ -517,7 +612,7 @@ private fun PageAgentPanel(
                 ) {
                     IconButton(
                         onClick = attachSources.open,
-                        enabled = !state.loading && !state.askingFollowUp,
+                        enabled = !needsLogin && !state.loading && !state.askingFollowUp,
                         modifier = Modifier.size(36.dp),
                     ) {
                         Icon(
@@ -530,11 +625,12 @@ private fun PageAgentPanel(
                     OutlinedTextField(
                         value = state.customQuery,
                         onValueChange = onQueryChange,
+                        enabled = !needsLogin,
                         modifier = Modifier.weight(1f),
                         singleLine = true,
                         placeholder = {
                             Text(
-                                "Ask a follow-up or chat with 3 agents…",
+                                "Ask a follow-up…",
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         },
@@ -543,7 +639,7 @@ private fun PageAgentPanel(
                     )
                     IconButton(
                         onClick = voiceInput,
-                        enabled = !state.loading && !state.askingFollowUp,
+                        enabled = !needsLogin && !state.loading && !state.askingFollowUp,
                         modifier = Modifier.size(36.dp),
                     ) {
                         Icon(
@@ -555,14 +651,14 @@ private fun PageAgentPanel(
                     }
                     IconButton(
                         onClick = onAskCustom,
-                        enabled = !state.loading && !state.askingFollowUp && state.customQuery.isNotBlank(),
+                        enabled = !needsLogin && !state.loading && !state.askingFollowUp && state.customQuery.isNotBlank(),
                     ) {
                         if (state.askingFollowUp) {
                             CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                         } else {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.Send,
-                                contentDescription = "Send to 3 Agents",
+                                contentDescription = "Send",
                                 tint = if (state.customQuery.isNotBlank()) {
                                     MaterialTheme.colorScheme.primary
                                 } else {
@@ -570,23 +666,6 @@ private fun PageAgentPanel(
                                 },
                             )
                         }
-                    }
-                }
-
-                OutlinedButton(
-                    onClick = onFetchMore,
-                    enabled = !state.loading && !state.loadingMore,
-                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    if (state.loadingMore) {
-                        CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
-                        Spacer(Modifier.width(8.dp))
-                        Text("Fetching from all 3 NVIDIA NIM agents…")
-                    } else {
-                        Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("Fetch More (Batch ${state.batch + 1} · Unlimited)")
                     }
                 }
             }
@@ -628,13 +707,13 @@ private fun FollowUpThreadItem(
             }
         }
 
-        // 3-Agent Reply card
+        // Agent reply card (plain white/black monochrome)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(12.dp))
-                .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f), RoundedCornerShape(12.dp))
-                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.22f))
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.surface)
                 .padding(10.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -646,17 +725,13 @@ private fun FollowUpThreadItem(
                     imageVector = Icons.Filled.AutoAwesome,
                     contentDescription = null,
                     modifier = Modifier.size(14.dp),
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
-                    text = if (entry.agents.isNotEmpty()) {
-                        "Answered by ${entry.agents.size} NVIDIA NIM Agents"
-                    } else {
-                        "3 NVIDIA NIM Agents"
-                    },
+                    text = "Agent",
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
                 if (entry.webSearchUsed) {
                     AgentBadge(text = "Live Web", isWeb = true)
@@ -671,7 +746,7 @@ private fun FollowUpThreadItem(
                     ) {
                         CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
                         Text(
-                            text = "Searching web & answering with 3 NVIDIA NIM agents…",
+                            text = "Thinking…",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -685,10 +760,25 @@ private fun FollowUpThreadItem(
                     )
                 }
                 else -> {
-                    if (entry.summary.isNotBlank()) {
-                        ChatMarkdown(content = entry.summary)
+                    AgentKnowledgeTree(
+                        title = entry.headline.ifBlank { entry.userPrompt },
+                        summary = entry.summary,
+                        factsHeading = "Key Takeaways",
+                        facts = entry.facts,
+                    )
+                    if (entry.streaming) {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            CircularProgressIndicator(modifier = Modifier.size(10.dp), strokeWidth = 1.5.dp)
+                            Text(
+                                text = "Streaming…",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
-                    FactsSection(title = "Key Takeaways", facts = entry.facts)
 
                     val mappedSelected = entry.questions.indices.mapNotNull { qIdx ->
                         selectedOptions["$followUpIndex:$qIdx"]?.let { qIdx to it }
@@ -719,14 +809,15 @@ private fun AgentBadge(
     highlight: Boolean = false,
     isWeb: Boolean = false,
 ) {
+    val palette = LocalRnPalette.current
     val bg = when {
-        highlight -> MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
-        isWeb -> RnAccent.emerald.copy(alpha = 0.14f)
-        else -> MaterialTheme.colorScheme.surface
+        highlight -> MaterialTheme.colorScheme.primaryContainer
+        isWeb -> MaterialTheme.colorScheme.secondaryContainer
+        else -> palette.cardFill
     }
     val fg = when {
-        highlight -> MaterialTheme.colorScheme.primary
-        isWeb -> RnAccent.emeraldDeep
+        highlight -> MaterialTheme.colorScheme.onPrimaryContainer
+        isWeb -> MaterialTheme.colorScheme.onSecondaryContainer
         else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
     Row(
@@ -757,45 +848,95 @@ private fun AgentBadge(
     }
 }
 
+/**
+ * Agent insights as a classification tree: root = page/question, notes = the
+ * summary, one branch per facts group and one sub-branch card per fact,
+ * connected by wires with highlighted key terms and clickable cards.
+ */
 @Composable
-private fun FactsSection(
+private fun AgentKnowledgeTree(
     title: String,
+    summary: String,
+    factsHeading: String,
     facts: List<PageAgentFactDto>,
 ) {
-    if (facts.isEmpty()) return
-    Text(
-        text = title,
-        style = MaterialTheme.typography.labelLarge,
-        fontWeight = FontWeight.Bold,
-        color = MaterialTheme.colorScheme.onSurface,
+    val usable = facts.filter { it.label.isNotBlank() || it.detail.isNotBlank() }
+    if (summary.isBlank() && usable.isEmpty()) return
+    val shortTitle = title.replace('\n', ' ').trim().let {
+        if (it.length > 80) it.take(77).trimEnd() + "…" else it
+    }
+    if (usable.isEmpty()) {
+        ChatMarkdown(
+            content = summary,
+            classificationTree = true,
+            treeTitle = shortTitle,
+            highlightKeyTerms = true,
+        )
+        return
+    }
+    val markdown = remember(shortTitle, summary, factsHeading, usable) {
+        agentTreeMarkdown(shortTitle, summary, factsHeading, usable)
+    }
+    ChatMarkdown(
+        content = markdown,
+        classificationTree = true,
+        treeTitle = shortTitle,
+        highlightKeyTerms = true,
     )
-    facts.forEach { fact ->
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
-                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.25f))
-                .padding(10.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            if (fact.label.isNotBlank()) {
-                Text(
-                    text = fact.label,
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-            }
-            if (fact.detail.isNotBlank()) {
-                ChatRichText(
-                    text = fact.detail,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+}
+
+@Composable
+private fun LiveCombinationStatus(
+    streaming: Boolean,
+    structuredPending: Boolean,
+) {
+    val label = when {
+        streaming && structuredPending -> "Writing live & fetching facts / MCQs…"
+        streaming -> "Writing live…"
+        structuredPending -> "Loading facts, MCQs & sources…"
+        else -> null
+    } ?: return
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        CircularProgressIndicator(modifier = Modifier.size(10.dp), strokeWidth = 1.5.dp)
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+internal fun agentTreeMarkdown(
+    title: String,
+    summary: String,
+    factsHeading: String,
+    facts: List<PageAgentFactDto>,
+): String = buildString {
+    append("# ").append(title).append("\n\n")
+    if (summary.isNotBlank()) {
+        val lines = summary.lines()
+        val hasSubBranches = lines.any { it.trimStart().startsWith("## ") }
+        var droppedOpeningH1 = false
+        lines.forEach { line ->
+            val lead = line.trimStart()
+            if (!droppedOpeningH1 && hasSubBranches && lead.startsWith("# ")) {
+                droppedOpeningH1 = true
+            } else if (lead.startsWith("# ")) {
+                append("## ").append(lead.removePrefix("# ").trim()).append('\n')
+            } else {
+                append(line).append('\n')
             }
         }
+        append('\n')
+    }
+    append("## ").append(factsHeading).append("\n\n")
+    facts.forEach { fact ->
+        append("### ").append(fact.label.ifBlank { "Note" }.replace('\n', ' ').trim()).append('\n')
+        if (fact.detail.isNotBlank()) append(fact.detail.trim()).append('\n')
+        append('\n')
     }
 }
 
@@ -841,14 +982,18 @@ private fun QuestionsSection(
                     val isSelected = chosen == optIdx
                     val isRight = optIdx == correctIdx
                     val bg = when {
-                        revealed && isRight -> RnAccent.emerald.copy(alpha = 0.14f)
-                        revealed && isSelected && !isRight -> RnAccent.rose.copy(alpha = 0.14f)
-                        isSelected -> MaterialTheme.colorScheme.primaryContainer
-                        else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
+                        revealed && isRight -> MaterialTheme.colorScheme.onSurface
+                        revealed && isSelected && !isRight -> MaterialTheme.colorScheme.surfaceVariant
+                        isSelected -> MaterialTheme.colorScheme.surfaceVariant
+                        else -> MaterialTheme.colorScheme.surface
+                    }
+                    val fg = when {
+                        revealed && isRight -> MaterialTheme.colorScheme.surface
+                        else -> MaterialTheme.colorScheme.onSurface
                     }
                     val borderCol = when {
-                        revealed && isRight -> RnAccent.emerald
-                        revealed && isSelected && !isRight -> RnAccent.rose
+                        revealed && isRight -> MaterialTheme.colorScheme.onSurface
+                        revealed && isSelected && !isRight -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
                         else -> MaterialTheme.colorScheme.outlineVariant
                     }
                     Row(
@@ -866,12 +1011,12 @@ private fun QuestionsSection(
                             text = "${'A' + optIdx}.",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = fg,
                         )
                         ChatRichText(
                             text = optText,
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = fg,
                             modifier = Modifier.weight(1f),
                         )
                     }
@@ -884,7 +1029,8 @@ private fun QuestionsSection(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(8.dp))
-                        .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(8.dp))
                         .padding(8.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
@@ -892,7 +1038,7 @@ private fun QuestionsSection(
                         ChatRichText(
                             text = "Answer: ${q.answer}",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.primary,
+                            color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
@@ -901,6 +1047,7 @@ private fun QuestionsSection(
                             text = q.explanation,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface,
+                            highlightKeyTerms = true,
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
@@ -983,13 +1130,4 @@ private fun SourcesSection(
             }
         }
     }
-}
-
-private fun defaultRoleLabelForTemplate(template: PageAgentTemplate): String = when (template) {
-    PageAgentTemplate.MCQ -> "3 NVIDIA NIM Agents (MCQ Priority)"
-    PageAgentTemplate.PERIODIC_TABLE -> "3 NVIDIA NIM Agents (Periodic Table)"
-    PageAgentTemplate.LAB -> "3 NVIDIA NIM Agents (Lab & Practical)"
-    PageAgentTemplate.FORMULAS -> "3 NVIDIA NIM Agents (Formulas)"
-    PageAgentTemplate.STUDY_NOTES -> "3 NVIDIA NIM Agents (Study Notes)"
-    PageAgentTemplate.GENERAL -> "3 NVIDIA NIM Agents"
 }

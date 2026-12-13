@@ -451,9 +451,9 @@ export function buildPageAgentPrompt(
     "Respond ONLY with valid JSON (no markdown commentary outside the JSON object) matching this exact schema:",
     `{
   "headline": "Short title matching the page/frame and your lens",
-  "summary": "2 concise sentences grounded in the current page & web facts.",
+  "summary": "Structured overview using ## Branch headings and - **Key term**: note lines grounded in the current page & web facts.",
   "keyFacts": [
-    { "label": "Fact title", "detail": "Concise factual explanation (LaTeX $...$ allowed)" }
+    { "label": "Branch / Concept title", "detail": "Concise connected note with **key terms** highlighted (LaTeX $...$ allowed)" }
   ],
   "questions": [
     {
@@ -625,6 +625,24 @@ export function parsePageAgentJson(
   }
 }
 
+async function withTimeout<T>(
+  promise: Promise<T>,
+  ms: number,
+  onTimeout: () => T,
+): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<T>((resolve) => {
+        timer = setTimeout(() => resolve(onTimeout()), ms);
+      }),
+    ]);
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}
+
 async function runSingleLane(
   req: PageAgentRequest,
   template: PageTemplate,
@@ -641,7 +659,11 @@ async function runSingleLane(
   let searchResults: WebSearchResult[] = [];
   if (deps.useSearch) {
     try {
-      searchResults = await deps.searchService.search(query, 4);
+      searchResults = await withTimeout(
+        deps.searchService.search(query, 4),
+        4_000,
+        () => [],
+      );
     } catch (err) {
       console.warn(`[page-agent:${lane.agentId}] web search failed:`, err instanceof Error ? err.message : err);
     }
@@ -668,18 +690,24 @@ async function runSingleLane(
     { role: "user", content: prompt.user },
   ];
 
-  // Try this lane's assigned NVIDIA NIM model first, then failover across the
-  // remaining 2 NVIDIA NIM models, then the platform chat chain only if all 3 fail.
-  const nimOrder: Array<"nvidia" | "nvidia-2" | "nvidia-3"> = [
-    lane.model.provider,
-    ...(["nvidia", "nvidia-2", "nvidia-3"] as const).filter((p) => p !== lane.model.provider),
-  ];
+  // Try the lane's primary NIM model (10s cap), then at most one fast NIM failover
+  // so total server execution stays well inside the 30s gateway budget.
+  const firstFailover = (["nvidia", "nvidia-2", "nvidia-3"] as const).find(
+    (p) => p !== lane.model.provider,
+  );
+  const nimOrder: Array<"nvidia" | "nvidia-2" | "nvidia-3"> = firstFailover
+    ? [lane.model.provider, firstFailover]
+    : [lane.model.provider];
 
   let rawReply = "";
   let actualAssignment: { provider: string; modelId: string; role: string } = lane.model;
 
   for (const candidate of nimOrder) {
-    const reply = await deps.aiService.tryChatProvider(candidate, messages);
+    const reply = await withTimeout(
+      deps.aiService.tryChatProvider(candidate, messages),
+      10_000,
+      () => null,
+    );
     if (reply && reply.trim()) {
       rawReply = reply;
       actualAssignment = modelInfoForProvider(candidate);
@@ -688,17 +716,7 @@ async function runSingleLane(
   }
 
   if (!rawReply.trim()) {
-    rawReply = await deps.aiService.chat("auto", messages);
-    const answeredBy = deps.aiService.getLastAnsweredBy?.() || "fallback";
-    if (answeredBy === "nvidia" || answeredBy === "nvidia-2" || answeredBy === "nvidia-3") {
-      actualAssignment = modelInfoForProvider(answeredBy);
-    } else {
-      actualAssignment = {
-        provider: answeredBy,
-        modelId: answeredBy,
-        role: lane.model.role,
-      };
-    }
+    throw new Error(`[page-agent:${lane.agentId}] NIM providers timed out or returned empty`);
   }
 
   const parsed = parsePageAgentJson(
@@ -732,16 +750,62 @@ export async function runPageAgent(
   const batch = Math.max(1, Math.floor(req.batch ?? 1));
   const lanes = getThreeAgentsForTemplate(template);
 
-  // Execute all 3 NVIDIA NIM agents in parallel for the current page & frame.
-  const agents = await Promise.all(
+  // Execute all 3 NVIDIA NIM agents in parallel with partial-success tolerance so
+  // one slow model never causes the whole request to hit the 30s 500 timeout.
+  const settled = await Promise.allSettled(
     lanes.map((lane) =>
-      runSingleLane(req, template, lane, {
-        aiService,
-        searchService,
-        useSearch,
-      }),
+      withTimeout<PageAgentLaneResult | null>(
+        runSingleLane(req, template, lane, {
+          aiService,
+          searchService,
+          useSearch,
+        }),
+        16_000,
+        () => null,
+      ),
     ),
   );
+  let agents: PageAgentLaneResult[] = settled
+    .map((r) => (r.status === "fulfilled" ? r.value : null))
+    .filter((x): x is PageAgentLaneResult => x !== null);
+
+  if (agents.length === 0) {
+    const fallbackPrompt = buildPageAgentPrompt(req, template, "", lanes[0]);
+    const rawReply = await withTimeout<string>(
+      aiService.chat("auto", [
+        { role: "system", content: fallbackPrompt.system },
+        { role: "user", content: fallbackPrompt.user },
+      ]),
+      8_000,
+      () => "",
+    );
+    if (!rawReply.trim()) {
+      throw new Error("All Page Agent lanes timed out or returned empty");
+    }
+    const parsed = parsePageAgentJson(
+      rawReply,
+      `${req.pageTitle || "Page Agent"} — ${lanes[0].lensTitle}`,
+      template,
+    );
+    const answeredBy = aiService.getLastAnsweredBy?.() || "auto";
+    agents = [
+      {
+        agentId: lanes[0].agentId,
+        lensTitle: lanes[0].lensTitle,
+        assignedModel: {
+          provider: answeredBy,
+          modelId: answeredBy,
+          role: lanes[0].model.role,
+        },
+        headline: parsed.headline,
+        summary: parsed.summary,
+        keyFacts: parsed.keyFacts,
+        questions: parsed.questions,
+        sources: [],
+        webSearchUsed: false,
+      },
+    ];
+  }
 
   // Order questions with MCQ lane first when active template is MCQ.
   const questionLanes =

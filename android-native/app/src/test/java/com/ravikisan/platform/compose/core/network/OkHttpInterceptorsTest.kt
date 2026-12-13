@@ -1,8 +1,10 @@
 package com.ravikisan.platform.compose.core.network
 
 import com.ravikisan.platform.compose.core.SecurityContract
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
@@ -241,6 +243,25 @@ class OkHttpInterceptorsTest {
                 assertEquals(302, e.status)
                 assertTrue(e.message.orEmpty().contains("Untrusted redirect"))
             }
+        }
+    }
+
+    @Test
+    fun `retry interceptor skips retries on AI POST 500 responses`() {
+        withLoopbackServer({
+            MockReply(500, "Internal Server Error", body = """{"error":"boom"}""".toByteArray())
+        }) { baseUrl, hits ->
+            val client = OkHttpClient.Builder()
+                .addInterceptor(RetryInterceptor(maxRetries = 3, initialDelayMs = 1, maxDelayMs = 5, sleeper = {}))
+                .build()
+            val req = Request.Builder()
+                .url("$baseUrl/api/ai/page-agent")
+                .post("{}".toRequestBody("application/json".toMediaType()))
+                .build()
+            client.newCall(req).execute().use { res ->
+                assertEquals(500, res.code)
+            }
+            assertEquals(1, hits.get())
         }
     }
 }

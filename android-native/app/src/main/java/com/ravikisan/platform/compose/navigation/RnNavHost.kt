@@ -822,6 +822,8 @@ fun RnNavHost() {
         com.ravikisan.platform.compose.core.theme.ThemePreference(appContext)
     }
     val themeMode by themePref.observeThemeMode().collectAsStateWithLifecycle()
+    val themesEnabled by themePref.observeThemesEnabled().collectAsStateWithLifecycle()
+    val themeIntensity by themePref.observeThemeIntensity().collectAsStateWithLifecycle()
     val isDarkSurface = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val coroutineScope = rememberCoroutineScope()
@@ -1061,7 +1063,9 @@ fun RnNavHost() {
         if (target.startsWith("/")) openPath(target) else openNativeRoute(target)
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    com.ravikisan.platform.compose.ui.components.effects.RnAnimatedBackground(
+        modifier = Modifier.fillMaxSize(),
+    ) {
         ModalNavigationDrawer(
             drawerState = drawerState,
             gesturesEnabled = showShellChrome,
@@ -1069,6 +1073,10 @@ fun RnNavHost() {
                 com.ravikisan.platform.compose.ui.components.shell.AppDrawerSheet(
                     state = shellState,
                     themeMode = themeMode,
+                    themesEnabled = themesEnabled,
+                    themeIntensity = themeIntensity,
+                    onToggleThemesEnabled = { themePref.toggleThemesEnabled() },
+                    onSelectIntensity = { intensity -> themePref.setThemeIntensity(intensity) },
                     onSelectTheme = { mode -> themePref.setThemeMode(mode) },
                     onNavigateHref = { href ->
                         when {
@@ -1108,6 +1116,12 @@ fun RnNavHost() {
                     onOpenDrawer = { coroutineScope.launch { drawerState.open() } },
                     canNavigateBack = canNavigateBack,
                     onNavigateBack = { navController.popBackSafely() },
+                    themeMode = themeMode,
+                    themesEnabled = themesEnabled,
+                    themeIntensity = themeIntensity,
+                    onToggleThemesEnabled = { themePref.toggleThemesEnabled() },
+                    onSelectIntensity = { intensity -> themePref.setThemeIntensity(intensity) },
+                    onSelectTheme = { mode -> themePref.setThemeMode(mode) },
                     onToggleTheme = { themePref.cycleThemeMode(isDarkSurface) },
                     showExpandedSearchRow = onTopLevelTab,
                 )
@@ -1123,12 +1137,12 @@ fun RnNavHost() {
                 )
             }
         },
-        // Canvas token: the lowest surface sits under every screen so cards
-        // (surface) read as elevated instead of blending into the background.
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+        // Transparent scaffold so RnAnimatedBackground flows seamlessly edge-to-edge under header, content, and bottom bar.
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
     ) { innerPadding ->
-        com.ravikisan.platform.compose.ui.components.effects.RnAnimatedBackground(
+        Box(
             modifier = Modifier
+                .fillMaxSize()
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding),
         ) {
@@ -1190,9 +1204,27 @@ fun RnNavHost() {
                 WelcomeScreen(
                     onLogin = { navController.navigateSafely(Routes.AUTH_LOGIN) },
                     onSignup = { navController.navigateSafely(Routes.AUTH_SIGNUP) },
+                    onBack = if (navController.previousBackStackEntry != null) {
+                        { navController.popBackSafely() }
+                    } else {
+                        null
+                    },
                 )
             }
             composable(Routes.AUTH_LOGIN) {
+                // First sign-in on this device goes through the welcome
+                // intro (route AUTH) first — direct login entries (header
+                // pill, Settings, gates) must not bypass it. The intro
+                // marks itself seen on its final page, so the welcome
+                // card's Sign in then lands here normally.
+                if (!com.ravikisan.platform.compose.data.local.WelcomeIntroStore.hasSeen(appContext)) {
+                    LaunchedEffect(Unit) {
+                        navController.navigateSafely(Routes.AUTH) {
+                            popUpTo(Routes.AUTH_LOGIN) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    }
+                } else {
                 LoginScreen(
                     onSignedIn = {
                         shellViewModel.refresh()
@@ -1210,12 +1242,23 @@ fun RnNavHost() {
                             launchSingleTop = true
                         }
                     },
-                    onSignup = { navController.navigateSafely(Routes.AUTH_SIGNUP) },
+                    onSignup = {
+                        navController.navigateSafely(Routes.AUTH_SIGNUP) {
+                            popUpTo(Routes.AUTH_LOGIN) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    },
                     onForgotPassword = { navController.navigateSafely(Routes.FORGOT_PASSWORD) },
                     // Consent links open the app's own legal screens.
                     onOpenTerms = { navController.navigateSafely(Routes.LEGAL_TERMS) },
                     onOpenPrivacy = { navController.navigateSafely(Routes.LEGAL_PRIVACY) },
+                    onBack = if (navController.previousBackStackEntry != null) {
+                        { navController.popBackSafely() }
+                    } else {
+                        null
+                    },
                 )
+                }
             }
             composable(
                 route = Routes.FORGOT_PASSWORD,
@@ -1262,9 +1305,19 @@ fun RnNavHost() {
                             launchSingleTop = true
                         }
                     },
-                    onLogin = { navController.popBackSafely() },
+                    onLogin = {
+                        navController.navigateSafely(Routes.AUTH_LOGIN) {
+                            popUpTo(Routes.AUTH_SIGNUP) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    },
                     onOpenTerms = { navController.navigateSafely(Routes.LEGAL_TERMS) },
                     onOpenPrivacy = { navController.navigateSafely(Routes.LEGAL_PRIVACY) },
+                    onBack = if (navController.previousBackStackEntry != null) {
+                        { navController.popBackSafely() }
+                    } else {
+                        null
+                    },
                 )
             }
             composable(Routes.LEARN) {
@@ -2613,6 +2666,14 @@ fun RnNavHost() {
         PageAgentOverlay(
             currentContext = pageAgentContext,
             visible = !showOpeningSplash && currentRoute !in agentHiddenRoutes,
+            isSignedIn = shellState.access != com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.GUEST,
+            themeMode = themeMode,
+            themesEnabled = themesEnabled,
+            themeIntensity = themeIntensity,
+            onToggleThemesEnabled = { themePref.toggleThemesEnabled() },
+            onSelectIntensity = { intensity -> themePref.setThemeIntensity(intensity) },
+            onSelectTheme = { mode -> themePref.setThemeMode(mode) },
+            onSignIn = { openNativeRoute(Routes.AUTH_LOGIN) },
         )
     }
 }

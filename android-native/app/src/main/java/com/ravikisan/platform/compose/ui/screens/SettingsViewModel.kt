@@ -3,6 +3,7 @@ package com.ravikisan.platform.compose.ui.screens
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ravikisan.platform.compose.core.contract.UserDto
+import com.ravikisan.platform.compose.core.theme.ThemeIntensity
 import com.ravikisan.platform.compose.core.theme.ThemeMode
 import com.ravikisan.platform.compose.core.theme.ThemePreference
 import com.ravikisan.platform.compose.data.api.AuthRepository
@@ -29,6 +30,8 @@ data class SettingsUiState(
     val signingOut: Boolean = false,
     val message: String? = null,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val themesEnabled: Boolean = true,
+    val themeIntensity: ThemeIntensity = ThemeIntensity.MID,
 )
 
 @HiltViewModel
@@ -49,7 +52,11 @@ class SettingsViewModel @Inject constructor(
     }
 
     private fun loadThemeMode() {
-        _state.value = _state.value.copy(themeMode = themePreference.getThemeMode())
+        _state.value = _state.value.copy(
+            themeMode = themePreference.getThemeMode(),
+            themesEnabled = themePreference.isThemesEnabled(),
+            themeIntensity = themePreference.getThemeIntensity(),
+        )
     }
 
     /** Re-read the session (on screen entry and on every resume). */
@@ -62,6 +69,19 @@ class SettingsViewModel @Inject constructor(
     fun setThemeMode(mode: ThemeMode) {
         themePreference.setThemeMode(mode)
         _state.value = _state.value.copy(themeMode = mode, message = "Theme updated")
+    }
+
+    fun setThemesEnabled(enabled: Boolean) {
+        themePreference.setThemesEnabled(enabled)
+        _state.value = _state.value.copy(
+            themesEnabled = enabled,
+            message = if (enabled) "Custom themes enabled" else "Plain theme active",
+        )
+    }
+
+    fun setThemeIntensity(intensity: ThemeIntensity) {
+        themePreference.setThemeIntensity(intensity)
+        _state.value = _state.value.copy(themeIntensity = intensity, message = "Theme intensity set to ${intensity.displayLabel}")
     }
 
     /**

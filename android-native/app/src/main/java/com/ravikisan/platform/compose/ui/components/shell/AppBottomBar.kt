@@ -4,6 +4,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,6 +33,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
+import com.ravikisan.platform.compose.ui.theme.LocalRnPalette
 import com.ravikisan.platform.compose.ui.theme.RnMotion
 
 /**
@@ -49,13 +51,14 @@ fun AppBottomBar(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
+    val palette = LocalRnPalette.current
     Surface(
-        color = colors.background.copy(alpha = 0.95f),
+        color = colors.surfaceContainerLowest.copy(alpha = if (palette.isDarkCanvas) 0.78f else 0.94f),
         contentColor = colors.onBackground,
         modifier = modifier.fillMaxWidth(),
     ) {
         Column(Modifier.navigationBarsPadding()) {
-            HorizontalDivider(color = colors.outline.copy(alpha = 0.6f))
+            HorizontalDivider(color = palette.cardBorder)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -75,7 +78,11 @@ fun AppBottomBar(
                         label = "tabTint",
                     )
                     val pillColor by animateColorAsState(
-                        targetValue = if (active) colors.primary.copy(alpha = 0.12f) else Color.Transparent,
+                        targetValue = if (active) {
+                            colors.primary.copy(alpha = if (palette.isDarkCanvas) 0.22f else 0.14f)
+                        } else {
+                            Color.Transparent
+                        },
                         animationSpec = tween(RnMotion.FAST_MS, easing = RnMotion.EnterEasing),
                         label = "tabPillColor",
                     )
@@ -103,7 +110,11 @@ fun AppBottomBar(
                             modifier = Modifier
                                 .size(width = 48.dp, height = 28.dp)
                                 .clip(CircleShape)
-                                .background(pillColor),
+                                .background(pillColor)
+                                .then(
+                                    if (active) Modifier.border(1.dp, colors.primary.copy(alpha = 0.28f), CircleShape)
+                                    else Modifier,
+                                ),
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
