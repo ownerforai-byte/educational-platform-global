@@ -68,7 +68,7 @@ class MainActivity : ComponentActivity() {
                 )
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                setRecentsScreenshotEnabled(false)
+                setRecentsScreenshotEnabled(ALLOW_SCREEN_CAPTURE)
             }
             enableEdgeToEdge()
             runCatching { initFcmNotifications() }
@@ -239,8 +239,12 @@ class MainActivity : ComponentActivity() {
     }
 
     companion object {
-        /** Owner-controlled kill switch for the screenshot block. */
-        const val ALLOW_SCREEN_CAPTURE: Boolean = false
+        /**
+         * Owner-controlled switch for allowing/blocking screenshots & screen recording.
+         * - `true`: screenshots, screen recording, and recents previews are enabled.
+         * - `false`: sets `FLAG_SECURE` and disables recents previews.
+         */
+        const val ALLOW_SCREEN_CAPTURE: Boolean = true
 
         /** Extra keys written by [RnFirebaseMessagingService] or FCM background data. */
         const val EXTRA_NAVIGATE_TO: String = "navigateTo"
