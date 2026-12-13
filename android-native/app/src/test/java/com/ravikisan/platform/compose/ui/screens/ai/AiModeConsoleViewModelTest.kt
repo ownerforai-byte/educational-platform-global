@@ -80,7 +80,7 @@ class AiModeConsoleViewModelTest {
         console.start()
         console.send("derive lens maker")
         val (persistSession, turns) = repo.savedTurns.single()
-        assertTrue(persistSession.startsWith("t-"))
+        assertTrue(persistSession.startsWith("${AiHistorySessions.CONSOLE}:"))
         assertEquals(2, turns.size)
         assertEquals(repo.streamCalls.single().session, persistSession)
     }

@@ -33,7 +33,7 @@ class AiDiagramsViewModelTest {
         val call = repo.streamCalls.single()
         assertEquals("diagram", call.task)
         assertEquals("Chemistry", call.subject)
-        assertTrue(call.session!!.startsWith("diagram:"))
+        assertTrue(call.session!!.startsWith("${AiHistorySessions.DIAGRAMS}:"))
         assertEquals(
             "Draw the detailed diagram for this Chemistry topic, in English:\n\nlabelled human heart",
             call.turns.single().content,
@@ -59,7 +59,7 @@ class AiDiagramsViewModelTest {
         assertEquals(false, last.isStreaming)
         assertEquals(false, hub.isStreaming.value)
         // The turn persists to the diagram history session.
-        assertTrue(repo.savedTurns.single().first.startsWith("diagram:"))
+        assertTrue(repo.savedTurns.single().first.startsWith("${AiHistorySessions.DIAGRAMS}:"))
     }
 
     @Test

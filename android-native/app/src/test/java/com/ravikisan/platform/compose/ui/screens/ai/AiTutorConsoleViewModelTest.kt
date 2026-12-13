@@ -42,7 +42,8 @@ class AiTutorConsoleViewModelTest {
             sessionsResult = Result.success(
                 ChatSessionsResponseDto(
                     sessions = listOf(
-                        ChatSessionSummaryDto(session = "default", messages = 4, preview = "capacitors"),
+                        ChatSessionSummaryDto(session = "tool:tutor:abc", messages = 4, preview = "capacitors"),
+                        ChatSessionSummaryDto(session = "default", messages = 3, preview = "veer chat"),
                         ChatSessionSummaryDto(session = "subj:physics:t-1", messages = 2, preview = "lens"),
                     ),
                 ),
@@ -54,7 +55,7 @@ class AiTutorConsoleViewModelTest {
         }
         val console = vm(repo, session)
         assertTrue(console.unlocked)
-        assertEquals(listOf("default"), console.state.value.sessions.map { it.session })
+        assertEquals(listOf("tool:tutor:abc"), console.state.value.sessions.map { it.session })
     }
 
     @Test
@@ -87,7 +88,11 @@ class AiTutorConsoleViewModelTest {
 
     @Test
     fun `delete clears the session server-side and drops it from the rail`() {
-        val repo = FakeAiChatRepository().apply {
+        val repo = object : FakeAiChatRepository() {
+            override suspend fun clearChatHistory(session: String?) = super.clearChatHistory(session).also {
+                sessionsResult = Result.success(ChatSessionsResponseDto(sessions = emptyList()))
+            }
+        }.apply {
             sessionsResult = Result.success(
                 ChatSessionsResponseDto(sessions = listOf(ChatSessionSummaryDto(session = "t-old", messages = 2))),
             )
