@@ -62,6 +62,7 @@ interface FollowUpEntry {
   loading: boolean;
   streaming: boolean;
   headline: string;
+  theory: string;
   summary: string;
   facts: PageAgentFact[];
   questions: PageAgentQuestion[];
@@ -85,14 +86,23 @@ function errorText(error: unknown, fallback: string): string {
     : fallback;
 }
 
-/** Port of Android's `agentTreeMarkdown`: root title, summary, one branch per fact. */
+/** Port of Android's `agentTreeMarkdown`: root title, THEORY first, then the
+ * classification tree (summary branches + one branch per fact). */
 export function agentTreeMarkdown(
   title: string,
   summary: string,
   factsHeading: string,
   facts: PageAgentFact[],
+  theory = "",
 ): string {
   const lines: string[] = [`# ${title.replace(/\n/g, " ").trim()}`];
+  if (theory.trim()) {
+    lines.push("", "## Theory", "");
+    for (const line of theory.split("\n")) {
+      const lead = line.trimStart();
+      lines.push(lead.startsWith("# ") ? `#${lead}` : line);
+    }
+  }
   if (summary.trim()) {
     lines.push("");
     for (const line of summary.split("\n")) {
@@ -100,26 +110,37 @@ export function agentTreeMarkdown(
       lines.push(lead.startsWith("# ") ? `#${lead}` : line);
     }
   }
-  lines.push("", `## ${factsHeading}`, "");
-  for (const fact of facts) {
-    lines.push(`### ${fact.label.replace(/\n/g, " ").trim() || "Note"}`);
-    if (fact.detail.trim()) lines.push(fact.detail.trim());
-    lines.push("");
+  if (facts.length > 0) {
+    lines.push("", `## ${factsHeading}`, "");
+    for (const fact of facts) {
+      lines.push(`### ${fact.label.replace(/\n/g, " ").trim() || "Note"}`);
+      if (fact.detail.trim()) lines.push(fact.detail.trim());
+      lines.push("");
+    }
   }
   return lines.join("\n");
 }
 
 function buildStreamPrompt(context: PageAgentContext, question: string): string {
+  const ioeAllowed = [context.route, context.pageTitle, context.subject, context.topic, context.frameSummary]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase()
+    .includes("ioe");
+  const scopeLine = ioeAllowed
+    ? "Scope: education only — NEB Class 11/12, CEE, and IOE (this is an IOE portal/related page). Show only education info/facts in that scope; never other boards/exams or non-education content."
+    : "Scope: education only — NEB Class 11/12 and CEE. Show only education info/facts in that scope; IOE only on IOE portal/related pages, never other boards/exams or non-education content. If the question is outside NEB/CEE education scope, say so in one line and redirect to the closest in-scope study help instead of inventing facts.";
   const parts = [`I am studying the page "${context.pageTitle}"`];
   if (context.subject) parts.push(` (subject: ${context.subject})`);
   if (context.topic) parts.push(`, topic: ${context.topic}`);
   if (context.frameSummary) parts.push(`. On screen: ${context.frameSummary.slice(0, 300)}`);
   parts.push(
     `.\n\nQuestion: ${question}`,
-    "\n\nFormat the answer as a classification tree: begin with one '# ' line naming the topic, " +
-      "then '## ' main branches and '### ' sub-branches. Under every branch write short, " +
+    `\n\n${scopeLine}\n\nFormat the answer with THEORY FIRST, then a classification tree (like the app's tutor): begin with one '# ' line naming the topic, ` +
+      "then a '## Theory' section teaching the root first (what it IS, the law/definition it rests on, then each idea it needs in the order it builds: mechanism, formula with units, conditions, exceptions, exam traps), " +
+      "then '## ' main classification branches and '### ' sub-branches. Under every branch write short, " +
       "information-dense bullet notes (one idea each: definitions, formulas with units, " +
-      "examples, exceptions, exam traps). Prefer more detail in compact bullets over long paragraphs.",
+      "examples, exceptions, exam traps). Prefer more detail in compact bullets over long paragraphs. Never put the tree before the theory.",
   );
   return parts.join("");
 }
@@ -151,23 +172,25 @@ function AgentBadge({ text, web = false }: { text: string; web?: boolean }) {
 
 function KnowledgeTree({
   title,
+  theory = "",
   summary,
   factsHeading,
   facts,
 }: {
   title: string;
+  theory?: string;
   summary: string;
   factsHeading: string;
   facts: PageAgentFact[];
 }) {
   const usable = facts.filter((fact) => fact.label.trim() || fact.detail.trim());
-  if (!summary.trim() && usable.length === 0) return null;
+  if (!theory.trim() && !summary.trim() && usable.length === 0) return null;
   const shortTitle = title.replace(/\n/g, " ").trim().slice(0, 80);
   return (
     <InteractiveMarkdown
       content={
-        usable.length > 0
-          ? agentTreeMarkdown(shortTitle, summary, factsHeading, usable)
+        theory.trim() || usable.length > 0
+          ? agentTreeMarkdown(shortTitle, summary, factsHeading, usable, theory)
           : summary
       }
       className="chat-reading [&_h1]:text-sm [&_h2]:text-xs [&_h3]:text-xs"
@@ -324,6 +347,7 @@ export function PageAgentOverlay() {
   const [loading, setLoading] = useState(false);
   const [asking, setAsking] = useState(false);
   const [headline, setHeadline] = useState("");
+  const [theory, setTheory] = useState("");
   const [summary, setSummary] = useState("");
   const [facts, setFacts] = useState<PageAgentFact[]>([]);
   const [questions, setQuestions] = useState<PageAgentQuestion[]>([]);
@@ -453,6 +477,7 @@ export function PageAgentOverlay() {
   const applyResponse = useCallback((response: PageAgentResponse, reset: boolean) => {
     if (reset) {
       setHeadline(response.headline);
+      setTheory(response.theory ?? "");
       setSummary(response.summary);
       setFacts(response.keyFacts ?? []);
       setQuestions(response.questions ?? []);
@@ -463,6 +488,7 @@ export function PageAgentOverlay() {
       setFacts((prev) => mergeBy(prev, response.keyFacts ?? [], (f) => f.label.trim().toLowerCase()));
       setQuestions((prev) => mergeBy(prev, response.questions ?? [], (q) => q.question.trim().toLowerCase()));
       setSources((prev) => mergeBy(prev, response.sources ?? [], (s) => s.url));
+      setTheory((prev) => prev || (response.theory ?? ""));
       setSummary((prev) => prev || response.summary);
     }
     setWebSearchUsed((prev) => prev || response.webSearchUsed);
@@ -543,6 +569,7 @@ export function PageAgentOverlay() {
     batchRef.current = 1;
     fetchedSignatureRef.current = null;
     setHeadline("");
+    setTheory("");
     setSummary("");
     setFacts([]);
     setQuestions([]);
@@ -572,18 +599,18 @@ export function PageAgentOverlay() {
 
   const historyForFollowUp = useCallback((): PageAgentChatTurn[] => {
     const turns: PageAgentChatTurn[] = [];
-    if (summary.trim()) {
-      const digest = `${summary}${questions.length ? `\nGenerated questions covered: ${questions.slice(0, 4).map((q) => q.question).join("; ")}` : ""}`.slice(0, 950);
+    if (theory.trim() || summary.trim()) {
+      const digest = `${theory ? `${theory}\n` : ""}${summary}${questions.length ? `\nGenerated questions covered: ${questions.slice(0, 4).map((q) => q.question).join("; ")}` : ""}`.slice(0, 950);
       turns.push({ role: "assistant", content: digest });
     }
     for (const entry of followUps) {
       if (entry.loading || entry.error) continue;
       turns.push({ role: "user", content: entry.userPrompt.slice(0, 500) });
-      const assistantText = (entry.summary || entry.facts.map((f) => `${f.label}: ${f.detail}`).join("; ")).slice(0, 950);
+      const assistantText = `${entry.theory ? `${entry.theory}\n` : ""}${entry.summary || entry.facts.map((f) => `${f.label}: ${f.detail}`).join("; ")}`.slice(0, 950);
       if (assistantText.trim()) turns.push({ role: "assistant", content: assistantText });
     }
     return turns.slice(-10);
-  }, [summary, questions, followUps]);
+  }, [theory, summary, questions, followUps]);
 
   const askFollowUp = useCallback(
     async (raw: string) => {
@@ -607,6 +634,7 @@ export function PageAgentOverlay() {
           loading: true,
           streaming: false,
           headline: "",
+          theory: "",
           summary: "",
           facts: [],
           questions: [],
@@ -640,6 +668,7 @@ export function PageAgentOverlay() {
         patchEntry({
           loading: false,
           headline: response.headline || prompt,
+          theory: response.theory ?? "",
           summary: response.summary,
           facts: response.keyFacts ?? [],
           questions: response.questions ?? [],
@@ -792,12 +821,12 @@ export function PageAgentOverlay() {
                   Sign in
                 </Link>
               </div>
-            ) : loading && facts.length === 0 && questions.length === 0 && !summary ? (
+            ) : loading && facts.length === 0 && questions.length === 0 && !summary && !theory ? (
               <p className="flex items-center gap-2 py-6 text-xs text-muted-foreground">
                 <Loader2 className="h-4 w-4 animate-spin text-primary" aria-hidden />
                 Loading insights for &ldquo;{context.pageTitle}&rdquo;&hellip;
               </p>
-            ) : error && facts.length === 0 && questions.length === 0 && !summary ? (
+            ) : error && facts.length === 0 && questions.length === 0 && !summary && !theory ? (
               <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-3">
                 <p className="text-xs leading-relaxed text-destructive">{error}</p>
                 <button
@@ -813,6 +842,7 @@ export function PageAgentOverlay() {
                 {error && <p className="text-[11px] text-destructive">{error}</p>}
                 <KnowledgeTree
                   title={displayHeadline}
+                  theory={theory}
                   summary={summary}
                   factsHeading={FACTS_HEADINGS[context.template]}
                   facts={facts}
@@ -856,6 +886,7 @@ export function PageAgentOverlay() {
                             <>
                               <KnowledgeTree
                                 title={entry.headline || entry.userPrompt}
+                                theory={entry.theory}
                                 summary={entry.summary}
                                 factsHeading="Key Takeaways"
                                 facts={entry.facts}

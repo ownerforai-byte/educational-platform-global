@@ -35,6 +35,7 @@ interface PageAgentRepository {
 @Serializable
 internal data class FallbackStructuredPayload(
     val headline: String = "",
+    val theory: String = "",
     val summary: String = "",
     val keyFacts: List<PageAgentFactDto> = emptyList(),
     val questions: List<PageAgentQuestionDto> = emptyList(),
@@ -179,6 +180,7 @@ class NetworkPageAgentRepository @Inject constructor(
 
         val headline = lanes.firstNotNullOfOrNull { it.headline.takeIf { s -> s.isNotBlank() } }
             ?: request.pageTitle
+        val theory = lanes.firstNotNullOfOrNull { it.theory.takeIf { s -> s.isNotBlank() } } ?: ""
         val summary = lanes
             .map { it.summary.trim() }
             .filter { it.isNotBlank() }
@@ -205,6 +207,7 @@ class NetworkPageAgentRepository @Inject constructor(
                 template = template,
                 assignedModel = lanes.first().assignedModel,
                 headline = headline,
+                theory = theory,
                 summary = summary,
                 keyFacts = mergedFacts,
                 questions = mergedQuestions,
@@ -223,23 +226,32 @@ class NetworkPageAgentRepository @Inject constructor(
         val historyTurns = request.history.takeLast(6).map { turn ->
             AiClusterMessageDto(role = turn.role, content = turn.content)
         }
+        val ioeText = listOfNotNull(
+            request.route, request.pageTitle, request.subject, request.topic, request.frameSummary,
+        ).joinToString(" ").lowercase()
+        val scopeLine = if ("ioe" in ioeText) {
+            "Scope: education only — NEB Class 11/12, CEE, and IOE (this is an IOE portal/related page). Show only education info/facts in that scope."
+        } else {
+            "Scope: education only — NEB Class 11/12 and CEE. Show only education info/facts in that scope; IOE only on IOE portal/related pages. Outside that scope, say so in one line and redirect instead of inventing facts."
+        }
         val prompt = buildString {
             append("Context page: \"").append(request.pageTitle).append('"')
             append(" (route: ").append(request.route).append(", template: ").append(request.template ?: "general").append("). ")
             request.subject?.takeIf { it.isNotBlank() }?.let { append("Subject: ").append(it).append(". ") }
             request.topic?.takeIf { it.isNotBlank() }?.let { append("Topic: ").append(it).append(". ") }
             request.frameSummary?.takeIf { it.isNotBlank() }?.let { append("Current frame: ").append(it.take(300)).append(". ") }
+            append("\n").append(scopeLine).append(' ')
             val q = request.userQuery?.trim()
             if (!q.isNullOrEmpty()) {
                 append("\nStudent question: ").append(q)
-                append("\nOrganise the answer as a classification hierarchy (## Branch headings and - **Key Term**: explanation bullets) with formulas in LaTeX and 1-2 worked examples.")
+                append("\nAnswer THEORY FIRST then a classification tree, like the app's tutor: teach the root first (what it IS, the law/definition it rests on, then each idea it needs in building order: mechanism, formula with units, conditions, exceptions, exam traps), THEN organise the classification hierarchy (## Branch headings and - **Key Term**: explanation bullets) with formulas in LaTeX and 1-2 worked examples.")
             } else {
-                append("\nPresent structured classification branches (## Category headings and **Key Term**: crisp takeaway points) tailored to this page template.")
+                append("\nPresent THEORY FIRST (root definition/law/mechanism in building order), then structured classification branches (## Category headings and **Key Term**: crisp takeaway points) tailored to this page template.")
             }
             if (request.excludePrompts.isNotEmpty()) {
                 append("\nAvoid repeating: ").append(request.excludePrompts.take(8).joinToString("; "))
             }
-            append("\nReply in JSON ONLY with keys {\"headline\":\"...\",\"summary\":\"...\",\"keyFacts\":[{\"label\":\"Branch / Concept\",\"detail\":\"**Key term** concise note...\"}],\"questions\":[{\"question\":\"...\",\"type\":\"short\",\"answer\":\"...\",\"explanation\":\"...\"}]}.")
+            append("\nReply in JSON ONLY with keys {\"headline\":\"...\",\"theory\":\"Theory first: root definition/law, then each needed idea in building order...\",\"summary\":\"Classification tree overview...\",\"keyFacts\":[{\"label\":\"Branch / Concept\",\"detail\":\"**Key term** concise note...\"}],\"questions\":[{\"question\":\"...\",\"type\":\"short\",\"answer\":\"...\",\"explanation\":\"...\"}]}.")
         }
         return AiClusterChatRequestDto(
             messages = historyTurns + AiClusterMessageDto(role = "user", content = prompt),
@@ -253,6 +265,14 @@ class NetworkPageAgentRepository @Inject constructor(
         request: PageAgentRequestDto,
         provider: String,
     ): AiClusterChatRequestDto {
+        val ioeText = listOfNotNull(
+            request.route, request.pageTitle, request.subject, request.topic, request.frameSummary,
+        ).joinToString(" ").lowercase()
+        val scopeLine = if ("ioe" in ioeText) {
+            "Scope: education only — NEB Class 11/12, CEE, and IOE (this is an IOE portal/related page); only education info/facts in that scope."
+        } else {
+            "Scope: education only — NEB Class 11/12 and CEE; only education info/facts in that scope (IOE only on IOE portal/related pages)."
+        }
         val prompt = buildString {
             append("Focus strictly on applied data, formulas/units/exceptions/exam traps for \"")
             append(request.pageTitle).append('"')
@@ -262,7 +282,8 @@ class NetworkPageAgentRepository @Inject constructor(
             request.userQuery?.takeIf { it.isNotBlank() }?.let {
                 append("Address follow-up: ").append(it).append(' ')
             }
-            append("Organise applied data, classification branches, formulas/units/exceptions and exam traps as **Key Term** cards in JSON ONLY with {\"headline\":\"...\",\"summary\":\"\",\"keyFacts\":[{\"label\":\"...\",\"detail\":\"...\"}],\"questions\":[]}.")
+            append(scopeLine).append(' ')
+            append("Organise applied data, classification branches, formulas/units/exceptions and exam traps as **Key Term** cards in JSON ONLY with {\"headline\":\"...\",\"theory\":\"Theory first: root definition/law/mechanism in building order...\",\"summary\":\"Classification tree overview...\",\"keyFacts\":[{\"label\":\"...\",\"detail\":\"...\"}],\"questions\":[]}.")
         }
         return AiClusterChatRequestDto(
             messages = listOf(AiClusterMessageDto(role = "user", content = prompt)),
@@ -301,6 +322,7 @@ class NetworkPageAgentRepository @Inject constructor(
             lensTitle = lensTitle,
             assignedModel = PageAgentModelDto(provider = provider, role = lensTitle),
             headline = parsed.headline,
+            theory = parsed.theory,
             summary = parsed.summary,
             keyFacts = parsed.keyFacts,
             questions = parsed.questions,
@@ -355,7 +377,7 @@ class NetworkPageAgentRepository @Inject constructor(
             val decoded = runCatching {
                 json.decodeFromString(FallbackStructuredPayload.serializer(), jsonSlice)
             }.getOrNull()
-            if (decoded != null && (decoded.summary.isNotBlank() || decoded.keyFacts.isNotEmpty() || decoded.questions.isNotEmpty())) {
+            if (decoded != null && (decoded.theory.isNotBlank() || decoded.summary.isNotBlank() || decoded.keyFacts.isNotEmpty() || decoded.questions.isNotEmpty())) {
                 return decoded.copy(headline = decoded.headline.ifBlank { fallbackTitle })
             }
         }

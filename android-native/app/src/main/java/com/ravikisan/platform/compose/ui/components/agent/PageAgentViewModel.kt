@@ -35,6 +35,8 @@ data class PageAgentFollowUpEntry(
     /** True while the live chat stream is still painting [summary]. */
     val streaming: Boolean = false,
     val headline: String = "",
+    /** Theory first, rendered above the classification tree ([summary] + [facts]). */
+    val theory: String = "",
     val summary: String = "",
     val facts: List<PageAgentFactDto> = emptyList(),
     val questions: List<PageAgentQuestionDto> = emptyList(),
@@ -62,6 +64,8 @@ data class PageAgentUiState(
     val hasFetchedCurrentContext: Boolean = false,
     val assignedModel: PageAgentModelDto? = null,
     val headline: String = "",
+    /** Theory first, rendered above the classification tree ([summary] + [facts]). */
+    val theory: String = "",
     val summary: String = "",
     val facts: List<PageAgentFactDto> = emptyList(),
     val questions: List<PageAgentQuestionDto> = emptyList(),
@@ -173,6 +177,7 @@ class PageAgentViewModel private constructor(
             hasFetchedCurrentContext = false,
             assignedModel = null,
             headline = "",
+            theory = "",
             summary = "",
             facts = emptyList(),
             questions = emptyList(),
@@ -305,6 +310,7 @@ class PageAgentViewModel private constructor(
                         userPrompt = trimmed,
                         loading = false,
                         headline = response.headline.ifBlank { trimmed },
+                        theory = response.theory,
                         summary = response.summary,
                         facts = response.keyFacts,
                         questions = response.questions,
@@ -422,6 +428,7 @@ class PageAgentViewModel private constructor(
                             entry.copy(
                                 loading = false,
                                 headline = response.headline.ifBlank { entry.headline.ifBlank { prompt } },
+                                theory = entry.theory.ifBlank { response.theory },
                                 summary = if (entry.summary.isBlank()) response.summary else entry.summary,
                                 facts = response.keyFacts,
                                 questions = response.questions,
@@ -445,7 +452,7 @@ class PageAgentViewModel private constructor(
             return
         }
         val entry = latest.followUps[entryIndex]
-        val isEmpty = entry.summary.isBlank() && entry.facts.isEmpty() && entry.questions.isEmpty()
+        val isEmpty = entry.theory.isBlank() && entry.summary.isBlank() && entry.facts.isEmpty() && entry.questions.isEmpty()
         if (isEmpty && (streamSaw401 || structuredSaw401)) {
             _state.value = latest.copy(
                 requiresLogin = true,
@@ -479,10 +486,20 @@ class PageAgentViewModel private constructor(
             append("\nVisible page content: ").append(it.take(500))
         }
         append("\n\nQuestion: ").append(question)
+        val ioeText = listOfNotNull(
+            context.route, context.pageTitle, context.subject, context.topic, context.frameSummary,
+        ).joinToString(" ").lowercase()
+        val scopeLine = if ("ioe" in ioeText) {
+            "Scope: education only — NEB Class 11/12, CEE, and IOE (this is an IOE portal/related page). Show only education info/facts in that scope; never other boards/exams or non-education content."
+        } else {
+            "Scope: education only — NEB Class 11/12 and CEE. Show only education info/facts in that scope; IOE only on IOE portal/related pages, never other boards/exams or non-education content. If the question is outside NEB/CEE education scope, say so in one line and redirect to the closest in-scope study help instead of inventing facts."
+        }
+        append("\n\n").append(scopeLine)
         append(
-            "\n\nReply as a deep, well-organized classification tree that teaches maximum detail concisely:\n" +
+            "\n\nReply with THEORY FIRST, then a deep, well-organized classification tree that teaches maximum detail concisely (like the app's tutor):\n" +
                 "- Start with `# <Head Topic>`.\n" +
-                "- Use numbered primary branches `## 1. <Branch>`, `## 2. <Branch>`, `## 3. <Branch>` (add as many natural branches as the topic needs, e.g. 3 to 6+).\n" +
+                "- THEORY FIRST: next write `## Theory` and teach the root first — what it IS, the law/definition/condition it rests on, then EVERY idea it needs in the order it builds (one idea per step: terminology, mechanism/structure, governing formula with units, conditions, exceptions, exam traps) as compact `- ` bullet notes. Never merge theory into the tree or repeat it there.\n" +
+                "- THEN the classification tree: use numbered primary branches `## 1. <Branch>`, `## 2. <Branch>`, `## 3. <Branch>` (add as many natural branches as the topic needs, e.g. 3 to 6+).\n" +
                 "- Break sub-concepts deeper using `### <Secondary Branch>`, `#### <Tertiary Branch>`, `##### <Tetra Branch>`, and `###### <Penta Branch>` wherever sub-classification clarifies.\n" +
                 "- Under every branch write compact, dense `- ` bullet notes (one clear fact per bullet: definitions, formulas with units, rules, worked examples, contrasts, exceptions, and exam traps). Avoid long paragraphs.",
         )
@@ -536,8 +553,9 @@ class PageAgentViewModel private constructor(
 
     private fun buildConversationHistory(snapshot: PageAgentUiState): List<PageAgentChatTurnDto> {
         val turns = mutableListOf<PageAgentChatTurnDto>()
-        if (snapshot.summary.isNotBlank()) {
+        if (snapshot.theory.isNotBlank() || snapshot.summary.isNotBlank()) {
             val initialContextDigest = buildString {
+                if (snapshot.theory.isNotBlank()) append(snapshot.theory).append('\n')
                 append(snapshot.summary)
                 if (snapshot.questions.isNotEmpty()) {
                     append("\nGenerated questions covered: ")
@@ -548,8 +566,11 @@ class PageAgentViewModel private constructor(
         }
         snapshot.followUps.filter { !it.loading && it.error == null }.forEach { entry ->
             turns.add(PageAgentChatTurnDto(role = "user", content = entry.userPrompt.take(500)))
-            val assistantText = entry.summary.ifBlank {
-                entry.facts.joinToString("; ") { "${it.label}: ${it.detail}" }
+            val assistantText = buildString {
+                if (entry.theory.isNotBlank()) append(entry.theory).append('\n')
+                append(entry.summary.ifBlank {
+                    entry.facts.joinToString("; ") { "${it.label}: ${it.detail}" }
+                })
             }.take(950)
             if (assistantText.isNotBlank()) {
                 turns.add(PageAgentChatTurnDto(role = "assistant", content = assistantText))
@@ -655,6 +676,7 @@ class PageAgentViewModel private constructor(
                         hasFetchedCurrentContext = true,
                         assignedModel = response.assignedModel,
                         headline = response.headline.ifBlank { targetContext.pageTitle },
+                        theory = if (reset || latest.theory.isBlank()) response.theory else latest.theory,
                         summary = if (reset || latest.summary.isBlank()) response.summary else latest.summary,
                         facts = mergedFacts,
                         questions = mergedQuestions,
@@ -704,7 +726,7 @@ class PageAgentViewModel private constructor(
         targetBatch: Int,
     ) {
         val question = userQuery?.takeIf { it.isNotBlank() }
-            ?: "Build a complete, deep multi-level classification tree of key concepts, formulas, rules, examples, and exam traps for this active page."
+            ?: "Teach the theory first (root definition/law/mechanism in building order), then build a complete, deep multi-level classification tree of key concepts, formulas, rules, examples, and exam traps for this active page."
         val turns = listOf(AiChatTurn(role = "user", content = buildStreamPrompt(targetContext, question)))
         val request = PageAgentRequestDto(
             route = targetContext.route,
@@ -808,6 +830,7 @@ class PageAgentViewModel private constructor(
                             hasFetchedCurrentContext = true,
                             assignedModel = response.assignedModel,
                             headline = response.headline.ifBlank { latest.headline.ifBlank { targetContext.pageTitle } },
+                            theory = latest.theory.ifBlank { response.theory },
                             summary = if (latest.summary.isBlank()) response.summary else latest.summary,
                             facts = response.keyFacts,
                             questions = response.questions,
@@ -842,7 +865,7 @@ class PageAgentViewModel private constructor(
 
         val latest = _state.value
         if (latest.context.signature != targetSignature) return
-        val nothingLoaded = latest.summary.isBlank() && latest.facts.isEmpty() && latest.questions.isEmpty()
+        val nothingLoaded = latest.theory.isBlank() && latest.summary.isBlank() && latest.facts.isEmpty() && latest.questions.isEmpty()
         if (!latest.requiresLogin && nothingLoaded && (streamSaw401 || structuredSaw401)) {
             _state.value = latest.copy(
                 requiresLogin = true,
@@ -905,6 +928,7 @@ class PageAgentViewModel private constructor(
             prev.copy(
                 assignedModel = next.assignedModel,
                 headline = prev.headline.ifBlank { next.headline },
+                theory = prev.theory.ifBlank { next.theory },
                 summary = prev.summary.ifBlank { next.summary },
                 keyFacts = mergeFacts(prev.keyFacts, next.keyFacts),
                 questions = mergeQuestions(prev.questions, next.questions),

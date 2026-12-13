@@ -133,17 +133,26 @@ class ThemeParityTest {
     }
 
     @Test
-    fun `disabled plain mode forces neutral white cards and clears colour blobs`() {
+    fun `disabled plain mode uses web Modern NEB Light CSS colors instead of pure black`() {
         val plain = paletteForThemeMode(
             mode = ThemeMode.AURORA_MIX,
-            systemDark = false,
+            systemDark = true,
             themesEnabled = false,
             intensity = ThemeIntensity.MID,
         )
         assertFalse(plain.themesEnabled)
         assertFalse(plain.isDarkCanvas)
+        assertFalse(plain.isWelcomeDark)
         assertFalse(plain.isHeroVibrant)
         assertEquals(Color.White, plain.cardFill)
+        assertEquals(Color(0xFFF8FAFC), plain.colorScheme.background)
+        assertEquals(Color(0xFF0F172A), plain.colorScheme.onSurface)
+        assertEquals(Color(0xFF2563EB), plain.colorScheme.primary)
+        assertEquals(Color(0xFF0284C7), plain.colorScheme.secondary)
+        assertEquals(Color(0xFF7C3AED), plain.colorScheme.tertiary)
+        assertEquals(Color(0xFFD8E2EE), plain.cardBorder)
+        assertNotEquals(Color(0xFF09090B), plain.colorScheme.primary)
+        assertNotEquals(Color(0xFF09090B), plain.pillGradient.first())
         assertTrue(plain.ambientBlobs.isEmpty())
     }
 

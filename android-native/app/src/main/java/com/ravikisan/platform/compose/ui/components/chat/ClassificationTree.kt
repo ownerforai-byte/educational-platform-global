@@ -38,7 +38,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ravikisan.platform.compose.ui.theme.LocalRnDarkTheme
 import com.ravikisan.platform.compose.ui.theme.LocalRnPalette
+import com.ravikisan.platform.compose.ui.theme.RnAccent
 
 /**
  * AI "classification tree & connected note cards" view — draws every AI reply
@@ -506,12 +508,34 @@ private fun noteStyle(depth: Int): TextStyle = MaterialTheme.typography.bodySmal
 )
 
 @Composable
-private fun treeInk(): Color = MaterialTheme.colorScheme.onSurface
+private fun treeRootAccent(): Color = MaterialTheme.colorScheme.primary
+
+@Composable
+private fun treeBranchAccents(): List<Color> = if (LocalRnDarkTheme.current) {
+    listOf(
+        RnAccent.skyDark,
+        RnAccent.emeraldDark,
+        RnAccent.violetDark,
+        RnAccent.amberDark,
+        RnAccent.roseDark,
+        RnAccent.indigoDark,
+    )
+} else {
+    listOf(
+        RnAccent.sky,
+        RnAccent.emerald,
+        RnAccent.violet,
+        RnAccent.amber,
+        RnAccent.rose,
+        RnAccent.indigo,
+    )
+}
 
 @Composable
 internal fun ClassificationTree(root: TreeNode, modifier: Modifier = Modifier) {
     var wideHorizontal by rememberSaveable(root.title) { mutableStateOf(false) }
-    val ink = treeInk()
+    val rootAccent = treeRootAccent()
+    val branchAccents = treeBranchAccents()
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val availDp = maxWidth.value.coerceAtLeast(160f)
         if (!wideHorizontal) {
@@ -519,7 +543,8 @@ internal fun ClassificationTree(root: TreeNode, modifier: Modifier = Modifier) {
                 node = root,
                 depth = 0,
                 branchNumber = "",
-                accent = ink,
+                accent = rootAccent,
+                branchAccents = branchAccents,
                 availableWidthDp = availDp,
                 path = "0",
                 isRoot = true,
@@ -536,7 +561,8 @@ internal fun ClassificationTree(root: TreeNode, modifier: Modifier = Modifier) {
                     node = root,
                     depth = 0,
                     branchNumber = "",
-                    accent = ink,
+                    accent = rootAccent,
+                    branchAccents = branchAccents,
                     path = "0",
                     isRoot = true,
                     wideHorizontal = true,
@@ -553,6 +579,7 @@ private fun AdaptiveTreeBranch(
     depth: Int,
     branchNumber: String,
     accent: Color,
+    branchAccents: List<Color>,
     availableWidthDp: Float,
     path: String,
     isRoot: Boolean = false,
@@ -604,13 +631,15 @@ private fun AdaptiveTreeBranch(
                         val child = node.children[childIdx]
                         val w = weights[colIdx]
                         val childNum = childNumber(branchNumber, childIdx)
+                        val childAccent = if (depth == 0) branchAccents[childIdx % branchAccents.size] else accent
                         val childAvail = (usableDp * (w / sumW)).coerceAtLeast(96f)
                         Box(Modifier.weight(w)) {
                             AdaptiveTreeBranch(
                                 node = child,
                                 depth = childDepth,
                                 branchNumber = childNum,
-                                accent = accent,
+                                accent = childAccent,
+                                branchAccents = branchAccents,
                                 availableWidthDp = childAvail,
                                 path = "$path.$childIdx",
                             )
@@ -670,11 +699,13 @@ private fun AdaptiveTreeBranch(
                         ) {
                             if (!isMultiCardRow) {
                                 val childIdx = row[0]
+                                val childAccent = if (depth == 0) branchAccents[childIdx % branchAccents.size] else accent
                                 AdaptiveTreeBranch(
                                     node = node.children[childIdx],
                                     depth = childDepth,
                                     branchNumber = childNumber(branchNumber, childIdx),
-                                    accent = accent,
+                                    accent = childAccent,
+                                    branchAccents = branchAccents,
                                     availableWidthDp = trunkAvailDp,
                                     path = "$path.$childIdx",
                                 )
@@ -696,13 +727,15 @@ private fun AdaptiveTreeBranch(
                                     ) {
                                         row.forEachIndexed { colIdx, childIdx ->
                                             val w = weights[colIdx]
+                                            val childAccent = if (depth == 0) branchAccents[childIdx % branchAccents.size] else accent
                                             val childAvail = (usableDp * (w / sumW)).coerceAtLeast(88f)
                                             Box(Modifier.weight(w)) {
                                                 AdaptiveTreeBranch(
                                                     node = node.children[childIdx],
                                                     depth = childDepth,
                                                     branchNumber = childNumber(branchNumber, childIdx),
-                                                    accent = accent,
+                                                    accent = childAccent,
+                                                    branchAccents = branchAccents,
                                                     availableWidthDp = childAvail,
                                                     path = "$path.$childIdx",
                                                 )
@@ -729,6 +762,7 @@ private fun HorizontalMindmapBranch(
     depth: Int,
     branchNumber: String,
     accent: Color,
+    branchAccents: List<Color>,
     path: String,
     isRoot: Boolean = false,
     wideHorizontal: Boolean = true,
@@ -804,11 +838,13 @@ private fun HorizontalMindmapBranch(
                             }
                             .padding(start = 10.dp),
                     ) {
+                        val childAccent = if (depth == 0) branchAccents[idx % branchAccents.size] else accent
                         HorizontalMindmapBranch(
                             node = child,
                             depth = depth + 1,
                             branchNumber = childNumber(branchNumber, idx),
-                            accent = accent,
+                            accent = childAccent,
+                            branchAccents = branchAccents,
                             path = "$path.$idx",
                         )
                     }
@@ -902,7 +938,7 @@ private fun TreeCard(
     val shape = RoundedCornerShape(if (depth == 0) 11.dp else 8.dp)
     val hasChildren = node.children.isNotEmpty()
     val cardBg = if (depth == 0) colors.surfaceVariant else colors.surface
-    val borderCol = if (depth == 0) accent.copy(alpha = 0.55f) else colors.outlineVariant
+    val borderCol = if (depth == 0) accent.copy(alpha = 0.48f) else accent.copy(alpha = 0.34f)
     val padH = if (depth >= 3) 6.dp else 7.dp
     val padV = if (depth >= 3) 4.dp else 5.dp
 
@@ -945,10 +981,10 @@ private fun TreeCard(
                     fontSize = 8.5.sp,
                     lineHeight = 10.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    color = palette.termHighlightFg,
+                    color = accent,
                     modifier = Modifier
                         .clip(RoundedCornerShape(4.dp))
-                        .background(palette.termHighlightBg)
+                        .background(accent.copy(alpha = 0.13f))
                         .padding(horizontal = 4.dp, vertical = 1.dp),
                 )
             } else {

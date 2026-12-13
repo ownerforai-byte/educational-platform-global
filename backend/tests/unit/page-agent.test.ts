@@ -3,6 +3,7 @@ import {
   buildPageAgentPrompt,
   buildPageSearchQuery,
   getThreeAgentsForTemplate,
+  isIoeContext,
   normalizePageTemplate,
   parsePageAgentJson,
   runPageAgent,
@@ -42,6 +43,7 @@ describe("page-agent 3 NVIDIA NIM agents", () => {
       "```json",
       JSON.stringify({
         headline: "Periodic Trends",
+        theory: "- **Effective nuclear charge**: rises across a period and pulls electrons inward.",
         summary: "Ionization energy increases across a period.",
         keyFacts: [{ label: "Atomic Radius", detail: "Decreases left to right" }],
         questions: [
@@ -60,12 +62,14 @@ describe("page-agent 3 NVIDIA NIM agents", () => {
 
     const ok = parsePageAgentJson(fenced, "Fallback", "periodic_table");
     expect(ok.headline).toBe("Periodic Trends");
+    expect(ok.theory).toContain("Effective nuclear charge");
     expect(ok.keyFacts).toHaveLength(1);
     expect(ok.questions[0]?.correctIndex).toBe(0);
     expect(ok.questions[0]?.options).toHaveLength(4);
 
     const broken = parsePageAgentJson("Plain text answer about Bernoulli.", "Bernoulli", "study_notes");
     expect(broken.headline).toBe("Bernoulli");
+    expect(broken.theory).toBe("");
     expect(broken.summary).toContain("Bernoulli");
     expect(broken.questions).toEqual([]);
   });
@@ -89,6 +93,7 @@ describe("page-agent 3 NVIDIA NIM agents", () => {
       }
       return JSON.stringify({
         headline: `Oxygen (${provider})`,
+        theory: `Theory from ${provider}: root law first.`,
         summary: `Response from ${provider}.`,
         keyFacts: [{ label: `Fact-${provider}`, detail: `Grounded detail from ${provider}` }],
         questions: [
@@ -136,6 +141,9 @@ describe("page-agent 3 NVIDIA NIM agents", () => {
     expect(response.agents[2]?.assignedModel.provider).toBe("nvidia");
 
     expect(response.webSearchUsed).toBe(true);
+    // Merged theory-first view comes from the concepts lane (nvidia).
+    expect(response.theory).toBe("Theory from nvidia: root law first.");
+    expect(response.agents[0]?.theory).toContain("Theory from nvidia");
     expect(response.sources).toHaveLength(1);
     expect(response.questions.length).toBeGreaterThanOrEqual(2);
     expect(response.batch).toBe(2);
@@ -166,6 +174,15 @@ describe("page-agent 3 NVIDIA NIM agents", () => {
       "",
     );
     expect(prompt.system).toContain("4-option MCQs");
+    // Theory first, then classification tree — in that order in the schema.
+    expect(prompt.system).toContain("THEORY FIRST");
+    expect(prompt.system).toContain('"theory"');
+    expect(prompt.system.indexOf('"theory"')).toBeLessThan(prompt.system.indexOf('"summary"'));
+    expect(prompt.system).toContain("classification tree");
+    // Education-only scope: NEB + CEE; IOE only on IOE portal/related pages.
+    expect(prompt.system).toContain("EDUCATION ONLY (NEB + CEE)");
+    expect(prompt.system).toContain("IOE content is OUT of scope here");
+    expect(prompt.system).not.toContain("IOE portal/related page): show only");
     expect(prompt.user).toContain("Batch Number: 3");
     expect(prompt.user).toContain("Old Question 1");
   });
@@ -206,5 +223,27 @@ describe("page-agent 3 NVIDIA NIM agents", () => {
     expect(firstCallMessages[1]?.role).toBe("assistant");
     expect(firstCallMessages[2]?.role).toBe("user");
     expect(firstCallMessages[3]?.content).toContain("Why is ionization energy of Oxygen lower than Nitrogen?");
+  });
+
+  it("restricts scope to NEB+CEE education, allowing IOE only on IOE portal/related pages", () => {
+    expect(isIoeContext({ route: "/ioe", pageTitle: "IOE Portal" })).toBe(true);
+    expect(isIoeContext({ route: "/study", pageTitle: "Physics", topic: "IOE entrance mock" })).toBe(true);
+    expect(isIoeContext({ route: "/periodic-table", pageTitle: "Oxygen" })).toBe(false);
+
+    const ioePrompt = buildPageAgentPrompt(
+      { route: "/ioe", pageTitle: "IOE Portal — Mock Test", template: "mcq" },
+      "mcq",
+      "",
+    );
+    expect(ioePrompt.system).toContain("NEB + CEE + IOE on this IOE portal/related page");
+
+    // Default lanes never search IOE; IOE lanes do.
+    for (const lane of getThreeAgentsForTemplate("mcq")) {
+      expect(lane.searchSuffix).not.toContain("IOE");
+      expect(lane.searchSuffix).not.toContain("NEET");
+    }
+    expect(
+      getThreeAgentsForTemplate("mcq", true).some((l) => l.searchSuffix.includes("IOE")),
+    ).toBe(true);
   });
 });

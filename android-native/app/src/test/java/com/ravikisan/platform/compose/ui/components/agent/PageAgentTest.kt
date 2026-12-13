@@ -295,6 +295,48 @@ class PageAgentTest {
     }
 
     @Test
+    fun `theory is carried into state and rendered before the classification tree`() = runTest {
+        val dispatcher = UnconfinedTestDispatcher(testScheduler)
+        val repo = FakePageAgentRepository { req ->
+            val q = req.userQuery
+            Result.success(
+                PageAgentResponseDto(
+                    template = req.template ?: "periodic_table",
+                    headline = req.pageTitle,
+                    theory = if (q != null) "Follow-up theory for: $q" else "Theory: effective nuclear charge rises across a period.",
+                    summary = if (q != null) "Answer for: $q" else "Initial Periodic Table briefing.",
+                    keyFacts = listOf(PageAgentFactDto("Fact", "Detail")),
+                ),
+            )
+        }
+        val vm = PageAgentViewModel(repo, CoroutineScope(SupervisorJob() + dispatcher))
+        vm.onContextChanged(PageAgentContextResolver.resolve("periodic-table"))
+        vm.open()
+
+        assertEquals(
+            "Theory: effective nuclear charge rises across a period.",
+            vm.state.value.theory,
+        )
+
+        vm.askCustom("Why does radius decrease?")
+        assertEquals("Follow-up theory for: Why does radius decrease?", vm.state.value.followUps[0].theory)
+        // History forwards the theory-first briefing to the next turn.
+        assertTrue(
+            repo.requests.last().history.any { it.content.contains("effective nuclear charge") },
+        )
+
+        val md = agentTreeMarkdown(
+            title = "Periodic Table",
+            summary = "Tree summary",
+            factsHeading = "Live Knowledge & Key Facts",
+            facts = listOf(PageAgentFactDto("Radius", "Decreases across a period")),
+            theory = "Theory text first",
+        )
+        assertTrue(md.indexOf("## Theory") in 0 until md.indexOf("Tree summary"))
+        assertTrue(md.indexOf("Theory text first") < md.indexOf("## Live Knowledge & Key Facts"))
+    }
+
+    @Test
     fun `unauthenticated user shows login prompt instead of fetching or showing error`() = runTest {
         val dispatcher = UnconfinedTestDispatcher(testScheduler)
         val repo = FakePageAgentRepository { req ->

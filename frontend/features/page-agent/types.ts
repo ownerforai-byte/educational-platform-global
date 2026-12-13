@@ -58,6 +58,8 @@ export interface PageAgentLane {
   agentId: string;
   lensTitle: string;
   headline: string;
+  /** Theory first, before the lane's classification tree. Empty on older payloads. */
+  theory?: string;
   summary: string;
   keyFacts: PageAgentFact[];
   questions: PageAgentQuestion[];
@@ -68,6 +70,8 @@ export interface PageAgentLane {
 export interface PageAgentResponse {
   template: PageAgentTemplateWire;
   headline: string;
+  /** Theory first (root definition/law/mechanism), then the classification tree. Empty on older payloads. */
+  theory?: string;
   summary: string;
   keyFacts: PageAgentFact[];
   questions: PageAgentQuestion[];

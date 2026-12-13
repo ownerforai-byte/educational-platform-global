@@ -298,6 +298,7 @@ private fun PageAgentPanel(
     }
 
     val displayHeadline = state.headline.ifBlank { state.context.pageTitle }
+    val displayTheory = state.theory
     val displaySummary = state.summary
     val displayFacts = state.facts
     val displayQuestions = state.questions
@@ -510,6 +511,7 @@ private fun PageAgentPanel(
                         if (state.context.template == PageAgentTemplate.MCQ) {
                             AgentKnowledgeTree(
                                 title = displayHeadline,
+                                theory = displayTheory,
                                 summary = displaySummary,
                                 factsHeading = "Exam Traps & Quick Facts",
                                 facts = displayFacts,
@@ -535,6 +537,7 @@ private fun PageAgentPanel(
                             }
                             AgentKnowledgeTree(
                                 title = displayHeadline,
+                                theory = displayTheory,
                                 summary = displaySummary,
                                 factsHeading = factsHeading,
                                 facts = displayFacts,
@@ -707,12 +710,12 @@ private fun FollowUpThreadItem(
             }
         }
 
-        // Agent reply card (plain white/black monochrome)
+        // Agent reply card
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(12.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
+                .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f), RoundedCornerShape(12.dp))
                 .background(MaterialTheme.colorScheme.surface)
                 .padding(10.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -725,13 +728,13 @@ private fun FollowUpThreadItem(
                     imageVector = Icons.Filled.AutoAwesome,
                     contentDescription = null,
                     modifier = Modifier.size(14.dp),
-                    tint = MaterialTheme.colorScheme.onSurface,
+                    tint = MaterialTheme.colorScheme.primary,
                 )
                 Text(
                     text = "Agent",
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = MaterialTheme.colorScheme.primary,
                 )
                 if (entry.webSearchUsed) {
                     AgentBadge(text = "Live Web", isWeb = true)
@@ -762,6 +765,7 @@ private fun FollowUpThreadItem(
                 else -> {
                     AgentKnowledgeTree(
                         title = entry.headline.ifBlank { entry.userPrompt },
+                        theory = entry.theory,
                         summary = entry.summary,
                         factsHeading = "Key Takeaways",
                         facts = entry.facts,
@@ -849,23 +853,25 @@ private fun AgentBadge(
 }
 
 /**
- * Agent insights as a classification tree: root = page/question, notes = the
- * summary, one branch per facts group and one sub-branch card per fact,
- * connected by wires with highlighted key terms and clickable cards.
+ * Agent insights as a classification tree: root = page/question, THEORY first,
+ * then the classification tree (summary branches, one branch per facts group
+ * and one sub-branch card per fact), connected by wires with highlighted key
+ * terms and clickable cards — the same shape as the app's tutor replies.
  */
 @Composable
 private fun AgentKnowledgeTree(
     title: String,
+    theory: String = "",
     summary: String,
     factsHeading: String,
     facts: List<PageAgentFactDto>,
 ) {
     val usable = facts.filter { it.label.isNotBlank() || it.detail.isNotBlank() }
-    if (summary.isBlank() && usable.isEmpty()) return
+    if (theory.isBlank() && summary.isBlank() && usable.isEmpty()) return
     val shortTitle = title.replace('\n', ' ').trim().let {
         if (it.length > 80) it.take(77).trimEnd() + "…" else it
     }
-    if (usable.isEmpty()) {
+    if (usable.isEmpty() && theory.isBlank()) {
         ChatMarkdown(
             content = summary,
             classificationTree = true,
@@ -874,8 +880,8 @@ private fun AgentKnowledgeTree(
         )
         return
     }
-    val markdown = remember(shortTitle, summary, factsHeading, usable) {
-        agentTreeMarkdown(shortTitle, summary, factsHeading, usable)
+    val markdown = remember(shortTitle, theory, summary, factsHeading, usable) {
+        agentTreeMarkdown(shortTitle, summary, factsHeading, usable, theory)
     }
     ChatMarkdown(
         content = markdown,
@@ -914,8 +920,21 @@ internal fun agentTreeMarkdown(
     summary: String,
     factsHeading: String,
     facts: List<PageAgentFactDto>,
+    theory: String = "",
 ): String = buildString {
     append("# ").append(title).append("\n\n")
+    if (theory.isNotBlank()) {
+        append("## Theory\n\n")
+        theory.lines().forEach { line ->
+            val lead = line.trimStart()
+            if (lead.startsWith("# ")) {
+                append("## ").append(lead.removePrefix("# ").trim()).append('\n')
+            } else {
+                append(line).append('\n')
+            }
+        }
+        append('\n')
+    }
     if (summary.isNotBlank()) {
         val lines = summary.lines()
         val hasSubBranches = lines.any { it.trimStart().startsWith("## ") }
@@ -932,11 +951,13 @@ internal fun agentTreeMarkdown(
         }
         append('\n')
     }
-    append("## ").append(factsHeading).append("\n\n")
-    facts.forEach { fact ->
-        append("### ").append(fact.label.ifBlank { "Note" }.replace('\n', ' ').trim()).append('\n')
-        if (fact.detail.isNotBlank()) append(fact.detail.trim()).append('\n')
-        append('\n')
+    if (facts.isNotEmpty()) {
+        append("## ").append(factsHeading).append("\n\n")
+        facts.forEach { fact ->
+            append("### ").append(fact.label.ifBlank { "Note" }.replace('\n', ' ').trim()).append('\n')
+            if (fact.detail.isNotBlank()) append(fact.detail.trim()).append('\n')
+            append('\n')
+        }
     }
 }
 

@@ -49,6 +49,7 @@ import { resolvePageAgentContext } from "@/features/page-agent/context";
 const BRIEFING = {
   template: "periodic_table",
   headline: "Periodic Trends",
+  theory: "- **Effective nuclear charge**: rises across a period and pulls electrons inward.",
   summary: "Atomic radius decreases across a period.",
   keyFacts: [{ label: "Atomic radius", detail: "Decreases left to right" }],
   questions: [
@@ -117,6 +118,18 @@ describe("PageAgentOverlay (web)", () => {
     expect(await screen.findByText(/Live Web/i)).toBeTruthy();
     expect(screen.getAllByText(/Decreases left to right/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/iupac\.org/i)).toBeTruthy();
+    // Theory first, then the classification tree: the theory section must
+    // render above the facts branch heading in the tree markdown.
+    const md =
+      screen
+        .getAllByTestId("md")
+        .map((el) => el.textContent ?? "")
+        .find((text) => text.includes("Effective nuclear charge")) ?? "";
+    const theoryIdx = md.indexOf("## Theory");
+    const factsIdx = md.indexOf("Periodic Trends & Element Data");
+    expect(theoryIdx).toBeGreaterThan(-1);
+    expect(theoryIdx).toBeLessThan(factsIdx);
+    expect(md).toContain("Effective nuclear charge");
   });
 
   it("reveals the answer and explanation when an MCQ option is picked", async () => {

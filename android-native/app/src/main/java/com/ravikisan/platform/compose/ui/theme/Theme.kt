@@ -36,11 +36,13 @@ val LocalRnMotionEnabled = staticCompositionLocalOf { true }
 /**
  * Global palette tokens shared across every screen and overlay.
  *
- * Strict rule: ALL content, info, and facts render in crisp Plain White & Black
- * (`Color.White` / `Color.Black` / `#09090B` ink / monochrome borders & term pills).
- * Custom theme colours & Light/Mid/Dark intensities appear ONLY on specific
- * highlighted areas (`Welcome / Auth` via [RnWelcomeThemeScope], Home hero banners,
- * active nav pill, top brand tile, Agent pill & panel top bar, and primary CTA buttons).
+ * - Plain Mode (`themesEnabled = false`): follows the website's default
+ *   "Modern NEB Light" CSS (`frontend/app/globals.css` `:root`) — soft `#F8FAFC`
+ *   canvas, crisp `#FFFFFF` cards, subtle slate borders (`#D8E2EE`), deep slate
+ *   ink (`#0F172A`), and clean web blue / cyan / violet accents across boxes,
+ *   fonts, and borders.
+ * - Custom themes (`themesEnabled = true`): vibrant palettes & intensities on
+ *   Welcome / Auth, Home hero banners, active nav pill, brand tile, and Agent pill.
  */
 data class RnGlobalPalette(
     val mode: ThemeMode,
@@ -58,8 +60,8 @@ data class RnGlobalPalette(
     val cardBorder: Color,
     val pillGradient: List<Color>,
     val swatch: List<Color>,
-    val termHighlightBg: Color = Color(0xFFF1F5F9),
-    val termHighlightFg: Color = Color(0xFF09090B),
+    val termHighlightBg: Color = Color(0xFFE0F2FE),
+    val termHighlightFg: Color = Color(0xFF0369A1),
     val colorScheme: ColorScheme,
     val welcomeScheme: ColorScheme = colorScheme,
     val welcomeCardFill: Color = Color.White.copy(alpha = 0.16f),
@@ -75,36 +77,41 @@ fun isSystemAnimationEnabled(context: android.content.Context): Boolean = runCat
     ) > 0f
 }.getOrDefault(true)
 
+/**
+ * Default web "Modern NEB Light" CSS palette (`frontend/app/globals.css` `:root`):
+ * soft `#F8FAFC` canvas, crisp `#FFFFFF` boxes, `#D8E2EE` borders, `#0F172A`
+ * deep slate ink, `#475569` muted labels, and simple mixed blue / sky / violet accents.
+ */
 private val PlainLightColors = lightColorScheme(
-    primary = Color(0xFF09090B),
+    primary = Color(0xFF2563EB),
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFF1F5F9),
-    onPrimaryContainer = Color(0xFF09090B),
-    secondary = Color(0xFF3F3F46),
+    primaryContainer = Color(0xFFDBEAFE),
+    onPrimaryContainer = Color(0xFF1E3A8A),
+    secondary = Color(0xFF0284C7),
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFF4F4F5),
-    onSecondaryContainer = Color(0xFF09090B),
-    tertiary = Color(0xFF52525B),
+    secondaryContainer = Color(0xFFE0F2FE),
+    onSecondaryContainer = Color(0xFF0C4A6E),
+    tertiary = Color(0xFF7C3AED),
     onTertiary = Color.White,
-    tertiaryContainer = Color(0xFFF4F4F5),
-    onTertiaryContainer = Color(0xFF09090B),
-    background = Color(0xFFFFFFFF),
-    onBackground = Color(0xFF09090B),
+    tertiaryContainer = Color(0xFFEDE9FE),
+    onTertiaryContainer = Color(0xFF4C1D95),
+    background = Color(0xFFF8FAFC),
+    onBackground = Color(0xFF0F172A),
     surface = Color(0xFFFFFFFF),
-    onSurface = Color(0xFF09090B),
-    surfaceVariant = Color(0xFFF5F5F6),
-    onSurfaceVariant = Color(0xFF3F3F46),
+    onSurface = Color(0xFF0F172A),
+    surfaceVariant = Color(0xFFEFF4FA),
+    onSurfaceVariant = Color(0xFF475569),
     surfaceContainerLowest = Color(0xFFFFFFFF),
-    surfaceContainerLow = Color(0xFFFFFFFF),
-    surfaceContainer = Color(0xFFF8F8F8),
-    surfaceContainerHigh = Color(0xFFF1F1F3),
-    surfaceContainerHighest = Color(0xFFE4E4E7),
-    outline = Color(0xFFD4D4D8),
-    outlineVariant = Color(0xFFE4E4E7),
+    surfaceContainerLow = Color(0xFFF8FAFC),
+    surfaceContainer = Color(0xFFF1F5F9),
+    surfaceContainerHigh = Color(0xFFE8EFF7),
+    surfaceContainerHighest = Color(0xFFDCE6F2),
+    outline = Color(0xFFCBD5E1),
+    outlineVariant = Color(0xFFD8E2EE),
     error = Color(0xFFDC2626),
     onError = Color.White,
     errorContainer = Color(0xFFFEE2E2),
-    onErrorContainer = Color(0xFF7F1D1D),
+    onErrorContainer = Color(0xFF991B1B),
 )
 
 private val PureWhiteColors = lightColorScheme(
@@ -465,13 +472,12 @@ fun paletteForThemeMode(
     intensity: ThemeIntensity = ThemeIntensity.MID,
 ): RnGlobalPalette {
     val resolved = if (mode == ThemeMode.SYSTEM) {
-        if (systemDark) ThemeMode.PURE_BLACK else ThemeMode.AURORA_MIX
+        if (systemDark) ThemeMode.DARK else ThemeMode.AURORA_MIX
     } else {
         mode
     }
 
     if (!themesEnabled) {
-        val spec = toneSpecFor(resolved)
         return RnGlobalPalette(
             mode = mode,
             themesEnabled = false,
@@ -479,21 +485,21 @@ fun paletteForThemeMode(
             isDarkCanvas = false,
             isWelcomeDark = false,
             isHeroVibrant = false,
-            canvasGradient = listOf(Color.White, Color.White, Color.White),
-            welcomeGradient = listOf(Color.White, Color(0xFFF8FAFC)),
-            highlightGradient = listOf(Color.White, Color.White),
+            canvasGradient = listOf(Color(0xFFF8FAFC), Color(0xFFF3F7FD), Color(0xFFF8FAFC)),
+            welcomeGradient = listOf(Color(0xFFF8FAFC), Color(0xFFEFF6FF), Color(0xFFF5F3FF)),
+            highlightGradient = listOf(Color(0xFFEFF6FF), Color(0xFFFFFFFF), Color(0xFFF5F3FF)),
             ambientBlobs = emptyList(),
             welcomeBlobs = emptyList(),
             cardFill = Color.White,
-            cardBorder = Color(0xFFE4E4E7),
-            pillGradient = listOf(Color(0xFF09090B), Color(0xFF27272A)),
-            swatch = listOf(spec.deep, spec.bright, spec.mixA),
-            termHighlightBg = Color(0xFFF1F5F9),
-            termHighlightFg = Color(0xFF09090B),
+            cardBorder = Color(0xFFD8E2EE),
+            pillGradient = listOf(Color(0xFF2563EB), Color(0xFF0284C7)),
+            swatch = listOf(Color(0xFF2563EB), Color(0xFF0EA5E9), Color(0xFF7C3AED)),
+            termHighlightBg = Color(0xFFE0F2FE),
+            termHighlightFg = Color(0xFF0369A1),
             colorScheme = PlainLightColors,
             welcomeScheme = PlainLightColors,
             welcomeCardFill = Color.White,
-            welcomeCardBorder = Color(0xFFE4E4E7),
+            welcomeCardBorder = Color(0xFFD8E2EE),
         )
     }
 

@@ -76,6 +76,8 @@ export interface PageAgentLaneResult {
     role: string;
   };
   headline: string;
+  /** Theory first: root definition/law and the ideas in the order they build. */
+  theory: string;
   summary: string;
   keyFacts: PageAgentFact[];
   questions: PageAgentQuestion[];
@@ -91,6 +93,8 @@ export interface PageAgentResponse {
     role: string;
   };
   headline: string;
+  /** Theory first, before the classification tree in `summary`/`keyFacts`. */
+  theory: string;
   summary: string;
   keyFacts: PageAgentFact[];
   questions: PageAgentQuestion[];
@@ -214,8 +218,21 @@ export function selectNimModelForTemplate(
  *  2. `mcq_exam`     -> `nvidia-2` (Nemotron 3.5 Lightning 30B)
  *  3. `applied_data` -> `nvidia-3` (Mistral Large 4)
  */
+/**
+ * IOE is in scope ONLY on the IOE portal and pages related to it; everywhere
+ * else the Page Agent is restricted to NEB + CEE education content.
+ */
+export function isIoeContext(req: PageAgentRequest): boolean {
+  const haystack = [req.route, req.pageTitle, req.subject, req.topic, req.frameSummary]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+  return haystack.includes("ioe");
+}
+
 export function getThreeAgentsForTemplate(
   template: PageTemplate,
+  ioeAllowed = false,
 ): PageAgentLaneSpec[] {
   const concepts: PageAgentLaneSpec = (() => {
     switch (template) {
@@ -275,7 +292,9 @@ export function getThreeAgentsForTemplate(
         return {
           agentId: "mcq_exam",
           lensTitle: "Periodic Table MCQs & Traps",
-          searchSuffix: "periodic table CEE NEET NEB objective MCQ questions answers",
+          searchSuffix: ioeAllowed
+            ? "periodic table CEE NEB IOE objective MCQ questions answers"
+            : "periodic table CEE NEB objective MCQ questions answers",
           lensInstruction:
             'Write 3-4 entrance/board 4-option MCQs (type: "mcq", 4 options, valid 0..3 correctIndex, answer, explanation) specifically about the currently active element, category, block, or periodic table topic, plus 2 common exam trap keyFacts.',
           model: modelInfoForProvider("nvidia-2"),
@@ -284,7 +303,9 @@ export function getThreeAgentsForTemplate(
         return {
           agentId: "mcq_exam",
           lensTitle: "Practice MCQs & Explanations",
-          searchSuffix: "NEB CEE IOE objective MCQ practice questions answers",
+          searchSuffix: ioeAllowed
+            ? "NEB CEE IOE objective MCQ practice questions answers"
+            : "NEB CEE objective MCQ practice questions answers",
           lensInstruction:
             'Write 3-4 fresh exam-grade 4-option MCQs (type: "mcq", 4 options, valid 0..3 correctIndex, answer, step-by-step explanation) matching the active quiz/exam topic/question, plus 2 high-yield distractor traps in keyFacts.',
           model: modelInfoForProvider("nvidia-2"),
@@ -313,7 +334,9 @@ export function getThreeAgentsForTemplate(
         return {
           agentId: "mcq_exam",
           lensTitle: "Board & Entrance MCQs",
-          searchSuffix: "NEB CEE IOE MCQ objective questions answers explanation",
+          searchSuffix: ioeAllowed
+            ? "NEB CEE IOE MCQ objective questions answers explanation"
+            : "NEB CEE MCQ objective questions answers explanation",
           lensInstruction:
             'Write 3-4 exam-relevant 4-option MCQs (type: "mcq", 4 options, valid 0..3 correctIndex, answer, explanation) grounded directly in the active page topic, plus 2 high-frequency exam trap keyFacts.',
           model: modelInfoForProvider("nvidia-2"),
@@ -439,8 +462,24 @@ export function buildPageAgentPrompt(
     })();
 
   const followUpDirective = req.userQuery?.trim()
-    ? "The user asked a follow-up / chat question about this page or a previous question. Answer their exact question clearly and thoroughly in \"summary\" and \"keyFacts\" (including step-by-step reasoning or worked steps if applicable), grounded in the conversation history, active page context, and live web search results, PLUS provide related follow-up questions with answers & explanations."
+    ? "The user asked a follow-up / chat question about this page or a previous question. Answer their exact question clearly and thoroughly: THEORY FIRST in \"theory\" (root definition/law/mechanism, then each idea in the order it builds, with step-by-step reasoning or worked steps if applicable), THEN the classification tree in \"summary\"/\"keyFacts\", grounded in the conversation history, active page context, and live web search results, PLUS provide related follow-up questions with answers & explanations."
     : "";
+
+  // Mandatory answer order, like the app's tutor: theory first, then the
+  // classification tree. The clients render `theory` above the tree built
+  // from `summary` + `keyFacts`, so the field order below is the reading order.
+  const orderDirective = [
+    "ORDER OF ANSWER (mandatory): THEORY FIRST, then CLASSIFICATION TREE — exactly like the app's tutor.",
+    '1. "theory": teach the root first — what the topic IS, the law/definition/condition it rests on, then EVERY idea it needs in the order it builds on the previous one (one idea per step: definition, terminology, mechanism/structure, governing formula with units, conditions, exceptions, exam traps). Connected, information-dense notes; never a dump of disconnected facts, and never repeat in the tree what theory already taught.',
+    '2. "summary" + "keyFacts": the classification tree of the same topic — "summary" carries the ## main branches with - **Key term**: note lines, and each keyFact is one branch (label) with its connected sub-notes (detail). Classify by the topic\'s natural groups; name every group\'s defining feature before its examples.',
+    "Never put the classification tree before the theory, and never merge the two into one field.",
+  ].join("\n");
+
+  // Education-only scope: NEB + CEE everywhere; IOE only on IOE-related pages.
+  const ioeAllowed = isIoeContext(req);
+  const scopeDirective = ioeAllowed
+    ? 'SCOPE — EDUCATION ONLY (NEB + CEE + IOE on this IOE portal/related page): show only education info and facts — NEB Class 11/12 curriculum, CEE entrance, and IOE entrance content for this IOE page. Never other boards/exams (NEET, CBSE, …), general trivia, or non-education content. If the page/question is outside education scope, do NOT invent facts: set "theory" to the one-line scope statement "This Page Agent covers education only: NEB, CEE and IOE (on IOE pages).", "summary" to a brief redirect to the closest in-scope study help, "keyFacts" to [] and "questions" to [].'
+    : 'SCOPE — EDUCATION ONLY (NEB + CEE): show only education info and facts — NEB Class 11/12 curriculum and CEE entrance content. IOE content is OUT of scope here (IOE only on the IOE portal and IOE-related pages); never other boards/exams (NEET, CBSE, IOE, …), general trivia, or non-education content. If the page/question is outside NEB/CEE education scope, do NOT invent facts: set "theory" to the one-line scope statement "This Page Agent covers education only: NEB Class 11/12 and CEE.", "summary" to a brief redirect to the closest in-scope study help, "keyFacts" to [] and "questions" to [].';
 
   const system = [
     "You are an autonomous academic Page Agent inside Ravikisan's NEB Class 11/12 & entrance study app.",
@@ -448,10 +487,13 @@ export function buildPageAgentPrompt(
     "Always ground your response in the live web search snippets below when available, and align strictly to the exact page & frame the user has open.",
     templateDirective,
     followUpDirective,
+    scopeDirective,
+    orderDirective,
     "Respond ONLY with valid JSON (no markdown commentary outside the JSON object) matching this exact schema:",
     `{
   "headline": "Short title matching the page/frame and your lens",
-  "summary": "Structured overview using ## Branch headings and - **Key term**: note lines grounded in the current page & web facts.",
+  "theory": "THEORY FIRST: root definition/law/condition, then each needed idea in building order (mechanism, formula with units, exceptions, exam traps) as connected - **Key term**: note lines",
+  "summary": "CLASSIFICATION TREE next: structured overview using ## Branch headings and - **Key term**: note lines grounded in the current page & web facts.",
   "keyFacts": [
     { "label": "Branch / Concept title", "detail": "Concise connected note with **key terms** highlighted (LaTeX $...$ allowed)" }
   ],
@@ -519,6 +561,7 @@ export function parsePageAgentJson(
   template: PageTemplate,
 ): {
   headline: string;
+  theory: string;
   summary: string;
   keyFacts: PageAgentFact[];
   questions: PageAgentQuestion[];
@@ -530,6 +573,10 @@ export function parsePageAgentJson(
       typeof parsed.headline === "string" && parsed.headline.trim()
         ? parsed.headline.trim()
         : fallbackHeadline;
+    const theory =
+      typeof parsed.theory === "string" && parsed.theory.trim()
+        ? parsed.theory.trim()
+        : "";
     const summary =
       typeof parsed.summary === "string" && parsed.summary.trim()
         ? parsed.summary.trim()
@@ -611,6 +658,7 @@ export function parsePageAgentJson(
 
     return {
       headline,
+      theory,
       summary: summary || (keyFacts[0]?.detail ?? ""),
       keyFacts,
       questions,
@@ -618,6 +666,7 @@ export function parsePageAgentJson(
   } catch {
     return {
       headline: fallbackHeadline,
+      theory: "",
       summary: raw.trim().slice(0, 2000),
       keyFacts: [],
       questions: [],
@@ -730,6 +779,7 @@ async function runSingleLane(
     lensTitle: lane.lensTitle,
     assignedModel: actualAssignment,
     headline: parsed.headline,
+    theory: parsed.theory,
     summary: parsed.summary,
     keyFacts: parsed.keyFacts,
     questions: parsed.questions,
@@ -748,7 +798,7 @@ export async function runPageAgent(
 
   const template = normalizePageTemplate(req.template, req.route);
   const batch = Math.max(1, Math.floor(req.batch ?? 1));
-  const lanes = getThreeAgentsForTemplate(template);
+  const lanes = getThreeAgentsForTemplate(template, isIoeContext(req));
 
   // Execute all 3 NVIDIA NIM agents in parallel with partial-success tolerance so
   // one slow model never causes the whole request to hit the 30s 500 timeout.
@@ -798,6 +848,7 @@ export async function runPageAgent(
           role: lanes[0].model.role,
         },
         headline: parsed.headline,
+        theory: parsed.theory,
         summary: parsed.summary,
         keyFacts: parsed.keyFacts,
         questions: parsed.questions,
@@ -852,6 +903,12 @@ export async function runPageAgent(
   }
 
   const primaryAgent = agents[0];
+  // Theory-first merged view: prefer the concepts lane's theory (it owns the
+  // root teaching), else the first lane that produced any theory.
+  const mergedTheory =
+    agents.find((a) => a.agentId === "concepts" && a.theory.trim())?.theory.trim() ||
+    agents.find((a) => a.theory.trim())?.theory.trim() ||
+    "";
   const mergedSummary = agents
     .map((a) => a.summary.trim())
     .filter(Boolean)
@@ -862,6 +919,7 @@ export async function runPageAgent(
     template,
     assignedModel: primaryAgent?.assignedModel ?? selectNimModelForTemplate(template),
     headline: req.pageTitle || primaryAgent?.headline || "Page Agent",
+    theory: mergedTheory,
     summary: mergedSummary || primaryAgent?.summary || "",
     keyFacts,
     questions,

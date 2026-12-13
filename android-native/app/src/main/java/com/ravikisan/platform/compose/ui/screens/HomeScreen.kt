@@ -245,14 +245,14 @@ private fun GuestHeader(
     val fg = if (vibrant) Color.White else colors.onSurface
     val mutedFg = if (vibrant) Color.White.copy(alpha = 0.84f) else colors.onSurfaceVariant
     val pillFill = if (vibrant) Color.White.copy(alpha = 0.18f) else colors.surfaceVariant.copy(alpha = 0.65f)
-    val pillBorder = if (vibrant) Color.White.copy(alpha = 0.30f) else palette.cardBorder
+    val pillBorder = if (vibrant) Color.White.copy(alpha = 0.30f) else if (!palette.themesEnabled) colors.primary.copy(alpha = 0.20f) else palette.cardBorder
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
             .background(
-                if (vibrant) Brush.linearGradient(palette.highlightGradient)
+                if (vibrant || !palette.themesEnabled) Brush.linearGradient(palette.highlightGradient)
                 else Brush.linearGradient(listOf(palette.cardFill, palette.cardFill)),
             )
             .border(1.dp, pillBorder, shape),
@@ -421,7 +421,7 @@ private fun TierHero(state: HomeUiState, onOpenAuth: () -> Unit) {
     val heroMuted = if (vibrant) Color.White.copy(alpha = 0.84f) else colors.onSurfaceVariant
     val heroBadgeBg = if (vibrant) Color.White.copy(alpha = 0.18f) else colors.primaryContainer
     val heroBadgeFg = if (vibrant) Color.White else colors.onPrimaryContainer
-    val heroBorder = if (vibrant) Color.White.copy(alpha = 0.28f) else palette.cardBorder
+    val heroBorder = if (vibrant) Color.White.copy(alpha = 0.28f) else if (!palette.themesEnabled) colors.primary.copy(alpha = 0.20f) else palette.cardBorder
     val name = state.user?.fullName?.takeIf { it.isNotBlank() }
         ?: state.user?.email?.substringBefore('@')
         ?: "there"
@@ -432,7 +432,7 @@ private fun TierHero(state: HomeUiState, onOpenAuth: () -> Unit) {
             .fillMaxWidth()
             .clip(RnShapes.xxl)
             .background(
-                if (vibrant) Brush.linearGradient(palette.highlightGradient)
+                if (vibrant || !palette.themesEnabled) Brush.linearGradient(palette.highlightGradient)
                 else Brush.linearGradient(listOf(palette.cardFill, palette.cardFill)),
             )
             .border(1.dp, heroBorder, RnShapes.xxl),

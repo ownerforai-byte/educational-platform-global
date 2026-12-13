@@ -91,7 +91,10 @@ class PageAgentStreamTest {
         assertEquals(1, chat.streamCalls.size)
         val sentPrompt = chat.streamCalls.single().turns.last().content
         assertTrue(sentPrompt.contains("Gauss Law"))
+        assertTrue(sentPrompt.contains("THEORY FIRST"))
+        assertTrue(sentPrompt.contains("NEB Class 11/12 and CEE"))
         assertTrue(sentPrompt.contains("classification tree"))
+        assertTrue(sentPrompt.indexOf("## Theory") < sentPrompt.indexOf("## 1. <Branch>"))
     }
 
     @Test

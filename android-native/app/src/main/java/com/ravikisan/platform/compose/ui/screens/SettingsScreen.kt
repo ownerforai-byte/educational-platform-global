@@ -223,7 +223,7 @@ fun SettingsScreen(
                     icon = Icons.Filled.Palette,
                     tint = RnAccent.violet,
                     label = "Highlight Theme",
-                    subtitle = if (state.themesEnabled) "Active on Welcome & highlighted areas only" else "Disabled — pure Plain White look",
+                    subtitle = if (state.themesEnabled) "Active on Welcome & highlighted areas only" else "Disabled — classic web daylight look",
                 ) {
                     Switch(
                         checked = state.themesEnabled,

@@ -40,7 +40,7 @@ import com.ravikisan.platform.compose.ui.theme.paletteForThemeMode
 
 /**
  * Shared Theme Quick Controls:
- *  - Enable / Disable button (toggles colourful mixed theme ON vs crisp Plain White OFF)
+ *  - Enable / Disable button (toggles colourful mixed theme ON vs classic web daylight Plain Mode OFF)
  *  - Light · Mid · Dark intensity selector chips
  *  - Horizontal swatch strip for selecting colour palettes and multi-colour mixes
  */

@@ -63,6 +63,8 @@ data class PageAgentLaneDto(
     val questions: List<PageAgentQuestionDto> = emptyList(),
     val sources: List<PageAgentSourceDto> = emptyList(),
     val webSearchUsed: Boolean = false,
+    /** Theory first, before this lane's classification tree. Empty on older payloads. */
+    val theory: String = "",
 )
 
 @Serializable
@@ -77,4 +79,6 @@ data class PageAgentResponseDto(
     val agents: List<PageAgentLaneDto> = emptyList(),
     val webSearchUsed: Boolean = false,
     val batch: Int = 1,
+    /** Theory first (root definition/law/mechanism), then the classification tree. Empty on older payloads. */
+    val theory: String = "",
 )
