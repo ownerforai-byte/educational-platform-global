@@ -8,6 +8,7 @@ import { saveChatBatch } from "../services/chat-history.service.js";
 import { sendMail } from "../utils/mailer.js";
 import { logger } from "../lib/logger.js";
 import { isR2StorageActive, r2Download, r2Upload } from "../storage/r2.js";
+import { appendUsedQuestions, readUsedQuestions } from "../api/ai/chapter-post.service.js";
 import { answerHtml, answerRecipients } from "./pyq-reminder.service.js";
 
 /**
@@ -333,6 +334,7 @@ function buildDigestPrompt(
   pyqBySubject: Record<string, string[]>,
   chapterBySubject: Record<string, string | null>,
   contentBySubject: Record<string, string>,
+  usedQuestions: string[],
 ): string {
   const subjectLines = subjects
     .map((subject, index) => {
@@ -356,6 +358,10 @@ function buildDigestPrompt(
 ${subjectLines}
 
 For each subject: stay inside the named chapter when one is given, ground the question in the app's chapter content above, and enrich it with the syllabus and web/Google knowledge (official NEB sources, standard textbooks); within the chapter prioritise the most important, conceptual and past-year questions; grade 11 first. Write everything in ENGLISH only, even for Nepali-language subjects (quote Nepali text only when the question itself requires it).
+
+NEVER REPEAT A QUESTION ALREADY SENT (ask a genuinely different question, same NEB/CEE scope and style):
+${usedQuestions.length ? usedQuestions.slice(-120).map((question, index) => `${index + 1}. ${question}`).join("\n") : "Nothing sent yet."}
+
 Return the Markdown described in the system prompt, with a fully solved answer for every question. No SVG or diagram code.`;
 }
 
@@ -595,11 +601,19 @@ export async function sendSubjectAnswerDigest(
     }),
   );
 
+  // What was already sent recently (digest + Post sets), so nothing repeats.
+  const usedQuestions = await readUsedQuestions();
+
   const generated = await writeReviewedSet(
     subjects,
-    buildDigestPrompt(subjects, pyqBySubject, chapterBySubject, contentBySubject),
+    buildDigestPrompt(subjects, pyqBySubject, chapterBySubject, contentBySubject, usedQuestions),
   );
   if (!generated) return { sent: false, reason: "No answer could be produced" };
+
+  // Record this set's questions so the next interval never repeats them.
+  await appendUsedQuestions(
+    [...generated.matchAll(/^##+\s*Q\d+[^\n]*$/gm)].map((match) => match[0].replace(/^##+\s*/, "")),
+  ).catch(() => undefined);
 
   // Real diagram images (Google first, Commons fallback) for each subject.
   const perSubject = Math.max(1, Math.ceil(MIN_DIAGRAMS_PER_SET / subjects.length));

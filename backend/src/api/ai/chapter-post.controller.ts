@@ -24,7 +24,9 @@ import {
   markChapterSaved,
   parseChapterScope,
   readChapterIndex,
+  appendUsedQuestions,
   readChapterPost,
+  readUsedQuestions,
   reserveChapterSlots,
   NEB_PAPER_STRUCTURE,
   shapeNebPart,
@@ -613,7 +615,12 @@ async function generateChapterPaper(
         today,
         variation: randomUUID(),
         web,
-        previousPrompts: existing?.questions.map((question) => question.prompt) ?? [],
+        // The chapter's saved set plus recently sent questions everywhere,
+        // so the same question is never asked again after an interval.
+        previousPrompts: [
+          ...(existing?.questions.map((question) => question.prompt) ?? []),
+          ...(await readUsedQuestions()),
+        ],
       }),
     },
   ];
@@ -737,8 +744,10 @@ Already used (never repeat): ${(existing?.questions ?? []).map((question) => que
   if (!saved) {
     return { paper, status: 200, saved: false, error: "Cloud storage is not configured, so the set could not be saved." };
   }
-  // Keep the reserved index honest: this chapter's slot now holds today's set.
+  // Keep the reserved index honest: this chapter's slot now holds today's set,
+  // and its questions join the no-repeat ledger.
   await markChapterSaved(key, paper.generatedAt.slice(0, 10)).catch(() => undefined);
+  await appendUsedQuestions(paper.questions.map((question) => question.prompt)).catch(() => undefined);
   return { paper, status: 201, saved: true };
 }
 

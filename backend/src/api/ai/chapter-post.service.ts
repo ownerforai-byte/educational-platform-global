@@ -442,6 +442,42 @@ export async function writeChapterPost(key: string, paper: ChapterExamPaper): Pr
   return true;
 }
 
+const USED_QUESTIONS_KEY = "chapter-posts/.used-questions.json";
+/** How many recent questions are remembered (old ones fall out). */
+const USED_QUESTIONS_MAX = 600;
+
+/**
+ * The recent questions already sent (across the digest and the Post
+ * generator), newest last, so a new set never repeats them.
+ */
+export async function readUsedQuestions(): Promise<string[]> {
+  if (!isR2StorageActive()) return [];
+  const object = await r2Download(USED_QUESTIONS_KEY);
+  if (!object) return [];
+  try {
+    const parsed = JSON.parse(object.buffer.toString("utf8")) as { questions?: unknown };
+    return Array.isArray(parsed.questions)
+      ? parsed.questions.filter((q): q is string => typeof q === "string")
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Record newly asked questions, keeping only the newest ones. */
+export async function appendUsedQuestions(questions: string[]): Promise<void> {
+  if (!isR2StorageActive() || questions.length === 0) return;
+  const previous = await readUsedQuestions();
+  const merged = [...previous, ...questions.map((q) => q.trim().slice(0, 200)).filter(Boolean)];
+  const trimmed = merged.slice(-USED_QUESTIONS_MAX);
+  await r2Upload(
+    USED_QUESTIONS_KEY,
+    Buffer.from(JSON.stringify({ questions: trimmed })),
+    "application/json",
+    { cacheControl: "private, no-store" },
+  );
+}
+
 const INDEX_KEY = "chapter-posts/.index.json";
 
 export interface ChapterIndexEntry {
