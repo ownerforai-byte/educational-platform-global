@@ -2,19 +2,36 @@ package com.ravikisan.platform.compose.ui.components.shell
 
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -78,27 +95,108 @@ fun AppUpdatePrompt(modifier: Modifier = Modifier) {
 
     val info = updateInfo
     if (info != null && !dismissedThisSession) {
-        AppUpdateDialog(
-            info = info,
-            modifier = modifier,
-            onUpdate = {
-                runCatching {
-                    context.startActivity(
-                        Intent(Intent.ACTION_VIEW, Uri.parse(info.downloadUrl.orEmpty())),
-                    )
-                }
-                // Optional update: leaving for the download counts as handled
-                // for this cold start (re-prompt next launch if still outdated).
-                // Forced update: keep the prompt up when the user returns —
-                // they still have to update to use the app.
-                if (!info.forceUpdate) dismissedThisSession = true
-            },
-            onLater = {
-                AppUpdateStore.dismiss(context, info.latestVersionCode)
-                dismissedThisSession = true
-                updateInfo = null
-            },
-        )
+        val openDownload = {
+            runCatching {
+                context.startActivity(
+                    Intent(Intent.ACTION_VIEW, Uri.parse(info.downloadUrl.orEmpty())),
+                )
+            }
+            if (!info.forceUpdate) dismissedThisSession = true
+        }
+        val dismissPrompt = {
+            AppUpdateStore.dismiss(context, info.latestVersionCode)
+            dismissedThisSession = true
+            updateInfo = null
+        }
+
+        if (info.forceUpdate) {
+            AppUpdateDialog(
+                info = info,
+                modifier = modifier,
+                onUpdate = openDownload,
+                onLater = dismissPrompt,
+            )
+        } else {
+            AppUpdateBanner(
+                info = info,
+                modifier = modifier,
+                onUpdate = openDownload,
+                onDismiss = dismissPrompt,
+            )
+        }
+    }
+}
+
+@Composable
+private fun AppUpdateBanner(
+    info: AndroidVersionInfo,
+    onUpdate: () -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val bannerBg = androidx.compose.ui.graphics.Color(0xFF0E5B84)
+    AnimatedVisibility(
+        visible = true,
+        enter = fadeIn() + slideInVertically { -it },
+        exit = fadeOut() + slideOutVertically { -it },
+    ) {
+        Row(
+            modifier = modifier
+                .fillMaxWidth()
+                .background(bannerBg)
+                .statusBarsPadding()
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(36.dp)
+                    .clip(CircleShape)
+                    .background(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.16f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.SystemUpdate,
+                    contentDescription = null,
+                    tint = androidx.compose.ui.graphics.Color.White,
+                    modifier = Modifier.size(18.dp),
+                )
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "New update available! \uD83D\uDE80",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = androidx.compose.ui.graphics.Color.White,
+                )
+                Text(
+                    text = info.message?.takeIf { it.isNotBlank() }
+                        ?: "Update now for the latest features & fixes.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.86f),
+                )
+            }
+            Button(
+                onClick = onUpdate,
+                shape = CircleShape,
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = androidx.compose.ui.graphics.Color.White,
+                    contentColor = bannerBg,
+                ),
+            ) {
+                Text("Update", fontWeight = FontWeight.Bold)
+            }
+            IconButton(onClick = onDismiss, modifier = Modifier.size(28.dp)) {
+                Icon(
+                    imageVector = Icons.Filled.Close,
+                    contentDescription = "Dismiss update",
+                    tint = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f),
+                    modifier = Modifier.size(18.dp),
+                )
+            }
+        }
     }
 }
 

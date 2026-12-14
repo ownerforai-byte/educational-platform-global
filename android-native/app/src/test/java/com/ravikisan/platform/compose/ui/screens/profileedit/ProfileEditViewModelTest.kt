@@ -114,8 +114,8 @@ class ProfileEditViewModelTest {
 
         viewModel.uploadImage(ProfileImageKind.AVATAR, byteArrayOf(), "image/png")
         assertEquals("The selected image is empty.", viewModel.state.value.message)
-        viewModel.uploadImage(ProfileImageKind.AVATAR, ByteArray(8 * 1024 * 1024 + 1), "image/png")
-        assertEquals("Image size must be under 8 MB.", viewModel.state.value.message)
+        viewModel.uploadImage(ProfileImageKind.AVATAR, ByteArray(25 * 1024 * 1024 + 1), "image/png")
+        assertEquals("Image size must be under 25 MB.", viewModel.state.value.message)
         viewModel.uploadImage(ProfileImageKind.AVATAR, byteArrayOf(1), "text/plain")
         assertEquals("Only image files are supported.", viewModel.state.value.message)
 
@@ -209,7 +209,7 @@ class ProfileEditViewModelTest {
         }
         val viewModel = vm(api)
 
-        viewModel.uploadImage(ProfileImageKind.AVATAR, ByteArray(8 * 1024 * 1024), "application/octet-stream")
+        viewModel.uploadImage(ProfileImageKind.AVATAR, ByteArray(25 * 1024 * 1024), "application/octet-stream")
 
         assertEquals(ProfileImageKind.AVATAR, api.lastUploadKind)
         assertEquals("/new.webp", viewModel.state.value.avatarUrl)
