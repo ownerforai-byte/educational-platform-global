@@ -91,7 +91,13 @@ jobs:
             git checkout -b "$BRANCH"
           fi
           git commit -m "agent run $(date -u +%Y-%m-%d_%H:%M:%S) ${GITHUB_SHA:0:7}"
-          git push origin "$BRANCH" 2>/dev/null || git push
+          if [ "$OPEN_PR" = "1" ]; then
+            git push origin "$BRANCH"
+          else
+            # Another run may have pushed while this one worked: rebase, then push.
+            git pull --rebase origin main
+            git push origin main
+          fi
           if [ "$OPEN_PR" = "1" ]; then
             gh pr create --title "Agent run ${GITHUB_SHA:0:7}" \
               --body "Automated multi-agent changes. See \`agent runs/\` for the per-agent report." \
