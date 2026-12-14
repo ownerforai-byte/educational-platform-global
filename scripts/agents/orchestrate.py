@@ -338,12 +338,16 @@ def main() -> None:
         "Fix only the ERRORS listed in the gap report below (never a GAP yet). "
         "For each error: exact path, the fix, and why it was broken.\n\n" + gaps
     )
-    error_guide = chat(
-        config["architect"],
-        "You are the HEAD agent's guide clone for the error pass. Turn the ERRORS of the "
-        "report into minimal, exact repair instructions for the worker. Ignore GAPS. " + QUALITY_BAR,
-        error_plan[:40_000],
-    )
+    try:
+        error_guide = chat(
+            config["architect"],
+            "You are the HEAD agent's guide clone for the error pass. Turn the ERRORS of the "
+            "report into minimal, exact repair instructions for the worker. Ignore GAPS. " + QUALITY_BAR,
+            error_plan[:40_000],
+        )
+    except RuntimeError:
+        # The guide failed (e.g. empty reply): the worker gets the raw error list.
+        error_guide = error_plan
     error_files = set(re.findall(r"[\w./-]+\.(?:ts|tsx|kt|kts|mjs|js|py|json|md|yml|yaml|gradle)", gaps))
     error_files = {
         p for p in error_files
