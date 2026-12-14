@@ -58,6 +58,9 @@ def load_config() -> dict:
 
 def chat(model: dict, system: str, user: str) -> str:
     """One OpenAI-compatible completion call; returns the message content."""
+    # SubQ rejects any temperature other than 1 (HTTP 400); other endpoints
+    # accept a low one for deterministic output.
+    temperature = 1 if "subq" in model["base_url"].lower() else model.get("temperature", 0.2)
     body = json.dumps(
         {
             "model": model["model"],
@@ -65,7 +68,7 @@ def chat(model: dict, system: str, user: str) -> str:
                 {"role": "system", "content": system},
                 {"role": "user", "content": user},
             ],
-            "temperature": model.get("temperature", 0.2),
+            "temperature": temperature,
             "max_tokens": model.get("max_tokens", 4000),
         }
     ).encode("utf-8")
@@ -188,12 +191,16 @@ def fill_gaps(config: dict, context: str, understandings: dict[str, str]) -> str
             replies.append(f"## Gaps found by {model['name']}\n{chat(model, system, f'{context[:20_000]}\n\n{shared[:30_000]}')}")
         except RuntimeError as err:
             replies.append(f"## {model['name']} failed\n{err}")
-    merged = chat(
-        config["architect"],
-        "You are the HEAD agent. Merge the gap lists into ONE numbered list, deduplicated, "
-        "each with exact path and what completing it means. " + QUALITY_BAR,
-        "\n\n".join(replies),
-    )
+    try:
+        merged = chat(
+            config["architect"],
+            "You are the HEAD agent. Merge the gap lists into ONE numbered list, deduplicated, "
+            "each with exact path and what completing it means. " + QUALITY_BAR,
+            "\n\n".join(replies),
+        )
+    except RuntimeError:
+        # Merge failed: the unmerged per-model lists are still a usable report.
+        merged = "\n\n".join(replies)
     return merged
 
 
