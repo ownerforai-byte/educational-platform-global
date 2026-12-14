@@ -21,8 +21,8 @@ class WelcomeIntroTest {
             WELCOME_INTRO_PAGES.map { it.step },
         )
         assertEquals(
-            listOf("THE STUDY LIBRARY", "ASK VEER WHEN STUCK", "STUDY TOGETHER"),
-            WELCOME_INTRO_PAGES.map { it.kicker },
+            listOf("Every NEB Chapter", "Ask Veer AI", "Built for Nepali Students"),
+            WELCOME_INTRO_PAGES.map { it.badge },
         )
     }
 
@@ -34,7 +34,7 @@ class WelcomeIntroTest {
             assertEquals("${page.step} highlights", 3, page.highlights.size)
             assertTrue(
                 "${page.step} has a blank highlight",
-                page.highlights.all { it.isNotBlank() },
+                page.highlights.all { it.text.isNotBlank() },
             )
         }
     }
