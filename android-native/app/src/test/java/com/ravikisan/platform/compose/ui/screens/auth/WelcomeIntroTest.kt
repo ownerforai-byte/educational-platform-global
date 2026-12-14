@@ -21,7 +21,7 @@ class WelcomeIntroTest {
             WELCOME_INTRO_PAGES.map { it.step },
         )
         assertEquals(
-            listOf("Every NEB Chapter", "Ask Veer AI", "Built for Nepali Students"),
+            listOf("Every NEB Chapter", "Ask Veer AI", "Built for learning"),
             WELCOME_INTRO_PAGES.map { it.badge },
         )
     }

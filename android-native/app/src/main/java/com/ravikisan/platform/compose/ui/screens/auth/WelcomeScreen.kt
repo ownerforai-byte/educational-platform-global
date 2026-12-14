@@ -134,7 +134,7 @@ internal val WELCOME_INTRO_PAGES: List<WelcomeIntroPage> = listOf(
     ),
     WelcomeIntroPage(
         step = "03",
-        badge = "Built for Nepali Students",
+        badge = "Built for learning",
         title = "Fix weak spots with peers",
         subtitle = "Mistake Bank, streaks & study groups",
         body = "Track weak topics, revise with flashcards, and stay consistent with daily streaks and chapter discussions.",
