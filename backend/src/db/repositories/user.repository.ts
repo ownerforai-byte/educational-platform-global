@@ -109,13 +109,27 @@ async function writePartitioned(
     if (firestore.error) return firestore;
   }
   if (Object.keys(sbFields).length > 0) {
-    const payload = mode === "upsert" ? { ...sbFields, id: userId } : sbFields;
-    const query =
-      mode === "upsert"
-        ? getAdminClient().from("profiles").upsert(payload)
-        : getAdminClient().from("profiles").update(payload).eq("id", userId);
-    const { error } = await query;
-    if (error) return { error };
+    // The legacy Supabase mirror may lag the code (e.g. a profiles column the
+    // deployed schema does not have yet). Firestore already holds the write,
+    // so a schema-cache miss drops the offending column and retries instead of
+    // failing the whole auth call.
+    let remaining: Record<string, unknown> = { ...sbFields };
+    for (let attempt = 0; attempt < 4 && Object.keys(remaining).length > 0; attempt += 1) {
+      const payload = mode === "upsert" ? { ...remaining, id: userId } : remaining;
+      const query =
+        mode === "upsert"
+          ? getAdminClient().from("profiles").upsert(payload)
+          : getAdminClient().from("profiles").update(payload).eq("id", userId);
+      const { error } = await query;
+      if (!error) return { error: null };
+      if (!isMissingTable(error)) return { error };
+      const match = /'([a-z_]+)' column|column \"?([a-z_]+)\"?/.exec(error.message ?? "");
+      const column = match?.[1] ?? match?.[2];
+      if (!column || !(column in remaining)) return { error: null }; // nothing left to drop
+      console.warn(`[user.repository] Supabase mirror is missing '${column}' - skipped (Firestore has it)`);
+      const { [column]: _dropped, ...rest } = remaining;
+      remaining = rest;
+    }
   }
   return { error: null };
 }
