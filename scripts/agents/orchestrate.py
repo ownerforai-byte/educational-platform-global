@@ -345,7 +345,10 @@ def main() -> None:
         error_plan[:40_000],
     )
     error_files = set(re.findall(r"[\w./-]+\.(?:ts|tsx|kt|kts|mjs|js|py|json|md|yml|yaml|gradle)", gaps))
-    error_files = {p for p in error_files if (ROOT / p).is_file()}
+    error_files = {
+        p for p in error_files
+        if (ROOT / p).is_file() and not p.startswith(".github/workflows/")
+    }
     error_worker = coder(config, config["coders"][0], error_guide, "")
     error_rewrites = parse_rewrites(error_worker, error_files)
     error_applied = apply_rewrites(error_rewrites, backup_dir) if error_rewrites else []

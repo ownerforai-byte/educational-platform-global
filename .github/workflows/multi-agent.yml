@@ -81,6 +81,8 @@ jobs:
           git config user.name "multi-agent-bot"
           git config user.email "multi-agent-bot@users.noreply.github.com"
           git add -A -- ':!agent runs/*/backup'
+          # Final guard: the bot token cannot push workflow changes, so never commit them.
+          git diff --cached --name-only -- '.github/workflows' | xargs -r git restore --staged --worktree --
           git status --short
           if git diff --cached --quiet; then
             echo "Nothing to commit."
