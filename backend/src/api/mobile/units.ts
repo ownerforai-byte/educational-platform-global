@@ -224,15 +224,41 @@ async function loadSyllabusSource(): Promise<SyllabusClassSource[] | null> {
  * `getSubjectSyllabus(classSlug, subjectSlug)`); unscoped calls scan classes
  * in curriculum order (the website's `findSubjectBySlug` first match).
  */
+/** Lowercase alphanumerics only, so "Chemical Bonding" == "chemical-bonding-and-shapes-of-molecules" prefix. */
+const loose = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "");
+
+/**
+ * Match one chapter to its syllabus unit. The DB chapter slug and the syllabus
+ * unit id often differ ("chemical-bonding" vs
+ * "chemical-bonding-and-shapes-of-molecules", "laws-of-motion" vs
+ * "dynamics"), so after the exact id match it tries a title match: the
+ * chapter title is contained in the unit title, or both share the leading
+ * words. Ambiguous (two candidates) is treated as no match - never a guess.
+ */
 function findSyllabusUnit(
   data: SyllabusClassSource[] | null,
   classDir: string,
   subjectSlug: string,
   unitId: string,
+  chapterTitle = "",
 ): SyllabusUnitSource | undefined {
   if (!data) return undefined;
-  const inClass = (cls: SyllabusClassSource) =>
-    cls.subjects.find((s) => s.slug === subjectSlug)?.units.find((u) => u.id === unitId);
+  const byTitle = (units: SyllabusUnitSource[]) => {
+    const wanted = loose(chapterTitle);
+    if (!wanted) return undefined;
+    // Prefix in either direction: "chemicalbonding" is a prefix of
+    // "chemicalbondingandshapesofmolecules", and "somebasicconceptsof"
+    // is a prefix of "somebasicconceptsofchemistry".
+    const hits = units.filter((u) => {
+      const have = loose(u.id);
+      return have === wanted || have.startsWith(wanted) || wanted.startsWith(have);
+    });
+    return hits.length === 1 ? hits[0] : undefined;
+  };
+  const inClass = (cls: SyllabusClassSource) => {
+    const units = cls.subjects.find((s) => s.slug === subjectSlug)?.units ?? [];
+    return units.find((u) => u.id === unitId) ?? byTitle(units);
+  };
   if (classDir) {
     const cls =
       data.find((c) => c.slug === `${classDir}-notes`) ?? data.find((c) => c.slug === classDir);
@@ -338,7 +364,7 @@ router.get("/", async (req: Request, res) => {
         );
 
         const units = (chapters ?? []).map((chapter, index) => {
-          const sourceUnit = findSyllabusUnit(syllabusSource, classDir, subjectSlug, chapter.slug);
+          const sourceUnit = findSyllabusUnit(syllabusSource, classDir, subjectSlug, chapter.slug, chapter.title);
           const topicsForUnit = sourceUnit
             ? unitTopicEntries(sourceUnit.topics)
             : unitTopicEntries(titlesByChapter.get(chapter.id) ?? []);
