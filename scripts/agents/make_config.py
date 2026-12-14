@@ -52,9 +52,12 @@ def main() -> None:
         "architect": model("SUBQ", {"base_url": "https://api.subq.ai/v1", "model": "subq-savant-1.4"}),
         "coders": [
             model("NVIDIA", {"base_url": "https://integrate.api.nvidia.com/v1", "model": "nvidia/nemotron-3-ultra-550b-a55b"}),
-            model("DPI", {}),
         ],
     }
+    # Optional second coder: included only when its secrets are configured,
+    # so a missing DPI account never blocks the pipeline.
+    if os.environ.get("DPI_BASE_URL") and os.environ.get("DPI_API_KEY") and os.environ.get("DPI_MODEL"):
+        config["coders"].append(model("DPI", {}))
     out = os.path.join(os.environ.get("RUNNER_TEMP", "."), "agent-config.json")
     with open(out, "w", encoding="utf-8") as handle:
         json.dump(config, handle, indent=2)
