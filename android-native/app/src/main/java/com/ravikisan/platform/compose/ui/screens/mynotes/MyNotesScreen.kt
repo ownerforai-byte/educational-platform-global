@@ -126,6 +126,7 @@ fun MyNotesScreen(
         if (inEditor) {
             NoteEditorScreen(
                 note = editingNote,
+                state = state,
                 viewModel = viewModel,
                 onBack = {
                     showEditor = false
@@ -409,6 +410,7 @@ private fun NotesListScreen(
 @Composable
 private fun NoteEditorScreen(
     note: PersonalNote?,
+    state: MyNotesUiState,
     viewModel: MyNotesViewModel,
     onBack: () -> Unit,
 ) {

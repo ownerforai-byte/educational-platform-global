@@ -43,6 +43,7 @@ import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -66,6 +67,7 @@ import android.content.Intent
 import android.net.Uri
 import com.ravikisan.platform.compose.data.session.SessionManager
 import com.ravikisan.platform.compose.ui.screens.mockexams.local.entranceQuestionsFor
+import com.ravikisan.platform.compose.ui.screens.journal.JournalSyncViewModel
 import com.ravikisan.platform.compose.ui.components.reader.MathText
 import com.ravikisan.platform.compose.ui.components.reader.NoteReader
 import com.ravikisan.platform.compose.ui.components.reader.NoteSection
@@ -846,64 +848,19 @@ private fun ResourcesTab(
 @Composable
 private fun JournalTab(
     topicTitle: String,
-    onOpenJournal: () -> Unit,
-) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        contentAlignment = Alignment.TopCenter,
-    ) {
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface,
-            ),
-        ) {
-            Column(
-                modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Text(
-                    text = "Your study journal",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text(
-                    text = "Reflections, doubts and revision notes for $topicTitle. Entries stay private to your account.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Button(onClick = onOpenJournal) {
-                    Text("Open Journal")
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun JournalTab(
-    topicTitle: String,
     topicKey: String,
     onOpenJournal: () -> Unit,
 ) {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val journalSync = androidx.hilt.navigation.compose.hiltViewModel<JournalSyncViewModel>()
-    var entries by remember(topicKey) {
-        mutableStateOf(
-            com.ravikisan.platform.compose.data.local.JournalStore.forTopic(context, topicKey),
-        )
+    val journalVm: JournalSyncViewModel = hiltViewModel()
+    val allEntries by journalVm.entries.collectAsStateWithLifecycle()
+    val entries = remember(allEntries, topicKey) {
+        allEntries.filter { it.topicKey == topicKey }
     }
     var draft by remember(topicKey) { mutableStateOf("") }
     var saved by remember(topicKey) { mutableStateOf(false) }
 
     // Pull the account copy once so an entry written on the website appears here.
-    LaunchedEffect(topicKey) {
-        journalSync.syncAsync(context) {
-            entries = com.ravikisan.platform.compose.data.local.JournalStore.forTopic(context, topicKey)
-        }
-    }
+    LaunchedEffect(topicKey) { journalVm.syncNow() }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -950,19 +907,14 @@ private fun JournalTab(
                 )
                 Button(
                     onClick = {
-                        val created = com.ravikisan.platform.compose.data.local.JournalStore.add(
-                            context = context,
-                            body = draft,
+                        journalVm.addToTopic(
                             topicKey = topicKey,
                             topicLabel = topicTitle,
                             title = "$topicTitle — reflection",
+                            body = draft,
                         )
-                        if (created != null) {
-                            draft = ""
-                            entries = com.ravikisan.platform.compose.data.local.JournalStore.forTopic(context, topicKey)
-                            saved = true
-                            journalSync.push(context)
-                        }
+                        draft = ""
+                        saved = true
                     },
                     enabled = draft.isNotBlank(),
                 ) {
@@ -997,11 +949,7 @@ private fun JournalTab(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                             TextButton(
-                                onClick = {
-                                    com.ravikisan.platform.compose.data.local.JournalStore.delete(context, entry.id)
-                                    entries = com.ravikisan.platform.compose.data.local.JournalStore.forTopic(context, topicKey)
-                                    journalSync.push(context)
-                                },
+                                onClick = { journalVm.delete(entry.id) },
                             ) { Text("Delete") }
                         }
                         Text(
@@ -1016,25 +964,6 @@ private fun JournalTab(
         item {
             TextButton(onClick = onOpenJournal) { Text("Open the full journal") }
         }
-    }
-}
-
-/** Owns the journal sync so the tab can pull without network work in a composable body. */
-@HiltViewModel
-class JournalSyncViewModel @Inject constructor(
-    private val sync: com.ravikisan.platform.compose.data.local.JournalSync,
-) : ViewModel() {
-    suspend fun sync(context: android.content.Context) = sync.sync(context)
-
-    fun syncAsync(
-        context: android.content.Context,
-        onResult: (List<com.ravikisan.platform.compose.data.local.JournalEntry>) -> Unit,
-    ) {
-        viewModelScope.launch { onResult(sync.sync(context)) }
-    }
-
-    fun push(context: android.content.Context) {
-        viewModelScope.launch { sync.push(context) }
     }
 }
 

@@ -10,8 +10,8 @@ import com.ravikisan.platform.compose.core.logic.filterNotes
 import com.ravikisan.platform.compose.core.logic.removeNote
 import com.ravikisan.platform.compose.core.logic.updateNote
 import com.ravikisan.platform.compose.core.logic.validateNote
-import com.ravikisan.platform.compose.core.contract.ChatMessageDto
-import com.ravikisan.platform.compose.core.contract.ChatRequestDto
+import com.ravikisan.platform.compose.core.contract.AiClusterChatRequestDto
+import com.ravikisan.platform.compose.core.contract.AiClusterMessageDto
 import com.ravikisan.platform.compose.data.api.AiApi
 import com.ravikisan.platform.compose.data.api.RnApi
 import com.ravikisan.platform.compose.data.repository.SyllabusRepository
@@ -240,14 +240,14 @@ class MyNotesViewModel private constructor(
                         if (title.isNotBlank()) append("Title: ${title.trim()}\n")
                         append(raw)
                     }
-                    val res = aiApi.chat(
-                        body = ChatRequestDto(
-                            messages = listOf(ChatMessageDto(role = "user", content = prompt)),
-                            mode = "fast",
+                    val res = aiApi.chatCompletion(
+                        body = AiClusterChatRequestDto(
+                            messages = listOf(AiClusterMessageDto(role = "user", content = prompt)),
+                            stream = false,
                         ),
                         authorization = "Bearer $token",
                     )
-                    res.body()?.text?.trim()?.takeIf { res.isSuccessful && it.isNotEmpty() }
+                    res.body()?.response?.trim()?.takeIf { res.isSuccessful && it.isNotEmpty() }
                 } else {
                     null
                 }
