@@ -89,6 +89,8 @@ object JournalStore {
         topicLabel: String? = null,
         title: String? = null,
     ): JournalEntry? {
+        // NOTE: callers must pass `body` and `title` by name — positional order is
+        // body-first, and a positional (context, title, body) call silently swaps them.
         val trimmed = body.trim().take(MAX_BODY)
         if (trimmed.isEmpty()) return null
         val now = Instant.now().toString()
@@ -103,6 +105,30 @@ object JournalStore {
         )
         write(context, listOf(entry) + read(context))
         return entry
+    }
+
+    /**
+     * Edits one entry in place. Returns the updated row, or null when the id is
+     * gone or the new body is blank (the website's `updateJournalEntry` rule).
+     */
+    fun update(
+        context: Context,
+        id: String,
+        title: String? = null,
+        body: String,
+    ): JournalEntry? {
+        val trimmed = body.trim().take(MAX_BODY)
+        if (trimmed.isEmpty()) return null
+        val items = read(context)
+        val current = items.firstOrNull { it.id == id } ?: return null
+        val newTitle = title?.trim()?.takeIf { it.isNotEmpty() } ?: current.title
+        val updated = current.copy(
+            title = newTitle,
+            body = trimmed,
+            updatedAt = Instant.now().toString(),
+        )
+        write(context, items.map { if (it.id == id) updated else it })
+        return updated
     }
 
     fun delete(context: Context, id: String) {

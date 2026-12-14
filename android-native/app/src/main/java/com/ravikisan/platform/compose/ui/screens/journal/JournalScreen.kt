@@ -43,10 +43,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ravikisan.platform.compose.data.api.RnApi
+import com.ravikisan.platform.compose.data.local.JournalEntry
+import com.ravikisan.platform.compose.data.local.JournalSync
 import com.ravikisan.platform.compose.data.local.JournalStore
-import com.ravikisan.platform.compose.data.local.LocalJournalEntry
-import com.ravikisan.platform.compose.data.repository.UserStateSyncClient
 import com.ravikisan.platform.compose.data.session.SessionStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -54,84 +53,67 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
-import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
 
 @HiltViewModel
 class JournalSyncViewModel @Inject constructor(
     @ApplicationContext private val context: android.content.Context,
-    private val api: RnApi,
+    private val sync: JournalSync,
     private val session: SessionStore,
 ) : ViewModel() {
-    private val _entries = MutableStateFlow<List<LocalJournalEntry>>(emptyList())
-    val entries: StateFlow<List<LocalJournalEntry>> = _entries.asStateFlow()
+    private val _entries = MutableStateFlow<List<JournalEntry>>(emptyList())
+    val entries: StateFlow<List<JournalEntry>> = _entries.asStateFlow()
 
     val isSignedIn: Boolean get() = !session.getAccessToken().isNullOrBlank()
 
     init {
         JournalStore.setActiveUser(session.getUser()?.id)
-        val local = JournalStore.all(context)
-        _entries.value = local
-        viewModelScope.launch {
-            UserStateSyncClient.flushPending(context, api, session)
-            val (remoteArray, _) = UserStateSyncClient.pullArray(api, session, "journal")
-            val remote = JournalStore.decodeAll(remoteArray?.toString())
-            if (remote.isEmpty() && local.isEmpty()) return@launch
-            val merged = mergeById(local, remote)
-            if (merged != local) {
-                JournalStore.replaceAll(context, merged)
-                _entries.value = JournalStore.all(context)
-            }
-            if (merged != remote) {
-                push(merged)
-            }
-        }
+        _entries.value = JournalStore.all(context)
+        // One pull so an entry written on the website appears here; [JournalSync]
+        // owns the merge and the push, exactly like [BookmarkSync] does.
+        viewModelScope.launch { _entries.value = sync.sync(context) }
     }
 
     fun add(title: String, body: String) {
         JournalStore.setActiveUser(session.getUser()?.id)
-        JournalStore.add(context, title, body)
-        val next = JournalStore.all(context)
-        _entries.value = next
-        viewModelScope.launch { push(next) }
+        // Named arguments: [JournalStore.add] takes body first, title last.
+        JournalStore.add(context = context, body = body, title = title)
+        _entries.value = JournalStore.all(context)
+        viewModelScope.launch { sync.push(context) }
     }
 
     fun update(id: String, title: String, body: String) {
         JournalStore.setActiveUser(session.getUser()?.id)
-        JournalStore.update(context, id, title, body)
-        val next = JournalStore.all(context)
-        _entries.value = next
-        viewModelScope.launch { push(next) }
+        JournalStore.update(context = context, id = id, title = title, body = body)
+        _entries.value = JournalStore.all(context)
+        viewModelScope.launch { sync.push(context) }
     }
 
     fun delete(id: String) {
         JournalStore.setActiveUser(session.getUser()?.id)
         JournalStore.delete(context, id)
-        val next = JournalStore.all(context)
-        _entries.value = next
-        viewModelScope.launch { push(next) }
+        _entries.value = JournalStore.all(context)
+        viewModelScope.launch { sync.push(context) }
     }
 
-    private suspend fun push(items: List<LocalJournalEntry>) {
-        val payload = UserStateSyncClient.parseArray(JournalStore.encodeAll(items)) ?: return
-        UserStateSyncClient.pushJson(api, session, "journal", payload, context = context)
+    /** Re-read the account copy (call on screen entry / reconnect). */
+    fun syncNow() {
+        viewModelScope.launch { _entries.value = sync.sync(context) }
     }
 
-    private fun mergeById(
-        local: List<LocalJournalEntry>,
-        remote: List<LocalJournalEntry>,
-    ): List<LocalJournalEntry> {
-        val byId = LinkedHashMap<String, LocalJournalEntry>()
-        for (item in remote) byId[item.id] = item
-        for (item in local) {
-            val existing = byId[item.id]
-            if (existing == null || item.updatedAt >= existing.updatedAt) {
-                byId[item.id] = item
-            }
-        }
-        return byId.values.sortedByDescending { it.createdAt }
+    /** Same as [add], but the entry belongs to one topic (the topic Journal tab). */
+    fun addToTopic(topicKey: String, topicLabel: String, title: String, body: String) {
+        JournalStore.setActiveUser(session.getUser()?.id)
+        JournalStore.add(
+            context = context,
+            body = body,
+            topicKey = topicKey,
+            topicLabel = topicLabel,
+            title = title,
+        )
+        _entries.value = JournalStore.all(context)
+        viewModelScope.launch { sync.push(context) }
     }
 }
 
@@ -148,9 +130,16 @@ fun JournalScreen(
     var editId by remember { mutableStateOf<String?>(null) }
     var title by remember { mutableStateOf("") }
     var body by remember { mutableStateOf("") }
-    var deleteTarget by remember { mutableStateOf<LocalJournalEntry?>(null) }
+    var deleteTarget by remember { mutableStateOf<JournalEntry?>(null) }
 
-    val dateFormat = remember { SimpleDateFormat("d MMM yyyy · h:mm a", Locale.ENGLISH) }
+    val dateFormat = remember {
+        java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy h:mm a", Locale.ENGLISH)
+    }
+    fun formatStamp(iso: String): String = runCatching {
+        java.time.Instant.parse(iso)
+            .atZone(java.time.ZoneId.systemDefault())
+            .format(dateFormat)
+    }.getOrNull() ?: iso.take(10)
 
     fun save() {
         if (body.isBlank()) return
@@ -276,7 +265,7 @@ fun JournalScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
-                                    dateFormat.format(Date(entry.createdAt)),
+                                    formatStamp(entry.createdAt),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )

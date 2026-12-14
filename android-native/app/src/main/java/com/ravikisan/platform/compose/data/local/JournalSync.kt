@@ -52,7 +52,7 @@ class JournalSync @Inject constructor(
 
         val merged = JournalStore.merge(local, remote)
         JournalStore.replaceAll(context, merged)
-        if (merged.size != remote.size) push(context, merged, token)
+        if (merged != remote) push(context, merged, token)
         return merged
     }
 
