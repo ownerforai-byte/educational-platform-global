@@ -267,7 +267,7 @@ fun SignupScreen(
                 contentAlignment = Alignment.Center,
             ) {
                 androidx.compose.foundation.Image(
-                    painter = androidx.compose.ui.res.painterResource(id = com.ravikisan.platform.compose.R.mipmap.ic_launcher),
+                    painter = androidx.compose.ui.res.painterResource(id = com.ravikisan.platform.compose.R.mipmap.ic_launcher_foreground),
                     contentDescription = "Verner",
                     modifier = Modifier.size(56.dp).clip(RoundedCornerShape(14.dp)),
                 )

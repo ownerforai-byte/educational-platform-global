@@ -283,7 +283,7 @@ fun LoginScreen(
                 contentAlignment = Alignment.Center,
             ) {
                 Image(
-                    painter = painterResource(id = R.mipmap.ic_launcher),
+                    painter = painterResource(id = R.mipmap.ic_launcher_foreground),
                     contentDescription = "Verner",
                     modifier = Modifier.size(56.dp).clip(RoundedCornerShape(14.dp)),
                 )
