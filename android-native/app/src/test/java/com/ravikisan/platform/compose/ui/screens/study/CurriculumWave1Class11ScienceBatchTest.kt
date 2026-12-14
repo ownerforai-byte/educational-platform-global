@@ -129,7 +129,10 @@ class CurriculumWave1Class11ScienceBatchTest {
     @Test
     fun `units contract carries no class discriminator`() {
         val fields = wireFields(MobileUnitDto::class.java)
-        assertEquals(listOf("id", "order", "slug", "title", "topicCount"), fields)
+        assertEquals(
+            listOf("hours", "id", "introducedIn", "order", "slug", "title", "topicCount", "topics"),
+            fields,
+        )
         assertTrue(
             "units contract must not gain a class field without revisiting this blocker",
             fields.none { it.contains("class", ignoreCase = true) },

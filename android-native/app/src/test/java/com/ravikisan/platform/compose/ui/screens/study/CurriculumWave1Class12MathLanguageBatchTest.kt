@@ -177,7 +177,10 @@ class CurriculumWave1Class12MathLanguageBatchTest {
     @Test
     fun `units contract stays class-free while the scope travels on the request`() {
         val fields = wireFields(MobileUnitDto::class.java)
-        assertEquals(listOf("id", "order", "slug", "title", "topicCount"), fields)
+        assertEquals(
+            listOf("hours", "id", "introducedIn", "order", "slug", "title", "topicCount", "topics"),
+            fields,
+        )
         assertTrue(
             "units contract must not gain a class field without revisiting this lock",
             fields.none { it.contains("class", ignoreCase = true) },
