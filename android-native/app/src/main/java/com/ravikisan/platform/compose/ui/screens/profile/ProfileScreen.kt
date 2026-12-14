@@ -259,7 +259,7 @@ fun ProfileScreen(
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            listOf("Overview", "Progress", "Saved", "More").forEachIndexed { index, name ->
+            listOf("Overview", "Progress", "Saved", "Week", "BS Calendar", "More").forEachIndexed { index, name ->
                 val active = tab == index
                 Box(
                     Modifier
@@ -293,6 +293,8 @@ fun ProfileScreen(
             0 -> OverviewTab(state, user?.email, onNavigatePath, openEditor, viewModel::refresh)
             1 -> ProgressTab(state, onNavigatePath)
             2 -> SavedTab(onNavigatePath)
+            3 -> WeekTab(state, onNavigatePath)
+            4 -> BsCalendarTab()
             else -> MoreTab(
                 onNavigatePath = onNavigatePath,
                 openEditor = openEditor,
@@ -601,6 +603,288 @@ private fun SavedTab(onNavigatePath: (String) -> Unit) {
             MenuRow(Icons.Filled.NotebookPen, "My notes", "What you wrote while studying") { onNavigatePath("/my-notes") }
         }
     }
+}
+
+// ── Week / BS Calendar ───────────────────────────────────────────────────
+
+@Composable
+private fun WeekTab(state: ProfileUiState, onNavigatePath: (String) -> Unit) {
+    val todayIdx = remember { java.time.LocalDate.now().dayOfWeek.value - 1 } // 0 = Mon .. 6 = Sun
+    val dayLetters = listOf("M", "T", "W", "T", "F", "S", "S")
+    val streak = state.streak
+
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        BoardHeader("Week", "Your 7-day study rhythm.")
+        MenuList {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.surfaceVariant),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                Icons.Filled.LocalFireDepartment,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
+                        Column {
+                            Text(
+                                "$streak ${if (streak == 1) "day" else "days"}",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Text(
+                                "This week",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                    Box(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
+                            .clickable { onNavigatePath("/streaks") }
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                    ) {
+                        Text(
+                            "Study today",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    dayLetters.forEachIndexed { idx, letter ->
+                        val isToday = idx == todayIdx
+                        val isDone = streak > 0 && idx <= todayIdx && (todayIdx - idx) < streak
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Text(
+                                letter,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = if (isToday) FontWeight.Bold else FontWeight.Medium,
+                                color = if (isToday) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .size(32.dp)
+                                    .clip(CircleShape)
+                                    .background(
+                                        when {
+                                            isDone -> MaterialTheme.colorScheme.primary
+                                            else -> Color.Transparent
+                                        },
+                                    )
+                                    .border(
+                                        width = if (isToday) 2.dp else 1.dp,
+                                        color = if (isToday || isDone) MaterialTheme.colorScheme.primary
+                                        else MaterialTheme.colorScheme.outlineVariant,
+                                        shape = CircleShape,
+                                    ),
+                            )
+                        }
+                    }
+                }
+            }
+            MenuRow(Icons.Filled.LocalFireDepartment, "Streaks & badges", "Open full streak calendar") {
+                onNavigatePath("/streaks")
+            }
+            MenuRow(Icons.Filled.Target, "Study goals", "Daily target & exam countdown") {
+                onNavigatePath("/goals")
+            }
+        }
+    }
+}
+
+@Composable
+private fun BsCalendarTab() {
+    val todayAd = remember { java.time.LocalDate.now() }
+    val todayBs = remember(todayAd) { adToBs(todayAd) }
+    var monthOffset by remember { mutableStateOf(0) }
+    val shownBs = remember(todayBs, monthOffset) { shiftBsMonth(todayBs.year, todayBs.month, monthOffset) }
+    val monthDays = bsMonthDays(shownBs.first, shownBs.second)
+    val firstWeekday = bsFirstDayOfWeek(shownBs.first, shownBs.second) // 0=Sun..6=Sat
+
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        BoardHeader(
+            "BS Calendar",
+            "Today: ${todayBs.day} ${BS_MONTHS[todayBs.month - 1]} ${todayBs.year} BS",
+        )
+        MenuList {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        "${BS_MONTHS[shownBs.second - 1]} ${shownBs.first} BS",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(6.dp))
+                                .clickable { monthOffset -= 1 }
+                                .padding(horizontal = 10.dp, vertical = 4.dp),
+                        ) { Text("Prev", style = MaterialTheme.typography.labelSmall) }
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(6.dp))
+                                .clickable { monthOffset += 1 }
+                                .padding(horizontal = 10.dp, vertical = 4.dp),
+                        ) { Text("Next", style = MaterialTheme.typography.labelSmall) }
+                    }
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    listOf("S", "M", "T", "W", "T", "F", "S").forEach { d ->
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                            Text(
+                                d,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+                val totalCells = firstWeekday + monthDays
+                val rows = (totalCells + 6) / 7
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    for (r in 0 until rows) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            for (c in 0 until 7) {
+                                val cellIdx = r * 7 + c
+                                val day = cellIdx - firstWeekday + 1
+                                val valid = day in 1..monthDays
+                                val isToday = valid &&
+                                    shownBs.first == todayBs.year &&
+                                    shownBs.second == todayBs.month &&
+                                    day == todayBs.day
+                                Box(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(32.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    if (valid) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(28.dp)
+                                                .clip(CircleShape)
+                                                .background(
+                                                    if (isToday) MaterialTheme.colorScheme.primary
+                                                    else Color.Transparent,
+                                                ),
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            Text(
+                                                day.toString(),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
+                                                color = if (isToday) MaterialTheme.colorScheme.onPrimary
+                                                else MaterialTheme.colorScheme.onSurface,
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private data class BsDate(val year: Int, val month: Int, val day: Int)
+
+private val BS_MONTHS = listOf(
+    "Baisakh", "Jestha", "Ashadh", "Shrawan", "Bhadra", "Ashwin",
+    "Kartik", "Mangsir", "Poush", "Magh", "Falgun", "Chaitra",
+)
+
+// Month lengths for 2080..2086 BS (anchored to 2080-01-01 BS == 2023-04-14 AD).
+private val BS_MONTH_TABLE: Map<Int, IntArray> = mapOf(
+    2080 to intArrayOf(31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 30),
+    2081 to intArrayOf(31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31),
+    2082 to intArrayOf(31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30),
+    2083 to intArrayOf(31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30),
+    2084 to intArrayOf(31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 30),
+    2085 to intArrayOf(31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31),
+    2086 to intArrayOf(31, 31, 32, 31, 31, 30, 30, 30, 29, 30, 30, 30),
+)
+
+private fun bsMonthDays(year: Int, month: Int): Int =
+    BS_MONTH_TABLE[year]?.getOrElse(month - 1) { 30 } ?: 30
+
+private fun adToBs(ad: java.time.LocalDate): BsDate {
+    val anchorAd = java.time.LocalDate.of(2023, 4, 14) // 2080-01-01 BS
+    var remaining = java.time.temporal.ChronoUnit.DAYS.between(anchorAd, ad).toInt()
+    if (remaining < 0) return BsDate(2080, 1, 1)
+    var y = 2080
+    var m = 1
+    while (remaining >= bsMonthDays(y, m)) {
+        remaining -= bsMonthDays(y, m)
+        m += 1
+        if (m > 12) {
+            m = 1
+            y += 1
+        }
+    }
+    return BsDate(y, m, remaining + 1)
+}
+
+private fun shiftBsMonth(year: Int, month: Int, delta: Int): Pair<Int, Int> {
+    var total = (year * 12 + (month - 1)) + delta
+    if (total < 2080 * 12) total = 2080 * 12
+    if (total > 2086 * 12 + 11) total = 2086 * 12 + 11
+    return (total / 12) to (total % 12 + 1)
+}
+
+private fun bsFirstDayOfWeek(year: Int, month: Int): Int {
+    val anchorAd = java.time.LocalDate.of(2023, 4, 14) // Friday (5)
+    var days = 0
+    for (y in 2080 until year) {
+        for (m in 1..12) days += bsMonthDays(y, m)
+    }
+    for (m in 1 until month) days += bsMonthDays(year, m)
+    val ad = anchorAd.plusDays(days.toLong())
+    return ad.dayOfWeek.value % 7 // 0 = Sun .. 6 = Sat
 }
 
 // ── More ─────────────────────────────────────────────────────────────────
