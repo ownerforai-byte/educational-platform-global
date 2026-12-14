@@ -111,9 +111,14 @@ describe("tier desk", () => {
     expect(screen.getByText("Your study desk is open.")).toBeInTheDocument();
     expect(within(screen.getByTestId("spotlights")).getByText("Class 11 Notes")).toBeInTheDocument();
     // Owner request 2026-12-09: no muted "unavailable on this plan" chips.
-    // Locked quick links are hidden and one available next step is suggested.
+    // Member keeps every chip, but a locked one routes to Community for now
+    // (e.g. Labs opens at Plus → /ai/community instead of a dead chip).
     expect(document.querySelectorAll('[aria-disabled="true"]').length).toBe(0);
-    expect(screen.getByText(/Go and practice CEE model questions in Community/)).toBeInTheDocument();
+    const quick = screen.getByRole("region", { name: "Quick links" });
+    const labs = within(quick).getByRole("link", { name: "Labs" });
+    expect(labs).toHaveAttribute("href", "/ai/community");
+    const home = within(quick).getByRole("link", { name: "Home" });
+    expect(home).toHaveAttribute("href", "/home");
   });
 
   it("feeds each rung its own interface", () => {

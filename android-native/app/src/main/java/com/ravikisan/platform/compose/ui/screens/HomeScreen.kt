@@ -684,18 +684,21 @@ private fun DeskPulse(
  * NEXT_STEP_HINT in components/home/tier-interfaces.tsx.
  */
 private fun nextStepHint(access: StudyAccessLevel): Pair<String, String>? = when (access) {
-    StudyAccessLevel.MEMBER -> "Go and practice CEE model questions in Community" to "/ai/community"
     StudyAccessLevel.PLUS -> "Open the exam hub and try IOE model questions" to "/exams/ioe"
     StudyAccessLevel.PRO -> "Write today's journal entry and keep your streak" to "/journal"
     else -> null
 }
 
+/** Member's locked destinations all route to Community for now (owner 2026-12-09). */
+private const val MEMBER_FALLBACK_HREF = "/ai/community"
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun QuickLinksRail(access: StudyAccessLevel, onOpenRoute: (String) -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val isMember = access == StudyAccessLevel.MEMBER
     val unlockedLinks = QUICK_LINKS.filter { access.rank >= it.minTier.rank }
-    val hint = if (unlockedLinks.size < QUICK_LINKS.size) nextStepHint(access) else null
+    val hint = if (unlockedLinks.size < QUICK_LINKS.size && !isMember) nextStepHint(access) else null
     Column {
         RailHeading(
             title = "Quick links",
@@ -706,16 +709,20 @@ private fun QuickLinksRail(access: StudyAccessLevel, onOpenRoute: (String) -> Un
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            unlockedLinks.forEach { link: QuickLink ->
+            QUICK_LINKS.forEach { link: QuickLink ->
+                val unlocked = access.rank >= link.minTier.rank
+                if (!unlocked && !isMember) return@forEach
+                // Member keeps every chip; a locked one opens Community for now.
+                val href = if (unlocked) link.href else MEMBER_FALLBACK_HREF
                 Text(
                     text = link.label,
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = colors.onSurface,
+                    color = if (unlocked) colors.onSurface else colors.onSurfaceVariant,
                     modifier = Modifier
                         .clip(CircleShape)
-                        .background(colors.surface)
+                        .background(if (unlocked) colors.surface else colors.surfaceVariant.copy(alpha = 0.4f))
                         .border(1.dp, colors.outline.copy(alpha = 0.7f), CircleShape)
-                        .clickable { onOpenRoute(link.href) }
+                        .clickable { onOpenRoute(href) }
                         .padding(horizontal = 14.dp, vertical = 8.dp),
                 )
             }

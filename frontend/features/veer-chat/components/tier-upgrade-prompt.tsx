@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Lock, Sparkles, ArrowRight } from "lucide-react";
+import { Lock, ArrowRight } from "lucide-react";
 import { useSession } from "@/features/auth/hooks/use-session";
 import { accessLevelFor, hasLevel } from "@/lib/core/access-level";
 import { Card } from "@/components/ui/card";
@@ -11,7 +11,8 @@ import { Card } from "@/components/ui/card";
  * Tier Upgrade Prompt Component
  *
  * Displayed to Member tier users who attempt to access Veer Chat.
- * Shows a friendly upgrade prompt with a CTA button linking to /plans.
+ * Points them at the free public Community guide instead of pricing:
+ * members never see plan/pricing surfaces (owner request 2026-12-09).
  *
  * Shows only for Member tier; Plus, Pro, and Owner see nothing.
  */
@@ -48,51 +49,30 @@ export function TierUpgradePrompt() {
               <Lock className="h-8 w-8 text-primary" />
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-center text-foreground">
-              Upgrade to Access Veer Chat
+              Veer Chat opens on a higher plan
             </h2>
           </div>
 
           {/* Description */}
           <div className="mb-8 space-y-3">
             <p className="text-center text-foreground/80 leading-relaxed">
-              Veer chat opens at <span className="font-semibold text-primary">Plus</span>
+              Private Veer chat is not part of the Member plan.
             </p>
             <div className="rounded-lg bg-secondary/50 p-4 border border-secondary/80">
               <p className="text-sm text-foreground/70 leading-relaxed">
-                Get access to AI-powered chat, unlimited study tools, and exclusive features with a Plus plan.
+                You can still ask questions on the Community board and read Veer&apos;s public answers there.
               </p>
-            </div>
-          </div>
-
-          {/* Features List */}
-          <div className="mb-8 space-y-2">
-            <div className="flex items-center gap-3 text-sm">
-              <Sparkles className="h-4 w-4 text-primary flex-shrink-0" />
-              <span className="text-foreground/80">Veer messages </span>
-            </div>
-            <div className="flex items-center gap-3 text-sm">
-              <Sparkles className="h-4 w-4 text-primary flex-shrink-0" />
-              <span className="text-foreground/80">Access to all study materials</span>
-            </div>
-            <div className="flex items-center gap-3 text-sm">
-              <Sparkles className="h-4 w-4 text-primary flex-shrink-0" />
-              <span className="text-foreground/80">Veer AI Studio and tools</span>
             </div>
           </div>
 
           {/* CTA Button */}
           <Link
-            href="/plans"
+            href="/ai/community"
             className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground transition-all hover:opacity-90 hover:shadow-lg active:scale-95"
           >
-            Explore Plans
+            Go to Community
             <ArrowRight className="h-4 w-4" />
           </Link>
-
-          {/* Secondary Info */}
-          <p className="mt-6 text-center text-xs text-foreground/60">
-            Upgrade now to unlock Veer Chat and more
-          </p>
         </div>
       </Card>
     </div>

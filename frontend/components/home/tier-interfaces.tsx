@@ -285,25 +285,31 @@ function SpotlightRow({ items }: { items: Spotlight[] }) {
 }
 
 /**
- * One actionable next step per rung, shown in place of muted locked chips
+ * One actionable next step per rung, shown instead of muted locked chips
  * (owner request 2026-12-09: do not show "not available on this plan" rows;
- * point the student at something their plan CAN do instead).
+ * point the student at something their plan CAN do).
  */
 const NEXT_STEP_HINT: Partial<Record<AccessLevel, { text: string; href: string }>> = {
-  member: { text: "Go and practice CEE model questions in Community", href: "/ai/community" },
   plus: { text: "Open the exam hub and try IOE model questions", href: "/exams/ioe" },
   pro: { text: "Write today's journal entry and keep your streak", href: "/journal" },
 };
 
 /**
+ * Member's locked destinations all route to Community for now (owner
+ * request 2026-12-09: "just route all unavailable chips for member to
+ * community now, later they will be given a better working").
+ */
+const MEMBER_FALLBACK_HREF = "/ai/community";
+
+/**
  * Quick links for this interface (owner direction 2026-10-23: each tier home
- * gets "access to quick links"). Only links this rung opens are rendered; when
- * the rung hides others, a single hint points at an available next step.
+ * gets "access to quick links"). Member keeps every chip, with locked ones
+ * routed to Community; higher rungs render only what they open plus a hint.
  */
 function QuickLinksRail({ tier }: { tier: AccessLevel }) {
   const shown = QUICK_LINKS.filter((link) => quickLinkShownForTier(tier, link.href));
   const unlocked = shown.filter((link) => quickLinkUnlocked(tier, link.href));
-  const hint = shown.length > unlocked.length ? NEXT_STEP_HINT[tier] : undefined;
+  const hint = shown.length > unlocked.length && tier !== "member" ? NEXT_STEP_HINT[tier] : undefined;
   return (
     <section aria-labelledby="quick-links-heading">
       <div>
@@ -315,15 +321,25 @@ function QuickLinksRail({ tier }: { tier: AccessLevel }) {
         </p>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        {unlocked.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className="inline-flex min-h-10 items-center rounded-full border border-border/70 bg-card px-3.5 py-2 text-xs font-semibold transition hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            {link.label}
-          </Link>
-        ))}
+        {shown.map((link) => {
+          const isUnlocked = quickLinkUnlocked(tier, link.href);
+          const href = isUnlocked || tier !== "member" ? link.href : MEMBER_FALLBACK_HREF;
+          if (!isUnlocked && tier !== "member") return null;
+          return (
+            <Link
+              key={link.href}
+              href={href}
+              title={isUnlocked ? undefined : "Opens Community for now"}
+              className={
+                isUnlocked
+                  ? "inline-flex min-h-10 items-center rounded-full border border-border/70 bg-card px-3.5 py-2 text-xs font-semibold transition hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  : "inline-flex min-h-10 items-center rounded-full border border-border/60 bg-muted/40 px-3.5 py-2 text-xs font-semibold text-muted-foreground transition hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              }
+            >
+              {link.label}
+            </Link>
+          );
+        })}
         {hint && (
           <Link
             href={hint.href}

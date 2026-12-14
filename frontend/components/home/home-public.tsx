@@ -399,7 +399,7 @@ export function HomePublic() {
                 { icon: Compass, title: "See what it has", desc: "Notes, labs, practice and AI tools, in one honest list.", href: "/what-it-has", cta: "Explore" },
                 { icon: BookOpen, title: "How study works here", desc: "From first concept to exam day, step by step.", href: "/how-it-works", cta: "Read the guide" },
                 { icon: MessageCircleQuestion, title: "Ask Veer", desc: "The public guide explains concepts; no account needed.", href: "/ai/community", cta: "Ask a question" },
-                { icon: Target, title: "Compare plans", desc: "What each level opens, from Member to Pro.", href: "/plans", cta: "View plans" },
+                { icon: Target, title: "Ask on the board", desc: "Post a doubt and read Veer's public answers in Community.", href: "/ai/community", cta: "Open community" },
               ].map(({ icon: Icon, title, desc, href, cta }) => (
                 <Link key={title} href={href} className="group rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">

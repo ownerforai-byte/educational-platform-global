@@ -42,7 +42,7 @@ describe("TierUpgradePrompt", () => {
     expect(container.firstChild).toBeNull();
   });
 
-  it("renders upgrade prompt for Member tier users", () => {
+  it("renders the member prompt without plan or pricing content", () => {
     (useSession as any).mockReturnValue({
       user: { email: "test@example.com", tier: "member" },
       isLoading: false,
@@ -52,13 +52,14 @@ describe("TierUpgradePrompt", () => {
 
     render(<TierUpgradePrompt />);
 
-    expect(screen.getByText("Upgrade to Access Veer Chat")).toBeInTheDocument();
-    expect(screen.getByText(/Veer chat opens at/)).toBeInTheDocument();
-    expect(screen.getByText("Plus")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Explore Plans/ })).toHaveAttribute("href", "/plans");
+    // Owner request 2026-12-09: members never see plan/pricing surfaces.
+    expect(screen.getByText("Veer Chat opens on a higher plan")).toBeInTheDocument();
+    expect(screen.getByText(/not part of the Member plan/)).toBeInTheDocument();
+    expect(screen.queryByText(/Explore Plans|Upgrade/i)).toBeNull();
+    expect(screen.queryByRole("link", { name: /plans/i })).toBeNull();
   });
 
-  it("displays features list for Member users", () => {
+  it("routes the member CTA to Community", () => {
     (useSession as any).mockReturnValue({
       user: { email: "test@example.com", tier: "member" },
       isLoading: false,
@@ -68,23 +69,7 @@ describe("TierUpgradePrompt", () => {
 
     render(<TierUpgradePrompt />);
 
-    expect(screen.getByText("25 Veer messages per day")).toBeInTheDocument();
-    expect(screen.getByText("Access to all study materials")).toBeInTheDocument();
-    expect(screen.getByText("Veer AI Studio and tools")).toBeInTheDocument();
-  });
-
-  it("renders upgrade button with correct link", () => {
-    (useSession as any).mockReturnValue({
-      user: { email: "test@example.com", tier: "member" },
-      isLoading: false,
-    });
-    (hasLevel as any).mockReturnValue(false);
-    (accessLevelFor as any).mockReturnValue("member");
-
-    render(<TierUpgradePrompt />);
-
-    const upgradeLink = screen.getByRole("link", { name: /Explore Plans/ });
-    expect(upgradeLink).toHaveAttribute("href", "/plans");
+    expect(screen.getByRole("link", { name: /Go to Community/ })).toHaveAttribute("href", "/ai/community");
   });
 
   it("hides component when no user is signed in", () => {

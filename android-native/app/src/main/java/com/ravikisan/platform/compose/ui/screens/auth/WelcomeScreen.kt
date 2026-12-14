@@ -119,6 +119,13 @@ fun WelcomeScreen(
     val scope = rememberCoroutineScope()
     val pagerState = rememberPagerState(initialPage = 0) { WELCOME_INTRO_PAGES.size }
     val page = pagerState.currentPage
+    // Pressing "Continue to sign in" is an explicit sign-in intent: mark the
+    // intro seen so AUTH_LOGIN's first-run redirect (which exists to stop
+    // header/Settings entries bypassing the intro) doesn't bounce back here.
+    val continueToSignIn = {
+        WelcomeIntroStore.markSeen(context)
+        onLogin()
+    }
 
     LaunchedEffect(page) {
         if (page == WELCOME_INTRO_PAGES.lastIndex) WelcomeIntroStore.markSeen(context)
@@ -219,7 +226,7 @@ fun WelcomeScreen(
                 Button(
                     onClick = {
                         if (page == WELCOME_INTRO_PAGES.lastIndex) {
-                            onLogin()
+                            continueToSignIn()
                         } else {
                             scope.launch { pagerState.animateScrollToPage(page + 1) }
                         }
@@ -251,7 +258,7 @@ fun WelcomeScreen(
             // depends on paging to the end.
             Spacer(Modifier.height(10.dp))
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                TextButton(onClick = onLogin) {
+                TextButton(onClick = continueToSignIn) {
                     Text(
                         "Continue to sign in",
                         style = MaterialTheme.typography.titleSmall,

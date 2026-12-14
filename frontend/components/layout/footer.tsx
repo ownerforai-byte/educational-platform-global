@@ -26,12 +26,15 @@ import Link from "next/link";
 import { CloudDownload, Lock, Star } from "lucide-react";
 import { isAndroidNativeShell } from "@/lib/native-android";
 import { DEPLOY_VERSION } from "@/lib/deploy-version";
-import { hasLevel, ACCESS_LABELS, type AccessLevel } from "@/lib/core/access-level";
+import { hasLevel, ACCESS_LABELS, accessLevelFor, type AccessLevel } from "@/lib/core/access-level";
 import { NAV_SECTIONS, type NavItem, type NavSection } from "@/lib/core/navigation";
 import type { AiSparkUserLike } from "@/lib/ai/ai-spark-tiers";
 import { FooterQuote } from "@/components/layout/footer-quote";
 import { LEGAL_LINKS } from "@/lib/core/legal-links";
 import { IndependenceDisclaimer } from "@/components/platform/independence-disclaimer";
+
+/** Member's locked destinations route here for now (owner request 2026-12-09). */
+const MEMBER_FALLBACK_HREF = "/ai/community";
 
 // ─── Which nav sections appear in the footer, and what heading to use ────────
 //
@@ -278,12 +281,14 @@ export function Footer({ user }: { user?: AiSparkUserLike | null }) {
                   {items.map(({ item, owner }) => {
                     // Determine the minimum tier needed for this link
                     const minTier: AccessLevel = item.minLevel ?? owner.minLevel ?? "member";
-                    // Check if the current viewer can reach it
                     const unlocked =
                       alwaysUnlocked.includes(item.href) || hasLevel(user, minTier);
-
-                    if (!unlocked) {
-                      // Locked: show as muted disabled text (no button, no lock icon)
+                    // Members never see plan/pricing entry points (owner request
+                    // 2026-12-09) and their locked links route to Community for now.
+                    const isMember = accessLevelFor(user) === "member";
+                    if (isMember && item.href === "/plans") return null;
+                    if (!unlocked && !isMember) {
+                      // Other tiers keep the muted, disabled text (no button, no lock icon).
                       return (
                         <li key={item.href}>
                           <span
@@ -296,12 +301,13 @@ export function Footer({ user }: { user?: AiSparkUserLike | null }) {
                         </li>
                       );
                     }
+                    const href = unlocked ? item.href : MEMBER_FALLBACK_HREF;
 
-                    // Unlocked: show as a normal link
                     return (
                       <li key={item.href}>
                         <Link
-                          href={item.href}
+                          href={href}
+                          title={unlocked ? undefined : `${item.label} opens at ${ACCESS_LABELS[minTier]}`}
                           className="inline-flex min-h-8 items-center text-xs leading-tight break-words text-foreground/80 transition-colors hover:text-yellow-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:text-yellow-400 sm:text-sm"
                         >
                           {item.label}
@@ -318,7 +324,9 @@ export function Footer({ user }: { user?: AiSparkUserLike | null }) {
         {/* Plans & Pricing — sealed under the "Not Good" lock (owner request):
             removed from the visitor home's Account access section, and here it
             stays discoverable but sealed — blurred, aria-hidden, not focusable
-            and not clickable, exactly like the "Further" group on /plans. */}
+            and not clickable, exactly like the "Further" group on /plans.
+            Members never see it at all (owner request 2026-12-09). */}
+        {accessLevelFor(user) !== "member" && (
         <nav
           aria-label="Footer Further"
           className="mt-2 rounded-2xl border-2 border-border/70 bg-card/60 px-3 py-3"
@@ -346,6 +354,7 @@ export function Footer({ user }: { user?: AiSparkUserLike | null }) {
             <span className="sr-only">Further — Not Good. Plans and pricing stay sealed.</span>
           </div>
         </nav>
+        )}
 
         <FooterQuote />
 
