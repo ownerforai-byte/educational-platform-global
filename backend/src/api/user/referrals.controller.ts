@@ -1,5 +1,5 @@
 import { Router, Request, Response } from "express";
-import { requireAuth, type AuthedRequest } from "../../middleware/auth";
+import { requireAuth, requireRole, type AuthedRequest } from "../../middleware/auth";
 import { serverError } from "../../middleware/error-handler";
 import {
   countReferralsForUser,
@@ -29,16 +29,13 @@ import { PUBLIC_SITE_URL } from "../../config/env.js";
 const router = Router();
 
 /**
- * GET /api/referrals/preview?code= — resolve a code to the account behind it,
- * WITHOUT applying anything.
+ * GET /api/referrals/preview?code= — check that a code belongs to a real
+ * account, WITHOUT applying anything and WITHOUT revealing whose it is.
  *
- * This is what lets the signup and sign-in pages say "this code belongs to
- * aarav@example.com" before the visitor commits. It is public on purpose (a
- * signed-out visitor is exactly who needs it) and it reveals only the inviter's
- * masked email and display name — never their id, balance or referral history.
- *
- * Masking: `aarav.sharma@example.com` → `aa•••@example.com`. Enough to
- * recognise a friend, not enough to harvest an address from a guessed code.
+ * This is what lets the sign-up page say "this code is valid" before the
+ * visitor commits. It is public on purpose (a signed-out visitor is exactly who
+ * needs it), and it answers only validity — no email, no name, no id. A code is
+ * a hash of an address, so it never reveals one either.
  */
 router.get("/preview", async (req: Request, res: Response) => {
   const code = normalizeReferralCode(typeof req.query.code === "string" ? req.query.code : "");
@@ -53,26 +50,16 @@ router.get("/preview", async (req: Request, res: Response) => {
     if (!profile && direct.pending) {
       profile = (await findProfileByDerivedEmailHash(code)).profile;
     }
+
+    res.setHeader("Cache-Control", "public, max-age=60");
     if (!profile) {
-      res.setHeader("Cache-Control", "public, max-age=60");
       res.json({ valid: false, reason: "not_found", code: formatReferralCode(code) });
       return;
     }
 
-    const email = profile.email ?? "";
-    const [local, domain] = email.split("@");
-    const maskedEmail = local && domain
-      ? `${local.slice(0, 2)}${local.length > 2 ? "•••" : "•"}@${domain}`
-      : "";
-
-    res.setHeader("Cache-Control", "public, max-age=60");
     res.json({
       valid: true,
       code: formatReferralCode(code),
-      /** Display name of the person whose code this is. */
-      inviterName: (profile.full_name ?? "").trim() || null,
-      /** Masked address of the inviter — never the full address. */
-      inviterEmail: maskedEmail || null,
       rewardPerReferral: REFERRAL_REWARD_SPARKS,
     });
   } catch (err: unknown) {
@@ -109,8 +96,6 @@ router.get("/", requireAuth, async (req: Request, res: Response) => {
       /** Display form, e.g. `RN 7K9M P2QL 4VB8 NZ3X`. */
       codeDisplay: formatReferralCode(code),
       inviteLink: `${PUBLIC_SITE_URL}/signup?ref=${code}`,
-      /** The address friends see when they apply this code. */
-      senderEmail: user.email,
       rewardPerReferral: REFERRAL_REWARD_SPARKS,
       /** Sparks the inviter earns per credited friend. */
       totalEarned: count * REFERRAL_REWARD_SPARKS,
@@ -129,3 +114,49 @@ router.get("/", requireAuth, async (req: Request, res: Response) => {
 });
 
 export default router;
+
+/**
+ * GET /api/user/referrals/lookup?code= — OWNER ONLY.
+ *
+ * The tracking tool. A code is a hash of an email, so it identifies an account
+ * without exposing an address anywhere public; this is the one place that maps
+ * a code back to the account that owns it, for support ("a friend gave me this
+ * code, who referred them?") and for reconciling a reward.
+ *
+ * Deliberately NOT part of `/preview`: a signed-out visitor can check that a
+ * code is valid, but only an owner can see whose it is.
+ */
+router.get("/lookup", requireAuth, requireRole("owner"), async (req: Request, res: Response) => {
+  const code = normalizeReferralCode(typeof req.query.code === "string" ? req.query.code : "");
+  if (!code) {
+    res.status(400).json({ error: "Provide ?code=" });
+    return;
+  }
+
+  try {
+    const direct = await findProfileByReferralCode(code);
+    let profile = direct.profile;
+    if (!profile && direct.pending) {
+      profile = (await findProfileByDerivedEmailHash(code)).profile;
+    }
+    if (!profile) {
+      res.status(404).json({ found: false, code: formatReferralCode(code) });
+      return;
+    }
+
+    const { count } = await countReferralsForUser(profile.id);
+    res.setHeader("Cache-Control", "private, no-store");
+    res.json({
+      found: true,
+      code: formatReferralCode(code),
+      userId: profile.id,
+      email: profile.email,
+      fullName: (profile.full_name ?? "").trim() || null,
+      totalReferrals: count,
+      totalEarned: count * REFERRAL_REWARD_SPARKS,
+    });
+  } catch (err: unknown) {
+    console.error(err);
+    serverError(res, err);
+  }
+});

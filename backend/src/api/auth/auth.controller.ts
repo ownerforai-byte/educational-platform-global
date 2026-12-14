@@ -10,7 +10,7 @@ import {
   upsertProfileFields,
 } from "../../db/repositories/user.repository.js";
 import { ensureDailyCredits } from "../../services/credit.service.js";
-import { applyReferral, referralCodeFromEmail } from "../../services/referral.service.js";
+import { applyReferral } from "../../services/referral.service.js";
 import {
   DEVICE_SIGNUP_LIMIT_MESSAGE,
   bindDeviceToAccount,

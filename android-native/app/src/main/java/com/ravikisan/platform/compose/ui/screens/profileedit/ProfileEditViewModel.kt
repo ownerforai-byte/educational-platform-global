@@ -234,7 +234,7 @@ class ProfileEditViewModel @Inject constructor(
         if (_state.value.uploadingKind != null || _state.value.saving) return
         val message = when {
             bytes.isEmpty() -> "The selected image is empty."
-            bytes.size > MAX_IMAGE_BYTES -> "Image size must be under 8 MB."
+            bytes.size > MAX_IMAGE_BYTES -> "Image size must be under 25 MB."
             contentType != "application/octet-stream" && !contentType.startsWith("image/") -> "Only image files are supported."
             else -> null
         }
@@ -298,7 +298,7 @@ class ProfileEditViewModel @Inject constructor(
             val read = input.read(buffer)
             if (read < 0) break
             total += read
-            if (total > MAX_IMAGE_BYTES) error("Image size must be under 8 MB.")
+            if (total > MAX_IMAGE_BYTES) error("Image size must be under 25 MB.")
             output.write(buffer, 0, read)
         }
         return output.toByteArray()
@@ -320,6 +320,6 @@ class ProfileEditViewModel @Inject constructor(
     }
 
     private companion object {
-        const val MAX_IMAGE_BYTES = 8 * 1024 * 1024
+        const val MAX_IMAGE_BYTES = 25 * 1024 * 1024
     }
 }

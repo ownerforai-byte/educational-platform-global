@@ -25,6 +25,7 @@ import {
 import { ConceptFieldPanel, type RavikishanConceptField } from "./ravikishan-concept-panels";
 import { RavikishanTopicResources } from "./ravikishan-topic-resources";
 import { CuratedNotesTab } from "./curated-notes-tab";
+import { TopicJournalPanel } from "./topic-journal-panel";
 import { TopicVerticalNotes, type TopicLearningSection } from "./topic-vertical-notes";
 import { EmptyState } from "./empty-state";
 import { AnalyticalGeometryResources } from "./analytical-geometry-resources";
@@ -340,31 +341,6 @@ function LockedTabCard({ tab }: { tab: ContentTab }) {
       >
         Unavailable on this plan
       </p>
-    </Card>
-  );
-}
-
-/** Topic journal tab — keep the Plus tab open. */
-function TopicJournalPanel({
-  topicTitle,
-}: {
-  topicTitle: string;
-  topicPath: string;
-}) {
-  return (
-    <Card className="border-primary/20">
-      <CardHeader className="pb-3">
-        <CardTitle className="text-sm">Journal · {topicTitle}</CardTitle>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Private topic reflections are being rebuilt. Your other companion
-          tabs stay available.
-        </p>
-      </CardHeader>
-      <CardContent>
-        <Link href="/journal" className="text-xs font-semibold text-primary hover:underline">
-          Open the study journal →
-        </Link>
-      </CardContent>
     </Card>
   );
 }
@@ -813,7 +789,15 @@ function TabPanel({
   onOpenNotes: () => void;
 }) {
   if (tab.kind === "journal") {
-    return <TopicJournalPanel topicTitle={topicTitle} topicPath={topicPath} />;
+    return (
+      <TopicJournalPanel
+        classSlug={classSlug}
+        subjectSlug={subjectSlug}
+        unitId={unitId}
+        topicSlug={topicSlug}
+        topicTitle={topicTitle}
+      />
+    );
   }
 
   if (tab.kind === "resources") {

@@ -235,92 +235,139 @@ fun LoginScreen(
     }
 
     val busy = state.loading || googleBusy
+    var submittedEmpty by remember { mutableStateOf(false) }
+    val lightBg = androidx.compose.ui.graphics.Color(0xFFF9FBFD)
+    val darkInk = androidx.compose.ui.graphics.Color(0xFF0F172A)
+    val mutedInk = androidx.compose.ui.graphics.Color(0xFF64748B)
+    val brandTeal = androidx.compose.ui.graphics.Color(0xFF0A648C)
+    val errorRed = androidx.compose.ui.graphics.Color(0xFFB91C1C)
+    val fieldBorder = androidx.compose.ui.graphics.Color(0xFFCBD5E1)
 
-    RnWelcomeThemeScope(modifier = modifier) {
-        val colors = MaterialTheme.colorScheme
-        val palette = LocalRnPalette.current
-        Box(
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(lightBg)
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .imePadding(),
+        contentAlignment = Alignment.TopCenter,
+    ) {
+        Column(
             modifier = Modifier
+                .widthIn(max = 440.dp)
                 .fillMaxSize()
-                .statusBarsPadding()
-                .navigationBarsPadding()
-                .imePadding(),
-            contentAlignment = Alignment.TopCenter,
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp, vertical = 20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Column(
+            if (onBack != null) {
+                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Back",
+                            tint = darkInk,
+                        )
+                    }
+                }
+            } else {
+                Spacer(Modifier.height(16.dp))
+            }
+
+            Box(
                 modifier = Modifier
-                    .widthIn(max = 460.dp)
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = RnDesign.ScreenPadding, vertical = 16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
+                    .size(72.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(androidx.compose.ui.graphics.Color.White)
+                    .border(1.dp, androidx.compose.ui.graphics.Color(0xFFE2E8F0), RoundedCornerShape(18.dp)),
+                contentAlignment = Alignment.Center,
             ) {
-                AuthTopBar(onBack = onBack)
-                Spacer(Modifier.height(18.dp))
-
-                AuthHeroHeader(
-                    // Owner 2026-12-14: the launcher logo came off the sign-in
-                    // page — the record icon carries the header instead.
-                    icon = Icons.Filled.FiberManualRecord,
-                    kicker = "YOUR NEB STUDY SPACE",
-                    title = "Welcome back",
-                    subtitle = "Sign in to sync notes, streaks, and Veer AI across app & web.",
+                Image(
+                    painter = painterResource(id = R.mipmap.ic_launcher),
+                    contentDescription = "Verner",
+                    modifier = Modifier.size(56.dp).clip(RoundedCornerShape(14.dp)),
                 )
-                Spacer(Modifier.height(20.dp))
+            }
+            Spacer(Modifier.height(14.dp))
+            Text(
+                text = "Verner",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.ExtraBold,
+                color = darkInk,
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = "Welcome back! Log in to continue learning",
+                style = MaterialTheme.typography.bodyMedium,
+                color = mutedInk,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(24.dp))
 
-                AuthCard {
-                    AuthModeTabs(
-                        isLogin = true,
-                        onSelectLogin = {},
-                        onSelectSignup = onSignup,
-                    )
+            Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("Email", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = darkInk)
+                val emailError = submittedEmpty && email.isBlank()
+                OutlinedTextField(
+                    value = email,
+                    onValueChange = { email = it },
+                    placeholder = { Text("Enter your email address", color = mutedInk) },
+                    leadingIcon = { Icon(Icons.Filled.Mail, contentDescription = null, tint = mutedInk) },
+                    singleLine = true,
+                    isError = emailError,
+                    shape = RoundedCornerShape(12.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = androidx.compose.ui.graphics.Color.White,
+                        unfocusedContainerColor = androidx.compose.ui.graphics.Color.White,
+                        focusedBorderColor = brandTeal,
+                        unfocusedBorderColor = fieldBorder,
+                        errorBorderColor = errorRed,
+                        focusedTextColor = darkInk,
+                        unfocusedTextColor = darkInk,
+                        cursorColor = brandTeal,
+                    ),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Email,
+                        imeAction = ImeAction.Next,
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                if (emailError) {
+                    Text("Please enter your email", style = MaterialTheme.typography.labelSmall, color = errorRed)
+                }
+            }
 
-                    GoogleSignInButton(
-                        onClick = startGoogleSignIn,
-                        enabled = !busy,
-                        loading = googleBusy,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
+            Spacer(Modifier.height(14.dp))
 
-                    AuthFeedback(
-                        message = googleSignInError ?: if (lastAuthViaGoogle) state.error else null,
-                    )
-
-                    AuthDividerRow(label = "or continue with email")
-
-                    OutlinedTextField(
-                        value = email,
-                        onValueChange = { email = it },
-                        label = { Text("Email Address") },
-                        placeholder = { Text("you@example.com") },
-                        leadingIcon = { Icon(Icons.Filled.Mail, contentDescription = null) },
-                        singleLine = true,
-                        shape = RoundedCornerShape(16.dp),
-                        colors = authFieldColors(),
-                        keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Email,
-                            imeAction = ImeAction.Next,
-                        ),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-
-                    OutlinedTextField(
-                        value = password,
-                        onValueChange = { password = it },
-                        label = { Text("Password") },
-                    placeholder = { Text("Enter your password") },
-                    leadingIcon = { Icon(Icons.Filled.Lock, contentDescription = null) },
+            Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("Password", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = darkInk)
+                val passwordError = submittedEmpty && password.isBlank()
+                OutlinedTextField(
+                    value = password,
+                    onValueChange = { password = it },
+                    placeholder = { Text("Enter your password", color = mutedInk) },
+                    leadingIcon = { Icon(Icons.Filled.Lock, contentDescription = null, tint = mutedInk) },
                     trailingIcon = {
                         IconButton(onClick = { showPassword = !showPassword }) {
                             Icon(
                                 if (showPassword) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
                                 contentDescription = if (showPassword) "Hide password" else "Show password",
+                                tint = errorRed,
                             )
                         }
                     },
                     singleLine = true,
-                    shape = RoundedCornerShape(16.dp),
-                    colors = authFieldColors(),
+                    isError = passwordError,
+                    shape = RoundedCornerShape(12.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = androidx.compose.ui.graphics.Color.White,
+                        unfocusedContainerColor = androidx.compose.ui.graphics.Color.White,
+                        focusedBorderColor = brandTeal,
+                        unfocusedBorderColor = fieldBorder,
+                        errorBorderColor = errorRed,
+                        focusedTextColor = darkInk,
+                        unfocusedTextColor = darkInk,
+                        cursorColor = brandTeal,
+                    ),
                     visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Password,
@@ -328,7 +375,9 @@ fun LoginScreen(
                     ),
                     keyboardActions = KeyboardActions(
                         onDone = {
-                            if (!busy && email.isNotBlank() && password.isNotBlank()) {
+                            if (email.isBlank() || password.isBlank()) {
+                                submittedEmpty = true
+                            } else if (!busy) {
                                 lastAuthViaGoogle = false
                                 viewModel.login(email, password)
                             }
@@ -336,94 +385,99 @@ fun LoginScreen(
                     ),
                     modifier = Modifier.fillMaxWidth(),
                 )
-
-                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
-                    TextButton(
-                        onClick = onForgotPassword,
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
-                    ) {
-                        Text(
-                            "Forgot password?",
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colors.primary,
-                        )
-                    }
+                if (passwordError) {
+                    Text("Please enter your password", style = MaterialTheme.typography.labelSmall, color = errorRed)
                 }
-
-                if (!lastAuthViaGoogle) {
-                    AuthFeedback(message = state.error)
-                }
-                AuthFeedback(message = state.info, tone = AuthFeedbackTone.INFO)
-
-                Button(
-                    onClick = {
-                        lastAuthViaGoogle = false
-                        viewModel.login(email, password)
-                    },
-                    enabled = !busy && email.isNotBlank() && password.isNotBlank(),
-                    shape = CircleShape,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = colors.primary,
-                        contentColor = colors.onPrimary,
-                        disabledContainerColor = colors.primary.copy(alpha = 0.38f),
-                        disabledContentColor = colors.onPrimary.copy(alpha = 0.72f),
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp),
-                ) {
-                    if (state.loading) {
-                        CalmSpinner(size = 20.dp, strokeWidth = 2.dp, color = colors.onPrimary)
-                    } else {
-                        Text(
-                            "Sign in",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowForward,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
-                    }
-                }
-
-                AuthConsent(onOpenTerms = onOpenTerms, onOpenPrivacy = onOpenPrivacy)
             }
 
-            Spacer(Modifier.height(14.dp))
-            Box(
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .background(palette.cardFill)
-                    .border(1.dp, palette.cardBorder, CircleShape)
-                    .clickable(onClick = onSignup)
-                    .padding(horizontal = 18.dp, vertical = 10.dp),
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+                TextButton(
+                    onClick = onForgotPassword,
+                    contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
                 ) {
                     Text(
-                        "New here?",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant,
-                    )
-                    Text(
-                        "Create an account",
+                        "Forgot Password?",
                         style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.primary,
+                        fontWeight = FontWeight.SemiBold,
+                        color = brandTeal,
                     )
+                }
+            }
+
+            if (!lastAuthViaGoogle) {
+                AuthFeedback(message = state.error)
+            }
+            AuthFeedback(message = googleSignInError ?: if (lastAuthViaGoogle) state.error else null)
+            AuthFeedback(message = state.info, tone = AuthFeedbackTone.INFO)
+
+            Spacer(Modifier.height(6.dp))
+
+            Button(
+                onClick = {
+                    if (email.isBlank() || password.isBlank()) {
+                        submittedEmpty = true
+                    } else {
+                        lastAuthViaGoogle = false
+                        viewModel.login(email, password)
+                    }
+                },
+                enabled = !busy,
+                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = brandTeal,
+                    contentColor = androidx.compose.ui.graphics.Color.White,
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+            ) {
+                if (state.loading) {
+                    CalmSpinner(size = 20.dp, strokeWidth = 2.dp, color = androidx.compose.ui.graphics.Color.White)
+                } else {
+                    Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text("Log In", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                 }
             }
 
             Spacer(Modifier.height(18.dp))
-            AuthTrustFooter()
-            Spacer(Modifier.height(12.dp))
-        }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                HorizontalDivider(modifier = Modifier.weight(1f), color = androidx.compose.ui.graphics.Color(0xFFE2E8F0))
+                Text("OR", style = MaterialTheme.typography.labelSmall, color = mutedInk)
+                HorizontalDivider(modifier = Modifier.weight(1f), color = androidx.compose.ui.graphics.Color(0xFFE2E8F0))
+            }
+            Spacer(Modifier.height(18.dp))
+
+            GoogleSignInButton(
+                onClick = startGoogleSignIn,
+                enabled = !busy,
+                loading = googleBusy,
+                modifier = Modifier.fillMaxWidth(),
+            )
+
+            Spacer(Modifier.height(24.dp))
+            Row(
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    "Don't have an account? ",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = mutedInk,
+                )
+                Text(
+                    "Create Account",
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = brandTeal,
+                    modifier = Modifier.clickable(onClick = onSignup),
+                )
+            }
+            Spacer(Modifier.height(16.dp))
         }
     }
 }

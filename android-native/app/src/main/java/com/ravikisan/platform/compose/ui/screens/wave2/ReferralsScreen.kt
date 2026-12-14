@@ -123,14 +123,6 @@ fun ReferralsScreen(viewModel: ReferralsViewModel = androidx.hilt.navigation.com
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.padding(top = 4.dp),
                             )
-                            if (d.senderEmail.isNotBlank()) {
-                                Text(
-                                    "Friends see this code as yours: ${d.senderEmail}",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(top = 4.dp),
-                                )
-                            }
                             Spacer(Modifier.height(12.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 OutlinedButton(

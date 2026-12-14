@@ -1,53 +1,53 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Bookmark, Trash2, BookOpen, Video } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { Bookmark, BookOpen, FlaskConical, HelpCircle, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { deleteBookmark, getBookmarks } from "@/lib/api/bookmarks";
-import Link from "next/link";
+import {
+  readBookmarks,
+  removeBookmark,
+  syncBookmarks,
+  type BookmarkItem,
+} from "@/lib/bookmarks";
 
-type BookmarkItem = {
-  id: string;
-  resource_id: string;
-  folder?: string | null;
-  notes?: string | null;
-  created_at: string;
-  resources?: {
-    title: string;
-    type: string;
-    topic_id: string;
-  } | null;
-};
-
+/**
+ * /bookmarks — everything this account saved, from the website or the app.
+ *
+ * Reads the device list immediately (so the page never sits on a spinner while
+ * the network is slow), then syncs the durable copy and re-renders if another
+ * device added or removed something.
+ */
 export default function BookmarksPage() {
   const [bookmarks, setBookmarks] = useState<BookmarkItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    const loadBookmarks = async () => {
-      try {
-        const data = await getBookmarks();
-        setBookmarks(data as unknown as BookmarkItem[]);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to load bookmarks");
-      } finally {
-        setIsLoading(false);
+  const load = useCallback(async () => {
+    setBookmarks(readBookmarks());
+    setIsLoading(false);
+    try {
+      const result = await syncBookmarks();
+      setBookmarks(result.bookmarks);
+      if (result.status === "offline") {
+        setError("Showing bookmarks saved on this device. They will sync when you are back online.");
+      } else {
+        setError(null);
       }
-    };
-
-    loadBookmarks();
+    } catch {
+      setError("Showing bookmarks saved on this device. Sync is unavailable right now.");
+    }
   }, []);
 
-  const handleDelete = async (id: string) => {
-    try {
-      await deleteBookmark(id);
-      setBookmarks((prev) => prev.filter((b) => b.id !== id));
-    } catch {
-      setError("Failed to delete bookmark");
-    }
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const handleDelete = (id: string) => {
+    removeBookmark(id);
+    setBookmarks((prev) => prev.filter((b) => b.id !== id));
   };
 
   if (isLoading) {
@@ -71,65 +71,60 @@ export default function BookmarksPage() {
           Bookmarks
         </h1>
         <p className="prose-fluid-body text-muted-foreground">
-          Your saved resources and study materials.
+          Notes, chapters and questions you saved — on this device and your account.
         </p>
       </div>
 
       {error && (
-        <div className="rounded-md border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+        <div className="rounded-md border border-amber-300/60 bg-amber-50 px-4 py-3 text-sm text-amber-900">
           {error}
         </div>
       )}
 
-      {isLoading ? (
-        <div className="space-y-3">
-          {[1, 2, 3, 4].map((i) => (
-            <Skeleton key={i} className="h-20 w-full" />
-          ))}
-        </div>
-      ) : bookmarks.length === 0 ? (
+      {bookmarks.length === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-12 text-center">
             <Bookmark className="h-12 w-12 text-muted-foreground/50 mb-4" />
             <h2 className="prose-fluid-h4">No bookmarks yet</h2>
             <p className="prose-fluid-body text-muted-foreground mt-1">
-              Start exploring and bookmark your favorite resources.
+              Open any topic note and tap Save — it lands here, on the website and in the app.
             </p>
-            <Link href="/subjects">
-              <Button className="mt-4">Browse Subjects</Button>
+            <Link href="/notes">
+              <Button className="mt-4">Browse Notes</Button>
             </Link>
           </CardContent>
         </Card>
       ) : (
         <div className="space-y-3">
           {bookmarks.map((bookmark) => {
-            const Icon = bookmark.resources?.type === "video" ? Video : BookOpen;
+            const Icon =
+              bookmark.kind === "lab"
+                ? FlaskConical
+                : bookmark.kind === "pyq"
+                  ? HelpCircle
+                  : BookOpen;
             return (
               <Card key={bookmark.id}>
-                <CardContent className="flex items-center justify-between p-4">
-                  <div className="flex items-center gap-3 min-w-0">
+                <CardContent className="flex items-center justify-between gap-3 p-4">
+                  <Link
+                    href={bookmark.href || "#"}
+                    className="flex min-w-0 flex-1 items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
                     <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                       <Icon className="h-5 w-5 text-primary" />
                     </div>
                     <div className="min-w-0">
-                      <p className="font-medium truncate">
-                        {bookmark.resources?.title || "Untitled Resource"}
+                      <p className="font-medium truncate">{bookmark.title}</p>
+                      <p className="text-sm text-muted-foreground truncate">
+                        {bookmark.subtitle || bookmark.kind || "saved item"}
                       </p>
-                      <p className="text-sm text-muted-foreground">
-                        {bookmark.resources?.type || "resource"}
-                        {bookmark.folder && ` · ${bookmark.folder}`}
-                      </p>
-                      {bookmark.notes && (
-                        <p className="text-sm text-muted-foreground/70 truncate">
-                          {bookmark.notes}
-                        </p>
-                      )}
                     </div>
-                  </div>
+                  </Link>
                   <Button
                     variant="ghost"
                     size="icon"
                     onClick={() => handleDelete(bookmark.id)}
+                    aria-label={`Remove ${bookmark.title} from bookmarks`}
                     className="shrink-0 text-muted-foreground hover:text-destructive"
                   >
                     <Trash2 className="h-4 w-4" />

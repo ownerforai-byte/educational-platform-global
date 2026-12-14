@@ -126,3 +126,49 @@ describe("referral reward", () => {
     expect(REFERRAL_REWARD_SPARKS).toBe(500);
   });
 });
+
+/**
+ * The code is derived from the email so a code can be traced back to the account
+ * that owns it — but the derivation must not be reversible by looking at the
+ * code, and the code must not carry the address in any readable form. These are
+ * the properties that let the code be shown publicly.
+ */
+describe("the code does not expose the email", () => {
+  const emails = [
+    "aarav@example.com",
+    "sita.rai@gmail.com",
+    "a@b.co",
+    "very.long.address.with.dots@subdomain.example.org",
+  ];
+
+  test("no local part, full domain or address separator appears in the code", () => {
+    for (const email of emails) {
+      const code = referralCodeFromEmail(email).toLowerCase();
+      const [local, domain] = email.toLowerCase().split("@");
+      // Only meaningful for a local part long enough that a match would be
+      // leakage rather than coincidence: a 1–3 character fragment ("a", "co")
+      // occurs in base32 output by chance. The whole domain and the separators
+      // are asserted for every address.
+      if (local.length >= 4) expect(code).not.toContain(local);
+      expect(code).not.toContain(domain);
+      expect(code).not.toContain("@");
+      expect(code).not.toContain(".");
+    }
+  });
+
+  test("is a fixed shape regardless of the address", () => {
+    for (const email of emails) {
+      const code = referralCodeFromEmail(email);
+      expect(code).toMatch(/^RN[0-9A-HJKMNP-TV-Z]{16}$/);
+    }
+  });
+
+  test("is still reversible server-side, which is what makes it trackable", () => {
+    // The same address always yields the same code, so a code can be matched
+    // back to its owner by hashing candidate addresses — without the code ever
+    // revealing one.
+    for (const email of emails) {
+      expect(referralCodeFromEmail(email)).toBe(referralCodeFromEmail(email.toUpperCase()));
+    }
+  });
+});

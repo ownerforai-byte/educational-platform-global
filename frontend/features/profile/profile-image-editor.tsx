@@ -42,20 +42,20 @@ const LABELS: Record<ProfileImageKind, { edit: string; remove: string; title: st
     edit: "Edit profile picture",
     remove: "Remove profile picture",
     title: "Profile picture",
-    hint: "Square crop · JPG, PNG, WebP, GIF, AVIF, HEIC, BMP or TIFF",
+    hint: "Any resolution · JPG, PNG, WebP, GIF, AVIF, HEIC, BMP, TIFF, ICO or SVG",
   },
   cover: {
     edit: "Edit cover image",
     remove: "Remove cover image",
     title: "Cover image",
-    hint: "Wide crop · JPG, PNG, WebP, GIF, AVIF, HEIC, BMP or TIFF",
+    hint: "Any resolution · JPG, PNG, WebP, GIF, AVIF, HEIC, BMP, TIFF, ICO or SVG",
   },
 };
 
 /** Output canvas size per slot — generous enough that the server downscale stays sharp. */
 const OUTPUT: Record<ProfileImageKind, { w: number; h: number }> = {
   avatar: { w: 512, h: 512 },
-  cover: { w: 1200, h: 400 },
+  cover: { w: 1600, h: 600 },
 };
 
 const EXTENSION_BY_TYPE: Record<string, string> = {
@@ -81,6 +81,9 @@ function sniffFormat(bytes: Uint8Array): "raster" | "heic" | null {
   if (at(0, [0x42, 0x4d])) return "raster";
   if (at(0, [0x49, 0x49, 0x2a, 0x00]) || at(0, [0x4d, 0x4d, 0x00, 0x2a])) return "raster";
   if (at(0, [0x52, 0x49, 0x46, 0x46]) && at(8, [0x57, 0x45, 0x42, 0x50])) return "raster";
+  if (at(0, [0x00, 0x00, 0x01, 0x00]) || at(0, [0x00, 0x00, 0x02, 0x00])) return "raster";
+  const headText = String.fromCharCode(...Array.from(bytes.subarray(0, 128))).trimStart().toLowerCase();
+  if (headText.startsWith("<svg") || (headText.startsWith("<?xml") && headText.includes("<svg"))) return "raster";
   if (at(4, [0x66, 0x74, 0x79, 0x70])) {
     const brand = String.fromCharCode(...Array.from(bytes.subarray(8, 12))).toLowerCase();
     if (brand.startsWith("avi")) return "raster";
@@ -212,7 +215,7 @@ export function ProfileImageEditButton({
   const chooseFile = async (file: File) => {
     setMessage(null);
     setFailed(false);
-    const head = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+    const head = new Uint8Array(await file.slice(0, 128).arrayBuffer());
     const format = sniffFormat(head);
     if (!format) {
       setPicked(null);

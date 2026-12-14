@@ -350,6 +350,25 @@ interface RnApi {
     ): Response<com.ravikisan.platform.compose.core.contract.AppBridgeTokenResponse> {
         throw UnsupportedOperationException("Fake must override createAppBridgeToken")
     }
+
+    /** `GET /api/user-state/{namespace}` — account-scoped personal state (backed by R2 + Supabase). */
+    @GET("api/user-state/{namespace}")
+    suspend fun getUserState(
+        @Path("namespace") namespace: String,
+        @Header("Authorization") authorization: String?,
+    ): Response<UserStateGetResponse> = throw UnsupportedOperationException(
+        "getUserState is best-effort sync; fakes need not implement it",
+    )
+
+    /** `PUT /api/user-state/{namespace}` — account-scoped personal state (backed by R2 + Supabase). */
+    @PUT("api/user-state/{namespace}")
+    suspend fun putUserState(
+        @Path("namespace") namespace: String,
+        @Body body: UserStatePutRequest,
+        @Header("Authorization") authorization: String?,
+    ): Response<UserStatePutResponse> = throw UnsupportedOperationException(
+        "putUserState is best-effort sync; fakes need not implement it",
+    )
 }
 
 /** Payload for [RnApi.syncStudyGoals] — the device goals record verbatim. */
@@ -360,4 +379,36 @@ data class StudyGoalsSyncResponse(
     val ok: Boolean? = null,
     val namespace: String? = null,
     val version: Int? = null,
+)
+
+@kotlinx.serialization.Serializable
+data class UserStatePutRequest(
+    val payload: kotlinx.serialization.json.JsonElement,
+    val baseVersion: Int? = null,
+)
+
+@kotlinx.serialization.Serializable
+data class UserStateGetResponse(
+    val ok: Boolean? = null,
+    val data: UserStateRecordDto? = null,
+    val namespace: String? = null,
+    val payload: kotlinx.serialization.json.JsonElement? = null,
+    val version: Int? = null,
+    val updatedAt: String? = null,
+)
+
+@kotlinx.serialization.Serializable
+data class UserStateRecordDto(
+    val namespace: String? = null,
+    val payload: kotlinx.serialization.json.JsonElement? = null,
+    val version: Int? = null,
+    val updatedAt: String? = null,
+)
+
+@kotlinx.serialization.Serializable
+data class UserStatePutResponse(
+    val ok: Boolean? = null,
+    val namespace: String? = null,
+    val version: Int? = null,
+    val updatedAt: String? = null,
 )

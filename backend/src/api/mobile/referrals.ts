@@ -61,8 +61,6 @@ router.get("/", requireAuth, async (req: Request, res: Response) => {
         code,
         codeDisplay: formatReferralCode(code),
         inviteLink: `${PUBLIC_SITE_URL}/signup?ref=${code}`,
-        /** The address friends see when they apply this code. */
-        senderEmail: user.email,
         rewardPerReferral: REFERRAL_REWARD_SPARKS,
         rewardDescription: `You and your friend each get ${REFERRAL_REWARD_SPARKS} sparks when they sign up with your code.`,
         totalReferrals: count,

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
+  ArrowRight,
   BookOpen,
   Calculator,
   CalendarCheck,
@@ -451,21 +452,23 @@ function TierPage({
 
 // ── The four hardcoded interfaces ───────────────────────────────────────────
 
-export function MemberHome({ rails }: { rails: ReactNode }) {
+export function MemberHome({ rails: _rails }: { rails: ReactNode }) {
   return (
-    <TierPage
-      rails={rails}
-      tier="member"
-      headline="Your study desk is open."
-      blurb="Community posts, study questions, and your progress — Veer private chat opens on Plus."
-      spotlights={[
-        { title: "Community", desc: "Ask on the board and read bot answers.", href: "/ai/community", icon: MessageCircle },
-        { title: "Search", desc: "The whole library, one query away.", href: "/search", icon: Search },
-        { title: "Class 11 Notes", desc: "Core theory notes across all six CDC subjects.", href: "/class-11-notes", icon: BookOpen },
-        { title: "Formula Sheets", desc: "One-page rails per unit — revision at a glance.", href: "/legend", icon: Sigma },
-        { title: "Progress & Credits", desc: "XP, streaks, badges and your credits wallet.", href: "/profile", icon: TrendingUp },
-      ]}
-    />
+    <div className="mx-auto flex min-h-[60vh] w-full max-w-2xl items-center justify-center px-4 py-12">
+      <section className="w-full rounded-3xl border border-border bg-card p-8 shadow-sm">
+        <h1 className="text-3xl font-extrabold tracking-tight text-foreground">Welcome</h1>
+        <p className="mt-2 text-sm text-muted-foreground">Community</p>
+        <div className="mt-6">
+          <Link
+            href="/ai/community"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            Go
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+    </div>
   );
 }
 

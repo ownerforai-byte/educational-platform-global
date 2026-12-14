@@ -108,8 +108,6 @@ data class ReferralsData(
     val codeDisplay: String = "",
     /** Ready-to-share invite link carrying the code. */
     val inviteLink: String = "",
-    /** The address friends see when they apply this code. */
-    val senderEmail: String = "",
     /** Sparks each side earns per credited friend. */
     val rewardPerReferral: Int = 500,
     val totalReferrals: Int = 0,

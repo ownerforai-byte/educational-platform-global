@@ -1,5 +1,8 @@
 package com.ravikisan.platform.compose.ui.screens.auth
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -24,27 +27,33 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Psychology
+import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -53,55 +62,95 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ravikisan.platform.compose.core.design.RnDesign
 import com.ravikisan.platform.compose.data.local.WelcomeIntroStore
-import com.ravikisan.platform.compose.ui.theme.LocalRnPalette
-import com.ravikisan.platform.compose.ui.theme.RnShapes
-import com.ravikisan.platform.compose.ui.theme.RnWelcomeThemeScope
 import kotlinx.coroutines.launch
+
+internal data class WelcomePagePalette(
+    val bg: Color,
+    val cardBg: Color,
+    val border: Color,
+    val iconRing: Color,
+    val accent: Color,
+    val muted: Color,
+)
+
+internal data class WelcomeIntroHighlight(
+    val icon: ImageVector,
+    val text: String,
+)
 
 internal data class WelcomeIntroPage(
     val step: String,
-    val kicker: String,
+    val badge: String,
     val title: String,
+    val subtitle: String,
     val body: String,
     val icon: ImageVector,
-    val highlights: List<String>,
+    val palette: WelcomePagePalette,
+    val highlights: List<WelcomeIntroHighlight>,
 )
 
 internal val WELCOME_INTRO_PAGES: List<WelcomeIntroPage> = listOf(
     WelcomeIntroPage(
         step = "01",
-        kicker = "THE STUDY LIBRARY",
-        title = "Every NEB chapter, in syllabus order",
-        body = "Move class by class and subject by subject through notes, units and past papers — then save a chapter pack to keep revising when you are offline.",
+        badge = "Every NEB Chapter",
+        title = "Master your syllabus in order",
+        subtitle = "Notes, past papers & offline packs",
+        body = "Move class by class and subject by subject through structured NEB notes, worked answers, and chapter packs ready offline.",
         icon = Icons.Filled.MenuBook,
+        palette = WelcomePagePalette(
+            bg = Color(0xFF131B36),
+            cardBg = Color(0xFF1B264A),
+            border = Color(0xFF314275),
+            iconRing = Color(0xFF243260),
+            accent = Color(0xFF38BDF8),
+            muted = Color(0xFFA8B8D8),
+        ),
         highlights = listOf(
-            "Notes mapped to your class and subject",
-            "Past-paper questions with worked answers",
-            "Chapter packs saved for offline study",
+            WelcomeIntroHighlight(Icons.Filled.MenuBook, "Notes mapped to your exact class & subject"),
+            WelcomeIntroHighlight(Icons.Filled.Replay, "Past-paper questions with worked solutions"),
+            WelcomeIntroHighlight(Icons.Filled.AutoAwesome, "Chapter packs saved for offline revision"),
         ),
     ),
     WelcomeIntroPage(
         step = "02",
-        kicker = "ASK VEER WHEN STUCK",
-        title = "Help arrives mid-topic",
-        body = "Open Veer AI Tools from any chapter for step-by-step explanations, writing support and instant answers — in plain language, without leaving your notes.",
+        badge = "Ask Veer AI",
+        title = "Get instant help mid-topic",
+        subtitle = "Step-by-step explanations & writing aid",
+        body = "Open Veer AI from any chapter for step-by-step solutions, concept trees, and instant answers without leaving your notes.",
         icon = Icons.Filled.Psychology,
+        palette = WelcomePagePalette(
+            bg = Color(0xFF0E2926),
+            cardBg = Color(0xFF153834),
+            border = Color(0xFF245750),
+            iconRing = Color(0xFF1C4741),
+            accent = Color(0xFF34D399),
+            muted = Color(0xFFA2C9C2),
+        ),
         highlights = listOf(
-            "Step-by-step guidance for tough questions",
-            "Writing, grammar and translation help",
-            "Answers tied to the chapter you are reading",
+            WelcomeIntroHighlight(Icons.Filled.Psychology, "Step-by-step guidance for tough questions"),
+            WelcomeIntroHighlight(Icons.Filled.AutoAwesome, "Writing, grammar and translation help"),
+            WelcomeIntroHighlight(Icons.Filled.MenuBook, "Answers tied directly to the page you read"),
         ),
     ),
     WelcomeIntroPage(
         step = "03",
-        kicker = "STUDY TOGETHER",
-        title = "Keep pace with your class",
-        body = "Ask questions in your class and subject discussion spaces, message your study group, and watch your streak and points grow on your dashboard.",
+        badge = "Built for Nepali Students",
+        title = "Fix weak spots with peers",
+        subtitle = "Mistake Bank, streaks & study groups",
+        body = "Track weak topics, revise with flashcards, and stay consistent with daily streaks and chapter discussions.",
         icon = Icons.Filled.Groups,
+        palette = WelcomePagePalette(
+            bg = Color(0xFF231736),
+            cardBg = Color(0xFF2F2047),
+            border = Color(0xFF4B356E),
+            iconRing = Color(0xFF3A2857),
+            accent = Color(0xFFF59E0B),
+            muted = Color(0xFFC2B3D9),
+        ),
         highlights = listOf(
-            "Discussion spaces for every class and subject",
-            "Group chats and direct messages",
-            "Streaks, points and achievements that track effort",
+            WelcomeIntroHighlight(Icons.Filled.Replay, "Auto-saved weak spots & 5-minute sprints"),
+            WelcomeIntroHighlight(Icons.Filled.CalendarMonth, "Exam countdowns & personal study goals"),
+            WelcomeIntroHighlight(Icons.Filled.LocalFireDepartment, "Chapter discussions, groups & daily streaks"),
         ),
     ),
 )
@@ -119,9 +168,13 @@ fun WelcomeScreen(
     val scope = rememberCoroutineScope()
     val pagerState = rememberPagerState(initialPage = 0) { WELCOME_INTRO_PAGES.size }
     val page = pagerState.currentPage
-    // Pressing "Continue to sign in" is an explicit sign-in intent: mark the
-    // intro seen so AUTH_LOGIN's first-run redirect (which exists to stop
-    // header/Settings entries bypassing the intro) doesn't bounce back here.
+    val targetPalette = WELCOME_INTRO_PAGES[page].palette
+    val bgColor by animateColorAsState(targetPalette.bg, tween(350), label = "welcomeBg")
+    val cardBgColor by animateColorAsState(targetPalette.cardBg, tween(350), label = "welcomeCardBg")
+    val borderColor by animateColorAsState(targetPalette.border, tween(350), label = "welcomeBorder")
+    val accentColor by animateColorAsState(targetPalette.accent, tween(350), label = "welcomeAccent")
+    val mutedColor by animateColorAsState(targetPalette.muted, tween(350), label = "welcomeMuted")
+
     val continueToSignIn = {
         WelcomeIntroStore.markSeen(context)
         onLogin()
@@ -131,56 +184,95 @@ fun WelcomeScreen(
         if (page == WELCOME_INTRO_PAGES.lastIndex) WelcomeIntroStore.markSeen(context)
     }
 
-    RnWelcomeThemeScope(modifier = modifier) {
-        val welcomePalette = LocalRnPalette.current
-        val welcomeColors = MaterialTheme.colorScheme
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(bgColor),
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
                 .navigationBarsPadding()
                 .imePadding()
-                .padding(horizontal = RnDesign.ScreenPadding, vertical = 16.dp),
+                .padding(horizontal = 20.dp, vertical = 16.dp),
         ) {
-            AuthTopBar(
-                onBack = onBack,
-                trailingAction = {
-                    // Owner 2026-12-14: the old "Skip" pill (which jumped to
-                    // sign-in) is now "Home" — students who just want the app
-                    // go straight in; sign-in stays on the lower CTA.
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Row(
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(cardBgColor)
+                        .border(1.dp, borderColor, CircleShape)
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     Box(
                         modifier = Modifier
-                            .clip(CircleShape)
-                            .background(welcomePalette.cardFill)
-                            .border(1.dp, welcomePalette.cardBorder, CircleShape)
-                            .clickable(onClick = onHome)
-                            .padding(horizontal = 16.dp, vertical = 7.dp),
+                            .size(22.dp)
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(accentColor.copy(alpha = 0.22f)),
+                        contentAlignment = Alignment.Center,
                     ) {
-                        Text(
-                            text = "Home",
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.SemiBold,
-                            color = welcomeColors.onBackground,
+                        Icon(
+                            imageVector = Icons.Filled.School,
+                            contentDescription = null,
+                            tint = accentColor,
+                            modifier = Modifier.size(14.dp),
                         )
                     }
-                },
-            )
+                    Text(
+                        text = "Verner",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White,
+                    )
+                }
+
+                Box(
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(cardBgColor)
+                        .border(1.dp, borderColor, CircleShape)
+                        .clickable {
+                            WelcomeIntroStore.markSeen(context)
+                            onHome()
+                        }
+                        .padding(horizontal = 14.dp, vertical = 6.dp),
+                ) {
+                    Text(
+                        text = "Home",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = mutedColor,
+                    )
+                }
+            }
+
             Spacer(Modifier.height(14.dp))
-            // Segment progress
+            // 3-segment progress bar
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 repeat(WELCOME_INTRO_PAGES.size) { index ->
-                    val filled = index <= page
+                    val active = index == page
+                    val passed = index < page
                     Box(
                         modifier = Modifier
                             .weight(1f)
                             .height(4.dp)
-                            .clip(RnDesign.PillShape)
+                            .clip(CircleShape)
                             .background(
-                                if (filled) welcomeColors.primary
-                                else welcomeColors.onBackground.copy(alpha = 0.25f),
+                                when {
+                                    active -> accentColor
+                                    passed -> Color.White.copy(alpha = 0.72f)
+                                    else -> Color.White.copy(alpha = 0.22f)
+                                },
                             ),
                     )
                 }
@@ -203,23 +295,22 @@ fun WelcomeScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (page > 0) {
-                    Box(
+                    OutlinedButton(
+                        onClick = { scope.launch { pagerState.animateScrollToPage(page - 1) } },
                         modifier = Modifier
                             .weight(1f)
-                            .heightIn(min = 52.dp)
-                            .clip(CircleShape)
-                            .background(welcomePalette.cardFill)
-                            .border(1.dp, welcomePalette.cardBorder, CircleShape)
-                            .clickable {
-                                scope.launch { pagerState.animateScrollToPage(page - 1) }
-                            },
-                        contentAlignment = Alignment.Center,
+                            .heightIn(min = 52.dp),
+                        shape = RoundedCornerShape(14.dp),
+                        border = BorderStroke(1.dp, borderColor),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            containerColor = cardBgColor,
+                            contentColor = Color.White,
+                        ),
                     ) {
                         Text(
                             "Back",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold,
-                            color = welcomeColors.onBackground,
                         )
                     }
                 }
@@ -232,38 +323,35 @@ fun WelcomeScreen(
                         }
                     },
                     modifier = Modifier
-                        .weight(if (page > 0) 1.5f else 1f)
+                        .weight(if (page > 0) 1.7f else 1f)
                         .heightIn(min = 52.dp),
-                    shape = CircleShape,
+                    shape = RoundedCornerShape(14.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = welcomeColors.primary,
-                        contentColor = welcomeColors.onPrimary,
+                        containerColor = Color.White,
+                        contentColor = bgColor,
                     ),
                 ) {
-                    Text(
-                        if (page == WELCOME_INTRO_PAGES.lastIndex) "Continue to sign in" else "Continue",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Spacer(Modifier.width(8.dp))
                     Icon(
                         Icons.AutoMirrored.Filled.ArrowForward,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        if (page == WELCOME_INTRO_PAGES.lastIndex) "Start learning" else "Continue",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                    )
                 }
             }
-            // Owner 2026-12-14: a persistent lower CTA — "Continue to sign in"
-            // sits under the pager on every page, so reaching sign-in never
-            // depends on paging to the end.
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(6.dp))
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 TextButton(onClick = continueToSignIn) {
                     Text(
-                        "Continue to sign in",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = welcomeColors.primary,
+                        "Already have an account? Log In",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = mutedColor,
                     )
                 }
             }
@@ -273,102 +361,127 @@ fun WelcomeScreen(
 
 @Composable
 private fun WelcomeIntroContent(page: WelcomeIntroPage) {
-    val palette = LocalRnPalette.current
-    val colors = MaterialTheme.colorScheme
+    val p = page.palette
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(vertical = 18.dp),
+            .padding(vertical = 22.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        Spacer(Modifier.height(10.dp))
         Box(
             modifier = Modifier
-                .size(86.dp)
+                .size(88.dp)
                 .clip(CircleShape)
-                .background(palette.cardFill),
+                .background(p.iconRing)
+                .border(1.5.dp, p.border, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            Box(
-                modifier = Modifier
-                    .size(64.dp)
-                    .clip(CircleShape)
-                    .background(colors.primaryContainer)
-                    .border(1.dp, palette.cardBorder, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = page.icon,
-                    contentDescription = null,
-                    tint = colors.onPrimaryContainer,
-                    modifier = Modifier.size(30.dp),
-                )
-            }
-        }
-        Spacer(Modifier.height(14.dp))
-        Box(
-            modifier = Modifier
-                .clip(CircleShape)
-                .background(palette.cardFill)
-                .border(1.dp, palette.cardBorder, CircleShape)
-                .padding(horizontal = 14.dp, vertical = 5.dp),
-        ) {
-            Text(
-                text = page.kicker,
-                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.8.sp),
-                fontWeight = FontWeight.Bold,
-                color = colors.onBackground,
+            Icon(
+                imageVector = page.icon,
+                contentDescription = null,
+                tint = p.accent,
+                modifier = Modifier.size(38.dp),
             )
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(18.dp))
+        Box(
+            modifier = Modifier
+                .clip(RoundedCornerShape(10.dp))
+                .background(p.cardBg)
+                .border(1.dp, p.border, RoundedCornerShape(10.dp))
+                .padding(horizontal = 14.dp, vertical = 6.dp),
+        ) {
+            Text(
+                text = page.badge,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = Color.White,
+            )
+        }
+        Spacer(Modifier.height(16.dp))
         Text(
             page.title,
-            style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.ExtraBold,
-            color = colors.onBackground,
+            color = Color.White,
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(max = RnDesign.ProseMaxWidth),
         )
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(6.dp))
+        Text(
+            page.subtitle,
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = Color.White.copy(alpha = 0.9f),
+            textAlign = TextAlign.Center,
+            modifier = Modifier.widthIn(max = RnDesign.ProseMaxWidth),
+        )
+        Spacer(Modifier.height(12.dp))
         Text(
             page.body,
-            style = MaterialTheme.typography.bodyLarge,
-            lineHeight = RnDesign.BodyLargeLineHeight,
-            color = colors.onSurfaceVariant,
+            style = MaterialTheme.typography.bodyMedium,
+            lineHeight = 22.sp,
+            color = p.muted,
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(max = RnDesign.ProseMaxWidth),
         )
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(22.dp))
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .widthIn(max = 520.dp)
-                .clip(RnShapes.xxl)
-                .background(palette.cardFill)
-                .border(1.dp, palette.cardBorder, RnShapes.xxl)
+                .clip(RoundedCornerShape(18.dp))
+                .background(p.cardBg)
+                .border(1.dp, p.border, RoundedCornerShape(18.dp))
                 .padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text(
-                text = "Highlights · ${page.step}",
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-                color = colors.onSurface,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(
+                    modifier = Modifier
+                        .size(20.dp)
+                        .clip(CircleShape)
+                        .background(p.accent),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        page.step.takeLast(1),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = p.bg,
+                    )
+                }
+                Text(
+                    text = "What you get",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                )
+            }
             page.highlights.forEach { highlight ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        Icons.Filled.CheckCircle,
-                        contentDescription = null,
-                        tint = colors.primary,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(Modifier.width(10.dp))
+                    Box(
+                        modifier = Modifier
+                            .size(32.dp)
+                            .clip(CircleShape)
+                            .background(p.iconRing),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            highlight.icon,
+                            contentDescription = null,
+                            tint = p.accent,
+                            modifier = Modifier.size(16.dp),
+                        )
+                    }
+                    Spacer(Modifier.width(12.dp))
                     Text(
-                        highlight,
+                        highlight.text,
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Medium,
-                        color = colors.onSurface,
+                        color = Color.White.copy(alpha = 0.92f),
                     )
                 }
             }

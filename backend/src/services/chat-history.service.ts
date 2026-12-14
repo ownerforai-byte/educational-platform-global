@@ -145,6 +145,7 @@ export async function loadChatSession(
         })),
       };
     }
+    return { migrated: true, messages: [] };
   } catch {
     // Do not disguise an unavailable R2 fallback as valid empty history.
   }

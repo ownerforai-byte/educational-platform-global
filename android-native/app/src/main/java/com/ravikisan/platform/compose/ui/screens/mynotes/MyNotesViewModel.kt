@@ -10,7 +10,12 @@ import com.ravikisan.platform.compose.core.logic.filterNotes
 import com.ravikisan.platform.compose.core.logic.removeNote
 import com.ravikisan.platform.compose.core.logic.updateNote
 import com.ravikisan.platform.compose.core.logic.validateNote
+import com.ravikisan.platform.compose.core.contract.ChatMessageDto
+import com.ravikisan.platform.compose.core.contract.ChatRequestDto
+import com.ravikisan.platform.compose.data.api.AiApi
+import com.ravikisan.platform.compose.data.api.RnApi
 import com.ravikisan.platform.compose.data.repository.SyllabusRepository
+import com.ravikisan.platform.compose.data.repository.UserStateSyncClient
 import com.ravikisan.platform.compose.data.session.SessionStore
 import com.ravikisan.platform.compose.ui.screens.mynotes.local.NotesStore
 import com.ravikisan.platform.compose.ui.screens.mynotes.local.RejectionReason
@@ -43,6 +48,7 @@ data class MyNotesUiState(
     val catalog: List<GoalSubject> = emptyList(),
     /** Viewer's access rung — the website gates /my-notes at member. */
     val access: AccessLevel = AccessLevel.GUEST,
+    val enhancing: Boolean = false,
 ) {
     /** [filterNotes] output — what the screen renders. */
     val shown: List<PersonalNote> get() = filterNotes(notes, query, subjectFilter)
@@ -51,17 +57,32 @@ data class MyNotesUiState(
 }
 
 @HiltViewModel
-class MyNotesViewModel @Inject constructor(
+class MyNotesViewModel private constructor(
     private val store: NotesStore,
     private val syllabus: SyllabusRepository,
     private val session: SessionStore,
+    private val userStateApi: RnApi?,
+    private val aiApi: AiApi?,
+    customScope: CoroutineScope?,
 ) : ViewModel() {
 
-    internal var scope: CoroutineScope = viewModelScope
+    internal var scope: CoroutineScope = customScope ?: viewModelScope
 
-    constructor(store: NotesStore, syllabus: SyllabusRepository, session: SessionStore, scope: CoroutineScope) : this(store, syllabus, session) {
-        this.scope = scope
-    }
+    @Inject
+    constructor(
+        store: NotesStore,
+        syllabus: SyllabusRepository,
+        session: SessionStore,
+        userStateApi: RnApi,
+        aiApi: AiApi,
+    ) : this(store, syllabus, session, userStateApi, aiApi, null)
+
+    constructor(
+        store: NotesStore,
+        syllabus: SyllabusRepository,
+        session: SessionStore,
+        scope: CoroutineScope,
+    ) : this(store, syllabus, session, null, null, scope)
 
     private val _state = MutableStateFlow(MyNotesUiState())
     val state: StateFlow<MyNotesUiState> = _state.asStateFlow()
@@ -71,6 +92,7 @@ class MyNotesViewModel @Inject constructor(
         scope.launch {
             val notes = decodeNotes(store.readRaw())
             _state.value = _state.value.copy(notes = notes)
+            syncPersonalNotesFromCloud(notes)
             val catalog = runCatching {
                 when (val result = syllabus.load()) {
                     is SyllabusRepository.Result.Fresh ->
@@ -149,7 +171,9 @@ class MyNotesViewModel @Inject constructor(
         )
         scope.launch {
             when (store.writeRaw(encodeNotes(next))) {
-                WriteOutcome.STORED -> Unit
+                WriteOutcome.STORED -> {
+                    pushPersonalNotesToCloud(next)
+                }
                 WriteOutcome.REJECTED -> {
                     // The website reloads from storage and reports the change
                     // was not saved; the account-changed path is the same
@@ -177,7 +201,9 @@ class MyNotesViewModel @Inject constructor(
         _state.value = _state.value.copy(notes = next)
         scope.launch {
             when (store.writeRaw(encodeNotes(next))) {
-                WriteOutcome.STORED -> Unit
+                WriteOutcome.STORED -> {
+                    pushPersonalNotesToCloud(next)
+                }
                 WriteOutcome.REJECTED -> {
                     val reloaded = decodeNotes(store.readRaw())
                     _state.value = _state.value.copy(
@@ -198,14 +224,99 @@ class MyNotesViewModel @Inject constructor(
         _state.value.catalog.firstOrNull { it.key == key }?.subjectName
 
     /**
-     * AI enhancer — opens Veer with the note body as context. Non-fatal.
-     * Full streaming enhancement would require the VeerChat stream; for now
-     * this copies the prompt to clipboard so the user can paste into Veer.
+     * AI enhancer — structures and clarifies the note via Veer AI when signed in,
+     * falling back to clean local formatting if offline or signed out.
      */
     fun enhanceWithAi(title: String, body: String, onResult: (String) -> Unit) {
-        // Noop placeholder — the AI enhance button opens Veer in the shell
-        // via onNavigatePath("/chat") with the note pre-loaded. The callback
-        // is kept for future direct stream integration.
-        onResult(body)
+        val raw = body.trim()
+        if (raw.isEmpty() || _state.value.enhancing) return
+        _state.value = _state.value.copy(enhancing = true, error = null)
+        scope.launch {
+            val enhanced = try {
+                val token = session.getAccessToken()?.trim()?.takeIf { it.isNotEmpty() }
+                if (aiApi != null && token != null) {
+                    val prompt = buildString {
+                        append("Clean up, structure with clear bullet points or short headings, and fix grammar/clarity for this student study note. Return ONLY the improved note text.\n\n")
+                        if (title.isNotBlank()) append("Title: ${title.trim()}\n")
+                        append(raw)
+                    }
+                    val res = aiApi.chat(
+                        body = ChatRequestDto(
+                            messages = listOf(ChatMessageDto(role = "user", content = prompt)),
+                            mode = "fast",
+                        ),
+                        authorization = "Bearer $token",
+                    )
+                    res.body()?.text?.trim()?.takeIf { res.isSuccessful && it.isNotEmpty() }
+                } else {
+                    null
+                }
+            } catch (_: Exception) {
+                null
+            } ?: localEnhanceNote(raw)
+
+            _state.value = _state.value.copy(enhancing = false)
+            onResult(enhanced)
+        }
+    }
+
+    private fun localEnhanceNote(raw: String): String {
+        val lines = raw.lines()
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+        if (lines.isEmpty()) return raw
+        return lines.joinToString("\n") { line ->
+            val first = line.firstOrNull()
+            val formatted = if (first != null && first.isLowerCase()) {
+                first.titlecase() + line.substring(1)
+            } else {
+                line
+            }
+            if (formatted.startsWith("#") || formatted.startsWith("-") || formatted.startsWith("*") || formatted.startsWith(">") || formatted.firstOrNull()?.isDigit() == true) {
+                formatted
+            } else if (lines.size > 1) {
+                "- $formatted"
+            } else {
+                formatted
+            }
+        }
+    }
+
+    private suspend fun syncPersonalNotesFromCloud(localNotes: List<PersonalNote>) {
+        val (remoteArray, _) = UserStateSyncClient.pullArray(userStateApi, session, NOTES_NAMESPACE)
+        val remoteNotes = remoteArray?.let { decodeNotes(it.toString()) } ?: emptyList()
+        if (remoteNotes.isEmpty() && localNotes.isEmpty()) return
+        val merged = mergeNotesById(localNotes, remoteNotes)
+        if (merged != localNotes) {
+            store.writeRaw(encodeNotes(merged))
+            _state.value = _state.value.copy(notes = merged)
+        }
+        if (merged != remoteNotes) {
+            pushPersonalNotesToCloud(merged)
+        }
+    }
+
+    private suspend fun pushPersonalNotesToCloud(notes: List<PersonalNote>) {
+        val payload = UserStateSyncClient.parseArray(encodeNotes(notes)) ?: return
+        UserStateSyncClient.pushJson(userStateApi, session, NOTES_NAMESPACE, payload)
+    }
+
+    private fun mergeNotesById(
+        local: List<PersonalNote>,
+        remote: List<PersonalNote>,
+    ): List<PersonalNote> {
+        val byId = LinkedHashMap<String, PersonalNote>()
+        for (item in remote) byId[item.id] = item
+        for (item in local) {
+            val existing = byId[item.id]
+            if (existing == null || item.updatedAt >= existing.updatedAt) {
+                byId[item.id] = item
+            }
+        }
+        return byId.values.sortedByDescending { it.updatedAt }
+    }
+
+    private companion object {
+        const val NOTES_NAMESPACE = "personal-notes"
     }
 }

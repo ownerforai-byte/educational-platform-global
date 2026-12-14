@@ -136,6 +136,19 @@ fun HomeScreen(
 
     LaunchedEffect(Unit) { viewModel.refresh() }
 
+    if (access == StudyAccessLevel.GUEST) {
+        PublicSimpleWelcome(onOpenAuth = onOpenAuth)
+        return
+    }
+
+    if (access == StudyAccessLevel.MEMBER) {
+        MemberSimpleWelcome(
+            displayName = state.displayName,
+            onGoCommunity = onOpenCommunity,
+        )
+        return
+    }
+
     // Continue target: the journey's in-progress topic first (website rule),
     // then the device-local recent for a signed-out viewer.
     val continueUnitId = state.nextUnitId ?: state.recents.firstOrNull()?.id
@@ -214,6 +227,121 @@ fun HomeScreen(
                     onOpenCard = onOpenRailCard,
                     modifier = Modifier.padding(top = 4.dp),
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun PublicSimpleWelcome(onOpenAuth: () -> Unit) {
+    val palette = LocalRnPalette.current
+    val colors = MaterialTheme.colorScheme
+    val vibrant = palette.isHeroVibrant
+    val shape = RoundedCornerShape(26.dp)
+    val fg = if (vibrant) Color.White else colors.onSurface
+    val mutedFg = if (vibrant) Color.White.copy(alpha = 0.86f) else colors.onSurfaceVariant
+    val border = if (vibrant) Color.White.copy(alpha = 0.28f) else palette.cardBorder
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 20.dp, vertical = 28.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(shape)
+                .background(
+                    if (vibrant || !palette.themesEnabled) Brush.linearGradient(palette.highlightGradient)
+                    else Brush.linearGradient(listOf(palette.cardFill, palette.cardFill)),
+                )
+                .border(1.dp, border, shape)
+                .padding(24.dp),
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(
+                    text = "Welcome",
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = fg,
+                )
+                Text(
+                    text = "Every great journey begins with a single step. Stay curious and keep growing.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = mutedFg,
+                )
+                Spacer(Modifier.height(4.dp))
+                Button(
+                    onClick = onOpenAuth,
+                    shape = CircleShape,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (vibrant) Color.White else colors.primary,
+                        contentColor = if (vibrant) Color(0xFF0F172A) else colors.onPrimary,
+                    ),
+                ) {
+                    Text("Sign in", fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MemberSimpleWelcome(
+    displayName: String?,
+    onGoCommunity: () -> Unit,
+) {
+    val palette = LocalRnPalette.current
+    val colors = MaterialTheme.colorScheme
+    val vibrant = palette.isHeroVibrant
+    val shape = RoundedCornerShape(26.dp)
+    val fg = if (vibrant) Color.White else colors.onSurface
+    val mutedFg = if (vibrant) Color.White.copy(alpha = 0.86f) else colors.onSurfaceVariant
+    val border = if (vibrant) Color.White.copy(alpha = 0.28f) else palette.cardBorder
+    val greeting = displayName?.trim()?.takeIf { it.isNotEmpty() }?.let { "Welcome, $it" } ?: "Welcome"
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 20.dp, vertical = 28.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(shape)
+                .background(
+                    if (vibrant || !palette.themesEnabled) Brush.linearGradient(palette.highlightGradient)
+                    else Brush.linearGradient(listOf(palette.cardFill, palette.cardFill)),
+                )
+                .border(1.dp, border, shape)
+                .padding(24.dp),
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Text(
+                    text = greeting,
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = fg,
+                )
+                Text(
+                    text = "Community",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = mutedFg,
+                )
+                Button(
+                    onClick = onGoCommunity,
+                    shape = CircleShape,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (vibrant) Color.White else colors.primary,
+                        contentColor = if (vibrant) Color(0xFF0F172A) else colors.onPrimary,
+                    ),
+                ) {
+                    Text("Go", fontWeight = FontWeight.Bold)
+                }
             }
         }
     }

@@ -332,253 +332,38 @@ function PublicFooter() {
 
 export function HomePublic() {
   return (
-    <div data-testid="public-home" className="min-h-screen overflow-x-clip bg-background text-foreground">
+    <div data-testid="public-home" className="flex min-h-screen flex-col overflow-x-clip bg-background text-foreground">
       <a href="#public-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-3 focus:text-primary-foreground">
         Skip to content
       </a>
       <PublicHeader />
-      <main id="public-content">
-        {/* Hero Section */}
-        <section className="border-b border-border/70 bg-background">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-18 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8 lg:py-20">
-            <div className="motion-safe:animate-fade-in">
-              <p className="inline-flex items-center gap-2 rounded-md border border-primary/25 bg-primary/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-primary">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                NEB Class 11 &amp; 12 · Academic Study System
-              </p>
-              <h1 className="prose-fluid-h1 mt-5 max-w-3xl">
-                One calm place to learn, practise, and move forward.
-              </h1>
-              <p className="prose-fluid-body mt-5 max-w-2xl text-muted-foreground">
-                Master Physics, Chemistry, Biology, Mathematics, English, and Nepali with structured concepts, step-by-step derivations, interactive visual &amp; 3D science diagrams, past exam questions, and Veer study guidance.
-              </p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <Link href="/signup" className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-                  Create account
-                  <ArrowRight className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
-                </Link>
-                <Link href="/login" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-border bg-background px-6 text-sm font-bold text-foreground transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-                  <LogIn className="h-4 w-4" aria-hidden="true" />
-                  Sign in
-                </Link>
-              </div>
-              <p className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-                Public concept previews and the Veer guide need no account.
-              </p>
-            </div>
-            <div className="motion-safe:animate-fade-in" style={{ animationDelay: "100ms" }}>
-              <StudyPreview />
-            </div>
-          </div>
-        </section>
-
-        {/* Visitor dashboard: sign in, or start studying without one */}
-        <section aria-labelledby="visitor-dashboard" className="border-b border-border/70 bg-muted/20">
-          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <h2 id="visitor-dashboard" className="prose-fluid-h2">Your dashboard starts here.</h2>
-                <p className="prose-fluid-small mt-1 text-muted-foreground">
-                  Already have an account? Sign in and your desk opens at your plan&apos;s level. New here? Study a little first.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <Link href="/login" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                  <LogIn className="h-4 w-4" aria-hidden="true" />
-                  Sign in
-                </Link>
-                <Link href="/signup" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-bold text-foreground transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                  Create account
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                { icon: Compass, title: "See what it has", desc: "Notes, labs, practice and AI tools, in one honest list.", href: "/what-it-has", cta: "Explore" },
-                { icon: BookOpen, title: "How study works here", desc: "From first concept to exam day, step by step.", href: "/how-it-works", cta: "Read the guide" },
-                { icon: MessageCircleQuestion, title: "Ask Veer", desc: "The public guide explains concepts; no account needed.", href: "/ai/community", cta: "Ask a question" },
-                { icon: Target, title: "Ask on the board", desc: "Post a doubt and read Veer's public answers in Community.", href: "/ai/community", cta: "Open community" },
-              ].map(({ icon: Icon, title, desc, href, cta }) => (
-                <Link key={title} href={href} className="group rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="prose-fluid-h4 mt-4">{title}</h3>
-                  <p className="prose-fluid-small mt-1.5 text-muted-foreground">{desc}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary">
-                    {cta} <ArrowRight className="h-3.5 w-3.5 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
-                  </span>
-                </Link>
-              ))}
-            </div>
-            <div className="mt-4 grid gap-4 sm:grid-cols-3">
-              {[
-                { icon: Flame, title: "Small sessions add up", desc: "Ten focused minutes a day beats one long cram before the exam." },
-                { icon: Trophy, title: "Learn from misses", desc: "Every wrong answer is a topic worth one more look." },
-                { icon: GraduationCap, title: "Exam-ready by design", desc: "Notes, PYQs and model questions follow the official NEB order." },
-              ].map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="rounded-2xl border border-dashed border-primary/30 bg-primary/5 p-4">
-                  <div className="flex items-center gap-2">
-                    <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
-                    <p className="text-sm font-bold text-foreground">{title}</p>
-                  </div>
-                  <p className="mt-1 text-xs text-muted-foreground">{desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Study Features Section */}
-        <section aria-labelledby="public-features" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary">Study Architecture</p>
-            <h2 id="public-features" className="prose-fluid-h2 mt-2">Everything built for deep conceptual mastery.</h2>
-            <p className="prose-fluid-body mt-3 text-muted-foreground">
-              Explore the syllabus structure, worked derivations, interactive science visuals, and exam preparation tools.
-            </p>
-          </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {STUDY_FEATURES.map(({ title, badge, description, href, icon: Icon, tone }) => (
-              <Link key={title} href={href} className="group rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                <div className="flex items-center justify-between">
-                  <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${tone}`} aria-hidden="true">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground">
-                    {badge}
-                  </span>
-                </div>
-                <h3 className="prose-fluid-h4 mt-5">{title}</h3>
-                <p className="prose-fluid-small mt-2 text-muted-foreground">{description}</p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-primary">
-                  Explore <ArrowRight className="h-3.5 w-3.5 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {/* Study Workflow Steps */}
-        <section aria-labelledby="how-it-works" className="border-y border-border/70 bg-muted/20">
-          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-              <div className="max-w-2xl">
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary">Structured Learning</p>
-                <h2 id="how-it-works" className="prose-fluid-h2 mt-2">From first concept to exam mastery.</h2>
-              </div>
-              <Link href="/how-it-works" className="inline-flex min-h-11 items-center gap-2 text-sm font-extrabold text-primary hover:underline">
-                See how it works <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-            <ol className="mt-10 grid gap-5 md:grid-cols-3">
-              {STEPS.map(({ number, title, description, icon: Icon }) => (
-                <li key={number} className="relative rounded-2xl border border-border bg-card p-6">
-                  <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="text-3xl font-black tracking-tight text-border">{number}</span>
-                  </div>
-                  <h3 className="prose-fluid-h4 mt-5">{title}</h3>
-                  <p className="prose-fluid-small mt-2 text-muted-foreground">{description}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* Free Public Guide */}
-        <section id="public-guide" aria-labelledby="guide-title" className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 lg:py-20">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-md border border-primary/25 bg-primary/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-primary">
-              <MessageCircleQuestion className="h-3.5 w-3.5" aria-hidden="true" />
-              Free public guide
-            </p>
-            <h2 id="guide-title" className="prose-fluid-h2 mt-5">Ask a concept question before you begin.</h2>
-            <p className="prose-fluid-body mx-auto mt-4 max-w-2xl text-muted-foreground">
-              Veer’s public guide gives concise answers on science, math, and curriculum topics. Create an account when you are ready for the full study library.
-            </p>
-            <ul className="mx-auto mt-6 flex max-w-md flex-col items-center gap-3">
-              {["No account required", "Instant concept explanations", "Curriculum-aligned guidance"].map((item) => (
-                <li key={item} className="prose-fluid-small flex items-center gap-3 font-semibold text-foreground">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600" aria-hidden="true">
-                    <Check className="h-3.5 w-3.5" />
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p className="prose-fluid-small mt-6 text-muted-foreground">
-              Tap the <span className="font-semibold text-foreground">Veer button</span> in the corner to ask your first question.
-            </p>
-          </div>
-        </section>
-
-        {/* Audiences */}
-        <section aria-labelledby="audiences-title" className="border-y border-border/70 bg-muted/20">
-          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-            <div className="max-w-2xl">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary">Made for real study routines</p>
-              <h2 id="audiences-title" className="prose-fluid-h2 mt-2">A useful space for every side of learning.</h2>
-            </div>
-            <div className="mt-9 grid gap-4 sm:grid-cols-2">
-              {AUDIENCES.map(({ title, description, href, icon: Icon }) => (
-                <Link key={title} href={href} className="group rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                  <Icon className="h-6 w-6 text-primary" aria-hidden="true" />
-                  <h3 className="prose-fluid-h4 mt-5">{title}</h3>
-                  <p className="prose-fluid-small mt-2 text-muted-foreground">{description}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-primary">Explore <ArrowRight className="h-3.5 w-3.5 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" /></span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Create Account Section */}
-        <section aria-labelledby="create-account-cta" className="border-b border-border/70 bg-background">
-          <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 lg:px-8">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary">Step 1 · Start Studying</p>
-            <h2 id="create-account-cta" className="prose-fluid-h2 mt-2">Create your study account</h2>
-            <p className="prose-fluid-body mx-auto mt-3 max-w-xl text-muted-foreground">
-              Open your personal learning workspace for Class 11 and 12 notes, derivations, virtual labs, and practice tracking.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <Link href="/signup" className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-primary px-6 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                Create account <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link href="/login" className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-border bg-card px-6 text-sm font-bold text-foreground transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                <LogIn className="h-4 w-4" aria-hidden="true" />
-                Sign in
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section aria-labelledby="faq-title" className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:py-20">
-          <div className="text-center">
-            <CircleHelp className="mx-auto h-7 w-7 text-primary" aria-hidden="true" />
-            <h2 id="faq-title" className="prose-fluid-h2 mt-4">A few useful answers.</h2>
-            <p className="prose-fluid-body mt-3 text-muted-foreground">Need more detail? Visit the <Link href="/help" className="font-bold text-primary hover:underline">Help Center</Link>.</p>
-          </div>
-          <div className="mt-9 divide-y divide-border border-y border-border">
-            {FAQS.map(({ question, answer }) => (
-              <details key={question} className="group py-1">
-                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-5 py-4 text-sm font-extrabold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden sm:text-base">
-                  {question}
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border text-lg text-muted-foreground transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-                </summary>
-                <p className="max-w-3xl pb-5 pr-10 text-sm leading-7 text-muted-foreground">{answer}</p>
-              </details>
-            ))}
+      <main id="public-content" className="flex flex-1 items-center justify-center px-4 py-16 sm:px-6 lg:px-8">
+        <section className="w-full max-w-2xl rounded-3xl border border-border bg-card p-8 text-center shadow-sm sm:p-12">
+          <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            Welcome to {PLATFORM_DISPLAY_NAME}
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+            Every great journey begins with a single step — stay curious, keep learning, and grow every day.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/signup"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Create account
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/login"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background px-6 text-sm font-bold text-foreground transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <LogIn className="h-4 w-4" aria-hidden="true" />
+              Sign in
+            </Link>
           </div>
         </section>
       </main>
       <PublicFooter />
-      <VisitorGuideWidget />
     </div>
   );
 }

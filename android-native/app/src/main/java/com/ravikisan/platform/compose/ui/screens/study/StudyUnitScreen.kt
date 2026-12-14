@@ -125,6 +125,7 @@ fun StudyUnitScreen(
                 },
                 actions = {
                     val localContext = androidx.compose.ui.platform.LocalContext.current
+                    val bookmarkSync = androidx.hilt.navigation.compose.hiltViewModel<com.ravikisan.platform.compose.ui.screens.bookmarks.BookmarkSyncViewModel>()
                     var bookmarked by remember(unitId) {
                         mutableStateOf(
                             com.ravikisan.platform.compose.data.local.BookmarkStore.isSaved(localContext, unitId),
@@ -136,7 +137,11 @@ fun StudyUnitScreen(
                             unitId,
                             displayTitle,
                             state.subjectSlug,
+                            href = "/chapters/$unitId",
+                            kind = "unit",
                         )
+                        // Push the change to the account so the website sees it.
+                        bookmarkSync.push(localContext)
                     }) {
                         Icon(
                             imageVector = if (bookmarked) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,

@@ -838,7 +838,7 @@ fun RnNavHost() {
     }
 
     val appContext = LocalContext.current.applicationContext
-    // Welcome-first cold start: signed-out AND intro not seen yet on this device.
+    // One-time welcome intro on first cold start while signed out.
     val startOnWelcome = remember(appContext) {
         com.ravikisan.platform.compose.data.session.SessionManager(appContext).getUser() == null &&
             !com.ravikisan.platform.compose.data.local.WelcomeIntroStore.hasSeen(appContext)
@@ -1216,19 +1216,6 @@ fun RnNavHost() {
                 )
             }
             composable(Routes.AUTH_LOGIN) {
-                // First sign-in on this device goes through the welcome
-                // intro (route AUTH) first — direct login entries (header
-                // pill, Settings, gates) must not bypass it. The intro
-                // marks itself seen on its final page, so the welcome
-                // card's Sign in then lands here normally.
-                if (!com.ravikisan.platform.compose.data.local.WelcomeIntroStore.hasSeen(appContext)) {
-                    LaunchedEffect(Unit) {
-                        navController.navigateSafely(Routes.AUTH) {
-                            popUpTo(Routes.AUTH_LOGIN) { inclusive = true }
-                            launchSingleTop = true
-                        }
-                    }
-                } else {
                 LoginScreen(
                     onSignedIn = {
                         shellViewModel.refresh()
@@ -1262,7 +1249,6 @@ fun RnNavHost() {
                         null
                     },
                 )
-                }
             }
             composable(
                 route = Routes.FORGOT_PASSWORD,

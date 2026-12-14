@@ -28,6 +28,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -225,6 +226,30 @@ private fun BookmarkCard(
 }
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+/**
+ * Owns the shared-bookmarks sync so the screen can pull the account copy
+ * without doing network work in a composable body.
+ */
+@HiltViewModel
+class BookmarkSyncViewModel @Inject constructor(
+    private val sync: com.ravikisan.platform.compose.data.local.BookmarkSync,
+) : ViewModel() {
+    suspend fun sync(context: android.content.Context) = sync.sync(context)
+
+    /** Push the device list to the account after a save/remove. */
+    fun push(context: android.content.Context) {
+        viewModelScope.launch { sync.push(context) }
+    }
+
+    fun syncAsync(
+        context: android.content.Context,
+        onResult: (List<com.ravikisan.platform.compose.data.local.LocalBookmark>) -> Unit,
+    ) {
+        viewModelScope.launch { onResult(sync.sync(context)) }
+    }
+}
+
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun BookmarksScreen(
     onSignIn: () -> Unit = {},
@@ -235,17 +260,27 @@ fun BookmarksScreen(
     viewModel: BookmarksViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
-    // Device-local saved chapters (BookmarkStore) — shown above the server list.
+    // Device cache of the account-backed `bookmarks` store — the same list the
+    // website reads and writes. Rendered above the legacy server list.
     val localContext = androidx.compose.ui.platform.LocalContext.current
+    val bookmarkSync = androidx.hilt.navigation.compose.hiltViewModel<BookmarkSyncViewModel>()
     var localBookmarks by remember {
         mutableStateOf(
             com.ravikisan.platform.compose.data.local.BookmarkStore.all(localContext),
         )
     }
+    // Pull the account copy once on open so a note saved on the website appears
+    // here without waiting for the next app start.
+    LaunchedEffect(Unit) {
+        localBookmarks = bookmarkSync.sync(localContext)
+    }
     val refreshState = androidx.compose.material3.pulltorefresh.rememberPullToRefreshState()
     androidx.compose.material3.pulltorefresh.PullToRefreshBox(
         isRefreshing = state.loading,
-        onRefresh = viewModel::refresh,
+        onRefresh = {
+            viewModel.refresh()
+            bookmarkSync.syncAsync(localContext) { localBookmarks = it }
+        },
         state = refreshState,
         modifier = Modifier.fillMaxSize(),
     ) {
@@ -284,7 +319,7 @@ fun BookmarksScreen(
         if (localBookmarks.isNotEmpty()) {
             item {
                 Text(
-                    "Saved on this device",
+                    "Saved — synced with your account",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,

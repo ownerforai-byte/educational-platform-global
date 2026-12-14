@@ -25,26 +25,26 @@ export type ProfileImageKind = "avatar" | "cover";
 
 export const PROFILE_IMAGE_LIMITS = {
   avatar: {
-    maxWidth: 256,
-    maxHeight: 256,
+    maxWidth: 512,
+    maxHeight: 512,
     targetMinBytes: 30 * 1024,
-    targetMaxBytes: 80 * 1024,
-    hardCapBytes: 100 * 1024,
+    targetMaxBytes: 150 * 1024,
+    hardCapBytes: 512 * 1024,
   },
   cover: {
-    maxWidth: 1200,
-    maxHeight: 400,
+    maxWidth: 1600,
+    maxHeight: 600,
     targetMinBytes: 100 * 1024,
-    targetMaxBytes: 200 * 1024,
-    hardCapBytes: 300 * 1024,
+    targetMaxBytes: 350 * 1024,
+    hardCapBytes: 1024 * 1024,
   },
 } as const;
 
-/** Decoded upload ceiling before Sharp runs (JPEG/PNG phone photos). */
-export const PROFILE_IMAGE_INPUT_MAX_BYTES = 8 * 1024 * 1024;
+/** Decoded upload ceiling before Sharp runs (high-res JPEG/PNG/RAW phone photos). */
+export const PROFILE_IMAGE_INPUT_MAX_BYTES = 25 * 1024 * 1024;
 
-const AVATAR_QUALITIES = [74, 66, 58, 50, 42, 36] as const;
-const COVER_QUALITIES = [72, 64, 56, 48, 40, 36] as const;
+const AVATAR_QUALITIES = [82, 74, 66, 58, 48, 38, 28, 18] as const;
+const COVER_QUALITIES = [80, 72, 64, 56, 46, 36, 26, 18] as const;
 
 export class ProfileImageCapError extends Error {
   readonly code = "PROFILE_IMAGE_CAP";
@@ -104,7 +104,11 @@ export async function processProfileImage(
   const spec = PROFILE_IMAGE_LIMITS[kind];
   const detected = detectImageFormat(input);
   const { source, raw } = sharpSource(input);
-  const base = sharp(source, { failOn: "none", ...(raw ? { raw } : {}) })
+  const base = sharp(source, {
+    failOn: "none",
+    ...(detected?.format === "svg" ? { density: 300 } : {}),
+    ...(raw ? { raw } : {}),
+  })
     .rotate()
     .resize(spec.maxWidth, spec.maxHeight, {
       fit: "cover",

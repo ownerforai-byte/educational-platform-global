@@ -131,7 +131,7 @@ fun ProfileEditScreen(
                     // Web order: the image fields sit inside the Public profile
                     // card after Visibility (profile-edit-form.tsx).
                     ProfileImageSlot(
-                        label = "Avatar (max 256² WebP, all common formats)",
+                        label = "Avatar (any resolution & format)",
                         url = state.avatarUrl,
                         modifier = Modifier.size(72.dp),
                         shape = CircleShape,
@@ -141,7 +141,7 @@ fun ProfileEditScreen(
                         onRemove = { viewModel.removeImage(ProfileImageKind.AVATAR) },
                     )
                     ProfileImageSlot(
-                        label = "Cover (max 1200×400 WebP, all common formats)",
+                        label = "Cover / Banner (any resolution & format)",
                         url = state.coverUrl,
                         modifier = Modifier.fillMaxWidth().height(96.dp),
                         shape = RoundedCornerShape(12.dp),

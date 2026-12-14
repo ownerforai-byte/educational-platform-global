@@ -3,88 +3,121 @@ package com.ravikisan.platform.compose.data.local
 import android.content.Context
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import java.time.Instant
+import java.util.UUID
 
 /**
- * Device-local study journal (owner 2026-12-08: "add the working journal
- * section — no redirect there").
+ * Study Journal — device cache of the account-backed `journal` store.
  *
- * The web journal page is still a placeholder, so the app carries its own
- * private journal: entries live on this device only (SharedPreferences JSON,
- * same pattern as [BookmarkStore]) with full add / edit / delete. No account
- * sync until the website grows a journal data model.
+ * The durable copy lives in the `user_state` table under the `journal`
+ * namespace (migration 013, already deployed), which the website reads and
+ * writes through `frontend/lib/journal.ts`. Same arrangement as bookmarks: the
+ * device list renders instantly, [JournalSync] pushes and pulls the shared
+ * document, and an entry written on the phone shows up on `/journal`.
+ *
+ * The JSON shape must stay identical to the web `JournalEntry`:
+ * `{ id, title, body, topicKey, topicLabel, mood, createdAt, updatedAt }` with
+ * ISO-8601 timestamps.
  */
 @Serializable
-data class LocalJournalEntry(
+data class JournalEntry(
     val id: String,
-    val title: String = "",
+    val title: String = "Untitled entry",
     val body: String,
-    val createdAt: Long = 0L,
-    val updatedAt: Long = 0L,
+    val topicKey: String? = null,
+    val topicLabel: String? = null,
+    val mood: String? = null,
+    val createdAt: String = "",
+    val updatedAt: String = "",
 )
 
 object JournalStore {
-    private const val PREFS = "rn_local_journal"
-    private const val KEY = "entries"
+    private const val PREFS = "rn_journal"
+    private const val KEY = "journal"
+    private const val MAX_BODY = 40_000
+    private const val MAX_ENTRIES = 2000
     private val json = Json { ignoreUnknownKeys = true }
+    private val serializer = kotlinx.serialization.builtins.ListSerializer(JournalEntry.serializer())
+
+    @Volatile
+    private var activeUserId: String? = null
+
+    fun setActiveUser(userId: String?) {
+        activeUserId = userId?.trim()?.takeIf { it.isNotEmpty() }
+    }
+
+    private fun scopedKey(): String = activeUserId?.let { "$KEY:u:$it" } ?: "$KEY:guest"
 
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    private fun read(context: Context): MutableList<LocalJournalEntry> = try {
-        val raw = prefs(context).getString(KEY, null)
-        if (raw.isNullOrBlank()) mutableListOf()
-        else json.decodeFromString(
-            kotlinx.serialization.builtins.ListSerializer(LocalJournalEntry.serializer()),
-            raw,
-        ).toMutableList()
+    private fun read(context: Context): List<JournalEntry> = try {
+        val raw = prefs(context).getString(scopedKey(), null)
+        if (raw.isNullOrBlank()) emptyList()
+        else normalize(json.decodeFromString(serializer, raw))
     } catch (_: Exception) {
-        mutableListOf()
+        emptyList()
     }
 
-    private fun write(context: Context, items: List<LocalJournalEntry>) {
-        prefs(context).edit()
-            .putString(
-                KEY,
-                json.encodeToString(
-                    kotlinx.serialization.builtins.ListSerializer(LocalJournalEntry.serializer()),
-                    items,
-                ),
-            )
-            .apply()
+    private fun write(context: Context, items: List<JournalEntry>) {
+        prefs(context).edit().putString(scopedKey(), json.encodeToString(serializer, normalize(items))).apply()
     }
 
-    /** Newest entry first. */
-    fun all(context: Context): List<LocalJournalEntry> =
-        read(context).sortedByDescending { it.createdAt }
+    /** Newest updated first, one row per id, bodies bounded. */
+    fun normalize(items: List<JournalEntry>): List<JournalEntry> {
+        val seen = HashSet<String>()
+        val out = ArrayList<JournalEntry>()
+        for (item in items) {
+            val id = item.id.trim()
+            if (id.isEmpty() || !seen.add(id)) continue
+            if (item.body.isBlank()) continue
+            out.add(item.copy(id = id, body = item.body.take(MAX_BODY)))
+        }
+        return out.sortedByDescending { it.updatedAt }.take(MAX_ENTRIES)
+    }
 
-    fun count(context: Context): Int = read(context).size
+    fun all(context: Context): List<JournalEntry> = read(context)
 
-    fun add(context: Context, title: String, body: String): LocalJournalEntry {
-        val now = System.currentTimeMillis()
-        val entry = LocalJournalEntry(
-            id = "j-$now-${(0..9999).random()}",
-            title = title.trim(),
-            body = body.trim(),
+    fun forTopic(context: Context, topicKey: String): List<JournalEntry> =
+        read(context).filter { it.topicKey == topicKey }
+
+    /** Appends an entry; returns it, or null when the body was blank. */
+    fun add(
+        context: Context,
+        body: String,
+        topicKey: String? = null,
+        topicLabel: String? = null,
+        title: String? = null,
+    ): JournalEntry? {
+        val trimmed = body.trim().take(MAX_BODY)
+        if (trimmed.isEmpty()) return null
+        val now = Instant.now().toString()
+        val entry = JournalEntry(
+            id = UUID.randomUUID().toString(),
+            title = title?.trim()?.takeIf { it.isNotEmpty() } ?: trimmed.take(60),
+            body = trimmed,
+            topicKey = topicKey?.trim()?.takeIf { it.isNotEmpty() },
+            topicLabel = topicLabel?.trim()?.takeIf { it.isNotEmpty() },
             createdAt = now,
             updatedAt = now,
         )
-        val items = read(context)
-        items.add(entry)
-        write(context, items)
+        write(context, listOf(entry) + read(context))
         return entry
     }
 
-    fun update(context: Context, id: String, title: String, body: String) {
-        val items = read(context)
-        val idx = items.indexOfFirst { it.id == id }
-        if (idx >= 0) {
-            items[idx] = items[idx].copy(title = title.trim(), body = body.trim(), updatedAt = System.currentTimeMillis())
-            write(context, items)
-        }
+    fun delete(context: Context, id: String) {
+        write(context, read(context).filterNot { it.id == id })
     }
 
-    fun delete(context: Context, id: String) {
-        val items = read(context)
-        write(context, items.filterNot { it.id == id })
+    fun replaceAll(context: Context, items: List<JournalEntry>) = write(context, items)
+
+    /** Union by id, newest `updatedAt` winning. A deletion is absence. */
+    fun merge(local: List<JournalEntry>, remote: List<JournalEntry>): List<JournalEntry> {
+        val byId = LinkedHashMap<String, JournalEntry>()
+        for (item in remote + local) {
+            val existing = byId[item.id]
+            if (existing == null || item.updatedAt > existing.updatedAt) byId[item.id] = item
+        }
+        return normalize(byId.values.toList())
     }
 }

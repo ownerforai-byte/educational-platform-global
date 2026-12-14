@@ -150,8 +150,8 @@ export async function checkUsername(username: string): Promise<{ available: bool
 }
 
 const CLIENT_MAX = {
-  avatar: { w: 256, h: 256, skipUnderBytes: 80 * 1024 },
-  cover: { w: 1200, h: 400, skipUnderBytes: 200 * 1024 },
+  avatar: { w: 512, h: 512, skipUnderBytes: 150 * 1024 },
+  cover: { w: 1600, h: 600, skipUnderBytes: 350 * 1024 },
 } as const;
 
 /**
@@ -286,9 +286,11 @@ export const PROFILE_IMAGE_EXTENSIONS = [
   "bmp",
   "tif",
   "tiff",
+  "ico",
+  "svg",
 ] as const;
 
-export const PROFILE_IMAGE_ACCEPT = PROFILE_IMAGE_EXTENSIONS.map((ext) => `.${ext}`).join(",");
+export const PROFILE_IMAGE_ACCEPT = ["image/*", ...PROFILE_IMAGE_EXTENSIONS.map((ext) => `.${ext}`)].join(",");
 
 export async function followUser(username: string) {
   return apiFetch(`${ROOT}/${encodeURIComponent(username)}/follow`, { method: "POST" });

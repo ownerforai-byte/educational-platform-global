@@ -19,8 +19,6 @@ export interface MyReferrals {
   /** Display form, e.g. `RN 7K9M P2QL 4VB8 NZ3X`. */
   codeDisplay: string;
   inviteLink: string;
-  /** The address friends see when they apply the code. */
-  senderEmail: string;
   /** Sparks each side earns per credited friend. */
   rewardPerReferral: number;
   /** Sparks this account has earned from referrals. */
@@ -37,18 +35,15 @@ export async function getMyReferrals(): Promise<MyReferrals> {
 export interface ReferralPreview {
   valid: boolean;
   code?: string;
-  inviterName?: string | null;
-  /** Masked address of the person whose code it is. */
-  inviterEmail?: string | null;
   rewardPerReferral?: number;
   reason?: string;
 }
 
 /**
- * Resolve a code to the account behind it, without applying it.
+ * Check that a code belongs to a real account, without applying it.
  *
- * Public on purpose: a signed-out visitor is exactly who needs to know whose
- * code they were given. The server returns a MASKED address.
+ * Public on purpose: a signed-out visitor is exactly who needs it. It answers
+ * validity only — the server never returns the inviter's email, name or id.
  */
 export async function previewReferral(code: string): Promise<ReferralPreview> {
   const normalized = readReferralParam(code);

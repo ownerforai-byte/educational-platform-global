@@ -115,9 +115,6 @@ export function ReferralsView() {
                 {copied === "code" ? "Copied" : "Copy code"}
               </button>
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">
-              Friends see this code as yours: <span className="font-semibold text-foreground">{data.senderEmail}</span>
-            </p>
 
             <p className="mt-4 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
               Your invite link

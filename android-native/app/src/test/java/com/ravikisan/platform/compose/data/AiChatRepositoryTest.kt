@@ -64,6 +64,8 @@ class AiChatRepositoryTest {
 
     /** Minimal AiApi fake — every method defaults to an honest empty success. */
     private open class FakeAiApi : AiApi {
+            override suspend fun chapterPost(scope: String): Response<com.ravikisan.platform.compose.core.contract.ChapterPostResponse> =
+                Response.success(com.ravikisan.platform.compose.core.contract.ChapterPostResponse())
         override suspend fun sparkUsage(authorization: String?): Response<AiSparkUsageDto> =
             Response.success(AiSparkUsageDto(tier = "plus", limit = 25, used = 1, remaining = 24))
         override suspend fun aiStatus(): Response<AiStatusDto> = Response.success(AiStatusDto(true, true))

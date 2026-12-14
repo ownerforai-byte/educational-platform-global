@@ -4,6 +4,7 @@ import { supabaseAdmin } from "../../db/supabase";
 import { serverError } from "../../middleware/error-handler";
 import { sendError } from "../../lib/response.js";
 import { z } from "zod";
+import { loadUserStateFromR2, saveUserStateToR2 } from "../../services/user-state-r2.js";
 
 /**
  * POST /api/mobile/sync — merge offline changes with server state.
@@ -86,15 +87,28 @@ async function readState(
   userId: string,
   namespace: string,
 ): Promise<{ payload: Record<string, unknown>; version: number } | null> {
-  const { data, error } = await supabaseAdmin
-    .from("user_state")
-    .select("payload, version")
-    .eq("user_id", userId)
-    .eq("namespace", namespace)
-    .maybeSingle();
+  try {
+    const { data, error } = await supabaseAdmin
+      .from("user_state")
+      .select("payload, version")
+      .eq("user_id", userId)
+      .eq("namespace", namespace)
+      .maybeSingle();
 
-  if (error) throw error;
-  return (data ?? null) as { payload: Record<string, unknown>; version: number } | null;
+    if (error) throw error;
+    if (data) return data as { payload: Record<string, unknown>; version: number };
+  } catch (err) {
+    const r2 = await loadUserStateFromR2(userId, namespace).catch(() => null);
+    if (r2 && r2.payload && typeof r2.payload === "object" && !Array.isArray(r2.payload)) {
+      return { payload: r2.payload as Record<string, unknown>, version: r2.version };
+    }
+    throw err;
+  }
+  const r2 = await loadUserStateFromR2(userId, namespace).catch(() => null);
+  if (r2 && r2.payload && typeof r2.payload === "object" && !Array.isArray(r2.payload)) {
+    return { payload: r2.payload as Record<string, unknown>, version: r2.version };
+  }
+  return null;
 }
 
 /**
@@ -288,6 +302,13 @@ router.post("/", requireAuth, async (req: Request, res) => {
         });
       }
     }
+
+    // Mirror merged state to Cloudflare R2
+    await saveUserStateToR2(user.id, body.namespace, {
+      payload: merged,
+      version: newVersion,
+      updatedAt,
+    }).catch(() => false);
 
     // Success: return merged state
     return res.status(200).json({

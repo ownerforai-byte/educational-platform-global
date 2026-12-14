@@ -280,6 +280,7 @@ fun TopicScreen(
                         )
                         "journal" -> JournalTab(
                             topicTitle = title,
+                            topicKey = "topic:$classSlug:$subjectSlug:$unitId:$topicSlug",
                             onOpenJournal = { onNavigatePath("/journal") },
                         )
                         "resources" -> ResourcesTab(
@@ -287,8 +288,8 @@ fun TopicScreen(
                             onNavigatePath = onNavigatePath,
                         )
                         "post" -> PostTab(
-                            topicTitle = title,
                             chapterTitle = state.chapterTitle.ifBlank { humanizeSlug(unitId) },
+                            scope = "$classSlug/$subjectSlug/$unitId",
                         )
                         else -> EmptyTabState("This section is not available yet.")
                     }
@@ -881,6 +882,162 @@ private fun JournalTab(
     }
 }
 
+@Composable
+private fun JournalTab(
+    topicTitle: String,
+    topicKey: String,
+    onOpenJournal: () -> Unit,
+) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val journalSync = androidx.hilt.navigation.compose.hiltViewModel<JournalSyncViewModel>()
+    var entries by remember(topicKey) {
+        mutableStateOf(
+            com.ravikisan.platform.compose.data.local.JournalStore.forTopic(context, topicKey),
+        )
+    }
+    var draft by remember(topicKey) { mutableStateOf("") }
+    var saved by remember(topicKey) { mutableStateOf(false) }
+
+    // Pull the account copy once so an entry written on the website appears here.
+    LaunchedEffect(topicKey) {
+        journalSync.syncAsync(context) {
+            entries = com.ravikisan.platform.compose.data.local.JournalStore.forTopic(context, topicKey)
+        }
+    }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = "Journal · $topicTitle",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = "Private reflections for this topic. Only you can read them.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+
+        item {
+            OutlinedTextField(
+                value = draft,
+                onValueChange = { draft = it },
+                label = { Text("Write a reflection") },
+                placeholder = { Text("What clicked for you here? What is still unclear?") },
+                minLines = 3,
+                maxLines = 8,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = "${draft.trim().length} characters",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Button(
+                    onClick = {
+                        val created = com.ravikisan.platform.compose.data.local.JournalStore.add(
+                            context = context,
+                            body = draft,
+                            topicKey = topicKey,
+                            topicLabel = topicTitle,
+                            title = "$topicTitle — reflection",
+                        )
+                        if (created != null) {
+                            draft = ""
+                            entries = com.ravikisan.platform.compose.data.local.JournalStore.forTopic(context, topicKey)
+                            saved = true
+                            journalSync.push(context)
+                        }
+                    },
+                    enabled = draft.isNotBlank(),
+                ) {
+                    Text(if (saved) "Saved" else "Save to journal")
+                }
+            }
+        }
+
+        if (entries.isEmpty()) {
+            item {
+                Text(
+                    text = "No entries for this topic yet. Everything you write appears on the Journal page too.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        } else {
+            items(entries, key = { it.id }) { entry ->
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = entry.createdAt.take(16).replace("T", " "),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            TextButton(
+                                onClick = {
+                                    com.ravikisan.platform.compose.data.local.JournalStore.delete(context, entry.id)
+                                    entries = com.ravikisan.platform.compose.data.local.JournalStore.forTopic(context, topicKey)
+                                    journalSync.push(context)
+                                },
+                            ) { Text("Delete") }
+                        }
+                        Text(
+                            text = entry.body,
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                }
+            }
+        }
+
+        item {
+            TextButton(onClick = onOpenJournal) { Text("Open the full journal") }
+        }
+    }
+}
+
+/** Owns the journal sync so the tab can pull without network work in a composable body. */
+@HiltViewModel
+class JournalSyncViewModel @Inject constructor(
+    private val sync: com.ravikisan.platform.compose.data.local.JournalSync,
+) : ViewModel() {
+    suspend fun sync(context: android.content.Context) = sync.sync(context)
+
+    fun syncAsync(
+        context: android.content.Context,
+        onResult: (List<com.ravikisan.platform.compose.data.local.JournalEntry>) -> Unit,
+    ) {
+        viewModelScope.launch { onResult(sync.sync(context)) }
+    }
+
+    fun push(context: android.content.Context) {
+        viewModelScope.launch { sync.push(context) }
+    }
+}
+
 // ── Step-by-step Numericals ──────────────────────────────────────────────────
 
 /**
@@ -1073,38 +1230,220 @@ private fun CuratedNotesTab(
 // ── Post (owner-only chapter paper) ──────────────────────────────────────────
 
 /**
- * Native shell of the website's Post tab (`ChapterPostPanel`): the daily
- * AI-written 75-mark NEB model paper + solved answer key for this chapter.
- * The tab is owner-gated by the shared [AccessGate] (owner rung, exactly
- * like the web); the saved paper itself is served to the owner desk, so
- * the in-reader body stays an honest card rather than a fabricated paper.
+ * Native counterpart of the website's Post tab (`ChapterPostPanel`): the
+ * daily AI-written 75-mark NEB model paper + solved answer key for this
+ * chapter, served by `GET /api/ai/chapter-post?scope=` (owner-only
+ * server-side; the shared [AccessGate] owner rung above this body keeps
+ * everyone else on the locked card — the same double gate as the web).
+ * Template sections render first when the paper carries one, else the
+ * flat question list; a null paper is the web's honest "queued" state.
  */
 @Composable
 private fun PostTab(
-    topicTitle: String,
     chapterTitle: String,
+    scope: String,
+    viewModel: ChapterPostViewModel = hiltViewModel(),
 ) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        contentAlignment = Alignment.TopCenter,
-    ) {
-        Card(modifier = Modifier.fillMaxWidth()) {
-            Column(
-                modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    var retryKey by remember(scope) { mutableIntStateOf(0) }
+    LaunchedEffect(scope, retryKey) {
+        viewModel.load(scope, force = retryKey > 0)
+    }
+    when {
+        state.loading -> Box(
+            modifier = Modifier.fillMaxSize().padding(24.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            CircularProgressIndicator()
+        }
+        state.error != null -> Box(
+            modifier = Modifier.fillMaxSize().padding(16.dp),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            Card(modifier = Modifier.fillMaxWidth()) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Text(
+                        text = "Chapter model paper",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        text = state.error.orEmpty(),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    OutlinedButton(onClick = { retryKey++ }) {
+                        Text("Retry")
+                    }
+                }
+            }
+        }
+        state.paper == null -> EmptyTabState(
+            "No paper is ready for $chapterTitle yet — the daily chapter set is queued and will appear here once generated.",
+        )
+        else -> {
+            val paper = state.paper!!
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text(
-                    text = "Chapter model paper",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text(
-                    text = "A daily AI-written 75-mark NEB model question paper and solved answer key for $chapterTitle is kept in the owner desk. This topic ($topicTitle) belongs to that chapter set.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                item {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            text = listOfNotNull(
+                                paper.subjectName.ifBlank { null },
+                                paper.chapterTitle.ifBlank { chapterTitle },
+                            ).joinToString(" · "),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                            text = buildString {
+                                append("NEB model paper")
+                                paper.totalMarks?.let { append(" · ${it.toInt()} marks") }
+                                if (paper.generatedAt.isNotBlank()) {
+                                    append(" · ${paper.generatedAt.take(10)}")
+                                }
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                val template = paper.template
+                if (template != null && template.sections.isNotEmpty()) {
+                    template.sections.forEach { section ->
+                        item(key = "section-${section.id}") {
+                            Text(
+                                text = section.title,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                        itemsIndexed(section.items) { index, item ->
+                            Card(modifier = Modifier.fillMaxWidth()) {
+                                Column(
+                                    modifier = Modifier.padding(16.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    MathText(
+                                        text = "${index + 1}. ${item.question}",
+                                        style = MaterialTheme.typography.bodyMedium.copy(
+                                            fontWeight = FontWeight.SemiBold,
+                                        ),
+                                    )
+                                    item.options.forEachIndexed { optionIndex, option ->
+                                        Text(
+                                            text = "${'A' + optionIndex}. $option",
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                    val answerText = item.answer.ifBlank { item.correctAnswer }
+                                    if (answerText.isNotBlank() || item.explanation.isNotBlank() || item.hint.isNotBlank()) {
+                                        Surface(
+                                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
+                                            shape = RoundedCornerShape(10.dp),
+                                            modifier = Modifier.fillMaxWidth(),
+                                        ) {
+                                            Column(
+                                                modifier = Modifier.padding(12.dp),
+                                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                                            ) {
+                                                if (answerText.isNotBlank()) {
+                                                    MathText(
+                                                        text = "Answer: $answerText",
+                                                        style = MaterialTheme.typography.bodySmall.copy(
+                                                            fontWeight = FontWeight.SemiBold,
+                                                        ),
+                                                    )
+                                                }
+                                                if (item.explanation.isNotBlank()) {
+                                                    MathText(
+                                                        text = item.explanation,
+                                                        style = MaterialTheme.typography.bodySmall,
+                                                    )
+                                                }
+                                                if (item.hint.isNotBlank()) {
+                                                    Text(
+                                                        text = "Hint: ${item.hint}",
+                                                        style = MaterialTheme.typography.bodySmall,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                    item.diagrams.forEach { diagram ->
+                                        if (diagram.caption.isNotBlank()) {
+                                            Text(
+                                                text = diagram.caption,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    itemsIndexed(paper.questions) { index, question ->
+                        Card(modifier = Modifier.fillMaxWidth()) {
+                            Column(
+                                modifier = Modifier.padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                MathText(
+                                    text = "${index + 1}. ${question.prompt}",
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        fontWeight = FontWeight.SemiBold,
+                                    ),
+                                )
+                                question.options.forEachIndexed { optionIndex, option ->
+                                    Text(
+                                        text = "${'A' + optionIndex}. $option",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                                val answerText = question.correctAnswer.ifBlank { question.modelAnswer }
+                                if (answerText.isNotBlank() || question.explanation.isNotBlank()) {
+                                    Surface(
+                                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
+                                        shape = RoundedCornerShape(10.dp),
+                                        modifier = Modifier.fillMaxWidth(),
+                                    ) {
+                                        Column(
+                                            modifier = Modifier.padding(12.dp),
+                                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                                        ) {
+                                            if (answerText.isNotBlank()) {
+                                                MathText(
+                                                    text = "Answer: $answerText",
+                                                    style = MaterialTheme.typography.bodySmall.copy(
+                                                        fontWeight = FontWeight.SemiBold,
+                                                    ),
+                                                )
+                                            }
+                                            if (question.explanation.isNotBlank()) {
+                                                MathText(
+                                                    text = question.explanation,
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

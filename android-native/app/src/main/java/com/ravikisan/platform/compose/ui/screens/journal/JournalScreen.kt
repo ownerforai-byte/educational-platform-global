@@ -30,6 +30,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,24 +40,111 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.ravikisan.platform.compose.data.api.RnApi
 import com.ravikisan.platform.compose.data.local.JournalStore
 import com.ravikisan.platform.compose.data.local.LocalJournalEntry
+import com.ravikisan.platform.compose.data.repository.UserStateSyncClient
+import com.ravikisan.platform.compose.data.session.SessionStore
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import javax.inject.Inject
+
+@HiltViewModel
+class JournalSyncViewModel @Inject constructor(
+    @ApplicationContext private val context: android.content.Context,
+    private val api: RnApi,
+    private val session: SessionStore,
+) : ViewModel() {
+    private val _entries = MutableStateFlow<List<LocalJournalEntry>>(emptyList())
+    val entries: StateFlow<List<LocalJournalEntry>> = _entries.asStateFlow()
+
+    val isSignedIn: Boolean get() = !session.getAccessToken().isNullOrBlank()
+
+    init {
+        JournalStore.setActiveUser(session.getUser()?.id)
+        val local = JournalStore.all(context)
+        _entries.value = local
+        viewModelScope.launch {
+            UserStateSyncClient.flushPending(context, api, session)
+            val (remoteArray, _) = UserStateSyncClient.pullArray(api, session, "journal")
+            val remote = JournalStore.decodeAll(remoteArray?.toString())
+            if (remote.isEmpty() && local.isEmpty()) return@launch
+            val merged = mergeById(local, remote)
+            if (merged != local) {
+                JournalStore.replaceAll(context, merged)
+                _entries.value = JournalStore.all(context)
+            }
+            if (merged != remote) {
+                push(merged)
+            }
+        }
+    }
+
+    fun add(title: String, body: String) {
+        JournalStore.setActiveUser(session.getUser()?.id)
+        JournalStore.add(context, title, body)
+        val next = JournalStore.all(context)
+        _entries.value = next
+        viewModelScope.launch { push(next) }
+    }
+
+    fun update(id: String, title: String, body: String) {
+        JournalStore.setActiveUser(session.getUser()?.id)
+        JournalStore.update(context, id, title, body)
+        val next = JournalStore.all(context)
+        _entries.value = next
+        viewModelScope.launch { push(next) }
+    }
+
+    fun delete(id: String) {
+        JournalStore.setActiveUser(session.getUser()?.id)
+        JournalStore.delete(context, id)
+        val next = JournalStore.all(context)
+        _entries.value = next
+        viewModelScope.launch { push(next) }
+    }
+
+    private suspend fun push(items: List<LocalJournalEntry>) {
+        val payload = UserStateSyncClient.parseArray(JournalStore.encodeAll(items)) ?: return
+        UserStateSyncClient.pushJson(api, session, "journal", payload, context = context)
+    }
+
+    private fun mergeById(
+        local: List<LocalJournalEntry>,
+        remote: List<LocalJournalEntry>,
+    ): List<LocalJournalEntry> {
+        val byId = LinkedHashMap<String, LocalJournalEntry>()
+        for (item in remote) byId[item.id] = item
+        for (item in local) {
+            val existing = byId[item.id]
+            if (existing == null || item.updatedAt >= existing.updatedAt) {
+                byId[item.id] = item
+            }
+        }
+        return byId.values.sortedByDescending { it.createdAt }
+    }
+}
 
 /**
- * Study Journal — a WORKING private journal on this device (owner 2026-12-08:
- * "add the working journal section — no redirect there"). Write, edit and
- * delete daily entries; everything stays on the phone (JournalStore), like
- * bookmarks. No redirect, no placeholder.
+ * Study Journal — a WORKING private journal synced per account to Cloudflare R2
+ * via `/api/user-state/journal` with offline device persistence in [JournalStore].
  */
 @Composable
 fun JournalScreen(
     onBackToStudyDesk: () -> Unit = {},
+    viewModel: JournalSyncViewModel = hiltViewModel(),
 ) {
-    val context = LocalContext.current
-    var entries by remember { mutableStateOf(JournalStore.all(context)) }
+    val entries by viewModel.entries.collectAsState()
     var editId by remember { mutableStateOf<String?>(null) }
     var title by remember { mutableStateOf("") }
     var body by remember { mutableStateOf("") }
@@ -68,11 +156,10 @@ fun JournalScreen(
         if (body.isBlank()) return
         val currentEdit = editId
         if (currentEdit == null) {
-            JournalStore.add(context, title, body)
+            viewModel.add(title, body)
         } else {
-            JournalStore.update(context, currentEdit, title, body)
+            viewModel.update(currentEdit, title, body)
         }
-        entries = JournalStore.all(context)
         editId = null
         title = ""
         body = ""
@@ -96,7 +183,7 @@ fun JournalScreen(
             Column {
                 Text("Study Journal", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text(
-                    "${entries.size} ${if (entries.size == 1) "entry" else "entries"} · saved on this device",
+                    "${entries.size} ${if (entries.size == 1) "entry" else "entries"} · ${if (viewModel.isSignedIn) "synced to your account" else "saved on this device"}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -225,8 +312,7 @@ fun JournalScreen(
             text = { Text("This cannot be undone.") },
             confirmButton = {
                 TextButton(onClick = {
-                    JournalStore.delete(context, target.id)
-                    entries = JournalStore.all(context)
+                    viewModel.delete(target.id)
                     deleteTarget = null
                 }) { Text("Delete", color = MaterialTheme.colorScheme.error) }
             },

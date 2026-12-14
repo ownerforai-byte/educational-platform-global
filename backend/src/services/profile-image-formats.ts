@@ -22,7 +22,9 @@ export type DetectedImageFormat =
   | "avif"
   | "heic"
   | "bmp"
-  | "tiff";
+  | "tiff"
+  | "svg"
+  | "ico";
 
 export interface DetectedImage {
   format: DetectedImageFormat;
@@ -49,11 +51,13 @@ const MIME_BY_FORMAT: Record<DetectedImageFormat, string> = {
   heic: "image/heic",
   bmp: "image/bmp",
   tiff: "image/tiff",
+  svg: "image/svg+xml",
+  ico: "image/x-icon",
 };
 
 /** Human list for error messages — mirrors the accepted set exactly. */
 export const ACCEPTED_IMAGE_FORMATS_LABEL =
-  "JPEG, PNG, WebP, GIF, AVIF, HEIC/HEIF, BMP or TIFF";
+  "JPEG, PNG, WebP, GIF, AVIF, HEIC/HEIF, BMP, TIFF, ICO or SVG";
 
 /** Thrown when the bytes match no supported image format. */
 export class UnsupportedImageFormatError extends Error {
@@ -106,7 +110,25 @@ export function detectImageFormat(buffer: Buffer): DetectedImage | null {
     const brand = buffer.subarray(8, 12).toString("latin1").trim().toLowerCase();
     const format = ISO_BMFF_BRANDS[brand];
     if (format) return { format, mime: MIME_BY_FORMAT[format] };
-    return null;
+    // ICO / CUR: 00 00 01 00 or 00 00 02 00
+  if (startsWith(buffer, [0x00, 0x00, 0x01, 0x00]) || startsWith(buffer, [0x00, 0x00, 0x02, 0x00])) {
+    return { format: "ico", mime: MIME_BY_FORMAT.ico };
+  }
+  // SVG (rasterized to WebP by Sharp, never stored/served as raw SVG)
+  const headText = buffer.subarray(0, 512).toString("utf8").trimStart().toLowerCase();
+  if (headText.startsWith("<svg") || (headText.startsWith("<?xml") && headText.includes("<svg"))) {
+    return { format: "svg", mime: MIME_BY_FORMAT.svg };
+  }
+  return null;
+  }
+  // ICO / CUR: 00 00 01 00 or 00 00 02 00
+  if (startsWith(buffer, [0x00, 0x00, 0x01, 0x00]) || startsWith(buffer, [0x00, 0x00, 0x02, 0x00])) {
+    return { format: "ico", mime: MIME_BY_FORMAT.ico };
+  }
+  // SVG (rasterized to WebP by Sharp, never stored/served as raw SVG)
+  const headText = buffer.subarray(0, 512).toString("utf8").trimStart().toLowerCase();
+  if (headText.startsWith("<svg") || (headText.startsWith("<?xml") && headText.includes("<svg"))) {
+    return { format: "svg", mime: MIME_BY_FORMAT.svg };
   }
   return null;
 }

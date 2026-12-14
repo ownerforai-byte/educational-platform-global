@@ -6,12 +6,12 @@ import { AuthField } from "./auth-field";
 import { previewReferral, readReferralParam, type ReferralPreview } from "@/lib/api/referrals";
 
 /**
- * Optional referral code field for the sign-up and sign-in pages.
+ * Optional referral code field for the sign-up page.
  *
- * As the visitor types, the code is resolved against the server and the field
- * says whose code it is — "Aarav Sharma · aa•••@example.com" — so nobody
- * applies a code they cannot account for. The address is masked server-side;
- * this component never receives a full address.
+ * As the visitor types, the code is checked against the server so a typo is
+ * caught before the account is created. The check answers validity only — the
+ * server never reveals whose code it is, and a code is a hash of an address so
+ * it never exposes one either.
  *
  * The server is authoritative: this is a preview only. Applying happens on
  * submit, and an unknown or self code credits nothing.
@@ -84,8 +84,7 @@ export function ReferralField({
         <p className="flex items-start gap-1.5 px-1 text-[11px] font-semibold text-emerald-600">
           <CheckCircle2 className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>
-            {preview.inviterName ? `${preview.inviterName} · ` : ""}
-            {preview.inviterEmail}
+            Valid referral code
             {mode === "signup" ? " — you both get 500 sparks." : " — 500 sparks each, once."}
           </span>
         </p>

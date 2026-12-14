@@ -5,6 +5,7 @@ import com.ravikisan.platform.compose.core.contract.AiClusterChatRequestDto
 import com.ravikisan.platform.compose.core.contract.AiSparkUsageDto
 import com.ravikisan.platform.compose.core.contract.AiStatusDto
 import com.ravikisan.platform.compose.core.contract.ChatHistoryResponseDto
+import com.ravikisan.platform.compose.core.contract.ChapterPostResponse
 import com.ravikisan.platform.compose.core.contract.ChatSessionsResponseDto
 import com.ravikisan.platform.compose.core.contract.ClearChatHistoryResponseDto
 import com.ravikisan.platform.compose.core.contract.DeepDiveRequestDto
@@ -182,4 +183,14 @@ interface AiApi {
     suspend fun clearQuizHistory(
         @Header("Authorization") authorization: String? = null,
     ): Response<ClearChatHistoryResponseDto>
+
+    /**
+     * `GET /api/ai/chapter-post?scope=<class>/<subject>/<chapter>` — the saved
+     * daily owner-only model paper for one chapter (`{ paper }`, null while
+     * queued). Owner-gated server-side; the topic Post tab is its only caller.
+     */
+    @GET("api/ai/chapter-post")
+    suspend fun chapterPost(
+        @Query("scope") scope: String,
+    ): Response<ChapterPostResponse>
 }

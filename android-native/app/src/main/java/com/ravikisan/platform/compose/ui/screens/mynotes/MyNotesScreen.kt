@@ -35,7 +35,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Redo
 import androidx.compose.material.icons.automirrored.filled.Sort
+import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Bookmark
@@ -75,6 +77,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -436,12 +439,26 @@ private fun NoteEditorScreen(
             val words = result.data
                 ?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
                 ?.firstOrNull() ?: return@rememberLauncherForActivityResult
-            body = if (body.isNotEmpty() && !body.endsWith(" ")) "$body $words" else "$body$words"
+            body = if (body.isNotEmpty() && !body.endsWith(" ") && !body.endsWith("\n")) "$body $words" else "$body$words"
         }
     }
 
-    val cardBg = selectedColorIdx?.let { NOTE_COLORS[it] }
-        ?: MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
+    val undoStack = remember { androidx.compose.runtime.mutableStateListOf<String>() }
+    val redoStack = remember { androidx.compose.runtime.mutableStateListOf<String>() }
+    val applyBodyEdit: (String) -> Unit = { next ->
+        if (next != body) {
+            undoStack.add(body)
+            if (undoStack.size > 40) undoStack.removeAt(0)
+            redoStack.clear()
+            body = next
+        }
+    }
+
+    val selectedColor = selectedColorIdx?.let { NOTE_COLORS[it] }
+    val isDarkCard = selectedColor == Color(0xFF263238)
+    val cardBg = selectedColor ?: MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
+    val editorInk = if (isDarkCard) Color.White else MaterialTheme.colorScheme.onSurface
+    val editorHint = if (isDarkCard) Color.White.copy(alpha = 0.55f) else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
 
     Scaffold(
         topBar = {
@@ -465,8 +482,18 @@ private fun NoteEditorScreen(
                         }
                     }
                     // AI enhancer button
-                    IconButton(onClick = { viewModel.enhanceWithAi(title, body) { body = it } }) {
-                        Icon(Icons.Filled.AutoAwesome, contentDescription = "AI Enhance", tint = MaterialTheme.colorScheme.primary)
+                    IconButton(
+                        enabled = !state.enhancing && body.isNotBlank(),
+                        onClick = { viewModel.enhanceWithAi(title, body) { applyBodyEdit(it) } },
+                    ) {
+                        if (state.enhancing) {
+                            androidx.compose.material3.CircularProgressIndicator(
+                                modifier = Modifier.size(18.dp),
+                                strokeWidth = 2.dp,
+                            )
+                        } else {
+                            Icon(Icons.Filled.AutoAwesome, contentDescription = "AI Enhance", tint = MaterialTheme.colorScheme.primary)
+                        }
                     }
                     // Colour picker
                     IconButton(onClick = { showColorPicker = !showColorPicker }) {
@@ -481,33 +508,41 @@ private fun NoteEditorScreen(
                                 .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
                         )
                     }
-                    // Share / save
+                    // Save
                     IconButton(onClick = {
-                        if (title.isBlank()) { error = "Title is required"; return@IconButton }
+                        val effectiveTitle = title.trim().ifBlank {
+                            body.trim().lineSequence().firstOrNull()?.take(60)?.trim().orEmpty()
+                        }
+                        if (effectiveTitle.isBlank() && body.isBlank()) {
+                            error = "Write a title or note first"
+                            return@IconButton
+                        }
                         val colorPrefix = selectedColorIdx?.let { "__color:${noteColorHex(NOTE_COLORS[it])}\n" } ?: ""
                         val finalBody = "$colorPrefix$body"
                         val now = java.time.Instant.now()
                         if (isEditing && note != null) {
+                            viewModel.startEditing(note)
                             viewModel.onDraftChanged(
                                 com.ravikisan.platform.compose.core.logic.NoteDraft(
-                                    title = title,
+                                    title = effectiveTitle,
                                     body = finalBody,
                                     quote = tag,
                                     subjectKey = note.subjectKey,
                                 ),
                             )
-                            viewModel.startEditing(note)
                         } else {
+                            viewModel.cancelEditing()
                             viewModel.onDraftChanged(
                                 com.ravikisan.platform.compose.core.logic.NoteDraft(
-                                    title = title,
+                                    title = effectiveTitle,
                                     body = finalBody,
                                     quote = tag,
                                 ),
                             )
                         }
-                        viewModel.saveDraft(now.toString(), now.toEpochMilli())
-                        onBack()
+                        if (viewModel.saveDraft(now.toString(), now.toEpochMilli())) {
+                            onBack()
+                        }
                     }) {
                         Icon(
                             imageVector = Icons.Filled.Check,
@@ -558,14 +593,14 @@ private fun NoteEditorScreen(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                FormatButton("B", bold = true) { body += "**text**" }
-                FormatButton("I", italic = true) { body += "_text_" }
-                FormatButton("T") { body += "## Heading\n" }
-                FormatButton("≡") { body += "\n- item\n" }
-                FormatButton("≔") { body += "\n1. item\n" }
-                FormatButton("❝") { body += "\n> quote\n" }
-                FormatButton("<>") { body += "`code`" }
-                FormatButton("Σ") { body += "\$formula\$" }
+                FormatButton("B", bold = true) { applyBodyEdit("$body**text**") }
+                FormatButton("I", italic = true) { applyBodyEdit("${body}_text_") }
+                FormatButton("T") { applyBodyEdit("$body## Heading\n") }
+                FormatButton("≡") { applyBodyEdit("$body\n- item\n") }
+                FormatButton("≔") { applyBodyEdit("$body\n1. item\n") }
+                FormatButton("❝") { applyBodyEdit("$body\n> quote\n") }
+                FormatButton("<>") { applyBodyEdit("$body`code`") }
+                FormatButton("Σ") { applyBodyEdit("$body\$formula\$") }
                 // Voice input
                 IconButton(
                     onClick = {
@@ -573,7 +608,9 @@ private fun NoteEditorScreen(
                             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                             putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak your note…")
                         }
-                        runCatching { voiceLauncher.launch(intent) }
+                        runCatching { voiceLauncher.launch(intent) }.onFailure {
+                            error = "Voice input is not available on this device."
+                        }
                     },
                     modifier = Modifier.size(32.dp),
                 ) {
@@ -581,6 +618,50 @@ private fun NoteEditorScreen(
                         Icons.Filled.Mic,
                         contentDescription = "Voice input",
                         tint = Color(0xFF006A6A),
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+                // AI enhancer in toolbar
+                IconButton(
+                    enabled = !state.enhancing && body.isNotBlank(),
+                    onClick = { viewModel.enhanceWithAi(title, body) { applyBodyEdit(it) } },
+                    modifier = Modifier.size(32.dp),
+                ) {
+                    Icon(
+                        Icons.Filled.AutoAwesome,
+                        contentDescription = "Enhance note",
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+                // Undo / Redo
+                IconButton(
+                    enabled = undoStack.isNotEmpty(),
+                    onClick = {
+                        val prev = undoStack.removeAt(undoStack.lastIndex)
+                        redoStack.add(body)
+                        body = prev
+                    },
+                    modifier = Modifier.size(32.dp),
+                ) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.Undo,
+                        contentDescription = "Undo",
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+                IconButton(
+                    enabled = redoStack.isNotEmpty(),
+                    onClick = {
+                        val next = redoStack.removeAt(redoStack.lastIndex)
+                        undoStack.add(body)
+                        body = next
+                    },
+                    modifier = Modifier.size(32.dp),
+                ) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.Redo,
+                        contentDescription = "Redo",
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -603,14 +684,16 @@ private fun NoteEditorScreen(
                     value = title,
                     onValueChange = { title = it },
                     modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text("Title", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)) },
-                    textStyle = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                    placeholder = { Text("Title", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = editorHint) },
+                    textStyle = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold, color = editorInk),
                     singleLine = true,
                     colors = OutlinedTextFieldDefaults.colors(
                         unfocusedContainerColor = Color.Transparent,
                         focusedContainerColor = Color.Transparent,
                         unfocusedBorderColor = Color.Transparent,
                         focusedBorderColor = Color.Transparent,
+                        focusedTextColor = editorInk,
+                        unfocusedTextColor = editorInk,
                     ),
                 )
 
@@ -621,17 +704,19 @@ private fun NoteEditorScreen(
                     modifier = Modifier.fillMaxWidth(),
                     placeholder = {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Icon(Icons.Filled.Bookmark, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f))
-                            Text("Add tag…", color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f))
+                            Icon(Icons.Filled.Bookmark, contentDescription = null, modifier = Modifier.size(14.dp), tint = editorHint)
+                            Text("Add tag…", color = editorHint)
                         }
                     },
                     singleLine = true,
                     shape = RoundedCornerShape(100),
                     colors = OutlinedTextFieldDefaults.colors(
-                        unfocusedContainerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f),
-                        focusedContainerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f),
+                        unfocusedContainerColor = editorInk.copy(alpha = 0.06f),
+                        focusedContainerColor = editorInk.copy(alpha = 0.06f),
                         unfocusedBorderColor = Color.Transparent,
                         focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
+                        focusedTextColor = editorInk,
+                        unfocusedTextColor = editorInk,
                     ),
                 )
 
@@ -641,22 +726,22 @@ private fun NoteEditorScreen(
                     Text(
                         text = body.ifBlank { "Nothing to preview yet." },
                         style = MaterialTheme.typography.bodyMedium,
-                        color = if (body.isBlank()) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
-                        else MaterialTheme.colorScheme.onSurface,
+                        color = if (body.isBlank()) editorHint else editorInk,
                     )
                 } else {
                     OutlinedTextField(
                         value = body,
-                        onValueChange = { body = it },
+                        onValueChange = { applyBodyEdit(it) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(320.dp),
+                        textStyle = MaterialTheme.typography.bodyMedium.copy(color = editorInk),
                         placeholder = {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("Start writing…", color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f))
+                                Text("Start writing…", color = editorHint)
                                 Text(
                                     "Tip: use the toolbar above to format your note.",
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                                    color = editorHint,
                                     style = MaterialTheme.typography.bodySmall,
                                 )
                             }
@@ -666,6 +751,8 @@ private fun NoteEditorScreen(
                             focusedContainerColor = Color.Transparent,
                             unfocusedBorderColor = Color.Transparent,
                             focusedBorderColor = Color.Transparent,
+                            focusedTextColor = editorInk,
+                            unfocusedTextColor = editorInk,
                         ),
                     )
                 }
@@ -771,6 +858,10 @@ private fun NoteCard(
     val cardColor = colorHex?.let { hex ->
         NOTE_COLORS.firstOrNull { noteColorHex(it) == hex }
     }
+    val isDarkCard = cardColor == Color(0xFF263238)
+    val cardTitleColor = if (isDarkCard) Color.White else MaterialTheme.colorScheme.onSurface
+    val cardBodyColor = if (isDarkCard) Color.White.copy(alpha = 0.85f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
+    val cardMetaColor = if (isDarkCard) Color.White.copy(alpha = 0.65f) else MaterialTheme.colorScheme.onSurfaceVariant
 
     Card(
         modifier = Modifier
@@ -790,6 +881,7 @@ private fun NoteCard(
                 note.title.ifBlank { "Untitled" },
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
+                color = cardTitleColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -814,7 +906,7 @@ private fun NoteCard(
                     style = MaterialTheme.typography.bodySmall,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
+                    color = cardBodyColor,
                 )
             }
             Row(
@@ -828,14 +920,14 @@ private fun NoteCard(
                         append(note.updatedAt.take(10))
                     },
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = cardMetaColor,
                 )
                 IconButton(onClick = onDelete, modifier = Modifier.size(28.dp)) {
                     Icon(
                         Icons.Filled.Delete,
                         contentDescription = "Delete",
                         modifier = Modifier.size(16.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                        tint = cardMetaColor.copy(alpha = 0.75f),
                     )
                 }
             }
@@ -847,6 +939,5 @@ private fun NoteCard(
 
 /** Convert a Compose Color to a 6-char hex string (RRGGBB) for storage. */
 private fun noteColorHex(color: Color): String {
-    val argb = color.value.toLong()
-    return String.format("%06X", argb and 0xFFFFFF)
+    return String.format("%06X", color.toArgb() and 0xFFFFFF)
 }

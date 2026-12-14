@@ -34,6 +34,7 @@ import { EntranceQuiz } from "@/components/content/entrance-quiz";
 import { A4DocumentSurface } from "@/features/docs/academic-doc-layout";
 import { getEntranceQuestions } from "@/lib/entrance-questions";
 import { FormulaCard } from "@/components/content/formula-card";
+import { BookmarkButton } from "@/components/content/bookmark-button";
 import {
   emptyHighYieldTopicData,
   hasHighYieldTopicData,
@@ -958,6 +959,17 @@ export function TopicVerticalNotes({
           <p className="mt-1 text-sm text-slate-600">
             {classSlug.replace(/-notes$/, "").replace(/-/g, " ")} · {subjectSlug} · Unit: {unitId.replace(/-/g, " ")}
           </p>
+          <div className="mt-3 flex justify-center">
+            <BookmarkButton
+              item={{
+                id: `topic:${classSlug}:${subjectSlug}:${unitId}:${topicSlug}`,
+                title: topicTitle,
+                subtitle: `${subjectSlug} · ${unitId.replace(/-/g, " ")}`,
+                href: `/chapters/${unitId}/topics/${topicSlug}`,
+                kind: "topic",
+              }}
+            />
+          </div>
         </header>
         <div id="topic-notes" className="scroll-mt-24">
         {(subjectSlug.toLowerCase().includes("chem") ||

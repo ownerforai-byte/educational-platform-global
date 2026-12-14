@@ -5,22 +5,28 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /**
- * Device-local bookmarks for study units and chapters.
+ * Bookmarks — device cache of the account-backed `bookmarks` store.
  *
- * The server bookmark system (`/api/bookmarks`) stores rows that reference the
- * `resources` table (a foreign/missing id is rejected with 404), so curriculum
- * units cannot live there without new resources rows. Owner directive
- * 2026-12-08: "render the bookmark icon in each content and save those clicked
- * under bookmark — wire this system". These local bookmarks fill that gap:
- * every content screen can be saved with one tap, listed in the Bookmarks
- * screen ("Saved on this device"), and removed with a second tap.
+ * The durable copy lives in the `user_state` table under the `bookmarks`
+ * namespace (migration 013, already deployed), which the website reads and
+ * writes through `frontend/lib/bookmarks.ts`. This object is the app's local
+ * half of that same list: a save is instant and offline, and
+ * `BookmarkSync` pushes/pulls the shared document.
+ *
+ * Why not `/api/bookmarks`: that controller joins a `resources` table no
+ * migration ever created, so saves were rejected and lists came back empty.
+ *
+ * The JSON shape here must stay identical to the web `BookmarkItem`:
+ * `{ id, title, subtitle, href, kind, savedAt }` with `savedAt` an ISO string.
  */
 @Serializable
 data class LocalBookmark(
     val id: String,
     val title: String,
     val subtitle: String? = null,
-    val savedAt: Long = 0L,
+    val href: String = "",
+    val kind: String = "other",
+    val savedAt: String = "",
 )
 
 object BookmarkStore {
@@ -28,20 +34,38 @@ object BookmarkStore {
     private const val KEY = "bookmarks"
     private val json = Json { ignoreUnknownKeys = true }
 
+    @Volatile
+    private var activeUserId: String? = null
+
+    fun setActiveUser(userId: String?) {
+        activeUserId = userId?.trim()?.takeIf { it.isNotEmpty() }
+    }
+
+    private fun scopedKey(): String = activeUserId?.let { "$KEY:u:$it" } ?: "$KEY:guest"
+
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     private fun read(context: Context): MutableList<LocalBookmark> = try {
-        val raw = prefs(context).getString(KEY, null)
+        val raw = prefs(context).getString(scopedKey(), null)
         if (raw.isNullOrBlank()) mutableListOf()
-        else json.decodeFromString(kotlinx.serialization.builtins.ListSerializer(LocalBookmark.serializer()), raw).toMutableList()
+        else json.decodeFromString(
+            kotlinx.serialization.builtins.ListSerializer(LocalBookmark.serializer()),
+            raw,
+        ).toMutableList()
     } catch (_: Exception) {
         mutableListOf()
     }
 
     private fun write(context: Context, items: List<LocalBookmark>) {
         prefs(context).edit()
-            .putString(KEY, json.encodeToString(kotlinx.serialization.builtins.ListSerializer(LocalBookmark.serializer()), items))
+            .putString(
+                scopedKey(),
+                json.encodeToString(
+                    kotlinx.serialization.builtins.ListSerializer(LocalBookmark.serializer()),
+                    items,
+                ),
+            )
             .apply()
     }
 
@@ -53,13 +77,29 @@ object BookmarkStore {
         read(context).any { it.id == id }
 
     /** Adds or removes; returns the new saved state. */
-    fun toggle(context: Context, id: String, title: String, subtitle: String?): Boolean {
+    fun toggle(
+        context: Context,
+        id: String,
+        title: String,
+        subtitle: String?,
+        href: String = "",
+        kind: String = "other",
+    ): Boolean {
         val items = read(context)
         return if (items.any { it.id == id }) {
             write(context, items.filterNot { it.id == id })
             false
         } else {
-            items.add(LocalBookmark(id = id, title = title, subtitle = subtitle, savedAt = System.currentTimeMillis()))
+            items.add(
+                LocalBookmark(
+                    id = id,
+                    title = title,
+                    subtitle = subtitle,
+                    href = href,
+                    kind = kind,
+                    savedAt = nowIso(),
+                ),
+            )
             write(context, items)
             true
         }
@@ -69,4 +109,32 @@ object BookmarkStore {
         val items = read(context)
         write(context, items.filterNot { it.id == id })
     }
+
+    /** Replace the whole list (used after a merge with the server copy). */
+    fun replaceAll(context: Context, items: List<LocalBookmark>) {
+        write(context, items)
+    }
+
+    /** Raw JSON list for the sync layer. */
+    fun toJson(context: Context): String =
+        json.encodeToString(
+            kotlinx.serialization.builtins.ListSerializer(LocalBookmark.serializer()),
+            read(context),
+        )
+
+    /**
+     * Merge by id, newest `savedAt` winning. A removal is represented by
+     * absence, so an item deleted elsewhere is not resurrected by an older copy.
+     */
+    fun merge(local: List<LocalBookmark>, remote: List<LocalBookmark>): List<LocalBookmark> {
+        val byId = LinkedHashMap<String, LocalBookmark>()
+        for (item in remote + local) {
+            val existing = byId[item.id]
+            if (existing == null || item.savedAt > existing.savedAt) byId[item.id] = item
+        }
+        return byId.values.sortedByDescending { it.savedAt }
+    }
+
+    private fun nowIso(): String =
+        java.time.Instant.now().toString()
 }

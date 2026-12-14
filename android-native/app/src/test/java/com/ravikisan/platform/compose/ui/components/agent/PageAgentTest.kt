@@ -369,6 +369,8 @@ class PageAgentTest {
     @Test
     fun `network repository falls back to parallel live AI routes when page-agent returns 404`() = runTest {
         val fakeApi = object : AiApi {
+            override suspend fun chapterPost(scope: String): Response<com.ravikisan.platform.compose.core.contract.ChapterPostResponse> =
+                Response.success(com.ravikisan.platform.compose.core.contract.ChapterPostResponse())
             var chatCalls = 0
             override suspend fun quad(
                 body: com.ravikisan.platform.compose.core.contract.QuadRequestDto,
@@ -471,6 +473,8 @@ class PageAgentTest {
     @Test
     fun `network repository falls back to parallel live AI routes when page-agent returns 500`() = runTest {
         val fakeApi = object : AiApi {
+            override suspend fun chapterPost(scope: String): Response<com.ravikisan.platform.compose.core.contract.ChapterPostResponse> =
+                Response.success(com.ravikisan.platform.compose.core.contract.ChapterPostResponse())
             override suspend fun quad(
                 body: com.ravikisan.platform.compose.core.contract.QuadRequestDto,
                 authorization: String?,
