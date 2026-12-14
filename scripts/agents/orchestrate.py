@@ -105,6 +105,8 @@ def git(*args: str) -> str:
 
 SCAN_SKIP = re.compile(r"^(content|public|visuals-py|exports|artifacts|images|vendor|graphify-out|tokenkit-out|tmp-nepali|node_modules|build|lib|\.gradle)\/")
 SCAN_KEEP = re.compile(r"\.(ts|tsx|js|mjs|kt|kts|py|json|md|yml|yaml|rules|toml|gradle|xml)$")
+# Files a coder agent may rewrite: source and config, never content payloads.
+SRC_EXT = re.compile(r"\.(ts|tsx|js|mjs|kt|kts|py|json|md|yml|yaml|rules|toml|gradle|xml|css|scss)$")
 
 
 def repo_scan(max_files: int = 4000) -> str:
@@ -267,8 +269,8 @@ def coder(config: dict, model: dict, plan: str, peer_notes: str) -> str:
         "For every file you change reply with its COMPLETE new content in exactly:\n"
         "### FILE <path>\n```\n<complete new file content>\n```\n"
         "Change as little as possible, but always output the whole file. "
-        "Only touch files listed in the plan. If nothing should change, reply 'NO CHANGES'. "
-        + QUALITY_BAR
+        "You may edit any existing source file the task needs, as long as you name its real path. "
+        "If nothing should change, reply 'NO CHANGES'. " + QUALITY_BAR
     )
     user = f"PLAN:\n{plan}\n"
     if peer_notes:
@@ -375,8 +377,10 @@ def main() -> None:
         assignments = [{"area": "all", "goal": "apply the hierarchy", "files": []}]
     journal += ["## Phase 2 - Clone pairs", f"- Scale: {scale} pair(s) (1 guide + 1 worker each)", ""]
 
-    allowed = set(re.findall(r"[\w./-]+\.(?:ts|tsx|kt|kts|mjs|js|py|json|md|yml|yaml)", hierarchy + gaps))
-    allowed = {p for p in allowed if (ROOT / p).is_file()}
+    # A worker may edit any existing source file, not only the ones the plan
+    # happens to name - the same reach a cloud agent has in the checkout.
+    allowed = set(git("ls-files").splitlines())
+    allowed = {p for p in allowed if SRC_EXT.search(p) and not SCAN_SKIP.search(p)}
 
     ok = False
     applied_total: set[str] = set(error_applied)
