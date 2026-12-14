@@ -169,6 +169,8 @@ class AuthRepository(
         Result.Failure(HttpException.truncate(e.message ?: "Network error"))
     }
 
+    fun currentUser(): UserDto? = session.getUser()
+
     fun signOut() {
         firebaseAuth?.signOut()
         session.clear()

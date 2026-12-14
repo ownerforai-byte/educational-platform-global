@@ -1,5 +1,10 @@
 package com.ravikisan.platform.compose.ui.screens
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -136,17 +141,24 @@ fun HomeScreen(
 
     LaunchedEffect(Unit) { viewModel.refresh() }
 
-    if (access == StudyAccessLevel.GUEST) {
+    AnimatedContent(
+        targetState = access,
+        transitionSpec = {
+            fadeIn(animationSpec = tween(380)) togetherWith fadeOut(animationSpec = tween(280))
+        },
+        label = "homeAccessTransition",
+    ) { currentAccess ->
+    if (currentAccess == StudyAccessLevel.GUEST) {
         PublicSimpleWelcome(onOpenAuth = onOpenAuth)
-        return
+        return@AnimatedContent
     }
 
-    if (access == StudyAccessLevel.MEMBER) {
+    if (currentAccess == StudyAccessLevel.MEMBER) {
         MemberSimpleWelcome(
-            displayName = state.displayName,
+            displayName = state.user?.fullName,
             onGoCommunity = onOpenCommunity,
         )
-        return
+        return@AnimatedContent
     }
 
     // Continue target: the journey's in-progress topic first (website rule),
@@ -219,7 +231,7 @@ fun HomeScreen(
         // The website's six continuous subject rails (knowledge cards streamed
         // per subject, with pause/play and swipe held exactly like the web).
         // Owner-only, matching the web: only `/home/owner` renders them.
-        if (access == StudyAccessLevel.OWNER) {
+        if (currentAccess == StudyAccessLevel.OWNER) {
             item {
                 com.ravikisan.platform.compose.ui.screens.rails.SubjectRailsSection(
                     onNavigatePath = open,
@@ -229,6 +241,7 @@ fun HomeScreen(
                 )
             }
         }
+    }
     }
 }
 

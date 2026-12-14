@@ -86,13 +86,19 @@ class HomeViewModel @Inject constructor(
 
     /** Reload everything shown on the desk (retry). */
     fun refresh() {
+        // Immediately reflect local session (sign-in / sign-out) in UI state before network validation.
+        val cachedUser = authRepository.currentUser()
+        _state.value = _state.value.copy(
+            user = cachedUser,
+            access = studyAccessLevelFor(cachedUser),
+        )
         if (_state.value.loading) return
         _state.value = _state.value.copy(loading = true, error = null)
         viewModelScope.launch {
             // Session first — the hero and the gated rails need the rung.
             when (val session = authRepository.refreshMe()) {
                 is AuthRepository.Result.Success -> {
-                    val user = session.user ?: _state.value.user
+                    val user = session.user
                     _state.value = _state.value.copy(
                         user = user,
                         access = studyAccessLevelFor(user),
