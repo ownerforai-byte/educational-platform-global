@@ -1,5 +1,7 @@
 package com.ravikisan.platform.compose.data.api
 
+import com.ravikisan.platform.compose.core.contract.ControllerContentStatsDto
+import com.ravikisan.platform.compose.core.contract.ControllerHealthDto
 import com.ravikisan.platform.compose.core.contract.FeatureFlagResponseDto
 import com.ravikisan.platform.compose.core.contract.FeatureFlagsListResponseDto
 import com.ravikisan.platform.compose.core.contract.UpdateFeatureFlagRequestDto
@@ -46,4 +48,16 @@ interface AdminApi {
         @Path("id") id: String,
         @Header("Authorization") authorization: String? = null,
     ): Response<FeatureFlagResponseDto>
+
+    /** `GET /api/controller/health` - server liveness (admin-gated). */
+    @GET("api/controller/health")
+    suspend fun controllerHealth(
+        @Header("Authorization") authorization: String? = null,
+    ): Response<ControllerHealthDto>
+
+    /** `GET /api/controller/content-stats` - content table counts (admin-gated). */
+    @GET("api/controller/content-stats")
+    suspend fun controllerContentStats(
+        @Header("Authorization") authorization: String? = null,
+    ): Response<ControllerContentStatsDto>
 }

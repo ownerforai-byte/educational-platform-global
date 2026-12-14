@@ -3,16 +3,18 @@
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Mail, Lock, Eye, EyeOff, User, Check } from "lucide-react";
+import { Mail, Lock, Eye, EyeOff, User, Check, Gift } from "lucide-react";
 import { AuthField } from "./auth-field";
 import { AuthFeedback } from "./auth-feedback";
 import { AuthSubmitButton } from "./auth-submit-button";
 import { PasswordStrength } from "./password-strength";
+import { ReferralField } from "./referral-field";
 import { signupAction } from "../actions";
 import { useAuth } from "@/providers/auth-provider";
 import { SocialAuthButtons } from "./social-auth-buttons";
 import { VerifyingStatus } from "./verifying-status";
 import { tierHomePathFor } from "@/lib/core/access-level";
+import { readReferralParam } from "@/lib/api/referrals";
 import { AUTH_TRY_AGAIN } from "../public-messages";
 import { useAuthFormError } from "../use-auth-form-error";
 
@@ -26,6 +28,11 @@ export function SignupForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  // Referral code: pre-filled from a shared invite link (`?ref=<code>`), and
+  // editable so a friend can type a code they were given verbally. The server
+  // is authoritative — an unknown or self code simply credits nothing.
+  const [referralCode, setReferralCode] = useState(() => readReferralParam(searchParams.get("ref")));
+  const [referralOpen, setReferralOpen] = useState(() => Boolean(readReferralParam(searchParams.get("ref"))));
   // Same as the login form: a failed social consent lands back here with the
   // provider flag so the user sees a hint instead of a blank form.
   const { error, setError, clearError } = useAuthFormError(
@@ -42,10 +49,16 @@ export function SignupForm() {
     setLoading(true);
 
     try {
-      const result = await signupAction({ fullName, email, password });
+      const result = await signupAction({ fullName, email, password, referralCode });
 
       if (result.ok && result.user) {
         await refresh();
+        if (result.referral?.applied) {
+          // Both sides were credited. Land on the tier home; the sparks are
+          // already in the wallet and shown there.
+          router.push(`${tierHomePathFor(result.user)}?referral=applied`);
+          return;
+        }
         router.push(tierHomePathFor(result.user));
       } else if (result.ok && result.message) {
         setMessage(result.message);
@@ -121,6 +134,19 @@ export function SignupForm() {
       />
 
       <PasswordStrength password={password} />
+
+      {referralOpen ? (
+        <ReferralField value={referralCode} onChange={setReferralCode} mode="signup" />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setReferralOpen(true)}
+          className="flex items-center gap-1.5 rounded text-xs font-semibold text-[#D2223D] underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D2223D]"
+        >
+          <Gift className="h-3.5 w-3.5" />
+          Have a referral code?
+        </button>
+      )}
 
       <ul className="flex flex-wrap gap-x-4 gap-y-1 pt-0.5">
         {PERKS.map((perk) => (

@@ -79,6 +79,10 @@ data class TopicUiState(
     val selfCheckQuestions: List<SelfCheckQuestion> = emptyList(),
     /** Authored topic MCQs (concept `mcs`); empty = honest MCQ empty state. */
     val mcqs: List<TopicMcq> = emptyList(),
+    /** Worked exercises (concept `exercises`) — the Numericals tab source. */
+    val exercises: List<ConceptExercise> = emptyList(),
+    /** Authored practice questions (concept `practiceQuestions`) — Numericals footer. */
+    val practiceQuestions: List<String> = emptyList(),
     /** Documents filed under this chapter (unit-scoped, like the web shelf). */
     val resources: List<TopicResource> = emptyList(),
     val relatedTopics: List<String> = emptyList(),
@@ -388,6 +392,8 @@ class TopicViewModel @Inject constructor(
             sections = if (useConcept) conceptSections else body?.sections.orEmpty(),
             selfCheckQuestions = concept?.quick3.orEmpty().take(3),
             mcqs = concept?.mcqs.orEmpty(),
+            exercises = concept?.exercises.orEmpty(),
+            practiceQuestions = concept?.practiceQuestions.orEmpty(),
             resources = resources,
             relatedTopics = concept?.related.orEmpty(),
             boundsAndLimits = concept?.bounds.orEmpty(),

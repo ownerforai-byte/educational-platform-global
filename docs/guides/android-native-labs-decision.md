@@ -11,6 +11,14 @@
 
 ## Decision
 
+**UPDATE (parity close-out): decision 1 landed on option (a) — the labs hub and
+every `/lab/{id}` destination now render through the native same-origin WebView
+chrome (`WebContentScreen`), replacing the reduced 5-item native Canvas
+catalog. Entries are registered in `android-native-webview-allowlist.md` with
+the burn-down trigger "curated native port of the top 2D labs". The plus-tier
+gate stays native (`tierGate`). The notes below are the original v1 reasoning
+and are retained for history.**
+
 1. **Labs: NOT in the native v1 scope. Stay web-only.**
    - Rationale: Three.js/WebGL sims cannot be "ported" to Compose in any reasonable phase budget; a rewrite per lab is a multi-week effort per sim with no shared engine.
    - A WebView embed is the only cheap bridge, but the Phase 0 WebView allowlist is **empty by default** (security posture: `network_security_config` pins SPKI, redirect guard rejects cross-origin). Opening arbitrary lab URLs in a WebView would need an allowlist entry + owner security sign-off — not granted.

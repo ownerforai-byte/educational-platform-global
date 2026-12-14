@@ -3,11 +3,17 @@
 Phase 0 leftover from the migration plan (§2.1): any `WebView` usage in the
 native app must be an **explicit, documented fallback**, never a default path.
 
-## Current allowlist: EMPTY
+## Current allowlist
 
-The native app (`android-native/`) ships **zero WebView composables**. Every
-student journey — auth, syllabus, notes, search, practice, AI tutor — is native
-Compose over `/api/*`. There is nothing to allowlist yet.
+Every student journey — auth, syllabus, notes, search, practice, AI tutor — is
+native Compose over `/api/*`. The WebView composables that exist are the
+shared, hardened chrome in `ui/components/web/WebContentScreen.kt`
+(same-origin only, native-chrome UA, session cookie sync, debug off in
+release). The entries below are the pages allowed to render through it.
+
+The owner/ quad/admin rows are registered through the generic `web-page`
+route (`WebParity.webViewRoutes`) for `ownerOnly` nav items; the lab rows are
+registered through the native `Routes.LAB` / `Routes.LAB_TOPIC` destinations.
 
 ## Rules for adding an entry
 
@@ -34,7 +40,15 @@ Compose over `/api/*`. There is nothing to allowlist yet.
 
 | Route | Justification | Replaced by | Owner | Status |
 |-------|---------------|-------------|-------|--------|
-| — | *(empty — no WebView in the native app)* | — | — | — |
+| `/ai/quad` | Owner-only four-model comparison desk (plan §1 exception) | Native console screen | Owner | Active |
+| `/admin`, `/owner`, `/owner/users`, `/controller` | Owner console surfaces behind OwnerGate (`WebParity.webViewRoutes`) | Native owner rail screens | Owner | Active |
+| `/legal/delete-account` | Account-deletion legal flow (`WebParity.webViewRoutes`) | Native screen | Owner | Active |
+| `/lab` | Labs hub: full website lab registry (Canvas 2D + Three.js 3D) — a Compose port is a multi-week-per-sim effort with no shared engine (`android-native-labs-decision.md` option (a)) | Curated native port of top 2D labs (burn-down trigger) | Owner | Active (2026-12 parity close-out) |
+| `/lab/{id}` (incl. `/lab/3d`, `/lab/bio-3d-organelles`, `/lab/theory`) | Same bridge as the hub; replaces the reduced 5-item native Canvas catalog that over-promised "live" parity | Curated native port (same trigger) | Owner | Active (2026-12 parity close-out) |
+
+Lab entries keep the website's plus-tier gate enforced natively
+(`tierGate(Routes.LAB, …)` in `RnNavHost.kt`) — the WebView never widens
+access.
 
 ## Related decisions pending
 

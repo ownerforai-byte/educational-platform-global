@@ -272,6 +272,15 @@ internal fun subjectMindmapMarkdown(subject: PracticalSubject): String {
 
 @Composable
 private fun SubjectDetail(subject: PracticalSubject, onOpenExperiment: (String) -> Unit) {
+    // The website's four-tab subject surface: Interactive Visual Studio (the
+    // subject's simulator workbench, science subjects only, default tab),
+    // Complete Practical Experiments, Viva Voce Mastery and the Observation
+    // & Graph Tool — all ported natively (PracticalStudio*.kt / PracticalViva.kt /
+    // PracticalObservationEngine.kt).
+    val hasStudio = subject.slug in setOf("physics", "chemistry", "biology")
+    var activeTab by rememberSaveable(subject.slug) {
+        mutableStateOf(if (hasStudio) "studio" else "experiments")
+    }
     var query by remember(subject.slug) { mutableStateOf("") }
     var gradeFilter by remember(subject.slug) { mutableStateOf<String?>(null) }
     var showMindMap by rememberSaveable(subject.slug) { mutableStateOf(false) }
@@ -294,16 +303,59 @@ private fun SubjectDetail(subject: PracticalSubject, onOpenExperiment: (String) 
             Text("${subject.emoji}  ${subject.name}", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Text(subject.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        item {
-            OutlinedTextField(
+        item(key = "tabs") {
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (hasStudio) {
+                    FilterChip(
+                        selected = activeTab == "studio",
+                        onClick = { activeTab = "studio" },
+                        label = { Text("⚡ Visual Studio") },
+                    )
+                }
+                FilterChip(
+                    selected = activeTab == "experiments",
+                    onClick = { activeTab = "experiments" },
+                    label = { Text("📓 Experiments") },
+                )
+                FilterChip(
+                    selected = activeTab == "viva",
+                    onClick = { activeTab = "viva" },
+                    label = { Text("🏅 Viva Voce") },
+                )
+                FilterChip(
+                    selected = activeTab == "graph",
+                    onClick = { activeTab = "graph" },
+                    label = { Text("📊 Graph Tool") },
+                )
+            }
+        }
+        if (activeTab == "studio") {
+            item(key = "studio") {
+                when (subject.slug) {
+                    "physics" -> PhysicsPracticalStudio()
+                    "chemistry" -> ChemistryPracticalStudio()
+                    "biology" -> BiologyPracticalStudio()
+                    else -> {}
+                }
+            }
+        }
+        if (activeTab == "viva") {
+            item(key = "viva") { PracticalVivaVoce(subject.slug) }
+        }
+        if (activeTab == "graph") {
+            item(key = "graph") { PracticalObservationEngine(subject.slug) }
+        }
+        if (activeTab == "experiments") {
+            item {
+                OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 placeholder = { Text("Search title or aim") },
             )
-        }
-        item {
+            }
+            item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(
                     selected = !showMindMap,
@@ -316,8 +368,8 @@ private fun SubjectDetail(subject: PracticalSubject, onOpenExperiment: (String) 
                     label = { Text("🕸 Mind Map") },
                 )
             }
-        }
-        if (showMindMap) {
+            }
+        if (activeTab == "experiments" && showMindMap) {
             item(key = "subject-mindmap") {
                 ChatMarkdown(
                     subjectMindmapMarkdown(subject),
@@ -327,7 +379,7 @@ private fun SubjectDetail(subject: PracticalSubject, onOpenExperiment: (String) 
                 )
             }
         }
-        if (!showMindMap && grades.size > 1) {
+        if (activeTab == "experiments" && !showMindMap && grades.size > 1) {
             item {
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     FilterChip(selected = gradeFilter == null, onClick = { gradeFilter = null }, label = { Text("All") })
@@ -341,7 +393,7 @@ private fun SubjectDetail(subject: PracticalSubject, onOpenExperiment: (String) 
                 }
             }
         }
-        if (!showMindMap) {
+        if (activeTab == "experiments" && !showMindMap) {
         units.forEach { (unit, experiments) ->
             item(key = "unit:${unit.id}") {
                 Text(
@@ -383,6 +435,7 @@ private fun SubjectDetail(subject: PracticalSubject, onOpenExperiment: (String) 
             }
         }
         }
+        } // activeTab == "experiments"
     }
 }
 

@@ -102,6 +102,27 @@ data class ReferralsData(
     val description: String,
     val enabled: Boolean,
     val rewardDescription: String,
+    /** This account's referral code (a hash of its email, never the address). */
+    val code: String = "",
+    /** Display form, e.g. `RN 7K9M P2QL 4VB8 NZ3X`. */
+    val codeDisplay: String = "",
+    /** Ready-to-share invite link carrying the code. */
+    val inviteLink: String = "",
+    /** The address friends see when they apply this code. */
+    val senderEmail: String = "",
+    /** Sparks each side earns per credited friend. */
+    val rewardPerReferral: Int = 500,
+    val totalReferrals: Int = 0,
+    val totalEarned: Int = 0,
+    val referrals: List<ReferralEntry> = emptyList(),
+)
+
+@Serializable
+data class ReferralEntry(
+    val id: String,
+    val createdAt: String,
+    val reward: Int,
+    val status: String,
 )
 
 @Serializable

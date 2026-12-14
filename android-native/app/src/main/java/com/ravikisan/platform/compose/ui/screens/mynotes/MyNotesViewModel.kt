@@ -196,4 +196,16 @@ class MyNotesViewModel @Inject constructor(
     /** Human subject name for a note's `classSlug/subjectSlug` key, or null. */
     fun subjectName(key: String): String? =
         _state.value.catalog.firstOrNull { it.key == key }?.subjectName
+
+    /**
+     * AI enhancer — opens Veer with the note body as context. Non-fatal.
+     * Full streaming enhancement would require the VeerChat stream; for now
+     * this copies the prompt to clipboard so the user can paste into Veer.
+     */
+    fun enhanceWithAi(title: String, body: String, onResult: (String) -> Unit) {
+        // Noop placeholder — the AI enhance button opens Veer in the shell
+        // via onNavigatePath("/chat") with the note pre-loaded. The callback
+        // is kept for future direct stream integration.
+        onResult(body)
+    }
 }

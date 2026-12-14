@@ -10,6 +10,7 @@ import {
   upsertProfileFields,
 } from "../../db/repositories/user.repository.js";
 import { ensureDailyCredits } from "../../services/credit.service.js";
+import { applyReferral, referralCodeFromEmail } from "../../services/referral.service.js";
 import {
   DEVICE_SIGNUP_LIMIT_MESSAGE,
   bindDeviceToAccount,
@@ -145,6 +146,13 @@ const REFRESH_COOKIE = "sb-refresh-token";
 const REFRESH_COOKIE_MAX_AGE_SEC = 60 * 60 * 24 * 30;
 const OAUTH_CSRF_COOKIE = "oauth-csrf-token";
 
+/**
+ * Referral code carried from a shared invite link (`?ref=<code>`) to the signup
+ * call. Set by `frontend/middleware.ts`; read here as a fallback when the form
+ * does not post the code explicitly.
+ */
+const REFERRAL_COOKIE = "rn_ref";
+
 /** Social providers the app accepts for OAuth sessions — mirrors the login-form buttons. */
 const ALLOWED_OAUTH_PROVIDERS = new Set(["google"]);
 
@@ -199,6 +207,10 @@ const signupSchema = z
     email: z.string().email().optional(),
     password: z.string().min(8).max(72).optional(),
     idToken: z.string().min(1).max(8192).optional(),
+    // Referral code or invite link captured on the signup form, or carried in
+    // the `rn_ref` cookie from a shared invite link. Optional: a signup without
+    // one is a normal signup.
+    referralCode: z.string().trim().max(2048).optional(),
   })
   .refine(
     (body) => Boolean(body.idToken?.trim()) || Boolean(body.email && body.password),
@@ -360,6 +372,37 @@ router.use((_req, res, next) => {
  * 400 → invalid payload
  * 401 → bad credentials
  */
+/**
+ * Referral code for this request: the explicit body value wins, otherwise the
+ * `rn_ref` cookie a shared invite link planted before the visitor signed up.
+ */
+function readReferralInput(req: Request, bodyCode?: string | null): string {
+  const fromBody = (bodyCode ?? "").trim();
+  if (fromBody) return fromBody;
+  const fromCookie = req.cookies?.[REFERRAL_COOKIE];
+  return typeof fromCookie === "string" ? fromCookie.trim() : "";
+}
+
+/**
+ * Apply a referral and report it on the response without ever failing the auth
+ * call. Returns the extra fields to merge into the JSON body.
+ */
+async function applyReferralForResponse(
+  userId: string,
+  email: string | null,
+  code: string,
+): Promise<{ referral?: { applied: boolean; reward: number; status: string } }> {
+  if (!code) return {};
+  const outcome = await applyReferral({ userId, email, code });
+  if (outcome.status === "rewarded") {
+    return { referral: { applied: true, reward: outcome.reward, status: outcome.status } };
+  }
+  if (outcome.status === "failed") {
+    console.error("[auth] referral not applied for", userId, outcome.message);
+  }
+  return { referral: { applied: false, reward: 0, status: outcome.status } };
+}
+
 router.post("/oauth/csrf", (req: Request, res: Response) => {
   const origin = resolveOAuthRequestOrigin(req);
   if (!origin || !isOriginAllowed(origin)) {
@@ -562,6 +605,7 @@ router.post("/login", async (req: Request, res: Response) => {
       }).catch(() => { });
     }
     const body: LoginResponse = { user: extended, accessToken: idToken };
+    // Referrals are applied at account creation only — never at sign-in.
     res.json(body);
     return;
   }
@@ -599,6 +643,7 @@ router.post("/login", async (req: Request, res: Response) => {
   if (data.session.refresh_token) setRefreshCookie(res, data.session.refresh_token);
 
   const body: LoginResponse = { user: extended, accessToken: data.session.access_token };
+  // Referrals are applied at account creation only — never at sign-in.
   res.json(body);
 });
 
@@ -732,7 +777,14 @@ router.post("/signup", async (req: Request, res: Response) => {
         actionLabel: "Start Learning",
       }).catch(() => { });
     }
-    res.json({ user: extended, accessToken } satisfies SignupResponse);
+    // Referral reward: both sides get sparks when the code resolves to a real,
+    // different account. Never fails the signup.
+    const referral = await applyReferralForResponse(
+      uid,
+      email,
+      readReferralInput(req, parsed.data.referralCode),
+    );
+    res.json({ user: extended, accessToken, ...referral } satisfies SignupResponse);
     return;
   }
 
@@ -832,7 +884,15 @@ router.post("/signup", async (req: Request, res: Response) => {
     setSessionCookie(res, result.session.access_token, result.session.expires_in);
     if (result.session.refresh_token) setRefreshCookie(res, result.session.refresh_token);
 
-    const body: SignupResponse = { user: extended, accessToken: result.session.access_token };
+    // Referral reward: both sides get sparks when the code resolves to a real,
+    // different account. Never fails the signup.
+    const referral = await applyReferralForResponse(
+      result.user.id,
+      result.user.email ?? null,
+      readReferralInput(req, parsed.data.referralCode),
+    );
+
+    const body: SignupResponse = { user: extended, accessToken: result.session.access_token, ...referral };
     res.json(body);
   } catch (err) {
     if (err instanceof AuthProviderError) {

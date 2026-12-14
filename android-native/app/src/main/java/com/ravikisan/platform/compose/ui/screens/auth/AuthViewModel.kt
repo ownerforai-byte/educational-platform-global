@@ -43,8 +43,8 @@ class AuthViewModel @Inject constructor(
         repository.loginWithFirebaseIdToken(firebaseIdToken)
     }
 
-    fun signup(fullName: String, email: String, password: String) = submit {
-        repository.signup(fullName, email, password)
+    fun signup(fullName: String, email: String, password: String, referralCode: String? = null) = submit {
+        repository.signup(fullName, email, password, referralCode)
     }
 
     fun requestPasswordReset(email: String) {

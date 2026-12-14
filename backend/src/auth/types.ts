@@ -48,10 +48,21 @@ export interface ExtendedSessionUser extends SessionUser {
   assignedBadgeIds?: string[];
 }
 
+/**
+ * Referral result attached to a signup or login response when a code was
+ * supplied. `applied` is true only when both sides were actually credited.
+ */
+export interface AuthReferralResult {
+  applied: boolean;
+  reward: number;
+  status: string;
+}
+
 /** Response shape for login. */
 export interface LoginResponse {
   user: ExtendedSessionUser;
   accessToken: string;
+  referral?: AuthReferralResult;
 }
 
 /** Response shape for signup. */
@@ -61,6 +72,7 @@ export interface SignupResponse {
   message?: string;
   code?: string;
   accessStatus?: "PENDING" | "ACTIVE" | "REJECTED";
+  referral?: AuthReferralResult;
 }
 
 /** Response shape for logout. */

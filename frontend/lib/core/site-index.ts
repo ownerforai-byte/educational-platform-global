@@ -297,7 +297,7 @@ export function buildSiteIndex(): SiteIndexGroup[] {
       },
       {
         name: "Referrals",
-        opening: "Your referral and reward overview, with the current tracking status shown on the page.",
+        opening: "Your referral code, a shareable invite link, and the sparks you have earned from friends who joined.",
         href: "/referrals",
         meta: "Rewards",
       },

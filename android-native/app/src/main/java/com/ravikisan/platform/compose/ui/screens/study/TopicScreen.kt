@@ -49,6 +49,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.input.ImeAction
@@ -64,37 +65,34 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.content.Intent
 import android.net.Uri
 import com.ravikisan.platform.compose.data.session.SessionManager
+import com.ravikisan.platform.compose.ui.screens.mockexams.local.entranceQuestionsFor
 import com.ravikisan.platform.compose.ui.components.reader.MathText
 import com.ravikisan.platform.compose.ui.components.reader.NoteReader
 import com.ravikisan.platform.compose.ui.components.reader.NoteSection
 import com.ravikisan.platform.compose.ui.components.web.EmbeddedWebsiteContent
 
-/** Tab labels — the same eight companion tabs the website's `ContentTabs` renders. */
-private val TOPIC_TABS = listOf(
-    "Details",
-    "Quick 3",
-    "Related",
-    "Bounds & Limits",
-    "Exam Tips",
-    "MCQs",
-    "Resources",
-    "Journal",
-)
-
 /**
  * Topic screen — the native counterpart of the website topic page
- * (`/{classSlug}/{subjectSlug}/chapters/{unitId}/topics/{topicSlug}`): Details,
- * Quick 3 Self-check, Related Topics, Bounds & Limits, Exam Tips (Plus gate),
- * MCQs, Resources and Journal, in the same tab order as
- * `frontend/components/content/content-tabs.tsx`.
+ * (`/{classSlug}/{subjectSlug}/chapters/{unitId}/topics/{topicSlug}`).
+ *
+ * ALL tabs come from the single registry in [TopicTabs.kt] — the twelve
+ * website companion tabs (`frontend/components/content/content-tabs.tsx`)
+ * with their website rungs, or the eight-tab language-pro subset for
+ * English/Nepali. Dispatch is by stable tab id (never by index), locked
+ * tabs show their rung badge, and every tab body passes through the same
+ * [AccessGate] — one structure for every note, instead of the old private
+ * eight-label list with per-tab special cases.
  *
  * The Details tab renders the native [NoteReader] (JLaTeXMath via [MathText])
  * whenever the r-notes chain resolved, and falls back to the shared website page
  * ([EmbeddedWebsiteContent]) when the topic has no cached note — exactly the
  * unit reader's behaviour, so offline notes and full web parity coexist.
  * The MCQs tab renders the concept file's authored `mcs` natively (the
- * website's vertical instant-feedback cards), and the Resources tab lists
- * the chapter's filed documents natively — neither is a website embed.
+ * website's vertical instant-feedback cards), the Numericals tab renders the
+ * authored `exercises` step-by-step, the Entrance tab reuses the same card
+ * runner over the entrance bank (`entranceQuestionsFor`), and the Resources
+ * tab lists the chapter's filed documents natively — none of them is a
+ * website embed.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -182,60 +180,117 @@ fun TopicScreen(
                 .fillMaxSize()
                 .padding(innerPadding),
         ) {
-            ScrollableTabRow(selectedTabIndex = selectedTab) {
-                TOPIC_TABS.forEachIndexed { index, label ->
+            // All tabs from the shared registry (TopicTabs.kt): the twelve
+            // website companion tabs, or the eight-tab language-pro subset.
+            val tabs = topicTabsFor(subjectSlug)
+            val selectedIndex = selectedTab.coerceIn(0, tabs.lastIndex)
+            // One resolved rung for the lock badges + every tab gate below
+            // (shell value when supplied, else the synchronous resolver —
+            // the same fallback AccessGate uses).
+            val resolvedAccess = accessLevel ?: studyAccessLevelFor(
+                SessionManager(LocalContext.current.applicationContext).getUser(),
+            )
+            // Entrance bank for this unit (website: getEntranceQuestions),
+            // mapped onto the shared MCQ card shape so one runner serves both.
+            val entranceMcqs = remember(subjectSlug, unitId) {
+                entranceQuestionsFor(subjectSlug, unitId).map { question ->
+                    TopicMcq(
+                        question = question.q,
+                        options = question.options,
+                        answer = question.options.getOrNull(question.answer).orEmpty(),
+                        explanation = listOfNotNull(
+                            question.why.takeIf { it.isNotBlank() },
+                            question.exam?.takeIf { it.isNotBlank() }?.let { "($it)" },
+                        ).joinToString(" "),
+                    )
+                }
+            }
+            ScrollableTabRow(selectedTabIndex = selectedIndex) {
+                tabs.forEachIndexed { index, tab ->
+                    val locked = !hasStudyLevel(resolvedAccess, tab.minTier)
                     Tab(
-                        selected = selectedTab == index,
+                        selected = selectedIndex == index,
                         onClick = { selectedTab = index },
-                        text = { Text(label) },
+                        text = {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                Text(tab.label)
+                                if (locked) {
+                                    // Website locked-tab rung badge (content-tabs.tsx).
+                                    Text(
+                                        text = tab.minTier.label.uppercase(),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                                    )
+                                }
+                            }
+                        },
                     )
                 }
             }
 
             AnimatedContent(
-                targetState = selectedTab,
+                targetState = selectedIndex,
                 modifier = Modifier.weight(1f),
-            ) { tab ->
-                when (tab) {
-                    0 -> DetailsTab(state = state, onNavigatePath = openWebPath)
-                    1 -> SelfCheckTab(questions = state.selfCheckQuestions)
-                    2 -> RelatedTopicsTab(
-                        labels = state.relatedTopics,
-                        onOpen = { label ->
-                            onNavigatePath(relatedTopicPath(state.webPath, label))
-                        },
-                    )
-                    3 -> BulletLinesTab(
-                        items = state.boundsAndLimits,
-                        emptyMessage = "No boundary conditions documented yet.",
-                    )
-                    4 -> AccessGate(
-                        minTier = StudyAccessLevel.PLUS,
-                        label = "Exam Tips",
-                        description = "How the exam asks — and how to answer.",
-                        access = accessLevel,
-                    ) {
-                        BulletLinesTab(
+            ) { index ->
+                val tab = tabs[index]
+                // One gate for every tab: below the tab's rung the body is the
+                // muted "unavailable on this plan" card (LockedTabCard),
+                // exactly like the web's LockedTabCard.
+                AccessGate(
+                    minTier = tab.minTier,
+                    label = tab.label,
+                    description = tab.description,
+                    access = resolvedAccess,
+                ) {
+                    when (tab.id) {
+                        "notes" -> DetailsTab(state = state, onNavigatePath = openWebPath)
+                        "mcq" -> McqTab(mcqs = state.mcqs)
+                        "numericals" -> NumericalsTab(
+                            exercises = state.exercises,
+                            practiceQuestions = state.practiceQuestions,
+                        )
+                        "entrance" -> McqTab(
+                            mcqs = entranceMcqs,
+                            title = "Entrance Question Bank",
+                            emptyMessage = "No entrance questions are authored for this unit yet.",
+                        )
+                        "self-check" -> SelfCheckTab(questions = state.selfCheckQuestions)
+                        "curated-notes" -> CuratedNotesTab(
+                            topicTitle = title,
+                            onAskVeer = { onNavigatePath("/ask") },
+                        )
+                        "related" -> RelatedTopicsTab(
+                            labels = state.relatedTopics,
+                            onOpen = { label ->
+                                onNavigatePath(relatedTopicPath(state.webPath, label))
+                            },
+                        )
+                        "bounds" -> BulletLinesTab(
+                            items = state.boundsAndLimits,
+                            emptyMessage = "No boundary conditions documented yet.",
+                        )
+                        "exam-tips" -> BulletLinesTab(
                             items = state.examTips,
                             emptyMessage = "Exam tips coming soon.",
                             starIcon = true,
                         )
-                    }
-                    5 -> McqTab(mcqs = state.mcqs)
-                    6 -> ResourcesTab(
-                        resources = state.resources,
-                        onNavigatePath = onNavigatePath,
-                    )
-                    else -> AccessGate(
-                        minTier = StudyAccessLevel.PLUS,
-                        label = "Journal",
-                        description = "Your private study journal for this topic.",
-                        access = accessLevel,
-                    ) {
-                        JournalTab(
+                        "journal" -> JournalTab(
                             topicTitle = title,
                             onOpenJournal = { onNavigatePath("/journal") },
                         )
+                        "resources" -> ResourcesTab(
+                            resources = state.resources,
+                            onNavigatePath = onNavigatePath,
+                        )
+                        "post" -> PostTab(
+                            topicTitle = title,
+                            chapterTitle = state.chapterTitle.ifBlank { humanizeSlug(unitId) },
+                        )
+                        else -> EmptyTabState("This section is not available yet.")
                     }
                 }
             }
@@ -538,9 +593,13 @@ private fun BulletLinesTab(
  * per-topic items without inventing a parallel set.
  */
 @Composable
-private fun McqTab(mcqs: List<TopicMcq>) {
+private fun McqTab(
+    mcqs: List<TopicMcq>,
+    title: String = "Topic MCQs",
+    emptyMessage: String = "No MCQs for this topic yet.",
+) {
     if (mcqs.isEmpty()) {
-        EmptyTabState("No MCQs for this topic yet.")
+        EmptyTabState(emptyMessage)
         return
     }
     LazyColumn(
@@ -551,7 +610,7 @@ private fun McqTab(mcqs: List<TopicMcq>) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    text = "Topic MCQs — ${mcqs.size} questions",
+                    text = "$title — ${mcqs.size} questions",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
@@ -822,7 +881,236 @@ private fun JournalTab(
     }
 }
 
-// ── Tier gate (Exam Tips & Journal = plus, per content-tabs.tsx) ─────────────
+// ── Step-by-step Numericals ──────────────────────────────────────────────────
+
+/**
+ * Native counterpart of the website's numericals learning section
+ * (`topic-vertical-notes.tsx` section="numericals"): the concept file's
+ * authored `exercises[]` as worked cards — question, numbered working
+ * steps, final answer — followed by the authored `practiceQuestions[]`
+ * for the student to try. Empty lists render the web's honest empty state.
+ */
+@Composable
+private fun NumericalsTab(
+    exercises: List<ConceptExercise>,
+    practiceQuestions: List<String>,
+) {
+    if (exercises.isEmpty() && practiceQuestions.isEmpty()) {
+        EmptyTabState("No worked numericals are authored for this topic yet.")
+        return
+    }
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        if (exercises.isNotEmpty()) {
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        text = "Step-by-step numericals",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        text = "Follow each worked problem, then try the practice questions below.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            itemsIndexed(exercises) { index, exercise ->
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalAlignment = Alignment.Top,
+                        ) {
+                            Surface(
+                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+                                shape = RoundedCornerShape(100),
+                            ) {
+                                Text(
+                                    text = "${index + 1}",
+                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                            MathText(
+                                text = exercise.question,
+                                modifier = Modifier.weight(1f),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                        exercise.steps.forEachIndexed { stepIndex, step ->
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.Top,
+                            ) {
+                                Text(
+                                    text = "${stepIndex + 1}.",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                MathText(
+                                    text = step,
+                                    modifier = Modifier.weight(1f),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                            }
+                        }
+                        if (exercise.answer.isNotBlank()) {
+                            Surface(
+                                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
+                                shape = RoundedCornerShape(10.dp),
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(12.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    verticalAlignment = Alignment.Top,
+                                ) {
+                                    Text(
+                                        text = "Answer:",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
+                                    MathText(
+                                        text = exercise.answer,
+                                        modifier = Modifier.weight(1f),
+                                        style = MaterialTheme.typography.bodyMedium.copy(
+                                            fontWeight = FontWeight.SemiBold,
+                                        ),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (practiceQuestions.isNotEmpty()) {
+            item {
+                Text(
+                    text = "Practice questions",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+            itemsIndexed(practiceQuestions) { index, question ->
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.Top,
+                ) {
+                    Text(
+                        text = "${index + 1}.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    MathText(
+                        text = question,
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            }
+        }
+    }
+}
+
+// ── Curated Notes ────────────────────────────────────────────────────────────
+
+/**
+ * Native counterpart of the website's Curated Notes tab
+ * (`curated-notes-tab.tsx`): on the web Veer writes compact revision notes
+ * from the student's progress and quiz history. Natively the generation
+ * stays with Veer chat — this card routes there with the topic named,
+ * instead of inventing a second notes generator in the reader.
+ */
+@Composable
+private fun CuratedNotesTab(
+    topicTitle: String,
+    onAskVeer: () -> Unit,
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        contentAlignment = Alignment.TopCenter,
+    ) {
+        Card(modifier = Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(
+                    text = "Curated revision notes",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = "Veer writes compact revision notes for $topicTitle from your progress and quiz history. Ask Veer here and the notes are written for this topic.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Button(onClick = onAskVeer) {
+                    Text("Ask Veer")
+                }
+            }
+        }
+    }
+}
+
+// ── Post (owner-only chapter paper) ──────────────────────────────────────────
+
+/**
+ * Native shell of the website's Post tab (`ChapterPostPanel`): the daily
+ * AI-written 75-mark NEB model paper + solved answer key for this chapter.
+ * The tab is owner-gated by the shared [AccessGate] (owner rung, exactly
+ * like the web); the saved paper itself is served to the owner desk, so
+ * the in-reader body stays an honest card rather than a fabricated paper.
+ */
+@Composable
+private fun PostTab(
+    topicTitle: String,
+    chapterTitle: String,
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        contentAlignment = Alignment.TopCenter,
+    ) {
+        Card(modifier = Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(
+                    text = "Chapter model paper",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = "A daily AI-written 75-mark NEB model question paper and solved answer key for $chapterTitle is kept in the owner desk. This topic ($topicTitle) belongs to that chapter set.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+// ── Tier gate (Exam Tips & Journal = plus, Post = owner, per content-tabs.tsx) ──
 
 /**
  * Tab-scoped counterpart of the website's `minTier` lock on a companion tab

@@ -14,6 +14,8 @@ export type AuthActionResult =
       user?: SessionUser | null;
       message?: string;
       code?: string;
+      /** Present when a referral code was supplied and the server answered. */
+      referral?: { applied: boolean; reward: number; status: string };
     }
   | {
       ok: false;
@@ -54,6 +56,7 @@ export async function signupAction(input: unknown): Promise<AuthActionResult> {
       user: res.user ?? null,
       message: res.message,
       code: res.code,
+      referral: res.referral,
     };
   } catch (err) {
     const e = err as Error & { code?: string };

@@ -33,6 +33,26 @@ data class FeatureFlagResponseDto(
     val data: FeatureFlagDto? = null,
 )
 
+/** `GET /api/controller/health` - server liveness. */
+@Serializable
+data class ControllerHealthDto(
+    val status: String = "",
+    val timestamp: String = "",
+    val uptime: Double = 0.0,
+)
+
+/** `GET /api/controller/content-stats` - row counts of the content tables. */
+@Serializable
+data class ControllerContentStatsDto(
+    val levels: Int = 0,
+    val classes: Int = 0,
+    val subjects: Int = 0,
+    val chapters: Int = 0,
+    val topics: Int = 0,
+    val resources: Int = 0,
+    val users: Int = 0,
+)
+
 /** `PUT /api/admin/flags/:id` body - only the fields sent are changed. */
 @Serializable
 data class UpdateFeatureFlagRequestDto(

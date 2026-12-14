@@ -219,19 +219,10 @@ router.get("/status", (_req: Request, res: Response) => {
   });
 });
 
-// ── Referrals info ──────────────────────────────────────────────────────────
-router.get("/referrals", (_req: Request, res: Response) => {
-  res.setHeader("Cache-Control", "public, max-age=3600");
-  res.json({
-    ok: true,
-    data: {
-      title: "Referrals",
-      description: "Invite friends to earn credits and unlock features.",
-      enabled: true,
-      rewardDescription: "Earn 50 credits for every friend who signs up and completes onboarding.",
-    },
-  });
-});
+// ── Referrals ──────────────────────────────────────────────────────────────
+// Moved to ./referrals.ts: the previous hardcoded "coming soon" payload is
+// replaced by the account's real code, invite link and credited referrals.
+// Mounted in ./index.ts as /api/mobile/referrals.
 
 // ── Site Index ──────────────────────────────────────────────────────────────
 router.get("/site-index", (_req: Request, res: Response) => {

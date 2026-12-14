@@ -42,6 +42,8 @@ data class SignupRequest(
     val email: String,
     val password: String? = null,
     val idToken: String? = null,
+    /** Optional referral code or invite link, applied at most once per account. */
+    val referralCode: String? = null,
 )
 
 @Serializable

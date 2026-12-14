@@ -20,6 +20,7 @@ import corpusRouter from "./corpus.js";
 import syncRouter from "./sync.js";
 import diagramRouter from "./diagram.js";
 import androidVersionRouter from "./android-version.js";
+import referralsRouter from "./referrals.js";
 
 /**
  * Mobile-only, ADDITIVE API surface for the native Android client
@@ -56,6 +57,7 @@ mobileRouter.use("/mindmaps", mindmapsRouter);
 mobileRouter.use("/corpus", corpusRouter);
 mobileRouter.use("/sync", syncRouter);
 mobileRouter.use("/android-version", androidVersionRouter);
+mobileRouter.use("/referrals", referralsRouter);
 
 /**
  * GET /api/mobile/home — one cheap bootstrap call the native app makes on

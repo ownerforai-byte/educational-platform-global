@@ -89,14 +89,15 @@ class AuthRepository(
         }
     }
 
-    suspend fun signup(fullName: String, email: String, password: String): Result = try {
+    suspend fun signup(fullName: String, email: String, password: String, referralCode: String? = null): Result = try {
         val trimmedName = fullName.trim()
         val trimmedEmail = email.trim()
+        val code = referralCode?.trim()?.takeIf { it.isNotEmpty() }
         val request = if (firebaseAuth != null) {
             val idToken = firebaseAuth.signUpWithEmail(trimmedName, trimmedEmail, password)
-            SignupRequest(fullName = trimmedName, email = trimmedEmail, idToken = idToken)
+            SignupRequest(fullName = trimmedName, email = trimmedEmail, idToken = idToken, referralCode = code)
         } else {
-            SignupRequest(fullName = trimmedName, email = trimmedEmail, password = password)
+            SignupRequest(fullName = trimmedName, email = trimmedEmail, password = password, referralCode = code)
         }
         handleAuthResponse(api.signup(request))
     } catch (e: CancellationException) {

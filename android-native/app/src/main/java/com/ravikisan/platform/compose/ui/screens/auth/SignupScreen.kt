@@ -62,6 +62,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.core.design.RnDesign
 import com.ravikisan.platform.compose.data.auth.GoogleSignInManager
 import com.ravikisan.platform.compose.data.auth.GoogleSignInResult
+import com.ravikisan.platform.compose.ui.icons.Gift
 import com.ravikisan.platform.compose.ui.components.auth.AuthCard
 import com.ravikisan.platform.compose.ui.components.auth.AuthConsent
 import com.ravikisan.platform.compose.ui.components.auth.AuthFeedback
@@ -80,6 +81,8 @@ fun SignupScreen(
     onOpenTerms: () -> Unit = {},
     onOpenPrivacy: () -> Unit = {},
     onBack: (() -> Unit)? = null,
+    /** Referral code carried from an invite link, pre-fills the optional field. */
+    initialReferralCode: String = "",
     modifier: Modifier = Modifier,
     viewModel: AuthViewModel = hiltViewModel(),
     googleSignInManager: GoogleSignInManager = LocalGoogleSignInManager.current,
@@ -93,6 +96,11 @@ fun SignupScreen(
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }
+    // Referral code: pre-filled from an invite deep link (`?ref=<code>`) and
+    // editable so a friend can type a code they were given. The server is
+    // authoritative — an unknown or self code credits nothing.
+    var referralCode by remember { mutableStateOf(initialReferralCode) }
+    var referralOpen by remember { mutableStateOf(initialReferralCode.isNotBlank()) }
     var googleError by remember { mutableStateOf<String?>(null) }
     var googleBusy by remember { mutableStateOf(false) }
     var lastAuthViaGoogle by remember { mutableStateOf(false) }
@@ -320,7 +328,7 @@ fun SignupScreen(
                                 password.length >= 8
                             ) {
                                 lastAuthViaGoogle = false
-                                viewModel.signup(fullName, email, password)
+                                viewModel.signup(fullName, email, password, referralCode)
                             }
                         },
                     ),
@@ -328,6 +336,33 @@ fun SignupScreen(
                 )
 
                 PasswordStrength(password)
+
+                if (referralOpen) {
+                    OutlinedTextField(
+                        value = referralCode,
+                        onValueChange = { referralCode = it.trim().uppercase().filter(Char::isLetterOrDigit).take(32) },
+                        label = { Text("Referral code (optional)") },
+                        placeholder = { Text("RN XXXX XXXX XXXX XXXX") },
+                        leadingIcon = { Icon(Icons.Filled.Gift, contentDescription = null) },
+                        supportingText = { Text("You and your friend each get 500 sparks.") },
+                        singleLine = true,
+                        shape = RoundedCornerShape(16.dp),
+                        colors = authFieldColors(),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                } else {
+                    Text(
+                        text = "Have a referral code?",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.primary,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { referralOpen = true }
+                            .padding(vertical = 8.dp),
+                    )
+                }
 
                 if (!lastAuthViaGoogle) {
                     AuthFeedback(message = state.error)
@@ -337,7 +372,7 @@ fun SignupScreen(
                 Button(
                     onClick = {
                         lastAuthViaGoogle = false
-                        viewModel.signup(fullName, email, password)
+                        viewModel.signup(fullName, email, password, referralCode)
                     },
                     enabled = !busy &&
                         fullName.trim().length >= 2 &&

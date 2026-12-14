@@ -21,6 +21,15 @@ export interface AuthSignupRequest {
   email: string;
   password: string;
   fullName?: string;
+  /** Optional referral code or invite link. Applied at account creation only. */
+  referralCode?: string;
+}
+
+/** Referral result attached to a signup or login response. */
+export interface AuthReferralResult {
+  applied: boolean;
+  reward: number;
+  status: string;
 }
 
 export interface AuthLoginResponse {
@@ -39,6 +48,7 @@ export interface AuthSignupResponse {
   accessToken?: string;
   code?: string;
   accessStatus?: "PENDING" | "ACTIVE" | "REJECTED";
+  referral?: AuthReferralResult;
 }
 
 export interface AuthRefreshResponse {

@@ -1,5 +1,7 @@
 package com.ravikisan.platform.compose.data.repository
 
+import com.ravikisan.platform.compose.core.contract.ControllerContentStatsDto
+import com.ravikisan.platform.compose.core.contract.ControllerHealthDto
 import com.ravikisan.platform.compose.core.contract.FeatureFlagDto
 import com.ravikisan.platform.compose.core.contract.UpdateFeatureFlagRequestDto
 import com.ravikisan.platform.compose.core.network.HttpException
@@ -16,6 +18,8 @@ interface AdminRepository {
     suspend fun setEnabled(flag: FeatureFlagDto, enabled: Boolean): Result<FeatureFlagDto>
     suspend fun killSwitch(flag: FeatureFlagDto): Result<FeatureFlagDto>
     suspend fun delete(flag: FeatureFlagDto): Result<Unit>
+    suspend fun controllerHealth(): Result<ControllerHealthDto>
+    suspend fun contentStats(): Result<ControllerContentStatsDto>
 }
 
 @Singleton
@@ -60,4 +64,10 @@ class NetworkAdminRepository @Inject constructor(
 
     override suspend fun delete(flag: FeatureFlagDto): Result<Unit> =
         call { auth -> api.deleteFlag(flag.id, authorization = auth) }.map { }
+
+    override suspend fun controllerHealth(): Result<ControllerHealthDto> =
+        call { auth -> api.controllerHealth(authorization = auth) }
+
+    override suspend fun contentStats(): Result<ControllerContentStatsDto> =
+        call { auth -> api.controllerContentStats(authorization = auth) }
 }

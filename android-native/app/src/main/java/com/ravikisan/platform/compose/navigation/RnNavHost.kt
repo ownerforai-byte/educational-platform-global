@@ -87,8 +87,6 @@ import com.ravikisan.platform.compose.ui.screens.wave2.ExamCountdownScreen
 import com.ravikisan.platform.compose.ui.screens.wave2.FeedbackScreen
 import com.ravikisan.platform.compose.ui.screens.wave2.KnowledgeHubScreen
 import com.ravikisan.platform.compose.ui.screens.wave2.KnowledgeTopicScreen
-import com.ravikisan.platform.compose.ui.screens.wave2.LabDetailScreen
-import com.ravikisan.platform.compose.ui.screens.wave2.LabHubScreen
 import com.ravikisan.platform.compose.ui.screens.wave2.LevelsScreen
 import com.ravikisan.platform.compose.ui.screens.wave2.NoticeScreen
 import com.ravikisan.platform.compose.ui.screens.wave2.PeriodicTableScreen
@@ -1495,7 +1493,7 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/journal" }),
             ) {
                 tierGate(Routes.JOURNAL, "Study Journal") {
-                    JournalScreen(onBackToStudyDesk = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } })
+                    JournalScreen(onBackToStudyDesk = { navController.popBackSafely() })
                 }
             }
 
@@ -1505,7 +1503,18 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/lab" }),
             ) {
                 tierGate(Routes.LAB, "Virtual Labs") {
-                    LabHubScreen(onOpenLab = { id -> navController.navigateSafely("lab/${android.net.Uri.encode(id)}") })
+                    // Labs close their parity gap via the same-origin WebView
+                    // chrome (android-native-labs-decision.md option (a)): the
+                    // website's full Canvas 2D + Three.js 3D lab registry renders
+                    // unmodified; the reduced native Canvas catalog is retired.
+                    // Shell AppHeader owns back/menu → showBackButton=false.
+                    WebContentScreen(
+                        path = "/lab",
+                        title = "Virtual Labs",
+                        onBack = { navController.popBackSafely() },
+                        onNavigatePath = openWebOrNative,
+                        showBackButton = false,
+                    )
                 }
             }
             composable(
@@ -1514,7 +1523,17 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/lab/{id}" }),
             ) { entry ->
                 tierGate(Routes.LAB_TOPIC, "Virtual Labs") {
-                    LabDetailScreen(labId = entry.arguments?.getString("id").orEmpty())
+                    // Same WebView bridge as the /lab hub: one site, one chrome.
+                    // The id arg arrives percent-encoded (resolveKnownNativeRoute
+                    // re-encodes it); decode before building the website path.
+                    val labId = android.net.Uri.decode(entry.arguments?.getString("id").orEmpty())
+                    WebContentScreen(
+                        path = "/lab/$labId",
+                        title = "Virtual Lab",
+                        onBack = { navController.popBackSafely() },
+                        onNavigatePath = openWebOrNative,
+                        showBackButton = false,
+                    )
                 }
             }
             composable(
@@ -1676,7 +1695,7 @@ fun RnNavHost() {
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/my-notes" }),
             ) {
                 tierGate(Routes.MY_NOTES, "My Notes") {
-                    MyNotesScreen(onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } })
+                    MyNotesScreen(onBack = { navController.popBackSafely() })
                 }
             }
             composable(
@@ -1694,7 +1713,10 @@ fun RnNavHost() {
                 route = Routes.NOTES_ARCHIVE,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/notes" }),
             ) {
-                NotesArchiveScreen(onOpenPractical = { navController.navigateSafely(Routes.PRACTICAL) })
+                // Website tier: /notes = plus (navigation.ts curriculumItems).
+                tierGate(Routes.NOTES_ARCHIVE, "Notes Archive") {
+                    NotesArchiveScreen(onOpenPractical = { navController.navigateSafely(Routes.PRACTICAL) })
+                }
             }
             composable(
                 route = Routes.NOTE_LIBRARY,
@@ -2347,11 +2369,19 @@ fun RnNavHost() {
             composable(
                 route = Routes.BILLING,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/billing" }),
-            ) { BillingScreen(onOpenCredits = { navController.navigateSafely(Routes.CREDITS) }) }
+            ) {
+                // Tier-gated (plus): Billing is kept behind the plus gate.
+                plusOnly { BillingScreen(onOpenCredits = { navController.navigateSafely(Routes.CREDITS) }) }
+            }
             composable(
                 route = Routes.CREDITS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/credits" }),
-            ) { CreditsScreen(onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) }, onNavigate = openPath) }
+            ) {
+                // Tier-gated (plus): Credits is kept behind the plus gate.
+                plusOnly {
+                    CreditsScreen(onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) }, onNavigate = openPath)
+                }
+            }
             composable(
                 route = Routes.USERS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/users" }),
@@ -2650,7 +2680,17 @@ fun RnNavHost() {
                 }
             }
             composable(route = Routes.CONTROLLER, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/controller" })) {
-                WebContentScreen("/controller", "Controller", { navController.popBackSafely() }, openWebOrNative)
+                // Native Controller desk: health + content counts (/api/controller/*,
+                // admin-gated on the server).
+                com.ravikisan.platform.compose.ui.screens.owner.OwnerGate(
+                    user = shellState.user,
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                ) {
+                    com.ravikisan.platform.compose.ui.screens.owner.ControllerScreen(
+                        onBack = { navController.popBackSafely() },
+                    )
+                }
             }
             composable(route = Routes.CEE_ENTRANCE, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/cee-entrance" })) {
                 com.ravikisan.platform.compose.ui.screens.entrance.EntranceLandings.forTrack("cee")?.let { landing ->

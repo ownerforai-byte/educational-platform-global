@@ -1,269 +1,760 @@
 package com.ravikisan.platform.compose.ui.screens.mynotes
 
+import android.app.Activity
+import android.content.Intent
+import android.speech.RecognizerIntent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Sort
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.MenuBook
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.ravikisan.platform.compose.core.logic.EMPTY_DRAFT
-import com.ravikisan.platform.compose.core.logic.GoalSubject
-import com.ravikisan.platform.compose.core.logic.MAX_NOTE_BODY
-import com.ravikisan.platform.compose.core.logic.MAX_NOTE_QUOTE
 import com.ravikisan.platform.compose.core.logic.PersonalNote
 
+// ── Note colour palette (matches the image colour dots) ──────────────────────
+val NOTE_COLORS = listOf(
+    Color.White,
+    Color(0xFFFFF9C4), // yellow
+    Color(0xFFF48FB1), // pink
+    Color(0xFFA5D6A7), // green
+    Color(0xFF90CAF9), // blue
+    Color(0xFFCE93D8), // purple
+    Color(0xFFFFCC80), // orange
+    Color(0xFF80DEEA), // cyan
+    Color(0xFF263238), // dark
+)
+
+// ── Note type tabs (matches image: All / Chapter N... / Personal) ─────────────
+enum class NoteType { ALL, CHAPTER, PERSONAL }
+
 /**
- * /my-notes — the student's own notes and annotations (`MyNotesView`, parity
- * plan §2 P2): device-local, apart from the curriculum notes. Same flow as the
- * website — new/edit form with an optional quoted passage, search, subject
- * filter, newest-edit-first cards with edit/delete.
+ * My Notes — redesigned to match the image:
+ *   • Top bar with note count + "Last edited" sort indicator
+ *   • Type tabs: All / Chapter Notes / Personal
+ *   • Search bar
+ *   • Colour filter dots row
+ *   • LazyColumn of note cards
+ *   • + New note FAB (teal, bottom-right)
+ *   • Full editor screen with formatting toolbar, voice input, AI enhancer
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MyNotesScreen(
     viewModel: MyNotesViewModel = hiltViewModel(),
-    onGoHome: () -> Unit = {},
+    onBack: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsState()
+    var showEditor by rememberSaveable { mutableStateOf(false) }
+    var editingNote by remember { mutableStateOf<PersonalNote?>(null) }
 
-    // Website SparkGate route mode: /my-notes opens at member (navigation.ts).
-    if (!hasLevel(state.access, AccessLevel.MEMBER)) {
-        SectionLockedCard(
-            title = "My Notes",
-            description = "Your own notes and annotations, kept apart from the curriculum.",
-            onGoHome = onGoHome,
-        )
-        return
-    }
-
-    Column(Modifier.fillMaxSize()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.MenuBook, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                Spacer(Modifier.padding(horizontal = 4.dp))
-                Text("My notes", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            }
-            Text(
-                "Your own notes and annotations, separate from the curriculum notes. Saved on this device.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-
-        // New / edit card
-        Card(
-            Modifier.padding(horizontal = 16.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(
-                    if (state.editingId != null) "Edit note" else "New note",
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                Text(
-                    "Paste a passage into “Annotating” to comment on it.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                OutlinedTextField(
-                    value = state.draft.title,
-                    onValueChange = { viewModel.onDraftChanged(state.draft.copy(title = it)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Title") },
-                    singleLine = true,
-                )
-                SubjectPicker(
-                    catalog = state.catalog,
-                    selected = state.draft.subjectKey,
-                    onSelect = { viewModel.onDraftChanged(state.draft.copy(subjectKey = it)) },
-                )
-                OutlinedTextField(
-                    value = state.draft.quote,
-                    onValueChange = {
-                        if (it.length <= MAX_NOTE_QUOTE) {
-                            viewModel.onDraftChanged(state.draft.copy(quote = it))
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Annotating (optional)") },
-                    minLines = 2,
-                )
-                OutlinedTextField(
-                    value = state.draft.body,
-                    onValueChange = {
-                        if (it.length <= MAX_NOTE_BODY) {
-                            viewModel.onDraftChanged(state.draft.copy(body = it))
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Note") },
-                    minLines = 4,
-                )
-                state.error?.let { error ->
-                    Text(error, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = {
-                        val now = java.time.Instant.now()
-                        viewModel.saveDraft(
-                            nowIso = now.toString(),
-                            nowMs = now.toEpochMilli(),
-                        )
-                    }) {
-                        Text(if (state.editingId != null) "Save changes" else "Add note")
-                    }
-                    if (state.editingId != null) {
-                        OutlinedButton(onClick = viewModel::cancelEditing) { Text("Cancel") }
-                    }
-                }
-            }
-        }
-
-        Spacer(Modifier.height(12.dp))
-
-        // Search + subject filter (the website's “Filter by subject” select)
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            OutlinedTextField(
-                value = state.query,
-                onValueChange = viewModel::onQueryChanged,
-                modifier = Modifier.weight(1f),
-                placeholder = { Text("Search notes") },
-                singleLine = true,
-            )
-            SubjectFilter(
-                catalog = state.catalog,
-                selected = state.subjectFilter,
-                onSelect = viewModel::onSubjectFilterChanged,
-            )
-        }
-
-        // Notes list
-        if (state.shown.isEmpty()) {
-            Text(
-                if (state.isEmptyLibrary) {
-                    "No notes yet. Add your first one above."
-                } else {
-                    "No notes match."
+    AnimatedContent(targetState = showEditor) { inEditor ->
+        if (inEditor) {
+            NoteEditorScreen(
+                note = editingNote,
+                viewModel = viewModel,
+                onBack = {
+                    showEditor = false
+                    editingNote = null
                 },
-                Modifier.padding(16.dp),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         } else {
-            LazyColumn(
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+            NotesListScreen(
+                state = state,
+                viewModel = viewModel,
+                onBack = onBack,
+                onNewNote = { showEditor = true; editingNote = null },
+                onEditNote = { note -> editingNote = note; showEditor = true },
+            )
+        }
+    }
+}
+
+// ── Notes list screen ─────────────────────────────────────────────────────────
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun NotesListScreen(
+    state: MyNotesUiState,
+    viewModel: MyNotesViewModel,
+    onBack: () -> Unit,
+    onNewNote: () -> Unit,
+    onEditNote: (PersonalNote) -> Unit,
+) {
+    var typeTab by rememberSaveable { mutableStateOf(NoteType.ALL) }
+    var selectedColor by rememberSaveable { mutableStateOf<Int?>(null) } // index into NOTE_COLORS
+
+    val filteredNotes = state.shown.filter { note ->
+        // Type filter
+        val typeOk = when (typeTab) {
+            NoteType.ALL -> true
+            NoteType.CHAPTER -> note.subjectKey.isNotEmpty()
+            NoteType.PERSONAL -> note.subjectKey.isEmpty()
+        }
+        // Colour filter (stored as hex string in body prefix "__color:#RRGGBB\n")
+        val colorOk = if (selectedColor == null) true else {
+            val hex = noteColorHex(NOTE_COLORS[selectedColor!!])
+            note.body.startsWith("__color:$hex")
+        }
+        typeOk && colorOk
+    }
+
+    var deleteTarget by remember { mutableStateOf<PersonalNote?>(null) }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("My Notes", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        if (state.notes.isNotEmpty()) {
+                            Surface(
+                                color = MaterialTheme.colorScheme.primary,
+                                shape = CircleShape,
+                            ) {
+                                Text(
+                                    "${state.notes.size}",
+                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = Color.White,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
+                        }
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    }
+                },
+                actions = {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.Sort,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Text(
+                            "Last edited",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Spacer(Modifier.width(8.dp))
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                ),
+            )
+        },
+        floatingActionButton = {
+            ExtendedFloatingActionButton(
+                onClick = onNewNote,
+                icon = { Icon(Icons.Filled.Add, contentDescription = null) },
+                text = { Text("New note", fontWeight = FontWeight.SemiBold) },
+                containerColor = Color(0xFF006A6A),
+                contentColor = Color.White,
+            )
+        },
+        containerColor = MaterialTheme.colorScheme.surface,
+    ) { inner ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(inner),
+        ) {
+            // ── Type tabs ────────────────────────────────────────────────────
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                items(state.shown, key = { it.id }) { note ->
-                    NoteCard(
-                        note = note,
-                        subjectName = note.subjectKey.takeIf { it.isNotEmpty() }
-                            ?.let { viewModel.subjectName(it) },
-                        onEdit = { viewModel.startEditing(note) },
-                        onDelete = { viewModel.deleteNote(note.id) },
+                item {
+                    TypeChip(
+                        label = "All",
+                        selected = typeTab == NoteType.ALL,
+                        onClick = { typeTab = NoteType.ALL },
+                        icon = { Icon(Icons.Filled.FilterList, contentDescription = null, modifier = Modifier.size(14.dp)) },
+                    )
+                }
+                item {
+                    TypeChip(
+                        label = "Chapter N...",
+                        selected = typeTab == NoteType.CHAPTER,
+                        onClick = { typeTab = NoteType.CHAPTER },
+                        icon = { Icon(Icons.Filled.Bookmark, contentDescription = null, modifier = Modifier.size(14.dp)) },
+                    )
+                }
+                item {
+                    TypeChip(
+                        label = "Personal",
+                        selected = typeTab == NoteType.PERSONAL,
+                        onClick = { typeTab = NoteType.PERSONAL },
+                        icon = { Icon(Icons.Filled.Edit, contentDescription = null, modifier = Modifier.size(14.dp)) },
                     )
                 }
             }
+
+            // ── Search bar ───────────────────────────────────────────────────
+            OutlinedTextField(
+                value = state.query,
+                onValueChange = viewModel::onQueryChanged,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 4.dp),
+                placeholder = { Text("Search notes", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                leadingIcon = {
+                    Icon(Icons.Filled.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                },
+                trailingIcon = {
+                    if (state.query.isNotEmpty()) {
+                        IconButton(onClick = { viewModel.onQueryChanged("") }) {
+                            Icon(Icons.Filled.Close, contentDescription = "Clear")
+                        }
+                    }
+                },
+                singleLine = true,
+                shape = RoundedCornerShape(12.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
+                    focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
+                    unfocusedBorderColor = Color.Transparent,
+                    focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
+                ),
+            )
+
+            Spacer(Modifier.height(4.dp))
+
+            // ── Colour dot row ───────────────────────────────────────────────
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                item {
+                    ColorDot(
+                        color = null,
+                        label = "All",
+                        selected = selectedColor == null,
+                        onClick = { selectedColor = null },
+                    )
+                }
+                items(NOTE_COLORS.size) { idx ->
+                    ColorDot(
+                        color = NOTE_COLORS[idx],
+                        label = null,
+                        selected = selectedColor == idx,
+                        onClick = { selectedColor = if (selectedColor == idx) null else idx },
+                    )
+                }
+            }
+
+            // ── Notes list / empty state ─────────────────────────────────────
+            if (filteredNotes.isEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        // Broken search icon — matches image
+                        Icon(
+                            imageVector = Icons.Filled.Search,
+                            contentDescription = null,
+                            modifier = Modifier.size(56.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                        )
+                        Text(
+                            "No notes found",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Text(
+                            if (state.query.isNotEmpty() || selectedColor != null)
+                                "Try a different search term or clear the filters"
+                            else
+                                "Tap + New note to create your first note",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            } else {
+                LazyColumn(
+                    modifier = Modifier.weight(1f),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    items(filteredNotes, key = { it.id }) { note ->
+                        NoteCard(
+                            note = note,
+                            subjectName = note.subjectKey.takeIf { it.isNotEmpty() }
+                                ?.let { viewModel.subjectName(it) },
+                            onEdit = { onEditNote(note) },
+                            onDelete = { deleteTarget = note },
+                        )
+                    }
+                    item { Spacer(Modifier.height(72.dp)) } // FAB clearance
+                }
+            }
         }
+    }
+
+    // Delete confirmation dialog
+    deleteTarget?.let { note ->
+        AlertDialog(
+            onDismissRequest = { deleteTarget = null },
+            title = { Text("Delete note?") },
+            text = { Text("\"${note.title.ifBlank { "Untitled" }}\" will be permanently deleted.") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        viewModel.deleteNote(note.id)
+                        deleteTarget = null
+                    },
+                ) { Text("Delete", color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = {
+                TextButton(onClick = { deleteTarget = null }) { Text("Cancel") }
+            },
+        )
     }
 }
 
-/** Website “Filter by subject” select: “All subjects” plus every catalog subject. */
+// ── Note Editor screen ────────────────────────────────────────────────────────
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SubjectFilter(
-    catalog: List<GoalSubject>,
-    selected: String,
-    onSelect: (String) -> Unit,
+private fun NoteEditorScreen(
+    note: PersonalNote?,
+    viewModel: MyNotesViewModel,
+    onBack: () -> Unit,
 ) {
-    var expanded by remember { mutableStateOf(false) }
-    val label = if (selected.isEmpty()) {
-        "All subjects"
-    } else {
-        catalog.firstOrNull { it.key == selected }
-            ?.let { "${it.subjectName} (${it.className})" } ?: selected
+    val context = LocalContext.current
+    val isEditing = note != null
+
+    var title by rememberSaveable(note?.id) { mutableStateOf(note?.title ?: "") }
+    var body by rememberSaveable(note?.id) {
+        // Strip the __color: prefix when editing
+        val raw = note?.body ?: ""
+        mutableStateOf(if (raw.startsWith("__color:")) raw.substringAfter("\n") else raw)
     }
-    Column {
-        OutlinedButton(onClick = { expanded = true }) { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            DropdownMenuItem(text = { Text("All subjects") }, onClick = {
-                onSelect("")
-                expanded = false
-            })
-            catalog.forEach { subject ->
-                DropdownMenuItem(
-                    text = { Text("${subject.subjectName} (${subject.className})", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+    var tag by rememberSaveable(note?.id) { mutableStateOf(note?.quote ?: "") }
+    var selectedColorIdx by rememberSaveable(note?.id) {
+        val raw = note?.body ?: ""
+        val hex = if (raw.startsWith("__color:")) raw.substringAfter("__color:").substringBefore("\n") else null
+        mutableStateOf(NOTE_COLORS.indexOfFirst { noteColorHex(it) == hex }.takeIf { it >= 0 })
+    }
+    var showPreview by rememberSaveable { mutableStateOf(false) }
+    var showColorPicker by rememberSaveable { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+
+    // Voice input launcher
+    val voiceLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult(),
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val words = result.data
+                ?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+                ?.firstOrNull() ?: return@rememberLauncherForActivityResult
+            body = if (body.isNotEmpty() && !body.endsWith(" ")) "$body $words" else "$body$words"
+        }
+    }
+
+    val cardBg = selectedColorIdx?.let { NOTE_COLORS[it] }
+        ?: MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {},
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    }
+                },
+                actions = {
+                    // Preview toggle
+                    TextButton(onClick = { showPreview = !showPreview }) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Icon(
+                                imageVector = if (showPreview) Icons.Filled.Edit else Icons.Filled.Bookmark,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Text(if (showPreview) "Edit" else "Preview")
+                        }
+                    }
+                    // AI enhancer button
+                    IconButton(onClick = { viewModel.enhanceWithAi(title, body) { body = it } }) {
+                        Icon(Icons.Filled.AutoAwesome, contentDescription = "AI Enhance", tint = MaterialTheme.colorScheme.primary)
+                    }
+                    // Colour picker
+                    IconButton(onClick = { showColorPicker = !showColorPicker }) {
+                        Box(
+                            modifier = Modifier
+                                .size(22.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    selectedColorIdx?.let { NOTE_COLORS[it] }
+                                        ?: MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
+                                )
+                                .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
+                        )
+                    }
+                    // Share / save
+                    IconButton(onClick = {
+                        if (title.isBlank()) { error = "Title is required"; return@IconButton }
+                        val colorPrefix = selectedColorIdx?.let { "__color:${noteColorHex(NOTE_COLORS[it])}\n" } ?: ""
+                        val finalBody = "$colorPrefix$body"
+                        val now = java.time.Instant.now()
+                        if (isEditing && note != null) {
+                            viewModel.onDraftChanged(
+                                com.ravikisan.platform.compose.core.logic.NoteDraft(
+                                    title = title,
+                                    body = finalBody,
+                                    quote = tag,
+                                    subjectKey = note.subjectKey,
+                                ),
+                            )
+                            viewModel.startEditing(note)
+                        } else {
+                            viewModel.onDraftChanged(
+                                com.ravikisan.platform.compose.core.logic.NoteDraft(
+                                    title = title,
+                                    body = finalBody,
+                                    quote = tag,
+                                ),
+                            )
+                        }
+                        viewModel.saveDraft(now.toString(), now.toEpochMilli())
+                        onBack()
+                    }) {
+                        Icon(
+                            imageVector = Icons.Filled.Check,
+                            contentDescription = "Save",
+                            tint = Color(0xFF006A6A),
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
+            )
+        },
+    ) { inner ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(inner),
+        ) {
+            // Colour picker row (animated)
+            AnimatedVisibility(visible = showColorPicker) {
+                LazyRow(
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    item {
+                        ColorDot(
+                            color = null, label = "None",
+                            selected = selectedColorIdx == null,
+                            onClick = { selectedColorIdx = null; showColorPicker = false },
+                        )
+                    }
+                    items(NOTE_COLORS.size) { idx ->
+                        ColorDot(
+                            color = NOTE_COLORS[idx], label = null,
+                            selected = selectedColorIdx == idx,
+                            onClick = { selectedColorIdx = idx; showColorPicker = false },
+                        )
+                    }
+                }
+            }
+
+            // ── Formatting toolbar ───────────────────────────────────────────
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                FormatButton("B", bold = true) { body += "**text**" }
+                FormatButton("I", italic = true) { body += "_text_" }
+                FormatButton("T") { body += "## Heading\n" }
+                FormatButton("≡") { body += "\n- item\n" }
+                FormatButton("≔") { body += "\n1. item\n" }
+                FormatButton("❝") { body += "\n> quote\n" }
+                FormatButton("<>") { body += "`code`" }
+                FormatButton("Σ") { body += "\$formula\$" }
+                // Voice input
+                IconButton(
                     onClick = {
-                        onSelect(subject.key)
-                        expanded = false
+                        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                            putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak your note…")
+                        }
+                        runCatching { voiceLauncher.launch(intent) }
                     },
+                    modifier = Modifier.size(32.dp),
+                ) {
+                    Icon(
+                        Icons.Filled.Mic,
+                        contentDescription = "Voice input",
+                        tint = Color(0xFF006A6A),
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+
+            // ── Editor body ──────────────────────────────────────────────────
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(12.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(cardBg)
+                    .verticalScroll(rememberScrollState())
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                // Title field
+                OutlinedTextField(
+                    value = title,
+                    onValueChange = { title = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholder = { Text("Title", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)) },
+                    textStyle = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                    singleLine = true,
+                    colors = OutlinedTextFieldDefaults.colors(
+                        unfocusedContainerColor = Color.Transparent,
+                        focusedContainerColor = Color.Transparent,
+                        unfocusedBorderColor = Color.Transparent,
+                        focusedBorderColor = Color.Transparent,
+                    ),
                 )
+
+                // Tag field (the "Add tag…" row in image)
+                OutlinedTextField(
+                    value = tag,
+                    onValueChange = { tag = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholder = {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Icon(Icons.Filled.Bookmark, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f))
+                            Text("Add tag…", color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f))
+                        }
+                    },
+                    singleLine = true,
+                    shape = RoundedCornerShape(100),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        unfocusedContainerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f),
+                        focusedContainerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f),
+                        unfocusedBorderColor = Color.Transparent,
+                        focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
+                    ),
+                )
+
+                // Body field
+                if (showPreview) {
+                    // Simple markdown preview — render as plain text with formatting hints
+                    Text(
+                        text = body.ifBlank { "Nothing to preview yet." },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (body.isBlank()) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                        else MaterialTheme.colorScheme.onSurface,
+                    )
+                } else {
+                    OutlinedTextField(
+                        value = body,
+                        onValueChange = { body = it },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(320.dp),
+                        placeholder = {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text("Start writing…", color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f))
+                                Text(
+                                    "Tip: use the toolbar above to format your note.",
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                        },
+                        colors = OutlinedTextFieldDefaults.colors(
+                            unfocusedContainerColor = Color.Transparent,
+                            focusedContainerColor = Color.Transparent,
+                            unfocusedBorderColor = Color.Transparent,
+                            focusedBorderColor = Color.Transparent,
+                        ),
+                    )
+                }
+
+                error?.let {
+                    Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                }
             }
         }
     }
 }
 
+// ── Shared composables ────────────────────────────────────────────────────────
+
 @Composable
-private fun SubjectPicker(
-    catalog: List<GoalSubject>,
-    selected: String,
-    onSelect: (String) -> Unit,
+private fun TypeChip(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    icon: @Composable (() -> Unit)? = null,
 ) {
-    var expanded by remember { mutableStateOf(false) }
-    val selectedName = catalog.firstOrNull { it.key == selected }?.let { "${it.subjectName} (${it.className})" }
-        ?: "No subject"
-    Column {
-        OutlinedButton(onClick = { expanded = true }) { Text(selectedName) }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            DropdownMenuItem(text = { Text("No subject") }, onClick = {
-                onSelect("")
-                expanded = false
-            })
-            catalog.forEach { subject ->
-                DropdownMenuItem(
-                    text = { Text("${subject.subjectName} (${subject.className})", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                    onClick = {
-                        onSelect(subject.key)
-                        expanded = false
-                    },
-                )
-            }
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = { Text(label, style = MaterialTheme.typography.labelMedium) },
+        leadingIcon = icon,
+        colors = FilterChipDefaults.filterChipColors(
+            selectedContainerColor = Color(0xFF006A6A),
+            selectedLabelColor = Color.White,
+            selectedLeadingIconColor = Color.White,
+        ),
+    )
+}
+
+@Composable
+private fun ColorDot(
+    color: Color?,
+    label: String?,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    Box(
+        modifier = Modifier
+            .size(if (label != null) 32.dp else 28.dp)
+            .clip(CircleShape)
+            .background(color ?: MaterialTheme.colorScheme.surfaceVariant)
+            .border(
+                width = if (selected) 2.5.dp else 1.dp,
+                color = if (selected) Color(0xFF006A6A) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                shape = CircleShape,
+            )
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (selected) {
+            Icon(
+                imageVector = Icons.Filled.Check,
+                contentDescription = null,
+                modifier = Modifier.size(14.dp),
+                tint = if (color != null && color != Color.White) Color.White else Color(0xFF006A6A),
+            )
+        } else if (label != null) {
+            Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface)
         }
+    }
+}
+
+@Composable
+private fun FormatButton(
+    label: String,
+    bold: Boolean = false,
+    italic: Boolean = false,
+    onClick: () -> Unit,
+) {
+    Box(
+        modifier = Modifier
+            .size(32.dp)
+            .clip(RoundedCornerShape(6.dp))
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge.copy(
+                fontWeight = if (bold) FontWeight.ExtraBold else FontWeight.Medium,
+                fontStyle = if (italic) androidx.compose.ui.text.font.FontStyle.Italic else androidx.compose.ui.text.font.FontStyle.Normal,
+            ),
+            color = MaterialTheme.colorScheme.onSurface,
+        )
     }
 }
 
@@ -274,35 +765,77 @@ private fun NoteCard(
     onEdit: () -> Unit,
     onDelete: () -> Unit,
 ) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(note.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+    val rawBody = note.body
+    val colorHex = if (rawBody.startsWith("__color:")) rawBody.substringAfter("__color:").substringBefore("\n") else null
+    val displayBody = if (rawBody.startsWith("__color:")) rawBody.substringAfter("\n") else rawBody
+    val cardColor = colorHex?.let { hex ->
+        NOTE_COLORS.firstOrNull { noteColorHex(it) == hex }
+    }
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onEdit),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = cardColor ?: MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
             Text(
-                "${subjectName ?: "No subject"} · edited ${editedLabel(note.updatedAt)}",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                note.title.ifBlank { "Untitled" },
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
             if (note.quote.isNotEmpty()) {
+                Surface(
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f),
+                    shape = RoundedCornerShape(100),
+                ) {
+                    Text(
+                        note.quote,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            if (displayBody.isNotEmpty()) {
                 Text(
-                    note.quote,
+                    displayBody,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 8.dp),
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
                 )
             }
-            if (note.body.isNotEmpty()) {
-                Text(note.body, style = MaterialTheme.typography.bodySmall)
-            }
             Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                OutlinedButton(onClick = onEdit) { Text("Edit") }
-                IconButton(onClick = onDelete) {
+                Text(
+                    buildString {
+                        subjectName?.let { append(it).append(" · ") }
+                        append(note.updatedAt.take(10))
+                    },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                IconButton(onClick = onDelete, modifier = Modifier.size(28.dp)) {
                     Icon(
                         Icons.Filled.Delete,
-                        contentDescription = "Delete ${note.title}",
-                        tint = MaterialTheme.colorScheme.error,
+                        contentDescription = "Delete",
+                        modifier = Modifier.size(16.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                     )
                 }
             }
@@ -310,5 +843,10 @@ private fun NoteCard(
     }
 }
 
-/** Website `n.updatedAt.slice(0, 10)` — the raw ISO date prefix, no TZ shift. */
-private fun editedLabel(updatedAt: String): String = updatedAt.take(10)
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+/** Convert a Compose Color to a 6-char hex string (RRGGBB) for storage. */
+private fun noteColorHex(color: Color): String {
+    val argb = color.value.toLong()
+    return String.format("%06X", argb and 0xFFFFFF)
+}

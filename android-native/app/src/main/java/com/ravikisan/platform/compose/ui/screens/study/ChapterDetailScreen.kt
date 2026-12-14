@@ -272,8 +272,12 @@ fun ChapterDetailScreen(
                                     )
                                 }
                                 if (showWebResources) {
+                                    // The website routes live under the class TRACK slug
+                                    // ("class-11-notes"), not the bare class dir ("class-11");
+                                    // the bare dir 404s.
+                                    val track = if (classSlug.endsWith("-notes")) classSlug else "$classSlug-notes"
                                     EmbeddedWebsiteContent(
-                                        path = "/$classSlug/$subjectSlug/chapters/$unitId#resources",
+                                        path = "/$track/$subjectSlug/chapters/$unitId#resources",
                                         title = "Chapter Resources",
                                         modifier = Modifier
                                             .fillMaxWidth()

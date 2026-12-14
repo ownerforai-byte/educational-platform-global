@@ -201,7 +201,7 @@ const primaryItems: NavItem[] = [
   { href: "/my-notes",      label: "My Notes",           icon: NotebookPen,   minLevel: "member",  hideFromSidebar: true },
   { href: "/downloads",     label: "Offline Study",      icon: Download,      minLevel: "owner",   hideFromSidebar: true },
   { href: "/billing",       label: "Billing",            icon: Receipt,       minLevel: "member", hideFromSidebar: true },
-  { href: "/referrals",     label: "Referrals",          icon: Gift,          minLevel: "plus",    hideFromSidebar: true },
+  { href: "/referrals",     label: "Referrals",          icon: Gift,          minLevel: "member",  hideFromSidebar: true },
   { href: "/site-index",    label: "Everything Index",   icon: ListTree,      minLevel: "pro"     },
   { href: "/levels",        label: "Curriculum Levels",  icon: Compass,       minLevel: "pro"     },
   { href: "/exams",         label: "Exam Hub",           icon: GraduationCap, minLevel: "guest", hideFromSidebar: true },
