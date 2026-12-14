@@ -95,7 +95,8 @@ jobs:
             git push origin "$BRANCH"
           else
             # Another run may have pushed while this one worked: rebase, then push.
-            git pull --rebase origin main
+            # On a conflict keep the existing file (-X theirs) - CI config wins.
+            git pull --rebase -X theirs origin main || git rebase --abort
             git push origin main
           fi
           if [ "$OPEN_PR" = "1" ]; then

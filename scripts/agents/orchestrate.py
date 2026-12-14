@@ -380,7 +380,12 @@ def main() -> None:
     # A worker may edit any existing source file, not only the ones the plan
     # happens to name - the same reach a cloud agent has in the checkout.
     allowed = set(git("ls-files").splitlines())
-    allowed = {p for p in allowed if SRC_EXT.search(p) and not SCAN_SKIP.search(p)}
+    # Workflow files are infrastructure: editing them needs a push permission
+    # the bot token does not have, so agents never touch them.
+    allowed = {
+        p for p in allowed
+        if SRC_EXT.search(p) and not SCAN_SKIP.search(p) and not p.startswith(".github/workflows/")
+    }
 
     ok = False
     applied_total: set[str] = set(error_applied)
