@@ -345,7 +345,7 @@ fun AiToolsHubScreen(
                             )
                         } else {
                             Text(
-                                if (state.user == null) "Sign in (${tool.minLevel.label}+)" else "${tool.minLevel.label}+",
+                                if (state.user == null) "Sign in to use" else "Not included in your plan",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (state.user == null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                             )

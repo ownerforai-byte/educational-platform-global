@@ -341,7 +341,7 @@ fun AnalyticsScreen(
         if (!hasStudyLevel(state.access, StudyAccessLevel.PRO)) {
             item {
                 ProgressLockedCard(
-                    "Analytics", "Pro",
+                    "Analytics",
                     "Upgrade to see your complete learning analytics.",
                     onGoHome,
                 )

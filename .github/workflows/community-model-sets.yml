@@ -1,0 +1,59 @@
+name: Community model sets
+
+# Writes ONE community model set (question, answer, explanation) per run with
+# SubQ Savant 1.4 and pushes it. The subject rotates by date, so runs build a
+# continuing library one set at a time.
+#
+# Repository secrets: SUBQ_BASE_URL, SUBQ_API_KEY, SUBQ_MODEL (same as multi-agent.yml).
+
+on:
+  schedule:
+    - cron: "0 4 * * *" # once daily, 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: community-model-sets
+  cancel-in-progress: false
+
+jobs:
+  write-set:
+    if: "!startsWith(github.event.head_commit.message, 'community set')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUBQ_BASE_URL: ${{ secrets.SUBQ_BASE_URL }}
+      SUBQ_API_KEY: ${{ secrets.SUBQ_API_KEY }}
+      SUBQ_MODEL: ${{ secrets.SUBQ_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Write one NEB model set
+        run: python scripts/agents/community_model_set.py
+        env:
+          SET_KIND: neb
+
+      - name: Write one CEE model set
+        run: python scripts/agents/community_model_set.py
+        env:
+          SET_KIND: cee
+
+      - name: Commit and push
+        run: |
+          git config user.name "community-bot"
+          git config user.email "community-bot@users.noreply.github.com"
+          git add content/community/model-sets
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit -m "community set $(date -u +%Y-%m-%d_%H:%M:%S)"
+          git push

@@ -105,6 +105,43 @@ interface RnApi {
     ): Response<MobileNotesResponse>
 
     /**
+     * `GET /api/mobile/notes/concept?class=&subject=&unit=&topic=` — one
+     * topic's classified concept file (companion-tab fields + Quick 3
+     * entrance traps), resolved server-side by the shared content
+     * manifest's embedded `topicSlug` (the website's `useTopicConcept`
+     * mechanism), never by a client-guessed filename. Default body keeps
+     * the shared JVM `Fakes.kt` compiling without an edit; production goes
+     * through the Retrofit proxy.
+     */
+    @GET("api/mobile/notes/concept")
+    suspend fun mobileTopicConcept(
+        @Query("class") classSlug: String,
+        @Query("subject") subjectSlug: String,
+        @Query("unit") unitId: String,
+        @Query("topic") topicSlug: String,
+    ): Response<com.ravikisan.platform.compose.core.contract.MobileTopicConceptResponse> {
+        throw UnsupportedOperationException("Fake must override mobileTopicConcept")
+    }
+
+    /**
+     * `GET /api/mobile/notes/resources?class=&subject=&unit=` — the
+     * documents filed under one chapter (unit): platform docs, WebNotee
+     * exercises and the chapter-scoped Drive-pack streams, classified
+     * server-side exactly like the website's `getChapterDocs`. The
+     * topic Resources tab lists these rows; an empty `items` is the
+     * honest no-documents state. Same default-body fake pattern as
+     * [mobileTopicConcept] so shared JVM fakes keep compiling.
+     */
+    @GET("api/mobile/notes/resources")
+    suspend fun mobileTopicResources(
+        @Query("class") classSlug: String,
+        @Query("subject") subjectSlug: String,
+        @Query("unit") unitId: String,
+    ): Response<com.ravikisan.platform.compose.core.contract.MobileTopicResourcesResponse> {
+        throw UnsupportedOperationException("Fake must override mobileTopicResources")
+    }
+
+    /**
      * `GET /api/mobile/diagram` — real licensed diagram files (Wikimedia
      * Commons) for a note's diagram slot. Resolved at read time, never baked in.
      */

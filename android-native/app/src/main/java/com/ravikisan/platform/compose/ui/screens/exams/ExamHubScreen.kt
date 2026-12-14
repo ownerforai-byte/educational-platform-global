@@ -33,7 +33,6 @@ fun ExamHubScreen(
     if (!viewModel.unlocked) {
         SectionLockedCard(
             title = "Exam Hub",
-            minTierLabel = "Plus",
             description = "NEB Board, CEE Medical, and IOE Engineering entrance exam preparation in one place.",
             onGoHome = onGoHome,
         )

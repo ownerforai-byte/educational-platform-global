@@ -1,0 +1,11 @@
+--- a/android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/study/ChapterDetailScreen.kt
++++ b/android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/study/ChapterDetailScreen.kt
+@@ -144,7 +144,7 @@ package com.ravikisan.platform.compose.ui.screens.study
+                                 OutlinedButton(
+                                     onClick = {
+                                         onNavigatePath("/$classSlug/$subjectSlug/chapters/$unitId")
+                                     },
+                                     modifier = Modifier.fillMaxWidth(),
+                                 ) {
+                                     Text("Open in full web view")
+                                 }

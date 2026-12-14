@@ -39,8 +39,13 @@ export const NEB_PAPER_STRUCTURE = [
 export function nebGroupTotals(
   questions: Array<{ format: string; marks: number }>,
 ): { mcqMarks: number; shortMarks: number; longMarks: number; total: number } {
+  // The board part is the paper in board order (shapeNebPart's output), so the
+  // first question of each format is a board question. Counting by format over
+  // the raw, interleaved paper would count Extra Practice questions first and
+  // report a total over 75.
+  const ordered = boardOrder(questions);
   const sum = (format: string, cap: number) =>
-    questions
+    ordered
       .filter((question) => question.format === format)
       .slice(0, cap)
       .reduce((total, question) => total + question.marks, 0);
@@ -48,6 +53,15 @@ export function nebGroupTotals(
   const shortMarks = sum("short-answer", 8);
   const longMarks = sum("long-answer", 3);
   return { mcqMarks, shortMarks, longMarks, total: mcqMarks + shortMarks + longMarks };
+}
+
+/** All MCQs, then all shorts, then all longs - the NEB board order. */
+function boardOrder<T extends { format: string }>(questions: T[]): T[] {
+  return [
+    ...questions.filter((question) => question.format === "mcq"),
+    ...questions.filter((question) => question.format === "short-answer"),
+    ...questions.filter((question) => question.format === "long-answer"),
+  ];
 }
 
 /**
@@ -76,6 +90,8 @@ export function shapeNebPart<T extends { format: string; marks: number }>(
   ];
 
   // Everything the board part did not use stays as extra, marks unchanged.
+  // The caller assembles [...neb, ...extra], so the paper is board-first and
+  // nebGroupTotals can never count an extra question as a board one.
   const used = new Set<unknown>([...usedMcq, ...usedShort, ...usedLong]);
   const extra = questions.filter((question) => !used.has(question));
   return { neb, extra };

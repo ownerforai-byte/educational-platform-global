@@ -1,0 +1,2743 @@
+package com.ravikisan.platform.compose.navigation
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.rememberDrawerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.launch
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import androidx.navigation.navDeepLink
+import com.ravikisan.platform.compose.ui.components.placeholder.ComingToNative
+import com.ravikisan.platform.compose.ui.components.shell.APP_TABS
+import com.ravikisan.platform.compose.ui.components.shell.AppBottomBar
+import com.ravikisan.platform.compose.ui.components.shell.AppHeader
+import com.ravikisan.platform.compose.ui.components.shell.AppOpeningSplash
+import com.ravikisan.platform.compose.ui.components.shell.AppShellViewModel
+import com.ravikisan.platform.compose.ui.components.shell.AppTab
+import com.ravikisan.platform.compose.ui.theme.RnNavTransitions
+import com.ravikisan.platform.compose.ui.screens.HomeScreen
+import com.ravikisan.platform.compose.ui.screens.SettingsScreen
+import com.ravikisan.platform.compose.ui.screens.ai.VeerChatScreen
+import com.ravikisan.platform.compose.ui.screens.auth.ForgotPasswordScreen
+import com.ravikisan.platform.compose.ui.screens.auth.LoginScreen
+import com.ravikisan.platform.compose.ui.screens.auth.ResetPasswordScreen
+import com.ravikisan.platform.compose.ui.screens.auth.SignupScreen
+import com.ravikisan.platform.compose.ui.screens.auth.WelcomeScreen
+import com.ravikisan.platform.compose.ui.screens.practice.PracticeHubScreen
+import com.ravikisan.platform.compose.ui.screens.practice.PracticeQuizScreen
+import com.ravikisan.platform.compose.ui.screens.profile.NotificationsScreen
+import com.ravikisan.platform.compose.ui.screens.profile.ProfileScreen
+import com.ravikisan.platform.compose.ui.screens.search.SearchScreen
+import com.ravikisan.platform.compose.ui.screens.social.CommunityScreen
+import android.app.Activity
+import androidx.compose.ui.platform.LocalContext
+import com.ravikisan.platform.compose.ui.screens.study.CurriculumEntry
+import com.ravikisan.platform.compose.ui.screens.study.CurriculumRouteMap
+import com.ravikisan.platform.compose.ui.screens.study.ChapterDetailScreen
+import com.ravikisan.platform.compose.ui.screens.study.CurriculumScreen
+import com.ravikisan.platform.compose.ui.screens.study.CurriculumSurface
+import com.ravikisan.platform.compose.ui.screens.study.StudyUnitScreen
+import com.ravikisan.platform.compose.ui.screens.study.TopicScreen
+import com.ravikisan.platform.compose.ui.screens.study.SyllabusScreen
+import com.ravikisan.platform.compose.ui.screens.journal.JournalScreen
+import com.ravikisan.platform.compose.ui.screens.studyplan.GoalsScreen
+import com.ravikisan.platform.compose.ui.screens.studyplan.OnboardingScreen
+import com.ravikisan.platform.compose.ui.screens.studyplan.PlannerScreen
+import com.ravikisan.platform.compose.ui.screens.studyplan.ScheduleScreen
+import com.ravikisan.platform.compose.ui.screens.srs.SrsScreen
+import com.ravikisan.platform.compose.ui.screens.mynotes.MyNotesScreen
+import com.ravikisan.platform.compose.ui.screens.mockexams.MockExamScreen
+import com.ravikisan.platform.compose.ui.screens.downloads.DownloadsScreen
+import com.ravikisan.platform.compose.ui.screens.notes.NotesArchiveScreen
+import com.ravikisan.platform.compose.ui.screens.revision.RevisionScreen
+import com.ravikisan.platform.compose.ui.screens.wave2.AnnouncementsScreen
+import com.ravikisan.platform.compose.ui.screens.wave2.ChangelogScreen
+import com.ravikisan.platform.compose.ui.screens.wave2.ExamCountdownScreen
+import com.ravikisan.platform.compose.ui.screens.wave2.FeedbackScreen
+import com.ravikisan.platform.compose.ui.screens.wave2.KnowledgeHubScreen
+import com.ravikisan.platform.compose.ui.screens.wave2.KnowledgeTopicScreen
+import com.ravikisan.platform.compose.ui.screens.wave2.LabDetailScreen
+import com.ravikisan.platform.compose.ui.screens.wave2.LabHubScreen
+import com.ravikisan.platform.compose.ui.screens.wave2.LevelsScreen
+import com.ravikisan.platform.compose.ui.screens.wave2.NoticeScreen
+import com.ravikisan.platform.compose.ui.screens.wave2.PeriodicTableScreen
+import com.ravikisan.platform.compose.ui.screens.wave2.ReferralsScreen
+import com.ravikisan.platform.compose.ui.screens.wave2.SiteIndexScreen
+import com.ravikisan.platform.compose.ui.screens.wave2.StatusScreen
+import com.ravikisan.platform.compose.ui.screens.achievements.AchievementsScreen
+import com.ravikisan.platform.compose.ui.screens.aiquiz.AiQuizHistoryScreen
+import com.ravikisan.platform.compose.ui.screens.analytics.AnalyticsScreen
+import com.ravikisan.platform.compose.ui.screens.bookmarks.BookmarksScreen
+import com.ravikisan.platform.compose.ui.screens.certificates.CertificatesScreen
+import com.ravikisan.platform.compose.ui.screens.dashboard.DashboardScreen
+import com.ravikisan.platform.compose.ui.screens.leaderboard.LeaderboardScreen
+import com.ravikisan.platform.compose.ui.screens.practicehistory.PracticeHistoryScreen
+import com.ravikisan.platform.compose.ui.screens.progress.ProgressScreen
+import com.ravikisan.platform.compose.ui.screens.reportcard.ReportCardScreen
+import com.ravikisan.platform.compose.ui.screens.streaks.StreaksScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiToolsHubScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiMathScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiDeepDiveScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiDiagramsScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiTutorConsoleScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiWorkspaceScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiSubjectsScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiSubjectClassroomScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiHistoryScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiSearchRedirectScreen
+import com.ravikisan.platform.compose.ui.screens.ai.AiClusterNav
+import com.ravikisan.platform.compose.ui.screens.chatnepali.ChatNepaliScreen
+import com.ravikisan.platform.compose.ui.screens.chatgrammar.ChatGrammarScreen
+import com.ravikisan.platform.compose.ui.screens.aiquiz.AiQuizScreen
+import com.ravikisan.platform.compose.ui.screens.corpus.CorpusScreen
+import com.ravikisan.platform.compose.ui.screens.corpus.CorpusItem
+import com.ravikisan.platform.compose.ui.screens.corpus.LegendScreen
+import com.ravikisan.platform.compose.ui.screens.corpus.ManifestBankScreen
+import com.ravikisan.platform.compose.ui.screens.corpus.BankKind
+import com.ravikisan.platform.compose.ui.screens.pyqs.PyqSubjectScreen
+import com.ravikisan.platform.compose.ui.screens.pyqs.PyqsHubScreen
+import com.ravikisan.platform.compose.ui.screens.knowledge.KnowledgeScreen
+import com.ravikisan.platform.compose.ui.screens.knowledge.LessonsScreen
+import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
+import com.ravikisan.platform.compose.ui.screens.billing.BillingScreen
+import com.ravikisan.platform.compose.ui.screens.credits.CreditsScreen
+import com.ravikisan.platform.compose.ui.screens.users.UsersScreen
+import com.ravikisan.platform.compose.ui.screens.profileedit.ProfileEditScreen
+import com.ravikisan.platform.compose.ui.screens.mindmap.MindmapScreen
+import com.ravikisan.platform.compose.ui.screens.exams.ExamHubScreen
+import com.ravikisan.platform.compose.ui.screens.exams.ExamTrackScreen
+import com.ravikisan.platform.compose.ui.screens.quiz.QuizBankScreen
+import com.ravikisan.platform.compose.ui.components.agent.PageAgentContextBus
+import com.ravikisan.platform.compose.ui.components.agent.PageAgentContextResolver
+import com.ravikisan.platform.compose.ui.components.agent.PageAgentOverlay
+import com.ravikisan.platform.compose.ui.components.policy.PolicyScreen
+import com.ravikisan.platform.compose.ui.components.web.WebContentScreen
+
+/**
+ * Typed route names for the app shell. Every destination from the migration
+ * plan §5 priority map is registered here.
+ */
+object Routes {
+    const val HOME = "home"
+    const val SETTINGS = "settings"
+    const val AUTH = "auth"
+    const val AUTH_LOGIN = "auth/login"
+    const val AUTH_SIGNUP = "auth/signup"
+    const val LEARN = "learn"
+    const val STUDY_UNIT = "study/{unitId}"
+    const val CHAPTER_DETAIL = "chapter-detail/{classSlug}/{subjectSlug}/{unitId}"
+    const val TOPIC = "topic/{classSlug}/{subjectSlug}/{unitId}/{topicSlug}"
+    const val SEARCH = "search"
+    const val PRACTICE = "practice"
+    const val QUIZ = "quiz/{quizId}"
+    const val AI_TUTOR = "ai-tutor"
+    const val COMMUNITY = "community"
+    const val PROFILE = "profile"
+    const val NOTIFICATIONS = "notifications"
+
+    // ── Parity-campaign routes (parity plan §2) ─────────────────────────────
+    // Day-1 stubs for every remaining website section, so the parity ledger
+    // starts honest and Worker 4 fills screens without waiting (B0 task 2).
+    const val DASHBOARD = "dashboard"
+    const val ONBOARDING = "onboarding"
+    const val PLANNER = "planner"
+    const val SRS = "srs"
+    const val MOCK_EXAMS = "mock-exams"
+    const val ANALYTICS = "analytics"
+    const val STREAKS = "streaks"
+    const val MY_NOTES = "my-notes"
+    const val DOWNLOADS = "downloads"
+    const val BILLING = "billing"
+    const val REFERRALS = "referrals"
+    const val SITE_INDEX = "site-index"
+    const val LEVELS = "levels"
+    const val EXAMS = "exams"
+    const val REVISION = "revision"
+    const val LEADERBOARD = "leaderboard"
+    const val GOALS = "goals"
+    const val SCHEDULE = "schedule"
+    const val CERTIFICATES = "certificates"
+    const val ANNOUNCEMENTS = "announcements"
+    const val FEEDBACK = "feedback"
+    const val CHANGELOG = "changelog"
+    const val STATUS = "status"
+    const val CLASS_HUB = "class-hub/{slug}"
+    const val CLASS_THEORY = "class-hub/{slug}/theory"
+    const val SUBJECTS = "subjects"
+    const val PYQS = "pyqs"
+    const val OFFICIAL_SYLLABUS = "syllabus"
+    const val PRACTICAL = "practical?subject={subject}&experiment={experiment}"
+    const val LEGEND = "legend"
+    const val NOTES_ARCHIVE = "notes"
+
+    /** Indexed note library: bundled theory notes + searchable concept index. */
+    const val NOTE_LIBRARY = "note-library"
+    const val PROFILE_EDIT = "profile/edit"
+    const val USERS = "users"
+    const val PROGRESS = "progress"
+    const val BOOKMARKS = "bookmarks"
+    const val REPORT_CARD = "report-card"
+    const val CREDITS = "credits"
+    const val ACHIEVEMENTS = "achievements"
+    const val NOTICE = "notice"
+    const val JOURNAL = "journal"
+    const val LAB = "lab"
+    const val LAB_TOPIC = "lab/{id}"
+    const val AD_P_TABLE = "ad-p-table"
+    const val PERIODIC_TABLE = "periodic-table"
+    const val FORMULAS = "formulas?subject={subject}"
+    const val THEOREMS = "theorems"
+    const val DERIVATIONS = "derivations"
+    const val GRAPHS = "graphs"
+    const val SCIENCE_GRAPH_BANK = "science-graph-bank"
+    const val MINDMAP = "mindmap?subject={subject}"
+    const val RESOURCES = "resources"
+    const val RESOURCES_PHYSICS_XI = "resources/physics-xi"
+    const val RESOURCES_MATHEMATICS_XI = "resources/mathematics-xi"
+    const val CHAT_NEPALI = "chat/nepali"
+    const val CHAT_GRAMMAR = "chat/grammar"
+    const val AI_TOOLS = "ai"
+    const val AI_MATH = "ai/math"
+    const val AI_DEEP_DIVE = "ai/deep-dive"
+    const val AI_DIAGRAMS = "ai/diagrams"
+    const val AI_TUTOR_CONSOLE = "ai/tutor"
+    const val AI_SEARCH = "ai/search"
+    const val AI_WORKSPACE = "ai/workspace"
+    const val AI_SUBJECTS = "ai/subjects"
+    const val AI_SUBJECT_CLASSROOM = "ai/subjects/{subject}"
+    const val AI_HISTORY = "ai/history"
+    const val AI_QUIZ = "ai-quiz"
+    const val AI_QUIZ_HISTORY = "ai-quiz/history"
+    const val PRACTICE_HISTORY = "practice/history"
+    const val QUIZ_BANK = "quiz-bank"
+    const val EXAM_COUNTDOWN = "exam-countdown"
+    const val EXAM_NEB = "exams/neb"
+    const val EXAM_CEE = "exams/cee"
+    const val EXAM_IOE = "exams/ioe"
+    const val KNOWLEDGE = "knowledge"
+    const val KNOWLEDGE_PRO = "knowledge/pro"
+    const val KNOWLEDGE_NUMERICAL_PHYSICS = "knowledge/numerical-physics"
+    const val KNOWLEDGE_NUMERICAL_CHEMISTRY = "knowledge/numerical-chemistry"
+    const val KNOWLEDGE_BIOLOGY_DIAGRAMS = "knowledge/biology-diagrams"
+    const val KNOWLEDGE_GRAMMAR = "knowledge/grammar"
+    const val KNOWLEDGE_WRITING = "knowledge/writing"
+    const val KNOWLEDGE_BYAKARAN = "knowledge/byakaran"
+    const val KNOWLEDGE_ANALYTICAL_GEOMETRY = "knowledge/analytical-geometry"
+    const val KNOWLEDGE_TOPIC = "knowledge/{topic}"
+    const val KNOWLEDGE_CHAPTER = "knowledge/{topic}/{chapter}?kind={kind}"
+    const val LESSONS = "lessons"
+    const val LESSON = "lessons/{slug}"
+    const val LEGEND_SUBJECT = "legend/{subject}"
+    const val CORPUS = "corpus/{catalog}?itemId={itemId}&title={title}&level={level}"
+    const val LOKSEWA = "loksewa"
+    const val LOKSEWA_TOPIC = "loksewa/{topic}"
+    const val WORLD_KNOWLEDGE = "world-knowledge"
+    const val WORLD_KNOWLEDGE_TOPIC = "world-knowledge/{topic}"
+    const val PDFS = "pdfs"
+
+    // ── Web-content structure routes (native shell + WebView content) ──────
+    const val MIND_STUDIO = "mind-studio"
+    const val ABOUT = "about"
+    const val WHAT_IT_HAS = "what-it-has"
+    const val FEATURES = "features"
+    const val HOW_IT_WORKS = "how-it-works"
+    const val BLOG = "blog"
+    const val NEB_UPDATES = "neb-updates"
+    const val OFFICIAL_SOURCES = "official-sources"
+    const val CONTACT = "contact"
+    const val HELP = "help"
+    const val SITEMAP_PAGE = "sitemap-page"
+    const val LEGAL_PRIVACY = "legal/privacy"
+    const val LEGAL_TERMS = "legal/terms"
+    const val LEGAL_COOKIES = "legal/cookies"
+    const val LEGAL_PURCHASES = "legal/purchases"
+    const val LEGAL_DATA_SAFETY = "legal/data-safety"
+    const val LEGAL_CONTENT_RATING = "legal/content-rating"
+    const val LEGAL_ATTRIBUTION = "legal/attribution"
+    const val LEGAL_TAKEDOWN = "legal/takedown"
+    const val LEGAL_DELETE_ACCOUNT = "legal/delete-account"
+    const val FORGOT_PASSWORD = "forgot-password"
+    const val RESET_PASSWORD = "reset-password?code={code}&oobCode={oobCode}"
+    const val SCHOOL = "school"
+    const val TEACHERS = "teachers"
+    const val PARENTS = "parents"
+    const val PLANS = "plans"
+    const val AI_QUAD = "ai/quad"
+    const val ADMIN = "admin"
+    const val OWNER = "owner"
+    const val OWNER_USERS = "owner/users"
+    const val OWNER_PREMIUM = "owner/premium"
+    const val CONTROLLER = "controller"
+    const val CEE_ENTRANCE = "cee-entrance"
+    const val IOE_ENTRANCE = "ioe-entrance"
+
+    /** Helper for navigating to a concrete study unit. */
+    fun studyUnit(unitId: String): String {
+        val raw = runCatching { android.net.Uri.decode(unitId) }.getOrDefault(unitId)
+        return "study/${android.net.Uri.encode(raw)}"
+    }
+
+    /** Helper for opening a unit's chapter-detail screen (subject-hub unit card). */
+    fun chapterDetail(classSlug: String, subjectSlug: String, unitId: String) =
+        "chapter-detail/${android.net.Uri.encode(classSlug)}/${android.net.Uri.encode(subjectSlug)}/${android.net.Uri.encode(unitId)}"
+
+    /** Helper for opening a topic screen inside a chapter (chapter-detail topic card). */
+    fun topic(classSlug: String, subjectSlug: String, unitId: String, topicSlug: String) =
+        "topic/${android.net.Uri.encode(classSlug)}/${android.net.Uri.encode(subjectSlug)}/${android.net.Uri.encode(unitId)}/${android.net.Uri.encode(topicSlug)}"
+
+    /** Helper for the native reset-password screen with its recovery proof. */
+    fun resetPassword(code: String? = null, oobCode: String? = null): String {
+        val c = android.net.Uri.encode(code.orEmpty())
+        val o = android.net.Uri.encode(oobCode.orEmpty())
+        return "reset-password?code=$c&oobCode=$o"
+    }
+
+    /** Helper for opening any shared website path in native WebView chrome. */
+    fun webPage(path: String, title: String = "Study View"): String {
+        val cleanPath = if (path.startsWith("/")) path else "/$path"
+        return "web-page?path=${android.net.Uri.encode(cleanPath)}&title=${android.net.Uri.encode(title)}"
+    }
+
+    /**
+     * Route of the FULL home-rail card reader, addressed by the corpus path the
+     * card was loaded from (`visuals/rails/<class>/<subject>/<unit>/<file>`).
+     */
+    const val RAIL_CARD = "rail-card?path={path}"
+
+    fun railCard(path: String): String = "rail-card?path=${android.net.Uri.encode(path)}"
+
+    fun classTheory(classSlug: String, subjectSlug: String): String {
+        val track = android.net.Uri.encode(classSlug)
+        val subject = android.net.Uri.encode(subjectSlug)
+        return "class-hub/$subject/theory?classSlug=$track"
+    }
+
+    /** Helper for navigating to a concrete quiz. */
+    fun quiz(quizId: String): String {
+        val raw = runCatching { android.net.Uri.decode(quizId) }.getOrDefault(quizId)
+        return "quiz/${android.net.Uri.encode(raw)}"
+    }
+
+    fun lesson(slug: String) = "lessons/${android.net.Uri.encode(slug)}"
+
+    /** /practical, /practical/{subject} or /practical/{subject}/{experiment}. */
+    fun practical(subject: String? = null, experiment: String? = null): String {
+        val s = android.net.Uri.encode(subject.orEmpty())
+        val e = android.net.Uri.encode(experiment.orEmpty())
+        return "practical?subject=$s&experiment=$e"
+    }
+
+    fun knowledgeTopic(topic: String) = "knowledge/${android.net.Uri.encode(topic)}"
+
+    fun knowledgeChapter(topic: String, chapter: String, kind: String = "theory"): String {
+        val query = listOf("kind" to kind).joinToString("&") { (key, value) -> "$key=${android.net.Uri.encode(value)}" }
+        return "knowledge/${android.net.Uri.encode(topic)}/${android.net.Uri.encode(chapter)}?$query"
+    }
+
+    fun legendSubject(subject: String) = "legend/${android.net.Uri.encode(subject)}"
+
+    fun corpus(
+        catalog: String,
+        itemId: String? = null,
+        title: String? = null,
+        level: StudyAccessLevel = StudyAccessLevel.PLUS,
+    ): String {
+        val query = listOfNotNull(
+            itemId?.let { "itemId" to it },
+            title?.let { "title" to it },
+            "level" to level.name.lowercase(),
+        ).joinToString("&") { (key, value) -> "$key=${android.net.Uri.encode(value)}" }
+        return "corpus/${android.net.Uri.encode(catalog)}?$query"
+    }
+}
+
+/**
+ * Parity registry — THE machine-readable map from website sections to native
+ * destinations. Parsed by scripts/ci/native-parity-check.mjs (parity plan
+ * Appendix A); owned by Agent 1 (parity plan §0.2).
+ *
+ * Three disjoint lists:
+ *  • [live]        web href → already-real native route (explicit composable).
+ *  • [stubs]       web href → day-1 placeholder route; Worker 4 promotes by
+ *                  moving the entry to [live] + writing the real screen.
+ *  • [exceptions]  documented web-only pages (parity plan §1: owner console,
+ *                  blog authoring, marketing/legal edge pages).
+ * A website section in NONE of the three fails `native-parity-check`.
+ */
+object WebParity {
+    data class Stub(val web: String, val route: String, val title: String)
+
+    /** Website sections already native-live (verified by the parity script). */
+    val live: Map<String, String> = mapOf(
+        "/home" to Routes.HOME,
+        "/community" to Routes.COMMUNITY,
+        "/ask" to Routes.AI_TUTOR,
+        "/chat" to Routes.AI_TUTOR, // same Veer chat surface
+        "/ai/community" to Routes.COMMUNITY,
+        "/search" to Routes.SEARCH,
+        "/practice" to Routes.PRACTICE,
+        "/profile" to Routes.PROFILE,
+        "/settings" to Routes.SETTINGS,
+        "/notifications" to Routes.NOTIFICATIONS,
+        "/syllabus/additions" to Routes.LEARN, // plan §2: "Syllabus by Year → learn (already live)"
+        // Wave 1 — device-local goals and the matching website journal placeholder
+        "/onboarding" to Routes.ONBOARDING,
+        "/goals" to Routes.GOALS,
+        "/schedule" to Routes.SCHEDULE,
+        "/journal" to Routes.JOURNAL,
+        // Wave 1 — study tools, personal stores, readers & curriculum family
+        "/planner" to Routes.PLANNER,
+        "/srs" to Routes.SRS,
+        "/my-notes" to Routes.MY_NOTES,
+        "/downloads" to Routes.DOWNLOADS,
+        "/notes" to Routes.NOTES_ARCHIVE,
+        "/note-library" to Routes.NOTE_LIBRARY,
+        "/revision" to Routes.REVISION,
+        "/mock-exams" to Routes.MOCK_EXAMS,
+        "/class-11-notes" to Routes.CLASS_HUB,
+        "/class-12-notes" to Routes.CLASS_HUB,
+        // Classes 6–10 (static website syllabus; shared CLASS_HUB surface)
+        "/class-6-notes" to Routes.CLASS_HUB,
+        "/class-7-notes" to Routes.CLASS_HUB,
+        "/class-8-notes" to Routes.CLASS_HUB,
+        "/class-9-notes" to Routes.CLASS_HUB,
+        "/class-10-notes" to Routes.CLASS_HUB,
+        "/class-6-notes/nepali" to Routes.CLASS_HUB,
+        "/class-6-notes/english" to Routes.CLASS_HUB,
+        "/class-6-notes/mathematics" to Routes.CLASS_HUB,
+        "/class-6-notes/science" to Routes.CLASS_HUB,
+        "/class-6-notes/social-studies" to Routes.CLASS_HUB,
+        "/class-7-notes/nepali" to Routes.CLASS_HUB,
+        "/class-7-notes/english" to Routes.CLASS_HUB,
+        "/class-7-notes/mathematics" to Routes.CLASS_HUB,
+        "/class-7-notes/science" to Routes.CLASS_HUB,
+        "/class-7-notes/social-studies" to Routes.CLASS_HUB,
+        "/class-8-notes/nepali" to Routes.CLASS_HUB,
+        "/class-8-notes/english" to Routes.CLASS_HUB,
+        "/class-8-notes/mathematics" to Routes.CLASS_HUB,
+        "/class-8-notes/science" to Routes.CLASS_HUB,
+        "/class-8-notes/social-studies" to Routes.CLASS_HUB,
+        "/class-9-notes/nepali" to Routes.CLASS_HUB,
+        "/class-9-notes/english" to Routes.CLASS_HUB,
+        "/class-9-notes/mathematics" to Routes.CLASS_HUB,
+        "/class-9-notes/science" to Routes.CLASS_HUB,
+        "/class-9-notes/social-studies" to Routes.CLASS_HUB,
+        "/class-10-notes/nepali" to Routes.CLASS_HUB,
+        "/class-10-notes/english" to Routes.CLASS_HUB,
+        "/class-10-notes/mathematics" to Routes.CLASS_HUB,
+        "/class-10-notes/science" to Routes.CLASS_HUB,
+        "/class-10-notes/social-studies" to Routes.CLASS_HUB,
+        "/class-11-notes/physics" to Routes.CLASS_HUB,
+        "/class-11-notes/physics/theory" to Routes.CLASS_THEORY,
+        "/class-11-notes/chemistry" to Routes.CLASS_HUB,
+        "/class-11-notes/chemistry/theory" to Routes.CLASS_THEORY,
+        "/class-11-notes/biology" to Routes.CLASS_HUB,
+        "/class-11-notes/biology/theory" to Routes.CLASS_THEORY,
+        "/class-11-notes/mathematics" to Routes.CLASS_HUB,
+        "/class-11-notes/mathematics/theory" to Routes.CLASS_THEORY,
+        "/class-11-notes/english" to Routes.CLASS_HUB,
+        "/class-11-notes/english/theory" to Routes.CLASS_THEORY,
+        "/class-11-notes/nepali" to Routes.CLASS_HUB,
+        "/class-11-notes/nepali/theory" to Routes.CLASS_THEORY,
+        "/class-12-notes/physics" to Routes.CLASS_HUB,
+        "/class-12-notes/physics/theory" to Routes.CLASS_THEORY,
+        "/class-12-notes/chemistry" to Routes.CLASS_HUB,
+        "/class-12-notes/chemistry/theory" to Routes.CLASS_THEORY,
+        "/class-12-notes/biology" to Routes.CLASS_HUB,
+        "/class-12-notes/biology/theory" to Routes.CLASS_THEORY,
+        "/class-12-notes/mathematics" to Routes.CLASS_HUB,
+        "/class-12-notes/mathematics/theory" to Routes.CLASS_THEORY,
+        "/class-12-notes/english" to Routes.CLASS_HUB,
+        "/class-12-notes/english/theory" to Routes.CLASS_THEORY,
+        "/class-12-notes/nepali" to Routes.CLASS_HUB,
+        "/class-12-notes/nepali/theory" to Routes.CLASS_THEORY,
+        // D2/D3/D4 — chapter-detail + topic screens (website href templates).
+        "/class-11-notes/{subject}/chapters/{unit}" to Routes.CHAPTER_DETAIL,
+        "/class-12-notes/{subject}/chapters/{unit}" to Routes.CHAPTER_DETAIL,
+        "/class-11-notes/{subject}/chapters/{unit}/topics/{topic}" to Routes.TOPIC,
+        "/class-12-notes/{subject}/chapters/{unit}/topics/{topic}" to Routes.TOPIC,
+        "/subjects" to Routes.SUBJECTS,
+        "/syllabus" to Routes.OFFICIAL_SYLLABUS,
+        // Wave 2 — Labs & interactives (6)
+        "/lab" to Routes.LAB,
+        "/lab/3d" to Routes.LAB_TOPIC,
+        "/lab/bio-3d-organelles" to Routes.LAB_TOPIC,
+        "/lab/theory" to Routes.LAB_TOPIC,
+        "/ad-p-table" to Routes.AD_P_TABLE,
+        "/periodic-table" to Routes.PERIODIC_TABLE,
+        // Wave 2 — General-knowledge banks (8)
+        "/loksewa" to Routes.LOKSEWA,
+        "/loksewa/geography-of-nepal" to Routes.LOKSEWA_TOPIC,
+        "/loksewa/history" to Routes.LOKSEWA_TOPIC,
+        "/loksewa/environment" to Routes.LOKSEWA_TOPIC,
+        "/world-knowledge" to Routes.WORLD_KNOWLEDGE,
+        "/world-knowledge/general-knowledge" to Routes.WORLD_KNOWLEDGE_TOPIC,
+        "/world-knowledge/current-affairs" to Routes.WORLD_KNOWLEDGE_TOPIC,
+        "/world-knowledge/global-topics" to Routes.WORLD_KNOWLEDGE_TOPIC,
+        // Wave 2 — News & thin surfaces (9)
+        "/announcements" to Routes.ANNOUNCEMENTS,
+        "/changelog" to Routes.CHANGELOG,
+        "/notice" to Routes.NOTICE,
+        "/exam-countdown" to Routes.EXAM_COUNTDOWN,
+        "/referrals" to Routes.REFERRALS,
+        "/site-index" to Routes.SITE_INDEX,
+        "/levels" to Routes.LEVELS,
+        "/feedback" to Routes.FEEDBACK,
+        "/status" to Routes.STATUS,
+        // Wave 3 Cluster A — progress and quiz history (11)
+        "/dashboard" to Routes.DASHBOARD,
+        "/progress" to Routes.PROGRESS,
+        "/report-card" to Routes.REPORT_CARD,
+        "/streaks" to Routes.STREAKS,
+        "/achievements" to Routes.ACHIEVEMENTS,
+        "/ai-quiz/history" to Routes.AI_QUIZ_HISTORY,
+        "/leaderboard" to Routes.LEADERBOARD,
+        "/certificates" to Routes.CERTIFICATES,
+        "/analytics" to Routes.ANALYTICS,
+        "/bookmarks" to Routes.BOOKMARKS,
+        "/practice/history" to Routes.PRACTICE_HISTORY,
+        // Wave 3 Cluster B — manifest corpus and native math (12)
+        "/pyqs" to Routes.PYQS,
+        // Bare route: destination declares subject arg with default "" —
+        // the template would pass the literal "{subject}" through.
+        "/formulas" to Routes.FORMULAS,
+        "/practical" to Routes.PRACTICAL,
+        "/legend" to Routes.LEGEND,
+        "/theorems" to Routes.THEOREMS,
+        "/derivations" to Routes.DERIVATIONS,
+        "/graphs" to Routes.GRAPHS,
+        "/science-graph-bank" to Routes.SCIENCE_GRAPH_BANK,
+        "/resources" to Routes.RESOURCES,
+        "/resources/physics-xi" to Routes.RESOURCES_PHYSICS_XI,
+        "/resources/mathematics-xi" to Routes.RESOURCES_MATHEMATICS_XI,
+        "/pdfs" to Routes.PDFS,
+        // Wave 3 Cluster C — knowledge bank and lessons (10)
+        "/knowledge" to Routes.KNOWLEDGE,
+        "/knowledge/pro" to Routes.KNOWLEDGE_PRO,
+        "/knowledge/numerical-physics" to Routes.KNOWLEDGE_NUMERICAL_PHYSICS,
+        "/knowledge/numerical-chemistry" to Routes.KNOWLEDGE_NUMERICAL_CHEMISTRY,
+        "/knowledge/biology-diagrams" to Routes.KNOWLEDGE_BIOLOGY_DIAGRAMS,
+        "/knowledge/grammar" to Routes.KNOWLEDGE_GRAMMAR,
+        "/knowledge/writing" to Routes.KNOWLEDGE_WRITING,
+        "/knowledge/byakaran" to Routes.KNOWLEDGE_BYAKARAN,
+        "/knowledge/analytical-geometry" to Routes.KNOWLEDGE_ANALYTICAL_GEOMETRY,
+        "/lessons" to Routes.LESSONS,
+        // Wave 3 Cluster D — AI surfaces (12)
+        "/chat/nepali" to Routes.CHAT_NEPALI,
+        "/chat/grammar" to Routes.CHAT_GRAMMAR,
+        "/ai" to Routes.AI_TOOLS,
+        "/ai/math" to Routes.AI_MATH,
+        "/ai/deep-dive" to Routes.AI_DEEP_DIVE,
+        "/ai/diagrams" to Routes.AI_DIAGRAMS,
+        "/ai/tutor" to Routes.AI_TUTOR_CONSOLE,
+        "/ai/search" to Routes.AI_SEARCH,
+        "/ai/workspace" to Routes.AI_WORKSPACE,
+        "/ai/subjects" to Routes.AI_SUBJECTS,
+        "/ai/history" to Routes.AI_HISTORY,
+        "/ai-quiz" to Routes.AI_QUIZ,
+        // Wave 3 Cluster E — account and exam aggregation (10)
+        "/billing" to Routes.BILLING,
+        "/credits" to Routes.CREDITS,
+        "/users" to Routes.USERS,
+        "/profile/edit" to Routes.PROFILE_EDIT,
+        // Web Info "Details" tab — native record editor shows every public field.
+        "/profile/details" to Routes.PROFILE_EDIT,
+        // Bare route, same reason as /formulas above.
+        "/mindmap" to Routes.MINDMAP,
+        "/exams" to Routes.EXAMS,
+        "/exams/neb" to Routes.EXAM_NEB,
+        "/exams/cee" to Routes.EXAM_CEE,
+        "/exams/ioe" to Routes.EXAM_IOE,
+        "/cee-entrance" to Routes.CEE_ENTRANCE,
+        "/ioe-entrance" to Routes.IOE_ENTRANCE,
+        "/quiz" to Routes.QUIZ_BANK,
+        // Native structure + WebView content pages
+        "/mind-studio" to Routes.MIND_STUDIO,
+        "/about" to Routes.ABOUT,
+        "/what-it-has" to Routes.WHAT_IT_HAS,
+        "/features" to Routes.FEATURES,
+        "/how-it-works" to Routes.HOW_IT_WORKS,
+        "/blog" to Routes.BLOG,
+        "/neb-updates" to Routes.NEB_UPDATES,
+        "/official-sources" to Routes.OFFICIAL_SOURCES,
+        "/contact" to Routes.CONTACT,
+        "/help" to Routes.HELP,
+        "/sitemap-page" to Routes.SITEMAP_PAGE,
+        "/legal/privacy" to Routes.LEGAL_PRIVACY,
+        "/legal/terms" to Routes.LEGAL_TERMS,
+        "/legal/cookies" to Routes.LEGAL_COOKIES,
+        "/legal/purchases" to Routes.LEGAL_PURCHASES,
+        "/legal/data-safety" to Routes.LEGAL_DATA_SAFETY,
+        "/legal/content-rating" to Routes.LEGAL_CONTENT_RATING,
+        "/legal/attribution" to Routes.LEGAL_ATTRIBUTION,
+        "/legal/takedown" to Routes.LEGAL_TAKEDOWN,
+        "/school" to Routes.SCHOOL,
+        "/teachers" to Routes.TEACHERS,
+        "/parents" to Routes.PARENTS,
+        "/plans" to Routes.PLANS,
+    )
+
+    /**
+     * Owner-only and auxiliary web routes wired natively. `/owner` and
+     * `/owner/users` now resolve to native owner screens (OwnerGate); the rest
+     * are WebView structure routes. All of them are in the nav registry so a
+     * deep link can still reach them.
+     */
+    val webViewRoutes: Map<String, String> = mapOf(
+        "/ai/quad" to Routes.AI_QUAD,
+        "/admin" to Routes.ADMIN,
+        "/owner" to Routes.OWNER,
+        "/owner/users" to Routes.OWNER_USERS,
+        "/controller" to Routes.CONTROLLER,
+        "/legal/delete-account" to Routes.LEGAL_DELETE_ACCOUNT,
+    )
+
+    val stubs: List<Stub> = emptyList()
+
+    /**
+     * Documented web-only pages beyond the section-level exceptions (the
+     * whole "owner" nav section and ownerOnly items are exceptions by plan §1).
+     */
+    val exceptions: Set<String> = emptySet()
+
+    private fun exception(href: String) = href
+}
+
+/** App links handled by the shell (see AndroidManifest.xml intent filters). */
+object DeepLinks {
+    const val CUSTOM = "rn://app"
+    const val WEB_ROOT = "https://harindrasah.com.np"
+}
+
+/**
+ * One-shot navigation channel for intents that arrive while the app is
+ * running or cold-starting: [MainActivity] parses FCM payload extras
+ * (`navigateTo`, `roomId`) and posts the destination route here; the shell
+ * consumes it exactly once after the NavHost is up.
+ */
+object PendingRoute {
+    val route = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
+
+    fun post(target: String) {
+        route.value = target
+    }
+
+    fun consume() {
+        route.value = null
+    }
+}
+
+/**
+ * App frame tabs — the website's `APP_TABS` (Home / Learn / AI Tools /
+ * Community / Info; see `frontend/lib/core/navigation.ts`), resolved to the
+ * native routes the website hrefs map to. Order, labels and icons are the
+ * web's, not an invented set.
+ */
+private val topDestinations: List<AppTab> = APP_TABS
+
+private fun NavHostController.navigateSafely(
+    route: String,
+    builder: androidx.navigation.NavOptionsBuilder.() -> Unit = {},
+) {
+    runCatching { navigate(route, builder) }
+        .onFailure { android.util.Log.e("RnNavHost", "Navigation failed for $route", it) }
+}
+
+private fun NavHostController.popBackSafely() {
+    if (previousBackStackEntry != null) {
+        runCatching { popBackStack() }
+    }
+}
+
+@Composable
+private fun KnowledgeRoute(
+    navController: NavHostController,
+    topic: String?,
+    chapterId: String? = null,
+    kind: String = "theory",
+    onOpenPath: (String) -> Unit,
+    onOpenNativeRoute: (String) -> Unit,
+) {
+    KnowledgeScreen(
+        topic = topic,
+        chapterId = chapterId,
+        kind = kind,
+        onBack = { navController.popBackSafely() },
+        onOpenTopic = { onOpenNativeRoute(Routes.knowledgeTopic(it)) },
+        onOpenChapter = { section, chapter, selectedKind ->
+            onOpenNativeRoute(Routes.knowledgeChapter(section, chapter, selectedKind))
+        },
+        onOpenPath = onOpenPath,
+        onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+        onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+    )
+}
+
+@Composable
+fun RnNavHost() {
+    val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = backStackEntry?.destination
+
+    // FCM deep links (RnFirebaseMessagingService puts `navigateTo`/`roomId`
+    // extras on the launch intent): navigate once, exactly.
+    val pendingRoute by PendingRoute.route.collectAsState()
+    // Declared before the splash block: the splash holds until identification ends.
+    val shellViewModel: AppShellViewModel = hiltViewModel()
+    val shellState by shellViewModel.state.collectAsStateWithLifecycle()
+    var showOpeningSplash by rememberSaveable { mutableStateOf(true) }
+    // Hold the splash until the account is identified (tier resolved), with a
+    // minimum brand beat and a hard cap so a slow network never traps the splash.
+    LaunchedEffect(showOpeningSplash, pendingRoute, shellState.identifying) {
+        if (!showOpeningSplash) return@LaunchedEffect
+        if (pendingRoute != null) {
+            showOpeningSplash = false
+            return@LaunchedEffect
+        }
+        delay(600L)
+        if (shellState.identifying) {
+            withTimeoutOrNull(2500L) {
+                snapshotFlow { shellState.identifying }.first { !it }
+            }
+        }
+        showOpeningSplash = false
+    }
+    LaunchedEffect(pendingRoute) {
+        pendingRoute?.let { target ->
+            navController.navigateSafely(target) { launchSingleTop = true }
+            PendingRoute.consume()
+        }
+    }
+
+    val onTopLevelTab = topDestinations.any { dest ->
+        currentDestination?.hierarchy?.any { it.route == dest.route } == true
+    }
+    val openNativeRoute: (String) -> Unit = { route ->
+        navController.navigateSafely(route) { launchSingleTop = true }
+    }
+    val openCorpusItem: (String, CorpusItem) -> Unit = { catalog, item ->
+        val level = if (catalog in setOf("theorem-index", "derivations-data", "graphs", "resources-xi", "docs-catalog")) {
+            StudyAccessLevel.PRO
+        } else {
+            StudyAccessLevel.PLUS
+        }
+        openNativeRoute(Routes.corpus(catalog, item.id, item.title, level))
+    }
+    val resolveKnownNativeRoute: (String) -> String? = { rawHref ->
+        // Recovery links carry query/hash proofs; compare on the bare path.
+        val href = rawHref.substringBefore('?').substringBefore('#')
+        val parts = href.trim('/').split('/')
+        when {
+            href == "/" -> Routes.HOME
+            parts.size == 4 && parts[2] == "chapters" -> Routes.studyUnit(android.net.Uri.encode("${parts[0]}:${parts[1]}:${parts[3]}"))
+            href.startsWith("/lab/") -> Routes.LAB_TOPIC.replace("{id}", android.net.Uri.encode(href.removePrefix("/lab/")))
+            href == "/mindmap" -> "mindmap"
+            // /<track>/<subject>/mindmap opens the hub filtered to that subject.
+            href.endsWith("/mindmap") -> {
+                val subject = href.trim('/').split('/').getOrNull(1)
+                if (subject.isNullOrBlank()) "mindmap"
+                else Routes.MINDMAP.replace("{subject}", android.net.Uri.encode(subject))
+            }
+            // Subject sub-pages that have a native bank surface: open the
+            // native screen instead of a generic WebView page.
+            parts.size >= 3 && parts[0].endsWith("-notes") && parts[2] == "formulas" ->
+                Routes.FORMULAS.replace("{subject}", android.net.Uri.encode(parts[1]))
+            parts.size >= 3 && parts[0].endsWith("-notes") && parts[2] == "pyqs" -> Routes.PYQS
+            href == "/practical" -> Routes.practical()
+            href.startsWith("/practical/") -> {
+                val segments = href.removePrefix("/practical/").trim('/').split('/')
+                Routes.practical(segments.getOrNull(0), segments.getOrNull(1))
+            }
+            href.startsWith("/lessons/") -> Routes.lesson(href.removePrefix("/lessons/"))
+            href.startsWith("/legend/") -> Routes.legendSubject(href.removePrefix("/legend/"))
+            href.startsWith("/knowledge/") && parts.size == 2 -> Routes.knowledgeTopic(parts[1])
+            href.startsWith("/knowledge/") && parts.size >= 3 -> Routes.knowledgeChapter(parts[1], parts[2])
+            href == "/forgot-password" -> Routes.FORGOT_PASSWORD
+            // Reset links (Supabase `code` or Firebase `oobCode`, query or hash).
+            href == "/reset-password" -> {
+                val query = rawHref.substringAfter('?', "").substringBefore('#')
+                val hash = rawHref.substringAfter('#', "")
+                val params = listOf(query, hash).filter { it.isNotEmpty() }
+                    .joinToString("&")
+                    .split('&')
+                    .filter { it.contains('=') }
+                    .associate { it.substringBefore('=') to it.substringAfter('=') }
+                Routes.resetPassword(
+                    code = params["code"],
+                    oobCode = params["oobCode"],
+                )
+            }
+            // Native study paths pushed by the subject-hub unit card and
+            // chapter-detail topic cards (D2/D3/D4): already route-shaped, so
+            // pass through verbatim to reach the new destinations.
+            parts.size == 4 && parts[0] == "chapter-detail" -> parts.joinToString("/")
+            parts.size == 5 && parts[0] == "topic" -> parts.joinToString("/")
+            else -> CurriculumRouteMap.nativeRouteForPath(href)
+                ?: WebParity.live[href]
+                ?: AiClusterNav.routeForWebHref(href)
+                ?: WebParity.webViewRoutes[href]
+        }
+    }
+    val openPath: (String) -> Unit = { href ->
+        val cleanHref = href.trim()
+        if (cleanHref.isNotEmpty()) {
+            val route = resolveKnownNativeRoute(cleanHref)
+                ?: if (cleanHref.startsWith("/")) {
+                    val slugTitle = cleanHref.trim('/').substringAfterLast('/')
+                        .replace('-', ' ')
+                        .replaceFirstChar { it.uppercase() }
+                        .ifBlank { "Study View" }
+                    Routes.webPage(cleanHref, slugTitle)
+                } else {
+                    null
+                }
+            if (route != null) openNativeRoute(route)
+        }
+    }
+    val openWebOrNative: (String) -> Boolean = { targetPath ->
+        val resolved = resolveKnownNativeRoute(targetPath)
+        if (resolved != null) {
+            openNativeRoute(resolved)
+            true
+        } else {
+            false
+        }
+    }
+
+    val appContext = LocalContext.current.applicationContext
+    val fcmRegistrar = com.ravikisan.platform.compose.LocalFcmRegistrar.current
+    val themePref = remember(appContext) {
+        com.ravikisan.platform.compose.core.theme.ThemePreference(appContext)
+    }
+    val themeMode by themePref.observeThemeMode().collectAsStateWithLifecycle()
+    val themesEnabled by themePref.observeThemesEnabled().collectAsStateWithLifecycle()
+    val themeIntensity by themePref.observeThemeIntensity().collectAsStateWithLifecycle()
+    val isDarkSurface = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val drawerState = rememberDrawerState(DrawerValue.Closed)
+    val coroutineScope = rememberCoroutineScope()
+
+    LaunchedEffect(currentDestination?.route, shellState.user?.id) {
+        shellViewModel.refresh()
+    }
+    val goTopLevel: (String) -> Unit = { route ->
+        if (currentDestination?.route != route) {
+            // Standard tab behaviour: save/restore each tab's stack + scroll
+            // so Learn → Unit → Home → Learn returns to the unit, not the root.
+            navController.navigateSafely(route) {
+                popUpTo(navController.graph.startDestinationId) { saveState = true }
+                launchSingleTop = true
+                restoreState = true
+            }
+        } else {
+            // Tapping the already-active tab pops back to that tab's root.
+            navController.popBackStack(route, inclusive = false)
+        }
+    }
+
+    // Owner directive: AI tools are Plus, Pro and Owner only in the app too.
+    // Below Plus (Member/guest) every AI destination renders the locked card
+    // instead of the tool, exactly like the website's minLevel: "plus" rows.
+    val plusOnly: @Composable (content: @Composable () -> Unit) -> Unit = { content ->
+        if (shellState.access.rank >= StudyAccessLevel.PLUS.rank) {
+            content()
+        } else {
+            com.ravikisan.platform.compose.ui.screens.mynotes.SectionLockedCard(
+                title = "AI Tools",
+                description = "Veer chat, quizzes, diagrams and the AI studio are not included in your plan.",
+                onGoHome = { goTopLevel(Routes.HOME) },
+            )
+        }
+    }
+
+    // The website's section ladder (frontend/lib/core/navigation.ts
+    // minLevel per href), enforced on the native destination so the app
+    // cannot open a page above the viewer's rung:
+    //   plus  → AI studio, exams/entrance, labs, curriculum, practice,
+    //           planner/SRS/search/syllabus/community/leaderboard …
+    //   pro   → analytics, journal, knowledge hubs, Loksewa/world
+    //           knowledge, mock exams, PDFs, site index, levels …
+    //   owner → offline downloads, mind studio.
+    // Member-level sections and guest-visible pages stay ungated.
+    val webTier: (String) -> StudyAccessLevel = { route ->
+        val path = route.substringBefore('?')
+        fun under(prefix: String, min: StudyAccessLevel): StudyAccessLevel? =
+            if (path == prefix || path.startsWith("$prefix/") || path.startsWith("$prefix?")) min else null
+        listOf(
+            under(Routes.HOME, StudyAccessLevel.GUEST),
+            under("community", StudyAccessLevel.GUEST),
+            under("web-page", StudyAccessLevel.GUEST),
+            under("exams/cee", StudyAccessLevel.GUEST),
+            under("exams/ioe", StudyAccessLevel.GUEST),
+            under("exams", StudyAccessLevel.GUEST),
+            under(Routes.ONBOARDING, StudyAccessLevel.GUEST),
+            under(Routes.PLANS, StudyAccessLevel.GUEST),
+            under("dashboard", StudyAccessLevel.MEMBER),
+            under("goals", StudyAccessLevel.MEMBER),
+            under("settings", StudyAccessLevel.MEMBER),
+            under("profile", StudyAccessLevel.MEMBER),
+            under("notifications", StudyAccessLevel.MEMBER),
+            under("progress", StudyAccessLevel.MEMBER),
+            under("bookmarks", StudyAccessLevel.MEMBER),
+            under("streaks", StudyAccessLevel.MEMBER),
+            under("billing", StudyAccessLevel.MEMBER),
+            under("credits", StudyAccessLevel.MEMBER),
+            under("achievements", StudyAccessLevel.MEMBER),
+            under("announcements", StudyAccessLevel.MEMBER),
+            under("changelog", StudyAccessLevel.MEMBER),
+            under("feedback", StudyAccessLevel.MEMBER),
+            under("status", StudyAccessLevel.MEMBER),
+            under("notice", StudyAccessLevel.MEMBER),
+            under("users", StudyAccessLevel.MEMBER),
+            under(Routes.MY_NOTES, StudyAccessLevel.MEMBER),
+            under(Routes.DOWNLOADS, StudyAccessLevel.OWNER),
+            under(Routes.MIND_STUDIO, StudyAccessLevel.OWNER),
+            under(Routes.AD_P_TABLE, StudyAccessLevel.PLUS),
+            under("lab", StudyAccessLevel.PLUS),
+            under("class-hub", StudyAccessLevel.PLUS),
+            under("subjects", StudyAccessLevel.PLUS),
+            under("syllabus", StudyAccessLevel.PLUS),
+            under("pyqs", StudyAccessLevel.PLUS),
+            under("practical", StudyAccessLevel.PLUS),
+            under("legend", StudyAccessLevel.PLUS),
+            under("notes", StudyAccessLevel.PLUS),
+            under("search", StudyAccessLevel.PLUS),
+            under("planner", StudyAccessLevel.PLUS),
+            under("srs", StudyAccessLevel.PLUS),
+            under("practice", StudyAccessLevel.PLUS),
+            under("quiz-bank", StudyAccessLevel.PLUS),
+            under("revision", StudyAccessLevel.PLUS),
+            under("leaderboard", StudyAccessLevel.PLUS),
+            under("schedule", StudyAccessLevel.PLUS),
+            under("certificates", StudyAccessLevel.PLUS),
+            under("referrals", StudyAccessLevel.PLUS),
+            under("formulas", StudyAccessLevel.PLUS),
+            under("mindmap", StudyAccessLevel.PLUS),
+            under("resources", StudyAccessLevel.PLUS),
+            under("exams/neb", StudyAccessLevel.PLUS),
+            under("analytics", StudyAccessLevel.PRO),
+            under("journal", StudyAccessLevel.PRO),
+            under("knowledge", StudyAccessLevel.PRO),
+            under("loksewa", StudyAccessLevel.PRO),
+            under("world-knowledge", StudyAccessLevel.PRO),
+            under("mock-exams", StudyAccessLevel.PRO),
+            under("pdfs", StudyAccessLevel.PRO),
+            under("site-index", StudyAccessLevel.PRO),
+            under("levels", StudyAccessLevel.PRO),
+            under("periodic-table", StudyAccessLevel.PRO),
+            under("theorems", StudyAccessLevel.PRO),
+            under("derivations", StudyAccessLevel.PRO),
+            under("graphs", StudyAccessLevel.PRO),
+            under("science-graph-bank", StudyAccessLevel.PRO),
+            under("lessons", StudyAccessLevel.PRO),
+            under("exam-countdown", StudyAccessLevel.PRO),
+        ).filterNotNull().maxByOrNull { it.rank } ?: StudyAccessLevel.GUEST
+    }
+    val tierGate: @Composable (
+        route: String,
+        label: String,
+        content: @Composable () -> Unit,
+    ) -> Unit = { route, label, content ->
+        val required = webTier(route)
+        if (shellState.access.rank >= required.rank) {
+            content()
+        } else {
+            com.ravikisan.platform.compose.ui.screens.mynotes.SectionLockedCard(
+                title = label,
+                description = "$label is not included in your plan. See Plans for what each plan includes.",
+                onGoHome = { goTopLevel(Routes.HOME) },
+            )
+        }
+    }
+
+    val topLevelRouteSet = remember { topDestinations.map { it.route }.toSet() }
+    val ownTopBarRoutes = remember {
+        setOf(
+            Routes.AUTH,
+            Routes.AUTH_LOGIN,
+            Routes.AUTH_SIGNUP,
+            Routes.STUDY_UNIT,
+            "web-page?path={path}&title={title}",
+            Routes.MIND_STUDIO,
+            Routes.ABOUT,
+            Routes.WHAT_IT_HAS,
+            Routes.FEATURES,
+            Routes.HOW_IT_WORKS,
+            Routes.BLOG,
+            Routes.NEB_UPDATES,
+            Routes.CONTACT,
+            Routes.HELP,
+            Routes.SITEMAP_PAGE,
+            Routes.LEGAL_PRIVACY,
+            Routes.LEGAL_TERMS,
+            Routes.LEGAL_COOKIES,
+            Routes.LEGAL_PURCHASES,
+            Routes.LEGAL_DATA_SAFETY,
+            Routes.LEGAL_CONTENT_RATING,
+            Routes.LEGAL_ATTRIBUTION,
+            Routes.LEGAL_TAKEDOWN,
+            Routes.LEGAL_DELETE_ACCOUNT,
+            Routes.FORGOT_PASSWORD,
+            Routes.RESET_PASSWORD,
+            Routes.SCHOOL,
+            Routes.TEACHERS,
+            Routes.PARENTS,
+            Routes.PLANS,
+            Routes.AI_QUAD,
+            Routes.ADMIN,
+            Routes.CONTROLLER,
+        )
+    }
+    val modalRouteSet = remember {
+        setOf(
+            Routes.AUTH,
+            Routes.AUTH_LOGIN,
+            Routes.AUTH_SIGNUP,
+            Routes.SEARCH,
+            Routes.NOTIFICATIONS,
+            Routes.SETTINGS,
+            Routes.FORGOT_PASSWORD,
+            Routes.RESET_PASSWORD,
+        )
+    }
+
+    val currentRoute = currentDestination?.route
+    val showShellChrome = currentRoute == null || currentRoute !in ownTopBarRoutes
+    // Bottom bar stays one tap away on deep screens (study unit, web, legal);
+    // only the auth flow hides it (own full-screen intro/forms).
+    val showBottomBar = currentRoute == null || currentRoute !in setOf(
+        Routes.AUTH, Routes.AUTH_LOGIN, Routes.AUTH_SIGNUP,
+        Routes.FORGOT_PASSWORD, Routes.RESET_PASSWORD,
+    )
+    val canNavigateBack = !onTopLevelTab && navController.previousBackStackEntry != null
+    val activeBottomTabRoute = remember(currentRoute) {
+        when {
+            currentRoute == null -> Routes.HOME
+            currentRoute in topLevelRouteSet -> currentRoute
+            currentRoute == Routes.AI_TUTOR ||
+                currentRoute.startsWith("ai") ||
+                currentRoute.startsWith("chat/") -> Routes.AI_TOOLS
+            currentRoute == Routes.COMMUNITY -> Routes.COMMUNITY
+            currentRoute == Routes.LEARN ||
+                currentRoute == Routes.OFFICIAL_SYLLABUS ||
+                currentRoute == Routes.NOTES_ARCHIVE ||
+                currentRoute == Routes.PYQS ||
+                currentRoute.startsWith("formulas") ||
+                currentRoute == Routes.DERIVATIONS ||
+                currentRoute == Routes.THEOREMS ||
+                currentRoute == Routes.PRACTICAL ||
+                currentRoute == Routes.GRAPHS ||
+                currentRoute == Routes.SCIENCE_GRAPH_BANK ||
+                currentRoute.startsWith("mindmap") ||
+                currentRoute == Routes.PDFS ||
+                currentRoute == Routes.PERIODIC_TABLE ||
+                currentRoute == Routes.AD_P_TABLE ||
+                currentRoute.startsWith("class-hub") ||
+                currentRoute.startsWith("legend") ||
+                currentRoute.startsWith("resources") ||
+                currentRoute.startsWith("corpus") ||
+                currentRoute.startsWith("lab") ||
+                currentRoute.startsWith("knowledge") ||
+                currentRoute.startsWith("lessons") ||
+                currentRoute.startsWith("loksewa") ||
+                currentRoute.startsWith("world-knowledge") -> Routes.SUBJECTS
+            // Unmapped utility pages (search/settings/dashboard…) light no tab.
+            else -> null
+        }
+    }
+
+    val navigateAiOrPath: (String) -> Unit = { target ->
+        if (target.startsWith("/")) openPath(target) else openNativeRoute(target)
+    }
+
+    com.ravikisan.platform.compose.ui.components.effects.RnAnimatedBackground(
+        modifier = Modifier.fillMaxSize(),
+    ) {
+        ModalNavigationDrawer(
+            drawerState = drawerState,
+            gesturesEnabled = showShellChrome,
+            drawerContent = {
+                com.ravikisan.platform.compose.ui.components.shell.AppDrawerSheet(
+                    state = shellState,
+                    themeMode = themeMode,
+                    themesEnabled = themesEnabled,
+                    themeIntensity = themeIntensity,
+                    onToggleThemesEnabled = { themePref.toggleThemesEnabled() },
+                    onSelectIntensity = { intensity -> themePref.setThemeIntensity(intensity) },
+                    onSelectTheme = { mode -> themePref.setThemeMode(mode) },
+                    onNavigateHref = { href ->
+                        when {
+                            // Absolute website URLs open in the in-app web view.
+                            href.startsWith("https://harindrasah.com.np") -> {
+                                val path = href.removePrefix("https://harindrasah.com.np").ifBlank { "/" }
+                                openNativeRoute(Routes.webPage(path, path.trim('/').substringAfterLast('/').replace('-', ' ').replaceFirstChar { it.uppercase() }.ifBlank { "Website" }))
+                            }
+                            href == "/home" -> goTopLevel(Routes.HOME)
+                            href == "/subjects" -> goTopLevel(Routes.SUBJECTS)
+                            href == "/ai" -> goTopLevel(Routes.AI_TOOLS)
+                            href == "/ai/community" -> goTopLevel(Routes.COMMUNITY)
+                            href == "/profile" -> goTopLevel(Routes.PROFILE)
+                            else -> openPath(href)
+                        }
+                    },
+                    onSignIn = { openNativeRoute(Routes.AUTH_LOGIN) },
+                    onClose = { coroutineScope.launch { drawerState.close() } },
+                )
+            },
+        ) {
+        Scaffold(
+        topBar = {
+            if (showShellChrome) {
+                AppHeader(
+                    state = shellState,
+                    onOpenHome = { goTopLevel(Routes.HOME) },
+                    onOpenSearch = { openNativeRoute(Routes.SEARCH) },
+                    onOpenCredits = { openNativeRoute(Routes.CREDITS) },
+                    onOpenProfile = { goTopLevel(Routes.PROFILE) },
+                    onOpenProgress = { openNativeRoute(Routes.PROGRESS) },
+                    onOpenBookmarks = { openNativeRoute(Routes.BOOKMARKS) },
+                    onOpenSettings = { openNativeRoute(Routes.SETTINGS) },
+                    onSignIn = { openNativeRoute(Routes.AUTH_LOGIN) },
+                    onOpenPeriodicTable = { openNativeRoute(Routes.PERIODIC_TABLE) },
+                    onOpenNotifications = { openNativeRoute(Routes.NOTIFICATIONS) },
+                    onOpenDrawer = { coroutineScope.launch { drawerState.open() } },
+                    canNavigateBack = canNavigateBack,
+                    onNavigateBack = { navController.popBackSafely() },
+                    themeMode = themeMode,
+                    themesEnabled = themesEnabled,
+                    themeIntensity = themeIntensity,
+                    onToggleThemesEnabled = { themePref.toggleThemesEnabled() },
+                    onSelectIntensity = { intensity -> themePref.setThemeIntensity(intensity) },
+                    onSelectTheme = { mode -> themePref.setThemeMode(mode) },
+                    onToggleTheme = { themePref.cycleThemeMode(isDarkSurface) },
+                    showExpandedSearchRow = onTopLevelTab,
+                )
+            }
+        },
+        bottomBar = {
+            if (showBottomBar) {
+                AppBottomBar(
+                    tabs = topDestinations,
+                    currentRoute = activeBottomTabRoute,
+                    access = shellState.access,
+                    onNavigate = { tab -> goTopLevel(tab.route) },
+                )
+            }
+        },
+        // Transparent scaffold so RnAnimatedBackground flows seamlessly edge-to-edge under header, content, and bottom bar.
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
+    ) { innerPadding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .consumeWindowInsets(innerPadding),
+        ) {
+        NavHost(
+            navController = navController,
+            startDestination = Routes.HOME,
+            modifier = Modifier.fillMaxSize(),
+            enterTransition = { RnNavTransitions.resolveEnter(this, topLevelRouteSet, modalRouteSet) },
+            exitTransition = { RnNavTransitions.resolveExit(this, topLevelRouteSet, modalRouteSet) },
+            popEnterTransition = { RnNavTransitions.resolvePopEnter(this, topLevelRouteSet, modalRouteSet) },
+            popExitTransition = { RnNavTransitions.resolvePopExit(this, topLevelRouteSet, modalRouteSet) },
+        ) {
+            composable(
+                route = Routes.HOME,
+                deepLinks = listOf(
+                    navDeepLink { uriPattern = DeepLinks.CUSTOM },
+                    navDeepLink { uriPattern = DeepLinks.WEB_ROOT },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/*" },
+                ),
+            ) {
+                HomeScreen(
+                    onOpenSearch = { navController.navigateSafely(Routes.SEARCH) },
+                    onOpenUnit = { unitId -> navController.navigateSafely(Routes.studyUnit(unitId)) },
+                    onOpenLearn = { goTopLevel(Routes.SUBJECTS) },
+                    onOpenPractice = { navController.navigateSafely(Routes.PRACTICE) },
+                    onOpenAiTutor = { navController.navigateSafely(Routes.AI_TUTOR) },
+                    onOpenCommunity = { navController.navigateSafely(Routes.COMMUNITY) },
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
+                    // Registry-driven rail targets (quick links, spotlights and
+                    // the section rails carry website hrefs, not native routes).
+                    onOpenRoute = openPath,
+                    // A streamed rail card is a preview; this opens the whole card.
+                    onOpenRailCard = { path -> navController.navigateSafely(Routes.railCard(path)) },
+                )
+            }
+            composable(
+                route = Routes.RAIL_CARD,
+                arguments = listOf(
+                    navArgument("path") { type = NavType.StringType; defaultValue = "" },
+                ),
+            ) { entry ->
+                com.ravikisan.platform.compose.ui.screens.rails.RailCardDetail(
+                    path = entry.arguments?.getString("path").orEmpty(),
+                    onBack = { navController.popBackSafely() },
+                    onOpenWeb = openPath,
+                )
+            }
+            composable(Routes.SETTINGS) {
+                SettingsScreen(
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
+                    onOpenLogin = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onOpenNotifications = { navController.navigateSafely(Routes.NOTIFICATIONS) },
+                    onBack = { navController.popBackSafely() },
+                    onNavigatePath = openPath,
+                )
+            }
+
+            composable(Routes.AUTH) {
+                WelcomeScreen(
+                    onLogin = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onSignup = { navController.navigateSafely(Routes.AUTH_SIGNUP) },
+                    onBack = if (navController.previousBackStackEntry != null) {
+                        { navController.popBackSafely() }
+                    } else {
+                        null
+                    },
+                )
+            }
+            composable(Routes.AUTH_LOGIN) {
+                // First sign-in on this device goes through the welcome
+                // intro (route AUTH) first — direct login entries (header
+                // pill, Settings, gates) must not bypass it. The intro
+                // marks itself seen on its final page, so the welcome
+                // card's Sign in then lands here normally.
+                if (!com.ravikisan.platform.compose.data.local.WelcomeIntroStore.hasSeen(appContext)) {
+                    LaunchedEffect(Unit) {
+                        navController.navigateSafely(Routes.AUTH) {
+                            popUpTo(Routes.AUTH_LOGIN) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    }
+                } else {
+                LoginScreen(
+                    onSignedIn = {
+                        shellViewModel.refresh()
+                        fcmRegistrar?.registerForSignedInUser()
+                        val signedInUser = com.ravikisan.platform.compose.data.session.SessionManager(appContext).getUser()
+                        com.ravikisan.platform.compose.data.fcm.AppNotificationHelper.showLoginSuccessNotification(
+                            appContext,
+                            signedInUser?.fullName,
+                        )
+                        // Timed follow-ups (5 min potential, 10 min one-time upgrade;
+                        // owners get 10-minute awareness recalls instead).
+                        com.ravikisan.platform.compose.data.notifications.PostLoginSequenceScheduler.schedule(appContext)
+                        navController.navigateSafely(Routes.HOME) {
+                            popUpTo(Routes.AUTH) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    },
+                    onSignup = {
+                        navController.navigateSafely(Routes.AUTH_SIGNUP) {
+                            popUpTo(Routes.AUTH_LOGIN) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    },
+                    onForgotPassword = { navController.navigateSafely(Routes.FORGOT_PASSWORD) },
+                    // Consent links open the app's own legal screens.
+                    onOpenTerms = { navController.navigateSafely(Routes.LEGAL_TERMS) },
+                    onOpenPrivacy = { navController.navigateSafely(Routes.LEGAL_PRIVACY) },
+                    onBack = if (navController.previousBackStackEntry != null) {
+                        { navController.popBackSafely() }
+                    } else {
+                        null
+                    },
+                )
+                }
+            }
+            composable(
+                route = Routes.FORGOT_PASSWORD,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/forgot-password" }),
+            ) {
+                ForgotPasswordScreen(
+                    onBackToLogin = { navController.popBackSafely() },
+                )
+            }
+            composable(
+                route = Routes.RESET_PASSWORD,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/reset-password" }),
+                arguments = listOf(
+                    navArgument("code") {
+                        type = NavType.StringType
+                        defaultValue = ""
+                    },
+                    navArgument("oobCode") {
+                        type = NavType.StringType
+                        defaultValue = ""
+                    },
+                ),
+            ) { entry ->
+                ResetPasswordScreen(
+                    code = entry.arguments?.getString("code")?.takeIf { it.isNotBlank() },
+                    oobCode = entry.arguments?.getString("oobCode")?.takeIf { it.isNotBlank() },
+                    onBackToLogin = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onRequestNewLink = { navController.navigateSafely(Routes.FORGOT_PASSWORD) },
+                )
+            }
+            composable(Routes.AUTH_SIGNUP) {
+                SignupScreen(
+                    onSignedUp = {
+                        shellViewModel.refresh()
+                        fcmRegistrar?.registerForSignedInUser()
+                        val signedInUser = com.ravikisan.platform.compose.data.session.SessionManager(appContext).getUser()
+                        com.ravikisan.platform.compose.data.fcm.AppNotificationHelper.showWelcomeNotification(
+                            appContext,
+                            signedInUser?.fullName,
+                        )
+                        com.ravikisan.platform.compose.data.notifications.PostLoginSequenceScheduler.schedule(appContext)
+                        navController.navigateSafely(Routes.HOME) {
+                            popUpTo(Routes.AUTH) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    },
+                    onLogin = {
+                        navController.navigateSafely(Routes.AUTH_LOGIN) {
+                            popUpTo(Routes.AUTH_SIGNUP) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenTerms = { navController.navigateSafely(Routes.LEGAL_TERMS) },
+                    onOpenPrivacy = { navController.navigateSafely(Routes.LEGAL_PRIVACY) },
+                    onBack = if (navController.previousBackStackEntry != null) {
+                        { navController.popBackSafely() }
+                    } else {
+                        null
+                    },
+                )
+            }
+            composable(Routes.LEARN) {
+                SyllabusScreen(onOpenUnit = { unitId ->
+                    navController.navigateSafely(Routes.studyUnit(unitId))
+                })
+            }
+            composable(
+                route = Routes.STUDY_UNIT,
+                arguments = listOf(navArgument("unitId") { type = NavType.StringType }),
+            ) { entry ->
+                val unitId = entry.arguments?.getString("unitId").orEmpty()
+                StudyUnitScreen(
+                    unitId = unitId,
+                    onBack = { navController.popBackSafely() },
+                    onNavigatePath = { targetPath ->
+                        val resolved = resolveKnownNativeRoute(targetPath)
+                        if (resolved != null) {
+                            openNativeRoute(resolved)
+                            true
+                        } else {
+                            // Let in-chapter topic / subpage links load directly inside the embedded WebView!
+                            false
+                        }
+                    },
+                )
+            }
+            composable(
+                route = Routes.CHAPTER_DETAIL,
+                arguments = listOf(
+                    navArgument("classSlug") { type = NavType.StringType },
+                    navArgument("subjectSlug") { type = NavType.StringType },
+                    navArgument("unitId") { type = NavType.StringType },
+                ),
+            ) { backStackEntry ->
+                val classSlug = backStackEntry.arguments?.getString("classSlug").orEmpty()
+                val subjectSlug = backStackEntry.arguments?.getString("subjectSlug").orEmpty()
+                val unitId = backStackEntry.arguments?.getString("unitId").orEmpty()
+                ChapterDetailScreen(
+                    classSlug = classSlug,
+                    subjectSlug = subjectSlug,
+                    unitId = unitId,
+                    onBack = { navController.popBackSafely() },
+                    onOpenTopic = { cs, ss, ui, ts ->
+                        navController.navigateSafely(Routes.topic(cs, ss, ui, ts))
+                    },
+                    onNavigatePath = openPath,
+                )
+            }
+            composable(
+                route = Routes.TOPIC,
+                arguments = listOf(
+                    navArgument("classSlug") { type = NavType.StringType },
+                    navArgument("subjectSlug") { type = NavType.StringType },
+                    navArgument("unitId") { type = NavType.StringType },
+                    navArgument("topicSlug") { type = NavType.StringType },
+                ),
+            ) { backStackEntry ->
+                val classSlug = backStackEntry.arguments?.getString("classSlug").orEmpty()
+                val subjectSlug = backStackEntry.arguments?.getString("subjectSlug").orEmpty()
+                val unitId = backStackEntry.arguments?.getString("unitId").orEmpty()
+                val topicSlug = backStackEntry.arguments?.getString("topicSlug").orEmpty()
+                TopicScreen(
+                    classSlug = classSlug,
+                    subjectSlug = subjectSlug,
+                    unitId = unitId,
+                    topicSlug = topicSlug,
+                    onBack = { navController.popBackSafely() },
+                    onNavigatePath = openPath,
+                )
+            }
+            composable(Routes.SEARCH) {
+                SearchScreen(onOpenUnit = { unitId ->
+                    navController.navigateSafely(Routes.studyUnit(unitId))
+                })
+            }
+            composable(Routes.PRACTICE) {
+                PracticeHubScreen(
+                    onStartQuiz = { quizId -> navController.navigateSafely(Routes.quiz(quizId)) },
+                )
+            }
+            composable(
+                route = Routes.QUIZ,
+                arguments = listOf(navArgument("quizId") { type = NavType.StringType }),
+            ) { entry ->
+                val quizId = entry.arguments?.getString("quizId").orEmpty()
+                PracticeQuizScreen(
+                    setId = quizId,
+                    onExit = { navController.popBackSafely() },
+                )
+            }
+            composable(Routes.AI_TUTOR) { plusOnly { VeerChatScreen(onNavigate = navigateAiOrPath) } }
+            composable(Routes.COMMUNITY) {
+                CommunityScreen(
+                    unreadCount = shellState.unreadCount,
+                    onOpenNotifications = { navController.navigateSafely(Routes.NOTIFICATIONS) },
+                    onOpenCeeSet = { set ->
+                        // Practice slug → native quiz runner (questions + explanations);
+                        // web path → in-app Study View.
+                        val slug = set.practiceSlug?.trim().orEmpty()
+                        val webPath = set.webPath?.trim().orEmpty()
+                        when {
+                            slug.isNotEmpty() -> navController.navigateSafely(Routes.quiz(slug))
+                            webPath.isNotEmpty() -> navController.navigateSafely(
+                                Routes.webPage(webPath, set.title),
+                            )
+                        }
+                    },
+                )
+            }
+            composable(Routes.PROFILE) {
+                ProfileScreen(
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
+                    // The session is already wiped when this fires; refreshing
+                    // the shell re-resolves guest tier for the whole app at once.
+                    onSignedOut = {
+                        shellViewModel.refresh()
+                        navController.navigateSafely(Routes.HOME) {
+                            popUpTo(Routes.HOME) { inclusive = false }
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenRecord = { navController.navigateSafely(Routes.PROFILE_EDIT) },
+                    onNavigatePath = openPath,
+                )
+            }
+            composable(Routes.NOTIFICATIONS) {
+                NotificationsScreen(
+                    onBack = { navController.popBackSafely() },
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
+                )
+            }
+            composable(
+                route = Routes.ONBOARDING,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/onboarding" }),
+            ) {
+                OnboardingScreen(onSaved = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } })
+            }
+            composable(
+                route = Routes.GOALS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/goals" }),
+            ) {
+                GoalsScreen(onOpenOnboarding = { navController.navigateSafely(Routes.ONBOARDING) })
+            }
+            composable(
+                route = Routes.SCHEDULE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/schedule" }),
+            ) {
+                tierGate(Routes.SCHEDULE, "Study Schedule") {
+                    ScheduleScreen(
+                        onOpenGoals = { navController.navigateSafely(Routes.GOALS) },
+                        onOpenPlanner = { navController.navigateSafely(Routes.PLANNER) },
+                    )
+                }
+            }
+            composable(
+                route = Routes.JOURNAL,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/journal" }),
+            ) {
+                tierGate(Routes.JOURNAL, "Study Journal") {
+                    JournalScreen(onBackToStudyDesk = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } })
+                }
+            }
+
+            // ── Wave 2: Labs, GK banks & thin surfaces ──────────────────────
+            composable(
+                route = Routes.LAB,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/lab" }),
+            ) {
+                tierGate(Routes.LAB, "Virtual Labs") {
+                    LabHubScreen(onOpenLab = { id -> navController.navigateSafely("lab/${android.net.Uri.encode(id)}") })
+                }
+            }
+            composable(
+                route = Routes.LAB_TOPIC,
+                arguments = listOf(navArgument("id") { type = NavType.StringType }),
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/lab/{id}" }),
+            ) { entry ->
+                tierGate(Routes.LAB_TOPIC, "Virtual Labs") {
+                    LabDetailScreen(labId = entry.arguments?.getString("id").orEmpty())
+                }
+            }
+            composable(
+                route = Routes.AD_P_TABLE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ad-p-table" }),
+            ) {
+                tierGate(Routes.AD_P_TABLE, "Ad P Table & CEE") {
+                    // Native, fully local 118-element table (Phase C). The web
+                    // version is still one tap away from inside the screen.
+                    com.ravikisan.platform.compose.ui.screens.info.PeriodicTable118Screen(
+                        isAdvanced = true,
+                    )
+                }
+            }
+            composable(
+                route = Routes.PERIODIC_TABLE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/periodic-table" }),
+            ) {
+                tierGate(Routes.PERIODIC_TABLE, "Periodic Table & CEE") {
+                    com.ravikisan.platform.compose.ui.screens.info.PeriodicTable118Screen(
+                        isAdvanced = false,
+                    )
+                }
+            }
+
+            composable(
+                route = Routes.LOKSEWA,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/loksewa" }),
+            ) {
+                tierGate(Routes.LOKSEWA, "Loksewa GK") {
+                    KnowledgeHubScreen(
+                        kind = "loksewa",
+                        title = "Loksewa GK",
+                        subtitle = "Prepare for Loksewa with curated materials and practice sets.",
+                        onOpenTopic = { slug -> navController.navigateSafely("loksewa/${android.net.Uri.encode(slug)}") },
+                    )
+                }
+            }
+            composable(
+                route = Routes.LOKSEWA_TOPIC,
+                arguments = listOf(navArgument("topic") { type = NavType.StringType }),
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/loksewa/{topic}" }),
+            ) { entry ->
+                tierGate(Routes.LOKSEWA_TOPIC, "Loksewa GK") {
+                    KnowledgeTopicScreen(
+                        kind = "loksewa",
+                        slug = entry.arguments?.getString("topic").orEmpty(),
+                    )
+                }
+            }
+            composable(
+                route = Routes.WORLD_KNOWLEDGE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/world-knowledge" }),
+            ) {
+                tierGate(Routes.WORLD_KNOWLEDGE, "World Knowledge") {
+                    KnowledgeHubScreen(
+                        kind = "world-knowledge",
+                        title = "World Knowledge",
+                        subtitle = "Explore general knowledge, current affairs, and global topics.",
+                        onOpenTopic = { slug -> navController.navigateSafely("world-knowledge/${android.net.Uri.encode(slug)}") },
+                    )
+                }
+            }
+            composable(
+                route = Routes.WORLD_KNOWLEDGE_TOPIC,
+                arguments = listOf(navArgument("topic") { type = NavType.StringType }),
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/world-knowledge/{topic}" }),
+            ) { entry ->
+                tierGate(Routes.WORLD_KNOWLEDGE_TOPIC, "World Knowledge") {
+                    KnowledgeTopicScreen(
+                        kind = "world-knowledge",
+                        slug = entry.arguments?.getString("topic").orEmpty(),
+                    )
+                }
+            }
+
+            composable(
+                route = Routes.ANNOUNCEMENTS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/announcements" }),
+            ) { tierGate(Routes.ANNOUNCEMENTS, "Announcements") { AnnouncementsScreen() } }
+            composable(
+                route = Routes.CHANGELOG,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/changelog" }),
+            ) {
+                tierGate(Routes.CHANGELOG, "What's New") {
+                    ChangelogScreen(onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } })
+                }
+            }
+            composable(
+                route = Routes.NOTICE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/notice" }),
+            ) { tierGate(Routes.NOTICE, "Notice Board") { NoticeScreen() } }
+            composable(
+                route = Routes.EXAM_COUNTDOWN,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/exam-countdown" }),
+            ) { tierGate(Routes.EXAM_COUNTDOWN, "Exam Countdown") { ExamCountdownScreen() } }
+            composable(
+                route = Routes.REFERRALS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/referrals" }),
+            ) { tierGate(Routes.REFERRALS, "Referrals") { ReferralsScreen() } }
+            composable(
+                route = Routes.SITE_INDEX,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/site-index" }),
+            ) {
+                tierGate(Routes.SITE_INDEX, "Everything Index") {
+                    SiteIndexScreen(onNavigatePath = openPath)
+                }
+            }
+            composable(
+                route = Routes.LEVELS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/levels" }),
+            ) { tierGate(Routes.LEVELS, "Curriculum Levels") { LevelsScreen() } }
+            composable(
+                route = Routes.FEEDBACK,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/feedback" }),
+            ) { tierGate(Routes.FEEDBACK, "Send Feedback") { FeedbackScreen() } }
+            composable(
+                route = Routes.STATUS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/status" }),
+            ) {
+                tierGate(Routes.STATUS, "Platform Status") {
+                    StatusScreen(
+                        onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                        onNavigatePath = openPath,
+                    )
+                }
+            }
+
+            // ── Wave 1 promotions (study tools, personal stores, readers, curriculum) ──
+            composable(
+                route = Routes.PLANNER,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/planner" }),
+            ) {
+                tierGate(Routes.PLANNER, "Weekly Planner") {
+                    PlannerScreen(
+                        onOpenDashboard = { navController.navigateSafely(Routes.DASHBOARD) },
+                        onOpenSettings = { navController.navigateSafely(Routes.SETTINGS) },
+                        onOpenTopic = { href ->
+                            // Web href /<class>/<subject>/chapters/<unit>/topics/<topic>
+                            // → class-scoped unit reader <class>:<subject>:<unit>.
+                            val parts = href.trim('/').split('/')
+                            if (parts.size >= 5 && parts[2] == "chapters") {
+                                navController.navigateSafely(Routes.studyUnit("${parts[0]}:${parts[1]}:${parts[3]}"))
+                            }
+                        },
+                    )
+                }
+            }
+            composable(
+                route = Routes.SRS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/srs" }),
+            ) {
+                tierGate(Routes.SRS, "Spaced Repetition") {
+                    SrsScreen(onOpenPyqs = { navController.navigateSafely(Routes.PYQS) })
+                }
+            }
+            composable(
+                route = Routes.MY_NOTES,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/my-notes" }),
+            ) {
+                tierGate(Routes.MY_NOTES, "My Notes") {
+                    MyNotesScreen(onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } })
+                }
+            }
+            composable(
+                route = Routes.DOWNLOADS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/downloads" }),
+            ) {
+                tierGate(Routes.DOWNLOADS, "Offline Study") {
+                    DownloadsScreen(
+                        onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                        onOpenPyqBank = { navController.navigateSafely(Routes.PYQS) },
+                    )
+                }
+            }
+            composable(
+                route = Routes.NOTES_ARCHIVE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/notes" }),
+            ) {
+                NotesArchiveScreen(onOpenPractical = { navController.navigateSafely(Routes.PRACTICAL) })
+            }
+            composable(
+                route = Routes.NOTE_LIBRARY,
+                deepLinks = listOf(
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/note-library" },
+                ),
+            ) {
+                // Task 2: indexed library. Bundled theory notes read offline;
+                // the concept corpus stays indexed-only (106 MB is not shippable).
+                com.ravikisan.platform.compose.ui.screens.notes.NoteLibraryScreen()
+            }
+            composable(
+                route = Routes.REVISION,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/revision" }),
+            ) {
+                RevisionScreen(
+                    onOpenSrs = { navController.navigateSafely(Routes.SRS) },
+                    onOpenGoals = { navController.navigateSafely(Routes.GOALS) },
+                )
+            }
+            composable(
+                route = Routes.MOCK_EXAMS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/mock-exams" }),
+            ) {
+                tierGate(Routes.MOCK_EXAMS, "Mock Exams") {
+                    MockExamScreen(
+                        onOpenPyqs = { navController.navigateSafely(Routes.PYQS) { launchSingleTop = true } },
+                        onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    )
+                }
+            }
+            composable(
+                route = Routes.CLASS_HUB,
+                arguments = listOf(navArgument("slug") { type = NavType.StringType; defaultValue = "" }),
+                deepLinks = listOf(
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-11-notes" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-12-notes" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-6-notes" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-7-notes" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-8-notes" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-9-notes" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-10-notes" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-11-notes/{slug}" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-12-notes/{slug}" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-6-notes/{slug}" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-7-notes/{slug}" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-8-notes/{slug}" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-9-notes/{slug}" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-10-notes/{slug}" },
+                ),
+            ) { entry ->
+                val slug = entry.arguments?.getString("slug").orEmpty()
+                val deepLinkPath = (LocalContext.current as? Activity)?.intent?.data?.path
+                CurriculumScreen(
+                    entry = CurriculumRouteMap.resolveDestination(slug, deepLinkPath)
+                        ?: CurriculumEntry(CurriculumSurface.CLASS_HUB, "class-11-notes"),
+                    onOpenUnit = { unitId -> navController.navigateSafely(Routes.studyUnit(unitId)) },
+                    onNavigatePath = openPath,
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
+                    onGoHome = { goTopLevel(Routes.HOME) },
+                )
+            }
+            composable(
+                route = Routes.CLASS_THEORY,
+                arguments = listOf(
+                    navArgument("slug") { type = NavType.StringType; defaultValue = "" },
+                    navArgument("classSlug") { type = NavType.StringType; defaultValue = "" },
+                ),
+                deepLinks = listOf(
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-11-notes/{slug}/theory" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/class-12-notes/{slug}/theory" },
+                ),
+            ) { entry ->
+                val subjectSlug = entry.arguments?.getString("slug").orEmpty()
+                val deepLinkPath = (LocalContext.current as? Activity)?.intent?.data?.path
+                val pathSegments = deepLinkPath.orEmpty().trim('/').split('/').filter { it.isNotBlank() }
+                val pathClass = pathSegments.firstOrNull()?.takeIf {
+                    it == "class-11-notes" || it == "class-12-notes"
+                }
+                val classSlug = entry.arguments?.getString("classSlug")?.takeIf {
+                    it == "class-11-notes" || it == "class-12-notes"
+                }
+                    ?: pathClass
+                    ?: "class-11-notes"
+                val subjectRoute = CurriculumRouteMap.nativeRouteForPath("/$classSlug/$subjectSlug")
+                PyqSubjectScreen(
+                    classSlug = classSlug,
+                    subjectSlug = subjectSlug,
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    onNavigatePath = { path ->
+                        val route = when {
+                            // The native subject hub combines the website's chapter and syllabus views.
+                            path.endsWith("/chapters") || path.endsWith("/syllabus") -> subjectRoute
+                            path == "/practical" || path.startsWith("/practical/") -> {
+                                val segments = path.removePrefix("/practical").trim('/').split('/').filter { it.isNotEmpty() }
+                                Routes.practical(segments.getOrNull(0), segments.getOrNull(1))
+                            }
+                            else -> CurriculumRouteMap.nativeRouteForPath(path) ?: WebParity.live[path]
+                        }
+                        if (route != null) navController.navigateSafely(route)
+                    },
+                )
+            }
+            composable(
+                route = Routes.SUBJECTS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/subjects" }),
+            ) {
+                tierGate(Routes.SUBJECTS, "Subjects") {
+                    CurriculumScreen(
+                        entry = CurriculumEntry(CurriculumSurface.SUBJECTS),
+                        onOpenUnit = { unitId -> navController.navigateSafely(Routes.studyUnit(unitId)) },
+                        onNavigatePath = openPath,
+                        onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
+                        onGoHome = { goTopLevel(Routes.HOME) },
+                    )
+                }
+            }
+            composable(
+                route = Routes.OFFICIAL_SYLLABUS,
+                arguments = listOf(navArgument("slug") { type = NavType.StringType; defaultValue = "" }),
+                deepLinks = listOf(
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/syllabus" },
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/syllabus/{slug}" },
+                ),
+            ) {
+                tierGate(Routes.OFFICIAL_SYLLABUS, "Official Syllabus") {
+                    CurriculumScreen(
+                        entry = CurriculumEntry(CurriculumSurface.SYLLABUS),
+                        onOpenUnit = { unitId -> navController.navigateSafely(Routes.studyUnit(unitId)) },
+                        onNavigatePath = openPath,
+                        onOpenAuth = { navController.navigateSafely(Routes.AUTH) },
+                        onGoHome = { goTopLevel(Routes.HOME) },
+                    )
+                }
+            }
+
+            // ── Wave 3 Cluster A: progress and quiz history (11) ─────────────
+            composable(
+                route = Routes.DASHBOARD,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/dashboard" }),
+            ) {
+                DashboardScreen(onNavigate = openPath, onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) })
+            }
+            composable(
+                route = Routes.PROGRESS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/progress" }),
+            ) {
+                ProgressScreen(onNavigate = openPath, onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) })
+            }
+            composable(
+                route = Routes.REPORT_CARD,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/report-card" }),
+            ) {
+                ReportCardScreen(onNavigate = openPath, onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) })
+            }
+            composable(
+                route = Routes.STREAKS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/streaks" }),
+            ) {
+                StreaksScreen(onNavigate = openPath, onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) })
+            }
+            composable(
+                route = Routes.ACHIEVEMENTS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/achievements" }),
+            ) {
+                AchievementsScreen(onNavigate = openPath, onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) })
+            }
+            composable(
+                route = Routes.AI_QUIZ_HISTORY,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai-quiz/history" }),
+            ) {
+                AiQuizHistoryScreen(
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.LEADERBOARD,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/leaderboard" }),
+            ) {
+                tierGate(Routes.LEADERBOARD, "Leaderboard") {
+                    LeaderboardScreen(
+                        onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                        onPractice = { navController.navigateSafely(Routes.PRACTICE) },
+                    )
+                }
+            }
+            composable(
+                route = Routes.CERTIFICATES,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/certificates" }),
+            ) {
+                tierGate(Routes.CERTIFICATES, "Certificates") {
+                    CertificatesScreen(
+                        onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                        onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                        onOpenSubject = { classSlug, subjectSlug ->
+                            navController.navigateSafely("class-hub/${android.net.Uri.encode("$classSlug.$subjectSlug")}")
+                        },
+                    )
+                }
+            }
+            composable(
+                route = Routes.ANALYTICS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/analytics" }),
+            ) {
+                tierGate(Routes.ANALYTICS, "Analytics") {
+                    AnalyticsScreen(onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } })
+                }
+            }
+            composable(
+                route = Routes.BOOKMARKS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/bookmarks" }),
+            ) {
+                BookmarksScreen(
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    onBrowseSubjects = { navController.navigateSafely(Routes.SUBJECTS) },
+                    onOpenLocalBookmark = { local ->
+                        navController.navigateSafely(Routes.studyUnit(local.id))
+                    },
+                    onOpenBookmark = { bookmark ->
+                        // The resource detail page renders the bookmarked content;
+                        // topic_id is only a filter key, so the resource is the target.
+                        val resourcePath = "/resources/${android.net.Uri.encode(bookmark.resource_id)}"
+                        navController.navigateSafely(Routes.webPage(resourcePath, "Bookmarked resource"))
+                    },
+                )
+            }
+            composable(
+                route = Routes.PRACTICE_HISTORY,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/practice/history" }),
+            ) {
+                PracticeHistoryScreen(
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    onPracticeAgain = { navController.navigateSafely(Routes.PRACTICE) },
+                    onStartPractice = { navController.navigateSafely(Routes.PRACTICE) },
+                )
+            }
+
+            // ── Wave 3 Cluster B: manifest corpus and native math (12) ──────
+            composable(
+                route = Routes.PYQS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/pyqs" }),
+            ) {
+                tierGate(Routes.PYQS, "Past Year Questions") {
+                    PyqsHubScreen(
+                        onOpenSubject = { classSlug, subjectSlug ->
+                            navController.navigateSafely(Routes.classTheory(classSlug, subjectSlug))
+                        },
+                        onBack = { navController.popBackSafely() },
+                        onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                        onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                        onOpenPractice = { navController.navigateSafely(Routes.QUIZ_BANK) },
+                    )
+                }
+            }
+            composable(
+                route = Routes.FORMULAS,
+                arguments = listOf(navArgument("subject") { type = NavType.StringType; defaultValue = "" }),
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/formulas" }),
+            ) { entry ->
+                tierGate(Routes.FORMULAS, "Formula Sheets") {
+                    ManifestBankScreen(
+                        kind = BankKind.FORMULAS,
+                        subject = entry.arguments?.getString("subject")?.takeIf { it.isNotBlank() },
+                        onBack = { navController.popBackSafely() },
+                        onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                        onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    )
+                }
+            }
+            composable(
+                route = Routes.PRACTICAL,
+                arguments = listOf(
+                    navArgument("subject") { type = NavType.StringType; defaultValue = "" },
+                    navArgument("experiment") { type = NavType.StringType; defaultValue = "" },
+                ),
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/practical" }),
+            ) { entry ->
+                val subject = entry.arguments?.getString("subject").orEmpty().ifBlank { null }
+                val experiment = entry.arguments?.getString("experiment").orEmpty().ifBlank { null }
+                tierGate(Routes.PRACTICAL, "Practical Manuals") {
+                    com.ravikisan.platform.compose.ui.screens.practical.PracticalScreen(
+                        subjectSlug = subject,
+                        experimentSlugParam = experiment,
+                        onBack = {
+                            if (subject != null) {
+                                navController.navigateSafely(Routes.PRACTICAL) { launchSingleTop = true }
+                            } else {
+                                navController.popBackSafely()
+                            }
+                        },
+                        onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                        onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                        onOpenSubject = { slug -> openNativeRoute(Routes.practical(slug)) },
+                        onOpenExperiment = { slug, exp ->
+                            openNativeRoute(Routes.practical(slug, exp))
+                        },
+                    )
+                }
+            }
+            composable(
+                route = Routes.LEGEND,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legend" }),
+            ) {
+                LegendScreen(
+                    onBack = { navController.popBackSafely() },
+                    onOpenSubject = { openNativeRoute(Routes.legendSubject(it)) },
+                    onOpenUnit = { openNativeRoute(Routes.corpus(it, title = "Concept Legend")) },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.LEGEND_SUBJECT,
+                                arguments = listOf(
+                    navArgument("subject") { type = NavType.StringType },
+                    // Optional handoff from the AI history screen: opens a saved
+                    // classroom conversation directly (owner 2026-12-08).
+                    navArgument("session") {
+                        type = NavType.StringType
+                        defaultValue = ""
+                    },
+                ),
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legend/{subject}" }),
+            ) { entry ->
+                LegendScreen(
+                    subjectKey = entry.arguments?.getString("subject"),
+                    onBack = { navController.popBackSafely() },
+                    onOpenSubject = { openNativeRoute(Routes.legendSubject(it)) },
+                    onOpenUnit = { openNativeRoute(Routes.corpus(it, title = "Concept Legend")) },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.THEOREMS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/theorems" }),
+            ) {
+                CorpusScreen(
+                    catalog = "theorem-index",
+                    title = "Theorems & Proofs",
+                    subtitle = "Curated theorem statements, proofs and syllabus concept entries.",
+                    minLevel = StudyAccessLevel.PRO,
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    onOpenItem = { openCorpusItem("theorem-index", it) },
+                )
+            }
+            composable(
+                route = Routes.DERIVATIONS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/derivations" }),
+            ) {
+                CorpusScreen(
+                    catalog = "derivations-data",
+                    title = "Formula Derivations",
+                    subtitle = "Step-by-step derivations with native mathematical typesetting.",
+                    minLevel = StudyAccessLevel.PRO,
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    onOpenItem = { openCorpusItem("derivations-data", it) },
+                )
+            }
+            composable(
+                route = Routes.GRAPHS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/graphs" }),
+            ) {
+                CorpusScreen(
+                    catalog = "graphs",
+                    title = "Science Graph Bank",
+                    subtitle = "Graph meanings, bases, trends and exam interpretation notes.",
+                    minLevel = StudyAccessLevel.PRO,
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    onOpenItem = { openCorpusItem("graphs", it) },
+                )
+            }
+            composable(
+                route = Routes.SCIENCE_GRAPH_BANK,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/science-graph-bank" }),
+            ) {
+                CorpusScreen(
+                    catalog = "graphs",
+                    title = "Science Graph Bank",
+                    subtitle = "The complete science graph reference collection.",
+                    minLevel = StudyAccessLevel.PRO,
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    onOpenItem = { openCorpusItem("graphs", it) },
+                )
+            }
+            composable(
+                route = Routes.RESOURCES,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/resources" }),
+            ) {
+                CorpusScreen(
+                    catalog = "resources-xi",
+                    title = "Resource Vault",
+                    subtitle = "Class 11 Physics and Mathematics academic resource collections.",
+                    minLevel = StudyAccessLevel.PRO,
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    onOpenItem = { openCorpusItem("resources-xi", it) },
+                )
+            }
+            composable(
+                route = Routes.RESOURCES_PHYSICS_XI,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/resources/physics-xi" }),
+            ) {
+                CorpusScreen(
+                    catalog = "resources-xi",
+                    title = "Physics XI Academic",
+                    subtitle = "Physics XI academic documents and workbook resources.",
+                    minLevel = StudyAccessLevel.PRO,
+                    selectedId = "physicsXi",
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.RESOURCES_MATHEMATICS_XI,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/resources/mathematics-xi" }),
+            ) {
+                CorpusScreen(
+                    catalog = "resources-xi",
+                    title = "Mathematics XI Solutions",
+                    subtitle = "Mathematics XI solution and academic resource collections.",
+                    minLevel = StudyAccessLevel.PRO,
+                    selectedId = "mathematicsXi",
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.PDFS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/pdfs" }),
+            ) {
+                CorpusScreen(
+                    catalog = "docs-catalog",
+                    title = "PDF Library",
+                    subtitle = "Academic PDFs and web-note documents from the resource catalog.",
+                    minLevel = StudyAccessLevel.PRO,
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    onOpenItem = { openCorpusItem("docs-catalog", it) },
+                )
+            }
+            composable(
+                route = Routes.CORPUS,
+                arguments = listOf(
+                    navArgument("catalog") { type = NavType.StringType },
+                    navArgument("itemId") { type = NavType.StringType; nullable = true; defaultValue = null },
+                    navArgument("title") { type = NavType.StringType; defaultValue = "Library" },
+                    navArgument("level") { type = NavType.StringType; defaultValue = "plus" },
+                ),
+            ) { entry ->
+                val catalog = entry.arguments?.getString("catalog").orEmpty()
+                CorpusScreen(
+                    catalog = catalog,
+                    title = entry.arguments?.getString("title").orEmpty().ifBlank { "Library" },
+                    subtitle = "Open a saved entry from this offline-tolerant library.",
+                    minLevel = if (entry.arguments?.getString("level") == "pro") StudyAccessLevel.PRO else StudyAccessLevel.PLUS,
+                    selectedId = entry.arguments?.getString("itemId"),
+                    onBack = { navController.popBackSafely() },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    onOpenItem = { openCorpusItem(catalog, it) },
+                )
+            }
+
+            // ── Wave 3 Cluster C: knowledge bank and lessons (10) ──────────
+            composable(
+                route = Routes.KNOWLEDGE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge" }),
+            ) {
+                KnowledgeRoute(navController, topic = null, onOpenPath = openPath, onOpenNativeRoute = openNativeRoute)
+            }
+            composable(
+                route = Routes.KNOWLEDGE_PRO,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge/pro" }),
+            ) {
+                KnowledgeRoute(navController, topic = "pro", onOpenPath = openPath, onOpenNativeRoute = openNativeRoute)
+            }
+            composable(
+                route = Routes.KNOWLEDGE_NUMERICAL_PHYSICS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge/numerical-physics" }),
+            ) {
+                KnowledgeRoute(navController, topic = "numerical-physics", onOpenPath = openPath, onOpenNativeRoute = openNativeRoute)
+            }
+            composable(
+                route = Routes.KNOWLEDGE_NUMERICAL_CHEMISTRY,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge/numerical-chemistry" }),
+            ) {
+                KnowledgeRoute(navController, topic = "numerical-chemistry", onOpenPath = openPath, onOpenNativeRoute = openNativeRoute)
+            }
+            composable(
+                route = Routes.KNOWLEDGE_BIOLOGY_DIAGRAMS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge/biology-diagrams" }),
+            ) {
+                KnowledgeRoute(navController, topic = "biology-diagrams", onOpenPath = openPath, onOpenNativeRoute = openNativeRoute)
+            }
+            composable(
+                route = Routes.KNOWLEDGE_GRAMMAR,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge/grammar" }),
+            ) {
+                KnowledgeRoute(navController, topic = "grammar", onOpenPath = openPath, onOpenNativeRoute = openNativeRoute)
+            }
+            composable(
+                route = Routes.KNOWLEDGE_WRITING,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge/writing" }),
+            ) {
+                KnowledgeRoute(navController, topic = "writing", onOpenPath = openPath, onOpenNativeRoute = openNativeRoute)
+            }
+            composable(
+                route = Routes.KNOWLEDGE_BYAKARAN,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge/byakaran" }),
+            ) {
+                KnowledgeRoute(navController, topic = "byakaran", onOpenPath = openPath, onOpenNativeRoute = openNativeRoute)
+            }
+            composable(
+                route = Routes.KNOWLEDGE_ANALYTICAL_GEOMETRY,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge/analytical-geometry" }),
+            ) {
+                KnowledgeRoute(navController, topic = "analytical-geometry", onOpenPath = openPath, onOpenNativeRoute = openNativeRoute)
+            }
+            composable(
+                route = Routes.KNOWLEDGE_TOPIC,
+                arguments = listOf(navArgument("topic") { type = NavType.StringType }),
+            ) { entry ->
+                KnowledgeRoute(
+                    navController,
+                    topic = entry.arguments?.getString("topic"),
+                    onOpenPath = openPath,
+                    onOpenNativeRoute = openNativeRoute,
+                )
+            }
+            composable(
+                route = Routes.KNOWLEDGE_CHAPTER,
+                arguments = listOf(
+                    navArgument("topic") { type = NavType.StringType },
+                    navArgument("chapter") { type = NavType.StringType },
+                    navArgument("kind") { type = NavType.StringType; defaultValue = "theory" },
+                ),
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/knowledge/{topic}/{chapter}" }),
+            ) { entry ->
+                KnowledgeRoute(
+                    navController,
+                    topic = entry.arguments?.getString("topic"),
+                    chapterId = entry.arguments?.getString("chapter"),
+                    kind = entry.arguments?.getString("kind") ?: "theory",
+                    onOpenPath = openPath,
+                    onOpenNativeRoute = openNativeRoute,
+                )
+            }
+            composable(
+                route = Routes.LESSONS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/lessons" }),
+            ) {
+                LessonsScreen(
+                    onBack = { navController.popBackSafely() },
+                    onOpenLesson = { openNativeRoute(Routes.lesson(it)) },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.LESSON,
+                arguments = listOf(navArgument("slug") { type = NavType.StringType }),
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/lessons/{slug}" }),
+            ) { entry ->
+                LessonsScreen(
+                    slug = entry.arguments?.getString("slug"),
+                    onBack = { navController.popBackSafely() },
+                    onOpenLesson = { openNativeRoute(Routes.lesson(it)) },
+                    onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+
+            // ── Wave 3 Cluster D: AI surfaces (12) ─────────────────────────
+            // Owner directive: every AI tool is Plus/Pro/Owner only in the app
+            // too. Each destination is wrapped in plusOnly {...} so a Member or
+            // guest sees the locked card instead of the tool (same gate as the
+            // web's navigation.ts minLevel: "plus" rows).
+            composable(
+                route = Routes.CHAT_NEPALI,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/chat/nepali" }),
+            ) { plusOnly { ChatNepaliScreen(onNavigate = navigateAiOrPath) } }
+            composable(
+                route = Routes.CHAT_GRAMMAR,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/chat/grammar" }),
+            ) { plusOnly { ChatGrammarScreen(onNavigate = navigateAiOrPath) } }
+            composable(
+                route = Routes.AI_TOOLS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai" }),
+            ) { plusOnly { AiToolsHubScreen(onNavigate = navigateAiOrPath) } }
+            composable(
+                route = Routes.AI_MATH,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/math" }),
+            ) { plusOnly { AiMathScreen(onNavigate = navigateAiOrPath) } }
+            composable(
+                route = Routes.AI_DEEP_DIVE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/deep-dive" }),
+            ) { plusOnly { AiDeepDiveScreen(onNavigate = navigateAiOrPath) } }
+            composable(
+                route = Routes.AI_DIAGRAMS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/diagrams" }),
+            ) { plusOnly { AiDiagramsScreen(onNavigate = navigateAiOrPath) } }
+            composable(
+                route = Routes.AI_TUTOR_CONSOLE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/tutor" }),
+            ) { plusOnly { AiTutorConsoleScreen(onNavigate = navigateAiOrPath) } }
+            composable(
+                route = Routes.AI_SEARCH,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/search" }),
+            ) { plusOnly { AiSearchRedirectScreen(onNavigate = navigateAiOrPath) } }
+            composable(
+                route = Routes.AI_WORKSPACE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/workspace" }),
+            ) { plusOnly { AiWorkspaceScreen(onNavigate = navigateAiOrPath) } }
+            composable(
+                route = Routes.AI_SUBJECTS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/subjects" }),
+            ) { plusOnly { AiSubjectsScreen(onNavigate = navigateAiOrPath) } }
+            composable(
+                route = Routes.AI_SUBJECT_CLASSROOM,
+                arguments = listOf(navArgument("subject") { type = NavType.StringType }),
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/subjects/{subject}" }),
+            ) { plusOnly { AiSubjectClassroomScreen(onNavigate = navigateAiOrPath) } }
+            composable(
+                route = Routes.AI_HISTORY,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/history" }),
+            ) { plusOnly { AiHistoryScreen(onNavigate = navigateAiOrPath) } }
+            composable(
+                route = Routes.AI_QUIZ,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai-quiz" }),
+            ) { plusOnly { AiQuizScreen(onNavigate = navigateAiOrPath) } }
+
+            // ── Wave 3 Cluster E: account and exam aggregation (10) ────────
+            composable(
+                route = Routes.BILLING,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/billing" }),
+            ) { BillingScreen(onOpenCredits = { navController.navigateSafely(Routes.CREDITS) }) }
+            composable(
+                route = Routes.CREDITS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/credits" }),
+            ) { CreditsScreen(onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) }, onNavigate = openPath) }
+            composable(
+                route = Routes.USERS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/users" }),
+            ) {
+                UsersScreen(
+                    onNavigatePath = openPath,
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                )
+            }
+            composable(
+                route = Routes.PROFILE_EDIT,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/profile/edit" }),
+            ) {
+                ProfileEditScreen(
+                    onBack = { navController.popBackSafely() },
+                    onNavigatePath = openPath,
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                )
+            }
+            composable(
+                route = Routes.MINDMAP,
+                arguments = listOf(navArgument("subject") { type = NavType.StringType; defaultValue = "" }),
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/mindmap" }),
+            ) { entry ->
+                MindmapScreen(
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    initialSubject = entry.arguments?.getString("subject")?.takeIf { it.isNotBlank() },
+                )
+            }
+            composable(
+                route = Routes.EXAMS,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/exams" }),
+            ) {
+                ExamHubScreen(
+                    onOpenTrack = { track ->
+                        val route = when (track) {
+                            "neb" -> Routes.EXAM_NEB
+                            "cee" -> Routes.EXAM_CEE
+                            "ioe" -> Routes.EXAM_IOE
+                            else -> Routes.EXAMS
+                        }
+                        navController.navigateSafely(route) { launchSingleTop = true }
+                    },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.EXAM_NEB,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/exams/neb" }),
+            ) {
+                ExamTrackScreen(
+                    track = "neb",
+                    onBack = { navController.popBackSafely() },
+                    onNavigatePath = openPath,
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.EXAM_CEE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/exams/cee" }),
+            ) {
+                ExamTrackScreen(
+                    track = "cee",
+                    onBack = { navController.popBackSafely() },
+                    onNavigatePath = openPath,
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.EXAM_IOE,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/exams/ioe" }),
+            ) {
+                ExamTrackScreen(
+                    track = "ioe",
+                    onBack = { navController.popBackSafely() },
+                    onNavigatePath = openPath,
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                )
+            }
+            composable(
+                route = Routes.QUIZ_BANK,
+                deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/quiz" }),
+            ) {
+                tierGate(Routes.QUIZ_BANK, "Quiz Bank") {
+                    QuizBankScreen(onOpenPractice = {
+                        navController.navigateSafely(Routes.PRACTICE) {
+                            popUpTo(Routes.QUIZ_BANK) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    })
+                }
+            }
+
+            // ── Web-content structure routes (native shell + WebView) ───────
+            composable(
+                route = "web-page?path={path}&title={title}",
+                arguments = listOf(
+                    navArgument("path") { type = NavType.StringType; defaultValue = "/" },
+                    navArgument("title") { type = NavType.StringType; defaultValue = "Study View" },
+                ),
+            ) { entry ->
+                val webPath = entry.arguments?.getString("path").orEmpty().ifBlank { "/" }
+                val webTitle = entry.arguments?.getString("title").orEmpty().ifBlank { "Study View" }
+                WebContentScreen(webPath, webTitle, { navController.popBackSafely() }, openWebOrNative)
+            }
+            composable(route = Routes.MIND_STUDIO, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/mind-studio" })) {
+                WebContentScreen("/mind-studio", "Diagram Studio", { navController.popBackSafely() }, openWebOrNative)
+            }
+            // Static product pages render natively (Phase B). Prose copy lives in
+            // NativeInfoPages; /features is generated from the website's SECTIONS
+            // + access ladder. No WebView on any of these routes.
+            composable(route = Routes.ABOUT, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/about" })) {
+                com.ravikisan.platform.compose.ui.screens.info.InfoPageScreen(
+                    page = com.ravikisan.platform.compose.ui.screens.info.NativeInfoPages.about,
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
+            }
+            composable(route = Routes.WHAT_IT_HAS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/what-it-has" })) {
+                com.ravikisan.platform.compose.ui.screens.info.InfoPageScreen(
+                    page = com.ravikisan.platform.compose.ui.screens.info.NativeInfoPages.whatItHas,
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
+            }
+            composable(route = Routes.FEATURES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/features" })) {
+                com.ravikisan.platform.compose.ui.screens.info.FeaturesScreen(
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
+            }
+            composable(route = Routes.HOW_IT_WORKS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/how-it-works" })) {
+                com.ravikisan.platform.compose.ui.screens.info.InfoPageScreen(
+                    page = com.ravikisan.platform.compose.ui.screens.info.NativeInfoPages.howItWorks,
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
+            }
+            composable(route = Routes.BLOG, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/blog" })) {
+                // Native journal: list + full article, generated from `guides`.
+                com.ravikisan.platform.compose.ui.screens.info.BlogScreen()
+            }
+            composable(route = Routes.NEB_UPDATES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/neb-updates" })) {
+                com.ravikisan.platform.compose.ui.screens.info.InfoPageScreen(
+                    page = com.ravikisan.platform.compose.ui.screens.info.NativeInfoPages.nebUpdates,
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
+            }
+            composable(route = Routes.OFFICIAL_SOURCES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/official-sources" })) {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                com.ravikisan.platform.compose.ui.screens.about.OfficialSourcesScreen(
+                    onOpenUrl = { url ->
+                        runCatching {
+                            context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)))
+                        }
+                    },
+                    onOpenPath = openPath,
+                )
+            }
+            composable(route = Routes.CONTACT, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/contact" })) {
+                PolicyScreen("contact")
+            }
+            // Help Center and the Site Directory render natively (Phase B): the
+            // FAQ copy comes from assets/info/help.json, generated from the
+            // website's platform-content.ts, and the directory lists real app
+            // routes — no WebView on either screen.
+            composable(route = Routes.HELP, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/help" })) {
+                com.ravikisan.platform.compose.ui.screens.info.HelpCenterScreen(
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
+            }
+            composable(route = Routes.SITEMAP_PAGE, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/sitemap-page" })) {
+                com.ravikisan.platform.compose.ui.screens.info.NativeSitemapScreen(
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
+            }
+            composable(route = Routes.LEGAL_PRIVACY, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/privacy" })) {
+                PolicyScreen("privacy")
+            }
+            composable(route = Routes.LEGAL_TERMS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/terms" })) {
+                PolicyScreen("terms")
+            }
+            // Legal pages render natively from `assets/policy/pages.json`
+            // (generated by content-tools/native-policy-pages.mjs from the same
+            // Next.js sources) — no WebView, no network needed.
+            composable(route = Routes.LEGAL_COOKIES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/cookies" })) {
+                PolicyScreen("cookies")
+            }
+            composable(route = Routes.LEGAL_PURCHASES, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/purchases" })) {
+                PolicyScreen("purchases")
+            }
+            composable(route = Routes.LEGAL_DATA_SAFETY, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/data-safety" })) {
+                PolicyScreen("data-safety")
+            }
+            composable(route = Routes.LEGAL_CONTENT_RATING, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/content-rating" })) {
+                PolicyScreen("content-rating")
+            }
+            composable(route = Routes.LEGAL_ATTRIBUTION, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/attribution" })) {
+                PolicyScreen("attribution")
+            }
+            composable(route = Routes.LEGAL_TAKEDOWN, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/takedown" })) {
+                PolicyScreen("takedown")
+            }
+            composable(route = Routes.LEGAL_DELETE_ACCOUNT, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/legal/delete-account" })) {
+                // Bespoke structured page: security callout, scope list, actions.
+                // Generic PolicyScreen was a wall of paragraphs.
+                com.ravikisan.platform.compose.ui.screens.legal.AccountDeletionScreen(
+                    user = shellState.user,
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
+            }
+            composable(route = Routes.SCHOOL, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/school" })) {
+                com.ravikisan.platform.compose.ui.screens.info.InfoPageScreen(
+                    page = com.ravikisan.platform.compose.ui.screens.info.NativeInfoPages.school,
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
+            }
+            composable(route = Routes.TEACHERS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/teachers" })) {
+                com.ravikisan.platform.compose.ui.screens.info.InfoPageScreen(
+                    page = com.ravikisan.platform.compose.ui.screens.info.NativeInfoPages.teachers,
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
+            }
+            composable(route = Routes.PARENTS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/parents" })) {
+                com.ravikisan.platform.compose.ui.screens.info.InfoPageScreen(
+                    page = com.ravikisan.platform.compose.ui.screens.info.NativeInfoPages.parents,
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
+            }
+            composable(route = Routes.PLANS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/plans" })) {
+                // Native access-level cards + generated coverage counts. Selling
+                // digital goods stays on the website (Play policy), so the CTA
+                // opens the browser instead of any in-app checkout.
+                com.ravikisan.platform.compose.ui.screens.info.PlansScreen(
+                    onNavigateRoute = { route -> navController.navigateSafely(route) },
+                )
+            }
+            composable(route = Routes.AI_QUAD, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/quad" })) {
+                WebContentScreen("/ai/quad", "Model Quad", { navController.popBackSafely() }, openWebOrNative)
+            }
+            composable(route = Routes.ADMIN, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/admin" })) {
+                WebContentScreen("/admin", "Admin Console", { navController.popBackSafely() }, openWebOrNative)
+            }
+            composable(route = Routes.OWNER, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/owner" })) {
+                com.ravikisan.platform.compose.ui.screens.owner.OwnerGate(
+                    user = shellState.user,
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                ) {
+                    com.ravikisan.platform.compose.ui.screens.owner.OwnerHomeScreen(
+                        onOpenWebPath = openPath,
+                        onOpenNativeUsers = { openNativeRoute(Routes.OWNER_USERS) },
+                        onOpenNativePremium = { openNativeRoute(Routes.OWNER_PREMIUM) },
+                        onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                    )
+                }
+            }
+            composable(route = Routes.OWNER_USERS, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/owner/users" })) {
+                com.ravikisan.platform.compose.ui.screens.owner.OwnerGate(
+                    user = shellState.user,
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                ) {
+                    com.ravikisan.platform.compose.ui.screens.owner.OwnerUsersScreen()
+                }
+            }
+            composable(route = Routes.OWNER_PREMIUM, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/owner/premium" })) {
+                com.ravikisan.platform.compose.ui.screens.owner.OwnerGate(
+                    user = shellState.user,
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                ) {
+                    com.ravikisan.platform.compose.ui.screens.owner.OwnerPremiumScreen()
+                }
+            }
+            composable(route = Routes.CONTROLLER, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/controller" })) {
+                WebContentScreen("/controller", "Controller", { navController.popBackSafely() }, openWebOrNative)
+            }
+            composable(route = Routes.CEE_ENTRANCE, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/cee-entrance" })) {
+                com.ravikisan.platform.compose.ui.screens.entrance.EntranceLandings.forTrack("cee")?.let { landing ->
+                    com.ravikisan.platform.compose.ui.screens.entrance.EntranceLandingScreen(landing, onOpenPath = openPath)
+                }
+            }
+            composable(route = Routes.IOE_ENTRANCE, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ioe-entrance" })) {
+                com.ravikisan.platform.compose.ui.screens.entrance.EntranceLandings.forTrack("ioe")?.let { landing ->
+                    com.ravikisan.platform.compose.ui.screens.entrance.EntranceLandingScreen(landing, onOpenPath = openPath)
+                }
+            }
+
+            // ── Parity stubs (Agent 1, parity plan B0) ──────────────────────
+            // One destination per remaining website section, registered from
+            // the WebParity registry so native-parity-check.mjs can verify the
+            // ledger. Worker 4 promotes a stub by writing the real screen and
+            // moving its WebSection entry to WebParity.live + an explicit
+            // composable above; Worker 1 then wires deep links for it.
+            WebParity.stubs.forEach { stub ->
+                val argNames = Regex("\\{(\\w+)\\}").findAll(stub.route).map { it.groupValues[1] }.toList()
+                composable(
+                    route = stub.route,
+                    arguments = argNames.map { name -> navArgument(name) { type = NavType.StringType } },
+                ) {
+                    // RQ-11: the ONE plan-mandated placeholder (parity plan §0.6) —
+                    // replaces the older StubScreen (deleted); centered like the
+                    // pre-parity stubs so the honest card doesn't hug the top edge.
+                    Surface(modifier = Modifier.fillMaxSize()) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(24.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            ComingToNative(sectionTitle = stub.title)
+                        }
+                    }
+                }
+            }
+        }
+        }
+        }
+        }
+        AnimatedVisibility(
+            visible = showOpeningSplash,
+            exit = RnNavTransitions.splashExit(),
+        ) {
+            AppOpeningSplash()
+        }
+        // Once per account: material is for revision, teacher first.
+        // Signed-in members and above only (Member, Plus, Pro, Owner).
+        if (shellState.access != com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.GUEST) {
+            com.ravikisan.platform.compose.ui.components.shell.RevisionNoticePopup(
+                accountKey = shellState.user?.id,
+                onOpenDisclaimer = { openNativeRoute(Routes.OFFICIAL_SOURCES) },
+            )
+        }
+
+        // Global context-aware AI Page Agent floating widget — updates
+        // automatically whenever the active route or frame context changes.
+        val frameOverride by PageAgentContextBus.overrideState.collectAsStateWithLifecycle()
+        LaunchedEffect(currentRoute) {
+            PageAgentContextBus.clearForRouteChange(currentRoute)
+        }
+        val routeArgs = remember(backStackEntry) {
+            val bundle = backStackEntry?.arguments
+            if (bundle == null) {
+                emptyMap()
+            } else {
+                listOf(
+                    "unitId",
+                    "quizId",
+                    "subject",
+                    "slug",
+                    "id",
+                    "title",
+                    "path",
+                    "chapter",
+                    "topic",
+                    "experiment",
+                ).associateWith { key -> bundle.getString(key) }
+            }
+        }
+        val pageAgentContext = remember(currentRoute, routeArgs, frameOverride) {
+            PageAgentContextResolver.resolve(
+                route = currentRoute,
+                args = routeArgs,
+                frameOverride = frameOverride,
+            )
+        }
+        val agentHiddenRoutes = remember {
+            setOf(
+                Routes.AUTH,
+                Routes.AUTH_LOGIN,
+                Routes.AUTH_SIGNUP,
+                Routes.FORGOT_PASSWORD,
+                Routes.RESET_PASSWORD,
+            )
+        }
+        PageAgentOverlay(
+            currentContext = pageAgentContext,
+            visible = !showOpeningSplash && currentRoute !in agentHiddenRoutes,
+            isSignedIn = shellState.access != com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.GUEST,
+            themeMode = themeMode,
+            themesEnabled = themesEnabled,
+            themeIntensity = themeIntensity,
+            onToggleThemesEnabled = { themePref.toggleThemesEnabled() },
+            onSelectIntensity = { intensity -> themePref.setThemeIntensity(intensity) },
+            onSelectTheme = { mode -> themePref.setThemeMode(mode) },
+            onSignIn = { openNativeRoute(Routes.AUTH_LOGIN) },
+        )
+    }
+}

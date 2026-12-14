@@ -670,7 +670,7 @@ fun LeaderboardScreen(
             }
         }
         if (!hasStudyLevel(state.access, StudyAccessLevel.PLUS)) {
-            item { ProgressLockedCard("Leaderboard", "Plus", "Upgrade to compare your practice progress.", onGoHome) }
+            item { ProgressLockedCard("Leaderboard", "Upgrade to compare your practice progress.", onGoHome) }
             return@LazyColumn
         }
         item {

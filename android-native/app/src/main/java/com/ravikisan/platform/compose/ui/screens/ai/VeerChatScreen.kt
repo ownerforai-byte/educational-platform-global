@@ -267,9 +267,9 @@ fun VeerChatScreen(
                     AiStatusDot(online = online)
                 }
                 Text(
-                    if (!spark.signedIn) "Sign in on Plus+ for private Veer Study chat"
-                    else if (spark.metered) "${spark.remaining}/${spark.limit} sparks left · ${spark.tierLabel}"
-                    else "Unlimited AI sparks · ${spark.tierLabel}",
+                    if (!spark.signedIn) "Sign in for private Veer Study chat"
+                    else if (spark.metered) "${spark.remaining}/${spark.limit} sparks left"
+                    else "Unlimited AI sparks",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

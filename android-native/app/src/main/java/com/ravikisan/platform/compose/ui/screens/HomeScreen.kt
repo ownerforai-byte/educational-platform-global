@@ -64,10 +64,7 @@ import com.ravikisan.platform.compose.data.repository.ProgressSummaryLite
 import com.ravikisan.platform.compose.ui.components.shell.QuickLink
 import com.ravikisan.platform.compose.ui.components.shell.QUICK_LINKS
 import com.ravikisan.platform.compose.ui.components.shell.Spotlight
-import com.ravikisan.platform.compose.ui.components.shell.accessLabel
-import com.ravikisan.platform.compose.ui.components.shell.nextRung
 import com.ravikisan.platform.compose.ui.components.shell.openSectionsFor
-import com.ravikisan.platform.compose.ui.components.shell.sectionsFor
 import com.ravikisan.platform.compose.ui.components.shell.spotlightsFor
 import com.ravikisan.platform.compose.ui.components.shell.tierBlurb
 import com.ravikisan.platform.compose.ui.components.shell.tierHeadline
@@ -89,15 +86,14 @@ import java.time.LocalTime
  * order and with the same gating:
  *
  *   1. syllabus coverage bar (`home-syllabus-progress.tsx`);
- *   2. tier hero — greeting, rung chip, streak, sparks (`TierHero`);
+ *   2. hero — greeting, streak, sparks (`TierHero`);
  *   3. desk pulse — continue / streak / topics done / exam countdown
  *      (`DeskPulse`);
- *   4. quick links, muted below the rung (`QuickLinksRail`);
- *   5. per-rung spotlights (`SpotlightRow`);
- *   6. "Open for you" rail — only sections at or below the rung;
+ *   4. quick links for this rung, plus one available next step (`QuickLinksRail`);
+ *   5. spotlights (`SpotlightRow`);
+ *   6. "Open for you" rail — only the sections you can open;
  *   7. the subject rail (`home-sections.tsx` card design,
- *      `subject-visuals.ts` accents) from the offline-tolerant syllabus tree;
- *   8. next-rung teaser (`NextRungTeaser`).
+ *      `subject-visuals.ts` accents) from the offline-tolerant syllabus tree.
  *
  * Every colour/size comes from the theme; nothing here hard-codes a hex value.
  */
@@ -162,7 +158,7 @@ fun HomeScreen(
             }
         }
 
-        // Hide tier-related cards (TierHero, DeskPulse, NextRungTeaser, SyllabusCoverageBar) for guests
+        // Hide the signed-in desk cards (TierHero, DeskPulse, SyllabusCoverageBar) for guests
         if (access != StudyAccessLevel.GUEST) {
             state.summary?.let { summary ->
                 item {
@@ -186,10 +182,6 @@ fun HomeScreen(
                     onContinue = onContinue,
                     onOpenRoute = open,
                 )
-            }
-
-            nextRung(access)?.let { next ->
-                item { NextRungTeaser(next = next, current = access) }
             }
         }
 
@@ -462,16 +454,6 @@ private fun TierHero(state: HomeUiState, onOpenAuth: () -> Unit) {
                             modifier = Modifier.size(20.dp),
                         )
                     }
-                    Text(
-                        text = "${accessLabel(state.access)} interface".uppercase(),
-                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.5.sp),
-                        color = heroBadgeFg,
-                        modifier = Modifier
-                            .clip(CircleShape)
-                            .background(heroBadgeBg)
-                            .border(1.dp, heroBorder, CircleShape)
-                            .padding(horizontal = 10.dp, vertical = 4.dp),
-                    )
                     if (state.streak > 0) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -562,7 +544,7 @@ private fun TierHero(state: HomeUiState, onOpenAuth: () -> Unit) {
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        text = "notes 1 spark · labs ${accessLabel(StudyAccessLevel.PLUS)}",
+                        text = "notes 1 spark · labs included",
                         style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
                         color = heroMuted,
                     )
@@ -695,38 +677,58 @@ private fun DeskPulse(
 
 // ── 4. Quick links ──────────────────────────────────────────────────────────
 
+/**
+ * One actionable next step per rung, shown instead of muted locked chips
+ * (owner request 2026-12-09: do not show "not available on this plan" rows;
+ * point the student at something their plan CAN do). Mirrors the web
+ * NEXT_STEP_HINT in components/home/tier-interfaces.tsx.
+ */
+private fun nextStepHint(access: StudyAccessLevel): Pair<String, String>? = when (access) {
+    StudyAccessLevel.MEMBER -> "Go and practice CEE model questions in Community" to "/ai/community"
+    StudyAccessLevel.PLUS -> "Open the exam hub and try IOE model questions" to "/exams/ioe"
+    StudyAccessLevel.PRO -> "Write today's journal entry and keep your streak" to "/journal"
+    else -> null
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun QuickLinksRail(access: StudyAccessLevel, onOpenRoute: (String) -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val unlockedLinks = QUICK_LINKS.filter { access.rank >= it.minTier.rank }
+    val hint = if (unlockedLinks.size < QUICK_LINKS.size) nextStepHint(access) else null
     Column {
         RailHeading(
             title = "Quick links",
-            subtitle = "The fast path for your plan; unavailable destinations are muted.",
+            subtitle = "The fast path for your plan.",
         )
         Spacer(Modifier.height(12.dp))
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            QUICK_LINKS.forEach { link: QuickLink ->
-                val unlocked = access.rank >= link.minTier.rank
+            unlockedLinks.forEach { link: QuickLink ->
                 Text(
-                    // The web carries the rung in a chip tooltip; a phone has no
-                    // hover, so a muted chip names its own unlock rung instead of
-                    // just looking broken.
-                    text = if (unlocked) link.label else "${link.label} · ${accessLabel(link.minTier)}",
+                    text = link.label,
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = if (unlocked) colors.onSurface else colors.onSurfaceVariant.copy(alpha = 0.5f),
+                    color = colors.onSurface,
                     modifier = Modifier
                         .clip(CircleShape)
-                        .background(if (unlocked) colors.surface else colors.surfaceVariant.copy(alpha = 0.4f))
-                        .border(
-                            1.dp,
-                            if (unlocked) colors.outline.copy(alpha = 0.7f) else colors.outline.copy(alpha = 0.6f),
-                            CircleShape,
-                        )
-                        .clickable(enabled = unlocked) { onOpenRoute(link.href) }
+                        .background(colors.surface)
+                        .border(1.dp, colors.outline.copy(alpha = 0.7f), CircleShape)
+                        .clickable { onOpenRoute(link.href) }
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
+                )
+            }
+            if (hint != null) {
+                Text(
+                    text = "${hint.first} →",
+                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                    color = colors.primary,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(colors.primaryContainer.copy(alpha = 0.35f))
+                        .border(1.dp, colors.primary.copy(alpha = 0.3f), CircleShape)
+                        .clickable { onOpenRoute(hint.second) }
                         .padding(horizontal = 14.dp, vertical = 8.dp),
                 )
             }
@@ -858,6 +860,12 @@ private fun OpenSectionsRail(access: StudyAccessLevel, onOpenRoute: (String) -> 
                         color = colors.onSurfaceVariant,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = "Open →",
+                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold),
+                        color = colors.primary,
                     )
                 }
             }
@@ -1018,29 +1026,6 @@ private fun SubjectCard(
             text = "Open →",
             style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
             color = colors.primary,
-        )
-    }
-}
-
-// ── 8. Next rung teaser ─────────────────────────────────────────────────────
-
-@Composable
-private fun NextRungTeaser(next: StudyAccessLevel, current: StudyAccessLevel) {
-    val colors = MaterialTheme.colorScheme
-    val count = sectionsFor(current).count { (section, _) -> section.minTier == next }
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RnShapes.xl)
-            .background(colors.primary.copy(alpha = 0.05f))
-            .border(1.dp, colors.primary.copy(alpha = 0.3f), RnShapes.xl)
-            .padding(16.dp),
-    ) {
-        Text(
-            text = "Want more? The ${accessLabel(next)} plan opens $count more section${if (count == 1) "" else "s"}.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

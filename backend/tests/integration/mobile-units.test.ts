@@ -122,7 +122,16 @@ beforeEach(() => {
 interface UnitsBody {
   data: {
     subject: { id: string; slug: string; name: string };
-    units: Array<{ id: string; slug: string; title: string; order: number; topicCount: number }>;
+    units: Array<{
+      id: string;
+      slug: string;
+      title: string;
+      order: number;
+      topicCount: number;
+      topics: Array<{ slug: string; title: string; order: number }>;
+      hours?: number;
+      introducedIn?: number;
+    }>;
   };
 }
 
@@ -132,11 +141,71 @@ describe("GET /api/mobile/units", () => {
     expect(res.status).toBe(200);
     const body = (await res.json()) as UnitsBody;
     expect(body.data.subject).toEqual({ id: "sub-11-phy", slug: "physics", name: "Physics" });
-    expect(body.data.units).toEqual([
+    expect(
+      body.data.units.map(({ id, slug, title, order, topicCount }) => ({
+        id,
+        slug,
+        title,
+        order,
+        topicCount,
+      })),
+    ).toEqual([
       { id: "chap-kinematics", slug: "kinematics", title: "Kinematics", order: 1, topicCount: 2 },
       { id: "chap-vectors", slug: "vectors", title: "Vectors & Scalars", order: 2, topicCount: 0 },
       { id: "chap-gravitation", slug: "gravitation", title: "Gravitation", order: 3, topicCount: 1 },
     ]);
+    // Additive web-syllabus enrichment (fix #1): slug-joined SYLLABUS units
+    // carry real topic titles in curriculum order with website-valid slugs
+    // (slugifySyllabusTopic port), plus hours/introducedIn from the same
+    // source the web chapter pages read.
+    const bySlug = new Map(body.data.units.map((u) => [u.slug, u]));
+    expect(bySlug.get("kinematics")?.topics[0]).toEqual({
+      slug: "instantaneous-velocity-and-acceleration",
+      title: "Instantaneous velocity and acceleration",
+      order: 1,
+    });
+    expect(bySlug.get("kinematics")?.topics.map((t) => t.order)).toEqual([1, 2, 3, 4, 5]);
+    expect(bySlug.get("kinematics")?.hours).toBe(5);
+    expect(bySlug.get("kinematics")?.introducedIn).toBe(2077);
+    expect(bySlug.get("vectors")?.topics).toHaveLength(3);
+    expect(bySlug.get("vectors")?.hours).toBe(4);
+    // Apostrophe collapses to a dash in the ported slug (web static-param parity).
+    expect(bySlug.get("gravitation")?.topics[0]).toEqual({
+      slug: "newton-s-law-of-gravitation",
+      title: "Newton's law of gravitation",
+      order: 1,
+    });
+    expect(bySlug.get("gravitation")?.hours).toBe(10);
+  });
+
+  test("units without a web syllabus match fall back to DB topic titles, slugified", async () => {
+    // Chapter slug absent from frontend SYLLABUS (class-11 biology): topics
+    // come from the topics table titles (ordered), slugified with the same
+    // port — Devanagari kept, apostrophe → dash. Hours keys stay absent.
+    state.chapters = [
+      { id: "chap-custom", subject_id: "sub-11-bio", slug: "custom-unit", title: "Custom Unit", is_active: true, order: 1 },
+    ];
+    state.topics = [
+      { id: "t1", chapter_id: "chap-custom", title: "Newton's Laws of Motion", is_active: true, order: 2 },
+      { id: "t2", chapter_id: "chap-custom", title: "Motion in a Straight Line", is_active: true, order: 1 },
+      { id: "t3", chapter_id: "chap-custom", title: "पाठ १: वीर पुर्खा", is_active: true, order: 3 },
+      { id: "t4", chapter_id: "chap-custom", title: "Retired Topic", is_active: false, order: 4 },
+    ];
+    // The mock builder only honours eq/order; select is a pass-through, so
+    // rows keep every column — the route reads id/chapter_id/title itself.
+    const res = await fetch(`${baseUrl}/api/mobile/units?subject=biology&class=class-11`);
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as UnitsBody;
+    expect(body.data.units).toHaveLength(1);
+    const unit = body.data.units[0];
+    expect(unit.topicCount).toBe(3);
+    expect(unit.topics).toEqual([
+      { slug: "motion-in-a-straight-line", title: "Motion in a Straight Line", order: 1 },
+      { slug: "newton-s-laws-of-motion", title: "Newton's Laws of Motion", order: 2 },
+      { slug: "पाठ-१-वीर-पुर्खा", title: "पाठ १: वीर पुर्खा", order: 3 },
+    ]);
+    expect(unit).not.toHaveProperty("hours");
+    expect(unit).not.toHaveProperty("introducedIn");
   });
 
   test("missing subject parameter is a 400, unknown subject a 404", async () => {

@@ -7,8 +7,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,6 +37,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -54,7 +53,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ravikisan.platform.compose.core.design.RnDesign
 import com.ravikisan.platform.compose.data.local.WelcomeIntroStore
-import com.ravikisan.platform.compose.ui.components.auth.AuthCard
 import com.ravikisan.platform.compose.ui.theme.LocalRnPalette
 import com.ravikisan.platform.compose.ui.theme.RnShapes
 import com.ravikisan.platform.compose.ui.theme.RnWelcomeThemeScope
@@ -108,27 +106,22 @@ internal val WELCOME_INTRO_PAGES: List<WelcomeIntroPage> = listOf(
     ),
 )
 
-private const val WELCOME_SIGN_IN_PAGE = 3
-
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun WelcomeScreen(
     onLogin: () -> Unit,
     onSignup: () -> Unit,
+    onHome: () -> Unit = {},
     onBack: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val palette = LocalRnPalette.current
-    val colors = MaterialTheme.colorScheme
-    val startPage = remember { if (WelcomeIntroStore.hasSeen(context)) WELCOME_SIGN_IN_PAGE else 0 }
-    val pagerState = rememberPagerState(initialPage = startPage) { WELCOME_INTRO_PAGES.size + 1 }
+    val pagerState = rememberPagerState(initialPage = 0) { WELCOME_INTRO_PAGES.size }
     val page = pagerState.currentPage
-    val onIntro = page < WELCOME_SIGN_IN_PAGE
 
     LaunchedEffect(page) {
-        if (page == WELCOME_SIGN_IN_PAGE) WelcomeIntroStore.markSeen(context)
+        if (page == WELCOME_INTRO_PAGES.lastIndex) WelcomeIntroStore.markSeen(context)
     }
 
     RnWelcomeThemeScope(modifier = modifier) {
@@ -144,28 +137,25 @@ fun WelcomeScreen(
         ) {
             AuthTopBar(
                 onBack = onBack,
-                trailingAction = if (onIntro) {
-                    {
-                        Box(
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .background(welcomePalette.cardFill)
-                                .border(1.dp, welcomePalette.cardBorder, CircleShape)
-                                .clickable {
-                                    scope.launch { pagerState.animateScrollToPage(WELCOME_SIGN_IN_PAGE) }
-                                }
-                                .padding(horizontal = 16.dp, vertical = 7.dp),
-                        ) {
-                            Text(
-                                text = "Skip",
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.SemiBold,
-                                color = welcomeColors.onBackground,
-                            )
-                        }
+                trailingAction = {
+                    // Owner 2026-12-14: the old "Skip" pill (which jumped to
+                    // sign-in) is now "Home" — students who just want the app
+                    // go straight in; sign-in stays on the lower CTA.
+                    Box(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(welcomePalette.cardFill)
+                            .border(1.dp, welcomePalette.cardBorder, CircleShape)
+                            .clickable(onClick = onHome)
+                            .padding(horizontal = 16.dp, vertical = 7.dp),
+                    ) {
+                        Text(
+                            text = "Home",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold,
+                            color = welcomeColors.onBackground,
+                        )
                     }
-                } else {
-                    null
                 },
             )
             Spacer(Modifier.height(14.dp))
@@ -174,7 +164,7 @@ fun WelcomeScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                repeat(WELCOME_INTRO_PAGES.size + 1) { index ->
+                repeat(WELCOME_INTRO_PAGES.size) { index ->
                     val filled = index <= page
                     Box(
                         modifier = Modifier
@@ -196,66 +186,78 @@ fun WelcomeScreen(
                     .fillMaxWidth()
                     .weight(1f),
             ) { index ->
-                if (index < WELCOME_INTRO_PAGES.size) {
-                    WelcomeIntroContent(page = WELCOME_INTRO_PAGES[index])
-                } else {
-                    WelcomeSignInContent(onLogin = onLogin, onSignup = onSignup)
-                }
+                WelcomeIntroContent(page = WELCOME_INTRO_PAGES[index])
             }
 
-            if (onIntro) {
-                Spacer(Modifier.height(14.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    if (page > 0) {
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 52.dp)
-                                .clip(CircleShape)
-                                .background(welcomePalette.cardFill)
-                                .border(1.dp, welcomePalette.cardBorder, CircleShape)
-                                .clickable {
-                                    scope.launch { pagerState.animateScrollToPage(page - 1) }
-                                },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                "Back",
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.SemiBold,
-                                color = welcomeColors.onBackground,
-                            )
-                        }
-                    }
-                    Button(
-                        onClick = {
-                            scope.launch { pagerState.animateScrollToPage(page + 1) }
-                        },
+            Spacer(Modifier.height(14.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (page > 0) {
+                    Box(
                         modifier = Modifier
-                            .weight(if (page > 0) 1.5f else 1f)
-                            .heightIn(min = 52.dp),
-                        shape = CircleShape,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = welcomeColors.primary,
-                            contentColor = welcomeColors.onPrimary,
-                        ),
+                            .weight(1f)
+                            .heightIn(min = 52.dp)
+                            .clip(CircleShape)
+                            .background(welcomePalette.cardFill)
+                            .border(1.dp, welcomePalette.cardBorder, CircleShape)
+                            .clickable {
+                                scope.launch { pagerState.animateScrollToPage(page - 1) }
+                            },
+                        contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            if (page == WELCOME_INTRO_PAGES.lastIndex) "Continue to sign in" else "Continue",
+                            "Back",
                             style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowForward,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
+                            fontWeight = FontWeight.SemiBold,
+                            color = welcomeColors.onBackground,
                         )
                     }
+                }
+                Button(
+                    onClick = {
+                        if (page == WELCOME_INTRO_PAGES.lastIndex) {
+                            onLogin()
+                        } else {
+                            scope.launch { pagerState.animateScrollToPage(page + 1) }
+                        }
+                    },
+                    modifier = Modifier
+                        .weight(if (page > 0) 1.5f else 1f)
+                        .heightIn(min = 52.dp),
+                    shape = CircleShape,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = welcomeColors.primary,
+                        contentColor = welcomeColors.onPrimary,
+                    ),
+                ) {
+                    Text(
+                        if (page == WELCOME_INTRO_PAGES.lastIndex) "Continue to sign in" else "Continue",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Icon(
+                        Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+            // Owner 2026-12-14: a persistent lower CTA — "Continue to sign in"
+            // sits under the pager on every page, so reaching sign-in never
+            // depends on paging to the end.
+            Spacer(Modifier.height(10.dp))
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                TextButton(onClick = onLogin) {
+                    Text(
+                        "Continue to sign in",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = welcomeColors.primary,
+                    )
                 }
             }
         }
@@ -367,111 +369,4 @@ private fun WelcomeIntroContent(page: WelcomeIntroPage) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun WelcomeSignInContent(
-    onLogin: () -> Unit,
-    onSignup: () -> Unit,
-) {
-    val palette = LocalRnPalette.current
-    val colors = MaterialTheme.colorScheme
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.TopCenter,
-    ) {
-        Column(
-            modifier = Modifier
-                .widthIn(max = 460.dp)
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(top = 18.dp, bottom = 12.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
-            AuthHeroHeader(
-                icon = Icons.Filled.School,
-                kicker = "YOUR NEB STUDY SPACE",
-                title = "Ready to start studying?",
-                subtitle = "Notes, past-paper practice, and Veer AI — built for Nepali students.",
-            )
-            Spacer(Modifier.height(14.dp))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                listOf("NEB Notes", "Past Papers", "Veer AI").forEach { tag ->
-                    Box(
-                        modifier = Modifier
-                            .clip(CircleShape)
-                            .background(palette.cardFill)
-                            .border(1.dp, palette.cardBorder, CircleShape)
-                            .padding(horizontal = 12.dp, vertical = 5.dp),
-                    ) {
-                        Text(
-                            text = tag,
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colors.onBackground,
-                        )
-                    }
-                }
-            }
-            Spacer(Modifier.height(22.dp))
-            AuthCard {
-                Text(
-                    "Get started",
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.onSurface,
-                )
-                Text(
-                    "Sign in to sync progress, bookmarks, and AI sessions across phone and web.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.onSurfaceVariant,
-                )
-                Button(
-                    onClick = onLogin,
-                    shape = CircleShape,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = colors.primary,
-                        contentColor = colors.onPrimary,
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp),
-                ) {
-                    Text(
-                        "Sign in",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Icon(
-                        Icons.AutoMirrored.Filled.ArrowForward,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                }
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(50.dp)
-                        .clip(CircleShape)
-                        .background(colors.surfaceVariant.copy(alpha = 0.45f))
-                        .border(1.dp, palette.cardBorder, CircleShape)
-                        .clickable(onClick = onSignup),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        "Create an account",
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.onSurface,
-                    )
-                }
-            }
-            Spacer(Modifier.height(18.dp))
-            AuthTrustFooter()
-        }
-    }
-}
+

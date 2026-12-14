@@ -348,7 +348,7 @@ fun BookmarksScreen(
                 )
             }
             !hasStudyLevel(state.access, StudyAccessLevel.MEMBER) -> item {
-                ProgressLockedCard("Bookmarks", "Member", "Sign in to save and revisit resources.", onGoHome)
+                ProgressLockedCard("Bookmarks", "Sign in to save and revisit resources.", onGoHome)
             }
             else -> {
                 if (state.fromCache) item { ProgressOfflineBanner() }

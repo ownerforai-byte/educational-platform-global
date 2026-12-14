@@ -1,0 +1,103 @@
+name: Multi-agent coding
+
+# Replaces the `pushReview` Firebase function: on every push to main the whole
+# pipeline (architect -> coders -> verify -> write) runs inside the GitHub
+# Actions runner. No external cloud functions are involved.
+#
+# Repository secrets (Settings -> Secrets and variables -> Actions):
+#   SUBQ_BASE_URL    SUBQ_API_KEY    SUBQ_MODEL      (architect, default base https://api.subq.ai/v1)
+#   NVIDIA_BASE_URL  NVIDIA_API_KEY  NVIDIA_MODEL    (coder, default base https://integrate.api.nvidia.com/v1)
+#   DPI_BASE_URL     DPI_API_KEY     DPI_MODEL       (coder, DPI Code account)
+# Optional: SUBQ_TEMPERATURE, NVIDIA_MAX_TOKENS, DPI_TIMEOUT ... any <PREFIX>_<TEMPERATURE|MAX_TOKENS|TIMEOUT>.
+#
+# Permissions used: contents: write (commit), pull-requests: write (PR mode).
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [multi-agent]
+
+# Full access for this workflow: it edits code, commits, pushes and opens PRs.
+permissions: write-all
+
+concurrency:
+  group: multi-agent-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  multi-agent:
+    # Skip our own commits so the pipeline cannot trigger itself forever.
+    if: "!startsWith(github.event.head_commit.message, 'agent run') && !startsWith(github.event.head_commit.message, 'agent-runs:')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SUBQ_BASE_URL: ${{ secrets.SUBQ_BASE_URL }}
+      SUBQ_API_KEY: ${{ secrets.SUBQ_API_KEY }}
+      SUBQ_MODEL: ${{ secrets.SUBQ_MODEL }}
+      NVIDIA_BASE_URL: ${{ secrets.NVIDIA_BASE_URL }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      NVIDIA_MODEL: ${{ secrets.NVIDIA_MODEL }}
+      DPI_BASE_URL: ${{ secrets.DPI_BASE_URL }}
+      DPI_API_KEY: ${{ secrets.DPI_API_KEY }}
+      DPI_MODEL: ${{ secrets.DPI_MODEL }}
+      VERIFY_COMMAND: npm run check
+      DIFF_BASE: HEAD~1
+      # Continue and fix until every plan item is applied and the check passes.
+      MAX_ROUNDS: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        if: hashFiles('package-lock.json') != ''
+        with:
+          node-version: "22"
+
+      - name: Install dependencies (for the verify step)
+        if: hashFiles('package-lock.json') != ''
+        run: npm ci --no-audit --no-fund
+        continue-on-error: true
+
+      - name: Generate agent config from secrets
+        run: python scripts/agents/make_config.py >> "$GITHUB_ENV"
+
+      - name: Run the agent pipeline
+        id: pipeline
+        continue-on-error: true
+        run: python scripts/agents/orchestrate.py
+
+      - name: Commit code changes and the run report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPEN_PR: ${{ github.event_name == 'repository_dispatch' && '1' || '0' }}
+        run: |
+          git config user.name "multi-agent-bot"
+          git config user.email "multi-agent-bot@users.noreply.github.com"
+          git add -A -- ':!agent runs/*/backup'
+          git status --short
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          BRANCH="agent-runs/$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA:0:7}"
+          if [ "$OPEN_PR" = "1" ]; then
+            git checkout -b "$BRANCH"
+          fi
+          git commit -m "agent run $(date -u +%Y-%m-%d_%H:%M:%S) ${GITHUB_SHA:0:7}"
+          git push origin "$BRANCH" 2>/dev/null || git push
+          if [ "$OPEN_PR" = "1" ]; then
+            gh pr create --title "Agent run ${GITHUB_SHA:0:7}" \
+              --body "Automated multi-agent changes. See \`agent runs/\` for the per-agent report." \
+              --base main --head "$BRANCH"
+          fi
+
+      - name: Fail the job if the pipeline failed
+        if: steps.pipeline.outcome == 'failure'
+        run: exit 1

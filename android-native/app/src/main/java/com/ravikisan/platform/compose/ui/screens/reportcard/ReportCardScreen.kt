@@ -247,7 +247,7 @@ fun ReportCardScreen(
                 if (state.access == StudyAccessLevel.GUEST) {
                     ProgressSignInCard("Sign in to see your report card", "A printable snapshot of your study progress.", onSignIn)
                 } else {
-                    ProgressLockedCard("Report Card", minLevel.label, "A printable snapshot of your study progress.", onGoHome = { onNavigate("/home") })
+                    ProgressLockedCard("Report Card", "A printable snapshot of your study progress.", onGoHome = { onNavigate("/home") })
                 }
             }
             return@LazyColumn

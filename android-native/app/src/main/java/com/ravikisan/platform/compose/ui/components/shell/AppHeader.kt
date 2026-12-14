@@ -22,12 +22,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Science
@@ -35,7 +33,6 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Toll
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -57,8 +54,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ravikisan.platform.compose.core.theme.ThemeIntensity
-import com.ravikisan.platform.compose.core.theme.ThemeMode
 import com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel
 import com.ravikisan.platform.compose.ui.theme.LocalRnPalette
 import com.ravikisan.platform.compose.ui.theme.RnAccent
@@ -94,16 +89,8 @@ fun AppHeader(
     onOpenSettings: () -> Unit,
     onSignIn: () -> Unit,
     onOpenPeriodicTable: () -> Unit = {},
-    onOpenDrawer: () -> Unit = {},
     canNavigateBack: Boolean = false,
     onNavigateBack: () -> Unit = {},
-    themeMode: ThemeMode = ThemeMode.SYSTEM,
-    themesEnabled: Boolean = true,
-    themeIntensity: ThemeIntensity = ThemeIntensity.MID,
-    onToggleThemesEnabled: (() -> Unit)? = null,
-    onSelectIntensity: ((ThemeIntensity) -> Unit)? = null,
-    onSelectTheme: ((ThemeMode) -> Unit)? = null,
-    onToggleTheme: () -> Unit = {},
     // Null until the shell route is wired (RnNavHost), so an unwired header
     // never renders a bell that does nothing.
     onOpenNotifications: (() -> Unit)? = null,
@@ -114,7 +101,6 @@ fun AppHeader(
     val palette = LocalRnPalette.current
     val showSearchRow = showExpandedSearchRow &&
         (state.user != null || state.access.rank >= StudyAccessLevel.PLUS.rank)
-    var themeMenuOpen by remember { mutableStateOf(false) }
 
     Surface(
         color = colors.surfaceContainerLowest.copy(alpha = if (palette.isDarkCanvas) 0.72f else 0.92f),
@@ -133,8 +119,7 @@ fun AppHeader(
                     IconActionButton(Icons.AutoMirrored.Filled.ArrowBack, "Back", onNavigateBack)
                     Spacer(Modifier.width(6.dp))
                 }
-                IconActionButton(Icons.Filled.Menu, "Open navigation menu", onOpenDrawer)
-                Spacer(Modifier.width(8.dp))
+                // Navigation lives in Settings now; the header keeps only the brand.
                 BrandMark(
                     onClick = onOpenHome,
                     modifier = Modifier.weight(1f, fill = false),
@@ -160,30 +145,7 @@ fun AppHeader(
                     )
                     Spacer(Modifier.width(6.dp))
                 }
-                Box {
-                    IconActionButton(
-                        icon = Icons.Filled.Palette,
-                        label = "Choose theme",
-                        onClick = {
-                            if (onSelectTheme != null) themeMenuOpen = true else onToggleTheme()
-                        },
-                    )
-                    DropdownMenu(
-                        expanded = themeMenuOpen,
-                        onDismissRequest = { themeMenuOpen = false },
-                        modifier = Modifier.width(248.dp),
-                    ) {
-                        ThemeMenuContent(
-                            themeMode = themeMode,
-                            themesEnabled = themesEnabled,
-                            themeIntensity = themeIntensity,
-                            onToggleThemesEnabled = { onToggleThemesEnabled?.invoke() },
-                            onSelectIntensity = { intensity -> onSelectIntensity?.invoke(intensity) },
-                            onSelectTheme = { mode -> onSelectTheme?.invoke(mode) },
-                            onDismiss = { themeMenuOpen = false },
-                        )
-                    }
-                }
+                // Theme controls live in Settings (moved out of the header).
                 // Sparks stay a background process: the balance is still fetched
                 // (AppShellViewModel), but no spark pill is shown on screen.
                 Spacer(Modifier.width(6.dp))
@@ -508,8 +470,6 @@ private fun UserMenu(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Spacer(Modifier.height(6.dp))
-                TierChip(label = "${accessLabel(state.access)} Tier")
             }
             HorizontalDivider(color = colors.outline.copy(alpha = 0.5f))
             MenuItem(Icons.Filled.Person, "My Profile", colors.primary) { open = false; onOpenProfile() }
@@ -519,21 +479,6 @@ private fun UserMenu(
             MenuItem(Icons.Filled.Settings, "Settings", colors.onSurfaceVariant) { open = false; onOpenSettings() }
         }
     }
-}
-
-/** Web tier chip in the menu header (`ACCESS_LABELS[tier]` + icon). */
-@Composable
-private fun TierChip(label: String) {
-    val colors = MaterialTheme.colorScheme
-    Text(
-        text = label,
-        style = MaterialTheme.typography.labelSmall,
-        color = colors.primary,
-        modifier = Modifier
-            .clip(RnShapes.xs)
-            .background(colors.primary.copy(alpha = 0.15f))
-            .padding(horizontal = 6.dp, vertical = 2.dp),
-    )
 }
 
 /** One dropdown row: icon + label, tinted like the website menu. */

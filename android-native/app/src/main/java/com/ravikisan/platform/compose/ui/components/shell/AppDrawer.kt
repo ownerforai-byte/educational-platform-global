@@ -260,7 +260,7 @@ fun AppDrawerSheet(
                         softWrap = false,
                     )
                     Text(
-                        text = state.user?.email ?: "${accessLabel(state.access)} Mode",
+                        text = state.user?.email ?: "Signed out",
                         style = MaterialTheme.typography.labelSmall,
                         color = colors.onSurfaceVariant,
                         maxLines = 1,

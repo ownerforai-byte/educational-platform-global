@@ -143,8 +143,8 @@ fun LessonsScreen(
         Text(state.lesson?.title ?: "Classic Lessons Library", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         when {
             !hasStudyLevel(state.access, StudyAccessLevel.PRO) -> {
-                if (state.access == StudyAccessLevel.GUEST) ProgressSignInCard("Sign in to continue", "Lessons are available to Pro members.", onSignIn)
-                else ProgressLockedCard("Lessons Library", "Pro", "Choose Pro to open full chapter lessons.", onGoHome)
+                if (state.access == StudyAccessLevel.GUEST) ProgressSignInCard("Sign in to continue", "Sign in to open the Lessons Library.", onSignIn)
+                else ProgressLockedCard("Lessons Library", "Choose a plan with access to open full chapter lessons.", onGoHome)
             }
             state.loading || state.detailLoading -> CircularProgressIndicator()
             state.error != null -> ProgressErrorCard("Lessons unavailable", state.error.orEmpty()) { refreshKey++ }

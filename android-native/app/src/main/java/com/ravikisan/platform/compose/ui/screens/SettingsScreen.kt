@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Palette
@@ -428,7 +429,7 @@ fun SettingsScreen(
                     // Native legal screen (Routes.LEGAL_DELETE_ACCOUNT) — stay in-app.
                     onNavigatePath("/legal/delete-account")
                 }
-                // Sign out lives ONLY on the Profile page (owner direction);
+                // Sign out lives ONLY in the Profile → More tab (owner direction);
                 // Settings just shows who is signed in on this device.
                 val user = state.user
                 if (user != null) {
@@ -570,6 +571,34 @@ fun SettingsScreen(
                     "NEB, CDC, MoEST · not affiliated",
                 ) {
                     openUrl(context, "https://harindrasah.com.np/official-sources")
+                }
+            }
+
+            // ── Navigate (replaces the drawer menu) ─────────────────────
+            if (shows("Navigate") || shows("Progress") || shows("Bookmark") || shows("Planner") || shows("Review") || shows("Quiz") || shows("Exam") || shows("Download") || shows("Certificate") || shows("Achievement") || shows("Streak") || shows("Rank") || shows("Analytic") || shows("PYQ") || shows("Formula")) {
+                GroupCard(Icons.Filled.Menu, RnAccent.teal, "Navigate") {
+                    val destinations = listOf(
+                        Triple("My Progress", "Dashboard, report card and analytics", "/progress"),
+                        Triple("Bookmarks", "Saved notes and questions", "/bookmarks"),
+                        Triple("Study Planner", "Planner, schedule and daily goals", "/planner"),
+                        Triple("Review & Revision", "Spaced review, revision list", "/revision"),
+                        Triple("Practice & Quizzes", "Practice history, AI quiz history", "/practice/history"),
+                        Triple("Exams", "Mock exams, PYQs, exam countdown", "/mock-exams"),
+                        Triple("Downloads", "Offline packs on this device", "/downloads"),
+                        Triple("Certificates", "Your earned certificates", "/certificates"),
+                        Triple("Achievements & Streaks", "Badges, streak and leaderboard", "/achievements"),
+                        Triple("Formulas & Theorems", "Formula bank, derivations, theorems", "/formulas"),
+                    )
+                    destinations.forEachIndexed { index, (title, detail, path) ->
+                        SettingsLink(
+                            if (index % 2 == 0) Icons.Filled.School else Icons.Filled.Star,
+                            if (index % 2 == 0) RnAccent.teal else RnAccent.amber,
+                            title,
+                            detail,
+                        ) {
+                            onNavigatePath(path)
+                        }
+                    }
                 }
             }
 

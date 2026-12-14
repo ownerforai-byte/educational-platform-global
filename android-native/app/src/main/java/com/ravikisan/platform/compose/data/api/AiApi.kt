@@ -21,6 +21,8 @@ import com.ravikisan.platform.compose.core.contract.MathSolveRequestDto
 import com.ravikisan.platform.compose.core.contract.MathSolveResponseDto
 import com.ravikisan.platform.compose.core.contract.PageAgentRequestDto
 import com.ravikisan.platform.compose.core.contract.PageAgentResponseDto
+import com.ravikisan.platform.compose.core.contract.QuadReplyResponseDto
+import com.ravikisan.platform.compose.core.contract.QuadRequestDto
 import com.ravikisan.platform.compose.core.contract.QuizHistoryDetailDto
 import com.ravikisan.platform.compose.core.contract.QuizHistoryListResponseDto
 import com.ravikisan.platform.compose.core.contract.SaveChatHistoryRequestDto
@@ -110,6 +112,13 @@ interface AiApi {
         @Body body: EnhancePromptRequestDto,
         @Header("Authorization") authorization: String? = null,
     ): Response<EnhancePromptResponseDto>
+
+    /** `POST /api/ai/quad` — owner's four-model comparison desk (owner-only on the server). */
+    @POST("api/ai/quad")
+    suspend fun quad(
+        @Body body: QuadRequestDto,
+        @Header("Authorization") authorization: String? = null,
+    ): Response<QuadReplyResponseDto>
 
     /** `POST /api/ai/history-search` — search my saved conversations (owner-only). */
     @POST("api/ai/history-search")

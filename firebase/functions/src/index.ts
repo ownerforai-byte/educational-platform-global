@@ -24,21 +24,9 @@ async function postCron(urlPath: string): Promise<void> {
   logger.info(`[cron] ${urlPath}`, { status: res.status });
 }
 
-/**
- * Daily at 02:00 Asia/Kathmandu (and chains across batches until the current round
- * finishes and seamlessly rolls over to Round N+1 from Lesson 1 of each subject).
- */
-export const chapterPostDaily = onSchedule(
-  {
-    schedule: "0 2 * * *",
-    timeZone: "Asia/Kathmandu",
-    retryCount: 1,
-    timeoutSeconds: 540,
-  },
-  async () => {
-    await postCron("/api/ai/chapter-post/cron?chain=1");
-  },
-);
+// chapterPostDaily moved to GitHub Actions (.github/workflows/chapter-post.yml):
+// it runs the same /api/ai/chapter-post/cron?chain=1 call on a schedule, and the
+// generator stays in the backend (R2 storage + the no-repeat ledger).
 
 async function postCommunityBotCron(
   path: "daily-public" | "profile-discovery" | "reminders" | "pyq-reminders",

@@ -59,8 +59,7 @@ fun MyNotesScreen(
     if (!hasLevel(state.access, AccessLevel.MEMBER)) {
         SectionLockedCard(
             title = "My Notes",
-            minTierLabel = AccessLevel.MEMBER.label,
-            description = "Your own notes and annotations, kept apart from the curriculum. Opens at Member.",
+            description = "Your own notes and annotations, kept apart from the curriculum.",
             onGoHome = onGoHome,
         )
         return

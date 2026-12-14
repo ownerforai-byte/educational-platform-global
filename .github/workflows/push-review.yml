@@ -1,0 +1,89 @@
+name: Push review agent
+
+# Every push to main is reviewed by the `pushReview` Cloud Function (NVIDIA NIM),
+# and the report is committed back into the repo under
+# `push reviews/<YYYY-MM-DD>_<HH-MM-SS>_<sha>/`.
+#
+# Required repo secret: PUSH_REVIEW_URL   (the deployed function URL)
+# Optional repo secret: PUSH_REVIEW_TOKEN (must match GITHUB_WEBHOOK_SECRET on the function)
+#
+# The `push-review` commit this job creates is skipped on its next run, so the
+# workflow does not trigger itself forever.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: push-review-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: "!startsWith(github.event.head_commit.message, 'push-review:')"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the pushReview function
+        env:
+          URL: ${{ secrets.PUSH_REVIEW_URL }}
+          TOKEN: ${{ secrets.PUSH_REVIEW_TOKEN }}
+          BEFORE: ${{ github.event.before || 'HEAD~1' }}
+          MSG: ${{ github.event.head_commit.message || 'manual run' }}
+        run: |
+          if [ -z "$URL" ]; then
+            echo "PUSH_REVIEW_URL is not set - skipping (deploy the function first)."
+            exit 0
+          fi
+          BODY=$(jq -n \
+            --arg ref "$GITHUB_REF" \
+            --arg before "$BEFORE" \
+            --arg after "$GITHUB_SHA" \
+            --arg repo "$GITHUB_REPOSITORY" \
+            --arg msg "$MSG" \
+            '{ref: $ref, before: $before, after: $after,
+              repository: {full_name: $repo},
+              head_commit: {message: $msg}}')
+          curl --fail-with-body -sS -X POST "$URL" \
+            -H "Content-Type: application/json" \
+            -H "x-hub-signature-token: $TOKEN" \
+            -d "$BODY" -o /dev/null -w "pushReview responded %{http_code}\n"
+
+  archive:
+    needs: review
+    if: "!startsWith(github.event.head_commit.message, 'push-review:')"
+    runs-on: ubuntu-latest
+    steps:
+      # The report lives in Firestore (push_reviews/{run}). To commit it into the
+      # repo, the function URL also serves the last report as GET ?run=<id>;
+      # here we simply wait a moment for the async plan to finish and fetch it.
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: true
+      - name: Fetch the newest report and commit it into a dated folder
+        env:
+          URL: ${{ secrets.PUSH_REVIEW_URL }}
+          TOKEN: ${{ secrets.PUSH_REVIEW_TOKEN }}
+        run: |
+          if [ -z "$URL" ]; then echo "PUSH_REVIEW_URL is not set - skipping."; exit 0; fi
+          SHA_SHORT=${GITHUB_SHA:0:7}
+          for i in $(seq 1 20); do
+            sleep 15
+            if curl -sS --fail "$URL?run_latest=1&sha=$SHA_SHORT" -H "x-hub-signature-token: $TOKEN" -o report.md; then
+              break
+            fi
+            echo "not ready yet ($i/20)"
+          done
+          if [ ! -s report.md ]; then echo "No report produced - nothing to archive."; exit 0; fi
+          DATE=$(date -u +%Y-%m-%d); TIME=$(date -u +%H-%M-%S)
+          DIR="push reviews/${DATE}_${TIME}_${SHA_SHORT}"
+          mkdir -p "$DIR"
+          mv report.md "$DIR/report.md"
+          git config user.name "push-review-agent"
+          git config user.email "push-review-agent@users.noreply.github.com"
+          git add "$DIR"
+          git commit -m "push-review: ${DATE} ${TIME} ${SHA_SHORT}"
+          git push

@@ -6,6 +6,11 @@ import com.ravikisan.platform.compose.core.contract.MobileNoteItemDto
 import com.ravikisan.platform.compose.core.contract.MobileNotesResponse
 import com.ravikisan.platform.compose.core.contract.MobileSyllabusData
 import com.ravikisan.platform.compose.core.contract.MobileSyllabusResponse
+import com.ravikisan.platform.compose.core.contract.MobileTopicConceptData
+import com.ravikisan.platform.compose.core.contract.MobileTopicConceptResponse
+import com.ravikisan.platform.compose.core.contract.MobileTopicResourceDto
+import com.ravikisan.platform.compose.core.contract.MobileTopicResourcesData
+import com.ravikisan.platform.compose.core.contract.MobileTopicResourcesResponse
 import com.ravikisan.platform.compose.core.contract.MobileUnitsData
 import com.ravikisan.platform.compose.core.contract.MobileUnitsResponse
 import com.ravikisan.platform.compose.core.contract.MobileUnitDto
@@ -65,6 +70,21 @@ class SyllabusRepository(
          * content-relative key it was fetched by (the cache key discriminator).
          */
         data class ContentFile(val file: RavikishanContentFile, val path: String) : Payload()
+
+        /**
+         * One topic's classified concept (`GET /api/mobile/notes/concept`):
+         * the manifest-resolved concept file's companion fields plus the
+         * Quick 3 entrance traps. Resolved by embedded `topicSlug` server-
+         * side — the client never guesses a filename.
+         */
+        data class TopicConcept(val concept: MobileTopicConceptData) : Payload()
+
+        /**
+         * The documents filed under one chapter (`GET
+         * /api/mobile/notes/resources`): platform/WebNotee/NepalEnotes/
+         * NoteSwift/Nepalieducate rows classified to the unit server-side.
+         */
+        data class TopicResources(val items: List<MobileTopicResourceDto>) : Payload()
     }
 
     // ── Syllabus tree ──────────────────────────────────────────────────────
@@ -192,6 +212,88 @@ class SyllabusRepository(
     // (RnApi.ravikishanContent). This loads one file by its content-relative key
     // with the same offline-tolerance contract as the rest of the repository.
 
+    // ── Topic concept (companion tabs + Quick 3) ───────────────────────────
+    //
+    // `GET /api/mobile/notes/concept?class=&subject=&unit=&topic=` resolves
+    // the classified concept file by the shared manifest's embedded
+    // `topicSlug` (the website's `useTopicConcept` mechanism) and attaches
+    // the first three fact-bank entrance traps. Coordinates are passed
+    // through verbatim (the server normalizes the class track slug and
+    // matches case-insensitively); they double as the cache key.
+
+    suspend fun loadTopicConcept(
+        classSlug: String,
+        subjectSlug: String,
+        unitId: String,
+        topicSlug: String,
+    ): Result {
+        val klass = classSlug.trim()
+        val subject = subjectSlug.trim()
+        val unit = unitId.trim()
+        val topic = topicSlug.trim()
+        return fetchAndCache(
+            cacheKey = "mobile-topic-concept:v1:$klass:$subject:$unit:$topic",
+            fetch = { api.mobileTopicConcept(klass, subject, unit, topic) },
+            extract = { response ->
+                response.data?.let { Payload.TopicConcept(it) }
+            },
+            encode = { payload ->
+                json.encodeToString(
+                    MobileTopicConceptResponse.serializer(),
+                    MobileTopicConceptResponse(ok = true, data = payload.concept),
+                )
+            },
+            decodeCache = { raw ->
+                json.decodeFromString<MobileTopicConceptResponse>(raw)
+                    .data?.let { Payload.TopicConcept(it) }
+            },
+            notFoundMessage = "Topic concept not found",
+        )
+    }
+
+    // ── Chapter resources (topic Resources tab) ───────────────────────────
+    //
+    // `GET /api/mobile/notes/resources?class=&subject=&unit=` returns the
+    // documents filed under the exact unit (title/url/kind rows). There is
+    // no topic parameter: on the website the Resources tab's document
+    // shelf is unit-scoped (`DocumentsAndPdfs` reads unitId only).
+
+    suspend fun loadTopicResources(
+        classSlug: String,
+        subjectSlug: String,
+        unitId: String,
+    ): Result {
+        val klass = classSlug.trim()
+        val subject = subjectSlug.trim()
+        val unit = unitId.trim()
+        return fetchAndCache(
+            cacheKey = "mobile-topic-resources:v1:$klass:$subject:$unit",
+            fetch = { api.mobileTopicResources(klass, subject, unit) },
+            extract = { response ->
+                response.data?.items?.let { Payload.TopicResources(it) }
+            },
+            encode = { payload ->
+                json.encodeToString(
+                    MobileTopicResourcesResponse.serializer(),
+                    MobileTopicResourcesResponse(
+                        ok = true,
+                        data = MobileTopicResourcesData(
+                            classSlug = klass,
+                            subjectSlug = subject,
+                            unitSlug = unit,
+                            items = payload.items,
+                        ),
+                    ),
+                )
+            },
+            decodeCache = { raw ->
+                json.decodeFromString<MobileTopicResourcesResponse>(raw)
+                    .data?.items?.let { Payload.TopicResources(it) }
+            },
+            notFoundMessage = "Chapter resources not found",
+        )
+    }
+
     suspend fun loadContentFile(path: String): Result = fetchAndCache(
         cacheKey = "ravikishan-content:v1:$path",
         fetch = { api.ravikishanContent(path) },
@@ -270,6 +372,12 @@ class SyllabusRepository(
                 ?.let { Payload.NoteCatalog(it.items, it.nextCursor, cacheKey) }
         cacheKey.startsWith("r-note:v1:") ->
             json.decodeFromString<RNoteResponse>(raw).data?.let { Payload.NoteContent(it) }
+        cacheKey.startsWith("mobile-topic-concept:v1:") ->
+            json.decodeFromString<MobileTopicConceptResponse>(raw).data
+                ?.let { Payload.TopicConcept(it) }
+        cacheKey.startsWith("mobile-topic-resources:v1:") ->
+            json.decodeFromString<MobileTopicResourcesResponse>(raw).data
+                ?.items?.let { Payload.TopicResources(it) }
         cacheKey.startsWith("ravikishan-content:v1:") -> {
             val path = cacheKey.removePrefix("ravikishan-content:v1:")
             Payload.ContentFile(json.decodeFromString<RavikishanContentFile>(raw), path)

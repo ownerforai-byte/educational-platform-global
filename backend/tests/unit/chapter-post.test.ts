@@ -12,6 +12,7 @@ import {
   CHAPTER_POST_EXTRA_MARKS,
   CHAPTER_POST_NEB_MARKS,
   CHAPTER_POST_TOTAL_MARKS,
+  nebGroupTotals,
   shapeNebPart,
   validateNebStructure,
 } from "../../src/api/ai/chapter-post.service.js";
@@ -102,6 +103,21 @@ describe("NEB paper structure", () => {
     // Unused items keep their original marks as extra.
     expect(extra).toHaveLength(6);
     expect(extra.find((q) => q.id === "l6")?.marks).toBe(9);
+  });
+
+  test("nebGroupTotals counts board questions first even when the paper is interleaved", () => {
+    // Regression: extra-practice shorts/longs placed BEFORE board ones used to
+    // be counted as board marks, reporting a total of 95 instead of 75.
+    const board = neb(11, 8, 3);
+    const extraPractice = [
+      { format: "short-answer", marks: 5 },
+      { format: "long-answer", marks: 10 },
+    ];
+    const interleaved = [...extraPractice, ...board];
+    const { neb: shapedNeb, extra } = shapeNebPart(interleaved);
+    expect(validateNebStructure(shapedNeb)).toEqual([]);
+    expect(extra).toHaveLength(2);
+    expect(nebGroupTotals(shapedNeb).total).toBe(75);
   });
 
   test("a wrong NEB part is rejected with the group that drifted", () => {
@@ -239,13 +255,18 @@ describe("chapter-post route pins", () => {
     expect(postIdx).toBeLessThan(chatIdx);
   });
 
-  test("firebase functions exports chapterPostDaily pointing at /api/ai/chapter-post/cron", () => {
+  test("the chapter-post scheduler lives in GitHub Actions, not Firebase Functions", () => {
+    const workflow = readFileSync(
+      path.resolve(__dirname, "../../../.github/workflows/chapter-post.yml"),
+      "utf8",
+    );
+    expect(workflow).toContain("/api/ai/chapter-post/cron?chain=1");
+    expect(workflow).toContain('cron: "0 0 * * *"'); // 00:00 UTC daily, every chapter
     const fnSrc = readFileSync(
       path.resolve(__dirname, "../../../firebase/functions/src/index.ts"),
       "utf8",
     );
-    expect(fnSrc).toContain("export const chapterPostDaily = onSchedule(");
-    expect(fnSrc).toContain("/api/ai/chapter-post/cron");
+    expect(fnSrc).not.toContain("export const chapterPostDaily");
   });
 });
 

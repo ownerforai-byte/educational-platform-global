@@ -66,8 +66,7 @@ fun MockExamScreen(
     if (!hasLevel(state.access, AccessLevel.PRO)) {
         SectionLockedCard(
             title = "Mock Exams",
-            minTierLabel = AccessLevel.PRO.label,
-            description = "Timed mock papers with an OMR sheet, auto scoring and answer key. Opens at Pro.",
+            description = "Timed mock papers with an OMR sheet, auto scoring and answer key.",
             onGoHome = onGoHome,
         )
         return
@@ -142,7 +141,7 @@ fun MockExamScreen(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                 ) {
                     Text(
-                        "Available to Plus and above",
+                        "Mock exam papers are not included in your plan.",
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

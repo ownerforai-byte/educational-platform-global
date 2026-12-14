@@ -29,13 +29,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import android.content.Context
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ravikisan.platform.compose.ui.components.chat.ChatMarkdown
 import com.ravikisan.platform.compose.ui.screens.corpus.CorpusViewModel
+import kotlinx.serialization.json.Json
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressErrorCard
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressLockedCard
 import com.ravikisan.platform.compose.ui.screens.progress.ProgressOfflineBanner
@@ -53,10 +58,24 @@ import com.ravikisan.platform.compose.ui.theme.RnShapes
  *  • subject, no experiment     → that subject's units with every experiment;
  *  • subject + experiment slug  → the full NEB practical-record notebook.
  *
- * The payload is the shared `practical-syllabus` corpus (kept in sync with the
- * web module by `scripts/build/build-practical-corpus.mjs`), so the app can
- * never show different practical content than the website.
+ * The payload is the shared `practical-syllabus` corpus. Since the WebView
+ * retirement the corpus is ALSO bundled in the APK at `assets/info/practical.json`
+ * (written by the same `scripts/build/build-practical-corpus.mjs` from
+ * `frontend/lib/practical-syllabus.ts`), so every practical reads offline, in
+ * aeroplane mode, with no network call at all; the backend corpus endpoint
+ * remains only as a fallback for an unreadable asset.
  */
+
+private val bundledPracticalJson = Json { ignoreUnknownKeys = true }
+
+/** Every practical subject shipped inside the APK (works with the network off). */
+fun loadBundledPracticals(context: Context): List<PracticalSubject> = try {
+    val text = context.assets.open("info/practical.json").bufferedReader().use { it.readText() }
+    practicalSubjects(bundledPracticalJson.parseToJsonElement(text))
+} catch (_: Exception) {
+    emptyList()
+}
+
 @Composable
 fun PracticalScreen(
     subjectSlug: String? = null,
@@ -69,6 +88,8 @@ fun PracticalScreen(
     viewModel: CorpusViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val bundledSubjects = remember { loadBundledPracticals(context) }
     var refreshKey by remember { mutableStateOf(0) }
     LaunchedEffect(refreshKey) { viewModel.open("practical-syllabus", StudyAccessLevel.PLUS) }
 
@@ -88,40 +109,60 @@ fun PracticalScreen(
         when {
             !hasStudyLevel(state.access, state.minLevel) -> {
                 if (state.access == StudyAccessLevel.GUEST) {
-                    ProgressSignInCard("Sign in to continue", "Practical manuals are available to Plus members and above.", onSignIn)
+                    ProgressSignInCard("Sign in to continue", "Sign in to open the practical manuals.", onSignIn)
                 } else {
-                    ProgressLockedCard("Practical Manuals", "plus", "Choose a plan with access to continue.", onGoHome)
+                    ProgressLockedCard("Practical Manuals", "Choose a plan with access to continue.", onGoHome)
                 }
             }
             state.loading -> CircularProgressIndicator()
             state.error != null -> ProgressErrorCard("Library unavailable", state.error ?: "Unknown error") { refreshKey++ }
+            bundledSubjects.isNotEmpty() -> {
+                // Offline-first: the whole practical corpus ships in the APK, so
+                // the manuals render immediately with no network at all.
+                PracticalBody(bundledSubjects, subjectSlug, experimentSlugParam, onOpenSubject, onOpenExperiment)
+            }
             else -> {
                 if (state.fromCache) ProgressOfflineBanner()
                 val subjects = remember(state.data) { state.data?.let(::practicalSubjects).orEmpty() }
                 if (subjects.isEmpty()) {
                     ProgressErrorCard("Nothing to show", "This catalog has no readable records.") { refreshKey++ }
-                } else if (subjectSlug == null) {
-                    SubjectGrid(subjects, onOpenSubject)
                 } else {
-                    val subject = subjects.firstOrNull { it.slug == subjectSlug }
-                    if (subject == null) {
-                        ProgressErrorCard("Subject not found", "The requested practical subject is not in this catalog.")
-                    } else if (experimentSlugParam == null) {
-                        SubjectDetail(subject, onOpenExperiment = { slug -> onOpenExperiment(subject.slug, slug) })
-                    } else {
-                        val found = subject.units.firstNotNullOfOrNull { unit ->
-                            unit.experiments.firstOrNull { experimentSlug(it.title) == experimentSlugParam }
-                                ?.let { unit to it }
-                        }
-                        if (found == null) {
-                            ProgressErrorCard("Experiment not found", "The requested practical experiment is not in this subject.")
-                        } else {
-                            PracticalNotebook(found.first, found.second, subject.name)
-                        }
-                    }
+                    PracticalBody(subjects, subjectSlug, experimentSlugParam, onOpenSubject, onOpenExperiment)
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun PracticalBody(
+    subjects: List<PracticalSubject>,
+    subjectSlug: String?,
+    experimentSlugParam: String?,
+    onOpenSubject: (String) -> Unit,
+    onOpenExperiment: (String, String) -> Unit,
+) {
+    if (subjectSlug == null) {
+        SubjectGrid(subjects, onOpenSubject)
+        return
+    }
+    val subject = subjects.firstOrNull { it.slug == subjectSlug }
+    if (subject == null) {
+        ProgressErrorCard("Subject not found", "The requested practical subject is not in this catalog.")
+        return
+    }
+    if (experimentSlugParam == null) {
+        SubjectDetail(subject, onOpenExperiment = { slug -> onOpenExperiment(subject.slug, slug) })
+        return
+    }
+    val found = subject.units.firstNotNullOfOrNull { unit ->
+        unit.experiments.firstOrNull { experimentSlug(it.title) == experimentSlugParam }
+            ?.let { unit to it }
+    }
+    if (found == null) {
+        ProgressErrorCard("Experiment not found", "The requested practical experiment is not in this subject.")
+    } else {
+        PracticalNotebook(found.first, found.second, subject.name)
     }
 }
 
@@ -187,10 +228,53 @@ private fun SubjectGrid(subjects: List<PracticalSubject>, onOpenSubject: (String
     }
 }
 
+/**
+ * Every experiment renders its own mind map as a classification tree: the
+ * experiment title as the Head card, each notebook section (Aim → Apparatus →
+ * Theory → Procedure → Observation → Calculation → Result → Precautions) as a
+ * branch and every line inside it as a note card — the same tree style the AI
+ * answers use (`ui/components/chat/ClassificationTree.kt`). The tree is derived
+ * from the experiment data at render time, so ALL practicals get one with no
+ * per-experiment authoring.
+ */
+internal fun practicalMindmapMarkdown(experiment: PracticalExperiment): String {
+    val sb = StringBuilder()
+    fun section(title: String, lines: List<String>, numbered: Boolean = false) {
+        val clean = lines.map { it.trim() }.filter { it.isNotEmpty() }
+        if (clean.isEmpty()) return
+        sb.append("## ").append(title).append('\n')
+        clean.forEachIndexed { index, line ->
+            sb.append(if (numbered) "${index + 1}. " else "- ").append(line).append('\n')
+        }
+        sb.append('\n')
+    }
+    section("Aim", listOf(experiment.aim))
+    section("Apparatus & Chemicals", experiment.requirement)
+    section("Theory", experiment.theory)
+    section("Procedure", experiment.procedure, numbered = true)
+    section("Observation", experiment.observation)
+    section("Calculation", experiment.calculation)
+    section("Result", listOfNotNull(experiment.result.takeIf(String::isNotBlank)))
+    section("Precautions", experiment.precautions)
+    return sb.toString()
+}
+
+/** Subject overview tree: every unit as a branch, every experiment as a note. */
+internal fun subjectMindmapMarkdown(subject: PracticalSubject): String {
+    val sb = StringBuilder()
+    subject.units.forEach { unit ->
+        sb.append("## ").append(unit.title).append(" (").append(gradeLabel(unit.grade)).append(")\n")
+        unit.experiments.forEach { sb.append("- ").append(it.title).append('\n') }
+        sb.append('\n')
+    }
+    return sb.toString()
+}
+
 @Composable
 private fun SubjectDetail(subject: PracticalSubject, onOpenExperiment: (String) -> Unit) {
     var query by remember(subject.slug) { mutableStateOf("") }
     var gradeFilter by remember(subject.slug) { mutableStateOf<String?>(null) }
+    var showMindMap by rememberSaveable(subject.slug) { mutableStateOf(false) }
     val grades = subject.units.map { it.grade }.filter { it.isNotBlank() }.distinct()
     val units = subject.units
         .filter { gradeFilter == null || it.grade == gradeFilter }
@@ -219,7 +303,31 @@ private fun SubjectDetail(subject: PracticalSubject, onOpenExperiment: (String) 
                 placeholder = { Text("Search title or aim") },
             )
         }
-        if (grades.size > 1) {
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    selected = !showMindMap,
+                    onClick = { showMindMap = false },
+                    label = { Text("Units & Experiments") },
+                )
+                FilterChip(
+                    selected = showMindMap,
+                    onClick = { showMindMap = true },
+                    label = { Text("🕸 Mind Map") },
+                )
+            }
+        }
+        if (showMindMap) {
+            item(key = "subject-mindmap") {
+                ChatMarkdown(
+                    subjectMindmapMarkdown(subject),
+                    modifier = Modifier.fillMaxWidth(),
+                    classificationTree = true,
+                    treeTitle = "${subject.emoji} ${subject.name}",
+                )
+            }
+        }
+        if (!showMindMap && grades.size > 1) {
             item {
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     FilterChip(selected = gradeFilter == null, onClick = { gradeFilter = null }, label = { Text("All") })
@@ -233,6 +341,7 @@ private fun SubjectDetail(subject: PracticalSubject, onOpenExperiment: (String) 
                 }
             }
         }
+        if (!showMindMap) {
         units.forEach { (unit, experiments) ->
             item(key = "unit:${unit.id}") {
                 Text(
@@ -273,11 +382,14 @@ private fun SubjectDetail(subject: PracticalSubject, onOpenExperiment: (String) 
                 )
             }
         }
+        }
     }
 }
 
 @Composable
 private fun PracticalNotebook(unit: PracticalUnit, experiment: PracticalExperiment, subjectName: String) {
+    // Practical record and mind map are two separate views of the same experiment.
+    var showMindMap by rememberSaveable(unit.id, experiment.title) { mutableStateOf(false) }
     LazyColumn(
         contentPadding = PaddingValues(bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -299,6 +411,32 @@ private fun PracticalNotebook(unit: PracticalUnit, experiment: PracticalExperime
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    selected = !showMindMap,
+                    onClick = { showMindMap = false },
+                    label = { Text("📓 Notebook") },
+                )
+                FilterChip(
+                    selected = showMindMap,
+                    onClick = { showMindMap = true },
+                    label = { Text("🕸 Mind Map") },
+                )
+            }
+        }
+        if (showMindMap) {
+            // The classification tree: Head = experiment, branches = notebook sections.
+            item(key = "experiment-mindmap") {
+                ChatMarkdown(
+                    practicalMindmapMarkdown(experiment),
+                    modifier = Modifier.fillMaxWidth(),
+                    classificationTree = true,
+                    treeTitle = experiment.title,
+                )
+            }
+            return@LazyColumn
         }
         item { NotebookSection("1. Aim / Objective", listOf(experiment.aim)) }
         if (experiment.requirement.isNotEmpty()) item { NotebookSection("2. Apparatus & Chemicals Required", experiment.requirement, bullet = true) }

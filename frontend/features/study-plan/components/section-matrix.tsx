@@ -12,18 +12,26 @@ import { useSectionTierOverrides } from "@/lib/hooks/use-section-tiers";
  * actually enforce ("plans-table parity").
  */
 
-const RUNG_ORDER: readonly AccessLevel[] = ACCESS_LEVELS;
+// Owner is an operator account, not a plan, so it has no column here.
+const RUNG_ORDER: readonly AccessLevel[] = ACCESS_LEVELS.filter((rung) => rung !== "owner");
+
+function rungLabel(rung: AccessLevel): string {
+  return rung === "guest" ? "Free" : ACCESS_LABELS[rung];
+}
 
 function reaches(min: AccessLevel, rung: AccessLevel): boolean {
-  return RUNG_ORDER.indexOf(rung) >= RUNG_ORDER.indexOf(min);
+  return ACCESS_LEVELS.indexOf(rung) >= ACCESS_LEVELS.indexOf(min);
 }
 
 export function SectionMatrix() {
   const overrides = useSectionTierOverrides();
-  const rows = applySectionOverrides(overrides).map((s) => ({
-    section: s.title,
-    min: s.minTier,
-  }));
+  const rows = applySectionOverrides(overrides)
+    // Owner-only sections belong to the operator account, not a plan.
+    .filter((s) => s.minTier !== "owner")
+    .map((s) => ({
+      section: s.title,
+      min: s.minTier,
+    }));
 
   return (
     <div className="overflow-x-auto rounded-2xl border border-border/70">
@@ -33,7 +41,7 @@ export function SectionMatrix() {
             <th className="px-4 py-2.5 font-semibold">Section</th>
             {RUNG_ORDER.map((rung) => (
               <th key={rung} className="px-3 py-2.5 text-center font-semibold">
-                {ACCESS_LABELS[rung]}
+                {rungLabel(rung)}
               </th>
             ))}
           </tr>

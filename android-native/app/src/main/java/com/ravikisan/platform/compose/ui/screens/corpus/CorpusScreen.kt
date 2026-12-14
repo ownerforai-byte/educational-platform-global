@@ -111,9 +111,9 @@ fun CorpusScreen(
         when {
             !hasStudyLevel(state.access, state.minLevel) -> {
                 if (state.access == StudyAccessLevel.GUEST) {
-                    ProgressSignInCard("Sign in to continue", "This library is available to ${state.minLevel.name.lowercase()} members and above.", onSignIn)
+                    ProgressSignInCard("Sign in to continue", "Sign in to open this library.", onSignIn)
                 } else {
-                    ProgressLockedCard(title, state.minLevel.name.lowercase(), "Choose a plan with access to continue.", onGoHome)
+                    ProgressLockedCard(title, "Choose a plan with access to continue.", onGoHome)
                 }
             }
             state.loading -> CircularProgressIndicator()

@@ -2,6 +2,7 @@ package com.ravikisan.platform.compose.core.contract
 
 import com.ravikisan.platform.compose.ui.screens.rails.RailCard
 import com.ravikisan.platform.compose.ui.screens.rails.RailRow
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 
@@ -51,6 +52,29 @@ data class RavikishanContentFile(
     val unitTitle: String? = null,
     val card: RailCard? = null,
     val rows: List<RailRow> = emptyList(),
+    // ── Concept notes (`notes/concepts/…`) — the topic companion tabs ────────
+    // ADDITIVE (Wave 4, D3): the native topic screen's Bounds & Limits, Exam
+    // Tips, Related Topics and Quick 3 Self-check tabs read the authored concept
+    // fields the website's `ConceptKnowledgeGrid` renders
+    // (`frontend/lib/content/schema/concept.ts` declares `bounds`, `examNotes`,
+    // `related`; `self-check` is the optional quick-recall list). Every field is
+    // defaulted, so theory/PYQ/rail consumers keep parsing exactly as before.
+    /** "Bounds & Limits" lines — where each formula stops being valid. */
+    val bounds: List<String> = emptyList(),
+    /** Exam Tips lines ("how the exam asks — and how to answer"). */
+    val examNotes: List<String> = emptyList(),
+    /** Related-topic labels, rendered as chips by the topic screen. */
+    val related: List<String> = emptyList(),
+    /**
+     * Quick-recall checks. Authored as plain strings ("question :: answer") or as
+     * objects (`{ question, answer, explanation }`) depending on the pipeline, so
+     * the elements stay untyped here and the reader decides. `self-check`
+     * (kebab-case, the schema spelling) and `selfCheck` (camel-case) are both
+     * accepted; [selfCheck] wins when a file carries only the camel-case key.
+     */
+    @SerialName("self-check") val selfCheckKebab: List<JsonElement> = emptyList(),
+    /** Camel-case spelling of [selfCheckKebab]. */
+    val selfCheck: List<JsonElement> = emptyList(),
 )
 
 @Serializable

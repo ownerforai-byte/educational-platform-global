@@ -49,5 +49,8 @@ firebase functions:delete accessBotTick accessBotRunNow creditsDailyReset --forc
 No Supabase secrets are required for the approval bot. Optional param:
 `ACCESS_BOT_RUN_KEY` for manual run endpoints.
 
+The push-review agent now runs as a GitHub Actions workflow
+(`.github/workflows/multi-agent.yml`), not as a Cloud Function.
+
 Do not run deploys from an agent working tree unless the coordinator asks —
 production deploys are performed by the integrator.

@@ -15,7 +15,10 @@ vi.mock("next/navigation", () => ({
   usePathname: () => pathname,
 }));
 
-const sessionState: { user: { id: string } | null } = { user: { id: "u1" } };
+// Agent mode is Pro-and-Owner only, so the default viewer is a Pro account.
+const sessionState: { user: { id: string; plan?: string | null } | null } = {
+  user: { id: "u1", plan: "pro" },
+};
 
 vi.mock("@/features/auth/hooks/use-session", () => ({
   useSession: () => ({ user: sessionState.user, isLoading: false }),
@@ -73,7 +76,7 @@ const BRIEFING = {
 beforeEach(() => {
   vi.clearAllMocks();
   pathname = "/periodic-table";
-  sessionState.user = { id: "u1" };
+  sessionState.user = { id: "u1", plan: "pro" };
   fetchPageAgentMock.mockResolvedValue(BRIEFING);
 });
 
@@ -143,12 +146,20 @@ describe("PageAgentOverlay (web)", () => {
     expect(screen.getByText(/Nuclear charge rises/i)).toBeTruthy();
   });
 
-  it("asks the login gate for guests without fetching", async () => {
+  it("hides Agent mode from guests without fetching", () => {
     sessionState.user = null;
     render(<PageAgentOverlay />);
-    fireEvent.click(screen.getByRole("button", { name: /open agent/i }));
-
-    expect(await screen.findByText(/Please login/i)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /open agent/i })).toBeNull();
     expect(fetchPageAgentMock).not.toHaveBeenCalled();
   });
+
+  it.each([{ plan: "member" }, { plan: "plus" }])(
+    "hides Agent mode from the $plan tier (AI tools only)",
+    ({ plan }) => {
+      sessionState.user = { id: "u1", plan };
+      render(<PageAgentOverlay />);
+      expect(screen.queryByRole("button", { name: /open agent/i })).toBeNull();
+      expect(fetchPageAgentMock).not.toHaveBeenCalled();
+    },
+  );
 });

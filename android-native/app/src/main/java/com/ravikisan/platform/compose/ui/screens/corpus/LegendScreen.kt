@@ -63,8 +63,8 @@ fun LegendScreen(
         )
         when {
             !hasStudyLevel(state.access, state.minLevel) -> {
-                if (state.access == StudyAccessLevel.GUEST) ProgressSignInCard("Sign in to continue", "Concept Legends is available to Plus members and above.", onSignIn)
-                else ProgressLockedCard("Concept Legends", "Plus", "Choose a plan with access to continue.", onGoHome)
+                if (state.access == StudyAccessLevel.GUEST) ProgressSignInCard("Sign in to continue", "Sign in to open Concept Legends.", onSignIn)
+                else ProgressLockedCard("Concept Legends", "Choose a plan with access to continue.", onGoHome)
             }
             state.loading -> CircularProgressIndicator()
             state.error != null -> ProgressErrorCard("Library unavailable", state.error.orEmpty()) { refreshKey++ }

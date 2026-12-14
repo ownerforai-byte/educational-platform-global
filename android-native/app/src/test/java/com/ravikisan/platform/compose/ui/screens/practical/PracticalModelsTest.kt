@@ -2,6 +2,7 @@ package com.ravikisan.platform.compose.ui.screens.practical
 
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -92,5 +93,44 @@ class PracticalModelsTest {
         val subjects = practicalSubjects(Json.parseToJsonElement("""[{"name":"No slug"},{"slug":"bio","units":[]}]"""))
         assertEquals(listOf("bio"), subjects.map { it.slug })
         assertEquals(0, practicalSubjects(Json.parseToJsonElement("""[]""")).size)
+    }
+
+    @Test
+    fun `experiment mind map covers every notebook section in NEB order`() {
+        val experiment = practicalSubjects(json).single().units.single().experiments.single()
+        val md = practicalMindmapMarkdown(experiment)
+        assertEquals(
+            listOf(
+                "## Aim", "## Apparatus & Chemicals", "## Theory", "## Procedure",
+                "## Observation", "## Calculation", "## Result", "## Precautions",
+            ),
+            md.lines().filter { it.startsWith("## ") },
+        )
+        // every notebook line survives into the tree, numbered lists stay numbered
+        assertTrue(md.contains("- To find f."))
+        assertTrue(md.contains("1. Set up"))
+        assertTrue(md.contains("2. Measure"))
+        assertTrue(md.contains("- f = 10 cm"))
+        assertFalse(md.lines().any { it == "## " })
+    }
+
+    @Test
+    fun `empty sections do not create empty mind-map branches`() {
+        val subjects = practicalSubjects(
+            Json.parseToJsonElement(
+                """[{"slug":"bio","name":"Bio","units":[{"id":"u","title":"U","grade":"class-11","experiments":[{"title":"T","aim":"A"}]}]}]""",
+            ),
+        )
+        val md = practicalMindmapMarkdown(subjects.single().units.single().experiments.single())
+        // no result string → no Result branch (an empty branch would be dead weight)
+        assertEquals(listOf("## Aim"), md.lines().filter { it.startsWith("## ") })
+    }
+
+    @Test
+    fun `subject mind map lists every unit and experiment`() {
+        val subject = practicalSubjects(json).single()
+        val md = subjectMindmapMarkdown(subject)
+        assertTrue(md.contains("## Optics (NEB Class 11)"))
+        assertTrue(md.contains("- Determine the Focal Length of a Convex Lens"))
     }
 }

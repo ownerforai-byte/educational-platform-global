@@ -30,7 +30,6 @@ import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -325,23 +324,6 @@ fun DashboardScreen(
                 Column(Modifier.weight(1f)) {
                     ProgressHeader("Dashboard", "Your study day in one place.")
                 }
-                // Web tier pill: rounded-full border-primary/30 bg-primary/10, uppercase.
-                Box(
-                    Modifier
-                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f), RnShapes.full)
-                        .border(BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)), RnShapes.full)
-                        .padding(horizontal = 12.dp, vertical = 5.dp),
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Icon(Icons.Filled.School, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(14.dp))
-                        Text(
-                            "${state.access.label} dashboard",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                }
             }
         }
         if (state.fromCache) item { ProgressOfflineBanner() }
@@ -351,7 +333,7 @@ fun DashboardScreen(
                 if (state.access == StudyAccessLevel.GUEST) {
                     ProgressSignInCard("Sign in to see your dashboard", "Your study day in one place — streak, plan and progress.", onSignIn)
                 } else {
-                    ProgressLockedCard("Dashboard", minLevel.label, "Your study day in one place.", onGoHome = { onNavigate("/home") })
+                    ProgressLockedCard("Dashboard", "Your study day in one place.", onGoHome = { onNavigate("/home") })
                 }
             }
             return@LazyColumn

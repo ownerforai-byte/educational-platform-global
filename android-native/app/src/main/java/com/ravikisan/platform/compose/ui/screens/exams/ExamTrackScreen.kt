@@ -41,7 +41,6 @@ fun ExamTrackScreen(
     if (!viewModel.unlocked) {
         SectionLockedCard(
             title = data?.title ?: "Exam Track",
-            minTierLabel = "Plus",
             description = "Entrance and board exam preparation maps.",
             onGoHome = onGoHome,
         )

@@ -221,24 +221,6 @@ fun ProfileScreen(
                             isOwner = tier == AccessLevel.OWNER,
                         )
                     }
-                    Row(
-                        Modifier
-                            .padding(top = 4.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surface)
-                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
-                            .padding(horizontal = 8.dp, vertical = 2.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Box(Modifier.size(6.dp).clip(CircleShape).background(RnAccent.amber))
-                        Spacer(Modifier.width(4.dp))
-                        Text(
-                            tier.label,
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
                 }
             }
             // Scholar XP bar — the website's ladder (100 XP per completed topic).
@@ -309,53 +291,19 @@ fun ProfileScreen(
         // ── Tab content ───────────────────────────────────────────────
         when (tab) {
             0 -> OverviewTab(state, user?.email, onNavigatePath, openEditor, viewModel::refresh)
-            1 -> ProgressTab(state, tier, onNavigatePath)
-            2 -> SavedTab(tier, onNavigatePath)
-            else -> MoreTab(tier, onNavigatePath, openEditor)
+            1 -> ProgressTab(state, onNavigatePath)
+            2 -> SavedTab(onNavigatePath)
+            else -> MoreTab(
+                onNavigatePath = onNavigatePath,
+                openEditor = openEditor,
+                canSignOut = user != null,
+                signingOut = state.signingOut,
+                onSignOut = { viewModel.signOut(onSignedOut) },
+                onGoToProfile = { tab = 0 },
+            )
         }
 
-        // ── Sign out (the only one in the app) ─────────────────────────
-        if (user != null) {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .border(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.3f), RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.surface)
-                    .clickable(enabled = !state.signingOut, onClick = { viewModel.signOut(onSignedOut) })
-                    .padding(12.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(
-                    Modifier
-                        .size(36.dp)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(MaterialTheme.colorScheme.error.copy(alpha = 0.1f)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        Icons.AutoMirrored.Filled.Logout,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                        tint = MaterialTheme.colorScheme.error,
-                    )
-                }
-                Text(
-                    if (state.signingOut) "Signing out…" else "Sign Out",
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.weight(1f),
-                )
-                Icon(
-                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                    tint = MaterialTheme.colorScheme.error,
-                )
-            }
-        } else {
+        if (user == null) {
             // Signed out — the web redirects to /login; the app offers the path.
             Row(
                 Modifier
@@ -627,7 +575,7 @@ private fun SubjectMasteryBoard(
 // ── Progress / Saved ─────────────────────────────────────────────────────
 
 @Composable
-private fun ProgressTab(state: ProfileUiState, tier: AccessLevel, onNavigatePath: (String) -> Unit) {
+private fun ProgressTab(state: ProfileUiState, onNavigatePath: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         BoardHeader("Progress", "Your journey, streaks and the record of finished work.")
         MenuList {
@@ -637,34 +585,19 @@ private fun ProgressTab(state: ProfileUiState, tier: AccessLevel, onNavigatePath
             MenuRow(Icons.Filled.LocalFireDepartment, "Streaks & badges", "What you have already earned") { onNavigatePath("/streaks") }
             MenuRow(Icons.Filled.Award, "Achievements", "Milestones across the platform") { onNavigatePath("/achievements") }
             MenuRow(Icons.Filled.Assessment, "Report Card", "Your term-level summary") { onNavigatePath("/report-card") }
-            MenuRow(
-                Icons.Filled.BarChart3,
-                "Analytics",
-                "How you have been studying",
-                badge = tierBadge(AccessLevel.PRO, tier),
-            ) { onNavigatePath("/analytics") }
-            MenuRow(
-                Icons.Filled.Badge,
-                "Certificates",
-                "Course certificates you earned",
-                badge = tierBadge(AccessLevel.PLUS, tier),
-            ) { onNavigatePath("/certificates") }
+            MenuRow(Icons.Filled.BarChart3, "Analytics", "How you have been studying") { onNavigatePath("/analytics") }
+            MenuRow(Icons.Filled.Badge, "Certificates", "Course certificates you earned") { onNavigatePath("/certificates") }
         }
     }
 }
 
 @Composable
-private fun SavedTab(tier: AccessLevel, onNavigatePath: (String) -> Unit) {
+private fun SavedTab(onNavigatePath: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         BoardHeader("Saved", "Everything you kept for later.")
         MenuList {
             MenuRow(Icons.Filled.Bookmark, "Bookmarks", "Pages and questions you saved") { onNavigatePath("/bookmarks") }
-            MenuRow(
-                Icons.Filled.Download,
-                "Offline packs",
-                "Downloads saved on this device",
-                badge = tierBadge(AccessLevel.OWNER, tier),
-            ) { onNavigatePath("/downloads") }
+            MenuRow(Icons.Filled.Download, "Offline packs", "Downloads saved on this device") { onNavigatePath("/downloads") }
             MenuRow(Icons.Filled.NotebookPen, "My notes", "What you wrote while studying") { onNavigatePath("/my-notes") }
         }
     }
@@ -673,15 +606,17 @@ private fun SavedTab(tier: AccessLevel, onNavigatePath: (String) -> Unit) {
 // ── More ─────────────────────────────────────────────────────────────────
 
 @Composable
-private fun MoreTab(tier: AccessLevel, onNavigatePath: (String) -> Unit, openEditor: () -> Unit) {
+private fun MoreTab(
+    onNavigatePath: (String) -> Unit,
+    openEditor: () -> Unit,
+    canSignOut: Boolean,
+    signingOut: Boolean,
+    onSignOut: () -> Unit,
+    onGoToProfile: () -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         MoreGroup("Learning") {
-            MenuRow(
-                Icons.Filled.Download,
-                "Downloads",
-                "Offline study packs",
-                badge = tierBadge(AccessLevel.OWNER, tier),
-            ) { onNavigatePath("/downloads") }
+            MenuRow(Icons.Filled.Download, "Downloads", "Offline study packs") { onNavigatePath("/downloads") }
             MenuRow(Icons.Filled.HistoryEdu, "Veer history", "Everything you asked Veer") { onNavigatePath("/ai/history") }
         }
         MoreGroup("Customise") {
@@ -691,12 +626,17 @@ private fun MoreTab(tier: AccessLevel, onNavigatePath: (String) -> Unit, openEdi
         }
         MoreGroup("Account") {
             MenuRow(Icons.Filled.Payments, "Plan & receipts", "Your plan, billing and receipts") { onNavigatePath("/billing") }
-            MenuRow(
-                Icons.Filled.Gift,
-                "Referrals",
-                "Invite a friend, earn sparks",
-                badge = tierBadge(AccessLevel.PLUS, tier),
-            ) { onNavigatePath("/referrals") }
+            MenuRow(Icons.Filled.Gift, "Referrals", "Invite a friend, earn sparks") { onNavigatePath("/referrals") }
+            if (canSignOut) {
+                MenuRow(
+                    Icons.AutoMirrored.Filled.Logout,
+                    if (signingOut) "Signing out…" else "Sign out",
+                    "End this session on the device",
+                    enabled = !signingOut,
+                    tint = MaterialTheme.colorScheme.error,
+                    onClick = onSignOut,
+                )
+            }
         }
         MoreGroup("Privacy") {
             MenuRow(Icons.Filled.ShieldCheck, "Privacy Policy", "What we store and why") { onNavigatePath("/legal/privacy") }
@@ -706,14 +646,27 @@ private fun MoreTab(tier: AccessLevel, onNavigatePath: (String) -> Unit, openEdi
             MenuRow(Icons.Filled.Users, "Contact us", "Reach the team directly") { onNavigatePath("/contact") }
             MenuRow(Icons.Filled.Help, "Help centre", "Answers and walkthroughs") { onNavigatePath("/help") }
         }
+        if (canSignOut) {
+            Text(
+                "Signed in on this device. Your session ends only when you sign out here.",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 4.dp),
+            )
+        } else {
+            Text(
+                "You are signed out. Open the Profile tab to sign in.",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .padding(horizontal = 4.dp)
+                    .clickable(onClick = onGoToProfile),
+            )
+        }
     }
 }
 
 // ── Building blocks ──────────────────────────────────────────────────────
-
-/** The rung a row needs above the viewer's tier — null when it is open. */
-private fun tierBadge(required: AccessLevel, current: AccessLevel): String? =
-    if (required.rank > current.rank) required.label else null
 
 /** Bordered single list of rows with 1dp separators. */
 @Composable
@@ -728,48 +681,34 @@ private fun MenuList(content: @Composable () -> Unit) {
     }
 }
 
-/** One row: icon · title (· detail) · (· rung chip) · chevron. */
+/** One row: icon · title (· detail) · chevron. */
 @Composable
 private fun MenuRow(
     icon: ImageVector,
     title: String,
     detail: String? = null,
-    badge: String? = null,
+    enabled: Boolean = true,
+    tint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     onClick: () -> Unit,
 ) {
     Row(
         Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 14.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp), tint = tint)
         Column(Modifier.weight(1f)) {
             Text(
                 title,
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
             )
             detail?.let {
                 Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-        badge?.let {
-            Box(
-                Modifier
-                    .clip(CircleShape)
-                    .border(1.dp, RnAccent.amber.copy(alpha = 0.5f), CircleShape)
-                    .padding(horizontal = 8.dp, vertical = 2.dp),
-            ) {
-                Text(
-                    it,
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = RnAccent.amberDark,
-                )
             }
         }
         Icon(

@@ -88,7 +88,7 @@ fun ProgressSignInCard(message: String, detail: String, onSignIn: () -> Unit) {
 
 /** SparkGate-style locked section card (viewer below the section minLevel). */
 @Composable
-fun ProgressLockedCard(title: String, minLabel: String, description: String, onGoHome: () -> Unit) {
+fun ProgressLockedCard(title: String, description: String, onGoHome: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
@@ -101,7 +101,6 @@ fun ProgressLockedCard(title: String, minLabel: String, description: String, onG
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text("$title is unavailable on this plan", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
-            Text("Available to $minLabel and above", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
             OutlinedButton(onClick = onGoHome) { Text("Go to my home") }
         }

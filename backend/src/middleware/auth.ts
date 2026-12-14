@@ -528,6 +528,36 @@ export function requireTier(minTier: UserRole) {
   return requireRole(...USER_ROLES.slice(USER_ROLES.indexOf(minTier)));
 }
 
+const ACCESS_RUNG: Record<"member" | "plus" | "pro" | "owner", number> = {
+  member: 1,
+  plus: 2,
+  pro: 3,
+  owner: 4,
+};
+
+/**
+ * Express middleware factory: require a minimum rung of the ACCESS ladder as
+ * resolved by `tierForUser` (role + plan + premium flag) — the same rung the
+ * tier cookie and the spark allowance use. Unlike `requireTier`, a Pro plan
+ * whose role is still "member" passes. Pairs with `requireAuth`.
+ *
+ *   router.post("/x", requireAuth, requireAccessTier("pro"), handler)
+ */
+export function requireAccessTier(minTier: "member" | "plus" | "pro" | "owner") {
+  return function accessTierGuard(req: Request, res: Response, next: NextFunction): void {
+    const user = (req as AuthedRequest).user;
+    if (!user) {
+      res.status(401).json({ error: "Unauthorized" });
+      return;
+    }
+    if (ACCESS_RUNG[tierForUser(user)] < ACCESS_RUNG[minTier]) {
+      res.status(403).json({ error: "Forbidden", requiredTier: minTier });
+      return;
+    }
+    next();
+  };
+}
+
 /** Convenience: require pro or owner (used by admin endpoints). */
 export const requireAdmin = requireRole("pro", "owner");
 

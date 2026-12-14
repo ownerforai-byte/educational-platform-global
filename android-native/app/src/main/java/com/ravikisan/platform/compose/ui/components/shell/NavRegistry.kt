@@ -77,12 +77,12 @@ data class NavSection(
 /** `sections.ts` SECTIONS, in website order. */
 val HOME_SECTIONS: List<NavSection> = listOf(
     NavSection("guest-home-chat", "Chat with AI", "Home chat widget — Veer answers in the visitor bubbles.", "/", GUEST, Icons.Filled.ChatBubble),
-    NavSection("visuals-mindmaps", "Visuals & Mindmaps", "HD visuals, concept maps and legend sheets. Opens at Plus.", "/mindmap", PLUS, Icons.Filled.Science),
-    NavSection("ad-p-table", "Ad P Table", "The 118-element Ad P table and CEE entrance hub. Opens at Plus.", "/ad-p-table", PLUS, Icons.Filled.TableChart),
-    NavSection("labs-3d", "3D Labs & Videos", "Interactive labs across physics, chemistry, biology and math. Opens at Plus.", "/lab", PLUS, Icons.Filled.Science),
-    NavSection("ai-quiz", "AI Quiz", "Adaptive quizzes. Opens at Plus.", "/ai-quiz", PLUS, Icons.Filled.Quiz),
-    NavSection("veer-chat", "Veer AI Chat", "Study, Nepali, and Grammar consoles. Opens at Plus (25 sparks/day).", "/chat", PLUS, Icons.Filled.SmartToy),
-    NavSection("veer-studio", "Veer Studio", "Math, diagrams, deep-dive, search, and the tutor console. Opens at Plus.", "/ai", PLUS, Icons.Filled.AutoAwesome),
+    NavSection("visuals-mindmaps", "Visuals & Mindmaps", "HD visuals, concept maps and legend sheets..", "/mindmap", PLUS, Icons.Filled.Science),
+    NavSection("ad-p-table", "Ad P Table", "The 118-element Ad P table and CEE entrance hub..", "/ad-p-table", PLUS, Icons.Filled.TableChart),
+    NavSection("labs-3d", "3D Labs & Videos", "Interactive labs across physics, chemistry, biology and math..", "/lab", PLUS, Icons.Filled.Science),
+    NavSection("ai-quiz", "AI Quiz", "Adaptive quizzes..", "/ai-quiz", PLUS, Icons.Filled.Quiz),
+    NavSection("veer-chat", "Veer AI Chat", "Study, Nepali, and Grammar consoles.", "/chat", PLUS, Icons.Filled.SmartToy),
+    NavSection("veer-studio", "Veer Studio", "Math, diagrams, deep-dive, search, and the tutor console..", "/ai", PLUS, Icons.Filled.AutoAwesome),
     NavSection("community-feed", "Community", "The public study board — ask, answer, and read bot replies.", "/ai/community", GUEST, Icons.Filled.Forum),
     NavSection("veer-math", "Veer Math Solver", "Step-by-step calculus, algebra and formula derivations solver.", "/ai/math", PLUS, Icons.Filled.Calculate),
     NavSection("veer-deep-dive", "Detail", "Syllabus breakdowns, conceptual visualizers and exam deep-dives.", "/ai/deep-dive", PLUS, Icons.Filled.Psychology),
@@ -90,10 +90,10 @@ val HOME_SECTIONS: List<NavSection> = listOf(
     NavSection("class-11-notes", "Class 11 Notes", "Theory notes for all six CDC subjects.", "/class-11-notes", PLUS, Icons.Filled.MenuBook),
     NavSection("formula-sheets", "Formula Sheets", "One-page formula rails per unit.", "/legend", PLUS, Icons.Filled.Functions),
     NavSection("resources-reference", "Resources & Reference", "Extra references and practical notebooks.", "/resources", PLUS, Icons.Filled.FolderOpen),
-    NavSection("progress-profile", "Progress, Profile & Credits", "Profile, progress, bookmarks, and the credits wallet. Opens at Plus.", "/profile", PLUS, Icons.Filled.TrendingUp),
-    NavSection("formula-sheets-library", "Formula Sheets", "Formula sheets. Opens at Plus.", "/formulas", PLUS, Icons.Filled.Functions),
-    NavSection("practice-basics", "Practice basics", "Topic practice sets. Opens at Plus.", "/quiz", PLUS, Icons.Filled.Quiz),
-    NavSection("notice-board", "Notice board", "Standing notices. Opens at Plus.", "/notice", PLUS, Icons.Filled.Campaign),
+    NavSection("progress-profile", "Progress, Profile & Credits", "Profile, progress, bookmarks, and the credits wallet.", "/profile", PLUS, Icons.Filled.TrendingUp),
+    NavSection("formula-sheets-library", "Formula Sheets", "Formula sheets..", "/formulas", PLUS, Icons.Filled.Functions),
+    NavSection("practice-basics", "Practice basics", "Topic practice sets..", "/quiz", PLUS, Icons.Filled.Quiz),
+    NavSection("notice-board", "Notice board", "Standing notices..", "/notice", PLUS, Icons.Filled.Campaign),
     NavSection("class-12-notes", "Class 12 Notes", "Advanced theory notes and board-exam depth.", "/class-12-notes", PLUS, Icons.Filled.School),
     NavSection("journal", "Journal", "Your study journal — private entries, one per day.", "/journal", PRO, Icons.Filled.EditNote),
     NavSection("worked-numericals", "Worked Numericals", "Numerical Physics & Chemistry worked-problem hubs.", "/knowledge/numerical-physics", PRO, Icons.Filled.Calculate),
@@ -124,7 +124,7 @@ val HOME_SECTIONS: List<NavSection> = listOf(
     // sections.ts "owner-console" row (owner rung) — the owner rail entry.
     NavSection("owner-console", "Owner Console & Control", "Users, tiers, grants, content control and platform settings.", "/owner", OWNER, Icons.Filled.AdminPanelSettings),
     // sections.ts "diagram-hub" row (plus) — /mind-studio opens the native WebView structure route.
-    NavSection("diagram-hub", "Diagram Hub", "The drawing studio — every diagram, editable. Opens at Plus.", "/mind-studio", PLUS, Icons.Filled.Draw),
+    NavSection("diagram-hub", "Diagram Hub", "The drawing studio — every diagram, editable..", "/mind-studio", PLUS, Icons.Filled.Draw),
 )
 
 /**
@@ -194,7 +194,7 @@ fun accessLabel(level: StudyAccessLevel): String = level.label
 /** Website `TIER_SPARKS` — the hero's "Veer sparks" figure. */
 fun tierSparks(level: StudyAccessLevel): String = when (level) {
     GUEST -> "Home guide"
-    MEMBER -> "Plus plan"
+    MEMBER -> "Community chat"
     PLUS -> "25 / day"
     PRO -> "50 / day"
     OWNER -> "Unlimited"
@@ -211,8 +211,8 @@ fun tierHeadline(level: StudyAccessLevel): String = when (level) {
 
 /** Website `TIER_ACCENT` hero blurb per rung (tier-interfaces.tsx). */
 fun tierBlurb(level: StudyAccessLevel): String = when (level) {
-    GUEST -> "Community posts, study questions, and your progress — Veer private chat opens on Plus."
-    MEMBER -> "Community posts, study questions, and your progress — Veer private chat opens on Plus."
+    GUEST -> "Community posts, study questions, and your progress."
+    MEMBER -> "Community posts, study questions, and your progress."
     PLUS -> "Everything a Member has, plus Class 12, past papers, labs, and Veer studio."
     PRO -> "Journal, worked numericals, the CEE track and the board exam suite, plus every index: derivations, the PDF library, graph banks and the knowledge hubs."
     OWNER -> "Every section is open and every spark is unlimited."

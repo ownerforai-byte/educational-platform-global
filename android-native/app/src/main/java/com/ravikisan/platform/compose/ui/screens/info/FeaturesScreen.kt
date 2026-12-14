@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -18,30 +17,21 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.ravikisan.platform.compose.navigation.Routes
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /**
- * Native `/features` — the tier × section capability matrix.
+ * Native `/features` — the feature list, with no tiers attached.
  *
- * Generated, not authored: `content-tools/native-info-pages.ts` reads
- * `SECTIONS` from `frontend/lib/core/sections.ts` and the access ladder from
- * `frontend/lib/core/access-level.ts` into `assets/info/features.json`
- * (47 sections × 5 tiers). Adding a section to the website and re-running
- * `npm run native:info` updates this screen.
- *
- * A 5-column table does not fit a phone, so each row keeps the title and
- * description and shows the 5 tiers as compact cells — filled where that tier
- * unlocks the section.
+ * Generated from `assets/info/features.json` (see
+ * `content-tools/native-info-pages.ts`). The plan cards on `/plans` answer
+ * "what does each plan include", so this screen names the features only.
  */
 @Serializable
 data class FeatureTier(val id: String = "", val rank: Int = 0, val label: String = "")
@@ -70,8 +60,9 @@ private fun loadFeatures(context: Context): FeaturesFile = try {
     FeaturesFile()
 }
 
-/** "guest" → "GUEST", "plus" → "PLUS" — two safe characters would clip; keep 3. */
-private fun shortLabel(tier: FeatureTier): String = tier.label.take(3).uppercase()
+/** The generated descriptions carry the rung ("Opens at Plus."); the plan cards own that story. */
+private fun featureDescription(raw: String): String =
+    raw.substringBefore("Opens at").replace("Owner only.", "").trim()
 
 @Composable
 fun FeaturesScreen(
@@ -80,7 +71,6 @@ fun FeaturesScreen(
 ) {
     val context = LocalContext.current
     val data = remember { loadFeatures(context) }
-    val rankById = remember(data) { data.tiers.associate { it.id to it.rank } }
     val scheme = MaterialTheme.colorScheme
 
     LazyColumn(
@@ -92,14 +82,9 @@ fun FeaturesScreen(
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("Features", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                 Text(
-                    "A full feature grid showing exactly what each tier unlocks — from free " +
-                        "flashcards to full entrance prep.",
+                    "Everything the platform offers — from free flashcards to full entrance prep. " +
+                        "What each plan includes is listed on the Plans page.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = scheme.onSurfaceVariant,
-                )
-                Text(
-                    "${data.sections.size} features across ${data.tiers.size} tiers.",
-                    style = MaterialTheme.typography.labelSmall,
                     color = scheme.onSurfaceVariant,
                 )
             }
@@ -116,7 +101,6 @@ fun FeaturesScreen(
         }
 
         items(data.sections, key = { it.id }) { section ->
-            val minRank = rankById[section.minTier] ?: 0
             Column(
                 Modifier
                     .fillMaxWidth()
@@ -130,61 +114,13 @@ fun FeaturesScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
-                if (section.description.isNotBlank()) {
+                val description = featureDescription(section.description)
+                if (description.isNotBlank()) {
                     Text(
-                        section.description,
+                        description,
                         style = MaterialTheme.typography.bodySmall,
                         color = scheme.onSurfaceVariant,
                     )
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    data.tiers.forEach { tier ->
-                        val available = (rankById[tier.id] ?: 0) >= minRank
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(
-                                    if (available) {
-                                        scheme.primary.copy(alpha = 0.18f)
-                                    } else {
-                                        scheme.surface.copy(alpha = 0.4f)
-                                    },
-                                )
-                                .padding(vertical = 4.dp),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                if (available) "✓" else "–",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = if (available) scheme.primary else scheme.onSurfaceVariant.copy(alpha = 0.5f),
-                                textAlign = TextAlign.Center,
-                            )
-                        }
-                    }
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    data.tiers.forEach { tier ->
-                        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                            Text(
-                                shortLabel(tier),
-                                style = MaterialTheme.typography.labelSmall,
-                                fontSize = 8.sp,
-                                color = scheme.onSurfaceVariant,
-                                textAlign = TextAlign.Center,
-                            )
-                        }
-                    }
                 }
             }
         }

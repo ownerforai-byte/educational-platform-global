@@ -156,7 +156,7 @@ fun AiQuizHistoryScreen(
             Modifier.fillMaxSize().padding(24.dp),
             verticalArrangement = Arrangement.Center,
         ) {
-            AiEmptyState(description = "Sign in with a Plus plan to review your saved quiz attempts.")
+            AiEmptyState(description = "Sign in to review your saved quiz attempts.")
             Button(onClick = onSignIn) { Text("Sign in") }
         }
         return
@@ -164,7 +164,6 @@ fun AiQuizHistoryScreen(
     if (!hasLevel(state.accessLevel, AccessLevel.PLUS)) {
         SectionLockedCard(
             title = "Quiz History",
-            minTierLabel = "Plus",
             description = "Review your quiz attempts, answers and AI feedback.",
             onGoHome = onGoHome,
         )

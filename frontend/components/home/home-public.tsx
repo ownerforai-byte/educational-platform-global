@@ -13,11 +13,13 @@ import {
   Landmark,
   Layers3,
   Leaf,
+  Flame,
   LogIn,
   Menu,
   MessageCircleQuestion,
   Sparkles,
   Target,
+  Trophy,
   Users,
   X,
   type LucideIcon,
@@ -367,6 +369,64 @@ export function HomePublic() {
             </div>
             <div className="motion-safe:animate-fade-in" style={{ animationDelay: "100ms" }}>
               <StudyPreview />
+            </div>
+          </div>
+        </section>
+
+        {/* Visitor dashboard: sign in, or start studying without one */}
+        <section aria-labelledby="visitor-dashboard" className="border-b border-border/70 bg-muted/20">
+          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 id="visitor-dashboard" className="prose-fluid-h2">Your dashboard starts here.</h2>
+                <p className="prose-fluid-small mt-1 text-muted-foreground">
+                  Already have an account? Sign in and your desk opens at your plan&apos;s level. New here? Study a little first.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Link href="/login" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <LogIn className="h-4 w-4" aria-hidden="true" />
+                  Sign in
+                </Link>
+                <Link href="/signup" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-bold text-foreground transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  Create account
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { icon: Compass, title: "See what it has", desc: "Notes, labs, practice and AI tools, in one honest list.", href: "/what-it-has", cta: "Explore" },
+                { icon: BookOpen, title: "How study works here", desc: "From first concept to exam day, step by step.", href: "/how-it-works", cta: "Read the guide" },
+                { icon: MessageCircleQuestion, title: "Ask Veer", desc: "The public guide explains concepts; no account needed.", href: "/ai/community", cta: "Ask a question" },
+                { icon: Target, title: "Compare plans", desc: "What each level opens, from Member to Pro.", href: "/plans", cta: "View plans" },
+              ].map(({ icon: Icon, title, desc, href, cta }) => (
+                <Link key={title} href={href} className="group rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="prose-fluid-h4 mt-4">{title}</h3>
+                  <p className="prose-fluid-small mt-1.5 text-muted-foreground">{desc}</p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary">
+                    {cta} <ArrowRight className="h-3.5 w-3.5 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+              {[
+                { icon: Flame, title: "Small sessions add up", desc: "Ten focused minutes a day beats one long cram before the exam." },
+                { icon: Trophy, title: "Learn from misses", desc: "Every wrong answer is a topic worth one more look." },
+                { icon: GraduationCap, title: "Exam-ready by design", desc: "Notes, PYQs and model questions follow the official NEB order." },
+              ].map(({ icon: Icon, title, desc }) => (
+                <div key={title} className="rounded-2xl border border-dashed border-primary/30 bg-primary/5 p-4">
+                  <div className="flex items-center gap-2">
+                    <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <p className="text-sm font-bold text-foreground">{title}</p>
+                  </div>
+                  <p className="mt-1 text-xs text-muted-foreground">{desc}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>

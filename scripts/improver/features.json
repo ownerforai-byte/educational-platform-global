@@ -1,0 +1,18 @@
+{
+  "diagram-studio": [
+    "android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/diagramstudio/",
+    "android-native/app/src/main/java/com/ravikisan/platform/compose/data/api/DiagramStudioApi.kt",
+    "android-native/app/src/main/java/com/ravikisan/platform/compose/data/repository/DiagramStudioRepository.kt"
+  ],
+  "model-quad": [
+    "android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/ai/"
+  ],
+  "notes-library": [
+    "android-native/app/src/main/java/com/ravikisan/platform/compose/ui/screens/notes/",
+    "content-tools/native-note-library.mjs"
+  ],
+  "improver-pipeline": [
+    "scripts/improver/",
+    "firebase/functions/src/push-review.ts"
+  ]
+}

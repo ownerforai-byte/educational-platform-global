@@ -70,13 +70,12 @@ fun PyqsHubScreen(
                 if (state.access == StudyAccessLevel.GUEST) {
                     ProgressSignInCard(
                         "Sign in to continue",
-                        "Available to Plus members and above.",
+                        "Sign in to open past-year questions.",
                         onSignIn,
                     )
                 } else {
                     ProgressLockedCard(
                         "Previous Year Questions",
-                        "Plus",
                         "Choose a plan with access to continue.",
                         onGoHome,
                     )

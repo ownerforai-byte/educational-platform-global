@@ -370,6 +370,11 @@ class PageAgentTest {
     fun `network repository falls back to parallel live AI routes when page-agent returns 404`() = runTest {
         val fakeApi = object : AiApi {
             var chatCalls = 0
+            override suspend fun quad(
+                body: com.ravikisan.platform.compose.core.contract.QuadRequestDto,
+                authorization: String?,
+            ): Response<com.ravikisan.platform.compose.core.contract.QuadReplyResponseDto> =
+                Response.success(com.ravikisan.platform.compose.core.contract.QuadReplyResponseDto())
             override suspend fun sparkUsage(authorization: String?): Response<AiSparkUsageDto> =
                 Response.success(AiSparkUsageDto())
             override suspend fun aiStatus(): Response<AiStatusDto> =
@@ -466,6 +471,11 @@ class PageAgentTest {
     @Test
     fun `network repository falls back to parallel live AI routes when page-agent returns 500`() = runTest {
         val fakeApi = object : AiApi {
+            override suspend fun quad(
+                body: com.ravikisan.platform.compose.core.contract.QuadRequestDto,
+                authorization: String?,
+            ): Response<com.ravikisan.platform.compose.core.contract.QuadReplyResponseDto> =
+                Response.success(com.ravikisan.platform.compose.core.contract.QuadReplyResponseDto())
             override suspend fun sparkUsage(authorization: String?): Response<AiSparkUsageDto> =
                 Response.success(AiSparkUsageDto())
             override suspend fun aiStatus(): Response<AiStatusDto> =

@@ -1,10 +1,13 @@
 import { Router, Request, Response } from "express";
-import { requireAuth } from "../../middleware/auth.js";
+import { requireAccessTier, requireAuth } from "../../middleware/auth.js";
 import { rateLimit } from "../../middleware/rateLimit.js";
 import { runPageAgent, type PageAgentChatTurn } from "../../ai/page-agent.service.js";
 import { serverError } from "../../middleware/error-handler.js";
 
 const router = Router();
+
+/** Agent mode is a Pro-and-Owner surface; lower tiers keep the AI tools. */
+router.use(requireAuth, requireAccessTier("pro"));
 
 function cleanBounded(value: unknown, maxLen: number): string | undefined {
   if (typeof value !== "string") return undefined;

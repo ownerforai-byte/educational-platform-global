@@ -28,6 +28,7 @@ import com.ravikisan.platform.compose.data.fcm.FcmRegistrar
 import com.ravikisan.platform.compose.navigation.PendingRoute
 import com.ravikisan.platform.compose.navigation.RnNavHost
 import com.ravikisan.platform.compose.navigation.Routes
+import com.ravikisan.platform.compose.ui.components.shell.AppUpdatePrompt
 import com.ravikisan.platform.compose.ui.screens.auth.LocalGoogleSignInManager
 import com.ravikisan.platform.compose.ui.theme.RnTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -109,6 +110,12 @@ class MainActivity : ComponentActivity() {
                             baseDensity
                         }
                         CompositionLocalProvider(LocalDensity provides scaledDensity) {
+                            // App-level "Update available" prompt: checked once
+                            // per cold start (fail-open), shown above the NavHost
+                            // — it is not a NavHost route. MainActivity is the
+                            // Compose host here (RnApp is an Application), so
+                            // this is where the prompt must be wired.
+                            AppUpdatePrompt()
                             RnNavHost()
                         }
                     }

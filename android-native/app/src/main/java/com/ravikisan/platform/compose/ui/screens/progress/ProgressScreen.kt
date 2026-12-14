@@ -248,7 +248,7 @@ fun ProgressScreen(
                         onSignIn,
                     )
                 } else {
-                    ProgressLockedCard("My Progress", minLevel.label, "Track your learning journey across all subjects.", onGoHome = { onNavigate("/home") })
+                    ProgressLockedCard("My Progress", "Track your learning journey across all subjects.", onGoHome = { onNavigate("/home") })
                 }
             }
             return@LazyColumn

@@ -331,9 +331,8 @@ fun AiTutorConsoleScreen(
         if (!viewModel.unlocked) {
             // SparkGate minLevel="plus" — verbatim locked copy from the page.
             AiInlineSparkGate(
-                title = "Veer chat opens on Plus",
-                description = "Private Veer Study, Nepali, and Grammar chats unlock on Plus, Pro, and Owner.",
-                minLevelLabel = "Plus",
+                title = "Veer chat is not included in your plan",
+                description = "Private Veer Study, Nepali, and Grammar chats are part of the paid plans.",
                 modifier = Modifier.padding(16.dp),
             )
             return@Column

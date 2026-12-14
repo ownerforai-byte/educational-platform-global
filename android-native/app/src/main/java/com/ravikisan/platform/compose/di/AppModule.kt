@@ -10,19 +10,25 @@ import com.ravikisan.platform.compose.core.network.RetryInterceptor
 import com.ravikisan.platform.compose.core.network.SessionAuthInterceptor
 import com.ravikisan.platform.compose.core.stream.OkHttpSseClient
 import com.ravikisan.platform.compose.core.stream.SseClient
+import com.ravikisan.platform.compose.data.api.AdminApi
 import com.ravikisan.platform.compose.data.api.AiApi
 import com.ravikisan.platform.compose.data.auth.AndroidFirebaseAuthBridge
 import com.ravikisan.platform.compose.data.api.AuthRepository
 import com.ravikisan.platform.compose.data.api.ClusterEApi
 import com.ravikisan.platform.compose.data.api.CorpusApi
+import com.ravikisan.platform.compose.data.api.DiagramStudioApi
 import com.ravikisan.platform.compose.data.api.OwnerApi
 import com.ravikisan.platform.compose.data.api.RnApi
 import com.ravikisan.platform.compose.data.db.AppDatabase
 import com.ravikisan.platform.compose.data.db.FieldCipher
 import com.ravikisan.platform.compose.data.repository.AccountScopedCache
+import com.ravikisan.platform.compose.data.repository.AdminRepository
+import com.ravikisan.platform.compose.data.repository.NetworkAdminRepository
 import com.ravikisan.platform.compose.data.repository.AccountScopedStudyCache
 import com.ravikisan.platform.compose.data.repository.AiChatRepository
 import com.ravikisan.platform.compose.data.repository.CommunityRepository
+import com.ravikisan.platform.compose.data.repository.DiagramStudioRepository
+import com.ravikisan.platform.compose.data.repository.NetworkDiagramStudioRepository
 import com.ravikisan.platform.compose.data.repository.PracticeRepository
 import com.ravikisan.platform.compose.data.repository.NetworkPageAgentRepository
 import com.ravikisan.platform.compose.data.repository.PageAgentRepository
@@ -130,6 +136,27 @@ object AppModule {
     @Provides
     @Singleton
     fun provideAiApi(retrofit: Retrofit): AiApi = retrofit.create(AiApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideDiagramStudioApi(retrofit: Retrofit): DiagramStudioApi = retrofit.create(DiagramStudioApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideAdminApi(retrofit: Retrofit): AdminApi = retrofit.create(AdminApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideAdminRepository(api: AdminApi, sessionStore: SessionStore): AdminRepository =
+        NetworkAdminRepository(api, sessionStore)
+
+    @Provides
+    @Singleton
+    fun provideDiagramStudioRepository(
+        api: DiagramStudioApi,
+        sessionStore: SessionStore,
+        json: Json,
+    ): DiagramStudioRepository = NetworkDiagramStudioRepository(api, sessionStore, json)
 
     @Provides
     @Singleton

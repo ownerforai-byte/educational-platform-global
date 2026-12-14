@@ -67,6 +67,11 @@ class AiChatRepositoryTest {
         override suspend fun sparkUsage(authorization: String?): Response<AiSparkUsageDto> =
             Response.success(AiSparkUsageDto(tier = "plus", limit = 25, used = 1, remaining = 24))
         override suspend fun aiStatus(): Response<AiStatusDto> = Response.success(AiStatusDto(true, true))
+        override suspend fun quad(
+            body: com.ravikisan.platform.compose.core.contract.QuadRequestDto,
+            authorization: String?,
+        ): Response<com.ravikisan.platform.compose.core.contract.QuadReplyResponseDto> =
+            Response.success(com.ravikisan.platform.compose.core.contract.QuadReplyResponseDto())
         override suspend fun solveMath(body: MathSolveRequestDto, authorization: String?): Response<MathSolveResponseDto> =
             Response.success(MathSolveResponseDto())
         override suspend fun deepDive(body: DeepDiveRequestDto, authorization: String?): Response<DeepDiveResponseDto> =

@@ -82,7 +82,7 @@ fun ProfileEditScreen(
                     Text("Account status", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(state.displayName.ifBlank { "Student" }, fontWeight = FontWeight.SemiBold)
                     Text(
-                        "Member, Plus, Pro, and Creator plans can edit this profile.",
+                        "Signed-in accounts can edit this profile.",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

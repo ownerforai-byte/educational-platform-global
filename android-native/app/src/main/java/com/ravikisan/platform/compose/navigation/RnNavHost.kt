@@ -6,12 +6,9 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -67,9 +64,11 @@ import android.app.Activity
 import androidx.compose.ui.platform.LocalContext
 import com.ravikisan.platform.compose.ui.screens.study.CurriculumEntry
 import com.ravikisan.platform.compose.ui.screens.study.CurriculumRouteMap
+import com.ravikisan.platform.compose.ui.screens.study.ChapterDetailScreen
 import com.ravikisan.platform.compose.ui.screens.study.CurriculumScreen
 import com.ravikisan.platform.compose.ui.screens.study.CurriculumSurface
 import com.ravikisan.platform.compose.ui.screens.study.StudyUnitScreen
+import com.ravikisan.platform.compose.ui.screens.study.TopicScreen
 import com.ravikisan.platform.compose.ui.screens.study.SyllabusScreen
 import com.ravikisan.platform.compose.ui.screens.journal.JournalScreen
 import com.ravikisan.platform.compose.ui.screens.studyplan.GoalsScreen
@@ -157,6 +156,8 @@ object Routes {
     const val AUTH_SIGNUP = "auth/signup"
     const val LEARN = "learn"
     const val STUDY_UNIT = "study/{unitId}"
+    const val CHAPTER_DETAIL = "chapter-detail/{classSlug}/{subjectSlug}/{unitId}"
+    const val TOPIC = "topic/{classSlug}/{subjectSlug}/{unitId}/{topicSlug}"
     const val SEARCH = "search"
     const val PRACTICE = "practice"
     const val QUIZ = "quiz/{quizId}"
@@ -306,6 +307,14 @@ object Routes {
         val raw = runCatching { android.net.Uri.decode(unitId) }.getOrDefault(unitId)
         return "study/${android.net.Uri.encode(raw)}"
     }
+
+    /** Helper for opening a unit's chapter-detail screen (subject-hub unit card). */
+    fun chapterDetail(classSlug: String, subjectSlug: String, unitId: String) =
+        "chapter-detail/${android.net.Uri.encode(classSlug)}/${android.net.Uri.encode(subjectSlug)}/${android.net.Uri.encode(unitId)}"
+
+    /** Helper for opening a topic screen inside a chapter (chapter-detail topic card). */
+    fun topic(classSlug: String, subjectSlug: String, unitId: String, topicSlug: String) =
+        "topic/${android.net.Uri.encode(classSlug)}/${android.net.Uri.encode(subjectSlug)}/${android.net.Uri.encode(unitId)}/${android.net.Uri.encode(topicSlug)}"
 
     /** Helper for the native reset-password screen with its recovery proof. */
     fun resetPassword(code: String? = null, oobCode: String? = null): String {
@@ -473,6 +482,10 @@ object WebParity {
         "/class-12-notes/english/theory" to Routes.CLASS_THEORY,
         "/class-12-notes/nepali" to Routes.CLASS_HUB,
         "/class-12-notes/nepali/theory" to Routes.CLASS_THEORY,
+        // D2/D3/D4 chapter-detail + topic hrefs (/{track}/{subject}/chapters/{unit}
+        // and .../topics/{topic}) are resolved in resolveKnownNativeRoute via
+        // Routes.chapterDetail/topic — template keys here could never
+        // exact-match a concrete href, so they are not listed in this map.
         "/subjects" to Routes.SUBJECTS,
         "/syllabus" to Routes.OFFICIAL_SYLLABUS,
         // Wave 2 — Labs & interactives (6)
@@ -746,7 +759,12 @@ fun RnNavHost() {
         val parts = href.trim('/').split('/')
         when {
             href == "/" -> Routes.HOME
-            parts.size == 4 && parts[2] == "chapters" -> Routes.studyUnit(android.net.Uri.encode("${parts[0]}:${parts[1]}:${parts[3]}"))
+            // Chapter/topic web hrefs open the native detail screens (D2/D3/D4),
+            // not the legacy unit reader. Routes helpers Uri-encode each segment.
+            parts.size == 6 && parts[2] == "chapters" && parts[4] == "topics" ->
+                Routes.topic(parts[0], parts[1], parts[3], parts[5])
+            parts.size == 4 && parts[2] == "chapters" ->
+                Routes.chapterDetail(parts[0], parts[1], parts[3])
             href.startsWith("/lab/") -> Routes.LAB_TOPIC.replace("{id}", android.net.Uri.encode(href.removePrefix("/lab/")))
             href == "/mindmap" -> "mindmap"
             // /<track>/<subject>/mindmap opens the hub filtered to that subject.
@@ -784,6 +802,11 @@ fun RnNavHost() {
                     oobCode = params["oobCode"],
                 )
             }
+            // Native study paths pushed by the subject-hub unit card and
+            // chapter-detail topic cards (D2/D3/D4): already route-shaped, so
+            // pass through verbatim to reach the new destinations.
+            parts.size == 4 && parts[0] == "chapter-detail" -> parts.joinToString("/")
+            parts.size == 5 && parts[0] == "topic" -> parts.joinToString("/")
             else -> CurriculumRouteMap.nativeRouteForPath(href)
                 ?: WebParity.live[href]
                 ?: AiClusterNav.routeForWebHref(href)
@@ -817,6 +840,11 @@ fun RnNavHost() {
     }
 
     val appContext = LocalContext.current.applicationContext
+    // Welcome-first cold start: signed-out AND intro not seen yet on this device.
+    val startOnWelcome = remember(appContext) {
+        com.ravikisan.platform.compose.data.session.SessionManager(appContext).getUser() == null &&
+            !com.ravikisan.platform.compose.data.local.WelcomeIntroStore.hasSeen(appContext)
+    }
     val fcmRegistrar = com.ravikisan.platform.compose.LocalFcmRegistrar.current
     val themePref = remember(appContext) {
         com.ravikisan.platform.compose.core.theme.ThemePreference(appContext)
@@ -825,7 +853,7 @@ fun RnNavHost() {
     val themesEnabled by themePref.observeThemesEnabled().collectAsStateWithLifecycle()
     val themeIntensity by themePref.observeThemeIntensity().collectAsStateWithLifecycle()
     val isDarkSurface = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val drawerState = rememberDrawerState(DrawerValue.Closed)
+
     val coroutineScope = rememberCoroutineScope()
 
     LaunchedEffect(currentDestination?.route, shellState.user?.id) {
@@ -855,8 +883,7 @@ fun RnNavHost() {
         } else {
             com.ravikisan.platform.compose.ui.screens.mynotes.SectionLockedCard(
                 title = "AI Tools",
-                minTierLabel = "Plus",
-                description = "Veer chat, quizzes, diagrams and the AI studio unlock on Plus, Pro and Owner.",
+                description = "Veer chat, quizzes, diagrams and the AI studio are not included in your plan.",
                 onGoHome = { goTopLevel(Routes.HOME) },
             )
         }
@@ -906,6 +933,12 @@ fun RnNavHost() {
             under(Routes.MIND_STUDIO, StudyAccessLevel.OWNER),
             under(Routes.AD_P_TABLE, StudyAccessLevel.PLUS),
             under("lab", StudyAccessLevel.PLUS),
+            // Native chapter/topic study pages mirror the web class-hub
+            // rows (`/class-11-notes`, `/class-12-notes` minLevel: "plus",
+            // frontend/lib/core/navigation.ts). Without these entries the
+            // tierGate wrappers below would resolve GUEST and never lock.
+            under("chapter-detail", StudyAccessLevel.PLUS),
+            under("topic", StudyAccessLevel.PLUS),
             under("class-hub", StudyAccessLevel.PLUS),
             under("subjects", StudyAccessLevel.PLUS),
             under("syllabus", StudyAccessLevel.PLUS),
@@ -956,8 +989,7 @@ fun RnNavHost() {
         } else {
             com.ravikisan.platform.compose.ui.screens.mynotes.SectionLockedCard(
                 title = label,
-                minTierLabel = required.label,
-                description = "$label opens on ${required.label} and above, the same rung as the website.",
+                description = "$label is not included in your plan. See Plans for what each plan includes.",
                 onGoHome = { goTopLevel(Routes.HOME) },
             )
         }
@@ -1066,38 +1098,7 @@ fun RnNavHost() {
     com.ravikisan.platform.compose.ui.components.effects.RnAnimatedBackground(
         modifier = Modifier.fillMaxSize(),
     ) {
-        ModalNavigationDrawer(
-            drawerState = drawerState,
-            gesturesEnabled = showShellChrome,
-            drawerContent = {
-                com.ravikisan.platform.compose.ui.components.shell.AppDrawerSheet(
-                    state = shellState,
-                    themeMode = themeMode,
-                    themesEnabled = themesEnabled,
-                    themeIntensity = themeIntensity,
-                    onToggleThemesEnabled = { themePref.toggleThemesEnabled() },
-                    onSelectIntensity = { intensity -> themePref.setThemeIntensity(intensity) },
-                    onSelectTheme = { mode -> themePref.setThemeMode(mode) },
-                    onNavigateHref = { href ->
-                        when {
-                            // Absolute website URLs open in the in-app web view.
-                            href.startsWith("https://harindrasah.com.np") -> {
-                                val path = href.removePrefix("https://harindrasah.com.np").ifBlank { "/" }
-                                openNativeRoute(Routes.webPage(path, path.trim('/').substringAfterLast('/').replace('-', ' ').replaceFirstChar { it.uppercase() }.ifBlank { "Website" }))
-                            }
-                            href == "/home" -> goTopLevel(Routes.HOME)
-                            href == "/subjects" -> goTopLevel(Routes.SUBJECTS)
-                            href == "/ai" -> goTopLevel(Routes.AI_TOOLS)
-                            href == "/ai/community" -> goTopLevel(Routes.COMMUNITY)
-                            href == "/profile" -> goTopLevel(Routes.PROFILE)
-                            else -> openPath(href)
-                        }
-                    },
-                    onSignIn = { openNativeRoute(Routes.AUTH_LOGIN) },
-                    onClose = { coroutineScope.launch { drawerState.close() } },
-                )
-            },
-        ) {
+        // The navigation drawer is gone: every destination lives in Settings now.
         Scaffold(
         topBar = {
             if (showShellChrome) {
@@ -1113,16 +1114,9 @@ fun RnNavHost() {
                     onSignIn = { openNativeRoute(Routes.AUTH_LOGIN) },
                     onOpenPeriodicTable = { openNativeRoute(Routes.PERIODIC_TABLE) },
                     onOpenNotifications = { openNativeRoute(Routes.NOTIFICATIONS) },
-                    onOpenDrawer = { coroutineScope.launch { drawerState.open() } },
                     canNavigateBack = canNavigateBack,
                     onNavigateBack = { navController.popBackSafely() },
-                    themeMode = themeMode,
-                    themesEnabled = themesEnabled,
-                    themeIntensity = themeIntensity,
-                    onToggleThemesEnabled = { themePref.toggleThemesEnabled() },
-                    onSelectIntensity = { intensity -> themePref.setThemeIntensity(intensity) },
-                    onSelectTheme = { mode -> themePref.setThemeMode(mode) },
-                    onToggleTheme = { themePref.cycleThemeMode(isDarkSurface) },
+                    // Theme controls were moved to Settings (owner request).
                     showExpandedSearchRow = onTopLevelTab,
                 )
             }
@@ -1148,7 +1142,10 @@ fun RnNavHost() {
         ) {
         NavHost(
             navController = navController,
-            startDestination = Routes.HOME,
+            // Cold start: a signed-out first-run opens on the welcome intro
+            // (route AUTH) before anything else; deep links and later launches
+            // still land on Home as before.
+            startDestination = if (startOnWelcome) Routes.AUTH else Routes.HOME,
             modifier = Modifier.fillMaxSize(),
             enterTransition = { RnNavTransitions.resolveEnter(this, topLevelRouteSet, modalRouteSet) },
             exitTransition = { RnNavTransitions.resolveExit(this, topLevelRouteSet, modalRouteSet) },
@@ -1204,6 +1201,15 @@ fun RnNavHost() {
                 WelcomeScreen(
                     onLogin = { navController.navigateSafely(Routes.AUTH_LOGIN) },
                     onSignup = { navController.navigateSafely(Routes.AUTH_SIGNUP) },
+                    // The top-right "Home" pill: skip the intro for good and
+                    // land on the app's home feed.
+                    onHome = {
+                        com.ravikisan.platform.compose.data.local.WelcomeIntroStore.markSeen(appContext)
+                        navController.navigateSafely(Routes.HOME) {
+                            popUpTo(Routes.AUTH) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    },
                     onBack = if (navController.previousBackStackEntry != null) {
                         { navController.popBackSafely() }
                     } else {
@@ -1344,6 +1350,61 @@ fun RnNavHost() {
                         }
                     },
                 )
+            }
+            composable(
+                route = Routes.CHAPTER_DETAIL,
+                arguments = listOf(
+                    navArgument("classSlug") { type = NavType.StringType },
+                    navArgument("subjectSlug") { type = NavType.StringType },
+                    navArgument("unitId") { type = NavType.StringType },
+                ),
+                deepLinks = listOf(
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/{classSlug}/{subjectSlug}/chapters/{unitId}" },
+                ),
+            ) { backStackEntry ->
+                val classSlug = backStackEntry.arguments?.getString("classSlug").orEmpty()
+                val subjectSlug = backStackEntry.arguments?.getString("subjectSlug").orEmpty()
+                val unitId = backStackEntry.arguments?.getString("unitId").orEmpty()
+                tierGate(Routes.CHAPTER_DETAIL, "Chapter") {
+                    ChapterDetailScreen(
+                        classSlug = classSlug,
+                        subjectSlug = subjectSlug,
+                        unitId = unitId,
+                        onBack = { navController.popBackSafely() },
+                        onOpenTopic = { cs, ss, ui, ts ->
+                            navController.navigateSafely(Routes.topic(cs, ss, ui, ts))
+                        },
+                        onNavigatePath = openPath,
+                    )
+                }
+            }
+            composable(
+                route = Routes.TOPIC,
+                arguments = listOf(
+                    navArgument("classSlug") { type = NavType.StringType },
+                    navArgument("subjectSlug") { type = NavType.StringType },
+                    navArgument("unitId") { type = NavType.StringType },
+                    navArgument("topicSlug") { type = NavType.StringType },
+                ),
+                deepLinks = listOf(
+                    navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/{classSlug}/{subjectSlug}/chapters/{unitId}/topics/{topicSlug}" },
+                ),
+            ) { backStackEntry ->
+                val classSlug = backStackEntry.arguments?.getString("classSlug").orEmpty()
+                val subjectSlug = backStackEntry.arguments?.getString("subjectSlug").orEmpty()
+                val unitId = backStackEntry.arguments?.getString("unitId").orEmpty()
+                val topicSlug = backStackEntry.arguments?.getString("topicSlug").orEmpty()
+                tierGate(Routes.TOPIC, "Topic") {
+                    TopicScreen(
+                        classSlug = classSlug,
+                        subjectSlug = subjectSlug,
+                        unitId = unitId,
+                        topicSlug = topicSlug,
+                        onBack = { navController.popBackSafely() },
+                        onNavigatePath = openPath,
+                        accessLevel = shellState.access,
+                    )
+                }
             }
             composable(Routes.SEARCH) {
                 SearchScreen(onOpenUnit = { unitId ->
@@ -2397,7 +2458,19 @@ fun RnNavHost() {
                 WebContentScreen(webPath, webTitle, { navController.popBackSafely() }, openWebOrNative)
             }
             composable(route = Routes.MIND_STUDIO, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/mind-studio" })) {
-                WebContentScreen("/mind-studio", "Diagram Studio", { navController.popBackSafely() }, openWebOrNative)
+                // Native Diagram Studio (counterpart of the website's Diagram Hub):
+                // draw agent + fetch agent over /api/ai/figure/agents, gallery from
+                // /api/ai/image-history. The owner gate stays server-side.
+                plusOnly {
+                    com.ravikisan.platform.compose.ui.screens.diagramstudio.DiagramStudioScreen(
+                        onBack = { navController.popBackSafely() },
+                        onOpenUrl = { url ->
+                            runCatching {
+                                appContext.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)))
+                            }
+                        },
+                    )
+                }
             }
             // Static product pages render natively (Phase B). Prose copy lives in
             // NativeInfoPages; /features is generated from the website's SECTIONS
@@ -2525,10 +2598,24 @@ fun RnNavHost() {
                 )
             }
             composable(route = Routes.AI_QUAD, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/quad" })) {
-                WebContentScreen("/ai/quad", "Model Quad", { navController.popBackSafely() }, openWebOrNative)
+                // Native Model Quad: four model lanes, one prompt, per-subject history.
+                // The owner gate for /api/ai/quad stays server-side.
+                plusOnly {
+                    com.ravikisan.platform.compose.ui.screens.ai.AiQuadScreen(onBack = { navController.popBackSafely() })
+                }
             }
             composable(route = Routes.ADMIN, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/admin" })) {
-                WebContentScreen("/admin", "Admin Console", { navController.popBackSafely() }, openWebOrNative)
+                // Native Admin Console: feature flags wired to /api/admin/flags
+                // (requireAdmin stays the real boundary on the server).
+                com.ravikisan.platform.compose.ui.screens.owner.OwnerGate(
+                    user = shellState.user,
+                    onOpenAuth = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+                    onGoHome = { navController.navigateSafely(Routes.HOME) { launchSingleTop = true } },
+                ) {
+                    com.ravikisan.platform.compose.ui.screens.owner.AdminScreen(
+                        onBack = { navController.popBackSafely() },
+                    )
+                }
             }
             composable(route = Routes.OWNER, deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/owner" })) {
                 com.ravikisan.platform.compose.ui.screens.owner.OwnerGate(
@@ -2604,9 +2691,6 @@ fun RnNavHost() {
                 }
             }
         }
-        }
-        }
-        }
         AnimatedVisibility(
             visible = showOpeningSplash,
             exit = RnNavTransitions.splashExit(),
@@ -2665,7 +2749,9 @@ fun RnNavHost() {
         }
         PageAgentOverlay(
             currentContext = pageAgentContext,
-            visible = !showOpeningSplash && currentRoute !in agentHiddenRoutes,
+            // Agent mode is Pro-and-Owner only; lower tiers keep the AI tools.
+            visible = !showOpeningSplash && currentRoute !in agentHiddenRoutes &&
+                shellState.access.rank >= com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.PRO.rank,
             isSignedIn = shellState.access != com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.GUEST,
             themeMode = themeMode,
             themesEnabled = themesEnabled,
@@ -2675,5 +2761,8 @@ fun RnNavHost() {
             onSelectTheme = { mode -> themePref.setThemeMode(mode) },
             onSignIn = { openNativeRoute(Routes.AUTH_LOGIN) },
         )
+        }
     }
 }
+}
+

@@ -5,9 +5,13 @@ import kotlinx.serialization.Serializable
 /**
  * Wire DTOs for `GET /api/mobile/units?subject=<slug>` — pinned to
  * `backend/src/api/contracts/public-schemas.ts::mobileUnitsResponseSchema`:
- * `{ ok: true, data: { subject: {id,slug,name}, units: [{id, slug, title, order, topicCount}] } }`.
+ * `{ ok: true, data: { subject: {id,slug,name}, units: [{id, slug, title, order, topicCount, topics, hours?, introducedIn?}] } }`.
  * Units are the official NEB chapters in curriculum `order` — never reorder.
- * Topic NAMES are not in this payload (only `topicCount`).
+ * `topics` carries the web-syllabus topic titles with website-valid slugs
+ * (backend port of `slugifySyllabusTopic`) in curriculum order — the native
+ * chapter screen must drive its topic list from these, never fabricate
+ * slugs client-side. All three additive fields default so older cached
+ * payloads (topicCount only) still parse.
  */
 @Serializable
 data class MobileUnitsResponse(
@@ -35,4 +39,18 @@ data class MobileUnitDto(
     val title: String,
     val order: Int,
     val topicCount: Int,
+    /** Official topics in curriculum order; empty on pre-fix cached payloads. */
+    val topics: List<MobileUnitTopicDto> = emptyList(),
+    /** Teaching hours from the web syllabus source; null when absent there. */
+    val hours: Int? = null,
+    /** BS year the unit first appeared in the official curriculum; null when absent. */
+    val introducedIn: Int? = null,
+)
+
+/** One official unit topic: website-valid slug + display title + 1-based curriculum order. */
+@Serializable
+data class MobileUnitTopicDto(
+    val slug: String,
+    val title: String,
+    val order: Int,
 )

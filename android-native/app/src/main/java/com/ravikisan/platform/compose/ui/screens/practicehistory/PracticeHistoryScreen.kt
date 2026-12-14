@@ -186,7 +186,7 @@ fun PracticeHistoryScreen(
             )
         }
         if (!hasStudyLevel(state.access, StudyAccessLevel.PLUS)) {
-            item { ProgressLockedCard("Practice history", "Plus", "Upgrade to review your saved practice results.", onGoHome) }
+            item { ProgressLockedCard("Practice history", "Upgrade to review your saved practice results.", onGoHome) }
             return@LazyColumn
         }
         val selected = state.selected

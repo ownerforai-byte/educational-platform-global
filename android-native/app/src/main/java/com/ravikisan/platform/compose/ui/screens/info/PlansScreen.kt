@@ -133,7 +133,7 @@ fun PlansScreen(
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
-                        if (card.id == "guest") "Free" else if (card.id == "owner") "Full" else "Plan",
+                        if (card.id == "guest") "Free" else "Plan",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = scheme.primary,
@@ -207,13 +207,13 @@ fun PlansScreen(
             ) {
                 Column {
                     Text(
-                        "What each plan opens",
+                        "Every feature, one list",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
-                        "A ✓ means the section is included in that plan. Open the full " +
-                            "feature matrix to compare every section side by side.",
+                        "Browse everything the platform offers. The cards above say which " +
+                            "plan includes what.",
                         style = MaterialTheme.typography.bodySmall,
                         color = scheme.onSurfaceVariant,
                     )

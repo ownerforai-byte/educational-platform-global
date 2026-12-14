@@ -206,14 +206,14 @@ fun AiPlanStrip(
                             tint = RnAccent.violet,
                         )
                         Text(
-                            "AI spark (${state.tierLabel})",
+                            "AI spark",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
                             if (state.metered) "${state.remaining} of ${state.limit} Veer messages left today · resets at midnight UTC"
-                            else "Unlimited AI sparks on the owner plan",
+                            else "Unlimited AI sparks",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -440,15 +440,11 @@ fun AiEmptyState(
     }
 }
 
-/**
- * Inline `SparkGate` locked card (minLevel mode): greyed, disabled,
- * "{title}" / "Available to {label} and above" / description — verbatim copy.
- */
+/** Inline locked card: greyed, disabled, title + description. */
 @Composable
 fun AiInlineSparkGate(
     title: String,
     description: String,
-    minLevelLabel: String,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -466,12 +462,6 @@ fun AiInlineSparkGate(
                 title,
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.ExtraBold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                "Available to $minLevelLabel and above",
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(

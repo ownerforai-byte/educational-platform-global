@@ -72,7 +72,6 @@ fun hasLevel(level: AccessLevel, min: AccessLevel): Boolean = level.rank >= min.
 @Composable
 fun SectionLockedCard(
     title: String,
-    minTierLabel: String,
     description: String,
     onGoHome: () -> Unit,
 ) {
@@ -95,13 +94,6 @@ fun SectionLockedCard(
                     "$title is unavailable on this plan",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.ExtraBold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                )
-                Text(
-                    "Available to $minTierLabel and above",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                 )

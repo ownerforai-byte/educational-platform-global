@@ -58,6 +58,20 @@ export const mobileHomeResponseSchema = z.object({
   }),
 });
 
+/** GET /api/mobile/android-version — native Android update-prompt payload.
+ *  `downloadUrl` is "" (not null) when unconfigured: the client treats a
+ *  blank URL as "no prompt", and the route resolves malformed env values
+ *  to "" so this schema never has to reject a configured response. */
+export const mobileAndroidVersionResponseSchema = z.object({
+  ok: z.literal(true),
+  data: z.object({
+    latestVersionCode: z.number().int().nonnegative(),
+    forceUpdate: z.boolean(),
+    downloadUrl: z.string(),
+    message: z.string().nullable(),
+  }),
+});
+
 /** Shared cursor-pagination query for /api/mobile list endpoints.
  *  The 50-item server cap is applied by the mobile pagination helper
  *  (clamped, not rejected) — see backend/src/api/mobile/pagination.ts. */
@@ -102,6 +116,18 @@ export const mobileUnitSchema = z.object({
   title: z.string().min(1),
   order: z.number().int(),
   topicCount: z.number().int().nonnegative(),
+  // Additive (native study parity fix #1): web-syllabus topics in curriculum
+  // order, slugs generated with the website's slugifySyllabusTopic port.
+  topics: z.array(
+    z.object({
+      slug: z.string().min(1),
+      title: z.string(),
+      order: z.number().int(),
+    }),
+  ),
+  // Present only when the web SYLLABUS unit carries them (optional there too).
+  hours: z.number().int().nonnegative().optional(),
+  introducedIn: z.number().int().optional(),
 });
 
 export const mobileUnitsResponseSchema = z.object({
@@ -128,6 +154,97 @@ export const mobileNoteItemSchema = z.object({
 export const mobileNotesResponseSchema = z.object({
   ok: z.literal(true),
   data: cursorPageSchema(mobileNoteItemSchema),
+});
+
+/**
+ * GET /api/mobile/notes/concept — one topic's classified concept file,
+ * resolved by the manifest entry's own `topicSlug` (never by guessing a
+ * filename), plus the first three fact-bank entrance traps (`quick3`) the
+ * website synthesizes its Quick 3 self-check from. Every list is always
+ * present (empty when the concept file carries no lines for it), so native
+ * clients read absent fields as honest empty tabs.
+ */
+export const mobileTopicConceptExerciseSchema = z.object({
+  question: z.string(),
+  steps: z.array(z.string()),
+  answer: z.string(),
+});
+
+export const mobileTopicConceptQuick3Schema = z.object({
+  trap: z.string(),
+  truth: z.string(),
+  examRef: z.string(),
+});
+
+/**
+ * One authored topic MCQ (`data.mcs[]` of the classified concept file — the
+ * array the website's MCQ tab renders, `topic-vertical-notes.tsx`).
+ * `answer` is kept verbatim (a letter A–H in the corpus schema, the correct
+ * option's text in legacy files); the client resolves it to an index the
+ * same way the web's `answerIndex` does. `explanation` is "" when the
+ * authored item carries none.
+ */
+export const mobileTopicConceptMcsSchema = z.object({
+  question: z.string(),
+  options: z.array(z.string()),
+  answer: z.string(),
+  explanation: z.string(),
+});
+
+export const mobileTopicConceptResponseSchema = z.object({
+  ok: z.literal(true),
+  data: z.object({
+    path: z.string().min(1),
+    title: z.string(),
+    topicSlug: z.string().min(1),
+    unitSlug: z.string(),
+    summary: z.string(),
+    notes: z.array(z.string()),
+    keyPoints: z.array(z.string()),
+    importantConcepts: z.array(z.string()),
+    importantNotes: z.array(z.string()),
+    importantStatements: z.array(z.string()),
+    specialNotes: z.array(z.string()),
+    universalFacts: z.array(z.string()),
+    confusion: z.array(z.string()),
+    examShortTricks: z.array(z.string()),
+    practiceQuestions: z.array(z.string()),
+    exercises: z.array(mobileTopicConceptExerciseSchema),
+    bounds: z.array(z.string()),
+    examNotes: z.array(z.string()),
+    related: z.array(z.string()),
+    quick3: z.array(mobileTopicConceptQuick3Schema),
+    // Authored topic MCQs (`mcs`), capped at the corpus schema's max (40).
+    mcs: z.array(mobileTopicConceptMcsSchema).max(40),
+  }),
+});
+
+/**
+ * GET /api/mobile/notes/resources?class=&subject=&unit= — the documents
+ * filed under ONE chapter (unit): platform docs, WebNotee exercises,
+ * NepalEnotes / NoteSwift / Nepalieducate chapter PDFs — the mobile port
+ * of the website's `getChapterDocs` (frontend/lib/streams/
+ * chapter-resources.ts) plus the chapter-scoped stream entries its
+ * Resources tab frames. Exact-chapter only (no borrowed subject
+ * references); an unknown/unfiled unit is an honest empty list.
+ */
+export const mobileTopicResourceItemSchema = z.object({
+  id: z.string().min(1),
+  title: z.string(),
+  url: z.string(),
+  kind: z.string(),
+  description: z.string(),
+  source: z.string(),
+});
+
+export const mobileTopicResourcesResponseSchema = z.object({
+  ok: z.literal(true),
+  data: z.object({
+    classSlug: z.string(),
+    subjectSlug: z.string(),
+    unitSlug: z.string(),
+    items: z.array(mobileTopicResourceItemSchema),
+  }),
 });
 
 /** GET /api/mobile/practice — cursor-paginated exam catalog. */

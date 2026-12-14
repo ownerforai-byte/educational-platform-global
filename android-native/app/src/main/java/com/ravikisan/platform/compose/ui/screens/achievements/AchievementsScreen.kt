@@ -223,7 +223,7 @@ fun AchievementsScreen(
                 if (state.access == StudyAccessLevel.GUEST) {
                     ProgressSignInCard("Sign in to see your achievements", "Every award the platform tracks, in one place.", onSignIn)
                 } else {
-                    ProgressLockedCard("Achievements", minLevel.label, "Every award the platform tracks, in one place.", onGoHome = { onNavigate("/home") })
+                    ProgressLockedCard("Achievements", "Every award the platform tracks, in one place.", onGoHome = { onNavigate("/home") })
                 }
             }
             return@LazyColumn

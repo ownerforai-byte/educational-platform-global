@@ -1,0 +1,47 @@
+name: Chapter post sets
+
+# Shifts the chapter-post SCHEDULER from the Firebase function to GitHub Actions
+# (the generator itself stays in the backend: it owns the R2 storage and the
+# no-repeat question ledger, so app and website keep reading one source).
+# The chain=1 call keeps generating batches until the current round finishes,
+# exactly like the retired `chapterPostDaily` Firebase function.
+#
+# Repository secrets: BACKEND_API_BASE (the API function URL, e.g.
+# https://us-central1-rn01-af00b.cloudfunctions.net/api - NOT the website
+# origin: the web front proxies /api with a ~30 s cap and cuts long generations),
+# COMMUNITY_BOT_CRON_KEY (same value as the backend's COMMUNITY_BOT_CRON_KEY).
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # 00:00 UTC daily - every chapter
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: chapter-post
+  cancel-in-progress: false
+
+jobs:
+  run-cron:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: ${{ secrets.BACKEND_API_BASE }}
+      KEY: ${{ secrets.COMMUNITY_BOT_CRON_KEY }}
+    steps:
+      - name: Call the chapter-post cron chain
+        run: |
+          if [ -z "$BASE" ] || [ -z "$KEY" ]; then
+            echo "BACKEND_API_BASE or COMMUNITY_BOT_CRON_KEY is not set - skipping."
+            exit 0
+          fi
+          # One call is capped server-side (budgetMs, max 8 min); chain=1 keeps
+          # rolling batches until the round finishes. --max-time outlasts it.
+          curl --fail-with-body -sS -X POST "${BASE%/}/api/ai/chapter-post/cron?chain=1" \
+            -H "x-community-bot-cron-key: $KEY" \
+            -H "Content-Type: application/json" \
+            -d '{}' \
+            --max-time 900 \
+            -o response.json -w "cron responded %{http_code} in %{time_total}s\n"
+          head -c 600 response.json; echo

@@ -69,8 +69,7 @@ fun DownloadsScreen(
     if (!hasLevel(state.access, AccessLevel.OWNER)) {
         SectionLockedCard(
             title = "Offline Study",
-            minTierLabel = AccessLevel.OWNER.label,
-            description = "Save units offline inside the app — notes, past questions, drills and formulas stored on your device. Owner only.",
+            description = "Save units offline inside the app — notes, past questions, drills and formulas stored on your device.",
             onGoHome = onGoHome,
         )
         return

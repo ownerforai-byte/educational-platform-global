@@ -1,0 +1,123 @@
+[
+  {
+    "path": "notes/concepts/class-11/physics/gravitation/01-newton-s-law-of-gravitation.json",
+    "data": {
+      "title": "Newton's Law of Gravitation",
+      "topicSlug": "newton-s-law-of-gravitation",
+      "unitSlug": "gravitation",
+      "summary": "Every particle attracts every other particle with a force proportional to the product of their masses and inversely proportional to the square of the distance between them.",
+      "notes": [
+        "The gravitational force between two masses $m_1$ and $m_2$ separated by distance $r$ is $F = G\\frac{m_1 m_2}{r^2}$.",
+        "The universal gravitational constant $G = 6.674 \\times 10^{-11}$ N m² kg⁻².",
+        "Gravitational force is always attractive and acts along the line joining the two masses."
+      ],
+      "keyPoints": [
+        "Force is proportional to product of masses.",
+        "Force is inversely proportional to square of separation.",
+        "G is universal — same for all pairs of objects."
+      ],
+      "importantConcepts": ["Universal law of gravitation", "Gravitational constant G"],
+      "importantNotes": ["Newton's law applies to point masses; for extended bodies each pair of particles contributes."],
+      "importantStatements": ["F = G m₁m₂/r²"],
+      "specialNotes": [],
+      "universalFacts": ["G does not depend on the medium between the masses."],
+      "confusion": ["G and g are different — G is universal, g varies with location."],
+      "examShortTricks": ["If distance doubles, force becomes one-quarter."],
+      "practiceQuestions": ["Calculate the gravitational force between two 1 kg masses 1 m apart."],
+      "exercises": [
+        {
+          "question": "Two masses of 5 kg and 10 kg are 2 m apart. Find the gravitational force.",
+          "steps": [
+            "Use F = G m₁m₂/r²",
+            "F = 6.674×10⁻¹¹ × 5 × 10 / 4",
+            "F = 8.34×10⁻¹⁰ N"
+          ],
+          "answer": "8.34 × 10⁻¹⁰ N"
+        }
+      ],
+      "bounds": [
+        "Valid for point masses or spherically symmetric bodies.",
+        "Breaks down at subatomic scales where quantum gravity effects dominate."
+      ],
+      "examNotes": [
+        "NEB often asks for derivation of g from Newton's law.",
+        "Marks are awarded for correct substitution of G."
+      ],
+      "related": ["Gravitational field", "Escape velocity", "Orbital motion"],
+      "mcs": [
+        {
+          "question": "The gravitational force between two masses is F. If the distance between them is doubled, the new force is:",
+          "options": ["F/4", "F/2", "2F", "4F"],
+          "answer": "F/4",
+          "explanation": "Force is inversely proportional to r², so doubling r gives F/4."
+        },
+        {
+          "question": "The SI unit of the universal gravitational constant G is:",
+          "options": ["N m² kg⁻²", "N m kg⁻¹", "kg m s⁻²", "N kg m⁻²"],
+          "answer": "N m² kg⁻²",
+          "explanation": "From F = G m₁m₂/r², G = F r²/(m₁m₂) has units N·m²·kg⁻²."
+        },
+        {
+          "question": "",
+          "options": ["A", "B"],
+          "answer": "A",
+          "explanation": "This entry has a blank question and must be stripped."
+        },
+        {
+          "question": "Which of the following is correct about G?",
+          "options": [],
+          "answer": "G is universal",
+          "explanation": "This entry has no options and must be stripped."
+        }
+      ]
+    }
+  },
+  {
+    "path": "notes/concepts/class-11/physics/gravitation/00-stub-newton-s-law.json",
+    "data": {
+      "title": "Newton's Law (stub)",
+      "topicSlug": "newton-s-law-of-gravitation",
+      "unitSlug": "gravitation",
+      "summary": "Sparse stub.",
+      "notes": ["Short stub note only."],
+      "keyPoints": [],
+      "importantConcepts": [],
+      "importantNotes": [],
+      "importantStatements": [],
+      "specialNotes": [],
+      "universalFacts": [],
+      "confusion": [],
+      "examShortTricks": [],
+      "practiceQuestions": [],
+      "exercises": [],
+      "bounds": [],
+      "examNotes": [],
+      "related": [],
+      "mcs": []
+    }
+  },
+  {
+    "path": "notes/concepts/class-11/physics/work-energy-and-power/01-work-done-by-a-constant-force.json",
+    "data": {
+      "title": "Work Done by a Constant Force",
+      "topicSlug": "work-done-by-a-constant-force",
+      "unitSlug": "work-energy-and-power",
+      "summary": "Work done by a constant force is W = F·d·cosθ.",
+      "notes": ["W = Fd cosθ where θ is the angle between force and displacement."],
+      "keyPoints": ["Work is a scalar quantity."],
+      "importantConcepts": [],
+      "importantNotes": [],
+      "importantStatements": [],
+      "specialNotes": [],
+      "universalFacts": [],
+      "confusion": [],
+      "examShortTricks": [],
+      "practiceQuestions": [],
+      "exercises": [],
+      "bounds": [],
+      "examNotes": [],
+      "related": [],
+      "mcs": []
+    }
+  }
+]

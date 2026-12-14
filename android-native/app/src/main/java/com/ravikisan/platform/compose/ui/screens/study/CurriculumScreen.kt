@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.ui.screens.study
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -44,10 +45,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.ScrollableTabRow
+import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -472,6 +476,22 @@ private fun SubjectHubSurface(
     onNavigatePath: (String) -> Unit,
 ) {
     val basePath = "/${entry.classSlug}/${entry.subjectSlug}"
+    var selectedTab by rememberSaveable { mutableIntStateOf(0) }
+    val tabLabels = listOf("Chapters", "Syllabus", "Theory & PYQs", "Mind Map", "Practicals")
+    val isScienceSubject = entry.subjectSlug.orEmpty() in SCIENCE_SUBJECTS
+    // Tabs 2/3 (and 4 for science subjects) are navigation triggers, not
+    // content tabs: tapping them leaves this screen for the existing
+    // Theory / Mindmap / Practical surfaces, so they must never become the
+    // rendered tab. displayTab coerces any such index (e.g. restored from a
+    // saved state written by the placeholder version) back to Chapters.
+    val displayTab = when {
+        selectedTab == 1 -> 1
+        selectedTab == 4 && !isScienceSubject -> 4
+        else -> 0
+    }
+    LaunchedEffect(selectedTab, isScienceSubject) {
+        if (selectedTab != displayTab) selectedTab = displayTab
+    }
     SurfaceScaffold(
         title = subject?.let { "${CurriculumSurfaceMeta.subjectGlyph(it.slug)} ${it.name}" } ?: "Subject",
         eyebrow = "NEB Curriculum Subject Hub",
@@ -488,42 +508,73 @@ private fun SubjectHubSurface(
                 onNavigatePath = onNavigatePath,
             )
         }
+        item {
+            ScrollableTabRow(selectedTabIndex = displayTab) {
+                tabLabels.forEachIndexed { index, label ->
+                    Tab(
+                        selected = displayTab == index,
+                        onClick = {
+                            when (index) {
+                                0, 1 -> selectedTab = index
+                                2 -> onNavigatePath("$basePath/theory")
+                                3 -> onNavigatePath("$basePath/mindmap")
+                                4 -> if (isScienceSubject) {
+                                    onNavigatePath("/practical/${entry.subjectSlug}")
+                                } else {
+                                    selectedTab = index
+                                }
+                                else -> Unit
+                            }
+                        },
+                        text = { Text(label) },
+                    )
+                }
+            }
+        }
         when {
             subject == null -> item { ErrorMessage("This subject is not in the official syllabus for this class track.", null) }
             state.unitsLoading -> item { LoadingMessage("Loading syllabus units…") }
             state.error != null -> item { ErrorMessage(state.error.orEmpty(), { entry.subjectSlug?.let { viewModel.loadUnits(it, entry.classSlug) } }) }
             else -> {
                 if (state.unitsFromCache) item { OfflineMessage() }
-                // Web renders the OfficialSyllabusPanel above the unit cards.
-                // Topic NAMES are not in the units payload (topicCount only),
-                // so the panel lists unit rows without the topic list (REPORTED).
+                // Syllabus tab: Web renders the OfficialSyllabusPanel above the
+                // unit cards. Topic NAMES are not in the units payload
+                // (topicCount only), so the panel lists unit rows without the
+                // topic list (REPORTED).
                 item {
-                    OfficialSyllabusPanelCard(
-                        heading = "Complete Official Subject Syllabus",
-                        description = "Official Curriculum Development Centre (CDC) syllabus guidelines. All notes, 3D labs, and formulas are mapped strictly according to these units and topics.",
-                        units = state.units,
-                    )
-                }
-                item {
-                    Column {
-                        SectionHeading("Syllabus Units (${state.units.size})")
-                        Text(
-                            "Select any unit to open its chapters, topics, and complete study notes.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                    AnimatedContent(targetState = displayTab) { tab ->
+                        when (tab) {
+                            0 -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Column {
+                                    SectionHeading("Syllabus Units (${state.units.size})")
+                                    Text(
+                                        "Select any unit to open its chapters, topics, and complete study notes.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                                if (state.units.isEmpty()) {
+                                    EmptyMessage("No units published", "No units are available for this subject in the current syllabus feed.")
+                                }
+                                state.units.forEach { unit ->
+                                    UnitCard(
+                                        order = unit.order,
+                                        title = unit.title,
+                                        topics = unit.topicCount,
+                                        onClick = { onNavigatePath("chapter-detail/${android.net.Uri.encode(entry.classSlug.orEmpty())}/${android.net.Uri.encode(entry.subjectSlug.orEmpty())}/${android.net.Uri.encode(unit.slug)}") },
+                                    )
+                                }
+                            }
+                            1 -> OfficialSyllabusPanelCard(
+                                heading = "Complete Official Subject Syllabus",
+                                description = "Official Curriculum Development Centre (CDC) syllabus guidelines. All notes, 3D labs, and formulas are mapped strictly according to these units and topics.",
+                                units = state.units,
+                            )
+                            // displayTab only reaches index 4 for non-science
+                            // subjects (science taps navigate away above).
+                            else -> Text("Practicals are not available for this subject.")
+                        }
                     }
-                }
-                if (state.units.isEmpty()) item {
-                    EmptyMessage("No units published", "No units are available for this subject in the current syllabus feed.")
-                }
-                items(state.units, key = { it.id }) { unit ->
-                    UnitCard(
-                        order = unit.order,
-                        title = unit.title,
-                        topics = unit.topicCount,
-                        onClick = { onOpenUnit("${entry.classSlug}:${entry.subjectSlug}:${unit.slug}") },
-                    )
                 }
             }
         }
@@ -1290,12 +1341,6 @@ private fun LockedSectionCard(section: CurriculumSection, onGoHome: () -> Unit) 
                     "${section.title} is unavailable on this plan",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.ExtraBold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    "Available to ${section.minTier.label} and above",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(section.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

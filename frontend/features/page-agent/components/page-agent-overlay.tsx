@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { useSession } from "@/features/auth/hooks/use-session";
+import { hasLevel } from "@/lib/core/access-level";
 import { InteractiveMarkdown } from "@/components/content/interactive-markdown";
 import { VoiceMicButton } from "@/components/ai/voice-mic-button";
 import { useVoiceInput } from "@/lib/hooks/use-voice-input";
@@ -757,6 +758,8 @@ export function PageAgentOverlay() {
 
   if (sessionLoading) return null;
   if (pathname === "/chat" || pathname?.startsWith("/chat/")) return null;
+  // Agent mode is Pro-and-Owner only; lower tiers keep the AI tools.
+  if (!hasLevel(user, "pro")) return null;
 
   const displayHeadline = headline.trim() || context.pageTitle;
   const subtitle = [context.subject, context.topic, context.frameSummary && context.frameSummary.length <= 42 ? context.frameSummary : undefined]

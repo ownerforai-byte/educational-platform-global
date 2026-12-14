@@ -53,10 +53,10 @@ export const TIER_CARDS: TierCard[] = [
     chip: "bg-emerald-500/15 text-emerald-500",
     who: "Standard accounts",
     features: [
-      "Everything guests see on Community",
+      "Everything Free users see on Community",
       "Publish and comment on public study posts",
       "Community Chat — talk with everyone on the platform",
-      "Read Community bot answers (guests see a sign-in gate)",
+      "Read Community bot answers (Free users see a sign-in gate)",
       "Ask study questions publicly on the board",
     ],
     cta: { label: "Create an account", href: "/signup" },
@@ -108,6 +108,7 @@ export const TIER_CARDS: TierCard[] = [
     cta: null,
   },
 ];
+
 
 /** One plan card — identical markup on /plans and the landing page. */
 export function TierCardView({ tier }: { tier: TierCard }) {

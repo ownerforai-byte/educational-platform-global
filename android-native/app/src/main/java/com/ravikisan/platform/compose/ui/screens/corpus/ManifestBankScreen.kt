@@ -209,8 +209,8 @@ fun ManifestBankScreen(
         if (state.detailTitle == null) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         when {
             !hasStudyLevel(state.access, StudyAccessLevel.PLUS) -> {
-                if (state.access == StudyAccessLevel.GUEST) ProgressSignInCard("Sign in to continue", "Available to Plus members and above.", onSignIn)
-                else ProgressLockedCard(title, "Plus", "Choose a plan with access to continue.", onGoHome)
+                if (state.access == StudyAccessLevel.GUEST) ProgressSignInCard("Sign in to continue", "Sign in to open this bank.", onSignIn)
+                else ProgressLockedCard(title, "Choose a plan with access to continue.", onGoHome)
             }
             state.loading -> CircularProgressIndicator()
             state.error != null -> ProgressErrorCard("Bank unavailable", state.error ?: "Unknown error") { viewModel.load(reset = true) }

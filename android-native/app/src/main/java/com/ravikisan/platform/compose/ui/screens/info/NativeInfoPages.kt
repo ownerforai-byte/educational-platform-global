@@ -223,7 +223,7 @@ object NativeInfoPages {
                         "handful of things the platform is actually built around — study " +
                         "material, a place to think, a fast way in, knowledge beyond the " +
                         "syllabus, everyday life, and whatever comes next.",
-                    "For the exhaustive, tier-by-tier capability list, read the Features page.",
+                    "For the exhaustive capability list, read the Features page.",
                 ),
             ),
             InfoBlock.Card(
@@ -247,10 +247,10 @@ object NativeInfoPages {
             ),
             InfoBlock.Card(
                 title = "Quick Access (depending on you)",
-                eyebrow = "03 · Here today · tier-aware",
+                eyebrow = "03 · Here today",
                 paragraphs = listOf(
-                    "The short fast-path strip and shortcuts that change with your access " +
-                        "level. What you can reach depends on you, so the same platform does " +
+                    "The short fast-path strip and shortcuts to the pages you open most." +
+                        " What you can reach depends on your plan, so the same platform does " +
                         "not look the same for every viewer.",
                 ),
             ),
@@ -322,10 +322,10 @@ object NativeInfoPages {
                 ),
             ),
             InfoBlock.Card(
-                title = "Tier-based access",
+                title = "Institution plan",
                 paragraphs = listOf(
-                    "Choose Plus or Pro tier for your institution — every student gets the " +
-                        "same access level.",
+                    "One plan for the whole institution — every student gets the " +
+                        "same access.",
                 ),
             ),
             InfoBlock.Card(

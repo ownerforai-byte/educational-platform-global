@@ -110,8 +110,10 @@ describe("tier desk", () => {
 
     expect(screen.getByText("Your study desk is open.")).toBeInTheDocument();
     expect(within(screen.getByTestId("spotlights")).getByText("Class 11 Notes")).toBeInTheDocument();
-    // Locked quick links stay visible but disabled (labs open at Plus).
-    expect(document.querySelectorAll('[aria-disabled="true"]').length).toBeGreaterThan(0);
+    // Owner request 2026-12-09: no muted "unavailable on this plan" chips.
+    // Locked quick links are hidden and one available next step is suggested.
+    expect(document.querySelectorAll('[aria-disabled="true"]').length).toBe(0);
+    expect(screen.getByText(/Go and practice CEE model questions in Community/)).toBeInTheDocument();
   });
 
   it("feeds each rung its own interface", () => {

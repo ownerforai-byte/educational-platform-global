@@ -107,6 +107,8 @@ export interface SharedRefreshResult {
   ok: boolean;
   user?: unknown;
   accessToken?: string;
+  /** Server reason on failure (e.g. DEVICE_ACCOUNT_REMEMBERED). */
+  code?: string;
 }
 
 let refreshFlight: Promise<SharedRefreshResult> | null = null;
@@ -134,11 +136,12 @@ export function refreshSessionShared(body?: { idToken?: string }): Promise<Share
     ...(body?.idToken ? { body: JSON.stringify({ idToken: body.idToken }) } : {}),
   })
     .then(async (res) => {
-      if (!res.ok) return { ok: false };
       const body = (await res.json().catch(() => ({}))) as {
         user?: unknown;
         accessToken?: string;
+        code?: string;
       };
+      if (!res.ok) return { ok: false, code: body.code };
       return { ok: true, user: body.user, accessToken: body.accessToken };
     })
     .catch(() => ({ ok: false }))

@@ -180,7 +180,7 @@ fun StreaksScreen(
                 if (state.access == StudyAccessLevel.GUEST) {
                     ProgressSignInCard("Sign in to see your streak", "Your study streak, badges and the next milestone to reach.", onSignIn)
                 } else {
-                    ProgressLockedCard("Streaks and Badges", minLevel.label, "Your study streak, badges and the next milestone to reach.", onGoHome = { onNavigate("/home") })
+                    ProgressLockedCard("Streaks and Badges", "Your study streak, badges and the next milestone to reach.", onGoHome = { onNavigate("/home") })
                 }
             }
             return@LazyColumn

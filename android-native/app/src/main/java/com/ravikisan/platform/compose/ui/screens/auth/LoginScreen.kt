@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -36,15 +37,13 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.FiberManualRecord
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Mail
-import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -56,7 +55,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -66,9 +64,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -79,9 +77,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ravikisan.platform.compose.R
 import com.ravikisan.platform.compose.core.design.RnDesign
-import com.ravikisan.platform.compose.core.theme.ThemeMode
-import com.ravikisan.platform.compose.core.theme.ThemePreference
 import com.ravikisan.platform.compose.data.auth.GoogleSignInManager
 import com.ravikisan.platform.compose.data.auth.GoogleSignInResult
 import com.ravikisan.platform.compose.ui.components.auth.AuthCard
@@ -90,7 +87,6 @@ import com.ravikisan.platform.compose.ui.components.auth.AuthFeedback
 import com.ravikisan.platform.compose.ui.components.auth.AuthFeedbackTone
 import com.ravikisan.platform.compose.ui.components.auth.GoogleSignInButton
 import com.ravikisan.platform.compose.ui.components.common.CalmSpinner
-import com.ravikisan.platform.compose.ui.components.shell.ThemeMenuContent
 import com.ravikisan.platform.compose.ui.theme.LocalRnPalette
 import com.ravikisan.platform.compose.ui.theme.RnShapes
 import com.ravikisan.platform.compose.ui.theme.RnWelcomeThemeScope
@@ -263,7 +259,9 @@ fun LoginScreen(
                 Spacer(Modifier.height(18.dp))
 
                 AuthHeroHeader(
-                    icon = Icons.Filled.Lock,
+                    // Owner 2026-12-14: the launcher logo came off the sign-in
+                    // page — the record icon carries the header instead.
+                    icon = Icons.Filled.FiberManualRecord,
                     kicker = "YOUR NEB STUDY SPACE",
                     title = "Welcome back",
                     subtitle = "Sign in to sync notes, streaks, and Veer AI across app & web.",
@@ -496,72 +494,22 @@ internal fun AuthTopBar(
             }
         }
 
+        // Theme controls were removed from the auth screens — the picker lives
+        // in Settings, so the top bar carries only the caller's trailing action
+        // (e.g. the welcome Skip pill).
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            AuthThemePill()
             trailingAction?.invoke()
         }
     }
 }
 
 @Composable
-internal fun AuthThemePill() {
-    val context = LocalContext.current
-    val themePref = remember(context) { ThemePreference(context) }
-    val currentTheme by themePref.observeThemeMode().collectAsState()
-    val themesEnabled by themePref.observeThemesEnabled().collectAsState()
-    val themeIntensity by themePref.observeThemeIntensity().collectAsState()
-    val palette = LocalRnPalette.current
-    val colors = MaterialTheme.colorScheme
-    var open by remember { mutableStateOf(false) }
-
-    Box {
-        Row(
-            modifier = Modifier
-                .clip(CircleShape)
-                .background(palette.cardFill)
-                .border(1.dp, palette.cardBorder, CircleShape)
-                .clickable { open = true }
-                .padding(horizontal = 12.dp, vertical = 7.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(12.dp)
-                    .clip(CircleShape)
-                    .background(Brush.linearGradient(palette.swatch)),
-            )
-            Icon(
-                imageVector = Icons.Filled.Palette,
-                contentDescription = "Choose theme",
-                tint = colors.onBackground,
-                modifier = Modifier.size(15.dp),
-            )
-        }
-        DropdownMenu(
-            expanded = open,
-            onDismissRequest = { open = false },
-            modifier = Modifier.width(248.dp),
-        ) {
-            ThemeMenuContent(
-                themeMode = currentTheme,
-                themesEnabled = themesEnabled,
-                themeIntensity = themeIntensity,
-                onToggleThemesEnabled = { themePref.toggleThemesEnabled() },
-                onSelectIntensity = { themePref.setThemeIntensity(it) },
-                onSelectTheme = { themePref.setThemeMode(it) },
-                onDismiss = { open = false },
-            )
-        }
-    }
-}
-
-@Composable
 internal fun AuthHeroHeader(
-    icon: ImageVector,
+    icon: ImageVector? = null,
+    logo: Boolean = false,
     kicker: String,
     title: String,
     subtitle: String,
@@ -587,12 +535,24 @@ internal fun AuthHeroHeader(
                     .border(1.dp, palette.cardBorder, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = colors.onPrimaryContainer,
-                    modifier = Modifier.size(26.dp),
-                )
+                if (logo) {
+                    // The app logo replaces an icon here (owner direction).
+                    // ic_launcher_foreground is a raster PNG; ic_launcher itself
+                    // resolves to an adaptive-icon XML that painterResource
+                    // cannot load on API 26+.
+                    Image(
+                        painter = painterResource(R.mipmap.ic_launcher_foreground),
+                        contentDescription = "Verner",
+                        modifier = Modifier.size(56.dp).clip(CircleShape),
+                    )
+                } else if (icon != null) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = colors.onPrimaryContainer,
+                        modifier = Modifier.size(26.dp),
+                    )
+                }
             }
         }
         Spacer(Modifier.height(12.dp))

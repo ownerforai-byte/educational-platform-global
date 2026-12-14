@@ -2,6 +2,7 @@ import {
   firebaseEmailLogin,
   firebaseEmailSignup,
   firebaseRefreshIdToken,
+  firebaseCurrentUserToken,
   firebaseClientLogout,
   firebaseClientConfirmPasswordReset,
   isFirebaseAuthEnabled,
@@ -130,7 +131,24 @@ export async function signup(
  */
 export async function refreshSession(): Promise<AuthRefreshResponse> {
   const idToken = isFirebaseAuthEnabled() ? await firebaseRefreshIdToken() : null;
-  const r = await refreshSessionShared(idToken ? { idToken } : undefined);
+  let r = await refreshSessionShared(idToken ? { idToken } : undefined);
+  // The session cookie expired, but this device signed in before: the
+  // Firebase SDK (or the native bridge inside the app) can still hold the
+  // account, so mint a fresh token and retry once instead of showing login.
+  // Calls the endpoint directly because the shared refresh is on cooldown.
+  if (!r.ok && r.code === "DEVICE_ACCOUNT_REMEMBERED") {
+    const fallbackToken = isFirebaseAuthEnabled()
+      ? await firebaseCurrentUserToken()
+      : (await requestNativeFreshToken()) ? getStoredToken() : null;
+    if (fallbackToken) {
+      r = await apiFetch<{ user?: unknown; accessToken?: string }>("/api/auth/refresh", {
+        method: "POST",
+        body: JSON.stringify({ idToken: fallbackToken }),
+      })
+        .then((body) => ({ ok: true, user: body.user, accessToken: body.accessToken }))
+        .catch(() => ({ ok: false as const }));
+    }
+  }
   if (!r.ok) {
     throw Object.assign(new Error("Session refresh failed"), {
       status: 401,

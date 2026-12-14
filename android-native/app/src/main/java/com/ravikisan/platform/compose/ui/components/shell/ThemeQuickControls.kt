@@ -185,7 +185,8 @@ fun ThemeQuickControls(
 }
 
 /**
- * Dropdown menu body shared by [AppHeader] and [AuthThemePill] so users can
+ * Dropdown menu body shared by [AppHeader] (and formerly the auth screens'
+ * AuthThemePill, removed 2026-12-14 — theme picking lives in Settings) so users can
  * toggle Theme ON vs Plain Mode, pick Light / Mid / Dark intensity, and choose
  * any colour / mix palette from the top bar.
  */

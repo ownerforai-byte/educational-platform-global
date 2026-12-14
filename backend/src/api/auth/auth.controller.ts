@@ -155,6 +155,27 @@ function setRefreshCookie(res: Response, token: string): void {
   });
 }
 
+/**
+ * Firebase path: the SDK keeps the credential, but a WebView with cleared
+ * storage (or private mode) loses it, and then the 1-hour session cookie
+ * expiry used to sign the device out. Remember which account this device
+ * signed in as (uid only, HttpOnly) so /refresh can renew the session from
+ * the Firebase SDK or the native bridge instead of asking for login again.
+ */
+const DEVICE_ACCOUNT_COOKIE = "rn-acct";
+const DEVICE_ACCOUNT_MAX_AGE_SEC = REFRESH_COOKIE_MAX_AGE_SEC;
+
+function setDeviceAccountCookie(res: Response, uid: string): void {
+  res.cookie(DEVICE_ACCOUNT_COOKIE, uid, {
+    ...cookieOptions(),
+    maxAge: DEVICE_ACCOUNT_MAX_AGE_SEC * 1000,
+  });
+}
+
+function clearDeviceAccountCookie(res: Response): void {
+  res.clearCookie(DEVICE_ACCOUNT_COOKIE, cookieOptions());
+}
+
 function clearSessionCookie(res: Response): void {
   res.clearCookie(SESSION_COOKIE, cookieOptions());
   res.clearCookie(REFRESH_COOKIE, cookieOptions());
@@ -437,8 +458,10 @@ router.post("/oauth/session", async (req: Request, res: Response) => {
       role,
       identity.fullName,
     );
-    setSessionCookie(res, parsed.data.accessToken);
-    if (!useFirebaseAuth() && parsed.data.refreshToken) {
+    setSessionCookie(res, parsed.data.accessToken, DEVICE_ACCOUNT_MAX_AGE_SEC);
+    if (useFirebaseAuth()) {
+      setDeviceAccountCookie(res, identity.id);
+    } else if (parsed.data.refreshToken) {
       setRefreshCookie(res, parsed.data.refreshToken);
     }
     clearOAuthCsrfCookie(res);
@@ -519,7 +542,10 @@ router.post("/login", async (req: Request, res: Response) => {
     await alignNonOwnerToMemberBaseline(verified.uid, accountEmail);
     const user = await resolveSessionUser(verified.uid, accountEmail);
     const extended = await buildExtendedUser(user.id, user.email, user.role, verified.displayName);
-    setSessionCookie(res, idToken);
+    // 30 days like the refresh cookie: the signed-in device should not be
+    // asked to log in again just because an hour passed.
+    setSessionCookie(res, idToken, DEVICE_ACCOUNT_MAX_AGE_SEC);
+    setDeviceAccountCookie(res, verified.uid);
     if (process.env.NODE_ENV !== "test") {
       void sendNotification(verified.uid, {
         kind: "login_success",
@@ -842,7 +868,14 @@ router.post("/refresh", async (req: Request, res: Response) => {
     const idToken = parsed.success ? parsed.data.idToken?.trim() : undefined;
     const token = idToken || extractToken(req);
     if (!token) {
-      res.status(401).json({ error: "No session to refresh" });
+      // The session cookie expired but this device has signed in before: the
+      // client can renew the Firebase SDK token (or the native bridge hands a
+      // fresh one over), so say so instead of ending at the login form.
+      const rememberedAccount = typeof req.cookies?.[DEVICE_ACCOUNT_COOKIE] === "string";
+      res.status(401).json({
+        error: "No session to refresh",
+        ...(rememberedAccount ? { code: "DEVICE_ACCOUNT_REMEMBERED" } : {}),
+      });
       return;
     }
     if (!isFirebaseAuthReady()) {
@@ -867,7 +900,8 @@ router.post("/refresh", async (req: Request, res: Response) => {
       return;
     }
     const extended = await buildExtendedUser(user.id, user.email, user.role);
-    setSessionCookie(res, token);
+    setSessionCookie(res, token, DEVICE_ACCOUNT_MAX_AGE_SEC);
+    setDeviceAccountCookie(res, user.id);
     const body: RefreshResponse = { user: extended, accessToken: token };
     res.json(body);
     return;
@@ -960,6 +994,7 @@ router.post("/logout", async (req: Request, res: Response) => {
     }
   }
   clearSessionCookie(res);
+  clearDeviceAccountCookie(res);
   const body: LogoutResponse = { ok: true };
   res.json(body);
 });

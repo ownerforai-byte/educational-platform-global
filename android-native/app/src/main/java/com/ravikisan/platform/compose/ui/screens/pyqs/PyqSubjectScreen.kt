@@ -69,13 +69,12 @@ fun PyqSubjectScreen(
                 if (state.access == StudyAccessLevel.GUEST) {
                     ProgressSignInCard(
                         "Sign in to continue",
-                        "Available to Plus members and above.",
+                        "Sign in to open theory and past questions.",
                         onSignIn,
                     )
                 } else {
                     ProgressLockedCard(
                         "Theory & PYQs",
-                        "Plus",
                         "Choose a plan with access to continue.",
                         onGoHome,
                     )

@@ -63,7 +63,7 @@ fun ChangelogScreen(
     if (access == com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.GUEST) {
         com.ravikisan.platform.compose.ui.screens.progress.ProgressSignInCard(
             message = "Sign in to see what's new.",
-            detail = "The changelog is available to Plus members, Pro and Owner.",
+            detail = "Sign in to read the changelog.",
             onSignIn = onGoHome,
         )
         return
@@ -71,7 +71,6 @@ fun ChangelogScreen(
     if (!com.ravikisan.platform.compose.ui.screens.study.hasStudyLevel(access, com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.PLUS)) {
         com.ravikisan.platform.compose.ui.screens.progress.ProgressLockedCard(
             title = "Changelog",
-            minLabel = "Plus",
             description = "Every platform update, feature and content addition. Choose a plan with access to continue.",
             onGoHome = onGoHome,
         )

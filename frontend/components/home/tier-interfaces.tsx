@@ -285,11 +285,25 @@ function SpotlightRow({ items }: { items: Spotlight[] }) {
 }
 
 /**
+ * One actionable next step per rung, shown in place of muted locked chips
+ * (owner request 2026-12-09: do not show "not available on this plan" rows;
+ * point the student at something their plan CAN do instead).
+ */
+const NEXT_STEP_HINT: Partial<Record<AccessLevel, { text: string; href: string }>> = {
+  member: { text: "Go and practice CEE model questions in Community", href: "/ai/community" },
+  plus: { text: "Open the exam hub and try IOE model questions", href: "/exams/ioe" },
+  pro: { text: "Write today's journal entry and keep your streak", href: "/journal" },
+};
+
+/**
  * Quick links for this interface (owner direction 2026-10-23: each tier home
- * gets "access to quick links"). Links at or below the rung open instantly;
- * the rest stay visible in a muted disabled state without an icon or action.
+ * gets "access to quick links"). Only links this rung opens are rendered; when
+ * the rung hides others, a single hint points at an available next step.
  */
 function QuickLinksRail({ tier }: { tier: AccessLevel }) {
+  const shown = QUICK_LINKS.filter((link) => quickLinkShownForTier(tier, link.href));
+  const unlocked = shown.filter((link) => quickLinkUnlocked(tier, link.href));
+  const hint = shown.length > unlocked.length ? NEXT_STEP_HINT[tier] : undefined;
   return (
     <section aria-labelledby="quick-links-heading">
       <div>
@@ -297,44 +311,41 @@ function QuickLinksRail({ tier }: { tier: AccessLevel }) {
           Quick links
         </h2>
         <p className="text-[11px] text-muted-foreground">
-          The fast path for your plan; unavailable destinations are muted.
+          The fast path for your plan.
         </p>
       </div>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {QUICK_LINKS.filter((link) => quickLinkShownForTier(tier, link.href)).map((link) => {
-          const unlocked = quickLinkUnlocked(tier, link.href);
-          if (!unlocked) {
-            // Plans live in the footer only; render a muted, disabled chip.
-            return (
-              <span
-                key={link.href}
-                aria-disabled="true"
-                title={`${link.label} opens at ${ACCESS_LABELS[quickLinkMinTier(link.href)]}`}
-                className="inline-flex min-h-10 cursor-not-allowed items-center gap-1.5 rounded-full border border-border/60 bg-muted/40 px-3.5 py-2 text-xs font-semibold text-muted-foreground/50 opacity-60 grayscale"
-              >
-                {link.label}
-              </span>
-            );
-          }
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="inline-flex min-h-10 items-center rounded-full border border-border/70 bg-card px-3.5 py-2 text-xs font-semibold transition hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {link.label}
-            </Link>
-          );
-        })}
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        {unlocked.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className="inline-flex min-h-10 items-center rounded-full border border-border/70 bg-card px-3.5 py-2 text-xs font-semibold transition hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {link.label}
+          </Link>
+        ))}
+        {hint && (
+          <Link
+            href={hint.href}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-primary/30 bg-primary/5 px-3.5 py-2 text-xs font-semibold text-primary transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {hint.text}
+            <span aria-hidden="true">→</span>
+          </Link>
+        )}
       </div>
     </section>
   );
 }
 
 function OpenSectionsRail({ tier }: { tier: AccessLevel }) {
-  const open = applySectionOverrides(useSectionTierOverrides()).filter(
-    (s) => ACCESS_RANK[s.minTier] <= ACCESS_RANK[tier],
-  );
+  const all = applySectionOverrides(useSectionTierOverrides());
+  const open = all.filter((s) => ACCESS_RANK[s.minTier] <= ACCESS_RANK[tier]);
+  const locked = all.filter((s) => ACCESS_RANK[s.minTier] > ACCESS_RANK[tier]);
+  // The next rung's headline addition, named so the student knows what a
+  // higher plan opens (Agent mode is Pro-and-Owner, so it is named here only).
+  const nextRung = NEXT_RUNG[tier];
+  const nextRungSection = locked.find((s) => s.minTier === nextRung);
   return (
     <section aria-labelledby="open-sections-heading">
       <div className="flex items-end justify-between">
@@ -364,10 +375,18 @@ function OpenSectionsRail({ tier }: { tier: AccessLevel }) {
               </div>
               <p className="mt-2 text-[11px] font-bold leading-tight">{s.title}</p>
               <p className="mt-1 line-clamp-2 text-[9px] leading-relaxed text-muted-foreground">{s.description}</p>
+              <p className="mt-1 text-[9px] font-semibold text-primary">Open →</p>
             </Link>
           );
         })}
       </div>
+      {nextRungSection && nextRung && (
+        <p className="mt-2 text-[11px] text-muted-foreground">
+          {nextRungSection.title} opens at{" "}
+          <span className="font-semibold text-foreground">{ACCESS_LABELS[nextRung]}</span> — meanwhile, keep
+          practising what is open above.
+        </p>
+      )}
     </section>
   );
 }

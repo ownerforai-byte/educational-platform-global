@@ -90,7 +90,7 @@ fun CreditsScreen(
                 }
                 Text(
                     if (state.signedIn) {
-                        "Content sparks unlock notes and PYQs for 20 minutes. Members get 13 Veer sparks a day. Labs, videos, and visuals open at Plus."
+                        "Content sparks unlock notes and PYQs for 20 minutes. Veer sparks meter AI chat. See Plans for what each plan includes."
                     } else {
                         "Sign in to track content sparks (notes) and AI sparks (Veer) on separate meters."
                     },

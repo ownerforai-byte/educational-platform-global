@@ -147,7 +147,7 @@ fun KnowledgeScreen(
         chapterId != null -> currentChapter?.string("title") ?: currentWriting?.string("name")
             ?: legacyTopic(root, topic, chapterId)?.string("title")
             ?: diagramUnit(root, topic, chapterId)?.string("unit") ?: "Knowledge"
-        topic == "pro" -> "Pro Knowledge Hub"
+        topic == "pro" -> "Knowledge Pages"
         currentSection != null -> currentSection.string("title") ?: "Knowledge Hub"
         topic == "analytical-geometry" -> "Analytical Geometry"
         else -> "Knowledge Hub"
@@ -158,8 +158,8 @@ fun KnowledgeScreen(
         Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         when {
             !hasStudyLevel(state.access, StudyAccessLevel.PRO) -> {
-                if (state.access == StudyAccessLevel.GUEST) ProgressSignInCard("Sign in to continue", "The Knowledge Hub is available to Pro members.", onSignIn)
-                else ProgressLockedCard("Knowledge Hub", "Pro", "Choose Pro to open this library.", onGoHome)
+                if (state.access == StudyAccessLevel.GUEST) ProgressSignInCard("Sign in to continue", "Sign in to open the Knowledge Hub.", onSignIn)
+                else ProgressLockedCard("Knowledge Hub", "Choose a plan with access to open this library.", onGoHome)
             }
             state.loading -> CircularProgressIndicator()
             state.error != null -> ProgressErrorCard("Knowledge unavailable", state.error.orEmpty()) { refreshKey++ }
@@ -211,7 +211,7 @@ private fun KnowledgeHome(root: JsonObject?, onOpenTopic: (String) -> Unit, onOp
         ))
         val cards: List<JsonElement> = ids.mapNotNull { id -> section(root, id) } + analytical
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            item { KnowledgeCard("Pro Knowledge Pages", "Every chapter has full theory, formula vaults, special cases, tricks and traps.") { onOpenTopic("pro") } }
+            item { KnowledgeCard("Knowledge Pages", "Every chapter has full theory, formula vaults, special cases, tricks and traps.") { onOpenTopic("pro") } }
             items(cards, key = { it.string("id").orEmpty() }) { item ->
                 KnowledgeCard(item.string("title").orEmpty(), item.string("subtitle").orEmpty()) { onOpenTopic(item.string("id").orEmpty()) }
             }
