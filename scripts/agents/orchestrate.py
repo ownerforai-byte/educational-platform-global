@@ -11,6 +11,8 @@ import re
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -28,37 +30,58 @@ MAX_TOKENS_PER_TURN = 8000
 ERROR_PLAN_MAX_CHARS = 40_000
 
 
-def chat(messages: List[Dict[str, str]], model: str = "gpt-4o", temperature: float = 0.2) -> str:
+def _endpoint(role: str) -> Dict[str, str]:
+    """SubQ for the architect/reviewer, NVIDIA NIM for the coder, from agent-config.json."""
+    config_path = os.getenv("AGENT_CONFIG", "")
+    config: Dict[str, Any] = {}
+    if config_path and Path(config_path).is_file():
+        config = json.loads(Path(config_path).read_text(encoding="utf-8"))
+    block = (config.get("coders") or [{}])[0] if role == "coder" else (config.get("architect") or {})
+    if not block.get("base_url") or not block.get("api_key"):
+        raise RuntimeError(f"no {role} endpoint in agent-config.json (AGENT_CONFIG={config_path or 'unset'})")
+    return block
+
+
+def chat(messages: List[Dict[str, str]], model: str = "", temperature: float = 0.2, role: str = "architect") -> str:
     """
-    Call the LLM API with the given messages.
+    Call an OpenAI-compatible endpoint (stdlib only, no SDK needed).
     Raises RuntimeError on provider errors, timeouts, or rate limits.
     """
-    import openai
-
-    client = openai.OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-    if not client.api_key:
-        raise RuntimeError("OPENAI_API_KEY not set")
-
-    try:
-        response = client.chat.completions.create(
-            model=model,
-            messages=messages,
-            temperature=temperature,
-            max_tokens=MAX_TOKENS_PER_TURN,
-            timeout=60.0,
-        )
-        content = response.choices[0].message.content
-        if content is None:
-            raise RuntimeError("Empty response from LLM")
-        return content.strip()
-    except openai.APITimeoutError as e:
-        raise RuntimeError(f"LLM request timed out: {e}") from e
-    except openai.RateLimitError as e:
-        raise RuntimeError(f"LLM rate limit exceeded: {e}") from e
-    except openai.APIError as e:
-        raise RuntimeError(f"LLM API error: {e}") from e
-    except Exception as e:
-        raise RuntimeError(f"Unexpected LLM error: {e}") from e
+    endpoint = _endpoint(role)
+    model = model or endpoint.get("model") or ""
+    # SubQ rejects any temperature other than 1.
+    if "subq" in endpoint["base_url"].lower():
+        temperature = 1
+    body = json.dumps(
+        {
+            "model": model,
+            "messages": messages,
+            "temperature": temperature,
+            "max_tokens": MAX_TOKENS_PER_TURN,
+        }
+    ).encode("utf-8")
+    request = urllib.request.Request(
+        endpoint["base_url"].rstrip("/") + "/chat/completions",
+        data=body,
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {endpoint['api_key']}"},
+        method="POST",
+    )
+    last = ""
+    for attempt in range(3):
+        if attempt:
+            time.sleep(10 * attempt)
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                data = json.loads(response.read().decode("utf-8"))
+            content = ((data.get("choices") or [{}])[0].get("message") or {}).get("content")
+            if content and content.strip():
+                return content.strip()
+            last = "empty content"
+        except urllib.error.HTTPError as e:
+            last = f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:200]}"
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            last = str(e)
+    raise RuntimeError(f"LLM request failed after 3 attempts: {last}")
 
 
 def run_command(cmd: List[str], cwd: Optional[Path] = None, timeout: int = 120) -> Tuple[int, str, str]:
@@ -146,7 +169,7 @@ def orchestrate(task: str, repo_root: Path, max_turns: int = MAX_TURNS) -> Dict[
             ]
 
             # Call LLM for architect guide
-            error_guide = chat(architect_messages, model="gpt-4o", temperature=0.1)
+            error_guide = chat(architect_messages, temperature=0.1, role="architect")
             log.info(f"Architect guide received ({len(error_guide)} chars)")
 
         # --- Coder: apply the guide ---
@@ -164,7 +187,7 @@ def orchestrate(task: str, repo_root: Path, max_turns: int = MAX_TURNS) -> Dict[
             },
         ]
 
-        coder_response = chat(coder_messages, model="gpt-4o", temperature=0.2)
+        coder_response = chat(coder_messages, temperature=0.2, role="coder")
         log.info(f"Coder response received ({len(coder_response)} chars)")
 
         # Parse coder JSON
@@ -199,7 +222,7 @@ def orchestrate(task: str, repo_root: Path, max_turns: int = MAX_TURNS) -> Dict[
             },
         ]
 
-        reviewer_response = chat(reviewer_messages, model="gpt-4o", temperature=0.1)
+        reviewer_response = chat(reviewer_messages, temperature=0.1, role="architect")
         log.info(f"Reviewer response received ({len(reviewer_response)} chars)")
 
         try:
