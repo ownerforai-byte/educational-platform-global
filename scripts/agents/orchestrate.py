@@ -28,6 +28,19 @@ log = logging.getLogger("orchestrate")
 MAX_TURNS = 5
 MAX_TOKENS_PER_TURN = 8000
 ERROR_PLAN_MAX_CHARS = 40_000
+# Context handed to the coder: a few whole files, capped so the call stays in budget.
+MAX_CONTEXT_FILES = 4
+MAX_CHARS_PER_FILE = 15_000
+# Files a coder may rewrite: source and config, never content payloads.
+SRC_EXT = re.compile(r"\.(ts|tsx|js|mjs|kt|kts|py|json|md|yml|yaml|rules|toml|gradle|xml|css|scss)$")
+
+
+def read_text_capped(path: Path, limit: int) -> str:
+    """Read at most `limit` chars, noting when the file was cut."""
+    text = path.read_text(encoding="utf-8", errors="replace")
+    if len(text) <= limit:
+        return text
+    return text[:limit] + f"\n… (truncated, {len(text)} chars total)"
 
 
 def _endpoint(role: str) -> Dict[str, str]:
@@ -172,40 +185,72 @@ def orchestrate(task: str, repo_root: Path, max_turns: int = MAX_TURNS) -> Dict[
             error_guide = chat(architect_messages, temperature=0.1, role="architect")
             log.info(f"Architect guide received ({len(error_guide)} chars)")
 
-        # --- Coder: apply the guide ---
+        # --- Coder: apply the guide to the REAL files ---
+        # The coder must see the actual content it is changing, or it can only
+        # guess. Files named in the errors/guide are read in (capped).
+        targets = sorted(
+            p for p in extract_files_from_gaps(error_guide + "\n" + "\n".join(str(e) for e in errors))
+            if (repo_root / p).is_file()
+            and not p.startswith(".github/workflows/")
+            and SRC_EXT.search(p)
+        )[:MAX_CONTEXT_FILES]
+        file_context = "\n\n".join(
+            f"### FILE {p}\n{read_text_capped(repo_root / p, MAX_CHARS_PER_FILE)}" for p in targets
+        )
         coder_messages = [
             {
                 "role": "system",
                 "content": (
-                    "You are a Coder implementing fixes based on the Architect's guide. "
-                    "Output ONLY a JSON object with 'files' array: each entry has 'path' and 'content'."
+                    "You are a Coder making real edits to an existing repository. "
+                    "Output ONLY a JSON object: {\"files\": [{\"path\": string, \"content\": string}]}. "
+                    "Each entry is the COMPLETE new content of an existing file (never a fragment, never a new file). "
+                    "Change as little as possible but always return the whole file. "
+                    "If nothing should change, return {\"files\": []}."
                 ),
             },
             {
                 "role": "user",
-                "content": f"Task: {task}\n\nArchitect Guide:\n{error_guide or 'No errors yet; implement the task from scratch.'}",
+                "content": (
+                    f"Task: {task}\n\nArchitect Guide:\n{error_guide or 'No errors yet; implement the task from scratch.'}\n\n"
+                    f"Current content of the files involved:\n{file_context or '(none resolved)'}"
+                ),
             },
         ]
 
         coder_response = chat(coder_messages, temperature=0.2, role="coder")
         log.info(f"Coder response received ({len(coder_response)} chars)")
 
-        # Parse coder JSON
+        # Parse coder JSON (tolerate prose or fences around the object).
         try:
-            coder_data = json.loads(coder_response)
-            file_changes = coder_data.get("files", [])
+            start, end = coder_response.find("{"), coder_response.rfind("}")
+            coder_data = json.loads(coder_response[start : end + 1]) if start != -1 and end > start else {}
+            file_changes = coder_data.get("files", []) or []
         except json.JSONDecodeError as e:
             log.error(f"Coder returned invalid JSON: {e}")
             errors.append({"phase": "coder", "message": f"Invalid JSON: {e}", "raw": coder_response[:500]})
             continue
 
-        # Apply file changes
+        # Apply file changes - only EXISTING source files, never workflows,
+        # and never an empty content (that would blank a file).
         for fc in file_changes:
-            path = repo_root / fc["path"]
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(fc["content"])
-            files_changed.add(fc["path"])
-            log.info(f"Written: {fc['path']}")
+            rel = str(fc.get("path", "")).strip()
+            content = fc.get("content")
+            if not rel or not isinstance(content, str) or not content.strip():
+                log.warning(f"Skipped malformed change: {rel or '(no path)'}")
+                continue
+            target = (repo_root / rel).resolve()
+            allowed = (
+                repo_root.resolve() in target.parents
+                and target.is_file()
+                and SRC_EXT.search(rel)
+                and not rel.startswith(".github/workflows/")
+            )
+            if not allowed:
+                log.warning(f"Skipped disallowed path: {rel}")
+                continue
+            target.write_text(content, encoding="utf-8")
+            files_changed.add(rel)
+            log.info(f"Written: {rel}")
 
         # --- Reviewer: run the REAL check command (a model cannot run builds) ---
         verify_command = os.getenv("VERIFY_COMMAND") or "npm run check"
