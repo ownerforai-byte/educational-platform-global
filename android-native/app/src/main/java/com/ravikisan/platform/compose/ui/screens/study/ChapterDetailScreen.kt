@@ -242,7 +242,7 @@ fun ChapterDetailScreen(
                         // its streamed PDF blocks. Internal links stay inside
                         // the embed (no onNavigatePath override).
                         var showWebResources by rememberSaveable(classSlug, subjectSlug, unitId) {
-                            mutableStateOf(false)
+                            mutableStateOf(true)
                         }
                         Card(modifier = Modifier.fillMaxWidth()) {
                             Column(

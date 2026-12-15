@@ -287,6 +287,10 @@ fun TopicScreen(
                         )
                         "resources" -> ResourcesTab(
                             resources = state.resources,
+                            classSlug = classSlug,
+                            subjectSlug = subjectSlug,
+                            unitId = unitId,
+                            topicSlug = topicSlug,
                             onNavigatePath = onNavigatePath,
                         )
                         "post" -> PostTab(
@@ -757,13 +761,19 @@ private fun McqCard(index: Int, mcq: TopicMcq) {
 @Composable
 private fun ResourcesTab(
     resources: List<TopicResource>,
+    classSlug: String,
+    subjectSlug: String,
+    unitId: String,
+    topicSlug: String,
     onNavigatePath: (String) -> Unit,
 ) {
-    if (resources.isEmpty()) {
-        EmptyTabState("No chapter documents filed yet for this chapter.")
-        return
-    }
     val context = LocalContext.current
+    val track = if (classSlug.endsWith("-notes")) classSlug else "$classSlug-notes"
+    val streamPath = if (topicSlug.isNotBlank()) {
+        "/$track/$subjectSlug/$unitId/$topicSlug?tab=resources#resources"
+    } else {
+        "/$track/$subjectSlug/chapters/$unitId#resources"
+    }
     val openResource: (TopicResource) -> Unit = { resource ->
         when {
             resource.url.startsWith("/") && resource.kind.equals("docx", ignoreCase = true) ->
@@ -782,37 +792,38 @@ private fun ResourcesTab(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    text = "Chapter Documents & PDFs",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text(
-                    text = "Only the documents filed under this chapter.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-        items(resources, key = { it.id }) { resource ->
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { openResource(resource) },
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
+        if (resources.isNotEmpty()) {
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        text = resource.title,
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold,
+                        text = "Chapter Documents & PDFs",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
                     )
-                    val meta = listOfNotNull(
-                        resource.kind.takeIf { it.isNotBlank() }?.uppercase(),
+                    Text(
+                        text = "Only the documents filed under this chapter.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            items(resources, key = { it.id }) { resource ->
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { openResource(resource) },
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text(
+                            text = resource.title,
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        val meta = listOfNotNull(
+                            resource.kind.takeIf { it.isNotBlank() }?.uppercase(),
                         resource.source.takeIf { it.isNotBlank() },
                     ).joinToString(" · ")
                     if (meta.isNotBlank()) {
@@ -837,7 +848,24 @@ private fun ResourcesTab(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
                     )
+                    }
                 }
+            }
+        }
+        item(key = "web-resources-stream") {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = "Streamed Resources & Docs",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+                EmbeddedWebsiteContent(
+                    path = streamPath,
+                    title = "Resources & Docs",
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(640.dp),
+                )
             }
         }
     }
@@ -1406,7 +1434,7 @@ private fun AccessGate(
     if (hasAccess) {
         content()
     } else {
-        LockedTabCard(label = label, description = description, tier = minTier)
+        LockedTabCard(label = label, description = description, tier = minTier, current = resolved)
     }
 }
 
@@ -1415,7 +1443,9 @@ private fun LockedTabCard(
     label: String,
     description: String,
     tier: StudyAccessLevel,
+    current: StudyAccessLevel = StudyAccessLevel.MEMBER,
 ) {
+    val signedOut = current == StudyAccessLevel.GUEST
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -1447,7 +1477,7 @@ private fun LockedTabCard(
                     )
                 }
                 Text(
-                    text = "$label is unavailable on this plan",
+                    text = if (signedOut) "Please sign in" else "$label will be added soon",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1455,7 +1485,11 @@ private fun LockedTabCard(
                 )
                 if (description.isNotBlank()) {
                     Text(
-                        text = description,
+                        text = if (signedOut) {
+                            "$label is part of the member area. Sign in with your account to open it."
+                        } else {
+                            "$label will be added soon for ${tier.label} members. $description"
+                        },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -1463,7 +1497,7 @@ private fun LockedTabCard(
                 }
                 // Restricted content stays visible but inert — no lock icon, no plans link.
                 OutlinedButton(onClick = {}, enabled = false) {
-                    Text("Unavailable on this plan")
+                    Text(if (signedOut) "Sign in to continue" else "Coming soon")
                 }
             }
         }
