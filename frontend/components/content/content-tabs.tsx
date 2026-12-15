@@ -331,7 +331,7 @@ function LockedTabCard({ tab }: { tab: ContentTab }) {
         </span>
       </div>
       <CardTitle className="mt-4 text-xl text-muted-foreground">
-        {tab.label} is unavailable on this plan
+        Will be available here soon
       </CardTitle>
       <p className="mt-2 text-sm text-muted-foreground">{tab.description}</p>
       {/* Restricted content stays visible but inert; no lock icon or plans link. */}
@@ -339,7 +339,7 @@ function LockedTabCard({ tab }: { tab: ContentTab }) {
         aria-disabled="true"
         className="mt-6 inline-flex h-10 cursor-not-allowed items-center rounded-xl border border-border/60 bg-muted/40 px-5 text-sm font-semibold text-muted-foreground/50 grayscale"
       >
-        Unavailable on this plan
+        Will be available here soon
       </p>
     </Card>
   );

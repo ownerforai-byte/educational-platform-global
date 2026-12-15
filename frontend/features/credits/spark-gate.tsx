@@ -72,10 +72,10 @@ export function SparkGate({
           aria-disabled="true"
         >
           <h1 className="text-2xl font-extrabold tracking-tight text-muted-foreground">
-            {section.title} is unavailable on this plan
+            {section.title}
           </h1>
           <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground/60">
-            Available to {ACCESS_LABELS[section.minTier]} and above
+            Will be available here soon
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             {section.description}

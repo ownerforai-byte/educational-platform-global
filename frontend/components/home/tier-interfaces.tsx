@@ -457,8 +457,9 @@ export function MemberHome({ rails: _rails }: { rails: ReactNode }) {
     <div className="mx-auto flex min-h-[60vh] w-full max-w-2xl items-center justify-center px-4 py-12">
       <section className="w-full rounded-3xl border border-border bg-card p-8 shadow-sm">
         <h1 className="text-3xl font-extrabold tracking-tight text-foreground">Welcome</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Community</p>
-        <div className="mt-6">
+        <p className="mt-2 text-sm text-muted-foreground">Will be available here soon</p>
+        <div className="mt-6 flex items-center gap-3">
+          <span className="text-sm font-medium text-muted-foreground">Community</span>
           <Link
             href="/ai/community"
             className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

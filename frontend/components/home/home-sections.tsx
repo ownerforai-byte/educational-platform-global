@@ -79,7 +79,7 @@ export function HomeSections() {
                   </div>
                 </div>
                 <p className={`mt-3 text-[10px] font-semibold ${unlocked ? "text-primary" : "text-muted-foreground/60"}`} aria-disabled={unlocked ? undefined : true}>
-                  {unlocked ? "Open →" : "Unavailable on this plan"}
+                  {unlocked ? "Open →" : "Will be available here soon"}
                 </p>
               </div>
             );

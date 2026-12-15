@@ -341,19 +341,29 @@ private fun MemberSimpleWelcome(
                     color = fg,
                 )
                 Text(
-                    text = "Community",
+                    text = "Will be available here soon",
                     style = MaterialTheme.typography.bodyLarge,
                     color = mutedFg,
                 )
-                Button(
-                    onClick = onGoCommunity,
-                    shape = CircleShape,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = if (vibrant) Color.White else colors.primary,
-                        contentColor = if (vibrant) Color(0xFF0F172A) else colors.onPrimary,
-                    ),
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Text("Go", fontWeight = FontWeight.Bold)
+                    Text(
+                        text = "Community",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = mutedFg,
+                    )
+                    Button(
+                        onClick = onGoCommunity,
+                        shape = CircleShape,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (vibrant) Color.White else colors.primary,
+                            contentColor = if (vibrant) Color(0xFF0F172A) else colors.onPrimary,
+                        ),
+                    ) {
+                        Text("Go", fontWeight = FontWeight.Bold)
+                    }
                 }
             }
         }
