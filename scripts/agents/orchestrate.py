@@ -249,7 +249,12 @@ def main():
     import argparse
 
     parser = argparse.ArgumentParser(description="Multi-agent orchestration")
-    parser.add_argument("task", help="Task description")
+    parser.add_argument(
+        "task",
+        nargs="?",
+        default="Review the latest push: fix errors first, then fill gaps, following the pipeline.",
+        help="Task description (defaults to a review of the latest push)",
+    )
     parser.add_argument("--repo-root", type=Path, default=Path.cwd(), help="Repository root")
     parser.add_argument("--max-turns", type=int, default=MAX_TURNS, help="Maximum orchestration turns")
     args = parser.parse_args()
