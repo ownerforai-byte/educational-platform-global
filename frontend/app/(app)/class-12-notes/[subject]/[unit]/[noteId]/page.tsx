@@ -38,15 +38,9 @@ function topicSlugForNote(dir: string, noteId: string): string | null {
 
 const CLASS_SLUG = "class-12-notes";
 
-/**
- * Legacy note URL: /class-12-notes/{subject}/{unit}/{NN-topic}.
- *
- * Old deploys linked each classified note file directly
- * (content/notes/concepts/class-11/{subject}/{unit}/{NN-topic}.json), and
- * those URLs are still indexed. The file's own unitSlug/topicSlug fields map
- * it to the canonical topic page, so answer with a permanent redirect
- * instead of a 404. Unknown notes fall back to the unit page.
- */
+// Legacy redirect pages must be dynamic — they read the filesystem at request time.
+export const dynamic = "force-dynamic";
+
 export default async function LegacyNotePage({
   params,
 }: {
