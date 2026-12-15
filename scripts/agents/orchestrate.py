@@ -187,9 +187,17 @@ def orchestrate(task: str, repo_root: Path, max_turns: int = MAX_TURNS) -> Dict[
 
         # --- Coder: apply the guide to the REAL files ---
         # The coder must see the actual content it is changing, or it can only
-        # guess. Files named in the errors/guide are read in (capped).
+        # guess. Files named in the errors/guide are read in (capped); on a
+        # clean first turn the files changed by the push itself are the target.
+        target_paths = list(extract_files_from_gaps(error_guide + "\n" + "\n".join(str(e) for e in errors)))
+        if not target_paths:
+            base = os.getenv("DIFF_BASE", "HEAD~1")
+            code, out, _ = run_command(["git", "diff", "--name-only", base, "HEAD"], cwd=repo_root, timeout=60)
+            if code == 0:
+                target_paths = [line.strip() for line in out.splitlines() if line.strip()]
+                log.info(f"Turn-1 targets from the push ({base}..HEAD): {len(target_paths)} file(s)")
         targets = sorted(
-            p for p in extract_files_from_gaps(error_guide + "\n" + "\n".join(str(e) for e in errors))
+            p for p in target_paths
             if (repo_root / p).is_file()
             and not p.startswith(".github/workflows/")
             and SRC_EXT.search(p)
@@ -205,7 +213,9 @@ def orchestrate(task: str, repo_root: Path, max_turns: int = MAX_TURNS) -> Dict[
                     "Output ONLY a JSON object: {\"files\": [{\"path\": string, \"content\": string}]}. "
                     "Each entry is the COMPLETE new content of an existing file (never a fragment, never a new file). "
                     "Change as little as possible but always return the whole file. "
-                    "If nothing should change, return {\"files\": []}."
+                    "When the guide is empty (no errors yet), review the pushed files below for "
+                    "mistakes, unfinished code and gaps, and fix what you find. "
+                    "Only return {\"files\": []} if they are genuinely correct as they are."
                 ),
             },
             {
