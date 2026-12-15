@@ -79,12 +79,14 @@ def chat(messages: List[Dict[str, str]], model: str = "", temperature: float = 0
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {endpoint['api_key']}"},
         method="POST",
     )
+    # A whole-file rewrite on a slow free endpoint can exceed two minutes.
+    timeout = int(os.getenv("LLM_TIMEOUT", "420"))
     last = ""
     for attempt in range(3):
         if attempt:
             time.sleep(10 * attempt)
         try:
-            with urllib.request.urlopen(request, timeout=120) as response:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
                 data = json.loads(response.read().decode("utf-8"))
             content = ((data.get("choices") or [{}])[0].get("message") or {}).get("content")
             if content and content.strip():
