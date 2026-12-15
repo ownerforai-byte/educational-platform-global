@@ -96,6 +96,8 @@ def chat(messages: List[Dict[str, str]], model: str = "", temperature: float = 0
             last = f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:200]}"
         except (urllib.error.URLError, TimeoutError, OSError) as e:
             last = str(e)
+        except json.JSONDecodeError as e:
+            last = f"JSON decode error: {e}"
     raise RuntimeError(f"LLM request failed after 3 attempts: {last}")
 
 
@@ -118,7 +120,8 @@ def run_command(cmd: List[str], cwd: Optional[Path] = None, timeout: int = 120) 
 
 def extract_files_from_gaps(gaps: str) -> Set[str]:
     """Extract file paths mentioned in the gaps/error text."""
-    pattern = r"[\w./-]+\.(?:ts|tsx|kt|kts|mjs|js|py|json|md|yml|yaml|gradle)"
+    # Match paths with common source/config extensions, including nested directories
+    pattern = r"[\w./-]+\.(?:ts|tsx|kt|kts|mjs|js|py|json|md|yml|yaml|gradle|toml|xml|css|scss|rules)"
     return {m for m in re.findall(pattern, gaps)}
 
 
@@ -207,6 +210,7 @@ def orchestrate(task: str, repo_root: Path, max_turns: int = MAX_TURNS) -> Dict[
         file_context = "\n\n".join(
             f"### FILE {p}\n{read_text_capped(repo_root / p, MAX_CHARS_PER_FILE)}" for p in targets
         )
+        guide_text = error_guide or "No errors yet; review the pushed files for mistakes, unfinished code and gaps, and fix what you find."
         coder_messages = [
             {
                 "role": "system",
@@ -215,7 +219,7 @@ def orchestrate(task: str, repo_root: Path, max_turns: int = MAX_TURNS) -> Dict[
                     "Output ONLY a JSON object: {\"files\": [{\"path\": string, \"content\": string}]}. "
                     "Each entry is the COMPLETE new content of an existing file (never a fragment, never a new file). "
                     "Change as little as possible but always return the whole file. "
-                    "When the guide is empty (no errors yet), review the pushed files below for "
+                    "When the guide indicates no errors, review the pushed files below for "
                     "mistakes, unfinished code and gaps, and fix what you find. "
                     "Only return {\"files\": []} if they are genuinely correct as they are."
                 ),
@@ -223,7 +227,7 @@ def orchestrate(task: str, repo_root: Path, max_turns: int = MAX_TURNS) -> Dict[
             {
                 "role": "user",
                 "content": (
-                    f"Task: {task}\n\nArchitect Guide:\n{error_guide or 'No errors yet; implement the task from scratch.'}\n\n"
+                    f"Task: {task}\n\nArchitect Guide:\n{guide_text}\n\n"
                     f"Current content of the files involved:\n{file_context or '(none resolved)'}"
                 ),
             },
@@ -234,13 +238,31 @@ def orchestrate(task: str, repo_root: Path, max_turns: int = MAX_TURNS) -> Dict[
 
         # Parse coder JSON (tolerate prose or fences around the object).
         try:
-            start, end = coder_response.find("{"), coder_response.rfind("}")
-            coder_data = json.loads(coder_response[start : end + 1]) if start != -1 and end > start else {}
+            # Find the outermost JSON object by balancing braces
+            start = coder_response.find("{")
+            if start == -1:
+                raise json.JSONDecodeError("No opening brace found", coder_response, 0)
+            depth = 0
+            end = -1
+            for i, ch in enumerate(coder_response[start:], start):
+                if ch == "{":
+                    depth += 1
+                elif ch == "}":
+                    depth -= 1
+                    if depth == 0:
+                        end = i
+                        break
+            if end == -1:
+                raise json.JSONDecodeError("No matching closing brace", coder_response, start)
+            coder_data = json.loads(coder_response[start:end + 1])
             file_changes = coder_data.get("files", []) or []
         except json.JSONDecodeError as e:
             log.error(f"Coder returned invalid JSON: {e}")
             errors.append({"phase": "coder", "message": f"Invalid JSON: {e}", "raw": coder_response[:500]})
             continue
+
+        if not file_changes:
+            log.info("Coder returned no file changes")
 
         # Apply file changes - only EXISTING source files, never workflows,
         # and never an empty content (that would blank a file).
