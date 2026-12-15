@@ -246,12 +246,17 @@ def orchestrate(task: str, repo_root: Path, max_turns: int = MAX_TURNS) -> Dict[
                 "error_guide": error_guide,
             }
 
-        # Collect errors for next turn
+        # Collect errors for next turn. The reviewer may return dicts or plain
+        # strings ("file.ts:12: error ..."), so normalize both shapes.
         for err in new_errors:
-            err["phase"] = err.get("phase", "reviewer")
-            err["stdout"] = stdout
-            err["stderr"] = stderr
-            errors.append(err)
+            if isinstance(err, dict):
+                entry = dict(err)
+            else:
+                entry = {"message": str(err)}
+            entry.setdefault("phase", "reviewer")
+            entry["stdout"] = stdout
+            entry["stderr"] = stderr
+            errors.append(entry)
 
         # Extract files mentioned in errors for context
         gaps = "\n".join(str(e) for e in errors)
