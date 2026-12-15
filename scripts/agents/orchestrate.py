@@ -207,34 +207,18 @@ def orchestrate(task: str, repo_root: Path, max_turns: int = MAX_TURNS) -> Dict[
             files_changed.add(fc["path"])
             log.info(f"Written: {fc['path']}")
 
-        # --- Reviewer: run build/test ---
-        reviewer_messages = [
-            {
-                "role": "system",
-                "content": (
-                    "You are a Reviewer running build and test commands. "
-                    "Output ONLY a JSON object with 'success' (bool), 'errors' (array), 'stdout', 'stderr'."
-                ),
-            },
-            {
-                "role": "user",
-                "content": f"Task: {task}\n\nRun the build/test commands for this project and report results.",
-            },
-        ]
+        # --- Reviewer: run the REAL check command (a model cannot run builds) ---
+        verify_command = os.getenv("VERIFY_COMMAND") or "npm run check"
+        code, stdout, stderr = run_command(["bash", "-lc", verify_command], cwd=repo_root, timeout=1800)
+        success = code == 0
+        log.info(f"Reviewer: `{verify_command}` -> exit {code}")
 
-        reviewer_response = chat(reviewer_messages, temperature=0.1, role="architect")
-        log.info(f"Reviewer response received ({len(reviewer_response)} chars)")
-
-        try:
-            reviewer_data = json.loads(reviewer_response)
-            success = reviewer_data.get("success", False)
-            new_errors = reviewer_data.get("errors", [])
-            stdout = reviewer_data.get("stdout", "")
-            stderr = reviewer_data.get("stderr", "")
-        except json.JSONDecodeError as e:
-            log.error(f"Reviewer returned invalid JSON: {e}")
-            errors.append({"phase": "reviewer", "message": f"Invalid JSON: {e}", "raw": reviewer_response[:500]})
-            continue
+        if success:
+            new_errors: List[Any] = []
+        else:
+            # Keep the tail of the output: the real failure is usually at the end.
+            tail = (stdout + "\n" + stderr).strip()[-6000:]
+            new_errors = [{"phase": "reviewer", "message": f"`{verify_command}` exited {code}", "file": "", "stdout": tail}]
 
         if success:
             log.info("Build/test passed!")
