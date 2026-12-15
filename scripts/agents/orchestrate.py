@@ -191,7 +191,7 @@ def orchestrate(task: str, repo_root: Path, max_turns: int = MAX_TURNS) -> Dict[
         # The coder must see the actual content it is changing, or it can only
         # guess. Files named in the errors/guide are read in (capped); on a
         # clean first turn the files changed by the push itself are the target.
-        target_paths = list(extract_files_from_gaps(error_guide + "\n" + "\n".join(str(e) for e in errors)))
+        target_paths = list(extract_files_from_gaps(task + "\n" + error_guide + "\n" + "\n".join(str(e) for e in errors)))
         if not target_paths:
             base = os.getenv("DIFF_BASE", "HEAD~1")
             code, out, _ = run_command(["git", "diff", "--name-only", base, "HEAD"], cwd=repo_root, timeout=60)

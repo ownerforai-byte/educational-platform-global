@@ -17,6 +17,14 @@ on:
     branches: [main]
   repository_dispatch:
     types: [multi-agent]
+  # Point a run at a real task (and thereby at real files):
+  #   gh workflow run multi-agent.yml -f task="Fix the empty topics in ChapterDetailScreen"
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "What the agents should do (empty = review the latest push)"
+        required: false
+        default: ""
 
 # Full access for this workflow: it edits code, commits, pushes and opens PRs.
 permissions: write-all
@@ -43,6 +51,7 @@ jobs:
       DPI_MODEL: ${{ secrets.DPI_MODEL }}
       VERIFY_COMMAND: npm run check
       DIFF_BASE: HEAD~1
+      TASK: ${{ inputs.task || github.event.client_payload.task || '' }}
       # Continue and fix until every plan item is applied and the check passes.
       MAX_ROUNDS: 3
     steps:
@@ -71,7 +80,7 @@ jobs:
       - name: Run the agent pipeline
         id: pipeline
         continue-on-error: true
-        run: python scripts/agents/orchestrate.py
+        run: python scripts/agents/orchestrate.py ${TASK:+"$TASK"}
 
       - name: Commit code changes and the run report
         env:
