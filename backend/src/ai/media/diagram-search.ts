@@ -67,7 +67,7 @@ const STOPWORDS = new Set([
   "these", "those", "there", "their", "them", "then", "than", "also", "using",
   "use", "used", "make", "made", "work", "works", "working", "class", "grade",
   "neb", "cbse", "board", "chapter", "topic", "concept", "concepts", "notes",
-  "note", "question", "questions", "answer", "answers", "diagram", "diagrams",
+  "note", "question", "questions", "answer", "answers", "diagrams",
   "label", "labelled", "labeled", "difference", "differences", "between",
   "full", "detail", "details", "complete", "everything", "write", "short",
   "long", "important", "basic", "basics", "study", "exam", "exams", "numerical",
@@ -91,16 +91,48 @@ export function questionTerms(question: string): string[] {
     const term = word.replace(/^-+|-+$/g, "");
     if (term.length < 4) continue;
     if (STOPWORDS.has(term)) continue;
+    // A bare "diagram"/"graph" is the shape word, not the concept — buildDiagramQuery
+    // re-adds one. Keeping it here would let an otherwise-empty question search
+    // for a diagram of nothing.
+    if (SHAPE_WORDS.has(term)) continue;
+    // Subject slugs stamped by the note corpus ("english-10", "mathematics-6",
+    // "class-10"): no Commons file carries them, and Commons search is a pure
+    // AND, so one such token would zero the whole result set.
+    if (isScaffoldTerm(term) || /^\d+$/.test(term)) continue;
     if (!terms.includes(term)) terms.push(term);
   }
   return terms.slice(0, 8);
 }
 
-/** The Commons search string: the concept's own nouns, biased to drawn figures. */
+/** Words that name the figure's shape but carry no subject meaning. */
+const SHAPE_WORDS = new Set(["diagram", "graph", "figure", "illustration", "image", "picture", "drawing"]);
+
+/**
+ * Platform scaffolding tokens that never appear on a Commons file: the note
+ * corpus stamps every diagram slot with the subject slug ("english-10",
+ * "mathematics-6") and the class ("class-10"), and Commons search is a pure
+ * AND — one such token zeroes the whole result set.
+ */
+const SCAFFOLDING = /^(english|mathematics|science|social-studies|biology|chemistry|physics|nepali|computers?|health|population|opt|account|economics|business|management|stat|optional)(-\d+)?$/;
+
+/** Does this token look like platform scaffolding rather than a concept? */
+export function isScaffoldTerm(term: string): boolean {
+  return SCAFFOLDING.test(term.toLowerCase());
+}
+
+/** The Commons search string: the concept's own nouns plus one shape word, biased
+ * to drawn figures. Commons search is a pure AND over query terms, so long note
+ * titles ("Unit 4: Drama diagram class 10 english-10 NEB") match nothing unless
+ * the scaffolding is dropped — see questionTerms. */
 export function buildDiagramQuery(question: string): string {
   const terms = questionTerms(question);
   if (!terms.length) return "";
-  return `${terms.join(" ")} diagram`;
+  return `${terms.join(" ")} ${shapeWord(terms)}`;
+}
+
+/** Prefer "graph" for maths-ish topics, "diagram" otherwise; both are shape words. */
+function shapeWord(terms: string[]): string {
+  return terms.some((t) => /(graph|chart|plot|function|equation|geometry)/.test(t)) ? "graph" : "diagram";
 }
 
 /** Title → comparable words ("File:Ray_diagram_of_a_prism.svg" → ray/prism/…). */

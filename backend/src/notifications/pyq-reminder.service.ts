@@ -190,25 +190,28 @@ function tableCells(line: string): string[] {
 }
 
 /** A markdown table (header + `---` separator + rows) → styled HTML. */
-function renderTable(header: string, rows: string[]): string {
-  const head = tableCells(header)
-    .map(
-      (cell) =>
-        `<th style="padding:7px 10px;text-align:left;font-size:12px;background:#eff6ff;border:1px solid #dbeafe;color:#1e3a8a;">${inlineMarkdown(cell)}</th>`,
-    )
-    .join("");
-  const body = rows
-    .map((row) => {
-      const cells = tableCells(row)
-        .map(
-          (cell) =>
-            `<td style="padding:7px 10px;font-size:13px;border:1px solid #e5e7eb;vertical-align:top;">${highlightTerms(inlineMarkdown(cell))}</td>`,
+async function renderTable(header: string, rows: string[]): Promise<string> {
+  const headCells = await Promise.all(
+    tableCells(header).map(
+      async (cell) =>
+        `<th style="padding:7px 10px;text-align:left;font-size:12px;background:#eff6ff;border:1px solid #dbeafe;color:#1e3a8a;">${await inlineWithMath(cell)}</th>`,
+    ),
+  );
+  const head = headCells.join("");
+  const bodyRows = await Promise.all(
+    rows.map(async (row) => {
+      const cells = (
+        await Promise.all(
+          tableCells(row).map(
+            async (cell) =>
+              `<td style="padding:7px 10px;font-size:13px;border:1px solid #e5e7eb;vertical-align:top;">${highlightTerms(await inlineWithMath(cell))}</td>`,
+          ),
         )
-        .join("");
+      ).join("");
       return `<tr>${cells}</tr>`;
-    })
-    .join("");
-  return `<div style="margin:12px 0;overflow-x:auto;"><table style="border-collapse:collapse;width:100%;"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+    }),
+  );
+  return `<div style="margin:12px 0;overflow-x:auto;"><table style="border-collapse:collapse;width:100%;"><thead><tr>${head}</tr></thead><tbody>${bodyRows.join("")}</tbody></table></div>`;
 }
 
 /**
@@ -257,19 +260,20 @@ async function renderProse(prose: string): Promise<string> {
     paragraph = [];
     html.push(`<p style="margin:0 0 12px;line-height:1.75;">${await inlineWithMath(text)}</p>`);
   };
-  const flushList = () => {
+  const flushList = async () => {
     if (!list) return;
     const tag = list.ordered ? "ol" : "ul";
+    const items = await Promise.all(
+      list.items.map(async (item) => `<li style="margin:2px 0;">${await inlineWithMath(item)}</li>`),
+    );
     html.push(
-      `<${tag} style="margin:0 0 12px;padding-left:22px;line-height:1.75;">${list.items
-        .map((item) => `<li style="margin:2px 0;">${inlineMarkdown(item)}</li>`)
-        .join("")}</${tag}>`,
+      `<${tag} style="margin:0 0 12px;padding-left:22px;line-height:1.75;">${items.join("")}</${tag}>`,
     );
     list = null;
   };
-  const flushTable = () => {
+  const flushTable = async () => {
     if (!table) return;
-    html.push(renderTable(table.header, table.rows));
+    html.push(await renderTable(table.header, table.rows));
     table = null;
   };
 
@@ -288,11 +292,11 @@ async function renderProse(prose: string): Promise<string> {
 
     if (!line.trim()) {
       await flushParagraph();
-      flushList();
-      flushTable();
+      await flushList();
+      await flushTable();
     } else if (isTableRow || isTableRule) {
       await flushParagraph();
-      flushList();
+      await flushList();
       if (isTableRule) {
         // Separator only: it confirms the row already held as header.
       } else if (table) {
@@ -303,19 +307,19 @@ async function renderProse(prose: string): Promise<string> {
       }
     } else if (heading) {
       await flushParagraph();
-      flushList();
-      flushTable();
+      await flushList();
+      await flushTable();
       const size = heading[1].length <= 2 ? 16 : 14;
       html.push(`<h3 style="margin:18px 0 6px;font-size:${size}px;line-height:1.4;">${inlineMarkdown(heading[2])}</h3>`);
     } else if (rule) {
       await flushParagraph();
-      flushList();
-      flushTable();
+      await flushList();
+      await flushTable();
       html.push('<hr style="border:none;border-top:1px solid #e5e7eb;margin:14px 0;"/>');
     } else if (image) {
       await flushParagraph();
-      flushList();
-      flushTable();
+      await flushList();
+      await flushTable();
       const [, alt, src] = image;
       const safeAlt = escapeHtmlText(alt || "Diagram");
       if (/^https?:\/\//i.test(src) && /\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(src)) {
@@ -326,25 +330,25 @@ async function renderProse(prose: string): Promise<string> {
       }
     } else if (bullet || numbered) {
       await flushParagraph();
-      flushTable();
+      await flushTable();
       const ordered = Boolean(numbered);
-      if (!list || list.ordered !== ordered) flushList();
+      if (!list || list.ordered !== ordered) await flushList();
       list ??= { ordered, items: [] };
       list.items.push((bullet ?? numbered)![1]);
     } else if (line.trimStart().startsWith(">")) {
       await flushParagraph();
-      flushList();
-      flushTable();
-      html.push(`<blockquote style="margin:12px 0;padding:8px 14px;border-left:3px solid #93c5fd;background:#f8fafc;color:#374151;">${inlineMarkdown(line.replace(/^\s*>\s?/, ""))}</blockquote>`);
+      await flushList();
+      await flushTable();
+      html.push(`<blockquote style="margin:12px 0;padding:8px 14px;border-left:3px solid #93c5fd;background:#f8fafc;color:#374151;">${await inlineWithMath(line.replace(/^\s*>\s?/, ""))}</blockquote>`);
     } else {
-      flushList();
-      flushTable();
+      await flushList();
+      await flushTable();
       paragraph.push(line.trim());
     }
   }
   await flushParagraph();
-  flushList();
-  flushTable();
+  await flushList();
+  await flushTable();
   return html.join("\n");
 }
 

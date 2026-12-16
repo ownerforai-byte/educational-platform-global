@@ -45,6 +45,13 @@ data class MobileUnitDto(
     val hours: Int? = null,
     /** BS year the unit first appeared in the official curriculum; null when absent. */
     val introducedIn: Int? = null,
+    /**
+     * The canonical website syllabus unit id this chapter resolved to, or null
+     * when no syllabus unit matched. Embed URLs MUST use this when present:
+     * the website resolves chapter/topic routes by exact unit id (or legacy
+     * `unit-N`), so a URL built from [slug] 404s whenever the two differ.
+     */
+    val syllabusId: String? = null,
 )
 
 /** One official unit topic: website-valid slug + display title + 1-based curriculum order. */

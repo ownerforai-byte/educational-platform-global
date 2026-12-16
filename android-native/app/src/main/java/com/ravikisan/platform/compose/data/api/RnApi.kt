@@ -8,6 +8,7 @@ import com.ravikisan.platform.compose.core.contract.ForgotPasswordResponse
 import com.ravikisan.platform.compose.core.contract.LoginRequest
 import com.ravikisan.platform.compose.core.contract.MeResponse
 import com.ravikisan.platform.compose.core.contract.MarkNotificationsReadRequest
+import com.ravikisan.platform.compose.core.contract.CommunityFeedResponse
 import com.ravikisan.platform.compose.core.contract.MobileCommunityResponse
 import com.ravikisan.platform.compose.core.contract.MobileHomeResponse
 import com.ravikisan.platform.compose.core.contract.MobileNotesResponse
@@ -205,6 +206,27 @@ interface RnApi {
     /** `GET /api/mobile/home` — cold-start bootstrap: live features + backing routes. */
     @GET("api/mobile/home")
     suspend fun mobileHome(): Response<MobileHomeResponse>
+
+    /** `GET /api/community/feed` - public community posts (no auth). */
+    @GET("api/community/feed")
+    suspend fun communityFeed(
+        @Query("cursor") cursor: Int? = null,
+        @Query("limit") limit: Int? = null,
+    ): Response<CommunityFeedResponse>
+
+    /** `GET /api/community/feed/mine` - my own posts (auth). */
+    @GET("api/community/feed/mine")
+    suspend fun communityFeedMine(
+        @Header("Authorization") authorization: String? = null,
+        @Query("cursor") cursor: Int? = null,
+    ): Response<CommunityFeedResponse>
+
+    /** `GET /api/community/feed/saved` - posts I saved (auth). */
+    @GET("api/community/feed/saved")
+    suspend fun communityFeedSaved(
+        @Header("Authorization") authorization: String? = null,
+        @Query("cursor") cursor: Int? = null,
+    ): Response<CommunityFeedResponse>
 
     /** `GET /api/community/notifications` — social notification feed (auth required). */
     @GET("api/community/notifications")

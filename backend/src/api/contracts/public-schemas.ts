@@ -128,6 +128,12 @@ export const mobileUnitSchema = z.object({
   // Present only when the web SYLLABUS unit carries them (optional there too).
   hours: z.number().int().nonnegative().optional(),
   introducedIn: z.number().int().optional(),
+  // The canonical website syllabus unit id this chapter resolved to, present
+  // only when findSyllabusUnit matched one. The website's chapter and topic
+  // routes resolve units by exact id or legacy `unit-N`, so a DB chapter slug
+  // that is not a prefix of a syllabus id 404s there; native embed URLs must
+  // be built from this id, never from `slug`.
+  syllabusId: z.string().min(1).optional(),
 });
 
 export const mobileUnitsResponseSchema = z.object({
@@ -210,6 +216,12 @@ export const mobileTopicConceptResponseSchema = z.object({
     examShortTricks: z.array(z.string()),
     practiceQuestions: z.array(z.string()),
     exercises: z.array(mobileTopicConceptExerciseSchema),
+    // The shipped corpus's authored step-by-step numerical problems
+    // (`data.numericals[]`) — the website Numericals tab's "Additional
+    // numerical" cards. Strings, verbatim (the corpus authors markdown/LaTeX).
+    numericals: z.array(z.string()),
+    // Authored formula lines (`data.formulas[]`) — the website's formula rows.
+    formulas: z.array(z.string()),
     bounds: z.array(z.string()),
     examNotes: z.array(z.string()),
     related: z.array(z.string()),

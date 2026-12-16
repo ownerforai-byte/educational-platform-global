@@ -342,7 +342,7 @@ fun AnalyticsScreen(
             item {
                 ProgressLockedCard(
                     "Analytics",
-                    "Upgrade to see your complete learning analytics.",
+                    "Analytics will be added soon for Pro members. See your complete learning analytics.",
                     onGoHome,
                 )
             }

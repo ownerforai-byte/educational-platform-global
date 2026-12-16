@@ -297,6 +297,12 @@ class VeerChatViewModel private constructor(
         _activeSession.value = session
         clearError()
         persistActiveSession(session)
+        loadSessionMessages(session)
+    }
+
+    /** Fetch one session's transcript into [messages] (shared by open paths). */
+    private fun loadSessionMessages(session: String) {
+        val repo = repository ?: return
         scope.launch {
             repo.chatHistory(session, 200).onSuccess { history ->
                 val mapped = history.messages.mapNotNull { m ->

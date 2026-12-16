@@ -166,6 +166,9 @@ fun AiQuizHistoryScreen(
             title = "Quiz History",
             description = "Review your quiz attempts, answers and AI feedback.",
             onGoHome = onGoHome,
+            current = state.accessLevel,
+            required = AccessLevel.PLUS,
+            onSignIn = onSignIn,
         )
         return
     }

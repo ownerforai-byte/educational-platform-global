@@ -2,7 +2,7 @@ package com.ravikisan.platform.compose.data.notifications
 
 /**
  * Rotating copy for the study-awareness reminder (owner direction 2026-12-05:
- * a reminder every 5 minutes while enabled, "with changing message -
+ * a reminder every 7 minutes while enabled, "with changing message -
  * reflecting the grammar learning and NEB important concepts inside").
  *
  * Pure data + selection so it is unit-testable. Each [AwarenessMessage] is a
@@ -17,6 +17,21 @@ data class AwarenessMessage(
 )
 
 object StudyAwarenessMessages {
+
+    /**
+     * The rotation order (owner request 2026-12-14): one subject per step,
+     * biology → physics → chemistry → mathematics → english → nepali, then it
+     * repeats. Mirrors AWARENESS_SUBJECTS in the backend study-awareness service.
+     */
+    val SUBJECT_ORDER: List<String> = listOf(
+        "biology", "physics", "chemistry", "mathematics", "english", "nepali",
+    )
+
+    /** The subject for one step of the chain (step index wraps the order). */
+    fun subjectForStep(index: Int): String {
+        val i = ((index % SUBJECT_ORDER.size) + SUBJECT_ORDER.size) % SUBJECT_ORDER.size
+        return SUBJECT_ORDER[i]
+    }
 
     val all: List<AwarenessMessage> = listOf(
         AwarenessMessage(

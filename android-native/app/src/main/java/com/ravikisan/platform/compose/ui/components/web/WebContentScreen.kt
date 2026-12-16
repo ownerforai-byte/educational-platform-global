@@ -234,11 +234,22 @@ internal fun buildNativeBridgeJs(
         "}catch(e){}})();"
 }
 
-/** Appends the theme hint the website bootstrap reads before first paint. */
+/**
+ * Appends the theme hint the website bootstrap reads before first paint.
+ *
+ * The query has to go BEFORE the `#fragment`: appended after it, it becomes
+ * part of the fragment, so `…#resources` + `?rn_theme=light` loads
+ * `…#resources?rn_theme=light` — the site never sees the hint and every
+ * anchor-bearing path loses its anchor. Split the fragment off, join the hint
+ * to the query part only, then re-attach it.
+ */
 internal fun withNativeThemeHint(url: String, isDark: Boolean): String {
     val theme = if (isDark) "dark" else "light"
-    val sep = if (url.contains('?')) "&" else "?"
-    return "$url${sep}rn_theme=$theme"
+    val hashIndex = url.indexOf('#')
+    val base = if (hashIndex >= 0) url.substring(0, hashIndex) else url
+    val fragment = if (hashIndex >= 0) url.substring(hashIndex) else ""
+    val sep = if (base.contains('?')) "&" else "?"
+    return "$base${sep}rn_theme=$theme$fragment"
 }
 
 /**

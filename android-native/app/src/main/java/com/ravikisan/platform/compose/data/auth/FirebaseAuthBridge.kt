@@ -1,6 +1,7 @@
 package com.ravikisan.platform.compose.data.auth
 
 import com.google.android.gms.tasks.Task
+import com.google.firebase.auth.EmailAuthProvider
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.UserProfileChangeRequest
@@ -20,6 +21,12 @@ interface FirebaseAuthBridge {
     suspend fun currentFreshIdToken(): String? = null
     /** Completes a Firebase recovery link (`oobCode`) with a new password. */
     suspend fun confirmPasswordReset(oobCode: String, newPassword: String) {}
+    /**
+     * Changes the signed-in user's password: re-authenticates with the current
+     * one first (so a stolen session alone cannot change it), then updates it.
+     * Throws with a readable message when the current password is wrong.
+     */
+    suspend fun changePassword(currentPassword: String, newPassword: String) {}
     fun signOut()
 }
 
@@ -65,6 +72,15 @@ class AndroidFirebaseAuthBridge(
 
     override suspend fun confirmPasswordReset(oobCode: String, newPassword: String) {
         auth.confirmPasswordReset(oobCode, newPassword).awaitTask()
+    }
+
+    override suspend fun changePassword(currentPassword: String, newPassword: String) {
+        val user = auth.currentUser ?: error("Please sign in first")
+        val email = user.email ?: error("This account has no password to change")
+        val credential = EmailAuthProvider.getCredential(email, currentPassword)
+        // Re-authentication proves the current password; it fails on a wrong one.
+        user.reauthenticate(credential).awaitTask()
+        user.updatePassword(newPassword).awaitTask()
     }
 
     override fun signOut() {

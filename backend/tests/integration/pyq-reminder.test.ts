@@ -222,12 +222,12 @@ describe("sendSubjectAnswerDigest", () => {
       expect(result.sent).toBe(true);
       // One question per subject: the test catalogue has biology + physics.
       expect(result.subject).toBe("biology+physics");
-      // Veer was asked for one 8-mark question from each subject.
+      // Veer was asked for one solved 8-mark question per subject, from the whole subject.
       const prompt = JSON.stringify(agnes.mock.calls[0][0]);
       expect(prompt).toContain("ONE 8-mark question from EACH");
+      expect(prompt).toContain("WHOLE subject");
       expect(prompt).toContain("1. biology");
       expect(prompt).toContain("2. physics");
-      expect(prompt).toContain("grade 11 first");
       // The chapter cursor advances: this slot's chapter is named per subject.
       expect(prompt).toContain("this time cover the chapter:");
 

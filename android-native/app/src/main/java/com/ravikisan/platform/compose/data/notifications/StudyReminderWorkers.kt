@@ -34,7 +34,7 @@ class NotificationPrefs(context: Context) {
         get() = prefs.getBoolean(KEY_DAILY, false)
         set(v) = prefs.edit().putBoolean(KEY_DAILY, v).apply()
 
-    /** Owner direction: study-awareness reminder every 5 minutes while on. */
+    /** Owner direction: study-awareness reminder every 7 minutes while on. */
     var studyAwareness: Boolean
         get() = prefs.getBoolean(KEY_AWARENESS, false)
         set(v) = prefs.edit().putBoolean(KEY_AWARENESS, v).apply()
@@ -99,16 +99,17 @@ class DailyStudyReminderWorker(
 }
 
 /**
- * One step of the 5-minute study-awareness chain. It shows the next rotating
- * message, then re-enqueues itself 5 minutes later while the preference stays
+ * One step of the 7-minute study-awareness chain. It shows the next rotating
+ * message, then re-enqueues itself 7 minutes later while the preference stays
  * on - an app-built chain instead of a periodic worker, because the platform
  * minimum for periodic work is 15 minutes.
  *
- * Message source (owner direction 2026-12-05): Veer writes the next message
- * (grammar learning + NEB-important concepts); when Veer is unreachable the
- * static [StudyAwarenessMessages] pool keeps the reminder changing offline.
- * Delivery is local to the signed-in device; the content is the same for
- * every verified tier (Plus, Pro, Owner).
+ * Order (owner request 2026-12-14): steps cycle one subject at a time -
+ * biology → physics → chemistry → mathematics → english → nepali - and Veer
+ * explains one concept of that subject per message. When Veer is unreachable
+ * the static [StudyAwarenessMessages] pool keeps the reminder changing
+ * offline. Delivery is local to the signed-in device; the content is the same
+ * for every verified tier (Plus, Pro, Owner).
  *
  * Dependencies arrive through [AwarenessEntryPoint] (the ContentSyncWorker
  * pattern) so WorkManager keeps its default initializer.
@@ -126,11 +127,12 @@ class StudyAwarenessWorker(
         val tierLabel = tierLabelOf(user?.role, user?.plan, user?.tier)
         if (tierLabel == "Member") return Result.success()
         val index = prefs.awarenessIndex
+        val subject = StudyAwarenessMessages.subjectForStep(index)
         val fallback = StudyAwarenessMessages.forIndex(index)
         val ai = EntryPointAccessors
             .fromApplication(applicationContext, AwarenessEntryPoint::class.java)
             .aiChatRepository()
-        val message = veerMessage(ai, index) ?: fallback
+        val message = veerMessage(ai, index, subject) ?: fallback
         AppNotificationHelper.showSequenceNotification(
             context = applicationContext,
             id = 5400 + (index % StudyAwarenessMessages.all.size),
@@ -145,15 +147,15 @@ class StudyAwarenessWorker(
     }
 
     /** Ask Veer for the next short reminder; null when it is unreachable. */
-    private suspend fun veerMessage(ai: com.ravikisan.platform.compose.data.repository.AiChatRepository, index: Int): AwarenessMessage? {
+    private suspend fun veerMessage(ai: com.ravikisan.platform.compose.data.repository.AiChatRepository, index: Int, subject: String): AwarenessMessage? {
         val prior = (0 until 2).mapNotNull { back ->
             StudyAwarenessMessages.all.getOrNull(((index - 1 - back) % StudyAwarenessMessages.all.size + StudyAwarenessMessages.all.size) % StudyAwarenessMessages.all.size)
         }
         val prompt = buildString {
-            append("Write ONE study reminder for an NEB (Nepal) student, as strict JSON: ")
-            append("{\"title\":\"...\",\"body\":\"...\"}. ")
-            append("The body should be 1-3 short paragraphs: one grammar tip (English or Nepali) or one high-yield NEB concept, ")
-            append("with a brief explanation. Keep the title under 60 characters. Do not repeat these recent reminders: ")
+            append("Write ONE study reminder for an NEB (Nepal) student about the subject: $subject. ")
+            append("Pick one exam-relevant concept of $subject, explain it in 1-3 short paragraphs with one example, ")
+            append("as strict JSON: {\"title\":\"...\",\"body\":\"...\"}. Use \$...\$ for any formula. ")
+            append("Keep the title under 60 characters. Do not repeat these recent reminders: ")
             append(prior.joinToString(" | ") { it.title }.ifBlank { "none" })
             append(". No markdown, no greeting, no code fences.")
         }
@@ -193,7 +195,8 @@ object StudyReminderScheduler {
     private const val DAILY_WORK = "daily-study-reminder"
     private const val AWARENESS_CHAIN = "study-awareness-chain"
     private const val AWARENESS_NEXT = "study-awareness-next"
-    const val AWARENESS_INTERVAL_MIN = 5L
+    /** Owner request 2026-12-14: one awareness message every 7 minutes. */
+    const val AWARENESS_INTERVAL_MIN = 7L
 
     fun apply(context: Context) {
         val prefs = NotificationPrefs(context)

@@ -190,6 +190,153 @@ interface ConceptMcq {
   explanation: string;
 }
 
+/** A shipped `syllabus-notes/<subject>/_manifest.json` row (website manifest). */
+interface SyllabusNoteManifestRow {
+  unitSlug: string;
+  topicSlug: string;
+  title: string;
+  filename: string;
+  source: string;
+  duplicateType?: number;
+}
+
+// ── Shipped syllabus-notes fallback (empty-tab parity with the website) ─────
+//
+// The classified manifest (`content/manifest.json`) is only one of the two
+// sources the website's topic workspace reads (`topic-vertical-notes.tsx`).
+// The second is the shipped subject manifest under
+// `frontend/public/data/syllabus-notes/<subject>/_manifest.json` — flat,
+// class-blind, matched by `resolveUnitSlug` + the shared topic matching, with
+// the payload shipped publicly at `syllabus-notes/<subject>/<unit>/<file>`.
+// Physics class-11 alone resolves 287/287 topics there, so a topic absent
+// from the classified corpus is usually NOT empty on the website. This is the
+// mobile port of that second source: the same manifest row shape, the same
+// unit/topic matching, and the same "no note, honest 404" contract.
+//
+// Topic matching is the website's `noteMatchesTopic` (`lib/note-topic-match`):
+// exact slug, then one-sided prefix (near-miss slugs like `alkanes-conformations`
+// against `alkanes`), then the numbered-content-stem equality the app's own
+// `selectTopicNote` already uses. Nothing beyond that — a match that merely
+// CONTAINS the needle is another topic's note.
+
+/** Website `resolveUnitSlug` unit-key normalization (unit folders carry aliases). */
+const SYLLABUS_UNIT_ALIASES: Record<string, string[]> = {
+  "classification-of-elements-and-periodic-table": [
+    "classification-of-elements-and-periodic-table",
+    "classification-of-elements",
+  ],
+  "chemical-bonding-and-shapes-of-molecules": [
+    "chemical-bonding-and-shapes-of-molecules",
+    "chemical-bonding",
+  ],
+};
+
+/**
+ * Slug comparison form — an exact port of the website's `compactSlug`
+ * (`frontend/lib/note-topic-match.ts`): everything except letters, digits and
+ * combining marks is stripped, so hyphens from apostrophes ("mendel-s-laws")
+ * and title-length differences ("alkanes" / "alkanes-conformations-…") compare
+ * equal. Devanagari (\p{L}\p{M}) survives, like the web matcher.
+ */
+function compactSlug(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, "");
+}
+
+/** Minimum compact length before a prefix match counts — guards stubs. */
+const MIN_PREFIX_CHARS = 6;
+
+/** "03-mendels-laws-of-inheritance.json" → "mendels-laws-of-inheritance". */
+function filenameStem(filename: string): string {
+  return filename.replace(/\.[a-z0-9]+$/i, "").replace(/^\d+[-_. ]+/, "");
+}
+
+/**
+ * Match quality for one manifest row (the website's `noteMatchQuality`):
+ *   3 — exact topic-slug match,
+ *   2 — the note filename carries the topic slug,
+ *   1 — compact-form prefix match in either direction,
+ *   0 — no match.
+ */
+function rowMatchQuality(row: SyllabusNoteManifestRow, topicSlug: string): number {
+  if (!topicSlug) return 0;
+  const entrySlug = row.topicSlug.trim();
+  if (entrySlug && entrySlug.toLowerCase() === topicSlug.toLowerCase()) return 3;
+  if (row.filename.includes(topicSlug)) return 2;
+
+  const wanted = compactSlug(topicSlug);
+  if (wanted.length < MIN_PREFIX_CHARS) return 0;
+
+  const candidates = [entrySlug, filenameStem(row.filename)];
+  for (const candidate of candidates) {
+    const compact = compactSlug(candidate);
+    if (compact.length < MIN_PREFIX_CHARS) continue;
+    if (compact.startsWith(wanted) || wanted.startsWith(compact)) return 1;
+  }
+  return 0;
+}
+
+/** Port of `noteMatchesTopic(entrySlug, filename, topicSlug)` for one manifest row. */
+function rowMatchesTopic(row: SyllabusNoteManifestRow, topicSlug: string): boolean {
+  return rowMatchQuality(row, topicSlug) > 0;
+}
+
+/** Load one subject's shipped manifest (cached like every other content read). */
+async function loadSyllabusNoteManifest(
+  subjectSlug: string,
+): Promise<SyllabusNoteManifestRow[] | null> {
+  return contentCache.getOrLoad(
+    `mobile-topic-concept:syllabus-manifest:${subjectSlug}:v1`,
+    CONTENT_CACHE_TTL_MS,
+    async () => {
+      try {
+        const manifestPath = path.join(
+          resolveDataPath("syllabus-notes", subjectSlug),
+          "_manifest.json",
+        );
+        const content = await readFile(manifestPath, "utf-8");
+        const parsed = JSON.parse(content) as unknown;
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(
+          (row): row is SyllabusNoteManifestRow =>
+            !!row &&
+            typeof row === "object" &&
+            typeof (row as SyllabusNoteManifestRow).unitSlug === "string" &&
+            typeof (row as SyllabusNoteManifestRow).topicSlug === "string" &&
+            typeof (row as SyllabusNoteManifestRow).filename === "string",
+        );
+      } catch {
+        // A subject without a shipped manifest contributes nothing — the
+        // honest empty case, never an error (the classified route already 404s).
+        return null;
+      }
+    },
+  );
+}
+
+/** The shipped note body for one manifest row, or null when the file is absent. */
+async function loadSyllabusNoteBody(
+  subjectSlug: string,
+  row: SyllabusNoteManifestRow,
+): Promise<Record<string, unknown> | null> {
+  const filePath = path.join(
+    resolveDataPath("syllabus-notes", subjectSlug),
+    row.unitSlug,
+    row.filename,
+  );
+  try {
+    const content = await readFile(filePath, "utf-8");
+    const parsed = JSON.parse(content) as unknown;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+    return parsed as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * The concept file's authored `mcs[]` (audit fix #5), mapped like the web
  * MCQ tab reads them: blank questions and option-less items never render.
@@ -563,11 +710,59 @@ router.get("/concept", async (req: Request, res) => {
           : winner,
       null,
     );
-    if (!best) {
+    let data: Record<string, unknown> | null = best?.data ?? null;
+    let resolvedPath = best?.path ?? "";
+    let unitSlugOut = stringFieldOf(best?.data ?? {}, "unitSlug") || unit;
+    let topicSlugOut = stringFieldOf(best?.data ?? {}, "topicSlug") || topic;
+    let titleOut = stringFieldOf(best?.data ?? {}, "title");
+
+    if (!data) {
+      // ── Shipped syllabus-notes fallback ───────────────────────────────────
+      //
+      // The website reads a SECOND corpus the classified manifest does not
+      // carry: `frontend/public/data/syllabus-notes/<subject>/` (flat subject
+      // manifest + payload files). Physics class-11 alone resolves 287/287
+      // topics there. Match by unit alias + the website's topic matching,
+      // rank the way the web ranks (match quality, then duplicateType, then
+      // manifest order), and take the first body that loads.
+      const rows = await loadSyllabusNoteManifest(subjectLower);
+      if (rows && rows.length > 0) {
+        const unitAliases = new Set(
+          [unitLower, ...(SYLLABUS_UNIT_ALIASES[unitLower] ?? [])].map(compactSlug),
+        );
+        const relevant = rows.filter(
+          (row) =>
+            unitAliases.has(compactSlug(row.unitSlug)) && rowMatchesTopic(row, topicLower),
+        );
+        const ranked = relevant
+          .map((row, index) => ({ row, index }))
+          .sort((a, b) => {
+            const qa = rowMatchQuality(a.row, topicLower);
+            const qb = rowMatchQuality(b.row, topicLower);
+            if (qa !== qb) return qb - qa;
+            const da = a.row.duplicateType ?? 1;
+            const db = b.row.duplicateType ?? 1;
+            if (da !== db) return da - db;
+            return a.index - b.index;
+          })
+          .map((r) => r.row);
+        for (const row of ranked) {
+          const body = await loadSyllabusNoteBody(subjectLower, row);
+          if (!body) continue;
+          data = body;
+          resolvedPath = `syllabus-notes/${subjectLower}/${row.unitSlug}/${row.filename}`;
+          unitSlugOut = row.unitSlug;
+          topicSlugOut = row.topicSlug;
+          titleOut = stringFieldOf(body, "title") || stringFieldOf(body, "topicTitle") || row.title;
+          break;
+        }
+      }
+    }
+
+    if (!data) {
       return sendError(res, "Topic concept not found", 404);
     }
 
-    const data = best.data;
     const factEntries = await loadFactBankEntries(subject);
     const factEntry = findFactBankEntry(
       factEntries,
@@ -586,10 +781,10 @@ router.get("/concept", async (req: Request, res) => {
     const body = {
       ok: true as const,
       data: {
-        path: best.path,
-        title: stringFieldOf(data, "title"),
-        topicSlug: stringFieldOf(data, "topicSlug") || topic,
-        unitSlug: stringFieldOf(data, "unitSlug") || unit,
+        path: resolvedPath,
+        title: titleOut,
+        topicSlug: topicSlugOut || topic,
+        unitSlug: unitSlugOut,
         summary: stringFieldOf(data, "summary"),
         notes: stringArrayOf(data.notes),
         keyPoints: stringArrayOf(data.keyPoints),
@@ -602,6 +797,11 @@ router.get("/concept", async (req: Request, res) => {
         examShortTricks: stringArrayOf(data.examShortTricks),
         practiceQuestions: stringArrayOf(data.practiceQuestions),
         exercises: exercisesOf(data),
+        // The shipped corpus authors step-by-step numericals and formula rows
+        // the website renders verbatim (its Numericals tab's "Additional
+        // numerical" cards and formula rows) — pass them through unchanged.
+        numericals: stringArrayOf(data.numericals),
+        formulas: stringArrayOf(data.formulas),
         bounds: stringArrayOf(data.bounds),
         examNotes: stringArrayOf(data.examNotes),
         related: stringArrayOf(data.related),

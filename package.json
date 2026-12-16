@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Ravikishan's Platform \u2014 an open NEB Class 11/12 study platform: an AI tutor (Veer) grounded in real curriculum + live web + drawn figures, plus notes, labs, quizzes and PYQs for Nepali +2 students.",
+  "description": "Ravikishan's Platform — an open NEB Class 11/12 study platform: an AI tutor (Veer) grounded in real curriculum + live web + drawn figures, plus notes, labs, quizzes and PYQs for Nepali +2 students.",
   "author": {
     "name": "ownerforai"
   },
@@ -77,6 +77,7 @@
     "test:affected": "node scripts/ci/test-affected.mjs",
     "test:affected:list": "node scripts/ci/test-affected.mjs --list",
     "check:content": "node scripts/build/content-health-check.mjs && npm run check:schema",
+    "practical:labs": "node scripts/ci/practical-lab-coverage.mjs",
     "check:schema": "cd frontend && npm run test:run -- tests/lib/content/schema-corpus.test.ts",
     "content:build": "npx tsx frontend/scripts/content/build.ts && node scripts/build/build-content-corpus.mjs && node scripts/build/build-practical-corpus.mjs",
     "content:build:check": "npx tsx frontend/scripts/content/build.ts --check && node scripts/build/build-content-corpus.mjs --check && node scripts/build/build-practical-corpus.mjs --check && node content-tools/native-note-library.mjs --check",

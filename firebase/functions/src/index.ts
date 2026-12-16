@@ -29,7 +29,7 @@ async function postCron(urlPath: string): Promise<void> {
 // generator stays in the backend (R2 storage + the no-repeat ledger).
 
 async function postCommunityBotCron(
-  path: "daily-public" | "profile-discovery" | "reminders" | "pyq-reminders",
+  path: "daily-public" | "profile-discovery" | "reminders" | "pyq-reminders" | "study-awareness",
 ): Promise<void> {
   await postCron(`/api/community/cron/${path}`);
 }
@@ -69,10 +69,27 @@ export const studyRemindersCron = onSchedule(
 );
 
 /**
- * Every 15 minutes (owner request) — Veer writes six solved 8-mark NEB
- * questions with diagrams for the next subject in rotation, saves the set as
- * a chat session and emails the full answer. Subject = 15-minute slot %
- * subject count, so every subject comes up one by one.
+ * Every 7 minutes (owner request 2026-12-14) — the study-awareness chain:
+ * Veer picks ONE concept from the next subject in the fixed order
+ * biology → physics → chemistry → mathematics → english → nepali, explains it
+ * with an example, and sends it to the user as a notification message.
+ */
+export const studyAwarenessCron = onSchedule(
+  {
+    schedule: "*/7 * * * *",
+    timeZone: "Asia/Kathmandu",
+    retryCount: 0,
+    timeoutSeconds: 300,
+  },
+  async () => {
+    await postCommunityBotCron("study-awareness");
+  },
+);
+
+/**
+ * Every 15 minutes (owner request) — Veer writes ONE solved 8-mark NEB
+ * question per subject with diagrams, saves the set as a chat session and
+ * emails the full answer.
  */
 export const pyqAwareReminderCron = onSchedule(
   {

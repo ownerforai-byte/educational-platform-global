@@ -131,6 +131,7 @@ interface UnitsBody {
       topics: Array<{ slug: string; title: string; order: number }>;
       hours?: number;
       introducedIn?: number;
+      syllabusId?: string;
     }>;
   };
 }
@@ -176,6 +177,12 @@ describe("GET /api/mobile/units", () => {
       order: 1,
     });
     expect(bySlug.get("gravitation")?.hours).toBe(10);
+    // The canonical website unit id (fix: web-embed 404). The website resolves
+    // chapter/topic routes by exact unit id, so the payload must carry the id
+    // the backend matched against the web syllabus — not just the DB slug.
+    expect(bySlug.get("kinematics")?.syllabusId).toBe("kinematics");
+    expect(bySlug.get("vectors")?.syllabusId).toBe("vectors");
+    expect(bySlug.get("gravitation")?.syllabusId).toBe("gravitation");
   });
 
   test("units without a web syllabus match fall back to DB topic titles, slugified", async () => {
@@ -206,6 +213,8 @@ describe("GET /api/mobile/units", () => {
     ]);
     expect(unit).not.toHaveProperty("hours");
     expect(unit).not.toHaveProperty("introducedIn");
+    // No syllabus match → no syllabusId key; the app keeps its own slug.
+    expect(unit).not.toHaveProperty("syllabusId");
   });
 
   test("missing subject parameter is a 400, unknown subject a 404", async () => {

@@ -8,6 +8,8 @@ import {
   findExperimentBySlug,
 } from "@/lib/practical-syllabus";
 import { PracticalNotebookView } from "@/components/practical/practical-notebook-view";
+import { PracticalLab } from "@/components/practical/practical-lab";
+import { getPracticalLab } from "@/lib/practical-lab/specs";
 
 /**
  * Deep page for one practical experiment. The full NEB practical-record
@@ -42,6 +44,8 @@ export default function PracticalExperimentPage({
     );
   }
 
+  const lab = getPracticalLab(experimentSlug);
+
   return (
     <div className="mx-auto max-w-4xl space-y-6 py-6 md:py-10 px-4 sm:px-6">
       {/* Back link & unit context */}
@@ -63,6 +67,9 @@ export default function PracticalExperimentPage({
         subjectName={subject.name}
         unitTitle={found.unit.title}
       />
+
+      {/* Interactive lab for this experiment — its own code, at its own URL. */}
+      {lab && <PracticalLab spec={lab} />}
     </div>
   );
 }

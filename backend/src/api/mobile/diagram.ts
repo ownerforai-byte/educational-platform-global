@@ -38,11 +38,19 @@ router.get("/", async (req: Request, res) => {
 
     const images = await fetchDiagrams(query, limit, { drawingOnly: true });
 
+    // A phrase-perfect Commons search misses the way people file pictures: the
+    // "Newton's law of gravitation" figure is saved as "Universal gravitation.svg".
+    // The AI path already degrades to an unfiltered search; this route must do the
+    // same or every diagram card in the app shows "No drawn diagram on Commons".
+    const withImages = images.length
+      ? images
+      : await fetchDiagrams(query, limit).catch(() => []);
+
     res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400");
     return res.json({
       ok: true,
       data: {
-        images: images.map((image) => ({
+        images: withImages.map((image) => ({
           url: image.url,
           file: image.file,
           license: image.license,

@@ -375,6 +375,13 @@ router.get("/", async (req: Request, res) => {
             order: index + 1,
             topicCount: counts.get(chapter.id) ?? 0,
             topics: topicsForUnit,
+            // The canonical website unit id this chapter resolved to. The
+            // website's chapter and topic routes resolve units by exact id
+            // (or legacy `unit-N`), so a DB slug like "classification-elements"
+            // 404s on a URL built from it even though
+            // "classification-of-elements-and-periodic-table" renders. The app
+            // builds embed URLs from this, never from `slug`.
+            ...(sourceUnit ? { syllabusId: sourceUnit.id } : {}),
             // Same conditional-spread shape as the website's getSubjectNav:
             // the key exists only when the web source carries the value.
             ...(sourceUnit && typeof sourceUnit.hours === "number"

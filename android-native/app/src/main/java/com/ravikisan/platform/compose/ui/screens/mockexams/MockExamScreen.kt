@@ -68,6 +68,8 @@ fun MockExamScreen(
             title = "Mock Exams",
             description = "Timed mock papers with an OMR sheet, auto scoring and answer key.",
             onGoHome = onGoHome,
+            current = state.access,
+            required = AccessLevel.PRO,
         )
         return
     }
@@ -141,7 +143,7 @@ fun MockExamScreen(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                 ) {
                     Text(
-                        "Mock exam papers are not included in your plan.",
+                        "Mock exam papers will be added soon for Pro members.",
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

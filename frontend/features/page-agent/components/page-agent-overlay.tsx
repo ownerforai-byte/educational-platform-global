@@ -21,6 +21,7 @@ import {
 import { useSession } from "@/features/auth/hooks/use-session";
 import { hasLevel } from "@/lib/core/access-level";
 import { InteractiveMarkdown } from "@/components/content/interactive-markdown";
+import { ClassificationTree } from "./classification-tree";
 import { VoiceMicButton } from "@/components/ai/voice-mic-button";
 import { useVoiceInput } from "@/lib/hooks/use-voice-input";
 import { streamChat } from "@/lib/api/ai";
@@ -177,26 +178,23 @@ function KnowledgeTree({
   summary,
   factsHeading,
   facts,
+  streaming = false,
 }: {
   title: string;
   theory?: string;
   summary: string;
   factsHeading: string;
   facts: PageAgentFact[];
+  streaming?: boolean;
 }) {
   const usable = facts.filter((fact) => fact.label.trim() || fact.detail.trim());
   if (!theory.trim() && !summary.trim() && usable.length === 0) return null;
   const shortTitle = title.replace(/\n/g, " ").trim().slice(0, 80);
-  return (
-    <InteractiveMarkdown
-      content={
-        theory.trim() || usable.length > 0
-          ? agentTreeMarkdown(shortTitle, summary, factsHeading, usable, theory)
-          : summary
-      }
-      className="chat-reading [&_h1]:text-sm [&_h2]:text-xs [&_h3]:text-xs"
-    />
-  );
+  const content =
+    theory.trim() || usable.length > 0
+      ? agentTreeMarkdown(shortTitle, summary, factsHeading, usable, theory)
+      : summary;
+  return <ClassificationTree markdown={content} streaming={streaming} />;
 }
 
 function QuestionsSection({
@@ -508,6 +506,62 @@ export function PageAgentOverlay() {
       const targetBatch = reset ? 1 : batchRef.current + 1;
       setLoading(true);
       setError(null);
+
+      // On initial/reset briefing, stream the Theory + Classification Tree live immediately
+      // while fetching structured MCQs/sources in parallel.
+      if (reset) {
+        let streamedAny = false;
+        const streamPromise = streamInto(
+          userQuery?.trim() ||
+            "Explain this page with Theory first, then a detailed Classification Tree with formulas and exam takeaways.",
+          [],
+          (accumulated, _done) => {
+            if (signatureRef.current !== targetSignature) return;
+            streamedAny = true;
+            setHeadline(ctx.pageTitle);
+            setSummary(accumulated);
+            setError(null);
+            batchRef.current = targetBatch;
+            fetchedSignatureRef.current = targetSignature;
+          },
+        ).catch(() => false);
+
+        const structuredPromise = fetchPageAgent(
+          {
+            route: ctx.route,
+            template: ctx.template,
+            pageTitle: ctx.pageTitle,
+            subject: ctx.subject,
+            topic: ctx.topic,
+            frameSummary: ctx.frameSummary,
+            userQuery,
+            batch: targetBatch,
+            excludePrompts: [],
+          },
+          controller.signal,
+        ).then((response) => {
+          if (signatureRef.current !== targetSignature || controller.signal.aborted) return;
+          fetchedSignatureRef.current = targetSignature;
+          if (streamedAny) {
+            setQuestions((prev) => mergeBy(prev, response.questions ?? [], (q) => q.question.trim().toLowerCase()));
+            setSources((prev) => mergeBy(prev, response.sources ?? [], (s) => s.url));
+            setWebSearchUsed((prev) => prev || response.webSearchUsed);
+          } else {
+            applyResponse(response, true);
+          }
+        }).catch((fetchError) => {
+          if (controller.signal.aborted || signatureRef.current !== targetSignature) return;
+          if (errorStatus(fetchError) === 401) {
+            setLoginGateUserId(userIdRef.current ?? "__guest__");
+            setError(null);
+          }
+        });
+
+        await Promise.allSettled([streamPromise, structuredPromise]);
+        if (signatureRef.current === targetSignature) setLoading(false);
+        return;
+      }
+
       try {
         const response = await fetchPageAgent(
           {
@@ -519,38 +573,19 @@ export function PageAgentOverlay() {
             frameSummary: ctx.frameSummary,
             userQuery,
             batch: targetBatch,
-            excludePrompts: reset
-              ? []
-              : questions.slice(-15).map((q) => q.question).filter(Boolean),
+            excludePrompts: questions.slice(-15).map((q) => q.question).filter(Boolean),
           },
           controller.signal,
         );
         if (signatureRef.current !== targetSignature || controller.signal.aborted) return;
         fetchedSignatureRef.current = targetSignature;
-        applyResponse(response, reset);
+        applyResponse(response, false);
       } catch (fetchError) {
         if (controller.signal.aborted || signatureRef.current !== targetSignature) return;
         const status = errorStatus(fetchError);
         if (status === 401) {
           setLoginGateUserId(userIdRef.current ?? "__guest__");
           setError(null);
-        } else if (reset && status !== 402 && status !== 403) {
-          const streamed = await streamInto(
-            userQuery?.trim() ||
-              "Provide a concise, high-yield study guide and key exam takeaways for this active page.",
-            [],
-            (accumulated) => {
-              if (signatureRef.current !== targetSignature) return;
-              setHeadline(ctx.pageTitle);
-              setSummary(accumulated);
-              setError(null);
-              batchRef.current = targetBatch;
-              fetchedSignatureRef.current = targetSignature;
-            },
-          );
-          if (!streamed && signatureRef.current === targetSignature) {
-            setError(errorText(fetchError, "Could not reach the AI Page Agent. Tap Retry."));
-          }
         } else {
           setError(errorText(fetchError, "Could not reach the AI Page Agent. Tap Retry."));
         }
@@ -653,29 +688,35 @@ export function PageAgentOverlay() {
       };
 
       try {
-        const response = await fetchPageAgent({
-          route: ctx.route,
-          template: ctx.template,
-          pageTitle: ctx.pageTitle,
-          subject: ctx.subject,
-          topic: ctx.topic,
-          frameSummary: ctx.frameSummary,
-          userQuery: prompt,
-          batch: batchRef.current,
-          excludePrompts: questions.slice(-15).map((q) => q.question).filter(Boolean),
-          history,
+        const streamed = await streamInto(prompt, history, (accumulated, done) => {
+          patchEntry({ loading: false, streaming: !done, headline: prompt, summary: accumulated });
         });
-        if (signatureRef.current !== targetSignature) return;
-        patchEntry({
-          loading: false,
-          headline: response.headline || prompt,
-          theory: response.theory ?? "",
-          summary: response.summary,
-          facts: response.keyFacts ?? [],
-          questions: response.questions ?? [],
-          sources: response.sources ?? [],
-          webSearchUsed: response.webSearchUsed,
-        });
+        if (!streamed && signatureRef.current === targetSignature) {
+          const response = await fetchPageAgent({
+            route: ctx.route,
+            template: ctx.template,
+            pageTitle: ctx.pageTitle,
+            subject: ctx.subject,
+            topic: ctx.topic,
+            frameSummary: ctx.frameSummary,
+            userQuery: prompt,
+            batch: batchRef.current,
+            excludePrompts: questions.slice(-15).map((q) => q.question).filter(Boolean),
+            history,
+          });
+          if (signatureRef.current !== targetSignature) return;
+          patchEntry({
+            loading: false,
+            streaming: false,
+            headline: response.headline || prompt,
+            theory: response.theory ?? "",
+            summary: response.summary,
+            facts: response.keyFacts ?? [],
+            questions: response.questions ?? [],
+            sources: response.sources ?? [],
+            webSearchUsed: response.webSearchUsed,
+          });
+        }
       } catch (followUpError) {
         if (signatureRef.current !== targetSignature) return;
         if (errorStatus(followUpError) === 401) {
@@ -683,16 +724,11 @@ export function PageAgentOverlay() {
           setFollowUps((prev) => prev.filter((_, i) => i !== entryIndex));
           return;
         }
-        const streamed = await streamInto(prompt, history, (accumulated, done) => {
-          patchEntry({ loading: false, streaming: !done, headline: prompt, summary: accumulated });
+        patchEntry({
+          loading: false,
+          streaming: false,
+          error: errorText(followUpError, "Could not get follow-up reply. Try again."),
         });
-        if (!streamed && signatureRef.current === targetSignature) {
-          patchEntry({
-            loading: false,
-            streaming: false,
-            error: errorText(followUpError, "Could not get follow-up reply. Try again."),
-          });
-        }
       } finally {
         if (signatureRef.current === targetSignature) setAsking(false);
       }

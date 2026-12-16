@@ -1338,12 +1338,16 @@ private fun LockedSectionCard(section: CurriculumSection, onGoHome: () -> Unit) 
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Text(
-                    "${section.title} is unavailable on this plan",
+                    "${section.title} will be added soon",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Text(section.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    "${section.title} will be added soon for ${section.minTier.label} members. ${section.description}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 OutlinedButton(onClick = onGoHome) { Text("Go to my home") }
             }
         }

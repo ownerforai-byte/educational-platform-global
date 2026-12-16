@@ -96,6 +96,23 @@ const val KEEP_IT_SHORT_INSTRUCTION =
     "Keep it short now: same topic, same correctness, but compress it to the essentials — the core " +
         "definition, the key formula(e), and one exam-ready line. Drop repetition, keep the 250-word minimum."
 
+/**
+ * The inline Curated Notes chat in the topic screen sends the topic-scoped
+ * overview request as a normal Veer turn (owner 2026-12-16: "trigger the veer
+ * chat directly there … just save it inside as history"). Exposed here so the
+ * tab composes the same sentence the standalone chat would.
+ */
+fun curatedNotesPrompt(
+    classLabel: String,
+    subjectLabel: String,
+    chapterLabel: String,
+    topicTitle: String,
+): String =
+    "Write curated revision notes for $topicTitle — $chapterLabel · $subjectLabel · $classLabel. " +
+        "Give a short overview of the topic, then 20–40 exam-focused bullet notes: key definitions, " +
+        "core formulas, one worked example where it helps, common mistakes and quick self-checks. " +
+        "Keep it exam-ready and compact."
+
 val VEER_CHAT_SUGGESTIONS: List<Pair<String, String>> = listOf(
     "Today's deep plan" to "Build today's deepest study plan from our chat and the NEB Class 11–12 syllabus: subject order, proofs to attempt, misconceptions to kill, and one exam-grade check per focus.",
     "Deep learning map" to "Map my learning history from this chat subject by subject at full depth: what I understand, what is half-formed, and the exact next concept chain to climb.",

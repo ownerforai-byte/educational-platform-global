@@ -22,6 +22,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -62,11 +63,28 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.outlined.Warning
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.content.Intent
 import android.net.Uri
 import com.ravikisan.platform.compose.data.session.SessionManager
+import com.ravikisan.platform.compose.ui.screens.ai.AiHistorySessions
+import com.ravikisan.platform.compose.ui.screens.ai.AiStatusDot
+import com.ravikisan.platform.compose.ui.screens.ai.ChatRole
+import com.ravikisan.platform.compose.ui.screens.ai.GO_DEEPER_INSTRUCTION
+import com.ravikisan.platform.compose.ui.screens.ai.KEEP_IT_SHORT_INSTRUCTION
+import com.ravikisan.platform.compose.ui.screens.ai.VeerChatViewModel
+import com.ravikisan.platform.compose.ui.screens.ai.curatedNotesPrompt
+import com.ravikisan.platform.compose.ui.components.chat.ChatBubble
+import com.ravikisan.platform.compose.ui.components.chat.ChatComposer
+import com.ravikisan.platform.compose.ui.components.chat.ChatThinkingBubble
+import com.ravikisan.platform.compose.ui.theme.RnAccent
 import com.ravikisan.platform.compose.ui.screens.mockexams.local.entranceQuestionsFor
 import com.ravikisan.platform.compose.ui.screens.journal.JournalSyncViewModel
 import com.ravikisan.platform.compose.ui.components.reader.MathText
@@ -254,6 +272,7 @@ fun TopicScreen(
                         "mcq" -> McqTab(mcqs = state.mcqs)
                         "numericals" -> NumericalsTab(
                             exercises = state.exercises,
+                            numericals = state.numericals,
                             practiceQuestions = state.practiceQuestions,
                         )
                         "entrance" -> McqTab(
@@ -264,7 +283,9 @@ fun TopicScreen(
                         "self-check" -> SelfCheckTab(questions = state.selfCheckQuestions)
                         "curated-notes" -> CuratedNotesTab(
                             topicTitle = title,
-                            onAskVeer = { onNavigatePath("/ask") },
+                            classSlug = state.classSlug.ifBlank { classSlug },
+                            subjectSlug = state.subjectSlug.ifBlank { subjectSlug },
+                            chapterLabel = state.chapterTitle.ifBlank { humanizeSlug(state.unitId) },
                         )
                         "related" -> RelatedTopicsTab(
                             labels = state.relatedTopics,
@@ -291,6 +312,7 @@ fun TopicScreen(
                             classSlug = classSlug,
                             subjectSlug = subjectSlug,
                             unitId = unitId,
+                            resolvedUnitId = state.resolvedUnitId,
                             topicSlug = topicSlug,
                             onNavigatePath = onNavigatePath,
                         )
@@ -765,15 +787,22 @@ private fun ResourcesTab(
     classSlug: String,
     subjectSlug: String,
     unitId: String,
+    resolvedUnitId: String,
     topicSlug: String,
     onNavigatePath: (String) -> Unit,
 ) {
     val context = LocalContext.current
     val track = if (classSlug.endsWith("-notes")) classSlug else "$classSlug-notes"
+    // Embed URLs resolve by the website's canonical syllabus unit id (the
+    // backend's `syllabusId`), not the raw DB chapter slug: the site 404s on
+    // a slug that is not an exact/legacy id ("classification-elements" vs
+    // "classification-of-elements-and-periodic-table"). Fall back to the
+    // route's unitId while unresolved or when no syllabus unit matched.
+    val unitSegment = resolvedUnitId.ifBlank { unitId }
     val streamPath = if (topicSlug.isNotBlank()) {
-        "/$track/$subjectSlug/$unitId/$topicSlug?tab=resources#resources"
+        "/$track/$subjectSlug/$unitSegment/$topicSlug?tab=resources#resources"
     } else {
-        "/$track/$subjectSlug/chapters/$unitId#resources"
+        "/$track/$subjectSlug/chapters/$unitSegment#resources"
     }
     val openResource: (TopicResource) -> Unit = { resource ->
         when {
@@ -1008,9 +1037,10 @@ private fun JournalTab(
 @Composable
 private fun NumericalsTab(
     exercises: List<ConceptExercise>,
+    numericals: List<String>,
     practiceQuestions: List<String>,
 ) {
-    if (exercises.isEmpty() && practiceQuestions.isEmpty()) {
+    if (exercises.isEmpty() && numericals.isEmpty() && practiceQuestions.isEmpty()) {
         EmptyTabState("No worked numericals are authored for this topic yet.")
         return
     }
@@ -1112,6 +1142,47 @@ private fun NumericalsTab(
                 }
             }
         }
+        if (numericals.isNotEmpty()) {
+            item {
+                Text(
+                    text = "Additional numericals",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+            itemsIndexed(numericals) { index, numerical ->
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.35f),
+                    ),
+                ) {
+                    Row(
+                        modifier = Modifier.padding(16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.Top,
+                    ) {
+                        Surface(
+                            color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.14f),
+                            shape = RoundedCornerShape(100),
+                        ) {
+                            Text(
+                                text = "${index + 1}",
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.secondary,
+                            )
+                        }
+                        MathText(
+                            text = numerical,
+                            modifier = Modifier.weight(1f),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                }
+            }
+        }
         if (practiceQuestions.isNotEmpty()) {
             item {
                 Text(
@@ -1147,41 +1218,221 @@ private fun NumericalsTab(
 /**
  * Native counterpart of the website's Curated Notes tab
  * (`curated-notes-tab.tsx`): on the web Veer writes compact revision notes
- * from the student's progress and quiz history. Natively the generation
- * stays with Veer chat — this card routes there with the topic named,
- * instead of inventing a second notes generator in the reader.
+ * from the student's progress and quiz history.
+ *
+ * Owner 2026-12-16: "under 'curated notes' currently clicking on it leaves to
+ * veer chat but make it trigger the veer chat directly there giving the
+ * overview there with follow ups like real chat at other place — just save it
+ * inside as history". So this tab IS the chat: one tap sends the topic-scoped
+ * overview request as a normal Veer turn through the SAME
+ * [VeerChatViewModel] the full chat screen uses, so the server saves the
+ * transcript (chat-history sessions) and every follow-up streams here. No
+ * second notes generator, no separate storage.
  */
 @Composable
 private fun CuratedNotesTab(
     topicTitle: String,
-    onAskVeer: () -> Unit,
+    classSlug: String,
+    subjectSlug: String,
+    chapterLabel: String,
+    viewModel: VeerChatViewModel = hiltViewModel(),
 ) {
-    Box(
+    val messages by viewModel.messages.collectAsStateWithLifecycle()
+    val isStreaming by viewModel.isStreaming.collectAsStateWithLifecycle()
+    val phase by viewModel.phase.collectAsStateWithLifecycle()
+    val error by viewModel.error.collectAsStateWithLifecycle()
+    val errorStatus by viewModel.errorStatus.collectAsStateWithLifecycle()
+    val online by viewModel.online.collectAsStateWithLifecycle()
+    val spark by viewModel.spark.collectAsStateWithLifecycle()
+    var input by rememberSaveable { mutableStateOf("") }
+    var sentOverview by rememberSaveable(classSlug, subjectSlug, chapterLabel, topicTitle) {
+        mutableStateOf(false)
+    }
+    // Whether the session's transcript has been loaded at least once (the
+    // greeting alone is not a conversation; the overview must wait for the
+    // saved history so it never fires against a not-yet-loaded thread).
+    var loadedOnce by remember { mutableStateOf(false) }
+    val listState = rememberLazyListState()
+
+    LaunchedEffect(topicTitle) {
+        viewModel.refresh()
+    }
+    // Wait for the shared session's transcript (refresh → restoreActiveSession
+    // → load), then settle the overview decision. The session itself is the
+    // shared Veer thread; opening the same id again would be a no-op, and a
+    // drifted thread is the full chat's business, never this tab's.
+    LaunchedEffect(messages) {
+        if (!loadedOnce && messages.isNotEmpty()) loadedOnce = true
+    }
+    // First visit: send the topic-scoped overview request once. It is a
+    // normal Veer turn, so the server persists it as chat history. The
+    // overview is sent only when the shared thread has no real turns yet, so
+    // a returning student keeps their saved conversation instead of a repeat.
+    LaunchedEffect(loadedOnce, topicTitle, sentOverview) {
+        if (!loadedOnce || sentOverview) return@LaunchedEffect
+        if (isStreaming) return@LaunchedEffect
+        val realTurns = messages.any { it.role == ChatRole.USER } ||
+            viewModel.activeSession.value != AiHistorySessions.VEER
+        if (!realTurns && messages.none { it.role == ChatRole.ASSISTANT && it.text.isNotBlank() && it != VeerChatViewModel.INITIAL_GREETING }) {
+            viewModel.send(
+                curatedNotesPrompt(
+                    classLabel = humanizeSlug(classSlug),
+                    subjectLabel = humanizeSlug(subjectSlug),
+                    chapterLabel = chapterLabel,
+                    topicTitle = topicTitle,
+                ),
+            )
+        }
+        // Marked done either way: a thread with history keeps it untouched,
+        // and the effect must not re-fire on every messages emission.
+        sentOverview = true
+    }
+    val lastAssistantIndex = messages.indexOfLast { it.role == ChatRole.ASSISTANT }
+    val thinking = isStreaming && (
+        messages.lastOrNull()?.let { it.role == ChatRole.ASSISTANT && it.text.isEmpty() } == true ||
+            phase != null
+        )
+    LaunchedEffect(messages.size, messages.lastOrNull()?.text?.length) {
+        if (messages.isNotEmpty()) listState.animateScrollToItem(messages.lastIndex)
+    }
+
+    Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
-        contentAlignment = Alignment.TopCenter,
+            .padding(horizontal = 12.dp),
     ) {
-        Card(modifier = Modifier.fillMaxWidth()) {
-            Column(
-                modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+        // Veer header — same status dot + spark line as the full chat.
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                Modifier
+                    .size(30.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(
+                        Brush.linearGradient(
+                            listOf(MaterialTheme.colorScheme.primary, RnAccent.violet),
+                        ),
+                    ),
+                contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    text = "Curated revision notes",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
+                Icon(
+                    Icons.Filled.AutoAwesome,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                    tint = MaterialTheme.colorScheme.onPrimary,
                 )
+            }
+            Column(Modifier.weight(1f)) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        "Veer · curated notes",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.ExtraBold,
+                    )
+                    AiStatusDot(online = online)
+                }
                 Text(
-                    text = "Veer writes compact revision notes for $topicTitle from your progress and quiz history. Ask Veer here and the notes are written for this topic.",
-                    style = MaterialTheme.typography.bodySmall,
+                    if (!spark.signedIn) "Sign in to keep these notes in your history"
+                    else if (spark.metered) "${spark.remaining}/${spark.limit} sparks left"
+                    else "Unlimited AI sparks · saved to your chat history",
+                    style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
-                Button(onClick = onAskVeer) {
-                    Text("Ask Veer")
+            }
+        }
+
+        // Message stream — the same ChatBubble cards as the full chat.
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = PaddingValues(bottom = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                itemsIndexed(messages, key = { index, message -> "$index-${message.hashCode()}" }) { index, message ->
+                    val isLatestAssistant = message.role == ChatRole.ASSISTANT && index == lastAssistantIndex
+                    ChatBubble(
+                        message = message,
+                        onRegenerate = if (isLatestAssistant && !isStreaming) {
+                            {
+                                messages.lastOrNull { it.role == ChatRole.USER }?.let { viewModel.send(it.text) }
+                            }
+                        } else null,
+                        onDeeper = if (isLatestAssistant && !isStreaming) {
+                            { viewModel.send(GO_DEEPER_INSTRUCTION) }
+                        } else null,
+                        onShorter = if (isLatestAssistant && !isStreaming) {
+                            { viewModel.send(KEEP_IT_SHORT_INSTRUCTION) }
+                        } else null,
+                        onSummarize = if (isLatestAssistant && !isStreaming) {
+                            { viewModel.send(VeerChatViewModel.SUMMARIZE_INSTRUCTION) }
+                        } else null,
+                    )
+                }
+                if (thinking) {
+                    item { ChatThinkingBubble(phase = phase) }
+                }
+                error?.let { message ->
+                    item {
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(MaterialTheme.colorScheme.error.copy(alpha = 0.1f))
+                                .border(
+                                    1.dp,
+                                    MaterialTheme.colorScheme.error.copy(alpha = 0.3f),
+                                    RoundedCornerShape(16.dp),
+                                )
+                                .padding(12.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                Icons.Outlined.Warning,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                                tint = MaterialTheme.colorScheme.error,
+                            )
+                            Text(
+                                message,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.weight(1f),
+                            )
+                            if (errorStatus == 401 || !spark.signedIn) {
+                                // Sign-in is the app shell's job; the topic screen
+                                // cannot navigate there, so the honest line stays.
+                            }
+                        }
+                    }
                 }
             }
         }
+
+        // Composer — the full chat's composer; follow-ups stream in-place.
+        ChatComposer(
+            value = input,
+            onValueChange = { input = it },
+            onSend = {
+                viewModel.send(input)
+                input = ""
+            },
+            onStop = viewModel::stopStreaming,
+            isStreaming = isStreaming,
+            placeholder = "Ask a follow-up about $topicTitle…",
+            footerHint = "Answers stream here and are saved to your Veer chat history.",
+        )
     }
 }
 

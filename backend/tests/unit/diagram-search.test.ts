@@ -76,6 +76,28 @@ describe("questionTerms — which words are worth searching", () => {
     );
     expect(buildDiagramQuery("what is it")).toBe("");
   });
+
+  it("strips the note corpus scaffolding so the diagram slots actually match", () => {
+    // Every bundled note slot is stamped "<title> diagram class N <subject> NEB"
+    // by the corpus builder. Commons search is a pure AND, so the "NEB",
+    // "class N" and the subject slug must all drop or the search returns nothing
+    // and the app shows "No drawn diagram on Commons" for every note.
+    expect(buildDiagramQuery("Unit 4: Drama diagram class 10 english-10 NEB")).toBe(
+      "unit drama diagram",
+    );
+    expect(buildDiagramQuery("Capacitance and Capacitor diagram class 11 physics NEB")).toBe(
+      "capacitance capacitor diagram",
+    );
+    // A maths topic asks for a graph, not a diagram.
+    expect(buildDiagramQuery("Quadratic Functions graph class 11 mathematics NEB")).toBe(
+      "quadratic functions graph",
+    );
+  });
+
+  it("drops a question that is only scaffolding instead of searching for nothing", () => {
+    expect(buildDiagramQuery("diagram class 11 physics NEB")).toBe("");
+    expect(questionTerms("diagram class 11 NEB")).toEqual([]);
+  });
 });
 
 describe("relevanceOf — related to context, or not attached at all", () => {

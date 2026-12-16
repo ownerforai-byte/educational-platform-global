@@ -54,21 +54,48 @@ data class SyllabusUiState(
     val pyqFromCache: Boolean = false,
 )
 
+/**
+ * The syllabus units that ship in the app's bundled note corpus, as unit rows.
+ * A seam: Hilt injects the asset-backed one, JVM tests get [Empty].
+ */
+interface BundledUnitSource {
+    fun units(classSlug: String, subjectSlug: String, startOrder: Int): List<MobileUnitDto>
+
+    object Empty : BundledUnitSource {
+        override fun units(classSlug: String, subjectSlug: String, startOrder: Int) = emptyList<MobileUnitDto>()
+    }
+}
+
 @HiltViewModel
 class SyllabusViewModel @Inject constructor(
     private val repository: SyllabusRepository,
     private val session: SessionStore,
+    private val bundledUnits: BundledUnitSource,
 ) : ViewModel() {
 
     internal var scope: CoroutineScope = viewModelScope
 
-    /** JVM-test seam: the 2-arg form keeps existing tests compiling (guest viewer). */
+    /** JVM-test seam: the 2-arg form keeps existing tests compiling (guest viewer, no corpus). */
     constructor(
         repository: SyllabusRepository,
         scope: CoroutineScope,
         session: SessionStore? = null,
-    ) : this(repository, session ?: GuestSessionStore) {
+    ) : this(repository, session ?: GuestSessionStore, BundledUnitSource.Empty) {
         this.scope = scope
+    }
+
+    /**
+     * The API lists only the units that have a DB chapter row (a partial
+     * subset of the syllabus). Every syllabus unit that ships a bundled note
+     * shard is appended, so the full official list is shown - 17 chemistry
+     * units for class 11, not the 11 with rows.
+     */
+    private fun withBundledUnits(units: List<MobileUnitDto>, classSlug: String?, subjectSlug: String): List<MobileUnitDto> {
+        if (classSlug == null) return units
+        val known = units.map { it.slug }.toSet()
+        val missing = bundledUnits.units(classSlug, subjectSlug, units.size)
+            .filter { u -> known.none { k -> k == u.slug || u.slug.startsWith(k) || k.startsWith(u.slug) } }
+        return units + missing
     }
 
     private val _state = MutableStateFlow(SyllabusUiState())
@@ -126,13 +153,17 @@ class SyllabusViewModel @Inject constructor(
             when (result) {
                 is SyllabusRepository.Result.Fresh -> {
                     val units = result.payload as SyllabusRepository.Payload.Units
-                    _state.value = _state.value.copy(unitsLoading = false, units = units.units, unitsFromCache = false)
+                    _state.value = _state.value.copy(
+                        unitsLoading = false,
+                        units = withBundledUnits(units.units, classSlug, subjectSlug),
+                        unitsFromCache = false,
+                    )
                 }
                 is SyllabusRepository.Result.Cached -> {
                     val units = result.payload as SyllabusRepository.Payload.Units
                     _state.value = _state.value.copy(
                         unitsLoading = false,
-                        units = units.units,
+                        units = withBundledUnits(units.units, classSlug, subjectSlug),
                         unitsFromCache = true,
                     )
                 }

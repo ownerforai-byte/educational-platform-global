@@ -13,6 +13,7 @@ import com.ravikisan.platform.compose.core.stream.SseClient
 import com.ravikisan.platform.compose.data.api.AdminApi
 import com.ravikisan.platform.compose.data.api.AiApi
 import com.ravikisan.platform.compose.data.auth.AndroidFirebaseAuthBridge
+import com.ravikisan.platform.compose.data.auth.FirebaseAuthBridge
 import com.ravikisan.platform.compose.data.api.AuthRepository
 import com.ravikisan.platform.compose.data.api.ClusterEApi
 import com.ravikisan.platform.compose.data.api.CorpusApi
@@ -190,8 +191,19 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideAuthRepository(api: RnApi, session: SessionManager): AuthRepository =
-        AuthRepository(api, session, AndroidFirebaseAuthBridge())
+    fun provideBundledUnitSource(source: com.ravikisan.platform.compose.data.repository.AssetBundledUnitSource): com.ravikisan.platform.compose.ui.screens.study.BundledUnitSource = source
+
+    @Provides
+    @Singleton
+    fun provideFirebaseAuthBridge(): FirebaseAuthBridge = AndroidFirebaseAuthBridge()
+
+    @Provides
+    @Singleton
+    fun provideAuthRepository(
+        api: RnApi,
+        session: SessionManager,
+        firebaseAuth: FirebaseAuthBridge,
+    ): AuthRepository = AuthRepository(api, session, firebaseAuth)
 
     @Provides
     @Singleton

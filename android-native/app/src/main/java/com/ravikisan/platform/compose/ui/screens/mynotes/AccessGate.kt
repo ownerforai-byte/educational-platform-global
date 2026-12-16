@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -64,17 +65,43 @@ private val PLUS_ALIASES = setOf("plus", "plus_20")
 /** Whether [level] reaches at least [min] (guest = 0, owner = 4). */
 fun hasLevel(level: AccessLevel, min: AccessLevel): Boolean = level.rank >= min.rank
 
+/** Map the study-side ladder onto the access-gate ladder (same five rungs). */
+fun studyToAccessLevel(level: com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel): AccessLevel =
+    when (level) {
+        com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.GUEST -> AccessLevel.GUEST
+        com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.MEMBER -> AccessLevel.MEMBER
+        com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.PLUS -> AccessLevel.PLUS
+        com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.PRO -> AccessLevel.PRO
+        com.ravikisan.platform.compose.ui.screens.study.StudyAccessLevel.OWNER -> AccessLevel.OWNER
+    }
+
 /**
- * The website's locked section card (SparkGate route mode): greyed, disabled,
- * "{title} is unavailable on this plan" / "Available to {label} and above" /
- * the section description / a single "Go to my home" action.
+ * The website's locked section card (SparkGate route mode) — two variants:
+ *
+ *  - signed out: "Please sign in" with a Sign in action, because nothing above
+ *    Guest is reachable without an account;
+ *  - signed in below the rung: "will be added soon", naming the tier it opens
+ *    to, instead of "unavailable on this plan".
+ *
+ * [current] is the viewer's rung and [required] the rung this section needs;
+ * callers that only know "locked" can omit both and get the signed-in copy.
  */
 @Composable
 fun SectionLockedCard(
     title: String,
     description: String,
     onGoHome: () -> Unit,
+    current: AccessLevel = AccessLevel.MEMBER,
+    required: AccessLevel = AccessLevel.MEMBER,
+    onSignIn: (() -> Unit)? = null,
 ) {
+    val signedOut = current == AccessLevel.GUEST
+    val heading = if (signedOut) "Please sign in" else "$title will be added soon"
+    val body = if (signedOut) {
+        "$title is part of the member area. Sign in with your account to open it."
+    } else {
+        "$title will be added soon for ${required.label} members. $description"
+    }
     Column(
         Modifier
             .fillMaxWidth()
@@ -91,18 +118,21 @@ fun SectionLockedCard(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Text(
-                    "$title is unavailable on this plan",
+                    heading,
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                 )
                 Text(
-                    description,
+                    body,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                 )
+                if (signedOut && onSignIn != null) {
+                    Button(onClick = onSignIn) { Text("Sign in") }
+                }
                 OutlinedButton(onClick = onGoHome) { Text("Go to my home") }
             }
         }

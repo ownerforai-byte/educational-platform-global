@@ -23,6 +23,9 @@ data class PracticalSubject(
     val units: List<PracticalUnit>,
 ) {
     val experimentCount: Int get() = units.sumOf { it.experiments.size }
+
+    /** Experiments in this subject that ship an interactive lab. */
+    val labCount: Int get() = units.sumOf { unit -> unit.experiments.count { it.lab != null } }
 }
 
 data class PracticalUnit(
@@ -43,6 +46,25 @@ data class PracticalExperiment(
     val result: String,
     val precautions: List<String>,
     val labHref: String?,
+    /** Interactive lab summary merged from the web lab registry (null when the
+     *  experiment has no interactive lab yet). */
+    val lab: PracticalLabInfo?,
+)
+
+/**
+ * Summary of the interactive lab that backs an experiment on the website
+ * (`frontend/lib/practical-lab/`). `numeric` labs run a live observation
+ * table + calculation; `observation` labs are record-and-inference sheets.
+ * The full interactive engine runs on the website; this summary powers the
+ * native badge, the lab card and the "open on web" action.
+ */
+data class PracticalLabInfo(
+    val mode: String,
+    val title: String,
+    val goal: String,
+    val instrument: String,
+    val formula: String,
+    val tips: List<String>,
 )
 
 private fun JsonElement.text(key: String): String =
@@ -79,6 +101,16 @@ fun practicalSubjects(root: JsonElement): List<PracticalSubject> =
                             result = e.text("result"),
                             precautions = e.lines("precautions"),
                             labHref = e.text("labHref").takeIf { it.isNotBlank() },
+                            lab = ((e as? JsonObject)?.get("lab") as? JsonObject)?.let { lab ->
+                                PracticalLabInfo(
+                                    mode = lab.text("mode").ifBlank { "numeric" },
+                                    title = lab.text("title"),
+                                    goal = lab.text("goal"),
+                                    instrument = lab.text("instrument"),
+                                    formula = lab.text("formula"),
+                                    tips = lab.lines("tips"),
+                                )
+                            },
                         )
                     },
                 )

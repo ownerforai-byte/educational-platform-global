@@ -71,6 +71,8 @@ fun DownloadsScreen(
             title = "Offline Study",
             description = "Save units offline inside the app — notes, past questions, drills and formulas stored on your device.",
             onGoHome = onGoHome,
+            current = state.access,
+            required = AccessLevel.OWNER,
         )
         return
     }

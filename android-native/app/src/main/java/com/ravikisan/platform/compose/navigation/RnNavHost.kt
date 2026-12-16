@@ -287,6 +287,7 @@ object Routes {
     const val LEGAL_DELETE_ACCOUNT = "legal/delete-account"
     const val FORGOT_PASSWORD = "forgot-password"
     const val RESET_PASSWORD = "reset-password?code={code}&oobCode={oobCode}"
+    const val CHANGE_PASSWORD = "change-password"
     const val SCHOOL = "school"
     const val TEACHERS = "teachers"
     const val PARENTS = "parents"
@@ -881,8 +882,11 @@ fun RnNavHost() {
         } else {
             com.ravikisan.platform.compose.ui.screens.mynotes.SectionLockedCard(
                 title = "AI Tools",
-                description = "Veer chat, quizzes, diagrams and the AI studio are not included in your plan.",
+                description = "Veer chat, quizzes, diagrams and the AI studio.",
                 onGoHome = { goTopLevel(Routes.HOME) },
+                current = com.ravikisan.platform.compose.ui.screens.mynotes.studyToAccessLevel(shellState.access),
+                required = com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel.PLUS,
+                onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
             )
         }
     }
@@ -987,8 +991,11 @@ fun RnNavHost() {
         } else {
             com.ravikisan.platform.compose.ui.screens.mynotes.SectionLockedCard(
                 title = label,
-                description = "$label is not included in your plan. See Plans for what each plan includes.",
+                description = "$label is available from the ${required.label} plan onwards.",
                 onGoHome = { goTopLevel(Routes.HOME) },
+                current = com.ravikisan.platform.compose.ui.screens.mynotes.studyToAccessLevel(shellState.access),
+                required = com.ravikisan.platform.compose.ui.screens.mynotes.studyToAccessLevel(required),
+                onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
             )
         }
     }
@@ -1279,6 +1286,13 @@ fun RnNavHost() {
                     onRequestNewLink = { navController.navigateSafely(Routes.FORGOT_PASSWORD) },
                 )
             }
+            composable(Routes.CHANGE_PASSWORD) {
+                // Signed-in password change (Settings -> Change password). The
+                // Firebase SDK re-authenticates with the current password first.
+                com.ravikisan.platform.compose.ui.screens.auth.ChangePasswordScreen(
+                    onBack = { navController.popBackSafely() },
+                )
+            }
             composable(Routes.AUTH_SIGNUP) {
                 SignupScreen(
                     onSignedUp = {
@@ -1359,6 +1373,11 @@ fun RnNavHost() {
                             navController.navigateSafely(Routes.topic(cs, ss, ui, ts))
                         },
                         onNavigatePath = openPath,
+                        onOpenUrl = { url ->
+                            runCatching {
+                                appContext.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)))
+                            }
+                        },
                     )
                 }
             }
@@ -1425,6 +1444,14 @@ fun RnNavHost() {
                             webPath.isNotEmpty() -> navController.navigateSafely(
                                 Routes.webPage(webPath, set.title),
                             )
+                        }
+                    },
+                    onOpenResources = {
+                        // The Resource Vault is Pro-tier: a guest goes to sign-in first.
+                        if (shellState.access.rank < StudyAccessLevel.PRO.rank) {
+                            navController.navigateSafely(Routes.AUTH_LOGIN)
+                        } else {
+                            navController.navigateSafely(Routes.RESOURCES)
                         }
                     },
                 )
@@ -2002,6 +2029,11 @@ fun RnNavHost() {
                         onOpenSubject = { slug -> openNativeRoute(Routes.practical(slug)) },
                         onOpenExperiment = { slug, exp ->
                             openNativeRoute(Routes.practical(slug, exp))
+                        },
+                        onOpenLab = { slug, exp ->
+                            navController.navigateSafely(
+                                Routes.webPage("/practical/$slug/$exp", "Interactive Lab"),
+                            )
                         },
                     )
                 }

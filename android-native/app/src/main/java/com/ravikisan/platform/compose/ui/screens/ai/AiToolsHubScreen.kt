@@ -345,7 +345,7 @@ fun AiToolsHubScreen(
                             )
                         } else {
                             Text(
-                                if (state.user == null) "Sign in to use" else "Not included in your plan",
+                                if (state.user == null) "Please sign in" else "Coming soon",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (state.user == null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                             )

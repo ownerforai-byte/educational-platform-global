@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
 import com.ravikisan.platform.compose.ui.screens.mynotes.SectionLockedCard
 
 /**
@@ -43,6 +44,8 @@ fun ExamTrackScreen(
             title = data?.title ?: "Exam Track",
             description = "Entrance and board exam preparation maps.",
             onGoHome = onGoHome,
+            current = viewModel.tier,
+            required = AccessLevel.PLUS,
         )
         return
     }

@@ -310,7 +310,7 @@ fun CertificatesScreen(
                 )
             }
             !hasStudyLevel(state.access, StudyAccessLevel.PLUS) -> item {
-                ProgressLockedCard("Certificates", "Upgrade to track and display your subject certificates.", onGoHome)
+                ProgressLockedCard("Certificates", "Certificates will be added soon for Plus members. Track and display your subject certificates.", onGoHome)
             }
             else -> {
                 if (state.fromCache) item { ProgressOfflineBanner() }

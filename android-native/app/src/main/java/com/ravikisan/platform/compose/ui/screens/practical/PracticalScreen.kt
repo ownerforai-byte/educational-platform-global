@@ -85,6 +85,8 @@ fun PracticalScreen(
     onGoHome: () -> Unit = {},
     onOpenSubject: (String) -> Unit = {},
     onOpenExperiment: (String, String) -> Unit = { _, _ -> },
+    /** Opens the experiment's live interactive lab (website surface) in the in-app WebView. */
+    onOpenLab: (String, String) -> Unit = { _, _ -> },
     viewModel: CorpusViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -119,7 +121,7 @@ fun PracticalScreen(
             bundledSubjects.isNotEmpty() -> {
                 // Offline-first: the whole practical corpus ships in the APK, so
                 // the manuals render immediately with no network at all.
-                PracticalBody(bundledSubjects, subjectSlug, experimentSlugParam, onOpenSubject, onOpenExperiment)
+                PracticalBody(bundledSubjects, subjectSlug, experimentSlugParam, onOpenSubject, onOpenExperiment, onOpenLab)
             }
             else -> {
                 if (state.fromCache) ProgressOfflineBanner()
@@ -127,7 +129,7 @@ fun PracticalScreen(
                 if (subjects.isEmpty()) {
                     ProgressErrorCard("Nothing to show", "This catalog has no readable records.") { refreshKey++ }
                 } else {
-                    PracticalBody(subjects, subjectSlug, experimentSlugParam, onOpenSubject, onOpenExperiment)
+                    PracticalBody(subjects, subjectSlug, experimentSlugParam, onOpenSubject, onOpenExperiment, onOpenLab)
                 }
             }
         }
@@ -141,6 +143,7 @@ private fun PracticalBody(
     experimentSlugParam: String?,
     onOpenSubject: (String) -> Unit,
     onOpenExperiment: (String, String) -> Unit,
+    onOpenLab: (String, String) -> Unit,
 ) {
     if (subjectSlug == null) {
         SubjectGrid(subjects, onOpenSubject)
@@ -162,7 +165,7 @@ private fun PracticalBody(
     if (found == null) {
         ProgressErrorCard("Experiment not found", "The requested practical experiment is not in this subject.")
     } else {
-        PracticalNotebook(found.first, found.second, subject.name)
+        PracticalNotebook(found.first, found.second, subject.slug, subject.name, onOpenLab)
     }
 }
 
@@ -222,6 +225,14 @@ private fun SubjectGrid(subjects: List<PracticalSubject>, onOpenSubject: (String
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary,
                     )
+                    if (subject.labCount > 0) {
+                        Text(
+                            "⚡ ${subject.labCount} interactive labs",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.tertiary,
+                        )
+                    }
                 }
             }
         }
@@ -420,6 +431,14 @@ private fun SubjectDetail(subject: PracticalSubject, onOpenExperiment: (String) 
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
+                        if (experiment.lab != null) {
+                            Text(
+                                "⚡ Interactive lab",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.tertiary,
+                            )
+                        }
                     }
                 }
             }
@@ -440,7 +459,13 @@ private fun SubjectDetail(subject: PracticalSubject, onOpenExperiment: (String) 
 }
 
 @Composable
-private fun PracticalNotebook(unit: PracticalUnit, experiment: PracticalExperiment, subjectName: String) {
+private fun PracticalNotebook(
+    unit: PracticalUnit,
+    experiment: PracticalExperiment,
+    subjectSlug: String,
+    subjectName: String,
+    onOpenLab: (String, String) -> Unit,
+) {
     // Practical record and mind map are two separate views of the same experiment.
     var showMindMap by rememberSaveable(unit.id, experiment.title) { mutableStateOf(false) }
     LazyColumn(
@@ -490,6 +515,35 @@ private fun PracticalNotebook(unit: PracticalUnit, experiment: PracticalExperime
                 )
             }
             return@LazyColumn
+        }
+        experiment.lab?.let { lab ->
+            item(key = "lab-card") {
+                Card(modifier = Modifier.fillMaxWidth(), shape = RnShapes.lg) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Text(
+                            "⚡ INTERACTIVE LAB · " +
+                                if (lab.mode == "observation") "RECORD SHEET" else "LIVE CALCULATION",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                        Text(lab.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        Text(lab.goal, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (lab.instrument.isNotBlank()) {
+                            Text(lab.instrument, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        if (lab.formula.isNotBlank()) {
+                            Text(lab.formula, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
+                        }
+                        lab.tips.forEach { tip ->
+                            Text("• $tip", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        TextButton(onClick = { onOpenLab(subjectSlug, experimentSlug(experiment.title)) }) {
+                            Text("Open the live lab →")
+                        }
+                    }
+                }
+            }
         }
         item { NotebookSection("1. Aim / Objective", listOf(experiment.aim)) }
         if (experiment.requirement.isNotEmpty()) item { NotebookSection("2. Apparatus & Chemicals Required", experiment.requirement, bullet = true) }

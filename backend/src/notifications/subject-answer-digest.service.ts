@@ -14,17 +14,16 @@ import { answerHtml, answerRecipients } from "./pyq-reminder.service.js";
 /**
  * 15-minute Veer answer digest.
  *
- * Every 15 minutes Veer writes SIX 8-mark questions, ONE from each of the six
- * subjects (ordered by chapter, prioritising the most important, conceptual
- * and past-year questions; grade 11 first). Each gets a full NEB-exam answer,
- * and real diagram images are attached from Google Images (when configured)
- * or Wikimedia Commons. The set is saved as a chat session (so it opens in
- * the app and on the website) and emailed in full to the configured Gmail
- * recipients, since a push can only carry a couple of lines.
+ * Every 15 minutes Veer writes ONE solved 8-mark question per subject, drawn
+ * from the whole six-subject syllabus (any chapter, grade 11 or 12), each
+ * with a full NEB-exam answer, and real diagram images from Google Images
+ * (when configured) or Wikimedia Commons. Subjects rotate per run
+ * (run = slot % subjectCount) so each run leads with a different subject. The
+ * set is saved as a chat session (so it opens in the app and on the website)
+ * and emailed in full to the configured Gmail recipients, since a push can
+ * only carry a couple of lines.
  */
 
-/** Six subjects → six questions, one each. */
-export const QUESTIONS_PER_SET = 6;
 export const MARKS_PER_QUESTION = 8;
 export const MIN_DIAGRAMS_PER_SET = 5;
 /** The 15-minute cadence: slot = minutes of the UTC day / 15. */
@@ -316,15 +315,15 @@ Respond in Markdown, one block per subject in the order given:
 <A full NEB-style answer: define the key terms, state the law/theory, derive or solve with numbered steps and a reason per step, show substitution and units for numericals, and end with the final result. Aim for everything a full-marks answer needs.>
 
 CHOOSING EACH QUESTION (one per subject):
-- The prompt names the chapter to cover for each subject: cover THAT chapter, and within it prioritise the most important, conceptual and past-year questions.
-- When no chapter is named, pick that subject's earliest chapter in increasing order.
-- Grade 11 (class 11) questions come first for now; use grade 12 only when grade 11 has nothing suitable for that subject.
+- Draw from the WHOLE subject (any chapter, grade 11 or 12), not a fixed chapter.
+- The prompt names the chapter to start from: prefer a question in THAT chapter, and move on to the rest of the subject when it is exhausted.
+- Prefer the most important, conceptual and past-year questions.
 - If past-year questions are supplied for a subject, model yours on them (never copy verbatim).
 
 RULES:
-- Exactly ${QUESTIONS_PER_SET} questions, one per subject, each worth ${MARKS_PER_QUESTION} marks.
+- Exactly one question per subject, each worth ${MARKS_PER_QUESTION} marks.
 - Write almost every detail: in brackets add the short justification or the value used, e.g. "F = ma (Newton's second law, m in kg, a in m/s²)".
-- Use $...$ LaTeX for mathematics and chemical equations, and \`\`\`math fences for display equations.
+- MATH: put every formula, number-with-unit and chemical equation in $...$ LaTeX (\\ce{...} for chemistry). Never write raw symbols like ^, _, \\, or $ without a matching pair in prose.
 - Markdown tables (with the key terms in bold) are welcome wherever a comparison is clearer than prose.
 - Never invent a fact, formula or unit.
 - Do NOT write SVG or any diagram code: real diagrams are attached from Google Images / Wikimedia Commons by the platform.`;
@@ -357,7 +356,7 @@ function buildDigestPrompt(
 
 ${subjectLines}
 
-For each subject: stay inside the named chapter when one is given, ground the question in the app's chapter content above, and enrich it with the syllabus and web/Google knowledge (official NEB sources, standard textbooks); within the chapter prioritise the most important, conceptual and past-year questions; grade 11 first. Write everything in ENGLISH only, even for Nepali-language subjects (quote Nepali text only when the question itself requires it).
+For each subject: start from the named chapter when one is given, then draw on the WHOLE subject (all chapters, grade 11 and 12), ground the question in the app's chapter content above, and enrich it with the syllabus and web/Google knowledge (official NEB sources, standard textbooks). Write everything in ENGLISH only, even for Nepali-language subjects (quote Nepali text only when the question itself requires it).
 
 NEVER REPEAT A QUESTION ALREADY SENT (ask a genuinely different question, same NEB/CEE scope and style):
 ${usedQuestions.length ? usedQuestions.slice(-120).map((question, index) => `${index + 1}. ${question}`).join("\n") : "Nothing sent yet."}
@@ -424,20 +423,21 @@ const ACCURACY_REVIEW_PROMPT = `You are a strict NEB examiner reviewing a solved
 - factual or conceptual errors, wrong laws, formulas, units or final results;
 - missing working steps or missing final answers;
 - the 8-mark total per question (marks shown match the depth of the answer);
-- invented facts (remove or replace them with the correct syllabus content).
+- invented facts (remove or replace them with the correct syllabus content);
+- math that is not wrapped in $...$ (wrap every formula, value and chemical equation).
 Keep everything that is already correct. No commentary, only the revised set.`;
 
 const POLISH_REVIEW_PROMPT = `You are an NEB paper editor. Return the COMPLETE revised set (same Markdown structure), improving:
 - EMPHASIS: key terms in **bold** at first use; the examinable phrase of each definition highlighted with ==...==;
 - TABLES: wherever two or more things are compared, convert the prose into a markdown table with the key terms bold;
-- FORMATTING: clean headings, numbered steps, $...$ LaTeX for all math and \\ce{...} for chemical equations;
+- FORMATTING: clean headings, $...$ LaTeX for all math and \\ce{...} for chemical equations (also inside tables and lists);
 - GUIDANCE: one short "Exam tip" line at the end of each answer (how it is marked / what students lose marks for);
 - WORD ACCURACY: precise NEB terminology, no filler.
 Keep the content and marks intact. No commentary, only the revised set.`;
 
-const FINAL_REVIEW_PROMPT = `You are the final NEB examiner approving a set for students. You receive the set and two review reports. Return the FINAL COMPLETE set in the same Markdown structure, applying every correction that is right and rejecting any that is wrong, then verify:
+const FINAL_REVIEW_PROMPT = `You are the final NEB examiner approving a set for students. You receive the set and two review reports. Return the FINAL COMPLETE set in the same Markdown structure, applying every correction that is right and rejecting any that are wrong, then verify:
 - exactly one question per subject, 8 marks each, fully solved;
-- emphasis (**bold** terms, ==highlights==), tables where a comparison belongs, LaTeX math;
+- emphasis (**bold** terms, ==highlights==), tables where a comparison belongs, LaTeX math inside $...$;
 - an exam tip per answer.
 Output only the final set.`;
 
@@ -564,10 +564,13 @@ export async function sendSubjectAnswerDigest(
   // still respect quiet hours.
   const now = opts.now ?? new Date();
 
-  // One question from each of the six subjects, in the catalogue's order.
+  // One concept from each of the six subjects. The run rotates the starting
+  // subject (run = slot % subjectCount) so every run leads with a different
+  // one while all six stay covered.
   const allSubjects = await listAnswerSubjects();
   if (allSubjects.length === 0) return { sent: false, reason: "No subjects available" };
-  const subjects = allSubjects.slice(0, QUESTIONS_PER_SET);
+  const rotation = slotOf15(now) % allSubjects.length;
+  const subjects = [...allSubjects.slice(rotation), ...allSubjects.slice(0, rotation)];
 
   const pyqEntries = await Promise.all(
     subjects.map(async (subject) => [subject, await samplePyqPrompts(subject)] as const),

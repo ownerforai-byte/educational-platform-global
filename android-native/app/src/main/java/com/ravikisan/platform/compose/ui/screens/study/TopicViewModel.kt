@@ -73,6 +73,14 @@ data class TopicUiState(
     val chapterTitle: String = "",
     /** Fallback website path: `/$classSlug/$subjectSlug/chapters/$unitId/topics/$topicSlug`. */
     val webPath: String = "",
+    /**
+     * Canonical website syllabus unit id for this chapter, or empty while the
+     * units payload has not resolved one. Website embed URLs MUST use it when
+     * non-empty: the site resolves chapter/topic routes by exact unit id (or
+     * legacy `unit-N`), so a URL built from the raw DB slug 404s whenever the
+     * two differ ("classification-elements" vs the syllabus id).
+     */
+    val resolvedUnitId: String = "",
     val noteTitle: String = "",
     val noteIntro: String = "",
     val sections: List<ReaderSectionUi> = emptyList(),
@@ -81,6 +89,10 @@ data class TopicUiState(
     val mcqs: List<TopicMcq> = emptyList(),
     /** Worked exercises (concept `exercises`) — the Numericals tab source. */
     val exercises: List<ConceptExercise> = emptyList(),
+    /** Authored numerical problems (concept `numericals`) — Numericals tab's second card list. */
+    val numericals: List<String> = emptyList(),
+    /** Authored formula lines (concept `formulas`). */
+    val formulas: List<String> = emptyList(),
     /** Authored practice questions (concept `practiceQuestions`) — Numericals footer. */
     val practiceQuestions: List<String> = emptyList(),
     /** Documents filed under this chapter (unit-scoped, like the web shelf). */
@@ -119,6 +131,10 @@ data class RavikishanConceptField(
     val examShortTricks: List<String> = emptyList(),
     val practiceQuestions: List<String> = emptyList(),
     val exercises: List<ConceptExercise> = emptyList(),
+    /** `numericals` — authored step-by-step numerical problems (verbatim lines). */
+    val numericals: List<String> = emptyList(),
+    /** `formulas` — authored formula lines. */
+    val formulas: List<String> = emptyList(),
     /** `related` — related-topic labels. */
     val related: List<String> = emptyList(),
     /** `bounds` — "Bounds & Limits": where the formula stops being valid. */
@@ -236,6 +252,7 @@ class TopicViewModel @Inject constructor(
         //    route's unitId and the catalog. Matching is case-insensitive
         //    end-to-end (unit ids are lower-case slugs; titles are not).
         var chapterTitle = titleFromSlug(unitId).lowercase()
+        var resolvedUnitId = ""
         when (val unitsResult = repository.loadUnits(subjectSlug, classSlug)) {
             is SyllabusRepository.Result.Unavailable -> error = unitsResult.message
             else -> {
@@ -247,6 +264,9 @@ class TopicViewModel @Inject constructor(
                     }
                 if (unit != null) {
                     chapterTitle = unit.title
+                    // Website unit id for embed URLs (the backend resolved it
+                    // against the web syllabus source; empty = keep the slug).
+                    resolvedUnitId = unit.syllabusId?.trim().orEmpty()
                     // F1's units payload carries the official topic titles:
                     // prefer the syllabus title over a slug-derived one.
                     syllabusTopicTitle = unit.topics
@@ -383,6 +403,7 @@ class TopicViewModel @Inject constructor(
             error = error,
             topicTitle = topicTitle.ifBlank { titleFromSlug(topicSlug) },
             chapterTitle = chapterTitle,
+            resolvedUnitId = resolvedUnitId,
             noteTitle = if (useConcept) {
                 conceptTitle.ifBlank { topicTitle }
             } else {
@@ -393,6 +414,8 @@ class TopicViewModel @Inject constructor(
             selfCheckQuestions = concept?.quick3.orEmpty().take(3),
             mcqs = concept?.mcqs.orEmpty(),
             exercises = concept?.exercises.orEmpty(),
+            numericals = concept?.numericals.orEmpty(),
+            formulas = concept?.formulas.orEmpty(),
             practiceQuestions = concept?.practiceQuestions.orEmpty(),
             resources = resources,
             relatedTopics = concept?.related.orEmpty(),
@@ -647,6 +670,8 @@ class TopicViewModel @Inject constructor(
                         )
                     }
                 },
+                numericals = cleanLines(data.numericals),
+                formulas = cleanLines(data.formulas),
                 related = cleanLines(data.related),
                 bounds = cleanLines(data.bounds),
                 examNotes = cleanLines(data.examNotes),

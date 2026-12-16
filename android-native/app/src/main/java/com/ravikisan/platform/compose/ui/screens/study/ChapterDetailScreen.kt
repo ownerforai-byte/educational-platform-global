@@ -25,7 +25,10 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import com.ravikisan.platform.compose.data.local.JournalEntry
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -34,6 +37,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -61,9 +65,15 @@ fun ChapterDetailScreen(
     onBack: () -> Unit = {},
     onOpenTopic: (classSlug: String, subjectSlug: String, unitId: String, topicSlug: String) -> Unit = { _, _, _, _ -> },
     onNavigatePath: (String) -> Unit = {},
+    onOpenUrl: (String) -> Unit = {},
     viewModel: SyllabusViewModel = hiltViewModel(),
+    extrasViewModel: ChapterExtrasViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val extras by extrasViewModel.state.collectAsStateWithLifecycle()
+    LaunchedEffect(classSlug, subjectSlug, unitId) {
+        extrasViewModel.open(classSlug, subjectSlug, unitId)
+    }
 
     LaunchedEffect(subjectSlug, classSlug) {
         // The units payload now carries each unit's official topics (real
@@ -74,6 +84,45 @@ fun ChapterDetailScreen(
 
     val unit = state.units.firstOrNull { it.id == unitId }
         ?: state.units.firstOrNull { it.slug == unitId }
+
+    // The bundled note corpus is the offline source of truth: all notes ship in
+    // assets/notes, so an empty or unavailable units API must not hide them.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val noteIndex = remember { com.ravikisan.platform.compose.ui.screens.notes.loadNoteIndex(context) }
+    val classDir = classSlug.removeSuffix("-notes")
+    val bundledTopics = remember(noteIndex, classDir, subjectSlug, unitId, unit?.slug) {
+        val subject = noteIndex.classes.firstOrNull { it.slug == classDir }
+            ?.subjects?.firstOrNull { it.slug == subjectSlug }
+            ?: return@remember emptyList()
+        val match = subject.units.firstOrNull { it.slug == unitId || it.slug == unit?.slug }
+            ?: subject.units.firstOrNull { u ->
+                val a = u.slug.replace("-", "")
+                val b = unitId.replace("-", "")
+                a == b || a.startsWith(b) || b.startsWith(a)
+            }
+            ?: return@remember emptyList()
+        match.topics.filter { it.slug.isNotBlank() && it.slug != "_placeholder" }
+    }
+    var openedTopic by rememberSaveable(unitId) { mutableStateOf<String?>(null) }
+    val subjectShard = remember(noteIndex, classDir, subjectSlug) {
+        noteIndex.classes.firstOrNull { it.slug == classDir }
+            ?.subjects?.firstOrNull { it.slug == subjectSlug }
+            ?.shard.orEmpty()
+    }
+    val openedNote = if (openedTopic != null && subjectShard.isNotBlank()) {
+        val shard = remember(openedTopic, subjectShard) {
+            com.ravikisan.platform.compose.ui.screens.notes.loadNoteShard(context, subjectShard)
+        }
+        shard.notes.firstOrNull { it.topicSlug == openedTopic || it.id.endsWith("/${openedTopic}") }
+    } else null
+    if (openedNote != null) {
+        com.ravikisan.platform.compose.ui.screens.notes.NoteReader(
+            note = openedNote,
+            unitGuide = null,
+            onBack = { openedTopic = null },
+        )
+        return
+    }
     val displayTitle = unit?.title ?: unitId
         .replace('-', ' ')
         .replaceFirstChar { it.titlecase() }
@@ -136,12 +185,28 @@ fun ChapterDetailScreen(
                 // curriculum order. Slugs come from the backend's port of
                 // the website's slugifySyllabusTopic, so every card opens a
                 // topic slug the web static-params route actually has.
-                val topics = unit.topics
+                // Whichever source knows more topics wins: the API in official
+                // order, the bundled corpus when the API only carries its
+                // placeholder row - so notes are never hidden.
+                val apiTopics = unit.topics
                     .filter { it.slug.isNotBlank() && it.title.isNotBlank() }
                     .sortedBy { it.order }
-                    .mapIndexed { index, topic ->
-                        ChapterTopicItem(number = index + 1, title = topic.title, slug = topic.slug)
+                val topics = (
+                    if (apiTopics.size >= bundledTopics.size) apiTopics.map { it.title to it.slug }
+                    else bundledTopics.map { it.title to it.slug }
+                    )
+                    .distinctBy { it.second }
+                    .mapIndexed { index, (title, slug) ->
+                        ChapterTopicItem(number = index + 1, title = title, slug = slug)
                     }
+                // Website embed URLs resolve by the canonical syllabus unit id
+                // the backend matched (`syllabusId`), never the raw DB chapter
+                // slug: the site 404s on a slug that is not an exact/legacy id
+                // ("classification-elements" vs
+                // "classification-of-elements-and-periodic-table"). Fall back
+                // to the route's unitId while unresolved or when no syllabus
+                // unit matched.
+                val unitSegment = unit.syllabusId?.trim()?.takeIf { it.isNotEmpty() } ?: unitId
 
                 LazyColumn(
                     modifier = Modifier
@@ -222,70 +287,36 @@ fun ChapterDetailScreen(
                             TopicCard(
                                 topic = topic,
                                 onClick = {
-                                    onOpenTopic(classSlug, subjectSlug, unitId, topic.slug)
+                                    // A bundled note opens in-app (works offline);
+                                    // otherwise the routed topic screen is used.
+                                    if (bundledTopics.any { it.slug == topic.slug }) {
+                                        openedTopic = topic.slug
+                                    } else {
+                                        onOpenTopic(classSlug, subjectSlug, unitSegment, topic.slug)
+                                    }
                                 },
                             )
                         }
                     }
 
-                    item(key = "chapter-resources") {
-                        // Force-web embed, NOT onNavigatePath: the chapter
-                        // web path now resolves (F2's resolver) back to this
-                        // very CHAPTER_DETAIL destination, so navigating to
-                        // it looped onto itself. EmbeddedWebsiteContent loads
-                        // WEB_ORIGIN+path directly — the StudyUnitScreen /
-                        // TopicScreen Details precedent for forcing web
-                        // content inside a native screen — bypassing the
-                        // resolver without changing its semantics. The web
-                        // chapter page carries id="resources"
-                        // (chapter-detail-view.tsx), so the anchor lands on
-                        // its streamed PDF blocks. Internal links stay inside
-                        // the embed (no onNavigatePath override).
-                        var showWebResources by rememberSaveable(classSlug, subjectSlug, unitId) {
-                            mutableStateOf(true)
-                        }
-                        Card(modifier = Modifier.fillMaxWidth()) {
-                            Column(
-                                modifier = Modifier.padding(16.dp),
-                                verticalArrangement = Arrangement.spacedBy(10.dp),
-                            ) {
-                                Text(
-                                    text = "Chapter Resources",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                )
-                                Text(
-                                    text = "Streamed PDFs and documents for this chapter on the website.",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                                OutlinedButton(
-                                    onClick = { showWebResources = !showWebResources },
-                                    modifier = Modifier.fillMaxWidth(),
-                                ) {
-                                    Text(
-                                        if (showWebResources) {
-                                            "Hide web resources"
-                                        } else {
-                                            "Open chapter resources in web view"
-                                        },
-                                    )
-                                }
-                                if (showWebResources) {
-                                    // The website routes live under the class TRACK slug
-                                    // ("class-11-notes"), not the bare class dir ("class-11");
-                                    // the bare dir 404s.
-                                    val track = if (classSlug.endsWith("-notes")) classSlug else "$classSlug-notes"
-                                    EmbeddedWebsiteContent(
-                                        path = "/$track/$subjectSlug/chapters/$unitId#resources",
-                                        title = "Chapter Resources",
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .height(640.dp),
-                                    )
-                                }
-                            }
-                        }
+                    // ── This chapter's own Journal and Books ──────────────
+                    item(key = "chapter-journal") {
+                        ChapterJournalCard(
+                            entries = extras.journal,
+                            onAdd = { text -> extrasViewModel.addJournal(text, displayTitle) },
+                        )
+                    }
+
+                    item(key = "chapter-books") {
+                        ChapterBooksCard(
+                            state = extras,
+                            onRetry = { extrasViewModel.loadResources(classSlug.removeSuffix("-notes"), subjectSlug, unitId) },
+                            onOpen = { url ->
+                                // Site-relative documents go through the in-app web view;
+                                // Drive /preview links open externally.
+                                if (url.startsWith("/")) onNavigatePath("https://harindrasah.com.np$url") else onOpenUrl(url)
+                            },
+                        )
                     }
                 }
             }
@@ -432,6 +463,120 @@ private fun OfficialSyllabusPanelCard(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * This chapter's journal: the entries written here for THIS chapter only
+ * (JournalStore keyed by chapter) plus a box to add a new one.
+ */
+@Composable
+private fun ChapterJournalCard(entries: List<JournalEntry>, onAdd: (String) -> Boolean) {
+    var draft by rememberSaveable { mutableStateOf("") }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Chapter Journal", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(
+                "Your notes for this chapter, saved on this device.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            OutlinedTextField(
+                value = draft,
+                onValueChange = { draft = it },
+                placeholder = { Text("What did you learn or get stuck on?") },
+                modifier = Modifier.fillMaxWidth(),
+                minLines = 2,
+                maxLines = 5,
+                shape = RoundedCornerShape(12.dp),
+            )
+            Button(
+                onClick = { if (onAdd(draft)) draft = "" },
+                enabled = draft.isNotBlank(),
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text("Add to this chapter's journal") }
+            if (entries.isEmpty()) {
+                Text(
+                    "No entries yet for this chapter.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                entries.take(20).forEach { entry ->
+                    Column(Modifier.fillMaxWidth()) {
+                        Text(entry.title, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+                        Text(
+                            entry.body,
+                            style = MaterialTheme.typography.bodySmall,
+                            maxLines = 4,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            entry.updatedAt.take(10),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** The documents filed under this chapter (native list, same rows as the website). */
+@Composable
+private fun ChapterBooksCard(
+    state: ChapterExtrasState,
+    onRetry: () -> Unit,
+    onOpen: (String) -> Unit,
+) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Chapter Books & Resources", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            when {
+                state.resourcesLoading -> Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                    Text("Loading documents…", style = MaterialTheme.typography.bodySmall)
+                }
+                state.resourcesError != null -> {
+                    Text(state.resourcesError, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                    OutlinedButton(onClick = onRetry) { Text("Try again") }
+                }
+                state.resources.isEmpty() -> Text(
+                    "No documents are filed under this chapter yet.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                else -> state.resources.forEach { doc ->
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clickable { onOpen(doc.url) }
+                            .padding(vertical = 6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(doc.title, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+                            val meta = listOfNotNull(doc.kind.ifBlank { null }, doc.source.ifBlank { null }).joinToString(" · ")
+                            if (meta.isNotEmpty() || doc.description.isNotBlank()) {
+                                Text(
+                                    if (doc.description.isNotBlank()) doc.description else meta,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                        Text("Open", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                     }
                 }
             }

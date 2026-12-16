@@ -15,6 +15,7 @@ import {
   FileText,
 } from "lucide-react";
 import { getPracticalBySlug, experimentSlug } from "@/lib/practical-syllabus";
+import { getPracticalLab } from "@/lib/practical-lab/specs";
 import type { PracticalExperiment } from "@/lib/practical-syllabus";
 import { PhysicsPracticalStudio } from "@/components/practical/physics-practical-studio";
 import { ChemistryPracticalStudio } from "@/components/practical/chemistry-practical-studio";
@@ -25,9 +26,11 @@ import { ObservationCalculationEngine } from "@/components/practical/observation
 function ExperimentCard({
   experiment,
   notebookHref,
+  hasLab,
 }: {
   experiment: PracticalExperiment;
   notebookHref: string;
+  hasLab: boolean;
 }) {
   return (
     <div className="group relative rounded-2xl border border-border/70 bg-card hover:border-primary/40 transition-all shadow-sm overflow-hidden">
@@ -52,13 +55,10 @@ function ExperimentCard({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          {experiment.labHref && (
-            <Link
-              href={experiment.labHref}
-              className="relative z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border border-primary/30 text-primary hover:bg-primary/10 transition-colors"
-            >
-              Interactive Lab <ExternalLink className="h-3 w-3" />
-            </Link>
+          {hasLab && (
+            <span className="relative z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+              ⚡ <span className="hidden sm:inline">Interactive Lab</span>
+            </span>
           )}
           <span className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
             <FileText className="h-3.5 w-3.5" />
@@ -284,6 +284,7 @@ export default function PracticalSubjectPage({
                       key={experimentSlug(exp)}
                       experiment={exp}
                       notebookHref={`/practical/${subjectSlug}/${experimentSlug(exp)}`}
+                      hasLab={getPracticalLab(experimentSlug(exp)) !== null}
                     />
                   ))}
                 </div>

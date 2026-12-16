@@ -109,6 +109,27 @@ export async function firebaseCreateUser(input: {
   }
 }
 
+/**
+ * Set a new password for an existing account. Other sessions are revoked so a
+ * stolen token cannot survive a password change.
+ */
+export async function firebaseUpdatePassword(
+  uid: string,
+  newPassword: string,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const adminAuth = auth();
+  if (!adminAuth) return { ok: false, error: "Firebase Admin is not configured on the API" };
+  try {
+    await adminAuth.updateUser(uid, { password: newPassword });
+    await adminAuth.revokeRefreshTokens(uid);
+    return { ok: true };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    console.warn("[Auth] firebaseUpdatePassword failed:", message);
+    return { ok: false, error: message };
+  }
+}
+
 export async function firebaseDeleteUser(uid: string): Promise<boolean> {
   const adminAuth = auth();
   if (!adminAuth) return false;

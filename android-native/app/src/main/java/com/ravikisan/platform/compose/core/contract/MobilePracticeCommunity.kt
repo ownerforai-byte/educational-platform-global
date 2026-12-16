@@ -78,3 +78,28 @@ data class MobileCommunityPostDto(
     val kind: String? = null,
     val createdAt: String? = null,
 )
+
+// ── GET /api/community/feed[/mine|/saved] (community board) ────────────────
+
+@Serializable
+data class CommunityFeedResponse(
+    val posts: List<CommunityFeedPostDto> = emptyList(),
+    val nextCursor: Int? = null,
+    val migrated: Boolean = true,
+)
+
+@Serializable
+data class CommunityFeedPostDto(
+    val id: String = "",
+    val title: String = "",
+    val body: String = "",
+    val createdAt: String = "",
+    val author: CommunityAuthorDto? = null,
+)
+
+@Serializable
+data class CommunityAuthorDto(
+    val id: String = "",
+    val fullName: String? = null,
+    val username: String? = null,
+)

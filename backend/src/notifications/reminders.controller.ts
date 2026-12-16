@@ -4,6 +4,7 @@ import { sendSuccess } from "../lib/response.js";
 import { logger } from "../lib/logger.js";
 import { evaluateAndDispatchAllEligible } from "./notification.service.js";
 import { sendSubjectAnswerDigest } from "./subject-answer-digest.service.js";
+import { runStudyAwareness } from "./study-awareness.service.js";
 import { fcmNotificationSender } from "../storage/adapters/fcm.js";
 import type { UserNotificationContext } from "./notification.types.js";
 import {
@@ -163,14 +164,48 @@ router.post("/reminders", async (req: Request, res: Response) => {
 });
 
 /**
+ * POST /api/community/cron/study-awareness?userId= — the 7-minute study
+ * awareness chain (see ../notifications/study-awareness): Veer picks ONE
+ * concept from the next subject in the fixed order
+ * biology → physics → chemistry → mathematics → english → nepali, explains
+ * it with an example, and sends it to the user as a notification message.
+ * The Firebase Function `studyAwarenessCron` calls it every 7 minutes.
+ *
+ * `userId` targets one account (device testing); without it the first
+ * token holder gets the message for this run.
+ */
+router.post("/study-awareness", async (req: Request, res: Response) => {
+  if (!cronKeyOk(req)) {
+    res.status(401).json({ ok: false, error: "Unauthorized" });
+    return;
+  }
+  try {
+    const single = typeof req.query.userId === "string" ? req.query.userId.trim() : "";
+    let userId = single;
+    if (!userId) {
+      const ids = await fcmNotificationSender.listUserIds(1);
+      userId = ids[0] ?? "";
+    }
+    if (!userId) {
+      sendSuccess(res, { sent: false, reason: "No user with a device token" });
+      return;
+    }
+    const result = await runStudyAwareness(userId);
+    sendSuccess(res, { userId, ...result });
+  } catch (err) {
+    serverError(res, err);
+  }
+});
+
+/**
  * POST /api/community/cron/pyq-reminders?limit=&userId= — the 15-minute Veer
  * answer digest (see ../notifications/subject-answer-digest): every 15 minutes
- * one subject comes up in rotation and Veer writes six solved 8-mark NEB
- * questions with diagrams, saved as a chat session and emailed in full.
- * The route name is kept so the deployed scheduler keeps calling it.
+ * Veer writes ONE solved 8-mark NEB question per subject with diagrams, saved
+ * as a chat session and emailed in full. The route name is kept so the
+ * deployed scheduler keeps calling it.
  *
- * `userId` runs one user synchronously (device testing); without it every
- * token holder runs in the background.
+ * `userId` runs one user synchronously (device testing); without it the
+ * digest runs in the background for the first token holder.
  */
 router.post("/pyq-reminders", async (req: Request, res: Response) => {
   if (!cronKeyOk(req)) {

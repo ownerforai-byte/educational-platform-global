@@ -124,10 +124,17 @@ class StudyUnitViewModel @Inject constructor(
                         )
                         return@launch
                     }
+                    // Website embed URLs resolve by the canonical syllabus unit
+                    // id the backend matched (`syllabusId`), never the raw DB
+                    // chapter slug: the site 404s on a slug that is not an
+                    // exact/legacy id. Fall back to the route slug while
+                    // unresolved or when no syllabus unit matched.
+                    val embedSegment = unit.syllabusId?.trim()?.takeIf { it.isNotEmpty() } ?: unitSlug
                     _state.value = _state.value.copy(
                         loading = false,
                         unit = unit,
                         fromCache = unitsResult is SyllabusRepository.Result.Cached,
+                        webPath = "/$track/$subjectSlug/chapters/$embedSegment",
                     )
                     // Device-local "continue studying" recents for Home.
                     recents.record(routeArg, unit.title)

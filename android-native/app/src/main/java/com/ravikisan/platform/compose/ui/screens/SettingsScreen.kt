@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.NotificationsActive
@@ -429,6 +430,9 @@ fun SettingsScreen(
                 SettingsLink(Icons.Filled.Person, RnAccent.violet, "My profile", "Identity, progress and saved work") {
                     onNavigatePath("/profile")
                 }
+                SettingsLink(Icons.Filled.Lock, RnAccent.amber, "Change password", "Set a new password for this account") {
+                    onNavigatePath(com.ravikisan.platform.compose.navigation.Routes.CHANGE_PASSWORD)
+                }
                 SettingsLink(Icons.Filled.Trash2, RnAccent.rose, "Request account deletion", "Verified by support before deletion") {
                     // Native legal screen (Routes.LEGAL_DELETE_ACCOUNT) — stay in-app.
                     onNavigatePath("/legal/delete-account")
@@ -506,7 +510,7 @@ fun SettingsScreen(
                     Icons.Filled.Bell,
                     RnAccent.violet,
                     "Study-awareness reminder",
-                    "Every 5 minutes: grammar & NEB concept tips",
+                    "Every 7 minutes: one subject's concept, with an example",
                 ) {
                     Switch(
                         checked = notifyStudyAwareness,
@@ -574,7 +578,7 @@ fun SettingsScreen(
                     "Official sources",
                     "NEB, CDC, MoEST · not affiliated",
                 ) {
-                    openUrl(context, "https://harindrasah.com.np/official-sources")
+                    onNavigatePath("/official-sources")
                 }
             }
 
@@ -608,7 +612,7 @@ fun SettingsScreen(
 
             // ── About & legal (website footer registry) ───────────────
             GroupCard(Icons.Filled.Policy, RnAccent.sky, "About & legal") {
-                val webLegal = listOf(
+                val legalPages = listOf(
                     Triple("Privacy", "How your data is handled", "/legal/privacy"),
                     Triple("Terms", "Terms of use", "/legal/terms"),
                     Triple("Cookies", "Cookie policy", "/legal/cookies"),
@@ -617,22 +621,27 @@ fun SettingsScreen(
                     Triple("Content rating", "Age-appropriate content", "/legal/content-rating"),
                     Triple("Attribution", "Curriculum sources credited", "/legal/attribution"),
                     Triple("Takedown", "Report content", "/legal/takedown"),
+                    Triple("Delete account", "Account and data deletion", "/legal/delete-account"),
                 )
-                webLegal.forEachIndexed { index, (title, detail, path) ->
+                legalPages.forEachIndexed { index, (title, detail, path) ->
                     SettingsLink(
                         if (index % 2 == 0) Icons.Filled.Policy else Icons.Filled.Info,
                         if (index % 2 == 0) RnAccent.sky else RnAccent.violet,
                         title,
                         detail,
                     ) {
-                        openUrl(context, "https://harindrasah.com.np$path")
+                        // Native PolicyScreen route: no browser round-trip.
+                        onNavigatePath(path)
                     }
                 }
                 SettingsLink(Icons.Filled.Public, RnAccent.emerald, "Open website", "harindrasah.com.np") {
                     openUrl(context, "https://harindrasah.com.np")
                 }
-                SettingsLink(Icons.Filled.Campaign, RnAccent.amber, "Changelog & status", "What shipped, live service status") {
-                    openUrl(context, "https://harindrasah.com.np/changelog")
+                SettingsLink(Icons.Filled.Campaign, RnAccent.amber, "Changelog", "What shipped") {
+                    onNavigatePath("/changelog")
+                }
+                SettingsLink(Icons.Filled.Info, RnAccent.emerald, "Status", "Live service status") {
+                    onNavigatePath("/status")
                 }
             }
 

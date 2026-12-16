@@ -49,6 +49,14 @@ data class MobileTopicConceptData(
     val practiceQuestions: List<String> = emptyList(),
     /** Worked exercises: question → working steps → answer. */
     val exercises: List<MobileConceptExerciseDto> = emptyList(),
+    /**
+     * Authored step-by-step numerical problems (`data.numericals[]`) — the
+     * website Numericals tab's "Additional numerical" cards. Verbatim
+     * markdown/LaTeX strings; empty when the concept file carries none.
+     */
+    val numericals: List<String> = emptyList(),
+    /** Authored formula lines (`data.formulas[]`) — the website's formula rows. */
+    val formulas: List<String> = emptyList(),
     /** "Bounds & Limits": where a formula stops being valid. */
     val bounds: List<String> = emptyList(),
     /** Exam Tips lines. */
