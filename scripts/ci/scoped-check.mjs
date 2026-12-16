@@ -66,7 +66,16 @@ function changedFiles() {
 
 function areasFor(files) {
   if (files === null)
-    return ["content", "frontend", "backend", "contentScopes", "mindmap", "visuals", "labManifest", "nativeParity"];
+    return [
+      "content",
+      "frontend",
+      "backend",
+      "contentScopes",
+      "mindmap",
+      "visuals",
+      "labManifest",
+      "nativeParity",
+    ];
   const a = new Set();
   for (const f of files) {
     if (f.startsWith("content/")) a.add("content");
@@ -75,7 +84,11 @@ function areasFor(files) {
     // Parity gate (parity plan §0.3 task 1): native code, or the web nav
     // registry the parity ledger is built from, changed → re-check parity.
     else if (f.startsWith("android-native/")) a.add("nativeParity");
-    else if (f === "frontend/lib/core/navigation.ts" || f === "frontend/lib/core/site-index.ts") a.add("nativeParity");
+    else if (
+      f === "frontend/lib/core/navigation.ts" ||
+      f === "frontend/lib/core/site-index.ts"
+    )
+      a.add("nativeParity");
   }
   // The gates always run when note content or mindmap data is in play.
   if (a.has("content")) a.add("contentScopes");
@@ -108,22 +121,37 @@ const runners = {
       : "frontend typecheck + affected tests",
     run() {
       const t = (() => {
-        spawnSync(process.execPath, ["scripts/bump-deploy-version.mjs"], { cwd: "frontend", stdio: "inherit" });
+        spawnSync(process.execPath, ["scripts/bump-deploy-version.mjs"], {
+          cwd: "frontend",
+          stdio: "inherit",
+        });
         return run("npx", ["tsc", "--noEmit"], { cwd: "frontend", stdio: "inherit" });
-      })()
+      })();
       if (t.status !== 0) return t.status ?? 1;
       // Scoped edits run ONLY the tests their changes affect (import scan +
       // name convention — see scripts/test-affected.mjs). The full gate keeps
       // the fixed content/note list.
       if (!ALL) {
-        const a = spawnSync(process.execPath, ["scripts/ci/test-affected.mjs", "--workspace", "frontend"], {
-          stdio: "inherit",
-        });
+        const a = spawnSync(
+          process.execPath,
+          ["scripts/ci/test-affected.mjs", "--workspace", "frontend"],
+          {
+            stdio: "inherit",
+          },
+        );
         return a.status ?? 1;
       }
       const v = run(
         "npm",
-        ["run", "test:run", "--", "--pool=threads", "tests/lib/content-coverage.test.ts", "tests/lib/content/pipeline.test.ts", "tests/lib/note-routes.test.ts"],
+        [
+          "run",
+          "test:run",
+          "--",
+          "--pool=threads",
+          "tests/lib/content-coverage.test.ts",
+          "tests/lib/content/pipeline.test.ts",
+          "tests/lib/note-routes.test.ts",
+        ],
         { cwd: "frontend", stdio: "inherit" },
       );
       return v.status ?? 1;
@@ -139,12 +167,19 @@ const runners = {
       });
       if (boundary.status !== 0) return boundary.status ?? 1;
       if (!ALL) {
-        const a = spawnSync(process.execPath, ["scripts/ci/test-affected.mjs", "--workspace", "backend"], {
-          stdio: "inherit",
-        });
+        const a = spawnSync(
+          process.execPath,
+          ["scripts/ci/test-affected.mjs", "--workspace", "backend"],
+          {
+            stdio: "inherit",
+          },
+        );
         return a.status ?? 1;
       }
-      const v = run("npm", ["run", "test:run", "--", "--pool=threads"], { cwd: "backend", stdio: "inherit" });
+      const v = run("npm", ["run", "test:run", "--", "--pool=threads"], {
+        cwd: "backend",
+        stdio: "inherit",
+      });
       return v.status ?? 1;
     },
   },
@@ -156,9 +191,13 @@ const runners = {
     label: "empty-scope gate (placeholder count must not rise)",
     run() {
       // spawnSync directly (no shell) — see the mindmap runner note.
-      const v = spawnSync(process.execPath, ["scripts/audit/audit-empty-scopes.mjs", "--strict"], {
-        stdio: "inherit",
-      });
+      const v = spawnSync(
+        process.execPath,
+        ["scripts/audit/audit-empty-scopes.mjs", "--strict"],
+        {
+          stdio: "inherit",
+        },
+      );
       return v.status ?? 1;
     },
   },
@@ -167,7 +206,7 @@ const runners = {
     label: "mindmap depth pack coverage",
     run() {
       // spawnSync directly (no shell): process.execPath contains spaces on
-      // Windows ("C:\Program Files\nodejs\node.exe") and a shell would split it.
+      // Windows ("C:\\Program Files\\nodejs\\node.exe") and a shell would split it.
       const v = spawnSync(process.execPath, ["scripts/enrichment/mindmap-validate.mjs"], {
         stdio: "inherit",
       });
@@ -222,7 +261,9 @@ const runners = {
 
 const areas = areasFor(changedFiles());
 if (areas.length === 0) {
-  console.log("No changes detected in content/, frontend/, backend/ or android-native/ — nothing to check.");
+  console.log(
+    "No changes detected in content/, frontend/, backend/ or android-native/ — nothing to check.",
+  );
   process.exit(0);
 }
 

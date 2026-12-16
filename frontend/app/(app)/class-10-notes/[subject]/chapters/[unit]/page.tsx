@@ -20,7 +20,8 @@ export default async function ChapterPage({
   params: Promise<{ subject: string; unit: string }>;
 }) {
   const { subject, unit } = await params;
-  const data = getUnit(CLASS_SLUG, subject, resolveUnitIdFromChapterSlug(CLASS_SLUG, subject, unit) ?? unit);
+  const unitId = resolveUnitIdFromChapterSlug(CLASS_SLUG, subject, unit) ?? unit;
+  const data = getUnit(CLASS_SLUG, subject, unitId);
   if (!data) notFound();
 
   return (
@@ -29,7 +30,7 @@ export default async function ChapterPage({
       <ChapterDetailView
         classSlug={CLASS_SLUG}
         subjectSlug={subject}
-        unitId={unit}
+        unitId={unitId}
         basePath={`/${CLASS_SLUG}/${subject}`}
       />
     </div>
