@@ -1,13 +1,14 @@
 import { notFound } from "next/navigation";
 import { ChapterDetailView } from "@/features/syllabus/components/chapter-detail-view";
 import { getUnit, listUnitParams } from "@/lib/queries";
+import { resolveUnitIdFromChapterSlug } from "@/features/syllabus/queries";
 
 const CLASS_SLUG = "class-6-notes";
 
 // Static-by-nature corpus page: rendered from local syllabus/content modules.
 // Prerendered for every syllabus unit; unknown slugs are a plain 404.
 export const revalidate = 86_400;
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return listUnitParams(CLASS_SLUG);
@@ -19,7 +20,7 @@ export default async function ChapterPage({
   params: Promise<{ subject: string; unit: string }>;
 }) {
   const { subject, unit } = await params;
-  const data = getUnit(CLASS_SLUG, subject, unit);
+  const data = getUnit(CLASS_SLUG, subject, resolveUnitIdFromChapterSlug(CLASS_SLUG, subject, unit) ?? unit);
   if (!data) notFound();
 
   return (
