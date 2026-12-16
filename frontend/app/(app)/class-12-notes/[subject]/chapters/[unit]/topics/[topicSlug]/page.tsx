@@ -3,8 +3,6 @@ import { TopicDetailView } from "@/features/syllabus/components/topic-detail-vie
 import { getUnitTopic, listTopicParams } from "@/lib/queries";
 import { resolveUnitIdFromChapterSlug } from "@/features/syllabus/queries";
 
-
-
 const CLASS_SLUG = "class-12-notes";
 
 // ISR (PHASE 4.1): static-by-nature corpus page — renders purely from the
@@ -17,7 +15,6 @@ export const dynamicParams = true;
 export function generateStaticParams() {
   return listTopicParams(CLASS_SLUG);
 }
-
 
 export default async function TopicPage({
   params,
@@ -34,11 +31,9 @@ export default async function TopicPage({
       <TopicDetailView
         classSlug={CLASS_SLUG}
         subjectSlug={subject}
-        unitId={unit}
+        unitId={unitId}
         topicSlug={topicSlug}
       />
     </div>
   );
 }
-
-
