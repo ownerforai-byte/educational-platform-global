@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import {
   deleteCommunityFeedPostsByAuthor,
+  getLatestCommunityPostByAuthor,
   insertCommunityFeedPost,
 } from "../db/repositories/community-feed.repository.js";
 import { COMMUNITY_BOT_ID, ensureCommunityBotProfile } from "../lib/community-bot.js";
@@ -9,6 +10,12 @@ import {
   formatNaturePostMarkdown,
   natureSceneForUtcDay,
 } from "./community-bot-nature-image.js";
+
+/**
+ * Process-lifetime guard: the daily post is keyed to the UTC day, so repeated
+ * calls within the same day are a no-op instead of purge-then-repost.
+ */
+let lastPostedUtcDay: number | null = null;
 
 async function insertBotPost(opts: {
   title: string;
@@ -40,14 +47,32 @@ export type DailyPublicPostResult =
       id: string;
       deletedPrior: number | null;
       imageFromGoogle: boolean;
+      alreadyPostedToday: boolean;
     };
 
 /**
- * Once per day: wipe prior bot-authored feed posts, publish one public nature
- * vibe with a Google Custom Search photo (or local SVG fallback).
+ * Once per day (UTC): if today's Veer AI post already exists — either from an
+ * earlier run in this process or persisted in the feed — keep it untouched.
+ * Otherwise wipe prior bot-authored feed posts and publish one public nature
+ * vibe with a Google Custom Search photo (or local SVG fallback). Exactly ONE
+ * Veer AI post is live at any time, so the feed never stacks duplicates.
  */
 export async function runCommunityBotDailyPublicPost(now = new Date()): Promise<DailyPublicPostResult> {
+  const today = Math.floor(now.getTime() / 86_400_000);
+  if (lastPostedUtcDay === today) {
+    return { ok: true, id: "", deletedPrior: 0, imageFromGoogle: false, alreadyPostedToday: true };
+  }
+
   await ensureCommunityBotProfile();
+
+  // A bot post persisted today means another instance (or an earlier boot)
+  // already shipped it: adopt that day, do not repost.
+  const existing = await getLatestCommunityPostByAuthor(COMMUNITY_BOT_ID);
+  if (existing && Math.floor(new Date(existing.created_at).getTime() / 86_400_000) === today) {
+    lastPostedUtcDay = today;
+    return { ok: true, id: existing.id, deletedPrior: 0, imageFromGoogle: false, alreadyPostedToday: true };
+  }
+
   const { error: purgeError, deleted } = await deleteCommunityFeedPostsByAuthor(COMMUNITY_BOT_ID);
   if (purgeError) return { ok: false, reason: purgeError.message };
 
@@ -62,12 +87,14 @@ export async function runCommunityBotDailyPublicPost(now = new Date()): Promise<
     visibility: "public",
   });
   if (!inserted.ok) return inserted;
+  lastPostedUtcDay = today;
 
   return {
     ok: true,
     id: inserted.id,
     deletedPrior: deleted,
     imageFromGoogle: Boolean(image),
+    alreadyPostedToday: false,
   };
 }
 

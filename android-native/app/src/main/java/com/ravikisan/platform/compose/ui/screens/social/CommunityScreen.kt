@@ -19,6 +19,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ravikisan.platform.compose.core.contract.CommunityFeedPostDto
+import com.ravikisan.platform.compose.ui.components.chat.ChatMarkdown
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -218,16 +219,24 @@ private fun PostsBoard(
     }
 }
 
-/** One post: author, title, body preview and the date. */
+/**
+ * One post: author, title and the body as the website renders it. Markdown
+ * bodies (e.g. the daily Veer AI nature post's image + caption) render through
+ * the shared chat markdown so the photo actually appears in the app, exactly
+ * like the website feed. Relative image paths resolve against the website
+ * origin.
+ */
 @Composable
 private fun PostCard(post: CommunityFeedPostDto) {
+    val webOrigin = com.ravikisan.platform.compose.core.network.WebSessionCookieSync.WEB_ORIGIN
+    val bodyText = remember(post.body) { resolveMarkdownImagePaths(post.body, webOrigin) }
     Column(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
             .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(
             post.author?.fullName?.ifBlank { null } ?: post.author?.username ?: "Student",
@@ -238,8 +247,11 @@ private fun PostCard(post: CommunityFeedPostDto) {
         if (post.title.isNotBlank()) {
             Text(post.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
         }
-        if (post.body.isNotBlank()) {
-            Text(post.body, style = MaterialTheme.typography.bodySmall, maxLines = 5, overflow = TextOverflow.Ellipsis)
+        if (bodyText.isNotBlank()) {
+            ChatMarkdown(
+                content = bodyText,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
         if (post.createdAt.isNotBlank()) {
             Text(
@@ -248,6 +260,21 @@ private fun PostCard(post: CommunityFeedPostDto) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+    }
+}
+
+/**
+ * Rewrite relative markdown image URLs (`![alt](/community/vibes/x.svg)` or
+ * `![alt](/x.svg "title")`) to absolute website URLs so Coil can load them;
+ * absolute URLs pass through untouched.
+ */
+private fun resolveMarkdownImagePaths(body: String, webOrigin: String): String {
+    if (!body.contains("](") || body.contains("](http")) return body
+    return Regex("""!\[([^\]]*)\]\((/(?!/)[^)\s]+)(\s+"[^"]*")?\)""").replace(body) { match ->
+        val alt = match.groupValues[1]
+        val path = match.groupValues[2]
+        val title = match.groupValues[3]
+        "![$alt]($webOrigin$path$title)"
     }
 }
 

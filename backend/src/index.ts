@@ -53,6 +53,35 @@ const server = app.listen(PORT, HOST, () => {
   console.log(`Backend server running on http://${HOST}:${PORT}`);
 });
 
+// Veer AI community post — exactly once per UTC day. The run is idempotent:
+// it checks the feed (in-process guard + persisted post) before purging and
+// reposting, so restarts and multi-instance boots never stack duplicates.
+// Fire-and-forget: a failed post must never block or crash the server.
+if (process.env.DISABLE_COMMUNITY_BOT_DAILY !== "1") {
+  const { runCommunityBotDailyPublicPost } = await import(
+    "./services/community-bot-scheduler.js"
+  );
+  setTimeout(() => {
+    runCommunityBotDailyPublicPost()
+      .then((result) => {
+        if (result.ok) {
+          console.log(
+            `[CommunityBot] daily post ${result.alreadyPostedToday ? "already live (skipped repost)" : `published id=${result.id}`}`,
+          );
+        } else {
+          console.warn(`[CommunityBot] daily post skipped: ${result.reason}`);
+        }
+      })
+      .catch((err) => {
+        console.warn("[CommunityBot] daily post failed:", err instanceof Error ? err.message : err);
+      });
+    // 24 h cadence for the lifetime of the process (boots are guarded above).
+    setInterval(() => {
+      runCommunityBotDailyPublicPost().catch(() => {});
+    }, 24 * 60 * 60 * 1000).unref();
+  }, 15_000).unref();
+}
+
 let isShuttingDown = false;
 function gracefulShutdown(signal: string) {
   if (isShuttingDown) return;

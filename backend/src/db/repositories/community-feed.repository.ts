@@ -2,6 +2,21 @@ import { getAdminClient } from "./base.repository.js";
 
 export type CommunityFeedPostVisibility = "public" | "profile_only";
 
+/** The newest post by one author — used to enforce the once-a-day bot post. */
+export async function getLatestCommunityPostByAuthor(
+  authorId: string,
+): Promise<{ id: string; created_at: string } | null> {
+  const { data, error } = await getAdminClient()
+    .from("community_feed_posts")
+    .select("id, created_at")
+    .eq("author_id", authorId)
+    .order("created_at", { ascending: false })
+    .limit(1);
+  if (error) return null;
+  const row = (data ?? [])[0] as { id: string; created_at: string } | undefined;
+  return row ?? null;
+}
+
 export async function insertCommunityFeedPost(row: {
   id: string;
   author_id: string;
